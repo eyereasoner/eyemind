@@ -8,7 +8,9 @@ import vm from 'node:vm';
 import { EyemindError } from './terms.js';
 
 export const nodeIO = {
-  readFile: (path) => readFileSync(path, 'utf8'),
+  // A Jelly file is binary: read as one character per byte, which jelly.js
+  // takes back as bytes.
+  readFile: (path) => readFileSync(path, /\.jelly$/i.test(path) ? 'latin1' : 'utf8'),
   // The loader is synchronous. Fetch in a child before compilation, with
   // bounds on its time and output; no I/O happens during proof checking.
   readDocument(iri) {

@@ -63,5 +63,11 @@
       "tests/fromRdf-manifest.jsonld"
     ],
     "cases": 522
+  },
+  "jelly": {
+    "source": "https://github.com/Jelly-RDF/jelly-protobuf",
+    "revision": "4f017b1fb94e179df69a72daad0829c3fcfc268a",
+    "path": "test/rdf",
+    "cases": 367
   }
 }

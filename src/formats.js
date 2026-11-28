@@ -5,9 +5,9 @@
 //
 //   .js and standard input   a Logic Script (LS) program
 //   .ttl .trig .nt .nq       RDF 1.2 data, and RDF/XML (.rdf), JSON-LD
-//   .rdf .jsonld .ndjson     (.jsonld) and NDJSON-LD logs (.ndjson): with a
-//                            program, rdf(S, P, O, G) facts; with an N3
-//                            document, default triples and
+//   .rdf .jsonld .ndjson     (.jsonld), NDJSON-LD logs (.ndjson) and Jelly
+//   .jelly                   (.jelly): with a program, rdf(S, P, O, G) facts;
+//                            with an N3 document, default triples and
 //                            graph:content formulas for named graphs; with a
 //                            rule set, its base graph
 //   .n3                      Notation3, compiled to an LS program
@@ -33,8 +33,9 @@ import { compileRdfLogic, messageReasoner, RDF_PROFILES, shaclIn as shaclInPatte
 import { compileLe, writeLe } from './le.js';
 import { write } from './writer.js';
 import { isRdfMessageLog, parseRdfMessages } from './messages.js';
+import { isJellyMessages } from './jelly.js';
 
-export const OUTPUT_FORMATS = ['eyemind', 'turtle', 'trig', 'n-triples', 'n-quads', 'rdf-xml', 'json-ld', 'n3', 'le'];
+export const OUTPUT_FORMATS = ['eyemind', 'turtle', 'trig', 'n-triples', 'n-quads', 'rdf-xml', 'json-ld', 'jelly', 'n3', 'le'];
 export { RDF_PROFILES };
 
 // What a file holds: 'js', 'rdf', 'n3', 'srl' or 'le'.
@@ -100,6 +101,15 @@ function outputContract(text, name, io) {
   });
 }
 
+// Whether an input is an RDF Message Log: NDJSON-LD always, Jelly when its
+// stream type is MESSAGES, the other formats when their text says so.
+export function isLog(text, name) {
+  const format = rdfMessageFormat(name);
+  if (format === 'ndjson-ld') return true;
+  if (format === 'jelly') return isJellyMessages(text);
+  return isRdfMessageLog(text);
+}
+
 // The remote contexts of a JSON-LD input: a file: IRI is read as a file, an
 // HTTP(S) one as the documents of N3 are.
 function documentLoader(io) {
@@ -128,7 +138,7 @@ function load(inputs, io, { base = null, messageInputs = null, srlContext = null
     (inputKind(name) === 'n3' && isRdfMessageLog(text)) ? 'rdf' : inputKind(name));
   const baseOf = (name) => base ?? io?.fileIri?.(name) ?? null;
   const rdf = (text, name, k) => messageInputs?.get(name) ??
-    (rdfFormat(name) === 'ndjson-ld' || isRdfMessageLog(text) ? parseRdfMessages : parseRdf)(text, {
+    (isLog(text, name) ? parseRdfMessages : parseRdf)(text, {
       format: rdfFormat(name) ?? 'trig', base: baseOf(name), scope: scopeOf(inputs, name, k), loadDocument: documentLoader(io),
     });
   // These rule sets are added only when requested, never from vocabulary.

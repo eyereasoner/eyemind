@@ -34,6 +34,7 @@ import { mobibenchCases } from './mobibench.js';
 import { leCases, scoreLeCase } from './logical-english.js';
 import { rdfmCases, scoreRdfmCase } from './rdf-messages.js';
 import { jsonLdCases, scoreJsonLdCase } from './jsonld.js';
+import { jellyCases, scoreJellyCase } from './jelly.js';
 import { scoreUpstreamCases } from './upstream-cases.js';
 import { shaclSummary } from '../tools/shacltests.js';
 
@@ -366,14 +367,15 @@ async function main(argv) {
   const le = logicalEnglishRows();
   const rdfm = rdfMessagesRows();
   const jsonld = jsonLdRows();
+  const jelly = jellyRows();
   let qudt = [];
   if (full) {
     qudt = qudtRows(reporter);
-    printReport([...reporter.rows, ...w3c.rows, jsonld.row, ...shaclRows, le.row, rdfm.row, ...notation3Rows(reporter), ...qudt]);
+    printReport([...reporter.rows, ...w3c.rows, jsonld.row, jelly.row, ...shaclRows, le.row, rdfm.row, ...notation3Rows(reporter), ...qudt]);
   }
   // SHACL is a scored implementation subset, like Notation3. Missing support
   // is reported honestly; broken manifests/resources still fail the test run.
-  if (brokenHarness.length || le.failed || rdfm.failed || jsonld.failed) return 1;
+  if (brokenHarness.length || le.failed || rdfm.failed || jsonld.failed || jelly.failed) return 1;
   return code || (passed === total && qudt.every((row) => row.passed === row.cases) ? 0 : 1);
 }
 
@@ -408,6 +410,22 @@ function jsonLdRows() {
   const seconds = (performance.now() - started) / 1000;
   console.log(`${counts.passed}/${cases.length} passed; ${counts.failed} failed`);
   return { failed: counts.failed, row: { suite: 'W3C JSON-LD toRdf and fromRdf', cases: cases.length, passed: counts.passed, seconds } };
+}
+
+// The Jelly-RDF tests: any wrong result fails.
+function jellyRows() {
+  console.log(`\n${paint('33', '== Jelly-RDF conformance tests')}`);
+  const started = performance.now();
+  const counts = { passed: 0, failed: 0 };
+  const cases = jellyCases();
+  for (const c of cases) {
+    const { status, message } = scoreJellyCase(c);
+    counts[status]++;
+    if (status === 'failed') console.error(`${c.id}: ${message}`);
+  }
+  const seconds = (performance.now() - started) / 1000;
+  console.log(`${counts.passed}/${cases.length} passed; ${counts.failed} failed`);
+  return { failed: counts.failed, row: { suite: 'Jelly-RDF conformance tests', cases: cases.length, passed: counts.passed, seconds } };
 }
 
 // The RDF Messages tests: any wrong result fails.

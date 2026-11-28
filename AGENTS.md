@@ -65,7 +65,9 @@ goals, and keep error messages specific and user-facing text direct.
     `rdf-prelude.js`) after the strict token pass of `rdf-syntax.js`;
     `rdf-xml.js` reads RDF/XML, and RDF/XML message logs, from the XML tree
     of `parseXml` in `xml.js`, and writes RDF/XML; `jsonld.js` deserializes
-    JSON-LD 1.2 to RDF and serializes RDF as JSON-LD. `n3.js`, `n3-parser.js`, `n3-builtins.js`,
+    JSON-LD 1.2 to RDF and serializes RDF as JSON-LD; `jelly.js` reads and
+    writes Jelly, with its own Protocol Buffers wire format, and reads its
+    files as one character per byte. `n3.js`, `n3-parser.js`, `n3-builtins.js`,
     `n3-writer.js`, `n3-documents.js`: Notation3 compiled to a program.
     `messages.js`: incremental RDF Message parsing, NDJSON-LD logs included,
     envelope replay, and writing message logs;
@@ -142,7 +144,8 @@ goals, and keep error messages specific and user-facing text direct.
   `rdf-messages.js` scores the RDF Messages tests, cached in
   `.cache/w3c/rdf-messages/`, the same way.
   `jsonld.js` runs the JSON-LD `toRdf` and `fromRdf` tests, cached in
-  `.cache/w3c/json-ld/`; a wrong result fails.
+  `.cache/w3c/json-ld/`, and `jelly.js` the Jelly-RDF tests, cached in
+  `.cache/jelly/`; a wrong result fails.
   `helpers.js` holds what the test modules share.
   `UPSTREAM.md` describes the cache and `upstream.json` records its provenance.
   N3 and SRL examples and their saved artifacts live in `examples/`.
@@ -156,7 +159,7 @@ goals, and keep error messages specific and user-facing text direct.
   reports, and `report.js`
   writes `REPORT.md`, the table a whole `npm test` run ends with.
   `notation3-worker.js` is the reusable process the Notation3 scorer runs cases in.
-  `sync.js`, run with `npm run sync`, stages and refreshes all eight upstream
+  `sync.js`, run with `npm run sync`, stages and refreshes all nine upstream
   test caches and records their revisions, and regenerates
   `src/qudt-catalog.js` from the latest QUDT release with `qudt-catalog.js`;
   `sync-notation3tests.js` also

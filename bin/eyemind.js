@@ -7,7 +7,8 @@ import { streamMessages } from '../src/node-messages.js';
 
 function write(fd, text) {
   // Written synchronously, so a large proof is complete before the exit.
-  const buffer = Buffer.from(text, 'utf8');
+  // Jelly output is bytes, any other output text.
+  const buffer = typeof text === 'string' ? Buffer.from(text, 'utf8') : Buffer.from(text);
   let offset = 0;
   while (offset < buffer.length) {
     try {

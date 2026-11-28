@@ -63,14 +63,15 @@ export const tests = {
   },
 
   'every W3C evaluation result is written in each RDF format and read back the same, or refused'() {
-    const refusals = { turtle: /no named graphs/, 'n-triples': /no named graphs/, 'rdf-xml': /no named graphs|U\+0000|triple term as a subject/, 'json-ld': /no triple terms/ };
+    const refusals = { turtle: /no named graphs/, 'n-triples': /no named graphs/, 'rdf-xml': /no named graphs|U\+0000|triple term as a subject/, 'json-ld': /no triple terms/,
+      jelly: /subject is an IRI or a blank node/ };
     let written = 0;
     for (const manifest of RDF_MANIFESTS) for (const c of manifestCases(manifest)) {
       if (!/Eval/.test(c.type) || /Negative/.test(c.type) || !c.result) continue;
       const path = join(MIRROR, c.result.slice(W3C_BASE.length));
       if (!existsSync(path)) continue;
       const quads = parseRdf(readFileSync(path, 'utf8'), { format: rdfFormat(c.result), base: c.result, scope: 'a' }).quads;
-      for (const format of ['turtle', 'trig', 'n-triples', 'n-quads', 'rdf-xml', 'json-ld']) {
+      for (const format of ['turtle', 'trig', 'n-triples', 'n-quads', 'rdf-xml', 'json-ld', 'jelly']) {
         let text;
         try {
           text = writeRdf(quads, { format });

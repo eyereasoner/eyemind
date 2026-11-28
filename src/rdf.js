@@ -1,5 +1,5 @@
 // RDF 1.2 in and out of eyemind: Turtle, TriG, N-Triples and N-Quads, and
-// RDF/XML (rdf-xml.js) and JSON-LD (jsonld.js) in.
+// RDF/XML (rdf-xml.js), JSON-LD (jsonld.js) and Jelly (jelly.js).
 //
 // Documents are read by the RDF lexer and parser (rdf-lexer.js,
 // rdf-parser.js and rdf-prelude.js), with the RDF 1.2 surface checks
@@ -21,6 +21,7 @@ import { checkRdfSyntax } from './rdf-syntax.js';
 import { Parser } from './rdf-parser.js';
 import { parseRdfXml, parseRdfXmlMessages, writeRdfXml } from './rdf-xml.js';
 import { jsonLdToRdf, rdfToJsonLd } from './jsonld.js';
+import { readJelly, writeJelly } from './jelly.js';
 import { Blank, GraphTerm, Iri, ListTerm, Literal, LOG_NS, RDF_NS, clearParserCaches, literalParts } from './rdf-prelude.js';
 import { EyemindError, Struct } from './terms.js';
 import { write } from './writer.js';
@@ -30,7 +31,7 @@ const RDF_TYPE = `${RDF_NS}type`;
 export const DEFAULT_GRAPH = 'default_graph';
 
 const FORMATS = { ttl: 'turtle', turtle: 'turtle', trig: 'trig', nt: 'n-triples', ntriples: 'n-triples', nq: 'n-quads', nquads: 'n-quads',
-  rdf: 'rdf-xml', rdfxml: 'rdf-xml', jsonld: 'json-ld', ndjson: 'ndjson-ld' };
+  rdf: 'rdf-xml', rdfxml: 'rdf-xml', jsonld: 'json-ld', ndjson: 'ndjson-ld', jelly: 'jelly' };
 
 // The RDF format a file name names by its extension, or null.
 export function rdfFormat(name) {
@@ -42,17 +43,23 @@ const st = (name, ...args) => new Struct(name, args);
 const iri = (v) => st('iri', v);
 
 // Read an RDF document. Options: format ('turtle', 'trig', 'n-triples',
-// 'n-quads', 'rdf-xml' or 'json-ld'), base (IRI) and scope (for blank nodes);
+// 'n-quads', 'rdf-xml', 'json-ld' or 'jelly'), base (IRI) and scope (for blank
+// nodes); a Jelly stream is bytes, or a string of one character per byte;
 // JSON-LD also takes loadDocument(url), for remote contexts, and the
 // processingMode, expandContext and rdfDirection of the JSON-LD API. Returns { quads,
 // prefixes }: quads are [S, P, O, G] eyemind terms, prefixes maps names to
 // namespaces.
 export function parseRdf(text, { format = 'turtle', base = null, scope = 'rdf', ...jsonld } = {}) {
-  text = String(text);
   try {
+    if (format === 'jelly') {
+      const read = readJelly(text);
+      if (read.messages) throw new SyntaxError('a Jelly stream of RDF Messages is read with parseRdfMessages, which keeps its messages apart');
+      return { quads: neutralToTerms(read.statements, scope), prefixes: read.namespaces, base: null };
+    }
+    text = String(text);
     if (format === 'rdf-xml') return parseRdfXml(text, { base, scope, graph: DEFAULT_GRAPH, literal: xmlLiteralTerm });
     if (format === 'ndjson-ld') throw new SyntaxError('an NDJSON-LD log is read with parseRdfMessages, which keeps its messages apart');
-    if (format === 'json-ld') return { quads: jsonLdQuads(jsonLdToRdf(text, { ...jsonld, base }), scope), prefixes: {}, base };
+    if (format === 'json-ld') return { quads: neutralToTerms(jsonLdToRdf(text, { ...jsonld, base }), scope), prefixes: {}, base };
     checkRdfSyntax(text, format);
     assertRdf12SurfaceSyntax(text, format);
     const parser = new Parser(lex(text, { trig: format === 'trig' }));
@@ -154,11 +161,19 @@ function literalTerm(raw) {
   return literalOf(value, datatype ?? (quoted ? `${XSD}string` : bareDatatype(value)));
 }
 
-// eyemind quads as the neutral terms of the JSON-LD and RDF/XML writers:
+function neutralWrite(write) {
+  try {
+    return write();
+  } catch (error) {
+    throw error instanceof SyntaxError ? new EyemindError(error.message) : error;
+  }
+}
+
+// eyemind quads as the neutral terms of the JSON-LD, RDF/XML and Jelly writers:
 // { termType, value, datatype?, language?, direction? }, or a triple term
 // { termType: 'triple', subject, predicate, object }; graph null for the
 // default one. A blank node keeps its label where that label is unique.
-function neutralQuads(quads, blankNodePrefix = '') {
+export function neutralQuads(quads, blankNodePrefix = '') {
   const labels = new Map(), taken = new Set();
   const blank = (t) => {
     const key = write(t);
@@ -188,12 +203,13 @@ function neutralQuads(quads, blankNodePrefix = '') {
   return quads.map(([s, p, o, g]) => [term(s), term(p), term(o), g === DEFAULT_GRAPH ? null : term(g)]);
 }
 
-// The quads of jsonld.js as eyemind terms.
-function jsonLdQuads(quads, scope) {
+// Neutral quads, of jsonld.js and jelly.js, as eyemind terms.
+export function neutralToTerms(quads, scope) {
   const term = (t) => {
     if (t.termType === 'iri') return iri(t.value);
     if (t.termType === 'blank') return st('bnode', scope, t.value);
-    if (t.language) return st('literal', t.value, st('lang', t.language));
+    if (t.termType === 'triple') return st('triple', term(t.subject), term(t.predicate), term(t.object));
+    if (t.language) return st('literal', t.value, t.direction ? st('lang', t.language, t.direction) : st('lang', t.language));
     return literalOf(t.value, t.datatype);
   };
   return quads.map(([s, p, o, g]) => [term(s), term(p), term(o), g ? term(g) : DEFAULT_GRAPH]);
@@ -415,13 +431,9 @@ function assertLineSyntax(text) {
 // in a named graph) with the prefixes it uses, or as N-Triples or N-Quads.
 export function writeRdf(quads, { format = 'turtle', prefixes = {}, blankNodePrefix = '', ...jsonld } = {}) {
   if (format === 'json-ld') return `${JSON.stringify(rdfToJsonLd(neutralQuads(quads, blankNodePrefix), jsonld), null, 2)}\n`;
-  if (format === 'rdf-xml') {
-    try {
-      return writeRdfXml(neutralQuads(quads, blankNodePrefix), prefixes);
-    } catch (error) {
-      throw error instanceof SyntaxError ? new EyemindError(error.message) : error;
-    }
-  }
+  // Jelly is bytes.
+  if (format === 'jelly') return neutralWrite(() => writeJelly(neutralQuads(quads, blankNodePrefix), { namespaces: prefixes, ...jsonld }));
+  if (format === 'rdf-xml') return neutralWrite(() => writeRdfXml(neutralQuads(quads, blankNodePrefix), prefixes));
   if ((format === 'turtle' || format === 'n-triples') && quads.some((q) => q[3] !== DEFAULT_GRAPH)) {
     throw new EyemindError(`${format} has no named graphs; write trig, n-quads or json-ld`);
   }

@@ -14,6 +14,7 @@ export const cachePaths = (root = ROOT) => ({
   le: join(root, '.cache/logical-english'),
   rdfm: join(root, '.cache/w3c/rdf-messages'),
   jsonld: join(root, '.cache/w3c/json-ld'),
+  jelly: join(root, '.cache/jelly'),
 });
 
 export function cacheFiles(directory) {

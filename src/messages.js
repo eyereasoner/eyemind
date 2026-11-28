@@ -1,7 +1,8 @@
 // RDF Message Logs: delimit datasets before parsing them, so blank nodes and
 // assertions stay local to a message. The replay view is ordinary N3 data.
 // See https://w3c-cg.github.io/rsp/spec/messages and its companion tests.
-import { DEFAULT_GRAPH, parseRdf, parseRdfXmlLog, writeRdf } from './rdf.js';
+import { DEFAULT_GRAPH, neutralQuads, neutralToTerms, parseRdf, parseRdfXmlLog, writeRdf } from './rdf.js';
+import { readJelly, writeJelly } from './jelly.js';
 import { readSources } from './n3.js';
 import { tripleToEyemind } from './n3-writer.js';
 import { EyemindError } from './terms.js';
@@ -33,7 +34,7 @@ function trivia(s, at, final) {
 // context are retained; onMessage runs before reading any further input.
 export class RdfMessageReader {
   constructor({ format = 'trig', base = null, scope = 'messages', onMessage = () => {}, probe = false, loadDocument = null } = {}) {
-    if (!['turtle', 'trig', 'n-triples', 'n-quads', 'rdf-xml', 'ndjson-ld'].includes(format)) throw new EyemindError(`RDF Messages do not support the format ${format}`);
+    if (!['turtle', 'trig', 'n-triples', 'n-quads', 'rdf-xml', 'ndjson-ld', 'jelly'].includes(format)) throw new EyemindError(`RDF Messages do not support the format ${format}`);
     this.format = format;
     this.loadDocument = loadDocument;
     this.context = undefined;
@@ -59,9 +60,15 @@ export class RdfMessageReader {
 
   write(text) {
     if (this.stopped) return;
+    // Jelly is bytes, kept as one character per byte.
+    if (text instanceof Uint8Array) {
+      let chunk = '';
+      for (let i = 0; i < text.length; i += 0x8000) chunk += String.fromCharCode(...text.subarray(i, i + 0x8000));
+      text = chunk;
+    }
     this.buffer += text;
-    // An RDF/XML log is one XML document, read when it is complete.
-    if (this.format === 'rdf-xml') return;
+    // An RDF/XML log is one XML document, and a Jelly stream is read whole.
+    if (this.format === 'rdf-xml' || this.format === 'jelly') return;
     if (this.format === 'ndjson-ld') {
       for (let end = this.buffer.indexOf('\n'); end >= 0 && !this.stopped; end = this.buffer.indexOf('\n')) {
         const line = this.buffer.slice(0, end);
@@ -83,6 +90,22 @@ export class RdfMessageReader {
 
   finish() {
     if (this.stopped) { this.buffer = ''; return; }
+    if (this.format === 'jelly') {
+      try {
+        const read = readJelly(this.buffer);
+        if (!read.messages) throw new EyemindError('a Jelly stream of RDF Messages has the stream type MESSAGES');
+        for (const [i, statements] of read.messages.entries()) {
+          this.index = i + 1;
+          const message = { quads: neutralToTerms(statements, `${this.scope}#message${i + 1}`), prefixes: read.namespaces, base: this.base, index: i + 1 };
+          if (this.onMessage(message) === false) break;
+        }
+      } catch (error) {
+        throw new EyemindError(`RDF Message Log: ${error.message.replace(/^RDF Message Log: /, '')}`);
+      } finally {
+        this.buffer = '';
+      }
+      return;
+    }
     if (this.format === 'ndjson-ld') {
       if (this.buffer !== '') this.ndjsonLine(this.buffer.replace(/\r$/, ''));
       this.buffer = '';
@@ -289,7 +312,7 @@ export function isRdfMessageLog(text) {
   if (XML_LOG.test(text)) return true;
   const reader = new RdfMessageReader({ probe: true });
   try {
-    reader.write(String(text));
+    reader.write(text instanceof Uint8Array ? text : String(text));
     reader.finish();
   } catch { /* The selected parser reports malformed inputs. */ }
   return reader.isLog;
@@ -328,17 +351,24 @@ export function replayMessages(messages, { scope = 'messages' } = {}) {
 export function parseRdfMessages(text, options = {}) {
   const messages = [];
   const reader = new RdfMessageReader({ ...options, onMessage: (m) => messages.push(m) });
-  reader.write(String(text));
+  reader.write(text instanceof Uint8Array ? text : String(text));
   reader.finish();
   return { ...replayMessages(messages, options), messages };
 }
 
 // An RDF Message Log of messages, each its quads: VERSION "1.2-messages"
 // and a MESSAGE delimiter between messages in Turtle, TriG, N-Triples and
-// N-Quads, an rdf:RDF per message in RDF/XML, and a line per message in
-// NDJSON-LD. A final empty message needs one more delimiter, as a trailing
+// N-Quads, an rdf:RDF per message in RDF/XML, a line per message in
+// NDJSON-LD, and message boundaries in Jelly, whose log is bytes. A final empty message needs one more delimiter, as a trailing
 // delimiter alone opens no message.
 export function writeRdfMessages(messages, { format = 'trig', prefixes = {} } = {}) {
+  if (format === 'jelly') {
+    try {
+      return writeJelly(messages.map((quads) => neutralQuads(quads)), { messages: true, namespaces: prefixes });
+    } catch (error) {
+      throw new EyemindError(error.message);
+    }
+  }
   if (format === 'ndjson-ld') {
     return messages.map((quads) => `${quads.length ? JSON.stringify({ '@graph': JSON.parse(writeRdf(quads, { format: 'json-ld' })) }) : '{}'}\n`).join('');
   }

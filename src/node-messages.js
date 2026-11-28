@@ -1,10 +1,11 @@
 // Node's incremental RDF Message input. The shared CLI supplies the operation
 // to run for each message; this adapter owns only file/HTTP/stdin access.
-import { createReadStream } from 'node:fs';
+import { createReadStream, readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { resolve } from 'node:path';
 import { rdfMessageFormat } from './formats.js';
 import { replayMessages, RdfMessageReader } from './messages.js';
+import { isJellyMessages } from './jelly.js';
 
 const remote = (name) => /^https?:/.test(name);
 
@@ -12,6 +13,7 @@ async function messageFile(name) {
   if (name === '-' || remote(name)) return true;
   if (/\.js$/i.test(name)) return false;
   if (rdfMessageFormat(name) === 'ndjson-ld') return true;
+  if (rdfMessageFormat(name) === 'jelly') return isJellyMessages(readFileSync(name));
   const probe = new RdfMessageReader({ probe: true });
   for await (const text of createReadStream(name, { encoding: 'utf8' })) {
     probe.write(text);
@@ -27,7 +29,7 @@ async function openSource(name) {
     process.stdin.setEncoding('utf8');
     return { body: process.stdin, base: null };
   }
-  if (!remote(name)) return { body: createReadStream(name, { encoding: 'utf8' }), base: pathToFileURL(resolve(name)).href };
+  if (!remote(name)) return { body: createReadStream(name, { encoding: /\.jelly$/i.test(name) ? 'latin1' : 'utf8' }), base: pathToFileURL(resolve(name)).href };
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 10000);
   let response;
@@ -60,7 +62,7 @@ export async function streamMessages(request, io) {
       if (await messageFile(name)) logs.push({ name, index });
       else inputs.push([name, io.readFile(name)]);
     }
-    if (!logs.length) throw new Error('--stream-messages needs an RDF Message Log: VERSION "*-messages", an rdfm:MessageLog in RDF/XML, or NDJSON-LD (.ndjson)');
+    if (!logs.length) throw new Error('--stream-messages needs an RDF Message Log: VERSION "*-messages", an rdfm:MessageLog in RDF/XML, NDJSON-LD (.ndjson), or Jelly messages');
     for (const { name, index } of logs) {
       const source = await openSource(name);
       const scope = request.scope(name, index);

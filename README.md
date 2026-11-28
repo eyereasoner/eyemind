@@ -289,12 +289,15 @@ the [Pythagorean theorem](https://eyereasoner.github.io/eyemind/examples/deck/py
 
 ### RDF 1.2
 
-`.ttl`, `.trig`, `.nt`, `.nq`, `.rdf` (RDF/XML) and `.jsonld` (JSON-LD) files
-are read with the formats' own grammars, as data: their quads become
-`rdf(Subject, Predicate, Object, Graph)` facts. `--to turtle`, `trig`,
-`n-triples`, `n-quads`, `rdf-xml` or `json-ld` writes the conclusions back;
-Turtle, N-Triples and RDF/XML refuse named graphs, which they cannot hold,
-and JSON-LD refuses triple terms. JSON-LD follows the JSON-LD 1.2 draft of
+`.ttl`, `.trig`, `.nt`, `.nq`, `.rdf` (RDF/XML), `.jsonld` (JSON-LD) and
+`.jelly` (Jelly) files are read with the formats' own grammars, as data:
+their quads become `rdf(Subject, Predicate, Object, Graph)` facts.
+`--to turtle`, `trig`, `n-triples`, `n-quads`, `rdf-xml`, `json-ld` or `jelly`
+writes the conclusions back; Turtle, N-Triples and RDF/XML refuse named
+graphs, which they cannot hold, and JSON-LD refuses triple terms.
+[Jelly](https://w3id.org/jelly/) is a binary format of Protocol Buffers,
+read and written without a library: eyemind reads Jelly-RDF 1.2 (the column
+layout) and Jelly-RDF 1.0 and 1.1 (the row layout), and writes Jelly-RDF 1.2. JSON-LD follows the JSON-LD 1.2 draft of
 the Processing Algorithms and API, in the processing mode `json-ld-1.2`, or
 `json-ld-1.1` or `json-ld-1.0` through `parseRdf` of `eyemind/rdf`, which also
 takes `expandContext`, `rdfDirection` and `produceGeneralizedRdf`; a JSON-LD
@@ -313,8 +316,9 @@ expanded JSON-LD, with the `useNativeTypes`, `useRdfType` and
 | Triple term | `triple(S, P, O)` |
 | Default graph, named graph | `'default_graph'`, `iri(Name)` |
 
-All 1262 W3C RDF 1.1 and 1.2 tests pass, RDF/XML included, and all 522
-`toRdf` and `fromRdf` tests of the W3C JSON-LD API.
+All 1262 W3C RDF 1.1 and 1.2 tests pass, RDF/XML included, all 522
+`toRdf` and `fromRdf` tests of the W3C JSON-LD API, and all 367
+[Jelly-RDF conformance tests](https://w3id.org/jelly/dev/conformance/rdf-test-cases/).
 
 ### Notation3
 
@@ -338,8 +342,9 @@ eyemind -c examples/family-n3.n3                         # with a checked proof
 
 eyemind reads [RDF Message](https://w3c-cg.github.io/rsp/spec/messages) logs
 in Turtle, TriG, N-Triples, N-Quads, RDF/XML, where an `rdfm:MessageLog`
-holds one `rdf:RDF` per message, and NDJSON-LD (`.ndjson`), a JSON object per
-line; `writeRdfMessages` of `eyemind/messages` writes them. By default rules see the whole log replayed as
+holds one `rdf:RDF` per message, NDJSON-LD (`.ndjson`), a JSON object per
+line, and Jelly streams of RDF Messages; `writeRdfMessages` of
+`eyemind/messages` writes them. By default rules see the whole log replayed as
 ordered envelopes in the `eymsg:` vocabulary, with proofs;
 `--stream-messages` instead runs the rules once per message, reading files,
 standard input or HTTP(S) incrementally. See the
@@ -661,7 +666,7 @@ eyemind [OPTION ...] [FILE ...]
 
 | Option | Meaning |
 | --- | --- |
-| (none) | Load the files, or standard input, as one program and print its conclusions. `.js` files and standard input are Logic Script, `.ttl`, `.trig`, `.nt`, `.nq`, `.rdf` (RDF/XML), `.jsonld` (JSON-LD) and `.ndjson` (NDJSON-LD message log) files RDF data, `.n3` Notation3, `.srl` a SPARQL 1.2 RL rule set and `.le` Logical English. |
+| (none) | Load the files, or standard input, as one program and print its conclusions. `.js` files and standard input are Logic Script, `.ttl`, `.trig`, `.nt`, `.nq`, `.rdf` (RDF/XML), `.jsonld` (JSON-LD), `.ndjson` (NDJSON-LD message log) and `.jelly` (Jelly) files RDF data, `.n3` Notation3, `.srl` a SPARQL 1.2 RL rule set and `.le` Logical English. |
 | `-p`, `--proof` | Print the proof instead. |
 | `-c`, `--prove-and-check` | Generate a proof, check it, and print the checked answers with the report. |
 | `--check-proof FILE` | Check a saved proof (`-` for standard input) against the program. |
@@ -674,7 +679,7 @@ eyemind [OPTION ...] [FILE ...]
 | `--shacl-out FILE` | With an RDF logic profile, plan only the rules that conclude triples the SHACL shapes in `FILE` describe, or what those rules read, and write only those triples. |
 | `--stats` | Print reasoning statistics as JSON to standard error. |
 | `--max-depth N`, `--max-iterations N`, `--max-inferences N` | Bound backward depth (1000000), forward rounds per stratum (1000) and goals started (1000000); a compiled N3, SRL, ODRL or RDF profile program has 1000000, 100000 and 1000000000. |
-| `--to FORMAT` | Write the conclusions as `turtle`, `trig`, `n-triples`, `n-quads`, `rdf-xml`, `json-ld`, `n3`, `le` or `eyemind`; `n3` only for an N3 run and `le` only for an LE run; by default LE for LE, N3 for N3, Turtle for SRL, ODRL and RDF profiles, eyemind otherwise. |
+| `--to FORMAT` | Write the conclusions as `turtle`, `trig`, `n-triples`, `n-quads`, `rdf-xml`, `json-ld`, `jelly`, `n3`, `le` or `eyemind`; `n3` only for an N3 run and `le` only for an LE run; by default LE for LE, N3 for N3, Turtle for SRL, ODRL and RDF profiles, eyemind otherwise. |
 | `--all` | With RDF or N3 output, write the given data too. |
 | `--program` | Print the program the inputs compile to. |
 | `--odrl` | Add the ODRL snapshot profile's validation and evaluation LS to one Turtle input; with RDF logic profiles, the snapshot also reads what they entail about its states. Not with `--stream-messages`, `--shacl-in` or `--shacl-out`. |

@@ -1,9 +1,10 @@
 # Upstream test suites
 
-`npm test` uses eight suites in Git-ignored `.cache/`:
+`npm test` uses nine suites in Git-ignored `.cache/`:
 
 | Cache directory | Upstream |
 | --- | --- |
+| `.cache/jelly/` | [Jelly-RDF/jelly-protobuf](https://github.com/Jelly-RDF/jelly-protobuf), `test/rdf` without the scripts that generate it |
 | `.cache/logical-english/` | [LogicalContractsOrg/LogicalEnglish2](https://github.com/LogicalContractsOrg/LogicalEnglish2), `examples/moreExamples` |
 | `.cache/mobibench/` | [william-vw/mobibench](https://github.com/william-vw/mobibench), the OWL 2 RL subsuite of `web/res/owl/conf/testsuite-owl2-rdfbased.zip` |
 | `.cache/notation3tests/` | [phochste/notation3tests](https://codeberg.org/phochste/notation3tests) |
@@ -14,7 +15,7 @@
 | `.cache/w3c/sparql-rl/` | [w3c/data-shapes](https://github.com/w3c/data-shapes), `shacl12-test-suite/tests/sparql-rl` |
 
 A normal run reuses the cache without checking upstream. If the cache is
-missing or incomplete, the runner downloads all eight suites before importing
+missing or incomplete, the runner downloads all nine suites before importing
 the tests. This first run needs Git and network access. File inventories let
 the runner detect missing inputs instead of silently skipping their cases.
 
@@ -54,7 +55,7 @@ changes and run `npm test` after syncing; every run writes the
 Local Git checkouts can supply any of the sources:
 
 ```sh
-npm run sync -- --notation3tests /path/to/notation3tests --w3c-rdf /path/to/rdf-tests --w3c-sparql-rl /path/to/data-shapes --mobibench /path/to/mobibench --logical-english /path/to/LogicalEnglish2 --rdf-messages /path/to/rsp --w3c-json-ld /path/to/json-ld-api --qudt /path/to/qudt-public-repo
+npm run sync -- --notation3tests /path/to/notation3tests --w3c-rdf /path/to/rdf-tests --w3c-sparql-rl /path/to/data-shapes --mobibench /path/to/mobibench --logical-english /path/to/LogicalEnglish2 --rdf-messages /path/to/rsp --w3c-json-ld /path/to/json-ld-api --jelly /path/to/jelly-protobuf --qudt /path/to/qudt-public-repo
 ```
 
 A QUDT checkout is used at the release it has checked out. The data-shapes
@@ -111,6 +112,16 @@ predicates that eyemind's N-Quads reader rejects, are compared line by line.
 A `fromRdf` case serializes N-Quads as JSON-LD and compares the expanded
 document, arrays in any order except lists. A wrong result fails the run.
 The W3C RDF suite includes the RDF 1.1 and RDF 1.2 RDF/XML manifests.
+
+Every `npm test` also runs the Jelly-RDF conformance tests: the "from Jelly"
+tests of Jelly-RDF 1.2 and of Jelly-RDF 1.0 and 1.1, which a Jelly-RDF 1.2
+consumer reads, and the "to Jelly" tests of Jelly-RDF 1.2. A positive case
+passes when its statements equal the expected ones in order, under one
+bijection of blank node labels, per RDF Message, per frame of a Jelly-RDF 1.1
+stream, or for the whole stream; the expected files are read as generalized
+N-Quads, with RDF-star quoted triples. A negative case passes when it is
+refused. A "to Jelly" case writes its input with the stream options it gives,
+and reads the result back. A wrong result fails the run.
 
 `npm test` runs independent MobiBench and SHACL cases on up to two threads
 within the same test process. It reports cases in manifest order and finishes

@@ -72,7 +72,7 @@ export const tests = {
   'a written message log reads back the same messages, empty ones included, in every log format'() {
     const quads = (text) => parseRdf(text, { format: 'n-quads', scope: 'w' }).quads;
     const messages = [[], quads('<http://e/a> <http://e/p> _:x .'), [], quads('<http://e/c> <http://e/p> "x"@en .'), []];
-    for (const format of ['turtle', 'trig', 'n-triples', 'n-quads', 'rdf-xml', 'ndjson-ld']) {
+    for (const format of ['turtle', 'trig', 'n-triples', 'n-quads', 'rdf-xml', 'ndjson-ld', 'jelly']) {
       const back = parseRdfMessages(writeRdfMessages(messages, { format }), { format }).messages.map((m) => m.quads.length);
       assert.deepEqual(back, [0, 1, 0, 1, 0], format);
     }
