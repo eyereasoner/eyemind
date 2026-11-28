@@ -320,6 +320,8 @@ expanded JSON-LD, with the `useNativeTypes`, `useRdfType` and
 All 1262 W3C RDF 1.1 and 1.2 tests pass, RDF/XML included, all 522
 `toRdf` and `fromRdf` tests of the W3C JSON-LD API, and all 367
 [Jelly-RDF conformance tests](https://w3id.org/jelly/dev/conformance/rdf-test-cases/).
+The [Jelly codec benchmark](bench/README.md#jelly-codecs) measures retained
+reads and writes alongside rdfjs-jelly.
 
 ### Notation3
 

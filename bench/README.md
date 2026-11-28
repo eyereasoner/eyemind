@@ -75,3 +75,60 @@ Run the benchmark under a memory cap on a small machine, as the full test
 suite runs: `systemd-run --user --scope -q -p MemoryMax=3G -p MemorySwapMax=0 -- npm run bench`.
 For eyemind alone, every workload takes about six minutes, more than two of
 them for `owl-subclass-500x10`.
+
+## Jelly codecs
+
+`bench/jelly.js` compares eyemind with Pieter Colpaert's rdfjs-jelly on
+the 112,899-triple OurAirports snapshot in this repository and the
+10,000-message `osm-dk-10k.jelly.gz` fixture used by rdfjs-jelly. The
+OpenStreetMap input contains 300,656 statements. The benchmark follows
+the retained-array workload in Pieter's performance notes.
+[rdfjs-jelly performance notes](https://github.com/KNowledgeOnWebScale/rdfjs-jelly/blob/016d04952de96fe4d4b2d95e3da4bbcbd8a4e4be/PERFORMANCE.md)
+
+Use Node.js 24 or newer for the comparison. Build the pinned comparison
+checkout outside eyemind.
+
+```sh
+git clone https://github.com/KNowledgeOnWebScale/rdfjs-jelly.git /tmp/rdfjs-jelly
+git -C /tmp/rdfjs-jelly checkout 016d04952de96fe4d4b2d95e3da4bbcbd8a4e4be
+(cd /tmp/rdfjs-jelly && npm ci)
+systemd-run --user --scope -q -p MemoryMax=3G -p MemorySwapMax=0 -- \
+  node --expose-gc bench/jelly.js --rdfjs /tmp/rdfjs-jelly/dist/index.mjs
+```
+
+The runner reports median wall time, relative throughput, and output
+bytes per statement. Both writers use Jelly 1.2, a 1,024-statement batch
+budget, and persistent lookup tables of 4,096 names, 256 prefixes and
+32 datatypes. Both readers consume each writer's exact byte stream. The
+OpenStreetMap case also times both readers on the decompressed original
+row-layout fixture. The runner verifies statements and message boundaries
+in both directions, allowing blank-node relabeling within each group.
+
+Inputs are in memory. File I/O, gunzip, Turtle parsing, term conversion
+and result comparison are outside the timing. Each codec reads and
+writes its own term representation. The read result stays live until the
+operation ends. With `--expose-gc`, GC runs before each operation and GC
+during the operation counts toward its time. The default is two warmups
+and five measurements per codec, run sequentially in alternating order.
+Use `--case airports` or `--case osm-messages` to select one workload and
+`--iterations N` or `--warmups N` to change the run counts. The
+`--messages FILE.jelly.gz` option supplies another RDF 1.1 message fixture.
+
+### Sample comparison
+
+Median milliseconds on an AMD Ryzen 5 7520U with Node.js 26.11.1, using
+rdfjs-jelly 0.3.0 at the revision above.
+
+| Workload | Operation | eyemind | rdfjs-jelly |
+| --- | --- | ---: | ---: |
+| OurAirports | Write Jelly 1.2 | 189.38 | 160.61 |
+| OurAirports | Read eyemind bytes | 78.97 | 54.01 |
+| OurAirports | Read rdfjs-jelly bytes | 78.58 | 54.19 |
+| OpenStreetMap | Write Jelly 1.2 | 533.81 | 434.96 |
+| OpenStreetMap | Read eyemind bytes | 233.83 | 163.36 |
+| OpenStreetMap | Read rdfjs-jelly bytes | 214.49 | 159.45 |
+| OpenStreetMap | Read original row layout | 285.79 | 215.39 |
+
+The OurAirports outputs are 17.32 bytes per statement each. The
+OpenStreetMap outputs are 25.18 for eyemind and 24.58 for rdfjs-jelly.
+The original OpenStreetMap fixture is 33.74 bytes per statement.
