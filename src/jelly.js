@@ -20,8 +20,9 @@ const encoder = new TextEncoder();
 // --- Protocol Buffers ----------------------------------------------------
 
 // The messages of rdf.proto that eyemind reads: field number to name and
-// type. A type is 'uint', 'bool', 'string', 'bytes', 'empty', or a message;
-// a name ending in [] is repeated.
+// type. A type is 'uint', 'bool', 'string', 'bytes', 'empty', 'range' (the
+// position of a message read later), or a message; a name ending in [] is
+// repeated.
 const IRI = { 1: 'prefix_id:uint', 2: 'name_id:uint' };
 const LITERAL = { 1: 'lex:string', 2: 'langtag:string', 3: 'datatype:uint', 4: 'direction:uint' };
 const TRIPLE_TERM = { 1: ['s_iri', IRI], 2: 's_bnode:string', 5: ['p_iri', IRI], 9: ['o_iri', IRI], 10: 'o_bnode:string', 11: ['o_literal', LITERAL] };
@@ -56,7 +57,10 @@ const ROW = {
   1: ['options', OPTIONS], 2: ['triple', TRIPLE], 3: ['quad', QUAD], 4: ['graph_start', GRAPH_START], 5: 'graph_end:empty',
   6: ['namespace', NAMESPACE], 9: ['name', ENTRY], 10: ['prefix', ENTRY], 11: ['datatype', ENTRY],
 };
-const FRAME = { 1: ['rows[]', ROW], 2: ['columns', BATCH], 15: 'metadata[]:bytes' };
+// The rows and the column batch of a frame are read directly by readRows
+// and BatchReader; their schemas serve the rarer rows, and to check the
+// wire of a stream that fails.
+const FRAME = { 1: 'rows[]:range', 2: 'columns:range', 15: 'metadata[]:bytes' };
 
 const fieldSchemas = new WeakMap();
 
@@ -74,6 +78,13 @@ function fieldsOf(schema) {
 }
 
 const FRAME_FIELDS = fieldsOf(FRAME);
+const BATCH_FIELDS = fieldsOf(BATCH);
+const ROW_FIELDS = fieldsOf(ROW);
+const OPTIONS_FIELDS = fieldsOf(OPTIONS);
+const GRAPH_START_FIELDS = fieldsOf(GRAPH_START);
+const TRIPLE_FIELDS = fieldsOf(TRIPLE);
+const NAMESPACE_FIELDS = fieldsOf(NAMESPACE);
+const TRIPLE_TERM_FIELDS = fieldsOf(TRIPLE_TERM);
 
 function varint(bytes, cursor, end) {
   let at = cursor.at;
@@ -125,6 +136,9 @@ function decode(bytes, fields, start = 0, end = bytes.length, depth = 0) {
     } else if (type === 'bytes') {
       if (wire !== 2) fail(`the field ${name} is no bytes`);
       value = bytes.subarray(from, to);
+    } else if (type === 'range') {
+      if (wire !== 2) fail(`the field ${name} is no message`);
+      value = { from, to };
     } else if (type === 'empty') {
       if (wire !== 2) fail(`the field ${name} is no message`);
       value = true;
@@ -158,8 +172,8 @@ function* delimitedFrames(bytes) {
 }
 
 class Writer {
-  constructor() {
-    this.buffer = new Uint8Array(64);
+  constructor(size = 1 << 16) {
+    this.buffer = new Uint8Array(size);
     this.size = 0;
   }
 
@@ -206,33 +220,78 @@ class Writer {
 
   string(field, text, always = false) {
     if (!text && !always) return;
-    for (let i = 0; i < text.length; i++) {
-      if (text.charCodeAt(i) > 0x7f) {
-        this.bytes(field, encoder.encode(text), always);
-        return;
-      }
-    }
-    // ASCII needs no temporary UTF-8 buffer.
+    const n = text.length;
     this.tag(field, 2);
-    this.varint(text.length);
-    this.reserve(text.length);
-    for (let i = 0; i < text.length; i++) this.buffer[this.size++] = text.charCodeAt(i);
+    if (n < 0x80) {
+      // ASCII is copied directly, and its length is known.
+      this.reserve(n + 1);
+      const buffer = this.buffer, start = this.size;
+      let at = start + 1;
+      for (let i = 0; i < n; i++) {
+        const c = text.charCodeAt(i);
+        if (c > 0x7f) {
+          this.utf8(text);
+          return;
+        }
+        buffer[at++] = c;
+      }
+      buffer[start] = n;
+      this.size = at;
+      return;
+    }
+    this.utf8(text);
   }
 
+  // Text as UTF-8 after its length, encoded in place. A UTF-16 code unit
+  // takes at most three bytes; the text moves when its length takes fewer
+  // bytes than that bound did.
+  utf8(text) {
+    const most = 3 * text.length;
+    let room = 1;
+    for (let n = most; n >= 0x80; n = Math.floor(n / 128)) room++;
+    this.reserve(room + most);
+    const start = this.size + room;
+    const { written } = encoder.encodeInto(text, this.buffer.subarray(start, start + most));
+    let size = 1;
+    for (let n = written; n >= 0x80; n = Math.floor(n / 128)) size++;
+    if (size < room) this.buffer.copyWithin(this.size + size, start, start + written);
+    this.putVarint(written);
+    this.size += written;
+  }
+
+  // A length-delimited message built in place: its length is written
+  // after it, moving it when the length takes more than one byte.
   message(field, build) {
-    const inner = new Writer();
-    build(inner);
-    this.bytes(field, inner.done(), true);
+    this.tag(field, 2);
+    this.delimited(build);
   }
 
-  packed(field, values) {
-    if (!values.length) return;
-    let length = values.length;
-    for (let n of values) for (; n >= 0x80; n = Math.floor(n / 128)) length++;
+  delimited(build) {
+    this.reserve(1);
+    const start = ++this.size;
+    build(this);
+    const length = this.size - start;
+    if (length < 0x80) {
+      this.buffer[start - 1] = length;
+      return;
+    }
+    let extra = 0;
+    for (let n = length; n >= 0x80; n = Math.floor(n / 128)) extra++;
+    this.reserve(extra);
+    this.buffer.copyWithin(start + extra, start, this.size);
+    this.size = start - 1;
+    this.putVarint(length);
+    this.size += length;
+  }
+
+  packed(field, values, count = values.length) {
+    if (!count) return;
+    let length = count;
+    for (let i = 0; i < count; i++) for (let n = values[i]; n >= 0x80; n = Math.floor(n / 128)) length++;
     this.tag(field, 2);
     this.varint(length);
     this.reserve(length);
-    for (const value of values) this.putVarint(value);
+    for (let i = 0; i < count; i++) this.putVarint(values[i]);
   }
 
   done() {
@@ -243,11 +302,14 @@ class Writer {
 // --- Reading -------------------------------------------------------------
 
 class Lookup {
-  constructor(name, size) {
+  constructor(name, size, iris = false) {
     this.name = name;
     this.size = size;
     this.values = [];
     this.last = 0;
+    // For names: the IRI term made with each name, and its prefix.
+    this.terms = iris ? [] : null;
+    this.prefixOf = iris ? [] : null;
   }
 
   set(id, value) {
@@ -255,12 +317,31 @@ class Lookup {
     if (this.size === 0) fail(`the ${this.name} lookup is used, but its table size is 0`);
     if (id > this.size) fail(`the ${this.name} lookup entry ${id} exceeds its table size ${this.size}`);
     this.values[id] = value;
+    if (this.terms) this.terms[id] = undefined;
     this.last = id;
   }
 
   get(id) {
     const value = this.values[id];
     if (value === undefined) fail(`the ${this.name} lookup has no entry ${id}`);
+    return value;
+  }
+
+  // The IRI of a name and a prefix. Its term is shared while neither
+  // changes, which saves a string and an object for each repeated IRI.
+  iri(id, prefix) {
+    const term = this.terms[id];
+    if (term !== undefined && this.prefixOf[id] === prefix) return term;
+    const made = { termType: 'iri', value: prefix + this.get(id) };
+    this.terms[id] = made;
+    this.prefixOf[id] = prefix;
+    return made;
+  }
+
+  // The datatype of a literal without a language tag.
+  datatype(id) {
+    const value = this.get(id);
+    if (value === `${RDF}langString` || value === `${RDF}dirLangString`) fail(`a literal has the datatype ${value} without a language tag`);
     return value;
   }
 }
@@ -278,15 +359,24 @@ function checkSizes(options, minimum) {
 // each RDF Message of a stream of messages (column layout), null otherwise.
 export function readJelly(bytes) {
   bytes = toBytes(bytes);
+  nodeBytes = typeof globalThis.Buffer?.prototype?.utf8Slice === 'function' ? globalThis.Buffer.from(bytes.buffer, bytes.byteOffset, bytes.byteLength) : null;
   try {
-    return readFrames(delimitedFrames(bytes));
+    return readStream(bytes);
+  } finally {
+    nodeBytes = null;
+  }
+}
+
+function readStream(bytes) {
+  try {
+    return readFrames(delimitedFrames(bytes), bytes);
   } catch (error) {
     if (!(error instanceof SyntaxError)) throw error;
     // A raw frame is an alternative only when delimited framing fails.
     // Check the rest of the wire after a semantic error in an early frame.
     let framingError;
     try {
-      for (const frame of delimitedFrames(bytes)) void frame;
+      for (const frame of delimitedFrames(bytes)) checkFrame(bytes, frame);
     } catch (failure) {
       framingError = failure;
     }
@@ -294,14 +384,24 @@ export function readJelly(bytes) {
     let frame;
     try {
       frame = decode(bytes, FRAME_FIELDS);
+      checkFrame(bytes, frame);
     } catch {
       throw framingError;
     }
-    return readFrames([frame][Symbol.iterator]());
+    return readFrames([frame][Symbol.iterator](), bytes);
   }
 }
 
-function readFrames(decoded) {
+// Check the wire of a frame's rows and column batch, which are read later.
+function checkFrame(bytes, frame) {
+  for (const row of frame.rows ?? []) decode(bytes, ROW_FIELDS, row.from, row.to, 1);
+  if (frame.columns) decode(bytes, BATCH_FIELDS, frame.columns.from, frame.columns.to, 1);
+}
+
+// The first row of a frame, decoded.
+const firstRow = (bytes, frame) => frame.rows?.length ? decode(bytes, ROW_FIELDS, frame.rows[0].from, frame.rows[0].to, 1) : undefined;
+
+function readFrames(decoded, bytes) {
   const leading = [];
   let next = decoded.next();
   while (!next.done && !next.value.rows?.length && !next.value.columns) {
@@ -309,7 +409,7 @@ function readFrames(decoded) {
     next = decoded.next();
   }
   if (next.done) return { options: null, statements: [], frames: leading.map(() => []), messages: null, namespaces: {} };
-  const version = next.value.rows?.[0]?.options?.version;
+  const version = firstRow(bytes, next.value)?.options?.version;
   if (version === undefined) fail('the first non-empty frame has no stream options');
   // Interpret each frame before decoding the next, so the protobuf objects
   // for a long stream do not all stay live alongside the statements.
@@ -318,8 +418,8 @@ function readFrames(decoded) {
     yield next.value;
     yield* decoded;
   };
-  if (version === 1 || version === 2) return readRows(frames());
-  if (version === 3) return readColumns(frames());
+  if (version === 1 || version === 2) return readRows(frames(), bytes);
+  if (version === 3) return readColumns(frames(), bytes);
   if (version === 0) fail('the version tag is 0');
   fail(`the version tag ${version} is not supported; eyemind reads Jelly-RDF 1.0 to 1.2`);
 }
@@ -344,20 +444,23 @@ const IRI_ONLY = 1 << COLUMN_KINDS.iri;
 const IRI_OR_BLANK = IRI_ONLY | (1 << COLUMN_KINDS.blank);
 const ANY_TERM = (1 << COLUMN_TYPES.length) - 1;
 
-// The column layout of Jelly-RDF 1.2.
-function readColumns(list) {
+// The column layout of Jelly-RDF 1.2. A column batch is read straight from
+// the input bytes into reusable storage, without an object per field.
+function readColumns(list, bytes) {
   let options = null, names, prefixes, datatypes;
   const namespaces = {};
-  const statements = [], perFrame = [];
-  let messages = null, current = [];
+  // Each statement is kept once: in its message for a stream of messages,
+  // in the statements otherwise. The other groupings are made when asked.
+  const statements = [], frameEnds = [];
+  let messages = null, current = [], count = 0;
   const endMessage = (always) => {
     if (always || current.length) messages.push(current);
     current = [];
   };
+  const batch = new BatchReader();
   for (const frame of list) {
-    const added = [];
     if ((frame.rows?.length ?? 0) > 1) fail('a frame of the column layout has more than one row');
-    const row = frame.rows?.[0];
+    const row = firstRow(bytes, frame);
     if (row) {
       if (!row.options || Object.keys(row).length !== 1) fail('the row of a frame of the column layout holds only the stream options');
       const next = row.options;
@@ -373,58 +476,82 @@ function readColumns(list) {
       if (options && messages) endMessage(false);
       options = next;
       if (options.stream_type === 1) messages ??= [];
-      names = new Lookup('name', options.max_name_table_size ?? 0);
+      names = new Lookup('name', options.max_name_table_size ?? 0, true);
       prefixes = new Lookup('prefix', options.max_prefix_table_size ?? 0);
       datatypes = new Lookup('datatype', options.max_datatype_table_size ?? 0);
     }
-    const batch = frame.columns;
-    if (batch) {
+    const range = frame.columns;
+    if (range) {
       if (!options) fail('a column batch comes before the stream options');
-      const rows = batch.row_count ?? 0;
+      batch.read(bytes, range.from, range.to);
+      const rows = batch.rowCount;
       if (rows > MAX_ROWS) fail(`row_count ${rows} exceeds 2^27 - 1`);
       for (const [entries, table] of [[batch.names, names], [batch.prefixes, prefixes], [batch.datatypes, datatypes]]) {
-        for (const entry of entries ?? []) {
-          if (!entry.values?.length) fail(`a packed ${table.name} entry has no values`);
-          entry.values.forEach((value, i) => table.set(i === 0 ? (entry.id ?? 0) : 0, value));
+        for (let i = 0; i < entries.length; i += 2) readEntry(bytes, entries[i], entries[i + 1], table);
+      }
+      if (batch.namespaces.length) {
+        const resolve = sequence(names, prefixes);
+        for (let i = 0; i < batch.namespaces.length; i += 2) {
+          const ns = decode(bytes, NAMESPACE_FIELDS, batch.namespaces[i], batch.namespaces[i + 1], 1);
+          if (!ns.value) fail('a namespace declaration has no IRI');
+          namespaces[ns.name ?? ''] = resolve(ns.value.prefix_id ?? 0, ns.value.name_id ?? 0);
         }
       }
-      const resolve = sequence(names, prefixes);
-      for (const ns of batch.namespaces ?? []) {
-        if (!ns.value) fail('a namespace declaration has no IRI');
-        namespaces[ns.name ?? ''] = resolve(ns.value.prefix_id ?? 0, ns.value.name_id ?? 0);
-      }
-      const version = options.rdf_version ?? 0;
-      const column = (c, what, allowed) => cells(c ?? {}, rows, { names, prefixes, datatypes, version }, what, allowed);
-      const subjects = column(batch.subjects, 'subjects', IRI_OR_BLANK);
-      const predicates = column(batch.predicates, 'predicates', IRI_ONLY);
-      const objects = column(batch.objects, 'objects', ANY_TERM);
-      if (batch.graphs && options.physical_type === 1) fail('a stream of triples has a graphs column');
-      const graphs = batch.graphs ? column(batch.graphs, 'graphs', IRI_OR_BLANK) : [];
+      const tables = { names, prefixes, datatypes, version: options.rdf_version ?? 0 };
+      const [subjectsColumn, predicatesColumn, objectsColumn, graphsColumn] = batch.columns;
+      const subjects = subjectsColumn.cells(bytes, rows, tables, 'subjects', IRI_OR_BLANK);
+      const predicates = predicatesColumn.cells(bytes, rows, tables, 'predicates', IRI_ONLY);
+      const objects = objectsColumn.cells(bytes, rows, tables, 'objects', ANY_TERM);
+      if (graphsColumn.present && options.physical_type === 1) fail('a stream of triples has a graphs column');
+      const graphs = graphsColumn.present ? graphsColumn.cells(bytes, rows, tables, 'graphs', IRI_OR_BLANK) : null;
+      const lengths = batch.lengths, ends = batch.lengthCount;
+      if (ends && !messages) fail('a stream that is not of RDF Messages has message boundaries');
+      let total = 0;
+      for (let i = 0; i < ends; i++) total += lengths[i];
+      if (total > rows) fail('the message lengths add up to more than row_count');
+      // The statements of a stream of messages are made in a reused array,
+      // and each message is a slice of it, made at its size.
+      const made = messages ? batch.statements : statements;
+      let at = messages ? 0 : statements.length;
       for (let i = 0; i < rows; i++) {
         const s = subjects[i], p = predicates[i], o = objects[i];
         if (s === undefined) fail('the subjects column has an unbound cell');
         if (p === undefined) fail('the predicates column has an unbound cell');
         if (o === undefined) fail('the objects column has an unbound cell');
-        added.push([s, p, o, graphs[i] ?? null]);
+        made[at++] = [s, p, o, graphs === null ? null : graphs[i] ?? null];
       }
-      const lengths = batch.message_lengths ?? [];
-      if (lengths.length && !messages) fail('a stream that is not of RDF Messages has message boundaries');
-      if (lengths.reduce((a, b) => a + b, 0) > rows) fail('the message lengths add up to more than row_count');
       if (messages) {
-        let at = 0;
-        for (const n of lengths) {
-          const end = at + n;
-          while (at < end) current.push(added[at++]);
-          endMessage(true);
+        // A message open from the frame before continues with this one.
+        let start = 0;
+        for (let i = 0; i <= ends; i++) {
+          const end = i < ends ? start + lengths[i] : rows;
+          const part = made.slice(start, end);
+          current = current.length ? current.concat(part) : part;
+          if (i < ends) endMessage(true);
+          start = end;
         }
-        while (at < added.length) current.push(added[at++]);
       }
+      count += rows;
     }
-    for (const statement of added) statements.push(statement);
-    perFrame.push(added);
+    frameEnds.push(count);
   }
   if (messages) endMessage(false);
-  return { options, statements, frames: perFrame, messages, namespaces };
+  const result = { options, statements, frames: null, messages, namespaces };
+  if (messages) lazy(result, 'statements', () => messages.flat());
+  lazy(result, 'frames', () => frameEnds.map((end, i) => result.statements.slice(i ? frameEnds[i - 1] : 0, end)));
+  return result;
+}
+
+// A property computed on first use, then kept.
+function lazy(object, key, compute) {
+  Object.defineProperty(object, key, {
+    configurable: true, enumerable: true,
+    get() {
+      const value = compute();
+      Object.defineProperty(object, key, { value, writable: true, configurable: true, enumerable: true });
+      return value;
+    },
+  });
 }
 
 // An IRI sequence: the inference of 0 identifiers, from its start.
@@ -437,92 +564,311 @@ function sequence(names, prefixes) {
   };
 }
 
-// The cells of a column: terms, undefined where unbound.
-function cells(column, rows, tables, what, allowed) {
-  const { names, prefixes, datatypes, version } = tables;
-  const nameIds = column.name_ids ?? [], prefixIds = column.prefix_ids ?? [];
-  const lex = column.lex_values ?? [], kindsOfLiterals = column.literal_kinds ?? [];
-  const langtags = column.langtags ?? [], directions = column.langtag_directions ?? [];
-  const bnodes = column.bnodes ?? [], triples = column.triple_terms ?? [];
-  if (![0, 1, nameIds.length].includes(prefixIds.length)) fail(`the ${what} column has ${prefixIds.length} prefix_ids for ${nameIds.length} IRIs`);
-  if (![0, 1, lex.length].includes(kindsOfLiterals.length)) fail(`the ${what} column has ${kindsOfLiterals.length} literal_kinds for ${lex.length} literals`);
-  if (directions.length && directions.length !== langtags.length) fail(`the ${what} column has langtag_directions not parallel to its langtags`);
-  // The IRIs of the column, one sequence.
-  const resolve = sequence(names, prefixes);
-  const iris = nameIds.map((id, i) => ({ termType: 'iri', value: resolve(prefixIds.length === 0 ? 0 : prefixIds.length === 1 ? (i === 0 ? prefixIds[0] : 0) : prefixIds[i], id) }));
-  const literals = lex.map((value, i) => {
-    const kind = kindsOfLiterals.length === 0 ? 0 : kindsOfLiterals.length === 1 ? kindsOfLiterals[0] : kindsOfLiterals[i];
-    if (kind === 0) return literal(value);
-    if (kind % 2 === 1) {
-      const datatype = datatypes.get((kind + 1) / 2);
-      if (datatype === `${RDF}langString` || datatype === `${RDF}dirLangString`) fail(`a literal has the datatype ${datatype} without a language tag`);
-      return literal(value, datatype);
-    }
-    const index = kind / 2 - 1;
-    if (index >= langtags.length) fail(`the literal kind ${kind} refers past the language tags of the ${what} column`);
-    const direction = directions[index] ?? 0;
-    if (![0, 1, 2].includes(direction)) fail(`the base direction ${direction} is unknown`);
-    if (direction && version === 1) fail('a stream of RDF 1.1 has a base direction');
-    return { termType: 'literal', value, language: langtags[index].toLowerCase(), direction: [null, 'ltr', 'rtl'][direction] };
-  });
-  const blanks = bnodes.map((value) => ({ termType: 'blank', value }));
-  if (triples.length && (version === 1 || version === 2)) fail('a stream of RDF 1.1 or 1.2 Basic has triple terms');
-  const resolveInTriples = sequence(names, prefixes);
-  const tripleTerms = triples.map((t) => tripleTerm(t, resolveInTriples, datatypes, version, 0));
-  // The run values, in the order of the kinds.
-  const lists = [iris, literals, blanks, tripleTerms];
-  for (let i = 0; i < lists.length; i++) {
-    if (lists[i].length && !(allowed & (1 << i))) fail(`the ${what} column holds a ${COLUMN_TYPES[i]}`);
+// The position in the input of the direct readers below: a column batch
+// is read by one reader at a time, which saves a cursor object per call.
+let at = 0;
+// The input as a Node buffer, when there is one.
+let nodeBytes = null;
+
+function uvarint(bytes, end) {
+  if (at >= end) fail('a varint runs past the end of the input');
+  let b = bytes[at++];
+  if (b < 0x80) return b;
+  let low = b & 0x7f;
+  for (let shift = 7; b >= 0x80; shift += 7) {
+    if (shift === 70) fail('a varint is longer than 10 bytes');
+    if (at >= end) fail('a varint runs past the end of the input');
+    b = bytes[at++];
+    // uint32 fields retain only the low 32 bits.
+    if (shift < 32) low |= (b & 0x7f) << shift;
   }
-  const m = iris.length + literals.length + blanks.length + tripleTerms.length;
-  const kinds = column.kinds ?? new Uint8Array();
-  let values;
-  if (kinds.length === 0) {
-    const filled = lists.filter((l) => l.length);
-    if (filled.length > 1) fail(`the ${what} column mixes term types without kinds`);
-    values = filled[0] ?? [];
-  } else {
-    if (kinds.length !== Math.ceil(m / 4)) fail(`the kinds of the ${what} column have ${kinds.length} bytes for ${m} values`);
-    if (m % 4 && kinds[kinds.length - 1] >> ((m % 4) * 2)) fail(`the unused bits of the kinds of the ${what} column are not 0`);
-    const next = [0, 0, 0, 0];
-    values = [];
-    for (let i = 0; i < m; i++) {
-      const kind = (kinds[i >> 2] >> ((i & 3) * 2)) & 3;
-      if (next[kind] >= lists[kind].length) fail(`the kinds of the ${what} column refer past its values`);
-      values.push(lists[kind][next[kind]++]);
-    }
-  }
-  // The sequence layout.
-  const layouts = column.layouts ?? [];
-  if (!layouts.length) {
-    if (values.length > rows) fail(`the ${what} column has more cells than row_count`);
-    return values;
-  }
-  const out = [];
-  let i = 0;
-  const push = (cell, count) => {
-    if (out.length + count > rows) fail(`the ${what} column has more cells than row_count`);
-    for (let k = 0; k < count; k++) out.push(cell);
-  };
-  for (let t = 0; t < layouts.length; t++) {
-    const token = layouts[t];
-    const skip = Math.floor(token / 32), unbound = (token >> 4) & 1;
-    let len = token & 15;
-    if (len === 15) {
-      if (++t >= layouts.length) fail(`a layout token of the ${what} column has no extension varint`);
-      len += layouts[t];
-    }
-    if (i + skip > m) fail(`a layout of the ${what} column skips past its values`);
-    for (let k = 0; k < skip; k++) push(values[i++], 1);
-    if (unbound) push(undefined, len + 1);
-    else {
-      if (i >= m) fail(`a repeat run of the ${what} column has no value`);
-      push(values[i++], len + 2);
-    }
-  }
-  while (i < m) push(values[i++], 1);
-  return out;
+  return low >>> 0;
 }
+
+// The end of a length-delimited field whose length comes next.
+function delimited(bytes, end, wire, name) {
+  if (wire !== 2) fail(`the field ${name} is not length-delimited`);
+  const length = uvarint(bytes, end), stop = at + length;
+  if (stop > end) fail('a field runs past the end of its message');
+  return stop;
+}
+
+// Skip an unknown field.
+function skip(bytes, wire, end) {
+  if (wire === 0) uvarint(bytes, end);
+  else if (wire === 2) at = delimited(bytes, end, wire, '');
+  else if (wire === 1) at += 8;
+  else if (wire === 5) at += 4;
+  else fail(`the wire type ${wire} is not supported`);
+  if (at > end) fail('a field runs past the end of its message');
+}
+
+// A packed or unpacked repeated uint32 field, appended to list[count...].
+function numbers(bytes, wire, end, list, count, name) {
+  if (wire === 0) {
+    list[count++] = uvarint(bytes, end);
+    return count;
+  }
+  const stop = delimited(bytes, end, wire, name);
+  while (at < stop) {
+    // Single-byte values dominate identifiers and layout tokens.
+    const b = bytes[at];
+    if (b < 0x80) {
+      list[count++] = b;
+      at++;
+    } else list[count++] = uvarint(bytes, stop);
+  }
+  return count;
+}
+
+// The text of bytes[from, to): short ASCII strings directly, which is
+// several times faster than the decoder, everything else through it.
+function text(bytes, from, to, name) {
+  if (to - from <= (nodeBytes === null ? 16 : 4)) {
+    let s = '';
+    for (let i = from; i < to; i++) {
+      const c = bytes[i];
+      if (c > 0x7f) return decodeText(bytes, from, to, name);
+      s += String.fromCharCode(c);
+    }
+    return s;
+  }
+  return decodeText(bytes, from, to, name);
+}
+
+function decodeText(bytes, from, to, name) {
+  // Node's buffers decode faster, replacing what is not UTF-8 by U+FFFD;
+  // the strict decoder then decides whether that was in the input.
+  if (nodeBytes !== null) {
+    const value = nodeBytes.utf8Slice(from, to);
+    if (!value.includes('\uFFFD')) return value;
+  }
+  try {
+    return utf8.decode(bytes.subarray(from, to));
+  } catch {
+    fail(`the field ${name} is not valid UTF-8`);
+  }
+}
+
+function string(bytes, end, wire, name) {
+  const stop = delimited(bytes, end, wire, name), from = at;
+  at = stop;
+  return text(bytes, from, stop, name);
+}
+
+// One packed lookup entry, applied to its table.
+const entryValues = [];
+function readEntry(bytes, from, to, table) {
+  at = from;
+  let id = 0, count = 0;
+  while (at < to) {
+    const key = uvarint(bytes, to), field = key >>> 3, wire = key & 7;
+    if (field === 0) fail('a field number is 0');
+    if (field === 1) {
+      if (wire !== 0) fail('the field id is no varint');
+      id = uvarint(bytes, to);
+    } else if (field === 2) entryValues[count++] = string(bytes, to, wire, 'values');
+    else skip(bytes, wire, to);
+  }
+  if (!count) fail(`a packed ${table.name} entry has no values`);
+  for (let i = 0; i < count; i++) table.set(i === 0 ? id : 0, entryValues[i]);
+}
+
+// The fields of a column batch: the ranges of its lookup entries,
+// namespaces and columns, read before any of them is interpreted, since
+// the lookup entries apply to the whole batch whatever their position.
+class BatchReader {
+  constructor() {
+    this.columns = [new ColumnReader(), new ColumnReader(), new ColumnReader(), new ColumnReader()];
+    this.names = [];
+    this.prefixes = [];
+    this.datatypes = [];
+    this.namespaces = [];
+    this.lengths = [];
+    this.statements = [];
+  }
+
+  read(bytes, from, to) {
+    this.rowCount = 0;
+    this.lengthCount = 0;
+    this.names.length = this.prefixes.length = this.datatypes.length = this.namespaces.length = 0;
+    const ranges = [-1, -1, -1, -1, -1, -1, -1, -1];
+    at = from;
+    while (at < to) {
+      const key = uvarint(bytes, to), field = key >>> 3, wire = key & 7;
+      if (field === 0) fail('a field number is 0');
+      if (field === 1) {
+        if (wire !== 0) fail('the field row_count is no varint');
+        this.rowCount = uvarint(bytes, to);
+      } else if (field >= 2 && field <= 9) {
+        const stop = delimited(bytes, to, wire, BATCH_NAMES[field]);
+        if (field <= 5) [this.names, this.prefixes, this.datatypes, this.namespaces][field - 2].push(at, stop);
+        else {
+          // A column given twice: the last one counts, as for any message.
+          ranges[2 * (field - 6)] = at;
+          ranges[2 * (field - 6) + 1] = stop;
+        }
+        at = stop;
+      } else if (field === 15) this.lengthCount = numbers(bytes, wire, to, this.lengths, this.lengthCount, 'message_lengths');
+      else skip(bytes, wire, to);
+    }
+    for (let i = 0; i < 4; i++) {
+      const column = this.columns[i];
+      column.present = ranges[2 * i] >= 0;
+      column.read(bytes, ranges[2 * i], ranges[2 * i + 1]);
+    }
+  }
+}
+
+const BATCH_NAMES = [, , 'names', 'prefixes', 'datatypes', 'namespaces', 'subjects', 'predicates', 'objects', 'graphs'];
+
+// One column: its fields, then its cells, terms or undefined where unbound.
+class ColumnReader {
+  constructor() {
+    this.present = false;
+    this.layouts = [];
+    this.nameIds = [];
+    this.prefixIds = [];
+    this.literalKinds = [];
+    this.directions = [];
+    this.lex = [];
+    this.langtags = [];
+    this.bnodes = [];
+    this.triples = [];
+    this.out = [];
+  }
+
+  read(bytes, from, to) {
+    this.kindsFrom = this.kindsTo = 0;
+    this.layoutCount = this.nameCount = this.prefixCount = this.literalKindCount = this.directionCount = 0;
+    this.lexCount = this.langtagCount = this.bnodeCount = this.tripleCount = 0;
+    if (from < 0) return;
+    at = from;
+    while (at < to) {
+      const key = uvarint(bytes, to), field = key >>> 3, wire = key & 7;
+      switch (field) {
+        case 0: fail('a field number is 0');
+        case 1: {
+          const stop = delimited(bytes, to, wire, 'kinds');
+          this.kindsFrom = at;
+          this.kindsTo = at = stop;
+          break;
+        }
+        case 2: this.layoutCount = numbers(bytes, wire, to, this.layouts, this.layoutCount, 'layouts'); break;
+        case 3: this.nameCount = numbers(bytes, wire, to, this.nameIds, this.nameCount, 'name_ids'); break;
+        case 4: this.prefixCount = numbers(bytes, wire, to, this.prefixIds, this.prefixCount, 'prefix_ids'); break;
+        case 5: {
+          // Literal text is decoded when its cell is made.
+          const stop = delimited(bytes, to, wire, 'lex_values');
+          this.lex[2 * this.lexCount] = at;
+          this.lex[2 * this.lexCount++ + 1] = at = stop;
+          break;
+        }
+        case 6: this.literalKindCount = numbers(bytes, wire, to, this.literalKinds, this.literalKindCount, 'literal_kinds'); break;
+        case 7: this.langtags[this.langtagCount++] = string(bytes, to, wire, 'langtags'); break;
+        case 8: this.directionCount = numbers(bytes, wire, to, this.directions, this.directionCount, 'langtag_directions'); break;
+        case 9: this.bnodes[this.bnodeCount++] = string(bytes, to, wire, 'bnodes'); break;
+        case 10: {
+          const stop = delimited(bytes, to, wire, 'triple_terms');
+          this.triples[this.tripleCount++] = decode(bytes, TRIPLE_TERM_FIELDS, at, stop, 1);
+          at = stop;
+          break;
+        }
+        default: skip(bytes, wire, to);
+      }
+    }
+  }
+
+  // The cells of the column for a batch of rows. The array is reused by
+  // the next batch, so the caller copies the terms out before then.
+  cells(bytes, rows, tables, what, allowed) {
+    const out = this.out;
+    out.length = 0;
+    const { names, prefixes, datatypes, version } = tables;
+    const { nameIds, prefixIds, lex, literalKinds, langtags, directions, bnodes, triples, layouts } = this;
+    const { nameCount, prefixCount, lexCount, literalKindCount, langtagCount, directionCount, bnodeCount, tripleCount, layoutCount } = this;
+    if (prefixCount !== 0 && prefixCount !== 1 && prefixCount !== nameCount) fail(`the ${what} column has ${prefixCount} prefix_ids for ${nameCount} IRIs`);
+    if (literalKindCount !== 0 && literalKindCount !== 1 && literalKindCount !== lexCount) fail(`the ${what} column has ${literalKindCount} literal_kinds for ${lexCount} literals`);
+    if (directionCount && directionCount !== langtagCount) fail(`the ${what} column has langtag_directions not parallel to its langtags`);
+    if (tripleCount && (version === 1 || version === 2)) fail('a stream of RDF 1.1 or 1.2 Basic has triple terms');
+    const counts = [nameCount, lexCount, bnodeCount, tripleCount];
+    let filled = 0, uniform = 0;
+    for (let i = 0; i < 4; i++) {
+      if (!counts[i]) continue;
+      if (!(allowed & (1 << i))) fail(`the ${what} column holds a ${COLUMN_TYPES[i]}`);
+      filled++;
+      uniform = i;
+    }
+    for (let i = 0; i < langtagCount; i++) langtags[i] = langtags[i].toLowerCase();
+    const m = nameCount + lexCount + bnodeCount + tripleCount;
+    const { kindsFrom, kindsTo } = this, kindsLength = kindsTo - kindsFrom;
+    if (kindsLength === 0) {
+      if (filled > 1) fail(`the ${what} column mixes term types without kinds`);
+    } else {
+      if (kindsLength !== Math.ceil(m / 4)) fail(`the kinds of the ${what} column have ${kindsLength} bytes for ${m} values`);
+      if (m % 4 && bytes[kindsTo - 1] >> ((m % 4) * 2)) fail(`the unused bits of the kinds of the ${what} column are not 0`);
+    }
+    const resolveInTriples = tripleCount ? sequence(names, prefixes) : null;
+    let next = 0, iri = 0, literal = 0, blank = 0, triple = 0, name = 0, prefix = '';
+    // The next run value, in the order of the kinds.
+    const value = () => {
+      const kind = kindsLength === 0 ? uniform : (bytes[kindsFrom + (next >> 2)] >> ((next & 3) * 2)) & 3;
+      next++;
+      if (kind === 0) {
+        if (iri >= nameCount) fail(`the kinds of the ${what} column refer past its values`);
+        // The IRIs of the column are one sequence.
+        name = nameIds[iri] === 0 ? name + 1 : nameIds[iri];
+        const prefixId = prefixCount === 0 ? 0 : prefixCount === 1 ? (iri === 0 ? prefixIds[0] : 0) : prefixIds[iri];
+        if (prefixId !== 0) prefix = prefixes.get(prefixId);
+        iri++;
+        return names.iri(name, prefix);
+      }
+      if (kind === 1) {
+        if (literal >= lexCount) fail(`the kinds of the ${what} column refer past its values`);
+        const j = literal++;
+        const value = text(bytes, lex[2 * j], lex[2 * j + 1], 'lex_values');
+        const kind = literalKindCount === 0 ? 0 : literalKindCount === 1 ? literalKinds[0] : literalKinds[j];
+        if (kind === 0) return { termType: 'literal', value, datatype: XSD_STRING };
+        if (kind % 2 === 1) return { termType: 'literal', value, datatype: datatypes.datatype((kind + 1) / 2) };
+        const index = kind / 2 - 1;
+        if (index >= langtagCount) fail(`the literal kind ${kind} refers past the language tags of the ${what} column`);
+        const direction = index < directionCount ? directions[index] : 0;
+        if (direction > 2) fail(`the base direction ${direction} is unknown`);
+        if (direction && version === 1) fail('a stream of RDF 1.1 has a base direction');
+        return { termType: 'literal', value, language: langtags[index], direction: DIRECTIONS[direction] };
+      }
+      if (kind === 2) {
+        if (blank >= bnodeCount) fail(`the kinds of the ${what} column refer past its values`);
+        return { termType: 'blank', value: bnodes[blank++] };
+      }
+      if (triple >= tripleCount) fail(`the kinds of the ${what} column refer past its values`);
+      return tripleTerm(triples[triple++], resolveInTriples, datatypes, version, 0);
+    };
+    // The sequence layout.
+    let n = 0;
+    for (let t = 0; t < layoutCount; t++) {
+      const token = layouts[t];
+      const skipped = Math.floor(token / 32), unbound = (token >> 4) & 1;
+      let len = token & 15;
+      if (len === 15) {
+        if (++t >= layoutCount) fail(`a layout token of the ${what} column has no extension varint`);
+        len += layouts[t];
+      }
+      if (next + skipped > m) fail(`a layout of the ${what} column skips past its values`);
+      const repeat = unbound ? len + 1 : len + 2;
+      if (n + skipped + repeat > rows) fail(`the ${what} column has more cells than row_count`);
+      for (let k = 0; k < skipped; k++) out[n++] = value();
+      if (!unbound && next >= m) fail(`a repeat run of the ${what} column has no value`);
+      const cell = unbound ? undefined : value();
+      for (let k = 0; k < repeat; k++) out[n++] = cell;
+    }
+    if (n + m - next > rows) fail(`the ${what} column has more cells than row_count`);
+    while (next < m) out[n++] = value();
+    return out;
+  }
+}
+
+const DIRECTIONS = [null, 'ltr', 'rtl'];
 
 function tripleTerm(t, resolve, datatypes, version, depth) {
   if (depth > MAX_DEPTH) fail('triple terms nest too deeply');
@@ -559,23 +905,25 @@ function rdfLiteral(l, datatypes, version, columns) {
   return literal(l.lex ?? '');
 }
 
-// The row layout of Jelly-RDF 1.0 and 1.1.
-function readRows(list) {
+// The row layout of Jelly-RDF 1.0 and 1.1. Statements and lookup entries
+// are read directly from the input; the rarer rows through their schema.
+function readRows(list, bytes) {
   let options = null, names, prefixes, datatypes;
   let lastName = 0, lastPrefix = 0, started = false;
   const namespaces = {};
-  const statements = [], perFrame = [];
+  const statements = [], frameEnds = [];
   const previous = [null, null, null, null];
   let graph; // undefined outside a graph of a GRAPHS stream
-  const iri = (x) => {
-    const nameId = x.name_id ?? 0, prefixId = x.prefix_id ?? 0;
+  // The IRI of the next identifiers of the stream's one sequence.
+  const next = (prefixId, nameId) => {
     lastName = nameId === 0 ? lastName + 1 : nameId;
     if (prefixId !== 0) lastPrefix = prefixId;
-    return { termType: 'iri', value: (lastPrefix === 0 ? '' : prefixes.get(lastPrefix)) + names.get(lastName) };
+    return names.iri(lastName, lastPrefix === 0 ? '' : prefixes.get(lastPrefix));
   };
+  const iri = (x) => next(x.prefix_id ?? 0, x.name_id ?? 0);
   const generalized = () => options.generalized_statements;
-  // The term at a position of a triple or quad; repeated when none is set.
-  const term = (t, pos, quoted, depth) => {
+  // A decoded term at a position of a quoted triple.
+  const term = (t, pos, depth) => {
     const fields = ROW_TERMS[pos];
     const iriField = t[fields[0]];
     if (iriField) return iri(iriField);
@@ -586,7 +934,7 @@ function readRows(list) {
     }
     const lit = t[fields[2]];
     if (lit) {
-      if (pos !== 2 && !generalized()) fail(`a literal ${pos === 0 ? 'subject' : pos === 1 ? 'predicate' : 'graph'} needs a generalized stream`);
+      if (pos !== 2 && !generalized()) fail(`a literal ${pos === 0 ? 'subject' : 'predicate'} needs a generalized stream`);
       return rdfLiteral(lit, datatypes, 0, false);
     }
     const triple = t[fields[3]];
@@ -594,20 +942,83 @@ function readRows(list) {
       if (!options.rdf_star) fail('a quoted triple needs an RDF-star stream');
       return quotedTriple(triple, depth + 1);
     }
-    if (pos === 3 && t.g_default_graph) return null;
-    if (quoted) fail('a quoted triple has a repeated term');
-    if (!started) fail('the first statement of the stream has a repeated term');
-    return previous[pos];
+    fail('a quoted triple has a repeated term');
   };
   const quotedTriple = (t, depth) => {
     if (depth > MAX_DEPTH) fail('quoted triples nest too deeply');
-    return { termType: 'triple', subject: term(t, 0, true, depth), predicate: term(t, 1, true, depth), object: term(t, 2, true, depth) };
+    return { termType: 'triple', subject: term(t, 0, depth), predicate: term(t, 1, depth), object: term(t, 2, depth) };
   };
-  const statement = (t, quad) => {
-    const s = term(t, 0, false, 0), p = term(t, 1, false, 0), o = term(t, 2, false, 0);
+  // The fields of a triple or quad row, by number: where each one is.
+  const from = new Array(17).fill(-1), to = new Array(17).fill(-1);
+  // The term at a position of a statement; repeated when none is set.
+  const termAt = (bytes, pos) => {
+    const base = 4 * pos + 1;
+    // The IRI, blank node, literal and quoted triple fields; for a graph,
+    // the literal is field 16 and field 15 the default graph.
+    const literalField = pos === 3 ? 16 : base + 2;
+    if (from[base] >= 0) {
+      at = from[base];
+      const end = to[base];
+      let prefixId = 0, nameId = 0;
+      while (at < end) {
+        const key = uvarint(bytes, end), field = key >>> 3, wire = key & 7;
+        if (field === 0) fail('a field number is 0');
+        if (field === 1 || field === 2) {
+          if (wire !== 0) fail(`the field ${field === 1 ? 'prefix_id' : 'name_id'} is no varint`);
+          if (field === 1) prefixId = uvarint(bytes, end);
+          else nameId = uvarint(bytes, end);
+        } else skip(bytes, wire, end);
+      }
+      return next(prefixId, nameId);
+    }
+    if (from[base + 1] >= 0) {
+      if (pos === 1 && !generalized()) fail('a blank node predicate needs a generalized stream');
+      return { termType: 'blank', value: text(bytes, from[base + 1], to[base + 1], ROW_TERMS[pos][1]) };
+    }
+    if (from[literalField] >= 0) {
+      if (pos !== 2 && !generalized()) fail(`a literal ${pos === 0 ? 'subject' : pos === 1 ? 'predicate' : 'graph'} needs a generalized stream`);
+      at = from[literalField];
+      const end = to[literalField];
+      let lex = '', langtag, datatype;
+      while (at < end) {
+        const key = uvarint(bytes, end), field = key >>> 3, wire = key & 7;
+        if (field === 0) fail('a field number is 0');
+        if (field === 1) lex = string(bytes, end, wire, 'lex');
+        else if (field === 2) langtag = string(bytes, end, wire, 'langtag');
+        else if (field === 3 || field === 4) {
+          if (wire !== 0) fail(`the field ${field === 3 ? 'datatype' : 'direction'} is no varint`);
+          const n = uvarint(bytes, end);
+          if (field === 3) datatype = n;
+        } else skip(bytes, wire, end);
+      }
+      return rdfLiteral({ lex, langtag, datatype }, datatypes, 0, false);
+    }
+    if (pos !== 3 && from[base + 3] >= 0) {
+      if (!options.rdf_star) fail('a quoted triple needs an RDF-star stream');
+      return quotedTriple(decode(bytes, TRIPLE_FIELDS, from[base + 3], to[base + 3], 3), 1);
+    }
+    if (pos === 3 && from[15] >= 0) return null;
+    if (!started) fail('the first statement of the stream has a repeated term');
+    return previous[pos];
+  };
+  const statement = (bytes, start, end, quad) => {
+    const last = quad ? 16 : 12;
+    for (let f = 1; f <= 16; f++) from[f] = -1;
+    at = start;
+    while (at < end) {
+      const key = uvarint(bytes, end), field = key >>> 3, wire = key & 7;
+      if (field === 0) fail('a field number is 0');
+      if (field <= last) {
+        // Every term field is length-delimited; the last one of a field counts.
+        const stop = delimited(bytes, end, wire, QUAD_NAMES[field]);
+        from[field] = at;
+        to[field] = at = stop;
+      } else skip(bytes, wire, end);
+    }
+    const s = termAt(bytes, 0), p = termAt(bytes, 1), o = termAt(bytes, 2);
     let g = null;
     if (quad) {
-      g = term(t, 3, false, 0);
+      g = termAt(bytes, 3);
       previous[3] = g;
     }
     previous[0] = s;
@@ -616,47 +1027,78 @@ function readRows(list) {
     started = true;
     return [s, p, o, g];
   };
+  // A lookup entry row.
+  const entry = (bytes, start, end, table) => {
+    at = start;
+    let id = 0, value = '';
+    while (at < end) {
+      const key = uvarint(bytes, end), field = key >>> 3, wire = key & 7;
+      if (field === 0) fail('a field number is 0');
+      if (field === 1) {
+        if (wire !== 0) fail('the field id is no varint');
+        id = uvarint(bytes, end);
+      } else if (field === 2) value = string(bytes, end, wire, 'value');
+      else skip(bytes, wire, end);
+    }
+    table.set(id, value);
+  };
   for (const frame of list) {
-    const added = [];
     if (frame.columns) fail('a frame of the row layout has a column batch');
     for (const row of frame.rows ?? []) {
-      const kinds = Object.keys(row);
-      if (kinds.length !== 1) fail('a row has no field, or more than one');
-      const [kind] = kinds;
-      if (kind === 'options') {
-        if (options) {
-          if (JSON.stringify(row.options) !== JSON.stringify(options)) fail('repeated stream options differ from the first ones');
+      // The field of the row; a row of one field given twice keeps the last.
+      at = row.from;
+      let kind = 0, kinds = 0, start = 0, end = 0;
+      while (at < row.to) {
+        const key = uvarint(bytes, row.to), field = key >>> 3, wire = key & 7;
+        if (field === 0) fail('a field number is 0');
+        if (ROW_NAMES[field] === undefined) {
+          skip(bytes, wire, row.to);
           continue;
         }
-        options = row.options;
+        const stop = delimited(bytes, row.to, wire, ROW_NAMES[field]);
+        if (field !== kind) kinds++;
+        kind = field;
+        start = at;
+        end = at = stop;
+      }
+      if (kinds !== 1) fail('a row has no field, or more than one');
+      if (kind === 1) {
+        const next = decode(bytes, OPTIONS_FIELDS, start, end, 2);
+        if (options) {
+          if (JSON.stringify(next) !== JSON.stringify(options)) fail('repeated stream options differ from the first ones');
+          continue;
+        }
+        options = next;
         if (![1, 2].includes(options.version)) fail(`the version tag ${options.version} is not that of the row layout`);
         if (![1, 2, 3].includes(options.physical_type ?? 0)) fail(`the physical type ${options.physical_type ?? 0} is not TRIPLES, QUADS or GRAPHS`);
         checkSizes(options, 8);
-        names = new Lookup('name', options.max_name_table_size ?? 0);
+        names = new Lookup('name', options.max_name_table_size ?? 0, true);
         prefixes = new Lookup('prefix', options.max_prefix_table_size ?? 0);
         datatypes = new Lookup('datatype', options.max_datatype_table_size ?? 0);
         continue;
       }
       if (!options) fail('a row comes before the stream options');
       const physical = options.physical_type;
-      if (kind === 'name') names.set(row.name.id ?? 0, row.name.value ?? '');
-      else if (kind === 'prefix') prefixes.set(row.prefix.id ?? 0, row.prefix.value ?? '');
-      else if (kind === 'datatype') datatypes.set(row.datatype.id ?? 0, row.datatype.value ?? '');
-      else if (kind === 'namespace') {
-        if (!row.namespace.value) fail('a namespace declaration has no IRI');
-        namespaces[row.namespace.name ?? ''] = iri(row.namespace.value).value;
-      } else if (kind === 'triple') {
+      if (kind === 9) entry(bytes, start, end, names);
+      else if (kind === 10) entry(bytes, start, end, prefixes);
+      else if (kind === 11) entry(bytes, start, end, datatypes);
+      else if (kind === 6) {
+        const namespace = decode(bytes, NAMESPACE_FIELDS, start, end, 2);
+        if (!namespace.value) fail('a namespace declaration has no IRI');
+        namespaces[namespace.name ?? ''] = iri(namespace.value).value;
+      } else if (kind === 2) {
         if (physical === 2) fail('a stream of quads has a triple row');
         if (physical === 3 && graph === undefined) fail('a triple of a GRAPHS stream is outside a graph');
-        const [s, p, o] = statement(row.triple, false);
-        added.push([s, p, o, physical === 3 ? graph : null]);
-      } else if (kind === 'quad') {
+        const quad = statement(bytes, start, end, false);
+        if (physical === 3) quad[3] = graph;
+        statements.push(quad);
+      } else if (kind === 3) {
         if (physical !== 2) fail('a quad row needs a stream of quads');
-        added.push(statement(row.quad, true));
-      } else if (kind === 'graph_start') {
+        statements.push(statement(bytes, start, end, true));
+      } else if (kind === 4) {
         if (physical !== 3) fail('a graph start needs a GRAPHS stream');
         if (graph !== undefined) fail('a graph starts inside another graph');
-        const g = row.graph_start;
+        const g = decode(bytes, GRAPH_START_FIELDS, start, end, 2);
         if (g.g_iri) graph = iri(g.g_iri);
         else if (g.g_bnode !== undefined) graph = { termType: 'blank', value: g.g_bnode };
         else if (g.g_default_graph) graph = null;
@@ -664,23 +1106,31 @@ function readRows(list) {
           if (!generalized()) fail('a literal graph needs a generalized stream');
           graph = rdfLiteral(g.g_literal, datatypes, 0, false);
         } else fail('a graph start names no graph');
-      } else if (kind === 'graph_end') {
+      } else if (kind === 5) {
         if (physical !== 3) fail('a graph end needs a GRAPHS stream');
         if (graph === undefined) fail('a graph ends outside a graph');
         graph = undefined;
       }
     }
-    for (const statement of added) statements.push(statement);
-    perFrame.push(added);
+    frameEnds.push(statements.length);
   }
-  return { options, statements, frames: perFrame, messages: null, namespaces };
+  const result = { options, statements, frames: null, messages: null, namespaces };
+  lazy(result, 'frames', () => frameEnds.map((end, i) => statements.slice(i ? frameEnds[i - 1] : 0, end)));
+  return result;
 }
+
+const ROW_NAMES = [, 'options', 'triple', 'quad', 'graph_start', 'graph_end', 'namespace', , , 'name', 'prefix', 'datatype'];
+const QUAD_NAMES = fieldsOf(QUAD).map((field) => field.name);
 
 // Whether bytes are a Jelly stream of RDF Messages.
 export function isJellyMessages(bytes) {
   try {
     const input = toBytes(bytes);
-    const messages = (frame) => frame.rows?.[0]?.options?.version === 3 && frame.rows[0].options.stream_type === 1;
+    const messages = (frame) => {
+      checkFrame(input, frame);
+      const options = firstRow(input, frame)?.options;
+      return options?.version === 3 && options.stream_type === 1;
+    };
     try {
       for (const frame of delimitedFrames(input)) {
         if (frame.rows?.length || frame.columns) return messages(frame);
@@ -696,105 +1146,86 @@ export function isJellyMessages(bytes) {
 
 // --- Writing -------------------------------------------------------------
 
-// A lookup table of the producer: values to identifiers, evicting the least
-// recently used identifier that the current batch has not touched.
+// A lookup table of the producer: values to identifiers. The identifiers
+// a batch uses are pinned until the batch is written. A full table
+// replaces the next identifier in order that is neither pinned nor used
+// recently, so new entries mostly take consecutive identifiers and travel
+// as runs; when the next few are all recent, the least recently used of
+// them goes.
 class Table {
   constructor(name, size) {
     this.name = name;
     this.size = size;
     this.ids = new Map();
-    this.values = [];
-    // Intrusive recency list by identifier, with 0 marking both ends.
-    this.older = [0];
-    this.newer = [0];
-    this.touched = [];
-    this.batch = 1;
+    this.values = new Array(size + 1);
+    // The use count at each identifier's last use: those after epoch are
+    // pinned by the current batch.
+    this.lastUse = new Float64Array(size + 1);
+    this.now = 0;
+    this.epoch = 0;
+    this.pinned = 0;
+    this.used = 0;
+    this.replaced = 0;
     this.entries = [];
-    this.undo = [];
-    this.undoLength = 0;
     this.written = 0;
   }
 
-  unlink(id) {
-    const older = this.older[id], newer = this.newer[id];
-    this.newer[older] = newer;
-    this.older[newer] = older;
-  }
-
-  link(id, older, newer) {
-    this.newer[older] = this.older[newer] = id;
-    this.older[id] = older;
-    this.newer[id] = newer;
-  }
-
-  // Move an identifier to the recent end, recording just enough to undo a
-  // statement that does not fit. Reuse the log storage for every statement.
-  touch(id, added = false) {
-    if (!added && this.newer[id] === 0 && this.touched[id] === this.batch) return id;
-    const old = this.values[id - 1];
-    const at = this.undoLength;
-    this.undo[at] = id;
-    this.undo[at + 1] = this.older[id];
-    this.undo[at + 2] = this.newer[id];
-    this.undo[at + 3] = this.touched[id];
-    this.undo[at + 4] = added;
-    this.undo[at + 5] = old;
-    this.undoLength += 6;
-    if (old !== undefined) this.unlink(id);
-    this.link(id, this.older[0], 0);
-    this.touched[id] = this.batch;
+  use(id) {
+    if (this.lastUse[id] <= this.epoch) this.pinned++;
+    this.lastUse[id] = ++this.now;
     return id;
   }
 
-  // The identifier of a value, or null when the batch has touched every one.
+  // Whether the current batch uses a value.
+  has(value) {
+    const id = this.ids.get(value);
+    return id !== undefined && this.lastUse[id] > this.epoch;
+  }
+
+  // The identifier of a value, given the one it had when last seen.
+  at(id, value) {
+    return this.values[id] === value ? this.use(id) : this.id(value);
+  }
+
+  // The identifier of a value, added when new. Batch.fits has made sure
+  // that an identifier the batch does not use is left.
   id(value) {
-    let id = this.ids.get(value);
-    if (id !== undefined) return this.touch(id);
-    if (this.values.length < this.size) id = this.values.length + 1;
+    const known = this.ids.get(value);
+    if (known !== undefined) return this.use(known);
+    let id;
+    if (this.used < this.size) id = ++this.used;
     else {
-      // All identifiers touched in this batch are newer than the rest.
-      id = this.newer[0];
-      if (!id || this.touched[id] === this.batch) return null;
+      id = this.victim();
+      this.ids.delete(this.values[id]);
+      this.replaced = id;
     }
-    this.touch(id, true);
-    const old = this.values[id - 1];
-    if (old !== undefined) this.ids.delete(old);
-    this.values[id - 1] = value;
+    this.values[id] = value;
     this.ids.set(value, id);
-    this.entries.push([id, value]);
-    return id;
+    this.entries.push(id);
+    return this.use(id);
   }
 
-  commit() {
-    this.undoLength = 0;
-  }
-
-  rollback() {
-    while (this.undoLength) {
-      const at = this.undoLength -= 6;
-      const id = this.undo[at], older = this.undo[at + 1], newer = this.undo[at + 2];
-      const touched = this.undo[at + 3], added = this.undo[at + 4], old = this.undo[at + 5];
-      this.unlink(id);
-      if (old !== undefined) this.link(id, older, newer);
-      this.touched[id] = touched;
-      if (added) {
-        this.entries.pop();
-        this.ids.delete(this.values[id - 1]);
-        if (old === undefined) this.values.length = id - 1;
-        else {
-          this.values[id - 1] = old;
-          this.ids.set(old, id);
-        }
+  victim() {
+    const { size, lastUse, epoch } = this;
+    let id = this.replaced < size ? this.replaced + 1 : 1, best = 0;
+    for (let n = 1; n <= size; n++) {
+      const last = lastUse[id];
+      if (last <= epoch) {
+        if (this.now - last >= size) return id;
+        if (best === 0 || last < lastUse[best]) best = id;
       }
+      if (best !== 0 && n >= 8) break;
+      id = id === size ? 1 : id + 1;
     }
+    return best;
   }
 
   // The packed entries of the batch, and a fresh batch. An id of 0 follows
   // the last entry of the table in the stream, also from an earlier batch.
   flush() {
     const packed = [];
-    for (const [id, value] of this.entries.sort((a, b) => a[0] - b[0])) {
-      const last = packed.at(-1);
+    for (const id of this.entries.sort((a, b) => a - b)) {
+      const last = packed.at(-1), value = this.values[id];
       if (last && last.next === id) {
         last.values.push(value);
         last.next++;
@@ -802,7 +1233,8 @@ class Table {
       this.written = id;
     }
     this.entries = [];
-    this.batch++;
+    this.epoch = this.now;
+    this.pinned = 0;
     return packed;
   }
 }
@@ -814,11 +1246,31 @@ class Table {
 export function writeJelly(input, options = {}) {
   const grouped = Boolean(options.messages);
   const messages = grouped ? input : [input];
-  let named = false, triple = false, direction = false;
-  for (const message of messages) for (const [s, p, o, g] of message) {
-    named ||= Boolean(g);
-    triple ||= hasTriple(s) || hasTriple(p) || hasTriple(o) || hasTriple(g);
-    direction ||= hasDirection(s) || hasDirection(p) || hasDirection(o) || hasDirection(g);
+  const sizes = { name: options.maxNameTableSize ?? 4096, prefix: options.maxPrefixTableSize ?? 256, datatype: options.maxDatatypeTableSize ?? 32 };
+  // One pass over the statements: what the stream needs, and the first
+  // statement Jelly cannot carry, reported after the version.
+  let named = false, triple = false, direction = false, typed = false, refused = null;
+  for (const message of messages) for (const q of message) {
+    const s = q[0], p = q[1], o = q[2], g = q[3];
+    if (g) named = true;
+    if (o.termType === 'literal') {
+      if (o.direction) direction = true;
+      else if (!typed && usesDatatype(o)) typed = true;
+    } else if (o.termType === 'triple') {
+      triple = true;
+      direction ||= hasDirection(o);
+      typed ||= usesDatatype(o);
+    }
+    if ((s.termType !== 'iri' && s.termType !== 'blank') || p.termType !== 'iri' || (g && g.termType !== 'iri' && g.termType !== 'blank')) {
+      // A term Jelly cannot carry here still counts for what is needed.
+      triple ||= hasTriple(s) || hasTriple(p) || hasTriple(g);
+      direction ||= hasDirection(s) || hasDirection(p) || hasDirection(g);
+      typed ||= usesDatatype(s) || usesDatatype(p) || usesDatatype(g);
+      if (refused !== null) continue;
+      if (s.termType !== 'iri' && s.termType !== 'blank') refused = `a Jelly subject is an IRI or a blank node, not a ${s.termType}`;
+      else if (p.termType !== 'iri') refused = 'a Jelly predicate is an IRI';
+      else refused = 'a Jelly graph name is an IRI or a blank node';
+    }
   }
   const physical = options.physicalType ?? (named ? 'quads' : 'triples');
   if (physical === 'triples' && named) fail('a stream of triples has no named graphs; write quads');
@@ -826,15 +1278,11 @@ export function writeJelly(input, options = {}) {
   const version = options.rdfVersion === undefined ? needs : options.rdfVersion;
   const order = { '1.1': 1, '1.2-basic': 2, '1.2': 3 };
   if (version && order[version] < order[needs]) fail(`the data needs RDF ${needs}, but the stream declares RDF ${version}`);
-  const sizes = { name: options.maxNameTableSize ?? 4096, prefix: options.maxPrefixTableSize ?? 256, datatype: options.maxDatatypeTableSize ?? 32 };
   if (sizes.name < 128) fail('max_name_table_size must be at least 128');
-  for (const message of messages) for (const [s, p, o, g] of message) {
-    if (sizes.datatype === 0 && (usesDatatype(s) || usesDatatype(p) || usesDatatype(o) || usesDatatype(g))) fail('a typed literal needs a datatype lookup');
-    if (s.termType !== 'iri' && s.termType !== 'blank') fail(`a Jelly subject is an IRI or a blank node, not a ${s.termType}`);
-    if (p.termType !== 'iri') fail('a Jelly predicate is an IRI');
-    if (g && g.termType !== 'iri' && g.termType !== 'blank') fail('a Jelly graph name is an IRI or a blank node');
-  }
+  if (typed && sizes.datatype === 0) fail('a typed literal needs a datatype lookup');
+  if (refused !== null) fail(refused);
   const tables = { name: new Table('name', sizes.name), prefix: new Table('prefix', sizes.prefix), datatype: new Table('datatype', sizes.datatype) };
+  const iris = new IriCache(sizes.prefix > 0);
   const out = new Writer();
   let optionsWritten = false, pendingNamespaces = Object.entries(options.namespaces ?? {});
   const writeOptions = (frame) => frame.message(1, (row) => row.message(1, (o) => {
@@ -850,7 +1298,7 @@ export function writeJelly(input, options = {}) {
   let message = 0, at = 0;
   if (grouped ? !messages.length : !input.length) return new Uint8Array();
   while (message < messages.length) {
-    const batch = new Batch(tables, sizes, physical);
+    const batch = new Batch(tables, iris, physical);
     const lengths = [];
     let since = 0;
     for (const [name, value] of pendingNamespaces) if (!batch.namespace(name, value)) fail('the lookup tables are too small for the namespaces');
@@ -872,13 +1320,12 @@ export function writeJelly(input, options = {}) {
       at++;
       if (!grouped && at === group.length) message++;
     }
-    const frame = new Writer();
-    if (!optionsWritten) writeOptions(frame);
-    optionsWritten = true;
-    frame.message(2, (b) => batch.write(b, lengths));
-    const bytes = frame.done();
-    out.varint(bytes.length);
-    out.raw(bytes);
+    // Each frame is delimited by its length, written in place.
+    out.delimited((frame) => {
+      if (!optionsWritten) writeOptions(frame);
+      optionsWritten = true;
+      frame.message(2, (b) => batch.write(b, lengths));
+    });
   }
   return out.done().slice();
 }
@@ -887,93 +1334,132 @@ const hasTriple = (t) => t?.termType === 'triple';
 const hasDirection = (t) => t?.termType === 'literal' ? Boolean(t.direction) : t?.termType === 'triple' ? [t.subject, t.object].some(hasDirection) : false;
 const usesDatatype = (t) => t?.termType === 'triple' ? usesDatatype(t.object) : t?.termType === 'literal' && !t.language && t.datatype && t.datatype !== XSD_STRING;
 
-// The prefix and name of an IRI: split after its last # or /.
-function split(iri, prefixes) {
-  if (!prefixes) return ['', iri];
-  const cut = Math.max(iri.lastIndexOf('#'), iri.lastIndexOf('/')) + 1;
-  return [iri.slice(0, cut), iri.slice(cut)];
+// The encoded IRIs of a stream: each one's prefix and name, split after its
+// last # or /, and the identifiers they had when last used, so that an IRI
+// seen before is checked against the tables instead of looked up. The cache
+// is emptied when it grows large; an IRI is then split again.
+class IriCache {
+  constructor(prefixes) {
+    this.prefixes = prefixes;
+    this.map = new Map();
+    this.last = null;
+    // One string for each prefix, so that Table.at compares references.
+    this.prefixMap = new Map();
+  }
+
+  get(value) {
+    let iri = this.map.get(value);
+    if (iri !== undefined) return iri;
+    if (this.map.size >= 1 << 16) {
+      this.map.clear();
+      this.prefixMap.clear();
+    }
+    const cut = this.prefixes ? Math.max(value.lastIndexOf('#'), value.lastIndexOf('/')) + 1 : 0;
+    const last = this.last;
+    let prefix = value.slice(0, cut);
+    if (last?.prefix === prefix) prefix = last.prefix;
+    else {
+      const known = this.prefixMap.get(prefix);
+      if (known === undefined) this.prefixMap.set(prefix, prefix);
+      else prefix = known;
+    }
+    // A new IRI mostly has the prefix of the one before: start from its
+    // identifier, which Table.at checks.
+    iri = { termType: 'iri', value, prefix, name: value.slice(cut), p: last?.prefix === prefix ? last.p : 0, n: 0 };
+    this.map.set(value, iri);
+    this.last = iri;
+    return iri;
+  }
 }
 
-// One column batch being built: each statement is added whole, or refused
-// when the lookup tables cannot hold the batch's working set.
+// One column batch being built. A statement is added whole, or refused
+// when the lookup tables could not hold it besides what the batch uses.
 class Batch {
-  constructor(tables, sizes, physical) {
+  constructor(tables, iris, physical) {
     this.tables = tables;
-    this.lookups = Object.values(tables);
-    this.sizes = sizes;
+    this.iris = iris;
     this.physical = physical;
     this.rows = 0;
     this.columns = { subjects: [], predicates: [], objects: [], graphs: [] };
     this.namespaces = [];
-    this.iris = new Map();
+    this.datatype = null;
+    this.datatypeId = 0;
+    this.last = [null, null, null, null];
   }
 
-  // Undefined signals that inserting the term would overwrite an identifier
-  // used in this batch. Null remains the default graph.
+  // Whether the tables have room for the new values of terms. A statement
+  // of plain terms has at most four IRIs and one datatype, so the values
+  // are only counted when that many might not fit.
+  fits(terms, plain) {
+    const { name, prefix, datatype } = this.tables;
+    // Without a datatype table there are no typed literals (writeJelly).
+    if (plain && name.pinned + 4 <= name.size && (!this.iris.prefixes || prefix.pinned + 4 <= prefix.size) &&
+        (datatype.size === 0 || datatype.pinned + 1 <= datatype.size)) return true;
+    const names = new Set(), prefixes = new Set(), datatypes = new Set();
+    const visit = (t) => {
+      if (!t) return;
+      if (t.termType === 'iri') {
+        const iri = this.iris.get(t.value);
+        if (!name.has(iri.name)) names.add(iri.name);
+        if (this.iris.prefixes && !prefix.has(iri.prefix)) prefixes.add(iri.prefix);
+      } else if (t.termType === 'triple') {
+        visit(t.subject);
+        visit(t.predicate);
+        visit(t.object);
+      } else if (usesDatatype(t) && !datatype.has(t.datatype)) datatypes.add(t.datatype);
+    };
+    terms.forEach(visit);
+    return name.pinned + names.size <= name.size && prefix.pinned + prefixes.size <= prefix.size && datatype.pinned + datatypes.size <= datatype.size;
+  }
+
+  // The encoded term, its identifiers pinned. Null remains the default graph.
   term(t) {
     if (!t) return null;
-    const { termType, value } = t;
+    const { termType } = t;
     if (termType === 'iri') {
-      // A batch pins its identifiers, so an IRI already seen here only
-      // needs to update their recency. A failed insertion ends the batch.
-      const known = this.iris.get(value);
-      if (known !== undefined) {
-        if (known.ids.prefix) this.tables.prefix.touch(known.ids.prefix);
-        this.tables.name.touch(known.ids.name);
-        return known;
+      const iri = this.iris.get(t.value);
+      if (this.iris.prefixes) iri.p = this.tables.prefix.at(iri.p, iri.prefix);
+      iri.n = this.tables.name.at(iri.n, iri.name);
+      return iri;
+    }
+    if (termType === 'literal') {
+      if (usesDatatype(t)) {
+        this.datatypeId = this.tables.datatype.at(t.datatype === this.datatype ? this.datatypeId : 0, t.datatype);
+        this.datatype = t.datatype;
       }
-      const [prefix, name] = split(value, this.sizes.prefix > 0);
-      const p = this.sizes.prefix > 0 ? this.tables.prefix.id(prefix) : 0;
-      if (p === null) return undefined;
-      const n = this.tables.name.id(name);
-      if (n === null) return undefined;
-      const encoded = { termType, value, ids: { prefix: p, name: n } };
-      this.iris.set(value, encoded);
-      return encoded;
+      return t;
     }
-    if (termType === 'literal' && usesDatatype(t)) {
-      const dt = this.tables.datatype.id(t.datatype);
-      return dt === null ? undefined : { termType, value, datatype: t.datatype, dt };
-    }
-    if (termType === 'triple') {
-      const subject = this.term(t.subject);
-      if (!subject) return undefined;
-      const predicate = this.term(t.predicate);
-      if (!predicate) return undefined;
-      const object = this.term(t.object);
-      return object ? { termType, subject, predicate, object } : undefined;
-    }
+    if (termType === 'triple') return { termType, subject: this.term(t.subject), predicate: this.term(t.predicate), object: this.term(t.object) };
     return t;
   }
 
-  rollback() {
-    for (const table of this.lookups) table.rollback();
-    return false;
+  // The encoded term at a position of a statement. An IRI that repeats the
+  // one before at its position is the same encoded term, still pinned.
+  cell(t, column) {
+    if (t && t.termType === 'iri') {
+      const last = this.last[column];
+      if (last !== null && last.value === t.value) return last;
+      return this.last[column] = this.term(t);
+    }
+    return this.term(t);
   }
 
   add(q) {
-    const s = this.term(q[0]);
-    if (!s) return this.rollback();
-    const p = this.term(q[1]);
-    if (!p) return this.rollback();
-    const o = this.term(q[2]);
-    if (!o) return this.rollback();
-    const g = this.term(q[3]);
-    if (g === undefined) return this.rollback();
-    for (const table of this.lookups) table.commit();
-    this.columns.subjects.push(s);
-    this.columns.predicates.push(p);
-    this.columns.objects.push(o);
-    this.columns.graphs.push(g);
+    const o = q[2];
+    if (!this.fits(q, o.termType !== 'triple')) return false;
+    const { subjects, predicates, objects, graphs } = this.columns;
+    subjects.push(this.cell(q[0], 0));
+    predicates.push(this.cell(q[1], 1));
+    objects.push(this.cell(o, 2));
+    graphs.push(this.cell(q[3], 3));
     this.rows++;
     return true;
   }
 
   namespace(name, value) {
-    const term = this.term({ termType: 'iri', value });
-    if (!term) return this.rollback();
-    for (const table of this.lookups) table.commit();
-    this.namespaces.push([name, term.ids]);
+    const term = { termType: 'iri', value };
+    if (!this.fits([term], false)) return false;
+    this.namespaces.push([name, this.term(term)]);
     return true;
   }
 
@@ -986,15 +1472,16 @@ class Batch {
       });
     }
     let name = 0, prefix = 0;
-    for (const [n, ids] of this.namespaces) b.message(5, (ns) => {
+    for (const [n, iri] of this.namespaces) b.message(5, (ns) => {
       ns.string(1, n);
       ns.message(2, (i) => {
-        i.uint(1, ids.prefix === prefix ? 0 : ids.prefix);
-        i.uint(2, ids.name === name + 1 ? 0 : ids.name);
-        [name, prefix] = [ids.name, ids.prefix];
+        i.uint(1, iri.p === prefix ? 0 : iri.p);
+        i.uint(2, iri.n === name + 1 ? 0 : iri.n);
+        [name, prefix] = [iri.n, iri.p];
       });
     });
-    const column = (field, cellsOf) => b.message(field, (c) => writeColumn(c, cellsOf));
+    const datatypes = this.tables.datatype.ids;
+    const column = (field, cellsOf) => b.message(field, (c) => writeColumn(c, cellsOf, datatypes));
     if (this.rows) {
       column(6, this.columns.subjects);
       column(7, this.columns.predicates);
@@ -1014,7 +1501,9 @@ const sameTerm = (a, b) => {
 };
 
 // One column: run values, kinds, the sequence layout and the value lists.
-function writeColumn(c, cellsOf) {
+// The identifiers of the column's IRIs and literal datatypes are pinned
+// by its batch, so they are read from the encoded terms and the table.
+function writeColumn(c, cellsOf, datatypes) {
   const iris = [], literals = [], blanks = [], triples = [], layouts = [];
   const lists = [iris, literals, blanks, triples];
   const kinds = new Uint8Array(Math.ceil(cellsOf.length / 4));
@@ -1026,14 +1515,14 @@ function writeColumn(c, cellsOf) {
     skip = 0;
   };
   for (let i = 0; i < cellsOf.length;) {
+    const value = cellsOf[i];
     let j = i + 1;
-    while (j < cellsOf.length && sameTerm(cellsOf[j], cellsOf[i])) j++;
+    while (j < cellsOf.length && sameTerm(cellsOf[j], value)) j++;
     const run = j - i;
-    if (!cellsOf[i]) {
+    if (!value) {
       // Trailing unbound cells are left to the padding rule.
       if (j < cellsOf.length) token(1, run - 1);
     } else {
-      const value = cellsOf[i];
       const kind = COLUMN_KINDS[value.termType];
       lists[kind].push(value);
       kinds[count >> 2] |= kind << ((count & 3) * 2);
@@ -1046,22 +1535,27 @@ function writeColumn(c, cellsOf) {
   }
   if (mask & (mask - 1)) c.bytes(1, kinds.subarray(0, Math.ceil(count / 4)));
   c.packed(2, layouts);
-  let name = 0;
-  c.packed(3, iris.map((v) => {
-    const id = v.ids.name === name + 1 ? 0 : v.ids.name;
-    name = v.ids.name;
-    return id;
-  }));
-  const prefixIds = iris.map((v) => v.ids.prefix);
-  if (prefixIds.some((p) => p !== 0)) {
-    if (prefixIds.every((p) => p === prefixIds[0])) c.packed(4, [prefixIds[0]]);
+  // The IRIs of the column are one sequence: a name identifier of 0 follows
+  // the previous one, and a prefix identifier of 0 repeats it.
+  const ids = new Array(iris.length);
+  let name = 0, prefix = 0, prefixed = false, oneprefix = true;
+  for (let i = 0; i < iris.length; i++) {
+    const { n, p } = iris[i];
+    ids[i] = n === name + 1 ? 0 : n;
+    name = n;
+    if (p !== 0) prefixed = true;
+    if (p !== iris[0].p) oneprefix = false;
+  }
+  c.packed(3, ids);
+  if (prefixed) {
+    if (oneprefix) c.packed(4, [iris[0].p]);
     else {
-      let previous = 0;
-      c.packed(4, prefixIds.map((p, i) => {
-        const id = i > 0 && p === previous ? 0 : p;
-        previous = p;
-        return id;
-      }));
+      for (let i = 0; i < iris.length; i++) {
+        const p = iris[i].p;
+        ids[i] = i > 0 && p === prefix ? 0 : p;
+        prefix = p;
+      }
+      c.packed(4, ids);
     }
   }
   for (const l of literals) c.string(5, l.value, true);
@@ -1073,7 +1567,7 @@ function writeColumn(c, cellsOf) {
       if (index < 0) index = tags.push({ key, language: l.language, direction: l.direction }) - 1;
       return 2 * (index + 1);
     }
-    return l.dt ? 2 * l.dt - 1 : 0;
+    return usesDatatype(l) ? 2 * datatypes.get(l.datatype) - 1 : 0;
   });
   if (kindsOfLiterals.some((k) => k !== 0)) c.packed(6, kindsOfLiterals.every((k) => k === kindsOfLiterals[0]) ? [kindsOfLiterals[0]] : kindsOfLiterals);
   for (const t of tags) c.string(7, t.language, true);
@@ -1082,9 +1576,9 @@ function writeColumn(c, cellsOf) {
   // The IRIs of the triple terms, one sequence of their own.
   let tname = 0, tprefix = 0;
   const writeIri = (w, field, t) => w.message(field, (i) => {
-    i.uint(1, t.ids.prefix === tprefix ? 0 : t.ids.prefix);
-    i.uint(2, t.ids.name === tname + 1 ? 0 : t.ids.name);
-    [tname, tprefix] = [t.ids.name, t.ids.prefix];
+    i.uint(1, t.p === tprefix ? 0 : t.p);
+    i.uint(2, t.n === tname + 1 ? 0 : t.n);
+    [tname, tprefix] = [t.n, t.p];
   });
   const writeTriple = (w, t) => {
     if (t.subject.termType === 'iri') writeIri(w, 1, t.subject);
@@ -1099,7 +1593,7 @@ function writeColumn(c, cellsOf) {
       if (o.language) {
         l.string(2, o.language, true);
         l.uint(4, ({ ltr: 1, rtl: 2 })[o.direction] ?? 0);
-      } else if (o.dt) l.uint(3, o.dt);
+      } else if (usesDatatype(o)) l.uint(3, datatypes.get(o.datatype));
     });
     else w.message(12, (inner) => writeTriple(inner, o));
   };

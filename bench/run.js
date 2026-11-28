@@ -1,20 +1,25 @@
 #!/usr/bin/env node
 // Time RDF reasoners on the workloads of workloads.js through command adapters,
-// and compare what they conclude. See bench/README.md.
+// and compare what they conclude; then compare the Jelly codecs with
+// rdfjs-jelly through jelly.js. See bench/README.md.
 import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parseRdf } from '../src/rdf.js';
 import { write } from '../src/writer.js';
+import { benchCache, RDFJS_ENTRY } from '../tools/sync-bench.js';
 import { baseline, workloads, writeWorkloads } from './workloads.js';
 
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
 export const EYEMIND = `${JSON.stringify(process.execPath)} ${JSON.stringify(join(ROOT, 'bin/eyemind.js'))} {flags} --to n-quads {ontology} {data}`;
-const USAGE = `Usage: node bench/run.js [--adapter NAME=COMMAND ...] [--reference NAME] [--case ID ...]
-  [--iterations N] [--timeout SECONDS] [--json FILE] [--dir DIR]
+const USAGE = `Usage: node bench/run.js [--suite reasoning|jelly ...] [--adapter NAME=COMMAND ...] [--reference NAME]
+  [--case ID ...] [--iterations N] [--timeout SECONDS] [--json FILE] [--dir DIR]
 An adapter command may use {flags}, {profiles}, {ontology}, {data} and {output};
-without {output} its standard output is the output. The default adapter is eyemind.`;
+without {output} its standard output is the output. The default adapter is eyemind.
+Both suites run unless one is named, or --case or --adapter selects reasoning;
+the jelly suite needs the inputs npm run sync keeps in .cache/bench-jelly.`;
+const SUITES = ['reasoning', 'jelly'];
 // Statements about these vocabularies are axioms whose coverage differs by design.
 const VOCABULARY = /^iri\('http:\/\/www\.w3\.org\/(1999\/02\/22-rdf-syntax-ns|2000\/01\/rdf-schema|2002\/07\/owl|2001\/XMLSchema)#/;
 const SH = 'http://www.w3.org/ns/shacl#';
@@ -25,7 +30,7 @@ const REFLEXIVE = new Set(['http://www.w3.org/2002/07/owl#sameAs', 'http://www.w
 const TRIVIAL = new Set(['http://www.w3.org/2000/01/rdf-schema#Resource', 'http://www.w3.org/2002/07/owl#Thing']);
 
 export function parseArgs(argv) {
-  const options = { adapters: [], cases: [], iterations: 3, timeout: 600, dir: join(ROOT, '.cache/bench') };
+  const options = { adapters: [], cases: [], suites: [], iterations: 3, timeout: 600, dir: join(ROOT, '.cache/bench') };
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i], value = () => {
       if (i + 1 >= argv.length) throw new Error(`${arg} needs a value`);
@@ -37,6 +42,11 @@ export function parseArgs(argv) {
       options.adapters.push({ name: text.slice(0, at), command: text.slice(at + 1) });
     } else if (arg === '--reference') options.reference = value();
     else if (arg === '--case') options.cases.push(value());
+    else if (arg === '--suite') {
+      const suite = value();
+      if (!SUITES.includes(suite)) throw new Error(`--suite is reasoning or jelly, not ${suite}`);
+      options.suites.push(suite);
+    }
     else if (arg === '--iterations') options.iterations = positive(arg, value());
     else if (arg === '--timeout') options.timeout = positive(arg, value());
     else if (arg === '--json') options.json = resolve(value());
@@ -44,6 +54,9 @@ export function parseArgs(argv) {
     else if (arg === '--help' || arg === '-h') options.help = true;
     else throw new Error(`unknown argument ${arg}\n${USAGE}`);
   }
+  // Workloads and adapters are those of the reasoning suite.
+  options.explicit = options.suites.length > 0;
+  if (!options.explicit) options.suites = options.cases.length || options.adapters.length ? ['reasoning'] : SUITES;
   if (!options.adapters.length) options.adapters.push({ name: 'eyemind', command: EYEMIND });
   options.reference ??= options.adapters[0].name;
   if (!options.adapters.some((a) => a.name === options.reference)) throw new Error(`--reference ${options.reference} names no adapter`);
@@ -168,6 +181,21 @@ export function report(rows, adapters, reference) {
 async function main(argv) {
   const options = parseArgs(argv);
   if (options.help) { console.log(USAGE); return 0; }
+  if (options.suites.includes('reasoning')) reasoning(options);
+  if (options.suites.includes('jelly')) {
+    if (!existsSync(join(benchCache(), 'rdfjs-jelly', RDFJS_ENTRY))) {
+      if (options.explicit) throw new Error('the jelly suite needs rdfjs-jelly and the RiverBench fixtures; run npm run sync');
+      console.log('\nThe Jelly codec comparison is skipped: run npm run sync to fetch rdfjs-jelly and the RiverBench fixtures.');
+      return 0;
+    }
+    console.log('\nJelly codecs, eyemind and rdfjs-jelly');
+    const { status } = spawnSync(process.execPath, ['--expose-gc', join(ROOT, 'bench/jelly.js')], { stdio: 'inherit' });
+    if (status !== 0) return 1;
+  }
+  return 0;
+}
+
+function reasoning(options) {
   const selected = workloads().filter((w) => !options.cases.length || options.cases.includes(w.id));
   if (options.cases.some((id) => !selected.some((w) => w.id === id))) throw new Error(`unknown workload in ${options.cases.join(', ')}`);
   mkdirSync(options.dir, { recursive: true });
@@ -202,7 +230,6 @@ async function main(argv) {
     if (options.json) writeFileSync(options.json, JSON.stringify(rows, (k, v) => v instanceof Set ? v.size : v, 2) + '\n');
   }
   console.log(report(rows, options.adapters, options.reference));
-  return 0;
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {

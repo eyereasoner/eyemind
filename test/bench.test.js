@@ -28,6 +28,14 @@ export const tests = {
     assert.equal(JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8')).scripts.bench, 'node bench/run.js');
   },
 
+  'benchmark suites run together unless one is named or the reasoning options select it'() {
+    assert.deepEqual(parseArgs([]).suites, ['reasoning', 'jelly']);
+    assert.deepEqual(parseArgs(['--case', 'skos-tree-200']).suites, ['reasoning']);
+    assert.deepEqual(parseArgs(['--adapter', 'a=x']).suites, ['reasoning']);
+    assert.deepEqual(parseArgs(['--suite', 'jelly']).suites, ['jelly']);
+    throwsMatching(() => parseArgs(['--suite', 'codecs']), /reasoning or jelly/);
+  },
+
   'benchmark comparisons ignore input, blank nodes, vocabulary axioms and reflexive triples'() {
     const input = [P + ':a :p :b . :C rdfs:subClassOf :D .'];
     const one = conclusions(nt(['<https://example.org/bench#a> <https://example.org/bench#p> <https://example.org/bench#b>',

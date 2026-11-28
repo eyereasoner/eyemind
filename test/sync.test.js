@@ -9,6 +9,7 @@ import { checkout, ensureTestCache, syncQudtCatalog, syncTestSuites } from '../t
 import { QUDT_UNITS } from '../tools/qudt-catalog.js';
 import { readCachedSuites } from '../tools/test-cache.js';
 import { syncNotation3Tests } from '../tools/sync-notation3tests.js';
+import { benchCache, RDFJS_ENTRY, RDFJS_FIXTURE, syncBenchmarks } from '../tools/sync-bench.js';
 import { RDF_MANIFESTS, W3C_BASE } from './w3c.js';
 import { SPARQL_MANIFESTS } from './sparql.js';
 import { ROOT, assert } from './helpers.js';
@@ -414,7 +415,51 @@ export const tests = {
     assert.match(help.stdout, /--w3c-sparql-rl PATH/);
     assert.match(help.stdout, /--w3c-shacl PATH/);
     assert.match(help.stdout, /--qudt PATH/);
+    assert.match(help.stdout, /Jelly codec benchmark/);
     assert.equal(run('--unknown').status, 1);
     assert.match(run('--w3c-rdf').stderr, /needs a checkout path/);
+  },
+
+  async 'benchmark sync builds rdfjs-jelly and records the RiverBench streams, keeping the old cache on failure'() {
+    const temporary = mkdtempSync(join(tmpdir(), 'eyemind-sync-test-'));
+    try {
+      const root = join(temporary, 'project'), source = join(temporary, 'rdfjs-jelly');
+      put(join(source, 'package.json'), '{ "version": "9.9.9" }\n');
+      put(join(source, RDFJS_FIXTURE), 'fixture');
+      git(source, 'init', '-q');
+      git(source, 'add', '-A');
+      git(source, '-c', 'user.name=Sync fixture', '-c', 'user.email=sync@example.org', 'commit', '-qm', 'rdfjs-jelly fixture');
+      const revision = git(source, 'rev-parse', 'HEAD');
+      // Building is npm ci's work upstream; here it writes the entry point.
+      const built = [];
+      const install = (directory) => { built.push(directory); put(join(directory, RDFJS_ENTRY), 'export {};\n'); };
+      const bodies = { a: 'stream a', b: 'stream b' };
+      const fetch = async (url) => {
+        const name = url.split('/').pop();
+        return bodies[name] === undefined ? { ok: false, status: 404 } : { ok: true, arrayBuffer: async () => new TextEncoder().encode(bodies[name]).buffer };
+      };
+      const lines = [];
+      const sync = (datasets) => syncBenchmarks({ root, source, datasets, url: (name) => `https://example.org/${name}`, fetch, install, log: (line) => lines.push(line) });
+      const info = await sync(['a', 'b']);
+      const cache = benchCache(root);
+      assert.deepEqual(info.rdfjsJelly, { source, revision, version: '9.9.9' });
+      assert.deepEqual(info.riverbench.map((f) => [f.name, f.bytes]), [['a', 8], ['b', 8]]);
+      assert.equal(text(join(cache, 'riverbench/b.jelly.gz')), 'stream b');
+      assert.ok(existsSync(join(cache, 'rdfjs-jelly', RDFJS_ENTRY)));
+      assert.deepEqual(JSON.parse(text(join(cache, 'upstream.json'))), info);
+      assert.equal(built.length, 1);
+      assert.ok(lines.includes('  RiverBench — 2 datasets, 2 added, 0 changed'));
+      bodies.b = 'stream b, revised';
+      lines.length = 0;
+      await sync(['a', 'b']);
+      assert.ok(lines.includes('  RiverBench — 2 datasets, 0 added, 1 changed'));
+      assert.ok(lines.some((line) => line.endsWith(', unchanged')));
+      await assert.rejects(sync(['a', 'missing']), /RiverBench missing: HTTP 404/);
+      assert.equal(text(join(cache, 'riverbench/b.jelly.gz')), 'stream b, revised');
+      assert.ok(!existsSync(join(cache, 'riverbench/missing.jelly.gz')));
+      assert.deepEqual(readdirSync(join(root, '.cache')), ['bench-jelly']);
+    } finally {
+      rmSync(temporary, { recursive: true, force: true });
+    }
   },
 };

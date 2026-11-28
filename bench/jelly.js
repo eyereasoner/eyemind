@@ -1,19 +1,23 @@
 // Compare the codecs on in-memory RDF statements and Jelly bytes.
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { cpus } from 'node:os';
-import { dirname, resolve } from 'node:path';
+import { basename, dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 import { gunzipSync } from 'node:zlib';
 import { readJelly, writeJelly } from '../src/jelly.js';
+import { benchCache, RDFJS_ENTRY } from '../tools/sync-bench.js';
 import { neutralQuads, parseRdf } from '../src/rdf.js';
 
 const XSD_STRING = 'http://www.w3.org/2001/XMLSchema#string';
 const ROOT = new URL('../', import.meta.url);
-const USAGE = `Usage: node --expose-gc bench/jelly.js --rdfjs PATH [--case airports|osm-messages]
-       [--messages FILE.jelly.gz] [--warmups N] [--iterations N]
-PATH is the rdfjs-jelly checkout's built dist/index.mjs.`;
+const CACHE = benchCache();
+const USAGE = `Usage: node --expose-gc bench/jelly.js [--rdfjs PATH] [--case NAME ...]
+       [--messages FILE.jelly.gz] [--riverbench DIR] [--warmups N] [--iterations N]
+PATH is the rdfjs-jelly checkout's built dist/index.mjs, and DIR holds RDF
+message fixtures; both default to what npm run sync keeps in .cache/bench-jelly.
+The workloads are airports, osm-messages, and one per DIR/NAME.jelly.gz.`;
 
 function neutral(term) {
   switch (term.termType) {
@@ -29,6 +33,9 @@ function neutral(term) {
 }
 
 const neutralQuad = (q) => [neutral(q.subject), neutral(q.predicate), neutral(q.object), neutral(q.graph)];
+
+const hasTriple = (t) => t?.termType === 'triple';
+const hasDirection = (t) => t?.termType === 'literal' ? Boolean(t.direction) : t?.termType === 'triple' ? hasDirection(t.object) : false;
 
 function rdfjsTerm(term, factory) {
   if (!term) return factory.defaultGraph();
@@ -69,6 +76,9 @@ function verify(actual, expected, adapt) {
   }
 }
 
+// The median of each phase, by workload, for the summary.
+const results = [];
+
 async function compare(workload, api, warmups, iterations) {
   const { name, input, messages, legacy } = workload;
   const expected = messages ? input : [input];
@@ -76,6 +86,10 @@ async function compare(workload, api, warmups, iterations) {
   assert.ok(statements, 'the workload must contain statements');
   console.log(`${name}, ${statements} statements${messages ? ` in ${expected.length} messages` : ''}`);
   const named = expected.some((group) => group.some((q) => q[3]));
+  // Both writers declare the lowest RDF version that fits the data.
+  const quads = expected.flat();
+  const rdfVersion = quads.some((q) => q.some(hasTriple)) ? api.RdfVersion.RDF_1_2
+    : quads.some((q) => q.some(hasDirection)) ? api.RdfVersion.RDF_1_2_BASIC : api.RdfVersion.RDF_1_1;
   const rdfjs = expected.map((group) => group.map((q) => api.DataFactory.quad(...q.map((t) => rdfjsTerm(t, api.DataFactory)))));
   const writeOwn = () => writeJelly(input, { messages, maxNameTableSize: 4096, maxPrefixTableSize: 256, maxDatatypeTableSize: 32 });
   const writeOther = () => {
@@ -84,7 +98,7 @@ async function compare(workload, api, warmups, iterations) {
       lookup: { maxNames: 4096, maxPrefixes: 256, maxDatatypes: 32 },
       streamType: messages ? api.RdfStreamType.MESSAGES : api.RdfStreamType.FLAT,
       physicalType: named ? api.PhysicalStreamType.QUADS : api.PhysicalStreamType.TRIPLES,
-      rdfVersion: api.RdfVersion.RDF_1_1,
+      rdfVersion,
     });
     if (messages) for (const group of rdfjs) writer.addMessage(group);
     else writer.addQuads(rdfjs[0]);
@@ -126,36 +140,71 @@ async function compare(workload, api, warmups, iterations) {
     const middle = Math.floor(iterations / 2);
     const [ownMs, otherMs] = sorted.map((values) => (values[middle] + values[Math.floor((iterations - 1) / 2)]) / 2);
     console.log(`${name} | ${phase} | ${ownMs.toFixed(2)} ms | ${otherMs.toFixed(2)} ms | ${(otherMs / ownMs).toFixed(2)}×`);
+    results.push({ name, phase, ratio: otherMs / ownMs });
+  }
+}
+
+// The geometric mean of the throughput ratios of each kind of operation.
+function summary() {
+  const phases = [...new Set(results.map((r) => r.phase))];
+  if (!results.length || new Set(results.map((r) => r.name)).size < 2) return;
+  console.log('Operation | workloads | geometric mean of eyemind throughput / rdfjs-jelly');
+  for (const phase of phases) {
+    const ratios = results.filter((r) => r.phase === phase).map((r) => r.ratio);
+    const mean = Math.exp(ratios.reduce((sum, r) => sum + Math.log(r), 0) / ratios.length);
+    console.log(`${phase} | ${ratios.length} | ${mean.toFixed(2)}×`);
   }
 }
 
 async function main() {
   const { values } = parseArgs({ options: {
-    rdfjs: { type: 'string' }, case: { type: 'string' }, messages: { type: 'string' },
+    rdfjs: { type: 'string' }, case: { type: 'string', multiple: true }, messages: { type: 'string' }, riverbench: { type: 'string' },
     warmups: { type: 'string', default: '2' }, iterations: { type: 'string', default: '5' }, help: { type: 'boolean' },
   } });
   if (values.help) { console.log(USAGE); return; }
-  const { rdfjs, case: selected } = values;
+  const rdfjs = values.rdfjs ?? join(CACHE, 'rdfjs-jelly', RDFJS_ENTRY);
+  values.riverbench ??= existsSync(join(CACHE, 'riverbench')) ? join(CACHE, 'riverbench') : undefined;
+  if (!existsSync(rdfjs)) throw new Error(`there is no rdfjs-jelly at ${rdfjs}; run npm run sync, or give --rdfjs`);
   const iterations = Number(values.iterations), warmups = Number(values.warmups);
-  if (!rdfjs || !Number.isSafeInteger(iterations) || iterations < 1 || !Number.isSafeInteger(warmups) || warmups < 0 ||
-      (selected && !['airports', 'osm-messages'].includes(selected))) throw new Error(USAGE);
+  if (!Number.isSafeInteger(iterations) || iterations < 1 || !Number.isSafeInteger(warmups) || warmups < 0) throw new Error(USAGE);
+  // RDF message fixtures in Jelly, such as the RiverBench jelly_10K.jelly.gz
+  // distributions, each saved as DIR/NAME.jelly.gz.
+  const river = values.riverbench ? readdirSync(values.riverbench).filter((f) => f.endsWith('.jelly.gz')).sort()
+    .map((f) => [basename(f, '.jelly.gz'), join(values.riverbench, f)]) : [];
+  const names = ['airports', 'osm-messages', ...river.map(([name]) => name)];
+  const unknown = (values.case ?? []).filter((name) => !names.includes(name));
+  if (unknown.length) throw new Error(`unknown workload ${unknown.join(', ')}; the workloads are ${names.join(', ')}`);
+  const selected = (name) => !values.case || values.case.includes(name);
   const module = resolve(rdfjs);
   const api = await import(pathToFileURL(module));
   const { version } = JSON.parse(readFileSync(resolve(dirname(module), '../package.json'), 'utf8'));
   console.log(`${process.version} on ${cpus()[0].model}, ${warmups} warmups and ${iterations} measured runs per codec`);
   console.log(`rdfjs-jelly ${version}`);
   console.log('Workload | Operation | eyemind median | rdfjs-jelly median | eyemind throughput / rdfjs-jelly');
-  if (!selected || selected === 'airports') {
+  if (selected('airports')) {
     const file = new URL('examples/data/scheduled-airports-rq.ttl', ROOT);
     const input = neutralQuads(parseRdf(readFileSync(file, 'utf8')).quads);
     await compare({ name: 'airports', input, messages: false }, api, warmups, iterations);
   }
-  if (!selected || selected === 'osm-messages') {
-    const file = values.messages ?? resolve(dirname(module), '../example/osm-dk-10k.jelly.gz');
+  const messageCases = [['osm-messages', values.messages ?? resolve(dirname(module), '../example/osm-dk-10k.jelly.gz')], ...river];
+  for (const [name, file] of messageCases) {
+    if (!selected(name)) continue;
     const legacy = gunzipSync(readFileSync(file));
-    const input = new api.Parser().parseMessages(legacy).map((group) => Array.from(group, neutralQuad));
-    await compare({ name: 'osm-messages', input, messages: true, legacy }, api, warmups, iterations);
+    let input;
+    try {
+      input = new api.Parser().parseMessages(legacy).map((group) => Array.from(group, neutralQuad));
+    } catch (error) {
+      // A fixture rdfjs-jelly cannot read, such as an RDF-star stream of
+      // Jelly-RDF 1.0, is read by eyemind, and only the 1.2 codecs compared.
+      console.log(`${name}: rdfjs-jelly cannot read the fixture (${error.message}); comparing Jelly 1.2 only`);
+      input = readJelly(legacy).frames;
+      await compare({ name, input, messages: true }, api, warmups, iterations);
+      continue;
+    }
+    await compare({ name, input, messages: true, legacy }, api, warmups, iterations);
+    globalThis.gc?.();
   }
+  summary();
 }
 
 main().catch((error) => { console.error(error.message); process.exitCode = 1; });

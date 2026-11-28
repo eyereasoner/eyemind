@@ -12,6 +12,7 @@ import { rdfmCases, RDFM_PATH, RDFM_SOURCE } from '../test/rdf-messages.js';
 import { jsonLdCases, JSONLD_MANIFESTS, JSONLD_PATHS, JSONLD_SOURCE } from '../test/jsonld.js';
 import { jellyCases, JELLY_PATH, JELLY_SOURCE } from '../test/jelly.js';
 import { sparqlCases, SPARQL_MANIFESTS } from '../test/sparql.js';
+import { syncBenchmarks } from './sync-bench.js';
 import { syncNotation3Tests } from './sync-notation3tests.js';
 import { cacheFiles, cachePaths, readCachedSuites, recordUpstream, writeInventory } from './test-cache.js';
 import { readZip } from './zip.js';
@@ -28,9 +29,11 @@ const help = `Usage: npm run sync [-- OPTIONS]
 Refresh notation3tests, W3C RDF, SPARQL query, SPARQL 1.2 RL, SHACL 1.2,
 JSON-LD, MobiBench, the Logical English 2 examples, the RDF Messages tests
 and the Jelly-RDF tests from upstream,
-and the offline QUDT unit catalog of --qudt from the latest QUDT release.
+the offline QUDT unit catalog of --qudt from the latest QUDT release, and
+the inputs of the Jelly codec benchmark: the latest rdfjs-jelly, built with
+npm ci, and RiverBench message streams.
 Shows counts, revisions and changes compared with the local cache and catalog.
-Requires Git and network access. Optional local Git checkouts:
+Requires Git, npm and network access. Optional local Git checkouts:
   --notation3tests PATH    notation3tests repository
   --w3c-rdf PATH           w3c/rdf-tests repository, for RDF and SPARQL
   --w3c-sparql-rl PATH     w3c/data-shapes repository
@@ -413,6 +416,8 @@ export async function main(argv) {
   await syncTestSuites({ checkouts: suites });
   console.log('Syncing the QUDT unit catalog...');
   syncQudtCatalog({ checkout: qudt ?? null });
+  console.log('Syncing the Jelly benchmark inputs...');
+  await syncBenchmarks();
   console.log('Run npm test to check the refreshed suites and catalog and update their EARL reports.');
   return 0;
 }

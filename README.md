@@ -895,10 +895,10 @@ npm test                                              # unit, examples, conforma
 npm test -- -k skolem                                 # only tests whose line contains "skolem"
 EYEMIND_PROPERTY_SCALE=20 npm test -- -k properties   # deeper generated tests
 node tools/update-examples.js                         # regenerate example artifacts after an intended change
-npm run sync                                          # refresh the cached upstream test suites and the QUDT catalog
+npm run sync                                          # refresh the cached upstream suites, QUDT catalog and benchmark inputs
 node conformance/run.js --command "my-eyemind"        # test a Logic Script implementation
 node le-conformance/run.js --command "my-le"          # test a Logical English implementation
-npm run bench                                         # the RDF reasoning benchmark; see bench/README.md
+npm run bench                                         # the RDF reasoning and Jelly codec benchmarks; see bench/README.md
 ./release patch "Describe the changes"                # test, tag and publish a release
 ```
 

@@ -165,7 +165,10 @@ goals, and keep error messages specific and user-facing text direct.
   N3 and SRL examples and their saved artifacts live in `examples/`.
 - `bench/`: deterministic OWL 2 RL, SKOS, QUDT and SHACL workloads
   (`workloads.js`) and a runner (`run.js`) that times any reasoner through a
-  command adapter and compares its conclusions; `bench/README.md` describes it.
+  command adapter and compares its conclusions, then runs `jelly.js`, which
+  compares the Jelly codecs with rdfjs-jelly on RiverBench message streams;
+  `bench/README.md` describes both and keeps their sample results.
+  `npm run bench` runs both suites.
 - `tools/`: `update-examples.js` regenerates the example artifacts,
   `corpus.js` evaluates the corpus, `version.js` syncs the version,
   `notation3tests.js` scores the Notation3 test suite, `shacltests.js` scores
@@ -177,7 +180,10 @@ goals, and keep error messages specific and user-facing text direct.
   test caches and records their revisions, and regenerates
   `src/qudt-catalog.js` from the latest QUDT release with `qudt-catalog.js`;
   `sync-notation3tests.js` also
-  refreshes Notation3's remote document fixtures. `zip.js` reads the
+  refreshes Notation3's remote document fixtures. `sync-bench.js`, also run by
+  `npm run sync`, fetches the Jelly benchmark inputs into `.cache/bench-jelly/`:
+  the latest rdfjs-jelly, built with `npm ci`, and the RiverBench streams.
+  `zip.js` reads the
   MobiBench archive; `test-cache.js` checks the cache inventory. `npm test` reuses `.cache/` or creates it when incomplete;
   creating or refreshing it needs Git and network access. Never vendor the
   upstream suites into Git.
