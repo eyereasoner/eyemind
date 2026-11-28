@@ -63,8 +63,8 @@ program, a JavaScript library and a browser application.
 
 ## Why eyemind?
 
-Logic Script (LS) is the assembler level for rule languages. N3, SRL, Logical
-English and the OWL 2 RL, SKOS, QUDT, SHACL and ODRL profiles of RDF 1.2 keep
+Logic Script (LS) is the assembler level for rule languages. N3, SRL, SPARQL
+queries, Logical English and the OWL 2 RL, SKOS, QUDT, SHACL and ODRL profiles of RDF 1.2 keep
 their own syntax and meaning, and compile to ordinary LS programs that one
 engine runs and one checker verifies. A new language gets reasoning and
 checkable proofs as soon as it compiles to LS.
@@ -858,6 +858,7 @@ Further entry points serve applications built on the formats and profiles:
 | `eyemind/formats` | `loadInputs(inputs, io, options)` and `loadMessageReasoner(inputs, io, options)`, the command line's loading of `[text, name]` inputs with the options of the RDF profiles, such as `{ qudt: true, shaclIn, shaclOut }` |
 | `eyemind/cli` | `main(argv, io)`, the command line itself, with `io` as in `eyemind/node` |
 | `eyemind/qudt` | `unitConversion(from, to)` and `quantityKinds(unit)`, from the QUDT catalog of `--qudt` |
+| `eyemind/sparql` | `loadSparql(text, { data, base, load })`, a SPARQL 1.2 query compiled over RDF quads with its `nativeProgram`; `sparqlResult(loaded.query, run(loaded.nativeProgram))` gives its rows, boolean or triples, and `writeSparql(loaded.query, result, { format })` its results |
 
 `unitConversion` takes two QUDT unit IRIs and returns `{ scale, offset,
 dimensionVector, sharedQuantityKinds }`, where a value in the second unit is

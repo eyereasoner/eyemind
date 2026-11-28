@@ -39,8 +39,9 @@ engine runs it and one checker verifies its proofs.
 
 This pays off twice. A new language does not need its own engine to get
 reasoning and checkable proofs; it only needs a compiler to LS. And because
-every conclusion lands in the same language, an N3 rule, a SPARQL rule and a
-sentence in Logical English can be checked the same way.
+every conclusion lands in the same language, an N3 rule, a SPARQL rule, the
+answer to a SPARQL query and a sentence in Logical English can be checked the
+same way.
 
 ## Small rules, sure conclusions
 
@@ -197,8 +198,8 @@ cheap. Evidence is not.
 
 ## The art, in seven maxims
 
-1. **Keep your language; share the assembler.** N3, SPARQL RL and Logical
-   English already compile to LS, and any rule language that does gets the
+1. **Keep your language; share the assembler.** N3, SPARQL RL, SPARQL
+   queries and Logical English already compile to LS, and any rule language that does gets the
    same engine and checker.
 2. **State facts and rules, not procedures.** Say what is true; let the
    reasoner work out what follows.

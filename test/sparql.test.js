@@ -197,6 +197,12 @@ export const tests = {
     assert.equal(sparqlResult(compiled.query, result).rows.length, 2);
   },
 
+  async 'the eyemind/sparql entry point compiles, runs and writes a query'() {
+    const sparql = await import('eyemind/sparql');
+    const loaded = sparql.loadSparql(`${P}ASK { :a :p 1 }`, { data: parseRdf(DATA, { format: 'turtle', scope: 'data' }).quads });
+    assert.equal(sparql.sparqlResult(loaded.query, run(loaded.nativeProgram)).boolean, true);
+  },
+
   'the command line runs a .rq query over RDF data and checks its proof'() {
     const dir = mkdtempSync(join(tmpdir(), 'eyemind-sparql-'));
     writeFileSync(join(dir, 'data.ttl'), DATA);

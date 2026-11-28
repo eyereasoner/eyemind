@@ -112,15 +112,19 @@ goals, and keep error messages specific and user-facing text direct.
   `examples/output/`,
   `examples/proof/` and `examples/check/` hold each one's saved conclusions,
   proof and check report; `examples/deck/` a card deck per example. Outputs
-  use the input format’s default (`.js`, `.n3`, `.le` or `.ttl`; `.txt` for the text
+  use the input format’s default (`.js`, `.n3`, `.le`, `.ttl`, or `.srj` for a SPARQL query; `.txt` for the text
   report); proofs and check reports are `.js` for every example. Every file of an example is named after the example, and the
-  name of an N3 or SRL example ends in `-n3` or `-srl`: `socrates.js`,
+  name of an N3, SRL or SPARQL query example ends in `-n3`, `-srl` or `-rq`: `socrates.js`,
   `socrates-n3.n3` and `socrates-srl.srl` with
   `data/annotation-n3.ttl`, `output/socrates-srl.ttl`,
   `proof/socrates-n3.js`, `check/socrates-n3.js` and
   `deck/socrates-n3.md`. TriG joins N3 as quoted `graph:content` formulas.
   Logical English examples use `name-le.le` for sources and conclusions,
   and `name-le.js` for compiled programs, proofs and check reports.
+  SPARQL query examples use `name-rq.rq`, with their data in
+  `examples/data/name-rq.ttl` and their SPARQL JSON results in
+  `output/name-rq.srj`; a profile flag in the manifest entry, such as
+  `owl2rl`, runs the query on that profile's entailments.
   RDF Message examples keep their logs in `examples/data/`; payloads are
   quoted `log:nameOf` formulas. Replay has proofs and check reports;
   `--stream-messages` runs each message independently. A manifest entry with
