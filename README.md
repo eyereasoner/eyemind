@@ -18,7 +18,7 @@ program, a JavaScript library and a browser application.
 - [Specification](https://eyereasoner.github.io/eyemind/LS-SPEC): the
   language, the proof format and how a proof is checked.
 - [Logic Script conformance](https://eyereasoner.github.io/eyemind/conformance/)
-  has 1247 Logic Script cases, including proof checking.
+  has 1248 Logic Script cases, including proof checking.
   [Run LS in your browser](https://eyereasoner.github.io/eyemind/playground/conformance).
 - [Logical English conformance](https://eyereasoner.github.io/eyemind/le-conformance/)
   has 599 Logical English cases for the LE reference.
