@@ -203,8 +203,8 @@ export const tests = {
     assert.equal(ordinary.code, 0, ordinary.stderr);
     assert.doesNotMatch(ordinary.stdout, /canHappen|EvaluationReport/);
     assert.equal(cli(['--odrl'], INPUT).code, 0);
-    assert.match(cli(['--odrl', '--stream-messages', 'examples/handicap-card.ttl']).stderr, /cannot be combined/);
-    assert.match(cli(['--odrl', 'examples/handicap-card.ttl', 'examples/socrates.js']).stderr, /takes one Turtle snapshot/);
+    assert.match(cli(['--odrl', '--stream-messages', 'examples/handicap-card.ttl']).stderr, /needs an RDF Message Log/);
+    assert.match(cli(['--odrl', 'examples/handicap-card.ttl', 'examples/socrates.js']).stderr, /not rules or queries/);
     assert.match(cli(['--odrl'], '@prefix : <http://e/>. :s :p :o.').stderr, /eval:Evaluation/);
   },
 
@@ -240,6 +240,25 @@ export const tests = {
     assert.deepEqual(decisions(combined(category, { skos: true })), BASELINE);
     assert.match(cli(['--odrl', '--owl2rl', 'examples/handicap-card.ttl', 'examples/research-snapshot-odrl.ttl']).stderr, /takes one Turtle snapshot/);
     assert.match(cli(['--odrl', '--owl2rl', '--shacl-out', 'examples/shape-planning-owl2rl-shacl-out.ttl', 'examples/handicap-card.ttl']).stderr, /cannot be combined with --shacl-in or --shacl-out/);
+  },
+
+  'a snapshot is the union of its RDF inputs, and each streamed message joins them'() {
+    // The policies in one file and the evaluation, requests and states in
+    // another decide as the one snapshot does.
+    const split = INPUT.indexOf(':evaluation a eval:Evaluation');
+    assert.ok(split > 0);
+    const prefixes = INPUT.slice(0, INPUT.indexOf('\n\n', INPUT.lastIndexOf('@prefix')));
+    const union = loadInputs([[INPUT.slice(0, split), 'policies.ttl'], [`${prefixes}\n${INPUT.slice(split)}`, 'requests.ttl']], null, { odrl: true });
+    assert.deepEqual(decisions(run(union.program, { proof: true })), BASELINE);
+    // Each message of a log is a snapshot with the background.
+    const streamed = cli(['--odrl', '--stream-messages', 'examples/research-requests-odrl.ttl', 'examples/data/research-requests-odrl.jelly']);
+    assert.equal(streamed.code, 0, streamed.stderr);
+    const decided = [...streamed.stdout.matchAll(/^:(\w+) eval:decision eval:(\w+) \.$/gm)].map(([, request, status]) => `${request} ${status}`);
+    assert.deepEqual(decided, ['ready Allowed', 'pending Undetermined', 'marketing NotApplicable']);
+    assert.match(cli(['--odrl', 'examples/research-requests-odrl.ttl', 'examples/data/research-requests-odrl.jelly']).stderr,
+      /reads an RDF Message Log one message at a time, with --stream-messages/);
+    assert.match(cli(['--odrl', '--owl2rl', '--stream-messages', 'examples/research-requests-odrl.ttl', 'examples/data/research-requests-odrl.jelly']).stderr,
+      /--odrl with --owl2rl cannot be combined with --stream-messages/);
   },
 
   'policy strings stay data in the generated JavaScript'() {

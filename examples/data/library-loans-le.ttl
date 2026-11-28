@@ -1,0 +1,16 @@
+# Three loans of the library: one returned on time, one still out and past
+# its due date, and one still out but not yet due.
+
+@prefix lib: <https://example.org/library#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+lib:ann lib:name "Ann" .
+lib:ben lib:name "Ben" .
+
+lib:loan1 lib:borrower lib:ann ;
+    lib:dueOn "2026-11-20"^^xsd:date .
+lib:loan2 lib:borrower lib:ben ;
+    lib:dueOn "2026-11-15"^^xsd:date ;
+    lib:returnedOn "2026-11-14"^^xsd:date .
+lib:loan3 lib:borrower lib:ben ;
+    lib:dueOn "2026-12-05"^^xsd:date .

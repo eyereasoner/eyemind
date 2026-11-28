@@ -58,7 +58,8 @@ goals, and keep error messages specific and user-facing text direct.
     `qudt-catalog.js` is QUDT's unit catalog, generated; never edit it.
   - `owl2rl.js`: explicit `--owl2rl` inference, including RDFS, and OWL conflict reports, compiled to standalone LS.
   - `le.js`: Logical English (`.le`) compiled to LS, and its answers as `.le` sentences; `LE-SPEC.md`
-    says what it reads of the core that LE 1.0 and Logical English 2 share.
+    says what it reads of the core that LE 1.0 and Logical English 2 share, and how
+    `the RDF properties are:` makes RDF triples, also of streamed messages, sentences of templates.
     `le-explain.js`: `--explain`, each LE answer explained in English from its checked proof.
   - `formats.js`: inputs by extension and output with `--to`. `rdf.js`:
     RDF 1.2 (Turtle, TriG, N-Triples, N-Quads) to and from eyemind terms,
@@ -83,8 +84,9 @@ goals, and keep error messages specific and user-facing text direct.
     logic profiles, with SELECT rows collected by `findall_sorted` so duplicates stay,
     and their answers as SPARQL JSON, XML, CSV and TSV results, read by
     `sparql-parser.js`, which adds query forms and group graph patterns to the SRL parser.
-  - `odrl.js`: the ODRL snapshot profile enabled by `--odrl`, compiling one Turtle input
-    with policies, requests and SOTW into LS validation and evaluation rules; with
+  - `odrl.js`: the ODRL snapshot profile enabled by `--odrl`, compiling a snapshot of
+    policies, requests and SOTW, one Turtle input or the union of the RDF inputs, and
+    with `--stream-messages` each message with the others, into LS validation and evaluation rules; with
     RDF profiles, `rdf-logic.js` adds them as `odrlProfileRules` over the entailed graph.
     `dpv.js`: DPV category rules over SKOS `broader` and `narrower` links, used by
     `odrl.js`.

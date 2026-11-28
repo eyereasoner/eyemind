@@ -1,0 +1,20 @@
+% message 1
+% query granted
+ex:request1 is granted.
+
+% query refused
+% no answers
+
+% message 2
+% query granted
+% no answers
+
+% query refused
+ex:request2 is refused.
+
+% message 3
+% query granted
+ex:request3 is granted.
+
+% query refused
+ex:request4 is refused.

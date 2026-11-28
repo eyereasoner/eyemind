@@ -328,7 +328,9 @@ for (const entry of MANIFEST) {
     // are lines of its saved output.
     tests[`${name} deck displayed conclusions agree with its output`] = () => {
       const saved = new Set(savedTurtle(entry).split('\n'));
-      const lines = blocks(section(deck(name), 'What eyemind concludes'), 'turtle').flatMap((block) => block.split('\n')).filter(Boolean);
+      // Logical English answers are text, other conclusions Turtle.
+      const language = artifactPath('output', entry).endsWith('.le') ? 'text' : 'turtle';
+      const lines = blocks(section(deck(name), 'What eyemind concludes'), language).flatMap((block) => block.split('\n')).filter(Boolean);
       assert.ok(lines.length, `${name}: no displayed conclusions checked`);
       for (const line of lines) assert.ok(saved.has(line), `${name}: ${line}`);
     };
@@ -419,7 +421,7 @@ for (const entry of MANIFEST) {
           const saved = explicitFormat === 'jelly' ? readFileSync(artifactPath('output', entry), 'latin1')
             : args.includes('--stream-messages') ? savedTurtle(entry) : readFileSync(artifactPath('output', entry), 'utf8');
           if (explicitFormat === 'jelly') assert.equal(result.stdout, saved);
-          else if (args.includes('--stream-messages')) {
+          else if (args.includes('--stream-messages') && !artifactPath('output', entry).endsWith('.le')) {
             const triples = (text) => parseN3(text).triples.map((t) => tripleToEyemind(t).map((term) => write(term)));
             assert.deepEqual(triples(result.stdout), triples(saved));
           } else if (explicitFormat === 'turtle' && args.some((arg) => compiled.has(arg))) {

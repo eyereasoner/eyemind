@@ -861,6 +861,14 @@
     "description": "A tour operator's ODRL cancellation terms as a snapshot, with SHACL checking the state of the world it reads"
   },
   {
+    "name": "research-requests-odrl",
+    "files": ["research-requests-odrl.ttl", "data/research-requests-odrl.jelly"],
+    "output": "ttl",
+    "odrl": true,
+    "stream_messages": true,
+    "description": "Research requests streamed as Jelly each get an ODRL report against policies in a Turtle background: one allowed, one awaiting duty evidence, one not applicable"
+  },
+  {
     "name": "people-owl2rl",
     "files": ["people-owl2rl.ttl"],
     "output": "ttl",
@@ -1044,5 +1052,16 @@
     "name": "pythagoras-le",
     "files": ["pythagoras-le.le"],
     "description": "The Pythagorean theorem sorts triangles into right-angled, acute and obtuse, finds whole hypotenuses, and generates and counts primitive triples with Euclid's formula"
+  },
+  {
+    "name": "library-loans-le",
+    "files": ["library-loans-le.le", "data/library-loans-le.ttl"],
+    "description": "Logical English rules over a library's loans in RDF find the overdue loan and the member to remind, with RDF dates and names"
+  },
+  {
+    "name": "badge-requests-le",
+    "files": ["badge-requests-le.le", "data/badge-requests-le.ttl", "data/badge-requests-le.jelly"],
+    "stream_messages": true,
+    "description": "Badge requests streamed as Jelly are granted or refused, message by message, by Logical English rules that compare clearances with department requirements"
   }
 ]

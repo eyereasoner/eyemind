@@ -1,0 +1,45 @@
+% A library keeps its loans as RDF: who borrowed what, when each loan is due
+% and when it came back. Rules in Logical English decide which loans are
+% overdue on a day and whom to remind, by name.
+% It concludes that one of three loans is overdue on 28 November 2026, and
+% that Ann gets the reminder.
+% Shows Logical English rules over RDF data: "the RDF properties are:" binds
+% templates to properties, IRIs are prefixed names, xsd:date literals are
+% dates and strings are text.
+
+the prefixes are:
+    lib is https://example.org/library#.
+
+the templates are:
+    *a loan* is borrowed by *a member*,
+    *a loan* is due on *a date*,
+    *a loan* is returned on *a date*,
+    *a member* is called *a name*,
+    *a loan* is overdue on *a date*,
+    *a name* gets a reminder on *a date*.
+
+the RDF properties are:
+    *a loan* is borrowed by *a member* is lib:borrower.
+    *a loan* is due on *a date* is lib:dueOn.
+    *a loan* is returned on *a date* is lib:returnedOn.
+    *a member* is called *a name* is lib:name.
+
+the knowledge base loans includes:
+
+% A loan is overdue after its due date until it is returned.
+a loan is overdue on a day
+    if the loan is due on a due date
+    and the day is after the due date
+    and it is not the case that
+        the loan is returned on a return date.
+
+a name gets a reminder on a day
+    if a loan is overdue on the day
+    and the loan is borrowed by a member
+    and the member is called the name.
+
+query overdue is:
+    which loan is overdue on 2026-11-28.
+
+query reminders is:
+    which name gets a reminder on 2026-11-28.

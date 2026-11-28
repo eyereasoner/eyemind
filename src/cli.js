@@ -178,7 +178,7 @@ export function main(argv, io) {
     if (files.filter((file) => file === '-').length > 1) throw new UsageError('stdin can only be read once');
     if (streamMessages) {
       const profiles = RDF_PROFILES.filter((p) => rdfLogic[p]);
-      if (odrl) throw new UsageError('--odrl cannot be combined with --stream-messages');
+      if (odrl && profiles.length) throw new UsageError(`--odrl with ${profiles.map((p) => '--' + p).join(' ')} cannot be combined with --stream-messages`);
       if (proofFile !== null || options.proof || proveAndCheck || unused || (printProgram && !profiles.length)) {
         throw new UsageError('--stream-messages cannot be combined with --proof, --check-proof, --prove-and-check or --unused, ' +
           'nor with --program without an RDF logic profile; replay the whole log to prove its conclusions');
@@ -215,7 +215,9 @@ export function main(argv, io) {
           // Each result is serialized separately; keep its blank labels
           // distinct without retaining nodes from previous messages.
           blankNodePrefix: `m${++messageNumber}_`,
-          messageInputs: new Map([[name === '-' ? '<stdin>' : name, replay]]),
+          // Logical English and ODRL read the message's own quads.
+          messageInputs: new Map([[name === '-' ? '<stdin>' : name, { ...replay, messages: [message] }]]),
+          messageIndex: message.index,
           readFile: (path) => path === name ? '' : inputs.find(([p]) => p === path)?.[1] ?? io.readFile(path),
           stdin: () => name === '-' ? '' : io.stdin(),
         }),
@@ -282,6 +284,8 @@ export function main(argv, io) {
     const written = options.proof ? result.proof : writeConclusions(loaded, result, {
       format: format ?? (goals.length ? 'eyemind' : defaultFormat(loaded.kind)), all, blankNodePrefix: io.blankNodePrefix,
     });
+    // The answers of each streamed message say which message they are of.
+    if (io.messageIndex !== undefined && (format ?? defaultFormat(loaded.kind)) === 'le' && !options.proof) stdout(`${io.messageIndex > 1 ? '\n' : ''}% message ${io.messageIndex}\n`);
     stdout(written ?? result.stdout);
     if (stats) stderr(`${JSON.stringify(result.stats)}\n`);
     return result.haltCode || 0;

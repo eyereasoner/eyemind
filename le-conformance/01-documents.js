@@ -376,3 +376,85 @@ conformance("LE: reject dynamic sections", [
   stderr("nonempty"),
   stdout([]),
 ])
+
+conformance("LE: RDF triples of a bound property state sentences of its template", [
+  spec("LE-SPEC.rdf-data"),
+  args("program.le data.ttl"),
+  file("program.le", [
+    "the prefixes are:",
+    "    ex is https://example.org/.",
+    "the templates are:",
+    "    *a bird* nests in *a place*,",
+    "    *a bird* is ringed on *a date*,",
+    "    *a bird* is named *a name*,",
+    "    *a bird* is watched.",
+    "the RDF properties are:",
+    "    *a bird* nests in *a place* is ex:nestsIn.",
+    "    *a bird* is ringed on *a date* is ex:ringedOn.",
+    "    *a bird* is named *a name* is ex:name.",
+    "the knowledge base birds includes:",
+    "a bird is watched if the bird nests in ex:dunes and the bird is ringed on a date and the date is after 2026-01-01.",
+    "query watched is: which bird is watched.",
+    "query names is: which bird is named which name.",
+  ]),
+  file("data.ttl", [
+    "@prefix ex: <https://example.org/> .",
+    "@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .",
+    "ex:tern ex:nestsIn ex:dunes ; ex:ringedOn \"2026-05-02\"^^xsd:date ; ex:name \"Tess\"@en .",
+    "ex:gull ex:nestsIn ex:dunes ; ex:ringedOn \"2025-05-02\"^^xsd:date .",
+  ]),
+  stderr("empty"),
+  stdout([
+    "% query watched",
+    "ex:tern is watched.",
+    "",
+    "% query names",
+    "ex:tern is named Tess.",
+  ]),
+])
+
+conformance("LE: each streamed RDF Message is the RDF data of its own run", [
+  spec("LE-SPEC.rdf-data"),
+  args("--stream-messages program.le log.ttl"),
+  file("program.le", [
+    "the prefixes are:",
+    "    ex is https://example.org/.",
+    "the templates are: *a bird* nests in *a place*.",
+    "the RDF properties are:",
+    "    *a bird* nests in *a place* is ex:nestsIn.",
+    "query nesting is: which bird nests in which place.",
+  ]),
+  file("log.ttl", [
+    "VERSION \"1.2-messages\"",
+    "PREFIX ex: <https://example.org/>",
+    "ex:tern ex:nestsIn ex:dunes .",
+    "MESSAGE",
+    "ex:gull ex:nestsIn ex:harbour .",
+  ]),
+  stderr("empty"),
+  stdout([
+    "% message 1",
+    "% query nesting",
+    "ex:tern nests in ex:dunes.",
+    "",
+    "% message 2",
+    "% query nesting",
+    "ex:gull nests in ex:harbour.",
+  ]),
+])
+
+conformance("LE: a prefixed name needs its prefix declared", [
+  spec("LE-SPEC.rdf-data"),
+  args("program.le"),
+  exit(1),
+  file("program.le", [
+    "the prefixes are:",
+    "    ex is https://example.org/.",
+    "the templates are: *a bird* nests in *a place*.",
+    "the knowledge base birds includes:",
+    "zz:tern nests in ex:dunes.",
+    "query nesting is: which bird nests in which place.",
+  ]),
+  stderr("nonempty"),
+  stdout([]),
+])

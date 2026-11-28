@@ -117,13 +117,17 @@ const DATE_TIME = /^\d{4}-\d{2}-\d{2}[T:]\d{2}(?::\d{2}){1,2}(?:\.\d+)?(?:Z|[+-]
 // A web address is a name up to white space, without a final full stop or
 // comma, so that it can end a sentence.
 const ADDRESS = /^[a-z][a-z0-9+.-]*:\/\/\S*[^\s.,;:]/i;
+// A prefixed name such as ex:worksFor, in a document that declares prefixes.
+const PREFIXED = /^[A-Za-z][\w-]*:[\p{L}\p{N}_](?:[\p{L}\p{N}_.-]*[\p{L}\p{N}_-])?/u;
+const LOCAL_NAME = /^[\p{L}\p{N}_](?:[\p{L}\p{N}_.-]*[\p{L}\p{N}_-])?$/u;
+const PREFIXES_SECTION = /^[ \t]*the[ \t]+prefixes[ \t]+are[ \t]*:/im;
 // Numbers may group thousands with commas, as in 1,000,000.
 const NUMBER = /^(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?(?:[eE][+-]?\d+)?(?![\p{L}\p{N}_])/u;
 const SYMBOLS = ['\\==', '>=', '=<', '<=', '==', '!=', '\\=', '//'];
 
 // Tokens carry their line, the indentation of that line (a tab counts four
 // spaces, as LE's editor shows it) and whether they begin it.
-function tokenize(text, file) {
+function tokenize(text, file, prefixed = false) {
   const tokens = [];
   let line = 1, indent = 0, bol = true, pos = 0;
   const fail = (message) => { throw new EyemindError(`${file}: line ${line}: Logical English: ${message}`); };
@@ -152,6 +156,8 @@ function tokenize(text, file) {
       token = { text: DESIGNATOR.exec(tail)[0], kind: 'designator' };
     } else if (ADDRESS.test(tail)) {
       token = { text: ADDRESS.exec(tail)[0], kind: 'word' };
+    } else if (prefixed && PREFIXED.test(tail)) {
+      token = { text: PREFIXED.exec(tail)[0], kind: 'prefixed' };
     } else if (DATE_TIME.test(tail)) {
       token = { text: DATE_TIME.exec(tail)[0], kind: 'word' };
     } else if (DATE.test(tail)) {
@@ -422,6 +428,7 @@ class Compiler {
   term(tokens, scope, { type = false } = {}) {
     if (!tokens.length) return null;
     const [first] = tokens;
+    if (tokens.length === 1 && first.kind === 'prefixed') return st('iri', iriOf(first, this.prefixes ?? {}, (m) => this.error(m, first.line)));
     if (tokens.length === 1 && (first.kind === 'string' || first.kind === 'value')) return first.value;
     if (tokens.length === 1 && first.kind === 'date') return st('date', ...first.value);
     if (tokens.length === 1 && first.kind === 'number') return first.value;
@@ -1145,6 +1152,18 @@ function sections(tokens, file) {
       i += 4;
       continue;
     }
+    // eyemind's RDF sections: the prefixes of IRIs, and the templates whose
+    // sentences RDF triples of a property state.
+    if (startsWith(tokens, ['the', 'prefixes', 'are', ':'], i)) {
+      section = { kind: 'prefixes' };
+      i += 4;
+      continue;
+    }
+    if (startsWith(tokens, ['the', 'rdf', 'properties', 'are', ':'], i)) {
+      section = { kind: 'properties' };
+      i += 5;
+      continue;
+    }
     // An ontology states what kinds of thing are kinds of other things.
     if (startsWith(tokens, ['the', 'ontology', 'is', ':'], i)) {
       section = { kind: 'ontology' };
@@ -1260,6 +1279,8 @@ function sections(tokens, file) {
       for (const part of parts) out.push(['template', section.functions ? 'function' : null, part, part[0].line]);
     } else if (section.kind === 'constants') {
       out.push(['constant', null, sentence, line]);
+    } else if (section.kind === 'prefixes' || section.kind === 'properties') {
+      out.push([section.kind === 'prefixes' ? 'prefix' : 'property', null, sentence, line]);
     } else if (section.kind === 'query') {
       out.push(['query', section.name, sentence, line]);
       section = { kind: 'after query' };
@@ -1312,11 +1333,14 @@ const IGNORED = ['memorable', 'memoised', 'memoized', 'cached', 'undefined', 'sc
 const ASSUMABLE = ['assumable', 'unknown', 'assumed', 'judged', 'open textured', 'evaluative'];
 
 // io.readFile reads an included file. The paths of an included file's own
-// includes are relative to it; a chain of includes stops at five.
-export function compileLe(inputs, io = null) {
+// includes are relative to it; a chain of includes stops at five. data holds
+// RDF quads, eyemind terms (rdf.js) from source: each triple whose property
+// "the RDF properties are:" binds to a template states a sentence of it.
+export function compileLe(inputs, io = null, { data = [], source = 'RDF data' } = {}) {
   const items = [], read = new Set();
+  const prefixed = inputs.some(([text]) => PREFIXES_SECTION.test(String(text)));
   const load = (text, file, keep, depth) => {
-    for (const item of sections(tokenize(String(text), file), file)) {
+    for (const item of sections(tokenize(String(text), file, prefixed || PREFIXES_SECTION.test(String(text))), file)) {
       if (item[0] === 'include') {
         const [, kind, names, line] = item;
         const fail = (message) => { throw new EyemindError(`${file}: line ${line}: Logical English: ${message}`); };
@@ -1336,7 +1360,7 @@ export function compileLe(inputs, io = null) {
           read.add(path);
           // A Prolog resource gives its facts and rules.
           if (path.endsWith('.pl')) {
-            const tokens = tokenize(included, path);
+            const tokens = tokenize(included, path, prefixed);
             for (let start = 0, k = 0; k < tokens.length; k++) {
               if (tokens[k].kind !== 'stop' && tokens[k].kind !== 'end') continue;
               if (k > start) items.push(['prolog', null, tokens.slice(start, k), tokens[start].line, path]);
@@ -1414,6 +1438,35 @@ export function compileLe(inputs, io = null) {
     if (value === null || value instanceof Var) throw new EyemindError(`${file}: line ${line}: Logical English: a constant is written "the fee is 5."`);
     constants.set(tokens.slice(0, at).map((t) => t.text.toLowerCase()).join(' '), value);
   }
+  // The prefixes of IRIs: "ex is https://example.org/."
+  const prefixes = {};
+  for (const [, , tokens, line, file] of items.filter((item) => item[0] === 'prefix')) {
+    if (tokens.length !== 3 || tokens[0].kind !== 'word' || !isWord(tokens[1], 'is') || !/^[a-z][a-z0-9+.-]*:/i.test(tokens[2].text)) {
+      throw new EyemindError(`${file}: line ${line}: Logical English: a prefix is written "ex is https://example.org/."`);
+    }
+    prefixes[tokens[0].text] = tokens[2].text;
+  }
+  // The templates RDF properties state: "*a person* works for *an
+  // organisation* is ex:worksFor." A template of two places reads the
+  // triples of its property, subject first.
+  const properties = new Map();
+  for (const [, , tokens, line, file] of items.filter((item) => item[0] === 'property')) {
+    const error = (message) => { throw new EyemindError(`${file}: line ${line}: Logical English: ${message}`); };
+    const at = tokens.findLastIndex((t) => isWord(t, 'is'));
+    if (at < 1 || at !== tokens.length - 2) error('an RDF property is written "*a person* works for *an organisation* is ex:worksFor."');
+    const property = iriOf(tokens[at + 1], prefixes, error);
+    if (property === null) error(`"${tokens[at + 1].text}" is not an IRI; write a prefixed name or a web address`);
+    const parts = readTemplate(tokens.slice(0, at), error, starred), shape = parts.map((p) => p.word ?? '*').join(' ');
+    const template = shape === '* is a *' ? { name: 'is_a', arity: 2 }
+      : templates.find((t) => t.parts.map((p) => p.word ?? '*').join(' ') === shape);
+    // A template as written, its places in asterisks without inner spaces.
+    const written = phrase(tokens.slice(0, at)).replace(/\* ([^*]*?) \*/g, '*$1*');
+    if (!template) error(`no template is "${written}"`);
+    if (template.arity !== 2) error(`an RDF property states a template of two places, not "${written}"`);
+    if (!properties.has(property)) properties.set(property, []);
+    properties.get(property).push(template.name);
+  }
+  if (data.length && !properties.size) throw new EyemindError('RDF data joins a Logical English run through "the RDF properties are:", which binds templates to properties');
   const scenarios = [];
   for (const [kind, name, , line, file] of items) {
     if (kind !== 'scenario') continue;
@@ -1450,9 +1503,10 @@ export function compileLe(inputs, io = null) {
   // rules that negate other kinds apart.
   const kinds = [];
   for (let [kind, name, tokens, line, file] of items) {
-    if (kind === 'template' || kind === 'scenario' || kind === 'constant') continue;
+    if (kind === 'template' || kind === 'scenario' || kind === 'constant' || kind === 'prefix' || kind === 'property') continue;
     const compiler = new Compiler(file, templates);
     compiler.constants = constants;
+    compiler.prefixes = prefixes;
     Object.assign(compiler, { kb: kind === 'clause' ? name : null, label: tokens.label ?? null, designators: [] });
     if (kind === 'prolog') {
       const local = new Scope();
@@ -1644,6 +1698,22 @@ export function compileLe(inputs, io = null) {
     }
     for (const h of compiler.helpers) helpers.add(h);
   }
+  // The sentences of the RDF data, in every scenario when there are any.
+  const stated = new Set();
+  for (const [s, p, o] of data) {
+    const names = p instanceof Struct && p.name === 'iri' ? properties.get(p.args[0]) : undefined;
+    if (!names) continue;
+    const args = [rdfValue(s), rdfValue(o)];
+    for (const name of names) {
+      for (const scenario of threaded ? scenarios : [null]) {
+        const head = scenario === null ? st(name, ...args) : st(name, scenario, ...args), key = javascript(head);
+        if (stated.has(key)) continue;
+        stated.add(key);
+        emit('fact', head, [], null, source);
+        if (threaded) pending.at(-1).kb = true;
+      }
+    }
+  }
   // A fact or rule may leave a variable of its conclusion open. Then no
   // earlier condition surely binds a variable, and every negation tests its
   // variables at run time.
@@ -1686,8 +1756,42 @@ export function compileLe(inputs, io = null) {
     clauses.push('// Logical English helpers.', text);
     sources.push(...loadText(text, 'Logical English helpers').sources.map((s) => Object.assign(s, { line: null, file: null })));
   }
+  // Answers write an IRI with the document's prefixes.
+  templates.prefixes = prefixes;
   return { kind: 'le', text: '// Compiled from Logical English to Logic Script.\n\n' + clauses.join('\n') + '\n',
-    program: new Program(sources), compiled: { templates, scenarios, threaded, queries, expectations, abductive } };
+    program: new Program(sources), prefixes, compiled: { templates, scenarios, threaded, queries, expectations, abductive } };
+}
+
+// The IRI a token names: a prefixed name of a declared prefix, or a web
+// address; null for any other token.
+function iriOf(token, prefixes, error) {
+  if (token.kind === 'prefixed') {
+    const at = token.text.indexOf(':'), prefix = token.text.slice(0, at);
+    if (!(prefix in prefixes)) error(`the prefix ${prefix} of ${token.text} is not declared in "the prefixes are:"`);
+    return prefixes[prefix] + token.text.slice(at + 1);
+  }
+  return token.kind === 'word' && ADDRESS.test(token.text) ? token.text : null;
+}
+
+const XSD = 'http://www.w3.org/2001/XMLSchema#';
+const INTEGER = new Set(['integer', 'long', 'int', 'short', 'byte', 'nonNegativeInteger', 'positiveInteger', 'nonPositiveInteger', 'negativeInteger',
+  'unsignedLong', 'unsignedInt', 'unsignedShort', 'unsignedByte'].map((name) => XSD + name));
+const DECIMAL = new Set(['decimal', 'double', 'float'].map((name) => XSD + name));
+
+// An RDF term as an LE value: text for a string, with or without a language
+// tag, an LE date for an xsd:date, and numbers for numeric literals. IRIs,
+// blank nodes and other literals stay the terms of rdf.js.
+function rdfValue(term) {
+  if (!(term instanceof Struct) || term.name !== 'literal' || term.args.length !== 2) return term;
+  const [lexical, kind] = term.args;
+  if (!(kind instanceof Struct) || typeof lexical !== 'string') return term;
+  if (kind.name === 'lang') return lexical;
+  const datatype = kind.args[0];
+  if (datatype === `${XSD}string`) return lexical;
+  if (datatype === `${XSD}date` && DATE.test(lexical) && lexical.length === 10) return st('date', ...DATE.exec(lexical).slice(1).map(BigInt));
+  if (INTEGER.has(datatype) && /^[+-]?\d+$/.test(lexical)) return BigInt(lexical);
+  if (DECIMAL.has(datatype) && Number.isFinite(Number(lexical)) && lexical.trim() !== '') return Number(lexical);
+  return term;
 }
 
 // The relation of a goal, as name/arity, or null for a variable.
@@ -2154,6 +2258,7 @@ export function leValue(term, templates) {
   if (typeof term === 'string') return term === EMPTY ? '[]' : term;
   if (typeof term === 'bigint' || typeof term === 'number') return write(term);
   if (term instanceof Struct) {
+    if (term.name === 'iri' && term.args.length === 1 && typeof term.args[0] === 'string') return leIri(term.args[0], templates.prefixes ?? {});
     if (term.name === 'date' && term.args.length === 3 && term.args.every((a) => typeof a === 'bigint')) {
       const [y, m, d] = term.args.map(String);
       return `${y.padStart(4, '0')}-${m.padStart(2, '0')}-${d.padStart(2, '0')}`;
@@ -2171,6 +2276,17 @@ export function leValue(term, templates) {
     }
   }
   return write(term);
+}
+
+// An IRI as a prefixed name, with the longest prefix whose remainder is a
+// local name, or as written.
+function leIri(value, prefixes) {
+  let best = null;
+  for (const [name, namespace] of Object.entries(prefixes)) {
+    if (!value.startsWith(namespace) || (best !== null && namespace.length <= prefixes[best].length)) continue;
+    if (LOCAL_NAME.test(value.slice(namespace.length))) best = name;
+  }
+  return best === null ? value : `${best}:${value.slice(prefixes[best].length)}`;
 }
 
 // The answers of a query as sentences: the query's words, with each variable

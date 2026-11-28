@@ -1,0 +1,46 @@
+% Badge readers send each request to open a department's door as an RDF
+% Message: who asks, for which department, and the clearance on their badge.
+% Rules in Logical English grant a request when the clearance meets what the
+% department requires, and refuse it otherwise.
+% It concludes, message by message, that Alice's request is granted, Bob's
+% refused, and that of the third message granted for Dave and refused for
+% Erin.
+% Shows Logical English rules over a Jelly stream of RDF Messages, each
+% message with the departments' requirements as background.
+
+the prefixes are:
+    ex is https://example.org/badges#.
+
+the templates are:
+    *a request* is made by *a person*,
+    *a request* is for *a department*,
+    *a person* has clearance *a level*,
+    *a department* requires clearance *a level*,
+    *a request* is granted,
+    *a request* is refused.
+
+the RDF properties are:
+    *a request* is made by *a person* is ex:requester.
+    *a request* is for *a department* is ex:department.
+    *a person* has clearance *a level* is ex:clearance.
+    *a department* requires clearance *a level* is ex:requiredClearance.
+
+the knowledge base badges includes:
+
+a request is granted
+    if the request is for a department
+    and the department requires clearance a minimum
+    and the request is made by a person
+    and the person has clearance a level
+    and the level >= the minimum.
+
+a request is refused
+    if the request is for a department
+    and it is not the case that
+        the request is granted.
+
+query granted is:
+    which request is granted.
+
+query refused is:
+    which request is refused.

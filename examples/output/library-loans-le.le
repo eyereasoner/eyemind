@@ -1,0 +1,5 @@
+% query overdue
+lib:loan1 is overdue on 2026-11-28.
+
+% query reminders
+Ann gets a reminder on 2026-11-28.

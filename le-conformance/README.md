@@ -1,6 +1,6 @@
 # Logical English conformance suite
 
-These 599 black-box cases test the LE dialect described by the
+These 602 black-box cases test the LE dialect described by the
 [Logical English reference](https://eyereasoner.github.io/eyemind/LE-SPEC).
 Each case gives the adapter its LE input and compares the output and exit code
 with the expected result. The adapter may translate the command line to any
@@ -25,7 +25,7 @@ its own runner and manifest.
 
 | File | Reference | Cases | What it tests |
 | --- | --- | ---: | --- |
-| [01-documents.js](https://github.com/eyereasoner/eyemind/blob/main/le-conformance/01-documents.js) | LE-SPEC.documents, LE-SPEC.templates, LE-SPEC.sentences, LE-SPEC.not-supported | 24 | Document sections, resources, template matching, variables, names and rejected syntax |
+| [01-documents.js](https://github.com/eyereasoner/eyemind/blob/main/le-conformance/01-documents.js) | LE-SPEC.documents, LE-SPEC.templates, LE-SPEC.sentences, LE-SPEC.not-supported, LE-SPEC.rdf-data | 27 | Document sections, resources, template matching, variables, names, RDF data and rejected syntax |
 | [02-rules.js](https://github.com/eyereasoner/eyemind/blob/main/le-conformance/02-rules.js) | LE-SPEC.facts-and-rules, LE-SPEC.functions, LE-SPEC.negation, LE-SPEC.embedded-prolog, LE-SPEC.compilation-to-ls | 20 | Rule grouping, ontologies, recursion, functions, negation, source scopes and Prolog |
 | [03-values.js](https://github.com/eyereasoner/eyemind/blob/main/le-conformance/03-values.js) | LE-SPEC.facts-and-rules, LE-SPEC.arithmetic-comparisons-and-built-in-templates | 21 | Aggregates, exact arithmetic, comparisons, dates and lists |
 | [04-scenarios.js](https://github.com/eyereasoner/eyemind/blob/main/le-conformance/04-scenarios.js) | LE-SPEC.scenarios-queries-and-expected-answers, LE-SPEC.abduction, LE-SPEC.flip-queries, LE-SPEC.output | 12 | Scenario isolation, expected answers, assumptions, constraints and minimal changes |

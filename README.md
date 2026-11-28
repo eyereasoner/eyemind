@@ -13,15 +13,15 @@ program, a JavaScript library and a browser application.
 - [Playground](https://eyereasoner.github.io/eyemind/playground/): run any
   example or your own program in the browser, with its proof and check report.
 - [Examples](https://eyereasoner.github.io/eyemind/examples/): the
-  184 runnable programs, each with a card deck and saved conclusions; all but
-  the three streamed examples also save proofs and check reports.
+  187 runnable programs, each with a card deck and saved conclusions; all but
+  the five streamed examples also save proofs and check reports.
 - [Specification](https://eyereasoner.github.io/eyemind/LS-SPEC): the
   language, the proof format and how a proof is checked.
 - [Logic Script conformance](https://eyereasoner.github.io/eyemind/conformance/)
   has 1248 Logic Script cases, including proof checking.
   [Run LS in your browser](https://eyereasoner.github.io/eyemind/playground/conformance).
 - [Logical English conformance](https://eyereasoner.github.io/eyemind/le-conformance/)
-  has 599 Logical English cases for the LE reference.
+  has 602 Logical English cases for the LE reference.
   [Run LE in your browser](https://eyereasoner.github.io/eyemind/playground/conformance?suite=le).
 - [Book](https://eyereasoner.github.io/eyemind/BOOK): The Art of eyemind, an
   illustrated introduction for a wide audience, and
@@ -259,7 +259,30 @@ the program reads the English as intended is a matter of the compiler.
 `--explain` writes each answer with the derivation its checked proof records,
 in English: the answer, then `because` and the conditions it rests on, each
 explained in turn below it. Several `.le` files form one document, without
-other input formats or RDF logic switches.
+RDF logic switches.
+
+**RDF data.** An LE run also takes RDF data, as an eyemind extension of LE.
+`the prefixes are:` declares prefixes, and `the RDF properties are:` binds
+templates of two places to RDF properties, so that each triple of a property
+states a sentence of its template, subject first:
+
+```text
+the prefixes are:
+    lib is https://example.org/library#.
+
+the RDF properties are:
+    *a loan* is due on *a date* is lib:dueOn.
+```
+
+A prefixed name such as `lib:loan1` is an IRI, an `xsd:date` an LE date and a
+string its text, and answers write IRIs as prefixed names. With
+`--stream-messages`, the rules run over each RDF Message of a log, such as a
+Jelly stream, with the other RDF inputs as background, and each message's
+answers follow `% message N`. See the
+[library loans](https://eyereasoner.github.io/eyemind/examples/deck/library-loans-le) and
+[badge requests](https://eyereasoner.github.io/eyemind/examples/deck/badge-requests-le)
+decks, and [RDF data](https://eyereasoner.github.io/eyemind/LE-SPEC#rdf-data) in the
+LE specification.
 
 Of Logical English 2, eyemind also reads constants, functions, included files
 and web addresses, Prolog resources and embedded Prolog goals with LE2's system
@@ -554,8 +577,9 @@ eyemind --owl2rl -c examples/family-owl2rl.ttl
 
 ### ODRL snapshots
 
-`--odrl` evaluates one Turtle file holding ODRL policies, candidate requests
-and their state of the world, selected by an `eval:Evaluation` resource. The
+`--odrl` evaluates a snapshot of ODRL policies, candidate requests and their
+state of the world, selected by an `eval:Evaluation` resource: one Turtle
+file, or the union of several RDF inputs. The
 report gives each request's decision (`Allowed`, `Prohibited`,
 `NotApplicable` or `Undetermined`) and the permission/prohibition conflicts.
 Each rule has one assignee, action and target. The snapshot compares state
@@ -563,8 +587,14 @@ properties with scalar or DPV category constraints and combines constraints
 with `odrl:and`, `odrl:or` or `odrl:xone`. Permissions can require duties,
 with fulfillment evidence attached to each request.
 
+With `--stream-messages`, each RDF Message of a log, such as a Jelly stream,
+joins the other inputs as a snapshot of its own and gets its own report: the
+policies can be a background file and each message a request with its
+evaluation and state of the world. See the
+[research requests](https://eyereasoner.github.io/eyemind/examples/deck/research-requests-odrl) deck.
+
 `--odrl` combines with `--owl2rl`, `--skos`, `--qudt` and `--shacl`, though
-not with `--stream-messages`, `--shacl-in` or `--shacl-out`. The
+then not with `--stream-messages`, `--shacl-in` or `--shacl-out`. The
 snapshot then reads the given triples, what the profiles entail about each
 request's state, such as an observation a property chain derives, and entailed
 SKOS links between categories, such as a `skos:broadMatch` to DPV. Other
@@ -738,7 +768,7 @@ eyemind [OPTION ...] [FILE ...]
 | `--goal GOAL` | Ask `GOAL` after forward reasoning; may be repeated. |
 | `--unused` | List the clauses that make no difference to the conclusions. |
 | `--explain` | Explain each Logical English answer in English, from its checked proof. |
-| `--stream-messages` | Read an RDF Message Log and run the rules independently per message; Node reads files, stdin and HTTP(S) incrementally. With an RDF logic profile, the other inputs are a background closed once and the rules are specialized per message shape. |
+| `--stream-messages` | Read an RDF Message Log and run the rules independently per message; Node reads files, stdin and HTTP(S) incrementally. With an RDF logic profile, the other inputs are a background closed once and the rules are specialized per message shape. Logical English rules and `--odrl` read each message's triples with the other inputs. |
 | `--shacl-in FILE` | With `--stream-messages` and an RDF logic profile, trust the SHACL shapes in `FILE` to describe the messages: the rules are planned and specialized for them before the first message, and a closed shape drops triples of other properties. |
 | `--shacl-out FILE` | With an RDF logic profile, plan only the rules that conclude triples the SHACL shapes in `FILE` describe, or what those rules read, and write only those triples. |
 | `--stats` | Print reasoning statistics as JSON to standard error. |
@@ -746,7 +776,7 @@ eyemind [OPTION ...] [FILE ...]
 | `--to FORMAT` | Write conclusions as `turtle`, `trig`, `n-triples`, `n-quads`, `rdf-xml`, `json-ld`, `jelly`, `n3` (N3 only), `le` (LE only) or `eyemind`. SELECT and ASK default to `sparql-json` and also accept `sparql-xml`. SELECT also accepts `csv` and `tsv`. SRL, ODRL, RDF profiles, CONSTRUCT and DESCRIBE default to Turtle. LE and N3 default to their own formats. Other runs and `--goal` default to `eyemind`. |
 | `--all` | With RDF or N3 output, write the given data too. |
 | `--program` | Print the program the inputs compile to. |
-| `--odrl` | Add the ODRL snapshot profile's validation and evaluation LS to one Turtle input; with RDF logic profiles, the snapshot also reads what they entail about its states. Not with `--stream-messages`, `--shacl-in` or `--shacl-out`. |
+| `--odrl` | Add the ODRL snapshot profile's validation and evaluation LS to a snapshot: one Turtle input, or the union of the RDF inputs; with `--stream-messages`, each message and the other inputs. With RDF logic profiles, the snapshot is one input and also reads what they entail about its states, not with `--stream-messages`, `--shacl-in` or `--shacl-out`. |
 | `--owl2rl` | Add the documented OWL 2 RL inference rules, including RDFS, and RDF conflict reports to RDF inputs. |
 | `--qudt` | Normalize supported QUDT/CDT quantities, with source provenance. |
 | `--skos` | Add positive SKOS Core entailments. |

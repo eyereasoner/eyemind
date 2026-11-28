@@ -643,6 +643,75 @@ query two is: which thing is an employee.`;
     assert.match(cli(['--owl2rl', 'examples/socrates-le.le']).stderr, /without RDF logic switches/);
   },
 
+  'RDF data states the sentences of the templates its properties are bound to'() {
+    const le = `the prefixes are:
+    ex is https://example.org/.
+    xsd is http://www.w3.org/2001/XMLSchema#.
+
+the templates are:
+    *a thing* has *a value*,
+    *a thing* is noted as *a note*,
+    *a thing* is worth *an amount*,
+    *a thing* is valued.
+
+the RDF properties are:
+    *a thing* has *a value* is ex:has.
+    *a thing* is noted as *a note* is ex:note.
+    *a thing* is worth *an amount* is https://example.org/worth.
+    *a thing* is a *a kind* is http://www.w3.org/1999/02/22-rdf-syntax-ns#type.
+
+the knowledge base k includes:
+a thing is valued if the thing is worth an amount and the amount > 1.5.
+
+scenario s is:
+ex:extra has 7.
+
+query values is:
+    which thing has which value.
+
+query notes is:
+    which thing is noted as which note.
+
+query valued is:
+    which thing is valued.
+
+query kinds is:
+    which thing is a ex:Item.
+`;
+    const ttl = `@prefix ex: <https://example.org/> . @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+ex:a ex:has "2026-11-28"^^xsd:date, "12"^^xsd:long, "text", "odd"^^ex:type ; ex:note "hello"@en ;
+  ex:worth "2.5"^^xsd:decimal ; a ex:Item .
+ex:b ex:worth 1 ; ex:unbound ex:c .`;
+    const loaded = loadInputs([[le, 'rdf.le'], [ttl, 'data.ttl']]);
+    const result = run(loaded.program, { proof: true });
+    assert.equal(writeConclusions(loaded, result, { format: 'le' }), [
+      '% query values with scenario s', 'ex:extra has 7.', 'ex:a has 2026-11-28.', 'ex:a has 12.', 'ex:a has text.', "ex:a has literal('odd', datatype('https://example.org/type')).", '',
+      '% query notes with scenario s', 'ex:a is noted as hello.', '',
+      '% query valued with scenario s', 'ex:a is valued.', '',
+      '% query kinds with scenario s', 'ex:a is a ex:Item.', ''].join('\n'));
+    // The triples are facts of the compiled program in the scenario.
+    assert.ok(loaded.text.includes('fact(struct("is_worth", "s", struct("iri", "https://example.org/a"), float(2.5)))'));
+    assert.equal(checkProof(loaded.program, result.proof).valid, true);
+    const forged = result.proof.replaceAll("'hello'", "'goodbye'");
+    assert.notEqual(forged, result.proof);
+    assert.equal(checkProof(loaded.program, forged).valid, false);
+  },
+
+  'RDF bindings, prefixes and message logs are checked before any data is read'() {
+    const templates = 'the templates are:\n    *a thing* has *a value*,\n    *a thing* is between *a low* and *a high*.\n\n';
+    const run = (rdf, data = '<https://example.org/a> <https://example.org/has> 1 .') =>
+      errorOf(() => loadInputs([[`the prefixes are:\n    ex is https://example.org/.\n\n${templates}${rdf}`, 'x.le'], [data, 'x.ttl']]));
+    assert.match(run('the RDF properties are:\n    *a thing* has *a value* is zz:has.'), /x.le: line 9:.*prefix zz of zz:has is not declared/);
+    assert.match(run('the RDF properties are:\n    *a thing* owns *a value* is ex:has.'), /no template is "\*a thing\* owns \*a value\*"/);
+    assert.match(run('the RDF properties are:\n    *a thing* is between *a low* and *a high* is ex:between.'), /two places/);
+    assert.match(run('the RDF properties are:\n    *a thing* has *a value* is somewhere.'), /not an IRI/);
+    assert.match(run(''), /RDF data joins a Logical English run through "the RDF properties are:"/);
+    assert.match(run('the RDF properties are:\n    *a thing* has *a value* is ex:has.', 'VERSION "1.2-messages"\n<https://example.org/a> <https://example.org/has> 1 .\n'),
+      /reads an RDF Message Log one message at a time, with --stream-messages/);
+    // Without declared prefixes, LE2's words around a colon keep their meaning.
+    assert.equal(sentences(document('*a thing* is noted as *a note*.', 'x is noted as "a:b".', 'which thing is noted as which note.')).join(), 'x is noted as a:b.');
+  },
+
   'input is data and compiled JavaScript cannot execute names or quoted text'() {
     const text = document('*a thing* is a name.', JSON.stringify('eval("globalThis.leExecuted = true")') + ' is a name.\n' +
       JSON.stringify('");globalThis.leExecuted=true;//') + ' is a name.', 'which thing is a name.');

@@ -1,0 +1,61 @@
+PREFIX : <https://example.org/research-requests#>
+PREFIX eval: <https://eyereasoner.github.io/eyemind/odrl#>
+PREFIX odrl: <http://www.w3.org/ns/odrl/2/>
+
+:evaluation1 a eval:EvaluationReport .
+:evaluation1 eval:policy :agreement1 .
+:evaluation1 eval:conflictStrategy odrl:prohibit .
+:ready a eval:Request .
+:ready odrl:assignee :researcher .
+:ready odrl:action odrl:use .
+:ready odrl:target :directory .
+:ready eval:subject :visitor .
+:ready eval:state :researchState .
+:ready eval:fulfilledDuty :credit .
+:evaluation1 eval:validationStatus eval:Valid .
+:ready eval:permission :researchUse .
+:evaluation1 eval:conflictCount 0 .
+:evaluation1 eval:request :ready .
+:ready eval:decision eval:Allowed .
+:evaluation1 eval:canHappen :ready .
+PREFIX : <https://example.org/research-requests#>
+PREFIX eval: <https://eyereasoner.github.io/eyemind/odrl#>
+PREFIX odrl: <http://www.w3.org/ns/odrl/2/>
+
+:evaluation2 a eval:EvaluationReport .
+:evaluation2 eval:policy :agreement1 .
+:evaluation2 eval:conflictStrategy odrl:prohibit .
+:pending a eval:Request .
+:pending odrl:assignee :researcher .
+:pending odrl:action odrl:use .
+:pending odrl:target :directory .
+:pending eval:subject :visitor .
+:pending eval:state :pendingState .
+:evaluation2 eval:validationStatus eval:Valid .
+:pending eval:uncertainty _:m2_b0 .
+_:m2_b0 a eval:Uncertainty .
+_:m2_b0 eval:duty :credit .
+_:m2_b0 eval:rule :researchUse .
+_:m2_b0 eval:reason eval:MissingDutyEvidence .
+:evaluation2 eval:conflictCount 0 .
+:evaluation2 eval:request :pending .
+:pending eval:decision eval:Undetermined .
+PREFIX : <https://example.org/research-requests#>
+PREFIX eval: <https://eyereasoner.github.io/eyemind/odrl#>
+PREFIX odrl: <http://www.w3.org/ns/odrl/2/>
+
+:evaluation3 a eval:EvaluationReport .
+:evaluation3 eval:policy :agreement1 .
+:evaluation3 eval:conflictStrategy odrl:prohibit .
+:marketing a eval:Request .
+:marketing odrl:assignee :researcher .
+:marketing odrl:action odrl:use .
+:marketing odrl:target :directory .
+:marketing eval:subject :visitor .
+:marketing eval:state :marketingState .
+:marketing eval:fulfilledDuty :credit .
+:evaluation3 eval:validationStatus eval:Valid .
+:marketing eval:unmetConstraint :scope .
+:evaluation3 eval:conflictCount 0 .
+:evaluation3 eval:request :marketing .
+:marketing eval:decision eval:NotApplicable .

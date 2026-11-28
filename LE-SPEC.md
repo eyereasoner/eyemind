@@ -34,6 +34,8 @@ ends with `:`:
 | `the knowledge base NAME includes these scenarios:` | Other files, as resources, whose scenarios and queries join the document too. |
 | `scenario NAME is:` | Facts and rules of one scenario, and its expected answers. |
 | `query NAME is:` | One query. |
+| `the prefixes are:` | eyemind's prefixes of IRIs, one sentence each: `ex is https://example.org/.` See [RDF data](#rdf-data). |
+| `the RDF properties are:` | eyemind's templates of RDF properties, one sentence each. See [RDF data](#rdf-data). |
 
 `the target language is: prolog.` is accepted and ignored, and so are LE2's
 section markers, `section NAME is:` and `the annexes to the contract are:`,
@@ -425,6 +427,46 @@ world `'le:flip'(S, CHANGES)` states its facts as ground facts, so a search
 whose worlds would need more than 200000 facts is refused. An answer is written
 `add: S and remove: T`, or `no change is needed`, and
 `NAME expects changes [["add: S"], ...]` states the expected sets.
+
+## RDF data
+
+This section is an eyemind extension of LE; neither LE implementation has it.
+An LE run may take RDF data besides its `.le` files: Turtle, TriG, N-Triples,
+N-Quads, RDF/XML, JSON-LD or Jelly. `the prefixes are:` declares the prefixes
+of IRIs, and `the RDF properties are:` binds templates of two places to RDF
+properties:
+
+```text
+the prefixes are:
+    ex is https://example.org/.
+
+the RDF properties are:
+    *a person* works for *an organisation* is ex:worksFor.
+    *a thing* is a *a kind* is rdf:type.
+```
+
+A binding is a template, `is`, and a prefixed name or a web address. The
+template must be declared, or be the built-in `*a thing* is a *a kind*`. Each
+triple of a bound property, in any graph, states the sentence of its
+template with the subject in the first place and the object in the second: a
+fact of the template's relation, in every scenario when the document has
+any. Several templates may share a property.
+
+In a document that declares prefixes, a word such as `ex:hr`, a declared
+prefix, `:` and a local name with no space, is the IRI `iri('...')`; a prefix
+that is not declared is an error. Web addresses remain names, as in LE2. RDF
+values become LE values: an IRI is an IRI, a string or a language-tagged
+string is its text, an `xsd:date` is a date, an integer type is an integer
+and `xsd:decimal`, `xsd:double` and `xsd:float` are floats. Blank nodes and
+other literals stay the terms of the RDF reader. An answer writes an IRI as
+a prefixed name with the longest declared prefix whose remainder is a local
+name, or as the IRI.
+
+An RDF Message Log is read one message at a time, with `--stream-messages`:
+each message's triples are the RDF data of a run of their own, together with
+the other RDF inputs, and its answers follow a line `% message N`. Without
+`--stream-messages` a log is refused. RDF data without `the RDF properties
+are:` is an error, and the RDF logic switches do not combine with LE.
 
 ## Compilation to LS
 

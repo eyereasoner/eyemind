@@ -145,12 +145,27 @@ function load(inputs, io, { base = null, messageInputs = null, srlContext = null
     (isLog(text, name) ? parseRdfMessages : parseRdf)(text, {
       format: rdfFormat(name) ?? 'trig', base: baseOf(name), scope: scopeOf(inputs, name, k), loadDocument: documentLoader(io),
     });
+  // The quads of the RDF inputs; a streamed message gives its own quads,
+  // and any other RDF Message Log is refused with the reason.
+  const graphs = (refusal) => {
+    const quads = [], prefixes = {};
+    inputs.forEach(([text, name], k) => {
+      if (kinds[k] !== 'rdf') return;
+      const parsed = rdf(text, name, k);
+      if (parsed.triples && !(parsed.messages && messageInputs?.has(name))) throw new EyemindError(refusal);
+      Object.assign(prefixes, parsed.prefixes);
+      for (const quad of parsed.triples ? parsed.messages.flatMap((m) => m.quads) : parsed.quads) quads.push(quad);
+    });
+    return { quads, prefixes };
+  };
   // These rule sets are added only when requested, never from vocabulary.
   if (kinds.includes('le')) {
-    if (kinds.some((kind) => kind !== 'le') || odrl || profiles.length) {
-      throw new EyemindError('a Logical English run takes .le files without RDF logic switches or other input formats');
+    if (kinds.some((kind) => kind !== 'le' && kind !== 'rdf') || odrl || profiles.length) {
+      throw new EyemindError('a Logical English run takes .le files, and RDF data for its RDF properties, without RDF logic switches or other input formats');
     }
-    return compileLe(inputs, io);
+    const data = graphs('a Logical English run reads an RDF Message Log one message at a time, with --stream-messages');
+    const source = inputs.filter((_, k) => kinds[k] === 'rdf').map(([, name]) => name).join(', ');
+    return compileLe(inputs.filter((_, k) => kinds[k] === 'le'), io, { data: data.quads, source });
   }
   if (kinds.includes('sparql')) {
     if (kinds.filter((k) => k === 'sparql').length > 1 || kinds.some((k) => k !== 'sparql' && k !== 'rdf')) {
@@ -210,9 +225,15 @@ function load(inputs, io, { base = null, messageInputs = null, srlContext = null
     return compileRdfLogic(graph, { profiles, source, context: srlContext, odrl });
   }
   if (odrl) {
-    if (inputs.length !== 1) throw new EyemindError('--odrl takes one Turtle snapshot containing policies, requests and SOTW');
-    const [text, name] = inputs[0];
-    return compileOdrl(parseRdf(text, { format: 'turtle', base: baseOf(name), scope: scopeOf(inputs, name, 0) }), { source: name });
+    // One snapshot of policies, requests and SOTW: the union of the RDF
+    // inputs, and with --stream-messages each message joins the others in
+    // turn. A single input, and standard input, are Turtle whatever their name.
+    if (!inputs.length) throw new EyemindError('--odrl takes a Turtle snapshot containing policies, requests and SOTW');
+    inputs.forEach(([, name], k) => { if (!rdfFormat(name) && !messageInputs?.has(name) && (inputs.length === 1 || name === '<stdin>')) kinds[k] = 'rdf'; });
+    if (kinds.some((kind) => kind !== 'rdf')) throw new EyemindError('--odrl takes RDF snapshots containing policies, requests and SOTW, not rules or queries');
+    // TriG, the default, reads Turtle too.
+    const snapshot = graphs('--odrl reads an RDF Message Log one message at a time, with --stream-messages');
+    return compileOdrl(snapshot, { source: inputs.map(([, name]) => name).join(', ') });
   }
   if (kinds.includes('srl')) {
     const others = kinds.filter((k) => k !== 'srl' && k !== 'rdf');
