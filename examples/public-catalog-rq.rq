@@ -1,0 +1,20 @@
+# A library wants a public catalog of local and oral history materials.
+# CONSTRUCT publishes two records as Schema.org triples, including the
+# online copy when one is recorded. Shows VALUES and OPTIONAL in an RDF
+# graph query.
+
+PREFIX : <https://example.org/catalog#>
+PREFIX schema: <https://schema.org/>
+
+CONSTRUCT {
+  ?item a schema:CreativeWork ;
+    schema:name ?title ;
+    schema:url ?url .
+}
+WHERE {
+  VALUES ?collection { :localHistory :oralHistory }
+  ?item :collection ?collection ; :title ?title ; :public true .
+
+  # An item can be public even if it has no online copy.
+  OPTIONAL { ?item :onlineCopy ?url }
+}

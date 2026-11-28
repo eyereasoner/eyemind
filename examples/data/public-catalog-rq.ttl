@@ -1,0 +1,10 @@
+# The library catalog contains two public history items, one restricted
+# history item and a public item from another collection.
+
+PREFIX : <https://example.org/catalog#>
+
+:harborMap :collection :localHistory ; :title "Harbor map" ; :public true ;
+  :onlineCopy <https://example.org/library/harbor-map> .
+:dockInterview :collection :oralHistory ; :title "Dockside interview" ; :public true .
+:fieldNotes :collection :localHistory ; :title "Field notes" ; :public false .
+:starChart :collection :astronomy ; :title "Star chart" ; :public true .

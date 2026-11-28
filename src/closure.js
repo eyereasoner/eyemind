@@ -62,17 +62,6 @@ export function plainGenerators(program, clause) {
   });
 }
 
-// The name and arity of every relation a forward rule concludes.
-function forwardKeys(program) {
-  const keys = new Set();
-  for (const clause of program.forward) {
-    for (const head of clause.plainHeads) {
-      if (isCallable(head) && head !== 'true' && head !== 'false') keys.add(key(head));
-    }
-  }
-  return keys;
-}
-
 // Answers calls from a source of certificate statements: answers(call)
 // gives the answers listed for a call, or null; facts(goalKey) the facts
 // listed for a relation forward rules derive, or null. Calls and answers are
@@ -83,11 +72,23 @@ export class Settler {
   constructor(program, source) {
     this.program = program;
     this.source = source;
-    this.derivedKeys = forwardKeys(program);
+    this.derivedKeys = program.derivedKeys;
+    this.factGroups = new Map();
     this.tables = new Map();
     this.listings = new Map();
     this.serial = 0;
     this.variant = (term) => variant(term, true);
+  }
+
+  // A check repeatedly consults the same source relations in a fixed program.
+  factsOnly(goalKey) {
+    let facts = this.factGroups.get(goalKey);
+    if (facts === undefined) {
+      facts = !this.derivedKeys.has(goalKey) &&
+        (this.program.groups.get(goalKey) || []).every((clause) => !clause.body.length && clause.parentId === null);
+      this.factGroups.set(goalKey, facts);
+    }
+    return facts;
   }
 
   // Every answer of a call, as its search finds them with the bindings it
@@ -213,8 +214,7 @@ export class Settler {
         if (unify(goal, freshTerm(source.term, `inspect${++this.serial}`), env)) yield;
         env.undo(mark);
       }
-    } else if (!this.derivedKeys.has(goalKey) &&
-               (this.program.groups.get(goalKey) || []).every((clause) => !clause.body.length && clause.parentId === null)) {
+    } else if (this.factsOnly(goalKey)) {
       // Facts alone are scanned where they stand, with no table needed.
       yield* this.expand(goal, env, reliance);
     } else {

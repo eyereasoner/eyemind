@@ -1,0 +1,18 @@
+# An equipment inventory lists machines and recorded inspection outcomes.
+# ASK returns false because the lift has no passing inspection on record.
+# Shows correlated FILTER NOT EXISTS to look for a counterexample.
+
+PREFIX : <https://example.org/workshop#>
+
+ASK WHERE {
+  # Require an inventory with at least one machine.
+  FILTER EXISTS { ?machine a :Machine }
+
+  # A machine without a passing inspection makes the answer false.
+  FILTER NOT EXISTS {
+    ?machine a :Machine .
+    FILTER NOT EXISTS {
+      ?inspection :machine ?machine ; :outcome :passed .
+    }
+  }
+}

@@ -153,6 +153,19 @@ export const tests = {
     invalid(document.replace("derived(r(A), [r('a')])", "derived(r(A, A), [r('a')])"), /a listing must be derived\(Pattern, Facts\)/);
   },
 
+  'source facts added to a derived relation count toward its closure'() {
+    const source = program([
+      "fact(ready('given'), ready('new'), other('new'))",
+      'implies(ready(X), shared(X))',
+      'query(shared(X))',
+    ].join('\n')).withFacts([new Struct('shared', ['given'])]);
+    const result = run(source, { proof: true });
+    assert.deepEqual(result.inferred, ["shared('new')"]);
+    assert.equal(checkProof(source, result.proof).valid, true);
+    invalid(result.proof.replace("derived(shared(A), [shared('new')])", 'derived(shared(A), [])'),
+      /leave out shared\('new'\)/, source);
+  },
+
   'every listed fact replays the firing its step records'() {
     const document = proof();
     // A listed fact without a step, or with a step citing another clause.

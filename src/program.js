@@ -104,6 +104,7 @@ export class Program {
     this.byId = new Map();
     this.groups = new Map();
     this.forward = [];
+    this.derivedKeys = new Set();
     let stratifying = false;
     // Most heads of a program share a few names and arities: their keys are
     // made once, and a key once allowed as a head is not checked again.
@@ -177,6 +178,9 @@ export class Program {
       this.byId.set(ordinal, clause);
       if (forward) {
         this.forward.push(clause);
+        for (const head of clause.plainHeads) {
+          if (head !== 'true' && head !== 'false') this.derivedKeys.add(keys.of(head));
+        }
       } else {
         // A backward clause or fact has the one head whose key was just made.
         const group = this.groups.get(headKey);
@@ -190,15 +194,21 @@ export class Program {
     this.indexes = new Map();
     this.inspectionEnabled = this.clauses.some((clause) => clause.body.some(hasInspection));
     this.inspectionCatalogue = null;
-    // Ground source facts are compared against forward conclusions by
-    // identity, so work those out once here.
+    // The checker looks for source facts only when a rule also concludes
+    // their relation. Keep identity keys for those facts alone.
     this.groundFactKeys = new Set();
-    for (const clause of this.clauses) {
-      if (!clause.forward && !clause.body.length && isGround(clause.head)) this.groundFactKeys.add(identity(clause.head));
-    }
+    for (const fact of this.sourceFactsForDerived()) this.groundFactKeys.add(identity(fact));
     this.strata = stratify(this.clauses, stratifying);
     // Chain strata run layer by layer, a lower layer again after each change.
     this.layered = this.strata.layered === true;
+  }
+
+  *sourceFactsForDerived() {
+    for (const goalKey of this.derivedKeys) {
+      for (const clause of this.groups.get(goalKey) || []) {
+        if (!clause.body.length && isGround(clause.head)) yield clause.head;
+      }
+    }
   }
 
   // This program with more ground facts after its clauses, sharing its
@@ -227,7 +237,7 @@ export class Program {
       const factKey = key(fact);
       program.groups.set(factKey, [...(program.groups.get(factKey) ?? []), clause]);
       program.indexes.delete(factKey);
-      program.groundFactKeys.add(identity(fact));
+      if (program.derivedKeys.has(factKey)) program.groundFactKeys.add(identity(fact));
     }
     return program;
   }

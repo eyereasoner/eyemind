@@ -121,10 +121,11 @@ goals, and keep error messages specific and user-facing text direct.
   `deck/socrates-n3.md`. TriG joins N3 as quoted `graph:content` formulas.
   Logical English examples use `name-le.le` for sources and conclusions,
   and `name-le.js` for compiled programs, proofs and check reports.
-  SPARQL query examples use `name-rq.rq`, with their data in
-  `examples/data/name-rq.ttl` and their SPARQL JSON results in
-  `output/name-rq.srj`; a profile flag in the manifest entry, such as
-  `owl2rl`, runs the query on that profile's entailments.
+  SPARQL query examples use `name-rq.rq` with data in
+  `examples/data/name-rq.ttl`. SELECT and ASK save SPARQL JSON results in
+  `output/name-rq.srj`. CONSTRUCT and DESCRIBE save Turtle in
+  `output/name-rq.ttl`, with `output` set to `ttl` in the manifest. A profile
+  flag such as `owl2rl` runs the query on that profile's entailments.
   RDF Message examples keep their logs in `examples/data/`; payloads are
   quoted `log:nameOf` formulas. Replay has proofs and check reports;
   `--stream-messages` runs each message independently. A manifest entry with

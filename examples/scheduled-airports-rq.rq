@@ -1,0 +1,15 @@
+# A transport analyst wants to know how scheduled airline service is
+# distributed across California's small, medium and large airports.
+# SELECT groups the airports marked for scheduled service in the public
+# OurAirports snapshot and counts them by size using GROUP BY and COUNT.
+# Source: https://ourairports.com/data/
+
+PREFIX : <https://example.org/airport#>
+
+SELECT ?kind (COUNT(?airport) AS ?airports) WHERE {
+  ?airport :scheduledService true ;
+    :region "US-CA" ;
+    :kind ?kind .
+}
+GROUP BY ?kind
+ORDER BY DESC(?airports) ?kind

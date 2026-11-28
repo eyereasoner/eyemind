@@ -1,0 +1,11 @@
+# Two stations have recorded readings and accepted reviews. Another
+# accepted review names a north-station reading absent from the log.
+
+PREFIX : <https://example.org/stations#>
+
+:northStation :temperatureC 18 .
+:southStation :temperatureC 23 .
+
+:northReview :about <<( :northStation :temperatureC 18 )>> ; :status :accepted .
+:southReview :about <<( :southStation :temperatureC 23 )>> ; :status :accepted .
+:extraReview :about <<( :northStation :temperatureC 19 )>> ; :status :accepted .

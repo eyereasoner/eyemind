@@ -607,6 +607,42 @@
     "description": "A SPARQL 1.2 query counts the animals of each class on the graph OWL 2 RL entails from a small taxonomy"
   },
   {
+    "name": "public-catalog-rq",
+    "files": [
+      "public-catalog-rq.rq",
+      "data/public-catalog-rq.ttl"
+    ],
+    "output": "ttl",
+    "description": "CONSTRUCT publishes public library records as RDF and includes online copies where available"
+  },
+  {
+    "name": "reviewed-measurement-rq",
+    "files": [
+      "reviewed-measurement-rq.rq",
+      "data/reviewed-measurement-rq.ttl"
+    ],
+    "output": "srj",
+    "description": "ASK checks whether an accepted review names a recorded temperature using an RDF 1.2 triple term"
+  },
+  {
+    "name": "complete-inspections-rq",
+    "files": [
+      "complete-inspections-rq.rq",
+      "data/complete-inspections-rq.ttl"
+    ],
+    "output": "srj",
+    "description": "ASK finds that the workshop records lack a passing inspection for one machine"
+  },
+  {
+    "name": "scheduled-airports-rq",
+    "files": [
+      "scheduled-airports-rq.rq",
+      "data/scheduled-airports-rq.ttl"
+    ],
+    "output": "srj",
+    "description": "California airports with scheduled service are counted by size in a public OurAirports dataset of more than 100,000 triples"
+  },
+  {
     "name": "family-srl",
     "files": [
       "family-srl.srl"

@@ -13,7 +13,7 @@ program, a JavaScript library and a browser application.
 - [Playground](https://eyereasoner.github.io/eyemind/playground/): run any
   example or your own program in the browser, with its proof and check report.
 - [Examples](https://eyereasoner.github.io/eyemind/examples/): the
-  180 runnable programs, each with a card deck and saved conclusions; all but
+  184 runnable programs, each with a card deck and saved conclusions; all but
   the three streamed examples also save proofs and check reports.
 - [Specification](https://eyereasoner.github.io/eyemind/LS-SPEC): the
   language, the proof format and how a proof is checked.
@@ -474,8 +474,16 @@ eyemind --owl2rl query.rq ontology.ttl data.ttl          # the query on the OWL 
 ```
 
 See the [staffing](https://eyereasoner.github.io/eyemind/examples/deck/staffing-rq),
-[org chart](https://eyereasoner.github.io/eyemind/examples/deck/org-chart-rq) and
-[species](https://eyereasoner.github.io/eyemind/examples/deck/species-rq) decks.
+[org chart](https://eyereasoner.github.io/eyemind/examples/deck/org-chart-rq)
+and [species](https://eyereasoner.github.io/eyemind/examples/deck/species-rq)
+decks for SELECT. The
+[public catalog](https://eyereasoner.github.io/eyemind/examples/deck/public-catalog-rq)
+builds RDF with CONSTRUCT. The
+[reviewed temperature](https://eyereasoner.github.io/eyemind/examples/deck/reviewed-measurement-rq)
+and [inspection](https://eyereasoner.github.io/eyemind/examples/deck/complete-inspections-rq)
+decks show ASK returning true and false. The
+[scheduled airports](https://eyereasoner.github.io/eyemind/examples/deck/scheduled-airports-rq)
+deck runs SELECT over 112,899 triples from a public OurAirports snapshot.
 
 ### RDF logic profiles
 

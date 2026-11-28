@@ -5,8 +5,9 @@
 import { mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { checkProof, run } from '../src/index.js';
+import { checkProof, loadText, run } from '../src/index.js';
 import { parseRdf } from '../src/rdf.js';
+import { clauseDisplay } from '../src/proof.js';
 import { write } from '../src/writer.js';
 import { loadSparql, sparqlResult, SparqlUnsupported, writeSparql } from '../src/sparql.js';
 import { parseQuery } from '../src/sparql-parser.js';
@@ -32,6 +33,22 @@ const answer = (query, { data = DATA, format = 'tsv', ordered = false } = {}) =>
 };
 
 export const tests = {
+  'the native SPARQL program preserves printed clauses, lines and proofs'() {
+    const graph = `${P}:g { _:review :about <<( :station :temperature 9007199254740993 )>> . }`;
+    const quads = () => parseRdf(graph, { format: 'trig', scope: 'data' }).quads;
+    const loaded = loadSparql(`${P}SELECT ?review ?reading FROM NAMED :g WHERE {
+      GRAPH :g { ?review :about <<( :station :temperature ?reading )>> }
+    }`, { data: [...quads(), ...quads()], filename: 'query.rq' });
+    const printed = loadText(loaded.program, 'compiled.js');
+    const show = (p) => p.clauses.map((c) => [c.id, c.line, write(clauseDisplay(c))]);
+    assert.deepEqual(show(loaded.nativeProgram), show(printed));
+    assert.equal(loaded.nativeProgram.groups.get('rdf/4').length, 1);
+    const native = run(loaded.nativeProgram, { proof: true });
+    assert.equal(sparqlResult(loaded.query, native).rows[0][1], 9007199254740993n);
+    assert.equal(native.proof, run(printed, { proof: true }).proof);
+    assert.equal(checkProof(printed, native.proof).valid, true);
+  },
+
   'SELECT keeps the duplicate solutions of SPARQL and DISTINCT removes them'() {
     assert.deepEqual(answer('SELECT ?v { ?s :p ?v }'), ['1', '2', '2']);
     assert.deepEqual(answer('SELECT DISTINCT ?v { ?s :p ?v }'), ['1', '2']);

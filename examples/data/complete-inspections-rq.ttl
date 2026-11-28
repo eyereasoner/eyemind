@@ -1,0 +1,12 @@
+# The drill and saw each have a passing inspection. The lift has only a
+# failed inspection, so the records do not show a pass for every machine.
+
+PREFIX : <https://example.org/workshop#>
+
+:drill a :Machine .
+:saw a :Machine .
+:lift a :Machine .
+
+:drillInspection :machine :drill ; :outcome :passed .
+:sawInspection :machine :saw ; :outcome :passed .
+:liftInspection :machine :lift ; :outcome :failed .

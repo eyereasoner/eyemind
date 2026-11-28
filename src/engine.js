@@ -302,9 +302,7 @@ export class Solver {
     this.pairIndex = new Map();
     this.factKeys = new Set();
     this.termIds = new TermIds();
-    for (const clause of program.clauses) {
-      if (!clause.forward && !clause.body.length && isGround(clause.head)) this.factKeys.add(this.factKey(clause.head));
-    }
+    for (const fact of program.sourceFactsForDerived()) this.factKeys.add(this.factKey(fact));
     this.genericKeys = new Set();
     this.genericPredicates = new Set();
     this.derived = [];

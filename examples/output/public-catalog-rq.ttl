@@ -1,0 +1,8 @@
+PREFIX : <https://example.org/catalog#>
+PREFIX schema: <https://schema.org/>
+
+:harborMap a schema:CreativeWork .
+:dockInterview a schema:CreativeWork .
+:harborMap schema:name "Harbor map" .
+:dockInterview schema:name "Dockside interview" .
+:harborMap schema:url <https://example.org/library/harbor-map> .

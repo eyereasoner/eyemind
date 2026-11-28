@@ -187,7 +187,7 @@ function load(inputs, io, { base = null, messageInputs = null, srlContext = null
     };
     const compiled = loadSparql(text, { base: baseOf(name), filename: name, data, load, context: srlContext });
     for (const warning of compiled.warnings) io?.stderr?.(`eyemind: warning: ${warning}\n`);
-    return { kind: 'sparql', program: compiled.nativeProgram, text: compiled.program, prefixes: compiled.prefixes, compiled };
+    return { kind: 'sparql', program: compiled.nativeProgram, get text() { return compiled.program; }, prefixes: compiled.prefixes, compiled };
   }
   if (profiles.length && odrl) {
     if (inputs.length !== 1) throw new EyemindError(`--odrl with ${switches} takes one Turtle snapshot containing policies, requests and SOTW`);
