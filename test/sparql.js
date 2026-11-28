@@ -1,0 +1,281 @@
+// The W3C SPARQL query tests (w3c/rdf-tests, sparql/): the SPARQL 1.0 query
+// tests, the SPARQL 1.1 query tests and the SPARQL 1.2 tests, from
+// .cache/w3c/sparql-tests. Update, protocol and service description tests are
+// not query tests and are left out.
+//
+// A syntax test parses its query, which must succeed or, for a negative
+// test, fail. An evaluation test runs its query over its dataset, qt:data in
+// the default graph and each qt:graphData as a named graph, and compares the
+// answer with its result: SELECT rows as a bag, ASK's boolean, CONSTRUCT's
+// graph, each up to the renaming of blank nodes. A query using what eyemind
+// does not support yet is unsupported, not failed.
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { COMPILED_LIMITS, run } from '../src/engine.js';
+import { neutralTerms, parseRdf, rdfFormat } from '../src/rdf.js';
+import { loadSparql, sparqlResult, SparqlUnsupported } from '../src/sparql.js';
+import { parseQuery } from '../src/sparql-parser.js';
+import { parseXml } from '../src/xml.js';
+import { write } from '../src/writer.js';
+import { Struct } from '../src/terms.js';
+import { W3C_BASE, isomorphic } from './w3c.js';
+import { cachePaths } from '../tools/test-cache.js';
+
+const SPARQL10 = ['basic', 'triple-match', 'open-world', 'algebra', 'bnode-coreference', 'optional', 'optional-filter', 'graph', 'dataset',
+  'type-promotion', 'cast', 'boolean-effective-value', 'bound', 'expr-builtin', 'expr-ops', 'expr-equals', 'regex', 'i18n', 'construct', 'ask',
+  'distinct', 'sort', 'solution-seq', 'reduced', 'syntax-sparql1', 'syntax-sparql2', 'syntax-sparql3', 'syntax-sparql4', 'syntax-sparql5'];
+const SPARQL11 = ['aggregates', 'bind', 'bindings', 'cast', 'construct', 'exists', 'functions', 'grouping', 'negation', 'project-expression',
+  'property-path', 'subquery', 'syntax-query'];
+const SPARQL12 = ['grouping', 'codepoint-escapes', 'syntax-triple-terms-negative', 'syntax-triple-terms-positive', 'eval-triple-terms',
+  'expression', 'lang-basedir', 'rdf11', 'version', 'syntax'];
+export const SPARQL_MANIFESTS = [
+  ...SPARQL10.map((dir) => `sparql/sparql10/${dir}/manifest.ttl`),
+  ...SPARQL11.map((dir) => `sparql/sparql11/${dir}/manifest.ttl`),
+  ...SPARQL12.map((dir) => `sparql/sparql12/${dir}/manifest.ttl`),
+].map((path) => W3C_BASE + path);
+
+const MF = 'http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#';
+const QT = 'http://www.w3.org/2001/sw/DataAccess/tests/test-query#';
+const DAWGT = 'http://www.w3.org/2001/sw/DataAccess/tests/test-dawg#';
+const RS = 'http://www.w3.org/2001/sw/DataAccess/tests/result-set#';
+const RDF = 'http://www.w3.org/1999/02/22-rdf-syntax-ns#';
+const XSD = 'http://www.w3.org/2001/XMLSchema#';
+const QUERY_TYPES = new Set(['QueryEvaluationTest', 'PositiveSyntaxTest', 'PositiveSyntaxTest11', 'NegativeSyntaxTest', 'NegativeSyntaxTest11']);
+
+// The query cases of the manifests, in entry order; withdrawn tests and
+// those of other kinds are left out.
+export function sparqlCases({ mirror = cachePaths().sparql } = {}) {
+  const local = (url) => join(mirror, ...url.slice(W3C_BASE.length).replace(/#.*$/, '').split('/'));
+  return SPARQL_MANIFESTS.flatMap((manifest) => {
+    const { quads } = parseRdf(readFileSync(local(manifest), 'utf8'), { format: 'turtle', base: manifest });
+    const index = new Map();
+    for (const [s, p, o] of quads) {
+      const k = `${write(s)} ${p.args[0]}`;
+      if (!index.has(k)) index.set(k, []);
+      index.get(k).push(o);
+    }
+    const objects = (s, p) => index.get(`${write(s)} ${p}`) ?? [];
+    const list = (head) => {
+      const items = [];
+      for (let node = head; node && !(node.name === 'iri' && node.args[0] === `${RDF}nil`); node = objects(node, `${RDF}rest`)[0]) items.push(objects(node, `${RDF}first`)[0]);
+      return items;
+    };
+    const entries = quads.filter((quad) => quad[1].args[0] === `${MF}entries`).flatMap((quad) => list(quad[2]));
+    return entries.flatMap((entry) => {
+      const type = objects(entry, `${RDF}type`).map((t) => t.args[0]).find((t) => t.startsWith(MF))?.slice(MF.length);
+      if (!QUERY_TYPES.has(type)) return [];
+      const approval = objects(entry, `${DAWGT}approval`)[0]?.args[0] ?? '';
+      if (/Withdrawn|Rejected/.test(approval)) return [];
+      const action = objects(entry, `${MF}action`)[0];
+      const iri = (t) => t.args[0];
+      const syntax = !type.startsWith('Query');
+      return [{
+        id: entry.args[0], name: objects(entry, `${MF}name`)[0]?.args[0] ?? entry.args[0], type, manifest,
+        query: syntax ? iri(action) : iri(objects(action, `${QT}query`)[0]),
+        data: syntax ? [] : objects(action, `${QT}data`).map(iri),
+        graphData: syntax ? [] : objects(action, `${QT}graphData`).map(iri),
+        result: objects(entry, `${MF}result`)[0] ? iri(objects(entry, `${MF}result`)[0]) : null,
+        local,
+      }];
+    });
+  });
+}
+
+// 'passed', 'unsupported' or 'failed', with a message unless it passed.
+export function scoreSparqlCase(c) {
+  const read = (url) => readFileSync(c.local(url), 'utf8');
+  if (c.type.startsWith('Negative')) {
+    try {
+      loadSparql(read(c.query), { base: c.query, filename: c.query });
+    } catch (error) {
+      // A refusal for want of support does not show the query is wrong.
+      return error instanceof SparqlUnsupported ? { status: 'unsupported', message: error.message } : { status: 'passed' };
+    }
+    return { status: 'failed', message: 'the query was read, not refused' };
+  }
+  if (c.type.startsWith('Positive')) {
+    try {
+      parseQuery(read(c.query), { base: c.query, filename: c.query });
+      return { status: 'passed' };
+    } catch (error) {
+      return { status: 'failed', message: error.message };
+    }
+  }
+  let compiled;
+  try {
+    const data = [
+      ...c.data.flatMap((url) => parseRdf(read(url), { format: rdfFormat(url) ?? 'turtle', base: url, scope: url }).quads),
+      ...c.graphData.flatMap((url) => parseRdf(read(url), { format: rdfFormat(url) ?? 'turtle', base: url, scope: url }).quads
+        .map(([s, p, o]) => [s, p, o, new Struct('iri', [url])])),
+    ];
+    compiled = loadSparql(read(c.query), { base: c.query, filename: c.query, data });
+  } catch (error) {
+    return error instanceof SparqlUnsupported ? { status: 'unsupported', message: error.message } : { status: 'failed', message: error.message };
+  }
+  let result;
+  try {
+    result = run(compiled.nativeProgram, COMPILED_LIMITS);
+  } catch (error) {
+    return { status: 'failed', message: error.message };
+  }
+  const answer = sparqlResult(compiled.query, result);
+  if (c.result === null) return { status: 'failed', message: 'the test has no result' };
+  if (answer.form === 'construct') {
+    const expected = parseRdf(read(c.result), { format: rdfFormat(c.result) ?? 'turtle', base: c.result, scope: c.result }).quads;
+    return isomorphic(answer.quads, expected) ? { status: 'passed' } : { status: 'failed', message: 'the graph differs from the expected one' };
+  }
+  const expected = readResults(read(c.result), c.result);
+  if (answer.form === 'ask') {
+    return expected.boolean === answer.boolean ? { status: 'passed' } : { status: 'failed', message: `ASK gave ${answer.boolean}, not ${expected.boolean}` };
+  }
+  const values = neutralTerms(answer.rows.flat().filter((t) => t !== 'undef'));
+  let k = 0;
+  const actual = answer.rows.map((row) => Object.fromEntries(answer.names.flatMap((name, i) => (row[i] === 'undef' ? [] : [[name, termKey(values[k++])]]))));
+  if (sameRows(actual, expected.rows)) return { status: 'passed' };
+  // The rows of one bag the other lacks, blank nodes aside.
+  const show = (row) => Object.keys(row).sort().map((name) => `?${name}=${row[name]}`).join(' ');
+  const less = (a, b) => {
+    const left = b.map(show);
+    return a.map(show).filter((row) => {
+      const at = left.indexOf(row);
+      if (at < 0) return true;
+      left.splice(at, 1);
+      return false;
+    });
+  };
+  return { status: 'failed', message: `the rows differ from the expected ones; missing: ${less(expected.rows, actual).slice(0, 4).join(' | ') || 'none'}; ` +
+    `extra: ${less(actual, expected.rows).slice(0, 4).join(' | ') || 'none'}` };
+}
+
+// A numeric literal's value as text, so that results compare by value
+// within a datatype: "-3"^^xsd:decimal and "-3.0"^^xsd:decimal are equal.
+function numericValue(lexical, datatype) {
+  const text = lexical.trim();
+  if (datatype === `${XSD}double` || datatype === `${XSD}float`) {
+    if (/^[+-]?INF$|^NaN$/.test(text)) return text.replace(/^\+/, '');
+    return /^[+-]?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?$/.test(text) ? String(Number(text)) : null;
+  }
+  const m = /^([+-]?)(\d*)(?:\.(\d*))?$/.exec(text);
+  if (!m || !(m[2] || m[3])) return null;
+  const whole = m[2].replace(/^0+(?=\d)/, '') || '0', fraction = (m[3] ?? '').replace(/0+$/, '');
+  const sign = m[1] === '-' && (/[1-9]/.test(whole) || fraction) ? '-' : '';
+  return `${sign}${whole}${fraction ? `.${fraction}` : ''}`;
+}
+const NUMERIC = new Set(['decimal', 'double', 'float', 'integer', 'int', 'long', 'short', 'byte', 'nonNegativeInteger', 'positiveInteger',
+  'nonPositiveInteger', 'negativeInteger', 'unsignedLong', 'unsignedInt', 'unsignedShort', 'unsignedByte'].map((t) => `${XSD}${t}`));
+
+// A neutral term as a comparable key; a blank node keeps its label after _:.
+function termKey(t) {
+  if (t.termType === 'iri') return `<${t.value}>`;
+  if (t.termType === 'blank') return `_:${t.value}`;
+  if (t.termType === 'triple') return `<<(${termKey(t.subject)} ${termKey(t.predicate)} ${termKey(t.object)})>>`;
+  if (t.language) return `${JSON.stringify(t.value)}@${t.language.toLowerCase()}${t.direction ? `--${t.direction}` : ''}`;
+  const datatype = t.datatype ?? `${XSD}string`;
+  const value = NUMERIC.has(datatype) ? numericValue(t.value, datatype) : null;
+  return `${JSON.stringify(value ?? t.value)}^^<${datatype}>`;
+}
+
+// Expected results: { boolean } or { rows }, rows as objects of term keys.
+function readResults(text, url) {
+  if (/\.srj$/.test(url)) {
+    const json = JSON.parse(text);
+    if ('boolean' in json) return { boolean: json.boolean };
+    const term = (b) => {
+      if (b.type === 'uri') return { termType: 'iri', value: b.value };
+      if (b.type === 'bnode') return { termType: 'blank', value: b.value };
+      if (b.type === 'triple') return { termType: 'triple', subject: term(b.value.subject), predicate: term(b.value.predicate), object: term(b.value.object) };
+      return { termType: 'literal', value: b.value, datatype: b.datatype ?? `${XSD}string`, language: b['xml:lang'] ?? null, direction: b['its:dir'] ?? null };
+    };
+    return { rows: json.results.bindings.map((row) => Object.fromEntries(Object.entries(row).map(([name, b]) => [name, termKey(term(b))]))) };
+  }
+  if (/\.srx$/.test(url)) {
+    const root = parseXml(text);
+    const elements = (node) => node.children.filter((n) => n.type === 'element');
+    const textOf = (node) => node.children.filter((n) => n.type === 'text').map((n) => n.value ?? n.text ?? '').join('');
+    const attr = (node, local) => node.attrs.find((a) => a.local === local)?.value ?? null;
+    const boolean = elements(root).find((n) => n.local === 'boolean');
+    if (boolean) return { boolean: textOf(boolean).trim() === 'true' };
+    const term = (node) => {
+      if (node.local === 'uri') return { termType: 'iri', value: textOf(node) };
+      if (node.local === 'bnode') return { termType: 'blank', value: textOf(node) };
+      if (node.local === 'triple') {
+        const part = (local) => term(elements(elements(node).find((n) => n.local === local))[0]);
+        return { termType: 'triple', subject: part('subject'), predicate: part('predicate'), object: part('object') };
+      }
+      return { termType: 'literal', value: textOf(node), datatype: attr(node, 'datatype') ?? `${XSD}string`, language: attr(node, 'lang'), direction: attr(node, 'dir') };
+    };
+    const results = elements(root).find((n) => n.local === 'results');
+    return { rows: elements(results).map((result) => Object.fromEntries(elements(result)
+      .map((binding) => [attr(binding, 'name'), termKey(term(elements(binding)[0]))]))) };
+  }
+  // The result-set vocabulary, in Turtle or RDF/XML.
+  const { quads } = parseRdf(text, { format: rdfFormat(url) ?? 'turtle', base: url, scope: url });
+  const objects = (s, p) => quads.filter((quad) => write(quad[0]) === write(s) && quad[1].args[0] === p).map((quad) => quad[2]);
+  const set = quads.find((quad) => quad[1].args[0] === `${RDF}type` && quad[2].args?.[0] === `${RS}ResultSet`)?.[0];
+  const boolean = objects(set, `${RS}boolean`)[0];
+  if (boolean !== undefined) return { boolean: boolean.args[0] === 'true' };
+  const neutral = (t) => neutralTerms([t])[0];
+  return { rows: objects(set, `${RS}solution`).map((solution) => Object.fromEntries(objects(solution, `${RS}binding`)
+    .map((binding) => [objects(binding, `${RS}variable`)[0].args[0], termKey(neutral(objects(binding, `${RS}value`)[0]))]))) };
+}
+
+// Two bags of rows, equal up to a bijection of blank node labels.
+function sameRows(actual, expected) {
+  if (actual.length !== expected.length) return false;
+  const key = (row) => Object.keys(row).sort().map((name) => `${name}=${row[name]}`).join(' ');
+  const blank = (row) => Object.values(row).some((v) => v.includes('_:'));
+  const ground = (rows) => rows.filter((row) => !blank(row)).map(key).sort();
+  const [ga, gb] = [ground(actual), ground(expected)];
+  if (ga.length !== gb.length || ga.some((k, i) => k !== gb[i])) return false;
+  const left = actual.filter(blank), right = expected.filter(blank);
+  const used = new Array(right.length).fill(false);
+  const forward = new Map(), backward = new Map();
+  const labels = (v) => [...v.matchAll(/_:([^\s>)]+)/g)].map((m) => m[1]);
+  const match = (i) => {
+    if (i === left.length) return true;
+    const a = left[i];
+    for (let j = 0; j < right.length; j++) {
+      if (used[j]) continue;
+      const b = right[j];
+      if (key(a).replace(/_:[^\s>)]+/g, '_') !== key(b).replace(/_:[^\s>)]+/g, '_')) continue;
+      const added = [];
+      let ok = true;
+      for (const name of Object.keys(a)) {
+        const [la, lb] = [labels(a[name]), labels(b[name])];
+        for (let k = 0; ok && k < la.length; k++) {
+          const [x, y] = [la[k], lb[k]];
+          if (forward.has(x) || backward.has(y)) ok = forward.get(x) === y && backward.get(y) === x;
+          else {
+            forward.set(x, y);
+            backward.set(y, x);
+            added.push(x);
+          }
+        }
+      }
+      if (ok) {
+        used[j] = true;
+        if (match(i + 1)) return true;
+        used[j] = false;
+      }
+      for (const x of added) {
+        backward.delete(forward.get(x));
+        forward.delete(x);
+      }
+    }
+    return false;
+  };
+  return match(0);
+}
+
+// Score every case: { counts, failures }.
+export function scoreSparql(options = {}) {
+  const counts = { passed: 0, unsupported: 0, failed: 0 };
+  const failures = [], unsupported = [];
+  for (const c of sparqlCases(options)) {
+    const { status, message } = scoreSparqlCase(c);
+    counts[status]++;
+    if (status === 'failed') failures.push({ id: c.id, message });
+    if (status === 'unsupported') unsupported.push({ id: c.id, message });
+  }
+  return { counts, failures, unsupported };
+}

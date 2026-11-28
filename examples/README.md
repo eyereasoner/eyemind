@@ -173,6 +173,7 @@ Each deck explains the result and links to the source and Playground.
 - [Grandparents and reverse links](https://eyereasoner.github.io/eyemind/examples/deck/property-paths-srl) (SPARQL 1.2 RL) — Sequential and inverse property paths derive grandparent and child-to-parent links
 - [N3 family queries](https://eyereasoner.github.io/eyemind/examples/deck/family-n3) (Notation3) — Notation3 backward ancestry and log:query compiled to Logic Script
 - [People with OWL 2 RL](https://eyereasoner.github.io/eyemind/examples/deck/people-owl2rl) (RDF) — OWL 2 RL includes RDFS class and property rules to infer people's types and a broader contact relation
+- [Staffing a project with a SPARQL query](https://eyereasoner.github.io/eyemind/examples/deck/staffing-rq) (SPARQL 1.2) — A SPARQL 1.2 query finds the Rust developers available for a project, with their manager when recorded and their team
 - [The Good Cobbler](https://eyereasoner.github.io/eyemind/examples/deck/good-cobbler) (Logic Script) — Trade-specific classification from structured descriptions
 - [Validate a directory](https://eyereasoner.github.io/eyemind/examples/deck/people-shacl) (RDF) — SHACL reports a missing name and an underage directory entry with standard validation results
 

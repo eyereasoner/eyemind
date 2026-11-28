@@ -10,6 +10,7 @@ import { QUDT_UNITS } from '../tools/qudt-catalog.js';
 import { readCachedSuites } from '../tools/test-cache.js';
 import { syncNotation3Tests } from '../tools/sync-notation3tests.js';
 import { RDF_MANIFESTS, W3C_BASE } from './w3c.js';
+import { SPARQL_MANIFESTS } from './sparql.js';
 import { ROOT, assert } from './helpers.js';
 
 const raw = 'https://codeberg.org/phochste/notation3tests/raw/branch/main/';
@@ -73,6 +74,17 @@ function fixture() {
     put(join(rdf, dirname(path), 'input.ttl'), 'invalid syntax is copied verbatim\r\n');
     put(join(rdf, dirname(path), 'reports/historical.ttl'), 'old implementation report');
     put(join(rdf, dirname(path), 'TESTS.zip'), 'old packaged archive');
+  }
+  for (const manifest of SPARQL_MANIFESTS) {
+    const path = manifest.slice(W3C_BASE.length);
+    put(join(rdf, path), `@prefix mf: <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#>.
+      @prefix qt: <http://www.w3.org/2001/sw/DataAccess/tests/test-query#>.
+      <> mf:entries (<#case>).
+      <#case> a mf:QueryEvaluationTest; mf:name "fixture";
+        mf:action [ qt:query <query.rq>; qt:data <data.ttl> ]; mf:result <result.srj>.\n`);
+    put(join(rdf, dirname(path), 'query.rq'), 'ASK { ?s ?p ?o }\r\n');
+    put(join(rdf, dirname(path), 'data.ttl'), '<a:s> <a:p> <a:o> .\n');
+    put(join(rdf, dirname(path), 'result.srj'), '{ "head": {}, "boolean": true }\n');
   }
   const srl = checkouts['w3c-sparql-rl'];
   put(join(srl, 'LICENSE.md'), 'SRL license\n');
@@ -149,7 +161,7 @@ function fixture() {
     git(path, '-c', 'user.name=Sync fixture', '-c', 'user.email=sync@example.org', 'commit', '-qm', 'Test suite fixture');
     revisions[name] = git(path, 'rev-parse', 'HEAD');
   }
-  for (const path of ['.cache/notation3tests', '.cache/w3c/rdf-tests', '.cache/w3c/sparql-rl', '.cache/w3c/shacl', '.cache/mobibench', '.cache/logical-english', '.cache/w3c/rdf-messages', '.cache/w3c/json-ld', '.cache/jelly']) put(join(root, path, 'stale'), 'old mirror');
+  for (const path of ['.cache/notation3tests', '.cache/w3c/rdf-tests', '.cache/w3c/sparql-rl', '.cache/w3c/shacl', '.cache/mobibench', '.cache/logical-english', '.cache/w3c/rdf-messages', '.cache/w3c/json-ld', '.cache/jelly', '.cache/w3c/sparql-tests']) put(join(root, path, 'stale'), 'old mirror');
   put(join(root, 'unrelated.txt'), 'keep me');
   return { temporary, root, checkouts, revisions };
 }
@@ -205,10 +217,10 @@ export const tests = {
       assert.ok(logs.includes('      A tests/added.n3'));
       assert.ok(logs.includes('      M documents.json'));
       assert.ok(logs.includes('      D tests/negative.n3'));
-      assert.equal(logs.filter((line) => line === '    No cached file changes').length, 8);
+      assert.equal(logs.filter((line) => line === '    No cached file changes').length, 9);
       logs.length = 0;
       await syncTestSuites({ root: f.root, checkouts: f.checkouts, log });
-      assert.equal(logs.filter((line) => line === '    No cached file changes').length, 9);
+      assert.equal(logs.filter((line) => line === '    No cached file changes').length, 10);
     } finally { rmSync(f.temporary, { recursive: true, force: true }); }
   },
 
@@ -266,7 +278,7 @@ export const tests = {
     } finally { rmSync(f.temporary, { recursive: true, force: true }); }
   },
 
-  async 'sync refreshes all nine mirrors from local Git checkouts with exact bytes, fixtures and revisions'() {
+  async 'sync refreshes all ten mirrors from local Git checkouts with exact bytes, fixtures and revisions'() {
     const f = fixture();
     try {
       const info = await syncTestSuites({ root: f.root, checkouts: f.checkouts, log() {} });
@@ -279,8 +291,9 @@ export const tests = {
       assert.equal(info.rdfm.cases, 1);
       assert.equal(info.jsonld.cases, 2);
       assert.equal(info.jelly.cases, 3);
+      assert.equal(info.sparql.cases, SPARQL_MANIFESTS.length);
       for (const [name, path] of [['notation3tests', '.cache/notation3tests'], ['w3c-rdf', '.cache/w3c/rdf-tests'], ['w3c-sparql-rl', '.cache/w3c/sparql-rl'],
-        ['w3c-sparql-rl', '.cache/w3c/shacl'], ['mobibench', '.cache/mobibench'], ['logical-english', '.cache/logical-english'], ['rdf-messages', '.cache/w3c/rdf-messages'], ['w3c-json-ld', '.cache/w3c/json-ld'], ['jelly', '.cache/jelly']]) {
+        ['w3c-sparql-rl', '.cache/w3c/shacl'], ['mobibench', '.cache/mobibench'], ['logical-english', '.cache/logical-english'], ['rdf-messages', '.cache/w3c/rdf-messages'], ['w3c-json-ld', '.cache/w3c/json-ld'], ['jelly', '.cache/jelly'], ['w3c-rdf', '.cache/w3c/sparql-tests']]) {
         assert.ok(!existsSync(join(f.root, path, 'stale')));
         assert.equal(JSON.parse(text(join(f.root, path, 'upstream.json'))).revision, f.revisions[name]);
       }
@@ -294,6 +307,8 @@ export const tests = {
       assert.equal(text(join(f.root, '.cache/w3c/rdf-tests/LICENSE.md')), 'RDF license\n');
       assert.ok(!existsSync(join(f.root, '.cache/w3c/rdf-tests/rdf/rdf11/rdf-turtle/reports')));
       assert.ok(!existsSync(join(f.root, '.cache/w3c/rdf-tests/rdf/rdf11/rdf-turtle/TESTS.zip')));
+      assert.equal(text(join(f.root, '.cache/w3c/sparql-tests/sparql/sparql12/syntax/query.rq')), 'ASK { ?s ?p ?o }\r\n');
+      assert.ok(!existsSync(join(f.root, '.cache/w3c/sparql-tests/rdf')));
       assert.equal(text(join(f.root, '.cache/w3c/sparql-rl/LICENSE.md')), 'SRL license\n');
       assert.equal(text(join(f.root, '.cache/w3c/shacl/UPSTREAM.md')), 'upstream SHACL readme\n');
       assert.ok(!existsSync(join(f.root, '.cache/w3c/shacl/sparql-rl')));
@@ -321,13 +336,13 @@ export const tests = {
     } finally { rmSync(f.temporary, { recursive: true, force: true }); }
   },
 
-  async 'a failure in one suite leaves all nine previous mirrors intact'() {
+  async 'a failure in one suite leaves all ten previous mirrors intact'() {
     const f = fixture();
     try {
       const manifest = join(f.checkouts['w3c-sparql-rl'], 'shacl12-test-suite/tests/core/manifest.ttl');
       put(manifest, text(manifest).replace('sht:dataGraph <>', 'sht:dataGraph <missing.ttl>'));
       await assert.rejects(syncTestSuites({ root: f.root, checkouts: f.checkouts, log() {} }), /missing\.ttl/);
-      for (const path of ['.cache/notation3tests', '.cache/w3c/rdf-tests', '.cache/w3c/sparql-rl', '.cache/w3c/shacl', '.cache/mobibench', '.cache/logical-english', '.cache/w3c/rdf-messages', '.cache/w3c/json-ld', '.cache/jelly']) {
+      for (const path of ['.cache/notation3tests', '.cache/w3c/rdf-tests', '.cache/w3c/sparql-rl', '.cache/w3c/shacl', '.cache/mobibench', '.cache/logical-english', '.cache/w3c/rdf-messages', '.cache/w3c/json-ld', '.cache/jelly', '.cache/w3c/sparql-tests']) {
         assert.equal(text(join(f.root, path, 'stale')), 'old mirror');
         assert.ok(!existsSync(join(f.root, path, 'upstream.json')));
       }

@@ -449,7 +449,7 @@ class Parser {
     const token = this.advance();
     if (token.type === 'operator' && (token.value === '+' || token.value === '-') && this.peek().type === 'number') {
       const numberToken = this.advance();
-      return numericLiteral(token.value === '-' ? -numberToken.value : numberToken.value, token.value === '-' ? `-${numberToken.lexical}` : numberToken.lexical); // eyemind: the sign is part of the lexical form
+      return numericLiteral(token.value === '-' ? -numberToken.value : numberToken.value, `${token.value}${numberToken.lexical}`); // eyemind: the sign is part of the lexical form
     }
     if (token.type === 'variable') {
       if (options.context === 'data') throw this.error('DATA blocks may not contain variables', token);

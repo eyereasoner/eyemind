@@ -1,6 +1,6 @@
 # Upstream test suites
 
-`npm test` uses nine suites in Git-ignored `.cache/`:
+`npm test` uses ten suites in Git-ignored `.cache/`:
 
 | Cache directory | Upstream |
 | --- | --- |
@@ -10,12 +10,13 @@
 | `.cache/notation3tests/` | [phochste/notation3tests](https://codeberg.org/phochste/notation3tests) |
 | `.cache/w3c/json-ld/` | [w3c/json-ld-api](https://github.com/w3c/json-ld-api), the `toRdf` and `fromRdf` manifests with `tests/toRdf`, `tests/fromRdf` and `tests/expand` |
 | `.cache/w3c/rdf-messages/` | [w3c-cg/rsp](https://github.com/w3c-cg/rsp), `spec/messages-tests.bs` |
-| `.cache/w3c/rdf-tests/` | [w3c/rdf-tests](https://github.com/w3c/rdf-tests) |
+| `.cache/w3c/rdf-tests/` | [w3c/rdf-tests](https://github.com/w3c/rdf-tests), `rdf/` |
 | `.cache/w3c/shacl/` | [w3c/data-shapes](https://github.com/w3c/data-shapes), the SHACL 1.2 root manifest and its includes |
 | `.cache/w3c/sparql-rl/` | [w3c/data-shapes](https://github.com/w3c/data-shapes), `shacl12-test-suite/tests/sparql-rl` |
+| `.cache/w3c/sparql-tests/` | [w3c/rdf-tests](https://github.com/w3c/rdf-tests), the SPARQL 1.0, 1.1 and 1.2 query test directories of `sparql/` |
 
 A normal run reuses the cache without checking upstream. If the cache is
-missing or incomplete, the runner downloads all nine suites before importing
+missing or incomplete, the runner downloads all ten suites before importing
 the tests. This first run needs Git and network access. File inventories let
 the runner detect missing inputs instead of silently skipping their cases.
 

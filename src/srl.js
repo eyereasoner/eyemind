@@ -224,7 +224,7 @@ export function srlContextFromProof(document) {
 }
 
 // RDF terms as eyemind terms. Blank nodes of data are bnode(Scope, Label).
-class Terms {
+export class Terms {
   constructor(scope) {
     this.scope = scope;
   }
@@ -287,7 +287,7 @@ function literalText(t) {
 }
 
 // One rule: its body as goals, its head as conclusions.
-class RuleCompiler {
+export class RuleCompiler {
   constructor(rule, number, { needed, warnings }) {
     this.rule = rule;
     this.number = number;

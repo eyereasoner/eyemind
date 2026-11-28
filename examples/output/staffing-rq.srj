@@ -1,0 +1,48 @@
+{
+  "head": {
+    "vars": [
+      "person",
+      "level",
+      "manager",
+      "team"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "person": {
+          "type": "uri",
+          "value": "https://example.org/staff#ada"
+        },
+        "level": {
+          "type": "literal",
+          "value": "3",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+        },
+        "manager": {
+          "type": "uri",
+          "value": "https://example.org/staff#grace"
+        },
+        "team": {
+          "type": "uri",
+          "value": "https://example.org/staff#platform"
+        }
+      },
+      {
+        "person": {
+          "type": "uri",
+          "value": "https://example.org/staff#linus"
+        },
+        "level": {
+          "type": "literal",
+          "value": "2",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+        },
+        "team": {
+          "type": "uri",
+          "value": "https://example.org/staff#tools"
+        }
+      }
+    ]
+  }
+}

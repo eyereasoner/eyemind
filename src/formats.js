@@ -12,6 +12,8 @@
 //                            rule set, its base graph
 //   .n3                      Notation3, compiled to an LS program
 //   .srl                     a SPARQL 1.2 RL rule set, compiled to one
+//   .rq                      a SPARQL 1.2 query, compiled to one over the
+//                            dataset of the RDF inputs
 //   .le                      Logical English, compiled to LS
 //
 // The odrl option adds the snapshot profile's validation and evaluation LS
@@ -28,6 +30,7 @@ import { readTerms } from './reader.js';
 import { DEFAULT_GRAPH, parseRdf, rdfDocument, rdfFormat, writeRdf } from './rdf.js';
 import { resultToN3, compileSources } from './n3.js';
 import { compileSrl, srlAnswers, srlQuads } from './srl.js';
+import { loadSparql, RESULT_FORMATS, writeSparql } from './sparql.js';
 import { checkOdrlInput, compileOdrl } from './odrl.js';
 import { compileRdfLogic, messageReasoner, RDF_PROFILES, shaclIn as shaclInPatterns, shaclOut as shaclOutPatterns } from './rdf-logic.js';
 import { compileLe, writeLe } from './le.js';
@@ -35,14 +38,15 @@ import { write } from './writer.js';
 import { isRdfMessageLog, parseRdfMessages } from './messages.js';
 import { isJellyMessages } from './jelly.js';
 
-export const OUTPUT_FORMATS = ['eyemind', 'turtle', 'trig', 'n-triples', 'n-quads', 'rdf-xml', 'json-ld', 'jelly', 'n3', 'le'];
+export const OUTPUT_FORMATS = ['eyemind', 'turtle', 'trig', 'n-triples', 'n-quads', 'rdf-xml', 'json-ld', 'jelly', 'n3', 'le', ...RESULT_FORMATS];
 export { RDF_PROFILES };
 
-// What a file holds: 'js', 'rdf', 'n3', 'srl' or 'le'.
+// What a file holds: 'js', 'rdf', 'n3', 'srl', 'sparql' or 'le'.
 export function inputKind(name) {
   if (rdfFormat(name)) return 'rdf';
   if (/\.n3$/i.test(name)) return 'n3';
   if (/\.srl$/i.test(name)) return 'srl';
+  if (/\.rq$/i.test(name)) return 'sparql';
   if (/\.le$/i.test(name)) return 'le';
   return 'js';
 }
@@ -148,6 +152,22 @@ function load(inputs, io, { base = null, messageInputs = null, srlContext = null
     }
     return compileLe(inputs, io);
   }
+  if (kinds.includes('sparql')) {
+    if (kinds.filter((k) => k === 'sparql').length > 1 || kinds.some((k) => k !== 'sparql' && k !== 'rdf')) {
+      throw new EyemindError('a SPARQL query run takes one .rq query, and RDF data for its dataset');
+    }
+    if (profiles.length || odrl) throw new EyemindError(`a SPARQL query runs over its RDF data; ${profiles.length ? switches : '--odrl'} with a query is not supported yet`);
+    const [text, name] = inputs[kinds.indexOf('sparql')];
+    const data = inputs.flatMap(([t, n], k) => {
+      if (kinds[k] !== 'rdf') return [];
+      const parsed = rdf(t, n, k);
+      if (parsed.triples) throw new EyemindError('a SPARQL query takes an RDF dataset, not an RDF Message Log');
+      return parsed.quads;
+    });
+    const compiled = loadSparql(text, { base: baseOf(name), filename: name, data, context: srlContext });
+    for (const warning of compiled.warnings) io?.stderr?.(`eyemind: warning: ${warning}\n`);
+    return { kind: 'sparql', program: compiled.nativeProgram, text: compiled.program, prefixes: compiled.prefixes, compiled };
+  }
   if (profiles.length && odrl) {
     if (inputs.length !== 1) throw new EyemindError(`--odrl with ${switches} takes one Turtle snapshot containing policies, requests and SOTW`);
     if (shaclIn || shaclOut) throw new EyemindError('--odrl cannot be combined with --shacl-in or --shacl-out');
@@ -231,13 +251,16 @@ function importResolver(io) {
 }
 
 // Default output: LE for LE, N3 for N3, Turtle for SRL and the RDF logic
-// extensions, and eyemind's own text for an LS program.
-export const defaultFormat = (kind) => RDF_PROFILES.includes(kind) ? 'turtle' : ({ le: 'le', n3: 'n3', srl: 'turtle', odrl: 'turtle' })[kind] ?? 'eyemind';
+// extensions, a SPARQL query's own, and eyemind's own text for an LS program.
+// A SPARQL query's own: SPARQL JSON results, or Turtle for CONSTRUCT.
+export const defaultFormat = (kind) => RDF_PROFILES.includes(kind) ? 'turtle' : ({ le: 'le', n3: 'n3', srl: 'turtle', odrl: 'turtle', sparql: 'sparql' })[kind] ?? 'eyemind';
 
 // The conclusions of a run in an output format; null for eyemind's own text.
 // all also writes given RDF or N3 data. Rejects conclusions the format cannot represent.
 export function writeConclusions(loaded, result, { format, all = false, blankNodePrefix = '' } = {}) {
   if (format === 'eyemind') return null;
+  if (loaded.kind === 'sparql') return writeSparql(loaded.compiled.query, result, { format, prefixes: loaded.prefixes, blankNodePrefix });
+  if (RESULT_FORMATS.includes(format)) throw new EyemindError(`--to ${format} writes the answer of a SPARQL query`);
   if (format === 'le') {
     if (loaded.kind !== 'le') throw new EyemindError('--to le writes the answers of a Logical English run');
     return writeLe(result, loaded);

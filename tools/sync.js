@@ -11,6 +11,7 @@ import { leCases, leIncludedAddresses, LE_DOCUMENTS, LE_PATH, LE_SOURCE } from '
 import { rdfmCases, RDFM_PATH, RDFM_SOURCE } from '../test/rdf-messages.js';
 import { jsonLdCases, JSONLD_MANIFESTS, JSONLD_PATHS, JSONLD_SOURCE } from '../test/jsonld.js';
 import { jellyCases, JELLY_PATH, JELLY_SOURCE } from '../test/jelly.js';
+import { sparqlCases, SPARQL_MANIFESTS } from '../test/sparql.js';
 import { syncNotation3Tests } from './sync-notation3tests.js';
 import { cacheFiles, cachePaths, readCachedSuites, recordUpstream, writeInventory } from './test-cache.js';
 import { readZip } from './zip.js';
@@ -22,16 +23,16 @@ const SRL_SOURCE = 'https://github.com/w3c/data-shapes';
 const SRL_PATH = 'shacl12-test-suite/tests/sparql-rl';
 const MOBIBENCH_SOURCE = 'https://github.com/william-vw/mobibench';
 const suiteNames = { notation3tests: 'Notation3', rdf: 'W3C RDF', srl: 'W3C SPARQL 1.2 RL',
-  shacl: 'W3C SHACL 1.2', mobibench: 'MobiBench OWL 2 RL', le: 'Logical English 2 examples', rdfm: 'RDF Messages', jsonld: 'W3C JSON-LD', jelly: 'Jelly-RDF' };
+  shacl: 'W3C SHACL 1.2', mobibench: 'MobiBench OWL 2 RL', le: 'Logical English 2 examples', rdfm: 'RDF Messages', jsonld: 'W3C JSON-LD', jelly: 'Jelly-RDF', sparql: 'W3C SPARQL' };
 const help = `Usage: npm run sync [-- OPTIONS]
-Refresh notation3tests, W3C RDF, SPARQL 1.2 RL, SHACL 1.2, JSON-LD,
-MobiBench, the Logical English 2 examples, the RDF Messages tests and the
-Jelly-RDF tests from upstream,
+Refresh notation3tests, W3C RDF, SPARQL query, SPARQL 1.2 RL, SHACL 1.2,
+JSON-LD, MobiBench, the Logical English 2 examples, the RDF Messages tests
+and the Jelly-RDF tests from upstream,
 and the offline QUDT unit catalog of --qudt from the latest QUDT release.
 Shows counts, revisions and changes compared with the local cache and catalog.
 Requires Git and network access. Optional local Git checkouts:
   --notation3tests PATH    notation3tests repository
-  --w3c-rdf PATH           w3c/rdf-tests repository
+  --w3c-rdf PATH           w3c/rdf-tests repository, for RDF and SPARQL
   --w3c-sparql-rl PATH     w3c/data-shapes repository
   --w3c-shacl PATH         w3c/data-shapes repository (defaults to the SRL checkout)
   --w3c-json-ld PATH       w3c/json-ld-api repository
@@ -133,7 +134,7 @@ function licenses(source, target) {
 // rejection. Check the files before publishing the manifests that name them.
 function validate(cases, base, mirror) {
   if (!cases.length) throw new Error(`no cases found for ${base}`);
-  for (const c of cases) for (const iri of [c.manifest, c.action, c.result, c.ruleset, ...(c.data ?? []), ...(c.shapes ?? [])].filter(Boolean)) {
+  for (const c of cases) for (const iri of [c.manifest, c.action, c.query, c.result, c.ruleset, ...(c.data ?? []), ...(c.graphData ?? []), ...(c.shapes ?? [])].filter(Boolean)) {
     if (!iri.startsWith(base)) throw new Error(`${c.id}: resource outside the mirrored suite: ${iri}`);
     const path = resolve(mirror, decodeURIComponent(iri.slice(base.length).replace(/#.*$/, '')));
     if (!path.startsWith(`${resolve(mirror)}${sep}`) || !existsSync(path) || !statSync(path).isFile()) {
@@ -179,7 +180,8 @@ export async function syncTestSuites({ root = ROOT, checkouts = {}, log = consol
     log('Syncing W3C RDF...');
     const rdf = join(temporary, 'rdf-tests');
     const paths = [...new Set(RDF_MANIFESTS.map((iri) => dirname(iri.slice(W3C_BASE.length))))];
-    const rdfCheckout = checkout(RDF_SOURCE, checkouts['w3c-rdf'], join(temporary, 'rdf-upstream'), paths);
+    const sparqlPaths = SPARQL_MANIFESTS.map((iri) => dirname(iri.slice(W3C_BASE.length)));
+    const rdfCheckout = checkout(RDF_SOURCE, checkouts['w3c-rdf'], join(temporary, 'rdf-upstream'), [...paths, ...sparqlPaths]);
     // Old packaged archives and implementation reports are not test inputs.
     const omitted = new Set(['reports', 'TESTS.tar.gz', 'TESTS.zip']);
     for (const path of paths) copy(join(rdfCheckout, path), join(rdf, path), (file) => !omitted.has(basename(file)));
@@ -189,6 +191,17 @@ export async function syncTestSuites({ root = ROOT, checkouts = {}, log = consol
     validate(rdfCases, W3C_BASE, rdf);
     const rdfInfo = { source: RDF_SOURCE, revision: revision(rdfCheckout), manifests: RDF_MANIFESTS, cases: rdfCases.length };
     metadata(rdf, rdfInfo);
+
+    // The SPARQL query tests come from the same repository.
+    log('Syncing W3C SPARQL...');
+    const sparql = join(temporary, 'sparql-tests');
+    for (const path of sparqlPaths) copy(join(rdfCheckout, path), join(sparql, path), (file) => !omitted.has(basename(file)));
+    licenses(rdfCheckout, sparql);
+    copy(join(rdfCheckout, 'README.md'), join(sparql, 'UPSTREAM.md'));
+    const sparqlTests = sparqlCases({ mirror: sparql });
+    validate(sparqlTests, W3C_BASE, sparql);
+    const sparqlInfo = { source: RDF_SOURCE, revision: revision(rdfCheckout), manifests: SPARQL_MANIFESTS, cases: sparqlTests.length };
+    metadata(sparql, sparqlInfo);
 
     log('Syncing W3C SPARQL 1.2 RL...');
     const srl = join(temporary, 'sparql-rl');
@@ -295,8 +308,8 @@ export async function syncTestSuites({ root = ROOT, checkouts = {}, log = consol
     metadata(jelly, jellyInfo);
 
     const targets = cachePaths(root);
-    const stages = { notation3tests: n3, rdf, srl, shacl, mobibench, le, rdfm, jsonld, jelly };
-    const info = { notation3tests: notation3, rdf: rdfInfo, srl: srlInfo, shacl: shaclInfo, mobibench: mobibenchInfo, le: leInfo, rdfm: rdfmInfo, jsonld: jsonldInfo, jelly: jellyInfo };
+    const stages = { notation3tests: n3, rdf, srl, shacl, mobibench, le, rdfm, jsonld, jelly, sparql };
+    const info = { notation3tests: notation3, rdf: rdfInfo, srl: srlInfo, shacl: shaclInfo, mobibench: mobibenchInfo, le: leInfo, rdfm: rdfmInfo, jsonld: jsonldInfo, jelly: jellyInfo, sparql: sparqlInfo };
     const suites = Object.keys(info).map((name) => ({ stage: stages[name], target: targets[name],
       ...suiteReport(suiteNames[name], info[name], stages[name], targets[name]) }));
     const provenance = join(temporary, 'upstream.json');

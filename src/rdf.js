@@ -174,6 +174,14 @@ function neutralWrite(write) {
 // { termType: 'triple', subject, predicate, object }; graph null for the
 // default one. A blank node keeps its label where that label is unique.
 export function neutralQuads(quads, blankNodePrefix = '') {
+  const term = neutralTerm(blankNodePrefix);
+  return quads.map(([s, p, o, g]) => [term(s), term(p), term(o), g === DEFAULT_GRAPH ? null : term(g)]);
+}
+
+// eyemind terms as neutral terms, blank nodes labelled as neutralQuads does.
+export const neutralTerms = (terms, blankNodePrefix = '') => terms.map(neutralTerm(blankNodePrefix));
+
+function neutralTerm(blankNodePrefix) {
   const labels = new Map(), taken = new Set();
   const blank = (t) => {
     const key = write(t);
@@ -200,7 +208,7 @@ export function neutralQuads(quads, blankNodePrefix = '') {
     if (t.name === 'triple' && t.args.length === 3) return { termType: 'triple', subject: term(a), predicate: term(b), object: term(c) };
     throw new EyemindError(`${write(t)} is not an RDF term`);
   };
-  return quads.map(([s, p, o, g]) => [term(s), term(p), term(o), g === DEFAULT_GRAPH ? null : term(g)]);
+  return term;
 }
 
 // Neutral quads, of jsonld.js and jelly.js, as eyemind terms.

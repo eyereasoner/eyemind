@@ -787,6 +787,8 @@
           const report = await new Promise((resolve, reject) => { finishRun = resolve; failRun = reject; worker.postMessage({ args, files }); });
           if ((logicFlags.some((id) => byId(id).checked) || /\.(ttl|srl)$/i.test(name)) && /^PREFIX /m.test(output.getValue())) outputName = 'output.ttl';
           if (/\.le$/i.test(name) && byId('mode').value === '' && !byId('goal').value.trim()) outputName = 'output.le';
+          // A SPARQL query writes its results as SPARQL JSON, or Turtle for CONSTRUCT.
+          if (/\.rq$/i.test(name) && byId('mode').value === '' && !byId('goal').value.trim()) outputName = /^\{/.test(output.getValue()) ? 'output.srj' : 'output.ttl';
           if (byId('mode').value === '--explain') outputName = 'explanation.txt';
           byId('messages').textContent = report.stderr;
           byId('messages').hidden = !report.stderr;
@@ -868,7 +870,7 @@
               else if (stateUrl !== null) applyState(normalizeState(JSON.parse((await fetchSource(stateUrl, '', signal)).text)));
               else {
                 applyState(normalizeState({ source: { name: '-', text: defaultProgram } }));
-                await loadExample(example.replace(/\.(?:js|n3|srl|le|ttl|trig)$/, ''), signal);
+                await loadExample(example.replace(/\.(?:js|n3|srl|rq|le|ttl|trig)$/, ''), signal);
               }
               sharedLoaded = true;
               setShareStatus('Opened shared playground. Changes save locally.');

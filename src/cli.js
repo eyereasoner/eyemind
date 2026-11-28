@@ -14,8 +14,8 @@ export const HELP = `Usage: eyemind [OPTION ...] [FILE ...]
 Logic Script (LS) programs use JavaScript syntax. Forward rules run to a fixpoint.
 Files are read by extension: .js as LS, .ttl, .trig, .nt, .nq, .rdf (RDF/XML),
 .jsonld (JSON-LD), .ndjson (NDJSON-LD log) and .jelly (Jelly) as RDF 1.2 data,
-.n3 as Notation3, .srl as SPARQL 1.2 RL and .le as Logical English, all
-compiled to LS.
+.n3 as Notation3, .srl as SPARQL 1.2 RL, .rq as a SPARQL 1.2 query and .le as
+Logical English, all compiled to LS.
   -p, --proof             Print a proof of the conclusions
   -c, --prove-and-check   Generate a proof and check it against the input program
       --check-proof FILE  Check a proof and print its answers and verdict (- for stdin)
@@ -30,8 +30,10 @@ compiled to LS.
       --max-iterations N  Bound forward rounds per stratum (default 1000)
       --max-inferences N  Bound reasoning work (default 1000000)
       --to FORMAT         Write the conclusions as turtle, trig, n-triples, n-quads,
-                          rdf-xml, json-ld, jelly, n3, le or eyemind (default: le for LE, n3 for N3, turtle
-                          for SRL, ODRL or RDF logic profiles, eyemind otherwise or with --goal)
+                          rdf-xml, json-ld, jelly, n3, le or eyemind, a query's answer as
+                          sparql-json, sparql-xml, csv or tsv (default: le for LE, n3 for N3,
+                          turtle for SRL, ODRL, RDF logic profiles or CONSTRUCT, sparql-json
+                          for SELECT and ASK, eyemind otherwise or with --goal)
       --all               With RDF or N3 output, write the given data too
       --program           Print the program the inputs compile to
       --odrl              Add ODRL validation and evaluation to one Turtle snapshot
@@ -240,7 +242,7 @@ export function main(argv, io) {
     const document = proofFile === null ? null : readSource(proofFile, io);
     const loaded = loadInputs(files.map((file) => [readSource(file, io), file === '-' ? '<stdin>' : file]), io,
       { base, messageInputs: io.messageInputs, odrl, ...rdfLogic, shaclOut: shapes.shaclOut,
-        srlContext: document !== null && (rdfLogic.shacl || files.some((file) => inputKind(file) === 'srl')) ? srlContextFromProof(document) : null });
+        srlContext: document !== null && (rdfLogic.shacl || files.some((file) => ['srl', 'sparql'].includes(inputKind(file)))) ? srlContextFromProof(document) : null });
     const program = loaded.program;
     if (printProgram) {
       stdout(loaded.text);

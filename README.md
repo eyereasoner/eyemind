@@ -3,7 +3,7 @@
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.23824021-blue.svg)](https://doi.org/10.5281/zenodo.23824021)
 [![npm](https://img.shields.io/npm/v/eyemind.svg)](https://www.npmjs.com/package/eyemind)
 
-A dependency-free Logic Script (LS) reasoner with forward and backward reasoning, checkable proofs, and RDF 1.2, Notation3 (N3), SPARQL 1.2 RL (SRL) and Logical English (LE) interoperability.
+A dependency-free Logic Script (LS) reasoner with forward and backward reasoning, checkable proofs, and RDF 1.2, Notation3 (N3), SPARQL 1.2 queries, SPARQL 1.2 RL (SRL) and Logical English (LE) interoperability.
 
 LS is a rule language with JavaScript syntax. eyemind draws conclusions from
 facts, rules and queries, and every conclusion can come with a proof that a
@@ -13,7 +13,7 @@ program, a JavaScript library and a browser application.
 - [Playground](https://eyereasoner.github.io/eyemind/playground/): run any
   example or your own program in the browser, with its proof and check report.
 - [Examples](https://eyereasoner.github.io/eyemind/examples/): the
-  177 runnable programs, each with a card deck and saved conclusions; all but
+  178 runnable programs, each with a card deck and saved conclusions; all but
   the three streamed examples also save proofs and check reports.
 - [Specification](https://eyereasoner.github.io/eyemind/LS-SPEC): the
   language, the proof format and how a proof is checked.
@@ -43,6 +43,7 @@ program, a JavaScript library and a browser application.
   - [Notation3](#notation3)
   - [RDF Messages](#rdf-messages)
   - [SPARQL 1.2 RL](#sparql-12-rl)
+  - [SPARQL 1.2 queries](#sparql-12-queries)
   - [RDF logic profiles](#rdf-logic-profiles)
   - [ODRL snapshots](#odrl-snapshots)
 - [How eyemind reasons](#how-eyemind-reasons)
@@ -428,6 +429,37 @@ saved proof retains. All 367 cached W3C SPARQL 1.2 RL tests pass.
 eyemind -c rules.srl facts.ttl                           # the inference graph, with a checked proof
 ```
 
+### SPARQL 1.2 queries
+
+A `.rq` file is a [SPARQL 1.2](https://www.w3.org/TR/sparql12-query/) query
+over the dataset of the RDF data given with it: the default graph, and the
+named graphs of TriG or N-Quads inputs. eyemind compiles it to LS over
+`rdf(S, P, O, G)` facts and writes its answer: SELECT and ASK as SPARQL JSON
+results, or with `--to` as `sparql-xml`, `csv` or `tsv`, and CONSTRUCT as
+Turtle or another RDF format. SELECT rows are one `findall` over the
+pattern, so SPARQL's duplicate solutions stay; DISTINCT removes them and
+REDUCED keeps them. An unbound variable holds `'undef'`. OPTIONAL, UNION,
+MINUS, GRAPH, VALUES, BIND, FILTER with EXISTS and NOT EXISTS, sequence and
+inverse property paths, triple terms and SELECT expressions follow the
+SPARQL algebra; a nested group is evaluated on its own and joined, and a
+FILTER applies to its whole group. Expressions use the function library of
+SPARQL 1.2 RL; REGEX and REPLACE also take the flags `s`, `m`, `x` and `q`.
+Proofs check as for any program, `NOW()` and `UUID()` included.
+
+ORDER BY, LIMIT and OFFSET, GROUP BY with aggregates, subqueries, the other
+property paths, DESCRIBE, FROM and FROM NAMED, SERVICE, and a query over the
+RDF logic profiles' entailments are refused as not supported yet. Every
+`npm test` scores the cached W3C SPARQL 1.0, 1.1 and 1.2 query tests as
+coverage.
+
+```sh
+eyemind query.rq data.ttl                                # SPARQL JSON results
+eyemind --to tsv query.rq data.trig                      # TSV results over a dataset
+eyemind -c query.rq data.ttl                             # the answer, with a checked proof
+```
+
+See the [staffing](https://eyereasoner.github.io/eyemind/examples/deck/staffing-rq) deck.
+
 ### RDF logic profiles
 
 Four switches add standalone LS rules to RDF inputs; vocabulary alone never
@@ -671,7 +703,7 @@ eyemind [OPTION ...] [FILE ...]
 
 | Option | Meaning |
 | --- | --- |
-| (none) | Load the files, or standard input, as one program and print its conclusions. `.js` files and standard input are Logic Script, `.ttl`, `.trig`, `.nt`, `.nq`, `.rdf` (RDF/XML), `.jsonld` (JSON-LD), `.ndjson` (NDJSON-LD message log) and `.jelly` (Jelly) files RDF data, `.n3` Notation3, `.srl` a SPARQL 1.2 RL rule set and `.le` Logical English. |
+| (none) | Load the files, or standard input, as one program and print its conclusions. `.js` files and standard input are Logic Script, `.ttl`, `.trig`, `.nt`, `.nq`, `.rdf` (RDF/XML), `.jsonld` (JSON-LD), `.ndjson` (NDJSON-LD message log) and `.jelly` (Jelly) files RDF data, `.n3` Notation3, `.srl` a SPARQL 1.2 RL rule set, `.rq` a SPARQL 1.2 query and `.le` Logical English. |
 | `-p`, `--proof` | Print the proof instead. |
 | `-c`, `--prove-and-check` | Generate a proof, check it, and print the checked answers with the report. |
 | `--check-proof FILE` | Check a saved proof (`-` for standard input) against the program. |
@@ -684,7 +716,7 @@ eyemind [OPTION ...] [FILE ...]
 | `--shacl-out FILE` | With an RDF logic profile, plan only the rules that conclude triples the SHACL shapes in `FILE` describe, or what those rules read, and write only those triples. |
 | `--stats` | Print reasoning statistics as JSON to standard error. |
 | `--max-depth N`, `--max-iterations N`, `--max-inferences N` | Bound backward depth (1000000), forward rounds per stratum (1000) and goals started (1000000); a compiled N3, SRL, ODRL or RDF profile program has 1000000, 100000 and 1000000000. |
-| `--to FORMAT` | Write the conclusions as `turtle`, `trig`, `n-triples`, `n-quads`, `rdf-xml`, `json-ld`, `jelly`, `n3`, `le` or `eyemind`; `n3` only for an N3 run and `le` only for an LE run; by default LE for LE, N3 for N3, Turtle for SRL, ODRL and RDF profiles, eyemind otherwise. |
+| `--to FORMAT` | Write the conclusions as `turtle`, `trig`, `n-triples`, `n-quads`, `rdf-xml`, `json-ld`, `jelly`, `n3`, `le` or `eyemind`, and a SPARQL query's SELECT or ASK answer as `sparql-json`, `sparql-xml`, `csv` or `tsv`; `n3` only for an N3 run and `le` only for an LE run; by default LE for LE, N3 for N3, Turtle for SRL, ODRL, RDF profiles and CONSTRUCT, SPARQL JSON for SELECT and ASK, eyemind otherwise. |
 | `--all` | With RDF or N3 output, write the given data too. |
 | `--program` | Print the program the inputs compile to. |
 | `--odrl` | Add the ODRL snapshot profile's validation and evaluation LS to one Turtle input; with RDF logic profiles, the snapshot also reads what they entail about its states. Not with `--stream-messages`, `--shacl-in` or `--shacl-out`. |

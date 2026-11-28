@@ -1,0 +1,10 @@
+# Five team members, their languages and levels, the managers recorded for
+# some of them and who is on leave, for the staffing query.
+
+PREFIX : <https://example.org/staff#>
+
+:ada :knows :rust, :python ; :level 3 ; :reportsTo :grace .
+:linus :knows :rust ; :level 2 .
+:alan :knows :rust ; :level 4 ; :onLeave true .
+:barbara :knows :python ; :level 3 ; :reportsTo :grace .
+:ken :knows :rust ; :level 1 .

@@ -2,11 +2,12 @@
 
 eyemind is a dependency-free reasoner for Logic Script (LS), a rule language
 with JavaScript syntax, forward and backward reasoning, and checkable proofs.
-It interoperates with RDF 1.2, Notation3 (N3) and SPARQL 1.2 RL (SRL).
+It interoperates with RDF 1.2, Notation3 (N3), SPARQL 1.2 queries and SPARQL 1.2 RL (SRL).
 LS programs are JavaScript scripts, saved as `.js` files;
 LS conclusions, proofs and check reports are JavaScript expressions that a
-reader turns back into terms without running them. N3 and SRL inputs write
-the same JavaScript proofs, citing the clauses of their compiled program.
+reader turns back into terms without running them. N3, SRL and SPARQL query
+inputs write the same JavaScript proofs, citing the clauses of their compiled
+program; a SPARQL query (`.rq`) writes its answer as SPARQL results.
 Logical English (`.le`), Kowalski's controlled natural language, compiles to
 LS and writes its query answers as `.le` sentences, with the same `.js` proofs
 and check reports.
@@ -77,6 +78,10 @@ goals, and keep error messages specific and user-facing text direct.
     by the SRL tokenizer, parser and analysis (`srl-tokenizer.js`,
     `srl-parser.js`, `srl-term.js`, `srl-assignments.js`, `srl-analyze.js`,
     `srl-builtin-names.js`).
+    `sparql.js`: SPARQL 1.2 queries (`.rq`) compiled to a program over the dataset
+    of the RDF inputs, with SELECT rows collected by `findall` so duplicates stay,
+    and their answers as SPARQL JSON, XML, CSV and TSV results, read by
+    `sparql-parser.js`, which adds query forms and group graph patterns to the SRL parser.
   - `odrl.js`: the ODRL snapshot profile enabled by `--odrl`, compiling one Turtle input
     with policies, requests and SOTW into LS validation and evaluation rules; with
     RDF profiles, `rdf-logic.js` adds them as `odrlProfileRules` over the entailed graph.
@@ -146,6 +151,9 @@ goals, and keep error messages specific and user-facing text direct.
   `jsonld.js` runs the JSON-LD `toRdf` and `fromRdf` tests, cached in
   `.cache/w3c/json-ld/`, and `jelly.js` the Jelly-RDF tests, cached in
   `.cache/jelly/`; a wrong result fails.
+  `sparql.js` scores the W3C SPARQL 1.0, 1.1 and 1.2 query tests, cached in
+  `.cache/w3c/sparql-tests/`, as coverage: unsupported features and wrong
+  answers are counted, and `EYEMIND_SPARQL_FAILURES=1` lists the wrong ones.
   `helpers.js` holds what the test modules share.
   `UPSTREAM.md` describes the cache and `upstream.json` records its provenance.
   N3 and SRL examples and their saved artifacts live in `examples/`.
@@ -159,7 +167,7 @@ goals, and keep error messages specific and user-facing text direct.
   reports, and `report.js`
   writes `REPORT.md`, the table a whole `npm test` run ends with.
   `notation3-worker.js` is the reusable process the Notation3 scorer runs cases in.
-  `sync.js`, run with `npm run sync`, stages and refreshes all nine upstream
+  `sync.js`, run with `npm run sync`, stages and refreshes all ten upstream
   test caches and records their revisions, and regenerates
   `src/qudt-catalog.js` from the latest QUDT release with `qudt-catalog.js`;
   `sync-notation3tests.js` also
@@ -242,7 +250,7 @@ very large proofs; redirect them to a file and inspect focused parts.
 
 ## Other formats
 
-RDF data, N3, SPARQL 1.2 RL and Logical English are inputs of the command line, compiled to
+RDF data, N3, SPARQL 1.2 RL, SPARQL 1.2 queries and Logical English are inputs of the command line, compiled to
 ordinary LS programs; they are implementation extensions described in README.md,
 outside the language and proof specification. For Logical English, the upstream
 implementations decide what is correct, and their examples that state
@@ -252,7 +260,9 @@ follows one of them. The RDF lexer and parser, and the SRL tokenizer, parser and
 analysis, are maintained in `src/` as ES modules. Preserve the `eyemind:`
 comments that explain adaptations in these modules. The W3C suites decide
 what is correct: all RDF tests of `.cache/w3c/rdf-tests` and all SPARQL 1.2 RL
-tests of `.cache/w3c/sparql-rl` pass, and must keep passing.
+tests of `.cache/w3c/sparql-rl` pass, and must keep passing. The W3C SPARQL
+query tests of `.cache/w3c/sparql-tests` are scored as coverage while query
+support grows; a wrong answer there is a bug to fix, not a result to keep.
 
 ## Implementation and verification
 

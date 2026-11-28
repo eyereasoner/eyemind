@@ -35,6 +35,7 @@ import { leCases, scoreLeCase } from './logical-english.js';
 import { rdfmCases, scoreRdfmCase } from './rdf-messages.js';
 import { jsonLdCases, scoreJsonLdCase } from './jsonld.js';
 import { jellyCases, scoreJellyCase } from './jelly.js';
+import { sparqlCases, scoreSparqlCase } from './sparql.js';
 import { scoreUpstreamCases } from './upstream-cases.js';
 import { shaclSummary } from '../tools/shacltests.js';
 
@@ -368,10 +369,11 @@ async function main(argv) {
   const rdfm = rdfMessagesRows();
   const jsonld = jsonLdRows();
   const jelly = jellyRows();
+  const sparql = sparqlRows();
   let qudt = [];
   if (full) {
     qudt = qudtRows(reporter);
-    printReport([...reporter.rows, ...w3c.rows, jsonld.row, jelly.row, ...shaclRows, le.row, rdfm.row, ...notation3Rows(reporter), ...qudt]);
+    printReport([...reporter.rows, ...w3c.rows, jsonld.row, jelly.row, sparql.row, ...shaclRows, le.row, rdfm.row, ...notation3Rows(reporter), ...qudt]);
   }
   // SHACL is a scored implementation subset, like Notation3. Missing support
   // is reported honestly; broken manifests/resources still fail the test run.
@@ -426,6 +428,24 @@ function jellyRows() {
   const seconds = (performance.now() - started) / 1000;
   console.log(`${counts.passed}/${cases.length} passed; ${counts.failed} failed`);
   return { failed: counts.failed, row: { suite: 'Jelly-RDF conformance tests', cases: cases.length, passed: counts.passed, seconds } };
+}
+
+// The W3C SPARQL query tests, as coverage while support grows: a query
+// using what is not supported yet is unsupported, and a wrong answer is
+// reported as failed without failing the run.
+function sparqlRows() {
+  console.log(`\n${paint('33', '== W3C SPARQL query tests (coverage)')}`);
+  const started = performance.now();
+  const counts = { passed: 0, unsupported: 0, failed: 0 };
+  const cases = sparqlCases();
+  for (const c of cases) {
+    const { status, message } = scoreSparqlCase(c);
+    counts[status]++;
+    if (status === 'failed' && process.env.EYEMIND_SPARQL_FAILURES) console.error(`${c.id}: ${message}`);
+  }
+  const seconds = (performance.now() - started) / 1000;
+  console.log(`${counts.passed}/${cases.length} passed; ${counts.unsupported} unsupported; ${counts.failed} failed`);
+  return { row: { suite: 'W3C SPARQL query tests (coverage)', cases: cases.length, passed: counts.passed, seconds, coverage: true } };
 }
 
 // The RDF Messages tests: any wrong result fails.

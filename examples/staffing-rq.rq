@@ -1,0 +1,20 @@
+# A project needs Rust developers. Which team members know Rust well enough
+# and are not on leave, who is their manager where one is recorded, and
+# which team would each join? eyemind compiles the SPARQL 1.2 query to Logic
+# Script and answers it with a checkable proof. Shows SELECT with FILTER,
+# OPTIONAL, MINUS and BIND.
+
+PREFIX : <https://example.org/staff#>
+
+SELECT ?person ?level ?manager ?team WHERE {
+  ?person :knows :rust ; :level ?level .
+  FILTER(?level >= 2)
+
+  # A manager is recorded for some members only.
+  OPTIONAL { ?person :reportsTo ?manager }
+
+  # Members on leave are left out.
+  MINUS { ?person :onLeave true }
+
+  BIND(IF(?level >= 3, :platform, :tools) AS ?team)
+}

@@ -274,8 +274,8 @@ export const tests = {
       const title = deck.match(/^# (.+)$/m)[1];
       for (const file of files) assert.ok(deck.includes(`/examples/${file})`), file);
       assert.ok(deck.includes(`/playground/#example=${entry.name})`), entry.name);
-      const languages = { le: 'Logical English', n3: 'Notation3', srl: 'SPARQL 1.2 RL' };
-      const native = files.find((file) => /\.(le|n3|srl)$/.test(file));
+      const languages = { le: 'Logical English', n3: 'Notation3', srl: 'SPARQL 1.2 RL', rq: 'SPARQL 1.2' };
+      const native = files.find((file) => /\.(le|n3|srl|rq)$/.test(file));
       const input = native ? languages[native.split('.').at(-1)]
         : files.some((file) => /\.(ttl|trig|nt|nq)$/.test(file)) ? 'RDF' : 'Logic Script';
       // The row's input tag already names the language, so a title does not
