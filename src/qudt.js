@@ -136,8 +136,12 @@ implies([qu_input(S, P, Q, Kind, U, V, T, Code, DT, G), qu_ratio(V, U, G, R), qu
   rdf(S, qc('normalizedQuantity'), B, G), rdf(S, qc('normalizedUcumLiteral'), literal(Lexical, datatype('https://w3id.org/cdt/ucum')), G),
   rdf(S, qc('normalizedCdtLiteral'), literal(Lexical, datatype(DT)), G),
   rdf(B, iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), qu('QuantityValue'), G),
-  rdf(B, qu('numericValue'), Number, G), rdf(B, qu('unit'), T, G), rdf(B, qc('sourceProperty'), P, G), rdf(B, Kind, Q, G), rdf(B, qc('sourceUnit'), U, G)
+  rdf(B, qu('numericValue'), Number, G), rdf(B, qu('unit'), T, G), rdf(B, qc('sourceProperty'), P, G), qu_source(B, Kind, Q, G), rdf(B, qc('sourceUnit'), U, G)
 ]);
+// The source of a normalized quantity, with the property of its kind, so that
+// every rule names the properties it concludes and messages can be specialized.
+implies(qu_source(B, qc('sourceQuantity'), Q, G), rdf(B, qc('sourceQuantity'), Q, G));
+implies(qu_source(B, qc('sourceLiteral'), Q, G), rdf(B, qc('sourceLiteral'), Q, G));
 // Units composed in the input from factor units or a prefix (qudtUnits).
 implied_by(qu_unit(U, G, D, M, float(0)), [qu_derived(U, G, D, M), not(qu_custom(U, G))]);
 // A quantity whose unit is not known, composed or aligned is reported.

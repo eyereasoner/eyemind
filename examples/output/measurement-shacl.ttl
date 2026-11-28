@@ -12,7 +12,6 @@ _:b0 a qudt:QuantityValue .
 _:b0 qudt:numericValue "10.0"^^<http://www.w3.org/2001/XMLSchema#double> .
 _:b0 qudt:unit unit:M-PER-SEC .
 _:b0 qconv:sourceProperty :speed .
-_:b0 qconv:sourceLiteral "36 km/h"^^cdt:speed .
 _:b0 qconv:sourceUnit unit:KiloM-PER-HR .
 :car qconv:normalizedQuantity _:b1 .
 :car qconv:normalizedUcumLiteral "15.0 m/s"^^cdt:ucum .
@@ -21,8 +20,9 @@ _:b1 a qudt:QuantityValue .
 _:b1 qudt:numericValue "15.0"^^<http://www.w3.org/2001/XMLSchema#double> .
 _:b1 qudt:unit unit:M-PER-SEC .
 _:b1 qconv:sourceProperty :speed .
-_:b1 qconv:sourceLiteral "54 km/h"^^cdt:speed .
 _:b1 qconv:sourceUnit unit:KiloM-PER-HR .
+_:b0 qconv:sourceLiteral "36 km/h"^^cdt:speed .
+_:b1 qconv:sourceLiteral "54 km/h"^^cdt:speed .
 _:b2 a sh:ValidationReport .
 _:b2 sh:conforms false .
 _:b2 sh:result _:b3 .

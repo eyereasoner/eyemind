@@ -11,7 +11,6 @@ _:b0 a qudt:QuantityValue .
 _:b0 qudt:numericValue "310.15"^^<http://www.w3.org/2001/XMLSchema#double> .
 _:b0 qudt:unit unit:K .
 _:b0 qconv:sourceProperty :temperature .
-_:b0 qconv:sourceLiteral "98.6 local-degF"^^cdt:temperature .
 _:b0 qconv:sourceUnit unit:DEG_F .
 :kettle qconv:normalizedQuantity _:b1 .
 :kettle qconv:normalizedUcumLiteral "373.15 K"^^cdt:ucum .
@@ -20,7 +19,6 @@ _:b1 a qudt:QuantityValue .
 _:b1 qudt:numericValue "373.15"^^<http://www.w3.org/2001/XMLSchema#double> .
 _:b1 qudt:unit unit:K .
 _:b1 qconv:sourceProperty :temperature .
-_:b1 qconv:sourceLiteral "80 degRe"^^cdt:temperature .
 _:b1 qconv:sourceUnit :Reaumur .
 :freezer qconv:normalizedQuantity _:b2 .
 :freezer qconv:normalizedUcumLiteral "233.15 K"^^cdt:ucum .
@@ -29,6 +27,8 @@ _:b2 a qudt:QuantityValue .
 _:b2 qudt:numericValue "233.15"^^<http://www.w3.org/2001/XMLSchema#double> .
 _:b2 qudt:unit unit:K .
 _:b2 qconv:sourceProperty :temperature .
-_:b2 qconv:sourceQuantity _:b3 .
 _:b2 qconv:sourceUnit unit:DEG_F .
+_:b2 qconv:sourceQuantity _:b3 .
+_:b0 qconv:sourceLiteral "98.6 local-degF"^^cdt:temperature .
+_:b1 qconv:sourceLiteral "80 degRe"^^cdt:temperature .
 _:b4 qconv:unresolvedUnit :GasMark .

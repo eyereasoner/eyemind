@@ -90,8 +90,12 @@ export function certify(entry, program, output) {
 // The arguments of an example on the command line.
 export const exampleArgs = (entry) => [
   ...(entry.odrl ? ['--odrl'] : []), ...RDF_PROFILES.filter((p) => entry[p]).map((p) => '--' + p),
+  ...(entry.output === 'jelly' ? ['--to', 'jelly'] : []),
   ...(entry.stream_messages ? ['--stream-messages'] : []), ...fileArgs(entry),
 ];
+
+// Jelly artifacts are binary, read and written as one character per byte.
+export const artifactEncoding = (path) => path.endsWith('.jelly') ? 'latin1' : 'utf8';
 
 // What the command line writes for a streaming example, read synchronously.
 export function streamOutput(entry) {
@@ -99,7 +103,7 @@ export function streamOutput(entry) {
   const code = main(exampleArgs(entry), { ...nodeIO, streamMessages: undefined,
     readFile: (path) => nodeIO.readFile(join(dirname(ROOT), path)), stdout: (text) => out.push(text), stderr: (text) => err.push(text) });
   if (code !== (entry.halt_code ?? 0)) throw new Error(`${entry.name}: exit ${code}: ${err.join('')}`);
-  return out.join('');
+  return out.map((chunk) => typeof chunk === 'string' ? chunk : Buffer.from(chunk).toString('latin1')).join('');
 }
 
 export function evaluate(entry) {

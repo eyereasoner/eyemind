@@ -37,7 +37,8 @@ export function cli(args, stdin = '') {
   try {
     const code = main(args, {
       ...nodeIO,
-      stdout: (text) => out.push(text),
+      // Jelly is bytes, kept as one character per byte.
+      stdout: (text) => out.push(typeof text === 'string' ? text : Buffer.from(text).toString('latin1')),
       stderr: (text) => err.push(text),
       stdin: () => stdin,
     });

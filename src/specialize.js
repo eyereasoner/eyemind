@@ -109,10 +109,10 @@ function canonical(pattern) {
 // A literal keeps its datatype.
 export const shape = (term) => term instanceof Var ? term : !(term instanceof Struct) ? variable()
   : term.name === 'datatype' && term.args.length === 1 ? term : new Struct(term.name, term.args.map(shape));
-// The functors of a term to a depth, and the datatypes of its literals:
-// patterns with the same skeleton are generalized into one.
+// The functors of a term to a depth, and the known datatypes of its
+// literals: patterns with the same skeleton are generalized into one.
 const skeleton = (term, depth) => term instanceof Var || !depth ? '*' : !(term instanceof Struct) ? typeof term
-  : term.name === 'datatype' && term.args.length === 1 ? identity(term)
+  : term.name === 'datatype' && term.args.length === 1 ? (isGround(term) ? identity(term) : '*')
     : `${term.name}(${term.args.map((arg) => skeleton(arg, depth - 1)).join(',')})`;
 
 // Sources as Logic Script statements.

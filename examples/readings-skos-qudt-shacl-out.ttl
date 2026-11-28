@@ -1,0 +1,26 @@
+# The SHACL output shapes of the weather readings example: each reading's
+# value in SI units, and the shared concepts above a station code. eyemind
+# keeps only the rules that can contribute to them and writes only the
+# triples they describe.
+
+@prefix ex:    <https://example.org/weather#> .
+@prefix qconv: <https://eyereasoner.github.io/eyemind/qudt#> .
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix skos:  <http://www.w3.org/2004/02/skos/core#> .
+
+ex:ReadingOutputShape
+  a sh:NodeShape ;
+  sh:targetSubjectsOf qconv:normalizedCdtLiteral ;
+  sh:property [
+    sh:path qconv:normalizedCdtLiteral ;
+    sh:maxCount 1 ;
+    sh:nodeKind sh:Literal
+  ] .
+
+ex:CodeOutputShape
+  a sh:NodeShape ;
+  sh:targetSubjectsOf skos:broaderTransitive ;
+  sh:property [
+    sh:path skos:broaderTransitive ;
+    sh:nodeKind sh:IRI
+  ] .

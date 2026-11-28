@@ -3,7 +3,7 @@
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { basename, join, relative } from 'node:path';
 import { checkProof, checkReport, publicReport, readTerms, run, write } from '../src/index.js';
-import { KINDS, artifactKinds, artifactPath, certify, loadExampleInputs, outputText, readManifest, sourceFiles, streamOutput } from '../tools/corpus.js';
+import { KINDS, artifactEncoding, artifactKinds, artifactPath, certify, loadExampleInputs, outputText, readManifest, sourceFiles, streamOutput } from '../tools/corpus.js';
 import { ROOT, assert, cli } from './helpers.js';
 import { RDF_PROFILES } from '../src/formats.js';
 
@@ -15,7 +15,7 @@ const inputs = (entry) => [
   ...sourceFiles(entry).map((file) => `examples/${file}`),
 ];
 const CHANGED = (kind) => `${kind} changed; review it, then run node tools/update-examples.js`;
-const read = (path) => readFileSync(path, 'utf8');
+const read = (path) => readFileSync(path, artifactEncoding(path));
 // The property tests exercise proof forgeries. Avoid another check of a
 // megabyte-scale proof just to confirm that an unrelated claim is rejected.
 const LARGE = 1_000_000;

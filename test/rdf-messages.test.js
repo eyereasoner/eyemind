@@ -529,6 +529,29 @@ export const tests = {
     }
   },
 
+  'SKOS and QUDT messages in Jelly use rules SHACL shapes specialize, and stream out as Jelly'() {
+    const name = 'readings-skos-qudt';
+    const args = ['--skos', '--qudt', '--stream-messages', '--shacl-in', `examples/${name}-shacl-in.ttl`, '--shacl-out', `examples/${name}-shacl-out.ttl`,
+      `examples/${name}.ttl`, `examples/data/${name}.jelly`];
+    // The builtin units need no catalog facts of their own: every message
+    // uses the program specialized to the input shapes, a variable datatype
+    // in a QUDT conclusion included.
+    const ran = cli(['--stats', ...args]);
+    assert.equal(ran.code, 0, ran.stderr);
+    const stats = ran.stderr.trim().split('\n').map((line) => JSON.parse(line));
+    assert.equal(stats.length, 6);
+    assert.ok(stats.every((line) => line.specialized && line.conforms && line.inferences < 500), ran.stderr);
+    assert.match(ran.stdout, /ex:reading2 qconv:normalizedCdtLiteral "15\.0 m\/s"\^\^cdt:speed/);
+    assert.match(ran.stdout, /st:QFE skos:broaderTransitive ex:weather/);
+    // Jelly messages, one per message, read back as one stream of six.
+    const jelly = cli(['--to', 'jelly', ...args]);
+    assert.equal(jelly.code, 0, jelly.stderr);
+    assert.equal(jelly.stdout, readFileSync(join(ROOT, `examples/output/${name}.jelly`), 'latin1'));
+    const { messages } = parseRdfMessages(jelly.stdout, { format: 'jelly' });
+    assert.deepEqual(messages.map((m) => m.quads.length), [4, 4, 3, 3, 4, 4]);
+    assert.match(cli(['--to', 'json-ld', ...args]).stderr, /writes turtle, trig, n-triples, n-quads, jelly, not json-ld/);
+  },
+
   'QUDT streaming omits the normalized quantities of the background'() {
     const prefixes = P + 'PREFIX cdt: <https://w3id.org/cdt/> ';
     const background = [[prefixes + ':station :value "5 km/h"^^cdt:speed.', 'background.ttl']];

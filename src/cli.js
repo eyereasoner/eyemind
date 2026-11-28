@@ -2,7 +2,7 @@
 import { COMPILED_LIMITS, run, unusedClauses } from './engine.js';
 import { OUTPUT_FORMATS, RDF_PROFILES, defaultFormat, inputKind, isLog, loadInputs, loadMessageReasoner, rdfMessageFormat, scopeOf, writeConclusions } from './formats.js';
 import { explainLe } from './le-explain.js';
-import { replayMessages, RdfMessageReader } from './messages.js';
+import { replayMessages, RdfMessageReader, writeRdfMessages } from './messages.js';
 import { checkProof, checkReport, publicReport } from './proof.js';
 import { writeRdf } from './rdf.js';
 import { programText } from './specialize.js';
@@ -54,7 +54,7 @@ Exit codes: 0 success, 1 error, 2 invalid proof, 65 contradiction.
 const LIMITS = { '--max-depth': 'maxDepth', '--max-iterations': 'maxIterations', '--max-inferences': 'maxInferences' };
 const ALIASES = new Map([['-p', '--proof'], ['-c', '--prove-and-check'], ['-v', '--version'], ['-h', '--help']]);
 
-const RDF_FORMATS = ['turtle', 'trig', 'n-triples', 'n-quads'];
+const RDF_FORMATS = ['turtle', 'trig', 'n-triples', 'n-quads', 'jelly'];
 
 class UsageError extends Error {}
 
@@ -197,7 +197,10 @@ export function main(argv, io) {
           else if (!result.specialized && messageNumber === 1) stdout(`// These rules are not specialized: ${reasoner.reason ?? 'a message has a shape they cannot be specialized to'}.\n`);
           return 0;
         }
-        stdout(writeRdf(result.quads, { format: format ?? 'turtle', prefixes: { ...reasoner.prefixes, ...message.prefixes }, blankNodePrefix: `m${messageNumber}_` }));
+        const prefixes = { ...reasoner.prefixes, ...message.prefixes };
+        // A Jelly log per message, all of quads, so that they concatenate.
+        stdout(format === 'jelly' ? writeRdfMessages([result.quads], { format, prefixes, physicalType: 'quads' })
+          : writeRdf(result.quads, { format: format ?? 'turtle', prefixes, blankNodePrefix: `m${messageNumber}_` }));
         if (stats) stderr(`${JSON.stringify({ message: message.index, specialized: result.specialized, dropped: result.dropped, conforms: result.conforms, ...result.stats })}\n`);
         return result.haltCode || 0;
       };

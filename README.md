@@ -13,8 +13,8 @@ program, a JavaScript library and a browser application.
 - [Playground](https://eyereasoner.github.io/eyemind/playground/): run any
   example or your own program in the browser, with its proof and check report.
 - [Examples](https://eyereasoner.github.io/eyemind/examples/): the
-  176 runnable programs, each with a card deck and saved conclusions; all but
-  the two streamed examples also save proofs and check reports.
+  177 runnable programs, each with a card deck and saved conclusions; all but
+  the three streamed examples also save proofs and check reports.
 - [Specification](https://eyereasoner.github.io/eyemind/LS-SPEC): the
   language, the proof format and how a proof is checked.
 - [Logic Script conformance](https://eyereasoner.github.io/eyemind/conformance/)
@@ -364,10 +364,13 @@ the same as running the whole program over the background and the message,
 and the whole program runs instead when new triples could have any property,
 as `owl:sameAs` between individuals makes, or when a negation could retract
 a background conclusion. With `--qudt`, the compiler reads the units and
-metadata of each message and runs the whole program for it. SHACL contracts
-still filter the input of closed shapes and project the output.
+metadata of each message: a message whose units need catalog facts the
+background lacks runs the whole program, compiled with its own units, and the
+others, such as those of QUDT's builtin units, use the specialized rules.
 `--program` prints the specialized program of each new shape, and `--stats`
-says whether each message used one. Streamed messages have no proofs.
+says whether each message used one. `--to` writes each message's triples as
+`turtle`, `trig`, `n-triples`, `n-quads` or `jelly`; Jelly messages, one per
+message, form one Jelly stream. Streamed messages have no proofs.
 
 An [output contract](#rdf-logic-profiles) prunes the specialized rules to
 those that can contribute to a triple it asks for, following premises back
@@ -397,7 +400,9 @@ property or class in a rule takes the values its schema premise has in the
 background, as partial evaluation gives them. Planned rules derive what the shapes lead to,
 not every OWL 2 RL consequence: equality that the output does not ask for is
 not derived. See the
-[shape-planning](https://eyereasoner.github.io/eyemind/examples/deck/shape-planning-owl2rl) deck.
+[shape-planning](https://eyereasoner.github.io/eyemind/examples/deck/shape-planning-owl2rl) deck,
+and the [readings](https://eyereasoner.github.io/eyemind/examples/deck/readings-skos-qudt)
+deck for SKOS and QUDT over messages in Jelly.
 
 ```sh
 eyemind --owl2rl --stream-messages ontology.ttl messages.trig               # each message's new triples
@@ -654,7 +659,7 @@ A clause is listed when no conclusion's proof uses it; a clause only a negation 
 
 ## Examples and the playground
 
-The [examples](https://eyereasoner.github.io/eyemind/examples/) range from classics (Ackermann, the zebra puzzle) to planning, policy reasoning, mathematics, RDF 1.2 data and a hundred-thousand-level taxonomy. Each has its conclusions saved in `examples/output/`, all but the two streamed examples their proof and check report in `examples/proof/` and `examples/check/`, and each a card deck for a wide audience. Change a fact, run it, and compare with the saved output.
+The [examples](https://eyereasoner.github.io/eyemind/examples/) range from classics (Ackermann, the zebra puzzle) to planning, policy reasoning, mathematics, RDF 1.2 data and a hundred-thousand-level taxonomy. Each has its conclusions saved in `examples/output/`, all but the three streamed examples their proof and check report in `examples/proof/` and `examples/check/`, and each a card deck for a wide audience. Change a fact, run it, and compare with the saved output.
 
 The [playground](https://eyereasoner.github.io/eyemind/playground/) runs eyemind in a worker in your browser, so **Stop** ends a long run. Choose an example, edit it, pick an output (conclusions, proof, checked answers, check of a saved proof, unused clauses, Logical English answers explained, or independent RDF Messages) and press **Run** or Ctrl+Enter. A line an error names is marked red, the options panel shows the equivalent command, and **Share link** copies a link with the program and options.
 

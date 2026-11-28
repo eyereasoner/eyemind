@@ -359,12 +359,13 @@ export function parseRdfMessages(text, options = {}) {
 // An RDF Message Log of messages, each its quads: VERSION "1.2-messages"
 // and a MESSAGE delimiter between messages in Turtle, TriG, N-Triples and
 // N-Quads, an rdf:RDF per message in RDF/XML, a line per message in
-// NDJSON-LD, and message boundaries in Jelly, whose log is bytes. A final empty message needs one more delimiter, as a trailing
-// delimiter alone opens no message.
-export function writeRdfMessages(messages, { format = 'trig', prefixes = {} } = {}) {
+// NDJSON-LD, and message boundaries in Jelly, whose log is bytes; Jelly logs
+// of the same physicalType concatenate into one. A final empty message needs
+// one more delimiter, as a trailing delimiter alone opens no message.
+export function writeRdfMessages(messages, { format = 'trig', prefixes = {}, physicalType } = {}) {
   if (format === 'jelly') {
     try {
-      return writeJelly(messages.map((quads) => neutralQuads(quads)), { messages: true, namespaces: prefixes });
+      return writeJelly(messages.map((quads) => neutralQuads(quads)), { messages: true, namespaces: prefixes, physicalType });
     } catch (error) {
       throw new EyemindError(error.message);
     }

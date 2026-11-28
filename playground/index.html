@@ -807,7 +807,10 @@
         if (!['http:', 'https:'].includes(value.protocol)) throw new Error('Use an HTTP or HTTPS input URL.');
         const response = await fetch(value, { signal, referrerPolicy: 'no-referrer' });
         if (!response.ok) throw new Error(`Could not load ${value.href}: HTTP ${response.status}.`);
-        return { name: name || response.url, text: await response.text() };
+        // A Jelly file is binary: one character per byte, as the command reads it.
+        const text = /\.jelly$/i.test(value.pathname) ? Array.from(new Uint8Array(await response.arrayBuffer()), (byte) => String.fromCharCode(byte)).join('')
+          : await response.text();
+        return { name: name || response.url, text };
       }
 
       async function loadInputs(action) {

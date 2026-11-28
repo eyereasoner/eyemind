@@ -726,6 +726,20 @@
     "description": "SHACL input and output shapes let streamed sensor messages run rules specialized before the first message and yield only the SOSA triples asked for"
   },
   {
+    "name": "readings-skos-qudt",
+    "files": [
+      "readings-skos-qudt.ttl",
+      "readings-skos-qudt-shacl-in.ttl",
+      "readings-skos-qudt-shacl-out.ttl",
+      "data/readings-skos-qudt.jelly"
+    ],
+    "output": "jelly",
+    "skos": true,
+    "qudt": true,
+    "stream_messages": true,
+    "description": "Weather readings streamed as Jelly are normalized to SI units and placed in a SKOS hierarchy by rules that SHACL shapes specialize, and written back as Jelly"
+  },
+  {
     "name": "execution-identifiers-srl",
     "files": [
       "execution-identifiers-srl.srl"

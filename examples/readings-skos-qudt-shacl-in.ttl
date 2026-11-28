@@ -1,0 +1,35 @@
+# The SHACL input shapes of the weather readings example: what every message
+# holds, a reading and the place of its station code. eyemind trusts them as
+# a contract and specializes the rules before the first message arrives; as
+# the shapes are closed, a message triple of another property is dropped.
+
+@prefix ex:   <https://example.org/weather#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+ex:ReadingInputShape
+  a sh:NodeShape ;
+  sh:closed true ;
+  sh:targetSubjectsOf ex:phenomenon ;
+  sh:property [
+    sh:path ex:phenomenon ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:nodeKind sh:IRI
+  ] ;
+  sh:property [
+    sh:path ex:value ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:nodeKind sh:Literal
+  ] .
+
+ex:CodeInputShape
+  a sh:NodeShape ;
+  sh:closed true ;
+  sh:targetSubjectsOf skos:broader ;
+  sh:property [
+    sh:path skos:broader ;
+    sh:minCount 1 ;
+    sh:nodeKind sh:IRI
+  ] .

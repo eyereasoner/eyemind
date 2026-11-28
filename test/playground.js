@@ -404,6 +404,12 @@ export const tests = [
     await p.run();
     assert.match(await p.status(), /^Done · exit 0/);
     assert.equal(await p.output(), readFileSync(artifactPath('output', shaped), 'utf8'));
+    // A Jelly message log is fetched as bytes; the playground writes Turtle.
+    await p.select('examples', 'readings-skos-qudt');
+    await p.until("document.getElementById('status').textContent === 'Inputs ready.'", 'readings-skos-qudt');
+    await p.run();
+    assert.match(await p.status(), /^Done · exit 0/);
+    assert.match(await p.output(), /ex:reading6 qconv:normalizedCdtLiteral "20\.0 m\/s"\^\^cdt:speed \./);
     await p.select('examples', 'socrates');
     await p.until("document.getElementById('examples').value === 'socrates' && document.getElementById('status').textContent === 'Inputs ready.'", 'socrates');
     assert.equal(await page.evaluate("document.getElementById('mode').value"), '');

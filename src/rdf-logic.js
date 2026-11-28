@@ -330,16 +330,19 @@ export function messageReasoner({ quads, prefixes, wanted = null, expected = nul
   const options = { profiles, source };
   const whole = { ...options, stableRuleIds: true };
   // QUDT adds catalog facts during compilation from the units and metadata
-  // in the current message. Run that compiler on each combined graph.
+  // of the graph. A message whose units need facts that the background's
+  // program lacks runs the whole program, compiled with its own units; the
+  // others, such as those of QUDT's builtin units, are specialized.
   const qudt = profiles.includes('qudt'), usePlan = planned && !qudt;
-  const background = compileRdfLogic({ quads, prefixes }, qudt ? whole : { ...options, stream: true });
+  const backgroundUnits = qudt ? qudtUnits(quads) : '';
+  const background = compileRdfLogic({ quads, prefixes }, { ...options, stream: true });
   // Trusted SHACL shapes plan the rules first, as rdfjs-inference-engine does.
   const program = usePlan ? planRules(background.program, quads, { input: expected && vocabularyOf(expected.patterns),
     output: wanted && vocabularyOf(wanted) }) : background.program;
-  const specializer = qudt ? null : new Specializer(program, { quads: ['rdf/4', 'ent_base/4'], limits,
+  const specializer = new Specializer(program, { quads: ['rdf/4', 'ent_base/4'], limits,
     wanted: wanted && wanted.flatMap((pattern) => [pattern, new Struct('ent_report', pattern.args)]) });
   // The program for the messages an input shape describes is made at once.
-  if (expected) specializer?.expect(expected.patterns.flatMap((pattern) => [pattern, new Struct('ent_base', pattern.args)]));
+  if (expected) specializer.expect(expected.patterns.flatMap((pattern) => [pattern, new Struct('ent_base', pattern.args)]));
   let serial = 0;
   const matches = (quad, patterns) => patterns.some((pattern) => unify(new Struct('rdf', quad), freshTerm(pattern, `w${++serial}`), new Env()));
   const kept = (quad) => wanted === null || matches(quad, wanted);
@@ -347,7 +350,7 @@ export function messageReasoner({ quads, prefixes, wanted = null, expected = nul
   const answers = (program, limits) => run(program, limits).conclusions.filter((t) => t instanceof Struct && t.name === 'result_rdf');
   return {
     prefixes: background.prefixes,
-    reason: qudt ? 'QUDT resolves units from each message' : specializer.reason,
+    reason: specializer.reason,
     specializer,
     // limits are run()'s bounds. The result has the added quads, whether
     // the rules were specialized, and the specialized program's sources the
@@ -358,7 +361,8 @@ export function messageReasoner({ quads, prefixes, wanted = null, expected = nul
       if (expected?.allowed) message = message.filter((quad) => quad[1].name === 'iri' && expected.allowed.has(quad[1].args[0]));
       const shaped = expected ? { dropped: all.length - message.length } : {};
       const facts = message.flatMap((q) => [new Struct('rdf', q), new Struct('ent_base', q)]);
-      const special = specializer?.specialize(facts) ?? null;
+      const ownUnits = qudt && qudtUnits([...quads, ...message]) !== backgroundUnits;
+      const special = ownUnits ? null : specializer.specialize(facts);
       if (special !== null) {
         const result = run(special.program, runLimits);
         const added = result.derived.map((node) => node.goal).filter((t) => !special.old.has(identity(t)) &&
@@ -375,7 +379,7 @@ export function messageReasoner({ quads, prefixes, wanted = null, expected = nul
           (t.name === 'ent_report' || (t.name === 'rdf' && RESOURCES.has(t.args[0].name) && t.args[1].name === 'iri')));
         return { quads: added.map((t) => t.args).filter(kept), specialized: false, stats: result.stats, haltCode: result.haltCode, sources: null, ...shaped };
       }
-      alone ??= new Set(answers(qudt ? background.program : compileRdfLogic({ quads, prefixes }, whole).program, runLimits).map(identity));
+      alone ??= new Set(answers(compileRdfLogic({ quads, prefixes }, whole).program, runLimits).map(identity));
       const result = run(compileRdfLogic({ quads: [...quads, ...message], prefixes, shapes: quads }, whole).program, runLimits);
       const added = result.conclusions.filter((t) => t instanceof Struct && t.name === 'result_rdf' && !alone.has(identity(t)));
       return { quads: added.map((t) => t.args).filter(kept), specialized: false, stats: result.stats, haltCode: result.haltCode, sources: null, ...shaped };

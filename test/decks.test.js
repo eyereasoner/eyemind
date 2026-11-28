@@ -10,7 +10,8 @@ import { Env, properListItems, unify } from '../src/terms.js';
 import { shellSplit } from '../conformance/run.js';
 import { parseN3 } from '../src/n3-parser.js';
 import { tripleToEyemind } from '../src/n3-writer.js';
-import { parseRdf } from '../src/rdf.js';
+import { parseRdfMessages } from '../src/messages.js';
+import { parseRdf, writeRdf } from '../src/rdf.js';
 import { isomorphic } from './w3c.js';
 import { artifactKinds, artifactPath, loadExample, readManifest, sourceFiles } from '../tools/corpus.js';
 import { ROOT, assert, cli } from './helpers.js';
@@ -23,6 +24,14 @@ const terms = (text) => readTerms(text).map(([term]) => term);
 // The answers of a check report: what comes before its final verdict.
 const before = (text) => text.slice(0, text.lastIndexOf('\nverdict('));
 const output = (name) => terms(before(read(`check/${name}.js`)));
+// A streamed example's saved output as Turtle, message after message; a
+// Jelly output is decoded first.
+function savedTurtle(entry) {
+  const path = artifactPath('output', entry);
+  if (!path.endsWith('.jelly')) return readFileSync(path, 'utf8');
+  return parseRdfMessages(readFileSync(path, 'latin1'), { format: 'jelly' }).messages
+    .map((message) => writeRdf(message.quads, { prefixes: message.prefixes })).join('');
+}
 const answers = (name) => output(name).map((term) => write(term));
 
 function section(text, heading) {
@@ -318,7 +327,7 @@ for (const entry of MANIFEST) {
     // A streamed example has no check report: its displayed Turtle lines
     // are lines of its saved output.
     tests[`${name} deck displayed conclusions agree with its output`] = () => {
-      const saved = new Set(read(`output/${basename(artifactPath('output', entry))}`).split('\n'));
+      const saved = new Set(savedTurtle(entry).split('\n'));
       const lines = blocks(section(deck(name), 'What eyemind concludes'), 'turtle').flatMap((block) => block.split('\n')).filter(Boolean);
       assert.ok(lines.length, `${name}: no displayed conclusions checked`);
       for (const line of lines) assert.ok(saved.has(line), `${name}: ${line}`);
@@ -407,8 +416,10 @@ for (const entry of MANIFEST) {
         const native = args.some((arg) => /\.(n3|srl|le|ttl)$/.test(arg));
         if (!proofMode && (native || explicitFormat) && explicitFormat !== 'eyemind') {
           assert.equal(result.code, entry.halt_code ?? 0, result.stderr);
-          const saved = readFileSync(artifactPath('output', entry), 'utf8');
-          if (args.includes('--stream-messages')) {
+          const saved = explicitFormat === 'jelly' ? readFileSync(artifactPath('output', entry), 'latin1')
+            : args.includes('--stream-messages') ? savedTurtle(entry) : readFileSync(artifactPath('output', entry), 'utf8');
+          if (explicitFormat === 'jelly') assert.equal(result.stdout, saved);
+          else if (args.includes('--stream-messages')) {
             const triples = (text) => parseN3(text).triples.map((t) => tripleToEyemind(t).map((term) => write(term)));
             assert.deepEqual(triples(result.stdout), triples(saved));
           } else if (explicitFormat === 'turtle' && args.some((arg) => compiled.has(arg))) {
