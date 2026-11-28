@@ -11,6 +11,7 @@ import { write } from '../src/writer.js';
 import { loadSparql, sparqlResult, SparqlUnsupported, writeSparql } from '../src/sparql.js';
 import { parseQuery } from '../src/sparql-parser.js';
 import { assert, cli } from './helpers.js';
+import { scoreSparqlCase } from './sparql.js';
 
 export const section = 'unit';
 
@@ -79,6 +80,9 @@ export const tests = {
   'ASK and CONSTRUCT give a boolean and a graph with fresh blank nodes'() {
     assert.match(answer('ASK { :a :p 1 }', { format: 'sparql-json' }), /"boolean": true/);
     assert.match(answer('ASK { :a :p 9 }', { format: 'sparql-xml' }), /<boolean>false<\/boolean>/);
+    for (const format of ['csv', 'tsv', 'turtle']) {
+      assert.throws(() => answer('ASK { :a :p 1 }', { format }), /an ASK query writes sparql-json or sparql-xml/);
+    }
     const compiled = loadSparql(`${P}CONSTRUCT { ?s :r [ :val ?v ] . ?s :w ?w } WHERE { ?s :p ?v OPTIONAL { ?s :q ?w } }`,
       { data: parseRdf(DATA, { format: 'turtle', scope: 'data' }).quads });
     const { quads } = sparqlResult(compiled.query, run(compiled.nativeProgram));
@@ -97,12 +101,34 @@ export const tests = {
     assert.throws(() => answer(query, { format: 'turtle' }), /a SELECT query writes sparql-json, sparql-xml, csv, tsv, not turtle/);
   },
 
+  'SPARQL regex flags work in matching and replacement with a checked proof'() {
+    const loaded = loadSparql(String.raw`SELECT ?result WHERE {
+      BIND(REPLACE("AbA", "(a)", "<$1>", "i") AS ?result)
+      FILTER(REGEX("skip\nA\nB\nend", "^a.b$", "ims"))
+    }`);
+    const result = run(loaded.nativeProgram, { proof: true });
+    assert.equal(writeSparql(loaded.query, result, { format: 'tsv' }), '?result\n"<A>b<A>"\n');
+    assert.equal(checkProof(loaded.nativeProgram, result.proof).valid, true);
+  },
+
   'the parser keeps blank node labels to one basic graph pattern and needs predicates'() {
     assert.throws(() => parseQuery('SELECT * { _:a ?p ?v . OPTIONAL { _:a ?q 1 } }'), /used in two basic graph patterns/);
     assert.throws(() => parseQuery('SELECT * WHERE { <a> }'), /needs a predicate and an object/);
     assert.throws(() => parseQuery('SELECT * WHERE { <a> <b> _:x FILTER(_:x) }'), /may not contain a blank node/);
     assert.throws(() => parseQuery('SELECT * { VALUES (?a ?a) { (1 1) } }'), /VALUES names \?a twice/);
     assert.doesNotThrow(() => parseQuery('PREFIX : <http://example/> SELECT * { :p :q :r ; OPTIONAL { :a :b :c } }'));
+  },
+
+  'a negative SPARQL syntax case needs an actual query rejection'() {
+    const dir = mkdtempSync(join(tmpdir(), 'eyemind-sparql-'));
+    const c = { type: 'NegativeSyntaxTest', query: 'query.rq', local: (name) => join(dir, name) };
+    assert.equal(scoreSparqlCase(c).status, 'failed');
+    writeFileSync(c.local(c.query), 'SELECT * FROM <urn:missing> { ?s ?p ?o }');
+    assert.equal(scoreSparqlCase(c).status, 'failed');
+    writeFileSync(c.local(c.query), 'SELECT * { SERVICE <urn:endpoint> { ?s ?p ?o } }');
+    assert.equal(scoreSparqlCase(c).status, 'unsupported');
+    writeFileSync(c.local(c.query), 'SELECT * { ?s ?p }');
+    assert.equal(scoreSparqlCase(c).status, 'passed');
   },
 
   'ORDER BY sorts in SPARQL order, and OFFSET and LIMIT slice the rows'() {
@@ -170,6 +196,7 @@ export const tests = {
     const compiled = loadSparql(`${P}DESCRIBE ?x { ?x :p 1 }`, { data: parseRdf(data, { format: 'turtle', scope: 'data' }).quads });
     const { quads } = sparqlResult(compiled.query, run(compiled.nativeProgram));
     assert.deepEqual(quads.map(([, p]) => p.args[0]).sort(), ['http://example/knows', 'http://example/name', 'http://example/p']);
+    assert.throws(() => answer('DESCRIBE :a', { data, format: 'sparql-json' }), /a DESCRIBE query writes RDF/);
   },
 
   'a query with an RDF logic profile runs on its entailments, its library stated once'() {

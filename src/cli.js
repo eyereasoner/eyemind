@@ -30,10 +30,11 @@ Logical English, all compiled to LS.
       --max-iterations N  Bound forward rounds per stratum (default 1000)
       --max-inferences N  Bound reasoning work (default 1000000)
       --to FORMAT         Write the conclusions as turtle, trig, n-triples, n-quads,
-                          rdf-xml, json-ld, jelly, n3, le or eyemind, a query's answer as
-                          sparql-json, sparql-xml, csv or tsv (default: le for LE, n3 for N3,
-                          turtle for SRL, ODRL, RDF logic profiles or CONSTRUCT, sparql-json
-                          for SELECT and ASK, eyemind otherwise or with --goal)
+                          rdf-xml, json-ld, jelly, n3, le or eyemind. SELECT and ASK
+                          also take sparql-json or sparql-xml. SELECT takes csv and tsv.
+                          The defaults are le for LE, n3 for N3, sparql-json for SELECT and ASK,
+                          turtle for SRL, ODRL, RDF logic profiles, CONSTRUCT and DESCRIBE,
+                          eyemind otherwise or with --goal
       --all               With RDF or N3 output, write the given data too
       --program           Print the program the inputs compile to
       --odrl              Add ODRL validation and evaluation to one Turtle snapshot
@@ -248,7 +249,7 @@ export function main(argv, io) {
       stdout(loaded.text);
       return 0;
     }
-    // N3, SRL and the RDF logic extensions have larger default bounds.
+    // Compiled RDF inputs, rules and queries have larger default bounds.
     if (!['js', 'le'].includes(loaded.kind)) for (const [name, value] of Object.entries(COMPILED_LIMITS)) options[name] ??= value;
     if (proofFile !== null) {
       const report = checkProof(program, document, { goals });

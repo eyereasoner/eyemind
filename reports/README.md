@@ -6,9 +6,11 @@ Every `npm test` invocation runs the cached W3C suites and writes:
   N-Triples and N-Quads syntax and evaluation cases.
 - [w3c-sparql-rl-earl.ttl](w3c-sparql-rl-earl.ttl): SPARQL 1.2 RL syntax,
   well-formedness, stratification and evaluation cases.
-- [w3c-shacl-earl.ttl](w3c-shacl-earl.ttl): SHACL 1.2 full-report coverage of the Core and node-expression groups
-  for every entry reachable from the root manifest, including Core, inference
-  rules, node expressions and SPARQL features.
+- [w3c-shacl-earl.ttl](w3c-shacl-earl.ttl): SHACL 1.2 full-report coverage of
+  the Core and node-expression groups.
+- [w3c-sparql-earl.ttl](w3c-sparql-earl.ttl): the SPARQL 1.0, 1.1 and 1.2
+  query syntax and evaluation cases; a query using what eyemind does not
+  support yet is untested.
 
 The [EARL](https://www.w3.org/TR/EARL10-Schema/) assertions use the original
 manifest test identifiers and record the actual result, its diagnostic,
@@ -19,17 +21,24 @@ reports too; they do not reuse results from an earlier run.
 The [upstream suites](../test/UPSTREAM.md) are downloaded into `.cache/` when
 missing and reused on subsequent runs. `npm run sync` refreshes them.
 
-The reports describe the cached cases that ran, rather than every
-possible input or every feature of the standards. A failed RDF or SRL case makes
-`npm test` fail and remains a failed assertion in its report. SHACL is a scored
-implementation subset: failed cases remain failed, while unsupported processor
-families are explicitly untested. SHACL coverage does not fail the release gate;
-`node tools/shacltests.js --strict` fails for any non-passing SHACL case.
-Broken harness resources and manifests always fail the run.
+Failed RDF, SPARQL RL and SPARQL query cases fail `npm test` and appear as
+failed assertions in their reports. Broken harness resources and manifests
+also fail the run.
 
-At the cached revision recorded in `test/upstream.json`, Core has 104/162
-complete-report passes; another nine match the conformance boolean alone.
-Inference rules have 0/47, node expressions 0/284, and the SPARQL tree 1/98.
-That one passing case requires only Core and tests a complex path; it does not
-establish support for SHACL-SPARQL. All 591 entries receive an EARL assertion.
-The full report shows the current per-suite totals and diagnostics.
+## SPARQL query
+
+The query report covers syntax and evaluation on RDF datasets from the
+[manifest list and cached revision](../test/upstream.json). At that revision
+all 1,085 cases pass. The selected manifests cover local query evaluation
+and query syntax. The separate federation, entailment-regime and
+result-format manifests are outside this report's scope. The implementation
+tests exercise result serialization and query proofs.
+
+## SHACL
+
+The SHACL report covers 173 Core cases and 284 node-expression cases at the
+recorded revision. The separate inference-rule and SHACL-SPARQL groups are
+outside the scored set. Within the scored groups, unsupported processor
+requirements are untested and incorrect reports are failed.
+`node tools/shacltests.js --strict` fails for any non-passing scored case.
+See the [test summary](../REPORT.md) for the per-suite totals.

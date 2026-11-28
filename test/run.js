@@ -359,17 +359,17 @@ async function main(argv) {
   for (const [name, g] of Object.entries(groups)) console.log(`${name}: ${g.passed}/${g.cases} passed; ${g.conforms} matching conforms; ${g.unsupported} unsupported`);
   const brokenHarness = shacl.filter((r) => r.message.startsWith('test harness:'));
   for (const r of brokenHarness) console.error(`${r.case.id}: ${r.message}`);
+  const sparql = sparqlRows();
   const reports = join(ROOT, 'reports');
-  writeEarlReports(reports, w3c.rdf, w3c.srl, shacl);
+  writeEarlReports(reports, w3c.rdf, w3c.srl, shacl, sparql.results);
   checkCompleteEarlReports(reports);
-  console.log('Wrote reports/w3c-rdf-earl.ttl and reports/w3c-sparql-rl-earl.ttl; wrote reports/w3c-shacl-earl.ttl.');
+  console.log('Wrote reports/w3c-rdf-earl.ttl, reports/w3c-sparql-rl-earl.ttl, reports/w3c-shacl-earl.ttl and reports/w3c-sparql-earl.ttl.');
   const shaclRows = Object.entries(groups).map(([name, g]) => ({ suite: `W3C SHACL 1.2 ${name} (coverage)`, cases: g.cases,
     passed: g.passed, seconds: shaclTime.get(name), coverage: true }));
   const le = logicalEnglishRows();
   const rdfm = rdfMessagesRows();
   const jsonld = jsonLdRows();
   const jelly = jellyRows();
-  const sparql = sparqlRows();
   let qudt = [];
   if (full) {
     qudt = qudtRows(reporter);
@@ -437,14 +437,16 @@ function sparqlRows() {
   const started = performance.now();
   const counts = { passed: 0, unsupported: 0, failed: 0 };
   const cases = sparqlCases();
-  for (const c of cases) {
+  // Each case's outcome for the EARL report: an unsupported one is untested.
+  const results = cases.map((c) => {
     const { status, message } = scoreSparqlCase(c);
     counts[status]++;
     if (status === 'failed') console.error(`${c.id}: ${message}`);
-  }
+    return { case: c, ok: status === 'passed' ? true : status === 'failed' ? false : undefined, message: message ?? status };
+  });
   const seconds = (performance.now() - started) / 1000;
   console.log(`${counts.passed}/${cases.length} passed; ${counts.unsupported} unsupported; ${counts.failed} failed`);
-  return { failed: counts.failed, row: { suite: 'W3C SPARQL query tests (coverage)', cases: cases.length, passed: counts.passed, seconds, coverage: true } };
+  return { failed: counts.failed, results, row: { suite: 'W3C SPARQL query tests (coverage)', cases: cases.length, passed: counts.passed, seconds, coverage: true } };
 }
 
 // The RDF Messages tests: any wrong result fails.

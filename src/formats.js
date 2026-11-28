@@ -273,7 +273,7 @@ function importResolver(io) {
 
 // Default output: LE for LE, N3 for N3, Turtle for SRL and the RDF logic
 // extensions, a SPARQL query's own, and eyemind's own text for an LS program.
-// A SPARQL query's own: SPARQL JSON results, or Turtle for CONSTRUCT.
+// A SPARQL query's own: SPARQL JSON results, or Turtle for CONSTRUCT and DESCRIBE.
 export const defaultFormat = (kind) => RDF_PROFILES.includes(kind) ? 'turtle' : ({ le: 'le', n3: 'n3', srl: 'turtle', odrl: 'turtle', sparql: 'sparql' })[kind] ?? 'eyemind';
 
 // The conclusions of a run in an output format; null for eyemind's own text.

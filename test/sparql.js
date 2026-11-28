@@ -13,8 +13,10 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { COMPILED_LIMITS, run } from '../src/engine.js';
 import { neutralTerms, parseRdf, rdfFormat } from '../src/rdf.js';
-import { loadSparql, sparqlResult, SparqlUnsupported } from '../src/sparql.js';
+import { compileSparql, loadSparql, sparqlResult, SparqlUnsupported } from '../src/sparql.js';
 import { parseQuery } from '../src/sparql-parser.js';
+import { SrlError } from '../src/srl.js';
+import { SyntaxErrorWithLocation } from '../src/srl-tokenizer.js';
 import { parseXml } from '../src/xml.js';
 import { write } from '../src/writer.js';
 import { Struct } from '../src/terms.js';
@@ -84,18 +86,26 @@ export function sparqlCases({ mirror = cachePaths().sparql } = {}) {
 // 'passed', 'unsupported' or 'failed', with a message unless it passed.
 export function scoreSparqlCase(c) {
   const read = (url) => readFileSync(c.local(url), 'utf8');
+  let query;
+  try {
+    query = read(c.query);
+  } catch (error) {
+    return { status: 'failed', message: `test harness: ${error.message}` };
+  }
   if (c.type.startsWith('Negative')) {
     try {
-      loadSparql(read(c.query), { base: c.query, filename: c.query });
+      // Check syntax and static restrictions without resolving FROM documents.
+      compileSparql(query, { base: c.query, filename: c.query, facts: false });
     } catch (error) {
-      // A refusal for want of support does not show the query is wrong.
-      return error instanceof SparqlUnsupported ? { status: 'unsupported', message: error.message } : { status: 'passed' };
+      if (error instanceof SparqlUnsupported) return { status: 'unsupported', message: error.message };
+      if (error instanceof SyntaxErrorWithLocation || error instanceof SrlError) return { status: 'passed' };
+      return { status: 'failed', message: error.message };
     }
     return { status: 'failed', message: 'the query was read, not refused' };
   }
   if (c.type.startsWith('Positive')) {
     try {
-      parseQuery(read(c.query), { base: c.query, filename: c.query });
+      parseQuery(query, { base: c.query, filename: c.query });
       return { status: 'passed' };
     } catch (error) {
       return { status: 'failed', message: error.message };
@@ -110,7 +120,7 @@ export function scoreSparqlCase(c) {
     ];
     // FROM and FROM NAMED read the suite's documents.
     const load = (url) => parseRdf(read(url), { format: rdfFormat(url) ?? 'turtle', base: url, scope: url }).quads;
-    compiled = loadSparql(read(c.query), { base: c.query, filename: c.query, data, load });
+    compiled = loadSparql(query, { base: c.query, filename: c.query, data, load });
   } catch (error) {
     return error instanceof SparqlUnsupported ? { status: 'unsupported', message: error.message } : { status: 'failed', message: error.message };
   }

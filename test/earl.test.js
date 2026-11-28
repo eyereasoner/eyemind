@@ -4,9 +4,10 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { earlReport } from '../tools/earl.js';
 import { parseRdf } from '../src/rdf.js';
-import { write } from '../src/index.js';
+import { VERSION, write } from '../src/index.js';
 import { manifestCases, RDF_MANIFESTS, sparqlRlCases } from './w3c.js';
 import { scoredShaclCases } from './shacl.js';
+import { sparqlCases } from './sparql.js';
 import { assert } from './helpers.js';
 
 const EARL = 'http://www.w3.org/ns/earl#';
@@ -20,8 +21,10 @@ export function checkCompleteEarlReports(directory) {
     ['w3c-rdf-earl.ttl', RDF_MANIFESTS.flatMap(manifestCases)],
     ['w3c-sparql-rl-earl.ttl', sparqlRlCases()],
     ['w3c-shacl-earl.ttl', scoredShaclCases()],
+    ['w3c-sparql-earl.ttl', sparqlCases()],
   ]) {
     const data = quads(readFileSync(join(directory, name), 'utf8'));
+    assert.deepEqual(values(data, 'http://usefulinc.com/ns/doap#revision').map((t) => t.args[0]), [VERSION], name);
     assert.deepEqual(values(data, `${EARL}test`).map((t) => t.args[0]), cases.map((c) => c.id), name);
     assert.equal(values(data, `${EARL}outcome`).length, cases.length, name);
   }

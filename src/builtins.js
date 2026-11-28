@@ -156,13 +156,26 @@ function is(args, resolved, env, bind) {
 // compiles once.
 const patterns = new Map();
 
+function compilePattern(source, flags) {
+  try {
+    return new RegExp(source, flags);
+  } catch (error) {
+    // Older engines can apply inline modifiers as RegExp flags when one
+    // group encloses the whole pattern. Compiling its body on its own also
+    // rejects a partial group, whose closing parenthesis would be unmatched.
+    const group = /^\(\?([ims]+):([\s\S]*)\)$/.exec(source);
+    if (!group) throw error;
+    return new RegExp(group[2], flags + group[1]);
+  }
+}
+
 function pattern(name, term, global) {
   if (typeof term !== 'string') throw new EyemindError(`${name} needs an atom pattern`);
   const cacheKey = `${global ? 'g' : '-'}${term}`;
   let compiled = patterns.get(cacheKey);
   if (compiled === undefined) {
     try {
-      compiled = new RegExp(term, global ? 'gu' : 'u');
+      compiled = compilePattern(term, global ? 'gu' : 'u');
     } catch (error) {
       throw new EyemindError(`${name} needs a valid regular expression: ${error.message}`);
     }

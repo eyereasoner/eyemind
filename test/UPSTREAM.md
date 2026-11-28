@@ -76,8 +76,17 @@ are checked explicitly: unsupported processors are untested, never false
 passes from coincidentally matching output or rejecting an expected-failure
 case. Unsupported active constraints and incorrect reports are failed cases.
 The default coverage run leaves missing SHACL support outside the strict
-RDF/SRL release gate; `--strict` fails for every non-passing SHACL case.
+RDF, SPARQL RL and SPARQL query release gate. The `--strict` option
+fails for every non-passing SHACL case.
 Missing resources or malformed manifests fail either mode.
+
+Every `npm test` scores the cached SPARQL 1.0, 1.1 and 1.2 query
+manifests listed in [upstream.json](upstream.json). Positive syntax cases
+must parse and negative cases must be rejected for syntax or static
+restrictions. Evaluation cases compare SELECT rows, ASK booleans and RDF
+graphs with the expected results. Unsupported cases are reported as untested,
+and incorrect results fail the run.
+[SPARQL query EARL report and scope](../reports/README.md#sparql-query)
 
 Every `npm test`, including a filtered run, also scores the Logical English 2
 examples that state the answers their queries must give, with `expects

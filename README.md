@@ -434,10 +434,11 @@ eyemind -c rules.srl facts.ttl                           # the inference graph, 
 A `.rq` file is a [SPARQL 1.2](https://www.w3.org/TR/sparql12-query/) query
 over the dataset of the RDF data given with it: the default graph, and the
 named graphs of TriG or N-Quads inputs. eyemind compiles it to LS over
-`rdf(S, P, O, G)` facts and writes its answer: SELECT and ASK as SPARQL JSON
-results, or with `--to` as `sparql-xml`, `csv` or `tsv`, and CONSTRUCT as
-Turtle or another RDF format. SELECT rows are one `findall_sorted` over
-the pattern, so SPARQL's duplicate solutions stay; DISTINCT removes them and
+`rdf(S, P, O, G)` facts. SELECT and ASK write SPARQL JSON by default and
+accept `--to sparql-xml`. SELECT also accepts `--to csv` and `--to tsv`.
+CONSTRUCT and DESCRIBE write Turtle by default and accept other RDF formats.
+SELECT rows are one `findall_sorted` over the pattern, so SPARQL's duplicate
+solutions stay; DISTINCT removes them and
 REDUCED keeps them. An unbound variable holds `'undef'`. OPTIONAL, UNION,
 MINUS, GRAPH, VALUES, BIND, FILTER with EXISTS and NOT EXISTS, subqueries,
 triple terms and SELECT expressions follow the SPARQL algebra; a nested
@@ -448,8 +449,9 @@ rules give, cycles included. GROUP BY, HAVING and the aggregates COUNT, SUM,
 AVG, MIN, MAX, SAMPLE and GROUP_CONCAT, with DISTINCT, summarize groups;
 ORDER BY sorts rows in SPARQL's order of terms, and OFFSET and LIMIT slice
 them. Expressions use the function library of SPARQL 1.2 RL, with MD5 and
-the SHA functions; REGEX and REPLACE also take the flags `s`, `m`, `x` and
-`q`. Proofs check as for any program; `NOW()`, `UUID()` and `RAND()` use the
+the SHA functions. REGEX and REPLACE accept `i`, `s`, `m`, `x` and `q` when
+the pattern and flags are constant. Proofs check as for any program.
+`NOW()`, `UUID()` and `RAND()` use the
 clock and seed a saved proof keeps.
 
 FROM and FROM NAMED name the dataset: a graph is the input's named graph of
@@ -458,9 +460,11 @@ IRI and over HTTP(S) otherwise. DESCRIBE writes the triples of the default
 graph about each resource it names or binds, and those about the blank
 nodes they reach. With [RDF logic profiles](#rdf-logic-profiles), such as
 `--owl2rl` or `--skos`, the query runs on their working graph, entailments
-included, in one program and one proof. SERVICE is not supported. Every
-`npm test` scores the cached W3C SPARQL 1.0, 1.1 and 1.2 query tests: all
-1085 pass, and a wrong answer fails.
+included, in one program and one proof. Use the RDF inputs to supply the
+dataset when a profile is active. SERVICE is not supported. Every `npm test`
+scores the cached W3C SPARQL 1.0, 1.1 and 1.2 query manifests and fails on
+incorrect results. All 1,085 cases in the current cache pass.
+[EARL report and suite scope](reports/README.md#sparql-query)
 
 ```sh
 eyemind query.rq data.ttl                                # SPARQL JSON results
@@ -728,8 +732,8 @@ eyemind [OPTION ...] [FILE ...]
 | `--shacl-in FILE` | With `--stream-messages` and an RDF logic profile, trust the SHACL shapes in `FILE` to describe the messages: the rules are planned and specialized for them before the first message, and a closed shape drops triples of other properties. |
 | `--shacl-out FILE` | With an RDF logic profile, plan only the rules that conclude triples the SHACL shapes in `FILE` describe, or what those rules read, and write only those triples. |
 | `--stats` | Print reasoning statistics as JSON to standard error. |
-| `--max-depth N`, `--max-iterations N`, `--max-inferences N` | Bound backward depth (1000000), forward rounds per stratum (1000) and goals started (1000000); a compiled N3, SRL, ODRL or RDF profile program has 1000000, 100000 and 1000000000. |
-| `--to FORMAT` | Write the conclusions as `turtle`, `trig`, `n-triples`, `n-quads`, `rdf-xml`, `json-ld`, `jelly`, `n3`, `le` or `eyemind`, and a SPARQL query's SELECT or ASK answer as `sparql-json`, `sparql-xml`, `csv` or `tsv`; `n3` only for an N3 run and `le` only for an LE run; by default LE for LE, N3 for N3, Turtle for SRL, ODRL, RDF profiles and CONSTRUCT, SPARQL JSON for SELECT and ASK, eyemind otherwise. |
+| `--max-depth N`, `--max-iterations N`, `--max-inferences N` | Bound backward depth (1000000), forward rounds per stratum (1000) and goals started (1000000). Compiled N3, SRL, SPARQL query, ODRL and RDF profile programs use 1000000, 100000 and 1000000000. |
+| `--to FORMAT` | Write conclusions as `turtle`, `trig`, `n-triples`, `n-quads`, `rdf-xml`, `json-ld`, `jelly`, `n3` (N3 only), `le` (LE only) or `eyemind`. SELECT and ASK default to `sparql-json` and also accept `sparql-xml`. SELECT also accepts `csv` and `tsv`. SRL, ODRL, RDF profiles, CONSTRUCT and DESCRIBE default to Turtle. LE and N3 default to their own formats. Other runs and `--goal` default to `eyemind`. |
 | `--all` | With RDF or N3 output, write the given data too. |
 | `--program` | Print the program the inputs compile to. |
 | `--odrl` | Add the ODRL snapshot profile's validation and evaluation LS to one Turtle input; with RDF logic profiles, the snapshot also reads what they entail about its states. Not with `--stream-messages`, `--shacl-in` or `--shacl-out`. |
@@ -891,8 +895,9 @@ npm run bench                                         # the RDF reasoning benchm
 The full suite needs a few GB of memory; on a small machine run it under a
 cap, such as `systemd-run --user --scope -q -p MemoryMax=3G -p MemorySwapMax=0 -- npm test`.
 The playground tests need Chrome (`CHROME` names it). A full run writes
-[REPORT.md](REPORT.md) and the [W3C EARL reports](reports/README.md); the
-[upstream suites](test/UPSTREAM.md) are cached in Git-ignored `.cache/`.
+[REPORT.md](REPORT.md). Full and filtered runs write the
+[W3C EARL reports](reports/README.md) from the
+[upstream suites](test/UPSTREAM.md) cached in Git-ignored `.cache/`.
 
 The example tests reproduce every saved conclusion and proof, then check
 the proofs from disk. The deck tests check the documented claims and run

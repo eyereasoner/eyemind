@@ -2205,6 +2205,19 @@ conformance('regex_find gives every match with its groups, from left to right', 
   ]),
 ])
 
+conformance('a whole regular expression can enable inline modifiers', [
+  spec('4.3'),
+  file('program.js', [
+    "query(regex_find('(?ims:^(a.b)$)', 'skip\\nA\\nB\\nend', G))",
+    "query(regex_replace('(?i:(a))', 'AbA', '<$1>', R))",
+  ]),
+  stdout([
+    '// Answers: each instance of a query() that holds.',
+    "regex_find('(?ims:^(a.b)$)', 'skip\\nA\\nB\\nend', ['A\\nB', 'A\\nB'])",
+    "regex_replace('(?i:(a))', 'AbA', '<$1>', '<A>b<A>')",
+  ]),
+])
+
 conformance('regex_find steps past an empty match', [
   spec('4.3'),
   file('program.js', [

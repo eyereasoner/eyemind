@@ -884,7 +884,8 @@ function collectBlanks(t, blank) {
 }
 
 // The answer of a compiled query in a run's conclusions: { form, names,
-// rows } for SELECT, { form, boolean } for ASK, { form, quads } for CONSTRUCT.
+// rows } for SELECT, { form, boolean } for ASK, { form, quads } for CONSTRUCT
+// and DESCRIBE.
 export function sparqlResult(query, result) {
   const terms = (result.conclusions?.every((t) => isGround(t)) ? result.conclusions : result.answers.map((a) => readTerms(a)[0][0]))
     .filter((t) => t instanceof Struct);
@@ -904,16 +905,16 @@ export function sparqlResult(query, result) {
 export const RESULT_FORMATS = ['sparql-json', 'sparql-xml', 'csv', 'tsv'];
 
 // A query's answer in an output format; 'sparql' is the query form's own:
-// SPARQL JSON results for SELECT and ASK, Turtle for CONSTRUCT.
+// SPARQL JSON results for SELECT and ASK, Turtle for CONSTRUCT and DESCRIBE.
 export function writeSparql(query, result, { format = 'sparql', prefixes = {}, blankNodePrefix = '' } = {}) {
   const answer = sparqlResult(query, result);
   if (answer.form === 'construct') {
-    if (RESULT_FORMATS.includes(format)) throw new EyemindError(`a CONSTRUCT query writes RDF, not ${format}`);
+    if (RESULT_FORMATS.includes(format)) throw new EyemindError(`a ${query.form.toUpperCase()} query writes RDF, not ${format}`);
     return writeRdf(answer.quads, { format: format === 'sparql' ? 'turtle' : format, prefixes, blankNodePrefix });
   }
   if (format === 'sparql') format = 'sparql-json';
-  if (!RESULT_FORMATS.includes(format)) throw new EyemindError(`a${answer.form === 'ask' ? 'n ASK' : ' SELECT'} query writes ${RESULT_FORMATS.join(', ')}, not ${format}`);
   if (answer.form === 'ask') return writeBoolean(answer.boolean, format);
+  if (!RESULT_FORMATS.includes(format)) throw new EyemindError(`a SELECT query writes ${RESULT_FORMATS.join(', ')}, not ${format}`);
   const values = neutralTerms(answer.rows.flat().filter((t) => t !== 'undef'), blankNodePrefix);
   let k = 0;
   const rows = answer.rows.map((row) => row.map((t) => (t === 'undef' ? null : values[k++])));

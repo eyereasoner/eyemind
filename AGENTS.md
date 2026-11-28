@@ -190,10 +190,11 @@ goals, and keep error messages specific and user-facing text direct.
   `consumer-withdrawal-le` example, with its cartoons in `assets/le-book/`.
 - `release`, `.github/workflows/`, `.zenodo.json`: releases, CI, Pages,
   GitHub releases, npm publishing and Zenodo archiving.
-- `reports/`: RDF, SPARQL RL and SHACL 1.2 EARL reports, refreshed from complete
-  cached W3C runs on every `npm test`, including filtered runs. RDF and SRL
-  failures fail the run; SHACL missing support is scored coverage, with
-  unsupported processors untested and incorrect reports failed.
+- `reports/`: RDF, SPARQL RL, SHACL 1.2 and SPARQL query EARL reports, refreshed
+  from complete cached W3C runs on every `npm test`, including filtered runs. RDF,
+  SRL and SPARQL query failures fail the run; SHACL missing support is scored
+  coverage, with unsupported processors untested and incorrect reports failed,
+  and a SPARQL query using what eyemind does not support yet is untested.
   `node tools/shacltests.js --strict` fails for any non-passing SHACL case.
 
 ## Commands

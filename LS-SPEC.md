@@ -591,9 +591,12 @@ these operations, including signed zeros and exceptional results.
 
 A regular expression `P` is an atom read as an ECMAScript pattern
 (ECMA-262, the `RegExp` pattern grammar and matching semantics) with only the
-`u` flag, so it matches by code point: `.` matches `'\u{1F600}'` as one
-character, `^` and `$` match only at the ends of the text, and matching is
-case-sensitive. A pattern that is not valid in that mode, such as `'('`,
+`u` flag. It matches by code point, so `.` matches `'\u{1F600}'` as one
+character. Matching is case-sensitive and `^` and `$` match the ends of
+the text by default. A whole pattern of the form `(?ims:P)` MUST behave as
+`P` with the listed subset of `i` (case-insensitive), `m` (multiline anchors)
+and `s` (dot matches line terminators) enabled along with `u`, even on a
+host that does not accept that group syntax. An invalid pattern, such as `'('`,
 raises an error. `regex_find` and `regex_replace` take the matches as a
 global search does: after an empty match the search resumes one code point
 later, so `regex_find('a*', 'baa', G)` gives `['']`, `['aa']` and `['']`. In

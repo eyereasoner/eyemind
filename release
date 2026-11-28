@@ -53,7 +53,7 @@ node tools/version.js
 node tools/version.js --check
 
 # Refresh and verify the EARL reports with the version being released. The
-# filtered test run still executes both complete W3C format suites.
+# filtered test run still scores every case in the four W3C EARL reports.
 test_release -- unit -k earl
 
 git add -A
