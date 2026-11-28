@@ -13,7 +13,7 @@ program, a JavaScript library and a browser application.
 - [Playground](https://eyereasoner.github.io/eyemind/playground/): run any
   example or your own program in the browser, with its proof and check report.
 - [Examples](https://eyereasoner.github.io/eyemind/examples/): the
-  178 runnable programs, each with a card deck and saved conclusions; all but
+  180 runnable programs, each with a card deck and saved conclusions; all but
   the three streamed examples also save proofs and check reports.
 - [Specification](https://eyereasoner.github.io/eyemind/LS-SPEC): the
   language, the proof format and how a proof is checked.
@@ -436,29 +436,42 @@ over the dataset of the RDF data given with it: the default graph, and the
 named graphs of TriG or N-Quads inputs. eyemind compiles it to LS over
 `rdf(S, P, O, G)` facts and writes its answer: SELECT and ASK as SPARQL JSON
 results, or with `--to` as `sparql-xml`, `csv` or `tsv`, and CONSTRUCT as
-Turtle or another RDF format. SELECT rows are one `findall` over the
-pattern, so SPARQL's duplicate solutions stay; DISTINCT removes them and
+Turtle or another RDF format. SELECT rows are one `findall_sorted` over
+the pattern, so SPARQL's duplicate solutions stay; DISTINCT removes them and
 REDUCED keeps them. An unbound variable holds `'undef'`. OPTIONAL, UNION,
-MINUS, GRAPH, VALUES, BIND, FILTER with EXISTS and NOT EXISTS, sequence and
-inverse property paths, triple terms and SELECT expressions follow the
-SPARQL algebra; a nested group is evaluated on its own and joined, and a
-FILTER applies to its whole group. Expressions use the function library of
-SPARQL 1.2 RL; REGEX and REPLACE also take the flags `s`, `m`, `x` and `q`.
-Proofs check as for any program, `NOW()` and `UUID()` included.
+MINUS, GRAPH, VALUES, BIND, FILTER with EXISTS and NOT EXISTS, subqueries,
+triple terms and SELECT expressions follow the SPARQL algebra; a nested
+group is evaluated on its own and joined, and a FILTER applies to its whole
+group. Property paths take sequences, inverses, alternatives, negated
+property sets and `?`, `*` and `+`, whose distinct pairs forward closure
+rules give, cycles included. GROUP BY, HAVING and the aggregates COUNT, SUM,
+AVG, MIN, MAX, SAMPLE and GROUP_CONCAT, with DISTINCT, summarize groups;
+ORDER BY sorts rows in SPARQL's order of terms, and OFFSET and LIMIT slice
+them. Expressions use the function library of SPARQL 1.2 RL, with MD5 and
+the SHA functions; REGEX and REPLACE also take the flags `s`, `m`, `x` and
+`q`. Proofs check as for any program; `NOW()`, `UUID()` and `RAND()` use the
+clock and seed a saved proof keeps.
 
-ORDER BY, LIMIT and OFFSET, GROUP BY with aggregates, subqueries, the other
-property paths, DESCRIBE, FROM and FROM NAMED, SERVICE, and a query over the
-RDF logic profiles' entailments are refused as not supported yet. Every
-`npm test` scores the cached W3C SPARQL 1.0, 1.1 and 1.2 query tests as
-coverage.
+FROM and FROM NAMED name the dataset: a graph is the input's named graph of
+that name, or else the document the IRI names, read as a file for a `file:`
+IRI and over HTTP(S) otherwise. DESCRIBE writes the triples of the default
+graph about each resource it names or binds, and those about the blank
+nodes they reach. With [RDF logic profiles](#rdf-logic-profiles), such as
+`--owl2rl` or `--skos`, the query runs on their working graph, entailments
+included, in one program and one proof. SERVICE is not supported. Every
+`npm test` scores the cached W3C SPARQL 1.0, 1.1 and 1.2 query tests: all
+1085 pass, and a wrong answer fails.
 
 ```sh
 eyemind query.rq data.ttl                                # SPARQL JSON results
 eyemind --to tsv query.rq data.trig                      # TSV results over a dataset
 eyemind -c query.rq data.ttl                             # the answer, with a checked proof
+eyemind --owl2rl query.rq ontology.ttl data.ttl          # the query on the OWL 2 RL entailments
 ```
 
-See the [staffing](https://eyereasoner.github.io/eyemind/examples/deck/staffing-rq) deck.
+See the [staffing](https://eyereasoner.github.io/eyemind/examples/deck/staffing-rq),
+[org chart](https://eyereasoner.github.io/eyemind/examples/deck/org-chart-rq) and
+[species](https://eyereasoner.github.io/eyemind/examples/deck/species-rq) decks.
 
 ### RDF logic profiles
 

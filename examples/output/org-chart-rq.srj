@@ -1,0 +1,58 @@
+{
+  "head": {
+    "vars": [
+      "manager",
+      "people",
+      "names"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "manager": {
+          "type": "uri",
+          "value": "https://example.org/org#ada"
+        },
+        "people": {
+          "type": "literal",
+          "value": "6",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+        },
+        "names": {
+          "type": "literal",
+          "value": "Alan, Barbara, Dennis, Grace, Ken, Linus"
+        }
+      },
+      {
+        "manager": {
+          "type": "uri",
+          "value": "https://example.org/org#grace"
+        },
+        "people": {
+          "type": "literal",
+          "value": "3",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+        },
+        "names": {
+          "type": "literal",
+          "value": "Alan, Barbara, Dennis"
+        }
+      },
+      {
+        "manager": {
+          "type": "uri",
+          "value": "https://example.org/org#alan"
+        },
+        "people": {
+          "type": "literal",
+          "value": "1",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+        },
+        "names": {
+          "type": "literal",
+          "value": "Dennis"
+        }
+      }
+    ]
+  }
+}

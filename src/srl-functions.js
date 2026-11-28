@@ -121,11 +121,11 @@ fact(srl_flip('true', 'false'), srl_flip('false', 'true'))`,
 // srl_ebv(T, B): the effective boolean value of T is B, 'true' or 'false';
 // a term without one, such as an IRI, has none.
 implied_by(srl_ebv(T, B), once(srl_ebv_(T, B)))
-implied_by(srl_ebv_(literal(L, datatype('${XSD}boolean')), B), srl_boolean_text(L, B))
+// As SPARQL 1.2 defines it, a boolean with an invalid lexical form and a
+// language-tagged string have none.
+implied_by(srl_ebv_(literal(L, datatype('${XSD}boolean')), B), or([srl_true_text(L), unify(B, 'true')], [srl_false_text(L), unify(B, 'false')]))
 implied_by(srl_ebv_(T, B), [srl_num(T, _, X), srl_value_zero(X, V), or([eq(V, 0), unify(B, 'false')], [ne(V, 0), unify(B, 'true')])])
 implied_by(srl_ebv_(literal(L, datatype('${XSD}string')), B), srl_nonempty(L, B))
-implied_by(srl_ebv_(literal(L, lang(_)), B), srl_nonempty(L, B))
-implied_by(srl_ebv_(literal(L, lang(_, _)), B), srl_nonempty(L, B))
 implied_by(srl_nonempty(L, B), [atom_length(L, N), or([eq(N, 0), unify(B, 'false')], [gt(N, 0), unify(B, 'true')])])
 // An invalid boolean lexical form has the value false.
 implied_by(srl_boolean_text(L, B), once(or([srl_true_text(L), unify(B, 'true')], unify(B, 'false'))))
@@ -163,10 +163,21 @@ fact(srl_or3('false', 'false', 'false'), srl_or3('true', _, 'true'), srl_or3('fa
 implied_by(srl_equal(A, B, T), once(srl_equal_(A, B, T)))
 implied_by(srl_equal_(A, B, T), [srl_pair(A, B, _, X, Y), srl_value_compare(X, Y, O), or([identical(O, '='), unify(T, 'true')], [not_identical(O, '='), unify(T, 'false')])])
 implied_by(srl_equal_(A, B, 'true'), identical(A, B))
+// Triple terms are equal when their parts are.
+implied_by(srl_equal_(triple(S1, P1, O1), triple(S2, P2, O2), T), [srl_equal(S1, S2, A), srl_equal(P1, P2, B), srl_equal(O1, O2, C),
+  or([identical([A, B, C], ['true', 'true', 'true']), unify(T, 'true')], [not_identical([A, B, C], ['true', 'true', 'true']), unify(T, 'false')])])
 implied_by(srl_equal_(A, B, T), [srl_boolean(A, X), srl_boolean(B, Y), or([identical(X, Y), unify(T, 'true')], [not_identical(X, Y), unify(T, 'false')])])
 implied_by(srl_equal_(A, B, 'false'), [srl_text_kind(A, _), srl_text_kind(B, _)])
+// A language-tagged string differs from every literal with a datatype.
+implied_by(srl_equal_(A, B, 'false'), [srl_text_kind(A, lang(_)), srl_typed(B)])
+implied_by(srl_equal_(A, B, 'false'), [srl_text_kind(A, lang(_, _)), srl_typed(B)])
+implied_by(srl_equal_(A, B, 'false'), [srl_typed(A), srl_text_kind(B, lang(_))])
+implied_by(srl_equal_(A, B, 'false'), [srl_typed(A), srl_text_kind(B, lang(_, _))])
+implied_by(srl_typed(T), or(is_int(T), unify(T, literal(_, datatype(_)))))
 implied_by(srl_equal_(A, B, 'false'), [srl_node(A), srl_term(B)])
 implied_by(srl_equal_(A, B, 'false'), [srl_term(A), srl_node(B)])
+implied_by(srl_equal_(literal(X, datatype('${XSD}dateTime')), literal(Y, datatype('${XSD}dateTime')), T), [srl_order(literal(X, datatype('${XSD}dateTime')), literal(Y, datatype('${XSD}dateTime')), O),
+  or([identical(O, '='), unify(T, 'true')], [not_identical(O, '='), unify(T, 'false')])])
 implied_by(srl_equal_(literal(_, datatype(D)), literal(_, datatype(D)), 'false'), srl_ordered_type(D))
 implied_by(srl_boolean(literal(L, datatype('${XSD}boolean')), 'true'), srl_true_text(L))
 implied_by(srl_boolean(literal(L, datatype('${XSD}boolean')), 'false'), srl_false_text(L))
@@ -185,7 +196,7 @@ implied_by(srl_term(literal(_, _)), 'true')
 implied_by(srl_term(T), srl_node(T))
 ${['dateTime', 'date', 'time', 'gYear', 'gYearMonth', 'gMonthDay', 'gMonth', 'gDay', 'duration', 'dayTimeDuration',
     'yearMonthDuration'].map((t) => `fact(srl_ordered_type('${XSD}${t}'))`).join('\n')}`,
-    needs: ['srl_num'],
+    needs: ['srl_num', 'srl_order'],
   },
   srl_eq: {
     text: String.raw`
@@ -206,7 +217,26 @@ implied_by(srl_order(A, B, O), once(srl_order_(A, B, O)))
 implied_by(srl_order_(A, B, O), [srl_pair(A, B, _, X, Y), srl_value_compare(X, Y, O)])
 implied_by(srl_order_(literal(X, datatype('${XSD}string')), literal(Y, datatype('${XSD}string')), O), compare(O, X, Y))
 implied_by(srl_order_(A, B, O), [srl_boolean(A, X), srl_boolean(B, Y), compare(O, X, Y)])
-implied_by(srl_order_(literal(X, datatype(D)), literal(Y, datatype(D)), O), [srl_ordered_type(D), compare(O, X, Y)])
+implied_by(srl_order_(literal(X, datatype(D)), literal(Y, datatype(D)), O), [srl_ordered_type(D), not_identical(D, '${XSD}dateTime'), compare(O, X, Y)])
+// dateTime values compare by the instant they name when both have a
+// timezone or neither has; with one of each, only when they are more than
+// 14 hours apart, as XSD orders them.
+implied_by(srl_order_(literal(X, datatype('${XSD}dateTime')), literal(Y, datatype('${XSD}dateTime')), O), [srl_datetime_value(X, K, A, F), srl_datetime_value(Y, K, B, G), or([ne(A, B), compare(O, A, B)], [eq(A, B), compare(O, F, G)])])
+implied_by(srl_order_(literal(X, datatype('${XSD}dateTime')), literal(Y, datatype('${XSD}dateTime')), O), [srl_datetime_value(X, J, A, _), srl_datetime_value(Y, K, B, _), not_identical(J, K),
+  or([lt(add(A, 50400), B), unify(O, '<')], [gt(sub(A, 50400), B), unify(O, '>')])])
+// srl_datetime_value(L, Kind, S, F): the dateTime L as whole seconds S and
+// the digits F of their fraction, Kind 'zoned' or 'local'.
+implied_by(srl_datetime_value(L, Kind, S, F), [regex_find('^(-?[0-9]{4,})-([0-9]{2})-([0-9]{2})T([0-9]{2}):([0-9]{2}):([0-9]{2})(?:\\.([0-9]*?)0*)?(Z|[+-][0-9]{2}:[0-9]{2})?$', L, [_, Y0, Mo0, D0, H0, Mi0, S0, F, Z]),
+  srl_digits(Y0, Y), srl_digits(Mo0, Mo), srl_digits(D0, D), srl_digits(H0, H), srl_digits(Mi0, Mi), srl_digits(S0, Sec), srl_zone(Z, Kind, Offset), srl_days(Y, Mo, D, Days),
+  is(S, sub(add(mul(Days, 86400), add(mul(H, 3600), add(mul(Mi, 60), Sec))), Offset))])
+implied_by(srl_digits(A, N), [atom_chars(A, Cs), number_chars(N, Cs)])
+fact(srl_zone('', 'local', 0), srl_zone('Z', 'zoned', 0))
+implied_by(srl_zone(Z, 'zoned', O), [regex_find('^([+-])([0-9]{2}):([0-9]{2})$', Z, [_, Sign, H0, M0]), srl_digits(H0, H), srl_digits(M0, M), is(A, add(mul(H, 3600), mul(M, 60))),
+  or([identical(Sign, '+'), unify(O, A)], [identical(Sign, '-'), is(O, sub(0, A))])])
+// The days from 1970-01-01 to a date of the proleptic Gregorian calendar.
+implied_by(srl_days(Y0, M, D, Days), [or([le(M, 2), is(Y, sub(Y0, 1))], [gt(M, 2), unify(Y, Y0)]), is(Era, floordiv(Y, 400)), is(Yoe, sub(Y, mul(Era, 400))),
+  is(Doy, add(floordiv(add(mul(153, mod(add(M, 9), 12)), 2), 5), sub(D, 1))), is(Doe, add(sub(add(mul(Yoe, 365), floordiv(Yoe, 4)), floordiv(Yoe, 100)), Doy)),
+  is(Days, sub(add(mul(Era, 146097), Doe), 719468))])
 implied_by(srl_compare(X, Y, O), or([lt(X, Y), unify(O, '<')], [eq(X, Y), unify(O, '=')], [gt(X, Y), unify(O, '>')]))
 fact(srl_lt_('unordered', 'false'))
 fact(srl_lt_('<', 'true'), srl_lt_('=', 'false'), srl_lt_('>', 'false'))
@@ -485,6 +515,13 @@ implied_by(srl_int_text(N, A), [number_chars(N, Cs), atom_chars(A, Cs)])`,
 implied_by(srl_cast(D, T, R), once(srl_cast_(D, T, R)))
 implied_by(srl_cast_('${XSD}string', T, ${str('A')}), srl_cast_text(T, A))
 implied_by(srl_cast_text(iri(A), A), 'true')
+// Booleans and decimals cast to their canonical forms, as XPath casts them:
+// false for "0", and an integral decimal without a fraction.
+implied_by(srl_cast_text(T, A), srl_boolean(T, A))
+implied_by(srl_cast_text(literal(L, datatype('${XSD}decimal')), A), [srl_decimal_text(L, X), srl_make('decimal', X, literal(M, _)), regex_replace('\\.0$', M, '', A)])
+// A float or double from 0.000001 up to 1000000 casts as its decimal.
+implied_by(srl_cast_text(literal(L, datatype(D)), A), [srl_float_type(D, K), srl_float_kind_double(K), float64('parse', L, 0, X), is(Y, abs(X)),
+  or(eq(Y, float(0)), [ge(Y, float(0.000001)), lt(Y, float(1000000))]), srl_make('decimal', X, literal(M, _)), regex_replace('\\.0$', M, '', A)])
 implied_by(srl_cast_text(literal(A, _), A), 'true')
 implied_by(srl_cast_text(T, A), [is_int(T), number_chars(T, Cs), atom_chars(A, Cs)])
 implied_by(srl_cast_('${XSD}integer', T, V), [srl_num(T, _, X), srl_unary('trunc', X, V)])

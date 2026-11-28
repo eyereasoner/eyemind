@@ -22,6 +22,7 @@
 // of SPARQL 1.2 RL.
 import { Parser } from './srl-parser.js';
 import { isBuiltinName } from './srl-builtin-names.js';
+import { resolveIriRef } from './rdf-prelude.js';
 
 const AGGREGATES = new Set(['COUNT', 'SUM', 'MIN', 'MAX', 'AVG', 'SAMPLE', 'GROUP_CONCAT']);
 // Built-in calls of SPARQL 1.2 Query that SPARQL 1.2 RL does not have.
@@ -32,6 +33,12 @@ export class QueryParser extends Parser {
     super(source, options);
     // SPARQL predefines no prefixes.
     this.prefixes = { ...options.prefixes };
+  }
+
+  // IRIs resolve as the RDF reader resolves those of the data, so that a
+  // query names the terms the data holds.
+  resolveIRI(value) {
+    return resolveIriRef(value, this.baseIRI);
   }
 
   parseQuery() {
@@ -297,6 +304,65 @@ export class QueryParser extends Parser {
     }
     if (token.type === 'word' && token.value.startsWith('_:') && token.value.includes(':', 2)) throw this.error(`invalid blank node label ${token.value}`);
     return super.parseTerm(options);
+  }
+
+  // A property path: alternatives of sequences of elements, each an IRI,
+  // a negated property set or a bracketted path, inverted with ^ and
+  // repeated with ?, * or +. A plain IRI is a predicate.
+  parseVerbPathOrSimple(options = {}) {
+    if (this.checkType('variable')) return this.parseTerm(options);
+    return this.parsePathAlternative();
+  }
+
+  parsePathAlternative() {
+    const parts = [this.parsePathSequence()];
+    while (this.matchValue('|')) parts.push(this.parsePathSequence());
+    return parts.length === 1 ? parts[0] : { type: 'path', kind: 'alternative', parts };
+  }
+
+  parsePathSequence() {
+    const parts = [this.parsePathEltOrInverse()];
+    while (this.matchValue('/')) parts.push(this.parsePathEltOrInverse());
+    return parts.length === 1 ? parts[0] : { type: 'path', kind: 'sequence', parts };
+  }
+
+  parsePathEltOrInverse() {
+    if (this.matchValue('^')) return { type: 'path', kind: 'inverse', path: this.parsePathElt() };
+    return this.parsePathElt();
+  }
+
+  parsePathElt() {
+    const path = this.parsePathPrimary();
+    const kind = { '?': 'zeroOrOne', '*': 'zeroOrMore', '+': 'oneOrMore' }[this.peek().type === 'operator' ? this.peek().value : ''];
+    if (!kind) return path;
+    this.advance();
+    return { type: 'path', kind, path };
+  }
+
+  parsePathPrimary() {
+    if (this.matchValue('(')) {
+      const path = this.parsePathAlternative();
+      this.expectValue(')');
+      return path;
+    }
+    if (this.matchValue('!')) {
+      const members = [];
+      const one = () => {
+        const inverse = this.matchValue('^');
+        members.push({ inverse, iri: this.parseIRIValue().value });
+      };
+      if (this.matchValue('(')) {
+        if (!this.checkValue(')')) {
+          one();
+          while (this.matchValue('|')) one();
+        }
+        this.expectValue(')');
+      } else one();
+      return { type: 'path', kind: 'negated', members };
+    }
+    const token = this.peek();
+    if (token.type !== 'iri' && token.type !== 'word') throw this.error(`Expected a path, got ${token.value}`);
+    return { type: 'iri', value: this.parseIRIValue().value };
   }
 
   // A property list ends at a graph pattern keyword after a semicolon.

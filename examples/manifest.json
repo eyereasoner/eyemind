@@ -588,6 +588,25 @@
     "description": "A SPARQL 1.2 query finds the Rust developers available for a project, with their manager when recorded and their team"
   },
   {
+    "name": "org-chart-rq",
+    "files": [
+      "org-chart-rq.rq",
+      "data/org-chart-rq.ttl"
+    ],
+    "output": "srj",
+    "description": "A SPARQL 1.2 query counts the people under each manager through the reporting line and ranks the top three"
+  },
+  {
+    "name": "species-rq",
+    "files": [
+      "species-rq.rq",
+      "data/species-rq.ttl"
+    ],
+    "output": "srj",
+    "owl2rl": true,
+    "description": "A SPARQL 1.2 query counts the animals of each class on the graph OWL 2 RL entails from a small taxonomy"
+  },
+  {
     "name": "family-srl",
     "files": [
       "family-srl.srl"

@@ -79,7 +79,8 @@ goals, and keep error messages specific and user-facing text direct.
     `srl-parser.js`, `srl-term.js`, `srl-assignments.js`, `srl-analyze.js`,
     `srl-builtin-names.js`).
     `sparql.js`: SPARQL 1.2 queries (`.rq`) compiled to a program over the dataset
-    of the RDF inputs, with SELECT rows collected by `findall` so duplicates stay,
+    of the RDF inputs or of FROM and FROM NAMED, or over the working graph of the RDF
+    logic profiles, with SELECT rows collected by `findall_sorted` so duplicates stay,
     and their answers as SPARQL JSON, XML, CSV and TSV results, read by
     `sparql-parser.js`, which adds query forms and group graph patterns to the SRL parser.
   - `odrl.js`: the ODRL snapshot profile enabled by `--odrl`, compiling one Turtle input
@@ -152,8 +153,8 @@ goals, and keep error messages specific and user-facing text direct.
   `.cache/w3c/json-ld/`, and `jelly.js` the Jelly-RDF tests, cached in
   `.cache/jelly/`; a wrong result fails.
   `sparql.js` scores the W3C SPARQL 1.0, 1.1 and 1.2 query tests, cached in
-  `.cache/w3c/sparql-tests/`, as coverage: unsupported features and wrong
-  answers are counted, and `EYEMIND_SPARQL_FAILURES=1` lists the wrong ones.
+  `.cache/w3c/sparql-tests/`, as coverage: a feature not supported yet is
+  counted, and a wrong answer fails.
   `helpers.js` holds what the test modules share.
   `UPSTREAM.md` describes the cache and `upstream.json` records its provenance.
   N3 and SRL examples and their saved artifacts live in `examples/`.
@@ -261,8 +262,8 @@ analysis, are maintained in `src/` as ES modules. Preserve the `eyemind:`
 comments that explain adaptations in these modules. The W3C suites decide
 what is correct: all RDF tests of `.cache/w3c/rdf-tests` and all SPARQL 1.2 RL
 tests of `.cache/w3c/sparql-rl` pass, and must keep passing. The W3C SPARQL
-query tests of `.cache/w3c/sparql-tests` are scored as coverage while query
-support grows; a wrong answer there is a bug to fix, not a result to keep.
+query tests of `.cache/w3c/sparql-tests` give no wrong answers, and must keep
+giving none; those using what is not supported yet are counted as coverage.
 
 ## Implementation and verification
 

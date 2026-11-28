@@ -1,0 +1,15 @@
+# How many animals belong to each class of a small taxonomy? The data says
+# only which class each animal is in and which class is under which; with
+# --owl2rl, eyemind first derives every class an animal belongs to, and the
+# SPARQL 1.2 query counts them on that entailed graph. Shows a query over
+# OWL 2 RL entailments, with GROUP BY, COUNT and ORDER BY.
+
+PREFIX : <https://example.org/zoo#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?class (COUNT(?animal) AS ?animals) WHERE {
+  ?class rdfs:subClassOf :Animal .
+  ?animal a ?class .
+}
+GROUP BY ?class
+ORDER BY DESC(?animals) ?class

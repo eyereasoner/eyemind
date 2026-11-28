@@ -30,7 +30,7 @@ import { readTerms } from './reader.js';
 import { DEFAULT_GRAPH, parseRdf, rdfDocument, rdfFormat, writeRdf } from './rdf.js';
 import { resultToN3, compileSources } from './n3.js';
 import { compileSrl, srlAnswers, srlQuads } from './srl.js';
-import { loadSparql, RESULT_FORMATS, writeSparql } from './sparql.js';
+import { compileSparql, loadSparql, RESULT_FORMATS, writeSparql } from './sparql.js';
 import { checkOdrlInput, compileOdrl } from './odrl.js';
 import { compileRdfLogic, messageReasoner, RDF_PROFILES, shaclIn as shaclInPatterns, shaclOut as shaclOutPatterns } from './rdf-logic.js';
 import { compileLe, writeLe } from './le.js';
@@ -156,15 +156,36 @@ function load(inputs, io, { base = null, messageInputs = null, srlContext = null
     if (kinds.filter((k) => k === 'sparql').length > 1 || kinds.some((k) => k !== 'sparql' && k !== 'rdf')) {
       throw new EyemindError('a SPARQL query run takes one .rq query, and RDF data for its dataset');
     }
-    if (profiles.length || odrl) throw new EyemindError(`a SPARQL query runs over its RDF data; ${profiles.length ? switches : '--odrl'} with a query is not supported yet`);
+    if (odrl) throw new EyemindError('--odrl cannot be combined with a SPARQL query');
     const [text, name] = inputs[kinds.indexOf('sparql')];
+    const prefixes = {};
     const data = inputs.flatMap(([t, n], k) => {
       if (kinds[k] !== 'rdf') return [];
       const parsed = rdf(t, n, k);
       if (parsed.triples) throw new EyemindError('a SPARQL query takes an RDF dataset, not an RDF Message Log');
+      Object.assign(prefixes, parsed.prefixes);
       return parsed.quads;
     });
-    const compiled = loadSparql(text, { base: baseOf(name), filename: name, data, context: srlContext });
+    if (profiles.length) {
+      // The query reads the working graph of the profiles, entailments
+      // included, with the function library stated once.
+      const compiled = compileSparql(text, { base: baseOf(name), filename: name, context: srlContext, facts: false });
+      if (compiled.query.dataset.length) throw new EyemindError(`FROM and FROM NAMED name the dataset of a query; ${switches} reason over the RDF inputs`);
+      const logic = compileRdfLogic({ quads: data, prefixes }, { profiles, source: inputs.map(([, n]) => n).join(', '), context: compiled.context ?? srlContext, stream: true, library: compiled.library });
+      const rules = logic.text.includes('implied_by(srl_execution(') ? compiled.rules.split('\n').filter((line) => !line.startsWith('implied_by(srl_execution(')).join('\n') : compiled.rules;
+      const program = `${logic.text}\n// The SPARQL query ${name}.\n${rules}\n`;
+      return { kind: 'sparql', program: loadSources([[program, name]], io), text: program, prefixes: { ...logic.prefixes, ...compiled.prefixes }, compiled };
+    }
+    // FROM and FROM NAMED read a file: IRI as a file, an HTTP(S) one as the
+    // documents of N3 are.
+    const load = (iri) => {
+      const path = /^https?:/.test(iri) ? new URL(iri).pathname : iri;
+      const read = iri.startsWith('file:') && io?.readFile ? io.readFile(decodeURIComponent(new URL(iri).pathname))
+        : /^https?:/.test(iri) && io?.readDocument ? io.readDocument(iri) : null;
+      if (read === null) throw new EyemindError(`FROM <${iri}>: no input is a graph of that name, and the document cannot be read`);
+      return parseRdf(read, { format: rdfFormat(path) ?? 'turtle', base: iri, scope: iri, loadDocument: documentLoader(io) }).quads;
+    };
+    const compiled = loadSparql(text, { base: baseOf(name), filename: name, data, load, context: srlContext });
     for (const warning of compiled.warnings) io?.stderr?.(`eyemind: warning: ${warning}\n`);
     return { kind: 'sparql', program: compiled.nativeProgram, text: compiled.program, prefixes: compiled.prefixes, compiled };
   }

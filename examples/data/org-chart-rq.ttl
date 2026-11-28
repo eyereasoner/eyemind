@@ -1,0 +1,11 @@
+# Seven people and who each reports to, for the org chart query.
+
+PREFIX : <https://example.org/org#>
+
+:ada :name "Ada" .
+:grace :name "Grace" ; :reportsTo :ada .
+:linus :name "Linus" ; :reportsTo :ada .
+:alan :name "Alan" ; :reportsTo :grace .
+:barbara :name "Barbara" ; :reportsTo :grace .
+:ken :name "Ken" ; :reportsTo :linus .
+:dennis :name "Dennis" ; :reportsTo :alan .

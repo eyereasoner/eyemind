@@ -108,7 +108,9 @@ export function scoreSparqlCase(c) {
       ...c.graphData.flatMap((url) => parseRdf(read(url), { format: rdfFormat(url) ?? 'turtle', base: url, scope: url }).quads
         .map(([s, p, o]) => [s, p, o, new Struct('iri', [url])])),
     ];
-    compiled = loadSparql(read(c.query), { base: c.query, filename: c.query, data });
+    // FROM and FROM NAMED read the suite's documents.
+    const load = (url) => parseRdf(read(url), { format: rdfFormat(url) ?? 'turtle', base: url, scope: url }).quads;
+    compiled = loadSparql(read(c.query), { base: c.query, filename: c.query, data, load });
   } catch (error) {
     return error instanceof SparqlUnsupported ? { status: 'unsupported', message: error.message } : { status: 'failed', message: error.message };
   }
@@ -131,6 +133,13 @@ export function scoreSparqlCase(c) {
   const values = neutralTerms(answer.rows.flat().filter((t) => t !== 'undef'));
   let k = 0;
   const actual = answer.rows.map((row) => Object.fromEntries(answer.names.flatMap((name, i) => (row[i] === 'undef' ? [] : [[name, termKey(values[k++])]]))));
+  // With ORDER BY, the variables it orders by must also follow the order of
+  // the expected rows, as SPARQL JSON and XML results keep it.
+  const keys = compiled.query.orderBy.filter((o) => o.expr.type === 'var').map((o) => o.expr.name);
+  const order = (rows) => rows.map((row) => keys.map((k) => row[k] ?? '').join(' ')).filter((key) => !key.includes('_:'));
+  if (keys.length && /\.sr[jx]$/.test(c.result) && sameRows(actual, expected.rows) && order(actual).join('\n') !== order(expected.rows).join('\n')) {
+    return { status: 'failed', message: `the rows are not in the expected order of ${keys.map((k) => `?${k}`).join(', ')}` };
+  }
   if (sameRows(actual, expected.rows)) return { status: 'passed' };
   // The rows of one bag the other lacks, blank nodes aside.
   const show = (row) => Object.keys(row).sort().map((name) => `?${name}=${row[name]}`).join(' ');

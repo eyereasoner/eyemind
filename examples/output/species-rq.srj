@@ -1,0 +1,67 @@
+{
+  "head": {
+    "vars": [
+      "class",
+      "animals"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "class": {
+          "type": "uri",
+          "value": "https://example.org/zoo#Animal"
+        },
+        "animals": {
+          "type": "literal",
+          "value": "5",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+        }
+      },
+      {
+        "class": {
+          "type": "uri",
+          "value": "https://example.org/zoo#Mammal"
+        },
+        "animals": {
+          "type": "literal",
+          "value": "3",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+        }
+      },
+      {
+        "class": {
+          "type": "uri",
+          "value": "https://example.org/zoo#Dog"
+        },
+        "animals": {
+          "type": "literal",
+          "value": "2",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+        }
+      },
+      {
+        "class": {
+          "type": "uri",
+          "value": "https://example.org/zoo#Bird"
+        },
+        "animals": {
+          "type": "literal",
+          "value": "1",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+        }
+      },
+      {
+        "class": {
+          "type": "uri",
+          "value": "https://example.org/zoo#Cat"
+        },
+        "animals": {
+          "type": "literal",
+          "value": "1",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+        }
+      }
+    ]
+  }
+}

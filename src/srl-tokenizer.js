@@ -211,6 +211,11 @@ function tokenize(source, filenameOrOptions = '<input>') {
       const varStart = i;
       advance();
       while (i < source.length && isVarNameCode(source.charCodeAt(i))) { i += 1; column += 1; }
+      // eyemind: a ? without a name is the zero-or-one path modifier of a query.
+      if (i - varStart === 1 && ch === '?') {
+        token('operator', '?', startLine, startColumn);
+        continue;
+      }
       if (i - varStart === 1) syntax('Expected variable name', startLine, startColumn);
       token('variable', source.slice(varStart + 1, i), startLine, startColumn);
       continue;
@@ -262,7 +267,7 @@ function tokenize(source, filenameOrOptions = '<input>') {
         }
         break;
       }
-      if (isWhitespaceCode(code) || '{}()[],;|'.includes(c) || '=<>+-*/!^~'.includes(c)) break;
+      if (isWhitespaceCode(code) || '{}()[],;|?'.includes(c) || '=<>+-*/!^~'.includes(c)) break;
       if (c === '#') break;
       i += 1;
       column += 1;

@@ -173,6 +173,7 @@ Each deck explains the result and links to the source and Playground.
 - [Grandparents and reverse links](https://eyereasoner.github.io/eyemind/examples/deck/property-paths-srl) (SPARQL 1.2 RL) — Sequential and inverse property paths derive grandparent and child-to-parent links
 - [N3 family queries](https://eyereasoner.github.io/eyemind/examples/deck/family-n3) (Notation3) — Notation3 backward ancestry and log:query compiled to Logic Script
 - [People with OWL 2 RL](https://eyereasoner.github.io/eyemind/examples/deck/people-owl2rl) (RDF) — OWL 2 RL includes RDFS class and property rules to infer people's types and a broader contact relation
+- [Ranking managers with a SPARQL query](https://eyereasoner.github.io/eyemind/examples/deck/org-chart-rq) (SPARQL 1.2) — A SPARQL 1.2 query counts the people under each manager through the reporting line and ranks the top three
 - [Staffing a project with a SPARQL query](https://eyereasoner.github.io/eyemind/examples/deck/staffing-rq) (SPARQL 1.2) — A SPARQL 1.2 query finds the Rust developers available for a project, with their manager when recorded and their team
 - [The Good Cobbler](https://eyereasoner.github.io/eyemind/examples/deck/good-cobbler) (Logic Script) — Trade-specific classification from structured descriptions
 - [Validate a directory](https://eyereasoner.github.io/eyemind/examples/deck/people-shacl) (RDF) — SHACL reports a missing name and an underage directory entry with standard validation results
@@ -187,6 +188,7 @@ Each deck explains the result and links to the source and Playground.
 - [Accepting a named-graph claim](https://eyereasoner.github.io/eyemind/examples/deck/trig-triple-term-n3) (Notation3) — A triple term inside a named graph, asserted in a formula named for the graph that holds the claim
 - [Ancestors in a named graph](https://eyereasoner.github.io/eyemind/examples/deck/trig-named-graph-n3) (Notation3) — Ancestors derived within a TriG named graph, each conclusion kept in its named-graph formula
 - [Choosing between reports](https://eyereasoner.github.io/eyemind/examples/deck/annotated-claims-n3) (Notation3) — Conflicting RDF 1.2 annotated claims ranked by confidence and trust, with typed literals read as numbers
+- [Counting species with a query over OWL 2 RL](https://eyereasoner.github.io/eyemind/examples/deck/species-rq) (SPARQL 1.2) — A SPARQL 1.2 query counts the animals of each class on the graph OWL 2 RL entails from a small taxonomy
 - [Describing quoted graphs with lists](https://eyereasoner.github.io/eyemind/examples/deck/graph-term-emulation-srl) (SPARQL 1.2 RL) — Closed lists of quoted triples yield graph metadata through recursive list traversal
 - [Exact OWL numeric values](https://eyereasoner.github.io/eyemind/examples/deck/datatypes-owl2rl) (RDF) — OWL exact numeric values substitute across lexical forms and an invalid byte range yields a conflict
 - [Joining a graph and its reporter](https://eyereasoner.github.io/eyemind/examples/deck/trig-graph-join-n3) (Notation3) — Data about a named graph in the default graph joined with data inside that graph

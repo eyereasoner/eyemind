@@ -66,8 +66,8 @@ sparql_select(['person', 'level', 'manager', 'team'], [[iri('https://example.org
 ## How the query becomes a program
 
 eyemind compiles the query to Logic Script over the dataset's quads,
-`rdf(S, P, O, G)`. The rows are one `findall` over the pattern, so SPARQL's
-duplicate solutions would be kept. OPTIONAL is a choice: the managers the
+`rdf(S, P, O, G)`. The rows are one `findall_sorted` over the pattern,
+so SPARQL's duplicate solutions would be kept. OPTIONAL is a choice: the managers the
 pattern finds, or `'undef'` when a helper, `sparql_1(Person, Level)`, has no
 solution. MINUS is a negation of another helper, `sparql_2(Person)`, which
 looks for the member's leave. FILTER and BIND become goals over the same

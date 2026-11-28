@@ -1,6 +1,6 @@
 // Checked answers: these follow from the input program and are every answer of its questions.
-result_rdf(skolem(699, 'Report', ['default_graph']), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/ns/shacl#ValidationReport'), 'default_graph')
-result_rdf(skolem(699, 'Report', ['default_graph']), iri('http://www.w3.org/ns/shacl#conforms'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'default_graph')
+result_rdf(skolem(714, 'Report', ['default_graph']), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://www.w3.org/ns/shacl#ValidationReport'), 'default_graph')
+result_rdf(skolem(714, 'Report', ['default_graph']), iri('http://www.w3.org/ns/shacl#conforms'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'default_graph')
 rdf(iri('https://example.org/package-holiday#evaluation'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('https://eyereasoner.github.io/eyemind/odrl#EvaluationReport'))
 rdf(iri('https://example.org/package-holiday#evaluation'), iri('https://eyereasoner.github.io/eyemind/odrl#policy'), iri('https://example.org/package-holiday#terms'))
 rdf(iri('https://example.org/package-holiday#evaluation'), iri('https://eyereasoner.github.io/eyemind/odrl#conflictStrategy'), iri('http://www.w3.org/ns/odrl/2/prohibit'))

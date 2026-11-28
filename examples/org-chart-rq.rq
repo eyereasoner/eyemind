@@ -1,0 +1,15 @@
+# Who has the most people under them? Everyone but the director reports to
+# one manager, and the people under a manager report to them directly or
+# through others. eyemind compiles the SPARQL 1.2 query to Logic Script and
+# answers it with a checkable proof. Shows a property path with +, GROUP BY
+# with COUNT and GROUP_CONCAT, ORDER BY and LIMIT.
+
+PREFIX : <https://example.org/org#>
+
+SELECT ?manager (COUNT(?person) AS ?people) (GROUP_CONCAT(?name; SEPARATOR=", ") AS ?names) WHERE {
+  # One step or more up the reporting line.
+  ?person :reportsTo+ ?manager ; :name ?name .
+}
+GROUP BY ?manager
+ORDER BY DESC(?people) ?manager
+LIMIT 3

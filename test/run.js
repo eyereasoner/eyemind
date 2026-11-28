@@ -377,7 +377,7 @@ async function main(argv) {
   }
   // SHACL is a scored implementation subset, like Notation3. Missing support
   // is reported honestly; broken manifests/resources still fail the test run.
-  if (brokenHarness.length || le.failed || rdfm.failed || jsonld.failed || jelly.failed) return 1;
+  if (brokenHarness.length || le.failed || rdfm.failed || jsonld.failed || jelly.failed || sparql.failed) return 1;
   return code || (passed === total && qudt.every((row) => row.passed === row.cases) ? 0 : 1);
 }
 
@@ -431,8 +431,7 @@ function jellyRows() {
 }
 
 // The W3C SPARQL query tests, as coverage while support grows: a query
-// using what is not supported yet is unsupported, and a wrong answer is
-// reported as failed without failing the run.
+// using what is not supported yet is unsupported, and a wrong answer fails.
 function sparqlRows() {
   console.log(`\n${paint('33', '== W3C SPARQL query tests (coverage)')}`);
   const started = performance.now();
@@ -441,11 +440,11 @@ function sparqlRows() {
   for (const c of cases) {
     const { status, message } = scoreSparqlCase(c);
     counts[status]++;
-    if (status === 'failed' && process.env.EYEMIND_SPARQL_FAILURES) console.error(`${c.id}: ${message}`);
+    if (status === 'failed') console.error(`${c.id}: ${message}`);
   }
   const seconds = (performance.now() - started) / 1000;
   console.log(`${counts.passed}/${cases.length} passed; ${counts.unsupported} unsupported; ${counts.failed} failed`);
-  return { row: { suite: 'W3C SPARQL query tests (coverage)', cases: cases.length, passed: counts.passed, seconds, coverage: true } };
+  return { failed: counts.failed, row: { suite: 'W3C SPARQL query tests (coverage)', cases: cases.length, passed: counts.passed, seconds, coverage: true } };
 }
 
 // The RDF Messages tests: any wrong result fails.

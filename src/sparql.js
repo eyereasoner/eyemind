@@ -7,9 +7,9 @@
 // solution of a group graph pattern is one solution of its goals; a variable
 // it leaves unbound holds 'undef':
 //
-//   SELECT ?x ... WHERE { P }    implies(findall([X, ...], P, Rows),
+//   SELECT ?x ... WHERE { P }    implies(findall_sorted([X, ...], P, Rows),
 //                                  sparql_select(['x', ...], Rows))
-//   ASK { P }                     implies([findall(hit, P, L), ...], sparql_ask(B))
+//   ASK { P }                     implies([findall_sorted(..., P, L), ...], sparql_ask(B))
 //   CONSTRUCT { T } WHERE { P }   implies(P, sparql_solution_N(Values, Blanks)),
 //                                 then one rule per template triple
 //   OPTIONAL { P }                or([P, unify(V, P's value) ...],
@@ -22,8 +22,12 @@
 //   VALUES                        srl_member over the rows, UNDEF as 'undef'
 //   GRAPH ?g { P }                ?g a named graph, sparql_graph(G), and P in it
 //   EXISTS { P }                  once(or([sparql_N(Bound...), true], false))
+//   ?s :p+ ?o                     sparql_path_N(G, S, O), by forward closure rules
+//   GROUP BY ?k                   findall_sorted of keys and arguments, grouped
+//   ORDER BY, OFFSET, LIMIT       sparql_sort and sparql_slice over the rows
+//   DESCRIBE ?x                   sparql_triple(X, P, O) for each described X
 //
-// findall gives one row per solution, so SELECT keeps SPARQL's duplicates;
+// findall_sorted gives one row per solution, so SELECT keeps SPARQL's duplicates;
 // DISTINCT keeps the first of equal rows, and REDUCED, which may keep any
 // number of them, keeps them all. A nested group is
 // evaluated on its own and joined with what precedes it: a variable bound on
@@ -62,33 +66,95 @@ implied_by(sparql_join(A, B, C), once(or([identical(A, 'undef'), unify(C, B)], o
 implies([rdf(S, P, O, G), not_identical(G, ${q(DEFAULT_GRAPH)})], sparql_graph(G))
 fact(sparql_nonempty([], 'false'), sparql_nonempty([_, ..._], 'true'))
 // The terms a constructed triple may have as subject and predicate.
-fact(sparql_subject(iri(_)), sparql_subject(bnode(_, _)), sparql_subject(skolem(_, _, _)), sparql_predicate(iri(_)))`;
+fact(sparql_subject(iri(_)), sparql_subject(bnode(_, _)), sparql_subject(skolem(_, _, _)), sparql_predicate(iri(_)))
+// sparql_sort(Items, Directions, Sorted): items [Keys, Row] sorted by their
+// keys, 'asc' or 'desc' each, unbound first and then as ORDER BY orders
+// terms; items with equal keys keep their order. Sorted holds the rows.
+implied_by(sparql_sort(Items, Ds, Rows), [sparql_msort(Items, Ds, Sorted), sparql_rows(Sorted, Rows)])
+fact(sparql_msort([], _, []), sparql_msort([X], _, [X]))
+implied_by(sparql_msort([A, B, ...T], Ds, S), [sparql_split([A, B, ...T], [A, B, ...T], L, R), sparql_msort(L, Ds, SL), sparql_msort(R, Ds, SR), sparql_merge(SL, SR, Ds, S)])
+implied_by(sparql_split(L, [], [], L), 'true')
+implied_by(sparql_split(L, [_], [], L), 'true')
+implied_by(sparql_split([X, ...L], [_, _, ...F], [X, ...Left], R), sparql_split(L, F, Left, R))
+fact(sparql_merge([], R, _, R))
+implied_by(sparql_merge([X, ...L], [], _, [X, ...L]), 'true')
+implied_by(sparql_merge([X, ...L], [Y, ...R], Ds, [X, ...M]), [sparql_item_order(X, Y, Ds, O), not_identical(O, '>'), sparql_merge(L, [Y, ...R], Ds, M)])
+implied_by(sparql_merge([X, ...L], [Y, ...R], Ds, [Y, ...M]), [sparql_item_order(X, Y, Ds, '>'), sparql_merge([X, ...L], R, Ds, M)])
+implied_by(sparql_item_order([K1, _], [K2, _], Ds, O), sparql_keys_order(K1, K2, Ds, O))
+fact(sparql_keys_order([], [], [], '='))
+implied_by(sparql_keys_order([A, ...As], [B, ...Bs], [D, ...Ds], O), [sparql_order(A, B, O1), sparql_direction(D, O1, O2), or([identical(O2, '='), sparql_keys_order(As, Bs, Ds, O)], [not_identical(O2, '='), unify(O, O2)])])
+fact(sparql_direction('asc', O, O), sparql_direction('desc', '<', '>'), sparql_direction('desc', '=', '='), sparql_direction('desc', '>', '<'))
+implied_by(sparql_order(A, B, O), once(or([identical(A, 'undef'), identical(B, 'undef'), unify(O, '=')], or([identical(A, 'undef'), unify(O, '<')], or([identical(B, 'undef'), unify(O, '>')], srl_rank_order(A, B, O))))))
+fact(sparql_rows([], []))
+implied_by(sparql_rows([[_, R], ...T], [R, ...Rs]), sparql_rows(T, Rs))
+// sparql_slice(L, Offset, Limit, S): Limit items after the first Offset; all
+// of them for the limit 'none'.
+implied_by(sparql_slice(L, O, N, S), [sparql_drop(O, L, R), sparql_take(N, R, S)])
+fact(sparql_drop(0, L, L))
+implied_by(sparql_drop(N, [], []), gt(N, 0))
+implied_by(sparql_drop(N, [_, ...T], R), [gt(N, 0), is(M, sub(N, 1)), sparql_drop(M, T, R)])
+fact(sparql_take('none', L, L), sparql_take(0, _, []))
+implied_by(sparql_take(N, [], []), [is_int(N), gt(N, 0)])
+implied_by(sparql_take(N, [X, ...T], [X, ...R]), [is_int(N), gt(N, 0), is(M, sub(N, 1)), sparql_take(M, T, R)])
+// sparql_groups(Solutions, Groups): solutions [Key, Arguments] grouped by
+// key, in order of first appearance; without GROUP BY, one group, even of
+// no solutions.
+implied_by(sparql_groups(Ss, Gs), [findall(K, srl_member([K, _], Ss), Ks), srl_distinct(Ks, Ds), findall([K, Vs], [srl_member(K, Ds), findall(V, srl_member([K, V], Ss), Vs)], Gs)])
+implied_by(sparql_group(Ss, [[[], Vs]]), findall(V, srl_member([_, V], Ss), Vs))
+// The bound values of a column, and whether all of them are.
+fact(sparql_bound([], []))
+implied_by(sparql_bound([V, ...Vs], Bs), or([identical(V, 'undef'), sparql_bound(Vs, Bs)], [not_identical(V, 'undef'), unify(Bs, [V, ...B1]), sparql_bound(Vs, B1)]))
+implied_by(sparql_all_bound(Vs), not(srl_member('undef', Vs)))
+// GROUP_CONCAT: the strings of the values joined by a separator.
+implied_by(sparql_concat(Vs, Sep, literal(T, datatype('${XSD}string'))), [sparql_strings(Vs, Ss), sparql_join_atoms(Ss, Sep, T)])
+fact(sparql_strings([], []))
+implied_by(sparql_strings([V, ...Vs], [S, ...Ss]), [srl_str(V, literal(S, _)), sparql_strings(Vs, Ss)])
+fact(sparql_join_atoms([], _, ''), sparql_join_atoms([S], _, S))
+implied_by(sparql_join_atoms([A, B, ...T], Sep, R), [sparql_join_atoms([B, ...T], Sep, R0), atom_concat(A, Sep, A1), atom_concat(A1, R0, R)])`;
 
-// Compile a query's text over a dataset. Options: base (IRI), filename and
-// data (RDF quads, from parseRdf) and context (a recorded execution's now and
-// seed). Returns { query, program (its text), prefixes, warnings, context }.
-export function compileSparql(text, { base = null, filename = '<input>', data = [], context = null } = {}) {
+// Compile a query's text over a dataset. Options: base (IRI), filename,
+// data (RDF quads, from parseRdf), load (the quads of the document an IRI
+// names, for FROM and FROM NAMED), context (a recorded execution's now and
+// seed) and facts (false to leave the dataset out, for a program that
+// states it). Returns { query, program (its text), rules (its statements
+// without the dataset and the function library), library (the names of the
+// functions it needs), prefixes, warnings, context }.
+export function compileSparql(text, { base = null, filename = '<input>', data = [], load = null, context = null, facts = true } = {}) {
   const query = parseQuery(text, { base, filename });
   const compiler = new QueryCompiler(query.baseIRI);
-  const rules = compiler.query(query);
+  const rules = [...compiler.query(query)];
   // NOW, UUID and STRUUID read a clock and a seed captured once, which a
   // saved proof keeps, as for SPARQL 1.2 RL.
   if (compiler.needed.has('srl_now') || compiler.needed.has('srl_uuid')) {
     context = executionContext(context);
     rules.push(`implied_by(srl_execution(${q(context.now)}, ${q(context.seed)}), 'true')`);
   } else context = null;
-  const quads = [...new Map(data.map((quad) => [quad.map((t) => write(t)).join(' '), quad])).values()];
+  const dataset = !facts ? [] : query.dataset.length ? datasetOf(query.dataset, data, load) : data;
+  const quads = [...new Map(dataset.map((quad) => [quad.map((t) => write(t)).join(' '), quad])).values()];
+  const statements = [...compiler.helpers, ...rules, LIBRARY.trim()];
   const library = libraryText(compiler.needed);
   const program = [
     `// Generated by eyemind from ${String(filename).replace(/[\r\n\u2028\u2029]/g, ' ')}, a SPARQL 1.2 query.`,
     '// rdf(S, P, O, G) is the dataset, G being default_graph or a graph name.',
-    ...(quads.length ? [`facts_from({ text: ${JSON.stringify(rdfDocument(quads))} })`] : []),
-    ...compiler.helpers,
-    ...rules,
-    LIBRARY.trim(),
+    ...(facts && quads.length ? [`facts_from({ text: ${JSON.stringify(rdfDocument(quads))} })`] : []),
+    ...statements,
     ...(library ? ['', '// SPARQL functions.', library] : []),
   ].join('\n') + '\n';
-  return { query, program, prefixes: query.prefixes, warnings: compiler.warnings, context };
+  return { query, program, rules: statements.join('\n'), library: [...compiler.needed], prefixes: query.prefixes, warnings: compiler.warnings, context };
+}
+
+// The dataset of FROM and FROM NAMED: the default graph is the merge of the
+// graphs FROM names and each FROM NAMED graph is a named graph. A graph is
+// the input's named graph of that name, or else the default graph of the
+// document load reads for it.
+function datasetOf(clauses, data, load) {
+  const graph = (name) => {
+    const named = data.filter(([, , , g]) => g instanceof Struct && g.name === 'iri' && g.args[0] === name);
+    if (named.length) return named.map(([s, p, o]) => [s, p, o]);
+    if (!load) throw new SparqlError(`FROM <${name}>: no input is a graph of that name`);
+    return load(name).filter(([, , , g]) => g === DEFAULT_GRAPH).map(([s, p, o]) => [s, p, o]);
+  };
+  return clauses.flatMap(({ named, iri }) => graph(iri).map((t) => [...t, named ? new Struct('iri', [iri]) : DEFAULT_GRAPH]));
 }
 
 // Compile a query and load the program it states.
@@ -117,61 +183,194 @@ class QueryCompiler extends RuleCompiler {
   }
 
   query(query) {
-    if (query.dataset.length) throw new SparqlUnsupported('FROM and FROM NAMED are not supported yet');
-    if (query.form === 'describe') throw new SparqlUnsupported('DESCRIBE is not supported yet');
-    for (const [key, word] of [['groupBy', 'GROUP BY'], ['having', 'HAVING'], ['orderBy', 'ORDER BY']]) {
-      if (query[key].length) throw new SparqlUnsupported(`${word} is not supported yet`);
-    }
-    if (query.limit !== null || query.offset !== null) throw new SparqlUnsupported('LIMIT and OFFSET are not supported yet');
-    const top = this.group(query.where, { shared: new Map(), constants: new Map(), graph: DEFAULT, seeShared: false });
-    const { local, goals } = top;
-    if (query.values) this.values(query.values, local, goals);
+    const ctx = { shared: new Map(), constants: new Map(), graph: DEFAULT, seeShared: false };
+    if (query.form === 'construct') return this.construct(query, ctx);
+    if (query.form === 'describe') return this.describe(query, ctx);
+    const select = this.select(query, ctx);
     if (query.form === 'ask') {
-      this.need('srl_member');
-      return [`implies([findall('hit', ${conj(goals)}, Hits), sparql_nonempty(Hits, B)], sparql_ask(B))`, 'query(sparql_ask(B))'];
+      return [`implies([${[...select.goals, `sparql_nonempty(${select.rows}, B)`].join(', ')}], sparql_ask(B))`, 'query(sparql_ask(B))'];
     }
-    if (query.form === 'construct') return this.construct(query.template, local, goals);
-    // The projection, its expressions evaluated in order after the pattern.
-    const projection = query.projection ?? [...local.keys()].filter((v) => !v.startsWith('__')).map((variable) => ({ variable, expr: null }));
+    return [`implies(${conj(select.goals)}, sparql_select([${select.names.map(q).join(', ')}], ${select.rows}))`, 'query(sparql_select(Names, Rows))'];
+  }
+
+  // A SELECT query's rows: the pattern's solutions, grouped and aggregated,
+  // filtered by HAVING, joined with trailing VALUES, extended by SELECT
+  // expressions, ordered, projected, made distinct and sliced, as the
+  // SPARQL algebra orders these steps. Returns the goals that bind the
+  // variable rows, the projected names and their bindings in the rows.
+  select(query, ctx) {
+    const where = this.group(query.where, ctx);
+    // Aggregates become variables of the group they summarize.
+    const aggregates = [];
+    const lift = (expr) => replaceAggregates(expr, (node) => {
+      aggregates.push(node);
+      return { type: 'var', name: `__agg${aggregates.length}` };
+    });
+    const projection = query.projection?.map((p) => ({ variable: p.variable, expr: p.expr && lift(p.expr) })) ?? null;
+    const having = query.having.map(lift);
+    const orderBy = query.orderBy.map((o) => ({ ...o, expr: lift(o.expr) }));
+    const outer = [];
+    let { local, goals } = where;
+    const grouped = query.groupBy.length > 0 || aggregates.length > 0 || having.length > 0;
+    if (grouped) {
+      if (projection === null && query.form !== 'construct') throw new SparqlError('SELECT * cannot be used with GROUP BY or aggregates');
+      ({ local, goals } = this.grouped(query, where, aggregates, outer, ctx));
+    }
+    const view = () => this.view(local, { ...ctx, constants: new Map() }, false);
+    for (const expr of having) {
+      const { goals: g, value } = this.expression(expr, view());
+      this.need('srl_ebv');
+      goals.push(...g, `srl_true(${value})`);
+    }
+    if (query.values) this.values(query.values, local, goals);
+    const columns = projection ?? [...local.keys()].filter((v) => !v.startsWith('__')).map((variable) => ({ variable, expr: null }));
     const seen = new Set();
-    for (const { variable, expr } of projection) {
+    for (const { variable, expr } of columns) {
       if (seen.has(variable)) throw new SparqlError(`SELECT names ?${variable} twice`);
       seen.add(variable);
-      if (expr === null) continue;
+      if (expr === null) {
+        if (grouped && !local.has(variable)) throw new SparqlError(`SELECT ?${variable}: ?${variable} is neither grouped nor aggregated`);
+        continue;
+      }
       if (local.has(variable)) throw new SparqlError(`SELECT (... AS ?${variable}): ?${variable} is already in scope`);
-      this.assign(expr, variable, local, goals, this.view(local, { constants: new Map(), graph: DEFAULT }, false));
+      const ungrouped = grouped && [...expressionVariables(expr)].find((v) => !local.has(v));
+      if (ungrouped) throw new SparqlError(`SELECT (... AS ?${variable}): ?${ungrouped} is neither grouped nor aggregated`);
+      this.assign(expr, variable, local, goals, view());
     }
-    const row = projection.map(({ variable }) => local.get(variable)?.name ?? "'undef'");
-    const names = `[${projection.map(({ variable }) => q(variable)).join(', ')}]`;
-    const collect = `findall([${row.join(', ')}], ${conj(goals)}, ${query.distinct ? 'All' : 'Rows'})`;
+    const keys = orderBy.map(({ expr }) => {
+      const name = this.fresh('Key');
+      const { goals: g, value } = this.expression(expr, view());
+      goals.push(`once(or(${branch([...g, `unify(${name}, ${value})`])}, unify(${name}, 'undef')))`);
+      return name;
+    });
+    const row = `[${columns.map(({ variable }) => local.get(variable)?.name ?? "'undef'").join(', ')}]`;
+    let rows = this.fresh('Rows');
+    // findall_sorted, not findall: an order of solutions resting on derived
+    // facts, such as those of a path's closure, is one a proof cannot
+    // establish, and SPARQL leaves it open. Repeated rows are kept.
+    const collected = [...outer, `findall_sorted(${keys.length ? `[[${keys.join(', ')}], ${row}]` : row}, ${conj(goals)}, ${rows})`];
+    const step = (goal) => {
+      const next = this.fresh('Rows');
+      collected.push(goal(rows, next));
+      rows = next;
+    };
+    if (keys.length) {
+      this.need('srl_aggregates');
+      step((from, to) => `sparql_sort(${from}, [${orderBy.map((o) => (o.descending ? "'desc'" : "'asc'")).join(', ')}], ${to})`);
+    }
     if (query.distinct) {
       this.need('srl_distinct');
-      return [`implies([${collect}, srl_distinct(All, Rows)], sparql_select(${names}, Rows))`, 'query(sparql_select(Names, Rows))'];
+      step((from, to) => `srl_distinct(${from}, ${to})`);
     }
-    return [`implies(${collect}, sparql_select(${names}, Rows))`, 'query(sparql_select(Names, Rows))'];
+    if (query.offset !== null || query.limit !== null) step((from, to) => `sparql_slice(${from}, ${query.offset ?? 0n}, ${query.limit ?? "'none'"}, ${to})`);
+    const bindings = new Map(columns.map(({ variable }) => [variable, local.get(variable) ?? entry("'undef'", 'maybe', false)]));
+    return { goals: collected, rows, names: columns.map((c) => c.variable), bindings };
+  }
+
+  // Grouping: the pattern's solutions, each its keys and the arguments of
+  // the aggregates, collected once; then one solution per group, binding
+  // its keys and the aggregates' values.
+  grouped(query, where, aggregates, outer, ctx) {
+    const view = this.view(where.local, ctx, false);
+    const goals = [...where.goals];
+    const evaluate = (expr, hint) => {
+      const name = this.fresh(hint);
+      const { goals: g, value } = this.expression(expr, view);
+      goals.push(`once(or(${branch([...g, `unify(${name}, ${value})`])}, unify(${name}, 'undef')))`);
+      return name;
+    };
+    const keys = query.groupBy.map(({ expr, variable }) => {
+      if (expr.type === 'var' && !variable) return { variable: expr.name, value: where.local.get(expr.name)?.name ?? "'undef'" };
+      return { variable, value: evaluate(expr, variable ?? 'Key') };
+    });
+    const solution = `[${[...where.local.values()].map((e) => e.name).join(', ')}]`;
+    const args = aggregates.map((a) => (a.argument === '*' ? (a.distinct ? solution : "'row'") : evaluate(a.argument, 'Arg')));
+    const solutions = this.fresh('Solutions'), groups = this.fresh('Groups');
+    for (const name of ['srl_member', 'srl_distinct', 'srl_length', 'srl_column']) this.need(name);
+    outer.push(`findall_sorted([[${keys.map((k) => k.value).join(', ')}], [${args.join(', ')}]], ${conj(goals)}, ${solutions})`,
+      `${query.groupBy.length ? 'sparql_groups' : 'sparql_group'}(${solutions}, ${groups})`);
+    const local = new Map();
+    const names = keys.map((k) => this.fresh(k.variable ?? 'Key'));
+    const rows = this.fresh('Group');
+    const level = [`srl_member([[${names.join(', ')}], ${rows}], ${groups})`];
+    keys.forEach((k, i) => {
+      if (k.variable) local.set(k.variable, entry(names[i], 'maybe', false));
+    });
+    aggregates.forEach((a, i) => {
+      const column = this.fresh('Values'), value = this.fresh('Aggregate');
+      level.push(`srl_column(${rows}, ${i + 1}, ${column})`, `once(or(${branch(this.aggregate(a, column, value))}, unify(${value}, 'undef')))`);
+      local.set(`__agg${i + 1}`, entry(value, 'maybe', false));
+    });
+    return { local, goals: level };
+  }
+
+  // An aggregate over a group's column of argument values, 'undef' for an
+  // unbound argument or an error: COUNT counts the bound ones, SUM, AVG and
+  // GROUP_CONCAT are errors with an unbound one, and MIN, MAX and SAMPLE
+  // take the bound ones.
+  aggregate(a, column, value) {
+    const goals = [];
+    let values = column;
+    const next = (goal) => {
+      const name = this.fresh('Values');
+      goals.push(goal(values, name));
+      values = name;
+    };
+    if (a.name === 'COUNT' || ['MIN', 'MAX', 'SAMPLE'].includes(a.name)) {
+      if (a.argument !== '*') next((from, to) => `sparql_bound(${from}, ${to})`);
+    } else goals.push(`sparql_all_bound(${column})`);
+    if (a.distinct) next((from, to) => `srl_distinct(${from}, ${to})`);
+    this.need('srl_aggregates');
+    switch (a.name) {
+      case 'COUNT':
+        return [...goals, `srl_length(${values}, ${value})`];
+      case 'SUM':
+        return [...goals, `srl_sum(${values}, ${value})`];
+      case 'AVG': {
+        this.need('srl_div');
+        const sum = this.fresh('Sum'), n = this.fresh('N');
+        return [...goals, `srl_sum(${values}, ${sum})`, `srl_length(${values}, ${n})`,
+          `or([eq(${n}, 0), unify(${value}, 0)], [gt(${n}, 0), srl_div(${sum}, ${n}, ${value})])`];
+      }
+      case 'MIN':
+        return [...goals, `srl_min(${values}, ${value})`];
+      case 'MAX':
+        return [...goals, `srl_max(${values}, ${value})`];
+      case 'SAMPLE':
+        return [...goals, `unify(${values}, [${value}, ..._])`];
+      case 'GROUP_CONCAT':
+        this.need('srl_str');
+        return [...goals, `sparql_concat(${values}, ${q(a.separator ?? ' ')}, ${value})`];
+      default:
+        throw new SparqlError(`unknown aggregate ${a.name}`);
+    }
   }
 
   // CONSTRUCT: each solution, with a fresh blank node per template blank
   // node, and each template triple whose variables it binds.
-  construct(template, local, goals) {
-    const vars = [...local.entries()];
+  construct(query, ctx) {
+    const select = this.select({ ...query, projection: null }, ctx);
+    const vars = [...select.bindings.keys()];
+    const names = new Map(vars.map((v) => [v, this.fresh(v)]));
     const blanks = new Map();
     const blank = (label) => {
       if (!blanks.has(label)) blanks.set(label, this.fresh(`Blank_${label}`));
       return blanks.get(label);
     };
-    for (const t of template) for (const x of [t.s, t.p, t.o]) collectBlanks(x, blank);
-    const solution = `sparql_solution([${vars.map(([, e]) => e.name).join(', ')}], [${[...blanks.values()].join(', ')}])`;
-    const rules = [`implies(${conj(goals)}, ${solution})`];
-    for (const t of template) {
+    for (const t of query.template) for (const x of [t.s, t.p, t.o]) collectBlanks(x, blank);
+    const values = `[${[...names.values()].join(', ')}]`;
+    const solution = `sparql_solution(${values}, [${[...blanks.values()].join(', ')}])`;
+    this.need('srl_member');
+    const rules = [`implies([${[...select.goals, `srl_member(${values}, ${select.rows})`].join(', ')}], ${solution})`];
+    for (const t of query.template) {
       const guards = [];
       let complete = true;
       const term = (x) => {
         if (x.type === 'var') {
-          const e = local.get(x.value);
+          const e = select.bindings.get(x.value);
           if (!e) complete = false;
-          else if (e.state === 'maybe') guards.push(`not_identical(${e.name}, 'undef')`);
-          return e?.name ?? "'undef'";
+          else if (e.state === 'maybe') guards.push(`not_identical(${names.get(x.value)}, 'undef')`);
+          return names.get(x.value) ?? "'undef'";
         }
         if (x.type === 'blank') return blank(x.value);
         if (x.type === 'triple') return `triple(${term(x.s)}, ${term(x.p)}, ${term(x.o)})`;
@@ -184,6 +383,27 @@ class QueryCompiler extends RuleCompiler {
       rules.push(`implies([${[solution, ...guards].join(', ')}], sparql_triple(${s}, ${p}, ${o}))`);
     }
     rules.push('query(sparql_triple(S, P, O))');
+    return rules;
+  }
+
+  // DESCRIBE: the triples of the default graph about each resource named
+  // or bound to a named variable, and, as a concise bounded description,
+  // those about the blank nodes they reach.
+  describe(query, ctx) {
+    const vars = query.describe === '*' ? null : query.describe.filter((t) => t.type === 'var').map((t) => t.value);
+    const select = this.select({ ...query, projection: vars?.map((variable) => ({ variable, expr: null })) ?? null }, ctx);
+    const names = select.names.map((v) => this.fresh(v));
+    this.need('srl_member');
+    const rules = [];
+    if (names.length) {
+      const value = this.fresh('R');
+      rules.push(`implies([${[...select.goals, `srl_member([${names.join(', ')}], ${select.rows})`, `srl_member(${value}, [${names.join(', ')}])`,
+        `not_identical(${value}, 'undef')`].join(', ')}], sparql_described(${value}))`);
+    }
+    for (const t of query.describe === '*' ? [] : query.describe.filter((t) => t.type !== 'var')) rules.push(`fact(sparql_described(${this.terms.term(t)}))`);
+    rules.push(`implies([sparql_described(R), rdf(R, P, O, ${q(DEFAULT_GRAPH)})], sparql_triple(R, P, O))`,
+      `implies([sparql_triple(_, _, B), or(unify(B, bnode(_, _)), unify(B, skolem(_, _, _)))], sparql_described(B))`,
+      'query(sparql_triple(S, P, O))');
     return rules;
   }
 
@@ -200,7 +420,9 @@ class QueryCompiler extends RuleCompiler {
           this.triple(element.triple, local, ctx, goals);
           break;
         case 'path':
-          for (const t of this.path(element.triple.s, element.triple.p, element.triple.o)) this.triple(t, local, ctx, goals);
+          if (plainPath(element.triple.p)) {
+            for (const t of this.path(element.triple.s, element.triple.p, element.triple.o)) this.triple(t, local, ctx, goals);
+          } else this.pathPattern(element.triple, local, ctx, goals);
           break;
         case 'filter':
           filters.push(element.expr);
@@ -231,7 +453,8 @@ class QueryCompiler extends RuleCompiler {
           this.graphPattern(element, local, ctx, goals, monotone);
           break;
         case 'subselect':
-          throw new SparqlUnsupported('subqueries are not supported yet');
+          this.subquery(element.query, local, ctx, goals);
+          break;
         case 'service':
           throw new SparqlUnsupported('SERVICE is not supported');
         default:
@@ -300,7 +523,94 @@ class QueryCompiler extends RuleCompiler {
       });
       return triples;
     }
-    throw new SparqlUnsupported(`the property path ${path.kind} is not supported yet`);
+    throw new SparqlError(`the property path ${path.kind} is not a sequence`);
+  }
+
+  // A triple pattern with another property path: its ends bound as a
+  // triple pattern binds them, and the path's goals between them. The path
+  // is evaluated on its own, as the SPARQL algebra joins it: a zero-length
+  // path takes a term as its own other end only where the query names it.
+  pathPattern(t, local, ctx, goals) {
+    const [sBound, oBound] = [t.s.type !== 'var', t.o.type !== 'var'];
+    const post = [];
+    const term = (x) => {
+      if (x.type === 'var') return this.bindVar(x.value, local, ctx, post);
+      if (x.type === 'triple') return `triple(${term(x.s)}, ${term(x.p)}, ${term(x.o)})`;
+      return this.terms.term(x);
+    };
+    const s = term(t.s), o = term(t.o);
+    goals.push(...this.pathGoals(t.p, s, o, ctx.graph.text, sBound, oBound), ...post);
+  }
+
+  // The goals of a path from s to o in graph g; sBound and oBound say
+  // whether s and o are terms the query names. Sequences and
+  // alternatives keep SPARQL's duplicates; *, + and ? hold for distinct
+  // pairs, which forward closure rules give, cycles included.
+  pathGoals(path, s, o, g, sBound, oBound) {
+    if (path.type === 'iri') return [`rdf(${s}, ${this.terms.term(path)}, ${o}, ${g})`];
+    switch (path.kind) {
+      case 'inverse':
+        return this.pathGoals(path.path, o, s, g, oBound, sBound);
+      case 'sequence': {
+        const goals = [];
+        let from = s;
+        path.parts.forEach((part, k) => {
+          const last = k === path.parts.length - 1;
+          const to = last ? o : this.fresh('Step');
+          goals.push(...this.pathGoals(part, from, to, g, k === 0 && sBound, last && oBound));
+          from = to;
+        });
+        return goals;
+      }
+      case 'alternative':
+        return [path.parts.map((part) => branch(this.pathGoals(part, s, o, g, sBound, oBound))).reduceRight((rest, first) => `or(${first}, ${rest})`)];
+      case 'negated': {
+        const p = this.fresh('P');
+        const side = (inverse) => {
+          const members = path.members.filter((m) => m.inverse === inverse);
+          return [inverse ? `rdf(${o}, ${p}, ${s}, ${g})` : `rdf(${s}, ${p}, ${o}, ${g})`,
+            ...members.map((m) => `not_identical(${p}, iri(${q(m.iri)}))`)];
+        };
+        const forward = path.members.some((m) => !m.inverse) || !path.members.length;
+        const inverse = path.members.some((m) => m.inverse);
+        if (forward && inverse) return [`or(${branch(side(false))}, ${branch(side(true))})`];
+        return side(inverse);
+      }
+      case 'oneOrMore':
+        return [`${this.closure(path.path, true)}(${g}, ${s}, ${o})`];
+      case 'zeroOrMore':
+      case 'zeroOrOne': {
+        const name = this.closure(path.path, path.kind === 'zeroOrMore');
+        return [`or(${branch(this.zeroPath(s, o, g, sBound, oBound))}, ${branch([`${name}(${g}, ${s}, ${o})`, `not_identical(${s}, ${o})`])})`];
+      }
+      default:
+        throw new SparqlError(`unsupported property path ${path.kind}`);
+    }
+  }
+
+  // A zero-length path: a bound end is its own other end, in the graph or
+  // not; two unbound ends range over the graph's nodes.
+  zeroPath(s, o, g, sBound, oBound) {
+    if (sBound || oBound) return [sBound ? `unify(${o}, ${s})` : `unify(${s}, ${o})`];
+    if (!this.nodes) {
+      this.nodes = true;
+      this.helpers.push(`implies(rdf(S, P, O, G), [sparql_node(G, S), sparql_node(G, O)])`);
+    }
+    return [`sparql_node(${g}, ${s})`, `unify(${o}, ${s})`];
+  }
+
+  // The predicate of a path's distinct steps, sparql_path_N(G, X, Y), or
+  // with closed, of one step or more.
+  closure(path, closed) {
+    this.closures ??= new Map();
+    const key = `${closed}${JSON.stringify(path)}`;
+    if (this.closures.has(key)) return this.closures.get(key);
+    const name = `sparql_path_${this.closures.size + 1}`;
+    this.closures.set(key, name);
+    const [g, x, y, z] = ['G', 'X', 'Y', 'Z'].map((v) => this.fresh(v));
+    this.helpers.push(`implies(${conj(this.pathGoals(path, x, y, g, false, false))}, ${name}(${g}, ${x}, ${y}))`);
+    if (closed) this.helpers.push(`implies(${conj([`${name}(${g}, ${x}, ${y})`, ...this.pathGoals(path, y, z, g, false, false)])}, ${name}(${g}, ${x}, ${z}))`);
+    return name;
   }
 
   // BIND and SELECT expressions: the value, or unbound for an error.
@@ -318,6 +628,26 @@ class QueryCompiler extends RuleCompiler {
     goals.push(`srl_member([${names.join(', ')}], [${rows.join(', ')}])`);
     element.variables.forEach((v, k) => {
       const state = element.rows.every((row) => row[k] !== null) ? 'certain' : 'maybe';
+      const known = local.get(v);
+      if (!known) local.set(v, entry(names[k], state, false));
+      else {
+        const name = this.fresh(v);
+        goals.push(`sparql_join(${known.name}, ${names[k]}, ${name})`);
+        local.set(v, entry(name, known.state === 'certain' || state === 'certain' ? 'certain' : 'maybe', known.joined));
+      }
+    });
+  }
+
+  // A subquery is evaluated on its own and joined as its rows: only its
+  // projected variables are seen outside it.
+  subquery(query, local, ctx, goals) {
+    if (query.form !== 'select') throw new SparqlError('a subquery is a SELECT query');
+    const select = this.select({ ...query, dataset: [] }, { shared: new Map(), constants: new Map(), graph: ctx.graph, seeShared: false });
+    this.need('srl_member');
+    const names = select.names.map((v) => this.fresh(v));
+    goals.push(...select.goals, `srl_member([${names.join(', ')}], ${select.rows})`);
+    select.names.forEach((v, k) => {
+      const state = select.bindings.get(v)?.state ?? 'maybe';
       const known = local.get(v);
       if (!known) local.set(v, entry(names[k], state, false));
       else {
@@ -439,7 +769,7 @@ class QueryCompiler extends RuleCompiler {
       const [yes, no] = expr.negated ? [FALSE, TRUE] : [TRUE, FALSE];
       return { goals: [`once(or([${call}, unify(${value}, ${yes})], unify(${value}, ${no})))`], value };
     }
-    if (expr.type === 'aggregate') throw new SparqlUnsupported('aggregates are not supported yet');
+    if (expr.type === 'aggregate') throw new SparqlError('an aggregate is allowed only in SELECT, HAVING and ORDER BY');
     if (expr.type === 'call') {
       const name = String(expr.name).toUpperCase();
       if (name === 'BOUND') {
@@ -459,7 +789,25 @@ class QueryCompiler extends RuleCompiler {
         });
         return { goals: [`once(${options.reduceRight((rest, first) => `or(${first}, ${rest})`)})`], value };
       }
-      if (['MD5', 'SHA1', 'SHA256', 'SHA384', 'SHA512', 'RAND'].includes(name)) throw new SparqlUnsupported(`${name} is not supported yet`);
+      // The hash functions take a simple literal or an xsd:string.
+      if (['MD5', 'SHA1', 'SHA256', 'SHA384', 'SHA512'].includes(name)) {
+        if (expr.args.length !== 1) throw new SparqlError(`${name} takes one argument`);
+        const { goals: g, value: v } = this.expression(expr.args[0], scope);
+        const text = this.fresh('Text'), hex = this.fresh('Hex'), value = this.fresh('R');
+        return { goals: [...g, `unify(${v}, literal(${text}, datatype(${q(`${XSD}string`)})))`, `digest(${q(name.toLowerCase())}, ${text}, ${hex})`,
+          `unify(${value}, literal(${hex}, datatype(${q(`${XSD}string`)})))`], value };
+      }
+      // RAND draws from the captured execution seed, by call site and
+      // solution, as UUID does, so a proof checks again.
+      if (name === 'RAND') {
+        if (expr.args.length) throw new SparqlError('RAND takes no arguments');
+        this.need('srl_uuid');
+        const solution = [...scope.allBound()].filter((x) => !scope.lookup(x).assigned).sort().map((x) => scope.name(x));
+        const [seed, text, hex, digits, lexical, value] = ['Seed', 'Text', 'Hex', 'Digits', 'Lexical', 'R'].map((h) => this.fresh(h));
+        return { goals: [`srl_execution(_, ${seed})`, `term_text([${seed}, 'rand', ${++this.count}, [${solution.join(', ')}]], ${text})`,
+          `digest('sha256', ${text}, ${hex})`, `regex_replace('[a-f]', ${hex}, '', ${digits})`, `atom_concat('0.', ${digits}, ${lexical})`,
+          `unify(${value}, literal(${lexical}, datatype(${q(`${XSD}double`)})))`], value };
+      }
       // A constant relative IRI is resolved against the query's base.
       const [arg] = expr.args;
       if ((name === 'IRI' || name === 'URI') && expr.args.length === 1 && arg.type === 'literal' && typeof arg.value === 'string' && this.base &&
@@ -502,6 +850,34 @@ class QueryCompiler extends RuleCompiler {
   }
 }
 
+// An expression with each aggregate replaced by what replace gives for it;
+// EXISTS patterns are their own scope.
+function replaceAggregates(expr, replace) {
+  if (!expr || typeof expr !== 'object') return expr;
+  switch (expr.type) {
+    case 'aggregate': return replace(expr);
+    case 'unary': return { ...expr, expr: replaceAggregates(expr.expr, replace) };
+    case 'binary': return { ...expr, left: replaceAggregates(expr.left, replace), right: replaceAggregates(expr.right, replace) };
+    case 'list': return { ...expr, items: expr.items.map((item) => replaceAggregates(item, replace)) };
+    case 'call': return { ...expr, args: expr.args.map((arg) => replaceAggregates(arg, replace)) };
+    default: return expr;
+  }
+}
+
+// The variables an expression names outside its EXISTS patterns.
+function expressionVariables(expr, out = new Set()) {
+  if (!expr || typeof expr !== 'object') return out;
+  if (expr.type === 'var') out.add(expr.name);
+  else if (expr.type === 'unary') expressionVariables(expr.expr, out);
+  else if (expr.type === 'binary') [expr.left, expr.right].forEach((e) => expressionVariables(e, out));
+  else if (expr.type === 'list') expr.items.forEach((e) => expressionVariables(e, out));
+  else if (expr.type === 'call') expr.args.forEach((e) => expressionVariables(e, out));
+  return out;
+}
+
+// A path of IRIs, sequences and inverses only: triple patterns.
+const plainPath = (path) => path.type !== 'path' || (['inverse', 'sequence'].includes(path.kind) && (path.kind === 'inverse' ? plainPath(path.path) : path.parts.every(plainPath)));
+
 function collectBlanks(t, blank) {
   if (t.type === 'blank') blank(t.value);
   else if (t.type === 'triple') [t.s, t.p, t.o].forEach((x) => collectBlanks(x, blank));
@@ -517,7 +893,7 @@ export function sparqlResult(query, result) {
     const answer = terms.find((t) => t.name === 'sparql_ask');
     return { form: 'ask', boolean: answer?.args[0] === 'true' };
   }
-  if (query.form === 'construct') {
+  if (query.form === 'construct' || query.form === 'describe') {
     return { form: 'construct', quads: terms.filter((t) => t.name === 'sparql_triple' && t.args.length === 3).map((t) => [...t.args, DEFAULT_GRAPH]) };
   }
   const answer = terms.find((t) => t.name === 'sparql_select');
