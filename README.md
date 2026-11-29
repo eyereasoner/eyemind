@@ -3,7 +3,7 @@
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.23824021-blue.svg)](https://doi.org/10.5281/zenodo.23824021)
 [![npm](https://img.shields.io/npm/v/eyemind.svg)](https://www.npmjs.com/package/eyemind)
 
-A dependency-free Logic Script (LS) reasoner with forward and backward reasoning, checkable proofs, and RDF 1.2, Notation3 (N3), SPARQL 1.2 queries, SPARQL 1.2 RL (SRL) and Logical English (LE) interoperability.
+A dependency-free Logic Script (LS) reasoner with forward and backward reasoning, checkable proofs, and support for RDF 1.2, Notation3 (N3), SPARQL 1.2 queries, SPARQL 1.2 RL (SRL), Logical English (LE) and Logisch Nederlands (LN).
 
 LS is a rule language with JavaScript syntax. eyemind draws conclusions from
 facts, rules and queries, and every conclusion can come with a proof that a
@@ -13,7 +13,7 @@ program, a JavaScript library and a browser application.
 - [Playground](https://eyereasoner.github.io/eyemind/playground/): run any
   example or your own program in the browser, with its proof and check report.
 - [Examples](https://eyereasoner.github.io/eyemind/examples/): the
-  187 runnable programs, each with a card deck and saved conclusions; all but
+  188 runnable programs, each with a card deck and saved conclusions; all but
   the five streamed examples also save proofs and check reports.
 - [Specification](https://eyereasoner.github.io/eyemind/LS-SPEC): the
   language, the proof format and how a proof is checked.
@@ -39,6 +39,7 @@ program, a JavaScript library and a browser application.
   - [Inspecting rules](#inspecting-rules)
 - [Other formats](#other-formats)
   - [Logical English](#logical-english)
+  - [Logisch Nederlands](#logisch-nederlands)
   - [RDF 1.2](#rdf-12)
   - [Notation3](#notation3)
   - [RDF Messages](#rdf-messages)
@@ -310,6 +311,36 @@ a [critical path](https://eyereasoner.github.io/eyemind/examples/deck/critical-p
 the [Pythagorean theorem](https://eyereasoner.github.io/eyemind/examples/deck/pythagoras-le),
 [shortest paths](https://eyereasoner.github.io/eyemind/examples/deck/shortest-path-le) or
 [river-crossing plans](https://eyereasoner.github.io/eyemind/examples/deck/river-crossing-le).
+
+### Logisch Nederlands
+
+Schrijf sjablonen, feiten, regels, scenario’s en vragen in een `.ln`-bestand.
+Logisch Nederlands gebruikt dezelfde compiler en bewijscontrole als Logical
+English. Dit programma leidt af dat Socrates sterfelijk is.
+
+```text
+de sjablonen zijn:
+    *een persoon* is mens,
+    *een persoon* is sterfelijk.
+
+de kennisbank socrates bevat:
+    een persoon is sterfelijk als de persoon is mens.
+    Socrates is mens.
+
+vraag sterfelijk is:
+    welke persoon is sterfelijk.
+```
+
+De opdrachtregel en de playground geven antwoorden in het Nederlands.
+Met `--explain` krijg je de afleiding in het Nederlands. Bewijzen en
+controlerapporten gebruiken dezelfde JavaScript-vorm als bij LE.
+
+De demo [Mobiliteitsdossiers](https://eyereasoner.github.io/eyemind/examples/deck/mobiliteitsdossiers-ln)
+vraagt scores op en beoordeelt fictieve dossiers voor een voorbehouden
+parkeerplaats en een EU-handicaptenkaart. Beide voorzieningen gebruiken
+dezelfde regels met eigen criteria. De drempels zijn verzonnen voor de demo.
+De Nederlandse taalvormen staan in de
+[referentie](https://eyereasoner.github.io/eyemind/LN-SPEC).
 
 ### RDF 1.2
 
@@ -750,7 +781,7 @@ A clause is listed when no conclusion's proof uses it; a clause only a negation 
 
 The [examples](https://eyereasoner.github.io/eyemind/examples/) range from classics (Ackermann, the zebra puzzle) to planning, policy reasoning, mathematics, RDF 1.2 data and a hundred-thousand-level taxonomy. Each has its conclusions saved in `examples/output/`, all but the three streamed examples their proof and check report in `examples/proof/` and `examples/check/`, and each a card deck for a wide audience. Change a fact, run it, and compare with the saved output.
 
-The [playground](https://eyereasoner.github.io/eyemind/playground/) runs eyemind in a worker in your browser, so **Stop** ends a long run. Choose an example, edit it, pick an output (conclusions, proof, checked answers, check of a saved proof, unused clauses, Logical English answers explained, or independent RDF Messages) and press **Run** or Ctrl+Enter. A line an error names is marked red, the options panel shows the equivalent command, and **Share link** copies a link with the program and options.
+The [playground](https://eyereasoner.github.io/eyemind/playground/) runs eyemind in a worker in your browser, so **Stop** ends a long run. Choose an example, edit it, pick an output (conclusions, proof, checked answers, check of a saved proof, unused clauses, LE or LN explanations, or independent RDF Messages) and press **Run** or Ctrl+Enter. A line an error names is marked red, the options panel shows the equivalent command, and **Share link** copies a link with the program and options.
 
 ## Command line
 
@@ -760,20 +791,20 @@ eyemind [OPTION ...] [FILE ...]
 
 | Option | Meaning |
 | --- | --- |
-| (none) | Load the files, or standard input, as one program and print its conclusions. `.js` files and standard input are Logic Script, `.ttl`, `.trig`, `.nt`, `.nq`, `.rdf` (RDF/XML), `.jsonld` (JSON-LD), `.ndjson` (NDJSON-LD message log) and `.jelly` (Jelly) files RDF data, `.n3` Notation3, `.srl` a SPARQL 1.2 RL rule set, `.rq` a SPARQL 1.2 query and `.le` Logical English. |
+| (none) | Load the files, or standard input, as one program and print its conclusions. `.js` files and standard input are Logic Script, `.ttl`, `.trig`, `.nt`, `.nq`, `.rdf` (RDF/XML), `.jsonld` (JSON-LD), `.ndjson` (NDJSON-LD message log) and `.jelly` (Jelly) files RDF data, `.n3` Notation3, `.srl` a SPARQL 1.2 RL rule set, `.rq` a SPARQL 1.2 query, `.le` Logical English and `.ln` Logisch Nederlands. |
 | `-p`, `--proof` | Print the proof instead. |
 | `-c`, `--prove-and-check` | Generate a proof, check it, and print the checked answers with the report. |
 | `--check-proof FILE` | Check a saved proof (`-` for standard input) against the program. |
 | `--json` | With a checking mode, print the report as JSON. |
 | `--goal GOAL` | Ask `GOAL` after forward reasoning; may be repeated. |
 | `--unused` | List the clauses that make no difference to the conclusions. |
-| `--explain` | Explain each Logical English answer in English, from its checked proof. |
-| `--stream-messages` | Read an RDF Message Log and run the rules independently per message; Node reads files, stdin and HTTP(S) incrementally. With an RDF logic profile, the other inputs are a background closed once and the rules are specialized per message shape. Logical English rules and `--odrl` read each message's triples with the other inputs. |
+| `--explain` | Explain each LE or LN answer in its own language, from its checked proof. |
+| `--stream-messages` | Read an RDF Message Log and run the rules independently per message; Node reads files, stdin and HTTP(S) incrementally. With an RDF logic profile, the other inputs are a background closed once and the rules are specialized per message shape. LE, LN and `--odrl` read each message's triples with the other inputs. |
 | `--shacl-in FILE` | With `--stream-messages` and an RDF logic profile, trust the SHACL shapes in `FILE` to describe the messages: the rules are planned and specialized for them before the first message, and a closed shape drops triples of other properties. |
 | `--shacl-out FILE` | With an RDF logic profile, plan only the rules that conclude triples the SHACL shapes in `FILE` describe, or what those rules read, and write only those triples. |
 | `--stats` | Print reasoning statistics as JSON to standard error. |
 | `--max-depth N`, `--max-iterations N`, `--max-inferences N` | Bound backward depth (1000000), forward rounds per stratum (1000) and goals started (1000000). Compiled N3, SRL, SPARQL query, ODRL and RDF profile programs use 1000000, 100000 and 1000000000. |
-| `--to FORMAT` | Write conclusions as `turtle`, `trig`, `n-triples`, `n-quads`, `rdf-xml`, `json-ld`, `jelly`, `n3` (N3 only), `le` (LE only) or `eyemind`. SELECT and ASK default to `sparql-json` and also accept `sparql-xml`. SELECT also accepts `csv` and `tsv`. SRL, ODRL, RDF profiles, CONSTRUCT and DESCRIBE default to Turtle. LE and N3 default to their own formats. Other runs and `--goal` default to `eyemind`. |
+| `--to FORMAT` | Write conclusions as `turtle`, `trig`, `n-triples`, `n-quads`, `rdf-xml`, `json-ld`, `jelly`, `n3` (N3 only), `le` (LE only), `ln` (LN only) or `eyemind`. SELECT and ASK default to `sparql-json` and also accept `sparql-xml`. SELECT also accepts `csv` and `tsv`. SRL, ODRL, RDF profiles, CONSTRUCT and DESCRIBE default to Turtle. LE, LN and N3 default to their own formats. Other runs and `--goal` default to `eyemind`. |
 | `--all` | With RDF or N3 output, write the given data too. |
 | `--program` | Print the program the inputs compile to. |
 | `--odrl` | Add the ODRL snapshot profile's validation and evaluation LS to a snapshot: one Turtle input, or the union of the RDF inputs; with `--stream-messages`, each message and the other inputs. With RDF logic profiles, the snapshot is one input and also reads what they entail about its states, not with `--stream-messages`, `--shacl-in` or `--shacl-out`. |
@@ -790,7 +821,7 @@ each goal as a data document, with an array denoting conjunction. With
 `--check-proof`, supply the original goals the proof answers.
 An option that takes a value requires it immediately afterward; another
 option, including a short alias such as `-v`, is reported as a missing value.
-With `--goal`, answers default to eyemind terms even for LE, N3, SRL, ODRL and RDF profile inputs;
+With `--goal`, answers default to eyemind terms even for LE, LN, N3, SRL, ODRL and RDF profile inputs;
 use `--to` to request another output format.
 
 With `--prove-and-check`, reasoning bounds and `--stats` apply to proof

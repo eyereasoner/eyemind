@@ -288,6 +288,32 @@ export const tests = [
     assert.equal(await p.marked(), 'Socrates is human.');
   }],
 
+  ['Logisch Nederlands dossiers run, save Dutch answers and show Dutch explanations', async (page, base) => {
+    const p = driver(page);
+    await p.open(`${base}#example=mobiliteitsdossiers-ln`);
+    await p.run();
+    assert.match(await p.status(), /^Done · exit 0/);
+    const saved = readFileSync(new URL('../examples/output/mobiliteitsdossiers-ln.ln', import.meta.url), 'utf8');
+    assert.equal(await p.output(), saved);
+    await page.evaluate(`(() => {
+      HTMLAnchorElement.prototype.click = function () { window.savedFilename = this.download; };
+      document.getElementById('save-output').click();
+    })()`);
+    assert.equal(await page.evaluate('window.savedFilename'), 'output.ln');
+    await p.select('mode', '--explain');
+    await p.run();
+    assert.match(await p.output(), /oordeel onvolledig\n    omdat dossier-Milan mist voor EU-handicaptenkaart/);
+    await p.select('mode', '--prove-and-check');
+    await p.run();
+    assert.match(await p.output(), /verdict\('checked'\)/);
+    await p.select('mode', '');
+    const source = readFileSync(new URL('../examples/mobiliteitsdossiers-ln.ln', import.meta.url), 'utf8');
+    await p.type('input', source.replace('welk dossier heeft voor welk onderdeel', 'dossier-Milan heeft voor welk onderdeel'));
+    await p.run();
+    assert.match(await p.output(), /^% vraag scores bij scenario dossier-Zoë\n% geen antwoorden/m);
+    assert.match(await p.output(), /^% vraag scores bij scenario dossier-Milan\ndossier-Milan heeft voor loopafstand een score van 4/m);
+  }],
+
   ['practical and mathematical examples load from the manifest and run', async (page, base) => {
     const p = driver(page);
     // The corpus checks every example. Here exercise representative browser

@@ -1,0 +1,34 @@
+% vraag scores bij scenario dossier-Zoë
+dossier-Zoë heeft voor loopafstand een score van 3.
+dossier-Zoë heeft voor zelfstandig verplaatsen een score van 2.
+dossier-Zoë heeft voor gebruik van vervoer een score van 1.
+
+% vraag beoordeling bij scenario dossier-Zoë
+dossier-Zoë krijgt voor EU-handicaptenkaart het oordeel niet in aanmerking.
+dossier-Zoë krijgt voor voorbehouden parkeerplaats het oordeel in aanmerking.
+
+% vraag ontbrekende-scores bij scenario dossier-Zoë
+% geen antwoorden
+
+% vraag scores bij scenario dossier-Milan
+dossier-Milan heeft voor loopafstand een score van 4.
+dossier-Milan heeft voor zelfstandig verplaatsen een score van 3.
+
+% vraag beoordeling bij scenario dossier-Milan
+dossier-Milan krijgt voor EU-handicaptenkaart het oordeel onvolledig.
+dossier-Milan krijgt voor voorbehouden parkeerplaats het oordeel in aanmerking.
+
+% vraag ontbrekende-scores bij scenario dossier-Milan
+dossier-Milan mist voor EU-handicaptenkaart de score voor gebruik van vervoer.
+
+% vraag scores bij scenario dossier-Samira
+dossier-Samira heeft voor loopafstand een score van 1.
+dossier-Samira heeft voor zelfstandig verplaatsen een score van 2.
+dossier-Samira heeft voor gebruik van vervoer een score van 3.
+
+% vraag beoordeling bij scenario dossier-Samira
+dossier-Samira krijgt voor voorbehouden parkeerplaats het oordeel niet in aanmerking.
+dossier-Samira krijgt voor EU-handicaptenkaart het oordeel in aanmerking.
+
+% vraag ontbrekende-scores bij scenario dossier-Samira
+% geen antwoorden

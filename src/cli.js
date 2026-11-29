@@ -14,8 +14,8 @@ export const HELP = `Usage: eyemind [OPTION ...] [FILE ...]
 Logic Script (LS) programs use JavaScript syntax. Forward rules run to a fixpoint.
 Files are read by extension: .js as LS, .ttl, .trig, .nt, .nq, .rdf (RDF/XML),
 .jsonld (JSON-LD), .ndjson (NDJSON-LD log) and .jelly (Jelly) as RDF 1.2 data,
-.n3 as Notation3, .srl as SPARQL 1.2 RL, .rq as a SPARQL 1.2 query and .le as
-Logical English, all compiled to LS.
+.n3 as Notation3, .srl as SPARQL 1.2 RL, .rq as a SPARQL 1.2 query, .le as
+Logical English and .ln as Logisch Nederlands, all compiled to LS.
   -p, --proof             Print a proof of the conclusions
   -c, --prove-and-check   Generate a proof and check it against the input program
       --check-proof FILE  Check a proof and print its answers and verdict (- for stdin)
@@ -23,16 +23,16 @@ Logical English, all compiled to LS.
       --goal GOAL         Ask a backward goal after forward reasoning; with
                           --check-proof, the goal the proof answers
       --unused            List the clauses that make no difference to the conclusions
-      --explain           Explain each Logical English answer in English, from its
-                          checked proof
+      --explain           Explain each Logical English or Logisch Nederlands answer
+                          in its own language, from its checked proof
       --stats             Print reasoning statistics to stderr
       --max-depth N       Bound backward recursion (default 1000000)
       --max-iterations N  Bound forward rounds per stratum (default 1000)
       --max-inferences N  Bound reasoning work (default 1000000)
       --to FORMAT         Write the conclusions as turtle, trig, n-triples, n-quads,
-                          rdf-xml, json-ld, jelly, n3, le or eyemind. SELECT and ASK
+                          rdf-xml, json-ld, jelly, n3, le, ln or eyemind. SELECT and ASK
                           also take sparql-json or sparql-xml. SELECT takes csv and tsv.
-                          The defaults are le for LE, n3 for N3, sparql-json for SELECT and ASK,
+                          The defaults are le for LE, ln for LN, n3 for N3, sparql-json for SELECT and ASK,
                           turtle for SRL, ODRL, RDF logic profiles, CONSTRUCT and DESCRIBE,
                           eyemind otherwise or with --goal
       --all               With RDF or N3 output, write the given data too
@@ -163,7 +163,7 @@ export function main(argv, io) {
       throw new UsageError('--unused cannot be combined with --proof, --check-proof or --prove-and-check');
     }
     if (explain && (proofFile !== null || options.proof || proveAndCheck || unused || goals.length || format !== null || streamMessages)) {
-      throw new UsageError('--explain writes Logical English explanations; it cannot be combined with --proof, --check-proof, --prove-and-check, --unused, --goal, --to or --stream-messages');
+      throw new UsageError('--explain cannot be combined with --proof, --check-proof, --prove-and-check, --unused, --goal, --to or --stream-messages');
     }
     if (proofFile === '-' && (!files.length || files.includes('-'))) {
       throw new UsageError('stdin holds the proof; name the program as files');
@@ -215,7 +215,7 @@ export function main(argv, io) {
           // Each result is serialized separately; keep its blank labels
           // distinct without retaining nodes from previous messages.
           blankNodePrefix: `m${++messageNumber}_`,
-          // Logical English and ODRL read the message's own quads.
+          // LE, LN and ODRL read the message's own quads.
           messageInputs: new Map([[name === '-' ? '<stdin>' : name, { ...replay, messages: [message] }]]),
           messageIndex: message.index,
           readFile: (path) => path === name ? '' : inputs.find(([p]) => p === path)?.[1] ?? io.readFile(path),
@@ -252,7 +252,8 @@ export function main(argv, io) {
       return 0;
     }
     // Compiled RDF inputs, rules and queries have larger default bounds.
-    if (!['js', 'le'].includes(loaded.kind)) for (const [name, value] of Object.entries(COMPILED_LIMITS)) options[name] ??= value;
+    const controlled = ['le', 'ln'].includes(loaded.kind);
+    if (loaded.kind !== 'js' && !controlled) for (const [name, value] of Object.entries(COMPILED_LIMITS)) options[name] ??= value;
     if (proofFile !== null) {
       const report = checkProof(program, document, { goals });
       stdout(asJson ? `${JSON.stringify(publicReport(report), null, 2)}\n` : checkReport(report));
@@ -264,7 +265,7 @@ export function main(argv, io) {
       return 0;
     }
     if (explain) {
-      if (loaded.kind !== 'le') throw new UsageError('--explain explains the answers of Logical English (.le) inputs');
+      if (!controlled) throw new UsageError('--explain explains the answers of Logical English (.le) inputs or Logisch Nederlands (.ln) inputs');
       // The explanations are read from the proof, which is checked first.
       const result = run(program, { ...options, proof: true });
       stdout(explainLe(loaded, result.proof));
@@ -285,7 +286,10 @@ export function main(argv, io) {
       format: format ?? (goals.length ? 'eyemind' : defaultFormat(loaded.kind)), all, blankNodePrefix: io.blankNodePrefix,
     });
     // The answers of each streamed message say which message they are of.
-    if (io.messageIndex !== undefined && (format ?? defaultFormat(loaded.kind)) === 'le' && !options.proof) stdout(`${io.messageIndex > 1 ? '\n' : ''}% message ${io.messageIndex}\n`);
+    const outputFormat = format ?? defaultFormat(loaded.kind);
+    if (io.messageIndex !== undefined && ['le', 'ln'].includes(outputFormat) && !options.proof) {
+      stdout(`${io.messageIndex > 1 ? '\n' : ''}% ${outputFormat === 'ln' ? 'bericht' : 'message'} ${io.messageIndex}\n`);
+    }
     stdout(written ?? result.stdout);
     if (stats) stderr(`${JSON.stringify(result.stats)}\n`);
     return result.haltCode || 0;

@@ -329,7 +329,7 @@ for (const entry of MANIFEST) {
     tests[`${name} deck displayed conclusions agree with its output`] = () => {
       const saved = new Set(savedTurtle(entry).split('\n'));
       // Logical English answers are text, other conclusions Turtle.
-      const language = artifactPath('output', entry).endsWith('.le') ? 'text' : 'turtle';
+      const language = /\.(le|ln)$/.test(artifactPath('output', entry)) ? 'text' : 'turtle';
       const lines = blocks(section(deck(name), 'What eyemind concludes'), language).flatMap((block) => block.split('\n')).filter(Boolean);
       assert.ok(lines.length, `${name}: no displayed conclusions checked`);
       for (const line of lines) assert.ok(saved.has(line), `${name}: ${line}`);
@@ -415,13 +415,13 @@ for (const entry of MANIFEST) {
         }
         const proofMode = args.some((arg) => ['--proof', '-p', '--check-proof', '--prove-and-check', '-c', '--unused'].includes(arg));
         const explicitFormat = args.includes('--to') ? args[args.indexOf('--to') + 1] : null;
-        const native = args.some((arg) => /\.(n3|srl|rq|le|ttl)$/.test(arg));
+        const native = args.some((arg) => /\.(n3|srl|rq|le|ln|ttl)$/.test(arg));
         if (!proofMode && (native || explicitFormat) && explicitFormat !== 'eyemind') {
           assert.equal(result.code, entry.halt_code ?? 0, result.stderr);
           const saved = explicitFormat === 'jelly' ? readFileSync(artifactPath('output', entry), 'latin1')
             : args.includes('--stream-messages') ? savedTurtle(entry) : readFileSync(artifactPath('output', entry), 'utf8');
           if (explicitFormat === 'jelly') assert.equal(result.stdout, saved);
-          else if (args.includes('--stream-messages') && !artifactPath('output', entry).endsWith('.le')) {
+          else if (args.includes('--stream-messages') && !/\.(le|ln)$/.test(artifactPath('output', entry))) {
             const triples = (text) => parseN3(text).triples.map((t) => tripleToEyemind(t).map((term) => write(term)));
             assert.deepEqual(triples(result.stdout), triples(saved));
           } else if (explicitFormat === 'turtle' && args.some((arg) => compiled.has(arg))) {

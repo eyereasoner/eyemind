@@ -18,6 +18,9 @@ has cases for each section of this reference. Run them with
 `node le-conformance/run.js` or in the
 [LE browser runner](https://eyereasoner.github.io/eyemind/playground/conformance?suite=le).
 
+Logisch Nederlands uses the same compiler with Dutch syntax.
+[Logisch Nederlands reference](https://eyereasoner.github.io/eyemind/LN-SPEC)
+
 ## Documents
 
 A document is a sequence of sections. Each section starts with a header that

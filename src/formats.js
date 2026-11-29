@@ -1,5 +1,5 @@
 // The inputs of a run in other formats than Logic Script, and its output as
-// RDF, N3 or Logical English.
+// RDF, N3, Logical English or Logisch Nederlands.
 //
 // A file's extension says what it holds:
 //
@@ -15,6 +15,7 @@
 //   .rq                      a SPARQL 1.2 query, compiled to one over the
 //                            dataset of the RDF inputs
 //   .le                      Logical English, compiled to LS
+//   .ln                      Logisch Nederlands, compiled to LS
 //
 // The odrl option adds the snapshot profile's validation and evaluation LS
 // to one Turtle input. Its vocabulary alone never enables the evaluator.
@@ -33,21 +34,22 @@ import { compileSrl, srlAnswers, srlQuads } from './srl.js';
 import { compileSparql, loadSparql, RESULT_FORMATS, writeSparql } from './sparql.js';
 import { checkOdrlInput, compileOdrl } from './odrl.js';
 import { compileRdfLogic, messageReasoner, RDF_PROFILES, shaclIn as shaclInPatterns, shaclOut as shaclOutPatterns } from './rdf-logic.js';
-import { compileLe, writeLe } from './le.js';
+import { compileLe, compileLn, writeLe } from './le.js';
 import { write } from './writer.js';
 import { isRdfMessageLog, parseRdfMessages } from './messages.js';
 import { isJellyMessages } from './jelly.js';
 
-export const OUTPUT_FORMATS = ['eyemind', 'turtle', 'trig', 'n-triples', 'n-quads', 'rdf-xml', 'json-ld', 'jelly', 'n3', 'le', ...RESULT_FORMATS];
+export const OUTPUT_FORMATS = ['eyemind', 'turtle', 'trig', 'n-triples', 'n-quads', 'rdf-xml', 'json-ld', 'jelly', 'n3', 'le', 'ln', ...RESULT_FORMATS];
 export { RDF_PROFILES };
 
-// What a file holds: 'js', 'rdf', 'n3', 'srl', 'sparql' or 'le'.
+// What a file holds: 'js', 'rdf', 'n3', 'srl', 'sparql', 'le' or 'ln'.
 export function inputKind(name) {
   if (rdfFormat(name)) return 'rdf';
   if (/\.n3$/i.test(name)) return 'n3';
   if (/\.srl$/i.test(name)) return 'srl';
   if (/\.rq$/i.test(name)) return 'sparql';
   if (/\.le$/i.test(name)) return 'le';
+  if (/\.ln$/i.test(name)) return 'ln';
   return 'js';
 }
 
@@ -59,7 +61,7 @@ export function rdfMessageFormat(name) {
 // Load inputs, given as [text, name] pairs, as one program. io may supply
 // readFile, for the documents N3 and IMPORTS name, and fileIri(name), the
 // base IRI of a file. Returns { kind, program, text, prefixes, compiled }:
-// kind is 'js', 'n3', 'srl', 'le', 'odrl' or an RDF profile name; text is the program,
+// kind identifies the compiler; text is the program,
 // and compiled what writing the conclusions needs.
 export function loadInputs(inputs, io = null, options = {}) {
   try {
@@ -159,13 +161,16 @@ function load(inputs, io, { base = null, messageInputs = null, srlContext = null
     return { quads, prefixes };
   };
   // These rule sets are added only when requested, never from vocabulary.
-  if (kinds.includes('le')) {
-    if (kinds.some((kind) => kind !== 'le' && kind !== 'rdf') || odrl || profiles.length) {
-      throw new EyemindError('a Logical English run takes .le files, and RDF data for its RDF properties, without RDF logic switches or other input formats');
+  const controlled = kinds.find((kind) => kind === 'le' || kind === 'ln');
+  if (controlled) {
+    const language = controlled === 'ln' ? 'Logisch Nederlands' : 'Logical English';
+    if (kinds.some((kind) => kind !== controlled && kind !== 'rdf') || odrl || profiles.length) {
+      throw new EyemindError(`a ${language} run takes .${controlled} files, and RDF data for its RDF properties, without RDF logic switches or other input formats`);
     }
-    const data = graphs('a Logical English run reads an RDF Message Log one message at a time, with --stream-messages');
+    const data = graphs(`a ${language} run reads an RDF Message Log one message at a time, with --stream-messages`);
     const source = inputs.filter((_, k) => kinds[k] === 'rdf').map(([, name]) => name).join(', ');
-    return compileLe(inputs.filter((_, k) => kinds[k] === 'le'), io, { data: data.quads, source });
+    const compile = controlled === 'ln' ? compileLn : compileLe;
+    return compile(inputs.filter((_, k) => kinds[k] === controlled), io, { data: data.quads, source });
   }
   if (kinds.includes('sparql')) {
     if (kinds.filter((k) => k === 'sparql').length > 1 || kinds.some((k) => k !== 'sparql' && k !== 'rdf')) {
@@ -295,7 +300,7 @@ function importResolver(io) {
 // Default output: LE for LE, N3 for N3, Turtle for SRL and the RDF logic
 // extensions, a SPARQL query's own, and eyemind's own text for an LS program.
 // A SPARQL query's own: SPARQL JSON results, or Turtle for CONSTRUCT and DESCRIBE.
-export const defaultFormat = (kind) => RDF_PROFILES.includes(kind) ? 'turtle' : ({ le: 'le', n3: 'n3', srl: 'turtle', odrl: 'turtle', sparql: 'sparql' })[kind] ?? 'eyemind';
+export const defaultFormat = (kind) => RDF_PROFILES.includes(kind) ? 'turtle' : ({ le: 'le', ln: 'ln', n3: 'n3', srl: 'turtle', odrl: 'turtle', sparql: 'sparql' })[kind] ?? 'eyemind';
 
 // The conclusions of a run in an output format; null for eyemind's own text.
 // all also writes given RDF or N3 data. Rejects conclusions the format cannot represent.
@@ -303,8 +308,9 @@ export function writeConclusions(loaded, result, { format, all = false, blankNod
   if (format === 'eyemind') return null;
   if (loaded.kind === 'sparql') return writeSparql(loaded.compiled.query, result, { format, prefixes: loaded.prefixes, blankNodePrefix });
   if (RESULT_FORMATS.includes(format)) throw new EyemindError(`--to ${format} writes the answer of a SPARQL query`);
-  if (format === 'le') {
-    if (loaded.kind !== 'le') throw new EyemindError('--to le writes the answers of a Logical English run');
+  if (format === 'le' || format === 'ln') {
+    const language = format === 'ln' ? 'Logisch Nederlands' : 'Logical English';
+    if (loaded.kind !== format) throw new EyemindError(`--to ${format} writes the answers of a ${language} run`);
     return writeLe(result, loaded);
   }
   if (format === 'n3') {

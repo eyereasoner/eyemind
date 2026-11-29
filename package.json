@@ -24,6 +24,7 @@
     "README.md",
     "LS-SPEC.md",
     "LE-SPEC.md",
+    "LN-SPEC.md",
     "LICENSE.md"
   ],
   "scripts": {

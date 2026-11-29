@@ -829,6 +829,11 @@
     "description": "One ODRL and SOTW snapshot allows Alice's handicap card and reports the conflict that blocks Bob's"
   },
   {
+    "name": "mobiliteitsdossiers-ln",
+    "files": ["mobiliteitsdossiers-ln.ln"],
+    "description": "Drie fictieve mobiliteitsdossiers met scores en één beoordelingsmodel voor een parkeerplaats en een EU-handicaptenkaart"
+  },
+  {
     "name": "research-snapshot-odrl",
     "files": ["research-snapshot-odrl.ttl"],
     "output": "ttl",
