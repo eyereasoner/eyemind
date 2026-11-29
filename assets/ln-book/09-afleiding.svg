@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-12 -12 664 264" width="664" height="264" role="img" aria-labelledby="title description">
+  <title id="title">Mind leest de afleiding voor</title>
+  <desc id="description">De beoordeling voor de kaart is onvolledig omdat de vervoersscore ontbreekt.</desc>
+<style>
+  .ln { fill: none; stroke: #1d2a44; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .thin { stroke-width: 2; }
+  .inkf { fill: #1d2a44; }
+  .paperf { fill: #ffffff; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .skyf { fill: #c7dbff; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .hif { fill: #ffd43b; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .okl { fill: none; stroke: #16a34a; stroke-width: 4; stroke-linejoin: round; }
+  .nol { fill: none; stroke: #dc2626; stroke-width: 4; stroke-linejoin: round; }
+  .hand { font-family: "Patrick Hand", "Comic Neue", "Comic Sans MS", "Chalkboard SE", cursive; fill: #1d2a44; }
+  .handok { font-family: "Patrick Hand", "Comic Neue", "Comic Sans MS", "Chalkboard SE", cursive; fill: #16a34a; }
+  .handno { font-family: "Patrick Hand", "Comic Neue", "Comic Sans MS", "Chalkboard SE", cursive; fill: #dc2626; }
+  .mono { font-family: "JetBrains Mono", Menlo, Consolas, monospace; fill: #1d2a44; }
+</style>
+<defs>
+<symbol id="mind" viewBox="0 0 120 140">
+      <path class="skyf" d="M18 70 C14 34 40 12 62 12 C88 12 106 34 102 70 C100 98 86 112 60 112 C34 112 20 98 18 70 Z"/>
+      <ellipse class="paperf" cx="60" cy="58" rx="24" ry="20"/>
+      <g class="blink"><circle class="inkf" cx="64" cy="58" r="9"/><circle fill="#ffffff" cx="67" cy="55" r="3"/></g>
+      <path class="ln thin" d="M50 90 Q60 97 72 90"/>
+      <path class="ln" d="M40 112 L36 132 M80 112 L84 132 M28 132 L44 132 M76 132 L92 132"/>
+      <path class="ln" d="M60 12 L60 2"/><circle class="hif" cx="60" cy="2" r="4"/>
+    </symbol>
+</defs>
+<rect x="-10" y="-10" width="660" height="260" rx="6" fill="#ffffff" stroke="#1d2a44" stroke-width="2.5"/>
+<path class="ln thin" d="M20 230 L620 230" stroke-dasharray="2 9"/>
+<use xlink:href="#mind" x="17" y="89" width="120" height="140"/>
+<path class="paperf" d="M22 10H196Q206 10 206 20V50Q206 60 196 60H89L76 86L72 60H22Q12 60 12 50V20Q12 10 22 10Z"/>
+<text class="hand" x="109" y="43" font-size="21" text-anchor="middle">Dit is de reden.</text>
+<rect class="paperf" x="169" y="74" width="455" height="131" rx="4" style="fill: #fff3c4"/>
+<text class="hand" x="187" y="107" font-size="25">Kaartdossier onvolledig</text>
+<path class="ln thin" d="M188 121h417"/>
+<path class="ln thin" d="M198 133v18h21m-8-7 8 7-8 7"/>
+<text class="hand" x="232" y="157" font-size="19">omdat een vereiste score ontbreekt</text>
+<path class="ln thin" d="M235 168v18h21m-8-7 8 7-8 7"/>
+<text class="hand" x="270" y="193" font-size="18">gebruik van vervoer · geen score</text>
+</svg>

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-12 -12 664 264" width="664" height="264" role="img" aria-labelledby="title description">
+  <title id="title">De twee borden met demodrempels</title>
+  <desc id="description">Quill wijst naar een bord voor de parkeerplaats en een bord voor de kaart.</desc>
+<style>
+  .ln { fill: none; stroke: #1d2a44; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .thin { stroke-width: 2; }
+  .inkf { fill: #1d2a44; }
+  .paperf { fill: #ffffff; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .skyf { fill: #c7dbff; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .hif { fill: #ffd43b; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .okl { fill: none; stroke: #16a34a; stroke-width: 4; stroke-linejoin: round; }
+  .nol { fill: none; stroke: #dc2626; stroke-width: 4; stroke-linejoin: round; }
+  .hand { font-family: "Patrick Hand", "Comic Neue", "Comic Sans MS", "Chalkboard SE", cursive; fill: #1d2a44; }
+  .handok { font-family: "Patrick Hand", "Comic Neue", "Comic Sans MS", "Chalkboard SE", cursive; fill: #16a34a; }
+  .handno { font-family: "Patrick Hand", "Comic Neue", "Comic Sans MS", "Chalkboard SE", cursive; fill: #dc2626; }
+  .mono { font-family: "JetBrains Mono", Menlo, Consolas, monospace; fill: #1d2a44; }
+</style>
+<defs>
+<symbol id="quill" viewBox="0 0 120 140">
+      <g transform="translate(0 14)">
+        <rect fill="#b8e3c9" stroke="#1d2a44" stroke-width="3" stroke-linejoin="round" x="40" y="8" width="40" height="80" rx="16"/>
+        <path class="ln thin" d="M40 32 L80 32 M74 12 L74 44"/>
+        <circle class="inkf" cx="52" cy="54" r="4"/><circle class="inkf" cx="68" cy="54" r="4"/>
+        <path class="ln thin" d="M52 68 Q60 75 68 68"/>
+        <path class="paperf" d="M44 88 L76 88 L60 118 Z"/>
+        <path class="ln thin" d="M60 96 L60 110"/><circle class="inkf" cx="60" cy="96" r="2.5"/>
+      </g>
+    </symbol>
+</defs>
+<rect x="-10" y="-10" width="660" height="260" rx="6" fill="#ffffff" stroke="#1d2a44" stroke-width="2.5"/>
+<path class="ln thin" d="M20 230 L620 230" stroke-dasharray="2 9"/>
+<use xlink:href="#quill" x="11" y="101" width="108" height="126"/>
+<path class="paperf" d="M22 10H164Q174 10 174 20V50Q174 60 164 60H78L65 86L61 60H22Q12 60 12 50V20Q12 10 22 10Z"/>
+<text class="hand" x="93" y="43" font-size="21" text-anchor="middle">Eén regelset.</text>
+<path class="ln" d="M105 170l39-24"/>
+<rect class="paperf" x="146" y="75" width="224" height="128" rx="4" style="fill: #b8e3c9"/>
+<rect class="paperf" x="387" y="75" width="235" height="128" rx="4" style="fill: #c7dbff"/>
+<text class="hand" x="160" y="104" font-size="23">Parkeerplaats</text>
+<text class="hand" x="401" y="104" font-size="22">EU-handicaptenkaart</text>
+<path class="ln thin" d="M161 117h194m47 0h206"/>
+<text class="hand" x="160" y="148" font-size="18">Loopafstand ≥ 3</text>
+<text class="hand" x="160" y="178" font-size="18">Verplaatsen ≥ 2</text>
+<text class="hand" x="401" y="148" font-size="18">Verplaatsen ≥ 2</text>
+<text class="hand" x="401" y="178" font-size="18">Vervoer ≥ 2</text>
+</svg>

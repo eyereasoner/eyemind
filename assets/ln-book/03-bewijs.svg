@@ -1,34 +1,44 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="720" height="307" viewBox="0 0 720 307" role="img" aria-labelledby="title desc">
-  <title id="title">Van invoer naar uitleg en bewijscontrole</title>
-  <desc id="desc">LN-invoer wordt gecompileerd naar Logic Script. Het bewijs levert de uitleg en wordt tegen het gecompileerde programma gecontroleerd.</desc>
-  <rect x="2" y="2" width="716" height="303" rx="24" fill="#faf8f0" stroke="#1d2a44" stroke-width="3"/>
-  <g stroke="#1d2a44" stroke-width="3">
-    <rect x="25" y="92" width="147" height="84" rx="14" fill="#dbe8fb"/>
-    <rect x="216" y="92" width="151" height="84" rx="14" fill="#fff"/>
-    <rect x="411" y="92" width="112" height="84" rx="14" fill="#f8e4b0"/>
-    <rect x="566" y="27" width="128" height="84" rx="14" fill="#dbe8fb"/>
-    <rect x="551" y="194" width="143" height="84" rx="14" fill="#d7efe2"/>
-    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M179 134h29m-8-7 8 7-8 7m174-7h29m-8-7 8 7-8 7"/>
-      <path d="M531 117q24-7 33-33m-11 4 11-4 3 10"/>
-      <path d="M472 183v50h71m-8-7 8 7-8 7"/>
-      <path d="M293 183v70h250m-8-7 8 7-8 7" stroke-dasharray="5 6"/>
-    </g>
-  </g>
-  <g text-anchor="middle" font-family="system-ui, sans-serif" fill="#1d2a44">
-    <g font-size="21" font-weight="700">
-      <text x="99" y="129">Invoer</text>
-      <text x="292" y="129">Logic Script</text>
-      <text x="467" y="129">Bewijs</text>
-      <text x="630" y="65">Uitleg</text>
-      <text x="623" y="231">Controle</text>
-    </g>
-    <g font-size="16">
-      <text x="99" y="155">regels en feiten</text>
-      <text x="292" y="155">gecompileerd</text>
-      <text x="467" y="155">.js</text>
-      <text x="630" y="89" font-size="13">in het Nederlands</text>
-      <text x="623" y="255" font-family="ui-monospace, monospace">checked</text>
-    </g>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-12 -12 664 264" width="664" height="264" role="img" aria-labelledby="title description">
+  <title id="title">Checker verifieert het bewijs</title>
+  <desc id="description">Checker krijgt twee stukken, het invoerbestand en het bewijs, en geeft het verdict checked.</desc>
+<style>
+  .ln { fill: none; stroke: #1d2a44; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .thin { stroke-width: 2; }
+  .inkf { fill: #1d2a44; }
+  .paperf { fill: #ffffff; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .skyf { fill: #c7dbff; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .hif { fill: #ffd43b; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .okl { fill: none; stroke: #16a34a; stroke-width: 4; stroke-linejoin: round; }
+  .nol { fill: none; stroke: #dc2626; stroke-width: 4; stroke-linejoin: round; }
+  .hand { font-family: "Patrick Hand", "Comic Neue", "Comic Sans MS", "Chalkboard SE", cursive; fill: #1d2a44; }
+  .handok { font-family: "Patrick Hand", "Comic Neue", "Comic Sans MS", "Chalkboard SE", cursive; fill: #16a34a; }
+  .handno { font-family: "Patrick Hand", "Comic Neue", "Comic Sans MS", "Chalkboard SE", cursive; fill: #dc2626; }
+  .mono { font-family: "JetBrains Mono", Menlo, Consolas, monospace; fill: #1d2a44; }
+</style>
+<defs>
+<symbol id="checker" viewBox="0 0 120 140">
+      <rect fill="#f3d697" stroke="#1d2a44" stroke-width="3" stroke-linejoin="round" x="28" y="30" width="64" height="82" rx="6"/>
+      <path class="ln thin" d="M38 48 L82 48 M38 60 L82 60 M38 72 L70 72"/>
+      <circle class="paperf" cx="48" cy="20" r="0"/>
+      <circle class="inkf" cx="50" cy="40" r="0"/>
+      <path class="ln" d="M44 112 L40 132 M76 112 L80 132 M32 132 L48 132 M72 132 L88 132"/>
+      <circle class="inkf" cx="48" cy="88" r="4"/><circle class="inkf" cx="72" cy="88" r="4"/>
+      <path class="ln thin" d="M50 102 L70 102"/>
+      <path class="ln" d="M44 80 L54 78 M66 78 L76 80"/>
+    </symbol>
+</defs>
+<rect x="-10" y="-10" width="660" height="260" rx="6" fill="#ffffff" stroke="#1d2a44" stroke-width="2.5"/>
+<path class="ln thin" d="M20 230 L620 230" stroke-dasharray="2 9"/>
+<rect class="paperf" x="16" y="58" width="184" height="59" rx="4" style="fill: #c7dbff"/>
+<rect class="paperf" x="16" y="144" width="184" height="59" rx="4" style="fill: #fff3c4"/>
+<text class="hand" x="30" y="94" font-size="24">Invoer .ln</text>
+<text class="hand" x="30" y="180" font-size="24">Bewijs .js</text>
+<path class="ln" d="M208 88h35v43h39m-8-8 8 8-8 8M208 173h35v-42"/>
+<rect class="paperf" x="292" y="101" width="218" height="64" rx="4" style="fill: #b8e3c9"/>
+<text class="mono" x="310" y="139" font-size="17">verdict('checked')</text>
+<use xlink:href="#checker" x="515" y="91" width="113" height="132"/>
+<circle class="ln" cx="521" cy="141" r="19"/>
+<path class="ln" d="M508 155l-16 16"/>
+<path class="paperf" d="M362 10H619Q629 10 629 20V50Q629 60 619 60H582L569 86L565 60H362Q352 60 352 50V20Q352 10 362 10Z"/>
+<text class="hand" x="490" y="43" font-size="21" text-anchor="middle">Ik controleer het bewijs.</text>
 </svg>

@@ -3,7 +3,11 @@
 *Van een mobiliteitsdossier naar een antwoord dat je kunt nalezen en
 controleren. Een kort boek in acht hoofdstukken.*
 
-![Een dossiermap met de naam Milan, twee ingevulde scores en een leeg veld voor gebruik van vervoer. Naast de map staan de verschillende beoordelingen voor de parkeerplaats en de kaart.](assets/ln-book/01-dossier.svg)
+![Quill schrijft de regels. Mind zoekt de antwoorden en Checker kijkt het bewijs na. Op de map van Milan staan twee scores en een leeg veld voor gebruik van vervoer.](assets/ln-book/01-dossier.svg)
+
+*Quill schrijft de regels, Mind zoekt de antwoorden en Checker kijkt het
+bewijs na. Je kent ze misschien al uit het Engelse boek.*
+[The Art of Logical English](https://eyereasoner.github.io/eyemind/LE-BOOK)
 
 Milan heeft een score voor zijn loopafstand en voor zelfstandig
 verplaatsen. Voor het gebruik van vervoer is nog geen score bekend.
@@ -44,6 +48,8 @@ beoordelingsregels kunnen bij elke voorziening opzoeken welke rij en
 drempel ze nodig hebben. Een extra voorziening met hetzelfde soort
 criteria vraagt dus alleen nieuwe drempelfeiten.
 
+![Quill wijst naar twee borden. Op het bord voor de parkeerplaats staan loopafstand vanaf 3 en verplaatsen vanaf 2. Op het bord voor de kaart staan verplaatsen en vervoer, elk vanaf 2.](assets/ln-book/04-voorzieningen.svg)
+
 ## Een zin met lege plaatsen
 
 In Logisch Nederlands geef je aan welke zinnen je programma kan lezen.
@@ -60,7 +66,7 @@ De eerste zin krijgt als invulling `dossier-Milan`, `loopafstand` en `4`.
 De tweede kan bijvoorbeeld `voorbehouden parkeerplaats`, `loopafstand`
 en `3` krijgen.
 
-![Een sjabloon toont drie invulplaatsen. De woorden dossier-Milan, loopafstand en het getal 4 vullen de plaatsen dossier, onderdeel en score in.](assets/ln-book/02-sjabloon.svg)
+![Mind zegt dat je de plaatsen kunt invullen. Pijlen verbinden de plaatsen dossier, onderdeel en score met dossier-Milan, loopafstand en 4.](assets/ln-book/02-sjabloon.svg)
 
 ```text
 dossier-Milan heeft voor loopafstand een score van 4.
@@ -96,6 +102,8 @@ vereiste score die Zoë niet haalt. Voor loopafstand scoort ze precies 3,
 de drempel voor de parkeerplaats. Gelijkheid volstaat bij die drempel,
 want alleen een strikt lagere score activeert deze regel.
 
+![Mind vergelijkt Zoës vervoersscore van 1 met de drempel van 2 en telt één punt te weinig.](assets/ln-book/05-drempel.svg)
+
 ## Wat er in een dossier ontbreekt
 
 Bij Milan zijn er twee scores bekend. Voor het gebruik van vervoer is er
@@ -123,6 +131,8 @@ score, leiden samen tot drie mogelijke oordelen.
 Zo kan Milan voor de parkeerplaats in aanmerking komen en tegelijk nog
 een score missen voor de kaart.
 
+![Mind bekijkt het dossier van Milan met een vergrootglas. Het veld voor gebruik van vervoer is leeg.](assets/ln-book/06-ontbreekt.svg)
+
 ## Een dossier opvragen
 
 De vraag `scores` laat alle plaatsen open. `welk` en `welke`
@@ -148,6 +158,8 @@ De vraag `beoordeling` toont de oordelen per voorziening. Met
 nodig zijn. Voor gegevens uit een andere bron heb je dezelfde drie
 waarden nodig die het scoresjabloon beschrijft. Een omzetting van
 dossiergegevens kan die waarden als feiten aanleveren.
+
+![Quill vraagt om het dossier van Milan. De vraag levert een score van 4 voor loopafstand en 3 voor zelfstandig verplaatsen.](assets/ln-book/07-opvragen.svg)
 
 ## Een scenario als test
 
@@ -180,6 +192,8 @@ verwachtingen vermelden nog een onvolledig dossier en een ontbrekende
 score. Als dit het bedoelde gedrag is, pas je de eerste verwachting aan
 en maak je de tweede leeg met `[]`.
 
+![Naast Quill en Mind hangt een klembord. Met de vervoersscore van 2 komt Milan nu ook voor de kaart in aanmerking. Mind wijst op het gewijzigde oordeel.](assets/ln-book/08-scenario.svg)
+
 ## Lees de afleiding
 
 In het oorspronkelijke scenario wil je weten waarom het kaartdossier
@@ -200,6 +214,8 @@ demodrempel voor gebruik van vervoer en op de zoekvraag naar een score bij
 Milan. Je kunt de tekst naast de regels en het dossier leggen en zo
 terugvinden waar het oordeel vandaan komt.
 
+![Mind leest de afleiding. Het kaartdossier is onvolledig doordat de vereiste score voor gebruik van vervoer ontbreekt.](assets/ln-book/09-afleiding.svg)
+
 ## Controleer het bewijs
 
 Wanneer je een beoordeling aan iemand doorgeeft, kun je het bewijs
@@ -208,7 +224,7 @@ meesturen. eyemind compileert de Nederlandse zinnen naar Logic Script.
 Een afzonderlijke controle vergelijkt het bewijs met het programma dat
 uit dezelfde invoer komt.
 
-![Een schets toont de invoer die naar Logic Script wordt gecompileerd. Het bewijs levert de Nederlandse uitleg en gaat samen met de invoer naar de afzonderlijke bewijscontrole.](assets/ln-book/03-bewijs.svg)
+![Checker krijgt het LN-invoerbestand en het JavaScript-bewijs. Met zijn vergrootglas controleert hij ze en geeft het verdict checked.](assets/ln-book/03-bewijs.svg)
 
 Voer vanuit de repository dezelfde stappen uit als in de playground.
 
@@ -228,4 +244,3 @@ Probeer dezelfde stappen met een gewijzigd scenario. Vraag eerst de
 nieuwe beoordeling op en maak dan een nieuw bewijs dat bij die
 invoer hoort. [Taalreferentie Logisch Nederlands](https://eyereasoner.github.io/eyemind/LN-SPEC)
 · [Voorbeeldkaart met opgeslagen antwoorden, bewijs en controle](https://eyereasoner.github.io/eyemind/examples/deck/mobiliteitsdossiers-ln)
-· [The Art of Logical English](https://eyereasoner.github.io/eyemind/LE-BOOK)
