@@ -81,9 +81,10 @@ zijn. De opdrachtregel kan ook HTTP(S)-bronnen lezen.
 ## Sjablonen en waarden
 
 Een sjabloon bestaat uit vaste woorden en plaatsen. Asterisken bakenen
-een plaats af. In `*een dossier* heeft voor *een onderdeel* een score van
-*een score*` zijn er drie plaatsen, in de volgorde dossier, onderdeel,
-score. De compiler maakt er een relatie van waarvan de naam de vaste
+een plaats af. Het sjabloon
+`*een dossier* heeft voor *een onderdeel* een score van *een score*`
+heeft drie plaatsen in de volgorde dossier, onderdeel en score. De
+compiler maakt er een relatie van waarvan de naam de vaste
 woorden met underscores verbindt. Verschillende patronen die dezelfde
 relatienaam met hetzelfde aantal argumenten opleveren, geven een fout.
 

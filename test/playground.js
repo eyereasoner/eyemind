@@ -76,6 +76,24 @@ export function driver(page) {
 }
 
 export const tests = [
+  ['documentation wraps inline code without forcing Markdown source breaks', async (page, base) => {
+    const { command, evaluate } = page, p = driver(page);
+    await p.open(base);
+    const { frameTree } = await command('Page.getFrameTree');
+    // GitHub Pages can keep a Markdown source newline inside inline code.
+    const template = '*een dossier* heeft voor *een onderdeel* een score van *een score*';
+    const wrapped = template.replace('van ', 'van\n');
+    const block = `de sjablonen zijn:\n    ${template}.`;
+    await command('Page.setDocumentContent', { frameId: frameTree.frame.id, html: `<!doctype html>
+      <link rel="stylesheet" href="${new URL('../assets/docs.css', base)}">
+      <main class="documentation"><article>
+        <p><code id="inline-template">${wrapped}</code></p>
+        <pre><code id="template-block">${block}</code></pre>
+      </article></main>` });
+    await p.until('document.styleSheets.length === 1', 'the documentation stylesheet');
+    assert.equal(await evaluate("document.getElementById('inline-template').innerText"), template);
+    assert.equal(await evaluate("document.getElementById('template-block').innerText"), block);
+  }],
   ['the example contents jump to visible topics on desktop and phone', async (page, base) => {
     const { command, evaluate } = page, p = driver(page);
     for (const [width, mobile] of [[1280, false], [390, true]]) {
