@@ -24,9 +24,10 @@ program, a JavaScript library and a browser application.
   has 602 Logical English cases for the LE reference.
   [Run LE in your browser](https://eyereasoner.github.io/eyemind/playground/conformance?suite=le).
 - [Book](https://eyereasoner.github.io/eyemind/BOOK): The Art of eyemind, an
-  illustrated introduction for a wide audience, and
-  [The Art of Logical English](https://eyereasoner.github.io/eyemind/LE-BOOK),
-  its companion on writing legal rules in plain English.
+  illustrated introduction for a wide audience. Its companions follow
+  an online purchase in Logical English and a mobility dossier in Logisch
+  Nederlands. [The Art of Logical English](https://eyereasoner.github.io/eyemind/LE-BOOK)
+  · [De kunst van Logisch Nederlands](https://eyereasoner.github.io/eyemind/LN-BOOK)
 
 ## Contents
 
@@ -339,8 +340,10 @@ De demo [Mobiliteitsdossiers](https://eyereasoner.github.io/eyemind/examples/dec
 vraagt scores op en beoordeelt fictieve dossiers voor een voorbehouden
 parkeerplaats en een EU-handicaptenkaart. Beide voorzieningen gebruiken
 dezelfde regels met eigen criteria. De drempels zijn verzonnen voor de demo.
-De Nederlandse taalvormen staan in de
-[referentie](https://eyereasoner.github.io/eyemind/LN-SPEC).
+Het boek volgt één dossier van score tot gecontroleerd bewijs. De referentie
+beschrijft de Nederlandse taalvormen.
+[De kunst van Logisch Nederlands](https://eyereasoner.github.io/eyemind/LN-BOOK)
+· [Taalreferentie](https://eyereasoner.github.io/eyemind/LN-SPEC)
 
 ### RDF 1.2
 

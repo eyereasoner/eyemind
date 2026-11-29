@@ -1,7 +1,8 @@
 // Runnable documentation stays tied to what eyemind does.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { checkReport, loadText, run } from '../src/index.js';
+import { checkReport, compileLn, loadText, run, writeLe } from '../src/index.js';
+import { loadInputs } from '../src/formats.js';
 import { loadCases, parseCases } from '../conformance/run.js';
 import { loadCases as loadLeCases } from '../le-conformance/run.js';
 import { sourceFiles } from '../tools/corpus.js';
@@ -61,17 +62,16 @@ export const tests = {
         ['Playground', 'Examples', 'Specification', 'Conformance', 'Book', 'Repository ↗'], path);
       assert.match(top, /href="[^"]*examples\/[^"]*"/, path);
 
-      // Each menu offers its topic for Logic Script, then Logical English.
+      // Both controlled languages have a reference and a book.
       const menus = Object.fromEntries([...nav.matchAll(/<summary>([^<]+)<\/summary><div>([\s\S]*?)<\/div>/g)]
         .map(([, label, items]) => [label, [...items.matchAll(/href="([^"]*)"[^>]*>([^<]+)</g)].map((m) => `${m[2]} ${m[1]}`)]));
       const link = (target) => path === '_layouts/default.html' ? `{{ '/${target}' | relative_url }}` : target;
+      const page = (target) => link(path === '_layouts/default.html' ? target : `../${target}`);
       assert.deepEqual(menus, {
-        Specification: [`Logic Script ${link(path === '_layouts/default.html' ? 'LS-SPEC' : '../LS-SPEC')}`,
-          `Logical English ${link(path === '_layouts/default.html' ? 'LE-SPEC' : '../LE-SPEC')}`],
+        Specification: [`Logic Script ${page('LS-SPEC')}`, `Logical English ${page('LE-SPEC')}`, `Logisch Nederlands ${page('LN-SPEC')}`],
         Conformance: [`Logic Script ${link(path === '_layouts/default.html' ? 'playground/conformance' : 'conformance')}`,
           `Logical English ${link(path === '_layouts/default.html' ? 'playground/conformance?suite=le' : 'conformance?suite=le')}`],
-        Book: [`The Art of eyemind ${link(path === '_layouts/default.html' ? 'BOOK' : '../BOOK')}`,
-          `The Art of Logical English ${link(path === '_layouts/default.html' ? 'LE-BOOK' : '../LE-BOOK')}`],
+        Book: [`The Art of eyemind ${page('BOOK')}`, `The Art of Logical English ${page('LE-BOOK')}`, `De kunst van Logisch Nederlands ${page('LN-BOOK')}`],
       }, path);
       assert.match(document(path), /nav\.css/, path);
       assert.match(document(path), /nav\.js/, path);
@@ -88,11 +88,11 @@ export const tests = {
   },
 
   'documents link the guide, the specification and the decks through GitHub Pages'() {
-    for (const path of ['README.md', 'LS-SPEC.md', 'LE-SPEC.md', 'conformance/README.md', 'le-conformance/README.md', 'examples/README.md']) {
+    for (const path of ['README.md', 'LS-SPEC.md', 'LE-SPEC.md', 'LN-SPEC.md', 'LN-BOOK.md', 'conformance/README.md', 'le-conformance/README.md', 'examples/README.md']) {
       for (const [, target] of document(path).matchAll(/\]\(([^)#][^)]*)\)/g)) {
-        assert.doesNotMatch(target, /^(?!https?:)(?:.*\/)?(?:LS-SPEC|LE-SPEC|SPEC|GUIDE)(?:\.md)?(?:#|$)|^(?!https?:).*\bdeck\//,
+        assert.doesNotMatch(target, /^(?!https?:)(?:.*\/)?(?:LS-SPEC|LE-SPEC|LN-SPEC|LN-BOOK|SPEC|GUIDE)(?:\.md)?(?:#|$)|^(?!https?:).*\bdeck\//,
           `${path}: ${target} should be a https://eyereasoner.github.io/eyemind/ link`);
-        assert.doesNotMatch(target, /^https:\/\/github\.com\/eyereasoner\/eyemind\/(?:blob|tree)\/main\/(?:LS-SPEC\.md|LE-SPEC\.md|SPEC\.md|GUIDE\.md|conformance\/?$)/, `${path}: ${target}`);
+        assert.doesNotMatch(target, /^https:\/\/github\.com\/eyereasoner\/eyemind\/(?:blob|tree)\/main\/(?:(?:LS-SPEC|LE-SPEC|LN-SPEC|LN-BOOK|SPEC|GUIDE)\.md|conformance\/?$)/, `${path}: ${target}`);
       }
     }
   },
@@ -108,7 +108,7 @@ export const tests = {
 
   'consecutive lines with inline comments align them in one column'() {
     // Every hand-written file: documents, sources, examples and the playground.
-    const sources = ['README.md', 'LS-SPEC.md', 'LE-SPEC.md', 'AGENTS.md', 'BOOK.md', 'LE-BOOK.md',
+    const sources = ['README.md', 'LS-SPEC.md', 'LE-SPEC.md', 'LN-SPEC.md', 'AGENTS.md', 'BOOK.md', 'LE-BOOK.md', 'LN-BOOK.md',
       ...['src', 'bin', 'tools', 'test', 'conformance', 'le-conformance', 'bench', 'assets', 'playground', 'examples', 'examples/deck']
         .flatMap((dir) => readdirSync(join(ROOT, dir)).filter((name) => /\.(m?js|md|html)$/.test(name)).map((name) => `${dir}/${name}`))
         .filter((path) => path !== 'src/qudt-catalog.js')];
@@ -125,6 +125,44 @@ export const tests = {
         } else check();
       });
       check();
+    }
+  },
+
+  'the Dutch reference examples run and both Dutch documents link to their headings'() {
+    const [program, expected] = blocks('LN-SPEC.md', '## Een eerste document', 'text');
+    const loaded = compileLn([[program, 'loopscore.ln']]);
+    assert.equal(writeLe(run(loaded.program), loaded), expected);
+
+    const [source] = blocks('LN-SPEC.md', '## RDF-gegevens', 'text');
+    const [data] = blocks('LN-SPEC.md', '## RDF-gegevens', 'turtle');
+    const rdf = loadInputs([[source, 'scores.ln'], [data, 'scores.ttl']]);
+    assert.equal(writeLe(run(rdf.program), rdf), '% vraag scores\nex:milan heeft loopscore 4.\n');
+
+    for (const path of ['LN-SPEC.md', 'LN-BOOK.md']) {
+      const text = document(path);
+      const headings = [...text.matchAll(/^## (.+)$/gm)].map(([, title]) => slug(title));
+      const links = [...text.matchAll(/\]\(#([^)]*)\)/g)].map(([, anchor]) => anchor);
+      assert.deepEqual(links, headings, path);
+    }
+  },
+
+  'the Dutch book follows the demo through a scenario edit and a checked explanation'() {
+    const path = 'LN-BOOK.md', demo = 'examples/mobiliteitsdossiers-ln.ln', source = document(demo);
+    const [scenario, added] = blocks(path, '## Een scenario als test', 'text');
+    assert.ok(source.includes(scenario));
+    const edited = source.replace(scenario, scenario.replace('    beoordeling verwacht', `    ${added}    beoordeling verwacht`));
+    const loaded = compileLn([[edited, demo]]);
+    const answers = writeLe(run(loaded.program), loaded);
+    assert.match(answers, /^dossier-Milan krijgt voor EU-handicaptenkaart het oordeel in aanmerking\.$/m);
+    assert.match(answers, /^% afwijking: beoordeling verwacht antwoorden \[.*dossier-Milan/m);
+    assert.match(answers, /^% afwijking: ontbrekende-scores verwacht antwoorden \[.*dossier-Milan/m);
+
+    const [explanation] = blocks(path, '## Lees de afleiding', 'text');
+    const explained = cli(['--explain', demo]);
+    assert.equal(explained.code, 0, explained.stderr);
+    assert.ok(explained.stdout.includes(explanation));
+    for (const [, file] of document(path).matchAll(/!\[[^\]]+\]\((assets\/ln-book\/[^)]+)\)/g)) {
+      assert.ok(existsSync(join(ROOT, file)), file);
     }
   },
 

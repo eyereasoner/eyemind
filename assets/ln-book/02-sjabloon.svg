@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="226" viewBox="0 0 720 226" role="img" aria-labelledby="title desc">
+  <title id="title">Invulplaatsen van een sjabloon</title>
+  <desc id="desc">Het dossier is dossier-Milan, het onderdeel is loopafstand en de score is 4.</desc>
+  <rect x="2" y="2" width="716" height="222" rx="24" fill="#faf8f0" stroke="#1d2a44" stroke-width="3"/>
+  <g fill="#1d2a44" font-family="system-ui, sans-serif">
+    <rect x="24" y="26" width="178" height="46" rx="9" fill="#dbe8fb"/>
+    <rect x="277" y="26" width="150" height="46" rx="9" fill="#d7efe2"/>
+    <rect x="557" y="26" width="139" height="46" rx="9" fill="#f8e4b0"/>
+    <g font-family="ui-monospace, monospace" font-size="16" font-weight="700" text-anchor="middle">
+      <text x="113" y="55">*een dossier*</text>
+      <text x="352" y="55">*een onderdeel*</text>
+      <text x="626" y="55">*een score*</text>
+    </g>
+    <path d="M113 82v45m-8-9 8 9 8-9m231-36v45m-8-9 8 9 8-9m266-36v45m-8-9 8 9 8-9" fill="none" stroke="#1d2a44" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="24" y="139" width="672" height="62" rx="10" fill="#fff" stroke="#1d2a44" stroke-width="3"/>
+    <rect x="38" y="151" width="160" height="37" rx="6" fill="#dbe8fb"/>
+    <rect x="281" y="151" width="142" height="37" rx="6" fill="#d7efe2"/>
+    <rect x="606" y="151" width="38" height="37" rx="6" fill="#f8e4b0"/>
+    <g font-size="17" text-anchor="middle">
+      <text x="118" y="178" font-weight="700">dossier-Milan</text>
+      <text x="238" y="178">heeft voor</text>
+      <text x="352" y="178" font-weight="700">loopafstand</text>
+      <text x="509" y="178">een score van</text>
+      <text x="626" y="178" font-weight="700">4</text>
+      <text x="650" y="178">.</text>
+    </g>
+  </g>
+</svg>

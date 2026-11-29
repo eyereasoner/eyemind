@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="307" viewBox="0 0 720 307" role="img" aria-labelledby="title desc">
+  <title id="title">Van invoer naar uitleg en bewijscontrole</title>
+  <desc id="desc">LN-invoer wordt gecompileerd naar Logic Script. Het bewijs levert de uitleg en wordt tegen het gecompileerde programma gecontroleerd.</desc>
+  <rect x="2" y="2" width="716" height="303" rx="24" fill="#faf8f0" stroke="#1d2a44" stroke-width="3"/>
+  <g stroke="#1d2a44" stroke-width="3">
+    <rect x="25" y="92" width="147" height="84" rx="14" fill="#dbe8fb"/>
+    <rect x="216" y="92" width="151" height="84" rx="14" fill="#fff"/>
+    <rect x="411" y="92" width="112" height="84" rx="14" fill="#f8e4b0"/>
+    <rect x="566" y="27" width="128" height="84" rx="14" fill="#dbe8fb"/>
+    <rect x="551" y="194" width="143" height="84" rx="14" fill="#d7efe2"/>
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M179 134h29m-8-7 8 7-8 7m174-7h29m-8-7 8 7-8 7"/>
+      <path d="M531 117q24-7 33-33m-11 4 11-4 3 10"/>
+      <path d="M472 183v50h71m-8-7 8 7-8 7"/>
+      <path d="M293 183v70h250m-8-7 8 7-8 7" stroke-dasharray="5 6"/>
+    </g>
+  </g>
+  <g text-anchor="middle" font-family="system-ui, sans-serif" fill="#1d2a44">
+    <g font-size="21" font-weight="700">
+      <text x="99" y="129">Invoer</text>
+      <text x="292" y="129">Logic Script</text>
+      <text x="467" y="129">Bewijs</text>
+      <text x="630" y="65">Uitleg</text>
+      <text x="623" y="231">Controle</text>
+    </g>
+    <g font-size="16">
+      <text x="99" y="155">regels en feiten</text>
+      <text x="292" y="155">gecompileerd</text>
+      <text x="467" y="155">.js</text>
+      <text x="630" y="89" font-size="13">in het Nederlands</text>
+      <text x="623" y="255" font-family="ui-monospace, monospace">checked</text>
+    </g>
+  </g>
+</svg>
