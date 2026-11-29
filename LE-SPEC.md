@@ -153,7 +153,9 @@ The tokens in a place are a term:
   variable even when no phrase introduced it. Longer ids need an introducing
   phrase, because LE1 programs use acronyms such as `GST` as names.
 - `*a name*` between asterisks, LE2's explicit variable, is the variable of
-  that phrase, introduced or referred to.
+  that phrase, introduced or referred to. It is a term wherever one fits,
+  also as a side of a comparison or an operand of a formula:
+  `*the weight* * 2 > 7`.
 - A lone `which`, `what`, `who`, `when` or `where` introduces a variable.
 - A phrase that names a constant of `the constants are:` is its value, unless a
   variable of the clause has that name.

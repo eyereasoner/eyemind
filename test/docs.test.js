@@ -138,6 +138,10 @@ export const tests = {
     const rdf = loadInputs([[source, 'scores.ln'], [data, 'scores.ttl']]);
     assert.equal(writeLe(run(rdf.program), rdf), '% vraag scores\nex:milan heeft loopscore 4.\n');
 
+    const [assuming, assumed] = blocks('LN-SPEC.md', '## Bronnen, aannames en wijzigingen', 'text');
+    const abductive = compileLn([[assuming, 'aannames.ln']]);
+    assert.equal(writeLe(run(abductive.program), abductive), assumed);
+
     for (const path of ['LN-SPEC.md', 'LN-BOOK.md']) {
       const text = document(path);
       const headings = [...text.matchAll(/^## (.+)$/gm)].map(([, title]) => slug(title));

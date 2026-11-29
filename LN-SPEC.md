@@ -18,6 +18,7 @@ Wie de taal wil leren aan de hand van één voorbeeld kan beginnen bij
 - [Rekenen, datums en lijsten](#rekenen-datums-en-lijsten)
 - [Scenario’s en vragen](#scenarios-en-vragen)
 - [RDF-gegevens](#rdf-gegevens)
+- [Bronnen, aannames en wijzigingen](#bronnen-aannames-en-wijzigingen)
 - [Compilatie naar Logic Script](#compilatie-naar-logic-script)
 - [Antwoorden, uitleg en bewijzen](#antwoorden-uitleg-en-bewijzen)
 - [Gebruik vanuit JavaScript](#gebruik-vanuit-javascript)
@@ -76,7 +77,8 @@ document. Een bron- of scenariolijst bevat bestandsnamen gescheiden door
 komma’s en eindigt op een punt. Relatieve paden vertrekken vanuit het
 bestand dat ze noemt. De extensie `.ln` mag wegvallen. Een bron wordt één
 keer gelezen en een keten van insluitingen mag maximaal vijf stappen lang
-zijn. De opdrachtregel kan ook HTTP(S)-bronnen lezen.
+zijn. De opdrachtregel kan ook HTTP(S)-bronnen lezen. Een regel mag een
+label krijgen met `regel NAAM:` ervoor.
 
 ## Sjablonen en waarden
 
@@ -85,7 +87,9 @@ een plaats af. Het sjabloon
 `*een dossier* heeft voor *een onderdeel* een score van *een score*`
 heeft drie plaatsen in de volgorde dossier, onderdeel en score. De
 compiler maakt er een relatie van waarvan de naam de vaste
-woorden met underscores verbindt. Verschillende patronen die dezelfde
+woorden met underscores verbindt. De woorden in een plaats geven alleen
+haar naam. Een lidwoord vooraan, zoals `een` of `de`, telt niet mee.
+Verschillende patronen die dezelfde
 relatienaam met hetzelfde aantal argumenten opleveren, geven een fout.
 
 Bij het kiezen van een sjabloon vergelijkt eyemind vaste woorden zonder
@@ -101,7 +105,7 @@ een zin waarvoor de compiler geen sjabloon vindt.
 | `een dossier`, `elk dossier`, `elke score`, `welk dossier`, `welke score` | Introduceert een variabele. Dezelfde woordgroep verwijst binnen de clausule naar dezelfde variabele. |
 | `het dossier`, `de score` | Verwijst naar de variabele met die naam. Een bepaalde woordgroep zonder zo’n variabele is een naam, zoals `de blauwe kaart`. |
 | `een dossier D`, daarna `D` | Geeft de variabele een naam die ook op zichzelf bruikbaar is. Een losse hoofdletter, eventueel met cijfers, kan zelf een variabele zijn in een regel of vraag. |
-| `*een dossier*` in een zin | Schrijft een variabele expliciet met asterisken. |
+| `*een dossier*`, daarna `*het dossier*` | Schrijft een variabele expliciet met asterisken. De vorm werkt overal waar een waarde past, ook in een vergelijking of formule, zoals `*de score* * 2 > 5`. |
 | `wat`, `wie`, `wanneer`, `waar`, `welk`, `welke` | Introduceert op zichzelf een variabele. |
 | `loopafstand`, `"gebruik van vervoer"` | Een naam of tekst. Aanhalingstekens maken de hele inhoud één waarde. |
 | `4`, `-2`, `3.5`, `1e3` | Een geheel getal, of een drijvendekommagetal bij een decimaal punt of exponent. |
@@ -112,11 +116,14 @@ Een plaatsnaam zoals `een score` maakt de waarde leesbaar. Numerieke of
 andere vereisten schrijf je als voorwaarden. In een document zonder
 asterisken kan een sjabloon dat met `een` begint ook de korte vorm
 `een dossier heeft een score` gebruiken. Elke `een` met het woord erna
-vormt dan een plaats. Een tweede formulering van hetzelfde sjabloon kan
+vormt dan een plaats. Zodra één sjabloon van het document asterisken
+heeft, is `een` in de andere sjablonen een gewoon woord. Een tweede formulering van hetzelfde sjabloon kan
 volgen na `; synoniem`, met de plaatsen in dezelfde volgorde.
 
-Het ingebouwde sjabloon `*een zaak* is een *soort*` gebruikt de relatie
-`is_a`. In de ontologiesectie zegt `een student is een persoon.` iets
+Het ingebouwde sjabloon `*een zaak* is een *soort*`, ook geschreven als
+`*een zaak* is van het type *soort*`, gebruikt de relatie `is_a`. De
+soort is een naam, tenzij een vraag haar opent met bijvoorbeeld
+`welke soort`. In de ontologiesectie zegt `een student is een persoon.` iets
 over de soorten `student` en `persoon`. Wie een student is, is daardoor
 ook een persoon.
 
@@ -176,8 +183,8 @@ bij een exacte deling van gehele getallen en anders een drijvendekommagetal.
 | Ingebouwde formulering | Betekenis |
 | --- | --- |
 | `A is gelijk aan B`, `A verschilt van B`, `A is niet gelijk aan B` | Gelijkheid of ongelijkheid. Bij twee termen verenigt gelijkheid de termen. Een formule kan een variabele aan de berekende waarde binden. |
-| `A is groter dan B`, `A is kleiner dan B`, `A is groter dan of gelijk aan B`, `A is kleiner dan of gelijk aan B` | Numerieke vergelijking. |
-| `A valt voor B`, `A valt na B`, `A valt op of voor B`, `A valt op of na B` | Volgorde van kalenderdatums. |
+| `A is groter dan B`, `A is kleiner dan B`, `A is groter dan of gelijk aan B`, `A is kleiner dan of gelijk aan B` | Numerieke vergelijking. `groter of gelijk aan` en `kleiner of gelijk aan` mogen ook. |
+| `A valt voor B`, `A valt na B`, `A valt op of voor B`, `A valt op of na B`, `A valt niet voor B` | Volgorde van kalenderdatums. |
 | `A valt N dagen na B` | Rekent de derde waarde uit twee bekende waarden. `dag` kan ook worden gebruikt. |
 | `A zit in B`, `de lengte van A is B` | Lidmaatschap van een lijst en haar lengte. |
 | `A is de omkering van B`, `A gevolgd door B geeft C` | Een lijst omkeren en twee lijsten aaneenschakelen. |
@@ -213,7 +220,8 @@ gelden alleen in dat scenario. Elke vraag wordt per scenario uitgevoerd.
 Een document zonder scenario voert elke vraag één keer uit.
 
 Een vraag bestaat uit één zin met voorwaarden. `welk` of `welke` kan een
-variabele introduceren. Een zin zonder variabelen vraagt of de
+variabele introduceren. Het voorvoegsel `voor welk dossier:` doet dat
+vóór de voorwaarden, die er daarna naar verwijzen met `het dossier`. Een zin zonder variabelen vraagt of de
 voorwaarden gelden. Een scenario kan verwachte antwoordzinnen bevatten
 met `NAAM verwacht antwoorden [...].`, waarbij `NAAM` de naam van de
 vraag is. Laat de slotpunt weg in de verwachte antwoordzinnen. De
@@ -273,6 +281,95 @@ RDF-bericht afzonderlijk beoordeeld met de andere RDF-input als
 achtergrond. Zijn antwoorden beginnen met `% bericht N`. RDF-profielen
 zoals `--owl2rl` draaien in een afzonderlijke run.
 [RDF-gegevens in LE](https://eyereasoner.github.io/eyemind/LE-SPEC#rdf-data)
+
+## Bronnen, aannames en wijzigingen
+
+De uitbreidingen van Logical English 2 hebben in LN Nederlandse
+woorden. Ze betekenen hetzelfde als in LE.
+[Bronnen, aannames en wijzigingen in LE](https://eyereasoner.github.io/eyemind/LE-SPEC#abduction)
+
+Een feit kan zijn bron en herkomst meekrijgen, elk na een komma.
+
+| Schrijfwijze | Betekenis |
+| --- | --- |
+| `, volgens BRON` | De bron van het feit. |
+| `, zoals vermeld in DOCUMENT op VINDPLAATS` | Het document van het feit. `op VINDPLAATS` mag wegvallen. |
+| `, omdat "..."`, `, vergelijk "..."` | Een toelichting die niets aan het bewijs verandert. |
+| `scenario NAAM is, zoals vermeld in DOCUMENT:` | Het standaarddocument van de feiten van het scenario. |
+| `regel NAAM met herkomst DOCUMENT, vergelijk "...":` | De herkomst van een regel. Die verandert niets aan het bewijs. |
+| `DOCUMENT is gepubliceerd op "..."`, `de tekst van DOCUMENT staat op "..."` | Waar een document staat. eyemind slaat de zin over. |
+
+De bron van een feit is die na `volgens`, anders zijn document. Een
+voorwaarde `C volgens S` slaagt als `C` volgt uit de kennisbank en uit
+alleen die scenariofeiten waarvan de bron toelaatbaar is onder `S`. Het
+ingebouwde sjabloon `*een bron* is toelaatbaar onder *een kader*` geldt
+voor een bron onder zichzelf, en verder zoals de feiten en regels zeggen.
+Een scenariofeit zonder bron is nooit toelaatbaar. Als de vaste woorden
+van een sjabloon zelf `volgens` bevatten, leest eyemind de voorwaarde
+eerst als dat sjabloon.
+
+Een zin van een aanneembaar sjabloon mag worden aangenomen als het
+programma hem niet kan bewijzen. Na `;` maakt een van deze woorden een
+sjabloon aanneembaar: `aanneembaar`, `onbekend`, `aangenomen`,
+`beoordeeld`, `open norm` of `evaluatief`. Ook de Engelse woorden van LE
+blijven geldig. `het is onbekend of ZIN.` maakt de zinnen die `ZIN`
+beschrijft aanneembaar, in de kennisbank of in één scenario.
+`het mag niet waar zijn dat C.` is een integriteitsbeperking. Met de
+aannames van een antwoord mag `C` niet gelden. Een scenario ontkent een
+zin met `het is niet zo dat ZIN.`. Die zin wordt dan niet aangenomen.
+
+```text
+de sjablonen zijn:
+    *een dossier* heeft een verklaring van een arts; aanneembaar.
+    *een dossier* is volledig.
+    *een dossier* heeft een score.
+
+de kennisbank mobiliteit bevat:
+    een dossier is volledig
+        als het dossier heeft een score
+        en het dossier heeft een verklaring van een arts.
+
+scenario dossier-Milan is:
+    dossier-Milan heeft een score.
+    volledig verwacht antwoorden ["dossier-Milan is volledig"]
+        en onbekenden ["dossier-Milan heeft een verklaring van een arts"].
+
+vraag volledig is:
+    welk dossier is volledig.
+```
+
+Omdat de sjablonen asterisken gebruiken, is `een arts` hier gewone tekst.
+Het antwoord rust op een aanname, die onder het antwoord staat.
+
+```text
+% vraag volledig bij scenario dossier-Milan
+dossier-Milan is volledig.
+% aangenomen dat dossier-Milan heeft een verklaring van een arts
+```
+
+Een antwoord met meer mogelijke aannames krijgt een regel per verzameling.
+Elke volgende begint met `% of aangenomen dat`. Een verwachting met
+`en onbekenden [...]` noemt ook de aannames waarop de antwoorden rusten.
+Met `en eventuele onbekenden` vergelijkt eyemind alleen de antwoorden.
+Zonder een van beide horen de antwoorden op geen enkele aanname te rusten.
+`--explain` legt geen antwoorden uit die op aannames rusten.
+
+Een vraag
+`welke minimale wijziging van het scenario zorgt ervoor dat DOEL`
+zoekt de kleinste verzamelingen wijzigingen aan de scenariofeiten
+waarna `DOEL` zonder aannames geldt. Een wijziging voegt een feit toe of
+verwijdert er een. Het feit hoort bij een sjabloon met `; beoordeeld`,
+`; open norm` of `; evaluatief`. Zonder zulke markeringen hoort het bij
+een sjabloon dat geen regel afleidt en geen functie is. Een verzameling
+telt hoogstens drie wijzigingen. Elk antwoord noemt de wijzigingen,
+verbonden met `en`, zoals `voeg toe: stern is geringd` of
+`verwijder: stern is geringd`. Is er niets te wijzigen, dan luidt het
+antwoord `geen wijziging nodig`. `NAAM verwacht wijzigingen [["voeg toe: ..."]].`
+legt de verwachte verzamelingen vast.
+[Wijzigingsvragen in LE](https://eyereasoner.github.io/eyemind/LE-SPEC#flip-queries)
+
+Een voorwaarde `prolog DOEL` voert een Prolog-doel uit, zoals in LE.
+`prolog` en de Prolog-syntaxis blijven onvertaald.
 
 ## Compilatie naar Logic Script
 

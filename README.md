@@ -21,7 +21,7 @@ program, a JavaScript library and a browser application.
   has 1248 Logic Script cases, including proof checking.
   [Run LS in your browser](https://eyereasoner.github.io/eyemind/playground/conformance).
 - [Logical English conformance](https://eyereasoner.github.io/eyemind/le-conformance/)
-  has 602 Logical English cases for the LE reference.
+  has 603 Logical English cases for the LE reference.
   [Run LE in your browser](https://eyereasoner.github.io/eyemind/playground/conformance?suite=le).
 - [Book](https://eyereasoner.github.io/eyemind/BOOK): The Art of eyemind, an
   illustrated introduction for a wide audience. Its companions follow
@@ -341,7 +341,8 @@ vraagt scores op en beoordeelt fictieve dossiers voor een voorbehouden
 parkeerplaats en een EU-handicaptenkaart. Beide voorzieningen gebruiken
 dezelfde regels met eigen criteria. De drempels zijn verzonnen voor de demo.
 Het boek volgt één dossier van score tot gecontroleerd bewijs. De referentie
-beschrijft de Nederlandse taalvormen.
+beschrijft de Nederlandse taalvormen, ook voor bronnen (`volgens`), aannames
+en minimale wijzigingen.
 [De kunst van Logisch Nederlands](https://eyereasoner.github.io/eyemind/LN-BOOK)
 · [Taalreferentie](https://eyereasoner.github.io/eyemind/LN-SPEC)
 

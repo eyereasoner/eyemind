@@ -532,7 +532,13 @@ class Compiler {
       return parts.flatMap((part, i) => i ? [{ ...t, text: '-', kind: 'punct' }, part] : [part]);
     });
     const level = depths(tokens);
-    if (!tokens.some((t, i) => level[i] === 0 && (OPERATORS.has(lower(t)) && !(t.kind === 'word' && t.text !== 'mod')) || t.text === '(')) {
+    // An explicit variable, *a name*, is a term, not a product.
+    const starred = (from) => {
+      if (tokens[from]?.text !== '*') return -1;
+      const end = tokens.findIndex((t, j) => j > from && t.kind !== 'word');
+      return end > from + 1 && tokens[end].text === '*' ? end : -1;
+    };
+    if (starred(0) === tokens.length - 1 || !tokens.some((t, i) => level[i] === 0 && (OPERATORS.has(lower(t)) && !(t.kind === 'word' && t.text !== 'mod')) || t.text === '(')) {
       const term = this.term(tokens, scope);
       return term === null ? null : { term, goals: [], formula: false };
     }
@@ -570,6 +576,8 @@ class Compiler {
       const t = peek();
       if (!t) return null;
       if (t.text === '-') { at++; const f = factor(); return f === null ? null : st('neg', f); }
+      // Where an operand starts, * opens an explicit variable.
+      if (starred(at) > at) { const end = starred(at); const v = this.term(tokens.slice(at, end + 1), scope); at = end + 1; return v; }
       if (t.text === '(') {
         at++;
         const e = sum();
@@ -798,8 +806,9 @@ class Compiler {
         // "C according to S" proves C from the evidence admissible under S.
         // When a template's own words say "according to", the whole segment
         // is read as conditions first.
-        const own = this.templates.some((t) => t.parts.some((p, k) => p.word === 'according' && t.parts[k + 1]?.word === 'to'));
-        let according = indexOfWords(tokens.slice(i, cut), ['according', 'to']), whole = null;
+        const by = this.dutch ? ['volgens'] : ['according', 'to'];
+        const own = this.templates.some((t) => t.parts.some((p, k) => by.every((w, m) => t.parts[k + m]?.word === w)));
+        let according = indexOfWords(tokens.slice(i, cut), by), whole = null;
         if (according < 0 || own) {
           const saved = scope.save();
           whole = this.split(tokens.slice(i, cut), scope);
@@ -807,8 +816,8 @@ class Compiler {
           else scope.restore(saved);
         }
         if (according > 0) {
-          const scopeTerm = this.term(tokens.slice(i + according + 2, cut), scope);
-          if (scopeTerm === null) this.error(`"according to" needs a source, not "${phrase(tokens.slice(i + according + 2, cut))}"`, t.line);
+          const scopeTerm = this.term(tokens.slice(i + according + by.length, cut), scope);
+          if (scopeTerm === null) this.error(`"${by.join(' ')}" needs a source, not "${phrase(tokens.slice(i + according + by.length, cut))}"`, t.line);
           const inner = this.split(tokens.slice(i, i + according), scope);
           if (!inner) this.error(`no template matches "${phrase(tokens.slice(i, i + according))}"`, t.line);
           entries.push({ op, indent, goals: [st('le:according', conjunction(this.combine(inner)), scopeTerm)] });
@@ -1192,6 +1201,12 @@ function sections(tokens, file, dutch) {
   const resources = dutch ? 'bronnen' : 'resources', scenarios = dutch ? 'scenario-bestanden' : 'scenarios';
   const query = dutch ? 'vraag' : 'query', rule = dutch ? 'regel' : 'rule', ifWord = dutch ? 'als' : 'if';
   const templateHeader = dutch ? 'de sjablonen zijn:' : 'the templates are:';
+  // LE2's provenance, in the words of the document's language.
+  const statedIn = dutch ? ['zoals', 'vermeld', 'in'] : ['as', 'stated', 'in'], atWord = dutch ? 'op' : 'at';
+  const accordingTo = dutch ? ['volgens'] : ['according', 'to'], notes = dutch ? ['omdat', 'vergelijk'] : ['because', 'confer'];
+  const publishedAt = dutch ? ['is', 'gepubliceerd', 'op'] : ['is', 'published', 'at'];
+  const textOf = dutch ? ['de', 'tekst', 'van'] : ['the', 'text', 'of'], textAt = dutch ? ['staat', 'op'] : ['is', 'at'];
+  const withProvenance = dutch ? ['met', 'herkomst'] : ['with', 'provenance'];
   const out = [];
   let i = 0, section = null, label = null, part = 'main';
   const colon = (from) => {
@@ -1250,7 +1265,7 @@ function sections(tokens, file, dutch) {
       const at = colon(i);
       // LE2's "scenario NAME is, as stated in DOCUMENT:" names the default
       // document of the scenario's facts.
-      const stated = indexOfWords(tokens.slice(i, at), [',', 'as', 'stated', 'in'].map((w) => w));
+      const stated = indexOfWords(tokens.slice(i, at), [',', ...statedIn]);
       const isAt = stated > 0 ? i + stated - 1 : at - 1;
       if (at > i + 2 && isWord(tokens[isAt], 'is') && (stated < 0 || tokens[i + stated]?.text === ',')) {
         const name = tokens.slice(i + 1, isAt).map((t) => t.text).join(' ');
@@ -1268,7 +1283,7 @@ function sections(tokens, file, dutch) {
     // changes what the rules mean.
     // A label may give the rule's provenance, "rule NAME with provenance
     // DOCUMENT, confer ...:", which changes nothing in the proof.
-    const provenance = isWord(tokens[i], rule) ? indexOfWords(tokens.slice(i, Math.max(colon(i), i)), ['with', 'provenance']) : -1;
+    const provenance = isWord(tokens[i], rule) ? indexOfWords(tokens.slice(i, Math.max(colon(i), i)), withProvenance) : -1;
     const labelEnd = provenance > 1 ? i + provenance : colon(i);
     if (isWord(tokens[i], rule) && colon(i) > i + 1 && labelEnd < i + 5 && tokens.slice(i + 1, labelEnd).every((t) => t.kind === 'word' || t.kind === 'number')) {
       label = tokens.slice(i + 1, labelEnd).map((t) => t.text).join(' ');
@@ -1330,8 +1345,8 @@ function sections(tokens, file, dutch) {
     } else {
       // The location of a document changes nothing in the proof.
       const quoted = sentence.at(-1)?.kind === 'string';
-      if (quoted && (startsWith(sentence, ['is', 'published', 'at'], sentence.length - 4) ||
-          (startsWith(sentence, ['the', 'text', 'of']) && startsWith(sentence, ['is', 'at'], sentence.length - 3)))) {
+      if (quoted && (startsWith(sentence, publishedAt, sentence.length - 4) ||
+          (startsWith(sentence, textOf) && startsWith(sentence, textAt, sentence.length - 3)))) {
         i = end + 1;
         continue;
       }
@@ -1339,7 +1354,7 @@ function sections(tokens, file, dutch) {
       // at LOCATOR", ", because ..." and ", confer ...", keep its source.
       let fact = sentence, source = section.document ?? null;
       const level = depths(sentence), trailer = (k) => sentence[k]?.text === ',' && level[k] === 0 &&
-        (startsWith(sentence, ['according', 'to'], k + 1) || startsWith(sentence, ['as', 'stated', 'in'], k + 1) || isWord(sentence[k + 1] ?? {}, 'because', 'confer'));
+        (startsWith(sentence, accordingTo, k + 1) || startsWith(sentence, statedIn, k + 1) || isWord(sentence[k + 1] ?? {}, ...notes));
       const first = sentence.findIndex((t, k) => trailer(k));
       if (first > 0 && !sentence.slice(0, first).some((t, k) => level[k] === 0 && isWord(t, ifWord))) {
         fact = sentence.slice(0, first);
@@ -1349,9 +1364,9 @@ function sections(tokens, file, dutch) {
           let stop = k + 1;
           while (stop < sentence.length && !trailer(stop)) stop++;
           const words = sentence.slice(k + 1, stop);
-          if (startsWith(words, ['according', 'to'])) according = sourceTerm(words.slice(2));
-          if (startsWith(words, ['as', 'stated', 'in'])) {
-            const at = words.findIndex((t, m) => m > 3 && isWord(t, 'at'));
+          if (startsWith(words, accordingTo)) according = sourceTerm(words.slice(accordingTo.length));
+          if (startsWith(words, statedIn)) {
+            const at = words.findIndex((t, m) => m > 3 && isWord(t, atWord));
             document = sourceTerm(words.slice(3, at > 0 ? at : words.length));
           }
         }
@@ -1372,6 +1387,9 @@ function sections(tokens, file, dutch) {
 // nothing eyemind computes, and additions that make a sentence assumable.
 const IGNORED = ['memorable', 'memoised', 'memoized', 'cached', 'undefined', 'scenario element', 'one value', 'single valued'];
 const ASSUMABLE = ['assumable', 'unknown', 'assumed', 'judged', 'open textured', 'evaluative'];
+// Logisch Nederlands also writes them in Dutch, each for the LE2 word.
+const LN_ADDITIONS = new Map([['aanneembaar', 'assumable'], ['onbekend', 'unknown'], ['aangenomen', 'assumed'],
+  ['beoordeeld', 'judged'], ['open norm', 'open textured'], ['evaluatief', 'evaluative']]);
 
 // io.readFile reads an included file. The paths of an included file's own
 // includes are relative to it; a chain of includes stops at five. data holds
@@ -1391,6 +1409,11 @@ function compile(inputs, io, { data = [], source = 'RDF data' }, dutch) {
   const prefixSection = dutch ? LN_PREFIXES_SECTION : PREFIXES_SECTION;
   const ifWord = dutch ? 'als' : 'if', onlyWord = dutch ? 'alleen' : 'only';
   const expectsWord = dutch ? 'verwacht' : 'expects', answersWord = dutch ? 'antwoorden' : 'answers';
+  const unknownsWords = dutch ? ['en', 'onbekenden'] : ['and', 'unknowns'];
+  const anyUnknownsWords = dutch ? ['en', 'eventuele', 'onbekenden'] : ['and', 'any', 'unknowns'];
+  const mustNot = dutch ? ['het', 'mag', 'niet', 'waar', 'zijn', 'dat'] : ['it', 'must', 'not', 'be', 'true', 'that'];
+  const unknownWhether = dutch ? [['het', 'is', 'onbekend', 'of']]
+    : ['unknown', 'assumed', 'assumable'].map((word) => ['it', 'is', word, 'whether']);
   const negation = dutch ? LN_NEGATION : NEGATION;
   const prefixed = inputs.some(([text]) => prefixSection.test(String(text)));
   const load = (text, file, keep, depth) => {
@@ -1472,7 +1495,8 @@ function compile(inputs, io, { data = [], source = 'RDF data' }, dutch) {
       template.function = parts.slice(0, -2);
     }
     for (const addition of pieces.slice(1)) {
-      const words = addition.map((t) => t.text.toLowerCase()).join(' ');
+      let words = addition.map((t) => t.text.toLowerCase()).join(' ');
+      if (dutch && LN_ADDITIONS.has(words)) words = LN_ADDITIONS.get(words);
       if (['undefined', 'scenario element'].includes(words)) template.scenarioElement = true;
       if (IGNORED.includes(words) || isWord(addition[0] ?? {}, 'image')) continue;
       if (ASSUMABLE.includes(words)) { template.assumable = true; if (['judged', 'open textured', 'evaluative'].includes(words)) template.scenarioElement = true; continue; }
@@ -1588,7 +1612,8 @@ function compile(inputs, io, { data = [], source = 'RDF data' }, dutch) {
       }
       // LE2's flip query: "which minimal change to the scenario makes it the
       // case that GOAL". Its goal runs in the world of a scenario with changes.
-      const FLIP = ['which', 'minimal', 'change', 'to', 'the', 'scenario', 'makes', 'it', 'the', 'case', 'that'];
+      const FLIP = dutch ? ['welke', 'minimale', 'wijziging', 'van', 'het', 'scenario', 'zorgt', 'ervoor', 'dat']
+        : ['which', 'minimal', 'change', 'to', 'the', 'scenario', 'makes', 'it', 'the', 'case', 'that'];
       if (startsWith(body, FLIP)) {
         if (!threaded) compiler.error('a flip query changes a scenario; the document has none', line);
         const S = new Var('Scenario'), changes = new Var('Changes_');
@@ -1616,7 +1641,7 @@ function compile(inputs, io, { data = [], source = 'RDF data' }, dutch) {
     // An expected answer: "one expects answers [...] and unknowns [...]."
     const expects = tokens.findIndex((t, k) => isWord(t, expectsWord) && (tokens[k + 1]?.text === '[' || (isWord(tokens[k + 1] ?? {}, answersWord) && tokens[k + 2]?.text === '[')));
     // "NAME expects changes [[...], ...]": the minimal change sets of a flip.
-    const changesAt = tokens.findIndex((t, k) => isWord(t, 'expects') && isWord(tokens[k + 1] ?? {}, 'changes'));
+    const changesAt = tokens.findIndex((t, k) => isWord(t, expectsWord) && isWord(tokens[k + 1] ?? {}, dutch ? 'wijzigingen' : 'changes'));
     if (changesAt > 0) {
       if (!inScenario) compiler.error('an expectation belongs to a scenario', line);
       const sets = [];
@@ -1649,16 +1674,16 @@ function compile(inputs, io, { data = [], source = 'RDF data' }, dutch) {
       const [answers, close] = list(expects + 1 + (isWord(tokens[expects + 1] ?? {}, answersWord) ? 1 : 0));
       // Expected unknowns are assumptions eyemind does not make.
       // Without "and unknowns", the answers must rest on no unknowns.
-      const unknowns = startsWith(tokens, ['and', 'unknowns'], close + 1) ? list(close + 3)[0]
-        : startsWith(tokens, ['and', 'any', 'unknowns'], close + 1) ? 'any' : [];
+      const unknowns = startsWith(tokens, unknownsWords, close + 1) ? list(close + 3)[0]
+        : startsWith(tokens, anyUnknownsWords, close + 1) ? 'any' : [];
       expectations.push({ scenario: name, query: tokens.slice(0, expects).map((t) => t.text).join(' '), answers, unknowns, line });
       continue;
     }
     compiler.scenario = !threaded ? null : inScenario ? name : new Var('Scenario');
     // An integrity constraint, "it must not be true that C": no answer's
     // assumptions may make C true.
-    if (startsWith(tokens, ['it', 'must', 'not', 'be', 'true', 'that'])) {
-      const goals = compiler.body(tokens.slice(6), scope);
+    if (startsWith(tokens, mustNot)) {
+      const goals = compiler.body(tokens.slice(mustNot.length), scope);
       anonymize(st('true'), goals);
       constraints.push({ goals, line, file, scenario: compiler.scenario });
       for (const h of compiler.helpers) helpers.add(h);
@@ -1674,7 +1699,7 @@ function compile(inputs, io, { data = [], source = 'RDF data' }, dutch) {
     }
     // "it is unknown whether S" makes the sentences S describes assumable,
     // in the knowledge base or in one scenario.
-    if (['unknown', 'assumed', 'assumable'].some((word) => startsWith(tokens, ['it', 'is', word, 'whether']))) {
+    if (unknownWhether.some((words) => startsWith(tokens, words))) {
       const sentence = compiler.sentenceOf(tokens.slice(4), scope, { data: true });
       if (!sentence) compiler.error(`no template matches "${phrase(tokens.slice(4))}"`, line);
       abducibles.push({ term: compiler.relation(sentence.name, sentence.args), line, file });

@@ -268,6 +268,29 @@ conformance("LE: arithmetic comparisons compare numbers from both formulas", [
   ]),
 ])
 
+conformance("LE: explicit variables are values of comparisons, formulas and built-in templates", [
+  spec("LE-SPEC.sentences, LE-SPEC.arithmetic-comparisons-and-built-in-templates"),
+  args("program.le"),
+  file("program.le", [
+    "the templates are: *a box* weighs *a number*, *a box* is heavy, *a box* is light.",
+    "the knowledge base demo includes:",
+    "alpha weighs 4.",
+    "beta weighs 5.",
+    "*a box* is heavy if *the box* weighs *a weight* and *the weight* * 2 > *the weight* + 4.",
+    "*a box* is light if *the box* weighs *a weight* and *the weight* is less than 5.",
+    "query heavy is: which box is heavy.",
+    "query light is: which box is light.",
+  ]),
+  stderr("empty"),
+  stdout([
+    "% query heavy",
+    "beta is heavy.",
+    "",
+    "% query light",
+    "alpha is light.",
+  ]),
+])
+
 conformance("LE: a formula over a name fails", [
   spec("LE-SPEC.arithmetic-comparisons-and-built-in-templates, LE-SPEC.not-supported"),
   args("program.le"),
