@@ -1,0 +1,12 @@
+% query assessments with scenario publication record
+as of 2026-01-31 the hypothesis has assessment no findings.
+as of 2026-02-10 the hypothesis has assessment preliminary support.
+as of 2026-03-10 the hypothesis has assessment mixed findings.
+as of 2026-04-10 the hypothesis has assessment replicated support.
+
+% query reports with scenario publication record
+pilot report supplies cooling for roof pilot as of 2026-02-10.
+pilot report supplies cooling for roof pilot as of 2026-03-10.
+replication report supplies unclear effect for roof replication as of 2026-03-10.
+pilot report supplies cooling for roof pilot as of 2026-04-10.
+corrected report supplies cooling for roof replication as of 2026-04-10.

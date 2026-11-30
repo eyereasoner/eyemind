@@ -1,0 +1,75 @@
+% A three-bit Gray code counter updates on a high clock signal and
+% holds its state on a low one. Nine high signals visit all eight states
+% and begin the cycle again. Interspersed low signals repeat the state.
+% Shows gate equations as rules, recursion over a clock list, and a
+% check that every step of the high-signal trace changes one bit.
+% Circuit from William F. Clocksin, Clause and Effect, chapter 8.
+% The reflected binary code is described in Frank Gray's US patent 2632058.
+
+the templates are:
+    the next state from *a state* with clock *a signal* is *a state*,
+    the state trace from *a state* with clocks *a list* is *a trace*,
+    *a run* starts at *a state* with clocks *a list*,
+    *a run* produces *a trace*,
+    *a trace* changes one bit at each step from *a state*,
+    *a run* changes one bit per step.
+
+the knowledge base gray code counter includes:
+
+% On a high signal the three flip-flops take the outputs of the gate
+% network. For bits, multiplication is AND, the maximum is OR and
+% subtracting from 1 is NOT.
+the next state from [A, B, C] with clock 1 is [X, Y, Z]
+    if M = B * (1 - C)
+    and P = A * C
+    and Q = (1 - A) * C
+    and R = A * B
+    and S = (1 - A) * (1 - B)
+    and the maximum of P and M is X
+    and the maximum of M and Q is Y
+    and the maximum of R and S is Z.
+
+the next state from a state with clock 0 is the state.
+
+% Each signal contributes the resulting state, followed by the trace
+% for the remaining signals starting from that new state.
+the state trace from a state with clocks [] is [].
+
+the state trace from a state with clocks a list is a trace
+    if the list has a signal as head before a remaining list
+    and the next state from the state with clock the signal is a next state
+    and the state trace from the next state with clocks the remaining list is a rest
+    and the trace has the next state as head before the rest.
+
+a run produces a trace
+    if the run starts at a state with clocks a list
+    and the state trace from the state with clocks the list is the trace.
+
+% The sum of the absolute differences of the three bits is their
+% Hamming distance. Include the transition from the starting state.
+[] changes one bit at each step from a state.
+
+a trace changes one bit at each step from [A, B, C]
+    if the trace has [X, Y, Z] as head before a rest
+    and abs(A - X) + abs(B - Y) + abs(C - Z) = 1
+    and the rest changes one bit at each step from [X, Y, Z].
+
+a run changes one bit per step
+    if the run starts at a state with clocks a list
+    and the run produces a trace
+    and the trace changes one bit at each step from the state.
+
+scenario counter runs is:
+    full cycle starts at [0, 0, 0] with clocks [1, 1, 1, 1, 1, 1, 1, 1, 1].
+    intermittent clock starts at [0, 0, 0] with clocks [1, 0, 1, 0, 1].
+
+    traces expects answers [
+        "full cycle produces [[0, 0, 1], [0, 1, 1], [0, 1, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]]",
+        "intermittent clock produces [[0, 0, 1], [0, 0, 1], [0, 1, 1], [0, 1, 1], [0, 1, 0]]"].
+    one bit expects answers ["full cycle changes one bit per step"].
+
+query traces is:
+    which run produces which trace.
+
+query one bit is:
+    which run changes one bit per step.

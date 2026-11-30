@@ -1014,6 +1014,11 @@
     "description": "States as lists and a safety rule find both seven-crossing wolf, goat and cabbage plans"
   },
   {
+    "name": "dining-philosophers-le",
+    "files": ["dining-philosophers-le.le"],
+    "description": "Three chopstick schedules replay to completion, circular deadlock or a state that can continue"
+  },
+  {
     "name": "british-citizenship-le",
     "files": ["british-citizenship-le.le"],
     "description": "Section 1 of the British Nationality Act 1981 grants citizenship by birth to a citizen or settled parent, or to a foundling unless the contrary is shown"
@@ -1027,6 +1032,11 @@
     "name": "election-tally-le",
     "files": ["election-tally-le.le"],
     "description": "Each eligible voter's first ballot counts, spoiled votes are excluded and a tie gives two winners"
+  },
+  {
+    "name": "three-out-of-five-le",
+    "files": ["three-out-of-five-le.le"],
+    "description": "A checklist qualifies submissions that meet at least three of its five criteria and ignores extra criteria in the record"
   },
   {
     "name": "consumer-withdrawal-le",
@@ -1047,6 +1057,11 @@
     "name": "molar-mass-le",
     "files": ["molar-mass-le.le"],
     "description": "Molar masses summed exactly from atomic weights, each element's share per mille, and the heaviest and lighter compounds"
+  },
+  {
+    "name": "field-nitrogen-balance-le",
+    "files": ["field-nitrogen-balance-le.le"],
+    "description": "Four fields get nitrogen budgets and tolerance-band verdicts, with a higher loss fraction giving the sandy field the largest modeled leaching index"
   },
   {
     "name": "critical-path-le",
@@ -1079,9 +1094,29 @@
     "description": "Date windows, recurring access and coupled duration bounds give conflict, unknown and compatible verdicts for a manuscript negotiation"
   },
   {
+    "name": "research-evidence-le",
+    "files": ["research-evidence-le.le"],
+    "description": "Dated study reports and a correction change the assessment of a cool-roof hypothesis while preserving what each earlier review could conclude"
+  },
+  {
+    "name": "exoplanet-validation-le",
+    "files": ["exoplanet-validation-le.le"],
+    "description": "Four screening models compare fictional transit candidates and show how occurrence rates, false positives and stricter thresholds change verdicts"
+  },
+  {
+    "name": "gray-code-counter-le",
+    "files": ["gray-code-counter-le.le"],
+    "description": "A three-bit circuit traces a Gray code cycle, checks one-bit transitions and holds its state on low clock signals"
+  },
+  {
     "name": "pythagoras-le",
     "files": ["pythagoras-le.le"],
     "description": "The Pythagorean theorem sorts triangles into right-angled, acute and obtuse, finds whole hypotenuses, and generates and counts primitive triples with Euclid's formula"
+  },
+  {
+    "name": "heron-theorem-le",
+    "files": ["heron-theorem-le.le"],
+    "description": "Heron's formula computes areas from side lengths, distinguishes flat and invalid triples and checks a squared-area identity exactly"
   },
   {
     "name": "library-loans-le",

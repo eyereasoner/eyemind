@@ -1,0 +1,106 @@
+% Five philosophers share five chopsticks. Each picks up the chopstick
+% on the left first and needs the one on the right to eat. One schedule
+% lets everyone finish. In another, each takes one chopstick and waits
+% for a neighbor. A third schedule stops early with moves still enabled.
+% Shows deterministic replay of interleaved actions, resources held
+% across steps, and a deadlock check by negation.
+% Based on the dining philosophers problem described by Edsger W.
+% Dijkstra in EWD 310 and the presentation by James S. Plank.
+
+the templates are:
+    *a diner* needs chopstick *a first* before chopstick *a second*,
+    chopstick *a stick* is held in *a list*,
+    removing *a diner* from *a list* gives *a list*,
+    *an action* moves *a state* to *a state*,
+    *a state* has an enabled action,
+    *a list* of actions takes *a state* to *a state*,
+    *a schedule* orders *a list*,
+    *a schedule* ends at *a state*,
+    *a schedule* serves *a number* diners,
+    *a schedule* ends with verdict *a verdict*.
+
+the knowledge base dining philosophers includes:
+
+alice needs chopstick 1 before chopstick 5.
+bob needs chopstick 2 before chopstick 1.
+carol needs chopstick 3 before chopstick 2.
+david needs chopstick 4 before chopstick 3.
+eve needs chopstick 5 before chopstick 4.
+
+% The state is [holders, served]. Each holder still has the first
+% chopstick. Taking the second, eating and releasing both is one action.
+chopstick S is held in H
+    if D is in H
+    and D needs chopstick S before chopstick R.
+
+removing D from H gives T
+    if H has D as head before T.
+
+removing D from H gives G
+    if H has E as head before T
+    and D is different from E
+    and removing D from T gives R
+    and G has E as head before R.
+
+[take, D] moves [H, F] to [G, F]
+    if D needs chopstick L before chopstick R
+    and it is not the case that D is in H
+    and it is not the case that D is in F
+    and it is not the case that chopstick L is held in H
+    and G has D as head before H.
+
+[eat, D] moves [H, F] to [G, E]
+    if D is in H
+    and D needs chopstick L before chopstick R
+    and it is not the case that chopstick R is held in H
+    and removing D from H gives G
+    and E has D as head before F.
+
+S has an enabled action
+    if an action moves S to a next state.
+
+[] of actions takes a state to the state.
+
+a list of actions takes S to F
+    if the list has an action as head before a rest
+    and the action moves S to N
+    and the rest of actions takes N to F.
+
+a schedule ends at S
+    if the schedule orders a list
+    and the list of actions takes [[], []] to S.
+
+a schedule serves N diners
+    if the schedule ends at [H, F]
+    and the length of F is N.
+
+a schedule ends with verdict everyone served
+    if the schedule serves 5 diners.
+
+% A prefix with unfinished diners is deadlocked exactly when none of
+% the diners can take a chopstick or eat.
+a schedule ends with verdict deadlock
+    if the schedule ends at [H, F]
+    and the length of F is N
+    and N < 5
+    and it is not the case that [H, F] has an enabled action.
+
+a schedule ends with verdict can continue
+    if the schedule ends at S
+    and S has an enabled action.
+
+scenario dinner is:
+    taking turns orders [[take, alice], [eat, alice], [take, bob], [eat, bob], [take, carol], [eat, carol],
+        [take, david], [eat, david], [take, eve], [eat, eve]].
+    everyone takes first orders [[take, alice], [take, bob], [take, carol], [take, david], [take, eve]].
+    one pickup orders [[take, alice]].
+
+    served expects answers ["taking turns serves 5 diners", "everyone takes first serves 0 diners", "one pickup serves 0 diners"].
+    verdicts expects answers ["taking turns ends with verdict everyone served",
+        "everyone takes first ends with verdict deadlock", "one pickup ends with verdict can continue"].
+
+query served is:
+    which schedule serves which number diners.
+
+query verdicts is:
+    which schedule ends with verdict which verdict.

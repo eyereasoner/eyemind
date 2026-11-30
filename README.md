@@ -13,7 +13,7 @@ program, a JavaScript library and a browser application.
 - [Playground](https://eyereasoner.github.io/eyemind/playground/): run any
   example or your own program in the browser, with its proof and check report.
 - [Examples](https://eyereasoner.github.io/eyemind/examples/): the
-  193 runnable programs, each with a card deck and saved conclusions; all but
+  200 runnable programs, each with a card deck and saved conclusions; all but
   the five streamed examples also save proofs and check reports.
 - [Specification](https://eyereasoner.github.io/eyemind/LS-SPEC): the
   language, the proof format and how a proof is checked.
@@ -296,25 +296,32 @@ LPS, s(CASP), decision tables and services are reported as unsupported. Every `n
 answers, as coverage: a wrong answer fails the run, a file that uses an
 unsupported feature is counted as not passed.
 
-For larger programs, try
+For more examples, try
 [British citizenship](https://eyereasoner.github.io/eyemind/examples/deck/british-citizenship-le),
 [GDPR breach notification](https://eyereasoner.github.io/eyemind/examples/deck/breach-notification-le),
 [international data transfers](https://eyereasoner.github.io/eyemind/examples/deck/data-transfers-le),
 [temporal policy conflicts](https://eyereasoner.github.io/eyemind/examples/deck/temporal-policy-conflicts-le),
+[evolving research evidence](https://eyereasoner.github.io/eyemind/examples/deck/research-evidence-le),
+[exoplanet validation](https://eyereasoner.github.io/eyemind/examples/deck/exoplanet-validation-le),
 the [right to erasure](https://eyereasoner.github.io/eyemind/examples/deck/right-to-erasure-le),
 [withdrawing from an online purchase](https://eyereasoner.github.io/eyemind/examples/deck/consumer-withdrawal-le),
 [inheritance without a will](https://eyereasoner.github.io/eyemind/examples/deck/intestate-succession-le),
 [library fines](https://eyereasoner.github.io/eyemind/examples/deck/library-fines-le),
 an [election tally](https://eyereasoner.github.io/eyemind/examples/deck/election-tally-le),
+a [three-out-of-five checklist](https://eyereasoner.github.io/eyemind/examples/deck/three-out-of-five-le),
 [ABO blood groups](https://eyereasoner.github.io/eyemind/examples/deck/blood-groups-le),
 [molar masses](https://eyereasoner.github.io/eyemind/examples/deck/molar-mass-le),
+[field nitrogen balance](https://eyereasoner.github.io/eyemind/examples/deck/field-nitrogen-balance-le),
 a [critical path](https://eyereasoner.github.io/eyemind/examples/deck/critical-path-le),
+a [Gray code counter](https://eyereasoner.github.io/eyemind/examples/deck/gray-code-counter-le),
 [Euclid's algorithm](https://eyereasoner.github.io/eyemind/examples/deck/euclid-le),
 [Euclid's algorithm in the complex plane](https://eyereasoner.github.io/eyemind/examples/deck/gaussian-integers-le),
 the [Pythagorean theorem](https://eyereasoner.github.io/eyemind/examples/deck/pythagoras-le),
+[Heron's formula](https://eyereasoner.github.io/eyemind/examples/deck/heron-theorem-le),
 the [fundamental theorem of algebra](https://eyereasoner.github.io/eyemind/examples/deck/fundamental-theorem-of-algebra-le),
 the [fundamental theorem of arithmetic](https://eyereasoner.github.io/eyemind/examples/deck/fundamental-theorem-of-arithmetic-le),
-[shortest paths](https://eyereasoner.github.io/eyemind/examples/deck/shortest-path-le) or
+[shortest paths](https://eyereasoner.github.io/eyemind/examples/deck/shortest-path-le),
+[dining philosophers](https://eyereasoner.github.io/eyemind/examples/deck/dining-philosophers-le) or
 [river-crossing plans](https://eyereasoner.github.io/eyemind/examples/deck/river-crossing-le).
 
 ### Logisch Nederlands

@@ -1,0 +1,93 @@
+% A fictional research team reviews whether reflective roofs lower peak
+% indoor temperatures. A pilot reports cooling, an independent replication
+% reports an unclear effect, and a correction reports cooling after a
+% thermometer calibration error is fixed. The assessments move from no
+% findings to preliminary support, mixed findings, and replicated support.
+% Shows dated evidence, negation to select the latest report per study,
+% and counts that update an assessment while preserving earlier reviews.
+
+the templates are:
+    *a date* is a review date,
+    *a report* records *a finding* for *a study* on *a date*,
+    *a study* has a report after *a date* as of *a date*,
+    *a report* supplies *a finding* for *a study* as of *a date*,
+    the count of studies reporting *a finding* as of *a date* is *a number*,
+    as of *a date* the hypothesis has assessment *an assessment*.
+
+the knowledge base cool roof research includes:
+
+% Each study has at most one report per publication date. A correction is
+% another report for the same study, available from its own date onward.
+a study has a report after a publication date as of a review date
+    if a report records a finding for the study on a later date
+    and the later date is after the publication date
+    and the later date is before or equal to the review date.
+
+a report supplies a finding for a study as of a review date
+    if the review date is a review date
+    and the report records the finding for the study on a publication date
+    and the publication date is before or equal to the review date
+    and it is not the case that
+        the study has a report after the publication date as of the review date.
+
+% Count studies using their selected report. The original and corrected
+% reports of the replication contribute a single finding at each review.
+the count of studies reporting a finding as of a date is a number
+    if the date is a review date
+    and the finding is in [cooling, unclear effect]
+    and the number is the count of each study such that
+        a report supplies the finding for the study as of the date.
+
+% These labels summarize the reports under this example's review policy.
+% The two studies are independent, and each is counted with equal weight.
+as of D the hypothesis has assessment no findings
+    if the count of studies reporting cooling as of D is 0
+    and the count of studies reporting unclear effect as of D is 0.
+
+as of D the hypothesis has assessment inconclusive findings
+    if the count of studies reporting cooling as of D is 0
+    and the count of studies reporting unclear effect as of D is U
+    and U > 0.
+
+as of D the hypothesis has assessment preliminary support
+    if the count of studies reporting cooling as of D is 1
+    and the count of studies reporting unclear effect as of D is 0.
+
+as of D the hypothesis has assessment mixed findings
+    if the count of studies reporting cooling as of D is C
+    and the count of studies reporting unclear effect as of D is U
+    and C > 0
+    and U > 0.
+
+as of D the hypothesis has assessment replicated support
+    if the count of studies reporting cooling as of D is C
+    and the count of studies reporting unclear effect as of D is 0
+    and C >= 2.
+
+scenario publication record is:
+    2026-01-31 is a review date.
+    2026-02-10 is a review date.
+    2026-03-10 is a review date.
+    2026-04-10 is a review date.
+
+    pilot report records cooling for roof pilot on 2026-02-10.
+    replication report records unclear effect for roof replication on 2026-03-10.
+    corrected report records cooling for roof replication on 2026-04-10.
+
+    assessments expects answers [
+        "as of 2026-01-31 the hypothesis has assessment no findings",
+        "as of 2026-02-10 the hypothesis has assessment preliminary support",
+        "as of 2026-03-10 the hypothesis has assessment mixed findings",
+        "as of 2026-04-10 the hypothesis has assessment replicated support"].
+    reports expects answers [
+        "pilot report supplies cooling for roof pilot as of 2026-02-10",
+        "pilot report supplies cooling for roof pilot as of 2026-03-10",
+        "replication report supplies unclear effect for roof replication as of 2026-03-10",
+        "pilot report supplies cooling for roof pilot as of 2026-04-10",
+        "corrected report supplies cooling for roof replication as of 2026-04-10"].
+
+query assessments is:
+    as of which date the hypothesis has assessment which assessment.
+
+query reports is:
+    which report supplies which finding for which study as of which date.

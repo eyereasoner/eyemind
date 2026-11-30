@@ -1,0 +1,58 @@
+% A review qualifies a submission when at least three of five named
+% criteria are met. The sample qualifies with exactly three, the complete
+% submission with five, and the near miss and empty submission fall short.
+% Shows a count over a fixed checklist, even when the record contains
+% extra criteria or has no matches.
+
+the templates are:
+    *a submission* is under review,
+    *a submission* meets criterion *a number*,
+    the checklist score of *a submission* is *a number*,
+    *a submission* qualifies.
+
+the knowledge base checklist review includes:
+
+% Enumerate just the five criteria the review uses. A criterion without
+% evidence that it was met makes no contribution to the count.
+the checklist score of a submission is a score
+    if the submission is under review
+    and the score is the count of each criterion such that
+        the criterion is in [1, 2, 3, 4, 5]
+        and the submission meets criterion the criterion.
+
+a submission qualifies
+    if the checklist score of the submission is S
+    and S >= 3.
+
+scenario checklist is:
+    sample is under review.
+    near miss is under review.
+    complete submission is under review.
+    empty submission is under review.
+
+    sample meets criterion 1.
+    sample meets criterion 3.
+    sample meets criterion 4.
+    sample meets criterion 6.
+    sample meets criterion 7.
+
+    near miss meets criterion 1.
+    near miss meets criterion 3.
+    near miss meets criterion 6.
+
+    complete submission meets criterion 1.
+    complete submission meets criterion 2.
+    complete submission meets criterion 3.
+    complete submission meets criterion 4.
+    complete submission meets criterion 5.
+
+    scores expects answers ["the checklist score of sample is 3",
+        "the checklist score of near miss is 2", "the checklist score of complete submission is 5",
+        "the checklist score of empty submission is 0"].
+    qualified expects answers ["sample qualifies", "complete submission qualifies"].
+
+query scores is:
+    the checklist score of which submission is which number.
+
+query qualified is:
+    which submission qualifies.

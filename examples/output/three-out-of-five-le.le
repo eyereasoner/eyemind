@@ -1,0 +1,9 @@
+% query scores with scenario checklist
+the checklist score of sample is 3.
+the checklist score of near miss is 2.
+the checklist score of complete submission is 5.
+the checklist score of empty submission is 0.
+
+% query qualified with scenario checklist
+sample qualifies.
+complete submission qualifies.

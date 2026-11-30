@@ -1,0 +1,88 @@
+% Four illustrative fields have different soil nitrogen, fertilizer,
+% loss rates and crop demand. The dry field falls below the target
+% band, the loam is within it, and two fields exceed it. The sandy
+% field has the highest modeled leaching index.
+% Shows a tolerance band with inclusive bounds, positive-part deficits
+% and surpluses, and a maximum over model results.
+
+the templates are:
+    *a field* starts with soil nitrogen *a number* and fertilizer *a number* with loss *a number* percent and demand *a number*,
+    *a field* has available nitrogen *a number* against demand *a number* in hundredths,
+    *a field* has deficit *a number* and surplus *a number* in hundredths,
+    *a field* has leaching index *a number* in ten thousandths,
+    *a field* has *a number* available nitrogen with deficit *a number* and surplus *a number* and leaching index *a number*,
+    *a field* has nitrogen status *a status*,
+    *a field* has the highest leaching index.
+
+the knowledge base nitrogen balance includes:
+
+% Soil, fertilizer and demand are whole kilograms of nitrogen per
+% hectare. Keep hundredths for exact comparison after applying loss.
+F has available nitrogen A against demand D in hundredths
+    if F starts with soil nitrogen S and fertilizer N with loss L percent and demand M
+    and A = (S + N) * (100 - L)
+    and D = 100 * M.
+
+F has deficit B and surplus E in hundredths
+    if F has available nitrogen A against demand D in hundredths
+    and P = D - A
+    and Q = A - D
+    and the maximum of P and 0 is B
+    and the maximum of Q and 0 is E.
+
+% This illustrative index weights surplus nitrogen by the loss fraction.
+F has leaching index I in ten thousandths
+    if F starts with soil nitrogen S and fertilizer N with loss L percent and demand D
+    and F has deficit B and surplus E in hundredths
+    and I = E * L.
+
+F has A available nitrogen with deficit B and surplus E and leaching index I
+    if F has available nitrogen W against demand D in hundredths
+    and F has deficit X and surplus Y in hundredths
+    and F has leaching index Z in ten thousandths
+    and A = W / 100
+    and B = X / 100
+    and E = Y / 100
+    and I = Z / 10000.
+
+% The target band is 90% to 110% of demand, with both ends included.
+F has nitrogen status under supplied
+    if F has available nitrogen A against demand D in hundredths
+    and 100 * A < 90 * D.
+
+F has nitrogen status balanced
+    if F has available nitrogen A against demand D in hundredths
+    and 100 * A >= 90 * D
+    and 100 * A <= 110 * D.
+
+F has nitrogen status over supplied
+    if F has available nitrogen A against demand D in hundredths
+    and 100 * A > 110 * D.
+
+F has the highest leaching index
+    if F has leaching index I in ten thousandths
+    and I is the maximum of each J such that
+        an other field has leaching index J in ten thousandths.
+
+scenario field budgets is:
+    dry field starts with soil nitrogen 40 and fertilizer 60 with loss 15 percent and demand 130.
+    loam field starts with soil nitrogen 50 and fertilizer 90 with loss 15 percent and demand 130.
+    high input field starts with soil nitrogen 60 and fertilizer 180 with loss 25 percent and demand 160.
+    sandy field starts with soil nitrogen 40 and fertilizer 240 with loss 40 percent and demand 150.
+
+    balances expects answers ["dry field has 85 available nitrogen with deficit 45 and surplus 0 and leaching index 0",
+        "loam field has 119 available nitrogen with deficit 11 and surplus 0 and leaching index 0",
+        "high input field has 180 available nitrogen with deficit 0 and surplus 20 and leaching index 5",
+        "sandy field has 168 available nitrogen with deficit 0 and surplus 18 and leaching index 7.2"].
+    statuses expects answers ["dry field has nitrogen status under supplied", "loam field has nitrogen status balanced",
+        "high input field has nitrogen status over supplied", "sandy field has nitrogen status over supplied"].
+    highest expects answers ["sandy field has the highest leaching index"].
+
+query balances is:
+    which field has which number A available nitrogen with deficit which number B and surplus which number E and leaching index which number I.
+
+query statuses is:
+    which field has nitrogen status which status.
+
+query highest is:
+    which field has the highest leaching index.

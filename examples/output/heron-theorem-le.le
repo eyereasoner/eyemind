@@ -1,0 +1,25 @@
+% query statuses with scenario side lengths
+right triangle has status proper.
+equilateral triangle has status proper.
+isosceles triangle has status proper.
+scalene triangle has status proper.
+fractional sides has status proper.
+collinear case has status degenerate.
+too long has status invalid.
+zero side has status invalid.
+
+% query areas with scenario side lengths
+right triangle has area 6.0 square units.
+equilateral triangle has area 0.4330127018922193 square units.
+isosceles triangle has area 12.0 square units.
+scalene triangle has area 26.832815729997478 square units.
+collinear case has area 0.0 square units.
+fractional sides has area 5.84605155211618 square units.
+
+% query checks with scenario side lengths
+right triangle passes the squared area check.
+equilateral triangle passes the squared area check.
+isosceles triangle passes the squared area check.
+scalene triangle passes the squared area check.
+collinear case passes the squared area check.
+fractional sides passes the squared area check.

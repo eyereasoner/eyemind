@@ -1,0 +1,6 @@
+% query traces with scenario counter runs
+full cycle produces [[0, 0, 1], [0, 1, 1], [0, 1, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]].
+intermittent clock produces [[0, 0, 1], [0, 0, 1], [0, 1, 1], [0, 1, 1], [0, 1, 0]].
+
+% query one bit with scenario counter runs
+full cycle changes one bit per step.

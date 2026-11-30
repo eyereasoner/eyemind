@@ -80,6 +80,7 @@ Each deck explains the result and links to the source and Playground.
 - [State transitions](https://eyereasoner.github.io/eyemind/examples/deck/state-transitions) (Logic Script) — Account balances from an ordered event log
 - [Stock across locations](https://eyereasoner.github.io/eyemind/examples/deck/inventory-srl) (SPARQL 1.2 RL) — Grouped stock records yield location counts, totals, minimums and maximums
 - [The critical path of a house build](https://eyereasoner.github.io/eyemind/examples/deck/critical-path-le) (Logical English) — The critical path of a house build: earliest and latest starts through a maximum and a minimum, slack and critical tasks
+- [Three out of five](https://eyereasoner.github.io/eyemind/examples/deck/three-out-of-five-le) (Logical English) — A checklist qualifies submissions that meet at least three of its five criteria and ignores extra criteria in the record
 - [When should the battery charge?](https://eyereasoner.github.io/eyemind/examples/deck/battery-dispatch) (Logic Script) — Cheapest four-slot battery schedule under energy and power limits
 - [Which tasks determine the launch date?](https://eyereasoner.github.io/eyemind/examples/deck/critical-path-schedule) (Logic Script) — Earliest task times and every critical predecessor in a launch schedule
 - [Which temperature evidence drives a quarantine?](https://eyereasoner.github.io/eyemind/examples/deck/cold-chain-recall) (Logic Script) — Conflicting temperature evidence, checkpoint filtering and a witnessed inspection task
@@ -116,6 +117,7 @@ Each deck explains the result and links to the source and Playground.
 
 - [Alternatives](https://eyereasoner.github.io/eyemind/examples/deck/alternatives) (Logic Script) — Alternative routes, disjunction and once
 - [Dijkstra](https://eyereasoner.github.io/eyemind/examples/deck/dijkstra) (Logic Script) — Dijkstra's shortest route over a cost-ordered queue, with every step checked
+- [Dining philosophers](https://eyereasoner.github.io/eyemind/examples/deck/dining-philosophers-le) (Logical English) — Three chopstick schedules replay to completion, circular deadlock or a state that can continue
 - [Eight queens](https://eyereasoner.github.io/eyemind/examples/deck/queens) (Logic Script) — Configurable N-queens search with diagonal constraints
 - [Four colours](https://eyereasoner.github.io/eyemind/examples/deck/four-color) (Logic Script) — Four-colouring the map of the European Union
 - [GPS: goal-driven routes](https://eyereasoner.github.io/eyemind/examples/deck/gps) (Logic Script) — Goal-driven parallel sequences: routes to a goal state within duration, cost, belief and comfort limits
@@ -146,7 +148,9 @@ Each deck explains the result and links to the source and Playground.
 - [Fit a line and explain when fitting fails](https://eyereasoner.github.io/eyemind/examples/deck/least-squares-regression) (Logic Script) — Straight-line fits from exact sufficient statistics, with explicit degenerate cases
 - [Gaussian integers](https://eyereasoner.github.io/eyemind/examples/deck/gaussian-integers-le) (Logical English) — Euclid's algorithm in the complex plane finds Gaussian greatest common divisors with Bézout coefficients and splits 1009 and 2029 into sums of two squares
 - [Goldbach](https://eyereasoner.github.io/eyemind/examples/deck/goldbach) (Logic Script) — Goldbach splits of every power of two up to 2^25
+- [Gray code counter](https://eyereasoner.github.io/eyemind/examples/deck/gray-code-counter-le) (Logical English) — A three-bit circuit traces a Gray code cycle, checks one-bit transitions and holds its state on low clock signals
 - [Group Inverse Uniqueness](https://eyereasoner.github.io/eyemind/examples/deck/group-inverse-uniqueness) (Logic Script) — Uniqueness of group inverses derived from the associativity, identity and inverse laws
+- [Heron's formula](https://eyereasoner.github.io/eyemind/examples/deck/heron-theorem-le) (Logical English) — Heron's formula computes areas from side lengths, distinguishes flat and invalid triples and checks a squared-area identity exactly
 - [Interval Relations](https://eyereasoner.github.io/eyemind/examples/deck/interval-relations) (Logic Script) — All thirteen interval relations and endpoint completion
 - [Kaprekar's 6174](https://eyereasoner.github.io/eyemind/examples/deck/kaprekar) (Logic Script) — Every four-digit Kaprekar routine reaches 6174 within seven steps
 - [Lists](https://eyereasoner.github.io/eyemind/examples/deck/lists) (Logic Script) — Concatenation, mapping and summation
@@ -221,6 +225,9 @@ Each deck explains the result and links to the source and Playground.
 - [Checking for a reviewed temperature](https://eyereasoner.github.io/eyemind/examples/deck/reviewed-measurement-rq) (SPARQL 1.2) — ASK checks whether an accepted review names a recorded temperature using an RDF 1.2 triple term
 - [Composed QUDT units](https://eyereasoner.github.io/eyemind/examples/deck/composed-units-qudt) (RDF) — QUDT composes units from factor units, prefixes and prefixed names, normalizes any dimension to SI and reports a currency
 - [Control System](https://eyereasoner.github.io/eyemind/examples/deck/control-system) (Logic Script) — Feedforward and nonlinear feedback commands for two actuators
+- [Evolving research evidence](https://eyereasoner.github.io/eyemind/examples/deck/research-evidence-le) (Logical English) — Dated study reports and a correction change the assessment of a cool-roof hypothesis while preserving what each earlier review could conclude
+- [Exoplanet validation](https://eyereasoner.github.io/eyemind/examples/deck/exoplanet-validation-le) (Logical English) — Four screening models compare fictional transit candidates and show how occurrence rates, false positives and stricter thresholds change verdicts
+- [Field nitrogen balance](https://eyereasoner.github.io/eyemind/examples/deck/field-nitrogen-balance-le) (Logical English) — Four fields get nitrogen budgets and tolerance-band verdicts, with a higher loss fraction giving the sandy field the largest modeled leaching index
 - [Leg Length Discrepancy](https://eyereasoner.github.io/eyemind/examples/deck/lldm) (Logic Script) — Leg length discrepancy measured from radiograph landmarks, with an alarm and its reason
 - [Local units with QUDT](https://eyereasoner.github.io/eyemind/examples/deck/local-units-qudt) (RDF) — Units added in the input: a local alias of a QUDT unit by owl:sameAs and a Réaumur scale QUDT lacks
 - [Molar masses](https://eyereasoner.github.io/eyemind/examples/deck/molar-mass-le) (Logical English) — Molar masses summed exactly from atomic weights, each element's share per mille, and the heaviest and lighter compounds

@@ -1,0 +1,85 @@
+% Heron's formula gives the area of a triangle from three side lengths.
+% Five proper triangles have positive areas, a collinear triple has
+% zero area, and impossible or nonpositive lengths have no area.
+% Shows exact integer classification for lengths given in tenths, the
+% square root for reported areas, and an exact check of the area identity.
+% Source: Heron of Alexandria, Metrica, book I, proposition 8.
+
+the templates are:
+    *a triangle* has sides *a number* by *a number* by *a number* in tenths,
+    *a triangle* has area product *a number*,
+    *a triangle* has status *a status*,
+    *a triangle* has area *a number* square units,
+    *a triangle* passes the squared area check.
+
+the knowledge base heron area includes:
+
+% Use twice the semiperimeter and twice each semiperimeter difference.
+% The product is 16 times the squared area for sides A, B and C.
+T has area product K
+    if T has sides A by B by C in tenths
+    and A > 0
+    and B > 0
+    and C > 0
+    and K = (A + B + C) * (B + C - A) * (C + A - B) * (A + B - C).
+
+% For positive lengths at most one difference can be nonpositive.
+T has status proper
+    if T has area product K
+    and K > 0.
+
+T has status degenerate
+    if T has area product 0.
+
+T has status invalid
+    if T has sides A by B by C in tenths
+    and it is not the case that
+        T has area product K
+        and K >= 0.
+
+% Take the square root, undo the factor of four and convert square
+% tenths of a unit into square units.
+T has area A square units
+    if T has area product K
+    and K >= 0
+    and A = sqrt(K) / 400.
+
+% Compare the product with the equivalent polynomial in the squares
+% of the sides. The check uses exact integers before taking a root.
+T passes the squared area check
+    if T has sides A by B by C in tenths
+    and T has area product K
+    and K >= 0
+    and X = A * A
+    and Y = B * B
+    and Z = C * C
+    and K = 2 * (X * Y + Y * Z + Z * X) - (X * X + Y * Y + Z * Z).
+
+scenario side lengths is:
+    right triangle has sides 30 by 40 by 50 in tenths.
+    equilateral triangle has sides 10 by 10 by 10 in tenths.
+    isosceles triangle has sides 50 by 50 by 60 in tenths.
+    scalene triangle has sides 70 by 80 by 90 in tenths.
+    collinear case has sides 10 by 20 by 30 in tenths.
+    fractional sides has sides 25 by 47 by 51 in tenths.
+    too long has sides 10 by 20 by 40 in tenths.
+    zero side has sides 0 by 20 by 20 in tenths.
+
+    statuses expects answers ["right triangle has status proper", "equilateral triangle has status proper",
+        "isosceles triangle has status proper", "scalene triangle has status proper", "fractional sides has status proper",
+        "collinear case has status degenerate", "too long has status invalid", "zero side has status invalid"].
+    areas expects answers ["right triangle has area 6.0 square units", "equilateral triangle has area 0.433013 square units",
+        "isosceles triangle has area 12.0 square units", "scalene triangle has area 26.832816 square units",
+        "collinear case has area 0.0 square units", "fractional sides has area 5.846052 square units"].
+    checks expects answers ["right triangle passes the squared area check", "equilateral triangle passes the squared area check",
+        "isosceles triangle passes the squared area check", "scalene triangle passes the squared area check",
+        "collinear case passes the squared area check", "fractional sides passes the squared area check"].
+
+query statuses is:
+    which triangle has status which status.
+
+query areas is:
+    which triangle has area which number square units.
+
+query checks is:
+    which triangle passes the squared area check.
