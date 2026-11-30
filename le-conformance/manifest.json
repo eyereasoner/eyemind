@@ -36,8 +36,8 @@
   },
   {
     "file": "08-comparisons-and-functions.js",
-    "spec": "LE-SPEC.arithmetic-comparisons-and-built-in-templates",
-    "topic": "Comparison truth tables, term equality and arithmetic functions"
+    "spec": "LE-SPEC.arithmetic-comparisons-and-built-in-templates, LE-SPEC.output",
+    "topic": "Comparison truth tables, term equality, arithmetic functions and call answers"
   },
   {
     "file": "09-calendar.js",

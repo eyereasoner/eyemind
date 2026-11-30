@@ -163,6 +163,11 @@ for (const [call, expected] of [
   ['fmod(-7, 3)', '-1.0'], ['copysign(2, -1)', '-2.0'],
   ['gcd(24, 18, 30)', '6'], ['lcm(2, 3, 4)', '12'],
 ]) calculation(comparisons, `arithmetic function: ${call}`, call, expected);
+add(comparisons, 'output', 'an answer keeps a call bracket attached to its function name', [
+  'the templates are: the computation of *a function*(*a first number*, *a second number*) gives *a result*.',
+  'the knowledge base test includes: the computation of add(A, B) gives R if R = A + B.',
+  'query q is: the computation of add(2, 3) gives which result.',
+], ['% query q', 'the computation of add(2, 3) gives 5.']);
 
 const dates = '09-calendar.js';
 const datePairs = [

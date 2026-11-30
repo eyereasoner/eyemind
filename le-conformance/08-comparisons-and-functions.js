@@ -1479,3 +1479,15 @@ conformance("arithmetic function: lcm(2, 3, 4)", [
   stderr("empty"),
   stdout(["% query q","the result is 12."]),
 ])
+
+conformance("an answer keeps a call bracket attached to its function name", [
+  spec("LE-SPEC.output"),
+  args("program.le"),
+  file("program.le", [
+    "the templates are: the computation of *a function*(*a first number*, *a second number*) gives *a result*.",
+    "the knowledge base test includes: the computation of add(A, B) gives R if R = A + B.",
+    "query q is: the computation of add(2, 3) gives which result.",
+  ]),
+  stderr("empty"),
+  stdout(["% query q","the computation of add(2, 3) gives 5."]),
+])
