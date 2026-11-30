@@ -10,6 +10,14 @@ Not every unit is in QUDT, let alone in eyemind's offline catalog, but most
 can be composed from units that are. Can readings in such units still be
 normalized to SI?
 
+## Historical background
+
+SI expresses derived units by combining base units with prefixes and powers.
+QUDT encodes unit dimensions and conversions so that software can use that
+structure too. The example carries the factors through a conversion, including
+units whose combination encodes a rate or a density.
+[BIPM, the International System of Units](https://www.bipm.org/en/measurement-units/) · [QUDT overview](https://www.qudt.org/pages/QUDToverviewPage.html)
+
 ## What we tell eyemind
 
 The readings use nanograms per cubic metre, composed with

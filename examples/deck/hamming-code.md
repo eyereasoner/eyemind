@@ -22,6 +22,17 @@ original four data bits?**
 
 ---
 
+## Historical background
+
+In 1950 Richard Hamming published a systematic way to use parity checks to
+locate and repair a single erroneous bit. The seven-position code in this
+example uses the position number to decide which of the three parity checks a
+bit participates in. A flipped bit changes exactly the checks that encode its
+position.
+[Hamming, Error Detecting and Error Correcting Codes](https://doi.org/10.1002/j.1538-7305.1950.tb00463.x)
+
+---
+
 ## What we tell eyemind
 
 Each check adds the bits at its positions and takes the remainder after

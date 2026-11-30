@@ -10,16 +10,25 @@
 
 The Riemann zeta function is ζ(s) = 1 + 1/2ˢ + 1/3ˢ + …, a series that
 converges for real part greater than 1, continued to the whole complex plane.
-Euler found its values at the even integers, ζ(2) = π²/6 among them. Riemann
-linked its zeros to the distribution of the primes in 1859, and conjectured
-that every zero in the strip between real parts 0 and 1, the nontrivial
-zeros, has real part ½. That is the Riemann hypothesis.
+The Riemann hypothesis says that every zero in the strip between real parts
+0 and 1, the nontrivial zeros, has real part ½.
 
 What can a program establish about ζ, exactly and numerically? This example
 continues the [complex numbers](https://eyereasoner.github.io/eyemind/examples/deck/complex)
 and [polynomial roots](https://eyereasoner.github.io/eyemind/examples/deck/polynomial)
 examples, from roots of polynomials to zeros of a function defined by a
 series.
+
+---
+
+## Historical background
+
+Euler studied reciprocal power sums, including the result ζ(2) = π²/6.
+Riemann's 1859 memoir extended the analysis to complex arguments and linked
+the zeros to the distribution of primes. The program combines exact
+evaluations in Euler's tradition with Peter Borwein's numerical series for
+evaluating the function at complex points.
+[Riemann's manuscript](https://www.claymath.org/collections/riemanns-1859-manuscript/) · [Borwein, An Efficient Algorithm for the Riemann Zeta Function](https://www.cecm.sfu.ca/~pborwein/PAPERS/papers.html#2000)
 
 ---
 

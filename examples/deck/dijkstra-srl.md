@@ -12,6 +12,16 @@ Which supplied candidates have the least cost among routes with the same endpoin
 
 ---
 
+## Historical background
+
+Dijkstra's 1959 shortest-path paper constructs distances by settling vertices
+in order of tentative distance. The question here begins later, once a set of
+candidate routes is supplied. A rule can pick the least-cost members of that
+set by testing whether any supplied candidate beats them.
+[Dijkstra's original paper](https://www.cs.utexas.edu/~EWD/ewd08xx/EWD841a.PDF)
+
+---
+
 ## What the program says
 
 `dijkstra-srl.srl`:

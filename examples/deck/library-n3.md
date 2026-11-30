@@ -13,6 +13,16 @@ has borrowed which title, and which loans are overdue on 28 November 2026?
 
 ---
 
+## Historical background
+
+RDF's original W3C Recommendation in 1999 paired the graph model with an XML
+syntax. JSON-LD became a W3C Recommendation in 2014, giving the same kind of
+linked data a JSON representation. The catalog and the loans here use those
+two approaches and can be joined once both are read into RDF.
+[Original RDF Model and Syntax](https://www.w3.org/TR/1999/REC-rdf-syntax-19990222/) · [W3C, JSON-LD Recommendation announcement](https://www.w3.org/news/2014/json-ld-is-a-w3c-recommendation/)
+
+---
+
 ## What the program says
 
 `data/library-n3.rdf` describes three books, each with a title in its own

@@ -19,6 +19,16 @@ right?**
 
 ---
 
+## Historical background
+
+Édouard Lucas published the Tower of Hanoi puzzle in 1883 under the name N.
+Claus de Siam. The associated temple story was part of the presentation. The
+puzzle's repeatable move of a smaller tower is the recursion that the program
+spells out.
+[A historical tour of binary and tours](https://library.slmath.org/books/Book70/files/1007.pdf)
+
+---
+
 ## The trick: think smaller
 
 To move a stack of N disks from one peg to another:

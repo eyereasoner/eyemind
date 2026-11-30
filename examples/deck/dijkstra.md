@@ -28,6 +28,16 @@ cost more.
 
 ---
 
+## Historical background
+
+Edsger W. Dijkstra published his shortest-path procedure in 1959, alongside a
+procedure for finding a minimum spanning tree. The shortest-path procedure
+fixes the distance to one vertex at a time. This example keeps the route with
+its distance so that the proof can reconstruct the settled paths.
+[Dijkstra, A Note on Two Problems in Connexion with Graphs](https://www.cs.utexas.edu/~EWD/ewd08xx/EWD841a.PDF)
+
+---
+
 ## What we tell eyemind: the map
 
 ```js

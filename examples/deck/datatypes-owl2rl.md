@@ -8,6 +8,14 @@
 
 Can two numeric spellings denote the same value, and can a range assertion make 129 a byte?
 
+## Historical background
+
+XML Schema standardized datatypes with distinct lexical and value spaces. OWL
+2 carried that distinction into its rules for RDF literals. The examples here
+show how two written forms can represent one value and why a value outside a
+datatype's range can cause a conflict.
+[W3C, XML Schema Part 2](https://www.w3.org/TR/xmlschema-2/) · [OWL 2 RL datatype rules](https://www.w3.org/TR/owl2-profiles/#Reasoning_in_OWL_2_RL_and_RDF_Graphs_using_Rules)
+
 ## What we tell eyemind
 
 The catalog uses integer and decimal lexical forms and a property with byte range. An AllDifferent list names the two catalog items. The rules follow [W3C OWL 2 Profiles](https://www.w3.org/TR/owl2-profiles/#Reasoning_in_OWL_2_RL_and_RDF_Graphs).

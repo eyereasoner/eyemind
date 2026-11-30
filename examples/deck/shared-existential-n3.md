@@ -14,6 +14,16 @@ same unnamed individual. Does eyemind keep that witness shared?
 
 ---
 
+## Historical background
+
+Notation3's original design allowed formulas and explicit quantification in
+the same document. Declaring a witness at document scope lets several
+statements refer to that same unknown individual. The example uses a universal
+rule to show the difference scope makes to witness identity.
+[W3C Team Submission, Notation3](https://www.w3.org/TeamSubmission/n3/)
+
+---
+
 ## What the N3 says
 
 ```n3

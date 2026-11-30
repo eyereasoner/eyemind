@@ -25,6 +25,16 @@ describes the idea.
 
 ---
 
+## Historical background
+
+SHACL and the SOSA vocabulary both appeared in W3C Recommendations in 2017. A
+shape can describe what sensor data arrives and which parts a consumer asks
+for. Here those descriptions are also used to prepare the inference before the
+first message.
+[W3C, 2017 SHACL Recommendation](https://www.w3.org/TR/2017/REC-shacl-20170720/) · [2017 Semantic Sensor Network Ontology](https://www.w3.org/TR/vocab-ssn-2017/)
+
+---
+
 ## What we tell eyemind
 
 `shape-planning-owl2rl.ttl` is the ontology: four SOSA domains and ranges and

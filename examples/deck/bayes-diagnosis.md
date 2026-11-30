@@ -18,6 +18,16 @@ every number it used?**
 
 ---
 
+## Historical background
+
+Thomas Bayes's essay on inverse probability was published in 1763 after his
+death, communicated by Richard Price. Its question was how observations can
+inform an unknown probability. The printer example uses the modern discrete
+form to weigh possible causes against two observed symptoms.
+[Bayes, An Essay towards Solving a Problem in the Doctrine of Chances](https://doi.org/10.1098/rstl.1763.0053)
+
+---
+
 ## The idea: weigh each explanation
 
 This is *Bayes' rule*, a standard way to update beliefs with evidence:

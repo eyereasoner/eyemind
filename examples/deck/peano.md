@@ -8,14 +8,23 @@
 
 ## The question
 
-Can you do arithmetic without digits? In 1889 Giuseppe Peano showed that all
-natural numbers can be built from just two things: **zero**, and **the next
-number after** (the *successor*). Addition, multiplication and factorial can
-then be defined by a few rules, with no calculator at all.
+Can you do arithmetic using only **zero** and **the next number after**
+(the *successor*)? Addition, multiplication and factorial can then be
+defined by a few rules, with no calculator at all.
 
 - **In how many ways can 3 be split into two numbers that add up to it?**
 - **What is (1 × 2) + 3, and what is its factorial?** (The factorial of 5,
   written 5!, is 5 × 4 × 3 × 2 × 1.)
+
+---
+
+## Historical background
+
+Giuseppe Peano's 1889 Arithmetices principia presented axioms for arithmetic
+with a starting number, a successor operation, and induction. The program uses
+successor terms beginning at zero, so a rule can reduce a calculation to one
+on the predecessor.
+[Peano's original text](https://books.google.com/books?id=z80GAAAAYAAJ)
 
 ---
 

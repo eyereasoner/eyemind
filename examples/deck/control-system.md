@@ -25,6 +25,16 @@ The formulas and constants are illustrative, not taken from a real machine.
 
 ---
 
+## Historical background
+
+James Clerk Maxwell's 1868 paper On Governors analyzed how a mechanism senses
+and corrects changes in speed. It is an early mathematical treatment of
+feedback. This example pairs a feedback command with a feedforward command
+that uses a measured disturbance.
+[Maxwell, On Governors](https://www.damtp.cam.ac.uk/user/gold/pdfs/teaching/old_literature/Maxwell1868.pdf)
+
+---
+
 ## What we tell eyemind
 
 First the readings, as facts (the program has a few more that no rule uses):

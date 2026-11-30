@@ -12,6 +12,16 @@ Can display labels preserve Arabic and English writing directions?
 
 ---
 
+## Historical background
+
+JSON-LD 1.1 introduced explicit base direction so a string could carry a
+display direction alongside its language. RDF 1.2 added directional
+language-tagged strings to the graph model itself. The example checks that the
+direction survives a rule that passes a label through to a display value.
+[W3C, JSON-LD 1.1](https://www.w3.org/TR/json-ld11/#base-direction) · [W3C, RDF 1.2 Concepts and Abstract Data Model](https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261111/)
+
+---
+
 ## What the program says
 
 `data/directional-language-n3.ttl`:

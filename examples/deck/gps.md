@@ -20,6 +20,17 @@ Jos De Roo, not satellite navigation.
 
 ---
 
+## Historical background
+
+Newell, Shaw and Simon's 1959 General Problem Solver looked for operations
+that could close the gap between a current state and a goal. Jos De Roo's
+Goal-driven Parallel Sequences likewise plans through state changes. In the
+road example each action also contributes to the duration, cost, belief and
+comfort of the route.
+[Newell, Shaw and Simon, Report on a General Problem-Solving Program](https://people.csail.mit.edu/brooks/idocs/GPS1959.pdf)
+
+---
+
 ## What we tell eyemind: the map
 
 Four possible drives, each written like this:

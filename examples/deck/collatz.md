@@ -21,6 +21,16 @@ every move?**
 
 ---
 
+## Historical background
+
+The iteration is usually associated with Lothar Collatz and has circulated
+under several names, including the 3x + 1 problem. Its simple rule produces
+trajectories of very different lengths. The example follows those
+trajectories from twenty small starting values.
+[Jeffrey Lagarias, The 3x + 1 Problem and Its Generalizations](https://web.williams.edu/Mathematics/sjmiller/public_html/372Fa15/addcomments/Lagarias_3x%2B1AndItsGeneralizations.pdf)
+
+---
+
 ## What we tell eyemind
 
 ```js

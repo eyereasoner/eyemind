@@ -16,6 +16,16 @@ whose three numbers share no common factor, does Euclid's formula give?
 
 ---
 
+## Historical background
+
+Book I of Euclid's Elements gives the geometric relationship between the
+squares on the three sides and then proves its converse. Those two directions
+underlie the program's right-angle test. The rule generating triples follows
+the construction in the lemma to Book X, Proposition 29.
+[Euclid's Elements, Book I, Proposition 47](https://mathcs.clarku.edu/~djoyce/elements/bookI/propI47.html) · [Book X, Proposition 29](https://mathcs.clarku.edu/~djoyce/elements/bookX/propX29.html)
+
+---
+
 ## What we tell eyemind
 
 A triangle is a sentence such as `t5 has sides 2 and 3 and longest side 4.` Three

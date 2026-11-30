@@ -12,9 +12,15 @@ Jo's father Bob is supplied, while Ann has no supplied father. Can the
 rules keep Bob, generate one father for Ann, and avoid incorrectly flagging
 two fathers for Jo?
 
-This is a Skolem IRI adaptation of L8-L11 of N. Küchenmeister, A. Ivliev,
-D. Arndt and M. Krötzsch, "Stratified Negation in RDF Rules: A Correct
-Approach" (arXiv:2607.28778).
+---
+
+## Historical background
+
+The 2026 paper on chain stratification examines how chase procedures interact
+with missing information. The restricted chase asks whether a rule's
+conclusion already has a witness. This example adapts rules L8–L11 of the
+paper using Skolem IRIs. The known father illustrates why reuse matters.
+[Küchenmeister, Ivliev, Arndt and Krötzsch, Stratified Negation in RDF Rules](https://arxiv.org/abs/2607.28778)
 
 ---
 

@@ -12,6 +12,15 @@ gas mark that nobody described. When a unit is not in QUDT, or not under the
 name the data uses, can eyemind still normalize the readings with the unit
 descriptions the data itself gives?
 
+## Historical background
+
+Before the modern SI, thermometer makers used several scales. Daniel Gabriel
+Fahrenheit reported experiments on boiling liquids to the Royal Society in
+1724, and René-Antoine Ferchault de Réaumur presented his thermometer in 1730.
+A conversion has to preserve each scale's own step size and zero, which is why
+the unit descriptions carry both a multiplier and an offset.
+[Fahrenheit's paper, Royal Society archive](https://makingscience.royalsociety.org/items/clp_6_68/paper-experimenta-circa-gradum-caloris-liquorum-nonnullorum-ebullientium-instituta-experiments-on-boiling-liquids-by-daniel-gabriel-fahrenheit) · [Réaumur's memoir, Mercure de France](https://bureaudumercure.org/mercure/element/text/2548538)
+
 ## What we tell eyemind
 
 Two kinds of unit description, in the same Turtle file as the readings:

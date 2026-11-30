@@ -13,6 +13,15 @@ deterministically and use the same names in later inferences?
 
 ---
 
+## Historical background
+
+RDF 1.1 described when a fresh IRI can stand in for a blank node. Giving a
+witness an identifier lets another statement refer to it. The example uses
+that pattern for the mother witness and the link back to the child.
+[RDF 1.1 Concepts, replacing blank nodes with IRIs](https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-skolemization)
+
+---
+
 ## What the N3 says
 
 ```n3

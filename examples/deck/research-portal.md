@@ -18,12 +18,22 @@ Two different questions decide whether a planned session may go ahead:
 2. **The portal page also places a cookie or tracker on the visitor's device.
    Is that allowed, and does it need the visitor's consent?**
 
-The second question is about to get new rules: the European Commission's
-**Digital Omnibus proposal** (19 November 2025) would change them. So we ask
-both questions twice: under the rules **today** and under the **proposal**.
+The example asks both questions under the **baseline rules** and under the
+European Commission's **Digital Omnibus proposal**.
 
-**For each session, may it go ahead today, may it go ahead under the
-proposal, and what exactly would the proposal change?**
+**For each session, may it go ahead under the baseline rules, may it go
+ahead under the proposal, and what would the proposal change?**
+
+---
+
+## Historical background
+
+The ePrivacy Directive established rules on access to information in a user's
+terminal equipment. The Commission's 19 November 2025 Digital Omnibus proposal
+revisited those rules alongside changes to other digital legislation. The
+portal example uses a fixed baseline and the text of that proposal for its
+comparison.
+[ePrivacy Directive](https://eur-lex.europa.eu/eli/dir/2002/58/2009-12-19) · [Digital Omnibus proposal, COM(2025) 837](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52025PC0837)
 
 ---
 

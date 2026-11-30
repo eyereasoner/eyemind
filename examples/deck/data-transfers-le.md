@@ -19,6 +19,17 @@ special category of data. Which transfers may go ahead?
 
 ---
 
+## Historical background
+
+The GDPR succeeded the 1995 Data Protection Directive and set out the transfer
+framework in Chapter V. The Court of Justice's 2020 Schrems II judgment
+invalidated the Privacy Shield decision and examined the safeguards required
+when using standard contractual clauses. Checking the destination and the
+safeguards separately is meaningful in that setting.
+[GDPR, Chapter V](https://eur-lex.europa.eu/eli/reg/2016/679/oj) · [Court of Justice, C-311/18](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=celex%3A62018CJ0311)
+
+---
+
 ## What we tell eyemind
 
 Each basis is a rule. The US decision, the Data Privacy Framework, covers only

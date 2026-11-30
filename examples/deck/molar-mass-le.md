@@ -16,6 +16,16 @@ heaviest, and which weigh less than water?
 
 ---
 
+## Historical background
+
+The mole became an SI base unit in 1971. Since 2019 its definition has fixed
+the number of entities in a mole through the Avogadro constant. The example
+uses the related calculation of molar mass, adding the contributions of the
+atoms counted in a formula.
+[BIPM, history of the mole](https://www.bipm.org/en/history-si/mole)
+
+---
+
 ## What we tell eyemind
 
 A formula is a set of sentences such as `glucose has 6 atoms of carbon.` The

@@ -22,6 +22,17 @@ This program uses both, one inside the other.
 
 ---
 
+## Historical background
+
+Early logic programming gave the same clauses both a declarative meaning and
+an operational reading as goals to prove. Van Emden and Kowalski's 1976 paper
+connected those readings to fixed-point semantics. This example puts both
+directions to work by calling a backward definition from the body of a forward
+rule.
+[Van Emden and Kowalski, The Semantics of Predicate Logic as a Programming Language](https://www.doc.ic.ac.uk/~rak/papers/kowalski-van_emden.pdf)
+
+---
+
 ## What we tell eyemind
 
 One definition and one rule:

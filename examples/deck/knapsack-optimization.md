@@ -29,6 +29,16 @@ The weights and values are illustrative scores, not real measurements.
 
 ---
 
+## Historical background
+
+The 0/1 knapsack problem became a standard model in discrete optimization.
+Early work by George Dantzig considered problems where the quantities must be
+discrete, a distinction that matters here because an item has to be taken
+whole. The example compares combinations of such choices.
+[Dantzig, Discrete-Variable Extremum Problems](https://doi.org/10.1287/opre.5.2.266)
+
+---
+
 ## What we tell eyemind: the data
 
 ```js

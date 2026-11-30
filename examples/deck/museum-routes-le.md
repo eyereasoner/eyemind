@@ -11,6 +11,14 @@ courtyard or the gallery. Both can lead to the west hall, while the courtyard
 can also lead to the east hall and the gallery can also lead to the atrium.
 Does every possible route give Alex access to the exhibit?
 
+## Historical background
+
+Proof by cases is one of the inference forms formalized in Gentzen's natural
+deduction. A routing decision gives it a practical reading. Each allowed
+branch has to lead to the exhibit before the rules can guarantee that a pass
+is sufficient.
+[Gentzen, Untersuchungen über das logische Schließen I](https://geodesic.mathdoc.fr/item/MZ_1935__39_168546/)
+
 ## What we tell eyemind
 
 The three route rules conclude sentences such as `the entrance leads to the

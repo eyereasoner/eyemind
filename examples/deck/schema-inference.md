@@ -20,6 +20,16 @@ to the statements it came from.
 
 ---
 
+## Historical background
+
+W3C's RDF Schema work gave Web vocabularies standard terms for subclass,
+subproperty, domain, and range relationships. Rules can read those schema
+statements directly from the graph. The four types of rule in this example
+demonstrate the inferences such a vocabulary can support.
+[W3C, RDF Schema](https://www.w3.org/TR/2014/REC-rdf-schema-20140225/)
+
+---
+
 ## Four kinds of schema statement
 
 - **Subclass**: every member of one category is in another. Every cat is a

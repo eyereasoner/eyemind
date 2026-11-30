@@ -4,8 +4,6 @@
 
 [delfour.js](https://github.com/eyereasoner/eyemind/blob/main/examples/delfour.js) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/delfour.js) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/delfour.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/delfour.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=delfour)
 
-The scenario is the one Ruben Verborgh describes in [*Inside the insight economy*](https://ruben.verborgh.org/blog/2025/08/12/inside-the-insight-economy/).
-
 ---
 
 ## The question
@@ -18,6 +16,17 @@ lower-sugar alternative. But the store should not learn the medical fact.
 - **May this scanner, in this store, use what the phone shares, for this purpose, right now?**
 - **How much sugar does the scanned product have, and where is a better choice?**
 - **Was the sensitive condition really kept out of what was shared?**
+
+---
+
+## Historical background
+
+Ruben Verborgh presented the Delfour supermarket scenario in August 2025 to
+illustrate an economy built around sharing insights. A shopper's device can
+derive a need from private data and pass on a limited instruction. The example
+turns that idea into a rulebook for checking who can use the instruction and
+under what conditions.
+[Verborgh, Inside the Insight Economy](https://ruben.verborgh.org/blog/2025/08/12/inside-the-insight-economy/)
 
 ---
 

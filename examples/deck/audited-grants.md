@@ -21,6 +21,17 @@ and hoping both agree with what the decision engine actually did.
 
 ---
 
+## Historical background
+
+Andrew Appel and Edward Felten's 1999 work on proof-carrying authentication
+proposed sending a proof with an access request for the receiving system to
+verify. The grant scenario uses proof documents for a related purpose. It lets
+an auditor inspect the premises behind a decision and reason over the checking
+result.
+[Appel and Felten, Proof-Carrying Authentication](https://collaborate.princeton.edu/en/publications/proof-carrying-authentication/)
+
+---
+
 ## One language, all the way down
 
 In eyemind the rules, the data, the conclusions, the proof and the check report

@@ -21,6 +21,15 @@ thousand steps be shown and checked?**
 
 ---
 
+## Historical background
+
+Deep Taxonomy was developed for WellnessRules and reused in research on rule
+reasoning. At 1,000 levels the test keeps the same one-fact starting point
+while extending the chain the proof has to follow.
+[History of the Deep Taxonomy benchmark](https://eyereasoner.github.io/eyemind/examples/deck/deep-taxonomy-10)
+
+---
+
 ## A benchmark, at five sizes
 
 This is the *deep-taxonomy benchmark*, a standard stress test for reasoners.

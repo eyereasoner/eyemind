@@ -12,6 +12,16 @@ Which asserted statement has both an identified source and a recorded date?
 
 ---
 
+## Historical background
+
+RDF 1.2 developed a compact syntax for writing an asserted triple and its
+annotation together. A reifier identifies the statement for the purposes of
+attaching facts such as a speaker or date. This example follows that
+connection back to the triple being annotated.
+[W3C, RDF 1.2 Turtle](https://www.w3.org/TR/2026/WD-rdf12-turtle-20261105/)
+
+---
+
 ## What the program says
 
 `data/annotation-n3.ttl`:

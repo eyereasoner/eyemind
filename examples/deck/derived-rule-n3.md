@@ -12,6 +12,16 @@ Who may read the report when the membership policy is active?
 
 ---
 
+## Historical background
+
+In the Notation3 submission, antecedents and consequents of implications are
+themselves formulas. Formulas can contain implications too, so an enabled
+policy can yield a rule. This deck uses that structure to give the policy an
+effect on later membership inferences.
+[W3C Team Submission, Notation3](https://www.w3.org/TeamSubmission/n3/)
+
+---
+
 ## What the program says
 
 `derived-rule-n3.n3`:

@@ -11,14 +11,23 @@
 A **prime** is a whole number greater than 1 that only 1 and itself divide:
 2, 3, 5, 7, 11, …
 
-In 1742 Christian Goldbach guessed that **every even number greater than 2 is
-the sum of two primes**: 8 = 3 + 5, 16 = 3 + 13. Nobody has proved it yet,
-but nobody has found an exception either.
+Goldbach's conjecture says that **every even number greater than 2 is
+the sum of two primes**, as in 8 = 3 + 5 and 16 = 3 + 13. It remains open.
 
 This example tests it on every power of two from 4 = 2² to 2²⁵ = 33,554,432.
 
 **Does each of these 24 numbers split into two primes, and what is the split
 whose smaller prime is as small as possible?**
+
+---
+
+## Historical background
+
+In their 1742 correspondence, Goldbach and Euler discussed expressing integers
+as sums of primes. Euler gave the even-number formulation used here. The
+correspondence sometimes counted 1 as prime, and the modern statement uses
+the convention that primes start at 2.
+[Euler–Goldbach correspondence, Euler Archive](https://scholarlycommons.pacific.edu/euler-works/788/)
 
 ---
 

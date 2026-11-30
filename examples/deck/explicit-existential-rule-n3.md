@@ -13,6 +13,17 @@ give each a deterministically named mother?
 
 ---
 
+## Historical background
+
+Notation3's quantifiers originally let rule authors mark universal variables
+and existential witnesses in formulas. RDF 1.1 also described using fresh
+Skolem IRIs when applications need an identifier in place of a blank node.
+This example combines explicit scope with a computed identifier for each
+witness.
+[W3C Team Submission, Notation3](https://www.w3.org/TeamSubmission/n3/) · [RDF 1.1 Concepts, replacing blank nodes with IRIs](https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-skolemization)
+
+---
+
 ## What the N3 says
 
 ```n3

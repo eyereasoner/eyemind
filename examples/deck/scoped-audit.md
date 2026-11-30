@@ -17,6 +17,16 @@ A consent written in one record must not count for another.
 
 ---
 
+## Historical background
+
+The closed-world assumption, discussed in Reiter's work on databases,
+interprets an unsuccessful proof in relation to a body of known facts. The
+audit example uses separate bodies of facts for each graph. An absence in one
+graph has significance for the audit of that graph.
+[Reiter, On Closed World Data Bases](https://www.cs.ubc.ca/tr/1977/tr-77-16)
+
+---
+
 ## What we tell eyemind
 
 Each record is a *graph*: a bundle of simple statements (triples, written

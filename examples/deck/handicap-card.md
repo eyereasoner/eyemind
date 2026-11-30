@@ -17,6 +17,16 @@ These are illustrative criteria, not the eligibility rules of a jurisdiction.
 
 ---
 
+## Historical background
+
+ODRL began as a language for expressing rights and duties over digital assets.
+W3C's 2018 Recommendation describes an information model usable for policies
+in a range of settings. This fictional office uses its permission and
+prohibition terms to make an administrative conflict explicit.
+[ODRL 1.1 submission](https://www.w3.org/TR/odrl/) · [W3C, ODRL 2.2](https://www.w3.org/TR/odrl-model/)
+
+---
+
 ## What we tell eyemind
 
 The single input contains two ODRL policies, two candidate requests and the

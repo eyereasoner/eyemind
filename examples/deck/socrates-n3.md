@@ -12,6 +12,16 @@ What follows when Socrates is human and humans are mortal?
 
 ---
 
+## Historical background
+
+The Socrates syllogism makes a compact test of a modern vocabulary for
+describing classes. RDF Schema gave subclass links a standard meaning for the
+Web. The example expresses the inference as an N3 rule and uses the same class
+relation for humans and mortals.
+[W3C, RDF Schema](https://www.w3.org/TR/2014/REC-rdf-schema-20140225/)
+
+---
+
 ## What the program says
 
 `socrates-n3.n3`:

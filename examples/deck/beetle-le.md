@@ -9,6 +9,13 @@
 The beetle is a car, and every car is green or blue. Green things are
 beautiful, and blue things are beautiful. Is the beetle beautiful?
 
+## Historical background
+
+Proof by cases became an explicit inference rule in Gerhard Gentzen's 1935
+natural deduction. In this example both colours lead to the same conclusion,
+which makes the rule visible in a single split.
+[Gentzen, Untersuchungen über das logische Schließen I](https://geodesic.mathdoc.fr/item/MZ_1935__39_168546/)
+
 ## What we tell eyemind
 
 The rule for cars concludes `beetle has property green or blue` using the

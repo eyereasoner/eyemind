@@ -14,10 +14,16 @@ then a British citizen or settled there. A new-born infant found abandoned in
 the United Kingdom is treated the same way, unless the contrary is shown. Which
 of eight people are citizens under these two subsections?
 
-The formalization follows the logic program of Sergot, Sadri, Kowalski,
-Kriwaczek, Hammond and Cory, *The British Nationality Act as a Logic Program*
-(Communications of the ACM, 1986), the classic example of legislation as rules,
-and it is written in Kowalski's Logical English.
+---
+
+## Historical background
+
+The British Nationality Act 1981 came into force on 1 January 1983. Sergot,
+Sadri, Kowalski, Kriwaczek, Hammond and Cory published their formalization of
+the Act as a logic program in 1986 in *Communications of the ACM*. This
+example follows that work for citizenship at birth and foundlings, using
+Logical English, developed by Kowalski and his colleagues.
+[Home Office, history of nationality law](https://www.gov.uk/government/publications/historical-background-information-on-nationality/historical-background-information-on-nationality-accessible) · [The British Nationality Act as a Logic Program](https://doi.org/10.1145/5689.5920)
 
 ---
 

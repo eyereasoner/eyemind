@@ -18,6 +18,17 @@ Which cancellations do the terms allow?
 
 ---
 
+## Historical background
+
+EU package travel legislation and a tour operator's cancellation terms come
+from separate sources. The 2015 directive updated the public-law framework for
+packages, while ODRL 2.2 became a W3C Recommendation in 2018 for expressing
+policies such as permissions, prohibitions, and duties. The Turtle example
+models the operator's terms as data.
+[Package Travel Directive](https://eur-lex.europa.eu/eli/dir/2015/2302/oj/eng) · [W3C, ODRL 2.2](https://www.w3.org/TR/odrl-model/)
+
+---
+
 ## What we tell eyemind
 
 The permission's constraint is an `odrl:and` of two conditions: the requester

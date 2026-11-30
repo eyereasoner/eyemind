@@ -8,6 +8,15 @@
 
 Which reading exceeds ten metres per second after unit conversion?
 
+## Historical background
+
+SHACL standardized property paths and numeric constraints for validating RDF
+in 2017. Measurement vocabularies also have to represent the units in which
+values were taken. The example brings these two concerns together by
+converting speed readings before checking the limit on a path through the
+graph.
+[W3C, 2017 SHACL Recommendation](https://www.w3.org/TR/2017/REC-shacl-20170720/) · [QUDT overview](https://www.qudt.org/pages/QUDToverviewPage.html)
+
 ## What we tell eyemind
 
 QUDT conversion runs before the SHACL shape follows a sequence path into the generated quantity. Both readings enter in kilometres per hour. The conventions follow [QUDT.org](https://qudt.org/), [CDT](https://w3id.org/cdt/) and [W3C SHACL](https://www.w3.org/TR/shacl/).

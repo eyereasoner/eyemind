@@ -16,13 +16,22 @@ exactly on Riemann's critical line Re(s) = ½?
 
 ---
 
+## Historical background
+
+Alan Turing's 1953 paper reported computations that checked zeros of the zeta
+function on the critical line. The use of a real-valued function Z makes sign
+changes a way to locate zeros there. Here the signs are certified by exact
+interval bounds at the chosen endpoints.
+[Turing, Some Calculations of the Riemann Zeta-Function](https://doi.org/10.1112/plms/s3-3.1.99)
+
+---
+
 ## What we tell eyemind
 
 **The theorem used.** Hardy's function Z(t) = e^(iθ(t)) ζ(½ + it) is real for
 real t, continuous, and zero exactly where ζ is zero on the critical line.
 If Z(t₁) and Z(t₂) have opposite signs, Z vanishes between them by the
 intermediate value theorem, so ζ has a zero with real part exactly ½ there.
-Turing used this to certify zeros in 1953.
 
 **Interval arithmetic.** A number is an enclosure `iv(L, H)` of big integers,
 meaning [L/2⁹⁶, H/2⁹⁶]. Every operation rounds outward, with `floordiv` for

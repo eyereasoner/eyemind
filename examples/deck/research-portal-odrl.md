@@ -18,6 +18,17 @@ Which of seven sessions does the policy allow, and why are the others refused?
 
 ---
 
+## Historical background
+
+The W3C ODRL 2.2 Recommendation of 2018 described policy rules as data, with
+explicit actions, parties, and constraints. The Data Privacy Vocabulary effort
+developed terms for describing data processing. In this example those terms
+give the research restrictions a vocabulary, while OWL supplies a conclusion
+about a recipient's location.
+[W3C, ODRL 2.2](https://www.w3.org/TR/odrl-model/) · [Data Privacy Vocabularies and Controls Community Group](https://www.w3.org/community/dpvcg/wiki/Main_Page)
+
+---
+
 ## What we tell eyemind
 
 The agreement permits the consortium to use the lab results for research

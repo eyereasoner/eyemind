@@ -25,6 +25,16 @@ D. R. Kaprekar noticed that every starting number ends up at **6174**.
 
 ---
 
+## Historical background
+
+D. R. Kaprekar described the special role of 6174 in four-digit rearrangement
+and subtraction. Keeping leading zeros is part of the routine the example
+tests. Each subtraction can be treated as a step on a finite set of digit
+strings and checked exhaustively.
+[University of St Andrews, D. R. Kaprekar](https://mathshistory.st-andrews.ac.uk/Biographies/Kaprekar/)
+
+---
+
 ## A shortcut that makes it checkable
 
 There are 10,000 four-digit strings (0000 to 9999, leading zeros allowed),

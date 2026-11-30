@@ -26,6 +26,16 @@ each blank was filled?**
 
 ---
 
+## Historical background
+
+J. Alan Robinson made unification a central operation in his 1965 presentation
+of resolution for automated deduction. Terms are matched by finding
+substitutions that work on both sides. These list and pair examples use the
+same operation to fill variables or detect that no substitution can fit.
+[Robinson, A Machine-Oriented Logic Based on the Resolution Principle](https://web.stanford.edu/class/linguist289/robinson65.pdf)
+
+---
+
 ## What we tell eyemind
 
 ```js

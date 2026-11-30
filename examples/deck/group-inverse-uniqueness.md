@@ -17,7 +17,7 @@ obeys three laws:
 - **inverse**: every x has a y with x · y = y · x = e, an element that undoes
   x.
 
-Whole numbers under addition form a group (e is 0, and the inverse of 5 is
+Integers under addition form a group (e is 0, and the inverse of 5 is
 −5), and so do the rotations of a square (e is "do not rotate", and the
 inverse of a quarter turn left is a quarter turn right).
 
@@ -25,6 +25,16 @@ Suppose an element x has two inverses, called i and j. Nobody says they are
 equal.
 
 **Do the three laws force i and j to be the same element?**
+
+---
+
+## Historical background
+
+Arthur Cayley's 1854 paper on groups was an early attempt to state the laws of
+combination in general form. The inverse calculation here illustrates the
+point of that abstraction. Once the laws are given, the same argument works
+for integer addition, rotations of a square, and other groups.
+[Cayley, On the Theory of Groups](https://www.cambridge.org/core/books/abs/collected-mathematical-papers/on-the-theory-of-groups/83BA27593B0CF67F216FA91A93CB4B04)
 
 ---
 

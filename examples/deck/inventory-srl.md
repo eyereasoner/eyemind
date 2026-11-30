@@ -12,6 +12,16 @@ How much stock does each product have, and across how many locations?
 
 ---
 
+## Historical background
+
+SPARQL 1.1 added grouping and aggregates to RDF querying in 2013. That made
+summaries such as a count per item or a total across warehouses expressible
+over triples. This example uses the aggregate vocabulary to derive reusable
+stock summaries.
+[W3C, SPARQL 1.1 Aggregates](https://www.w3.org/TR/sparql11-query/#aggregates)
+
+---
+
 ## What the program says
 
 `inventory-srl.srl`:

@@ -12,6 +12,16 @@ Which trade can the rules extract from Joe’s structured description?
 
 ---
 
+## Historical background
+
+Peter Geach's 1956 essay Good and Evil used the dependence of good on the noun
+it modifies to explain why some ordinary inferences fail. The example stores
+the quality and trade together in an RDF list and uses an explicit pattern to
+recover the trade.
+[Geach, Good and Evil](https://academic.oup.com/analysis/article-abstract/17/2/33/186712)
+
+---
+
 ## What the program says
 
 `good-cobbler-srl.srl`:

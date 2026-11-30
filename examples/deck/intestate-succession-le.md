@@ -19,6 +19,17 @@ out wills, the reserved portion, other relatives and earlier gifts.
 
 ---
 
+## Historical background
+
+Two reforms shaped the parts of the French Civil Code used here. The 2001 law
+revised the surviving spouse's rights. The 2006 reform revised succession and
+gifts and extended representation to descendants of a person who renounces in
+relevant cases. These provisions explain why a spouse's entitlement and the
+division by branches are separate decisions.
+[2001 reform](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000000582185) · [2006 reform](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000000637158)
+
+---
+
 ## What we tell eyemind
 
 - **Article 726**: whoever is convicted of killing the deceased is unworthy to

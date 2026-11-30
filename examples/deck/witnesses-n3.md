@@ -13,6 +13,16 @@ record use the same name, while different orders get different records?
 
 ---
 
+## Historical background
+
+RDF 1.1 recorded the practice of replacing blank nodes with fresh IRIs when
+applications need stable references. Here a delivery witness gets an
+identifier computed for its paid order, so later statements can describe the
+delivery itself.
+[RDF 1.1 Concepts, replacing blank nodes with IRIs](https://www.w3.org/TR/2014/REC-rdf11-concepts-20140225/#section-skolemization)
+
+---
+
 ## What the N3 says
 
 ```n3

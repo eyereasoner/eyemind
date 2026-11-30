@@ -12,6 +12,17 @@ Who reported a sensor whose reading lives inside a named graph?
 
 ---
 
+## Historical background
+
+Named-graph research used graph identifiers to connect a graph with facts
+about its origin. TriG became a W3C Recommendation in 2014 and provided a
+syntax for datasets containing both named and default graphs. The reporter
+example puts the report in one graph and uses its name to find the reporter
+elsewhere.
+[Named Graphs, Provenance and Trust](https://tjkopena.com/wiki/uploads/Papers/carroll-2005.pdf) · [W3C, RDF 1.1 TriG](https://www.w3.org/TR/2014/REC-trig-20140225/)
+
+---
+
 ## What the program says
 
 `data/trig-graph-join-n3.trig`:

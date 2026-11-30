@@ -22,6 +22,16 @@ Colpaert's [rdfjs-inference-engine](https://github.com/pietercolpaert/rdfjs-infe
 
 ---
 
+## Historical background
+
+The 2017 Semantic Sensor Network Recommendation introduced SOSA as a
+lightweight vocabulary alongside SSN. A sensor report can use common terms for
+the observation, its result and its feature of interest. The example maps each
+incoming report to those terms.
+[W3C, 2017 Semantic Sensor Network Ontology](https://www.w3.org/TR/vocab-ssn-2017/)
+
+---
+
 ## What we tell eyemind
 
 `observations-owl2rl.ttl` declares four SOSA domains and ranges and four

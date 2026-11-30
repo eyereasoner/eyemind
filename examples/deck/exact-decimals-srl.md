@@ -12,6 +12,16 @@ Does 0.1 plus 0.2 make exactly 0.3?
 
 ---
 
+## Historical background
+
+XML Schema distinguished exact decimal values from the finite binary
+floating-point values of double. SPARQL adopted numeric operations over these
+datatypes. Keeping the distinction matters when an invoice total should add up
+in decimal and a measurement arrives as a double.
+[W3C, XML Schema Part 2](https://www.w3.org/TR/xmlschema-2/) · [SPARQL 1.1 operators](https://www.w3.org/TR/sparql11-query/#OperatorMapping)
+
+---
+
 ## What the program says
 
 ```srl

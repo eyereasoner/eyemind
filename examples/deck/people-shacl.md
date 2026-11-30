@@ -8,6 +8,14 @@
 
 Does each person have one string name and an integer age of at least eighteen?
 
+## Historical background
+
+SHACL became a W3C Recommendation in 2017 for describing and checking the
+expected shape of RDF data. It gives violations a standard RDF result
+structure. The directory uses it to express requirements for names and ages
+and to report which entries fail them.
+[W3C, 2017 SHACL Recommendation](https://www.w3.org/TR/2017/REC-shacl-20170720/)
+
 ## What we tell eyemind
 
 Reusable name and age property shapes target the people in the same Turtle snapshot. The constraints follow [W3C SHACL](https://www.w3.org/TR/shacl/).

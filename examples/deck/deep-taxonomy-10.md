@@ -20,6 +20,16 @@ categories that lead nowhere.
 
 ---
 
+## Historical background
+
+The Deep Taxonomy benchmark grew out of the 2009 WellnessRules work on
+exchanging rules between systems. It uses a small factual starting point and
+varies the depth of inference. Ten levels make the benchmark's structure easy
+to follow by hand.
+[Boley, Osmun and Craig, WellnessRules](https://link.springer.com/chapter/10.1007/978-3-642-04985-9_7) · [Notation3 as an Existential Rule Language](https://iccl.inf.tu-dresden.de/w/images/4/49/RR23-N3Rules.pdf)
+
+---
+
 ## What we tell eyemind
 
 One fact, and three rules per level, which a loop states. The program is

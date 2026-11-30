@@ -10,6 +10,14 @@ A walker in the atrium can reach the harbor through the library, through the
 garden or along a direct road. A return road from the library to the atrium
 makes a cycle. Which routes take the least time?
 
+## Historical background
+
+Shortest-path methods have been studied in terms of weighted graphs since work
+such as Dijkstra's 1959 paper. This example uses a small bound on route
+length, so it can generate the possible routes first and ask for the minimum
+over them.
+[Dijkstra's original paper](https://www.cs.utexas.edu/~EWD/ewd08xx/EWD841a.PDF)
+
 ## What we tell eyemind
 
 A route is the list of places it passes, such as `[atrium, library, harbor]`.

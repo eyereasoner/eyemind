@@ -1054,6 +1054,21 @@
     "description": "Euclid's algorithm gives greatest common divisors and least common multiples, finds coprime pairs and reduces fractions"
   },
   {
+    "name": "gaussian-integers-le",
+    "files": ["gaussian-integers-le.le"],
+    "description": "Euclid's algorithm in the complex plane finds Gaussian greatest common divisors with Bézout coefficients and splits 1009 and 2029 into sums of two squares"
+  },
+  {
+    "name": "fundamental-theorem-of-algebra-le",
+    "files": ["fundamental-theorem-of-algebra-le.le"],
+    "description": "Exact synthetic division counts roots with multiplicity, and Newton's method finds four floating-point approximations for x⁴ + 0.5"
+  },
+  {
+    "name": "fundamental-theorem-of-arithmetic-le",
+    "files": ["fundamental-theorem-of-arithmetic-le.le"],
+    "description": "Trial division finds prime powers, reconstructs the original integer and counts its positive divisors, including for 3⁴⁰"
+  },
+  {
     "name": "pythagoras-le",
     "files": ["pythagoras-le.le"],
     "description": "The Pythagorean theorem sorts triangles into right-angled, acute and obtuse, finds whole hypotenuses, and generates and counts primitive triples with Euclid's formula"

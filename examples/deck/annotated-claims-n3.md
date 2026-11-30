@@ -12,6 +12,16 @@ Should a traveller cross the bridge when reports disagree?
 
 ---
 
+## Historical background
+
+RDF 1.2's annotation design gives each report a place to attach its own source
+and confidence. That extends earlier ways of describing RDF statements. The
+example uses those annotations only after the reports are represented, so the
+rule for ranking reports is explicit.
+[W3C, RDF 1.2 Turtle](https://www.w3.org/TR/2026/WD-rdf12-turtle-20261105/)
+
+---
+
 ## What the program says
 
 `data/annotated-claims-n3.ttl`:

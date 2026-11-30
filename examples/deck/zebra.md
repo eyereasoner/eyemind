@@ -18,8 +18,14 @@ clues follow (the first is simply "there are five houses"), such as:
 
 **Who drinks water, and who owns the zebra?**
 
-This puzzle, often called *Einstein's riddle*, was printed in *Life
-International* on 17 December 1962.
+---
+
+## Historical background
+
+This puzzle, often called *Einstein's riddle*, appeared in *Life International*
+on 17 December 1962. The published puzzle's two questions are who drinks water
+and who owns the zebra. That pair identifies the version used here.
+[Original printing reproduced by Dylan and John Vassberg](https://www.researchgate.net/publication/341189675)
 
 ---
 

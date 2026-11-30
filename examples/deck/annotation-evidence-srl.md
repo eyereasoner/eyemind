@@ -12,6 +12,16 @@ Can the statement, its identifier, its author and its recording date all be reco
 
 ---
 
+## Historical background
+
+RDF 1.2 added triple terms and generalized the connection between a statement
+and a reifier. A named reifier can carry an author and recording date about
+the statement associated with it. The rules here join those facts to the
+original statement.
+[W3C, RDF 1.2 Concepts and Abstract Data Model](https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261111/)
+
+---
+
 ## What the program says
 
 `annotation-evidence-srl.srl`:

@@ -21,6 +21,16 @@ person?**
 
 ---
 
+## Historical background
+
+Peter Geach's 1956 essay Good and Evil distinguishes adjectives whose meaning
+depends on the noun they modify. Being good at a trade is a familiar case.
+Representing the quality together with the trade makes that dependency
+explicit in the rules.
+[Geach, Good and Evil](https://academic.oup.com/analysis/article-abstract/17/2/33/186712)
+
+---
+
 ## What we tell eyemind
 
 Each person comes with a description, kept as a pair of words: a quality and

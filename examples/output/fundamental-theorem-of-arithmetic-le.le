@@ -1,0 +1,7 @@
+% query factorizations with scenario integers
+1 has prime powers [] and a positive divisor count of 1.
+49 has prime powers [[7, 2]] and a positive divisor count of 3.
+97 has prime powers [[97, 1]] and a positive divisor count of 2.
+360 has prime powers [[2, 3], [3, 2], [5, 1]] and a positive divisor count of 24.
+10403 has prime powers [[101, 1], [103, 1]] and a positive divisor count of 4.
+12157665459056928801 has prime powers [[3, 40]] and a positive divisor count of 41.

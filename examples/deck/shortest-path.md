@@ -25,6 +25,16 @@ nothing cheaper exists?**
 
 ---
 
+## Historical background
+
+Dijkstra's 1959 shortest-path paper showed how to compute distances on a
+weighted graph by settling one vertex at a time. This small example expresses
+minimality as a separate test, so the proof accounts for the search for
+cheaper routes.
+[Dijkstra's original paper](https://www.cs.utexas.edu/~EWD/ewd08xx/EWD841a.PDF)
+
+---
+
 ## What we tell eyemind: the map and the routes
 
 ```js

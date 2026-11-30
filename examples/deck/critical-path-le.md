@@ -16,6 +16,17 @@ are critical?
 
 ---
 
+## Historical background
+
+James E. Kelley Jr. and Morgan R. Walker presented critical-path planning and
+scheduling in 1959 as a tool for coordinating work on industrial projects. The
+method separates the durations of tasks from the constraints on their order.
+Here that separation lets the program compute how much timing slack each trade
+has on a house build.
+[Kelley and Walker, Critical-Path Planning and Scheduling](https://doi.org/10.1145/1460299.1460318)
+
+---
+
 ## What we tell eyemind
 
 The forward pass is two rules: a task that comes after no other starts on day 0,

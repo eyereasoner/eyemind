@@ -20,6 +20,16 @@ and state two facts about it at once?**
 
 ---
 
+## Historical background
+
+The database chase was introduced to test the consequences of data
+dependencies. A dependency can require that a related record exist and that
+several fields refer to the same value. This example shows the corresponding
+rule pattern, where several conclusions from one firing share a witness.
+[Maier, Mendelzon and Sagiv, Testing Implications of Data Dependencies](https://research.ibm.com/publications/testing-implications-of-data-dependencies)
+
+---
+
 ## What we tell eyemind
 
 ```js

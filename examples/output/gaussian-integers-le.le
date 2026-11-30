@@ -1,0 +1,7 @@
+% query divisors with scenario lattice
+the pair [19, 8] and [3, -5] has Gaussian gcd [1, 4] with coefficients [0, -1] and [-4, 1].
+the pair [1, 0] and [-1, 1] has Gaussian gcd [1, 0] with coefficients [1, 0] and [0, 0].
+
+% query squares with scenario lattice
+1009 is the sum of the squares of 15 and 28.
+2029 is the sum of the squares of 2 and 45.

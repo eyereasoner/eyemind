@@ -8,6 +8,14 @@
 
 Socrates is human. Every human is mortal. Which thing is mortal?
 
+## Historical background
+
+The familiar Socrates argument illustrates class inclusion in the tradition of
+Aristotle's syllogistic. Logical English brings the premises and conclusion
+into the grammar of an executable rule language. The same pattern can be read
+as prose and followed as a computation.
+[Aristotle, Prior Analytics, Book I](https://classics.mit.edu/Aristotle/prior.1.i.html) · [Logical English at CNL 2021](https://www.doc.ic.ac.uk/~rak/papers/Logical%20English%20at%20CNL2021.pdf)
+
 ## What we tell eyemind
 
 The input is [Logical English](https://eyereasoner.github.io/eyemind/LE-SPEC),

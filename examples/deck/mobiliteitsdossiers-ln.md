@@ -9,6 +9,15 @@
 Welke mobiliteitsscores staan in elk dossier? Voor welke voorziening komt
 het dossier volgens de demoregels in aanmerking? Welke vereiste score ontbreekt?
 
+## Historische achtergrond
+
+Een aanbeveling van de EU uit 1998 legde de basis voor wederzijdse erkenning
+van parkeerkaarten voor personen met een handicap. Richtlijn (EU) 2024/2841
+introduceerde een Europese handicapkaart en een vernieuwde Europese
+parkeerkaart. De demo gebruikt fictieve scores en drempels om te tonen hoe één
+beoordelingsmodel meerdere voorzieningen kan behandelen.
+[Richtlijn (EU) 2024/2841](https://eur-lex.europa.eu/eli/dir/2024/2841/oj/nld)
+
 ## What we tell eyemind
 
 Elk scenario bevat één fictief dossier met maximaal één score per onderdeel.

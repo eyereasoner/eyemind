@@ -14,6 +14,16 @@ granted, and which refused?
 
 ---
 
+## Historical background
+
+RDF streams bring a sequence of graph-shaped records into a system. Jelly was
+designed as a compact format for transmitting that data. A badge request is a
+small case where event boundaries matter: each decision needs the request's
+own clearance alongside the standing department rules.
+[Jelly, design and evaluation](https://openreview.net/attachment?id=oxmGUVl0Zp&name=PDF_optional)
+
+---
+
 ## What we tell eyemind
 
 `data/badge-requests-le.ttl` is the background: the clearance each

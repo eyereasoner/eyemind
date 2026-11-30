@@ -12,6 +12,16 @@ What follows from a human and a subclass relation in a DATA block?
 
 ---
 
+## Historical background
+
+The Socrates syllogism predates rule languages, but its two premises translate
+directly into the RDF vocabulary for class membership and subclasses. RDF
+Schema standardized that vocabulary. The SPARQL rule in this example states
+the membership consequence as a rule over graph patterns.
+[W3C, RDF Schema](https://www.w3.org/TR/2014/REC-rdf-schema-20140225/)
+
+---
+
 ## What the program says
 
 `socrates-srl.srl`:

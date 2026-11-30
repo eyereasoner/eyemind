@@ -19,6 +19,16 @@ Given six small programs, **what is the type of each?** And why?
 
 ---
 
+## Historical background
+
+Robin Milner's 1978 work on type polymorphism made automatic type inference a
+practical part of the ML language. A function application constrains the type
+of the argument and the type of the result together. The small rules here show
+that constraint at work on expressions and their environments.
+[Milner, A Theory of Type Polymorphism in Programming](https://www.sciencedirect.com/science/article/pii/0022000078900144)
+
+---
+
 ## What we tell eyemind: the programs
 
 ```js

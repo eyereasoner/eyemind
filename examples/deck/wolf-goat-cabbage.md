@@ -17,6 +17,16 @@ shorter plan exists is another.
 
 ---
 
+## Historical background
+
+A medieval collection of problems traditionally attributed to Alcuin includes
+this puzzle as problem 18. The three passengers and the boat's small capacity
+already give the same constraints. The example turns the old solution into a
+search through safe crossings and checks the minimum length.
+[Propositiones ad acuendos iuvenes, problem 18](https://la.wikisource.org/wiki/Propositiones_ad_juvenes_acuendos)
+
+---
+
 ## What we tell eyemind: crossings
 
 A situation, or *state*, lists which bank, west (`'w'`) or east (`'e'`), the

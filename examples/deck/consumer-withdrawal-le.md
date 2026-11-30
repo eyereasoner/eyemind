@@ -18,6 +18,16 @@ right of withdrawal at all, and what must the shop refund by when?
 
 ---
 
+## Historical background
+
+The 2011 Consumer Rights Directive brought distance-selling and
+doorstep-selling rules into one instrument, replacing the separate 1997 and
+1985 directives on those subjects. Its withdrawal regime gives the example the
+time limits, exceptions, and refund obligations it models.
+[Directive 2011/83/EU](https://eur-lex.europa.eu/eli/dir/2011/83/oj)
+
+---
+
 ## What we tell eyemind
 
 Each rule is one provision, in words a lawyer can check against the text:

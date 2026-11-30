@@ -20,6 +20,17 @@ never obtained consent.
 
 ---
 
+## Historical background
+
+Georg Henrik von Wright's 1951 paper helped establish modern deontic logic as
+a formal study of obligation and permission. Roderick Chisholm's 1963 study of
+contrary-to-duty imperatives asked how to reason about obligations that arise
+after a violation. The notification rule here gives a concrete example of a
+duty responding to a breach.
+[Von Wright, Deontic Logic](https://academic.oup.com/mind/article-abstract/LX/237/1/941536) · [Chisholm, Contrary-To-Duty Imperatives and Deontic Logic](https://academic.oup.com/analysis/article-abstract/24/2/33/192772)
+
+---
+
 ## What we tell eyemind: norms and observations
 
 ```js

@@ -12,6 +12,16 @@ How can a report stay tied to its station when successive messages use the same 
 
 ---
 
+## Historical background
+
+Named graphs allow provenance about a graph to be written outside its
+contents. RDF Messages add a boundary around each dataset sent in a stream.
+This example relies on both distinctions when matching a named graph's
+reporter to its readings.
+[Named Graphs, Provenance and Trust](https://tjkopena.com/wiki/uploads/Papers/carroll-2005.pdf) · [RDF Messages Community Group specification](https://w3c-cg.github.io/rsp/spec/messages)
+
+---
+
 ## What the program says
 
 `message-provenance-n3.n3`:

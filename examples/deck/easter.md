@@ -20,6 +20,16 @@ traditional name for computing the date of Easter.
 
 ---
 
+## Historical background
+
+The Gregorian calendar reform of 1582 changed the tables used to calculate
+Easter. A short arithmetic version appeared anonymously in Nature in 1876. Its
+integer divisions encode the calendar corrections and lunar cycle without
+needing a table of dates.
+[Nature, To Find Easter](https://www.nature.com/articles/013487a0)
+
+---
+
 ## What we tell eyemind: the recipe
 
 ```js

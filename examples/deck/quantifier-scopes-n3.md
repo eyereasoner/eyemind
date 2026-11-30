@@ -15,6 +15,16 @@ source quotes a known astronomer?
 
 ---
 
+## Historical background
+
+The 2011 Notation3 submission specified explicit universal and existential
+quantification alongside nested formulas. With both features, a document can
+need to distinguish a name bound at the top level from the same name
+redeclared inside one formula. That distinction is the test in this deck.
+[W3C Team Submission, Notation3 quantification](https://www.w3.org/TeamSubmission/n3/#Quantification)
+
+---
+
 ## What the N3 says
 
 ```n3

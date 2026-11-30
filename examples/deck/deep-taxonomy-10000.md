@@ -19,6 +19,15 @@ computer show all ten thousand steps, and have them checked?
 
 ---
 
+## Historical background
+
+The WellnessRules benchmark used depth as a variable in tests of rule systems.
+This variant raises it to 10,000 and keeps two dead ends per level, so the
+depth grows without changing the branching pattern.
+[History of the Deep Taxonomy benchmark](https://eyereasoner.github.io/eyemind/examples/deck/deep-taxonomy-10)
+
+---
+
 ## A benchmark, at five sizes
 
 This is the *deep-taxonomy benchmark*, a standard stress test for reasoners.

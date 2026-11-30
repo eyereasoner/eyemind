@@ -12,6 +12,16 @@ Which kilometre distances need computing from miles?
 
 ---
 
+## Historical background
+
+A 1959 agreement fixed the international yard at exactly 0.9144 metres.
+That makes 5,280 international feet exactly 1.609344 kilometres, the
+multiplier used by this example. The final integer conversion is a choice
+made by the rule.
+[US National Bureau of Standards, 1959 annual report](https://nvlpubs.nist.gov/nistpubs/Legacy/MP/nbsmiscellaneouspub229.pdf) · [NIST, exact conversion factors](https://www.nist.gov/pml/us-surveyfoot/revised-unit-conversion-factors)
+
+---
+
 ## What the program says
 
 `distances-srl.srl`:

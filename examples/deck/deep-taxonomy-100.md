@@ -20,6 +20,15 @@ the top class `n0`. At every level the path splits three ways: a member of
 
 ---
 
+## Historical background
+
+The Deep Taxonomy benchmark dates to the WellnessRules project. Scaling it to
+100 levels keeps the rule pattern fixed while increasing the depth of one
+backward proof.
+[History of the Deep Taxonomy benchmark](https://eyereasoner.github.io/eyemind/examples/deck/deep-taxonomy-10)
+
+---
+
 ## What we tell eyemind
 
 One fact and 300 rules, three per level, which a loop states:

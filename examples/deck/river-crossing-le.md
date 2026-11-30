@@ -11,6 +11,14 @@ holds the farmer and one item. Left alone, the wolf eats the goat and the goat
 eats the cabbage. Which plans bring everyone to the left bank within seven
 crossings?
 
+## Historical background
+
+The wolf, goat and cabbage appear in problem 18 of the medieval collection
+traditionally attributed to Alcuin. Later versions change the ferryman or the
+banks but keep the constraint on what can be left together. Here the old
+puzzle supplies a small planning problem with two shortest crossing sequences.
+[Propositiones ad acuendos iuvenes, problem 18](https://la.wikisource.org/wiki/Propositiones_ad_juvenes_acuendos)
+
 ## What we tell eyemind
 
 A state lists the banks of the farmer, the wolf, the goat and the cabbage, as

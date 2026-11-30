@@ -19,6 +19,17 @@ Y how far to go. A(3, 4) is 125. A(4, 2) has **19,729 digits**.
 
 ---
 
+## Historical background
+
+In 1928 Wilhelm Ackermann gave a computable function outside the primitive
+recursive functions. Rózsa Péter simplified it to two arguments, and
+Raphael Robinson later simplified the starting condition. The two-argument
+form here uses nested recursion to let the first argument select the level
+of operation.
+[Ackermann's 1928 paper](https://doi.org/10.1007/BF01459088) · [NIST Dictionary of Algorithms and Data Structures](https://xlinux.nist.gov/dads/HTML/ackermann.html)
+
+---
+
 ## The ladder of operations
 
 Mathematicians call the rungs *hyperoperations*. With base 2:

@@ -21,6 +21,16 @@ underlies a lot of scheduling and planning software.
 
 ---
 
+## Historical background
+
+James Allen's 1983 paper proposed thirteen basic relations to represent the
+possible orderings of two time intervals. It also showed how to compose
+relations when information is incomplete. This example uses the thirteen basic
+relations to classify pairs whose start and end times are known.
+[Allen, Maintaining Knowledge about Temporal Intervals](https://cse.unl.edu/~choueiry/Documents/Allen-CACM1983.pdf)
+
+---
+
 ## What we tell eyemind: the time slots
 
 Times are in minutes after midnight: 600 is 10:00, 720 is 12:00.

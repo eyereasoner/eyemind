@@ -1,0 +1,98 @@
+% Euclid's algorithm in the complex plane uses Gaussian integers, the numbers
+% a + bi with integer parts. It finds 1 + 4i as the greatest common divisor
+% of 19 + 8i and 3 - 5i, with coefficients that express it as their linear
+% combination. The same rules split 1009 and 2029 into sums of two squares.
+% Shows exact rounding, recursion on a shrinking squared modulus, and
+% back-substitution through complex multiplication and subtraction.
+
+the templates are:
+    *a number* times *a number* gives *a product*,
+    *a number* minus *a number* gives *a difference*,
+    *a number* divided by *a number* gives quotient *a quotient* and remainder *a remainder*,
+    *a unit* rotates *a number* to the first quadrant as *a result*,
+    the unrotated Gaussian gcd of *a number* and *a number* is *a divisor* with coefficients *a number* and *a number*,
+    the Gaussian gcd of *a number* and *a number* is *a divisor* with coefficients *a number* and *a number*,
+    *a number* and *a number* are a given pair,
+    the pair *a number* and *a number* has Gaussian gcd *a divisor* with coefficients *a number* and *a number*,
+    *a number* is a candidate square root of minus one modulo *a modulus*,
+    *a number* is the sum of the squares of *a number* and *a number*.
+
+the knowledge base Gaussian integers includes:
+
+% The list [A, B] stands for A + Bi. Multiplication uses i squared = -1.
+[A, B] times [C, D] gives [X, Y]
+    if X = A * C - B * D
+    and Y = A * D + B * C.
+
+[A, B] minus [C, D] gives [X, Y]
+    if X = A - C
+    and Y = B - D.
+
+% Multiply by the divisor's conjugate to get two real fractions with the
+% same positive denominator N. Round each to the nearest integer, with
+% ties toward positive infinity. The squared modulus of the remainder is
+% at most N / 2, since each rounding error is at most one half in magnitude.
+[A, B] divided by [C, D] gives quotient [X, Y] and remainder R
+    if N = C * C + D * D
+    and N > 0
+    and X = (2 * (A * C + B * D) + N) // (2 * N)
+    and Y = (2 * (B * C - A * D) + N) // (2 * N)
+    and [X, Y] times [C, D] gives P
+    and [A, B] minus P gives R.
+
+% Pick one of the four unit rotations. The chosen quadrant includes the
+% positive real axis and excludes the imaginary axis.
+U rotates Z to the first quadrant as [X, Y]
+    if U is in [[1, 0], [0, 1], [-1, 0], [0, -1]]
+    and U times Z gives [X, Y]
+    and X > 0
+    and Y >= 0.
+
+% At a zero second argument the gcd is 1*A + 0*B. Otherwise,
+% replace A, B by B, R. If G = U*B + V*R and R = A - Q*B,
+% then G = V*A + (U - Q*V)*B.
+the unrotated Gaussian gcd of A and [0, 0] is A with coefficients [1, 0] and [0, 0]
+    if A != [0, 0].
+
+the unrotated Gaussian gcd of A and B is G with coefficients V and W
+    if A divided by B gives quotient Q and remainder R
+    and the unrotated Gaussian gcd of B and R is G with coefficients U and V
+    and Q times V gives P
+    and U minus P gives W.
+
+% Rotating both coefficients preserves the linear combination.
+the Gaussian gcd of A and B is G with coefficients X and Y
+    if the unrotated Gaussian gcd of A and B is D with coefficients U and V
+    and W rotates D to the first quadrant as G
+    and W times U gives X
+    and W times V gives Y.
+
+the pair A and B has Gaussian gcd G with coefficients U and V
+    if A and B are a given pair
+    and the Gaussian gcd of A and B is G with coefficients U and V.
+
+% A square root T of -1 modulo N makes (T + i)(T - i) divisible by N.
+% A Gaussian gcd of N and T + i can reveal a factor whose squared modulus
+% is N. Check the sum of squares directly.
+N is the sum of the squares of X and Y
+    if T is a candidate square root of minus one modulo N
+    and (T * T + 1) mod N = 0
+    and the Gaussian gcd of [N, 0] and [T, 1] is [X, Y] with coefficients U and V
+    and X * X + Y * Y = N.
+
+scenario lattice is:
+    [19, 8] and [3, -5] are a given pair.
+    [1, 0] and [-1, 1] are a given pair.
+    469 is a candidate square root of minus one modulo 1009.
+    992 is a candidate square root of minus one modulo 2029.
+    divisors expects answers [
+        "the pair [19, 8] and [3, -5] has Gaussian gcd [1, 4] with coefficients [0, -1] and [-4, 1]",
+        "the pair [1, 0] and [-1, 1] has Gaussian gcd [1, 0] with coefficients [1, 0] and [0, 0]"].
+    squares expects answers ["1009 is the sum of the squares of 15 and 28",
+        "2029 is the sum of the squares of 2 and 45"].
+
+query divisors is:
+    the pair which number and which other number has Gaussian gcd which divisor with coefficients which first coefficient and which second coefficient.
+
+query squares is:
+    which number is the sum of the squares of which first part and which second part.

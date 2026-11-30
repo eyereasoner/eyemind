@@ -18,6 +18,17 @@ Alice and Carol are editors, Bob is a viewer, and Carol is suspended.
 
 ---
 
+## Historical background
+
+Early work on role-based access control described how permissions could be
+assigned to roles that reflect responsibilities in an organization. This makes
+it possible to reuse a role's permissions across several people. The example
+adds an explicit exclusion for a person whose ordinary role would otherwise
+grant access.
+[Ferraiolo and Kuhn, Role-Based Access Controls](https://www.nist.gov/publications/role-based-access-controls)
+
+---
+
 ## What we tell eyemind
 
 ```js

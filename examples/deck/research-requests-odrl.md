@@ -15,6 +15,16 @@ recorded. Requests arrive one by one, as RDF Messages in a
 
 ---
 
+## Historical background
+
+ODRL 2.2 standardized a way to express policy rules independently of the data
+carrying the request. RDF streaming formats later made it practical to deliver
+a succession of such requests. Here each Jelly message supplies its own
+request and evidence for the same standing research policy.
+[W3C, ODRL 2.2](https://www.w3.org/TR/odrl-model/) · [Jelly serialization specification](https://jelly-rdf.github.io/dev/specification/serialization/)
+
+---
+
 ## What we tell eyemind
 
 `research-requests-odrl.ttl` is the background: the agreement, its

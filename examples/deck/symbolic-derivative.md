@@ -22,6 +22,16 @@ part?**
 
 ---
 
+## Historical background
+
+Leibniz's 1684 paper set out rules for differential calculus that could be
+applied to written expressions. The example takes that rule-based view
+literally. It matches the outer form of an expression, such as a product or
+logarithm, then differentiates its parts with the corresponding rules.
+[Leibniz's paper, Carnegie Mellon University Libraries](https://iiif.library.cmu.edu/file/Posner_Files_519_L52_1684/Posner_Files_519_L52_1684.pdf)
+
+---
+
 ## What we tell eyemind: the formulas
 
 A formula is a structured term, not text to be parsed:

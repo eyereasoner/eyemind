@@ -25,6 +25,16 @@ need a human to look at them?**
 
 ---
 
+## Historical background
+
+Nuel Belnap's four-valued treatment of information described what a computer
+can receive from multiple sources, including both support and opposition to
+the same statement. The animal example gives a concrete use for keeping those
+two pieces of evidence separate, even when they arrive together.
+[Belnap, A Useful Four-Valued Logic](https://link.springer.com/chapter/10.1007/978-94-010-1161-7_2)
+
+---
+
 ## What we tell eyemind: animals and rules
 
 ```js

@@ -21,6 +21,15 @@ this kind of declaration, not the rest of OWL.
 
 ---
 
+## Historical background
+
+OWL 2 added property chain inclusion. A chain says that following several
+properties in a specified order entails a direct relationship. The example
+treats the chain declaration as data and uses one rule to follow it.
+[W3C, OWL 2 New Features and Rationale](https://www.w3.org/TR/owl2-new-features/#F8:_Property_Chain_Inclusion)
+
+---
+
 ## What we tell eyemind: the data
 
 ```js

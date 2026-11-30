@@ -8,15 +8,23 @@
 
 ## The question
 
-In 1936 Alan Turing described an imaginary machine: a long tape of cells, a
-head that reads and writes one cell at a time and moves left or right, and
-a small table of instructions. Anything a modern computer can calculate,
-such a machine can calculate too.
+A Turing machine has a long tape of cells, a head that reads and writes one
+cell at a time and moves left or right, and a small table of instructions.
 
 Here the machine adds one to a **binary** number (written with only 0 and 1).
 In binary, 101001 is 41, so the answer should be 42, written 101010.
 
 **What is 101001 + 1? And can we watch every move of the machine?**
+
+---
+
+## Historical background
+
+Turing introduced his tape machines in a 1936 paper to make effective
+calculation precise and address the decision problem for mathematics. He
+also described a universal machine that can simulate any other machine in
+the model. The binary incrementer demonstrates a small instruction table.
+[Turing, On Computable Numbers](https://theory.stanford.edu/~trevisan/cs172-07/turing36.pdf)
 
 ---
 

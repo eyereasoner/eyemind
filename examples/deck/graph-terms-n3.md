@@ -17,6 +17,16 @@ stand for?
 
 ---
 
+## Historical background
+
+Tim Berners-Lee and Dan Connolly's Notation3 submission extended RDF with
+formulas that can occur as terms. This made it possible to include a graph in
+a statement about information, or to use formulas on the two sides of an
+implication. The example exercises quoted formulas with quantified variables.
+[W3C Team Submission, Notation3](https://www.w3.org/TeamSubmission/n3/)
+
+---
+
 ## What the N3 says
 
 ```n3

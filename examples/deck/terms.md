@@ -21,6 +21,16 @@ what does it conclude about the quoted graph?**
 
 ---
 
+## Historical background
+
+RDF's graph model standardized the use of triples for Web data. Notation3's
+early extension added formulas that can be used as terms, allowing one
+statement to quote a graph. The example gives those ideas a representation
+made out of ordinary Logic Script terms.
+[Original RDF Model and Syntax](https://www.w3.org/TR/1999/REC-rdf-syntax-19990222/) · [W3C Team Submission, Notation3](https://www.w3.org/TeamSubmission/n3/)
+
+---
+
 ## What we tell eyemind: the data
 
 Everything is written as ordinary nested terms, names with parts in

@@ -25,6 +25,16 @@ above each other, or points that are all at the same height.
 
 ---
 
+## Historical background
+
+Adrien-Marie Legendre published the method of least squares in 1805 in a work
+on estimating comet orbits. Different observations could give conflicting
+equations. Minimizing the sum of squared residuals gave a rule for combining
+them, the same criterion used here to fit a line.
+[Legendre's original text](https://www.bibnum.education.fr/sites/default/files/legendre-texte.pdf)
+
+---
+
 ## What we tell eyemind
 
 Five datasets, facts 1 to 5:

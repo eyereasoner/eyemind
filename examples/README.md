@@ -142,6 +142,7 @@ Each deck explains the result and links to the source and Playground.
 - [Expression Evaluation](https://eyereasoner.github.io/eyemind/examples/deck/expression-eval) (Logic Script) — Recursive expression graphs used in forward inference
 - [Fibonacci](https://eyereasoner.github.io/eyemind/examples/deck/fibonacci) (Logic Script) — Fast doubling for exact Fibonacci numbers, and the golden ratio
 - [Fit a line and explain when fitting fails](https://eyereasoner.github.io/eyemind/examples/deck/least-squares-regression) (Logic Script) — Straight-line fits from exact sufficient statistics, with explicit degenerate cases
+- [Gaussian integers](https://eyereasoner.github.io/eyemind/examples/deck/gaussian-integers-le) (Logical English) — Euclid's algorithm in the complex plane finds Gaussian greatest common divisors with Bézout coefficients and splits 1009 and 2029 into sums of two squares
 - [Goldbach](https://eyereasoner.github.io/eyemind/examples/deck/goldbach) (Logic Script) — Goldbach splits of every power of two up to 2^25
 - [Group Inverse Uniqueness](https://eyereasoner.github.io/eyemind/examples/deck/group-inverse-uniqueness) (Logic Script) — Uniqueness of group inverses derived from the associativity, identity and inverse laws
 - [Interval Relations](https://eyereasoner.github.io/eyemind/examples/deck/interval-relations) (Logic Script) — All thirteen interval relations and endpoint completion
@@ -155,6 +156,8 @@ Each deck explains the result and links to the source and Playground.
 - [Squares](https://eyereasoner.github.io/eyemind/examples/deck/squares) (Logic Script) — A forward rule computes exact squares of three supplied integers
 - [Strings](https://eyereasoner.github.io/eyemind/examples/deck/strings) (Logic Script) — Text construction and Unicode inspection
 - [Symbolic Derivative](https://eyereasoner.github.io/eyemind/examples/deck/symbolic-derivative) (Logic Script) — Symbolic differentiation of structured formulas by the sum, product, quotient, power and chain rules
+- [The fundamental theorem of algebra](https://eyereasoner.github.io/eyemind/examples/deck/fundamental-theorem-of-algebra-le) (Logical English) — Exact synthetic division counts roots with multiplicity, and Newton's method finds four floating-point approximations for x⁴ + 0.5
+- [The fundamental theorem of arithmetic](https://eyereasoner.github.io/eyemind/examples/deck/fundamental-theorem-of-arithmetic-le) (Logical English) — Trial division finds prime powers, reconstructs the original integer and counts its positive divisors, including for 3⁴⁰
 - [The Pythagorean theorem](https://eyereasoner.github.io/eyemind/examples/deck/pythagoras-le) (Logical English) — The Pythagorean theorem sorts triangles into right-angled, acute and obtuse, finds whole hypotenuses, and generates and counts primitive triples with Euclid's formula
 - [The Sieve of Eratosthenes](https://eyereasoner.github.io/eyemind/examples/deck/sieve) (Logic Script) — The sieve of Eratosthenes over an explicit list of integers
 - [The zeta function](https://eyereasoner.github.io/eyemind/examples/deck/zeta) (Logic Script) — Exact Bernoulli numbers give zeta at the negative and even integers, and Borwein's series over complex terms finds zeros on Riemann's critical line

@@ -21,6 +21,16 @@ over just one qubit**.
 
 ---
 
+## Historical background
+
+Charles Bennett and Stephen Wiesner described superdense coding in 1992.
+Pre-shared entanglement lets four operations on one member of the pair
+represent four messages. The example follows that protocol in a discrete model
+where interference is computed by counting paths modulo two.
+[Bennett and Wiesner's original paper](https://doi.org/10.1103/PhysRevLett.69.2881)
+
+---
+
 ## Quantum, with true and false
 
 This example uses *discrete quantum theory*: a simplified version of quantum

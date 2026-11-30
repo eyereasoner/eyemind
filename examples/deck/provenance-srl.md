@@ -12,6 +12,16 @@ Which places connect through strong evidence, and who reported each link?
 
 ---
 
+## Historical background
+
+RDF 1.2 introduced triple terms to let statements participate in the graph
+data model as terms. This makes it possible to attach evidence to a statement
+through a reifier and to query that relationship. The example uses the
+distinction to carry a source across a rule that accepts strong links.
+[W3C, RDF 1.2 Concepts and Abstract Data Model](https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261111/)
+
+---
+
 ## What the program says
 
 `provenance-srl.srl`:

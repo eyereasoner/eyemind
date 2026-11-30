@@ -14,6 +14,16 @@ URL of its online copy.
 
 ---
 
+## Historical background
+
+The first SPARQL Query Language Recommendation in 2008 included CONSTRUCT, a
+query form that creates an RDF graph from matches in another graph. That makes
+it possible to publish a view of selected records. This example constructs a
+public catalog from one set of source records.
+[W3C, 2008 SPARQL Recommendation](https://www.w3.org/TR/2008/REC-rdf-sparql-query-20080115/#construct)
+
+---
+
 ## What we tell eyemind
 
 `VALUES` names the two collections, and the pattern requires a public item

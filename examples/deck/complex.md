@@ -23,6 +23,16 @@ both right and explained?**
 
 ---
 
+## Historical background
+
+Rafael Bombelli's 1572 Algebra gave rules for working with quantities
+involving square roots of negative numbers. His cubic examples showed that
+such quantities could occur during a calculation whose answer was real. That
+is an early use of the component arithmetic behind this example.
+[University of St Andrews, extracts from Bombelli's Algebra](https://mathshistory.st-andrews.ac.uk/Extras/Bombelli_algebra/)
+
+---
+
 ## What we tell eyemind
 
 The essential part: how to add and multiply pairs, the two numbers, and three

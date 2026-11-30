@@ -12,6 +12,15 @@ Which relationship sits inside the claim inside the review?
 
 ---
 
+## Historical background
+
+RDF 1.2 allows a triple term to occur inside another triple term. A
+description can therefore reach through a review to the statement it concerns
+with a nested pattern. The example makes both levels visible.
+[W3C, RDF 1.2 Concepts and Abstract Data Model](https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261111/)
+
+---
+
 ## What the program says
 
 `data/nested-triple-term-n3.ttl`:

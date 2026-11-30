@@ -12,6 +12,16 @@ Which relationship follows when a claim about who knows whom is accepted?
 
 ---
 
+## Historical background
+
+RDF 1.1 already had a vocabulary for describing statements through
+reification. RDF 1.2 adds triple terms and a relation connecting them to
+reifiers. The example uses a triple term to name the content of a claim and an
+explicit rule to assert the triple when the claim is accepted.
+[W3C, RDF 1.2 Concepts and Abstract Data Model](https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261111/)
+
+---
+
 ## What the program says
 
 `data/triple-term-n3.ttl`:

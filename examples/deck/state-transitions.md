@@ -20,6 +20,16 @@ it?**
 
 ---
 
+## Historical background
+
+An account ledger preserves the sequence of changes from which a balance can
+be reconstructed. The software pattern called event sourcing gives that idea a
+general form, recording changes as events and rebuilding state by replaying
+them. The example reconstructs the balance from its ordered log.
+[Martin Fowler, Event Sourcing](https://martinfowler.com/eaaDev/EventSourcing.html)
+
+---
+
 ## What we tell eyemind: the history
 
 ```js

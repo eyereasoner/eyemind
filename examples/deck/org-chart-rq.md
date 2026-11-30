@@ -15,6 +15,16 @@ them, how many, and who are they?
 
 ---
 
+## Historical background
+
+The 2013 SPARQL 1.1 Recommendation added property paths and aggregates to the
+query language. A reporting hierarchy illustrates how the two additions fit
+together. A path finds people several reporting levels away, and an aggregate
+counts them for each manager.
+[W3C, SPARQL 1.1 Query Language](https://www.w3.org/TR/sparql11-query/)
+
+---
+
 ## What we tell eyemind
 
 `data/org-chart-rq.ttl` holds the reporting lines:

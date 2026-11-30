@@ -27,6 +27,16 @@ row 12 of Pascal's triangle.
 
 ---
 
+## Historical background
+
+Pascal's seventeenth-century treatise on the arithmetic triangle organized the
+coefficients now written C(n, k). The convolution named for Vandermonde
+relates rows for two smaller populations to the row for their union. The
+delegation example gives a counting interpretation of the relationship.
+[Pascal's manuscript, Bibliothèque nationale de France](https://ccfr.bnf.fr/portailccfr/ark:/16871/00114268519)
+
+---
+
 ## What we tell eyemind
 
 The essential rules:

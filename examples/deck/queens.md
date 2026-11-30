@@ -17,6 +17,16 @@ other?**
 
 ---
 
+## Historical background
+
+Max Bezzel posed the eight-queens puzzle in the German chess journal
+Schachzeitung in 1848. The question generalizes to an n-by-n board. The rules
+in this example use the board size as an input and place queens one row at a
+time.
+[Schachzeitung, 1848 volume](https://books.google.com/books?id=Ma1AAAAAcAAJ)
+
+---
+
 ## How the board is written
 
 One queen per row, so a placement is just a list of eight column numbers.

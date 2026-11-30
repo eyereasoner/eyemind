@@ -18,6 +18,17 @@ record?
 
 ---
 
+## Historical background
+
+The Court of Justice's 2014 Google Spain judgment concerned removal of
+search-result links under the previous Data Protection Directive. The GDPR
+later set out a general right to erasure with exceptions in Article 17. This
+example concerns the controller's retention or erasure decision and the
+related notification of recipients under Article 19.
+[Court of Justice, C-131/12](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A62012CJ0131) · [GDPR, Articles 17 and 19](https://eur-lex.europa.eu/eli/reg/2016/679/oj)
+
+---
+
 ## What we tell eyemind
 
 Article 17(1) is one rule with two exceptions on their own indented lines:

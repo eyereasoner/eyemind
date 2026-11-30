@@ -1,0 +1,18 @@
+% query roots with scenario polynomials
+quartic has root [-1, -1] with multiplicity 1.
+quartic has root [-1, 1] with multiplicity 1.
+quartic has root [1, -1] with multiplicity 1.
+quartic has root [1, 1] with multiplicity 1.
+sextic has root [0, -1] with multiplicity 2.
+sextic has root [0, 0] with multiplicity 1.
+sextic has root [1, 1] with multiplicity 3.
+
+% query completeness with scenario polynomials
+quartic has degree 4 with all 4 roots accounted for.
+sextic has degree 6 with all 6 roots accounted for.
+
+% query approximations with scenario polynomials
+floating quartic has approximate root [-0.5946035575013641, -0.5946035575013641] with residual at most 1e-12.
+floating quartic has approximate root [-0.5946035575013641, 0.5946035575013641] with residual at most 1e-12.
+floating quartic has approximate root [0.5946035575013641, -0.5946035575013641] with residual at most 1e-12.
+floating quartic has approximate root [0.5946035575013641, 0.5946035575013641] with residual at most 1e-12.

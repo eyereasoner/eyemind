@@ -14,6 +14,16 @@ those airports distributed across the directory's size categories?
 
 ---
 
+## Historical background
+
+OurAirports was created by David Megginson as a public directory of airports.
+Its contributor-maintained records include a scheduled-service flag and
+airport categories. Keeping a dated local copy makes the answer reproducible
+even as the directory is edited.
+[About OurAirports](https://ourairports.com/about.html)
+
+---
+
 ## What we tell eyemind
 
 The local Turtle file has **112,899 triples** about **16,131 U.S. airports**.

@@ -21,6 +21,16 @@ The catch: é and 😀 are not plain English letters.
 
 ---
 
+## Historical background
+
+The Unicode Standard first appeared in 1991 and gave character processing a
+common repertoire beyond separate encoding schemes. In rules that measure or
+slice text, the unit being counted matters. This example makes it visible by
+treating Unicode characters as code points.
+[Unicode Consortium, publication history](https://www.unicode.org/history/publicationdates.html)
+
+---
+
 ## A word on Unicode
 
 Computers store every character as a number. **Unicode** is the worldwide

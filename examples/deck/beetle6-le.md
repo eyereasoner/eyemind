@@ -10,6 +10,14 @@ Every car is green or blue. Green things are nice or pretty, and blue and
 pretty things are beautiful. Cars cannot be beautiful. Does it follow that
 the beetle is nice? Which properties does the beetle have?
 
+## Historical background
+
+The disjunctive syllogism is a classical inference pattern. Modern natural
+deduction can express it by examining the alternatives and ruling out an
+inconsistent one. Here an impossibility travels back through a chain of
+consequences before the program eliminates either alternative.
+[Gentzen, Untersuchungen über das logische Schließen I](https://geodesic.mathdoc.fr/item/MZ_1935__39_168546/)
+
 ## What we tell eyemind
 
 The `has property … or …` template keeps the two alternatives together in a

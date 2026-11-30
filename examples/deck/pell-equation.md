@@ -21,6 +21,17 @@ really satisfy the equation?** At step 50 the numbers have 38 digits.
 
 ---
 
+## Historical background
+
+The equation now called Pell's equation has a history that includes Indian
+methods for quadratic indeterminate equations, from Brahmagupta's composition
+rule to later cyclic methods. Fermat posed related problems to European
+mathematicians in the seventeenth century. The example uses composition in the
+simple case x² − 2y² = 1 to generate one solution from another.
+[University of St Andrews, Pell's equation](https://mathshistory.st-andrews.ac.uk/HistTopics/Pell/)
+
+---
+
 ## What we tell eyemind
 
 ```js

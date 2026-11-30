@@ -17,6 +17,17 @@ concepts lie above each station code?
 
 ---
 
+## Historical background
+
+SKOS standardized concept schemes as RDF, and QUDT developed an RDF vocabulary
+for quantities and their units. Binary RDF streaming later supplied a
+transport for ongoing readings. The weather example brings the strands
+together by sending normalized readings and their SKOS concepts back out in
+Jelly.
+[W3C, 2009 SKOS Reference](https://www.w3.org/TR/2009/REC-skos-reference-20090818/) · [QUDT overview](https://www.qudt.org/pages/QUDToverviewPage.html) · [Jelly serialization specification](https://jelly-rdf.github.io/dev/specification/serialization/)
+
+---
+
 ## What we tell eyemind
 
 `readings-skos-qudt.ttl` is the background: a small

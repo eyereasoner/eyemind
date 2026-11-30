@@ -17,6 +17,16 @@ mothers apart?
 
 ---
 
+## Historical background
+
+Notation3's explicit quantifiers can occur with nested formulas. The outer
+universal and the inner existential play the familiar roles of a statement
+about every individual and a corresponding witness for each one. This example
+makes their scopes visible in the derived instances.
+[W3C Team Submission, Notation3 quantification](https://www.w3.org/TeamSubmission/n3/)
+
+---
+
 ## What the N3 says
 
 ```n3

@@ -34,6 +34,17 @@ illustration, not legal advice.*
 
 ---
 
+## Historical background
+
+Article 8 of the EU Charter recognizes protection of personal data as a
+fundamental right. Later legislation took up specific questions about access
+to and use of data. The 2023 Data Act, for example, addresses users' access to
+data from connected products. The example compares provisions from this
+developing body of law as part of a proposed research design.
+[EU Charter, Article 8](https://eur-lex.europa.eu/eli/treaty/char_2012/art_8/oj) · [EU Data Act](https://eur-lex.europa.eu/eli/reg/2023/2854/oj/eng)
+
+---
+
 ## What we tell eyemind
 
 The program starts from a working hypothesis: the right has seven

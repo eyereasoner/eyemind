@@ -20,6 +20,15 @@ have them checked?
 
 ---
 
+## Historical background
+
+The Deep Taxonomy design from WellnessRules isolates the size of a chain of
+rule applications. At 100,000 levels it also tests whether search and checking
+can carry that chain through a very large proof.
+[History of the Deep Taxonomy benchmark](https://eyereasoner.github.io/eyemind/examples/deck/deep-taxonomy-10)
+
+---
+
 ## A benchmark, at five sizes
 
 This is the *deep-taxonomy benchmark*, a standard stress test for reasoners.

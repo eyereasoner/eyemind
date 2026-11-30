@@ -21,6 +21,16 @@ and every outcome?**
 
 ---
 
+## Historical background
+
+Charles Bennett and colleagues proposed quantum teleportation in 1993. Their
+scheme used a shared entangled pair and a classical message to transfer an
+unknown state. The example follows the measurement and correction steps in a
+finite model where every possible input state and outcome can be checked.
+[Bennett and colleagues' original paper](https://doi.org/10.1103/PhysRevLett.70.1895)
+
+---
+
 ## A simplified quantum world
 
 Real quantum mechanics uses complex numbers. This program uses *discrete

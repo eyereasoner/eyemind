@@ -8,6 +8,14 @@
 
 Which hierarchical, mapping and collection relationships follow from this thesaurus?
 
+## Historical background
+
+The W3C standardized SKOS in 2009 so thesauri, taxonomies, and similar
+knowledge organization systems could be shared as RDF. It kept distinctions
+such as broader concepts, mappings between schemes, and ordered collections.
+The transport example combines all three.
+[W3C, 2009 SKOS Reference](https://www.w3.org/TR/2009/REC-skos-reference-20090818/)
+
 ## What we tell eyemind
 
 Cycling is broader-linked to active travel, which is broader-linked to travel. Two exact-match links connect cycling to bike travel. An ordered collection lists cycling and walking. The rules follow the [W3C SKOS Reference](https://www.w3.org/TR/skos-reference/).

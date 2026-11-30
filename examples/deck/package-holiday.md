@@ -16,14 +16,22 @@ what happens:
 2. **EU law**, the Package Travel Directive, which can override those terms,
    for instance when a hurricane hits the destination.
 
-That law is changing. The 2015 Directive was revised after the pandemic,
-when many travellers waited months for refunds or got vouchers they did not
-want. Parliament approved the revision on **12 March 2026**, and the Council
-then adopted it. So every cancellation is decided twice: under the **2015
-rules** and under the **revision**.
+The example decides each cancellation under both the **2015 rules** and the
+**2026 revision**.
 
 **For eight cancellation requests, who pays what under each rulebook, and
 what does the revision change?**
+
+---
+
+## Historical background
+
+The 2015 Package Travel Directive replaced the 1990 framework and addressed
+newer ways of combining travel services. After the COVID-19 pandemic exposed
+difficulties with refunds and vouchers, Parliament approved a revision on
+12 March 2026 and the Council adopted it on 30 March. The revision was
+published as Directive (EU) 2026/1024.
+[2015 directive](https://eur-lex.europa.eu/eli/dir/2015/2302/oj/eng) · [2026 revision](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ%3AL_202601024)
 
 ---
 

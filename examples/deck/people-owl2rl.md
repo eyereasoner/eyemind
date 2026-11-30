@@ -14,6 +14,14 @@ person range. Every colleague relation is also a knows relation.
 
 What types and relations follow from this directory?
 
+## Historical background
+
+OWL became a W3C Recommendation in 2004. OWL 2 introduced profiles, including
+RL for rule-based reasoning over RDF. The directory example shows a small part
+of that profile, where class and property rules add standard consequences to
+ordinary person records.
+[W3C, 2004 RDF and OWL announcement](https://www.w3.org/press-releases/2004/sws/) · [OWL 2 Profiles](https://www.w3.org/TR/owl2-profiles/)
+
 ## What we tell eyemind
 
 The Turtle file contains the data and the schema. `--owl2rl` adds the inference

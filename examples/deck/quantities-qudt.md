@@ -8,6 +8,14 @@
 
 Can measurements in different units be compared in a common unit?
 
+## Historical background
+
+The International System of Units was adopted in 1960 to make measurements
+comparable across existing unit systems. QUDT makes units, quantities, and
+conversion data available as linked data. The examples show how measurements
+recorded in several conventions can be put on a common basis.
+[BIPM, the International System of Units](https://www.bipm.org/en/measurement-units/) · [QUDT overview](https://www.qudt.org/pages/QUDToverviewPage.html)
+
 ## What we tell eyemind
 
 The snapshot contains CDT literals, a Fahrenheit QuantityValue and metadata for a local cubit. Unit conventions follow [QUDT.org](https://qudt.org/) and [CDT](https://w3id.org/cdt/).

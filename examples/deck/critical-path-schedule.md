@@ -21,6 +21,16 @@ launch.
 
 ---
 
+## Historical background
+
+Kelley and Walker's 1959 critical-path paper put task precedence and duration
+into a project scheduling model. The same representation works for a software
+launch. This example follows all critical predecessors, which matters when
+there is a tie for what fixes the finishing date.
+[Kelley and Walker, Critical-Path Planning and Scheduling](https://doi.org/10.1145/1460299.1460318)
+
+---
+
 ## What we tell eyemind: the tasks
 
 ```js

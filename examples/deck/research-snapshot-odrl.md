@@ -16,6 +16,17 @@ Which requests can go ahead, and what is still missing for the others?
 
 ---
 
+## Historical background
+
+W3C's 2018 ODRL Recommendation made logical constraints and duties part of the
+policy model. The Data Privacy Vocabulary gives such constraints common terms
+for categories of data and purposes. The research snapshot puts both to work
+by pairing a category test with evidence that a duty has been met for that
+request.
+[W3C, ODRL 2.2](https://www.w3.org/TR/odrl-model/) · [Data Privacy Vocabularies and Controls Community Group](https://www.w3.org/community/dpvcg/wiki/Main_Page)
+
+---
+
 ## What we tell eyemind
 
 The Turtle snapshot holds one agreement, three requests and two states of the

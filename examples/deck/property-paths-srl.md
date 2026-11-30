@@ -12,6 +12,16 @@ How can the same two parent edges give both a grandparent relation and child-to-
 
 ---
 
+## Historical background
+
+SPARQL 1.1 added property paths in 2013 so a pattern could follow several
+graph links or follow a link in reverse. The rule example uses both forms. Two
+successive parent links give a grandparent, and an inverse path gives the
+child-to-parent direction from the supplied data.
+[W3C, SPARQL 1.1 Property Paths](https://www.w3.org/TR/sparql11-query/#propertypaths)
+
+---
+
 ## What the program says
 
 `property-paths-srl.srl`:

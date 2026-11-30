@@ -17,6 +17,16 @@ a child of Maria and Tom have, and which men does each child's type exclude?
 
 ---
 
+## Historical background
+
+Karl Landsteiner reported differences in how samples of human blood
+agglutinated in 1901. Those observations led to the ABO classification. Its
+inheritance pattern makes exclusion questions possible, which is the reasoning
+modelled in this example.
+[Landsteiner's Nobel lecture](https://www.nobelprize.org/uploads/2018/06/landsteiner-lecture.pdf)
+
+---
+
 ## What we tell eyemind
 
 Dominance is two facts, `A is dominant over O.` and `B is dominant over O.`,

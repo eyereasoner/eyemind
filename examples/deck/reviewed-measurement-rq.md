@@ -13,6 +13,16 @@ them. Is there an accepted review of a recorded north-station temperature?
 
 ---
 
+## Historical background
+
+RDF 1.2 introduced a way to refer to a triple's content within another RDF
+statement. A review can then point to the actual temperature triple. The ASK
+query checks that point of contact between the review and a recorded
+measurement.
+[W3C, RDF 1.2 Concepts and Abstract Data Model](https://www.w3.org/TR/2026/CRD-rdf12-concepts-20261111/)
+
+---
+
 ## What we tell eyemind
 
 The north station recorded 18 °C. One accepted review names that reading.

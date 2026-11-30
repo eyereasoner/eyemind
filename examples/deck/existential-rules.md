@@ -19,6 +19,17 @@ with another, or with anything it already knows?
 
 ---
 
+## Historical background
+
+The chase grew out of work on database dependencies. Maier, Mendelzon and
+Sagiv used it to test what follows when dependencies constrain the rows a
+database may contain. Rules that require another object have a similar
+constructive reading: applying the rule supplies a witness, as with the
+parents and invoices here.
+[Maier, Mendelzon and Sagiv, Testing Implications of Data Dependencies](https://research.ibm.com/publications/testing-implications-of-data-dependencies)
+
+---
+
 ## What we tell eyemind
 
 ```js

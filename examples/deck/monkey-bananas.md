@@ -20,6 +20,16 @@ bananas?**
 
 ---
 
+## Historical background
+
+McCarthy and Hayes used the monkey's sequence of moving a box, climbing it,
+and reaching the bananas in their 1969 paper on reasoning about actions.
+The example gives the monkey a handful of possible moves and searches for
+a sequence that reaches the bananas.
+[McCarthy and Hayes, Some Philosophical Problems from the Standpoint of Artificial Intelligence](https://www-formal.stanford.edu/jmc/mcchay69.pdf)
+
+---
+
 ## What we tell eyemind: situations and moves
 
 A situation, or *state*, is a list `[Bananas, Monkey, Box, OnBox,

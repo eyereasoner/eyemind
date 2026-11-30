@@ -12,6 +12,14 @@ Charlie are different individuals.
 
 Which relationships follow, and which assertions conflict?
 
+## Historical background
+
+OWL 2 included the RL profile to support rule-based entailment. Family
+relationships make the rule patterns easy to see, since a declared property
+can imply another relationship between the same people or connect
+relationships along a chain.
+[W3C, OWL 2 Profiles](https://www.w3.org/TR/owl2-profiles/)
+
 ## What we tell eyemind
 
 One Turtle file supplies the family data and ontology. A father is a parent,

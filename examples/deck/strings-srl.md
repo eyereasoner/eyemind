@@ -12,6 +12,16 @@ How can names yield directory listings, initials and language information?
 
 ---
 
+## Historical background
+
+The first volumes of the Unicode Standard appeared in 1991 and 1992. RDF
+literals and SPARQL string functions build on a shared character repertoire.
+The directory example exercises operations on names and their annotations that
+have to work beyond basic Latin text.
+[Unicode Consortium, publication history](https://www.unicode.org/history/publicationdates.html) · [W3C, SPARQL 1.1 functions on strings](https://www.w3.org/TR/sparql11-query/#func-strings)
+
+---
+
 ## What the program says
 
 `strings-srl.srl`:

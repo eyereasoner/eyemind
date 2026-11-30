@@ -8,8 +8,7 @@
 
 ## The question
 
-Ancient Egyptian scribes multiplied without times tables. To work out
-238 × 13 they wrote two columns: halve the left number (dropping any
+To work out 238 × 13 using two columns, halve the left number (dropping any
 remainder), double the right one, and add up the right-hand numbers in rows
 where the left one is **odd**.
 
@@ -21,7 +20,17 @@ the computer show each row?**
 
 ---
 
-## The scribe's table for 238 × 13
+## Historical background
+
+The Rhind Mathematical Papyrus preserves Egyptian calculations that make
+successive multiples by doubling and add selected rows. The example uses a
+related two-column procedure. Halving one factor and testing for oddness tells
+which of the doubled multiples to add.
+[University of St Andrews, Egyptian Papyri](https://mathshistory.st-andrews.ac.uk/HistTopics/Egyptian_papyri/)
+
+---
+
+## The two-column table for 238 × 13
 
 | Halve | Double | Left odd? |
 | --- | --- | --- |

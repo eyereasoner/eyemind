@@ -21,6 +21,17 @@ This example takes one measurement, `meas47`, with four landmarks, and asks:
 
 ---
 
+## Historical background
+
+Radiography made it possible to measure and compare bone lengths from images.
+A published example is Pugh and Winkler's 1966 work on scanography, which used
+a technique intended to keep projection consistent along the length being
+measured. The rule example starts with coordinates already marked on an image
+and illustrates the geometry of comparing them.
+[Pugh and Winkler, Scanography for Leg-Length Measurement](https://doi.org/10.1148/87.1.130)
+
+---
+
 ## The geometry
 
 - Landmarks 1 and 2 fix a reference line across the image.

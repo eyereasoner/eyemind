@@ -12,6 +12,16 @@ What can a rule recover from a list containing a number, a described blank node 
 
 ---
 
+## Historical background
+
+RDF Schema standardized the links for the first item and rest of a list.
+SPARQL 1.1's property paths made it possible to traverse those links in graph
+patterns. In the example the paths reach into nested collections to recover
+their members.
+[W3C, RDF Schema collections](https://www.w3.org/TR/2014/REC-rdf-schema-20140225/#ch_collectionvocab) · [SPARQL 1.1 Property Paths](https://www.w3.org/TR/sparql11-query/#propertypaths)
+
+---
+
 ## What the program says
 
 `collection-nesting-srl.srl`:

@@ -13,7 +13,7 @@ program, a JavaScript library and a browser application.
 - [Playground](https://eyereasoner.github.io/eyemind/playground/): run any
   example or your own program in the browser, with its proof and check report.
 - [Examples](https://eyereasoner.github.io/eyemind/examples/): the
-  188 runnable programs, each with a card deck and saved conclusions; all but
+  191 runnable programs, each with a card deck and saved conclusions; all but
   the five streamed examples also save proofs and check reports.
 - [Specification](https://eyereasoner.github.io/eyemind/LS-SPEC): the
   language, the proof format and how a proof is checked.
@@ -309,7 +309,10 @@ an [election tally](https://eyereasoner.github.io/eyemind/examples/deck/election
 [molar masses](https://eyereasoner.github.io/eyemind/examples/deck/molar-mass-le),
 a [critical path](https://eyereasoner.github.io/eyemind/examples/deck/critical-path-le),
 [Euclid's algorithm](https://eyereasoner.github.io/eyemind/examples/deck/euclid-le),
+[Euclid's algorithm in the complex plane](https://eyereasoner.github.io/eyemind/examples/deck/gaussian-integers-le),
 the [Pythagorean theorem](https://eyereasoner.github.io/eyemind/examples/deck/pythagoras-le),
+the [fundamental theorem of algebra](https://eyereasoner.github.io/eyemind/examples/deck/fundamental-theorem-of-algebra-le),
+the [fundamental theorem of arithmetic](https://eyereasoner.github.io/eyemind/examples/deck/fundamental-theorem-of-arithmetic-le),
 [shortest paths](https://eyereasoner.github.io/eyemind/examples/deck/shortest-path-le) or
 [river-crossing plans](https://eyereasoner.github.io/eyemind/examples/deck/river-crossing-le).
 

@@ -14,13 +14,23 @@ what are 84/126, 1071/462, 17/51 and 10/7 in lowest terms?
 
 ---
 
+## Historical background
+
+Book VII of Euclid's Elements gives the ancient procedure of repeatedly
+subtracting the smaller number and uses it to find the greatest common
+measure. Computing a remainder performs a whole run of those subtractions at
+once.
+[Euclid's Elements, Book VII, Proposition 2](https://mathcs.clarku.edu/~djoyce/elements/bookVII/propVII2.html)
+
+---
+
 ## What we tell eyemind
 
-Euclid's algorithm, from Book VII of the *Elements*, is two rules: the greatest
-common divisor of A and 0 is A, and that of A and B is the greatest common
-divisor of B and `A mod B`. The recursion ends because the remainder shrinks
-to 0. The least common multiple is `A * B // G`, a pair is coprime when its
-divisor is 1, and a fraction reduces by dividing both parts by their divisor.
+The algorithm has two rules. The greatest common divisor of A and 0 is A,
+and that of A and B is the greatest common divisor of B and `A mod B`.
+The recursion ends because the remainder shrinks to 0. The least common
+multiple is `A * B // G`, a pair is coprime when its divisor is 1, and a
+fraction reduces by dividing both parts by their divisor.
 
 ---
 

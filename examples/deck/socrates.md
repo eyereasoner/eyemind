@@ -16,6 +16,16 @@ so that someone else can check it.
 
 ---
 
+## Historical background
+
+Aristotle's Prior Analytics systematized arguments about membership in
+classes. The familiar Socrates example illustrates the same pattern with a
+named individual. Membership in a smaller class and inclusion of that class in
+a larger one give another membership.
+[Aristotle, Prior Analytics, Book I](https://classics.mit.edu/Aristotle/prior.1.i.html)
+
+---
+
 ## What we tell eyemind
 
 ```js

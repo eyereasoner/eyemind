@@ -20,6 +20,16 @@ is used up.
 
 ---
 
+## Historical background
+
+The sieve is traditionally attributed to Eratosthenes. A surviving account
+occurs in Nicomachus's Introduction to Arithmetic. Crossing off multiples
+makes a table of primes for a whole interval, the same operation the example
+performs on a list.
+[Nicomachus, Introduction to Arithmetic, Book I, Chapter 13](https://geometor.github.io/nicomachus/introductio_arithmetica/book_01/ch_13/index.html)
+
+---
+
 ## What we tell eyemind
 
 ```js

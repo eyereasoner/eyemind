@@ -10,13 +10,22 @@
 
 A polynomial is an expression such as x⁴ − 10x³ + 35x² − 50x + 24: powers of
 an unknown x, each multiplied by a number. Its **roots** are the values of x
-that make it equal to zero. For x² there is the school formula. For x³ and x⁴
-there are formulas too: Cardano published the cubic one in 1545, and
-Lagrange later explained the quartic one by reducing it to a cubic.
+that make it equal to zero. There are formulas for quadratics, cubics
+and quartics.
 
 **For which x is x⁴ − 10x³ + 35x² − 50x + 24 equal to zero?** (The answer is
 1, 2, 3 and 4.) And the same for a second quartic whose numbers involve *i*,
 the square root of −1.
+
+---
+
+## Historical background
+
+Cardano published methods for cubics and quartics in *Ars Magna* in 1545, with
+the quartic method credited to Lodovico Ferrari. Lagrange later examined how
+auxiliary equations explain the formulas. Alain Colmerauer's program uses a
+quartic reduction to a cubic in this tradition.
+[Cardano's Ars Magna](https://cardano.unimi.it/archivio/?idopera=N1545) · [Colmerauer's original program](http://alain.colmerauer.free.fr/alcol/ArchivesPublications/Equation4/Equation4.pdf)
 
 ---
 

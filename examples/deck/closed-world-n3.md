@@ -12,6 +12,17 @@ Which paid order can ship when holds are checked against the settled store?
 
 ---
 
+## Historical background
+
+Raymond Reiter's 1977 technical report described the closed-world assumption
+for databases, under which a ground fact can be treated as false if it cannot
+be proved from the database. N3's scoped test makes the resource being
+searched explicit. An order hold is a concrete example of why that scope
+matters.
+[Reiter, On Closed World Data Bases](https://www.cs.ubc.ca/tr/1977/tr-77-16) · [Notation3 log vocabulary](https://w3c.github.io/N3/ns/log.html)
+
+---
+
 ## What the program says
 
 `closed-world-n3.n3`:

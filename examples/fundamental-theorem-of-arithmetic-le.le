@@ -1,0 +1,100 @@
+% The fundamental theorem of arithmetic gives every integer greater than 1
+% a unique prime factorization up to order. Trial division gives 360 as
+% 2^3 * 3^2 * 5 and 10403 as 101 * 103. It also finds a prime square, a prime,
+% and the power 3^40, which is beyond the range of safe JavaScript integers.
+% The rules multiply the prime powers back together and count the positive
+% divisors. The factorization of 1 is the empty product.
+% Shows exact integer arithmetic, recursion on a shrinking cofactor, and
+% a second recursion over the list of prime powers.
+% The uniqueness argument uses Euclid's Elements, Book VII, Proposition 30.
+
+the templates are:
+    *an integer* is to be factored,
+    the least divisor of *an integer* starting at *a candidate* is *a divisor*,
+    removing all factors of *a divisor* from *an integer* leaves *a cofactor* with exponent *an exponent*,
+    factoring *an integer* starting at *a candidate* gives prime powers *a list*,
+    raising *a base* to exponent *an exponent* gives *an integer*,
+    prime powers *a list* multiply to *an integer* and give a divisor count of *a count*,
+    *an integer* has prime powers *a list* and a positive divisor count of *a count*.
+
+the knowledge base prime factorization includes:
+
+% Start at 2, then try 3 and the larger odd candidates in order. If D
+% passes the square root, a composite N would already have had a divisor.
+the least divisor of N starting at D is N
+    if D * D > N.
+
+the least divisor of N starting at D is D
+    if D * D =< N
+    and N mod D = 0.
+
+the least divisor of N starting at D is P
+    if D * D =< N
+    and N mod D != 0
+    and C = D + 1 + (D mod 2)
+    and the least divisor of N starting at C is P.
+
+% Every division by P removes one copy of it. The first nonzero remainder
+% marks the end of its exponent.
+removing all factors of P from N leaves N with exponent 0
+    if N mod P != 0.
+
+removing all factors of P from N leaves R with exponent E
+    if N mod P = 0
+    and Q = N // P
+    and removing all factors of P from Q leaves R with exponent K
+    and E = K + 1.
+
+factoring 1 starting at a candidate gives prime powers [].
+
+% No smaller prime divides the cofactor, so the next search can start at
+% the last prime. A pair [P, E] stands for P to the power E.
+factoring N starting at D gives prime powers L
+    if N > 1
+    and the least divisor of N starting at D is P
+    and removing all factors of P from N leaves R with exponent E
+    and factoring R starting at P gives prime powers T
+    and L has [P, E] as head before T.
+
+raising a base to exponent 0 gives 1.
+
+raising P to exponent E gives N
+    if E > 0
+    and K = E - 1
+    and raising P to exponent K gives R
+    and N = P * R.
+
+% In a positive divisor, each prime can have any exponent from zero
+% through its exponent in N. Multiply the numbers of choices.
+prime powers [] multiply to 1 and give a divisor count of 1.
+
+prime powers L multiply to N and give a divisor count of D
+    if L has [P, E] as head before T
+    and raising P to exponent E gives A
+    and prime powers T multiply to B and give a divisor count of C
+    and N = A * B
+    and D = (E + 1) * C.
+
+N has prime powers L and a positive divisor count of D
+    if N is to be factored
+    and prolog integer(N)
+    and factoring N starting at 2 gives prime powers L
+    and prime powers L multiply to N and give a divisor count of D.
+
+scenario integers is:
+    1 is to be factored.
+    49 is to be factored.
+    97 is to be factored.
+    360 is to be factored.
+    10403 is to be factored.
+    12157665459056928801 is to be factored.
+    factorizations expects answers [
+        "1 has prime powers [] and a positive divisor count of 1",
+        "49 has prime powers [[7, 2]] and a positive divisor count of 3",
+        "97 has prime powers [[97, 1]] and a positive divisor count of 2",
+        "360 has prime powers [[2, 3], [3, 2], [5, 1]] and a positive divisor count of 24",
+        "10403 has prime powers [[101, 1], [103, 1]] and a positive divisor count of 4",
+        "12157665459056928801 has prime powers [[3, 40]] and a positive divisor count of 41"].
+
+query factorizations is:
+    which integer has prime powers which list and a positive divisor count of which count.

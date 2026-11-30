@@ -12,6 +12,16 @@ Do two orders share a recording time while keeping separate identifiers?
 
 ---
 
+## Historical background
+
+RFC 4122 documented UUID formats in 2005. SPARQL 1.1 later provided functions
+for generating UUID strings and IRIs, as well as a shared time for an
+evaluation. The example applies these ideas to one batch, where the orders use
+the same time and each identifier is fresh.
+[IETF, RFC 4122](https://www.rfc-editor.org/rfc/rfc4122) · [W3C, SPARQL 1.1 functions](https://www.w3.org/TR/sparql11-query/#SparqlOps)
+
+---
+
 ## What the program says
 
 ```srl

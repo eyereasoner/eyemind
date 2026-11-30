@@ -20,6 +20,16 @@ hours. Which breaches need which notices, and who breaches which article?
 
 ---
 
+## Historical background
+
+Sector-specific EU rules had already addressed notification of personal data
+breaches in electronic communications. The GDPR applied from May 2018 and set
+out the two decisions modelled here, involving notice to the supervisory
+authority and communication to the affected person.
+[Directive 2009/136/EC](https://eur-lex.europa.eu/eli/dir/2009/136/oj) · [GDPR, Articles 33 and 34](https://eur-lex.europa.eu/eli/reg/2016/679/oj)
+
+---
+
 ## What we tell eyemind
 
 Each provision is a rule, and each exception an `it is not the case that`

@@ -17,6 +17,16 @@ blue and yellow, so that no two neighbours share a colour?**
 
 ---
 
+## Historical background
+
+Kenneth Appel and Wolfgang Haken's proof of the four-colour theorem used
+computer checks of many configurations. Their published proof appeared in
+1977. This example checks one concrete map, where saying two countries share a
+border is enough to impose a colour constraint.
+[Appel and Haken, Every Planar Map Is Four Colorable](https://doi.org/10.1215/ijm/1256049011)
+
+---
+
 ## What we tell eyemind: the map
 
 The map is a list of neighbours for each country, one `fact` per country. A

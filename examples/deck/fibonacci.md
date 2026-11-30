@@ -20,6 +20,16 @@ happen?
 
 ---
 
+## Historical background
+
+Leonardo of Pisa included the rabbit population problem in *Liber Abaci*,
+first written in 1202 and revised in 1228. In the puzzle, each month's total
+is the previous month's pairs plus a new pair for each pair old enough to
+breed. Counting those two groups gives the recurrence used here.
+[Leonardo of Pisa, Liber Abaci](https://geometor.github.io/fibonacci/liber_abbaci/)
+
+---
+
 ## The trick: fast doubling
 
 Adding one number at a time would take 10000 additions to reach F(10000).

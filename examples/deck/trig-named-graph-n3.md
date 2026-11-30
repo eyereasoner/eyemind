@@ -12,6 +12,15 @@ How can ancestor conclusions stay attached to their family graph?
 
 ---
 
+## Historical background
+
+Work on named graphs in 2005 tied the identity of a graph to its provenance
+and use. RDF 1.1 later standardized datasets and TriG in 2014. Here the graph
+names stay attached to the data as the ancestry rules run within each graph.
+[Carroll, Bizer, Hayes and Stickler, Named Graphs, Provenance and Trust](https://tjkopena.com/wiki/uploads/Papers/carroll-2005.pdf) · [W3C, RDF 1.1 TriG](https://www.w3.org/TR/2014/REC-trig-20140225/)
+
+---
+
 ## What the program says
 
 `data/trig-named-graph-n3.trig`:

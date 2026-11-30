@@ -22,8 +22,17 @@ things:
 9. Agatha is not the butler.
 
 **Who did it, and does the answer follow from the clues, whatever else is
-true?** This is a classic test puzzle for automated reasoning programs
-(Pelletier's problem 55).
+true?**
+
+---
+
+## Historical background
+
+Francis Jeffry Pelletier published the Dreadbury Mansion puzzle in 1986 as
+problem 55 of a collection for comparing automated theorem provers. The clues
+describe more than one possible situation. A successful proof must establish
+the culprit in every situation they permit.
+[Pelletier, Seventy-five Problems for Testing Automatic Theorem Provers](https://nsl.com/k/tableaux_old/pelletier.pdf)
 
 ---
 

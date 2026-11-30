@@ -10,6 +10,14 @@ The beetle is a car, so it is green or blue. Blue entails beauty. Green
 leads to nice or pretty, and each of those branches twice more. Does every
 possible case entail beauty?
 
+## Historical background
+
+Gentzen's natural deduction made proof by cases an explicit rule. The
+subproofs under each case can themselves use that rule. The beetle example
+builds this nesting into its data and checks the conclusion down to the
+terminal alternatives.
+[Gentzen, Untersuchungen über das logische Schließen I](https://geodesic.mathdoc.fr/item/MZ_1935__39_168546/)
+
 ## What we tell eyemind
 
 The `has property … or …` and `entails … or …` templates record pairs of

@@ -12,6 +12,16 @@ What happens when the same door is both locked and open?
 
 ---
 
+## Historical background
+
+In Notation3 logic, a formula can imply false. This gives an RDF rule document
+a way to state an integrity condition that should never be triggered. The
+example uses an inconsistent door state to show what happens when the body
+does hold.
+[Berners-Lee, Notation3 Logic](https://www.w3.org/DesignIssues/Notation3)
+
+---
+
 ## What the program says
 
 `fuse-n3.n3`:

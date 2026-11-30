@@ -18,6 +18,16 @@ Which studies may go ahead?
 
 ---
 
+## Historical background
+
+ODRL 2.2 standardized a vocabulary for expressing permissions and duties in
+2018. SKOS had already supplied relations for connecting a local thesaurus to
+another vocabulary. The example combines these strands by mapping a local
+research purpose before testing the policy.
+[W3C, ODRL 2.2](https://www.w3.org/TR/odrl-model/) · [W3C, SKOS Reference](https://www.w3.org/TR/2009/REC-skos-reference-20090818/)
+
+---
+
 ## What we tell eyemind
 
 The policy tests DPV terms: the purpose must fall under `dpv:AcademicResearch`

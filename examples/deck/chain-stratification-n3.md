@@ -12,11 +12,20 @@ Teachers of a course who are not students examine it. The negation must
 wait until every student is known, but the subproperty rule
 `{ ?p rdfs:subPropertyOf ?q . ?x ?p ?y } => { ?x ?q ?y }` can derive a
 triple of any predicate, `rdf:type` included, from a fact of any predicate,
-the examiner relation included. So the rules have no strata: whether a
-teacher is a student might depend on who examines. N. Küchenmeister,
-A. Ivliev, D. Arndt and M. Krötzsch, "Stratified Negation in RDF Rules: A
-Correct Approach" (arXiv:2607.28778), show that three constraints remove
-every way that could happen. Can eyemind accept these rules?
+the examiner relation included. So the rules have no strata because whether
+a teacher is a student might depend on who examines. Can eyemind accept
+these rules with the three constraints in the example?
+
+---
+
+## Historical background
+
+Küchenmeister, Ivliev, Arndt and Krötzsch proposed chain stratification in
+2026 to analyze dependencies that ordinary predicate stratification misses in
+RDF rules. Their teacher-and-examiner example turns on subproperty
+propagation. A chain analysis can use the constraints to exclude routes
+through which that propagation would make the negation self-dependent.
+[Stratified Negation in RDF Rules](https://arxiv.org/abs/2607.28778)
 
 ---
 

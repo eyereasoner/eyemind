@@ -25,6 +25,17 @@ independently that each identity holds?**
 
 ---
 
+## Historical background
+
+Euclid's algorithm finds a common measure by repeated remainder steps. Reading
+those steps in reverse expresses the measure as a linear combination of the
+original inputs. The identity bears Étienne Bézout's name and has an analogue
+for polynomials, the setting of his eighteenth-century work on algebraic
+equations.
+[Euclid's Elements, Book VII, Proposition 2](https://mathcs.clarku.edu/~djoyce/elements/bookVII/propVII2.html) · [Bézout's 1779 treatise](https://www.e-rara.ch/zut/content/titleinfo/1228071)
+
+---
+
 ## What we tell eyemind
 
 ```js

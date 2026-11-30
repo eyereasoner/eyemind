@@ -24,6 +24,17 @@ to *pacifist* and one to *nonpacifist*: hence the name.
 
 ---
 
+## Historical background
+
+Raymond Reiter and Giovanni Criscuolo used the conflicting Quaker and
+Republican defaults in their 1981 paper on interacting defaults. Their overlap
+case concerns a person they call John. The later Nixon-diamond name refers to
+the two inheritance paths, and this deck adds a stipulated priority to resolve
+the clash.
+[Reiter and Criscuolo, On Interacting Defaults](https://ijcai.org/proceedings/1981/0055.pdf)
+
+---
+
 ## What we tell eyemind
 
 ```js
