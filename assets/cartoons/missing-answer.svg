@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 290" width="560" height="290" role="img" aria-labelledby="title description">
+  <title id="title">Where’s the other answer?</title>
+  <desc id="description">Mind reports that Socrates is mortal. Checker compares the report to the answers the program requires and finds that Socrates is human is missing.</desc>
+  <style>
+    .outline { stroke: #1d2a44; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+    .line { fill: none; }
+    .ink { fill: #1d2a44; }
+    .paper { fill: #fff; }
+    text { fill: #1d2a44; font: 22px "Comic Neue", "Trebuchet MS", Arial, sans-serif; text-anchor: middle; }
+    .heading { font-size: 24px; font-weight: bold; }
+    .claim { font-size: 21px; }
+  </style>
+
+  <rect x="2" y="2" width="556" height="286" rx="8" class="paper outline"/>
+  <g transform="translate(24 26)">
+    <path d="M7 39 C3 18 17 6 35 6 C53 6 65 19 63 39 C62 54 52 64 35 64 C18 64 9 54 7 39 Z" fill="#c7dbff" class="outline"/>
+    <ellipse cx="35" cy="31" rx="15" ry="12" class="paper outline"/>
+    <circle cx="39" cy="31" r="6" class="ink"/><circle cx="41" cy="29" r="2" class="paper"/>
+    <path d="M28 48 Q35 54 44 48 M22 63 L20 76 H26 M47 63 L50 76 H56 M35 6 V0" class="line outline"/>
+    <circle cx="35" cy="0" r="3" fill="#ffd43b" class="outline"/>
+  </g>
+  <path d="M114 34 H232 Q242 34 242 44 V76 Q242 86 232 86 H114 Q104 86 104 76 V68 L94 62 L104 57 V44 Q104 34 114 34 Z" class="paper outline"/>
+  <text x="173" y="67">It’s true!</text>
+
+  <g transform="translate(474 26)">
+    <rect x="2" y="5" width="55" height="60" rx="5" fill="#f3d697" class="outline"/>
+    <path d="M13 18 H46 M13 26 H46 M13 34 H40 M24 56 H35 M16 65 L14 76 H21 M43 65 L45 76 H51" class="line outline"/>
+    <circle cx="20" cy="45" r="3.5" class="ink"/><circle cx="39" cy="45" r="3.5" class="ink"/>
+  </g>
+  <path d="M284 24 H449 Q459 24 459 34 V53 L469 60 L459 67 V86 Q459 96 449 96 H284 Q274 96 274 86 V34 Q274 24 284 24 Z" fill="#fff5df" class="outline"/>
+  <text x="366" y="52">Where’s the</text>
+  <text x="366" y="82">other answer?</text>
+
+  <rect x="24" y="121" width="246" height="145" rx="7" fill="#f3f7ff" class="outline"/>
+  <rect x="290" y="121" width="246" height="145" rx="7" fill="#fff5df" class="outline"/>
+  <text x="147" y="155" class="heading">Reported</text>
+  <text x="413" y="155" class="heading">Required</text>
+  <path d="M41 168 H253 M307 168 H519" class="line outline"/>
+  <text x="147" y="200" class="claim">Socrates is mortal</text>
+  <text x="413" y="200" class="claim">Socrates is mortal</text>
+  <rect x="42" y="214" width="210" height="40" rx="5" fill="#fff" class="outline" stroke-dasharray="4 5"/>
+  <rect x="308" y="214" width="210" height="40" rx="5" fill="#f7c5a9"/>
+  <text x="413" y="242" class="claim">Socrates is human</text>
+</svg>

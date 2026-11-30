@@ -445,6 +445,8 @@ and [message-alerts](https://eyereasoner.github.io/eyemind/examples/deck/message
 All 35 [RDF Messages tests](https://w3c-cg.github.io/rsp/spec/messages-tests)
 pass, and every `npm test` runs them.
 
+![Mind applies the same rule to three separate sensor messages, reading 21, 29 and 22 degrees. The alarm rings only for the middle message, which exceeds 25 degrees.](assets/cartoons/streaming-alert.svg)
+
 With an [RDF logic profile](#rdf-logic-profiles), `--stream-messages` treats
 the other inputs as a background graph and writes, for each message, the
 triples it adds to what the background alone concludes. The background is
@@ -759,6 +761,8 @@ verdict('checked')
 ```
 
 A `checked` verdict establishes that every claim follows from the program and every required answer of the original questions is claimed. When the run reports only derived facts, source facts and backward-only answers are not required conclusions. A failed check lists `failure(Detail)` facts, ends with `verdict(failed(N))` and exits with code 2. A halted run's proof establishes that its claims follow, without establishing answer completeness. To check answers to `--goal` questions, pass the same goals when checking. [SPEC §11](https://eyereasoner.github.io/eyemind/LS-SPEC#11-proof-checking) defines the check.
+
+![Mind reports that Socrates is mortal. Checker asks for the other answer. The program also requires the answer that Socrates is human.](assets/cartoons/missing-answer.svg)
 
 The report's comments explain which checks succeeded, with references to
 SPEC Sections 11.2–11.6. They distinguish complete answers from a halted

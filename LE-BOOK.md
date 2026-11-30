@@ -104,6 +104,8 @@ second rule says that for a service, the period starts on the day the contract
 is concluded. Two rules for one conclusion are two alternatives, as two
 paragraphs of a law are.
 
+![Quill asks when the clock starts. For the jacket, it starts on delivery on March 4. For the language course, it starts when the buyer agrees to the contract on March 2.](assets/cartoons/withdrawal-clocks.svg)
+
 Indentation matters, as it does on a lawyer's page: conditions indented
 deeper bind tighter, so `or` and `and` combine the way the layout shows. A
 rule can be written with its conditions numbered, as statutes do, with

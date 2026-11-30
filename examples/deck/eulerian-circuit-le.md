@@ -10,6 +10,8 @@ Can you start and finish at the same vertex while traversing every
 undirected edge exactly once? The example compares a six-vertex network,
 a chain and two disjoint triangles.
 
+![Mind sees two paths at every stop. Quill asks how Mind will reach the other island. Each island has its own triangle of paths, with water between the islands.](../../assets/cartoons/euler-islands.svg)
+
 ## Historical background
 
 Euler analyzed the Königsberg bridge problem by counting the bridges

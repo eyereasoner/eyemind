@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 560 291" width="560" height="291" role="img" aria-labelledby="title description">
+  <title id="title">What about that island?</title>
+  <desc id="description">Mind sees that exactly two paths meet at every stop. Quill asks how Mind will reach the other island. Each island has its own triangle of paths, with water between the islands.</desc>
+  <style>
+    .outline { stroke: #1d2a44; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+    .line { fill: none; }
+    .paper { fill: #fff; }
+    .ink { fill: #1d2a44; }
+    text { fill: #1d2a44; font: 21px "Comic Neue", "Trebuchet MS", Arial, sans-serif; text-anchor: middle; }
+  </style>
+  <defs>
+    <g id="triangle">
+      <path d="M-89 38 C-110 21 -83 1 -59 -10 C-38 -19 -22 -50 2 -49 C29 -48 44 -16 67 -8 C89 0 104 24 85 40 C69 55 38 49 12 52 C-23 56 -63 58 -89 38 Z" fill="#b8e3c9" class="outline"/>
+      <path d="M0 -28 L59 30 H-59 Z" fill="none" stroke="#1d2a44" stroke-width="4" stroke-linejoin="round"/>
+      <circle cy="-28" r="9" class="paper outline"/>
+      <circle cx="-59" cy="30" r="9" class="paper outline"/>
+      <circle cx="59" cy="30" r="9" class="paper outline"/>
+    </g>
+  </defs>
+
+  <rect x="2" y="2" width="556" height="287" rx="8" class="paper outline"/>
+  <g transform="translate(17 24)">
+    <path d="M7 39 C3 18 17 6 35 6 C53 6 65 19 63 39 C62 54 52 64 35 64 C18 64 9 54 7 39 Z" fill="#c7dbff" class="outline"/>
+    <ellipse cx="35" cy="31" rx="15" ry="12" class="paper outline"/>
+    <circle cx="40" cy="33" r="6" class="ink"/><circle cx="42" cy="31" r="2" class="paper"/>
+    <path d="M28 48 Q35 54 44 48 M22 63 L20 76 H26 M47 63 L50 76 H56 M35 6 V0" class="line outline"/>
+    <circle cx="35" cy="0" r="3" fill="#ffd43b" class="outline"/>
+  </g>
+  <path d="M106 20 H246 Q256 20 256 30 V84 Q256 94 246 94 H106 Q96 94 96 84 V65 L85 59 L96 52 V30 Q96 20 106 20 Z" class="paper outline"/>
+  <text x="176" y="49">Two paths at</text>
+  <text x="176" y="79">every stop.</text>
+
+  <g transform="translate(485 18)">
+    <rect x="10" y="6" width="35" height="58" rx="14" fill="#b8e3c9" class="outline"/>
+    <path d="M10 23 H45 M39 10 V32 M20 49 Q26 53 33 49" class="line outline"/>
+    <circle cx="20" cy="36" r="3" class="ink"/><circle cx="31" cy="36" r="3" class="ink"/>
+    <path d="M14 64 H41 L27 85 Z" class="paper outline"/>
+    <path d="M27 70 V77" class="line outline"/>
+  </g>
+  <path d="M298 20 H468 Q478 20 478 30 V52 L490 59 L478 65 V84 Q478 94 468 94 H298 Q288 94 288 84 V30 Q288 20 298 20 Z" class="paper outline"/>
+  <text x="383" y="49">What about</text>
+  <text x="383" y="79">that island?</text>
+
+  <rect x="20" y="119" width="520" height="151" rx="8" fill="#eaf2ff" class="outline"/>
+  <use xlink:href="#triangle" transform="translate(147 191)"/>
+  <use xlink:href="#triangle" transform="translate(413 191)"/>
+  <path d="M260 161 Q269 153 278 161 Q287 169 296 161 M270 190 Q279 182 288 190 Q297 198 306 190 M251 223 Q260 215 269 223 Q278 231 287 223" fill="none" stroke="#648cc4" stroke-width="2.5" stroke-linecap="round"/>
+</svg>
