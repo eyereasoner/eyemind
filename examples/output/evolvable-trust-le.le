@@ -1,12 +1,13 @@
 % query summary with scenario evolvable relationship
-by step 8 the company had 5 justified requests beside 1 refused requests leaving 3 data points in use.
+by step 8 the company had 6 justified requests beside 1 refused requests leaving 3 data points in use.
 
 % query justified with scenario evolvable relationship
 the request for the genre preference for song selection at step 2 is justified under legitimate interest.
 the request for the email address for account login at step 3 is justified under contract.
 the request for the password for account login at step 3 is justified under contract.
-the request for the card number for payment at step 5 is justified under consent.
+the request for the card number for payment at step 5 is justified under contract.
 the request for the billing address for invoicing at step 5 is justified under legal obligation.
+the request for the card number for card storage at step 5 is justified under consent.
 
 % query refused with scenario evolvable relationship
 the request for the genre preference for marketing at step 6 is refused because no service needs it.
@@ -15,8 +16,9 @@ the request for the genre preference for marketing at step 6 is refused because 
 the request for the genre preference for song selection at step 2 is decided by an agent under human oversight.
 the request for the email address for account login at step 3 is decided automatically by an agent.
 the request for the password for account login at step 3 is decided automatically by an agent.
-the request for the card number for payment at step 5 is decided by the person in a dialog.
+the request for the card number for payment at step 5 is decided automatically by an agent.
 the request for the billing address for invoicing at step 5 is decided automatically by an agent.
+the request for the card number for card storage at step 5 is decided by the person in a dialog.
 
 % query use with scenario evolvable relationship
 the company may use the email address for account login at step 8.
@@ -24,7 +26,7 @@ the company may use the password for account login at step 8.
 the company may use the billing address for invoicing at step 8.
 
 % query summary with scenario first visit dialog
-by step 8 the company had 0 justified requests beside 7 refused requests leaving 0 data points in use.
+by step 8 the company had 0 justified requests beside 8 refused requests leaving 0 data points in use.
 
 % query justified with scenario first visit dialog
 % no answers
@@ -35,6 +37,7 @@ the request for the email address for account login at step 1 is refused because
 the request for the password for account login at step 1 is refused because it comes before a requested service needs it.
 the request for the card number for payment at step 1 is refused because it comes before a requested service needs it.
 the request for the billing address for invoicing at step 1 is refused because it comes before a requested service needs it.
+the request for the card number for card storage at step 1 is refused because it comes before a requested service needs it.
 the request for the genre preference for marketing at step 1 is refused because no service needs it.
 the request for the location for advertising at step 1 is refused because no service needs it.
 
