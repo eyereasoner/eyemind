@@ -256,6 +256,10 @@ very large proofs; redirect them to a file and inspect focused parts.
 - When adding an example, register it in `examples/manifest.json`, write its
   deck in `examples/deck/`, and generate its artifacts. The playground lists
   examples from the manifest.
+- When an example has relevant, documented history, add a
+  `## Historical background` section after the deck's question. Use the deck's
+  language for the heading, cite the sources, and connect the history to what
+  the example demonstrates.
 - Ordinary test runs only read the saved artifacts. After an intentional
   change, run `node tools/update-examples.js` and review the diff: no
   artifact should change unless intended.

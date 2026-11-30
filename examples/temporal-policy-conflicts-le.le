@@ -1,0 +1,385 @@
+% Two libraries negotiate when a digitised manuscript may be used and how
+% long use may last. Each policy states ODRL constraints: an operand, an
+% operator and a value. The paper's offer and request conflict on date time,
+% time interval, delay period, and metered use versus elapsed time.
+% Counteroffers isolate the cross-operand conflict, an excluded cutoff and an
+% excluded duration bound, then give unknown and compatible verdicts as a
+% missing condition is supplied.
+% Shows sort-indexed interval denotations with open and closed bounds,
+% calendar arithmetic, the extended Euclidean algorithm, and stratified
+% negation over static conflict checks.
+% Adapted from Daham M. Mustafa et al., Sort-Stratified Semantics for
+% Temporal Conflict Detection in ODRL Policies, §2–4, arXiv:2606.23442.
+
+the templates are:
+    *a negotiation* compares *a policy* with *a policy*,
+    *a policy* is a Bavarian offer,
+    *a policy* is a revised French request,
+    *a policy* starts on *a date*,
+    *a policy* constrains *an operand* with operator *an operator* and value *a value*,
+    *an operand* is interval-valued with sort *a sort*,
+    the days of *a value* as *a sort* are *a number*,
+    *a policy* bounds *an operand* below by *a bound*,
+    *a policy* bounds *an operand* above by *a bound*,
+    *a bound* falls before *a bound*,
+    *a policy* recurs every *a number* days from day *a number*,
+    *a policy* admits occurrences from day *a number*,
+    *a policy* admits occurrences before day *a number*,
+    *an operand* cannot exceed *an operand* with conflict reason *a reason*,
+    the extended gcd of *a number* and *a number* is *a number* with coefficients *a number* and *a number*,
+    *a negotiation* recurs jointly from day *a number* every *a number* days,
+    *a negotiation* has a window from day *a number*,
+    *a negotiation* has a window starting after day *a number*,
+    *a negotiation* has a window before day *a number*,
+    *a negotiation* has a window ending before day *a number*,
+    *a negotiation* has candidate day *a number* before day *a number*,
+    *a negotiation* has first shared date *a date*,
+    *a negotiation* has a conflict on *an operand*,
+    *a negotiation* has duration verdict *a verdict* for *an operand*,
+    *a negotiation* has a temporal conflict on *a reason*,
+    *a negotiation* has temporal verdict *a verdict*.
+
+the knowledge base temporal policy conflicts includes:
+
+% Each operand has a sort. Date time ranges over instants and the duration
+% operands over nonnegative spans. Time interval is a duration too, but it
+% denotes a periodic set of instants, so it gets no interval.
+date time is interval-valued with sort instant.
+elapsed time is interval-valued with sort duration.
+metered time is interval-valued with sort duration.
+delay period is interval-valued with sort duration.
+
+% The sort decides how a value is read. A date becomes its day number in
+% the calendar, counted from 1970-01-01. A duration is a number of days.
+the days of V as instant are N
+    if V is N days after 1970-01-01.
+
+the days of V as duration are N
+    if N = V.
+
+% A bound is [N, closed] or [N, open]. Eq, lteq and gteq include their
+% value, and lt and gt exclude it. A missing bound is unbounded, and a
+% duration's least value is zero.
+P bounds O below by [N, closed]
+    if P constrains O with operator R and value V
+    and R is in [eq, gteq]
+    and O is interval-valued with sort S
+    and the days of V as S are N.
+
+P bounds O below by [N, open]
+    if P constrains O with operator gt and value V
+    and O is interval-valued with sort S
+    and the days of V as S are N.
+
+P bounds O above by [N, closed]
+    if P constrains O with operator R and value V
+    and R is in [eq, lteq]
+    and O is interval-valued with sort S
+    and the days of V as S are N.
+
+P bounds O above by [N, open]
+    if P constrains O with operator lt and value V
+    and O is interval-valued with sort S
+    and the days of V as S are N.
+
+% An upper bound falls before a lower bound when it is smaller, or when
+% they are equal and either one excludes the shared point.
+[U, F] falls before [L, G]
+    if U < L.
+
+[U, open] falls before [L, G]
+    if U = L.
+
+[U, F] falls before [L, open]
+    if U = L.
+
+% Intervals on one operand have an empty intersection exactly when some
+% upper bound falls before some lower bound. This also covers several
+% constraints on the same operand in one policy.
+C has a conflict on O
+    if C compares P with Q
+    and X is in [P, Q]
+    and Y is in [P, Q]
+    and X bounds O above by U
+    and Y bounds O below by L
+    and U falls before L.
+
+C has duration verdict conflict for O
+    if C has a conflict on O
+    and O is interval-valued with sort duration.
+
+C has duration verdict compatible for O
+    if C compares P with Q
+    and O is interval-valued with sort duration
+    and P constrains O with operator R1 and value V1
+    and Q constrains O with operator R2 and value V2
+    and it is not the case that C has a conflict on O.
+
+C has duration verdict unknown for O
+    if C compares P with Q
+    and [X, Y] is in [[P, Q], [Q, P]]
+    and O is interval-valued with sort duration
+    and X constrains O with operator R and value V
+    and it is not the case that Y constrains O with operator an operator and value a value.
+
+% Metered use and delay both happen within elapsed time. A lower bound of
+% either one above an upper bound of elapsed time leaves no joint values,
+% even when every operand compared on its own is compatible.
+metered time cannot exceed elapsed time with conflict reason metered time exceeds elapsed time.
+delay period cannot exceed elapsed time with conflict reason delay period exceeds elapsed time.
+
+C has a temporal conflict on R
+    if C compares P with Q
+    and O cannot exceed E with conflict reason R
+    and X is in [P, Q]
+    and Y is in [P, Q]
+    and Y bounds E above by U
+    and X bounds O below by L
+    and U falls before L.
+
+C has a temporal conflict on O
+    if C has a conflict on O.
+
+% A time interval recurs from the policy's start, forwards and backwards.
+% Two recurrences meet when the gcd of their periods divides the distance
+% between their anchors.
+P recurs every N days from day A
+    if P constrains time interval with operator eq and value N
+    and P starts on D
+    and the days of D as instant are A.
+
+% Return G, U and V with U*A + V*B = G. Back-substitution replaces the
+% remainder of A divided by B with A - Q*B.
+the extended gcd of A and 0 is A with coefficients 1 and 0
+    if A > 0.
+
+the extended gcd of A and B is G with coefficients V and W
+    if B > 0
+    and Q = A // B
+    and R = A mod B
+    and the extended gcd of B and R is G with coefficients U and V
+    and W = U - Q * V.
+
+C has a temporal conflict on time interval
+    if C compares P with Q
+    and P recurs every M days from day A
+    and Q recurs every N days from day B
+    and the extended gcd of M and N is G with coefficients S and T
+    and (B - A) mod G != 0.
+
+% With D = B - A divisible by G, A + M*K is a shared day for
+% K = (D/G)*S modulo N/G, and shared days repeat every lcm(M, N) days.
+C recurs jointly from day X every W days
+    if C compares P with Q
+    and P recurs every M days from day A
+    and Q recurs every N days from day B
+    and D = B - A
+    and the extended gcd of M and N is G with coefficients S and T
+    and D mod G = 0
+    and K = (D // G * S) mod (N // G)
+    and X = A + M * K
+    and W = M // G * N.
+
+% Occurrences fall on whole days. A closed lower bound admits its own day
+% and an open one the next day. A closed upper bound admits its own day
+% and an open one only the days before it.
+P admits occurrences from day L
+    if P bounds date time below by [L, closed].
+
+P admits occurrences from day M
+    if P bounds date time below by [L, open]
+    and M = L + 1.
+
+P admits occurrences before day H
+    if P bounds date time above by [H, open].
+
+P admits occurrences before day M
+    if P bounds date time above by [H, closed]
+    and M = H + 1.
+
+% The joint window starts at the latest admitted first day of either policy
+% and ends at the earliest admitted cutoff.
+C has a window starting after day L
+    if C compares P with Q
+    and Y is in [P, Q]
+    and Y admits occurrences from day M
+    and M > L.
+
+C has a window from day L
+    if C compares P with Q
+    and X is in [P, Q]
+    and X admits occurrences from day L
+    and it is not the case that C has a window starting after day L.
+
+C has a window ending before day H
+    if C compares P with Q
+    and Y is in [P, Q]
+    and Y admits occurrences before day M
+    and M < H.
+
+C has a window before day H
+    if C compares P with Q
+    and X is in [P, Q]
+    and X admits occurrences before day H
+    and it is not the case that C has a window ending before day H.
+
+% Shift the joint recurrence to its first day at or after the window start.
+% A window without a start or a cutoff always contains a shared day; these
+% negotiations have both.
+C has candidate day J before day H
+    if C recurs jointly from day X every W days
+    and C has a window from day L
+    and C has a window before day H
+    and L < H
+    and J = X - ((X - L) // W) * W.
+
+C has a temporal conflict on recurrence outside the window
+    if C has candidate day J before day H
+    and J >= H.
+
+C has first shared date F
+    if C has candidate day J before day H
+    and J < H
+    and F is J days after 1970-01-01.
+
+% A demonstrated contradiction takes priority over a missing comparison.
+C has temporal verdict conflict
+    if C has a temporal conflict on a reason.
+
+C has temporal verdict unknown
+    if C has duration verdict unknown for an operand
+    and it is not the case that C has a temporal conflict on a reason.
+
+C has temporal verdict compatible
+    if C has first shared date D
+    and it is not the case that C has a temporal conflict on a reason
+    and it is not the case that C has duration verdict unknown for an operand.
+
+% The paper's offer, with values in days. The short offer changes the
+% metered requirement and shares the other constraints.
+original offer is a Bavarian offer.
+short offer is a Bavarian offer.
+
+P starts on 2026-01-01
+    if P is a Bavarian offer.
+
+P constrains date time with operator lt and value 2026-12-31
+    if P is a Bavarian offer.
+
+P constrains elapsed time with operator lteq and value 30
+    if P is a Bavarian offer.
+
+P constrains delay period with operator gteq and value 1
+    if P is a Bavarian offer.
+
+P constrains time interval with operator eq and value 30
+    if P is a Bavarian offer.
+
+% The counteroffers start 15 days after the offer and keep the paper's
+% recurrence and elapsed limit. Their windows, delays and metered-use
+% conditions vary.
+P starts on 2026-01-16
+    if P is a revised French request.
+
+P constrains time interval with operator eq and value 45
+    if P is a revised French request.
+
+P constrains elapsed time with operator lteq and value 10
+    if P is a revised French request.
+
+scenario negotiations is:
+    original offer constrains metered time with operator eq and value 30.
+    short offer constrains metered time with operator eq and value 7.
+
+    original request starts on 2027-06-01.
+    original request constrains date time with operator eq and value 2027-06-01.
+    original request constrains elapsed time with operator lteq and value 10.
+    original request constrains delay period with operator eq and value 0.
+    original request constrains time interval with operator eq and value 45.
+
+    aligned request is a revised French request.
+    aligned request constrains date time with operator gteq and value 2026-03-01.
+    aligned request constrains date time with operator lt and value 2026-03-03.
+    aligned request constrains delay period with operator eq and value 1.
+
+    complete request is a revised French request.
+    complete request constrains date time with operator gteq and value 2026-03-01.
+    complete request constrains date time with operator lt and value 2026-03-03.
+    complete request constrains delay period with operator eq and value 1.
+    complete request constrains metered time with operator lteq and value 8.
+
+    cutoff request is a revised French request.
+    cutoff request constrains date time with operator gteq and value 2026-03-01.
+    cutoff request constrains date time with operator lt and value 2026-03-02.
+    cutoff request constrains delay period with operator eq and value 1.
+    cutoff request constrains metered time with operator lteq and value 8.
+
+    brief request is a revised French request.
+    brief request constrains date time with operator gteq and value 2026-03-01.
+    brief request constrains date time with operator lt and value 2026-03-03.
+    brief request constrains delay period with operator eq and value 1.
+    brief request constrains metered time with operator lteq and value 8.
+    brief request constrains elapsed time with operator lt and value 7.
+
+    late request is a revised French request.
+    late request constrains date time with operator gteq and value 2026-03-01.
+    late request constrains date time with operator lt and value 2026-03-03.
+    late request constrains delay period with operator eq and value 11.
+    late request constrains metered time with operator lteq and value 8.
+
+    paper case compares original offer with original request.
+    aligned case compares original offer with aligned request.
+    open case compares short offer with aligned request.
+    agreed case compares short offer with complete request.
+    cutoff case compares short offer with cutoff request.
+    brief case compares short offer with brief request.
+    late case compares short offer with late request.
+
+    verdicts expects answers ["paper case has temporal verdict conflict",
+        "aligned case has temporal verdict conflict", "open case has temporal verdict unknown",
+        "agreed case has temporal verdict compatible", "cutoff case has temporal verdict conflict",
+        "brief case has temporal verdict conflict", "late case has temporal verdict conflict"].
+    conflicts expects answers ["paper case has a temporal conflict on date time",
+        "paper case has a temporal conflict on time interval", "paper case has a temporal conflict on delay period",
+        "paper case has a temporal conflict on metered time exceeds elapsed time",
+        "aligned case has a temporal conflict on metered time exceeds elapsed time",
+        "cutoff case has a temporal conflict on recurrence outside the window",
+        "brief case has a temporal conflict on metered time exceeds elapsed time",
+        "late case has a temporal conflict on delay period exceeds elapsed time"].
+    durations expects answers [
+        "paper case has duration verdict compatible for elapsed time",
+        "paper case has duration verdict conflict for delay period",
+        "paper case has duration verdict unknown for metered time",
+        "aligned case has duration verdict compatible for elapsed time",
+        "aligned case has duration verdict compatible for delay period",
+        "aligned case has duration verdict unknown for metered time",
+        "open case has duration verdict compatible for elapsed time",
+        "open case has duration verdict compatible for delay period",
+        "open case has duration verdict unknown for metered time",
+        "agreed case has duration verdict compatible for elapsed time",
+        "agreed case has duration verdict compatible for delay period",
+        "agreed case has duration verdict compatible for metered time",
+        "cutoff case has duration verdict compatible for elapsed time",
+        "cutoff case has duration verdict compatible for delay period",
+        "cutoff case has duration verdict compatible for metered time",
+        "brief case has duration verdict compatible for elapsed time",
+        "brief case has duration verdict compatible for delay period",
+        "brief case has duration verdict compatible for metered time",
+        "late case has duration verdict compatible for elapsed time",
+        "late case has duration verdict compatible for delay period",
+        "late case has duration verdict compatible for metered time"].
+    dates expects answers ["aligned case has first shared date 2026-03-02",
+        "open case has first shared date 2026-03-02", "agreed case has first shared date 2026-03-02",
+        "brief case has first shared date 2026-03-02", "late case has first shared date 2026-03-02"].
+
+query verdicts is:
+    which negotiation has temporal verdict which verdict.
+
+query conflicts is:
+    which negotiation has a temporal conflict on which reason.
+
+query durations is:
+    which negotiation has duration verdict which verdict for which operand.
+
+query dates is:
+    which negotiation has first shared date which date.

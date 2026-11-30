@@ -108,6 +108,7 @@ Each deck explains the result and links to the source and Playground.
 - [Research requests streamed to ODRL](https://eyereasoner.github.io/eyemind/examples/deck/research-requests-odrl) (RDF) — Research requests streamed as Jelly each get an ODRL report against policies in a Turtle background: one allowed, one awaiting duty evidence, one not applicable
 - [Research scope and duties in ODRL](https://eyereasoner.github.io/eyemind/examples/deck/research-snapshot-odrl) (RDF) — An ODRL snapshot in Turtle checks a compound constraint over DPV purpose and data categories and looks for request-local duty evidence
 - [Right to erasure](https://eyereasoner.github.io/eyemind/examples/deck/right-to-erasure-le) (Logical English) — GDPR Article 17 erases on request unless a retention period or a litigation hold applies, and Article 19 tells the recipients
+- [Temporal policy conflicts](https://eyereasoner.github.io/eyemind/examples/deck/temporal-policy-conflicts-le) (Logical English) — Date windows, recurring access and coupled duration bounds give conflict, unknown and compatible verdicts for a manuscript negotiation
 - [Withdrawing from an online purchase](https://eyereasoner.github.io/eyemind/examples/deck/consumer-withdrawal-le) (Logical English) — The EU Consumer Rights Directive dates seven withdrawal periods, excludes personalised, unsealed and performed orders, and sets refunds and their deadlines
 
 ## Puzzles, plans and routes

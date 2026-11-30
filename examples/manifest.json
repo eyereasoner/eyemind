@@ -1069,6 +1069,11 @@
     "description": "Trial division finds prime powers, reconstructs the original integer and counts its positive divisors, including for 3⁴⁰"
   },
   {
+    "name": "temporal-policy-conflicts-le",
+    "files": ["temporal-policy-conflicts-le.le"],
+    "description": "Date windows, recurring access and coupled duration bounds give conflict, unknown and compatible verdicts for a manuscript negotiation"
+  },
+  {
     "name": "pythagoras-le",
     "files": ["pythagoras-le.le"],
     "description": "The Pythagorean theorem sorts triangles into right-angled, acute and obtuse, finds whole hypotenuses, and generates and counts primitive triples with Euclid's formula"
