@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-12 -12 664 264" width="664" height="264" role="img" aria-labelledby="title desc">
+  <title id="title">Pick a date</title>
+  <desc id="desc">Quill asks what the team thought before the thermometer correction. Mind says “Pick a date” beside a board showing preliminary support in February, mixed evidence in March, and two studies reporting cooling in April.</desc>
+  <style>
+    .ln { fill: none; stroke: #1d2a44; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+    .thin { stroke-width: 2; }
+    .inkf { fill: #1d2a44; }
+    .paperf { fill: #ffffff; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+    .skyf { fill: #c7dbff; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+    .hif { fill: #ffd43b; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+    .hand { font-family: "Patrick Hand", "Comic Neue", "Comic Sans MS", "Chalkboard SE", cursive; fill: #1d2a44; }
+  </style>
+  <defs>
+    <symbol id="mind" viewBox="0 0 120 140">
+      <path class="skyf" d="M18 70 C14 34 40 12 62 12 C88 12 106 34 102 70 C100 98 86 112 60 112 C34 112 20 98 18 70 Z"/>
+      <ellipse class="paperf" cx="60" cy="58" rx="24" ry="20"/>
+      <circle class="inkf" cx="54" cy="58" r="9"/><circle fill="#ffffff" cx="57" cy="55" r="3"/>
+      <path class="ln thin" d="M50 90 Q60 97 72 90"/>
+      <path class="ln" d="M40 112 L36 132 M80 112 L84 132 M28 132 L44 132 M76 132 L92 132"/>
+      <path class="ln" d="M60 12 L60 2"/><circle class="hif" cx="60" cy="4" r="3"/>
+    </symbol>
+    <symbol id="quill" viewBox="0 0 120 140">
+      <g transform="translate(0 14)">
+        <rect x="40" y="8" width="40" height="80" rx="16" fill="#b8e3c9" stroke="#1d2a44" stroke-width="3"/>
+        <path class="ln thin" d="M40 32 L80 32 M74 12 L74 44"/>
+        <circle class="inkf" cx="55" cy="54" r="4"/><circle class="inkf" cx="71" cy="54" r="4"/>
+        <path class="ln thin" d="M54 68 Q63 75 71 68"/>
+        <path class="paperf" d="M44 88 L76 88 L60 118 Z"/>
+        <path class="ln thin" d="M60 96 L60 110"/><circle class="inkf" cx="60" cy="96" r="2.5"/>
+      </g>
+    </symbol>
+  </defs>
+
+  <rect x="-10" y="-10" width="660" height="260" rx="6" fill="#ffffff" stroke="#1d2a44" stroke-width="2.5"/>
+  <path class="ln thin" d="M22 218 H616" stroke-dasharray="2 9"/>
+
+  <rect x="215" y="45" width="249" height="164" rx="6" fill="#f3d697" stroke="#1d2a44" stroke-width="3"/>
+  <rect class="paperf" x="226" y="56" width="227" height="142" rx="3"/>
+  <rect class="inkf" x="305" y="37" width="69" height="19" rx="4"/>
+  <text class="hand" x="339" y="84" font-size="19" text-anchor="middle">Do white roofs cool rooms?</text>
+  <path class="ln thin" d="M239 95 H439"/>
+  <rect x="235" y="158" width="209" height="29" rx="5" fill="#b8e3c9"/>
+  <g class="hand" font-size="17">
+    <text x="242" y="120">Feb 10</text><text x="309" y="120">Early support</text>
+    <text x="242" y="149">Mar 10</text><text x="309" y="149">Mixed evidence</text>
+    <text x="242" y="178">Apr 10</text><text x="309" y="178">Both studies agree</text>
+  </g>
+
+  <use xlink:href="#quill" x="41" y="100" width="103" height="120"/>
+  <path class="paperf" d="M29 24 H194 Q203 24 203 33 V84 Q203 93 194 93 H105 L93 110 L90 93 H29 Q20 93 20 84 V33 Q20 24 29 24 Z"/>
+  <text class="hand" x="111" y="49" font-size="18" text-anchor="middle">What did we think</text>
+  <text class="hand" x="111" y="73" font-size="18" text-anchor="middle">before the correction?</text>
+
+  <path class="ln" d="M526 169 Q491 169 463 177"/>
+  <use xlink:href="#mind" x="494" y="86" width="111" height="130"/>
+  <path class="paperf" d="M493 24 H611 Q620 24 620 33 V62 Q620 71 611 71 H567 L554 85 L552 71 H493 Q484 71 484 62 V33 Q484 24 493 24 Z"/>
+  <text class="hand" x="552" y="55" font-size="22" text-anchor="middle">Pick a date.</text>
+</svg>

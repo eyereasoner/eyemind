@@ -65,11 +65,14 @@ program, a JavaScript library and a browser application.
 
 ## Why eyemind?
 
-eyemind could help people build knowledge they can check and improve together.
-A proof shows how a conclusion follows from the facts and rules behind it.
-When evidence or policy changes, people can run the rules again and check
-what supports the new answer. In research and policy, that gives teams a way
-to question one another's reasoning and revise conclusions as knowledge evolves.
+![Quill asks what the team thought before the thermometer correction. Mind says “Pick a date” beside a board showing preliminary support in February, mixed evidence in March, and two studies reporting cooling in April.](assets/why-eyemind.svg)
+
+A thermometer was off. Once the researchers corrected their report, both
+studies showed that white roofs cooled rooms. What would you have concluded
+the day before the correction? eyemind can replay the review using the reports
+available on that day and give you a proof you can check. If you disagree with
+a finding, you can see which facts and rules led to it and test what would
+change the answer. [Try the fictional research example.](https://eyereasoner.github.io/eyemind/playground/#example=research-evidence-le)
 
 Logic Script (LS) is the assembler level for rule languages. N3, SRL, SPARQL
 queries, Logical English and the OWL 2 RL, SKOS, QUDT, SHACL and ODRL profiles of RDF 1.2 keep
