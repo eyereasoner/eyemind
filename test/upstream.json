@@ -25,13 +25,13 @@
   },
   "srl": {
     "source": "https://github.com/w3c/data-shapes",
-    "revision": "b59a977a336fd7e99a1312318923fc2ceaca7ba8",
+    "revision": "225b02227b166dd075c14899f11bb9fed1dfff4d",
     "path": "shacl12-test-suite/tests/sparql-rl",
     "cases": 367
   },
   "shacl": {
     "source": "https://github.com/w3c/data-shapes",
-    "revision": "b59a977a336fd7e99a1312318923fc2ceaca7ba8",
+    "revision": "225b02227b166dd075c14899f11bb9fed1dfff4d",
     "path": "shacl12-test-suite/tests",
     "manifest": "https://w3c.github.io/data-shapes/shacl12-test-suite/tests/manifest.ttl",
     "cases": 605
@@ -45,7 +45,7 @@
   },
   "le": {
     "source": "https://github.com/LogicalContractsOrg/LogicalEnglish2",
-    "revision": "69af5f7b34bf2155eff66406bf8984c41d0da248",
+    "revision": "535a445bc8a7196005184652aedc37dacd0b7d9f",
     "path": "examples/moreExamples",
     "cases": 81
   },
