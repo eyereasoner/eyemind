@@ -999,6 +999,11 @@
     "description": "GDPR Article 17 erases on request unless a retention period or a litigation hold applies, and Article 19 tells the recipients"
   },
   {
+    "name": "evolvable-trust-le",
+    "files": ["evolvable-trust-le.le"],
+    "description": "Each data request of a growing music-streaming relationship is justified just in time under its own GDPR legal basis, while the same requests on the first visit are refused"
+  },
+  {
     "name": "shortest-path-le",
     "files": ["shortest-path-le.le"],
     "description": "Recursive routes over lists, bounded in length, keep both cheapest routes through a graph containing a cycle"

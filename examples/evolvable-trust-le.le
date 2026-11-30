@@ -1,0 +1,276 @@
+% A person gets to know a music-streaming service step by step. Under
+% evolvable trust, no data changes hands on the first visit; each request
+% for a data point is justified when it comes, by a service the person has
+% already asked for, under the GDPR legal basis that fits its purpose. The
+% balancing test, the contract, explicit consent for one payment and a legal
+% obligation for the invoice each cover one exchange, and the paper's table
+% of legal bases says whether an agent may decide it or the person must.
+% The same requests asked all at once on the first visit, as a consent
+% dialog does, are all refused.
+% In the evolvable relationship five requests are justified and the
+% marketing request is refused; after the paid plan ends, the account login
+% and the invoice still allow use of their data. In the first-visit dialog
+% all seven requests are refused and no data may be used; a summary counts
+% both outcomes, 5, 1 and 3 against 0, 7 and 0.
+% Shows legal bases chosen per purpose, a just-in-time test against the
+% minimum step at which data is needed, counts that state an empty case as
+% 0, a table of facts that decides how a request is handled, and use that
+% ends with a session, a payment or a plan.
+% Adapted from Beatriz Esteves and Ruben Verborgh, Lifting the Cage of
+% Consent: A Data Perspective on Evolvable Trust Relationships, Data in
+% Brief 69 (2026) 113216, §3.1 (Table 2) and §4.2-4.3,
+% https://doi.org/10.1016/j.dib.2026.113216 (CC BY 4.0).
+% Source https://eur-lex.europa.eu/eli/reg/2016/679/oj (Article 6(1))
+
+the templates are:
+    the person requested *a service* at step *a number*,
+    the person ended *a service* at step *a number*,
+    *a service* needs *a data point* for *a purpose*,
+    *a service* is a subscription,
+    *a purpose* is a one-off transaction,
+    *a purpose* is required by law,
+    *a purpose* is scoped until step *a number*,
+    the company documented a balancing test for *a purpose*,
+    the company asked for *a data point* for *a purpose* at step *a number*,
+    *a data point* for *a purpose* is first needed at step *a number*,
+    *a data point* for *a purpose* is still needed at step *a number*,
+    *a purpose* rests on *a basis*,
+    *a basis* has *a level* automation potential,
+    *a basis* asks *a level* interaction from the person,
+    *a basis* has *a level* scalability,
+    *a level* automation means a decision *a way*,
+    the request for *a data point* for *a purpose* at step *a number* is justified under *a basis*,
+    the request for *a data point* for *a purpose* at step *a number* is refused because *a reason*,
+    the request for *a data point* for *a purpose* at step *a number* is decided *a way*,
+    the company may use *a data point* for *a purpose* at step *a number*,
+    by step *a number* the company had *a number* justified requests beside *a number* refused requests leaving *a number* data points in use.
+
+the knowledge base evolvable trust includes:
+
+% Table 2 of the paper: the six legal bases of GDPR Article 6(1) compared
+% by automation potential, data subject interaction and scalability.
+consent has low automation potential.
+consent asks high interaction from the person.
+consent has low scalability.
+contract has high automation potential.
+contract asks medium-low interaction from the person.
+contract has high scalability.
+legal obligation has high automation potential.
+legal obligation asks low interaction from the person.
+legal obligation has high scalability.
+legitimate interest has semi automation potential.
+legitimate interest asks medium interaction from the person.
+legitimate interest has medium scalability.
+public interest has low automation potential.
+public interest asks low interaction from the person.
+public interest has low scalability.
+vital interest has semi automation potential.
+vital interest asks none interaction from the person.
+vital interest has low scalability.
+
+% §3.1: contract and legal obligation suit rule-based decisions; legitimate
+% and vital interest need human oversight; consent needs the person.
+high automation means a decision "automatically by an agent".
+semi automation means a decision "by an agent under human oversight".
+low automation means a decision "by the person in a dialog".
+
+% Article 6(1)(c): a purpose the law requires rests on a legal obligation.
+a purpose rests on legal obligation
+    if the purpose is required by law.
+
+% §4.4: consent is kept for one-off transactions, such as one payment.
+a purpose rests on consent
+    if the purpose is a one-off transaction.
+
+% §4.3: a preference shown while browsing is needed to show the music, and
+% a documented balancing test lets it rest on legitimate interest for the
+% session.
+a purpose rests on legitimate interest
+    if the purpose is scoped until step a number
+    and the company documented a balancing test for the purpose.
+
+% Article 6(1)(b): what a subscription needs for its own performance. The
+% count makes one conclusion of several subscriptions.
+a purpose rests on contract
+    if C is the count of each service such that
+        the service needs a data point for the purpose
+        and the service is a subscription
+    and C > 0
+    and it is not the case that
+        the purpose is a one-off transaction
+    and it is not the case that
+        the purpose is required by law
+    and it is not the case that
+        the purpose is scoped until step a number.
+
+% Necessity: the first step at which a service the person asked for needs
+% the data.
+a data point for a purpose is first needed at step F
+    if F is the minimum of each M such that
+        a service needs the data point for the purpose
+        and the person requested the service at step M.
+
+% §4.3: each request is justified when it comes, under its own basis.
+the request for a data point for a purpose at step N is justified under a basis
+    if the company asked for the data point for the purpose at step N
+    and the data point for the purpose is first needed at step F
+    and F =< N
+    and the purpose rests on the basis.
+
+% §4.2: a request made before the relationship needs it is frontloaded
+% "just in case".
+the request for a data point for a purpose at step N is refused because "it comes before a requested service needs it"
+    if the company asked for the data point for the purpose at step N
+    and the data point for the purpose is first needed at step F
+    and N < F.
+
+% §4.4: a new purpose for data already shared needs a new context.
+the request for a data point for a purpose at step N is refused because "no service needs it"
+    if the company asked for the data point for the purpose at step N
+    and it is not the case that
+        a service needs the data point for the purpose.
+
+the request for a data point for a purpose at step N is decided a way
+    if the request for the data point for the purpose at step N is justified under a basis
+    and the basis has a level automation potential
+    and the level automation means a decision the way.
+
+% A subscription's data stays in use while a plan that needs it runs.
+a data point for a purpose is still needed at step S
+    if C is the count of each service such that
+        the service needs the data point for the purpose
+        and the person requested the service at step M
+        and M =< S
+        and it is not the case that
+            the person ended the service at step a number E
+            and E =< S
+    and C > 0.
+
+% Use ends with the basis: the contract with its plans, consent with its
+% one payment, legitimate interest with its session; the law keeps the
+% invoice.
+the company may use a data point for a purpose at step S
+    if the request for the data point for the purpose at step N is justified under contract
+    and N =< S
+    and the data point for the purpose is still needed at step S.
+
+the company may use a data point for a purpose at step S
+    if the request for the data point for the purpose at step S is justified under consent.
+
+the company may use a data point for a purpose at step S
+    if the request for the data point for the purpose at step N is justified under legitimate interest
+    and the purpose is scoped until step E
+    and N =< S
+    and S =< E.
+
+the company may use a data point for a purpose at step S
+    if the request for the data point for the purpose at step N is justified under legal obligation
+    and N =< S.
+
+% The summary counts each request once and states an empty case as 0.
+by step S the company had J justified requests beside R refused requests leaving U data points in use
+    if J is the count of each data point such that
+        the request for the data point for a purpose at step a number N is justified under a basis
+        and N =< S
+    and R is the count of each data point such that
+        the request for the data point for a purpose at step a number N is refused because a reason
+        and N =< S
+    and U is the count of each data point such that
+        the company may use the data point for a purpose at step S.
+
+scenario evolvable relationship is:
+    the person requested the catalog at step 2.
+    the catalog needs the genre preference for song selection.
+    song selection is scoped until step 3.
+    the company documented a balancing test for song selection.
+    the company asked for the genre preference for song selection at step 2.
+    the person requested the free plan at step 3.
+    the free plan is a subscription.
+    the free plan needs the email address for account login.
+    the free plan needs the password for account login.
+    the company asked for the email address for account login at step 3.
+    the company asked for the password for account login at step 3.
+    the person requested the paid plan at step 5.
+    the paid plan is a subscription.
+    the paid plan needs the email address for account login.
+    the paid plan needs the card number for payment.
+    the paid plan needs the billing address for invoicing.
+    payment is a one-off transaction.
+    invoicing is required by law.
+    the company asked for the card number for payment at step 5.
+    the company asked for the billing address for invoicing at step 5.
+    the company asked for the genre preference for marketing at step 6.
+    the person ended the paid plan at step 7.
+    summary expects answers [
+        "by step 8 the company had 5 justified requests beside 1 refused requests leaving 3 data points in use"].
+    justified expects answers [
+        "the request for the genre preference for song selection at step 2 is justified under legitimate interest",
+        "the request for the email address for account login at step 3 is justified under contract",
+        "the request for the password for account login at step 3 is justified under contract",
+        "the request for the card number for payment at step 5 is justified under consent",
+        "the request for the billing address for invoicing at step 5 is justified under legal obligation"].
+    refused expects answers [
+        "the request for the genre preference for marketing at step 6 is refused because no service needs it"].
+    decided expects answers [
+        "the request for the genre preference for song selection at step 2 is decided by an agent under human oversight",
+        "the request for the email address for account login at step 3 is decided automatically by an agent",
+        "the request for the password for account login at step 3 is decided automatically by an agent",
+        "the request for the card number for payment at step 5 is decided by the person in a dialog",
+        "the request for the billing address for invoicing at step 5 is decided automatically by an agent"].
+    use expects answers [
+        "the company may use the email address for account login at step 8",
+        "the company may use the password for account login at step 8",
+        "the company may use the billing address for invoicing at step 8"].
+
+scenario first visit dialog is:
+    the person requested the catalog at step 2.
+    the catalog needs the genre preference for song selection.
+    song selection is scoped until step 3.
+    the company documented a balancing test for song selection.
+    the person requested the free plan at step 3.
+    the free plan is a subscription.
+    the free plan needs the email address for account login.
+    the free plan needs the password for account login.
+    the person requested the paid plan at step 5.
+    the paid plan is a subscription.
+    the paid plan needs the email address for account login.
+    the paid plan needs the card number for payment.
+    the paid plan needs the billing address for invoicing.
+    payment is a one-off transaction.
+    invoicing is required by law.
+    the company asked for the genre preference for song selection at step 1.
+    the company asked for the email address for account login at step 1.
+    the company asked for the password for account login at step 1.
+    the company asked for the card number for payment at step 1.
+    the company asked for the billing address for invoicing at step 1.
+    the company asked for the genre preference for marketing at step 1.
+    the company asked for the location for advertising at step 1.
+    the person ended the paid plan at step 7.
+    summary expects answers [
+        "by step 8 the company had 0 justified requests beside 7 refused requests leaving 0 data points in use"].
+    justified expects answers [].
+    refused expects answers [
+        "the request for the genre preference for song selection at step 1 is refused because it comes before a requested service needs it",
+        "the request for the email address for account login at step 1 is refused because it comes before a requested service needs it",
+        "the request for the password for account login at step 1 is refused because it comes before a requested service needs it",
+        "the request for the card number for payment at step 1 is refused because it comes before a requested service needs it",
+        "the request for the billing address for invoicing at step 1 is refused because it comes before a requested service needs it",
+        "the request for the genre preference for marketing at step 1 is refused because no service needs it",
+        "the request for the location for advertising at step 1 is refused because no service needs it"].
+    decided expects answers [].
+    use expects answers [].
+
+query summary is:
+    by step 8 the company had which first number justified requests beside which second number refused requests leaving which third number data points in use.
+
+query justified is:
+    the request for which data point for which purpose at step which number is justified under which basis.
+
+query refused is:
+    the request for which data point for which purpose at step which number is refused because which reason.
+
+query decided is:
+    the request for which data point for which purpose at step which number is decided which way.
+
+query use is:
+    the company may use which data point for which purpose at step 8.
