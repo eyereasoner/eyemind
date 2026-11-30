@@ -65,6 +65,13 @@ program, a JavaScript library and a browser application.
 
 ## Why eyemind?
 
+eyemind makes it possible to write rules people can read, run them against
+structured data, and check the proofs behind the answers. When evidence or
+policy changes, a team can rerun the model and trace each conclusion back to
+the facts and rules that support it. That gives eyemind particular potential
+in research and policy, where people need to explain decisions, challenge
+assumptions, and revisit conclusions as knowledge evolves.
+
 Logic Script (LS) is the assembler level for rule languages. N3, SRL, SPARQL
 queries, Logical English and the OWL 2 RL, SKOS, QUDT, SHACL and ODRL profiles of RDF 1.2 keep
 their own syntax and meaning, and compile to ordinary LS programs that one
