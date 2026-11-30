@@ -1,58 +1,78 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-12 -12 664 264" width="664" height="264" role="img" aria-labelledby="title desc">
-  <title id="title">Pick a date</title>
-  <desc id="desc">Quill asks what the team thought before the thermometer correction. Mind says “Pick a date” beside a board showing preliminary support in February, mixed evidence in March, and two studies reporting cooling in April.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 560 411" width="560" height="411" role="img" aria-labelledby="title description">
+  <title id="title">Why the change of mind?</title>
+  <desc id="description">Quill asks why the assessment of white roofs changed. Mind says to check study two. The March review combines a cooling result with an unclear result. In April, a corrected report says the second study found cooling too. The two reviews lead to different conclusions.</desc>
   <style>
-    .ln { fill: none; stroke: #1d2a44; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-    .thin { stroke-width: 2; }
-    .inkf { fill: #1d2a44; }
-    .paperf { fill: #ffffff; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
-    .skyf { fill: #c7dbff; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
-    .hif { fill: #ffd43b; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
-    .hand { font-family: "Patrick Hand", "Comic Neue", "Comic Sans MS", "Chalkboard SE", cursive; fill: #1d2a44; }
+    .line { fill: none; stroke: #1d2a44; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+    .outlined { stroke: #1d2a44; stroke-width: 2.5; stroke-linejoin: round; }
+    .ink { fill: #1d2a44; }
+    .paper { fill: #ffffff; }
+    .sky { fill: #c7dbff; }
+    .green { fill: #b8e3c9; }
+    text { fill: #1d2a44; font: 20px "Comic Neue", "Trebuchet MS", Arial, sans-serif; }
+    .speech { font-size: 21px; }
+    .heading { font-size: 24px; font-weight: bold; }
+    .date { font-weight: bold; }
   </style>
   <defs>
     <symbol id="mind" viewBox="0 0 120 140">
-      <path class="skyf" d="M18 70 C14 34 40 12 62 12 C88 12 106 34 102 70 C100 98 86 112 60 112 C34 112 20 98 18 70 Z"/>
-      <ellipse class="paperf" cx="60" cy="58" rx="24" ry="20"/>
-      <circle class="inkf" cx="54" cy="58" r="9"/><circle fill="#ffffff" cx="57" cy="55" r="3"/>
-      <path class="ln thin" d="M50 90 Q60 97 72 90"/>
-      <path class="ln" d="M40 112 L36 132 M80 112 L84 132 M28 132 L44 132 M76 132 L92 132"/>
-      <path class="ln" d="M60 12 L60 2"/><circle class="hif" cx="60" cy="4" r="3"/>
+      <path class="sky outlined" d="M18 70 C14 34 40 12 62 12 C88 12 106 34 102 70 C100 98 86 112 60 112 C34 112 20 98 18 70 Z"/>
+      <ellipse class="paper outlined" cx="60" cy="58" rx="24" ry="20"/>
+      <circle class="ink" cx="54" cy="58" r="9"/><circle class="paper" cx="57" cy="55" r="3"/>
+      <path class="line" d="M50 90 Q60 97 72 90 M40 112 L36 132 M80 112 L84 132 M28 132 H44 M76 132 H92 M60 12 V4"/>
+      <circle class="outlined" fill="#ffd43b" cx="60" cy="5" r="3.5"/>
     </symbol>
-    <symbol id="quill" viewBox="0 0 120 140">
-      <g transform="translate(0 14)">
-        <rect x="40" y="8" width="40" height="80" rx="16" fill="#b8e3c9" stroke="#1d2a44" stroke-width="3"/>
-        <path class="ln thin" d="M40 32 L80 32 M74 12 L74 44"/>
-        <circle class="inkf" cx="55" cy="54" r="4"/><circle class="inkf" cx="71" cy="54" r="4"/>
-        <path class="ln thin" d="M54 68 Q63 75 71 68"/>
-        <path class="paperf" d="M44 88 L76 88 L60 118 Z"/>
-        <path class="ln thin" d="M60 96 L60 110"/><circle class="inkf" cx="60" cy="96" r="2.5"/>
-      </g>
+    <symbol id="quill" viewBox="0 0 70 115">
+      <rect class="green outlined" x="14" y="6" width="42" height="74" rx="16"/>
+      <path class="line" d="M14 30 H56 M49 11 V41 M27 62 Q35 57 43 62"/>
+      <circle class="ink" cx="31" cy="47" r="3.5"/><circle class="ink" cx="47" cy="47" r="3.5"/>
+      <path class="paper outlined" d="M18 80 H52 L35 111 Z"/>
+      <path class="line" d="M35 88 V100"/><circle class="ink" cx="35" cy="100" r="2.5"/>
     </symbol>
+    <g id="down">
+      <path class="line" d="M0 0 V15 M-5 10 L0 15 L5 10"/>
+    </g>
   </defs>
 
-  <rect x="-10" y="-10" width="660" height="260" rx="6" fill="#ffffff" stroke="#1d2a44" stroke-width="2.5"/>
-  <path class="ln thin" d="M22 218 H616" stroke-dasharray="2 9"/>
+  <rect x="2" y="2" width="556" height="407" rx="8" class="paper outlined"/>
 
-  <rect x="215" y="45" width="249" height="164" rx="6" fill="#f3d697" stroke="#1d2a44" stroke-width="3"/>
-  <rect class="paperf" x="226" y="56" width="227" height="142" rx="3"/>
-  <rect class="inkf" x="305" y="37" width="69" height="19" rx="4"/>
-  <text class="hand" x="339" y="84" font-size="19" text-anchor="middle">Do white roofs cool rooms?</text>
-  <path class="ln thin" d="M239 95 H439"/>
-  <rect x="235" y="158" width="209" height="29" rx="5" fill="#b8e3c9"/>
-  <g class="hand" font-size="17">
-    <text x="242" y="120">Feb 10</text><text x="309" y="120">Early support</text>
-    <text x="242" y="149">Mar 10</text><text x="309" y="149">Mixed evidence</text>
-    <text x="242" y="178">Apr 10</text><text x="309" y="178">Both studies agree</text>
+  <g transform="translate(24 22)">
+    <path d="M8 25 V12 L20 4 L32 12 V25 Z" fill="#f3d697" class="outlined"/>
+    <path d="M3 14 L20 2 L37 14 L34 18 L20 8 L6 18 Z" class="paper outlined"/>
+    <circle cx="37" cy="2" r="4" fill="#ffd43b"/>
   </g>
+  <text class="heading" x="76" y="47">Do white roofs cool rooms?</text>
 
-  <use xlink:href="#quill" x="41" y="100" width="103" height="120"/>
-  <path class="paperf" d="M29 24 H194 Q203 24 203 33 V84 Q203 93 194 93 H105 L93 110 L90 93 H29 Q20 93 20 84 V33 Q20 24 29 24 Z"/>
-  <text class="hand" x="111" y="49" font-size="18" text-anchor="middle">What did we think</text>
-  <text class="hand" x="111" y="73" font-size="18" text-anchor="middle">before the correction?</text>
+  <use xlink:href="#quill" x="23" y="63" width="56" height="92"/>
+  <path class="paper outlined" d="M92 68 H268 Q278 68 278 78 V128 Q278 138 268 138 H92 Q82 138 82 128 V113 L70 104 L82 101 V78 Q82 68 92 68 Z"/>
+  <text class="speech" x="180" y="97" text-anchor="middle">Why the change</text>
+  <text class="speech" x="180" y="123" text-anchor="middle">of mind?</text>
 
-  <path class="ln" d="M526 169 Q491 169 463 177"/>
-  <use xlink:href="#mind" x="494" y="86" width="111" height="130"/>
-  <path class="paperf" d="M493 24 H611 Q620 24 620 33 V62 Q620 71 611 71 H567 L554 85 L552 71 H493 Q484 71 484 62 V33 Q484 24 493 24 Z"/>
-  <text class="hand" x="552" y="55" font-size="22" text-anchor="middle">Pick a date.</text>
+  <use xlink:href="#mind" x="460" y="60" width="86" height="100"/>
+  <path class="sky outlined" d="M316 78 H449 Q459 78 459 88 V99 L470 106 L459 112 V117 Q459 127 449 127 H316 Q306 127 306 117 V88 Q306 78 316 78 Z"/>
+  <text class="speech" x="382" y="109" text-anchor="middle">See study 2.</text>
+
+  <rect x="24" y="171" width="246" height="215" rx="9" fill="#f7f3eb" class="outlined"/>
+  <rect x="290" y="171" width="246" height="215" rx="9" fill="#f7f3eb" class="outlined"/>
+  <text class="date" x="147" y="203" text-anchor="middle">March 10</text>
+  <text class="date" x="413" y="203" text-anchor="middle">April 10</text>
+
+  <rect x="40" y="216" width="214" height="40" rx="5" fill="#eaf2ff" class="outlined"/>
+  <rect x="306" y="216" width="214" height="40" rx="5" fill="#eaf2ff" class="outlined"/>
+  <text x="54" y="243">Study 1</text>
+  <text x="240" y="243" text-anchor="end">Cooling</text>
+  <text x="320" y="243">Study 1</text>
+  <text x="506" y="243" text-anchor="end">Cooling</text>
+
+  <rect x="40" y="263" width="214" height="60" rx="5" fill="#ffffff" class="outlined"/>
+  <rect x="306" y="263" width="214" height="60" rx="5" fill="#e3f5e9" class="outlined"/>
+  <text x="54" y="291">Study 2</text>
+  <text x="240" y="291" text-anchor="end">Unclear</text>
+  <text x="320" y="291">Study 2</text>
+  <text x="506" y="291" text-anchor="end">Cooling</text>
+  <text x="320" y="314" style="font-size: 17px">Corrected report</text>
+
+  <use xlink:href="#down" x="147" y="328"/>
+  <use xlink:href="#down" x="413" y="328"/>
+  <text class="date" x="147" y="370" text-anchor="middle">Mixed evidence</text>
+  <text class="date" x="413" y="370" text-anchor="middle">Both found cooling</text>
 </svg>

@@ -65,14 +65,13 @@ program, a JavaScript library and a browser application.
 
 ## Why eyemind?
 
-![Quill asks what the team thought before the thermometer correction. Mind says “Pick a date” beside a board showing preliminary support in February, mixed evidence in March, and two studies reporting cooling in April.](assets/why-eyemind.svg)
+![Quill asks why the assessment changed. Mind points to the second study. In March it reports an unclear result. In April a corrected report says it found cooling, so both studies now support the conclusion.](assets/why-eyemind.svg)
 
-A thermometer was off. Once the researchers corrected their report, both
-studies showed that white roofs cooled rooms. What would you have concluded
-the day before the correction? eyemind can replay the review using the reports
-available on that day and give you a proof you can check. If you disagree with
-a finding, you can see which facts and rules led to it and test what would
-change the answer. [Try the fictional research example.](https://eyereasoner.github.io/eyemind/playground/#example=research-evidence-le)
+A thermometer correction changes the answer. Can you show exactly why?
+eyemind can give you a proof you can check for each review, using the reports
+available at the time and the rules used to assess them. You can reopen an old
+decision, see what supported it, and test which changes to the evidence or rules
+would lead to a different answer. [Try the fictional research example.](https://eyereasoner.github.io/eyemind/playground/#example=research-evidence-le)
 
 Logic Script (LS) is the assembler level for rule languages. N3, SRL, SPARQL
 queries, Logical English and the OWL 2 RL, SKOS, QUDT, SHACL and ODRL profiles of RDF 1.2 keep
