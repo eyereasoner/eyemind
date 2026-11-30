@@ -1,0 +1,51 @@
+# Eulerian circuit in Logical English
+
+[eulerian-circuit-le.le](https://github.com/eyereasoner/eyemind/blob/main/examples/eulerian-circuit-le.le) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/eulerian-circuit-le.le) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/eulerian-circuit-le.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/eulerian-circuit-le.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=eulerian-circuit-le)
+
+---
+
+## The question
+
+Can you start and finish at the same vertex while traversing every
+undirected edge exactly once? The example compares a six-vertex network,
+a chain and two disjoint triangles.
+
+## Historical background
+
+Euler analyzed the Königsberg bridge problem by counting the bridges
+incident to each land mass. In a closed walk, each arrival at a vertex
+pairs with a departure. The same parity condition is used here.
+[Euler's original paper, Euler Archive](https://scholarlycommons.pacific.edu/euler-works/53/)
+
+## What we tell eyemind
+
+Each edge is listed once and gives adjacency in both directions. Starting
+from one vertex, recursive reachability extends across adjacent edges.
+The degree is the number of neighbors. For these simple graphs, Euler's
+criterion says that all vertices incident to an edge must be reachable and
+have even degree.
+
+## What eyemind concludes
+
+The six-vertex network has 11 edges and degrees 4, 4, 4, 4, 2 and 4.
+The chain fails the degree test at both ends. The two triangles pass
+the degree test and fail the connectivity test.
+
+```js
+struct('le:answer', 'circuits', 'six vertices', 'circuit exists')
+```
+
+## What the proof establishes
+
+The proof is **checked**. It verifies the reachable vertices and degree
+counts used in Euler's criterion. The answer certifies existence by the
+criterion.
+
+## Try it
+
+```sh
+node bin/eyemind.js examples/eulerian-circuit-le.le
+node bin/eyemind.js --check-proof examples/proof/eulerian-circuit-le.js examples/eulerian-circuit-le.le
+```
+
+Add an edge from `v3` to `v1` in the chain. It becomes a triangle and has a circuit.

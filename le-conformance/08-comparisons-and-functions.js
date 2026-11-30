@@ -927,3 +927,555 @@ conformance("arithmetic function: sqrt(2.25)", [
   stderr("empty"),
   stdout(["% query q","the result is 1.5."]),
 ])
+
+conformance("arithmetic function: exp(0)", [
+  spec("LE-SPEC.arithmetic-comparisons-and-built-in-templates"),
+  args("program.le"),
+  file("program.le", [
+    "the templates are: the result is *a number*.",
+    "the knowledge base test includes: the result is a number N if N = exp(0).",
+    "query q is: the result is which number.",
+  ]),
+  stderr("empty"),
+  stdout(["% query q","the result is 1.0."]),
+])
+
+conformance("arithmetic function: log(1)", [
+  spec("LE-SPEC.arithmetic-comparisons-and-built-in-templates"),
+  args("program.le"),
+  file("program.le", [
+    "the templates are: the result is *a number*.",
+    "the knowledge base test includes: the result is a number N if N = log(1).",
+    "query q is: the result is which number.",
+  ]),
+  stderr("empty"),
+  stdout(["% query q","the result is 0.0."]),
+])
+
+conformance("arithmetic function: sin(0)", [
+  spec("LE-SPEC.arithmetic-comparisons-and-built-in-templates"),
+  args("program.le"),
+  file("program.le", [
+    "the templates are: the result is *a number*.",
+    "the knowledge base test includes: the result is a number N if N = sin(0).",
+    "query q is: the result is which number.",
+  ]),
+  stderr("empty"),
+  stdout(["% query q","the result is 0.0."]),
+])
+
+conformance("arithmetic function: cos(0)", [
+  spec("LE-SPEC.arithmetic-comparisons-and-built-in-templates"),
+  args("program.le"),
+  file("program.le", [
+    "the templates are: the result is *a number*.",
+    "the knowledge base test includes: the result is a number N if N = cos(0).",
+    "query q is: the result is which number.",
+  ]),
+  stderr("empty"),
+  stdout(["% query q","the result is 1.0."]),
+])
+
+conformance("arithmetic function: asin(0)", [
+  spec("LE-SPEC.arithmetic-comparisons-and-built-in-templates"),
+  args("program.le"),
+  file("program.le", [
+    "the templates are: the result is *a number*.",
+    "the knowledge base test includes: the result is a number N if N = asin(0).",
+    "query q is: the result is which number.",
+  ]),
+  stderr("empty"),
+  stdout(["% query q","the result is 0.0."]),
+])
+
+conformance("arithmetic function: acos(1)", [
+  spec("LE-SPEC.arithmetic-comparisons-and-built-in-templates"),
+  args("program.le"),
+  file("program.le", [
+    "the templates are: the result is *a number*.",
+    "the knowledge base test includes: the result is a number N if N = acos(1).",
+    "query q is: the result is which number.",
+  ]),
+  stderr("empty"),
+  stdout(["% query q","the result is 0.0."]),
+])
+
+conformance("arithmetic function: pow(2 + 1, 2)", [
+  spec("LE-SPEC.arithmetic-comparisons-and-built-in-templates"),
+  args("program.le"),
+  file("program.le", [
+    "the templates are: the result is *a number*.",
+    "the knowledge base test includes: the result is a number N if N = pow(2 + 1, 2).",
+    "query q is: the result is which number.",
+  ]),
+  stderr("empty"),
+  stdout(["% query q","the result is 9."]),
+])
+
+conformance("arithmetic function: div(4, 2)", [
+  spec("LE-SPEC.arithmetic-comparisons-and-built-in-templates"),
+  args("program.le"),
+  file("program.le", [
+    "the templates are: the result is *a number*.",
+    "the knowledge base test includes: the result is a number N if N = div(4, 2).",
+    "query q is: the result is which number.",
+  ]),
+  stderr("empty"),
+  stdout(["% query q","the result is 2.0."]),
+])
+
+conformance("arithmetic function: pow(1 + div(4, 2), 1 + 1)", [
+  spec("LE-SPEC.arithmetic-comparisons-and-built-in-templates"),
+  args("program.le"),
+  file("program.le", [
+    "the templates are: the result is *a number*.",
+    "the knowledge base test includes: the result is a number N if N = pow(1 + div(4, 2), 1 + 1).",
+    "query q is: the result is which number.",
+  ]),
+  stderr("empty"),
+  stdout(["% query q","the result is 9.0."]),
+])
+
+conformance("arithmetic function: add(2, 3)", [
+  spec("LE-SPEC.arithmetic-comparisons-and-built-in-templates"),
+  args("program.le"),
+  file("program.le", [
+    "the templates are: the result is *a number*.",
+    "the knowledge base test includes: the result is a number N if N = add(2, 3).",
+    "query q is: the result is which number.",
+  ]),
+  stderr("empty"),
+  stdout(["% query q","the result is 5."]),
+])
+
+conformance("arithmetic function: sub(2, 3)", [
+  spec("LE-SPEC.arithmetic-comparisons-and-built-in-templates"),
+  args("program.le"),
+  file("program.le", [
+    "the templates are: the result is *a number*.",
+    "the knowledge base test includes: the result is a number N if N = sub(2, 3).",
+    "query q is: the result is which number.",
+  ]),
+  stderr("empty"),
+  stdout(["% query q","the result is -1."]),
+])
+
+conformance("arithmetic function: mul(2, 3)", [
+  spec("LE-SPEC.arithmetic-comparisons-and-built-in-templates"),
+  args("program.le"),
+  file("program.le", [
+    "the templates are: the result is *a number*.",
+    "the knowledge base test includes: the result is a number N if N = mul(2, 3).",
+    "query q is: the result is which number.",
+  ]),
+  stderr("empty"),
+  stdout(["% query q","the result is 6."]),
+])
+
+conformance("arithmetic function: floordiv(-7, 3)", [
+  spec("LE-SPEC.arithmetic-comparisons-and-built-in-templates"),
+  args("program.le"),
+  file("program.le", [
+    "the templates are: the result is *a number*.",
+    "the knowledge base test includes: the result is a number N if N = floordiv(-7, 3).",
+    "query q is: the result is which number.",
+  ]),
+  stderr("empty"),
+  stdout(["% query q","the result is -3."]),
+])
+
+conformance("arithmetic function: mod(-7, 3)", [
+  spec("LE-SPEC.arithmetic-comparisons-and-built-in-templates"),
+  args("program.le"),
+  file("program.le", [
+    "the templates are: the result is *a number*.",
+    "the knowledge base test includes: the result is a number N if N = mod(-7, 3).",
+    "query q is: the result is which number.",
+  ]),
+  stderr("empty"),
+  stdout(["% query q","the result is 2."]),
+])
+
+conformance("arithmetic function: shl(3, 2)", [
+  spec("LE-SPEC.arithmetic-comparisons-and-built-in-templates"),
+  args("program.le"),
+  file("program.le", [
+    "the templates are: the result is *a number*.",
+    "the knowledge base test includes: the result is a number N if N = shl(3, 2).",
+    "query q is: the result is which number.",
+  ]),
+  stderr("empty"),
+  stdout(["% query q","the result is 12."]),
+])
+
+conformance("arithmetic function: shr(12, 2)", [
+  spec("LE-SPEC.arithmetic-comparisons-and-built-in-templates"),
+  args("program.le"),
+  file("program.le", [
+    "the templates are: the result is *a number*.",
+    "the knowledge base test includes: the result is a number N if N = shr(12, 2).",
+    "query q is: the result is which number.",
+  ]),
+  stderr("empty"),
+  stdout(["% query q","the result is 3."]),
+])
+
+conformance("arithmetic function: xor(5, 3)", [
+  spec("LE-SPEC.arithmetic-comparisons-and-built-in-templates"),
+  args("program.le"),
+  file("program.le", [
+    "the templates are: the result is *a number*.",
+    "the knowledge base test includes: the result is a number N if N = xor(5, 3).",
+    "query q is: the result is which number.",
+  ]),
+  stderr("empty"),
+  stdout(["% query q","the result is 6."]),
+])
+
+conformance("arithmetic function: and(5, 3)", [
+  spec("LE-SPEC.arithmetic-comparisons-and-built-in-templates"),
+  args("program.le"),
+  file("program.le", [
+    "the templates are: the result is *a number*.",
+    "the knowledge base test includes: the result is a number N if N = and(5, 3).",
+    "query q is: the result is which number.",
+  ]),
+  stderr("empty"),
+  stdout(["% query q","the result is 1."]),
+])
+
+conformance("arithmetic function: or(5, 3)", [
+  spec("LE-SPEC.arithmetic-comparisons-and-built-in-templates"),
+  args("program.le"),
+  file("program.le", [
+    "the templates are: the result is *a number*.",
+    "the knowledge base test includes: the result is a number N if N = or(5, 3).",
+    "query q is: the result is which number.",
+  ]),
+  stderr("empty"),
+  stdout(["% query q","the result is 7."]),
+])
+
+conformance("arithmetic function: not(2)", [
+  spec("LE-SPEC.arithmetic-comparisons-and-built-in-templates"),
+  args("program.le"),
+  file("program.le", [
+    "the templates are: the result is *a number*.",
+    "the knowledge base test includes: the result is a number N if N = not(2).",
+    "query q is: the result is which number.",
+  ]),
+  stderr("empty"),
+  stdout(["% query q","the result is -3."]),
+])
+
+conformance("arithmetic function: neg(2)", [
+  spec("LE-SPEC.arithmetic-comparisons-and-built-in-templates"),
+  args("program.le"),
+  file("program.le", [
+    "the templates are: the result is *a number*.",
+    "the knowledge base test includes: the result is a number N if N = neg(2).",
+    "query q is: the result is which number.",
+  ]),
+  stderr("empty"),
+  stdout(["% query q","the result is -2."]),
+])
+
+conformance("arithmetic function: pos(-3)", [
+  spec("LE-SPEC.arithmetic-comparisons-and-built-in-templates"),
+  args("program.le"),
+  file("program.le", [
+    "the templates are: the result is *a number*.",
+    "the knowledge base test includes: the result is a number N if N = pos(-3).",
+    "query q is: the result is which number.",
+  ]),
+  stderr("empty"),
+  stdout(["% query q","the result is -3."]),
+])
+
+conformance("arithmetic function: min(3, 1, 2)", [
+  spec("LE-SPEC.arithmetic-comparisons-and-built-in-templates"),
+  args("program.le"),
+  file("program.le", [
+    "the templates are: the result is *a number*.",
+    "the knowledge base test includes: the result is a number N if N = min(3, 1, 2).",
+    "query q is: the result is which number.",
+  ]),
+  stderr("empty"),
+  stdout(["% query q","the result is 1."]),
+])
+
+conformance("arithmetic function: max(3, 1, 2, 7)", [
+  spec("LE-SPEC.arithmetic-comparisons-and-built-in-templates"),
+  args("program.le"),
+  file("program.le", [
+    "the templates are: the result is *a number*.",
+    "the knowledge base test includes: the result is a number N if N = max(3, 1, 2, 7).",
+    "query q is: the result is which number.",
+  ]),
+  stderr("empty"),
+  stdout(["% query q","the result is 7."]),
+])
+
+conformance("arithmetic function: round(1.25, 1)", [
+  spec("LE-SPEC.arithmetic-comparisons-and-built-in-templates"),
+  args("program.le"),
+  file("program.le", [
+    "the templates are: the result is *a number*.",
+    "the knowledge base test includes: the result is a number N if N = round(1.25, 1).",
+    "query q is: the result is which number.",
+  ]),
+  stderr("empty"),
+  stdout(["% query q","the result is 1.2."]),
+])
+
+conformance("arithmetic function: int(-1.9)", [
+  spec("LE-SPEC.arithmetic-comparisons-and-built-in-templates"),
+  args("program.le"),
+  file("program.le", [
+    "the templates are: the result is *a number*.",
+    "the knowledge base test includes: the result is a number N if N = int(-1.9).",
+    "query q is: the result is which number.",
+  ]),
+  stderr("empty"),
+  stdout(["% query q","the result is -1."]),
+])
+
+conformance("arithmetic function: trunc(-1.9)", [
+  spec("LE-SPEC.arithmetic-comparisons-and-built-in-templates"),
+  args("program.le"),
+  file("program.le", [
+    "the templates are: the result is *a number*.",
+    "the knowledge base test includes: the result is a number N if N = trunc(-1.9).",
+    "query q is: the result is which number.",
+  ]),
+  stderr("empty"),
+  stdout(["% query q","the result is -1."]),
+])
+
+conformance("arithmetic function: ceil(1.2)", [
+  spec("LE-SPEC.arithmetic-comparisons-and-built-in-templates"),
+  args("program.le"),
+  file("program.le", [
+    "the templates are: the result is *a number*.",
+    "the knowledge base test includes: the result is a number N if N = ceil(1.2).",
+    "query q is: the result is which number.",
+  ]),
+  stderr("empty"),
+  stdout(["% query q","the result is 2."]),
+])
+
+conformance("arithmetic function: float(3)", [
+  spec("LE-SPEC.arithmetic-comparisons-and-built-in-templates"),
+  args("program.le"),
+  file("program.le", [
+    "the templates are: the result is *a number*.",
+    "the knowledge base test includes: the result is a number N if N = float(3).",
+    "query q is: the result is which number.",
+  ]),
+  stderr("empty"),
+  stdout(["% query q","the result is 3.0."]),
+])
+
+conformance("arithmetic function: isqrt(18)", [
+  spec("LE-SPEC.arithmetic-comparisons-and-built-in-templates"),
+  args("program.le"),
+  file("program.le", [
+    "the templates are: the result is *a number*.",
+    "the knowledge base test includes: the result is a number N if N = isqrt(18).",
+    "query q is: the result is which number.",
+  ]),
+  stderr("empty"),
+  stdout(["% query q","the result is 4."]),
+])
+
+conformance("arithmetic function: log(1, 2)", [
+  spec("LE-SPEC.arithmetic-comparisons-and-built-in-templates"),
+  args("program.le"),
+  file("program.le", [
+    "the templates are: the result is *a number*.",
+    "the knowledge base test includes: the result is a number N if N = log(1, 2).",
+    "query q is: the result is which number.",
+  ]),
+  stderr("empty"),
+  stdout(["% query q","the result is 0.0."]),
+])
+
+conformance("arithmetic function: log2(8)", [
+  spec("LE-SPEC.arithmetic-comparisons-and-built-in-templates"),
+  args("program.le"),
+  file("program.le", [
+    "the templates are: the result is *a number*.",
+    "the knowledge base test includes: the result is a number N if N = log2(8).",
+    "query q is: the result is which number.",
+  ]),
+  stderr("empty"),
+  stdout(["% query q","the result is 3.0."]),
+])
+
+conformance("arithmetic function: log10(100)", [
+  spec("LE-SPEC.arithmetic-comparisons-and-built-in-templates"),
+  args("program.le"),
+  file("program.le", [
+    "the templates are: the result is *a number*.",
+    "the knowledge base test includes: the result is a number N if N = log10(100).",
+    "query q is: the result is which number.",
+  ]),
+  stderr("empty"),
+  stdout(["% query q","the result is 2.0."]),
+])
+
+conformance("arithmetic function: tan(0)", [
+  spec("LE-SPEC.arithmetic-comparisons-and-built-in-templates"),
+  args("program.le"),
+  file("program.le", [
+    "the templates are: the result is *a number*.",
+    "the knowledge base test includes: the result is a number N if N = tan(0).",
+    "query q is: the result is which number.",
+  ]),
+  stderr("empty"),
+  stdout(["% query q","the result is 0.0."]),
+])
+
+conformance("arithmetic function: atan(0)", [
+  spec("LE-SPEC.arithmetic-comparisons-and-built-in-templates"),
+  args("program.le"),
+  file("program.le", [
+    "the templates are: the result is *a number*.",
+    "the knowledge base test includes: the result is a number N if N = atan(0).",
+    "query q is: the result is which number.",
+  ]),
+  stderr("empty"),
+  stdout(["% query q","the result is 0.0."]),
+])
+
+conformance("arithmetic function: atan2(0, 1)", [
+  spec("LE-SPEC.arithmetic-comparisons-and-built-in-templates"),
+  args("program.le"),
+  file("program.le", [
+    "the templates are: the result is *a number*.",
+    "the knowledge base test includes: the result is a number N if N = atan2(0, 1).",
+    "query q is: the result is which number.",
+  ]),
+  stderr("empty"),
+  stdout(["% query q","the result is 0.0."]),
+])
+
+conformance("arithmetic function: sinh(0)", [
+  spec("LE-SPEC.arithmetic-comparisons-and-built-in-templates"),
+  args("program.le"),
+  file("program.le", [
+    "the templates are: the result is *a number*.",
+    "the knowledge base test includes: the result is a number N if N = sinh(0).",
+    "query q is: the result is which number.",
+  ]),
+  stderr("empty"),
+  stdout(["% query q","the result is 0.0."]),
+])
+
+conformance("arithmetic function: cosh(0)", [
+  spec("LE-SPEC.arithmetic-comparisons-and-built-in-templates"),
+  args("program.le"),
+  file("program.le", [
+    "the templates are: the result is *a number*.",
+    "the knowledge base test includes: the result is a number N if N = cosh(0).",
+    "query q is: the result is which number.",
+  ]),
+  stderr("empty"),
+  stdout(["% query q","the result is 1.0."]),
+])
+
+conformance("arithmetic function: tanh(0)", [
+  spec("LE-SPEC.arithmetic-comparisons-and-built-in-templates"),
+  args("program.le"),
+  file("program.le", [
+    "the templates are: the result is *a number*.",
+    "the knowledge base test includes: the result is a number N if N = tanh(0).",
+    "query q is: the result is which number.",
+  ]),
+  stderr("empty"),
+  stdout(["% query q","the result is 0.0."]),
+])
+
+conformance("arithmetic function: hypot(0, 0, 3)", [
+  spec("LE-SPEC.arithmetic-comparisons-and-built-in-templates"),
+  args("program.le"),
+  file("program.le", [
+    "the templates are: the result is *a number*.",
+    "the knowledge base test includes: the result is a number N if N = hypot(0, 0, 3).",
+    "query q is: the result is which number.",
+  ]),
+  stderr("empty"),
+  stdout(["% query q","the result is 3.0."]),
+])
+
+conformance("arithmetic function: degrees(0)", [
+  spec("LE-SPEC.arithmetic-comparisons-and-built-in-templates"),
+  args("program.le"),
+  file("program.le", [
+    "the templates are: the result is *a number*.",
+    "the knowledge base test includes: the result is a number N if N = degrees(0).",
+    "query q is: the result is which number.",
+  ]),
+  stderr("empty"),
+  stdout(["% query q","the result is 0.0."]),
+])
+
+conformance("arithmetic function: radians(0)", [
+  spec("LE-SPEC.arithmetic-comparisons-and-built-in-templates"),
+  args("program.le"),
+  file("program.le", [
+    "the templates are: the result is *a number*.",
+    "the knowledge base test includes: the result is a number N if N = radians(0).",
+    "query q is: the result is which number.",
+  ]),
+  stderr("empty"),
+  stdout(["% query q","the result is 0.0."]),
+])
+
+conformance("arithmetic function: fmod(-7, 3)", [
+  spec("LE-SPEC.arithmetic-comparisons-and-built-in-templates"),
+  args("program.le"),
+  file("program.le", [
+    "the templates are: the result is *a number*.",
+    "the knowledge base test includes: the result is a number N if N = fmod(-7, 3).",
+    "query q is: the result is which number.",
+  ]),
+  stderr("empty"),
+  stdout(["% query q","the result is -1.0."]),
+])
+
+conformance("arithmetic function: copysign(2, -1)", [
+  spec("LE-SPEC.arithmetic-comparisons-and-built-in-templates"),
+  args("program.le"),
+  file("program.le", [
+    "the templates are: the result is *a number*.",
+    "the knowledge base test includes: the result is a number N if N = copysign(2, -1).",
+    "query q is: the result is which number.",
+  ]),
+  stderr("empty"),
+  stdout(["% query q","the result is -2.0."]),
+])
+
+conformance("arithmetic function: gcd(24, 18, 30)", [
+  spec("LE-SPEC.arithmetic-comparisons-and-built-in-templates"),
+  args("program.le"),
+  file("program.le", [
+    "the templates are: the result is *a number*.",
+    "the knowledge base test includes: the result is a number N if N = gcd(24, 18, 30).",
+    "query q is: the result is which number.",
+  ]),
+  stderr("empty"),
+  stdout(["% query q","the result is 6."]),
+])
+
+conformance("arithmetic function: lcm(2, 3, 4)", [
+  spec("LE-SPEC.arithmetic-comparisons-and-built-in-templates"),
+  args("program.le"),
+  file("program.le", [
+    "the templates are: the result is *a number*.",
+    "the knowledge base test includes: the result is a number N if N = lcm(2, 3, 4).",
+    "query q is: the result is which number.",
+  ]),
+  stderr("empty"),
+  stdout(["% query q","the result is 12."]),
+])

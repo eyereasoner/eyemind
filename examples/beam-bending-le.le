@@ -1,0 +1,57 @@
+% Four illustrative beams carry central point loads. Doubling a floor
+% beam's load puts it over its stress limit, while increasing its
+% height lowers the bending stress under the original load.
+% Shows exact comparisons with a limit and numeric output in kPa.
+
+the templates are:
+    *a beam* spans *a length* mm under *a load* N with width *a width* mm and height *a height* mm,
+    *a beam* has stress limit *a limit* kPa,
+    *a beam* has stress numerator *a number* over denominator *a number*,
+    *a beam* has bending stress *a number* kPa,
+    *a beam* has verdict *a verdict*.
+
+the knowledge base beam bending includes:
+
+% For a simply supported beam with central load P, the maximum moment
+% is P*L/4. The rectangular section modulus is W*H*H/6. Their ratio
+% is in N/mm². Multiply by 1000 to express the stress in kPa.
+B has stress numerator N over denominator D
+    if B spans L mm under P N with width W mm and height H mm
+    and N = 1500 * P * L
+    and D = W * H * H
+    and D > 0.
+
+B has bending stress S kPa
+    if B has stress numerator N over denominator D
+    and S = N / D.
+
+B has verdict within limit
+    if B has stress limit L kPa
+    and B has stress numerator N over denominator D
+    and N <= L * D.
+
+B has verdict over limit
+    if B has stress limit L kPa
+    and B has stress numerator N over denominator D
+    and N > L * D.
+
+scenario loads is:
+    light shelf spans 800 mm under 1000 N with width 40 mm and height 60 mm.
+    floor base spans 3000 mm under 5000 N with width 50 mm and height 200 mm.
+    floor overload spans 3000 mm under 10000 N with width 50 mm and height 200 mm.
+    taller floor spans 3000 mm under 5000 N with width 50 mm and height 300 mm.
+    light shelf has stress limit 12000 kPa.
+    floor base has stress limit 12000 kPa.
+    floor overload has stress limit 12000 kPa.
+    taller floor has stress limit 12000 kPa.
+
+    stresses expects answers ["light shelf has bending stress 8333.333 kPa", "floor base has bending stress 11250 kPa",
+        "floor overload has bending stress 22500 kPa", "taller floor has bending stress 5000 kPa"].
+    verdicts expects answers ["light shelf has verdict within limit", "floor base has verdict within limit",
+        "floor overload has verdict over limit", "taller floor has verdict within limit"].
+
+query stresses is:
+    which beam has bending stress which number kPa.
+
+query verdicts is:
+    which beam has verdict which verdict.

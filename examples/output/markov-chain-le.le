@@ -1,0 +1,17 @@
+% query rows with scenario valid matrix
+alpha has valid row [80, 15, 5].
+beta has valid row [10, 70, 20].
+gamma has valid row [25, 25, 50].
+
+% query steps with scenario valid matrix
+at step 0 the probabilities have weights [60, 30, 10] out of 100.
+at step 1 the probabilities have weights [5350, 3250, 1400] out of 10000.
+at step 2 the probabilities have weights [495500, 342750, 161750] out of 1000000.
+at step 3 the probabilities have weights [47111250, 35468750, 17420000] out of 100000000.
+
+% query rows with scenario incomplete row
+alpha has valid row [80, 15, 5].
+gamma has valid row [25, 25, 50].
+
+% query steps with scenario incomplete row
+at step 0 the probabilities have weights [60, 30, 10] out of 100.

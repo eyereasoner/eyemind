@@ -31,6 +31,7 @@ Each deck explains the result and links to the source and Playground.
 - [Deep Taxonomy 100000](https://eyereasoner.github.io/eyemind/examples/deck/deep-taxonomy-100000) (Logic Script) — The same taxonomy benchmark at a hundred thousand levels
 - [Derived backward rule](https://eyereasoner.github.io/eyemind/examples/deck/derived-backward-rule) (Logic Script) — A captured inverse pair enables a reusable backward rule
 - [Derived forward rule](https://eyereasoner.github.io/eyemind/examples/deck/derived-rule) (Logic Script) — An inline forward rule enabled by a cat and applied to a dog
+- [Diamond property under reflexive closure](https://eyereasoner.github.io/eyemind/examples/deck/diamond-property-le) (Logical English) — Three finite relations check one-step joins before and after reflexive closure
 - [Existential rules](https://eyereasoner.github.io/eyemind/examples/deck/existential-rules) (Logic Script) — Existential rules: a fresh witness per activation, never a clash
 - [Explicit variables and Skolem mothers](https://eyereasoner.github.io/eyemind/examples/deck/explicit-existential-rule-n3) (Notation3) — Explicit @forAll variables and a computed Skolem mother IRI for each human
 - [Flat Map](https://eyereasoner.github.io/eyemind/examples/deck/flat-map) (Logic Script) — Predicate-based mapping with multiple or missing values
@@ -119,6 +120,7 @@ Each deck explains the result and links to the source and Playground.
 - [Dijkstra](https://eyereasoner.github.io/eyemind/examples/deck/dijkstra) (Logic Script) — Dijkstra's shortest route over a cost-ordered queue, with every step checked
 - [Dining philosophers](https://eyereasoner.github.io/eyemind/examples/deck/dining-philosophers-le) (Logical English) — Three chopstick schedules replay to completion, circular deadlock or a state that can continue
 - [Eight queens](https://eyereasoner.github.io/eyemind/examples/deck/queens) (Logic Script) — Configurable N-queens search with diagonal constraints
+- [Eulerian circuit](https://eyereasoner.github.io/eyemind/examples/deck/eulerian-circuit-le) (Logical English) — Reachability and even degrees decide which of three graphs has an Eulerian circuit
 - [Four colours](https://eyereasoner.github.io/eyemind/examples/deck/four-color) (Logic Script) — Four-colouring the map of the European Union
 - [GPS: goal-driven routes](https://eyereasoner.github.io/eyemind/examples/deck/gps) (Logic Script) — Goal-driven parallel sequences: routes to a goal state within duration, cost, belief and comfort limits
 - [Knapsack Optimization](https://eyereasoner.github.io/eyemind/examples/deck/knapsack-optimization) (Logic Script) — The 0/1 knapsack problem: the most valuable pack within a weight limit
@@ -139,8 +141,9 @@ Each deck explains the result and links to the source and Playground.
 - [A greatest common divisor with coefficients](https://eyereasoner.github.io/eyemind/examples/deck/gcd-bezout-identity) (Logic Script) — Exact extended Euclidean certificates for positive, negative and zero inputs
 - [A Turing Machine](https://eyereasoner.github.io/eyemind/examples/deck/turing) (Logic Script) — A Turing machine interpreter running a binary incrementer
 - [Ackermann](https://eyereasoner.github.io/eyemind/examples/deck/ackermann) (Logic Script) — The Ackermann function through the hyperoperation sequence, exactly
+- [Boolean minimization](https://eyereasoner.github.io/eyemind/examples/deck/boolean-minimization-le) (Logical English) — Prime implicants cover a four-input truth table with two minimum covers and a canonical first answer
 - [Collatz](https://eyereasoner.github.io/eyemind/examples/deck/collatz) (Logic Script) — Parity-based recursive trajectories over a range of starts
-- [Complex numbers](https://eyereasoner.github.io/eyemind/examples/deck/complex) (Logic Script) — Complex arithmetic, exact over Gaussian integers and polar beyond them
+- [Complex numbers](https://eyereasoner.github.io/eyemind/examples/deck/complex-le) (Logical English) — Complex pairs give exact integer powers, polar powers and logarithms, and inverse-trigonometric round trips
 - [Count the same selection in two ways](https://eyereasoner.github.io/eyemind/examples/deck/binomial-vandermonde) (Logic Script) — Exact binomial coefficients and finite checks of Vandermonde and Pascal row sums
 - [Euclid's algorithm](https://eyereasoner.github.io/eyemind/examples/deck/euclid-le) (Logical English) — Euclid's algorithm gives greatest common divisors and least common multiples, finds coprime pairs and reduces fractions
 - [Expression Evaluation](https://eyereasoner.github.io/eyemind/examples/deck/expression-eval) (Logic Script) — Recursive expression graphs used in forward inference
@@ -154,6 +157,7 @@ Each deck explains the result and links to the source and Playground.
 - [Interval Relations](https://eyereasoner.github.io/eyemind/examples/deck/interval-relations) (Logic Script) — All thirteen interval relations and endpoint completion
 - [Kaprekar's 6174](https://eyereasoner.github.io/eyemind/examples/deck/kaprekar) (Logic Script) — Every four-digit Kaprekar routine reaches 6174 within seven steps
 - [Lists](https://eyereasoner.github.io/eyemind/examples/deck/lists) (Logic Script) — Concatenation, mapping and summation
+- [Markov-chain steps](https://eyereasoner.github.io/eyemind/examples/deck/markov-chain-le) (Logical English) — Three-state probability weights evolve exactly over three steps after the transition rows pass validation
 - [Peano](https://eyereasoner.github.io/eyemind/examples/deck/peano) (Logic Script) — Symbolic arithmetic, relational addition and a chained derivation
 - [Peasant Arithmetic](https://eyereasoner.github.io/eyemind/examples/deck/peasant) (Logic Script) — Peasant multiplication and exponentiation by halving and doubling
 - [Pell solutions beyond machine-sized integers](https://eyereasoner.github.io/eyemind/examples/deck/pell-equation) (Logic Script) — Exact Pell solutions through step 50, checked against the defining equation
@@ -209,9 +213,11 @@ Each deck explains the result and links to the source and Playground.
 - [Joining a graph and its reporter](https://eyereasoner.github.io/eyemind/examples/deck/trig-graph-join-n3) (Notation3) — Data about a named graph in the default graph joined with data inside that graph
 - [Labels that keep their direction](https://eyereasoner.github.io/eyemind/examples/deck/directional-language-n3) (Notation3) — RDF 1.2 directional language strings keep their base direction through a display rule
 - [Messages keep their boundaries](https://eyereasoner.github.io/eyemind/examples/deck/message-boundaries-n3) (Notation3) — Ordered RDF Messages preserve an empty heartbeat and distinguish reused blank-node labels
+- [Ontology competency questions](https://eyereasoner.github.io/eyemind/examples/deck/ontology-questions-le) (Logical English) — Class and property declarations in RDF generate structured competency questions and expected answer shapes
 - [OWL Property Chain](https://eyereasoner.github.io/eyemind/examples/deck/owl-property-chain) (Logic Script) — A property chain declared as data, followed by one general rule
 - [Preparing a public library catalog](https://eyereasoner.github.io/eyemind/examples/deck/public-catalog-rq) (SPARQL 1.2) — CONSTRUCT publishes public library records as RDF and includes online copies where available
 - [Reading a nested collection](https://eyereasoner.github.io/eyemind/examples/deck/collection-nesting-srl) (SPARQL 1.2 RL) — Property paths read nested RDF lists and a blank node property
+- [Sliding-window message repair](https://eyereasoner.github.io/eyemind/examples/deck/sliding-window-repair-le) (Logical English) — Three-message windows track entry and expiry, retain a priority tie as unresolved and resolve a later conflict
 - [Strong links and their sources](https://eyereasoner.github.io/eyemind/examples/deck/provenance-srl) (SPARQL 1.2 RL) — Strong annotated links yield connections and source-attributed triple terms
 - [Who borrowed which book?](https://eyereasoner.github.io/eyemind/examples/deck/library-n3) (Notation3) — A catalog in RDF/XML and loans in JSON-LD joined by N3 rules into who borrowed which title and which loans are overdue
 - [Who stated it, and when?](https://eyereasoner.github.io/eyemind/examples/deck/annotation-n3) (Notation3) — An RDF 1.2 annotation: an asserted triple recovered with the reifier that records who stated it and when
@@ -222,6 +228,7 @@ Each deck explains the result and links to the source and Playground.
 - [ABO blood groups](https://eyereasoner.github.io/eyemind/examples/deck/blood-groups-le) (Logical English) — ABO blood groups give each person's possible genotypes and a child's possible types, and exclude the men who cannot be a child's father
 - [An alert belongs to one observation](https://eyereasoner.github.io/eyemind/examples/deck/message-alerts-n3) (Notation3) — Independent sensor messages raise an alert only for the observation above the temperature threshold
 - [Bayes Diagnosis](https://eyereasoner.github.io/eyemind/examples/deck/bayes-diagnosis) (Logic Script) — Normalized probabilities for illustrative printer faults
+- [Beam bending](https://eyereasoner.github.io/eyemind/examples/deck/beam-bending-le) (Logical English) — Four illustrative beams compare bending stresses with a limit using exact cross-multiplication
 - [Checking for a reviewed temperature](https://eyereasoner.github.io/eyemind/examples/deck/reviewed-measurement-rq) (SPARQL 1.2) — ASK checks whether an accepted review names a recorded temperature using an RDF 1.2 triple term
 - [Composed QUDT units](https://eyereasoner.github.io/eyemind/examples/deck/composed-units-qudt) (RDF) — QUDT composes units from factor units, prefixes and prefixed names, normalizes any dimension to SI and reports a currency
 - [Control System](https://eyereasoner.github.io/eyemind/examples/deck/control-system) (Logic Script) — Feedforward and nonlinear feedback commands for two actuators

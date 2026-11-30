@@ -416,9 +416,9 @@
         window.scrollTo({ top, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
       }
 
-      // Older links name some N3 and SRL examples without -n3 or -srl.
+      // Older example links omit the suffix for the input language.
       function exampleNamed(name) {
-        return [name, `${name}-n3`, `${name}-srl`].map((candidate) => examples.find((entry) => entry.name === candidate))
+        return [name, `${name}-n3`, `${name}-srl`, `${name}-le`].map((candidate) => examples.find((entry) => entry.name === candidate))
           .find(Boolean) ?? null;
       }
 

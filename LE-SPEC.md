@@ -340,6 +340,13 @@ operands a float. `//` is floor division. LE1's `A is B` equates or evaluates
 as `=` does when a side is a variable or a formula; between two names no
 template matches.
 
+In a formula, eyemind also accepts the names and positive arities of the
+[Logic Script arithmetic functions](https://eyereasoner.github.io/eyemind/LS-SPEC#52-functions-and-arities).
+Infix operators and the LE function spellings retain their meanings. For
+example, `div(4, 2)` returns a float, `log(X)` takes the natural logarithm,
+`log(X, B)` uses base `B`, and `hypot(X, Y, Z)` takes three arguments.
+The calls use the numeric results and domain rules of LS arithmetic.
+
 | Built-in template | LS |
 | --- | --- |
 | `*a* is after *b*`, `is before`, `is after or equal to`, `is before or equal to`, `is not before` | the standard order with `compare`, so dates compare in time order |
@@ -515,7 +522,8 @@ the document, and each query, a heading comment and the answers as sentences.
 An answer is the query's words with each variable it found a value for
 written as that value; an open variable is written `_`, as LE writes it. A date
 is written `YYYY-MM-DD`, a list in brackets, and a sentence term through its
-template.
+template. An opening parenthesis attached to its preceding word in the query
+stays attached in the answer, as in `the computation of add(2, 3) gives 5`.
 
 ```text
 % query one with scenario alice

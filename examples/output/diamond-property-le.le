@@ -1,0 +1,20 @@
+% query diamonds with scenario joined fork
+original has diamond verdict holds.
+reflexive closure has diamond verdict holds.
+
+% query joins with scenario joined fork
+left and right join at tip in reflexive closure.
+
+% query diamonds with scenario lone edge
+reflexive closure has diamond verdict holds.
+original has diamond verdict fails.
+
+% query joins with scenario lone edge
+% no answers
+
+% query diamonds with scenario open fork
+original has diamond verdict fails.
+reflexive closure has diamond verdict fails.
+
+% query joins with scenario open fork
+% no answers

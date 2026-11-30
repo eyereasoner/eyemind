@@ -365,6 +365,10 @@ const ARITIES = {
 };
 export const CONSTANTS = { pi: Math.PI, e: Math.E, tau: 2 * Math.PI };
 
+export function isArithmeticFunction(name) {
+  return Object.hasOwn(BINARY, name) || Object.hasOwn(UNARY, name) || Object.hasOwn(FUNCTIONS, name);
+}
+
 // Whether name/arity is an arithmetic function, as apply selects one.
 export function takes(name, arity) {
   return arity === 2 && Object.hasOwn(BINARY, name) || arity === 1 && Object.hasOwn(UNARY, name) ||

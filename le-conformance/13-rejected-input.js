@@ -153,6 +153,42 @@ conformance("reject bad function head", [
   stdout([]),
 ])
 
+conformance("reject arithmetic arity in pow(2)", [
+  spec("LE-SPEC.arithmetic-comparisons-and-built-in-templates"),
+  args("program.le"),
+  exit(1),
+  file("program.le", [
+    "the templates are: the result is *a number*.",
+    "the knowledge base test includes: the result is N if N = pow(2).",
+  ]),
+  stderr("nonempty"),
+  stdout([]),
+])
+
+conformance("reject arithmetic arity in sqrt(1, 2)", [
+  spec("LE-SPEC.arithmetic-comparisons-and-built-in-templates"),
+  args("program.le"),
+  exit(1),
+  file("program.le", [
+    "the templates are: the result is *a number*.",
+    "the knowledge base test includes: the result is N if N = sqrt(1, 2).",
+  ]),
+  stderr("nonempty"),
+  stdout([]),
+])
+
+conformance("reject arithmetic arity in gcd()", [
+  spec("LE-SPEC.arithmetic-comparisons-and-built-in-templates"),
+  args("program.le"),
+  exit(1),
+  file("program.le", [
+    "the templates are: the result is *a number*.",
+    "the knowledge base test includes: the result is N if N = gcd().",
+  ]),
+  stderr("nonempty"),
+  stdout([]),
+])
+
 conformance("reject predicate-name collision", [
   spec("LE-SPEC.templates"),
   args("program.le"),

@@ -145,6 +145,24 @@ for (const [fn, inputs] of [
 ]) {
   for (const [n, expected] of inputs) calculation(comparisons, `arithmetic function: ${fn}(${n})`, `${fn}(${n})`, expected);
 }
+for (const [call, expected] of [
+  ['exp(0)', '1.0'], ['log(1)', '0.0'], ['sin(0)', '0.0'], ['cos(0)', '1.0'],
+  ['asin(0)', '0.0'], ['acos(1)', '0.0'], ['pow(2 + 1, 2)', '9'],
+  ['div(4, 2)', '2.0'], ['pow(1 + div(4, 2), 1 + 1)', '9.0'],
+  ['add(2, 3)', '5'], ['sub(2, 3)', '-1'], ['mul(2, 3)', '6'],
+  ['floordiv(-7, 3)', '-3'], ['mod(-7, 3)', '2'],
+  ['shl(3, 2)', '12'], ['shr(12, 2)', '3'], ['xor(5, 3)', '6'],
+  ['and(5, 3)', '1'], ['or(5, 3)', '7'], ['not(2)', '-3'],
+  ['neg(2)', '-2'], ['pos(-3)', '-3'],
+  ['min(3, 1, 2)', '1'], ['max(3, 1, 2, 7)', '7'], ['round(1.25, 1)', '1.2'],
+  ['int(-1.9)', '-1'], ['trunc(-1.9)', '-1'], ['ceil(1.2)', '2'], ['float(3)', '3.0'],
+  ['isqrt(18)', '4'], ['log(1, 2)', '0.0'], ['log2(8)', '3.0'], ['log10(100)', '2.0'],
+  ['tan(0)', '0.0'], ['atan(0)', '0.0'], ['atan2(0, 1)', '0.0'],
+  ['sinh(0)', '0.0'], ['cosh(0)', '1.0'], ['tanh(0)', '0.0'], ['hypot(0, 0, 3)', '3.0'],
+  ['degrees(0)', '0.0'], ['radians(0)', '0.0'],
+  ['fmod(-7, 3)', '-1.0'], ['copysign(2, -1)', '-2.0'],
+  ['gcd(24, 18, 30)', '6'], ['lcm(2, 3, 4)', '12'],
+]) calculation(comparisons, `arithmetic function: ${call}`, call, expected);
 
 const dates = '09-calendar.js';
 const datePairs = [
@@ -343,6 +361,9 @@ for (const [part, spec, source] of [
   ['event predicates header', 'not-supported', ['the event predicates are:', '*a bird* nests.']],
   ['meta templates header', 'not-supported', ['the meta templates are:', '*a bird* nests.']],
   ['bad function head', 'functions', ['the functions are: the double of *a number* plus *a number*.']],
+  ...['pow(2)', 'sqrt(1, 2)', 'gcd()'].map((call) => [`arithmetic arity in ${call}`,
+    'arithmetic-comparisons-and-built-in-templates', ['the templates are: the result is *a number*.',
+      `the knowledge base test includes: the result is N if N = ${call}.`]]),
   ['predicate-name collision', 'templates', ['the templates are:', '    *a bird* visits *a place*,', '    visits *a bird* *a place*.']],
   ['expected answers outside a scenario', 'scenarios-queries-and-expected-answers', ['the templates are: *a bird* nests.',
     'the knowledge base test includes: q expects answers [].']],

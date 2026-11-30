@@ -1,0 +1,14 @@
+% query changes with scenario door log
+window 5 marks message 5 as entered.
+window 6 marks message 6 as entered.
+window 5 marks message 2 as expired.
+window 6 marks message 3 as expired.
+
+% query conflicts with scenario door log
+window 4 has conflicting readings.
+window 5 has conflicting readings.
+
+% query verdicts with scenario door log
+window 5 has verdict closed.
+window 6 has verdict closed.
+window 4 has verdict unresolved.

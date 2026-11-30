@@ -14,7 +14,7 @@ The Riemann hypothesis says that every zero in the strip between real parts
 0 and 1, the nontrivial zeros, has real part ½.
 
 What can a program establish about ζ, exactly and numerically? This example
-continues the [complex numbers](https://eyereasoner.github.io/eyemind/examples/deck/complex)
+continues the [complex numbers](https://eyereasoner.github.io/eyemind/examples/deck/complex-le)
 and [polynomial roots](https://eyereasoner.github.io/eyemind/examples/deck/polynomial)
 examples, from roots of polynomials to zeros of a function defined by a
 series.

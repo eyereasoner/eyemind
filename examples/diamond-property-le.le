@@ -1,0 +1,74 @@
+% A relation has the diamond property when every pair of steps from
+% one node can be joined in one more step per branch. Adding self-steps
+% preserves a joined example and repairs a lone step, but leaves an
+% unjoined fork open. Shows existential witnesses and exhaustive checks
+% over finite relations, including two branches to the same target.
+% For the general preservation theorem, see Marc Bezem's Coherent
+% theory in Isabelle.
+
+the templates are:
+    *a node* has an edge to *a node*,
+    *a node* belongs to the relation,
+    *a node* steps to *a node* in *a relation*,
+    *a node* and *a node* join at *a node* in *a relation*,
+    *a relation* has an unjoined fork,
+    *a relation* has diamond verdict *a verdict*.
+
+the knowledge base diamond property includes:
+
+X belongs to the relation
+    if X has an edge to a node.
+
+Y belongs to the relation
+    if a node has an edge to Y.
+
+X steps to Y in original
+    if X has an edge to Y.
+
+X steps to Y in reflexive closure
+    if X has an edge to Y.
+
+X steps to X in reflexive closure
+    if X belongs to the relation.
+
+Y and Z join at W in R
+    if Y steps to W in R
+    and Z steps to W in R.
+
+R has an unjoined fork
+    if X steps to Y in R
+    and X steps to Z in R
+    and it is not the case that Y and Z join at a node in R.
+
+R has diamond verdict holds
+    if R is in [original, reflexive closure]
+    and it is not the case that R has an unjoined fork.
+
+R has diamond verdict fails
+    if R has an unjoined fork.
+
+scenario joined fork is:
+    root has an edge to left.
+    root has an edge to right.
+    left has an edge to tip.
+    right has an edge to tip.
+    tip has an edge to tip.
+    diamonds expects answers ["original has diamond verdict holds", "reflexive closure has diamond verdict holds"].
+    joins expects answers ["left and right join at tip in reflexive closure"].
+
+scenario lone edge is:
+    root has an edge to left.
+    diamonds expects answers ["original has diamond verdict fails", "reflexive closure has diamond verdict holds"].
+    joins expects answers [].
+
+scenario open fork is:
+    root has an edge to left.
+    root has an edge to right.
+    diamonds expects answers ["original has diamond verdict fails", "reflexive closure has diamond verdict fails"].
+    joins expects answers [].
+
+query diamonds is:
+    which relation has diamond verdict which verdict.
+
+query joins is:
+    left and right join at which node in reflexive closure.

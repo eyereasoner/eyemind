@@ -61,7 +61,7 @@
   },
   {
     "file": "13-rejected-input.js",
-    "spec": "LE-SPEC.documents, LE-SPEC.templates, LE-SPEC.sentences, LE-SPEC.facts-and-rules, LE-SPEC.functions, LE-SPEC.scenarios-queries-and-expected-answers, LE-SPEC.abduction, LE-SPEC.not-supported",
+    "spec": "LE-SPEC.documents, LE-SPEC.templates, LE-SPEC.sentences, LE-SPEC.facts-and-rules, LE-SPEC.functions, LE-SPEC.arithmetic-comparisons-and-built-in-templates, LE-SPEC.scenarios-queries-and-expected-answers, LE-SPEC.abduction, LE-SPEC.not-supported",
     "topic": "Input errors and unsupported syntax"
   }
 ]

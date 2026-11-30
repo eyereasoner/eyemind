@@ -149,8 +149,9 @@
     "description": "Recursive expression graphs used in forward inference"
   },
   {
-    "name": "complex",
-    "description": "Complex arithmetic, exact over Gaussian integers and polar beyond them"
+    "name": "complex-le",
+    "files": ["complex-le.le"],
+    "description": "Complex pairs give exact integer powers, polar powers and logarithms, and inverse-trigonometric round trips"
   },
   {
     "name": "polynomial",
@@ -1117,6 +1118,41 @@
     "name": "heron-theorem-le",
     "files": ["heron-theorem-le.le"],
     "description": "Heron's formula computes areas from side lengths, distinguishes flat and invalid triples and checks a squared-area identity exactly"
+  },
+  {
+    "name": "eulerian-circuit-le",
+    "files": ["eulerian-circuit-le.le"],
+    "description": "Reachability and even degrees decide which of three graphs has an Eulerian circuit"
+  },
+  {
+    "name": "sliding-window-repair-le",
+    "files": ["sliding-window-repair-le.le"],
+    "description": "Three-message windows track entry and expiry, retain a priority tie as unresolved and resolve a later conflict"
+  },
+  {
+    "name": "ontology-questions-le",
+    "files": ["ontology-questions-le.le", "data/ontology-questions-le.ttl"],
+    "description": "Class and property declarations in RDF generate structured competency questions and expected answer shapes"
+  },
+  {
+    "name": "markov-chain-le",
+    "files": ["markov-chain-le.le"],
+    "description": "Three-state probability weights evolve exactly over three steps after the transition rows pass validation"
+  },
+  {
+    "name": "beam-bending-le",
+    "files": ["beam-bending-le.le"],
+    "description": "Four illustrative beams compare bending stresses with a limit using exact cross-multiplication"
+  },
+  {
+    "name": "boolean-minimization-le",
+    "files": ["boolean-minimization-le.le"],
+    "description": "Prime implicants cover a four-input truth table with two minimum covers and a canonical first answer"
+  },
+  {
+    "name": "diamond-property-le",
+    "files": ["diamond-property-le.le"],
+    "description": "Three finite relations check one-step joins before and after reflexive closure"
   },
   {
     "name": "library-loans-le",

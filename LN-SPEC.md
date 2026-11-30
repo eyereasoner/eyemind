@@ -180,6 +180,12 @@ waarde, variabele of formule staan. Een formule gebruikt `+`, `-`, `*`,
 bij een exacte deling van gehele getallen en anders een drijvendekommagetal.
 `//` rondt de deling naar beneden af.
 
+In formules ondersteunt eyemind ook de namen en aantallen argumenten van de
+[rekenfuncties van Logic Script](https://eyereasoner.github.io/eyemind/LS-SPEC#52-functions-and-arities),
+met minstens één argument per aanroep. `log(X)` geeft de natuurlijke
+logaritme, `log(X, B)` gebruikt grondtal `B` en `div(X, Y)` geeft
+altijd een drijvendekommagetal.
+
 | Ingebouwde formulering | Betekenis |
 | --- | --- |
 | `A is gelijk aan B`, `A verschilt van B`, `A is niet gelijk aan B` | Gelijkheid of ongelijkheid. Bij twee termen verenigt gelijkheid de termen. Een formule kan een variabele aan de berekende waarde binden. |

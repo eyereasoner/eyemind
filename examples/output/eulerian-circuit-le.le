@@ -1,0 +1,29 @@
+% query degrees with scenario six vertices
+v1 has degree 4.
+v2 has degree 4.
+v3 has degree 4.
+v4 has degree 4.
+v5 has degree 2.
+v6 has degree 4.
+
+% query circuits with scenario six vertices
+the graph has verdict circuit exists.
+
+% query degrees with scenario open chain
+v1 has degree 1.
+v2 has degree 2.
+v3 has degree 1.
+
+% query circuits with scenario open chain
+the graph has verdict odd degree.
+
+% query degrees with scenario two triangles
+v1 has degree 2.
+v2 has degree 2.
+v3 has degree 2.
+v4 has degree 2.
+v5 has degree 2.
+v6 has degree 2.
+
+% query circuits with scenario two triangles
+the graph has verdict disconnected.

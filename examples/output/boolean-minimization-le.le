@@ -1,0 +1,11 @@
+% query primes with scenario four inputs
+[0, 0, either, either] is prime.
+[0, either, either, 1] is prime.
+[either, either, 1, 1] is prime.
+
+% query minima with scenario four inputs
+[[0, either, either, 1], [either, either, 1, 1]] is a minimum cover.
+[[0, 0, either, either], [either, either, 1, 1]] is a minimum cover.
+
+% query first cover with scenario four inputs
+[[0, 0, either, either], [either, either, 1, 1]] is the first minimum cover.

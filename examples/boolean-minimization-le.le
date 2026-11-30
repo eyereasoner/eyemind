@@ -1,0 +1,139 @@
+% A four-input Boolean function has five required true rows and three
+% don't-care rows. Two minimum covers need two terms each. A fixed
+% order chooses the first. Shows generation of masks, checks over the
+% truth table, and a minimum over covers of the required rows.
+% Historical sources: W. V. Quine and E. J. McCluskey on minimizing
+% Boolean functions.
+
+the templates are:
+    *a number* is a required row,
+    *a number* is a don't care row,
+    *a number* is a false row,
+    *a pattern* is a mask,
+    *a symbol* accepts bit *a bit*,
+    *a mask* matches row *a number*,
+    *a mask* is unsafe,
+    *a mask* is safe,
+    *a mask* drops one literal as *a mask*,
+    *a mask* has a safe generalization,
+    *a mask* is prime,
+    *a list* is a subset of *a list*,
+    *a cover* covers row *a number*,
+    *a cover* is complete with *a size* terms,
+    *a cover* is a minimum cover,
+    *a cover* has an earlier minimum cover,
+    *a cover* is the first minimum cover.
+
+the knowledge base boolean minimization includes:
+
+% Row numbers encode the inputs as binary, most significant bit first.
+N is a false row
+    if N is in [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    and it is not the case that N is a required row
+    and it is not the case that N is a don't care row.
+
+[A, B, C, D] is a mask
+    if A is in [0, 1, either]
+    and B is in [0, 1, either]
+    and C is in [0, 1, either]
+    and D is in [0, 1, either].
+
+a bit accepts bit the bit.
+either accepts bit a bit.
+
+[A, B, C, D] matches row N
+    if X = N // 8
+    and Y = (N // 4) mod 2
+    and Z = (N // 2) mod 2
+    and W = N mod 2
+    and A accepts bit X
+    and B accepts bit Y
+    and C accepts bit Z
+    and D accepts bit W.
+
+P is unsafe
+    if N is a false row
+    and P matches row N.
+
+P is safe
+    if P is a mask
+    and it is not the case that P is unsafe.
+
+% Replacing one fixed bit by either drops a literal. If no such change
+% preserves safety, the mask is a prime implicant.
+P drops one literal as Q
+    if P has X as head before T
+    and X != either
+    and Q has either as head before T.
+
+P drops one literal as Q
+    if P has X as head before T
+    and T drops one literal as U
+    and Q has X as head before U.
+
+P has a safe generalization
+    if P drops one literal as Q
+    and Q is safe.
+
+P is prime
+    if P is safe
+    and it is not the case that P has a safe generalization.
+
+% Enumerate subsets in the order of the prime masks. A valid cover must
+% cover every required row. Prime safety excludes every false row.
+[] is a subset of [].
+
+S is a subset of L
+    if L has X as head before T
+    and S is a subset of T.
+
+S is a subset of L
+    if L has X as head before T
+    and R is a subset of T
+    and S has X as head before R.
+
+C covers row N
+    if P is in C
+    and P matches row N.
+
+C is complete with K terms
+    if L is the list of each mask such that the mask is prime
+    and C is a subset of L
+    and for all cases in which N is a required row it is the case that C covers row N
+    and the length of C is K.
+
+C is a minimum cover
+    if K is the minimum of each size such that a cover is complete with the size terms
+    and C is complete with K terms.
+
+C has an earlier minimum cover
+    if D is a minimum cover
+    and D is before C.
+
+C is the first minimum cover
+    if C is a minimum cover
+    and it is not the case that C has an earlier minimum cover.
+
+scenario four inputs is:
+    1 is a required row.
+    3 is a required row.
+    7 is a required row.
+    11 is a required row.
+    15 is a required row.
+    0 is a don't care row.
+    2 is a don't care row.
+    5 is a don't care row.
+    primes expects answers ["[0, 0, either, either] is prime",
+        "[0, either, either, 1] is prime", "[either, either, 1, 1] is prime"].
+    minima expects answers ["[[0, 0, either, either], [either, either, 1, 1]] is a minimum cover",
+        "[[0, either, either, 1], [either, either, 1, 1]] is a minimum cover"].
+    first cover expects answers ["[[0, 0, either, either], [either, either, 1, 1]] is the first minimum cover"].
+
+query primes is:
+    which mask is prime.
+
+query minima is:
+    which cover is a minimum cover.
+
+query first cover is:
+    which cover is the first minimum cover.

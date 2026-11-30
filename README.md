@@ -13,7 +13,7 @@ program, a JavaScript library and a browser application.
 - [Playground](https://eyereasoner.github.io/eyemind/playground/): run any
   example or your own program in the browser, with its proof and check report.
 - [Examples](https://eyereasoner.github.io/eyemind/examples/): the
-  200 runnable programs, each with a card deck and saved conclusions; all but
+  207 runnable programs, each with a card deck and saved conclusions; all but
   the five streamed examples also save proofs and check reports.
 - [Specification](https://eyereasoner.github.io/eyemind/LS-SPEC): the
   language, the proof format and how a proof is checked.
@@ -21,7 +21,7 @@ program, a JavaScript library and a browser application.
   has 1248 Logic Script cases, including proof checking.
   [Run LS in your browser](https://eyereasoner.github.io/eyemind/playground/conformance).
 - [Logical English conformance](https://eyereasoner.github.io/eyemind/le-conformance/)
-  has 603 Logical English cases for the LE reference.
+  has 652 Logical English cases for the LE reference.
   [Run LE in your browser](https://eyereasoner.github.io/eyemind/playground/conformance?suite=le).
 - [Book](https://eyereasoner.github.io/eyemind/BOOK): The Art of eyemind, an
   illustrated introduction for a wide audience. Its companions follow
@@ -296,12 +296,18 @@ LPS, s(CASP), decision tables and services are reported as unsupported. Every `n
 answers, as coverage: a wrong answer fails the run, a file that uses an
 unsupported feature is counted as not passed.
 
+LE formulas also accept Logic Script's named arithmetic functions,
+including `atan2(Y, X)`, `log(X, B)`, and `gcd(A, B, C)`.
+[Arithmetic in the LE specification](https://eyereasoner.github.io/eyemind/LE-SPEC#arithmetic-comparisons-and-built-in-templates)
+
 For more examples, try
 [British citizenship](https://eyereasoner.github.io/eyemind/examples/deck/british-citizenship-le),
 [GDPR breach notification](https://eyereasoner.github.io/eyemind/examples/deck/breach-notification-le),
 [international data transfers](https://eyereasoner.github.io/eyemind/examples/deck/data-transfers-le),
 [temporal policy conflicts](https://eyereasoner.github.io/eyemind/examples/deck/temporal-policy-conflicts-le),
 [evolving research evidence](https://eyereasoner.github.io/eyemind/examples/deck/research-evidence-le),
+[sliding-window message repair](https://eyereasoner.github.io/eyemind/examples/deck/sliding-window-repair-le),
+[ontology competency questions](https://eyereasoner.github.io/eyemind/examples/deck/ontology-questions-le),
 [exoplanet validation](https://eyereasoner.github.io/eyemind/examples/deck/exoplanet-validation-le),
 the [right to erasure](https://eyereasoner.github.io/eyemind/examples/deck/right-to-erasure-le),
 [withdrawing from an online purchase](https://eyereasoner.github.io/eyemind/examples/deck/consumer-withdrawal-le),
@@ -312,15 +318,21 @@ a [three-out-of-five checklist](https://eyereasoner.github.io/eyemind/examples/d
 [ABO blood groups](https://eyereasoner.github.io/eyemind/examples/deck/blood-groups-le),
 [molar masses](https://eyereasoner.github.io/eyemind/examples/deck/molar-mass-le),
 [field nitrogen balance](https://eyereasoner.github.io/eyemind/examples/deck/field-nitrogen-balance-le),
+[beam bending](https://eyereasoner.github.io/eyemind/examples/deck/beam-bending-le),
 a [critical path](https://eyereasoner.github.io/eyemind/examples/deck/critical-path-le),
 a [Gray code counter](https://eyereasoner.github.io/eyemind/examples/deck/gray-code-counter-le),
+[Boolean minimization](https://eyereasoner.github.io/eyemind/examples/deck/boolean-minimization-le),
+[Markov-chain steps](https://eyereasoner.github.io/eyemind/examples/deck/markov-chain-le),
 [Euclid's algorithm](https://eyereasoner.github.io/eyemind/examples/deck/euclid-le),
 [Euclid's algorithm in the complex plane](https://eyereasoner.github.io/eyemind/examples/deck/gaussian-integers-le),
+[complex numbers](https://eyereasoner.github.io/eyemind/examples/deck/complex-le),
 the [Pythagorean theorem](https://eyereasoner.github.io/eyemind/examples/deck/pythagoras-le),
 [Heron's formula](https://eyereasoner.github.io/eyemind/examples/deck/heron-theorem-le),
 the [fundamental theorem of algebra](https://eyereasoner.github.io/eyemind/examples/deck/fundamental-theorem-of-algebra-le),
 the [fundamental theorem of arithmetic](https://eyereasoner.github.io/eyemind/examples/deck/fundamental-theorem-of-arithmetic-le),
 [shortest paths](https://eyereasoner.github.io/eyemind/examples/deck/shortest-path-le),
+an [Eulerian circuit](https://eyereasoner.github.io/eyemind/examples/deck/eulerian-circuit-le),
+the [diamond property](https://eyereasoner.github.io/eyemind/examples/deck/diamond-property-le),
 [dining philosophers](https://eyereasoner.github.io/eyemind/examples/deck/dining-philosophers-le) or
 [river-crossing plans](https://eyereasoner.github.io/eyemind/examples/deck/river-crossing-le).
 

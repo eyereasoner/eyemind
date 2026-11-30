@@ -345,12 +345,15 @@ export const tests = [
     }
   }],
 
-  ['older links name N3 and SRL examples without -n3 or -srl', async (page, base) => {
+  ['older links name examples without the input language suffix', async (page, base) => {
     const p = driver(page);
-    for (const [link, name] of [['family', 'family-n3'], ['orders', 'orders-srl'], ['socrates', 'socrates']]) {
+    for (const [link, name] of [['family', 'family-n3'], ['orders', 'orders-srl'], ['socrates', 'socrates'], ['complex', 'complex-le']]) {
       await p.open(`${base}#example=${link}`);
       assert.equal(await page.evaluate("document.getElementById('examples').value"), name, link);
     }
+    await p.run();
+    assert.match(await p.status(), /^Done · exit 0/);
+    assert.match(await p.output(), /^the computation of multiply\(\[0, 1\], \[0, 1\]\) gives \[-1, 0\]\.$/m);
   }],
 
   ['SRL decimal arithmetic and execution functions work with saved proofs', async (page, base) => {

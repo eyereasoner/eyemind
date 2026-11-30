@@ -11,6 +11,7 @@
 // holds in every scenario, a scenario's facts only in that one, so a single
 // program answers every query in every scenario.
 import { PRIMITIVE_KEYS } from './builtins.js';
+import { isArithmeticFunction, takes } from './arith.js';
 import { CONTROL_KEYS, Program, RESERVED_KEYS, Source } from './program.js';
 import { loadText } from './lang.js';
 import { readTerm } from './reader.js';
@@ -27,8 +28,8 @@ const NEGATION = ['it', 'is', 'not', 'the', 'case', 'that'];
 const LN_NEGATION = ['het', 'is', 'niet', 'zo', 'dat'];
 const OPERATORS = new Set(['+', '-', '*', '/', '//', 'mod']);
 const COMPARISONS = new Set(['=', '==', '!=', '\\=', '\\==', '<', '>', '<=', '=<', '>=']);
-// LE arithmetic functions and the LS functions they are.
-const FUNCTIONS = { ceiling: 'ceil', floor: 'floor', round: 'round', truncate: 'trunc', integer: 'round', abs: 'abs', sqrt: 'sqrt' };
+// LE spellings that differ from the Logic Script function names.
+const FUNCTION_ALIASES = new Map([['ceiling', 'ceil'], ['truncate', 'trunc'], ['integer', 'round']]);
 const AGGREGATES = { sum: 'le:sum', count: 'le:count', average: 'le:average', min: 'le:min', minimum: 'le:min', max: 'le:max', maximum: 'le:max', list: null };
 const LN_AGGREGATES = { som: 'sum', aantal: 'count', gemiddelde: 'average', minimum: 'min', maximum: 'max', lijst: 'list' };
 const SECTIONS = [
@@ -183,7 +184,8 @@ function tokenize(text, file, prefixed = false, dutch = false) {
       // A full stop ends a sentence when white space or the end follows it.
       if (symbol === '.' && (pos + 1 === text.length || /\s/.test(text[pos + 1]))) token.kind = 'stop';
     }
-    tokens.push({ ...token, line, indent, bol });
+    const attached = c === '(' && pos > 0 && !/\s/.test(text[pos - 1]);
+    tokens.push({ ...token, line, indent, bol, attached });
     bol = false;
     pos += token.text.length;
   }
@@ -585,12 +587,20 @@ class Compiler {
         at++;
         return e;
       }
-      if (t.kind === 'word' && FUNCTIONS[lower(t)] && tokens[at + 1]?.text === '(') {
+      const name = lower(t), operator = FUNCTION_ALIASES.get(name) ?? name;
+      if (t.kind === 'word' && isArithmeticFunction(operator) && tokens[at + 1]?.text === '(') {
+        const args = [];
         at += 2;
-        const e = sum();
-        if (e === null || peek()?.text !== ')') return null;
+        while (true) {
+          const arg = sum();
+          if (arg === null) return null;
+          args.push(arg);
+          if (peek()?.text !== ',') break;
+          at++;
+        }
+        if (peek()?.text !== ')' || !takes(operator, args.length) || FUNCTION_ALIASES.has(name) && args.length !== 1) return null;
         at++;
-        return st(FUNCTIONS[lower(t)], e);
+        return st(operator, ...args);
       }
       return operand();
     };
@@ -1633,7 +1643,9 @@ function compile(inputs, io, { data = [], source = 'RDF data' }, dutch) {
       emit('backward', head, threaded ? [st(SCENARIO, compiler.scenario), ...goals] : goals, line, file, { counter, scenario: compiler.scenario });
       emit('query', head, [], line, file);
       // A quoted name is written as the name, as LE writes its answers.
-      queries.push({ name, tokens: body.map((t) => t.kind === 'string' ? t.value : t.text), marks: scope.marks.map(({ at, length, variable }) => ({ at, length, slot: answer.indexOf(variable) })) });
+      queries.push({ name, tokens: body.map((t) => t.kind === 'string' ? t.value : t.text),
+        attached: body.flatMap((t, i) => t.attached ? [i] : []),
+        marks: scope.marks.map(({ at, length, variable }) => ({ at, length, slot: answer.indexOf(variable) })) });
       for (const h of compiler.helpers) helpers.add(h);
       continue;
     }
@@ -2377,7 +2389,8 @@ function leIri(value, prefixes) {
 }
 
 // The answers of a query as sentences: the query's words, with each variable
-// it found a value for written as that value.
+// it found a value for written as that value. Keep a call's opening bracket
+// attached to the function name when the query writes them together.
 export function sentence(query, values, templates) {
   const words = [];
   for (let i = 0; i < query.tokens.length; i++) {
@@ -2387,7 +2400,8 @@ export function sentence(query, values, templates) {
     if (value !== undefined) {
       words.push(value instanceof Var ? '_' : leValue(value, templates));
       i += mark.length - 1;
-    } else words.push(query.tokens[i]);
+    } else if (words.length && query.attached?.includes(i)) words[words.length - 1] += query.tokens[i];
+    else words.push(query.tokens[i]);
   }
   return joined(words);
 }

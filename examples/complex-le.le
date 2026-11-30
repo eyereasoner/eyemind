@@ -1,0 +1,314 @@
+% A complex number is a pair [real part, imaginary part]. Arithmetic
+% gives a sum, difference, product and quotient, derives i times i
+% and raises 1+i to the third and eighth powers. Polar arithmetic
+% gives a square root of -1, Euler's identity, i^i and logarithms;
+% sine, cosine and tangent recover the inverse functions' inputs
+% up to rounding. Shows list patterns, recursion by squaring and
+% real elementary functions used to calculate complex results.
+% Historical source: Rafael Bombelli, L'Algebra (1572).
+
+the templates are:
+    *a number* plus *a number* gives *a number*,
+    *a number* minus *a number* gives *a number*,
+    *a number* times *a number* gives *a number*,
+    *a number* divided by *a number* gives *a number*,
+    the conjugate of *a number* is *a number*,
+    the norm of *a number* is *a number*,
+    the modulus of *a number* is *a number*,
+    *a number* to power *an exponent* is *a number*,
+    the principal square root of real *a number* is *a number*,
+    the constant *a name* is *a number*,
+    the polar form of *a number* has radius *a radius* and angle *an angle*,
+    *a number* with reference angle *an angle* has polar angle *an angle*,
+    *a number* raised to complex power *a number* gives *a number*,
+    the logarithm of *a number* to base *a base* is *a number*,
+    the half axes of *a number* are *a number* and *a number*,
+    the arcsine of *a number* is *a number*,
+    the arccosine of *a number* is *a number*,
+    the arctangent of *a number* is *a number*,
+    the sine of *a number* is *a number*,
+    the cosine of *a number* is *a number*,
+    the tangent of *a number* is *a number*,
+    the computation of *a function*(*an argument*) gives *a result*,
+    the computation of *a function*(*a first argument*, *a second argument*) gives *a result*,
+    the computation of *a function*(*an inner function*(*an argument*)) gives *a result*.
+
+the knowledge base complex numbers includes:
+
+[A, B] plus [C, D] gives [X, Y]
+    if X = A + C
+    and Y = B + D.
+
+[A, B] minus [C, D] gives [X, Y]
+    if X = A - C
+    and Y = B - D.
+
+[A, B] times [C, D] gives [X, Y]
+    if X = A * C - B * D
+    and Y = A * D + B * C.
+
+the conjugate of [A, B] is [A, N]
+    if N = 0 - B.
+
+the norm of [A, B] is N
+    if N = A * A + B * B.
+
+the modulus of Z is M
+    if the norm of Z is N
+    and M = sqrt(N).
+
+% Multiply by the conjugate so the divisor becomes its positive norm.
+Z divided by W gives [R, I]
+    if the norm of W is N
+    and N > 0
+    and the conjugate of W is C
+    and Z times C gives [X, Y]
+    and R = div(X, N)
+    and I = div(Y, N).
+
+a number to power 0 is [1, 0].
+
+Z to power N is R
+    if N > 0
+    and N mod 2 = 0
+    and H = N // 2
+    and Z times Z gives S
+    and S to power H is R.
+
+Z to power N is R
+    if N > 0
+    and N mod 2 = 1
+    and M = N - 1
+    and Z to power M is P
+    and Z times P gives R.
+
+the principal square root of real X is [Y, 0]
+    if X >= 0
+    and Y = sqrt(X).
+
+the principal square root of real X is [0, Y]
+    if X < 0
+    and Y = sqrt(0 - X).
+
+the constant pi is 3.141592653589793.
+the constant 'e' is 2.718281828459045.
+
+% The reference angle is in the first quadrant. Select the corresponding
+% angle in [0, 2*pi) for the other quadrants.
+the polar form of [X, Y] has radius R and angle T
+    if the modulus of [X, Y] is R
+    and R > 0
+    and A = acos(div(abs(X), R))
+    and [X, Y] with reference angle A has polar angle T.
+
+[X, Y] with reference angle A has polar angle A
+    if X >= 0
+    and Y >= 0.
+
+[X, Y] with reference angle A has polar angle T
+    if X < 0
+    and Y >= 0
+    and the constant pi is P
+    and T = P - A.
+
+[X, Y] with reference angle A has polar angle T
+    if X < 0
+    and Y < 0
+    and the constant pi is P
+    and T = P + A.
+
+[X, Y] with reference angle A has polar angle T
+    if X >= 0
+    and Y < 0
+    and the constant pi is P
+    and T = 2 * P - A.
+
+% Write z as R at angle T, and take exp((C + iD) * (log(R) + iT)).
+Z raised to complex power [C, D] gives [X, Y]
+    if the polar form of Z has radius R and angle T
+    and M = pow(R, C) * exp(-(D * T))
+    and P = D * log(R) + C * T
+    and X = M * cos(P)
+    and Y = M * sin(P).
+
+% Change base by dividing the natural logarithms in their pair form.
+the logarithm of Z to base B is W
+    if the polar form of Z has radius R and angle T
+    and the polar form of B has radius S and angle U
+    and A = log(R)
+    and C = log(S)
+    and [A, T] divided by [C, U] gives W.
+
+% Two shared terms give the real and imaginary parts of the inverse
+% sine and cosine on the branches used in this example.
+the half axes of [A, B] are M and N
+    if O = sqrt((1 + A) * (1 + A) + B * B)
+    and I = sqrt((1 - A) * (1 - A) + B * B)
+    and M = div(O - I, 2)
+    and N = div(O + I, 2).
+
+the arcsine of Z is [X, Y]
+    if the half axes of Z are M and N
+    and X = asin(M)
+    and Y = log(N + sqrt(N * N - 1)).
+
+the arccosine of Z is [X, Y]
+    if the half axes of Z are M and N
+    and X = acos(M)
+    and Y = -(log(N + sqrt(N * N - 1))).
+
+the arctangent of Z is W
+    if [0, 1] minus Z gives U
+    and [0, 1] plus Z gives V
+    and U divided by V gives Q
+    and the constant 'e' is E
+    and the logarithm of Q to base [E, 0] is L
+    and L divided by [0, 2] gives W.
+
+% The sums and differences of exp(B) and exp(-B) give the hyperbolic
+% factors in the real and imaginary parts.
+the sine of [A, B] is [X, Y]
+    if X = div(sin(A) * (exp(B) + exp(-B)), 2)
+    and Y = div(cos(A) * (exp(B) - exp(-B)), 2).
+
+the cosine of [A, B] is [X, Y]
+    if X = div(cos(A) * (exp(B) + exp(-B)), 2)
+    and Y = div(-(sin(A) * (exp(B) - exp(-B))), 2).
+
+the tangent of Z is W
+    if the sine of Z is S
+    and the cosine of Z is C
+    and S divided by C gives W.
+
+the computation of add([3, 4], [1, 2]) gives Z
+    if [3, 4] plus [1, 2] gives Z.
+
+the computation of subtract([3, 4], [1, 2]) gives Z
+    if [3, 4] minus [1, 2] gives Z.
+
+the computation of multiply([3, 4], [1, 2]) gives Z
+    if [3, 4] times [1, 2] gives Z.
+
+the computation of divide(P, [1, 2]) gives Z
+    if [3, 4] times [1, 2] gives P
+    and P divided by [1, 2] gives Z.
+
+the computation of divide([3, 4], [1, 2]) gives Z
+    if [3, 4] divided by [1, 2] gives Z.
+
+the computation of multiply([0, 1], [0, 1]) gives Z
+    if [0, 1] times [0, 1] gives Z.
+
+the computation of multiply_by_conjugate([3, 4]) gives Z
+    if the conjugate of [3, 4] is C
+    and [3, 4] times C gives Z.
+
+the computation of multiply_by_conjugate([1, 2]) gives W
+    if the conjugate of [1, 2] is C
+    and [1, 2] times C gives W.
+
+the computation of norm_multiplicative([3, 4], [1, 2]) gives [A, B, N]
+    if [3, 4] times [1, 2] gives P
+    and the norm of P is N
+    and the norm of [3, 4] is A
+    and the norm of [1, 2] is B
+    and N = A * B.
+
+the computation of modulus([3, 4]) gives M
+    if the modulus of [3, 4] is M.
+
+the computation of modulus([1, 2]) gives M
+    if the modulus of [1, 2] is M.
+
+the computation of integer_power([1, 1], 3) gives P
+    if [1, 1] to power 3 is P.
+
+the computation of integer_power(Z, 8) gives P
+    if Z = [1, 1]
+    and Z to power 8 is P.
+
+the computation of principal_root(-1) gives Z
+    if the principal square root of real -1 is Z.
+
+the computation of complex_power([-1, 0], [0.5, 0]) gives Z
+    if [-1, 0] raised to complex power [0.5, 0] gives Z.
+
+the computation of complex_power([E, 0], [0, P]) gives Z
+    if the constant 'e' is E
+    and the constant pi is P
+    and [E, 0] raised to complex power [0, P] gives Z.
+
+the computation of complex_power([0, 1], [0, 1]) gives Z
+    if [0, 1] raised to complex power [0, 1] gives Z.
+
+the computation of complex_power([E, 0], [-1.57079632679, 0]) gives Z
+    if the constant 'e' is E
+    and [E, 0] raised to complex power [-1.57079632679, 0] gives Z.
+
+the computation of log([-1, 0]) gives Z
+    if the constant 'e' is E
+    and the logarithm of [-1, 0] to base [E, 0] is Z.
+
+the computation of log([0, 1], [0, 1]) gives Z
+    if the logarithm of [0, 1] to base [0, 1] is Z.
+
+the computation of asin([2, 0]) gives Z
+    if the arcsine of [2, 0] is Z.
+
+the computation of acos([2, 0]) gives Z
+    if the arccosine of [2, 0] is Z.
+
+the computation of atan([1, 2]) gives Z
+    if the arctangent of [1, 2] is Z.
+
+the computation of sin(asin([2, 0])) gives Z
+    if the arcsine of [2, 0] is A
+    and the sine of A is Z.
+
+the computation of cos(acos([2, 0])) gives Z
+    if the arccosine of [2, 0] is A
+    and the cosine of A is Z.
+
+the computation of tan(atan([1, 2])) gives Z
+    if the arctangent of [1, 2] is A
+    and the tangent of A is Z.
+
+scenario component arithmetic is:
+    binary expects answers [
+        "the computation of add([3, 4], [1, 2]) gives [4, 6]",
+        "the computation of subtract([3, 4], [1, 2]) gives [2, 2]",
+        "the computation of multiply([3, 4], [1, 2]) gives [-5, 10]",
+        "the computation of divide([-5, 10], [1, 2]) gives [3.0, 4.0]",
+        "the computation of divide([3, 4], [1, 2]) gives [2.2, -0.4]",
+        "the computation of multiply([0, 1], [0, 1]) gives [-1, 0]",
+        "the computation of norm_multiplicative([3, 4], [1, 2]) gives [25, 5, 125]",
+        "the computation of integer_power([1, 1], 3) gives [-2, 2]",
+        "the computation of integer_power([1, 1], 8) gives [16, 0]",
+        "the computation of complex_power([-1, 0], [0.5, 0]) gives [6.123233995736766e-17, 1.0]",
+        "the computation of complex_power([2.718281828459045, 0], [0, 3.141592653589793]) gives [-1.0, 1.2246467991473532e-16]",
+        "the computation of complex_power([0, 1], [0, 1]) gives [0.20787957635076193, 0.0]",
+        "the computation of complex_power([2.718281828459045, 0], [-1.57079632679, 0]) gives [0.20787957635177984, 0.0]",
+        "the computation of log([0, 1], [0, 1]) gives [1.0, 0.0]"].
+    unary expects answers [
+        "the computation of multiply_by_conjugate([3, 4]) gives [25, 0]",
+        "the computation of multiply_by_conjugate([1, 2]) gives [5, 0]",
+        "the computation of modulus([3, 4]) gives 5.0",
+        "the computation of modulus([1, 2]) gives 2.23606797749979",
+        "the computation of principal_root(-1) gives [0, 1.0]",
+        "the computation of log([-1, 0]) gives [0.0, 3.141592653589793]",
+        "the computation of asin([2, 0]) gives [1.5707963267948966, 1.3169578969248166]",
+        "the computation of acos([2, 0]) gives [0.0, -1.3169578969248166]",
+        "the computation of atan([1, 2]) gives [1.3389725222944935, 0.402359478108525]"].
+    round trips expects answers [
+        "the computation of sin(asin([2, 0])) gives [1.9999999999999998, 1.0605752387249067e-16]",
+        "the computation of cos(acos([2, 0])) gives [1.9999999999999998, 0.0]",
+        "the computation of tan(atan([1, 2])) gives [1.0, 1.9999999999999996]"].
+
+query binary is:
+    the computation of which function(which first argument, which second argument) gives which result.
+
+query unary is:
+    the computation of which function(which argument) gives which result.
+
+query round trips is:
+    the computation of which function(which inner function(which argument)) gives which result.

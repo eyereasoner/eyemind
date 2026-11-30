@@ -1,0 +1,85 @@
+% A door monitor retains its last three numbered messages. An open
+% reading ties with a closed reading, then a stronger closed reading
+% resolves the conflict. The open reading later expires.
+% Shows sliding membership, conflict before repair, and priority with
+% an explicit unresolved verdict when the highest-priority readings tie.
+
+the templates are:
+    *a number* is a review point,
+    message *a number* reports *a state* with priority *a number*,
+    window *a number* contains message *a number*,
+    window *a number* marks message *a number* as *a change*,
+    window *a number* has conflicting readings,
+    window *a number* favors *a state*,
+    window *a number* has verdict *a verdict*.
+
+the knowledge base window repair includes:
+
+% Message numbers in the log are consecutive. The window ends at W.
+window W contains message M
+    if W is a review point
+    and message M reports a state with priority a priority
+    and M <= W
+    and M > W - 3.
+
+window W marks message M as entered
+    if window W contains message M
+    and V = W - 1
+    and V is a review point
+    and it is not the case that window V contains message M.
+
+window W marks message M as expired
+    if W is a review point
+    and V = W - 1
+    and window V contains message M
+    and it is not the case that window W contains message M.
+
+window W has conflicting readings
+    if window W contains message M
+    and message M reports open with priority P
+    and window W contains message N
+    and message N reports closed with priority Q.
+
+% Keep every state at the maximum priority, including tied states.
+window W favors S
+    if W is a review point
+    and P is the maximum of each priority such that
+        window W contains message a message
+        and message the message reports a state with priority the priority
+    and window W contains message M
+    and message M reports S with priority P.
+
+window W has verdict S
+    if window W favors S
+    and it is not the case that
+        window W favors an other state
+        and the other state is different from S.
+
+window W has verdict unresolved
+    if window W favors open
+    and window W favors closed.
+
+scenario door log is:
+    4 is a review point.
+    5 is a review point.
+    6 is a review point.
+    message 2 reports closed with priority 1.
+    message 3 reports open with priority 1.
+    message 4 reports closed with priority 1.
+    message 5 reports closed with priority 3.
+    message 6 reports closed with priority 1.
+
+    changes expects answers ["window 5 marks message 5 as entered", "window 5 marks message 2 as expired",
+        "window 6 marks message 6 as entered", "window 6 marks message 3 as expired"].
+    conflicts expects answers ["window 4 has conflicting readings", "window 5 has conflicting readings"].
+    verdicts expects answers ["window 4 has verdict unresolved", "window 5 has verdict closed",
+        "window 6 has verdict closed"].
+
+query changes is:
+    window which number W marks message which number M as which change.
+
+query conflicts is:
+    window which number has conflicting readings.
+
+query verdicts is:
+    window which number has verdict which verdict.

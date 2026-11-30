@@ -1,0 +1,57 @@
+% An RDF ontology describes a small research catalog. Its class,
+% subclass, domain and range, and inverse-property declarations produce
+% structured competency questions with slots and expected answer shapes.
+% Shows RDF property bindings and queries that turn schema facts into
+% a checklist of questions about the catalog.
+% For competency questions, see Michael Grüninger and Mark S. Fox,
+% Methodology for the Design and Evaluation of Ontologies (1995).
+
+the prefixes are:
+    ex is https://example.org/research-catalog#.
+    owl is http://www.w3.org/2002/07/owl#.
+    rdf is http://www.w3.org/1999/02/22-rdf-syntax-ns#.
+    rdfs is http://www.w3.org/2000/01/rdf-schema#.
+
+the templates are:
+    *an item* has declared type *a type*,
+    *a class* specializes *a class*,
+    *a property* has domain *a class*,
+    *a property* has range *a class*,
+    *a property* is declared inverse of *a property*,
+    the ontology suggests question *a question* with answer shape *a shape*.
+
+the RDF properties are:
+    *an item* has declared type *a type* is rdf:type.
+    *a class* specializes *a class* is rdfs:subClassOf.
+    *a property* has domain *a class* is rdfs:domain.
+    *a property* has range *a class* is rdfs:range.
+    *a property* is declared inverse of *a property* is owl:inverseOf.
+
+the knowledge base catalog questions includes:
+
+% Each list starts with a question kind and supplies its RDF slots.
+the ontology suggests question [instances of, C] with answer shape individuals
+    if C has declared type owl:Class.
+
+the ontology suggests question [distinguish, C, D] with answer shape definition
+    if C specializes D.
+
+the ontology suggests question [linked pairs, C, P, D] with answer shape pairs
+    if P has declared type owl:ObjectProperty
+    and P has domain C
+    and P has range D.
+
+the ontology suggests question [reverse links, P, Q] with answer shape matching pairs
+    if P is declared inverse of Q.
+
+scenario research catalog is:
+    questions expects answers [
+        "the ontology suggests question [instances of, ex:Study] with answer shape individuals",
+        "the ontology suggests question [instances of, ex:Replication] with answer shape individuals",
+        "the ontology suggests question [instances of, ex:Dataset] with answer shape individuals",
+        "the ontology suggests question [distinguish, ex:Replication, ex:Study] with answer shape definition",
+        "the ontology suggests question [linked pairs, ex:Study, ex:uses, ex:Dataset] with answer shape pairs",
+        "the ontology suggests question [reverse links, ex:uses, ex:usedBy] with answer shape matching pairs"].
+
+query questions is:
+    the ontology suggests question which question with answer shape which shape.

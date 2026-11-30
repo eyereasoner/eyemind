@@ -1,0 +1,93 @@
+% The six-vertex network has a closed walk using each edge once.
+% A chain fails the degree test and two disjoint triangles fail the
+% connectivity test. Shows recursive reachability, counting and negation.
+% The criterion takes its name from Leonhard Euler's work on Königsberg.
+
+the templates are:
+    *a vertex* is linked by an edge to *a vertex*,
+    *a vertex* is adjacent to *a vertex*,
+    *a vertex* belongs to the graph,
+    *a vertex* is the starting vertex,
+    *a vertex* is reachable,
+    *a vertex* has degree *a number*,
+    the graph has verdict *a verdict*.
+
+the knowledge base eulerian circuit includes:
+
+% Each undirected edge is listed once, with distinct endpoints.
+X is adjacent to Y
+    if X is linked by an edge to Y.
+
+X is adjacent to Y
+    if Y is linked by an edge to X.
+
+X belongs to the graph
+    if X is adjacent to a vertex.
+
+X is reachable
+    if X is the starting vertex.
+
+Y is reachable
+    if X is reachable
+    and X is adjacent to Y.
+
+X has degree D
+    if X belongs to the graph
+    and D is the count of each neighbor such that
+        X is adjacent to the neighbor.
+
+the graph has verdict disconnected
+    if X belongs to the graph
+    and it is not the case that X is reachable.
+
+the graph has verdict odd degree
+    if X has degree D
+    and D mod 2 = 1.
+
+the graph has verdict circuit exists
+    if X is the starting vertex
+    and X belongs to the graph
+    and it is not the case that the graph has verdict disconnected
+    and it is not the case that the graph has verdict odd degree.
+
+scenario six vertices is:
+    v1 is the starting vertex.
+    v1 is linked by an edge to v2.
+    v1 is linked by an edge to v3.
+    v1 is linked by an edge to v5.
+    v1 is linked by an edge to v6.
+    v2 is linked by an edge to v3.
+    v2 is linked by an edge to v4.
+    v2 is linked by an edge to v6.
+    v3 is linked by an edge to v4.
+    v3 is linked by an edge to v6.
+    v4 is linked by an edge to v5.
+    v4 is linked by an edge to v6.
+    degrees expects answers ["v1 has degree 4", "v2 has degree 4", "v3 has degree 4",
+        "v4 has degree 4", "v5 has degree 2", "v6 has degree 4"].
+    circuits expects answers ["the graph has verdict circuit exists"].
+
+scenario open chain is:
+    v1 is the starting vertex.
+    v1 is linked by an edge to v2.
+    v2 is linked by an edge to v3.
+    degrees expects answers ["v1 has degree 1", "v2 has degree 2", "v3 has degree 1"].
+    circuits expects answers ["the graph has verdict odd degree"].
+
+scenario two triangles is:
+    v1 is the starting vertex.
+    v1 is linked by an edge to v2.
+    v2 is linked by an edge to v3.
+    v3 is linked by an edge to v1.
+    v4 is linked by an edge to v5.
+    v5 is linked by an edge to v6.
+    v6 is linked by an edge to v4.
+    degrees expects answers ["v1 has degree 2", "v2 has degree 2", "v3 has degree 2",
+        "v4 has degree 2", "v5 has degree 2", "v6 has degree 2"].
+    circuits expects answers ["the graph has verdict disconnected"].
+
+query degrees is:
+    which vertex has degree which number.
+
+query circuits is:
+    the graph has verdict which verdict.

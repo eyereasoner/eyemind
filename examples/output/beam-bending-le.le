@@ -1,0 +1,11 @@
+% query stresses with scenario loads
+light shelf has bending stress 8333.333333333334 kPa.
+floor base has bending stress 11250 kPa.
+floor overload has bending stress 22500 kPa.
+taller floor has bending stress 5000 kPa.
+
+% query verdicts with scenario loads
+light shelf has verdict within limit.
+floor base has verdict within limit.
+taller floor has verdict within limit.
+floor overload has verdict over limit.

@@ -1,0 +1,7 @@
+% query questions with scenario research catalog
+the ontology suggests question [instances of, ex:Study] with answer shape individuals.
+the ontology suggests question [instances of, ex:Replication] with answer shape individuals.
+the ontology suggests question [instances of, ex:Dataset] with answer shape individuals.
+the ontology suggests question [distinguish, ex:Replication, ex:Study] with answer shape definition.
+the ontology suggests question [linked pairs, ex:Study, ex:uses, ex:Dataset] with answer shape pairs.
+the ontology suggests question [reverse links, ex:uses, ex:usedBy] with answer shape matching pairs.
