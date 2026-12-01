@@ -1014,6 +1014,7 @@ node conformance/run.js --command "my-eyemind"        # test a Logic Script impl
 node le-conformance/run.js --command "my-le"          # test a Logical English implementation
 npm run bench                                         # the RDF reasoning and Jelly codec benchmarks; see bench/README.md
 ./release patch "Describe the changes"                # test, tag and publish a release
+node tools/submit-reports.js                          # submit the release's EARL reports to the W3C suites
 ```
 
 The full suite needs a few GB of memory; on a small machine run it under a

@@ -25,9 +25,23 @@ software is a `doap:Project`, `earl:TestSubject` and `earl:Software` with
 its release, homepage, repository, issue tracker, license and language. Its
 description names the suite and the commit it ran against, from
 [upstream.json](../test/upstream.json). The assertor is the maintainer.
-The SHACL report goes to the `shacl12-test-suite/reports/` folder of
-w3c/data-shapes, and the SPARQL 1.2 RL report to its `reports/sparql-rl/`
-folder.
+
+`node tools/submit-reports.js` submits the reports of the latest release:
+after asking, it forks each repository under the account `gh` is logged in
+to and opens one pull request there, unless that repository already holds
+these reports. `--dry-run` prepares the branches and shows the pull requests
+without forking or pushing; `--ref TAG` picks another release.
+
+| Report | Repository | Path |
+| --- | --- | --- |
+| SHACL 1.2 | w3c/data-shapes | `shacl12-test-suite/reports/eyemind-shacl12-earl.ttl` |
+| SPARQL 1.2 RL | w3c/data-shapes | `shacl12-test-suite/reports/sparql-rl/eyemind-sparql-rl-earl.ttl` |
+| RDF 1.2, per syntax | w3c/rdf-tests | `rdf/rdf12/rdf-SYNTAX/reports/eyemind-rdf12-SYNTAX.ttl` |
+| SPARQL 1.2 queries | w3c/rdf-tests | `sparql/sparql12/reports/eyemind-sparql12.ttl` |
+
+The RDF report is split by syntax into the RDF 1.2 tests of Turtle, TriG,
+N-Triples, N-Quads and RDF/XML, and the SPARQL 1.2 report holds the tests
+under `sparql/sparql12/`, as the reports of those folders do.
 
 The [upstream suites](../test/UPSTREAM.md) are downloaded into `.cache/` when
 missing and reused on subsequent runs. `npm run sync` refreshes them.

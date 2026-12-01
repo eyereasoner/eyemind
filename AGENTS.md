@@ -189,7 +189,8 @@ goals, and keep error messages specific and user-facing text direct.
   `npm run sync`, fetches the Jelly benchmark inputs into `.cache/bench-jelly/`:
   the latest rdfjs-jelly, built with `npm ci`, and the RiverBench streams.
   `zip.js` reads the
-  MobiBench archive; `test-cache.js` checks the cache inventory. `npm test` reuses `.cache/` or creates it when incomplete;
+  MobiBench archive; `test-cache.js` checks the cache inventory. `submit-reports.js` opens a
+  pull request with a release's EARL reports in w3c/data-shapes and in w3c/rdf-tests, after asking. `npm test` reuses `.cache/` or creates it when incomplete;
   creating or refreshing it needs Git and network access. Never vendor the
   upstream suites into Git.
 - `README.md` (the guide: why eyemind, running, writing programs, proofs,
@@ -227,6 +228,7 @@ node conformance/run.js 11-checking.js -v
 node tools/update-examples.js [NAME ...]
 npm run sync
 npm run bench
+node tools/submit-reports.js --dry-run
 git diff --check
 ```
 

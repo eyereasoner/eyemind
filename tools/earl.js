@@ -6,7 +6,8 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { Struct } from '../src/terms.js';
-import { DEFAULT_GRAPH, writeRdf } from '../src/rdf.js';
+import { DEFAULT_GRAPH, parseRdf, writeRdf } from '../src/rdf.js';
+import { write } from '../src/writer.js';
 import { VERSION } from '../src/version.js';
 
 const EARL = 'http://www.w3.org/ns/earl#';
@@ -77,6 +78,22 @@ export function earlReport(results, { title = 'eyemind EARL report', date = new 
     add(outcome, `${DCT}date`, literal(date, `${XSD}dateTime`));
   }
   return writeRdf(quads, { prefixes: { earl: EARL, doap: DOAP, dct: DCT, foaf: FOAF, xsd: XSD } });
+}
+
+// The part of an EARL report about the tests whose IRIs start with prefix,
+// with its document, subject and assertor, as Turtle; and its counts.
+export function splitEarlReport(text, prefix) {
+  const quads = parseRdf(text, { format: 'turtle', base: 'urn:eyemind:report' }).quads;
+  const value = (s, p) => quads.filter(([x, y]) => write(x) === write(s) && y.args[0] === p).map(([, , o]) => o);
+  const assertions = quads.filter(([, p]) => p.args[0] === `${EARL}test`);
+  const kept = assertions.filter(([, , t]) => t.args[0].startsWith(prefix));
+  const dropped = new Set(assertions.filter((a) => !kept.includes(a)).flatMap(([s, , t]) => [write(s), write(t), ...value(s, `${EARL}result`).map((r) => write(r))]));
+  const outcomes = kept.flatMap(([s]) => value(s, `${EARL}result`)).flatMap((r) => value(r, `${EARL}outcome`)).map((o) => o.args[0].slice(EARL.length));
+  // The report document is the base IRI of the text, written again as <>.
+  const document = (t) => (t instanceof Struct && t.name === 'iri' && t.args[0] === 'urn:eyemind:report' ? iri('') : t);
+  const out = quads.filter(([s]) => !dropped.has(write(s))).map(([s, p, o, g]) => [document(s), p, document(o), g]);
+  return { text: writeRdf(out, { prefixes: { earl: EARL, doap: DOAP, dct: DCT, foaf: FOAF, xsd: XSD } }), tests: kept.length,
+    passed: outcomes.filter((o) => o === 'passed').length };
 }
 
 // The suite of a report, as test/upstream.json records its revision.

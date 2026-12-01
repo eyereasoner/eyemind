@@ -2,7 +2,7 @@
 // acceptance of input alone (negative syntax tests must be rejected).
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { earlReport } from '../tools/earl.js';
+import { earlReport, splitEarlReport } from '../tools/earl.js';
 import { parseRdf } from '../src/rdf.js';
 import { VERSION, write } from '../src/index.js';
 import { manifestCases, RDF_MANIFESTS, sparqlRlCases } from './w3c.js';
@@ -47,6 +47,18 @@ export const tests = {
     const assertions = data.filter((q) => q[1].args[0].endsWith('#type') && q[2].args?.[0] === `${EARL}Assertion`);
     assert.equal(assertions.length, cases.length);
     assert.equal(new Set(assertions.map((q) => write(q[0]))).size, cases.length);
+  },
+
+  'an EARL report splits by test IRI prefix and keeps its document, subject and assertor'() {
+    const cases = ['urn:suite:a/1', 'urn:suite:a/2', 'urn:suite:b/1'].map((id, i) => ({ case: { id, name: id }, ok: i !== 1 }));
+    const part = splitEarlReport(earlReport(cases, { version: '1.2.3', date: '2026-11-11T00:00:00.000Z' }), 'urn:suite:a/');
+    assert.equal(part.tests, 2);
+    assert.equal(part.passed, 1);
+    const data = quads(part.text);
+    assert.deepEqual(values(data, `${EARL}test`).map((t) => t.args[0]), ['urn:suite:a/1', 'urn:suite:a/2']);
+    assert.equal(values(data, `${EARL}outcome`).length, 2);
+    assert.match(part.text, /^<> foaf:maker /m);
+    assert.deepEqual(values(data, 'http://usefulinc.com/ns/doap#revision').map((t) => t.args[0]), ['1.2.3']);
   },
 
   'EARL reports carry the subject, release, assertor and suite revision that implementation report pages read'() {
