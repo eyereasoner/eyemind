@@ -865,6 +865,11 @@
     "description": "Een fictief dossier voor 2025 leidt toetsingsinkomen en zorgtoeslag af uit verzekerings-, relatie- en belastinggegevens"
   },
   {
+    "name": "deelvoorwaarden-bewijs-ln",
+    "files": ["deelvoorwaarden-bewijs-ln.ln"],
+    "description": "Een kortingspas accepteert voor elke deelvoorwaarde berekende gegevens of een passende externe bewijsbevestiging"
+  },
+  {
     "name": "research-snapshot-odrl",
     "files": ["research-snapshot-odrl.ttl"],
     "output": "ttl",
