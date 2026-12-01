@@ -6,7 +6,9 @@ import { replayMessages, RdfMessageReader, writeRdfMessages } from './messages.j
 import { checkProof, checkReport, publicReport } from './proof.js';
 import { writeRdf } from './rdf.js';
 import { programText } from './specialize.js';
+import { readTerm } from './reader.js';
 import { EyemindError } from './terms.js';
+import { write } from './writer.js';
 import { VERSION } from './version.js';
 import { srlContextFromProof } from './srl.js';
 
@@ -280,6 +282,12 @@ export function main(argv, io) {
       stdout(asJson ? `${JSON.stringify(publicReport(report), null, 2)}\n` : checkReport(report));
       if (stats) stderr(`${JSON.stringify(result.stats)}\n`);
       return report.valid ? result.haltCode || 0 : 2;
+    }
+    // A SHACL-SPARQL solution with ?failure true stops validation without a report.
+    const failure = rdfLogic.shacl && result.haltCode !== null ? result.answers.find((a) => a.startsWith('sh_failure(')) : undefined;
+    if (failure && !options.proof) {
+      const [shape, focus] = readTerm(failure).args.map((t) => write(t));
+      throw new EyemindError(`--shacl: validation failed: a SPARQL solution of the shape ${shape} binds ?failure to true for the focus node ${focus}`);
     }
     // Answers to goals are eyemind terms unless an output format is asked.
     const written = options.proof ? result.proof : writeConclusions(loaded, result, {

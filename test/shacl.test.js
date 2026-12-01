@@ -7,6 +7,9 @@ import { main } from '../src/cli.js';
 import { checkProof, run } from '../src/index.js';
 import { parseRdf } from '../src/rdf.js';
 import { compileRdfLogic } from '../src/rdf-logic.js';
+import { shaclOrder, shaclRules } from '../src/shacl.js';
+import { Struct } from '../src/terms.js';
+import { write } from '../src/writer.js';
 import { compareShaclReports, runShaclCase, shaclCases, shaclResource, SHACL_BASE } from './shacl.js';
 import { assert } from './helpers.js';
 
@@ -187,14 +190,106 @@ export const tests = {
     assert.equal(compareShaclReports(report(item()), report(item('sh:value :a; sh:resultMessage "required"')), root).ok, false);
   },
 
+  'SHACL-SPARQL constraints, components and expressions validate with pre-bound values and checked proofs'() {
+    const S = '@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>.\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#>.\n';
+    const validate = (text) => {
+      const loaded = compileRdfLogic(parsed(S + text), { profiles: ['shacl'] });
+      const result = run(loaded.program, { proof: true });
+      if (result.haltCode === null) assert.equal(checkProof(loaded.program, result.proof).valid, true);
+      return result;
+    };
+    // $this is pre-bound inside the OPTIONAL too, $PATH is the shape's path,
+    // and a message names a projected variable and a parameter.
+    const answers = validate(`
+      :Labels sh:targetClass :C; sh:sparql [sh:message "missing {?what} at {$this}";
+        sh:select "SELECT $this ?what WHERE { OPTIONAL { $this <http://www.w3.org/2000/01/rdf-schema#label> ?l } FILTER(!BOUND(?l)) BIND('label' AS ?what) }"].
+      :Ages sh:targetClass :C; sh:path :age; sh:sparql [sh:prefixes :ns; sh:select "SELECT $this ?value WHERE { $this $PATH ?value FILTER(?value < 0) }"].
+      :ns sh:declare [sh:prefix "ex"; sh:namespace "urn:example:"^^xsd:anyURI].
+      :Ends a sh:ConstraintComponent; sh:parameter [sh:path :suffix];
+        sh:validator [sh:ask "ASK { FILTER(STRENDS(STR($value), $suffix)) }"]; sh:message "{$value} must end with {$suffix}".
+      :Names sh:targetObjectsOf :name; :suffix "son".
+      :a a :C; rdfs:label "a"; :age -1; :name "Ann". :b a :C; :age 3; :name "Dickson".`).answers.join('\n');
+    assert.match(answers, /literal\('missing label at urn:example:b'/);
+    assert.doesNotMatch(answers, /at urn:example:a'/);
+    assert.match(answers, /#resultPath'\), iri\('urn:example:age'\)/);
+    assert.match(answers, /#value'\), -1, /);
+    assert.match(answers, /#sourceConstraintComponent'\), iri\('urn:example:Ends'\)/);
+    assert.match(answers, /literal\('Ann must end with son'/);
+    assert.doesNotMatch(answers, /Dickson must/);
+    // A select expression is a target; a solution with ?failure true halts.
+    const target = validate(`:ns sh:declare [sh:prefix "ex"; sh:namespace "urn:example:"^^xsd:anyURI].
+      :S sh:targetNode [sh:select "SELECT ?x WHERE { ?x ex:p 1 }"; sh:prefixes :ns]; sh:class :Never. :a :p 1. :b :p 2.`).answers.join('\n');
+    assert.match(target, /#focusNode'\), iri\('urn:example:a'\)/);
+    assert.doesNotMatch(target, /#focusNode'\), iri\('urn:example:b'\)/);
+    const failing = ':S sh:targetNode :a; sh:sparql [sh:select "SELECT $this (true AS ?failure) WHERE {}"].';
+    assert.notEqual(validate(failing).haltCode, null);
+    const err = [];
+    assert.equal(main(['--shacl', 'input.ttl'], { readFile: () => P + failing, stdout: () => {}, stderr: (s) => err.push(s) }), 1);
+    assert.match(err.join(''), /validation failed: a SPARQL solution of the shape iri\('urn:example:S'\) binds \?failure to true for the focus node iri\('urn:example:a'\)/);
+    // The pre-binding restrictions are failures, not unsupported features.
+    for (const query of ['SELECT $this WHERE { ?x <urn:p> ?y MINUS { ?x <urn:q> ?y } }', 'SELECT $this WHERE { BIND(<urn:a> AS ?this) }',
+      'SELECT $this WHERE { VALUES ?this { <urn:a> } }', 'SELECT $this WHERE { SERVICE <urn:s> { ?x <urn:p> ?y } }'])
+      assert.throws(() => compileRdfLogic(parsed(`:S sh:targetNode :a; sh:sparql [sh:select "${query}"].`), { profiles: ['shacl'] }),
+        (error) => /--shacl:/.test(error.message) && !/unsupported|not supported/.test(error.message));
+  },
+
+  'SHACL rules infer by layer, order and run-once rules, delete temporary triples and feed entailment'() {
+    const R = '@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>.\n@prefix shnex: <http://www.w3.org/ns/shacl-node-expr#>.\n@prefix sparql: <http://www.w3.org/ns/sparql#>.\n';
+    const infer = (text) => shaclRules(parsed(R + text).quads).map(([s, p, o]) => `${write(s)} ${write(p)} ${write(o)}`).sort();
+    const triple = (s, p, o) => `iri('urn:example:${s}') iri('urn:example:${p}') ${typeof o === 'bigint' ? o : `iri('urn:example:${o}')`}`;
+    // A shape rule pre-binds $this; a triple rule computes its objects; a
+    // template pre-binds its parameter; a global rule closes symmetry.
+    assert.deepEqual(infer(`
+      :Rect sh:targetClass :R; sh:rule [a sh:SPARQLRule; sh:construct "CONSTRUCT { $this <urn:example:area> ?a } WHERE { $this <urn:example:w> ?w; <urn:example:h> ?h BIND(?w * ?h AS ?a) }"];
+        sh:rule [a sh:TripleRule; sh:predicate :double; sh:object [sparql:multiply ([shnex:pathValues :w] 2)]].
+      :Sym a sh:SPARQLRuleTemplate; rdfs:subClassOf sh:Rule; sh:parameter [sh:path :property];
+        sh:construct "CONSTRUCT { ?o $property ?s } WHERE { ?s $property ?o }".
+      :Married a :Sym; :property :spouse.
+      :r a :R; :w 3; :h 4. :x :spouse :y.`), [triple('r', 'area', 12n), triple('r', 'double', 6n), triple('y', 'spouse', 'x')]);
+    // Layer 1 sees the closure of layer 0; a temporary triple is gone at the end.
+    assert.deepEqual(infer(`
+      :Close a sh:SPARQLRule; sh:construct "CONSTRUCT { ?a <urn:example:reach> ?c } WHERE { ?a <urn:example:link>|<urn:example:reach> ?b . ?b <urn:example:link> ?c }".
+      :Base a sh:SPARQLRule; sh:runOnce true; sh:construct "CONSTRUCT { ?a <urn:example:reach> ?b << ?a <urn:example:reach> ?b >> <http://www.w3.org/ns/shacl#tempTriple> true } WHERE { ?a <urn:example:link> ?b }".
+      :Far a sh:SPARQLRule; sh:layer 1; sh:construct "CONSTRUCT { <urn:example:a> <urn:example:far> <urn:example:c> } WHERE { FILTER NOT EXISTS { <urn:example:a> <urn:example:reach> <urn:example:d> } <urn:example:a> <urn:example:reach> <urn:example:c> }".
+      :a :link :b. :b :link :c.`), [triple('a', 'far', 'c'), triple('a', 'reach', 'c')]);
+    for (const [shapes, message] of [[':S sh:targetNode :a; sh:rule [a :Unknown].', /no rule type that is supported/],
+      [':Rule a sh:TripleRule; sh:ruleProcessor "custom"; sh:subject :a; sh:predicate :p; sh:object 1.', /cannot apply/]])
+      assert.throws(() => shaclRules(parsed(R + shapes).quads), message);
+    // sh:entailment validates the data with what the rules infer, with a checked proof.
+    const loaded = compileRdfLogic(parsed(R + `<urn:shapes> sh:entailment sh:RulesEntailment.
+      :Typed sh:targetClass :R; sh:rule [a sh:TripleRule; sh:predicate rdf:type; sh:object :Known].
+      :MustKnow sh:targetClass :R; sh:class :Known. :r a :R.`), { profiles: ['shacl'] });
+    const result = run(loaded.program, { proof: true });
+    assert.equal(checkProof(loaded.program, result.proof).valid, true);
+    assert.ok(result.answers.some((a) => a.includes('#conforms') && a.includes("literal('true'")));
+  },
+
+  'SHACL UI orderings sort groups, nested groups, members, roles and table columns by numeric order'() {
+    const U = '@prefix shui: <http://www.w3.org/ns/shacl-ui/>.\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#>.\n';
+    const graph = parsed(U + `
+      :S sh:property :n, :a, :b, :c, :t, :d, :l1, :l2.
+      :G a sh:PropertyGroup; sh:order 5. :Inner a sh:PropertyGroup; shui:parentGroup :G; sh:order 1.
+      :n sh:path :name; sh:order 10. :a sh:path :a; sh:group :G; sh:order 2. :b sh:path :b; sh:group :Inner; sh:order -1.
+      :c sh:path :c. :t sh:path :t; sh:order "7.5"^^xsd:decimal; sh:node :Row. :Row sh:property :y, :x.
+      :y sh:path :y; sh:order 2. :x sh:path :x; sh:order 1.
+      :d sh:path :d; sh:order 1; shui:propertyRole shui:LabelRole.
+      :l1 sh:path :l1; sh:order 9; shui:propertyRole [shui:propertyRole shui:LabelRole; sh:order 2].
+      :l2 sh:path :l2; sh:order 8; shui:propertyRole shui:LabelRole {| sh:order 1 |}.`).quads;
+    const name = (e) => (e.group ? `${e.group.args[0].slice(12)}(${e.members.map(name).join(' ')})` : e.args[0].slice(12));
+    const at = (local) => new Struct('iri', [`urn:example:${local}`]);
+    assert.equal(shaclOrder(graph, { context: 'presentation', nodeShape: at('S') }).map(name).join(' '), 'd G(Inner(b) a) t l2 l1 n c');
+    assert.equal(shaclOrder(graph, { context: 'columns', propertyShape: at('t') }).map(name).join(' '), 'x y');
+    assert.equal(shaclOrder(graph, { context: 'role', nodeShape: at('S'), role: new Struct('iri', ['http://www.w3.org/ns/shacl-ui/LabelRole']) }).map(name).join(' '), 'l2 l1 d');
+  },
+
   'an unsupported processor or constraint and a missing graph cannot pass an expected-failure test'() {
     const f = fixture();
     try {
       const c = shaclCases(f)[0];
       c.expected = parsed(':test mf:result sht:Failure.').quads[0][2];
-      assert.equal(runShaclCase({ ...c, type: 'Infer' }, f).ok, null);
-      assert.equal(runShaclCase({ ...c, requires: ['http://www.w3.org/ns/shacl-test#SPARQLValidation'] }, f).ok, null);
-      f.put('core/shapes.ttl', ':S sh:targetNode :a; sh:sparql [sh:select "SELECT * WHERE {}"].');
+      assert.equal(runShaclCase({ ...c, type: 'EvalWidget' }, f).ok, null);
+      assert.equal(runShaclCase({ ...c, requires: ['http://www.w3.org/ns/shacl-test#SRLEvaluation'] }, f).ok, null);
+      f.put('core/shapes.ttl', ':S sh:targetNode :a; sh:property [sh:path :p; sh:pattern "a"; sh:flags "m"].');
       const unsupported = runShaclCase(c, f);
       assert.equal(unsupported.ok, false); assert.equal(unsupported.unsupported, true);
       rmSync(join(f.mirror, 'core/data.ttl'));

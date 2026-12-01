@@ -25,16 +25,16 @@
   },
   "srl": {
     "source": "https://github.com/w3c/data-shapes",
-    "revision": "225b02227b166dd075c14899f11bb9fed1dfff4d",
+    "revision": "74fd0ec90dbfba580ecb375debe5c20a035e39dd",
     "path": "shacl12-test-suite/tests/sparql-rl",
     "cases": 367
   },
   "shacl": {
     "source": "https://github.com/w3c/data-shapes",
-    "revision": "225b02227b166dd075c14899f11bb9fed1dfff4d",
+    "revision": "74fd0ec90dbfba580ecb375debe5c20a035e39dd",
     "path": "shacl12-test-suite/tests",
     "manifest": "https://w3c.github.io/data-shapes/shacl12-test-suite/tests/manifest.ttl",
-    "cases": 605
+    "cases": 609
   },
   "mobibench": {
     "source": "https://github.com/william-vw/mobibench",
@@ -66,7 +66,7 @@
   },
   "jelly": {
     "source": "https://github.com/Jelly-RDF/jelly-protobuf",
-    "revision": "4f017b1fb94e179df69a72daad0829c3fcfc268a",
+    "revision": "9cf75ffba64d8e7001d0a4e962e83f38942a55eb",
     "path": "test/rdf",
     "cases": 367
   },

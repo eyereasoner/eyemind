@@ -49,4 +49,17 @@ export const tests = {
     assert.equal(new Set(assertions.map((q) => write(q[0]))).size, cases.length);
   },
 
+  'EARL reports carry the subject, release, assertor and suite revision that implementation report pages read'() {
+    const suite = { name: 'a suite', source: 'https://example.org/tests', revision: '0123abc' };
+    const data = quads(earlReport([{ case: { id: 'urn:case:pass', name: 'pass' }, ok: true }], { version: '1.2.3', date: '2026-11-11T00:00:00.000Z', suite }));
+    const types = values(data, 'http://www.w3.org/1999/02/22-rdf-syntax-ns#type').map((t) => t.args[0]);
+    for (const type of [`${EARL}TestSubject`, `${EARL}Software`, `${EARL}Assertor`, 'http://usefulinc.com/ns/doap#Project']) assert.ok(types.includes(type), type);
+    assert.deepEqual(values(data, 'http://usefulinc.com/ns/doap#name').map((t) => t.args[0]), ['eyemind 1.2.3', 'eyemind 1.2.3']);
+    assert.match(values(data, 'http://usefulinc.com/ns/doap#description')[0].args[0], /https:\/\/example\.org\/tests commit 0123abc/);
+    const maker = values(data, 'http://xmlns.com/foaf/0.1/maker');
+    assert.equal(maker.length, 1);
+    assert.deepEqual(values(data, `${EARL}assertedBy`).map((t) => write(t)), [write(maker[0])]);
+    assert.deepEqual(values(data, 'http://purl.org/dc/terms/issued').map((t) => t.args[0]), ['2026-11-11T00:00:00.000Z']);
+  },
+
 };

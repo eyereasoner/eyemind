@@ -1,6 +1,9 @@
 // EARL assertions describe individual manifest cases, including negative
-// syntax cases whose expected rejection is a passing test.
-import { mkdirSync, writeFileSync } from 'node:fs';
+// syntax cases whose expected rejection is a passing test. Each report
+// states what was tested, at which release and against which revision of
+// its suite, in the form W3C implementation report pages read, so that it
+// can be submitted as it is.
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { Struct } from '../src/terms.js';
 import { DEFAULT_GRAPH, writeRdf } from '../src/rdf.js';
@@ -11,20 +14,50 @@ const RDF = 'http://www.w3.org/1999/02/22-rdf-syntax-ns#';
 const XSD = 'http://www.w3.org/2001/XMLSchema#';
 const DCT = 'http://purl.org/dc/terms/';
 const DOAP = 'http://usefulinc.com/ns/doap#';
+const FOAF = 'http://xmlns.com/foaf/0.1/';
 const SUBJECT = 'https://github.com/eyereasoner/eyemind';
+const ASSERTOR = { iri: 'https://github.com/josd', name: 'Jos De Roo' };
 const iri = (value) => new Struct('iri', [value]);
 const literal = (value, datatype = `${XSD}string`) => new Struct('literal', [value, new Struct('datatype', [datatype])]);
 
-export function earlReport(results, { title = 'eyemind EARL report', date = new Date().toISOString(), version = VERSION } = {}) {
+// The suites of the reports, by their key in test/upstream.json.
+const SUITES = {
+  rdf: 'the W3C RDF 1.1 and 1.2 test suites',
+  srl: 'the W3C SPARQL 1.2 RL test suite',
+  shacl: 'the W3C SHACL 1.2 test suite',
+  sparql: 'the W3C SPARQL 1.0, 1.1 and 1.2 query test suites',
+};
+const upstream = () => JSON.parse(readFileSync(new URL('../test/upstream.json', import.meta.url), 'utf8'));
+
+// suite: { name, source, revision } of the cases, which the description names.
+export function earlReport(results, { title = 'eyemind EARL report', date = new Date().toISOString(), version = VERSION, suite = null } = {}) {
   const quads = [];
   const add = (s, p, o) => quads.push([s, iri(p), o, DEFAULT_GRAPH]);
-  const subject = iri(SUBJECT);
-  add(subject, `${RDF}type`, iri(`${EARL}Software`));
-  add(subject, `${RDF}type`, iri(`${DOAP}Project`));
-  add(subject, `${DOAP}name`, literal('eyemind'));
-  add(subject, `${DOAP}revision`, literal(version));
-  add(subject, `${DCT}title`, literal(title));
-  add(subject, `${DCT}date`, literal(date, `${XSD}dateTime`));
+  const subject = iri(SUBJECT), assertor = iri(ASSERTOR.iri), document = iri('');
+  const release = new Struct('bnode', ['earl', 'release']);
+  add(document, `${FOAF}primaryTopic`, subject);
+  add(document, `${FOAF}maker`, assertor);
+  add(document, `${DCT}title`, literal(title));
+  add(document, `${DCT}issued`, literal(date, `${XSD}dateTime`));
+  for (const type of [`${DOAP}Project`, `${EARL}TestSubject`, `${EARL}Software`]) add(subject, `${RDF}type`, iri(type));
+  add(subject, `${DOAP}name`, literal(`eyemind ${version}`));
+  const tested = suite ? ` Run against ${suite.name} at ${suite.source} commit ${suite.revision} with npm test.` : '';
+  add(subject, `${DOAP}description`, literal('eyemind, a dependency-free reasoner for Logic Script in JavaScript, with forward and backward ' +
+    `reasoning and checkable proofs, which interoperates with RDF 1.2, Notation3, SPARQL 1.2, SPARQL 1.2 RL and SHACL 1.2.${tested} ` +
+    'An untested case uses what eyemind does not implement.'));
+  add(subject, `${DOAP}release`, release);
+  add(release, `${DOAP}name`, literal(`eyemind ${version}`));
+  add(release, `${DOAP}revision`, literal(version));
+  add(release, `${DOAP}created`, literal(date.slice(0, 10), `${XSD}date`));
+  add(subject, `${DOAP}homepage`, iri('https://eyereasoner.github.io/eyemind/'));
+  add(subject, `${DOAP}repository`, iri(SUBJECT));
+  add(subject, `${DOAP}bug-database`, iri(`${SUBJECT}/issues`));
+  add(subject, `${DOAP}license`, iri('https://spdx.org/licenses/MIT'));
+  add(subject, `${DOAP}programming-language`, literal('JavaScript'));
+  add(subject, `${DOAP}developer`, assertor);
+  for (const type of [`${EARL}Assertor`, `${FOAF}Person`]) add(assertor, `${RDF}type`, iri(type));
+  add(assertor, `${FOAF}name`, literal(ASSERTOR.name));
+  add(assertor, `${FOAF}homepage`, assertor);
   for (const [i, result] of results.entries()) {
     const assertion = new Struct('bnode', ['earl', `assertion${i}`]);
     const outcome = new Struct('bnode', ['earl', `result${i}`]);
@@ -33,7 +66,7 @@ export function earlReport(results, { title = 'eyemind EARL report', date = new 
     add(test, `${DCT}title`, literal(result.case.name));
     if (result.case.manifest) add(test, `${DCT}isPartOf`, iri(result.case.manifest));
     add(assertion, `${RDF}type`, iri(`${EARL}Assertion`));
-    add(assertion, `${EARL}assertedBy`, subject);
+    add(assertion, `${EARL}assertedBy`, assertor);
     add(assertion, `${EARL}subject`, subject);
     add(assertion, `${EARL}test`, test);
     add(assertion, `${EARL}mode`, iri(`${EARL}automatic`));
@@ -43,14 +76,20 @@ export function earlReport(results, { title = 'eyemind EARL report', date = new 
     add(outcome, `${EARL}info`, literal(result.message ?? (result.ok === true ? 'passed' : result.ok === false ? 'failed' : 'not run')));
     add(outcome, `${DCT}date`, literal(date, `${XSD}dateTime`));
   }
-  return writeRdf(quads, { prefixes: { earl: EARL, doap: DOAP, dct: DCT, xsd: XSD } });
+  return writeRdf(quads, { prefixes: { earl: EARL, doap: DOAP, dct: DCT, foaf: FOAF, xsd: XSD } });
+}
+
+// The suite of a report, as test/upstream.json records its revision.
+export function earlSuite(key) {
+  const recorded = upstream()[key];
+  return { name: SUITES[key], source: recorded.source, revision: recorded.revision };
 }
 
 export function writeEarlReports(directory, rdf, srl, shacl, sparql) {
   mkdirSync(directory, { recursive: true });
-  const date = new Date().toISOString();
-  writeFileSync(join(directory, 'w3c-rdf-earl.ttl'), earlReport(rdf, { title: 'eyemind W3C RDF EARL report', date }));
-  writeFileSync(join(directory, 'w3c-sparql-rl-earl.ttl'), earlReport(srl, { title: 'eyemind W3C SPARQL 1.2 RL EARL report', date }));
-  writeFileSync(join(directory, 'w3c-shacl-earl.ttl'), earlReport(shacl, { title: 'eyemind W3C SHACL 1.2 full-report coverage', date }));
-  writeFileSync(join(directory, 'w3c-sparql-earl.ttl'), earlReport(sparql, { title: 'eyemind W3C SPARQL query EARL report', date }));
+  const date = new Date().toISOString(), suite = earlSuite;
+  writeFileSync(join(directory, 'w3c-rdf-earl.ttl'), earlReport(rdf, { title: 'eyemind W3C RDF EARL report', date, suite: suite('rdf') }));
+  writeFileSync(join(directory, 'w3c-sparql-rl-earl.ttl'), earlReport(srl, { title: 'eyemind W3C SPARQL 1.2 RL EARL report', date, suite: suite('srl') }));
+  writeFileSync(join(directory, 'w3c-shacl-earl.ttl'), earlReport(shacl, { title: 'eyemind W3C SHACL 1.2 EARL report', date, suite: suite('shacl') }));
+  writeFileSync(join(directory, 'w3c-sparql-earl.ttl'), earlReport(sparql, { title: 'eyemind W3C SPARQL query EARL report', date, suite: suite('sparql') }));
 }

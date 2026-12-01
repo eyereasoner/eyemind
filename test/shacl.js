@@ -4,20 +4,25 @@
 import { readFileSync } from 'node:fs';
 import { resolve, sep } from 'node:path';
 import { run, readTerm, write } from '../src/index.js';
+import { Struct } from '../src/terms.js';
 import { parseRdf } from '../src/rdf.js';
 import { properListItems } from '../src/terms.js';
 import { compileRdfLogic } from '../src/rdf-logic.js';
+import { executeShaclRules } from '../src/shacl-rules.js';
+import { shaclOrder } from '../src/shacl-ui.js';
 import { cachePaths } from '../tools/test-cache.js';
 
 export const SHACL_BASE = 'https://w3c.github.io/data-shapes/shacl12-test-suite/tests/';
 export const SHACL_PATH = 'shacl12-test-suite/tests';
-// eyemind targets SHACL Core and node expressions; scoring and EARL cover only these groups.
-export const SHACL_GROUPS = ['core', 'node-expr'];
 const MF = 'http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#';
 const RDF = 'http://www.w3.org/1999/02/22-rdf-syntax-ns#';
 const SH = 'http://www.w3.org/ns/shacl#';
 const SHT = 'http://www.w3.org/ns/shacl-test#';
 const RDFS = 'http://www.w3.org/2000/01/rdf-schema#';
+// The conformance criteria eyemind implements.
+const SUPPORTED = new Set(['Core', 'NodeExpr', 'SPARQLValidation', 'SPARQLNodeExpr', 'SPARQLCustomFunctions', 'InferenceRules'].map((n) => SHT + n));
+// The orderings of SHACL UI ordering tests.
+const ORDERINGS = { PresentationOrder: 'presentation', RolePrecedence: 'role', TableColumnOrder: 'columns' };
 const uri = (term) => term?.name === 'iri' ? term.args[0] : null;
 const same = (a, b) => write(a) === write(b);
 
@@ -152,7 +157,8 @@ function runNodeExpression(c, read) {
     const loaded = compileRdfLogic({ ...manifest }, { profiles: ['shacl'], source: c.id, evaluate: { expression, focus, scope } });
     answers = run(loaded.program, { maxInferences: 250000, maxIterations: 1000 }).answers.map((a) => readTerm(a).args[0]);
   } catch (error) {
-    const unsupported = /unsupported|not supported/.test(error.message);
+    // The terms a message quotes, such as a test's IRI, never make it unsupported.
+    const unsupported = /unsupported|not supported/.test(error.message.replace(/'(?:[^'\\]|\\.)*'/g, ''));
     return { ok: false, unsupported, message: error.message };
   }
   if (answers.length !== 1) return { ok: false, message: `expected one evaluation result, found ${answers.length}` };
@@ -165,6 +171,81 @@ function runNodeExpression(c, read) {
   return { ok, message: ok ? 'passed (output nodes)' : `output nodes differ\nexpected: ${wanted.join(' ')}\nactual: ${got.join(' ')}` };
 }
 
+// Graphs compare up to a renaming of their blank nodes, which a rule's
+// solutions witness as Skolem terms.
+const blankNode = (t) => t instanceof Struct && (t.name === 'bnode' || t.name === 'skolem');
+export function isomorphic(actual, expected) {
+  const unique = (triples) => [...new Map(triples.map((t) => [t.map((x) => write(x)).join(' '), t])).values()];
+  const [a, b] = [unique(actual), unique(expected)];
+  if (a.length !== b.length) return false;
+  const match = (x, y, map, used) => {
+    if (blankNode(x) || blankNode(y)) {
+      if (!blankNode(x) || !blankNode(y)) return false;
+      const [kx, ky] = [write(x), write(y)];
+      if (map.has(kx)) return map.get(kx) === ky;
+      if (used.has(ky)) return false;
+      map.set(kx, ky); used.add(ky);
+      return true;
+    }
+    if (x instanceof Struct && x.name === 'triple' && y instanceof Struct && y.name === 'triple') return x.args.every((t, i) => match(t, y.args[i], map, used));
+    return write(x) === write(y);
+  };
+  const order = [...a].sort((x, y) => x.filter(blankNode).length - y.filter(blankNode).length);
+  const search = (i, map, used, taken) => {
+    if (i === order.length) return true;
+    for (let j = 0; j < b.length; j++) {
+      if (taken.has(j)) continue;
+      const m = new Map(map), u = new Set(used);
+      if (order[i].every((t, k) => match(t, b[j][k], m, u)) && search(i + 1, m, u, new Set(taken).add(j))) return true;
+    }
+    return false;
+  };
+  return search(0, new Map(), new Set(), new Set());
+}
+
+// An ordering test evaluates a SHACL UI ordering and compares its entries,
+// each a shape or a group entry with its members, in order.
+function runOrdering(c, read) {
+  const manifest = read(c.manifest), g = graph(manifest.quads), action = c.actionNode;
+  const context = ORDERINGS[uri(g.one(action, SHT + 'orderingContext'))?.slice(SHT.length)];
+  if (!context) return { ok: null, unsupported: true, message: 'unsupported SHACL UI ordering context' };
+  const pick = (p) => g.objects(action, SHT + p)[0];
+  const expected = g.list(c.expected), text = (e) => (e.group ? `${write(e.group)} (${e.members.map(text).join(' ')})` : write(e));
+  const wanted = (t) => (t.name === 'bnode' && g.objects(t, SHT + 'group').length ? { group: g.one(t, SHT + 'group'), members: g.list(g.one(t, SHT + 'members')).map(wanted) } : t);
+  let actual;
+  try {
+    actual = shaclOrder(read(c.shapes[0]).quads, { context, nodeShape: pick('nodeShape'), propertyShape: pick('propertyShape'), role: pick('propertyRole') });
+  } catch (error) {
+    return { ok: false, message: error.message };
+  }
+  const [got, want] = [actual.map(text).join(' '), expected.map(wanted).map(text).join(' ')];
+  return { ok: got === want, message: got === want ? 'passed (ordering)' : `ordering differs\nexpected: ${want}\nactual: ${got}` };
+}
+
+// An inference test executes the rules of its shapes graph on its data
+// graph and compares the inferred triples, or expects a failure.
+function runInference(c, read) {
+  const requirements = c.requires.filter((r) => !SUPPORTED.has(r));
+  if (requirements.length) return { ok: null, unsupported: true, message: `unsupported SHACL processor requirements: ${requirements.join(', ')}` };
+  if (c.data.length !== 1 || c.shapes.length !== 1) throw new Error(`${c.id}: needs one data graph and one shapes graph`);
+  const manifest = read(c.manifest), g = graph(manifest.quads);
+  let inferred;
+  try {
+    inferred = executeShaclRules({ quads: read(c.data[0]).quads, shapes: read(c.shapes[0]).quads, compile: compileRdfLogic, source: c.id });
+  } catch (error) {
+    const unsupported = /unsupported|not supported/.test(error.message.replace(/'(?:[^'\\]|\\.)*'/g, ''));
+    const failure = uri(c.expected) === SHT + 'Failure' && !unsupported && error.name === 'EyemindError' && /--shacl:/.test(error.message);
+    return { ok: failure, unsupported, message: failure ? 'passed (expected rule failure)' : error.message };
+  }
+  if (uri(c.expected) === SHT + 'Failure') return { ok: false, message: 'expected a rule failure, but the rules inferred triples' };
+  // The expected triples are a list of triples or the graph of a document.
+  const expected = uri(c.expected) && uri(c.expected) !== RDF + 'nil' ? read(uri(c.expected)).quads.map(([s, p, o]) => [s, p, o]) : g.list(c.expected).map((t) => g.list(t));
+  const actual = inferred.map(([s, p, o]) => [s, p, o]);
+  const ok = isomorphic(actual, expected);
+  const text = (ts) => ts.map((t) => t.map((x) => write(x)).join(' ')).sort().join('\n  ');
+  return { ok, message: ok ? 'passed (inferred triples)' : `inferred triples differ\nexpected:\n  ${text(expected)}\nactual:\n  ${text(actual)}` };
+}
+
 export function runShaclCase(c, { mirror = cachePaths().shacl } = {}) {
   const documents = new Map();
   const read = (url) => {
@@ -172,30 +253,40 @@ export function runShaclCase(c, { mirror = cachePaths().shacl } = {}) {
     return documents.get(url);
   };
   if (c.type === 'EvalNodeExpr') return runNodeExpression(c, read);
+  if (c.type === 'Infer') return runInference(c, read);
+  if (c.type === 'EvalOrder') return runOrdering(c, read);
   // These processors have distinct contracts. Refusing an unimplemented
   // processor never counts as passing one of its expected-failure cases.
   if (c.type !== 'Validate') return { ok: null, unsupported: true, message: `unsupported SHACL processor test: ${c.type}` };
-  const requirements = c.requires.filter((r) => r !== SHT + 'Core' && r !== SHT + 'NodeExpr');
+  const requirements = c.requires.filter((r) => !SUPPORTED.has(r));
   if (requirements.length) return { ok: null, unsupported: true, message: `unsupported SHACL processor requirements: ${requirements.join(', ')}` };
   const manifest = read(c.manifest);
   if (c.data.length !== 1 || c.shapes.length !== 1 || !c.data[0] || !c.shapes[0]) throw new Error(`${c.id}: needs one data graph and one shapes graph`);
   const data = read(c.data[0]), shapes = read(c.shapes[0]);
   // The suite states a non-default conformance-disallow set in the expected report.
   const disallows = manifest.quads.filter(([s, p]) => same(s, c.expected) && uri(p) === SH + 'conformanceDisallows').map(([, , o]) => uri(o));
-  let actual;
+  let actual, halted;
   try {
     const loaded = compileRdfLogic({ ...data, shapes: shapes.quads }, { profiles: ['shacl'], source: c.id, disallows: disallows.length ? disallows : undefined });
-    actual = run(loaded.program, { maxInferences: 250000, maxIterations: 1000 }).answers.map((a) => readTerm(a).args);
+    const result = run(loaded.program, { maxInferences: 250000, maxIterations: 1000 });
+    // A SHACL-SPARQL solution with ?failure true halts validation.
+    halted = result.haltCode !== null && result.haltCode !== undefined;
+    actual = result.answers.map((a) => readTerm(a).args);
   } catch (error) {
-    const unsupported = /unsupported|not supported/.test(error.message);
+    // The terms a message quotes, such as a test's IRI, never make it unsupported.
+    const unsupported = /unsupported|not supported/.test(error.message.replace(/'(?:[^'\\]|\\.)*'/g, ''));
     const failure = uri(c.expected) === SHT + 'Failure' && !unsupported && error.name === 'EyemindError' && /--shacl:/.test(error.message);
     return { ok: failure, unsupported, message: failure ? 'passed (expected validation failure)' : error.message };
   }
-  if (uri(c.expected) === SHT + 'Failure') return { ok: false, message: 'expected a validation failure, but validation returned a report' };
+  if (uri(c.expected) === SHT + 'Failure') return halted ? { ok: true, message: 'passed (expected validation failure)' } :
+    { ok: false, message: 'expected a validation failure, but validation returned a report' };
+  if (halted) return { ok: false, message: 'validation failed, but a report was expected' };
   return compareShaclReports(actual, manifest.quads, c.expected);
 }
 
-export const scoredShaclCases = (options = {}) => shaclCases(options).filter((c) => SHACL_GROUPS.includes(c.group));
+// Every case is scored: one that needs what eyemind does not implement is untested.
+export const scoredShaclCases = (options = {}) => shaclCases(options);
+export const shaclGroups = (cases) => [...new Set(cases.map((c) => c.group))];
 
 export function scoreShaclCase(c, options) {
   const started = performance.now();

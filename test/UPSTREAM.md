@@ -62,16 +62,18 @@ npm run sync -- --notation3tests /path/to/notation3tests --w3c-rdf /path/to/rdf-
 A QUDT checkout is used at the release it has checked out. The data-shapes
 checkout supplies both SRL and SHACL. `--w3c-shacl PATH`
 selects a separate SHACL checkout; given without `--w3c-sparql-rl`, it
-supplies SRL too. The SHACL mirror contains the four processor
+supplies SRL too. The SHACL mirror contains the five test
 families reachable from `tests/manifest.ttl`; the separate `sparql-rl` tree
 stays in its existing cache.
 
-`node tools/shacltests.js [--json] [--strict] [SUITE_DIRECTORY]` scores the
-Core and node-expression groups of the SHACL root manifest and writes `reports/w3c-shacl-earl.ttl`. Every `npm test`,
+`node tools/shacltests.js [--json] [--strict] [SUITE_DIRECTORY]` scores
+every entry of the SHACL root manifest and writes `reports/w3c-shacl-earl.ttl`. Every `npm test`,
 including a filtered run, scores it too. Complete validation reports are
 compared according to the upstream full-compliance procedure, retaining
 required messages, input blank-node identities and result multiplicity while
-normalizing path structure and generated result IDs. Processor requirements
+normalizing path structure and generated result IDs. An inference case
+compares the inferred triples with the expected ones up to a renaming of
+blank nodes, and an ordering case its entries in order. Processor requirements
 are checked explicitly: unsupported processors are untested, never false
 passes from coincidentally matching output or rejecting an expected-failure
 case. Unsupported active constraints and incorrect reports are failed cases.

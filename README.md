@@ -3,7 +3,7 @@
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.23824021-blue.svg)](https://doi.org/10.5281/zenodo.23824021)
 [![npm](https://img.shields.io/npm/v/eyemind.svg)](https://www.npmjs.com/package/eyemind)
 
-A dependency-free Logic Script (LS) reasoner with forward and backward reasoning, checkable proofs, and support for RDF 1.2, Notation3 (N3), SPARQL 1.2 queries, SPARQL 1.2 RL (SRL), Logical English (LE) and Logisch Nederlands (LN).
+A dependency-free Logic Script (LS) reasoner with forward and backward reasoning, checkable proofs, and support for RDF 1.2, Notation3 (N3), SPARQL 1.2 queries, SPARQL 1.2 RL (SRL), SHACL 1.2, Logical English (LE) and Logisch Nederlands (LN).
 
 LS is a rule language with JavaScript syntax. eyemind draws conclusions from
 facts, rules and queries, and every conclusion can come with a proof that a
@@ -632,11 +632,24 @@ query(rdf(O, iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), sosa('Obser
   entailments, without integrity checks or SKOS-XL.
 - `--shacl` compiles shapes to LS and writes a standard `sh:ValidationReport`.
   It implements SHACL 1.2 Core, including list, reifier and targeting
-  constraints and `sh:condition`, and SHACL 1.2 node expressions with the
-  `sparql:` functions and custom functions. All 173 W3C Core and 284
-  node-expression tests pass with
-  complete reports. Recursive shapes, SHACL-SPARQL and rules are not
-  supported.
+  constraints and `sh:condition`, SHACL 1.2 node expressions with the
+  `sparql:` functions and custom functions, and SHACL-SPARQL: `sh:sparql`
+  constraints, SPARQL-based constraint components with ASK and SELECT
+  validators, select and SPARQL expressions, and SPARQL calls of the
+  functions a shapes graph declares. The SPARQL query compiler turns each
+  query into goals over the working graph. A pre-bound variable such as
+  `$this` is replaced by its value in every group of the query, subqueries
+  included. A query with `MINUS`, with `VALUES` or `AS` for a pre-bound
+  variable, or with `SERVICE` is rejected. A solution that binds `?failure`
+  to true stops validation without a report. When the shapes graph names
+  `sh:RulesEntailment` or a rule set as its `sh:entailment`, the SHACL 1.2
+  inference rules run first and the data with their inferences is validated:
+  SPARQL rules, SPARQL rule templates and triple rules, by layer, order and
+  run-once rule, with expected predicates, temporary triples and the base
+  graph as the named graph `urn:graph:base`. Each group of rules of one order
+  is one LS run over the graph as it is when the group starts. All 609 cases
+  of the W3C SHACL 1.2 suite pass: Core, node expressions, SHACL-SPARQL,
+  inference rules and UI ordering. Recursive shapes are not supported.
 
 ```sh
 eyemind --qudt --shacl examples/measurement-shacl.ttl
@@ -972,6 +985,7 @@ Further entry points serve applications built on the formats and profiles:
 | `eyemind/formats` | `loadInputs(inputs, io, options)` and `loadMessageReasoner(inputs, io, options)`, the command line's loading of `[text, name]` inputs with the options of the RDF profiles, such as `{ qudt: true, shaclIn, shaclOut }` |
 | `eyemind/cli` | `main(argv, io)`, the command line itself, with `io` as in `eyemind/node` |
 | `eyemind/qudt` | `unitConversion(from, to)` and `quantityKinds(unit)`, from the QUDT catalog of `--qudt` |
+| `eyemind/shacl` | `shaclRules(quads, shapes)`, the triples SHACL 1.2 inference rules infer, and `shaclOrder(shapes, { context, nodeShape, propertyShape, role })`, a SHACL 1.2 UI ordering: `'presentation'`, `'role'` or `'columns'` |
 | `eyemind/sparql` | `loadSparql(text, { data, base, load })`, a SPARQL 1.2 query compiled over RDF quads with its `nativeProgram`; `sparqlResult(loaded.query, run(loaded.nativeProgram))` gives its rows, boolean or triples, and `writeSparql(loaded.query, result, { format })` its results |
 
 `unitConversion` takes two QUDT unit IRIs and returns `{ scale, offset,

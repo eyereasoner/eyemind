@@ -6,6 +6,11 @@ import { EyemindError, Struct } from './terms.js';
 import { write } from './writer.js';
 import { RDF_DATATYPES } from './rdf-values.js';
 import { NODE_COMMON, isIri, nodeExpressions } from './shacl-expr.js';
+import { shaclSparql } from './shacl-sparql.js';
+import { compileRules } from './shacl-rules.js';
+// The entry point eyemind/shacl also gives SHACL rules and UI orderings.
+export { shaclRules } from './shacl-rules.js';
+export { shaclOrder } from './shacl-ui.js';
 
 const SH = 'http://www.w3.org/ns/shacl#';
 const RDF = 'http://www.w3.org/1999/02/22-rdf-syntax-ns#';
@@ -21,10 +26,10 @@ const CONSTRAINTS = ['class', 'datatype', 'nodeKind', 'minCount', 'maxCount', 'm
   'memberShape', 'minListLength', 'maxListLength', 'uniqueMembers', 'equals', 'disjoint', 'subsetOf', 'lessThan',
   'lessThanOrEquals', 'not', 'and', 'or', 'xone', 'node', 'property', 'someValue', 'qualifiedValueShape',
   'qualifiedMinCount', 'qualifiedMaxCount', 'qualifiedValueShapesDisjoint', 'reifierShape', 'reificationRequired',
-  'closed', 'hasValue', 'in', 'rootClass', 'uniqueValuesFor', 'expression', 'nodeByExpression'];
+  'closed', 'hasValue', 'in', 'rootClass', 'uniqueValuesFor', 'expression', 'nodeByExpression', 'sparql'];
 const ANNOTATIONS = ['severity', 'message', 'deactivated', 'name', 'description', 'order', 'group', 'defaultValue', 'unit',
   'intent', 'agentInstruction', 'codeIdentifier', 'codeType', 'keyParameter', 'optional'];
-const ALLOWED = new Set([...TARGETS, ...CONSTRAINTS, ...ANNOTATIONS, 'path', 'values', 'flags', 'ignoredProperties', 'condition']);
+const ALLOWED = new Set([...TARGETS, ...CONSTRAINTS, ...ANNOTATIONS, 'path', 'values', 'flags', 'ignoredProperties', 'condition', 'prefixes', 'declare', 'select', 'rule']);
 // Shape-expecting parameters, whose values are compiled as shapes and checked for recursion.
 const SHAPE_PARAMETERS = ['node', 'not', 'qualifiedValueShape', 'property', 'memberShape', 'reifierShape', 'someValue', 'targetWhere', 'condition'];
 const PATH_OPERATORS = ['inversePath', 'alternativePath', 'zeroOrMorePath', 'oneOrMorePath', 'zeroOrOnePath'];
@@ -40,8 +45,10 @@ const TRUE_TERM = `literal('true', datatype('${XSD}boolean'))`;
 
 // needs collects the SPARQL library definitions that node expressions call;
 // evaluate { expression, focus, scope } adds sh_evaluation(Result) for one
-// node expression of the default graph.
-export function compileShacl(quads, { disallows = SHACL_DISALLOWS, needs = new Set(), evaluate } = {}) {
+// node expression of the default graph; rules { list, derive } adds the
+// triples of SHACL rules and the derived triples of expected predicates of
+// the default graph, as sh_rule_out(Rule, S, P, O).
+export function compileShacl(quads, { disallows = SHACL_DISALLOWS, needs = new Set(), evaluate, rules = null } = {}) {
   const graphs = new Map(), lines = [COMMON, NODE_COMMON], blocked = new Set(disallows);
   for (const severity of disallows) lines.push(`fact(sh_disallowed(${iri(severity)}));`);
   if (disallows.length !== SHACL_DISALLOWS.length || disallows.some((d) => !SHACL_DISALLOWS.includes(d)))
@@ -109,23 +116,10 @@ export function compileShacl(quads, { disallows = SHACL_DISALLOWS, needs = new S
         const target = shape(child, depth + 1); node.refs.push(target);
         if (p === 'property') node.properties.push(target);
       }
-      // A focus node meets sh:condition when it conforms to every condition
-      // shape; one that is a class also brings the node shapes of its
-      // superclasses.
       node.conditions = [];
-      for (const condition of values(s, 'condition')) {
-        const seen = new Set(), pending = [condition];
-        while (pending.length) {
-          const t = pending.pop();
-          if (seen.has(write(t))) continue;
-          seen.add(write(t));
-          if (write(t) === write(condition) || isNodeShape(t)) {
-            const target = shape(t, depth + 1);
-            node.conditions.push(target);
-            if (!node.refs.includes(target)) node.refs.push(target);
-          }
-          if (isClass(t)) pending.push(...values(t, RDFS + 'subClassOf'));
-        }
+      for (const condition of values(s, 'condition')) for (const target of conditionsOf(condition, depth + 1)) {
+        node.conditions.push(target);
+        if (!node.refs.includes(target)) node.refs.push(target);
       }
       for (const p of ['and', 'or', 'xone']) {
         const root = one(s, p);
@@ -136,6 +130,23 @@ export function compileShacl(quads, { disallows = SHACL_DISALLOWS, needs = new S
       }
       return node;
     };
+    // A focus node meets sh:condition when it conforms to every condition
+    // shape; one that is a class also brings the node shapes of its
+    // superclasses.
+    const conditionsOf = (condition, depth = 0) => {
+      const found = [], seen = new Set(), pending = [condition];
+      while (pending.length) {
+        const t = pending.pop();
+        if (seen.has(write(t))) continue;
+        seen.add(write(t));
+        if (write(t) === write(condition) || isNodeShape(t)) found.push(shape(t, depth));
+        if (isClass(t)) pending.push(...values(t, RDFS + 'subClassOf'));
+      }
+      return found;
+    };
+    // The shapes rules are linked to and their conditions compile as shapes.
+    const ruled = G === "'default_graph'" && rules ? rules.list : [];
+    for (const r of ruled) { r.linked.forEach((t) => shape(t)); r.conditions.forEach((t) => conditionsOf(t)); }
     for (const [s, p, o] of triples) {
       if (p.args[0].startsWith(SH) && [...TARGETS, ...CONSTRAINTS, 'path'].includes(p.args[0].slice(SH.length))) shape(s);
       if (p.args[0] === RDF + 'type' && [SH + 'NodeShape', SH + 'PropertyShape', SH + 'ShapeClass'].includes(o.args?.[0])) shape(s);
@@ -197,9 +208,12 @@ export function compileShacl(quads, { disallows = SHACL_DISALLOWS, needs = new S
       }
       parsing.delete(key); paths.set(key, name); return name;
     };
+    // Select and SPARQL expressions are node expressions of SHACL-SPARQL.
+    let sparql = null;
     const expressions = nodeExpressions({ G, lines, needs, index, rdfList, path, error, fresh: freshExpression,
-      conforms: (t) => `sh_ok_${shape(t).id}` });
+      conforms: (t) => `sh_ok_${shape(t).id}`, extension: { test: (t) => sparql.isNodeExpression(t), compile: (t, name) => sparql.nodeExpression(t, name) } });
     const expression = (t) => expressions.compile(t);
+    sparql = shaclSparql({ G, lines, needs, index, terms, rdfList, error, fresh: freshExpression, expression });
     // sh:closed sh:ByTypes permits, for each rdf:type T of a value node, the
     // properties that collectProperties(T) reaches in the shapes graph.
     let byTypes = null;
@@ -280,18 +294,20 @@ export function compileShacl(quads, { disallows = SHACL_DISALLOWS, needs = new S
       for (const message of messages) if (!(message instanceof Struct && message.name === 'literal')) error(s, 'needs literal sh:message values');
       // A constraint is the set of triples of its parameters. Their reifiers
       // may deactivate it or give it its own severity and messages.
-      const constraint = (...pairs) => {
-        const annotations = pairs.flatMap(([property, t]) => reifiers.get(write(new Struct('triple', [s, uri(SH + property), t]))) ?? []);
+      // A SHACL-SPARQL constraint has its own severity and messages.
+      const constrain = (pairs, base, declared) => {
+        const annotations = pairs.flatMap(([property, t]) => reifiers.get(write(new Struct('triple', [s, uri(property.startsWith('http') ? property : SH + property), t]))) ?? []);
         if (annotations.some((r) => TRUE(one(r, 'deactivated')))) return null;
         const own = annotations.flatMap((r) => values(r, 'severity')), texts = annotations.flatMap((r) => values(r, 'message'));
         if (own.length > 1) error(s, 'has multiple reified sh:severity values for one constraint');
-        const level = own[0] ?? severity, cid = `'sh_c_${nextConstraint++}'`;
+        const level = own[0] ?? base, cid = `'sh_c_${nextConstraint++}'`;
         requireIri('severity', level);
         lines.push(`fact(sh_constraint(${cid}, ${write(level)}));`);
-        for (const message of texts.length ? texts : messages) lines.push(`fact(sh_constraint_message(${cid}, ${write(message)}));`);
+        for (const message of texts.length ? texts : declared) lines.push(`fact(sh_constraint_message(${cid}, ${write(message)}));`);
         if (blocked.has(level.args[0])) lines.push(`fact(sh_blocking(${cid}));`);
         return cid;
       };
+      const constraint = (...pairs) => constrain(pairs, severity, messages);
       const emit = (cid, body, component, value = 'V', resultPath = P, key = NONE) => {
         if (cid) lines.push(`implied_by(${issue}(F, ${resultPath}, ${value}, ${sh(component + 'ConstraintComponent')}, ${key}, ${cid}), [${body.join(', ')}]);`);
       };
@@ -493,10 +509,12 @@ export function compileShacl(quads, { disallows = SHACL_DISALLOWS, needs = new S
         }
       };
       values(s, 'expression').forEach((t) => copy(t));
+      values(s, 'sparql').forEach((t) => copy(t));
       each('expression', (t, c) => emit(c, [`${v}(F, V)`, `${expression(t)}(F, [['value', V]], R)`, `not(unify(R, nodes([${TRUE_TERM}])))`],
         'Expression', 'V', P, `source(${write(t)})`));
       each('nodeByExpression', (t, c) => emit(c, [`${v}(F, V)`, `${expression(t)}(V, [], nodes(L))`, 'ent_member(Shape, L)', `sh_shape(Shape, ${G})`, `not(sh_conforms(Shape, V, ${G}))`],
         'NodeByExpression', 'V', P, 'source(Shape)'));
+      sparql.constraints(s, { issue, focus, v, P, p, constrain, severity });
       scalar('closed', (t, c) => {
         const types = isIri(t) && t.args[0] === SH + 'ByTypes';
         if (!types && !boolean('closed', t)) return;
@@ -513,6 +531,14 @@ export function compileShacl(quads, { disallows = SHACL_DISALLOWS, needs = new S
       lines.push(`implied_by(${ok}(F), not(${bad}(F)));`);
       lines.push(`implies([${focus}(F, X), ${issue}(F, P, V, C, K, I)${guard.map((g) => ', ' + g).join('')}], sh_violation(${S}, F, P, V, C, K, I, X, ${G}));`);
       if (isIri(s) && !dynamic(node)) lines.push(`fact(sh_shape(${S}, ${G}));`, `implied_by(sh_conforms(${S}, X, ${G}), ${ok}(X));`);
+    }
+    if (ruled.length) compileRules({ lines, rules: ruled, shape, conditionsOf, expression, sparql, fresh: freshExpression, error, values: (t, p) => index.get(write(t))?.get(p) ?? [] });
+    // The derived triples of an expected predicate: the values sh:values and
+    // sh:defaultValue add for the focus nodes of a property shape of that path.
+    for (const predicate of G === "'default_graph'" && rules ? rules.derive : []) for (const node of shapes.values()) {
+      const p = one(node.term, 'path');
+      if (node.inactive || !isIri(p) || p.args[0] !== predicate || (!values(node.term, 'values').length && one(node.term, 'defaultValue') === undefined)) continue;
+      lines.push(`implies([sh_focus_${node.id}(F, _), sh_values_${node.id}(F, V), not(rdf(F, ${write(p)}, V, ${G}))], sh_rule_out('sh_derived', F, ${write(p)}, V));`);
     }
     if (evaluate && G === "'default_graph'") {
       const scope = [...evaluate.scope ?? []].map(([k, t]) => `[${JSON.stringify(k)}, ${write(t)}]`);
@@ -614,4 +640,8 @@ implies([sh_result(R, S, F, P, V, C, K, I, X, G), sh_constraint_message(I, Messa
 implies([sh_result(_, _, _, Path, _, _, _, _, _, G), sh_path_statement(Path, S, P, O, G)], ent_report(S, P, O, G));
 implies(sh_result(R, _, _, _, _, _, source(T), _, _, G), ent_report(R, iri(shN + 'sourceConstraint'), T, G));
 implies([sh_result(_, _, _, _, _, _, source(T), _, _, G), sh_copy(T, S, P, O, G)], ent_report(S, P, O, G));
+// A SHACL-SPARQL result: its source constraint, if any, and its messages.
+implies([sh_result(R, _, _, _, _, _, sparql(T, _, _), _, _, G), not_identical(T, 'sh_none')], ent_report(R, iri(shN + 'sourceConstraint'), T, G));
+implies([sh_result(_, _, _, _, _, _, sparql(T, _, _), _, _, G), sh_copy(T, S, P, O, G)], ent_report(S, P, O, G));
+implies([sh_result(R, _, _, _, _, _, sparql(_, _, Ms), _, _, G), ent_member(M, Ms)], ent_report(R, iri(shN + 'resultMessage'), M, G));
 `;

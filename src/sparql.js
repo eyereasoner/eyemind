@@ -184,6 +184,42 @@ function datasetOf(clauses, data, load) {
   return clauses.flatMap(({ named, iri }) => graph(iri).map((t) => [...t, named ? new Struct('iri', [iri]) : DEFAULT_GRAPH]));
 }
 
+// The goals of a SELECT or ASK query over one graph of a program that
+// states rdf(S, P, O, G), for a query that is part of a larger program, as
+// SHACL-SPARQL validators are. Options: base, graph (its text), prefix (of
+// the helper predicates), prebound (variable names to the term texts
+// substituted for them), functions and reserved (variable names the
+// enclosing rule uses). Returns { query, goals, rows, names, helpers,
+// needed, warnings, fresh }: goals bind rows to the list of solutions, each
+// the list of the values of names, 'undef' for an unbound one.
+export function compileSparqlGoals(text, { base = null, filename = '<input>', graph = q(DEFAULT_GRAPH), prefix, prebound, functions, reserved = [] } = {}) {
+  const query = parseQuery(text, { base, filename });
+  if (query.form !== 'select' && query.form !== 'ask') throw new SparqlError(`a ${query.form.toUpperCase()} query cannot be used here`);
+  const compiler = new QueryCompiler(query.baseIRI, { prefix, prebound, functions });
+  for (const name of [...reserved, ...[...compiler.prebound.values()].map((e) => e.name)]) compiler.used.add(name);
+  const select = compiler.select(query, { shared: new Map(), constants: new Map(compiler.prebound), graph: { text: graph, variable: null }, seeShared: false });
+  return { query, goals: select.goals, rows: select.rows, names: select.names, helpers: compiler.helpers, needed: compiler.needed,
+    warnings: compiler.warnings, fresh: (hint) => compiler.fresh(hint) };
+}
+
+// The rules of a CONSTRUCT query that is part of a larger program, as a
+// SHACL SPARQL rule is: premise restricts its solutions and head(S, P, O)
+// gives the text of a constructed triple. Other options are those of
+// compileSparqlGoals. Returns { query, rules, needed, warnings }.
+export function compileSparqlConstruct(text, { base = null, filename = '<input>', graph = q(DEFAULT_GRAPH), prefix, prebound, functions, reserved = [], premise = [], head } = {}) {
+  const query = parseQuery(text, { base, filename });
+  if (query.form !== 'construct') throw new SparqlError(`a ${query.form.toUpperCase()} query is not a CONSTRUCT query`);
+  const compiler = new QueryCompiler(query.baseIRI, { prefix, prebound, functions });
+  for (const name of [...reserved, ...[...compiler.prebound.values()].map((e) => e.name)]) compiler.used.add(name);
+  compiler.premise = premise;
+  compiler.tripleHead = head;
+  const rules = compiler.construct(query, { shared: new Map(), constants: new Map(compiler.prebound), graph: { text: graph, variable: null }, seeShared: false });
+  return { query, rules: [...compiler.helpers, ...rules], needed: compiler.needed, warnings: compiler.warnings };
+}
+
+// The SPARQL solution library, stated once in a program of such goals.
+export const SPARQL_LIBRARY = LIBRARY.trim();
+
 // Compile a query and load the program it states.
 export function loadSparql(text, options = {}) {
   const { compiled, body, datasetFacts, ground, factLine } = compileQuery(text, options);
@@ -200,21 +236,33 @@ export function loadSparql(text, options = {}) {
 const entry = (name, state, joined) => ({ name, state, joined });
 
 class QueryCompiler extends RuleCompiler {
-  constructor(base) {
+  // prefix names the helper predicates, so that several queries can share
+  // one program; prebound maps variables to the terms substituted for them
+  // in every group, subqueries included, or to { maybe: name } for a
+  // variable that holds 'undef' when unbound; functions maps the IRI of a
+  // function the dataset declares to the goals of a call.
+  constructor(base, { prefix = 'sparql', prebound = new Map(), functions = new Map() } = {}) {
     super({ head: [], body: [] }, 1, { needed: new Set(), warnings: [] });
     this.base = base;
     this.terms = new Terms('sparql');
     this.count = 0;
+    this.prefix = prefix;
+    this.prebound = new Map([...prebound].map(([v, term]) => [v, typeof term === 'string' ? entry(term, 'certain', true) : entry(term.maybe, 'maybe', true)]));
+    this.functions = functions;
+    // A CONSTRUCT query of a rule: goals its solutions are restricted by,
+    // and the head of its triples.
+    this.premise = [];
+    this.tripleHead = null;
   }
 
   helper(args, goals) {
-    const name = `sparql_${++this.count}`;
+    const name = `${this.prefix}_${++this.count}`;
     this.helpers.push(`implied_by(${name}(${args.join(', ')}), ${conj(goals)})`);
     return `${name}(${args.join(', ')})`;
   }
 
   query(query) {
-    const ctx = { shared: new Map(), constants: new Map(), graph: DEFAULT, seeShared: false };
+    const ctx = { shared: new Map(), constants: new Map(this.prebound), graph: DEFAULT, seeShared: false };
     if (query.form === 'construct') return this.construct(query, ctx);
     if (query.form === 'describe') return this.describe(query, ctx);
     const select = this.select(query, ctx);
@@ -247,7 +295,7 @@ class QueryCompiler extends RuleCompiler {
       if (projection === null && query.form !== 'construct') throw new SparqlError('SELECT * cannot be used with GROUP BY or aggregates');
       ({ local, goals } = this.grouped(query, where, aggregates, outer, ctx));
     }
-    const view = () => this.view(local, { ...ctx, constants: new Map() }, false);
+    const view = () => this.view(local, { ...ctx, constants: new Map(this.prebound) }, false);
     for (const expr of having) {
       const { goals: g, value } = this.expression(expr, view());
       this.need('srl_ebv');
@@ -389,16 +437,18 @@ class QueryCompiler extends RuleCompiler {
       return blanks.get(label);
     };
     for (const t of query.template) for (const x of [t.s, t.p, t.o]) collectBlanks(x, blank);
-    const values = `[${[...names.values()].join(', ')}]`;
-    const solution = `sparql_solution(${values}, [${[...blanks.values()].join(', ')}])`;
+    // A pre-bound value is part of the solution, so a blank node is fresh for each.
+    const values = `[${[...names.values()].join(', ')}]`, prebound = [...this.prebound.values()].map((e) => e.name);
+    const solution = `${this.prefix}_solution(${prebound.length ? `[${[...names.values(), ...prebound].join(', ')}]` : values}, [${[...blanks.values()].join(', ')}])`;
     this.need('srl_member');
-    const rules = [`implies([${[...select.goals, `srl_member(${values}, ${select.rows})`].join(', ')}], ${solution})`];
+    const rules = [`implies([${[...this.premise, ...select.goals, `srl_member(${values}, ${select.rows})`].join(', ')}], ${solution})`];
     for (const t of query.template) {
       const guards = [];
       let complete = true;
       const term = (x) => {
         if (x.type === 'var') {
           const e = select.bindings.get(x.value);
+          if (!e && this.prebound.has(x.value)) return this.prebound.get(x.value).name;
           if (!e) complete = false;
           else if (e.state === 'maybe') guards.push(`not_identical(${names.get(x.value)}, 'undef')`);
           return names.get(x.value) ?? "'undef'";
@@ -411,9 +461,9 @@ class QueryCompiler extends RuleCompiler {
       if (!complete) continue;
       if (t.s.type === 'var') guards.push(`sparql_subject(${s})`);
       if (t.p.type === 'var') guards.push(`sparql_predicate(${p})`);
-      rules.push(`implies([${[solution, ...guards].join(', ')}], sparql_triple(${s}, ${p}, ${o}))`);
+      rules.push(`implies([${[solution, ...guards].join(', ')}], ${this.tripleHead ? this.tripleHead(s, p, o) : `sparql_triple(${s}, ${p}, ${o})`})`);
     }
-    rules.push('query(sparql_triple(S, P, O))');
+    if (!this.tripleHead) rules.push('query(sparql_triple(S, P, O))');
     return rules;
   }
 
@@ -625,9 +675,9 @@ class QueryCompiler extends RuleCompiler {
     if (sBound || oBound) return [sBound ? `unify(${o}, ${s})` : `unify(${s}, ${o})`];
     if (!this.nodes) {
       this.nodes = true;
-      this.helpers.push(`implies(rdf(S, P, O, G), [sparql_node(G, S), sparql_node(G, O)])`);
+      this.helpers.push(`implies(rdf(S, P, O, G), [${this.prefix}_node(G, S), ${this.prefix}_node(G, O)])`);
     }
-    return [`sparql_node(${g}, ${s})`, `unify(${o}, ${s})`];
+    return [`${this.prefix}_node(${g}, ${s})`, `unify(${o}, ${s})`];
   }
 
   // The predicate of a path's distinct steps, sparql_path_N(G, X, Y), or
@@ -636,7 +686,7 @@ class QueryCompiler extends RuleCompiler {
     this.closures ??= new Map();
     const key = `${closed}${JSON.stringify(path)}`;
     if (this.closures.has(key)) return this.closures.get(key);
-    const name = `sparql_path_${this.closures.size + 1}`;
+    const name = `${this.prefix}_path_${this.closures.size + 1}`;
     this.closures.set(key, name);
     const [g, x, y, z] = ['G', 'X', 'Y', 'Z'].map((v) => this.fresh(v));
     this.helpers.push(`implies(${conj(this.pathGoals(path, x, y, g, false, false))}, ${name}(${g}, ${x}, ${y}))`);
@@ -673,7 +723,7 @@ class QueryCompiler extends RuleCompiler {
   // projected variables are seen outside it.
   subquery(query, local, ctx, goals) {
     if (query.form !== 'select') throw new SparqlError('a subquery is a SELECT query');
-    const select = this.select({ ...query, dataset: [] }, { shared: new Map(), constants: new Map(), graph: ctx.graph, seeShared: false });
+    const select = this.select({ ...query, dataset: [] }, { shared: new Map(), constants: new Map(this.prebound), graph: ctx.graph, seeShared: false });
     this.need('srl_member');
     const names = select.names.map((v) => this.fresh(v));
     goals.push(...select.goals, `srl_member([${names.join(', ')}], ${select.rows})`);
@@ -801,6 +851,11 @@ class QueryCompiler extends RuleCompiler {
       return { goals: [`once(or([${call}, unify(${value}, ${yes})], unify(${value}, ${no})))`], value };
     }
     if (expr.type === 'aggregate') throw new SparqlError('an aggregate is allowed only in SELECT, HAVING and ORDER BY');
+    if (expr.type === 'call' && this.functions.has(expr.name)) {
+      const args = expr.args.map((a) => this.expression(a, scope));
+      const value = this.fresh('R');
+      return { goals: [...args.flatMap((a) => a.goals), ...this.functions.get(expr.name)(args.map((a) => a.value), value)], value };
+    }
     if (expr.type === 'call') {
       const name = String(expr.name).toUpperCase();
       if (name === 'BOUND') {

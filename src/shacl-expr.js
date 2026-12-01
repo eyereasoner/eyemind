@@ -55,7 +55,8 @@ const NAMED = ['var', 'pathValues', 'exists', 'if', 'distinct', 'intersection', 
 
 // The expressions of one graph. The shapes compiler supplies its graph
 // access, its paths and the conformance predicates of its shapes.
-export function nodeExpressions({ G, lines, needs, index, rdfList, path, conforms, error, fresh }) {
+// extension compiles the node expressions of SHACL-SPARQL.
+export function nodeExpressions({ G, lines, needs, index, rdfList, path, conforms, error, fresh, extension = null }) {
   const memo = new Map(), compiling = new Set();
   // Custom functions declared in the shapes graph by sh:bodyExpression.
   const custom = { list: new Map(), named: new Map() };
@@ -98,6 +99,7 @@ export function nodeExpressions({ G, lines, needs, index, rdfList, path, conform
     if (!isBlank(term)) lines.push(`fact(${name}(_, _, nodes([${write(term)}])));`);
     else if (!own.size) lines.push(`fact(${name}(_, _, nodes([])));`);
     else if (own.has(RDF + 'first')) lines.push(`fact(${name}(_, _, nodes([${rdfList(term).map((t) => write(t)).join(', ')}])));`);
+    else if (extension?.test(term)) extension.compile(term, name);
     else {
       const named = NAMED.filter((n) => own.has(SHNEX + n));
       const listed = [...own.keys()].filter((p) => p === SHNEX + 'conformsToShape' || p.startsWith(SPARQL) || custom.list.has(write(new Struct('iri', [p]))));

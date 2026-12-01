@@ -7,6 +7,7 @@ import { owl2rlRules } from './owl2rl.js';
 import { skosRules } from './skos.js';
 import { qudtRules, qudtUnits } from './qudt.js';
 import { compileShacl } from './shacl.js';
+import { executeShaclRules, shaclEntailment } from './shacl-rules.js';
 import { NODE_FUNCTIONS } from './shacl-expr.js';
 import { executionContext } from './srl.js';
 import { rdfValueRules } from './rdf-values.js';
@@ -25,13 +26,19 @@ export const RDF_PROFILES = ['owl2rl', 'qudt', 'skos', 'shacl'];
 // new triples; the profiles' own reports stay.
 // library names functions of the SPARQL function library a query on the
 // working graph needs, stated once with those the profiles use.
+// rules { list, derive }: the program of one execution of SHACL rules,
+// whose answers are their triples, instead of a validation.
 export function compileRdfLogic({ quads, prefixes, shapes = quads, wanted = null }, {
-  profiles, source = '<input>', disallows, evaluate, context, stream = false, stableRuleIds = false, odrl = false, library = [],
+  profiles, source = '<input>', disallows, evaluate, context, stream = false, stableRuleIds = false, odrl = false, library = [], rules = null,
 }) {
   quads = [...new Map(quads.map((q) => [q.map((t) => write(t)).join(' '), q])).values()];
   const selected = new Set(profiles), needs = new Set();
+  // A shapes graph whose sh:entailment names SHACL rules validates the
+  // evaluation graph: the data with what those rules infer.
+  const entailment = selected.has('shacl') && !rules && !evaluate ? shaclEntailment(shapes) : null;
+  if (entailment) quads = [...quads, ...executeShaclRules({ quads, shapes, entailment, compile: compileRdfLogic, source })];
   // SHACL node expressions may call SPARQL functions beyond the value rules.
-  const shacl = selected.has('shacl') ? compileShacl(shapes, { disallows, needs, evaluate }) : '';
+  const shacl = selected.has('shacl') ? compileShacl(shapes, { disallows, needs, evaluate, rules }) : '';
   const own = [...needs].filter((n) => NODE_FUNCTIONS[n]);
   const execution = ['srl_now', 'srl_uuid', 'sh_ne_rand'].some((n) => needs.has(n)) ? executionContext(context ?? null) : null;
   const data = `facts_from({ text: ${JSON.stringify(rdfDocument(quads))} })\n` +
@@ -49,7 +56,7 @@ export function compileRdfLogic({ quads, prefixes, shapes = quads, wanted = null
     (selected.has('owl2rl') ? owl2rlRules : '') +
     (selected.has('skos') ? skosRules : '') +
     (selected.has('qudt') ? qudtRules(stableRuleIds ? [] : quads) : '') +
-    shacl + (evaluate ? "query(sh_evaluation(R));\n" : REPORTS + (odrl ? REPORTED + odrlProfileRules() : stream ? '' : wanted === null ? RESULT : contracted(wanted))) +
+    shacl + (rules ? 'query(sh_rule_out(K, S, P, O));\nquery(sh_rule_failure(K));\n' : evaluate ? "query(sh_evaluation(R));\n" : REPORTS + (odrl ? REPORTED + odrlProfileRules() : stream ? '' : wanted === null ? RESULT : contracted(wanted))) +
     (stableRuleIds ? data + defaultGraph + (selected.has('qudt') ? qudtUnits(quads) : '') : '');
   return { kind: odrl ? 'odrl' : profiles[0], text, program: loadText(text, source),
     prefixes: { ...prefixes, ent: ENTAILMENT, ...(odrl ? { eval: ODRL_EVAL } : {}), ...(selected.has('skos') ? { skos: 'http://www.w3.org/2004/02/skos/core#' } : {}),

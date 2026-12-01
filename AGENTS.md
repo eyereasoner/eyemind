@@ -2,7 +2,7 @@
 
 eyemind is a dependency-free reasoner for Logic Script (LS), a rule language
 with JavaScript syntax, forward and backward reasoning, and checkable proofs.
-It interoperates with RDF 1.2, Notation3 (N3), SPARQL 1.2 queries and SPARQL 1.2 RL (SRL).
+It interoperates with RDF 1.2, Notation3 (N3), SPARQL 1.2 queries, SPARQL 1.2 RL (SRL) and SHACL 1.2.
 LS programs are JavaScript scripts, saved as `.js` files;
 LS conclusions, proofs and check reports are JavaScript expressions that a
 reader turns back into terms without running them. N3, SRL and SPARQL query
@@ -54,7 +54,10 @@ goals, and keep error messages specific and user-facing text direct.
     shared LS datatype and value rules. `qudt.js`, `skos.js` and `shacl.js`
     compile quantity normalization, SKOS entailment and SHACL validation to
     standalone LS; `qudt.js` reads a local unit alias given by `owl:sameAs` or
-    `skos:exactMatch` in either direction. `shacl-expr.js` compiles SHACL node expressions.
+    `skos:exactMatch` in either direction. `shacl-expr.js` compiles SHACL node expressions,
+    and `shacl-sparql.js` SHACL-SPARQL constraints, components and expressions with the SPARQL query compiler;
+    `shacl-rules.js` executes SHACL 1.2 inference rule sets, one LS run per group of rules, and
+    `shacl-ui.js` computes SHACL 1.2 UI orderings.
     `qudt-catalog.js` is QUDT's unit catalog, generated; never edit it.
   - `owl2rl.js`: explicit `--owl2rl` inference, including RDFS, and OWL conflict reports, compiled to standalone LS.
   - `le.js`: Logical English (`.le`) compiled to LS, and its answers as `.le` sentences; `LE-SPEC.md`
@@ -149,8 +152,8 @@ goals, and keep error messages specific and user-facing text direct.
   `w3c.js` runs the W3C RDF and SPARQL 1.2 RL suites cached in `.cache/w3c/`;
   `mobibench.js` runs MobiBench's OWL 2 RL subsuite, cached in `.cache/mobibench/`,
   as the `mobibench` section of `npm test`;
-  `shacl.js` reads the W3C SHACL 1.2 manifest and scores its Core and
-  node-expression groups; SHACL-SPARQL and inference rules are out of scope.
+  `shacl.js` reads the W3C SHACL 1.2 manifest and scores every entry: Core,
+  node expressions, SHACL-SPARQL, inference rules and UI ordering.
   `upstream-cases.js` scores independent MobiBench and SHACL cases on up to two threads.
   `logical-english.js` scores the Logical English 2 examples with expected answers,
   cached in `.cache/logical-english/`, as coverage at the end of every `npm test`.

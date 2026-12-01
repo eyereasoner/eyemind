@@ -29,7 +29,7 @@ import { checkCompleteEarlReports } from './earl.test.js';
 import { catalogSnapshot, ensureTestCache } from '../tools/sync.js';
 import { vector } from '../src/qudt.js';
 import { cachePaths } from '../tools/test-cache.js';
-import { scoredShaclCases, SHACL_GROUPS } from './shacl.js';
+import { scoredShaclCases, shaclGroups } from './shacl.js';
 import { mobibenchCases } from './mobibench.js';
 import { leCases, scoreLeCase } from './logical-english.js';
 import { rdfmCases, scoreRdfmCase } from './rdf-messages.js';
@@ -348,7 +348,7 @@ async function main(argv) {
   reporter.summary(passed, total, 'W3C format cases', performance.now() - started);
   console.log(`\n${paint('33', '== W3C SHACL 1.2 coverage (complete reports)')}`);
   const shaclCases = scoredShaclCases(), shacl = new Array(shaclCases.length), shaclTime = new Map();
-  for (const group of SHACL_GROUPS) {
+  for (const group of shaclGroups(shaclCases)) {
     const indexes = shaclCases.flatMap((c, i) => c.group === group ? [i] : []);
     const started = performance.now();
     const results = await scoreUpstreamCases('shacl', indexes, shaclCases);
@@ -364,8 +364,9 @@ async function main(argv) {
   writeEarlReports(reports, w3c.rdf, w3c.srl, shacl, sparql.results);
   checkCompleteEarlReports(reports);
   console.log('Wrote reports/w3c-rdf-earl.ttl, reports/w3c-sparql-rl-earl.ttl, reports/w3c-shacl-earl.ttl and reports/w3c-sparql-earl.ttl.');
-  const shaclRows = Object.entries(groups).map(([name, g]) => ({ suite: `W3C SHACL 1.2 ${name} (coverage)`, cases: g.cases,
-    passed: g.passed, seconds: shaclTime.get(name), coverage: true }));
+  // One summary row for the whole manifest; the EARL report has every case.
+  const shaclRows = [{ suite: 'W3C SHACL 1.2', cases: shacl.length, passed: shacl.filter((r) => r.ok).length,
+    seconds: [...shaclTime.values()].reduce((sum, t) => sum + t, 0), coverage: true }];
   const le = logicalEnglishRows();
   const rdfm = rdfMessagesRows();
   const jsonld = jsonLdRows();
