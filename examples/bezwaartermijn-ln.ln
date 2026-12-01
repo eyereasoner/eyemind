@@ -1,0 +1,129 @@
+% Een fictief besluit over een reguliere verblijfsaanvraag krijgt vier weken
+% voor bezwaar. Het algemene modelbesluit krijgt zes weken. Beide moeten
+% worden gemotiveerd. De afleiding kiest per peildatum een regelwerkversie en
+% laat zien welk artikel de algemene regel voor dit besluit vervangt.
+% Bronnen: Awb art. 3:46 en 6:7, Vreemdelingenwet 2000 art. 14 lid 1 en 69 lid 1.
+% https://puc.overheid.nl/mp-bundels/doc/PUC_33354_10/20240501/
+% https://zoek.officielebekendmakingen.nl/stb-2000-495.html
+
+de sjablonen zijn:
+    *een besluit* is van de soort *een soort* op *een datum*,
+    *een soort* valt onder *een wet*,
+    *een wet* heeft de regelwerkversie *een versie* vanaf *een begindatum*,
+    *een wet* heeft op *een datum* een latere regelwerkversie dan *een begindatum*,
+    *een besluit* valt op *een datum* onder de regelwerkversie *een versie* van *een wet*,
+    *een versie* geeft in *een artikel* de algemene bezwaartermijn van *een aantal* weken,
+    *een versie* bepaalt in *een artikel* dat het besluit moet worden gemotiveerd,
+    *een versie* maakt de minister in *een artikel* bevoegd voor *een soort*,
+    *een versie* geeft in *een bijzonder artikel* voor *een soort* een termijn van *een aantal* weken in afwijking van *een algemeen artikel*,
+    voor *een besluit* geeft *een artikel* een algemene bezwaartermijn van *een aantal* weken,
+    voor *een besluit* vervangt *een bijzonder artikel* de termijn uit *een algemeen artikel* door *een aantal* weken,
+    de minister is bevoegd voor *een besluit* op grond van *een artikel*,
+    *een besluit* moet worden gemotiveerd op grond van *een artikel*,
+    *een besluit* krijgt een bezwaartermijn van *een aantal* weken op grond van *een artikel*.
+
+de kennisbank bezwaar bevat:
+
+% Dit zijn begindatums van de regelwerkgegevens in het voorbeeld.
+Awb heeft de regelwerkversie Awb-1994 vanaf 1994-01-01.
+Vw2000 heeft de regelwerkversie Vw2000-2000 vanaf 2000-11-23.
+
+algemene-beschikking valt onder Awb.
+reguliere-verblijfsbeschikking valt onder Awb.
+reguliere-verblijfsbeschikking valt onder Vw2000.
+
+Awb-1994 bepaalt in "Awb 3:46" dat het besluit moet worden gemotiveerd.
+Awb-1994 geeft in "Awb 6:7" de algemene bezwaartermijn van 6 weken.
+Vw2000-2000 maakt de minister in "Vw 2000 14 lid 1" bevoegd voor reguliere-verblijfsbeschikking.
+Vw2000-2000 geeft in "Vw 2000 69 lid 1" voor reguliere-verblijfsbeschikking een termijn van 4 weken in afwijking van "Awb 6:7".
+
+% Kies de laatste versie waarvan de begindatum op of voor de peildatum valt.
+een wet heeft op een datum een latere regelwerkversie dan een begindatum
+    als de wet heeft de regelwerkversie een versie vanaf een latere-datum
+    en de latere-datum valt na de begindatum
+    en de latere-datum valt op of voor de datum.
+
+een besluit valt op een datum onder de regelwerkversie een versie van een wet
+    als het besluit is van de soort een soort op de datum
+    en de soort valt onder de wet
+    en de wet heeft de regelwerkversie de versie vanaf een begindatum
+    en de begindatum valt op of voor de datum
+    en het is niet zo dat de wet heeft op de datum een latere regelwerkversie dan de begindatum.
+
+% De twee Awb-gevolgen volgen uit het besluit en de gekozen Awb-versie.
+een besluit moet worden gemotiveerd op grond van een artikel
+    als het besluit valt op een datum onder de regelwerkversie een versie van Awb
+    en de versie bepaalt in het artikel dat het besluit moet worden gemotiveerd.
+
+voor een besluit geeft een artikel een algemene bezwaartermijn van een aantal weken
+    als het besluit valt op een datum onder de regelwerkversie een versie van Awb
+    en de versie geeft in het artikel de algemene bezwaartermijn van het aantal weken.
+
+de minister is bevoegd voor een besluit op grond van een artikel
+    als het besluit is van de soort een soort op een datum
+    en het besluit valt op de datum onder de regelwerkversie een versie van Vw2000
+    en de versie maakt de minister in het artikel bevoegd voor de soort.
+
+% De afwijking noemt zowel het bijzondere artikel als het algemene artikel.
+voor een besluit vervangt een bijzonder artikel de termijn uit een algemeen artikel door een aantal weken
+    als het besluit is van de soort een soort op een datum
+    en het besluit valt op de datum onder de regelwerkversie een versie van een wet
+    en de versie geeft in het bijzonder artikel voor de soort een termijn van het aantal weken in afwijking van het algemeen artikel
+    en voor het besluit geeft het algemeen artikel een algemene bezwaartermijn van een algemene-termijn weken.
+
+een besluit krijgt een bezwaartermijn van een aantal weken op grond van een artikel
+    als voor het besluit vervangt het artikel de termijn uit een algemeen artikel door het aantal weken.
+
+een besluit krijgt een bezwaartermijn van een aantal weken op grond van een artikel
+    als voor het besluit geeft het artikel een algemene bezwaartermijn van het aantal weken
+    en het is niet zo dat voor het besluit vervangt een bijzonder artikel de termijn uit het artikel door een afwijkende-termijn weken.
+
+scenario verblijf is:
+    verblijfsbesluit is van de soort reguliere-verblijfsbeschikking op 2026-01-01.
+    versies verwacht antwoorden [
+        "verblijfsbesluit valt op 2026-01-01 onder de regelwerkversie Awb-1994 van Awb",
+        "verblijfsbesluit valt op 2026-01-01 onder de regelwerkversie Vw2000-2000 van Vw2000"].
+    bevoegdheid verwacht antwoorden ["de minister is bevoegd voor verblijfsbesluit op grond van Vw 2000 14 lid 1"].
+    motivering verwacht antwoorden ["verblijfsbesluit moet worden gemotiveerd op grond van Awb 3:46"].
+    termijn verwacht antwoorden ["verblijfsbesluit krijgt een bezwaartermijn van 4 weken op grond van Vw 2000 69 lid 1"].
+
+scenario algemeen is:
+    algemeen-besluit is van de soort algemene-beschikking op 2026-01-01.
+    versies verwacht antwoorden ["algemeen-besluit valt op 2026-01-01 onder de regelwerkversie Awb-1994 van Awb"].
+    bevoegdheid verwacht antwoorden [].
+    motivering verwacht antwoorden ["algemeen-besluit moet worden gemotiveerd op grond van Awb 3:46"].
+    termijn verwacht antwoorden ["algemeen-besluit krijgt een bezwaartermijn van 6 weken op grond van Awb 6:7"].
+
+% Een verzonnen opvolger toetst het verschil tussen vóór en op de ingangsdag.
+scenario proefversie is:
+    Vw2000 heeft de regelwerkversie Vw2000-proefversie vanaf 2026-01-02.
+    Vw2000-proefversie maakt de minister in "Vw 2000 14 lid 1" bevoegd voor reguliere-verblijfsbeschikking.
+    Vw2000-proefversie geeft in "fictief proefartikel" voor reguliere-verblijfsbeschikking een termijn van 5 weken in afwijking van "Awb 6:7".
+    besluit-voor-wissel is van de soort reguliere-verblijfsbeschikking op 2026-01-01.
+    besluit-op-wissel is van de soort reguliere-verblijfsbeschikking op 2026-01-02.
+    versies verwacht antwoorden [
+        "besluit-voor-wissel valt op 2026-01-01 onder de regelwerkversie Awb-1994 van Awb",
+        "besluit-voor-wissel valt op 2026-01-01 onder de regelwerkversie Vw2000-2000 van Vw2000",
+        "besluit-op-wissel valt op 2026-01-02 onder de regelwerkversie Awb-1994 van Awb",
+        "besluit-op-wissel valt op 2026-01-02 onder de regelwerkversie Vw2000-proefversie van Vw2000"].
+    bevoegdheid verwacht antwoorden [
+        "de minister is bevoegd voor besluit-voor-wissel op grond van Vw 2000 14 lid 1",
+        "de minister is bevoegd voor besluit-op-wissel op grond van Vw 2000 14 lid 1"].
+    motivering verwacht antwoorden [
+        "besluit-voor-wissel moet worden gemotiveerd op grond van Awb 3:46",
+        "besluit-op-wissel moet worden gemotiveerd op grond van Awb 3:46"].
+    termijn verwacht antwoorden [
+        "besluit-voor-wissel krijgt een bezwaartermijn van 4 weken op grond van Vw 2000 69 lid 1",
+        "besluit-op-wissel krijgt een bezwaartermijn van 5 weken op grond van fictief proefartikel"].
+
+vraag versies is:
+    welk besluit valt op welke datum onder de regelwerkversie welke versie van welke wet.
+
+vraag bevoegdheid is:
+    de minister is bevoegd voor welk besluit op grond van welk artikel.
+
+vraag motivering is:
+    welk besluit moet worden gemotiveerd op grond van welk artikel.
+
+vraag termijn is:
+    welk besluit krijgt een bezwaartermijn van welk aantal weken op grond van welk artikel.

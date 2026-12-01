@@ -835,6 +835,36 @@
     "description": "Drie fictieve mobiliteitsdossiers met scores en één beoordelingsmodel voor een parkeerplaats en een EU-handicaptenkaart"
   },
   {
+    "name": "bezwaartermijn-ln",
+    "files": ["bezwaartermijn-ln.ln"],
+    "description": "Een bezwaartermijn van vier of zes weken met een controleerbare afleiding van de regelwerkversie en de voorrang van het bijzondere artikel"
+  },
+  {
+    "name": "bijstand-diemen-ln",
+    "files": ["bijstand-diemen-ln.ln"],
+    "description": "Diemen vult een verlaging van 30 procent voor één maand in en het model berekent de uitkering zonder tussentijdse afronding"
+  },
+  {
+    "name": "erfgrens-amsterdam-ln",
+    "files": ["erfgrens-amsterdam-ln.ln"],
+    "description": "Een fictieve Amsterdamse regel geeft één meter binnen het postcodegebied en de landelijke modelregel geeft twee meter erbuiten"
+  },
+  {
+    "name": "onbekende-feiten-ln",
+    "files": ["onbekende-feiten-ln.ln"],
+    "description": "Een proefregister onderscheidt bevestigde afwezigheid van onbekende huur en toont wanneer een bekende waarde de uitkomst al bepaalt"
+  },
+  {
+    "name": "proeftegemoetkoming-ln",
+    "files": ["proeftegemoetkoming-ln.ln"],
+    "description": "Een fictieve tegemoetkoming vult het inkomen aan tot een vaste grens en rekent exact in honderdsten van een eurocent"
+  },
+  {
+    "name": "zorgtoeslag-2025-ln",
+    "files": ["zorgtoeslag-2025-ln.ln"],
+    "description": "Een fictief dossier voor 2025 leidt toetsingsinkomen en zorgtoeslag af uit verzekerings-, relatie- en belastinggegevens"
+  },
+  {
     "name": "research-snapshot-odrl",
     "files": ["research-snapshot-odrl.ttl"],
     "output": "ttl",

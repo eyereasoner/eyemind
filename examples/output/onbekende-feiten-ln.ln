@@ -1,0 +1,45 @@
+% vraag registerstatus bij scenario open-velden
+open-dossier heeft voor beschikking de registerstatus afwezig.
+open-dossier heeft voor partnercode de registerstatus bekend.
+open-dossier heeft voor huur de registerstatus onbekend.
+open-dossier heeft voor partnerhuur de registerstatus onbekend.
+
+% vraag waarden bij scenario open-velden
+open-dossier krijgt voor hoog-en-onwaar de waarde onwaar.
+open-dossier krijgt voor hoog-of-waar de waarde waar.
+
+% vraag ontbrekend bij scenario open-velden
+open-dossier mist voor lijsten-gelijk het gegeven huur.
+open-dossier mist voor lijst-in-lijsten het gegeven huur.
+open-dossier mist voor verzamelingen-gelijk het gegeven huur.
+open-dossier mist voor huur-hoog het gegeven huur.
+open-dossier mist voor verhoogde-huur het gegeven huur.
+open-dossier mist voor niet-hoog het gegeven huur.
+open-dossier mist voor huurklasse het gegeven huur.
+open-dossier mist voor huur-gelijk-aan-partner het gegeven huur.
+open-dossier mist voor huur-gelijk-aan-partner het gegeven partnerhuur.
+open-dossier mist voor hoog-en-bekend het gegeven huur.
+open-dossier mist voor hoog-of-onbekend het gegeven huur.
+
+% vraag registerstatus bij scenario ingevulde-velden
+ingevuld-dossier heeft voor beschikking de registerstatus afwezig.
+ingevuld-dossier heeft voor huur de registerstatus bekend.
+ingevuld-dossier heeft voor partnerhuur de registerstatus bekend.
+ingevuld-dossier heeft voor partnercode de registerstatus bekend.
+
+% vraag waarden bij scenario ingevulde-velden
+ingevuld-dossier krijgt voor huur-hoog de waarde waar.
+ingevuld-dossier krijgt voor verhoogde-huur de waarde 750.
+ingevuld-dossier krijgt voor niet-hoog de waarde onwaar.
+ingevuld-dossier krijgt voor huurklasse de waarde hoog.
+ingevuld-dossier krijgt voor hoog-en-onwaar de waarde onwaar.
+ingevuld-dossier krijgt voor hoog-of-waar de waarde waar.
+ingevuld-dossier krijgt voor hoog-en-bekend de waarde waar.
+ingevuld-dossier krijgt voor hoog-of-onbekend de waarde waar.
+ingevuld-dossier krijgt voor huur-gelijk-aan-partner de waarde waar.
+ingevuld-dossier krijgt voor lijsten-gelijk de waarde onwaar.
+ingevuld-dossier krijgt voor lijst-in-lijsten de waarde onwaar.
+ingevuld-dossier krijgt voor verzamelingen-gelijk de waarde onwaar.
+
+% vraag ontbrekend bij scenario ingevulde-velden
+% geen antwoorden

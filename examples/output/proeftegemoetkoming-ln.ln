@@ -1,0 +1,7 @@
+% vraag oordeel bij scenario proefgevallen
+proefaanvraag krijgt als oordeel toegekend.
+grensgeval krijgt als oordeel afgewezen.
+
+% vraag bedrag bij scenario proefgevallen
+proefaanvraag krijgt een tegemoetkoming van 1234568 honderdsten van een eurocent.
+grensgeval krijgt een tegemoetkoming van 0 honderdsten van een eurocent.

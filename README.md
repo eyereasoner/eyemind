@@ -13,7 +13,7 @@ program, a JavaScript library and a browser application.
 - [Playground](https://eyereasoner.github.io/eyemind/playground/): run any
   example or your own program in the browser, with its proof and check report.
 - [Examples](https://eyereasoner.github.io/eyemind/examples/): the
-  207 runnable programs, each with a card deck and saved conclusions; all but
+  213 runnable programs, each with a card deck and saved conclusions; all but
   the five streamed examples also save proofs and check reports.
 - [Specification](https://eyereasoner.github.io/eyemind/LS-SPEC): the
   language, the proof format and how a proof is checked.
@@ -376,6 +376,18 @@ beschrijft de Nederlandse taalvormen, ook voor bronnen (`volgens`), aannames
 en minimale wijzigingen.
 [De kunst van Logisch Nederlands](https://eyereasoner.github.io/eyemind/LN-BOOK)
 · [Taalreferentie](https://eyereasoner.github.io/eyemind/LN-SPEC)
+
+De demo [Bezwaartermijn](https://eyereasoner.github.io/eyemind/examples/deck/bezwaartermijn-ln)
+kiest per peildatum de regelwerkversie en laat in de uitleg zien waarom het
+bijzondere artikel voor een verblijfsbesluit vier weken geeft.
+De voorbeelden [Bijstand in Diemen](https://eyereasoner.github.io/eyemind/examples/deck/bijstand-diemen-ln)
+en [Erfgrens in Amsterdam](https://eyereasoner.github.io/eyemind/examples/deck/erfgrens-amsterdam-ln)
+tonen hoe een plaatselijke regel een landelijke regel aanvult.
+[Onbekende feiten](https://eyereasoner.github.io/eyemind/examples/deck/onbekende-feiten-ln)
+laat zien wat een open veld voor de uitkomst betekent.
+[Proeftegemoetkoming](https://eyereasoner.github.io/eyemind/examples/deck/proeftegemoetkoming-ln)
+en [Zorgtoeslag 2025](https://eyereasoner.github.io/eyemind/examples/deck/zorgtoeslag-2025-ln)
+laten de berekening van bedragen controleren.
 
 ### RDF 1.2
 

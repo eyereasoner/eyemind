@@ -1,0 +1,86 @@
+% Een boom in postcodegebied 1012 krijgt in een fictief Amsterdams
+% regelwerk één meter afstand tot de erfgrens. Buiten het modelgebied
+% geldt de afstand van twee meter uit BW 5:42. Het dossier noemt ook
+% welke gegevens nodig zijn om toestemming, verzet en schade te beoordelen.
+% Bron voor de landelijke regel en de delegatie: Burgerlijk Wetboek
+% Boek 5 art. 42, https://wetten.overheid.nl/BWBR0005288/2024-01-01#Boek5_Titeldeel4_Artikel42.
+
+de sjablonen zijn:
+    *een dossier* betreft *een beplanting* in *een gemeente* op *een datum*,
+    *een dossier* heeft postcode *een postcode*,
+    *een beplanting* heeft volgens *een artikel* een landelijke afstand van *een afstand* centimeter,
+    *een regeling* geldt in *een gemeente* vanaf *een begindatum*,
+    *een regeling* geeft in *een artikel* voor bomen van postcode *een ondergrens* tot *een bovengrens* een afstand van *een afstand* centimeter,
+    *een dossier* krijgt lokaal een afstand van *een afstand* centimeter op grond van *een artikel*,
+    *een dossier* krijgt een minimale afstand van *een afstand* centimeter op grond van *een artikel*,
+    *een dossier* krijgt een minimale afstand van *een afstand* meter,
+    *een beoordeling* begint met *een gegeven*,
+    *een dossier* heeft voor *een gegeven* de waarde *een waarde*,
+    *een dossier* mist voor *een beoordeling* het gegeven *een gegeven*.
+
+de kennisbank erfgrens bevat:
+
+boom heeft volgens "BW 5:42 lid 2" een landelijke afstand van 200 centimeter.
+
+% Dit voorbeelddossier gebruikt een fictieve lokale invulling van BW 5:42.
+Amsterdam-model geldt in GM0363 vanaf 2024-01-01.
+Amsterdam-model geeft in "fictieve APV 2.75" voor bomen van postcode 1011 tot 1018 een afstand van 100 centimeter.
+
+een dossier krijgt lokaal een afstand van een afstand centimeter op grond van een artikel
+    als het dossier betreft boom in een gemeente op een datum
+    en een regeling geldt in de gemeente vanaf een begindatum
+    en de begindatum valt op of voor de datum
+    en het dossier heeft postcode een postcode
+    en de regeling geeft in het artikel voor bomen van postcode een ondergrens tot een bovengrens een afstand van de afstand centimeter
+    en de postcode >= de ondergrens
+    en de postcode <= de bovengrens.
+
+een dossier krijgt een minimale afstand van een afstand centimeter op grond van een artikel
+    als het dossier krijgt lokaal een afstand van de afstand centimeter op grond van het artikel.
+
+een dossier krijgt een minimale afstand van een afstand centimeter op grond van een artikel
+    als het dossier betreft een beplanting in een gemeente op een datum
+    en de beplanting heeft volgens het artikel een landelijke afstand van de afstand centimeter
+    en het is niet zo dat het dossier krijgt lokaal een afstand van een lokale-afstand centimeter op grond van een lokaal-artikel.
+
+een dossier krijgt een minimale afstand van een meters meter
+    als het dossier krijgt een minimale afstand van een centimeters centimeter op grond van een artikel
+    en de meters = de centimeters / 100.
+
+% Dit zijn de eerste gegevens die de drie vervolgvragen nodig hebben.
+geoorloofdheid begint met toestemming-nabuur.
+verzetsrecht begint met hoger-dan-scheidsmuur.
+schadevergoeding begint met datum-aanmaning.
+
+een dossier mist voor een beoordeling het gegeven een gegeven
+    als het dossier betreft een beplanting in een gemeente op een datum
+    en de beoordeling begint met het gegeven
+    en het is niet zo dat het dossier heeft voor het gegeven de waarde een waarde.
+
+scenario bomen is:
+    centrumboom betreft boom in GM0363 op 2024-06-01.
+    centrumboom heeft postcode 1012.
+    buitenboom betreft boom in GM0363 op 2024-06-01.
+    buitenboom heeft postcode 1019.
+    centimeters verwacht antwoorden [
+        "centrumboom krijgt een minimale afstand van 100 centimeter op grond van fictieve APV 2.75",
+        "buitenboom krijgt een minimale afstand van 200 centimeter op grond van BW 5:42 lid 2"].
+    meters verwacht antwoorden [
+        "centrumboom krijgt een minimale afstand van 1 meter",
+        "buitenboom krijgt een minimale afstand van 2 meter"].
+    ontbrekend verwacht antwoorden [
+        "centrumboom mist voor geoorloofdheid het gegeven toestemming-nabuur",
+        "centrumboom mist voor verzetsrecht het gegeven hoger-dan-scheidsmuur",
+        "centrumboom mist voor schadevergoeding het gegeven datum-aanmaning",
+        "buitenboom mist voor geoorloofdheid het gegeven toestemming-nabuur",
+        "buitenboom mist voor verzetsrecht het gegeven hoger-dan-scheidsmuur",
+        "buitenboom mist voor schadevergoeding het gegeven datum-aanmaning"].
+
+vraag centimeters is:
+    welk dossier krijgt een minimale afstand van welke afstand centimeter op grond van welk artikel.
+
+vraag meters is:
+    welk dossier krijgt een minimale afstand van welke afstand meter.
+
+vraag ontbrekend is:
+    welk dossier mist voor welke beoordeling het gegeven welk gegeven.
