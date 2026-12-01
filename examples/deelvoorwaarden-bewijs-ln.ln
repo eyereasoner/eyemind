@@ -1,143 +1,68 @@
-% Een fictieve kortingspas vereist twee deelvoorwaarden. Een aanvraag kan
-% ze aantonen met gegevens, met een extern geverifieerd bewijs of met een
-% combinatie. Een bewijs voor een andere aanvraag of toets telt niet mee.
-% De demo gebruikt fictieve verificatieverklaringen als invoer.
+% Ada deelt haar gegevens. Bo gebruikt twee fictieve bewijsbevestigingen.
+% Dezelfde regel geeft hun allebei een kortingspas, omdat ze elk de
+% leeftijds- en inkomensvoorwaarde aantonen.
 % Achtergrond: https://www.w3.org/TR/vc-imp-guide/#predicate-proofs
 
 de sjablonen zijn:
-    *een aanvraag* is ingediend door *een persoon* voor *een regeling*,
-    *een regeling* vereist *een voorwaarde* met toetsparameters *een parameters*,
-    *een aanvraag* vermeldt voor *een persoon* als geboortedatum *een geboortedatum*,
-    *een aanvraag* vermeldt voor *een persoon* in *een jaar* een inkomen van *een bedrag* eurocent,
-    *een aanvraag* dient *een bewijs* in,
-    *een controleur* is onder *een regeling* toegelaten voor *een voorwaarde*,
-    *een controleur* bevestigt *een bewijs* voor *een persoon* bij *een aanvraag* onder *een regeling* voor *een voorwaarde* met toetsparameters *een parameters*,
-    *een aanvraag* van *een persoon* onder *een regeling* toont *een voorwaarde* aan via *een onderbouwing*,
-    *een aanvraag* van *een persoon* onder *een regeling* mist onderbouwing voor *een voorwaarde*,
-    *een aanvraag* van *een persoon* onder *een regeling* voldoet aan de voorwaarden voor de kortingspas.
+    *een aanvraag* van *een persoon* vermeldt geboortedatum *een datum*,
+    *een aanvraag* van *een persoon* vermeldt over *een jaar* een inkomen van *een bedrag* eurocent,
+    op *een peildatum* ligt de geboortedatumgrens op *een grensdatum*,
+    voor *een jaar* ligt de inkomensgrens op *een grens* eurocent,
+    de controleur bevestigt dat *een persoon* bij *een aanvraag* op *een peildatum* ouder is dan 65,
+    de controleur bevestigt dat *een persoon* bij *een aanvraag* over *een jaar* minder verdient dan *een grens* eurocent,
+    *een aanvraag* van *een persoon* toont *een voorwaarde* aan via *een onderbouwing*,
+    *een aanvraag* van *een persoon* voldoet aan de voorwaarden voor de kortingspas.
 
 de kennisbank kortingspas bevat:
 
-% Voor de leeftijdstoets staan peildatum en uiterste geboortedatum samen.
-% Voor de inkomenstoets staan inkomensjaar en grens in eurocent samen.
-Pas-2026 vereist ouder-dan-65 met toetsparameters [2026-07-01, 1960-07-01].
-Pas-2026 vereist inkomen-onder-grens met toetsparameters [2025, 2000000].
+% Eén pasregel. Per voorwaarde mag de onderbouwing verschillen.
+een aanvraag van een persoon voldoet aan de voorwaarden voor de kortingspas
+    als de aanvraag van de persoon toont ouder-dan-65 aan via een leeftijdsgrond
+    en de aanvraag van de persoon toont inkomen-onder-grens aan via een inkomensgrond.
 
-Leeftijdsloket is onder Pas-2026 toegelaten voor ouder-dan-65.
-Inkomensloket is onder Pas-2026 toegelaten voor inkomen-onder-grens.
+% Op de peildatum is iemand geboren op de grensdatum precies 66 jaar.
+op 2026-07-01 ligt de geboortedatumgrens op 1960-07-01.
+voor 2025 ligt de inkomensgrens op 2000000 eurocent.
 
-% Dit zijn fictieve resultaten uit het vertrouwde kanaal van de verifier.
-Leeftijdsloket bevestigt bewijs-Bo-leeftijd voor Bo bij aanvraag-bewijs onder Pas-2026 voor ouder-dan-65 met toetsparameters [2026-07-01, 1960-07-01].
-Inkomensloket bevestigt bewijs-Bo-inkomen voor Bo bij aanvraag-bewijs onder Pas-2026 voor inkomen-onder-grens met toetsparameters [2025, 2000000].
-Inkomensloket bevestigt bewijs-Cato-inkomen voor Cato bij aanvraag-gemengd onder Pas-2026 voor inkomen-onder-grens met toetsparameters [2025, 2000000].
-Inkomensloket bevestigt bewijs-Evi-ruim voor Evi bij aanvraag-andere-grens onder Pas-2026 voor inkomen-onder-grens met toetsparameters [2025, 2100000].
-Leeftijdsloket bevestigt bewijs-Fien-inkomen voor Fien bij aanvraag-onbevoegd onder Pas-2026 voor inkomen-onder-grens met toetsparameters [2025, 2000000].
-Inkomensloket bevestigt bewijs-Iris-inkomen voor Iris bij aanvraag-ander-persoon onder Pas-2026 voor inkomen-onder-grens met toetsparameters [2025, 2000000].
+% Bereken de twee voorwaarden uit de gegevens van de aanvraag.
+een aanvraag van een persoon toont ouder-dan-65 aan via geboortedatum
+    als de aanvraag van de persoon vermeldt geboortedatum een datum
+    en op een peildatum ligt de geboortedatumgrens op een grensdatum
+    en de datum valt op of voor de grensdatum.
 
-% Eén regel per berekende deelvoorwaarde. De kortingspasregel hergebruikt ze.
-een aanvraag van een persoon onder een regeling toont ouder-dan-65 aan via geboortedatum
-    als de aanvraag is ingediend door de persoon voor de regeling
-    en de regeling vereist ouder-dan-65 met toetsparameters [P, G]
-    en de aanvraag vermeldt voor de persoon als geboortedatum een geboortedatum
-    en de geboortedatum valt op of voor G.
+een aanvraag van een persoon toont inkomen-onder-grens aan via inkomensgegeven
+    als de aanvraag van de persoon vermeldt over een jaar een inkomen van een bedrag eurocent
+    en voor het jaar ligt de inkomensgrens op een grens eurocent
+    en het bedrag < de grens.
 
-een aanvraag van een persoon onder een regeling toont inkomen-onder-grens aan via inkomensgegeven
-    als de aanvraag is ingediend door de persoon voor de regeling
-    en de regeling vereist inkomen-onder-grens met toetsparameters [J, G]
-    en de aanvraag vermeldt voor de persoon in J een inkomen van een bedrag eurocent
-    en het bedrag < G.
+% Dezelfde voorwaarden kunnen volgen uit een passende bevestiging.
+een aanvraag van een persoon toont ouder-dan-65 aan via bewijsbevestiging
+    als op een peildatum ligt de geboortedatumgrens op een grensdatum
+    en de controleur bevestigt dat de persoon bij de aanvraag op de peildatum ouder is dan 65.
 
-% Dezelfde deelvoorwaarde kan volgen uit een ingediend en bevestigd bewijs.
-een aanvraag van een persoon onder een regeling toont een voorwaarde aan via een bewijs
-    als de aanvraag is ingediend door de persoon voor de regeling
-    en de regeling vereist de voorwaarde met toetsparameters een parameters
-    en de aanvraag dient het bewijs in
-    en een controleur is onder de regeling toegelaten voor de voorwaarde
-    en de controleur bevestigt het bewijs voor de persoon bij de aanvraag onder de regeling voor de voorwaarde met toetsparameters de parameters.
+een aanvraag van een persoon toont inkomen-onder-grens aan via bewijsbevestiging
+    als voor een jaar ligt de inkomensgrens op een grens eurocent
+    en de controleur bevestigt dat de persoon bij de aanvraag over het jaar minder verdient dan de grens eurocent.
 
-een aanvraag van een persoon onder een regeling voldoet aan de voorwaarden voor de kortingspas
-    als de aanvraag van de persoon onder de regeling toont ouder-dan-65 aan via een leeftijdsgrond
-    en de aanvraag van de persoon onder de regeling toont inkomen-onder-grens aan via een inkomensgrond.
-
-een aanvraag van een persoon onder een regeling mist onderbouwing voor een voorwaarde
-    als de aanvraag is ingediend door de persoon voor de regeling
-    en de regeling vereist de voorwaarde met toetsparameters een parameters
-    en het is niet zo dat de aanvraag van de persoon onder de regeling toont de voorwaarde aan via een onderbouwing.
+% Deze testfeiten stellen de uitvoer van de externe controleur voor.
+de controleur bevestigt dat Bo bij aanvraag-Bo op 2026-07-01 ouder is dan 65.
+de controleur bevestigt dat Bo bij aanvraag-Bo over 2025 minder verdient dan 2000000 eurocent.
 
 scenario proefaanvragen is:
-
-    % Ada levert beide gegevens. Haar geboortedatum valt precies op de grens.
-    aanvraag-gegevens is ingediend door Ada voor Pas-2026.
-    aanvraag-gegevens vermeldt voor Ada als geboortedatum 1960-07-01.
-    aanvraag-gegevens vermeldt voor Ada in 2025 een inkomen van 1999999 eurocent.
-
-    % Bo deelt twee bewijsreferenties. Cato deelt een geboortedatum en bewijs.
-    aanvraag-bewijs is ingediend door Bo voor Pas-2026.
-    aanvraag-bewijs dient bewijs-Bo-leeftijd in.
-    aanvraag-bewijs dient bewijs-Bo-inkomen in.
-    aanvraag-gemengd is ingediend door Cato voor Pas-2026.
-    aanvraag-gemengd vermeldt voor Cato als geboortedatum 1959-04-04.
-    aanvraag-gemengd dient bewijs-Cato-inkomen in.
-
-    % De bewijsreferentie van Daan heeft geen verificatieverklaring.
-    aanvraag-onbevestigd is ingediend door Daan voor Pas-2026.
-    aanvraag-onbevestigd vermeldt voor Daan als geboortedatum 1958-09-10.
-    aanvraag-onbevestigd dient bewijs-Daan-inkomen in.
-
-    % Ook voor dezelfde persoon moet de verklaring bij de aanvraag horen.
-    aanvraag-hergebruik is ingediend door Bo voor Pas-2026.
-    aanvraag-hergebruik dient bewijs-Bo-leeftijd in.
-    aanvraag-hergebruik dient bewijs-Bo-inkomen in.
-
-    % Evi's bewijs hoort bij een ruimere grens. Fien gebruikt een controleur
-    % die voor de leeftijdstoets is toegelaten.
-    aanvraag-andere-grens is ingediend door Evi voor Pas-2026.
-    aanvraag-andere-grens vermeldt voor Evi als geboortedatum 1959-03-15.
-    aanvraag-andere-grens dient bewijs-Evi-ruim in.
-    aanvraag-onbevoegd is ingediend door Fien voor Pas-2026.
-    aanvraag-onbevoegd vermeldt voor Fien als geboortedatum 1959-05-15.
-    aanvraag-onbevoegd dient bewijs-Fien-inkomen in.
-
-    % Het inkomensbewijs noemt de aanvraag van Hana maar een andere persoon.
-    aanvraag-ander-persoon is ingediend door Hana voor Pas-2026.
-    aanvraag-ander-persoon vermeldt voor Hana als geboortedatum 1959-06-15.
-    aanvraag-ander-persoon dient bewijs-Iris-inkomen in.
-
-    % Op de peildatum is Gijs 65 en zijn inkomen is gelijk aan de grens.
-    aanvraag-grens is ingediend door Gijs voor Pas-2026.
-    aanvraag-grens vermeldt voor Gijs als geboortedatum 1960-07-02.
-    aanvraag-grens vermeldt voor Gijs in 2025 een inkomen van 2000000 eurocent.
+    aanvraag-Ada van Ada vermeldt geboortedatum 1959-04-04.
+    aanvraag-Ada van Ada vermeldt over 2025 een inkomen van 1800000 eurocent.
 
     onderbouwing verwacht antwoorden [
-        "aanvraag-gegevens van Ada onder Pas-2026 toont ouder-dan-65 aan via geboortedatum",
-        "aanvraag-gegevens van Ada onder Pas-2026 toont inkomen-onder-grens aan via inkomensgegeven",
-        "aanvraag-bewijs van Bo onder Pas-2026 toont ouder-dan-65 aan via bewijs-Bo-leeftijd",
-        "aanvraag-bewijs van Bo onder Pas-2026 toont inkomen-onder-grens aan via bewijs-Bo-inkomen",
-        "aanvraag-gemengd van Cato onder Pas-2026 toont ouder-dan-65 aan via geboortedatum",
-        "aanvraag-gemengd van Cato onder Pas-2026 toont inkomen-onder-grens aan via bewijs-Cato-inkomen",
-        "aanvraag-onbevestigd van Daan onder Pas-2026 toont ouder-dan-65 aan via geboortedatum",
-        "aanvraag-andere-grens van Evi onder Pas-2026 toont ouder-dan-65 aan via geboortedatum",
-        "aanvraag-onbevoegd van Fien onder Pas-2026 toont ouder-dan-65 aan via geboortedatum",
-        "aanvraag-ander-persoon van Hana onder Pas-2026 toont ouder-dan-65 aan via geboortedatum"].
+        "aanvraag-Ada van Ada toont ouder-dan-65 aan via geboortedatum",
+        "aanvraag-Ada van Ada toont inkomen-onder-grens aan via inkomensgegeven",
+        "aanvraag-Bo van Bo toont ouder-dan-65 aan via bewijsbevestiging",
+        "aanvraag-Bo van Bo toont inkomen-onder-grens aan via bewijsbevestiging"].
     kortingspas verwacht antwoorden [
-        "aanvraag-gegevens van Ada onder Pas-2026 voldoet aan de voorwaarden voor de kortingspas",
-        "aanvraag-bewijs van Bo onder Pas-2026 voldoet aan de voorwaarden voor de kortingspas",
-        "aanvraag-gemengd van Cato onder Pas-2026 voldoet aan de voorwaarden voor de kortingspas"].
-    ontbrekend verwacht antwoorden [
-        "aanvraag-onbevestigd van Daan onder Pas-2026 mist onderbouwing voor inkomen-onder-grens",
-        "aanvraag-hergebruik van Bo onder Pas-2026 mist onderbouwing voor ouder-dan-65",
-        "aanvraag-hergebruik van Bo onder Pas-2026 mist onderbouwing voor inkomen-onder-grens",
-        "aanvraag-andere-grens van Evi onder Pas-2026 mist onderbouwing voor inkomen-onder-grens",
-        "aanvraag-onbevoegd van Fien onder Pas-2026 mist onderbouwing voor inkomen-onder-grens",
-        "aanvraag-ander-persoon van Hana onder Pas-2026 mist onderbouwing voor inkomen-onder-grens",
-        "aanvraag-grens van Gijs onder Pas-2026 mist onderbouwing voor ouder-dan-65",
-        "aanvraag-grens van Gijs onder Pas-2026 mist onderbouwing voor inkomen-onder-grens"].
+        "aanvraag-Ada van Ada voldoet aan de voorwaarden voor de kortingspas",
+        "aanvraag-Bo van Bo voldoet aan de voorwaarden voor de kortingspas"].
 
 vraag onderbouwing is:
-    welke aanvraag van welke persoon onder welke regeling toont welke voorwaarde aan via welke onderbouwing.
+    welke aanvraag van welke persoon toont welke voorwaarde aan via welke onderbouwing.
 
 vraag kortingspas is:
-    welke aanvraag van welke persoon onder welke regeling voldoet aan de voorwaarden voor de kortingspas.
-
-vraag ontbrekend is:
-    welke aanvraag van welke persoon onder welke regeling mist onderbouwing voor welke voorwaarde.
+    welke aanvraag van welke persoon voldoet aan de voorwaarden voor de kortingspas.

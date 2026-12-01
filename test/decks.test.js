@@ -318,6 +318,22 @@ export const tests = {
       (source) => source.replace(`point(${oldX}, ${oldY})`, `point(${x}, ${y})`), "fit('demo', Slope, Intercept, R2)"),
     ["fit('demo', 1.4, 0.5, 0.98)"]);
   },
+
+  'the discount-pass deck requires a matching confirmation for Bo'() {
+    const name = 'deelvoorwaarden-bewijs-ln.ln';
+    const path = `examples/${name}`;
+    const source = read(name);
+    const confirmation = 'de controleur bevestigt dat Bo bij aanvraag-Bo over 2025 minder verdient dan 2000000 eurocent.';
+    const alternatives = ['', confirmation.replace('2025', '2024'),
+      confirmation.replace('2000000', '2100000'), confirmation.replace('aanvraag-Bo', 'andere-aanvraag')];
+    assert.ok(source.includes(confirmation));
+    for (const alternative of alternatives) {
+      const { code, stdout, stderr } = deckCommand([path], new Map([[path, source.replace(confirmation, alternative)]]));
+      assert.equal(code, 0, stderr);
+      assert.match(stdout, /^aanvraag-Ada van Ada voldoet aan de voorwaarden voor de kortingspas\.$/m);
+      assert.doesNotMatch(stdout, /^aanvraag-Bo van Bo voldoet aan de voorwaarden voor de kortingspas\.$/m);
+    }
+  },
 };
 
 for (const entry of MANIFEST) {

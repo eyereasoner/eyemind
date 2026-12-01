@@ -1,26 +1,9 @@
 % vraag onderbouwing bij scenario proefaanvragen
-aanvraag-gegevens van Ada onder Pas-2026 toont ouder-dan-65 aan via geboortedatum.
-aanvraag-gemengd van Cato onder Pas-2026 toont ouder-dan-65 aan via geboortedatum.
-aanvraag-onbevestigd van Daan onder Pas-2026 toont ouder-dan-65 aan via geboortedatum.
-aanvraag-andere-grens van Evi onder Pas-2026 toont ouder-dan-65 aan via geboortedatum.
-aanvraag-onbevoegd van Fien onder Pas-2026 toont ouder-dan-65 aan via geboortedatum.
-aanvraag-ander-persoon van Hana onder Pas-2026 toont ouder-dan-65 aan via geboortedatum.
-aanvraag-gegevens van Ada onder Pas-2026 toont inkomen-onder-grens aan via inkomensgegeven.
-aanvraag-bewijs van Bo onder Pas-2026 toont ouder-dan-65 aan via bewijs-Bo-leeftijd.
-aanvraag-bewijs van Bo onder Pas-2026 toont inkomen-onder-grens aan via bewijs-Bo-inkomen.
-aanvraag-gemengd van Cato onder Pas-2026 toont inkomen-onder-grens aan via bewijs-Cato-inkomen.
+aanvraag-Ada van Ada toont ouder-dan-65 aan via geboortedatum.
+aanvraag-Ada van Ada toont inkomen-onder-grens aan via inkomensgegeven.
+aanvraag-Bo van Bo toont ouder-dan-65 aan via bewijsbevestiging.
+aanvraag-Bo van Bo toont inkomen-onder-grens aan via bewijsbevestiging.
 
 % vraag kortingspas bij scenario proefaanvragen
-aanvraag-gegevens van Ada onder Pas-2026 voldoet aan de voorwaarden voor de kortingspas.
-aanvraag-gemengd van Cato onder Pas-2026 voldoet aan de voorwaarden voor de kortingspas.
-aanvraag-bewijs van Bo onder Pas-2026 voldoet aan de voorwaarden voor de kortingspas.
-
-% vraag ontbrekend bij scenario proefaanvragen
-aanvraag-onbevestigd van Daan onder Pas-2026 mist onderbouwing voor inkomen-onder-grens.
-aanvraag-hergebruik van Bo onder Pas-2026 mist onderbouwing voor ouder-dan-65.
-aanvraag-hergebruik van Bo onder Pas-2026 mist onderbouwing voor inkomen-onder-grens.
-aanvraag-andere-grens van Evi onder Pas-2026 mist onderbouwing voor inkomen-onder-grens.
-aanvraag-onbevoegd van Fien onder Pas-2026 mist onderbouwing voor inkomen-onder-grens.
-aanvraag-ander-persoon van Hana onder Pas-2026 mist onderbouwing voor inkomen-onder-grens.
-aanvraag-grens van Gijs onder Pas-2026 mist onderbouwing voor ouder-dan-65.
-aanvraag-grens van Gijs onder Pas-2026 mist onderbouwing voor inkomen-onder-grens.
+aanvraag-Ada van Ada voldoet aan de voorwaarden voor de kortingspas.
+aanvraag-Bo van Bo voldoet aan de voorwaarden voor de kortingspas.
