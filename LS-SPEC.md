@@ -2,7 +2,7 @@
 
 ```text
 Title:      The Logic Script (LS) Language and Proof Format
-Version:    eyemind 0.9.40
+Version:    eyemind 0.9.41
 ```
 
 This document specifies Logic Script (LS): the syntax and meaning of its
