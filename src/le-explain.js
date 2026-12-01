@@ -11,7 +11,7 @@ import { freshClause, variant } from './common.js';
 import { callQuestions } from './fidelity.js';
 import { answerHeading, leValue, sentence } from './le.js';
 import { checkProof, readProof } from './proof.js';
-import { Env, EyemindError, Struct, Var, copyResolved, deref, freshTerm, key, unify } from './terms.js';
+import { Env, EyemindError, Struct, Var, copyResolved, deref, freshTerm, isAnonymous, key, unify, variables } from './terms.js';
 import { write } from './writer.js';
 
 const ANSWER = 'le:answer';
@@ -145,7 +145,7 @@ class Explainer {
         if (variant(copyResolved(call, env)) === variant(goal)) return null;
         continue;
       }
-      const found = this.first(body, env, names, () => variant(copyResolved(call, env)) === variant(goal));
+      const found = this.first(clause, body, env, names, () => variant(copyResolved(call, env)) === variant(goal));
       if (found) return found;
     }
     return null;
@@ -164,16 +164,16 @@ class Explainer {
       const [name, value] = pair instanceof Struct ? pair.args : pair;
       if (names.has(name) && !unify(names.get(name), freshTerm(value, `bound${this.serial}`), env)) return null;
     }
-    return this.first(body, env, names, () => true);
+    return this.first(clause, body, env, names, () => true);
   }
 
   // The conditions of the first solution of a body that passes accept, or
   // null; each is written while its bindings hold.
-  first(body, env, names, accept) {
+  first(clause, body, env, names, accept) {
     const path = [];
     try {
       for (const _ of this.all(body, 0, env, path)) { // eslint-disable-line no-unused-vars
-        if (accept()) return this.describe(path, env, names);
+        if (accept()) return this.describe(clause, path, env, names);
       }
     } catch (error) {
       // A goal the proof's tables cannot settle leaves the goal unexplained.
@@ -221,8 +221,8 @@ class Explainer {
 
   // The solved conditions in English. A helper that computes a value for a
   // later condition, such as a collection for its sum, is written there.
-  describe(path, env, names) {
-    const writer = new Writer(this.compiled, env, names, this.dutch);
+  describe(clause, path, env, names) {
+    const writer = new Writer(this.compiled, env, names, this.dutch, clause);
     const conditions = [];
     for (const goal of path) {
       const goalKey = key(goal);
@@ -247,25 +247,39 @@ const PRIMITIVE_WORDS = new Set(['not', 'findall', 'findall_sorted', 'is', 'comp
 // charge" the first time, "the charge" after; an anonymous one as the noun of
 // its template's place.
 class Writer {
-  constructor(compiled, env, names, dutch) {
+  constructor(compiled, env, names, dutch, clause) {
     this.compiled = compiled;
     this.env = env;
     this.dutch = dutch;
     this.and = dutch ? 'en' : 'and';
     this.names = new Map([...names].map(([name, variable]) => [variable, name]));
+    this.wording = new Map();
+    if (compiled.variableWording && [...names.values()].some(isAnonymous)) {
+      // The proof uses the anonymous LS names. Recover the wording from
+      // this clause's source variables, by the names used to rename it apart.
+      const original = variables(clause.head);
+      for (const goal of clause.body) variables(goal, original);
+      for (const [name, variable] of original) {
+        const wording = isAnonymous(variable) && compiled.variableWording.get(variable);
+        if (wording) this.wording.set(name, wording);
+      }
+    }
     this.pending = new Map();
     this.seen = new Set();
   }
 
   phrase(variable, noun = null) {
     const name = this.names.get(variable);
+    const wording = this.wording.get(name);
     // A variable named by an id, such as T, is written as its id.
+    if (wording?.id) return wording.id;
     if (name && ID.test(name)) return name;
-    const words = name && !name.startsWith('_') && !name.endsWith('_')
-      ? name.replace(/([a-z0-9])([A-Z])/g, '$1 $2').toLowerCase() : noun ?? (this.dutch ? 'zaak' : 'something');
-    if (this.seen.has(variable)) return `${this.dutch ? 'de' : 'the'} ${words}`;
+    const words = wording?.noun ?? (name && !name.startsWith('_') && !name.endsWith('_')
+      ? name.replace(/([a-z0-9])([A-Z])/g, '$1 $2').toLowerCase() : noun ?? (this.dutch ? 'zaak' : 'something'));
+    if (this.seen.has(variable)) return `${wording?.definite ?? (this.dutch ? 'de' : 'the')} ${words}`;
     this.seen.add(variable);
     if (this.dutch) return `een ${words}`;
+    if (wording?.article === 'a' || wording?.article === 'an') return `${wording.article} ${words}`;
     return /^[aeiou]/.test(words) ? `an ${words}` : `a ${words}`;
   }
 
@@ -287,6 +301,8 @@ class Writer {
       const bound = term.name === 'min' ? 'minimum' : 'maximum';
       return `${this.dutch ? `het ${bound} van` : `the ${bound} of`} ${this.value(term.args[0])} ${this.and} ${this.value(term.args[1])}`;
     }
+    if (term instanceof Struct && term.name === 'neg' && term.args.length === 1) return `-${this.value(term.args[0], null, 4)}`;
+    if (term instanceof Struct && term.name === 'round') return `round(${term.args.map((arg) => this.value(arg)).join(', ')})`;
     if (term instanceof Struct && this.template(term)) return this.relation(term);
     return leValue(copyResolved(term, this.env), this.compiled.templates);
   }
@@ -317,7 +333,9 @@ class Writer {
   // A condition as a sentence, or null when it only computes a value that a
   // later condition writes.
   condition(goal) {
-    const { name, args } = goal;
+    let { name, args } = goal;
+    if (name === 'le:is') name = 'is';
+    if (name === 'le:numeric_compare') [name, ...args] = args;
     if (name === 'not' && args.length === 1) {
       const inner = this.conjunction(args[0]);
       return inner === null ? null : `${this.dutch ? 'het is niet zo dat' : 'it is not the case that'} ${inner}`;
@@ -335,7 +353,9 @@ class Writer {
       const list = deref(args[2], this.env);
       const item = deref(args[0], this.env);
       const named = item instanceof Var ? this.names.get(item) : undefined;
-      const each = named === undefined ? null : ID.test(named) ? named : named.replace(/([a-z0-9])([A-Z])/g, '$1 $2').toLowerCase();
+      const wording = this.wording.get(named);
+      const each = wording?.id ?? wording?.noun ??
+        (named === undefined ? null : ID.test(named) ? named : named.replace(/([a-z0-9])([A-Z])/g, '$1 $2').toLowerCase());
       if (item instanceof Var) this.seen.add(item);
       const such = `${this.dutch ? 'elke' : 'each'} ${each ?? this.value(item)} ${this.dutch ? 'waarvoor' : 'such that'} ${this.conjunction(args[1])}`;
       this.pending.set(args[2] instanceof Var ? args[2] : list, { such });

@@ -177,14 +177,27 @@ Een voorwaarde mag een vergelijking bevatten met `=`, `==`, `!=`,
 waarde, variabele of formule staan. Een formule gebruikt `+`, `-`, `*`,
 `/`, `//`, `mod`, haakjes en de functies `ceiling`, `floor`, `round`,
 `truncate`, `integer`, `abs` en `sqrt`. `/` levert een geheel getal
-bij een exacte deling van gehele getallen en anders een drijvendekommagetal.
-`//` rondt de deling naar beneden af.
+bij een exacte deling van twee gehele getallen en een drijvendekommagetal
+als die deling niet exact is. Met een decimaal getal rekent de deling
+decimaal. `//` rondt de deling naar beneden af.
 
 In formules ondersteunt eyemind ook de namen en aantallen argumenten van de
 [rekenfuncties van Logic Script](https://eyereasoner.github.io/eyemind/LS-SPEC#52-functions-and-arities),
 met minstens één argument per aanroep. `log(X)` geeft de natuurlijke
-logaritme, `log(X, B)` gebruikt grondtal `B` en `div(X, Y)` geeft
-altijd een drijvendekommagetal.
+logaritme en `log(X, B)` gebruikt grondtal `B`.
+
+Een getal met een decimaalpunt zonder exponent, of een RDF-waarde van
+het type `xsd:decimal`, is exact. Daardoor geeft `0.1 + 0.2` precies
+`0.3`. Wetenschappelijke notatie, `float(X)`, `xsd:float` en
+`xsd:double` leveren binaire drijvendekommagetallen.
+
+`round(X)` rondt een decimaal getal af op een geheel getal. Met
+`round(X, 2)` kies je twee decimalen. Op een halve stap gaat de
+afronding van nul weg. De optionele derde parameter kiest de regel.
+`half_up` rondt op een halve stap van nul weg, `half_even` naar het even
+getal, `down` naar nul en `up` van nul weg. Zo geeft
+`round(-1.005, 2, half_up)` de waarde `-1.01`. Binaire
+drijvendekommagetallen ronden standaard op een halve stap naar even af.
 
 | Ingebouwde formulering | Betekenis |
 | --- | --- |
@@ -439,8 +452,10 @@ gevonden antwoorden, volgt een regel die begint met `% afwijking:`.
 | `--prove-and-check` | Maakt een bewijs en schrijft het controlerapport. |
 
 De uitleg volgt de afleiding in het bewijs. Een regel die een voorwaarde
-afleidt, kan haar verder toelichten. Waar een eindfeit is bereikt, stopt
-de inspringing. `--explain` is een eigen uitvoermodus, net als `--proof`
+afleidt, kan haar verder toelichten. Binnen een ontkenning behoudt
+een open variabele haar formulering uit de regel, zoals `een einddatum`
+en daarna `de einddatum`, of haar naam, zoals `E`. Bij een eindfeit
+stopt de inspringing. `--explain` is een eigen uitvoermodus, net als `--proof`
 en `--check-proof`. De bewijscontrole bevestigt de antwoorden onder de
 ingevoerde feiten en regels. Of die feiten en regels de bedoelde praktijk
 weergeven, beoordelen de mensen die het programma opstellen.

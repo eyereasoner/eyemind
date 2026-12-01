@@ -261,6 +261,7 @@ export const TESTS = new Map([
   ['true/0', () => true],
   ['fail/0', () => false],
   ['false/0', () => false],
+  ['raise_error/1', (args, resolved) => { throw new EyemindError(text('raise_error/1', resolved[0])); }],
   ['unify/2', (args, resolved, env, bind) => bind(args[0], args[1])],
   ['not_unify/2', notUnify],
   ['identical/2', (args, resolved, env) => same(args, env)],

@@ -537,6 +537,7 @@ primitive called outside its patterns raises an error.
 | Primitive | Pattern | Meaning |
 | --- | --- | --- |
 | `'true'`, `'fail'`, `'false'` | | Succeeds; fails; fails. |
+| `raise_error(+Text)` | | Raises a reasoning error with the atom `Text` as its message. |
 | `unify(?X, ?Y)` | | Unifies `X` and `Y`. |
 | `not_unify(@X, @Y)` | | Succeeds, binding nothing, when `X` and `Y` do not unify. |
 | `identical(@X, @Y)` | | `X` and `Y` are identical. |
@@ -650,7 +651,7 @@ inclusive range. Function names are written as calls, for example
 | `neg`, `pos` | 1 | Numeric negation, identity. |
 | `abs` | 1 | Absolute value. |
 | `min`, `max` | 2 or more | Least or greatest argument. |
-| `round` | 1 or 2 | Round half to even, optionally to an integer decimal-place count. |
+| `round` | 1, 2 or 3 | Round to an optional integer decimal-place count, with an optional rounding mode. |
 | `int`, `trunc`, `floor`, `ceil` | 1 | Integer conversion: toward zero, toward zero, down, up. |
 | `float` | 1 | Conversion to binary64. |
 | `sqrt`, `isqrt` | 1 | Square root as a float; floor square root of a nonnegative integer. |
@@ -684,8 +685,12 @@ implicitly makes an integer and a float unify.
 their exact quotient once to the nearest binary64 value, with halfway cases
 rounded to even, including in the subnormal range. Underflow to zero keeps
 the sign, and a zero quotient has the sign binary64 division gives it:
-`div(0, -5)` is `-0.0`. `sqrt(-0.0)` is `-0.0`. `round(X)` gives an integer; `round(X, Digits)` rounds to the
-specified number of decimal places. Float spelling is defined in [Section 9.2](#92-canonical-atoms-numbers-variables-and-lists).
+`div(0, -5)` is `-0.0`. `sqrt(-0.0)` is `-0.0`. `round(X)` gives an integer.
+`round(X, Digits)` rounds the exact value of `X` to an integer number of
+decimal places. Both round halfway cases to even. The optional third
+argument is an atom. `'half_even'` keeps that policy, `'half_up'` rounds
+halfway cases away from zero, `'down'` rounds toward zero, and `'up'` rounds
+away from zero. Float spelling is defined in [Section 9.2](#92-canonical-atoms-numbers-variables-and-lists).
 
 Numeric comparison is exact across integers and floats. Bitwise operations
 use unbounded two's-complement integers.

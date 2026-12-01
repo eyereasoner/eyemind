@@ -56,7 +56,7 @@ function intTrueDivide(a, b) {
   const spacing = Math.max(exponent - 52, -1074);
   const numerator = spacing < 0 ? a << BigInt(-spacing) : a;
   const denominator = spacing > 0 ? b << BigInt(spacing) : b;
-  const significand = roundHalfEven(numerator, denominator);
+  const significand = roundQuotient(numerator, denominator, 'half_even');
   const result = Number(significand) * 2 ** spacing;
   if (!Number.isFinite(result)) throw new Problem('integer division result too large for a float');
   return negative ? -result : result;
@@ -197,31 +197,34 @@ function exactParts(x) {
   return [mantissa, exponent];
 }
 
-function roundHalfEven(numerator, denominator) {
-  // numerator / denominator rounded half to even; denominator > 0.
-  let q = numerator / denominator;
-  let r = numerator % denominator;
-  if (r < 0n) {
-    q -= 1n;
-    r += denominator;
+export const ROUNDING_MODES = new Set(['half_up', 'half_even', 'down', 'up']);
+
+function roundQuotient(numerator, denominator, mode) {
+  const negative = numerator < 0n, magnitude = negative ? -numerator : numerator;
+  const quotient = magnitude / denominator, remainder = magnitude % denominator;
+  const twice = remainder * 2n;
+  let increase = false;
+  if (mode === 'up') increase = remainder !== 0n;
+  if (mode === 'half_up' || mode === 'half_even') {
+    increase = twice > denominator || (twice === denominator && (mode === 'half_up' || quotient % 2n === 1n));
   }
-  const twice = r * 2n;
-  if (twice > denominator || (twice === denominator && (q & 1n) === 1n)) q += 1n;
-  return q;
+  const rounded = increase ? quotient + 1n : quotient;
+  return negative ? -rounded : rounded;
 }
 
-function round(x, digits) {
+function round(x, digits, mode = 'half_even') {
+  if (!ROUNDING_MODES.has(mode)) throw new Problem('needs one of half_up, half_even, down or up as its third argument');
   if (digits === undefined) {
     if (isInt(x)) return x;
     const [mantissa, exponent] = exactParts(x);
     if (exponent >= 0) return mantissa << BigInt(exponent);
-    return roundHalfEven(mantissa, 1n << BigInt(-exponent));
+    return roundQuotient(mantissa, 1n << BigInt(-exponent), mode);
   }
   if (!isInt(digits)) throw new Problem('round needs an integer number of digits');
   if (isInt(x)) {
     if (digits >= 0n) return x;
     const unit = 10n ** -digits;
-    return roundHalfEven(x, unit) * unit;
+    return roundQuotient(x, unit, mode) * unit;
   }
   if (digits > 400n) return x;
   if (digits < -400n) return x < 0 || Object.is(x, -0) ? -0 : 0;
@@ -232,7 +235,7 @@ function round(x, digits) {
   else denominator <<= BigInt(-exponent);
   if (digits >= 0n) numerator *= 10n ** digits;
   else denominator *= 10n ** -digits;
-  const rounded = roundHalfEven(numerator, denominator);
+  const rounded = roundQuotient(numerator, denominator, mode);
   let result = digits >= 0n ? Number(`${rounded}e-${digits}`) : Number(`${rounded}e${-digits}`);
   if (result === 0 && (x < 0 || Object.is(x, -0))) result = -0;
   if (!Number.isFinite(result)) throw new Problem('rounded value too large');
@@ -358,7 +361,7 @@ const FUNCTIONS = {
 };
 // How many arguments each function takes: a number, or [least, most].
 const ARITIES = {
-  abs: 1, min: [2, Infinity], max: [2, Infinity], round: [1, 2], int: 1, float: 1, pow: 2,
+  abs: 1, min: [2, Infinity], max: [2, Infinity], round: [1, 3], int: 1, float: 1, pow: 2,
   gcd: [0, Infinity], lcm: [0, Infinity], floor: 1, ceil: 1, trunc: 1, sqrt: 1, isqrt: 1, exp: 1,
   log: [1, 2], log2: 1, log10: 1, sin: 1, cos: 1, tan: 1, asin: 1, acos: 1, atan: 1, atan2: 2,
   sinh: 1, cosh: 1, tanh: 1, hypot: [0, Infinity], degrees: 1, radians: 1, fmod: 2, copysign: 2,
@@ -391,7 +394,7 @@ export function evaluate(term, env) {
     if (Object.hasOwn(CONSTANTS, term)) return CONSTANTS[term];
     throw new EyemindError(`'${term}' is not an arithmetic value`);
   }
-  const values = term.args.map((arg) => evaluate(arg, env));
+  const values = term.args.map((arg, i) => term.name === 'round' && i === 2 ? deref(arg, env) : evaluate(arg, env));
   return apply(term.name, values);
 }
 

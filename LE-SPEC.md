@@ -290,8 +290,9 @@ LE runs a rule top-down, so a negation or a collection may reach the rule's own
 relation, through other rules, as long as the data never closes the cycle. LS
 stratifies statically, so eyemind unfolds such a group of relations into eight
 levels: a negation or collection at level k calls level k + 1, a relation of
-its own, `NAME#k`. The answers are exact up to eight levels; a program that
-needs more stops with an error that says so.
+its own, `NAME#k`. If a run reaches the limit, it reports an unstratified
+negation or collection dependency and gives the templates and source lines
+of the rules involved.
 
 `C according to S`, written at the end of a condition or on a line indented
 below it, is LE2's source-scoped proof: C must follow from the knowledge base
@@ -335,17 +336,30 @@ above, such as `the gain = the proceeds - the cost base`.
 | `A \== B` | `not_identical(A, B)` |
 | `<`, `>`, `<=` or `=<`, `>=`, and `is less than`, `is greater than`, `is less than or equal to`, `is greater than or equal to`, `is less or equal to`, `is greater or equal to` | `lt`, `gt`, `le`, `ge` |
 
-`/` divides as Prolog does: integers that divide give an integer, other
-operands a float. `//` is floor division. LE1's `A is B` equates or evaluates
-as `=` does when a side is a variable or a formula; between two names no
-template matches.
+`/` gives an integer when two integers divide exactly and a float when they
+do not. Dividing a decimal uses decimal arithmetic. `//` is floor division.
+LE1's `A is B` equates or evaluates as `=` does when a side is a variable
+or a formula. It requires a matching template between two names.
 
 In a formula, eyemind also accepts the names and positive arities of the
 [Logic Script arithmetic functions](https://eyereasoner.github.io/eyemind/LS-SPEC#52-functions-and-arities).
-Infix operators and the LE function spellings retain their meanings. For
-example, `div(4, 2)` returns a float, `log(X)` takes the natural logarithm,
+For example, `div(4, 2)` returns a float, `log(X)` takes the natural logarithm,
 `log(X, B)` uses base `B`, and `hypot(X, Y, Z)` takes three arguments.
-The calls use the numeric results and domain rules of LS arithmetic.
+Literals with a decimal point and no exponent are exact decimals.
+Addition, subtraction, multiplication and comparison preserve decimal
+precision. Division is exact when its decimal expansion terminates.
+Repeating quotients use the SPARQL RL precision policy of at least 34
+significant digits with ties to even. Scientific notation and `float(X)`
+produce binary64 values. Mixing a decimal with a binary float uses binary
+arithmetic. Functions such as `sqrt` and `log` use binary64.
+
+`round(X)` rounds a decimal to an integer with ties away from zero.
+`round(X, Digits)` rounds a decimal to that many places. A negative
+precision rounds to tens, hundreds, and so on. An optional mode selects
+`half_up` for ties away from zero, `half_even` for ties to even, `down`
+for toward zero or `up` for away from zero. For example,
+`round(-1.005, 2, half_up)` gives `-1.01`. Rounding a binary float defaults
+to the Logic Script policy of ties to even.
 
 | Built-in template | LS |
 | --- | --- |
@@ -476,9 +490,10 @@ In a document that declares prefixes, a word such as `ex:hr`, a declared
 prefix, `:` and a local name with no space, is the IRI `iri('...')`; a prefix
 that is not declared is an error. Web addresses remain names, as in LE2. RDF
 values become LE values: an IRI is an IRI, a string or a language-tagged
-string is its text, an `xsd:date` is a date, an integer type is an integer
-and `xsd:decimal`, `xsd:double` and `xsd:float` are floats. Blank nodes and
-other literals stay the terms of the RDF reader. An answer writes an IRI as
+string is its text, an `xsd:date` is a date, an integer type is an integer,
+`xsd:decimal` is an exact decimal, and `xsd:double` and `xsd:float` are
+binary floats. Blank nodes and other literals stay the terms of the RDF
+reader. An answer writes an IRI as
 a prefixed name with the longest declared prefix whose remainder is a local
 name, or as the IRI.
 
@@ -602,7 +617,9 @@ through its template, with the values of that solution:
   `the thing`, or the noun of its place when it had none, as in `an article`;
   a variable named by an id is the id;
 - a negation is `it is not the case that` and the sentence it denies; it rests
-  on the complete tables of the proof, and has no derivation of its own;
+  on the complete tables of the proof, and has no derivation of its own.
+  An open variable inside it keeps its source wording, as in `an end date`
+  and then `the end date`, or its explicit id, such as `E`.
 - an aggregate gives its value, its condition and the values it collected, after
   `namely`;
 - a comparison of dates is `is before`, `is after` or `is the same day as`, a

@@ -355,6 +355,31 @@ query glad is: which minimal change to the scenario makes it the case that alice
     assert.doesNotMatch(output(`the templates are: *a number* is a third.\nthe knowledge base k includes:\na number N is a third if N = 1 / 3.\nscenario s is:\n    q expects answers ["0.33 is a third"].\nquery q is: which number is a third.`), /not as expected/);
   },
 
+  'an exhausted negation cycle names the rules that recurse through negation'() {
+    const text = `the templates are:
+    *a person* is x,
+    *a person* is y,
+    *a person* is assessed.
+
+the knowledge base k includes:
+    a person is x if the person is assessed and it is not the case that the person is y.
+    a person is y if the person is assessed and it is not the case that the person is x.
+
+scenario s is:
+    ann is assessed.
+
+query q is:
+    which person is x.`;
+    const loaded = compileLe([[text, 'cycle.le']]);
+    const error = errorOf(() => run(loaded.program));
+    assert.match(error, /^unstratified negation or collection dependency \(exceeded 8 levels\)/);
+    assert.match(error, /"a person is x" \(cycle\.le:7\)/);
+    assert.match(error, /"a person is y" \(cycle\.le:8\)/);
+    // The exported LS program raises the same diagnostic.
+    assert.equal(errorOf(() => run(loadText(loaded.text))), error);
+    assert.equal(output(text.replace('ann is assessed.', '')), '% query q with scenario s\n% no answers\n');
+  },
+
   'rule labels, sections, constants, explicit variables and a lone which'() {
     const text = `the templates are:
     *a person* pays *an amount*,
@@ -536,6 +561,37 @@ query q is: which thing is wet.`), '')), /does not explain answers that rest on 
     assert.match(cli(['--explain', '--proof', 'examples/socrates-le.le']).stderr, /cannot be combined with --proof/);
   },
 
+  'explanations keep the wording of variables left open in a negation'() {
+    const text = document(`    *a regulation* applies from *a date*,
+    *a regulation* applies until *a date*,
+    *a regulation* is in force on *a date*.`, `
+regulation-A applies from 2000-01-01.
+regulation-A applies until 2027-12-31.
+
+a regulation is in force on a reference date
+    if the regulation applies from a start date
+    and the reference date is after or equal to the start date
+    and it is not the case that
+        the regulation applies until an end date
+        and the reference date is after the end date.`, 'which regulation is in force on 2026-12-01.');
+    const explain = (source) => {
+      const loaded = compile(source);
+      return explainLe(loaded, run(loaded.program, { proof: true }).proof).trimEnd().split('\n');
+    };
+    const negation = '    and it is not the case that regulation-A applies until ';
+    assert.equal(explain(text).at(-1), `${negation}an end date and 2026-12-01 is after the end date.`);
+    const explicit = text.replace('an end date', 'an end date E').replace('after the end date', 'after E');
+    assert.equal(explain(explicit).at(-1), `${negation}E and 2026-12-01 is after E.`);
+    const hour = text.replace('an end date', 'an hour of repeal').replace('the end date', 'the hour of repeal');
+    assert.equal(explain(hour).at(-1), `${negation}an hour of repeal and 2026-12-01 is after the hour of repeal.`);
+    // The guard also renames a variable when the rule binds it only later.
+    const guarded = text.replace('after the end date.', 'after the end date\n    and the regulation applies until the end date.');
+    assert.deepEqual(explain(guarded).slice(-2), [
+      `${negation}an end date and 2026-12-01 is after the end date`,
+      '    and regulation-A applies until 2027-12-31.',
+    ]);
+  },
+
   'web addresses, dates with a time and names with words in brackets are names'() {
     const templates = '*a dataset* is described at *a location*,\n*a dataset* has version *a version*,\n*a code* is a label for *a description*.';
     const facts = 'banks is described at https://example.org/data::banks/about.\n'
@@ -690,11 +746,37 @@ ex:b ex:worth 1 ; ex:unbound ex:c .`;
       '% query valued with scenario s', 'ex:a is valued.', '',
       '% query kinds with scenario s', 'ex:a is a ex:Item.', ''].join('\n'));
     // The triples are facts of the compiled program in the scenario.
-    assert.ok(loaded.text.includes('fact(struct("is_worth", "s", struct("iri", "https://example.org/a"), float(2.5)))'));
+    assert.ok(loaded.text.includes('fact(struct("is_worth", "s", struct("iri", "https://example.org/a"), struct("decimal", 25n, 1n)))'));
     assert.equal(checkProof(loaded.program, result.proof).valid, true);
     const forged = result.proof.replaceAll("'hello'", "'goodbye'");
     assert.notEqual(forged, result.proof);
     assert.equal(checkProof(loaded.program, forged).valid, false);
+  },
+
+  'RDF decimals retain their digits and explicit floats retain binary arithmetic'() {
+    const text = `the prefixes are:
+    ex is https://example.org/.
+the templates are:
+    *a record* has *an amount*,
+    *a record* totals *an amount*.
+the RDF properties are:
+    *a record* has *an amount* is ex:amount.
+the knowledge base k includes:
+    explicit has float(0.1).
+    exponent has 1e-1.
+    a record totals R if the record has A and R = A + 0.2.
+query totals is: which record totals which amount.`;
+    const data = `@prefix ex: <https://example.org/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+ex:decimal ex:amount "0.1"^^xsd:decimal .
+ex:large ex:amount "9007199254740993.01"^^xsd:decimal .
+ex:binary ex:amount "0.1"^^xsd:double .`;
+    const loaded = loadInputs([[text, 'amounts.le'], [data, 'amounts.ttl']]);
+    const result = run(loaded.program, { proof: true });
+    assert.equal(writeLe(result, loaded), '% query totals\nexplicit totals 0.30000000000000004.\nexponent totals 0.30000000000000004.\nex:decimal totals 0.3.\n' +
+      'ex:large totals 9007199254740993.21.\nex:binary totals 0.30000000000000004.\n');
+    assert.equal(checkProof(loaded.program, result.proof).valid, true);
+    assert.deepEqual(run(loadText(loaded.text)).answers, result.answers);
   },
 
   'RDF bindings, prefixes and message logs are checked before any data is read'() {

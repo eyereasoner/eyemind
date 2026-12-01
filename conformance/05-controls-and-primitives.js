@@ -1552,6 +1552,15 @@ conformance('error: eq given an atom that is not an arithmetic constant', [
   stdout([]),
 ])
 
+conformance('raise_error reports the given text even under negation', [
+  spec('4.3'),
+  args('--goal "not(raise_error(\'dependency cycle\'))"'),
+  exit(1),
+  stderr(prefix('eyemind: dependency cycle')),
+  stdin([]),
+  stdout([]),
+])
+
 conformance('error: ne given an unbound variable', [
   spec('4.3'),
   args('--goal "ne(X, 1)"'),

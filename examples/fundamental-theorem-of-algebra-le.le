@@ -90,7 +90,7 @@ Z converges for coefficients L within squared residual T in at most N steps to Z
     and A * A + B * B > T
     and dividing Q by the linear factor for [X, Y] gives quotient H and remainder [C, D]
     and S = C * C + D * D
-    and S > 0.0
+    and S > 0e0
     and U = X - (A * C + B * D) / S
     and V = Y - (B * C - A * D) / S
     and M = N - 1
@@ -100,15 +100,15 @@ Z converges for coefficients L within squared residual T in at most N steps to Z
 % squared residual bounds the modulus of P(Z) without taking a square root.
 P has approximate root W with residual at most T
     if P has floating-point coefficients L
-    and Z is in [[-1.0, -1.0], [-1.0, 1.0], [1.0, -1.0], [1.0, 1.0]]
-    and T = 0.000000000001
+    and Z is in [[-1e0, -1e0], [-1e0, 1e0], [1e0, -1e0], [1e0, 1e0]]
+    and T = 1e-12
     and S = T * T
     and Z converges for coefficients L within squared residual S in at most 12 steps to W.
 
 scenario polynomials is:
     quartic has coefficients [[1, 0], [0, 0], [0, 0], [0, 0], [4, 0]].
     sextic has coefficients [[2, 0], [-6, -2], [10, 0], [-14, 2], [8, -4], [-4, 4], [0, 0]].
-    floating quartic has floating-point coefficients [[1.0, 0.0], [0.0, 0.0], [0.0, 0.0], [0.0, 0.0], [0.5, 0.0]].
+    floating quartic has floating-point coefficients [[1e0, 0e0], [0e0, 0e0], [0e0, 0e0], [0e0, 0e0], [5e-1, 0e0]].
     roots expects answers [
         "quartic has root [-1, -1] with multiplicity 1",
         "quartic has root [-1, 1] with multiplicity 1",

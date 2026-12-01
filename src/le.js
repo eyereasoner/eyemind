@@ -11,9 +11,10 @@
 // holds in every scenario, a scenario's facts only in that one, so a single
 // program answers every query in every scenario.
 import { PRIMITIVE_KEYS } from './builtins.js';
-import { isArithmeticFunction, takes } from './arith.js';
+import { ROUNDING_MODES, isArithmeticFunction, takes } from './arith.js';
 import { CONTROL_KEYS, Program, RESERVED_KEYS, Source } from './program.js';
 import { loadText } from './lang.js';
+import { decimalGoal, decimalTerm, decimalText, leDecimalRules, matchesDecimal, usesDecimals } from './le-decimal.js';
 import { DEFAULT_GRAPH } from './rdf.js';
 import { readTerm } from './reader.js';
 import { EMPTY, EyemindError, Struct, Var, conjunction, listFromItems } from './terms.js';
@@ -135,7 +136,7 @@ const LOCAL_NAME = /^[\p{L}\p{N}_](?:[\p{L}\p{N}_.-]*[\p{L}\p{N}_-])?$/u;
 const PREFIXES_SECTION = /^[ \t]*the[ \t]+prefixes[ \t]+are[ \t]*:/im;
 const LN_PREFIXES_SECTION = /^[ \t]*de[ \t]+prefixen[ \t]+zijn[ \t]*:/im;
 // Numbers may group thousands with commas, as in 1,000,000.
-const NUMBER = /^(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?(?:[eE][+-]?\d+)?(?![\p{L}\p{N}_])/u;
+const NUMBER = /^(?:(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?|\.\d+)(?:[eE][+-]?\d+)?(?![\p{L}\p{N}_])/u;
 const SYMBOLS = ['\\==', '>=', '=<', '<=', '==', '!=', '\\=', '//'];
 
 // Tokens carry their line, the indentation of that line (a tab counts four
@@ -176,12 +177,12 @@ function tokenize(text, file, prefixed = false, dutch = false) {
     } else if (DATE.test(tail)) {
       const [raw, y, m, d] = DATE.exec(tail);
       token = { text: raw, kind: 'date', value: [BigInt(y), BigInt(m), BigInt(d)] };
-    } else if (WORD.test(tail)) {
-      token = { text: WORD.exec(tail)[0], kind: 'word' };
     } else if (NUMBER.test(tail)) {
       const raw = NUMBER.exec(tail)[0];
       const digits = raw.replaceAll(',', '');
-      token = { text: raw, kind: 'number', value: /[.eE]/.test(digits) ? Number(digits) : BigInt(digits) };
+      token = { text: raw, kind: 'number', value: /[eE]/.test(digits) ? Number(digits) : digits.includes('.') ? decimalTerm(digits) : BigInt(digits) };
+    } else if (WORD.test(tail)) {
+      token = { text: WORD.exec(tail)[0], kind: 'word' };
     } else {
       const symbol = SYMBOLS.find((s) => tail.startsWith(s)) ?? c;
       token = { text: symbol, kind: 'punct' };
@@ -393,29 +394,34 @@ const BARE_ID = /^[A-Z][0-9]*$/;
 // The variables of one clause, by the phrase that introduced them and by
 // their id. A scope can be saved and restored while conditions are tried.
 class Scope {
-  constructor() {
+  constructor(variableWording = null) {
     this.names = new Map();
     this.used = new Set(['Scenario']);
     this.marks = [];
+    this.variableWording = variableWording;
+    this.definites = [];
     // The goals that function calls in the condition being read need first,
     // and the calls made so far, so that one call is asked once.
     this.pre = [];
     this.calls = new Map();
   }
 
-  save() { return [new Map(this.names), new Set(this.used), this.marks.length, this.pre.length, new Map(this.calls)]; }
-  restore([names, used, marks, pre, calls]) {
+  save() { return [new Map(this.names), new Set(this.used), this.marks.length, this.pre.length, new Map(this.calls), this.definites.length]; }
+  restore([names, used, marks, pre, calls, definites]) {
     this.names = names; this.used = used; this.marks.length = marks; this.pre.length = pre; this.calls = calls;
+    this.definites.length = definites;
   }
 
   // A name's underscores are spaces, as LE2 reads them: the phrase
   // "Sales Associates" refers to "a Sales_Associates".
-  find(words) {
-    return this.names.get(key(words)) ??
+  find(words, definite = null) {
+    const variable = this.names.get(key(words)) ??
       (words.length === 1 ? this.names.get(`#${words[0].text}`) : undefined);
+    if (variable && definite) this.definites.push([variable, definite]);
+    return variable;
   }
 
-  introduce(words) {
+  introduce(words, article = null) {
     const existing = this.find(words);
     if (existing) return existing;
     // After a type, LE2 also reads a short capitalized word as the id, as in
@@ -428,6 +434,7 @@ class Scope {
     for (let n = 2; this.used.has(name); n++) name = `${base}${n}`;
     this.used.add(name);
     const variable = new Var(name);
+    this.variableWording?.set(variable, { id, noun: phrase(words), article });
     this.names.set(key(words), variable);
     if (id) this.names.set(`#${id}`, variable);
     return variable;
@@ -473,7 +480,17 @@ class Compiler {
     if (tokens.length === 1 && (first.kind === 'string' || first.kind === 'value')) return first.value;
     if (tokens.length === 1 && first.kind === 'date') return st('date', ...first.value);
     if (tokens.length === 1 && first.kind === 'number') return first.value;
-    if (tokens.length === 2 && first.text === '-' && tokens[1].kind === 'number') return -tokens[1].value;
+    if (tokens.length === 2 && first.text === '-' && tokens[1].kind === 'number') {
+      const { value } = tokens[1];
+      return value instanceof Struct ? st('decimal', -value.args[0], value.args[1]) : -value;
+    }
+    if (isWord(first, 'float') && tokens[1]?.text === '(' && tokens.at(-1).text === ')') {
+      const literal = tokens.slice(2, -1);
+      if (literal.length === 1 && literal[0].kind === 'number' ||
+          literal.length === 2 && literal[0].text === '-' && literal[1].kind === 'number') {
+        return Number(literal.map((t) => t.text).join('').replaceAll(',', ''));
+      }
+    }
     if (first.text === '[' && tokens.at(-1).text === ']' && balanced(tokens.slice(1, -1))) {
       const inner = tokens.slice(1, -1), items = [];
       if (!inner.length) return EMPTY;
@@ -490,8 +507,11 @@ class Compiler {
     }
     // LE2's explicit variable: *a name*.
     if (first.text === '*' && tokens.at(-1).text === '*' && tokens.length > 2 && tokens.slice(1, -1).every((t) => t.kind === 'word')) {
-      const words = tokens.slice(1, -1), named = this.introducing.has(lower(words[0])) || isWord(words[0], ...this.definite) ? words.slice(1) : words;
-      return this.mark(scope, scope.find(named) ?? scope.introduce(named.length ? named : words), this.offset(tokens), tokens.length);
+      const words = tokens.slice(1, -1), article = lower(words[0]);
+      const definite = this.definite.includes(article);
+      const named = this.introducing.has(article) || definite ? words.slice(1) : words;
+      return this.mark(scope, scope.find(named, this.dutch && definite ? article : null) ??
+        scope.introduce(named.length ? named : words, article), this.offset(tokens), tokens.length);
     }
     if (!tokens.every((t) => t.kind === 'word' || t.kind === 'number' || t.text === '&') && !bracketedName(tokens)) {
       return tokens.some((t) => t.kind === 'value') ? this.call(tokens, scope) : null;
@@ -505,11 +525,11 @@ class Compiler {
     if (type && !(this.introducing.has(head) && rest.length && scope.find(rest) === undefined && rest.length <= 2)) return tokens.map((t) => t.text).join(' ');
     const at = this.offset(tokens);
     if (this.introducing.has(head) && rest.length && rest.length <= 6 && rest.every((t) => t.kind === 'word' && !isWord(t, ...(this.dutch ? ['dat', 'als'] : ['that', 'if'])))) {
-      return this.mark(scope, scope.introduce(rest), at, tokens.length);
+      return this.mark(scope, scope.introduce(rest, head), at, tokens.length);
     }
     const constant = this.constants?.get(tokens.map((t) => t.text.toLowerCase()).join(' '));
     if (this.definite.includes(head) && rest.length) {
-      const found = scope.find(rest);
+      const found = scope.find(rest, this.dutch ? head : null);
       if (found) return this.mark(scope, found, at, tokens.length);
       if (constant !== undefined) return constant;
       return this.call(tokens, scope) ?? joined([head, ...rest.map((t) => t.text)]);
@@ -605,7 +625,9 @@ class Compiler {
           if (peek()?.text !== ',') break;
           at++;
         }
-        if (peek()?.text !== ')' || !takes(operator, args.length) || FUNCTION_ALIASES.has(name) && args.length !== 1) return null;
+        const roundingMode = name === 'round' && args.length === 3;
+        if (peek()?.text !== ')' || (!roundingMode && !takes(operator, args.length)) || FUNCTION_ALIASES.has(name) && args.length !== 1) return null;
+        if (roundingMode && !ROUNDING_MODES.has(args[2])) this.error('round needs one of half_up, half_even, down or up as its third argument', t.line);
         at++;
         return st(operator, ...args);
       }
@@ -641,7 +663,8 @@ class Compiler {
     if (term === null || at !== tokens.length) return null;
     // Prolog stops a formula over a name with an error, which LE2 reads as
     // no answer; such a condition fails.
-    const names = (t) => typeof t === 'string' ? !['pi', 'e', 'tau'].includes(t) : t instanceof Struct && t.name !== 'date' && t.args.some(names);
+    const names = (t) => typeof t === 'string' ? !['pi', 'e', 'tau'].includes(t)
+      : t instanceof Struct && t.name !== 'date' && (t.name === 'round' ? t.args.slice(0, 2) : t.args).some(names);
     if (names(term)) return { term: 0n, goals: [...goals, 'fail'], formula: true };
     return { term, goals, formula: true };
   }
@@ -1103,7 +1126,11 @@ class Compiler {
 
 // Variables that occur only inside negations stand for any value there: they
 // are renamed _0, _1, ..., which LS negation treats as anonymous.
-function anonymize(head, goals) {
+function anonymize(head, goals, scope) {
+  for (const [variable, article] of scope.definites) {
+    const wording = scope.variableWording.get(variable);
+    if (wording) wording.definite ??= article;
+  }
   const outside = new Set(), inside = new Set();
   const visit = (term, negated) => {
     if (term instanceof Var) (negated ? inside : outside).add(term);
@@ -1136,11 +1163,11 @@ function substitute(term, map) {
 // requires the variables of a negation to be bound, so a negation whose
 // variable no earlier condition binds tests at run time: while the variable
 // is unbound, the negation stands for any value there.
-function guardNegations(goals, bound, counter, open = false) {
+function guardNegations(goals, bound, counter, open, variableWording) {
   const out = [];
   for (const goal of goals) {
     if (goal instanceof Struct && goal.name === 'not' && goal.args.length === 1) {
-      const inner = guardInner(goal.args[0], bound, counter, open);
+      const inner = conjunction(guardNegations(flatten(goal.args[0]), new Set(bound), counter, open, variableWording));
       const unbound = [...varsOf(inner)].filter((v) => !/^_\d+$/.test(v.name) && !bound.has(v));
       if (!unbound.length || unbound.length > 3) out.push(st('not', inner));
       else {
@@ -1148,8 +1175,13 @@ function guardNegations(goals, bound, counter, open = false) {
         for (let mask = 0; mask < 1 << unbound.length; mask++) {
           const map = new Map(), tests = [];
           unbound.forEach((v, i) => {
-            if (mask & (1 << i)) { tests.push(st('is_var', v)); map.set(v, new Var(`_${counter.n++}`)); }
-            else tests.push(st('is_nonvar', v));
+            if (mask & (1 << i)) {
+              tests.push(st('is_var', v));
+              const anonymous = new Var(`_${counter.n++}`);
+              map.set(v, anonymous);
+              const wording = variableWording.get(v);
+              if (wording) variableWording.set(anonymous, wording);
+            } else tests.push(st('is_nonvar', v));
           });
           cases.push(conjunction([...tests, st('not', substitute(inner, map))]));
         }
@@ -1158,7 +1190,7 @@ function guardNegations(goals, bound, counter, open = false) {
       continue;
     }
     if (goal instanceof Struct && goal.name === 'or' && goal.args.length === 2) {
-      const branches = goal.args.map((branch) => conjunction(guardNegations(flatten(branch), new Set(bound), counter, open)));
+      const branches = goal.args.map((branch) => conjunction(guardNegations(flatten(branch), new Set(bound), counter, open, variableWording)));
       out.push(st('or', ...branches));
       if (!open) varsOf(goal, bound);
       continue;
@@ -1169,10 +1201,6 @@ function guardNegations(goals, bound, counter, open = false) {
     else varsOf(goal, bound);
   }
   return out;
-}
-
-function guardInner(goal, bound, counter, open) {
-  return conjunction(guardNegations(flatten(goal), new Set(bound), counter, open));
 }
 
 function flatten(goal) {
@@ -1421,7 +1449,7 @@ export function compileLn(inputs, io = null, options = {}) {
 }
 
 function compile(inputs, io, { data = [], source = 'RDF data' }, dutch) {
-  const items = [], read = new Set();
+  const items = [], read = new Set(), variableWording = new WeakMap();
   const language = dutch ? 'Logisch Nederlands' : 'Logical English', kind = dutch ? 'ln' : 'le';
   const prefixSection = dutch ? LN_PREFIXES_SECTION : PREFIXES_SECTION;
   const ifWord = dutch ? 'als' : 'if', onlyWord = dutch ? 'alleen' : 'only';
@@ -1604,7 +1632,7 @@ function compile(inputs, io, { data = [], source = 'RDF data' }, dutch) {
     compiler.prefixes = prefixes;
     Object.assign(compiler, { kb: kind === 'clause' ? name : null, label: tokens.label ?? null, designators: [] });
     if (kind === 'prolog') {
-      const local = new Scope();
+      const local = new Scope(variableWording);
       // A clause of a Prolog resource; directives are left out.
       if (tokens[0]?.text === ':' && tokens[1]?.text === '-') continue;
       const neck = tokens.findIndex((t, k) => t.text === ':' && tokens[k + 1]?.text === '-');
@@ -1612,10 +1640,10 @@ function compile(inputs, io, { data = [], source = 'RDF data' }, dutch) {
       if (!(head instanceof Struct) && typeof head !== 'string') compiler.error('a Prolog clause needs a head such as p(X)', line);
       const body = neck < 0 ? [] : compiler.prologGoal(tokens.slice(neck + 2), local);
       if (!body.length && isGround(head)) emit('fact', head, [], line, file);
-      else emit('backward', head, body, line, file, body.length ? { counter: { n: anonymize(head, body) }, scenario: null, rule: true } : null);
+      else emit('backward', head, body, line, file, body.length ? { counter: { n: anonymize(head, body, local) }, scenario: null, rule: true } : null);
       continue;
     }
-    const scope = new Scope();
+    const scope = new Scope(variableWording);
     if (kind === 'query') {
       compiler.scenario = threaded ? new Var('Scenario') : null;
       let body = tokens;
@@ -1636,7 +1664,7 @@ function compile(inputs, io, { data = [], source = 'RDF data' }, dutch) {
         const S = new Var('Scenario'), changes = new Var('Changes_');
         compiler.scenario = st('le:flip', S, changes);
         const goals = compiler.body(body.slice(FLIP.length), scope);
-        anonymize(st('le:flip', S, changes), goals);
+        anonymize(st('le:flip', S, changes), goals, scope);
         flips.push({ name, goals, S, changes, line, file });
         queries.push({ name, flip: true });
         for (const h of compiler.helpers) helpers.add(h);
@@ -1644,7 +1672,7 @@ function compile(inputs, io, { data = [], source = 'RDF data' }, dutch) {
       }
       compiler.sentence = body;
       const goals = compiler.body(body, scope);
-      const counter = { n: anonymize(st('true'), goals) };
+      const counter = { n: anonymize(st('true'), goals, scope) };
       const answer = openVariables(goals).filter((v) => !/^_\d+$/.test(v.name) && v !== compiler.scenario);
       const head = st(ANSWER, name, ...(threaded ? [compiler.scenario] : []), ...answer);
       emit('backward', head, threaded ? [st(SCENARIO, compiler.scenario), ...goals] : goals, line, file, { counter, scenario: compiler.scenario });
@@ -1703,7 +1731,7 @@ function compile(inputs, io, { data = [], source = 'RDF data' }, dutch) {
     // assumptions may make C true.
     if (startsWith(tokens, mustNot)) {
       const goals = compiler.body(tokens.slice(mustNot.length), scope);
-      anonymize(st('true'), goals);
+      anonymize(st('true'), goals, scope);
       constraints.push({ goals, line, file, scenario: compiler.scenario });
       for (const h of compiler.helpers) helpers.add(h);
       continue;
@@ -1787,14 +1815,14 @@ function compile(inputs, io, { data = [], source = 'RDF data' }, dutch) {
       const template = templates.find((t) => t.name === head.name && t.arity === head.args.length && t.opposite);
       const opposite = compiler.relation(template ? template.opposite.name : `${head.name}:not`, head.args);
       const body = [st('not', conjunction(goals))];
-      const counter = { n: anonymize(opposite, body) };
+      const counter = { n: anonymize(opposite, body, scope) };
       emit('backward', opposite, body, line, file, { counter, scenario: compiler.scenario, rule: true });
       necessary.set(`${head.name}/${headTerm.args.length}`, { name: head.name, opposite: opposite.name, arity: headTerm.args.length, line, file });
       for (const h of compiler.helpers) helpers.add(h);
       continue;
     }
     goals.push(...headCalls);
-    const counter = { n: anonymize(headTerm, goals) };
+    const counter = { n: anonymize(headTerm, goals, scope) };
     emit('backward', headTerm, goals, line, file, { counter, scenario: compiler.scenario, rule: true });
     // LE2's system predicates: the section of a labelled rule, and the
     // designators of its numbered conditions.
@@ -1856,20 +1884,34 @@ function compile(inputs, io, { data = [], source = 'RDF data' }, dutch) {
   for (const clause of pending) {
     if (!clause.guard) continue;
     const { counter, scenario } = clause.guard;
-    clause.body = guardNegations(clause.body, new Set(scenario instanceof Var ? [scenario] : []), counter, open);
+    clause.body = guardNegations(clause.body, new Set(scenario instanceof Var ? [scenario] : []), counter, open, variableWording);
   }
-  for (const clause of pending) write(clause);
+  const exactDecimals = pending.some((clause) => usesDecimals(clause.head) || clause.body?.some(usesDecimals));
+  for (const clause of pending) write(exactDecimals ? { ...clause, body: clause.body.map(decimalGoal) } : clause);
   // The helpers follow every stated clause.
   const used = Object.keys(HELPERS).filter((name) => helpers.has(name));
   if (used.length) {
-    const text = used.map((name) => HELPERS[name]).join('\n');
+    const adapted = new Set(['le:divide', 'le:sum', 'le:min', 'le:max']);
+    const text = used.filter((name) => !exactDecimals || !adapted.has(name)).map((name) => HELPERS[name]).join('\n');
     clauses.push(`// ${language} helpers.`, text);
     sources.push(...loadText(text, `${language} helpers`).sources.map((s) => Object.assign(s, { line: null, file: null })));
+    if (exactDecimals) {
+      for (const name of used.filter((n) => adapted.has(n))) {
+        for (const source of loadText(HELPERS[name], `${language} helpers`).sources) {
+          write({ ...source, line: null, file: null, body: source.body.map(decimalGoal) });
+        }
+      }
+    }
+  }
+  if (exactDecimals) {
+    const text = leDecimalRules();
+    clauses.push(`// ${language} decimal arithmetic.`, text);
+    sources.push(...loadText(text, `${language} decimal arithmetic`).sources.map((s) => Object.assign(s, { line: null, file: null })));
   }
   // Answers write an IRI with the document's prefixes.
   templates.prefixes = prefixes;
   return { kind, text: `// Compiled from ${language} to Logic Script.\n\n` + clauses.join('\n') + '\n',
-    program: new Program(sources), prefixes, compiled: { templates, scenarios, threaded, queries, expectations, abductive } };
+    program: new Program(sources), prefixes, compiled: { templates, scenarios, threaded, queries, expectations, abductive, variableWording } };
 }
 
 // The IRI a token names: a prefixed name of a declared prefix, or a web
@@ -1886,7 +1928,7 @@ function iriOf(token, prefixes, error) {
 const XSD = 'http://www.w3.org/2001/XMLSchema#';
 const INTEGER = new Set(['integer', 'long', 'int', 'short', 'byte', 'nonNegativeInteger', 'positiveInteger', 'nonPositiveInteger', 'negativeInteger',
   'unsignedLong', 'unsignedInt', 'unsignedShort', 'unsignedByte'].map((name) => XSD + name));
-const DECIMAL = new Set(['decimal', 'double', 'float'].map((name) => XSD + name));
+const FLOAT = new Set(['double', 'float'].map((name) => XSD + name));
 
 // An RDF term as an LE value: text for a string, with or without a language
 // tag, an LE date for an xsd:date, and numbers for numeric literals. IRIs,
@@ -1900,7 +1942,8 @@ function rdfValue(term) {
   if (datatype === `${XSD}string`) return lexical;
   if (datatype === `${XSD}date` && DATE.test(lexical) && lexical.length === 10) return st('date', ...DATE.exec(lexical).slice(1).map(BigInt));
   if (INTEGER.has(datatype) && /^[+-]?\d+$/.test(lexical)) return BigInt(lexical);
-  if (DECIMAL.has(datatype) && Number.isFinite(Number(lexical)) && lexical.trim() !== '') return Number(lexical);
+  if (datatype === `${XSD}decimal`) return decimalTerm(lexical) ?? term;
+  if (FLOAT.has(datatype) && Number.isFinite(Number(lexical)) && lexical.trim() !== '') return Number(lexical);
   return term;
 }
 
@@ -2138,15 +2181,15 @@ function unfold(pending, templates, threaded) {
   const keys = new Set([...templates.map((t) => `${t.name}/${t.arity + (threaded ? 1 : 0)}`), `is_a/${threaded ? 3 : 2}`, `le_is/${threaded ? 3 : 2}`]);
   const closedControl = (term) => term instanceof Struct && ((term.name === 'not' && term.args.length === 1) || ((term.name === 'findall' || term.name === 'findall_sorted') && term.args.length === 3));
   const edges = new Map();
-  const visitCalls = (term, from, closed) => {
+  const visitCalls = (term, from, closed, rule) => {
     if (!(term instanceof Struct)) return;
-    if (keys.has(keyOf(term))) edges.get(from).push([keyOf(term), closed]);
-    for (const arg of term.args) visitCalls(arg, from, closed || closedControl(term));
+    if (keys.has(keyOf(term))) edges.get(from).push([keyOf(term), closed, rule]);
+    for (const arg of term.args) visitCalls(arg, from, closed || closedControl(term), rule);
   };
   const rules = pending.filter((c) => c.kind !== 'query' && c.head instanceof Struct && keys.has(keyOf(c.head)));
   for (const rule of rules) {
     if (!edges.has(keyOf(rule.head))) edges.set(keyOf(rule.head), []);
-    for (const goal of rule.body ?? []) visitCalls(goal, keyOf(rule.head), false);
+    for (const goal of rule.body ?? []) visitCalls(goal, keyOf(rule.head), false, rule);
   }
   // The strongly connected components, and those with a closed edge inside.
   const component = components(edges.keys(), (v) => (edges.get(v) ?? []).map(([w]) => w));
@@ -2155,13 +2198,28 @@ function unfold(pending, templates, threaded) {
     for (const [to, closed] of list) if (closed && component.get(from)?.includes(to)) for (const m of component.get(from)) unfolded.add(m);
   }
   if (!unfolded.size) return;
+  const descriptions = new Map(templates.map((t) => [`${t.name}/${t.arity + (threaded ? 1 : 0)}`, t.text.replace(/\* ([^*]+?) \*/g, '$1')]));
+  const diagnostics = new Map();
+  for (const group of new Set([...unfolded].map((key) => component.get(key)))) {
+    const involved = new Set();
+    for (const key of group) {
+      for (const [to, , rule] of edges.get(key) ?? []) {
+        if (group.includes(to)) {
+          const label = `"${descriptions.get(key) ?? rule.head.name}"`;
+          involved.add(rule.file && rule.line !== null ? `${label} (${rule.file}:${rule.line})` : label);
+        }
+      }
+    }
+    const message = `unstratified negation or collection dependency (exceeded ${DEPTH} levels) involving ${[...involved].join(', ')}`;
+    for (const key of group) diagnostics.set(key, message);
+  }
   const named = (term, level) => level === 0 ? term : new Struct(`${term.name}#${level}`, term.args);
   const rename = (term, level, closed) => {
     if (!(term instanceof Struct)) return term;
     if (unfolded.has(keyOf(term))) {
       const target = closed ? level + 1 : level;
       // Past the last level, the call stops the run and says why.
-      if (target >= DEPTH) return st('is', new Var('_'), `Logical English: a negation or collection through recursion deeper than ${DEPTH} levels`);
+      if (target >= DEPTH) return st('raise_error', diagnostics.get(keyOf(term)));
       return named(term, target);
     }
     return new Struct(term.name, term.args.map((arg) => rename(arg, level, closed || closedControl(term))));
@@ -2385,6 +2443,8 @@ export function leValue(term, templates) {
   if (typeof term === 'string') return term === EMPTY ? '[]' : term;
   if (typeof term === 'bigint' || typeof term === 'number') return write(term);
   if (term instanceof Struct) {
+    const decimal = decimalText(term);
+    if (decimal !== null) return decimal;
     if (term.name === 'iri' && term.args.length === 1 && typeof term.args[0] === 'string') return leIri(term.args[0], templates.prefixes ?? {});
     if (term.name === 'date' && term.args.length === 3 && term.args.every((a) => typeof a === 'bigint')) {
       const [y, m, d] = term.args.map(String);
@@ -2485,7 +2545,7 @@ export function writeLe(result, loaded) {
     return w.length === g.length && w.every((word, i) => {
       if (word === g[i]) return true;
       const decimals = /^-?\d+\.(\d+)$/.exec(word);
-      return decimals !== null && /^-?\d+(\.\d+)?(e[+-]?\d+)?$/.test(g[i]) && Number(g[i]).toFixed(decimals[1].length) === word;
+      return decimals !== null && /^-?\d+(\.\d+)?(e[+-]?\d+)?$/.test(g[i]) && matchesDecimal(word, g[i], decimals[1].length);
     });
   };
   const equal = (a, b) => {

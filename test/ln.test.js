@@ -50,6 +50,84 @@ vraag totaal is:
     assert.match(explainLe(loaded, result.proof), /7 is de som van elke score waarvoor een item heeft een score van de score, namelijk 3 en 4/);
   },
 
+  'Dutch explanations keep the source wording for a local variable inside a negation'() {
+    const text = `de sjablonen zijn:
+    *een regeling* geldt vanaf *een datum*,
+    *een regeling* geldt tot en met *een datum*,
+    *een regeling* is van kracht op *een datum*.
+
+de kennisbank k bevat:
+    Regeling-A geldt vanaf 2000-01-01.
+    Regeling-A geldt tot en met 2027-12-31.
+
+    een regeling is van kracht op een peildatum
+        als de regeling geldt vanaf een begindatum
+        en de peildatum valt op of na de begindatum
+        en het is niet zo dat
+            de regeling geldt tot en met een einddatum
+            en de peildatum valt na de einddatum.
+
+vraag q is:
+    welke regeling is van kracht op 2026-12-01.`;
+    const explain = (source) => {
+      const loaded = compileLn([[source, 'geldigheid.ln']]);
+      return explainLe(loaded, run(loaded.program, { proof: true }).proof).trimEnd().split('\n').at(-1);
+    };
+    const negation = '    en het is niet zo dat Regeling-A geldt tot en met ';
+    assert.equal(explain(text), `${negation}een einddatum en 2026-12-01 valt na de einddatum.`);
+    const explicit = text.replace('een einddatum', 'een einddatum E').replace('na de einddatum', 'na E');
+    assert.equal(explain(explicit), `${negation}E en 2026-12-01 valt na E.`);
+    const neuter = text.replace('een einddatum', 'een tijdstip').replace('de einddatum', 'het tijdstip');
+    assert.equal(explain(neuter), `${negation}een tijdstip en 2026-12-01 valt na het tijdstip.`);
+  },
+
+  'Dutch recursion through negation reports the templates and source lines'() {
+    const loaded = compileLn([[`de sjablonen zijn: *een persoon* is x, *een persoon* is y, *een persoon* is beoordeeld.
+de kennisbank k bevat:
+    een persoon is x als de persoon is beoordeeld en het is niet zo dat de persoon is y.
+    een persoon is y als de persoon is beoordeeld en het is niet zo dat de persoon is x.
+scenario s is:
+    Ann is beoordeeld.
+vraag q is: welke persoon is x.`, 'cyclus.ln']]);
+    const error = errorOf(() => run(loaded.program));
+    assert.match(error, /^unstratified negation or collection dependency/);
+    assert.match(error, /"een persoon is x" \(cyclus\.ln:3\)/);
+    assert.match(error, /"een persoon is y" \(cyclus\.ln:4\)/);
+  },
+
+  'Dutch monetary arithmetic uses exact decimals and selectable rounding'() {
+    const loaded = compileLn([[`de sjablonen zijn: *een test* geeft *een waarde*.
+de kennisbank k bevat:
+    t01-som geeft W als W = 0.1 + 0.2.
+    t02-gelijk geeft ja als 0.1 + 0.2 == 0.3.
+    t03-procent geeft W als W = 1234567 * 0.0486.
+    t04-centen geeft W als W = round(1.005 * 100).
+    t05-positief geeft W als W = round(2.5).
+    t06-negatief geeft W als W = round(-2.5).
+    t07-half-even geeft W als W = round(-1.005, 2, half_even).
+    t08-half-up geeft W als W = round(-1.005, 2, half_up).
+    t09-down geeft W als W = round(-1.009, 2, down).
+    t10-up geeft W als W = round(-1.001, 2, up).
+    t11-quotient geeft W als W = 0.3 / 2.
+    t12-hoog geeft W als W = 9007199254740993 + 0.
+    t13-precies geeft W als W = pow(.01, 2).
+    t14-groep geeft 0.1.
+    t14-groep geeft 0.2.
+    t15-som geeft W als W is de som van elke waarde waarvoor t14-groep geeft de waarde.
+vraag q is: welke test geeft welke waarde.`, 'geld.ln']]);
+    const result = run(loaded.program, { proof: true });
+    assert.deepEqual(writeLe(result, loaded).trim().split('\n'), [
+      '% vraag q',
+      't01-som geeft 0.3.', 't02-gelijk geeft ja.', 't03-procent geeft 59999.9562.',
+      't04-centen geeft 101.', 't05-positief geeft 3.', 't06-negatief geeft -3.',
+      't07-half-even geeft -1.0.', 't08-half-up geeft -1.01.', 't09-down geeft -1.0.',
+      't10-up geeft -1.01.', 't11-quotient geeft 0.15.', 't12-hoog geeft 9007199254740993.',
+      't13-precies geeft 0.0001.', 't14-groep geeft 0.1.', 't14-groep geeft 0.2.', 't15-som geeft 0.3.',
+    ]);
+    assert.equal(checkProof(loaded.program, result.proof).valid, true);
+    assert.match(explainLe(loaded, result.proof), /omdat 101 = round\(1\.005 \* 100\)/);
+  },
+
   'explicit Dutch variables between asterisks fill built-in templates, comparisons and formulas'() {
     const loaded = compileLn([[`de sjablonen zijn:
     *een dossier* heeft een score van *een score*.

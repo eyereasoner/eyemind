@@ -499,6 +499,19 @@ conformance('round of a subnormal float is the integer zero', [
   ]),
 ])
 
+conformance('explicit rounding modes operate on the exact integer or binary value', [
+  spec('5.2, 5.3'),
+  args("--goal \"is(A, round(-2.5, 0, 'half_up'))\" --goal \"is(B, round(-2.5, 0, 'half_even'))\" --goal \"is(C, round(-125, -1, 'down'))\" --goal \"is(D, round(-125, -1, 'up'))\""),
+  stdin([]),
+  stdout([
+    '// Answers: each instance of a goal that holds.',
+    "is(-3.0, round(-2.5, 0, 'half_up'))",
+    "is(-2.0, round(-2.5, 0, 'half_even'))",
+    "is(-120, round(-125, -1, 'down'))",
+    "is(-130, round(-125, -1, 'up'))",
+  ]),
+])
+
 conformance('error: the logarithm of a negative integer beyond the float range', [
   spec('5.4'),
   args("--goal 'is(X, log(neg(pow(10, 400))))'"),

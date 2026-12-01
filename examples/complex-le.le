@@ -90,8 +90,8 @@ the principal square root of real X is [0, Y]
     if X < 0
     and Y = sqrt(0 - X).
 
-the constant pi is 3.141592653589793.
-the constant 'e' is 2.718281828459045.
+the constant pi is float(3.141592653589793).
+the constant 'e' is float(2.718281828459045).
 
 % The reference angle is in the first quadrant. Select the corresponding
 % angle in [0, 2*pi) for the other quadrants.
@@ -230,8 +230,8 @@ the computation of integer_power(Z, 8) gives P
 the computation of principal_root(-1) gives Z
     if the principal square root of real -1 is Z.
 
-the computation of complex_power([-1, 0], [0.5, 0]) gives Z
-    if [-1, 0] raised to complex power [0.5, 0] gives Z.
+the computation of complex_power([-1, 0], [float(0.5), 0]) gives Z
+    if [-1, 0] raised to complex power [float(0.5), 0] gives Z.
 
 the computation of complex_power([E, 0], [0, P]) gives Z
     if the constant 'e' is E
@@ -241,9 +241,9 @@ the computation of complex_power([E, 0], [0, P]) gives Z
 the computation of complex_power([0, 1], [0, 1]) gives Z
     if [0, 1] raised to complex power [0, 1] gives Z.
 
-the computation of complex_power([E, 0], [-1.57079632679, 0]) gives Z
+the computation of complex_power([E, 0], [float(-1.57079632679), 0]) gives Z
     if the constant 'e' is E
-    and [E, 0] raised to complex power [-1.57079632679, 0] gives Z.
+    and [E, 0] raised to complex power [float(-1.57079632679), 0] gives Z.
 
 the computation of log([-1, 0]) gives Z
     if the constant 'e' is E

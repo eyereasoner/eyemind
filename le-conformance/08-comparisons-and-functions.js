@@ -1225,7 +1225,7 @@ conformance("arithmetic function: round(1.25, 1)", [
     "query q is: the result is which number.",
   ]),
   stderr("empty"),
-  stdout(["% query q","the result is 1.2."]),
+  stdout(["% query q","the result is 1.3."]),
 ])
 
 conformance("arithmetic function: int(-1.9)", [
