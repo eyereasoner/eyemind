@@ -13,7 +13,7 @@ program, a JavaScript library and a browser application.
 - [Playground](https://eyereasoner.github.io/eyemind/playground/): run any
   example or your own program in the browser, with its proof and check report.
 - [Examples](https://eyereasoner.github.io/eyemind/examples/): the
-  214 runnable programs, each with a card deck and saved conclusions; all but
+  218 runnable programs, each with a card deck and saved conclusions; all but
   the five streamed examples also save proofs and check reports.
 - [Specification](https://eyereasoner.github.io/eyemind/LS-SPEC): the
   language, the proof format and how a proof is checked.
@@ -21,7 +21,7 @@ program, a JavaScript library and a browser application.
   has 1248 Logic Script cases, including proof checking.
   [Run LS in your browser](https://eyereasoner.github.io/eyemind/playground/conformance).
 - [Logical English conformance](https://eyereasoner.github.io/eyemind/le-conformance/)
-  has 653 Logical English cases for the LE reference.
+  has 655 Logical English cases for the LE reference.
   [Run LE in your browser](https://eyereasoner.github.io/eyemind/playground/conformance?suite=le).
 - [Book](https://eyereasoner.github.io/eyemind/BOOK): The Art of eyemind, an
   illustrated introduction for a wide audience. Its companions follow
@@ -271,10 +271,10 @@ in English: the answer, then `because` and the conditions it rests on, each
 explained in turn below it. Several `.le` files form one document, without
 RDF logic switches.
 
-**RDF data.** An LE run also takes RDF data, as an eyemind extension of LE.
+**RDF data.** LE and LN runs also take RDF data as an eyemind extension.
 `the prefixes are:` declares prefixes, and `the RDF properties are:` binds
-templates of two places to RDF properties, so that each triple of a property
-states a sentence of its template, subject first:
+templates to RDF properties. Each triple of a property states a sentence
+of its template with the subject first and the object second.
 
 ```text
 the prefixes are:
@@ -283,6 +283,14 @@ the prefixes are:
 the RDF properties are:
     *a loan* is due on *a date* is lib:dueOn.
 ```
+
+Use a third place to read triples from named graphs and keep the graph name.
+An LE or LN run can also read a quoted graph from a `.n3` data file and
+test which triples it contains.
+[Named graphs in LE](https://eyereasoner.github.io/eyemind/examples/deck/named-graphs-le) ·
+[Benoemde grafen in LN](https://eyereasoner.github.io/eyemind/examples/deck/benoemde-grafen-ln) ·
+[Quoted report in LE](https://eyereasoner.github.io/eyemind/examples/deck/quoted-report-le) ·
+[Geciteerd rapport in LN](https://eyereasoner.github.io/eyemind/examples/deck/geciteerd-rapport-ln)
 
 A prefixed name such as `lib:loan1` is an IRI, an `xsd:date` an LE date and a
 string its text, and answers write IRIs as prefixed names. With

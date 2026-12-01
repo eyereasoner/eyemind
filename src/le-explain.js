@@ -323,6 +323,10 @@ class Writer {
       return inner === null ? null : `${this.dutch ? 'het is niet zo dat' : 'it is not the case that'} ${inner}`;
     }
     if (name === 'le:member' && args.length === 2) return `${this.value(args[0])} ${this.dutch ? 'zit in' : 'is in'} ${this.value(args[1])}`;
+    if (name === 'le:graph_contains' && args.length === 4) {
+      const [graph, subject, predicate, object] = args.map((arg) => this.value(arg));
+      return `${graph} ${this.dutch ? 'bevat de triple' : 'contains the triple'} (${subject}, ${predicate}, ${object})`;
+    }
     if (name === 'le:reverse' && args.length === 2) return `${this.value(args[1])} ${this.dutch ? 'is de omkering van' : 'is the reverse of'} ${this.value(args[0])}`;
     if (name === 'le:append' && args.length === 3) return this.dutch
       ? `${this.value(args[0])} gevolgd door ${this.value(args[1])} geeft ${this.value(args[2])}`

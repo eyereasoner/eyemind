@@ -1,0 +1,14 @@
+% An original report and a correction give Milan different walking scores.
+% Logical English reads both scores with their TriG graph names attached.
+
+the templates are:
+    *a person* has a walking score of *a score* in *a graph*.
+
+the prefixes are:
+    ex is https://example.org/study/.
+
+the RDF properties are:
+    *a person* has a walking score of *a score* in *a graph* is ex:walkingScore.
+
+query reported_scores is:
+    ex:milan has a walking score of which score in which graph.

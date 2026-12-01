@@ -698,18 +698,97 @@ ex:b ex:worth 1 ; ex:unbound ex:c .`;
   },
 
   'RDF bindings, prefixes and message logs are checked before any data is read'() {
-    const templates = 'the templates are:\n    *a thing* has *a value*,\n    *a thing* is between *a low* and *a high*.\n\n';
+    const templates = 'the templates are:\n    *a thing* has *a value*,\n    *a thing* connects *a left* with *a right* for *a purpose*.\n\n';
     const run = (rdf, data = '<https://example.org/a> <https://example.org/has> 1 .') =>
       errorOf(() => loadInputs([[`the prefixes are:\n    ex is https://example.org/.\n\n${templates}${rdf}`, 'x.le'], [data, 'x.ttl']]));
     assert.match(run('the RDF properties are:\n    *a thing* has *a value* is zz:has.'), /x.le: line 9:.*prefix zz of zz:has is not declared/);
     assert.match(run('the RDF properties are:\n    *a thing* owns *a value* is ex:has.'), /no template is "\*a thing\* owns \*a value\*"/);
-    assert.match(run('the RDF properties are:\n    *a thing* is between *a low* and *a high* is ex:between.'), /two places/);
+    assert.match(run('the RDF properties are:\n    *a thing* connects *a left* with *a right* for *a purpose* is ex:connects.'), /two places, or three places with the graph name last/);
     assert.match(run('the RDF properties are:\n    *a thing* has *a value* is somewhere.'), /not an IRI/);
     assert.match(run(''), /RDF data joins a Logical English run through "the RDF properties are:"/);
     assert.match(run('the RDF properties are:\n    *a thing* has *a value* is ex:has.', 'VERSION "1.2-messages"\n<https://example.org/a> <https://example.org/has> 1 .\n'),
       /reads an RDF Message Log one message at a time, with --stream-messages/);
     // Without declared prefixes, LE2's words around a colon keep their meaning.
     assert.equal(sentences(document('*a thing* is noted as *a note*.', 'x is noted as "a:b".', 'which thing is noted as which note.')).join(), 'x is noted as a:b.');
+  },
+
+  'named graph bindings retain graph names while two-place RDF bindings still read every graph'() {
+    const le = `the prefixes are:
+    ex is https://example.org/.
+the templates are:
+    *a thing* has *a value*,
+    *a thing* has *a value* in *a graph*.
+the RDF properties are:
+    *a thing* has *a value* is ex:value.
+    *a thing* has *a value* in *a graph* is ex:value.
+scenario supplied is:
+    ex:other has 9.
+query named is:
+    ex:item has which value in which graph.
+query any is:
+    ex:item has which value.`;
+    const trig = `@prefix ex: <https://example.org/> .
+ex:item ex:value 1 .
+ex:first { ex:item ex:value 2 . }
+ex:second { ex:item ex:value 2 . }
+_:report { ex:item ex:value 3 . }`;
+    const loaded = loadInputs([[le, 'graphs.le'], [trig, 'data.trig']]);
+    const result = run(loaded.program, { proof: true });
+    assert.equal(writeLe(result, loaded), [
+      '% query named with scenario supplied',
+      'ex:item has 2 in ex:first.',
+      'ex:item has 2 in ex:second.',
+      "ex:item has 3 in bnode('data.trig', 'report').", '',
+      '% query any with scenario supplied',
+      'ex:item has 1.', 'ex:item has 2.', 'ex:item has 3.', '',
+    ].join('\n'));
+    assert.equal(checkProof(loaded.program, result.proof).valid, true);
+    const forged = result.proof.replaceAll('https://example.org/second', 'https://example.org/forged');
+    assert.notEqual(forged, result.proof);
+    assert.equal(checkProof(loaded.program, forged).valid, false);
+  },
+
+  'quoted N3 graphs supply values for membership without asserting their contents'() {
+    const le = `the prefixes are:
+    ex is https://example.org/.
+the templates are:
+    *a report* quotes *a graph*,
+    *a person* has score *a score*,
+    *a report* mentions preliminary score *a score*.
+the RDF properties are:
+    *a report* quotes *a graph* is ex:quotes.
+    *a person* has score *a score* is ex:score.
+the knowledge base includes:
+    a report mentions preliminary score a score
+        if the report quotes a graph
+        and the graph contains the triple (ex:milan, ex:status, "preliminary")
+        and the graph contains the triple (ex:milan, ex:score, the score).
+query reports is:
+    which report mentions preliminary score which score.
+query recorded is:
+    ex:milan has score which score.
+query unbound is:
+    which graph contains the triple (ex:milan, ex:score, 4).`;
+    const n3 = `@prefix ex: <https://example.org/> .
+ex:first ex:quotes { ex:milan ex:score 4; ex:status "preliminary"@en . } .
+ex:second ex:quotes { ex:milan ex:score 8; ex:status "final"@en . } .
+ex:third ex:quotes {
+  ex:prior ex:quotes { ex:milan ex:score 9; ex:status "preliminary" . } .
+  { ex:milan ex:score 5 . } => { ex:milan ex:score 10 . } .
+} .`;
+    const ttl = '<https://example.org/milan> <https://example.org/score> 5 .';
+    const loaded = loadInputs([[le, 'reports.le'], [n3, 'reports.n3'], [ttl, 'recorded.ttl']]);
+    const result = run(loaded.program, { proof: true });
+    assert.equal(writeLe(result, loaded), '% query reports\nex:first mentions preliminary score 4.\n\n' +
+      '% query recorded\nex:milan has score 5.\n\n% query unbound\n% no answers\n');
+    assert.equal(checkProof(loaded.program, result.proof).valid, true);
+    assert.match(explainLe(loaded, result.proof), /contains the triple \(ex:milan, ex:status, preliminary\)/);
+    const changed = loadInputs([[le, 'reports.le'], [n3.replace('4;', '7;'), 'reports.n3'], [ttl, 'recorded.ttl']]);
+    assert.equal(checkProof(changed.program, result.proof).valid, false);
+    const error = (text) => errorOf(() => loadInputs([[le, 'reports.le'], [text, 'reports.n3']]));
+    assert.match(error('{} => {} .'), /reports.n3:.*top-level rule or query/);
+    assert.match(error('<https://example.org/a> <https://example.org/score> ?n .'), /variables only inside quoted graphs/);
+    assert.match(error('{'), /reports.n3: N3 syntax, line 1/);
   },
 
   'input is data and compiled JavaScript cannot execute names or quoted text'() {

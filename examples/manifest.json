@@ -1195,6 +1195,26 @@
     "description": "Logical English rules over a library's loans in RDF find the overdue loan and the member to remind, with RDF dates and names"
   },
   {
+    "name": "named-graphs-le",
+    "files": ["named-graphs-le.le", "data/named-graphs-le.trig"],
+    "description": "Logical English reads the original and corrected walking scores with their TriG graph names attached"
+  },
+  {
+    "name": "benoemde-grafen-ln",
+    "files": ["benoemde-grafen-ln.ln", "data/benoemde-grafen-ln.trig"],
+    "description": "Logisch Nederlands leest de oorspronkelijke en gecorrigeerde loopscore met hun graafnamen uit TriG"
+  },
+  {
+    "name": "quoted-report-le",
+    "files": ["quoted-report-le.le", "data/quoted-report-le.n3"],
+    "description": "Logical English finds a claim inside a quoted report and reads the recorded score from the outer data"
+  },
+  {
+    "name": "geciteerd-rapport-ln",
+    "files": ["geciteerd-rapport-ln.ln", "data/geciteerd-rapport-ln.n3"],
+    "description": "Logisch Nederlands zoekt een bewering binnen een geciteerd rapport en leest de geregistreerde loopscore uit de gegevens buiten het citaat"
+  },
+  {
     "name": "badge-requests-le",
     "files": ["badge-requests-le.le", "data/badge-requests-le.ttl", "data/badge-requests-le.jelly"],
     "stream_messages": true,

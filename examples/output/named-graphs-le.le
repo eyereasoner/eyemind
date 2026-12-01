@@ -1,0 +1,3 @@
+% query reported_scores
+ex:milan has a walking score of 4 in ex:original.
+ex:milan has a walking score of 6 in ex:corrected.

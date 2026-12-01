@@ -1,0 +1,26 @@
+% Two reports contain quoted claims about Milan's walking score.
+% Logical English finds the report claiming a score of 4 and reads the
+% recorded measurement from the outer data.
+
+the templates are:
+    *a report* quotes *a graph*,
+    *a person* has a recorded walking score of *a score*,
+    *a report* claims a walking score of *a score* for *a person*.
+
+the prefixes are:
+    ex is https://example.org/study/.
+
+the RDF properties are:
+    *a report* quotes *a graph* is ex:quotes.
+    *a person* has a recorded walking score of *a score* is ex:walkingScore.
+
+the knowledge base includes:
+    a report claims a walking score of a score for a person
+        if the report quotes a graph
+        and the graph contains the triple (the person, ex:walkingScore, the score).
+
+query reports is:
+    which report claims a walking score of 4 for ex:milan.
+
+query recorded is:
+    ex:milan has a recorded walking score of which score.

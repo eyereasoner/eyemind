@@ -1,0 +1,8 @@
+# Twee rapporten citeren een andere loopscore voor Milan. De geregistreerde
+# score is 6. De geciteerde score 4 blijft binnen het rapport.
+
+@prefix ex: <https://example.org/study/> .
+
+ex:original ex:quotes { ex:milan ex:walkingScore 4 . } .
+ex:corrected ex:quotes { ex:milan ex:walkingScore 6 . } .
+ex:milan ex:walkingScore 6 .

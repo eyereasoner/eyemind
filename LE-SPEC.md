@@ -445,8 +445,7 @@ whose worlds would need more than 200000 facts is refused. An answer is written
 This section is an eyemind extension of LE; neither LE implementation has it.
 An LE run may take RDF data besides its `.le` files: Turtle, TriG, N-Triples,
 N-Quads, RDF/XML, JSON-LD or Jelly. `the prefixes are:` declares the prefixes
-of IRIs, and `the RDF properties are:` binds templates of two places to RDF
-properties:
+of IRIs, and `the RDF properties are:` binds templates to RDF properties.
 
 ```text
 the prefixes are:
@@ -459,10 +458,19 @@ the RDF properties are:
 
 A binding is a template, `is`, and a prefixed name or a web address. The
 template must be declared, or be the built-in `*a thing* is a *a kind*`. Each
-triple of a bound property, in any graph, states the sentence of its
-template with the subject in the first place and the object in the second: a
-fact of the template's relation, in every scenario when the document has
-any. Several templates may share a property.
+triple of a bound property states a fact with its subject in the first
+place and its object in the second. A two-place template reads triples
+from every graph. A three-place template reads only named graphs and puts
+the graph name in the third place. The facts hold in every scenario.
+Several templates may share a property.
+
+```text
+the RDF properties are:
+    *a person* has a walking score of *a score* in *a graph* is ex:walkingScore.
+```
+
+The [named graphs example](https://eyereasoner.github.io/eyemind/examples/deck/named-graphs-le)
+uses this binding to retrieve scores with their graph names.
 
 In a document that declares prefixes, a word such as `ex:hr`, a declared
 prefix, `:` and a local name with no space, is the IRI `iri('...')`; a prefix
@@ -477,8 +485,26 @@ name, or as the IRI.
 An RDF Message Log is read one message at a time, with `--stream-messages`:
 each message's triples are the RDF data of a run of their own, together with
 the other RDF inputs, and its answers follow a line `% message N`. Without
-`--stream-messages` a log is refused. RDF data without `the RDF properties
-are:` is an error, and the RDF logic switches do not combine with LE.
+`--stream-messages` a log is refused. Data needs a `the RDF properties are:`
+section. The RDF logic switches do not combine with LE.
+
+### Quoted graphs
+
+An LE run can also take `.n3` data files. Top-level N3 triples use two-place
+bindings. A quoted graph written as `{ ... }` is a value that the subject or
+object of a triple can hold. The built-in condition for testing its
+immediate contents is:
+
+```text
+the graph contains the triple (ex:milan, ex:walkingScore, 4)
+```
+
+Bind the graph first. Any of the three positions in the triple can be a
+variable. Literal values in the condition use the same conversions as RDF
+data. Quoted triples stay inside their graphs, including when a graph
+contains another graph. Top-level N3 rules and queries are rejected in
+this data mode. The [quoted report example](https://eyereasoner.github.io/eyemind/examples/deck/quoted-report-le)
+queries a report's claim and the recorded measurement separately.
 
 ## Compilation to LS
 

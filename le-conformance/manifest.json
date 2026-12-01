@@ -1,7 +1,7 @@
 [
   {
     "file": "01-documents.js",
-    "spec": "LE-SPEC.documents, LE-SPEC.templates, LE-SPEC.sentences, LE-SPEC.not-supported, LE-SPEC.rdf-data",
+    "spec": "LE-SPEC.documents, LE-SPEC.templates, LE-SPEC.sentences, LE-SPEC.not-supported, LE-SPEC.rdf-data, LE-SPEC.quoted-graphs",
     "topic": "Document sections, resources, template matching, variables, names, RDF data and rejected syntax"
   },
   {

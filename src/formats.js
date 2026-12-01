@@ -29,7 +29,7 @@ import { EyemindError, Struct, Var, identity, isGround } from './terms.js';
 import { loadSources } from './lang.js';
 import { readTerms } from './reader.js';
 import { DEFAULT_GRAPH, parseRdf, rdfDocument, rdfFormat, writeRdf } from './rdf.js';
-import { resultToN3, compileSources } from './n3.js';
+import { resultToN3, compileSources, readN3Data } from './n3.js';
 import { compileSrl, srlAnswers, srlQuads } from './srl.js';
 import { compileSparql, loadSparql, RESULT_FORMATS, writeSparql } from './sparql.js';
 import { checkOdrlInput, compileOdrl } from './odrl.js';
@@ -147,11 +147,16 @@ function load(inputs, io, { base = null, messageInputs = null, srlContext = null
     (isLog(text, name) ? parseRdfMessages : parseRdf)(text, {
       format: rdfFormat(name) ?? 'trig', base: baseOf(name), scope: scopeOf(inputs, name, k), loadDocument: documentLoader(io),
     });
-  // The quads of the RDF inputs; a streamed message gives its own quads,
-  // and any other RDF Message Log is refused with the reason.
-  const graphs = (refusal) => {
+  // The quads of the data inputs. A streamed message gives its own quads.
+  // In LE and LN, N3 companion files supply statements in the default graph.
+  const graphs = (refusal, notation3Data = false) => {
     const quads = [], prefixes = {};
     inputs.forEach(([text, name], k) => {
+      if (notation3Data && kinds[k] === 'n3') {
+        const triples = readN3Data(text, { base: baseOf(name) ?? '', source: name, scope: scopeOf(inputs, name, k) });
+        for (const [s, p, o] of triples) quads.push([s, p, o, DEFAULT_GRAPH]);
+        return;
+      }
       if (kinds[k] !== 'rdf') return;
       const parsed = rdf(text, name, k);
       if (parsed.triples && !(parsed.messages && messageInputs?.has(name))) throw new EyemindError(refusal);
@@ -164,11 +169,11 @@ function load(inputs, io, { base = null, messageInputs = null, srlContext = null
   const controlled = kinds.find((kind) => kind === 'le' || kind === 'ln');
   if (controlled) {
     const language = controlled === 'ln' ? 'Logisch Nederlands' : 'Logical English';
-    if (kinds.some((kind) => kind !== controlled && kind !== 'rdf') || odrl || profiles.length) {
-      throw new EyemindError(`a ${language} run takes .${controlled} files, and RDF data for its RDF properties, without RDF logic switches or other input formats`);
+    if (kinds.some((kind) => kind !== controlled && kind !== 'rdf' && kind !== 'n3') || odrl || profiles.length) {
+      throw new EyemindError(`a ${language} run takes .${controlled} files, and RDF or Notation3 data for its RDF properties, without RDF logic switches or other input formats`);
     }
-    const data = graphs(`a ${language} run reads an RDF Message Log one message at a time, with --stream-messages`);
-    const source = inputs.filter((_, k) => kinds[k] === 'rdf').map(([, name]) => name).join(', ');
+    const data = graphs(`a ${language} run reads an RDF Message Log one message at a time, with --stream-messages`, true);
+    const source = inputs.filter((_, k) => kinds[k] !== controlled).map(([, name]) => name).join(', ');
     const compile = controlled === 'ln' ? compileLn : compileLe;
     return compile(inputs.filter((_, k) => kinds[k] === controlled), io, { data: data.quads, source });
   }

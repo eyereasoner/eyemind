@@ -14,6 +14,7 @@ import { PRIMITIVE_KEYS } from './builtins.js';
 import { isArithmeticFunction, takes } from './arith.js';
 import { CONTROL_KEYS, Program, RESERVED_KEYS, Source } from './program.js';
 import { loadText } from './lang.js';
+import { DEFAULT_GRAPH } from './rdf.js';
 import { readTerm } from './reader.js';
 import { EMPTY, EyemindError, Struct, Var, conjunction, listFromItems } from './terms.js';
 import { write } from './writer.js';
@@ -88,6 +89,9 @@ implied_by(struct('le:pairs', [struct('le:pair', T, W), ...Ps], [T, ...Ts], [W, 
 implied_by(struct('le:consistent', S, U, V), [once(struct('le:violation', S, U, F)), not_unify(F, 'none'), struct('le:consistent', S, [F, ...U], V)])`,
   'le:member': `implied_by(struct('le:member', X, [X, ..._]), 'true')
 implied_by(struct('le:member', X, [_, ...T]), struct('le:member', X, T))`,
+  'le:graph_contains': `implied_by(struct('le:graph_contains', graph(T), S, P, O), [is_nonvar(T), struct('le:member', rdf(X, P, Y), T), struct('le:graph_value', X, S), struct('le:graph_value', Y, O)])
+implied_by(struct('le:graph_value', T, V), struct('le:graph_literal', T, V))
+implied_by(struct('le:graph_value', T, T), not(struct('le:graph_literal', T, _)))`,
   // Days since 1970-01-01 in the proleptic Gregorian calendar, and back.
   'le:days_after': `implied_by(struct('le:days_after', A, N, B), [is_nonvar(B), is_nonvar(N), struct('le:day_number', B, K), is(J, add(K, N)), struct('le:date_of', J, A)])
 implied_by(struct('le:days_after', A, N, B), [is_nonvar(A), is_nonvar(B), is_var(N), struct('le:day_number', A, J), struct('le:day_number', B, K), is(N, sub(J, K))])
@@ -105,7 +109,7 @@ implied_by(struct('le:date_of', N, date(Y, M, D)), [
   is(M, sub(add(Mp, 3), mul(12, floordiv(Mp, 10)))), is(Y, add(add(Yoe, mul(Era, 400)), floordiv(sub(14, M), 12)))])`,
 };
 // The helpers each helper calls.
-const NEEDS = { 'le:average': ['le:sum', 'le:count', 'le:divide'] };
+const NEEDS = { 'le:average': ['le:sum', 'le:count', 'le:divide'], 'le:graph_contains': ['le:member'] };
 
 // ---------------------------------------------------------------- Tokens
 
@@ -304,6 +308,9 @@ const BUILTIN_FORMS = [
   ['*a* is *n* days after *b*', '*a* valt *n* dagen na *b*', (c, [a, n, b]) => [c.helper('le:days_after', a, n, b)]],
   ['*a* is *n* day after *b*', '*a* valt *n* dag na *b*', (c, [a, n, b]) => [c.helper('le:days_after', a, n, b)]],
   ['*a* is in *b*', '*a* zit in *b*', (c, [a, b]) => [c.helper('le:member', a, b)]],
+  ['*a graph* contains the triple (*a subject*, *a predicate*, *an object*)',
+    '*een graaf* bevat de triple (*een onderwerp*, *een predicaat*, *een object*)',
+    (c, args) => [c.helper('le:graph_contains', ...args)]],
   ['*a* is known', '*a* is bekend', (c, [a]) => [st('is_nonvar', a)]],
   ['the minimum of *a* and *b* is *c*', 'het minimum van *a* en *b* is *c*', (c, [a, b, m]) => [st('is', m, st('min', a, b))]],
   ['the maximum of *a* and *b* is *c*', 'het maximum van *a* en *b* is *c*', (c, [a, b, m]) => [st('is', m, st('max', a, b))]],
@@ -1403,7 +1410,7 @@ const LN_ADDITIONS = new Map([['aanneembaar', 'assumable'], ['onbekend', 'unknow
 
 // io.readFile reads an included file. The paths of an included file's own
 // includes are relative to it; a chain of includes stops at five. data holds
-// RDF quads, eyemind terms (rdf.js) from source: each triple whose property
+// RDF quads, eyemind terms (rdf.js) from source: each statement whose property
 // "the RDF properties are:" binds to a template states a sentence of it.
 export function compileLe(inputs, io = null, options = {}) {
   return compile(inputs, io, options, false);
@@ -1535,8 +1542,8 @@ function compile(inputs, io, { data = [], source = 'RDF data' }, dutch) {
     prefixes[tokens[0].text] = tokens[2].text;
   }
   // The templates RDF properties state: "*a person* works for *an
-  // organisation* is ex:worksFor." A template of two places reads the
-  // triples of its property, subject first.
+  // organisation* is ex:worksFor." The places are subject and object,
+  // followed, for a template of three places, by the name of the graph.
   const properties = new Map();
   for (const [, , tokens, line, file] of items.filter((item) => item[0] === 'property')) {
     const error = (message) => languageError(file, line, dutch, message);
@@ -1550,9 +1557,9 @@ function compile(inputs, io, { data = [], source = 'RDF data' }, dutch) {
     // A template as written, its places in asterisks without inner spaces.
     const written = phrase(tokens.slice(0, at)).replace(/\* ([^*]*?) \*/g, '*$1*');
     if (!template) error(`no template is "${written}"`);
-    if (template.arity !== 2) error(`an RDF property states a template of two places, not "${written}"`);
+    if (template.arity !== 2 && template.arity !== 3) error(`an RDF property needs a template of two places, or three places with the graph name last, found "${written}"`);
     if (!properties.has(property)) properties.set(property, []);
-    properties.get(property).push(template.name);
+    properties.get(property).push(template);
   }
   if (data.length && !properties.size) throw new EyemindError(`RDF data joins a ${language} run through "${dutch ? 'de RDF-eigenschappen zijn:' : 'the RDF properties are:'}", which binds templates to properties`);
   const scenarios = [];
@@ -1797,15 +1804,18 @@ function compile(inputs, io, { data = [], source = 'RDF data' }, dutch) {
     }
     for (const h of compiler.helpers) helpers.add(h);
   }
-  // The sentences of the RDF data, in every scenario when there are any.
-  const stated = new Set();
-  for (const [s, p, o] of data) {
-    const names = p instanceof Struct && p.name === 'iri' ? properties.get(p.args[0]) : undefined;
-    if (!names) continue;
+  // The sentences of the data, in every scenario when there are any.
+  const stated = new Set(), quoted = new Map(), inspectGraphs = helpers.has('le:graph_contains');
+  for (const [s, p, o, graph = DEFAULT_GRAPH] of data) {
+    const bindings = p instanceof Struct && p.name === 'iri' ? properties.get(p.args[0]) : undefined;
+    if (!bindings) continue;
     const args = [rdfValue(s), rdfValue(o)];
-    for (const name of names) {
+    if (inspectGraphs) for (const value of args) graphLiterals(value, quoted);
+    for (const { name, arity } of bindings) {
+      if (arity === 3 && graph === DEFAULT_GRAPH) continue;
+      const values = arity === 3 ? [...args, graph] : args;
       for (const scenario of threaded ? scenarios : [null]) {
-        const head = scenario === null ? st(name, ...args) : st(name, scenario, ...args), key = javascript(head);
+        const head = scenario === null ? st(name, ...values) : st(name, scenario, ...values), key = javascript(head);
         if (stated.has(key)) continue;
         stated.add(key);
         emit('fact', head, [], null, source);
@@ -1813,6 +1823,7 @@ function compile(inputs, io, { data = [], source = 'RDF data' }, dutch) {
       }
     }
   }
+  for (const head of quoted.values()) emit('fact', head, [], null, source);
   // A fact or rule may leave a variable of its conclusion open. Then no
   // earlier condition surely binds a variable, and every negation tests its
   // variables at run time.
@@ -1891,6 +1902,23 @@ function rdfValue(term) {
   if (INTEGER.has(datatype) && /^[+-]?\d+$/.test(lexical)) return BigInt(lexical);
   if (DECIMAL.has(datatype) && Number.isFinite(Number(lexical)) && lexical.trim() !== '') return Number(lexical);
   return term;
+}
+
+// Keep the quoted terms intact. When inspecting their triples, expose the
+// same view of literal values as in the surrounding LE or LN sentences.
+function graphLiterals(term, found) {
+  const values = [term];
+  while (values.length) {
+    const value = values.pop();
+    if (!(value instanceof Struct)) continue;
+    const normal = rdfValue(value);
+    if (normal === value) {
+      for (const arg of value.args) values.push(arg);
+    } else {
+      const head = st('le:graph_literal', value, normal);
+      found.set(javascript(head), head);
+    }
+  }
 }
 
 // The relation of a goal, as name/arity, or null for a variable.

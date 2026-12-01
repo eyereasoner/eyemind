@@ -251,10 +251,12 @@ hoort te geven. Verwachtingen voegen geen feiten toe aan het dossier.
 
 Een LN-programma kan naast zijn `.ln`-bestanden RDF-data lezen. De
 prefixsectie geeft IRI’s korte namen. De sectie met RDF-eigenschappen
-koppelt een gedeclareerd sjabloon met twee plaatsen aan een eigenschap.
+koppelt een gedeclareerd sjabloon aan een eigenschap.
 Het ingebouwde sjabloon `*een zaak* is een *soort*` kan ook worden
 gekoppeld. Elke triple met een gebonden eigenschap vult het onderwerp
-op de eerste plaats en het object op de tweede plaats in. Het feit geldt
+op de eerste plaats en het object op de tweede plaats in. Een sjabloon met
+twee plaatsen leest uit alle grafen. Een sjabloon met drie plaatsen leest
+uit benoemde grafen en zet de graafnaam op de derde plaats. Het feit geldt
 in elk scenario.
 
 ```text
@@ -287,6 +289,30 @@ RDF-bericht afzonderlijk beoordeeld met de andere RDF-input als
 achtergrond. Zijn antwoorden beginnen met `% bericht N`. RDF-profielen
 zoals `--owl2rl` draaien in een afzonderlijke run.
 [RDF-gegevens in LE](https://eyereasoner.github.io/eyemind/LE-SPEC#rdf-data)
+
+### Benoemde en geciteerde grafen
+
+Gebruik een derde plaats om een gegeven samen met zijn graafnaam op te
+vragen. [Voorbeeld met benoemde grafen](https://eyereasoner.github.io/eyemind/examples/deck/benoemde-grafen-ln)
+
+```text
+de RDF-eigenschappen zijn:
+    *een persoon* heeft een loopscore van *een score* in *een graaf* is ex:walkingScore.
+```
+
+Een LN-programma kan ook `.n3`-gegevens lezen. Een geciteerde graaf
+`{ ... }` kan onderwerp of object zijn van een triple. Koppel de
+eigenschap van die triple aan een sjabloon met twee plaatsen en zoek
+zo de graaf op. Test dan een triple in de graaf met:
+
+```text
+de graaf bevat de triple (ex:milan, ex:walkingScore, 4)
+```
+
+Elke positie van de triple kan een variabele zijn. De inhoud blijft
+binnen de geciteerde graaf. LN weigert N3-regels en N3-vragen op het
+hoogste niveau van zo'n gegevensbestand.
+[Voorbeeld met geciteerd rapport](https://eyereasoner.github.io/eyemind/examples/deck/geciteerd-rapport-ln)
 
 ## Bronnen, aannames en wijzigingen
 

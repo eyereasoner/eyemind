@@ -384,6 +384,7 @@ export const tests = [
       'family-n3', 'triple-term-n3', 'trig-named-graph-n3', 'distances-srl',
       'staffing-rq', 'public-catalog-rq', 'reviewed-measurement-rq', 'complete-inspections-rq',
       'fuse-n3', 'message-boundaries-n3', 'library-n3',
+      'named-graphs-le', 'benoemde-grafen-ln', 'quoted-report-le', 'geciteerd-rapport-ln',
     ]) {
       const entry = manifest.find(({ name }) => name === example);
       assert.ok(entry, `missing browser example: ${example}`);

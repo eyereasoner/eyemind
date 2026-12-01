@@ -443,6 +443,58 @@ conformance("LE: each streamed RDF Message is the RDF data of its own run", [
   ]),
 ])
 
+conformance("LE: a third RDF place reads the names of named graphs", [
+  spec("LE-SPEC.rdf-data"),
+  args("program.le data.trig"),
+  file("program.le", [
+    "the prefixes are: ex is https://example.org/.",
+    "the templates are: *a bird* is sighted at *a place* in *a graph*.",
+    "the RDF properties are: *a bird* is sighted at *a place* in *a graph* is ex:sightedAt.",
+    "query sightings is: ex:tern is sighted at which place in which graph.",
+  ]),
+  file("data.trig", [
+    "@prefix ex: <https://example.org/> .",
+    "ex:tern ex:sightedAt ex:dunes .",
+    "ex:survey { ex:tern ex:sightedAt ex:harbour . }",
+  ]),
+  stderr("empty"),
+  stdout(["% query sightings", "ex:tern is sighted at ex:harbour in ex:survey."]),
+])
+
+conformance("LE: a quoted graph is a value whose triples can be matched", [
+  spec("LE-SPEC.quoted-graphs"),
+  args("program.le data.n3"),
+  file("program.le", [
+    "the prefixes are: ex is https://example.org/.",
+    "the templates are:",
+    "    *a report* quotes *a graph*,",
+    "    *a bird* nests in *a place*,",
+    "    *a report* lists a nest at *a place*.",
+    "the RDF properties are:",
+    "    *a report* quotes *a graph* is ex:quotes.",
+    "    *a bird* nests in *a place* is ex:nestsIn.",
+    "the knowledge base includes:",
+    "    a report lists a nest at a place",
+    "        if the report quotes a graph",
+    "        and the graph contains the triple (ex:tern, ex:nestsIn, the place).",
+    "query report is: ex:survey lists a nest at which place.",
+    "query recorded is: ex:tern nests in which place.",
+  ]),
+  file("data.n3", [
+    "@prefix ex: <https://example.org/> .",
+    "ex:survey ex:quotes { ex:tern ex:nestsIn ex:dunes . } .",
+    "ex:tern ex:nestsIn ex:harbour .",
+  ]),
+  stderr("empty"),
+  stdout([
+    "% query report",
+    "ex:survey lists a nest at ex:dunes.",
+    "",
+    "% query recorded",
+    "ex:tern nests in ex:harbour.",
+  ]),
+])
+
 conformance("LE: a prefixed name needs its prefix declared", [
   spec("LE-SPEC.rdf-data"),
   args("program.le"),

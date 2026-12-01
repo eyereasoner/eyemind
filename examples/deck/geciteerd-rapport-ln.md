@@ -1,0 +1,47 @@
+# Wat beweert het rapport?
+
+*De bewering blijft in het citaat staan. De geregistreerde meting staat apart.*
+
+[Programma](https://github.com/eyereasoner/eyemind/blob/main/examples/geciteerd-rapport-ln.ln) · [N3-gegevens](https://github.com/eyereasoner/eyemind/blob/main/examples/data/geciteerd-rapport-ln.n3) · [Antwoorden](https://github.com/eyereasoner/eyemind/blob/main/examples/output/geciteerd-rapport-ln.ln) · [Bewijs](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/geciteerd-rapport-ln.js) · [Controle](https://github.com/eyereasoner/eyemind/blob/main/examples/check/geciteerd-rapport-ln.js) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=geciteerd-rapport-ln)
+
+## The question
+
+Twee rapporten vermelden elk een andere loopscore voor Milan. Welk rapport
+vermeldt 4? Welke score is als meting geregistreerd?
+
+## Historische achtergrond
+
+Notation3 kan een hele geciteerde graaf als waarde in een uitspraak
+gebruiken. Dörthe Arndt en Pierre-Antoine Champin beschrijven hoe je met
+graph terms uitspraken over de inhoud van een graaf kunt doen.
+[Notation3: Graph Terms for RDF](https://arxiv.org/abs/2610.31266)
+
+## What we tell eyemind
+
+Elk rapport citeert een graaf tussen accolades in N3. De LN-regel zoekt
+die graaf op en gebruikt `bevat de triple` om de vermelde score te
+vinden. De geregistreerde score staat buiten de accolades.
+
+## What eyemind concludes
+
+```text
+ex:original vermeldt een loopscore van 4 voor ex:milan.
+ex:milan heeft een geregistreerde loopscore van 6.
+```
+
+```js
+struct('le:answer', 'rapporten', iri('https://example.org/study/original'))
+struct('le:answer', 'geregistreerd', 6)
+```
+
+## What the proof establishes
+
+Het rapport geeft `verdict('checked')`. Het bewijs vindt 4 binnen het
+citaat van het oorspronkelijke rapport en 6 bij de geregistreerde meting.
+
+## Try it
+
+```sh
+node bin/eyemind.js --explain examples/geciteerd-rapport-ln.ln examples/data/geciteerd-rapport-ln.n3
+node bin/eyemind.js --check-proof examples/proof/geciteerd-rapport-ln.js examples/geciteerd-rapport-ln.ln examples/data/geciteerd-rapport-ln.n3
+```

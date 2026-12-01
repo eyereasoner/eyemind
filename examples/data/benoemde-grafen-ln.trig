@@ -1,0 +1,8 @@
+# Een oorspronkelijk rapport en een correctie geven Milan een andere loopscore.
+# Een aparte score in de standaardgraaf heeft geen rapportgraafnaam.
+
+@prefix ex: <https://example.org/study/> .
+
+ex:milan ex:walkingScore 9 .
+ex:original { ex:milan ex:walkingScore 4 . }
+ex:corrected { ex:milan ex:walkingScore 6 . }
