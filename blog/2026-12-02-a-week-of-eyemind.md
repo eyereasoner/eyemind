@@ -124,11 +124,3 @@ these turned up three reading and writing bugs, now fixed: a language tag
 after a space, as in `"Alice" @en`, was refused, the noncharacters U+FFFE
 and U+FFFF were refused in RDF strings, and control characters were written
 unescaped.
-
-## Next
-
-The SPARQL entailment regimes are set aside for now: they need OWL Direct
-and RIF reasoning, and eyemind's queries do not reason that way yet. In the
-meantime, the examples run in the
-[playground](https://eyereasoner.github.io/eyemind/playground/), and
-`npm install eyemind` gives the command line and the library.
