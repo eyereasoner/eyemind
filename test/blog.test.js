@@ -51,9 +51,10 @@ export const tests = {
     assert.throws(() => blogFacts({ since: '26 November' }), /YYYY-MM-DD/);
     // A shallow clone, as CI checks out, has no history of the period.
     if (!fullHistory()) return;
-    const notes = blogNotes(blogFacts({ since: '2026-11-26', until: '2026-12-02' }));
-    assert.match(notes, /^- Versions: 0\.9\.1 to 0\.9\.49, 48 releases \(v0\.9\.2 to v0\.9\.49\)$/m);
-    assert.match(notes, /^- Examples: 163 to 224$/m);
-    assert.match(notes, /\| Total \| 9,324 \/ 9,349 \| [\d,]+ \/ [\d,]+ \|\n\n## Commits/);
+    // A closed period, whose facts no later commit changes.
+    const notes = blogNotes(blogFacts({ since: '2026-11-26', until: '2026-12-01' }));
+    assert.match(notes, /^- Versions: 0\.9\.1 to 0\.9\.45, 44 releases \(v0\.9\.2 to v0\.9\.45\)$/m);
+    assert.match(notes, /^- Examples: 163 to 218$/m);
+    assert.match(notes, /\| Total \| 9,324 \/ 9,349 \| 12,954 \/ 12,954 \|\n\n## Commits/);
   },
 };
