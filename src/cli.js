@@ -1,16 +1,17 @@
 // The eyemind command line.
 import { COMPILED_LIMITS, run, unusedClauses } from './engine.js';
-import { OUTPUT_FORMATS, RDF_PROFILES, defaultFormat, inputKind, isLog, loadInputs, loadMessageReasoner, rdfMessageFormat, scopeOf, writeConclusions } from './formats.js';
+import { OUTPUT_FORMATS, RDF_PROFILES, defaultFormat, inputKind, isLog, loadInputs, loadMessageReasoner, rdfMessageFormat, scopeOf, writeConclusions, writeUpdateDataset } from './formats.js';
 import { explainLe } from './le-explain.js';
 import { replayMessages, RdfMessageReader, writeRdfMessages } from './messages.js';
 import { checkProof, checkReport, publicReport } from './proof.js';
-import { writeRdf } from './rdf.js';
+import { parseRdf, rdfFormat, writeRdf } from './rdf.js';
 import { programText } from './specialize.js';
 import { readTerm } from './reader.js';
 import { EyemindError } from './terms.js';
 import { write } from './writer.js';
 import { VERSION } from './version.js';
-import { srlContextFromProof } from './srl.js';
+import { SrlError, srlContextFromProof } from './srl.js';
+import { SyntaxErrorWithLocation } from './srl-tokenizer.js';
 
 export const HELP = `Usage: eyemind [OPTION ...] [FILE ...]
 Logic Script (LS) programs use JavaScript syntax. Forward rules run to a fixpoint.
@@ -18,6 +19,7 @@ Files are read by extension: .js as LS, .ttl, .trig, .nt, .nq, .rdf (RDF/XML),
 .jsonld (JSON-LD), .ndjson (NDJSON-LD log) and .jelly (Jelly) as RDF 1.2 data,
 .n3 as Notation3, .srl as SPARQL 1.2 RL, .rq as a SPARQL 1.2 query, .le as
 Logical English and .ln as Logisch Nederlands, all compiled to LS.
+A .ru SPARQL Update request updates the RDF input dataset and prints TriG.
   -p, --proof             Print a proof of the conclusions
   -c, --prove-and-check   Generate a proof and check it against the input program
       --check-proof FILE  Check a proof and print its answers and verdict (- for stdin)
@@ -45,6 +47,8 @@ Logical English and .ln as Logisch Nederlands, all compiled to LS.
       --skos              Add positive SKOS Core entailments
       --shacl             Compile SHACL Core shapes into LS validation rules
       --base IRI          Resolve relative IRIs of the inputs against IRI
+      --load-document FILE
+                          Supply a local RDF document for SPARQL Update LOAD or USING
       --stream-messages   Run the rules independently for each RDF Message
       --shacl-in FILE     With --stream-messages and a profile, specialize the
                           rules to the messages SHACL shapes in FILE describe
@@ -88,6 +92,7 @@ export function main(argv, io) {
     let base = null;
     let streamMessages = false;
     let odrl = false;
+    const updateDocuments = [];
     const rdfLogic = {};
     const shapeFiles = { shaclIn: [], shaclOut: [] };
     const filePositions = new Set();
@@ -123,7 +128,7 @@ export function main(argv, io) {
         rdfLogic[arg.slice(2)] = true;
       } else if (arg === '--stream-messages') {
         streamMessages = true;
-      } else if (arg === '--check-proof' || arg === '--goal' || arg === '--to' || arg === '--base' || arg === '--shacl-in' || arg === '--shacl-out' || Object.hasOwn(LIMITS, arg)) {
+      } else if (arg === '--check-proof' || arg === '--goal' || arg === '--to' || arg === '--base' || arg === '--load-document' || arg === '--shacl-in' || arg === '--shacl-out' || Object.hasOwn(LIMITS, arg)) {
         i++;
         if (i >= argv.length) throw new UsageError(`${arg} needs a value`);
         const value = argv[i];
@@ -140,6 +145,9 @@ export function main(argv, io) {
           format = value;
         } else if (arg === '--base') {
           base = value;
+        } else if (arg === '--load-document') {
+          if (!rdfFormat(value) || isLog('', value)) throw new UsageError('--load-document takes an RDF document');
+          updateDocuments.push(value);
         } else if (arg === '--goal') {
           goals.push(value);
         } else if (arg === '--shacl-in' || arg === '--shacl-out') {
@@ -178,6 +186,14 @@ export function main(argv, io) {
       [option, names.length ? names.map((name) => [readSource(name, io), name]) : null]));
     if (!files.length) files.push('-');
     if (files.filter((file) => file === '-').length > 1) throw new UsageError('stdin can only be read once');
+    const updating = files.some((file) => inputKind(file) === 'sparql-update');
+    if (updating) {
+      if (options.proof || proofFile !== null || proveAndCheck || printProgram || unused || goals.length || explain || stats || all || streamMessages) {
+        throw new UsageError('SPARQL Update writes a dataset; proof, program inspection, reasoning statistics and message streaming options apply to reasoning runs');
+      }
+      if (format && !['trig', 'n-quads'].includes(format)) throw new UsageError('SPARQL Update writes trig or n-quads');
+    }
+    if (updateDocuments.length && !updating) throw new UsageError('--load-document requires a .ru request');
     if (streamMessages) {
       const profiles = RDF_PROFILES.filter((p) => rdfLogic[p]);
       if (odrl && profiles.length) throw new UsageError(`--odrl with ${profiles.map((p) => '--' + p).join(' ')} cannot be combined with --stream-messages`);
@@ -245,9 +261,19 @@ export function main(argv, io) {
       return 0;
     }
     const document = proofFile === null ? null : readSource(proofFile, io);
-    const loaded = loadInputs(files.map((file) => [readSource(file, io), file === '-' ? '<stdin>' : file]), io,
+    const sources = new Map(updateDocuments.map((file) => [io.fileIri?.(file), file]));
+    const updateIO = sources.size ? { ...io, loadUpdateDocument(iri) {
+      const file = sources.get(iri);
+      if (!file) throw new EyemindError(`supply <${iri}> with --load-document`);
+      return parseRdf(readSource(file, io), { format: rdfFormat(file), base: iri, scope: iri, preserveNamedGraphs: true });
+    } } : io;
+    const loaded = loadInputs(files.map((file) => [readSource(file, io), file === '-' ? '<stdin>' : file]), updateIO,
       { base, messageInputs: io.messageInputs, odrl, ...rdfLogic, shaclOut: shapes.shaclOut,
         srlContext: document !== null && (rdfLogic.shacl || files.some((file) => ['srl', 'sparql'].includes(inputKind(file)))) ? srlContextFromProof(document) : null });
+    if (loaded.kind === 'sparql-update') {
+      stdout(writeUpdateDataset(loaded.update(options), { format: format ?? defaultFormat(loaded.kind), blankNodePrefix: io.blankNodePrefix }));
+      return 0;
+    }
     const program = loaded.program;
     if (printProgram) {
       stdout(loaded.text);
@@ -302,7 +328,7 @@ export function main(argv, io) {
     if (stats) stderr(`${JSON.stringify(result.stats)}\n`);
     return result.haltCode || 0;
   } catch (error) {
-    if (error instanceof UsageError || error instanceof EyemindError) {
+    if (error instanceof UsageError || error instanceof EyemindError || error instanceof SrlError || error instanceof SyntaxErrorWithLocation) {
       stderr(`eyemind: ${error.message}\n`);
       return 1;
     }

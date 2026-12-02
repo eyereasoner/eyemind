@@ -125,8 +125,21 @@
       "https://w3c.github.io/rdf-tests/sparql/sparql12/lang-basedir/manifest.ttl",
       "https://w3c.github.io/rdf-tests/sparql/sparql12/rdf11/manifest.ttl",
       "https://w3c.github.io/rdf-tests/sparql/sparql12/version/manifest.ttl",
-      "https://w3c.github.io/rdf-tests/sparql/sparql12/syntax/manifest.ttl"
+      "https://w3c.github.io/rdf-tests/sparql/sparql12/syntax/manifest.ttl",
+      "https://w3c.github.io/rdf-tests/sparql/sparql11/add/manifest.ttl",
+      "https://w3c.github.io/rdf-tests/sparql/sparql11/basic-update/manifest.ttl",
+      "https://w3c.github.io/rdf-tests/sparql/sparql11/clear/manifest.ttl",
+      "https://w3c.github.io/rdf-tests/sparql/sparql11/copy/manifest.ttl",
+      "https://w3c.github.io/rdf-tests/sparql/sparql11/delete-data/manifest.ttl",
+      "https://w3c.github.io/rdf-tests/sparql/sparql11/delete-insert/manifest.ttl",
+      "https://w3c.github.io/rdf-tests/sparql/sparql11/delete-where/manifest.ttl",
+      "https://w3c.github.io/rdf-tests/sparql/sparql11/delete/manifest.ttl",
+      "https://w3c.github.io/rdf-tests/sparql/sparql11/drop/manifest.ttl",
+      "https://w3c.github.io/rdf-tests/sparql/sparql11/move/manifest.ttl",
+      "https://w3c.github.io/rdf-tests/sparql/sparql11/syntax-update-1/manifest.ttl",
+      "https://w3c.github.io/rdf-tests/sparql/sparql11/syntax-update-2/manifest.ttl",
+      "https://w3c.github.io/rdf-tests/sparql/sparql11/update-silent/manifest.ttl"
     ],
-    "cases": 1085
+    "cases": 1257
   }
 }

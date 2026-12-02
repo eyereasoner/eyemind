@@ -3,18 +3,18 @@
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.23824021-blue.svg)](https://doi.org/10.5281/zenodo.23824021)
 [![npm](https://img.shields.io/npm/v/eyemind.svg)](https://www.npmjs.com/package/eyemind)
 
-A dependency-free Logic Script (LS) reasoner with forward and backward reasoning, checkable proofs, and support for RDF 1.2, Notation3 (N3), SPARQL 1.2 queries, SPARQL 1.2 RL (SRL), SHACL 1.2, Logical English (LE) and Logisch Nederlands (LN).
+A dependency-free Logic Script (LS) reasoner with forward and backward reasoning, checkable proofs, and support for RDF 1.2, Notation3 (N3), SPARQL 1.2 queries, SPARQL Update, SPARQL 1.2 RL (SRL), SHACL 1.2, Logical English (LE) and Logisch Nederlands (LN).
 
 LS is a rule language with JavaScript syntax. eyemind draws conclusions from
 facts, rules and queries, and every conclusion can come with a proof that a
 separate checker verifies against your program. It runs as a command-line
 program, a JavaScript library and a browser application.
 
-- [Playground](https://eyereasoner.github.io/eyemind/playground/): run any
-  example or your own program in the browser, with its proof and check report.
+- [Playground](https://eyereasoner.github.io/eyemind/playground/): run
+  examples or your own inputs in the browser, with proofs for reasoning runs.
 - [Examples](https://eyereasoner.github.io/eyemind/examples/): the
-  218 runnable programs, each with a card deck and saved conclusions; all but
-  the five streamed examples also save proofs and check reports.
+  219 runnable programs, with a card deck and saved results for each. Reasoning
+  examples also save proofs and check reports, except when they stream messages.
 - [Specification](https://eyereasoner.github.io/eyemind/LS-SPEC): the
   language, the proof format and how a proof is checked.
 - [Logic Script conformance](https://eyereasoner.github.io/eyemind/conformance/)
@@ -46,6 +46,7 @@ program, a JavaScript library and a browser application.
   - [RDF Messages](#rdf-messages)
   - [SPARQL 1.2 RL](#sparql-12-rl)
   - [SPARQL 1.2 queries](#sparql-12-queries)
+  - [SPARQL Update](#sparql-update)
   - [RDF logic profiles](#rdf-logic-profiles)
   - [ODRL snapshots](#odrl-snapshots)
 - [How eyemind reasons](#how-eyemind-reasons)
@@ -604,6 +605,33 @@ decks show ASK returning true and false. The
 [scheduled airports](https://eyereasoner.github.io/eyemind/examples/deck/scheduled-airports-rq)
 deck runs SELECT over 112,899 triples from a public OurAirports snapshot.
 
+### SPARQL Update
+
+A `.ru` file applies a [SPARQL Update](https://www.w3.org/TR/sparql12-update/)
+request to the asserted RDF dataset supplied on the command line. Each
+operation reads the dataset produced by the previous operation. The SPARQL
+query compiler evaluates a `WHERE` pattern once per operation, and its
+bindings supply the deletions and insertions. The command writes the
+resulting dataset as TriG after the request succeeds.
+
+```sh
+eyemind examples/correct-reading-ru.ru examples/data/correct-reading-ru.trig
+```
+
+TriG preserves empty named graphs, so clearing a named graph and dropping it
+have distinct results. `--to n-quads` writes datasets without empty named
+graphs. `USING` and `USING NAMED` can select named graphs in the current store.
+For `LOAD` and `USING` documents, repeat `--load-document FILE` to make local
+RDF documents available under their file IRIs. The library function
+`sparqlUpdate(request, { quads, namedGraphs, load })` accepts a caller-supplied
+resolver that returns RDF quads or a dataset from `parseRdf`. `LOAD` can merge
+a dataset, and `LOAD INTO GRAPH` takes a single RDF graph. Proof options
+apply to reasoning runs over fixed datasets. The Update result has no proof
+certificate.
+
+See [Correcting a published reading](https://eyereasoner.github.io/eyemind/examples/deck/correct-reading-ru)
+and the [W3C test report](reports/README.md#sparql-update).
+
 ### RDF logic profiles
 
 Four switches add standalone LS rules to RDF inputs; vocabulary alone never
@@ -869,7 +897,7 @@ eyemind [OPTION ...] [FILE ...]
 
 | Option | Meaning |
 | --- | --- |
-| (none) | Load the files, or standard input, as one program and print its conclusions. `.js` files and standard input are Logic Script, `.ttl`, `.trig`, `.nt`, `.nq`, `.rdf` (RDF/XML), `.jsonld` (JSON-LD), `.ndjson` (NDJSON-LD message log) and `.jelly` (Jelly) files RDF data, `.n3` Notation3, `.srl` a SPARQL 1.2 RL rule set, `.rq` a SPARQL 1.2 query, `.le` Logical English and `.ln` Logisch Nederlands. |
+| (none) | Load the files, or standard input, as one program and print its conclusions. `.js` files and standard input are Logic Script, `.ttl`, `.trig`, `.nt`, `.nq`, `.rdf` (RDF/XML), `.jsonld` (JSON-LD), `.ndjson` (NDJSON-LD message log) and `.jelly` (Jelly) files RDF data, `.n3` Notation3, `.srl` a SPARQL 1.2 RL rule set, `.rq` a SPARQL 1.2 query, `.le` Logical English and `.ln` Logisch Nederlands. A `.ru` request updates its RDF inputs and prints the resulting dataset. |
 | `-p`, `--proof` | Print the proof instead. |
 | `-c`, `--prove-and-check` | Generate a proof, check it, and print the checked answers with the report. |
 | `--check-proof FILE` | Check a saved proof (`-` for standard input) against the program. |
@@ -891,6 +919,7 @@ eyemind [OPTION ...] [FILE ...]
 | `--skos` | Add positive SKOS Core entailments. |
 | `--shacl` | Compile supported SHACL Core shapes to LS and output RDF validation reports. |
 | `--base IRI` | Resolve relative IRIs of the inputs against `IRI` instead of each file's location. |
+| `--load-document FILE` | Make a local RDF document available under its file IRI to SPARQL Update `LOAD` and `USING`. Repeat for more documents. |
 | `-v`, `--version`, `-h`, `--help` | Print the version or the usage. |
 
 `--proof`, `--prove-and-check`, `--check-proof` and `--unused` are mutually

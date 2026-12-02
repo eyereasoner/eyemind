@@ -10,8 +10,8 @@ Every `npm test` invocation runs the cached W3C suites and writes:
   complete validation reports compared; a case that needs what eyemind does
   not implement is untested.
 - [w3c-sparql-earl.ttl](w3c-sparql-earl.ttl): the SPARQL 1.0, 1.1 and 1.2
-  query syntax and evaluation cases; a query using what eyemind does not
-  support yet is untested.
+  query cases and the SPARQL 1.1 and 1.2 Update syntax and evaluation cases.
+  A case using an unsupported feature is untested.
 
 The [EARL](https://www.w3.org/TR/EARL10-Schema/) assertions use the original
 manifest test identifiers and record the actual result, its diagnostic,
@@ -37,7 +37,7 @@ without forking or pushing; `--ref TAG` picks another release.
 | SHACL 1.2 | w3c/data-shapes | `shacl12-test-suite/reports/eyemind-shacl12-earl.ttl` |
 | SPARQL 1.2 RL | w3c/data-shapes | `shacl12-test-suite/reports/sparql-rl/eyemind-sparql-rl-earl.ttl` |
 | RDF 1.2, per syntax | w3c/rdf-tests | `rdf/rdf12/rdf-SYNTAX/reports/eyemind-rdf12-SYNTAX.ttl` |
-| SPARQL 1.2 queries | w3c/rdf-tests | `sparql/sparql12/reports/eyemind-sparql12.ttl` |
+| SPARQL 1.2 queries and Update | w3c/rdf-tests | `sparql/sparql12/reports/eyemind-sparql12.ttl` |
 
 The RDF report is split by syntax into the RDF 1.2 tests of Turtle, TriG,
 N-Triples, N-Quads and RDF/XML, and the SPARQL 1.2 report holds the tests
@@ -46,7 +46,7 @@ under `sparql/sparql12/`, as the reports of those folders do.
 The [upstream suites](../test/UPSTREAM.md) are downloaded into `.cache/` when
 missing and reused on subsequent runs. `npm run sync` refreshes them.
 
-Failed RDF, SPARQL RL and SPARQL query cases fail `npm test` and appear as
+Failed RDF, SPARQL RL, SPARQL query and SPARQL Update cases fail `npm test` and appear as
 failed assertions in their reports. Broken harness resources and manifests
 also fail the run.
 
@@ -58,6 +58,15 @@ all 1,085 cases pass. The selected manifests cover local query evaluation
 and query syntax. The separate federation, entailment-regime and
 result-format manifests are outside this report's scope. The implementation
 tests exercise result serialization and query proofs.
+
+## SPARQL Update
+
+The report includes the W3C SPARQL 1.1 Update language manifests and the
+Update entries in the SPARQL 1.2 manifests. All 172 cases at the cached
+revision pass. Evaluation cases compare the resulting RDF dataset up to
+blank node renaming. Graph management cases also compare the named graphs
+listed in the manifest, including empty graphs. HTTP protocol tests form a
+separate W3C suite.
 
 ## SHACL
 

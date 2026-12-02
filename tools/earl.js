@@ -26,7 +26,7 @@ const SUITES = {
   rdf: 'the W3C RDF 1.1 and 1.2 test suites',
   srl: 'the W3C SPARQL 1.2 RL test suite',
   shacl: 'the W3C SHACL 1.2 test suite',
-  sparql: 'the W3C SPARQL 1.0, 1.1 and 1.2 query test suites',
+  sparql: 'the W3C SPARQL 1.0, 1.1 and 1.2 query and update test suites',
 };
 const upstream = () => JSON.parse(readFileSync(new URL('../test/upstream.json', import.meta.url), 'utf8'));
 
@@ -108,5 +108,5 @@ export function writeEarlReports(directory, rdf, srl, shacl, sparql) {
   writeFileSync(join(directory, 'w3c-rdf-earl.ttl'), earlReport(rdf, { title: 'eyemind W3C RDF EARL report', date, suite: suite('rdf') }));
   writeFileSync(join(directory, 'w3c-sparql-rl-earl.ttl'), earlReport(srl, { title: 'eyemind W3C SPARQL 1.2 RL EARL report', date, suite: suite('srl') }));
   writeFileSync(join(directory, 'w3c-shacl-earl.ttl'), earlReport(shacl, { title: 'eyemind W3C SHACL 1.2 EARL report', date, suite: suite('shacl') }));
-  writeFileSync(join(directory, 'w3c-sparql-earl.ttl'), earlReport(sparql, { title: 'eyemind W3C SPARQL query EARL report', date, suite: suite('sparql') }));
+  writeFileSync(join(directory, 'w3c-sparql-earl.ttl'), earlReport(sparql, { title: 'eyemind W3C SPARQL Query and Update EARL report', date, suite: suite('sparql') }));
 }

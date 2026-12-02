@@ -35,6 +35,12 @@ export const SPARQL_MANIFESTS = [
   ...SPARQL11.map((dir) => `sparql/sparql11/${dir}/manifest.ttl`),
   ...SPARQL12.map((dir) => `sparql/sparql12/${dir}/manifest.ttl`),
 ].map((path) => W3C_BASE + path);
+const UPDATE11 = ['add', 'basic-update', 'clear', 'copy', 'delete-data', 'delete-insert', 'delete-where', 'delete', 'drop', 'move',
+  'syntax-update-1', 'syntax-update-2', 'update-silent'];
+export const SPARQL_UPDATE_MANIFESTS = [
+  ...UPDATE11.map((dir) => `sparql/sparql11/${dir}/manifest.ttl`),
+  ...SPARQL12.map((dir) => `sparql/sparql12/${dir}/manifest.ttl`),
+].map((path) => W3C_BASE + path);
 
 const MF = 'http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#';
 const QT = 'http://www.w3.org/2001/sw/DataAccess/tests/test-query#';
@@ -44,11 +50,10 @@ const RDF = 'http://www.w3.org/1999/02/22-rdf-syntax-ns#';
 const XSD = 'http://www.w3.org/2001/XMLSchema#';
 const QUERY_TYPES = new Set(['QueryEvaluationTest', 'PositiveSyntaxTest', 'PositiveSyntaxTest11', 'NegativeSyntaxTest', 'NegativeSyntaxTest11']);
 
-// The query cases of the manifests, in entry order; withdrawn tests and
-// those of other kinds are left out.
-export function sparqlCases({ mirror = cachePaths().sparql } = {}) {
+// Read the selected types in manifest entry order.
+export function sparqlManifestEntries(manifests, types, mirror = cachePaths().sparql) {
   const local = (url) => join(mirror, ...url.slice(W3C_BASE.length).replace(/#.*$/, '').split('/'));
-  return SPARQL_MANIFESTS.flatMap((manifest) => {
+  return manifests.flatMap((manifest) => {
     const { quads } = parseRdf(readFileSync(local(manifest), 'utf8'), { format: 'turtle', base: manifest });
     const index = new Map();
     for (const [s, p, o] of quads) {
@@ -65,22 +70,30 @@ export function sparqlCases({ mirror = cachePaths().sparql } = {}) {
     const entries = quads.filter((quad) => quad[1].args[0] === `${MF}entries`).flatMap((quad) => list(quad[2]));
     return entries.flatMap((entry) => {
       const type = objects(entry, `${RDF}type`).map((t) => t.args[0]).find((t) => t.startsWith(MF))?.slice(MF.length);
-      if (!QUERY_TYPES.has(type)) return [];
+      if (!types.has(type)) return [];
       const approval = objects(entry, `${DAWGT}approval`)[0]?.args[0] ?? '';
       if (/Withdrawn|Rejected/.test(approval)) return [];
       const action = objects(entry, `${MF}action`)[0];
       const iri = (t) => t.args[0];
+      return [{ id: entry.args[0], name: objects(entry, `${MF}name`)[0]?.args[0] ?? entry.args[0], type, manifest,
+        action, expected: objects(entry, `${MF}result`)[0], iri, local, objects }];
+    });
+  });
+}
+
+export function sparqlCases({ mirror } = {}) {
+  return sparqlManifestEntries(SPARQL_MANIFESTS, QUERY_TYPES, mirror).map(
+    ({ action, expected, iri, local, objects, id, name, type, manifest }) => {
       const syntax = !type.startsWith('Query');
-      return [{
-        id: entry.args[0], name: objects(entry, `${MF}name`)[0]?.args[0] ?? entry.args[0], type, manifest,
+      return {
+        id, name, type, manifest,
         query: syntax ? iri(action) : iri(objects(action, `${QT}query`)[0]),
         data: syntax ? [] : objects(action, `${QT}data`).map(iri),
         graphData: syntax ? [] : objects(action, `${QT}graphData`).map(iri),
-        result: objects(entry, `${MF}result`)[0] ? iri(objects(entry, `${MF}result`)[0]) : null,
+        result: expected ? iri(expected) : null,
         local,
-      }];
+      };
     });
-  });
 }
 
 // 'passed', 'unsupported' or 'failed', with a message unless it passed.

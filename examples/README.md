@@ -1,7 +1,7 @@
 # Examples
 
 Browse examples in Logic Script (LS), Logical English, Notation3, SPARQL 1.2
-queries, SPARQL 1.2 RL and RDF, or [run Socrates in the Playground](https://eyereasoner.github.io/eyemind/playground/#example=socrates-le).
+queries, SPARQL 1.2 RL, SPARQL Update and RDF, or [run Socrates in the Playground](https://eyereasoner.github.io/eyemind/playground/#example=socrates-le).
 Each deck explains the result and links to the source and Playground.
 
 ## Contents
@@ -243,6 +243,7 @@ Each deck explains the result and links to the source and Playground.
 - [Checking for a reviewed temperature](https://eyereasoner.github.io/eyemind/examples/deck/reviewed-measurement-rq) (SPARQL 1.2) — ASK checks whether an accepted review names a recorded temperature using an RDF 1.2 triple term
 - [Composed QUDT units](https://eyereasoner.github.io/eyemind/examples/deck/composed-units-qudt) (RDF) — QUDT composes units from factor units, prefixes and prefixed names, normalizes any dimension to SI and reports a currency
 - [Control System](https://eyereasoner.github.io/eyemind/examples/deck/control-system) (Logic Script) — Feedforward and nonlinear feedback commands for two actuators
+- [Correcting a published reading](https://eyereasoner.github.io/eyemind/examples/deck/correct-reading-ru) (SPARQL Update) — A station correction replaces a temperature in the current graph and records the previous reading in a history graph
 - [Evolving research evidence](https://eyereasoner.github.io/eyemind/examples/deck/research-evidence-le) (Logical English) — Dated study reports and a correction change the assessment of a cool-roof hypothesis while preserving what each earlier review could conclude
 - [Exoplanet validation](https://eyereasoner.github.io/eyemind/examples/deck/exoplanet-validation-le) (Logical English) — Four screening models compare fictional transit candidates and show how occurrence rates, false positives and stricter thresholds change verdicts
 - [Field nitrogen balance](https://eyereasoner.github.io/eyemind/examples/deck/field-nitrogen-balance-le) (Logical English) — Four fields get nitrogen budgets and tolerance-band verdicts, with a higher loss fraction giving the sandy field the largest modeled leaching index

@@ -1,0 +1,14 @@
+# A weather station publishes 19 °C for the north station.
+# A separate named graph supplies a correction to 18 °C.
+# The update keeps the south station's reading and the correction notice.
+
+PREFIX : <https://example.org/stations/>
+
+:current {
+  :north :temperatureC 19 .
+  :south :temperatureC 21 .
+}
+
+:corrections {
+  :north :correctedTemperatureC 18 .
+}

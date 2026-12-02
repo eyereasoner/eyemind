@@ -8,6 +8,7 @@ import { VERSION, write } from '../src/index.js';
 import { manifestCases, RDF_MANIFESTS, sparqlRlCases } from './w3c.js';
 import { scoredShaclCases } from './shacl.js';
 import { sparqlCases } from './sparql.js';
+import { sparqlUpdateCases } from './sparql-update.js';
 import { assert } from './helpers.js';
 
 const EARL = 'http://www.w3.org/ns/earl#';
@@ -21,7 +22,7 @@ export function checkCompleteEarlReports(directory) {
     ['w3c-rdf-earl.ttl', RDF_MANIFESTS.flatMap(manifestCases)],
     ['w3c-sparql-rl-earl.ttl', sparqlRlCases()],
     ['w3c-shacl-earl.ttl', scoredShaclCases()],
-    ['w3c-sparql-earl.ttl', sparqlCases()],
+    ['w3c-sparql-earl.ttl', [...sparqlCases(), ...sparqlUpdateCases()]],
   ]) {
     const data = quads(readFileSync(join(directory, name), 'utf8'));
     assert.deepEqual(values(data, 'http://usefulinc.com/ns/doap#revision').map((t) => t.args[0]), [VERSION], name);

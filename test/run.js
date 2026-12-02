@@ -36,6 +36,7 @@ import { rdfmCases, scoreRdfmCase } from './rdf-messages.js';
 import { jsonLdCases, scoreJsonLdCase } from './jsonld.js';
 import { jellyCases, scoreJellyCase } from './jelly.js';
 import { sparqlCases, scoreSparqlCase } from './sparql.js';
+import { sparqlUpdateCases, scoreSparqlUpdateCase } from './sparql-update.js';
 import { scoreUpstreamCases } from './upstream-cases.js';
 import { shaclSummary } from '../tools/shacltests.js';
 
@@ -359,9 +360,10 @@ async function main(argv) {
   for (const [name, g] of Object.entries(groups)) console.log(`${name}: ${g.passed}/${g.cases} passed; ${g.conforms} matching conforms; ${g.unsupported} unsupported`);
   const brokenHarness = shacl.filter((r) => r.message.startsWith('test harness:'));
   for (const r of brokenHarness) console.error(`${r.case.id}: ${r.message}`);
-  const sparql = sparqlRows();
+  const sparql = sparqlRows('W3C SPARQL query tests', sparqlCases(), scoreSparqlCase);
+  const updates = sparqlRows('W3C SPARQL Update tests', sparqlUpdateCases(), scoreSparqlUpdateCase);
   const reports = join(ROOT, 'reports');
-  writeEarlReports(reports, w3c.rdf, w3c.srl, shacl, sparql.results);
+  writeEarlReports(reports, w3c.rdf, w3c.srl, shacl, [...sparql.results, ...updates.results]);
   checkCompleteEarlReports(reports);
   console.log('Wrote reports/w3c-rdf-earl.ttl, reports/w3c-sparql-rl-earl.ttl, reports/w3c-shacl-earl.ttl and reports/w3c-sparql-earl.ttl.');
   // One summary row for the whole manifest; the EARL report has every case.
@@ -374,11 +376,11 @@ async function main(argv) {
   let qudt = [];
   if (full) {
     qudt = qudtRows(reporter);
-    printReport([...reporter.rows, ...w3c.rows, jsonld.row, jelly.row, sparql.row, ...shaclRows, le.row, rdfm.row, ...notation3Rows(reporter), ...qudt]);
+    printReport([...reporter.rows, ...w3c.rows, jsonld.row, jelly.row, sparql.row, updates.row, ...shaclRows, le.row, rdfm.row, ...notation3Rows(reporter), ...qudt]);
   }
   // SHACL is a scored implementation subset, like Notation3. Missing support
   // is reported honestly; broken manifests/resources still fail the test run.
-  if (brokenHarness.length || le.failed || rdfm.failed || jsonld.failed || jelly.failed || sparql.failed) return 1;
+  if (brokenHarness.length || le.failed || rdfm.failed || jsonld.failed || jelly.failed || sparql.failed || updates.failed) return 1;
   return code || (passed === total && qudt.every((row) => row.passed === row.cases) ? 0 : 1);
 }
 
@@ -431,23 +433,21 @@ function jellyRows() {
   return { failed: counts.failed, row: { suite: 'Jelly-RDF conformance tests', cases: cases.length, passed: counts.passed, seconds } };
 }
 
-// The W3C SPARQL query tests, as coverage while support grows: a query
-// using what is not supported yet is unsupported, and a wrong answer fails.
-function sparqlRows() {
-  console.log(`\n${paint('33', '== W3C SPARQL query tests (coverage)')}`);
+// Unsupported features are recorded as coverage. Wrong results fail.
+function sparqlRows(suite, cases, score) {
+  console.log(`\n${paint('33', `== ${suite} (coverage)`)}`);
   const started = performance.now();
   const counts = { passed: 0, unsupported: 0, failed: 0 };
-  const cases = sparqlCases();
   // Each case's outcome for the EARL report: an unsupported one is untested.
   const results = cases.map((c) => {
-    const { status, message } = scoreSparqlCase(c);
+    const { status, message } = score(c);
     counts[status]++;
     if (status === 'failed') console.error(`${c.id}: ${message}`);
     return { case: c, ok: status === 'passed' ? true : status === 'failed' ? false : undefined, message: message ?? status };
   });
   const seconds = (performance.now() - started) / 1000;
   console.log(`${counts.passed}/${cases.length} passed; ${counts.unsupported} unsupported; ${counts.failed} failed`);
-  return { failed: counts.failed, results, row: { suite: 'W3C SPARQL query tests (coverage)', cases: cases.length, passed: counts.passed, seconds, coverage: true } };
+  return { failed: counts.failed, results, row: { suite: `${suite} (coverage)`, cases: cases.length, passed: counts.passed, seconds, coverage: true } };
 }
 
 // The RDF Messages tests: any wrong result fails.

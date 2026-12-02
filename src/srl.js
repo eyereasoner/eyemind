@@ -245,7 +245,7 @@ export class Terms {
 }
 
 // The same RDF terms, made directly: what the text of Terms reads as.
-class NativeTerms {
+export class NativeTerms {
   constructor(scope) {
     this.scope = scope;
   }
@@ -662,7 +662,7 @@ export class RuleCompiler {
         const text = this.fresh('Text');
         const value = this.fresh('R');
         return {
-          goals: [...items.flatMap((a) => a.goals), `term_text([${this.number}, ${q(`bnode${++this.helperCount}`)}, [${items.map((a) => a.value).join(', ')}], [${solution.join(', ')}]], ${text})`, `unify(${value}, bnode('srl', ${text}))`],
+          goals: [...items.flatMap((a) => a.goals), `term_text([${this.number}, ${q(`bnode${++this.helperCount}`)}, [${items.map((a) => a.value).join(', ')}], [${solution.join(', ')}]], ${text})`, `unify(${value}, bnode(${q(this.blankScope ?? 'srl')}, ${text}))`],
           value,
         };
       }

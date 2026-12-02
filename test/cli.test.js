@@ -84,7 +84,7 @@ export const tests = {
     assert.equal(help.stderr, '');
     assert.deepEqual([...help.stdout.matchAll(/^(?:  -[a-z], |      )(--[a-z0-9-]+)/gm)].map((match) => match[1]), [
       '--proof', '--prove-and-check', '--check-proof', '--json', '--goal', '--unused', '--explain', '--stats',
-      '--max-depth', '--max-iterations', '--max-inferences', '--to', '--all', '--program', '--odrl', '--owl2rl', '--qudt', '--skos', '--shacl', '--base', '--stream-messages', '--shacl-in', '--shacl-out', '--version', '--help',
+      '--max-depth', '--max-iterations', '--max-inferences', '--to', '--all', '--program', '--odrl', '--owl2rl', '--qudt', '--skos', '--shacl', '--base', '--load-document', '--stream-messages', '--shacl-in', '--shacl-out', '--version', '--help',
     ]);
     for (const [short, long] of [['-p', '--proof'], ['-c', '--prove-and-check'], ['-v', '--version'], ['-h', '--help']]) {
       assert.ok(help.stdout.includes(`${short}, ${long}`));
@@ -143,7 +143,7 @@ export const tests = {
 
   'every short alias is recognized when a required value is missing'() {
     const aliases = [...cli(['--help']).stdout.matchAll(/^  (-[a-z]), /gm)].map((match) => match[1]);
-    for (const option of ['--check-proof', '--goal', '--to', '--base', '--max-depth', '--max-iterations', '--max-inferences']) {
+    for (const option of ['--check-proof', '--goal', '--to', '--base', '--load-document', '--max-depth', '--max-iterations', '--max-inferences']) {
       for (const alias of aliases) {
         assert.deepEqual(cli([option, alias, 'examples/socrates.js']), {
           code: 1, stdout: '', stderr: `eyemind: ${option} needs a value right after it, not the option ${alias}\n`,

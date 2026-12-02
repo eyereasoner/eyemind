@@ -29,7 +29,7 @@ import { readFileSync } from 'node:fs';
 import { EyemindError, Program, Struct, Var, checkProof, readGoal, readTerm, readTerms, run, write } from '../src/index.js';
 import { apply } from '../src/arith.js';
 import { compareText, identity } from '../src/terms.js';
-import { artifactPath, loadExample, readManifest, sourceFiles } from '../tools/corpus.js';
+import { artifactKinds, artifactPath, loadExample, readManifest, sourceFiles } from '../tools/corpus.js';
 import { assert, program, throwsMatching } from './helpers.js';
 
 const SCALE = Math.max(1, Number(process.env.EYEMIND_PROPERTY_SCALE) || 1);
@@ -1225,7 +1225,7 @@ implies(implied_by(H, B), backward_rule(H, B))`);
 // One forgery test per example, so that a failure names it. Clause removal
 // and reordering use the small generated programs and their independent model.
 // Proofs over 200 KB are too slow to forge many times.
-for (const entry of readManifest().filter((item) => !item.stream_messages)) {
+for (const entry of readManifest().filter((item) => artifactKinds(item).includes('proof'))) {
   const path = artifactPath('proof', entry);
   const text = readFileSync(path, 'utf8');
   if (text.length <= 200000) {

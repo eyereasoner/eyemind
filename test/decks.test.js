@@ -338,14 +338,14 @@ export const tests = {
 
 for (const entry of MANIFEST) {
   const { name } = entry;
+  const hasProof = artifactKinds(entry).includes('proof');
   // The battery and school tables have their own tests above.
-  if (entry.stream_messages) {
-    // A streamed example has no check report: its displayed Turtle lines
-    // are lines of its saved output.
+  if (!hasProof) {
+    // Displayed lines of an output-only example come from its saved dataset or sentences.
     tests[`${name} deck displayed conclusions agree with its output`] = () => {
       const saved = new Set(savedTurtle(entry).split('\n'));
-      // Logical English answers are text, other conclusions Turtle.
-      const language = /\.(le|ln)$/.test(artifactPath('output', entry)) ? 'text' : 'turtle';
+      const path = artifactPath('output', entry);
+      const language = /\.(le|ln)$/.test(path) ? 'text' : path.endsWith('.trig') ? 'trig' : 'turtle';
       const lines = blocks(section(deck(name), 'What eyemind concludes'), language).flatMap((block) => block.split('\n')).filter(Boolean);
       assert.ok(lines.length, `${name}: no displayed conclusions checked`);
       for (const line of lines) assert.ok(saved.has(line), `${name}: ${line}`);
@@ -365,7 +365,7 @@ for (const entry of MANIFEST) {
     };
   }
 
-  if (!entry.stream_messages) tests[`${name} deck verdict agrees with its check report`] = () => {
+  if (hasProof) tests[`${name} deck verdict agrees with its check report`] = () => {
     const text = proofCard(deck(name));
     // The report's own verdict is its last fact; a deck states it last, after
     // any verdicts its answers mention, as audited-grants does.
@@ -431,7 +431,7 @@ for (const entry of MANIFEST) {
         }
         const proofMode = args.some((arg) => ['--proof', '-p', '--check-proof', '--prove-and-check', '-c', '--unused'].includes(arg));
         const explicitFormat = args.includes('--to') ? args[args.indexOf('--to') + 1] : null;
-        const native = args.some((arg) => /\.(n3|srl|rq|le|ln|ttl)$/.test(arg));
+        const native = args.some((arg) => /\.(n3|srl|rq|ru|le|ln|ttl)$/.test(arg));
         if (!proofMode && (native || explicitFormat) && explicitFormat !== 'eyemind') {
           assert.equal(result.code, entry.halt_code ?? 0, result.stderr);
           const saved = explicitFormat === 'jelly' ? readFileSync(artifactPath('output', entry), 'latin1')

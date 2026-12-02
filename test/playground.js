@@ -221,6 +221,18 @@ export const tests = [
     assert.doesNotMatch(await p.output(), /result_rdf|ent:Conflict/);
   }],
 
+  ['SPARQL Update runs with its RDF dataset and downloads TriG', async (page, base) => {
+    const p = driver(page);
+    await p.open(`${base}#example=correct-reading-ru`);
+    await p.run();
+    assert.equal(await p.output(), readFileSync(new URL('../examples/output/correct-reading-ru.trig', import.meta.url), 'utf8'));
+    await page.evaluate(`(() => {
+      HTMLAnchorElement.prototype.click = function () { window.savedFilename = this.download; };
+      document.getElementById('save-output').click();
+    })()`);
+    assert.equal(await page.evaluate('window.savedFilename'), 'output.trig');
+  }],
+
   ['QUDT, SKOS and SHACL switches run examples and preserve composed sessions', async (page, base) => {
     const p = driver(page);
     for (const [name, flags] of [['quantities-qudt', ['qudt']], ['thesaurus-skos', ['skos']],

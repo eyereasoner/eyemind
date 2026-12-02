@@ -10,9 +10,8 @@ import { main } from '../src/cli.js';
 
 export const ROOT = join(dirname(dirname(fileURLToPath(import.meta.url))), 'examples');
 export const KINDS = ['output', 'proof', 'check'];
-// An example that streams RDF Messages runs each message independently and
-// saves only its output: proofs belong to a replayed log.
-export const artifactKinds = (entry) => entry.stream_messages ? ['output'] : KINDS;
+// Streams and SPARQL Update save their output datasets without proof artifacts.
+export const artifactKinds = (entry) => entry.stream_messages || nativeSource(entry)?.endsWith('.ru') ? ['output'] : KINDS;
 
 export function readManifest() {
   const manifest = JSON.parse(readFileSync(join(ROOT, 'manifest.json'), 'utf8'));
@@ -52,12 +51,12 @@ export const outputExtension = (entry) => entry.output ??
   (sourceFiles(entry).some((file) => file.endsWith('.le')) ? 'le' :
     sourceFiles(entry).some((file) => file.endsWith('.ln')) ? 'ln' :
     sourceFiles(entry).some((file) => file.endsWith('.rq')) ? 'srj' :
+    sourceFiles(entry).some((file) => file.endsWith('.ru')) ? 'trig' :
     sourceFiles(entry).some((file) => file.endsWith('.n3')) ? 'n3' :
     sourceFiles(entry).some((file) => file.endsWith('.srl')) ? 'ttl' : 'js');
 // Every file of an example, sources, data and artifacts alike, is named
-// after the example; native N3, SRL, SPARQL, LE and LN names end in -n3,
-// -srl, -rq, -le and -ln.
-const nativeSource = (entry) => sourceFiles(entry).find((file) => /\.(n3|srl|rq|le|ln)$/.test(file));
+// after the example, with the input language's extension in the name.
+const nativeSource = (entry) => sourceFiles(entry).find((file) => /\.(n3|srl|rq|ru|le|ln)$/.test(file));
 // Proofs and check reports are eyemind's own JavaScript expressions for
 // every example, so all examples keep them in one standard form.
 export function artifactPath(kind, entry) {
@@ -100,8 +99,8 @@ export const exampleArgs = (entry) => [
 // Jelly artifacts are binary, read and written as one character per byte.
 export const artifactEncoding = (path) => path.endsWith('.jelly') ? 'latin1' : 'utf8';
 
-// What the command line writes for a streaming example, read synchronously.
-export function streamOutput(entry) {
+// What the command line writes for an example with only output artifacts.
+export function cliOutput(entry) {
   const out = [], err = [];
   const code = main(exampleArgs(entry), { ...nodeIO, streamMessages: undefined,
     readFile: (path) => nodeIO.readFile(join(dirname(ROOT), path)), stdout: (text) => out.push(text), stderr: (text) => err.push(text) });
@@ -110,7 +109,7 @@ export function streamOutput(entry) {
 }
 
 export function evaluate(entry) {
-  if (entry.stream_messages) return { output: streamOutput(entry) };
+  if (artifactKinds(entry).length === 1) return { output: cliOutput(entry) };
   const loaded = loadExampleInputs(entry);
   const { program } = loaded;
   const output = run(program);

@@ -3,7 +3,7 @@
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { basename, join, relative } from 'node:path';
 import { checkProof, checkReport, publicReport, readTerms, run, write } from '../src/index.js';
-import { KINDS, artifactEncoding, artifactKinds, artifactPath, certify, loadExampleInputs, outputText, readManifest, sourceFiles, streamOutput } from '../tools/corpus.js';
+import { KINDS, artifactEncoding, artifactKinds, artifactPath, certify, cliOutput, loadExampleInputs, outputText, readManifest, sourceFiles } from '../tools/corpus.js';
 import { ROOT, assert, cli } from './helpers.js';
 import { RDF_PROFILES } from '../src/formats.js';
 
@@ -75,9 +75,9 @@ function checkCheck(entry) {
 export const tests = {
   'the manifest covers every source, artifact and deck'() {
     const examples = join(ROOT, 'examples');
-    const sources = readdirSync(examples).filter((name) => /\.(js|n3|srl|rq|le|ln|ttl|trig)$/.test(name));
-    assert.ok(sources.every((file) => !/\.(n3|srl|rq|le|ln)$/.test(file) || /-(n3|srl|rq|le|ln)\.\1$/.test(file)),
-      'N3, SRL, SPARQL, LE and LN sources are named NAME-n3.n3, NAME-srl.srl, NAME-rq.rq, NAME-le.le and NAME-ln.ln');
+    const sources = readdirSync(examples).filter((name) => /\.(js|n3|srl|rq|ru|le|ln|ttl|trig)$/.test(name));
+    assert.ok(sources.every((file) => !/\.(n3|srl|rq|ru|le|ln)$/.test(file) || /-(n3|srl|rq|ru|le|ln)\.\1$/.test(file)),
+      'N3, SRL, SPARQL, LE and LN source names repeat the extension, as in NAME-ru.ru');
     assert.ok(sources.every((file) => !/^(n3-|rdf12-)/.test(file)));
     sources.push(...readdirSync(join(examples, 'data')).map((name) => `data/${name}`));
     assert.deepEqual(sources.sort(), MANIFEST.flatMap(sourceFiles).sort());
@@ -117,10 +117,9 @@ export const tests = {
 // the example and what of it changed.
 for (const entry of MANIFEST) {
   const source = `examples/${sourceFiles(entry)[0]}`;
-  if (entry.stream_messages) {
-    // Each message runs independently, with no proof to save.
+  if (artifactKinds(entry).length === 1) {
     tests[`${source} output: ${entry.description}`] = () => {
-      assert.equal(streamOutput(entry), read(artifactPath('output', entry)), CHANGED('output'));
+      assert.equal(cliOutput(entry), read(artifactPath('output', entry)), CHANGED('output'));
     };
     continue;
   }

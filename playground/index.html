@@ -792,6 +792,7 @@
           if (controlled && byId('mode').value === '' && !byId('goal').value.trim()) outputName = `output.${controlled[1].toLowerCase()}`;
           // A SPARQL query writes its results as SPARQL JSON, or Turtle for CONSTRUCT.
           if (/\.rq$/i.test(name) && byId('mode').value === '' && !byId('goal').value.trim()) outputName = /^\{/.test(output.getValue()) ? 'output.srj' : 'output.ttl';
+          if (/\.ru$/i.test(name) && report.exitCode === 0) outputName = 'output.trig';
           if (byId('mode').value === '--explain') outputName = 'explanation.txt';
           byId('messages').textContent = report.stderr;
           byId('messages').hidden = !report.stderr;

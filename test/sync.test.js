@@ -11,7 +11,7 @@ import { readCachedSuites } from '../tools/test-cache.js';
 import { syncNotation3Tests } from '../tools/sync-notation3tests.js';
 import { benchCache, RDFJS_ENTRY, RDFJS_FIXTURE, syncBenchmarks } from '../tools/sync-bench.js';
 import { RDF_MANIFESTS, W3C_BASE } from './w3c.js';
-import { SPARQL_MANIFESTS } from './sparql.js';
+import { SPARQL_MANIFESTS, SPARQL_UPDATE_MANIFESTS } from './sparql.js';
 import { ROOT, assert } from './helpers.js';
 
 const raw = 'https://codeberg.org/phochste/notation3tests/raw/branch/main/';
@@ -86,6 +86,13 @@ function fixture() {
     put(join(rdf, dirname(path), 'query.rq'), 'ASK { ?s ?p ?o }\r\n');
     put(join(rdf, dirname(path), 'data.ttl'), '<a:s> <a:p> <a:o> .\n');
     put(join(rdf, dirname(path), 'result.srj'), '{ "head": {}, "boolean": true }\n');
+  }
+  for (const manifest of SPARQL_UPDATE_MANIFESTS.filter((iri) => !SPARQL_MANIFESTS.includes(iri))) {
+    const path = manifest.slice(W3C_BASE.length);
+    put(join(rdf, path), `@prefix mf: <http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#>.
+      <> mf:entries (<#case>).
+      <#case> a mf:PositiveUpdateSyntaxTest11; mf:name "fixture"; mf:action <request.ru>.\n`);
+    put(join(rdf, dirname(path), 'request.ru'), 'CLEAR DEFAULT\r\n');
   }
   const srl = checkouts['w3c-sparql-rl'];
   put(join(srl, 'LICENSE.md'), 'SRL license\n');
@@ -292,7 +299,7 @@ export const tests = {
       assert.equal(info.rdfm.cases, 1);
       assert.equal(info.jsonld.cases, 2);
       assert.equal(info.jelly.cases, 3);
-      assert.equal(info.sparql.cases, SPARQL_MANIFESTS.length);
+      assert.equal(info.sparql.cases, new Set([...SPARQL_MANIFESTS, ...SPARQL_UPDATE_MANIFESTS]).size);
       for (const [name, path] of [['notation3tests', '.cache/notation3tests'], ['w3c-rdf', '.cache/w3c/rdf-tests'], ['w3c-sparql-rl', '.cache/w3c/sparql-rl'],
         ['w3c-sparql-rl', '.cache/w3c/shacl'], ['mobibench', '.cache/mobibench'], ['logical-english', '.cache/logical-english'], ['rdf-messages', '.cache/w3c/rdf-messages'], ['w3c-json-ld', '.cache/w3c/json-ld'], ['jelly', '.cache/jelly'], ['w3c-rdf', '.cache/w3c/sparql-tests']]) {
         assert.ok(!existsSync(join(f.root, path, 'stale')));

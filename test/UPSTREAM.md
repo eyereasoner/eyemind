@@ -13,7 +13,7 @@
 | `.cache/w3c/rdf-tests/` | [w3c/rdf-tests](https://github.com/w3c/rdf-tests), `rdf/` |
 | `.cache/w3c/shacl/` | [w3c/data-shapes](https://github.com/w3c/data-shapes), the SHACL 1.2 root manifest and its includes |
 | `.cache/w3c/sparql-rl/` | [w3c/data-shapes](https://github.com/w3c/data-shapes), `shacl12-test-suite/tests/sparql-rl` |
-| `.cache/w3c/sparql-tests/` | [w3c/rdf-tests](https://github.com/w3c/rdf-tests), the SPARQL 1.0, 1.1 and 1.2 query test directories of `sparql/` |
+| `.cache/w3c/sparql-tests/` | [w3c/rdf-tests](https://github.com/w3c/rdf-tests), the SPARQL 1.0, 1.1 and 1.2 query and Update test directories of `sparql/` |
 
 A normal run reuses the cache without checking upstream. If the cache is
 missing or incomplete, the runner downloads all ten suites before importing
@@ -78,7 +78,7 @@ are checked explicitly: unsupported processors are untested, never false
 passes from coincidentally matching output or rejecting an expected-failure
 case. Unsupported active constraints and incorrect reports are failed cases.
 The default coverage run leaves missing SHACL support outside the strict
-RDF, SPARQL RL and SPARQL query release gate. The `--strict` option
+RDF, SPARQL RL, SPARQL query and SPARQL Update release gate. The `--strict` option
 fails for every non-passing SHACL case.
 Missing resources or malformed manifests fail either mode.
 
@@ -89,6 +89,10 @@ restrictions. Evaluation cases compare SELECT rows, ASK booleans and RDF
 graphs with the expected results. Unsupported cases are reported as untested,
 and incorrect results fail the run.
 [SPARQL query EARL report and scope](../reports/README.md#sparql-query)
+
+The same run scores the SPARQL 1.1 and 1.2 Update manifests. Each evaluation
+case supplies a request, initial dataset, and expected outcome.
+[SPARQL Update EARL report and scope](../reports/README.md#sparql-update)
 
 Every `npm test`, including a filtered run, also scores the Logical English 2
 examples that state the answers their queries must give, with `expects

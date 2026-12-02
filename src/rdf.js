@@ -48,8 +48,20 @@ const iri = (v) => st('iri', v);
 // JSON-LD also takes loadDocument(url), for remote contexts, and the
 // processingMode, expandContext and rdfDirection of the JSON-LD API. Returns { quads,
 // prefixes }: quads are [S, P, O, G] eyemind terms, prefixes maps names to
-// namespaces.
-export function parseRdf(text, { format = 'turtle', base = null, scope = 'rdf', ...jsonld } = {}) {
+// namespaces. preserveNamedGraphs also returns names of graphs, including
+// explicit empty graphs in TriG.
+export function parseRdf(text, { preserveNamedGraphs = false, ...options } = {}) {
+  const parsed = parseRdfData(text, options);
+  if (!preserveNamedGraphs) {
+    delete parsed.namedGraphs;
+    return parsed;
+  }
+  const names = new Map((parsed.namedGraphs ?? []).map((graph) => [write(graph), graph]));
+  for (const [, , , graph] of parsed.quads) if (graph !== DEFAULT_GRAPH) names.set(write(graph), graph);
+  return { ...parsed, namedGraphs: [...names.values()] };
+}
+
+function parseRdfData(text, { format = 'turtle', base = null, scope = 'rdf', ...jsonld } = {}) {
   try {
     if (format === 'jelly') {
       const read = readJelly(text);
@@ -66,6 +78,7 @@ export function parseRdf(text, { format = 'turtle', base = null, scope = 'rdf', 
     parser.verbatimIris = format === 'n-triples' || format === 'n-quads';
     if (base) parser.prefixes.setBase(base);
     const state = { scope, lists: 0, out: [] };
+    const namedGraphs = [];
     if (format === 'n-quads') {
       while (parser.peek().typ !== 'EOF') {
         if (parser.parseDirectiveIfPresent({ allowIdentBaseIri: true })) continue;
@@ -81,6 +94,7 @@ export function parseRdf(text, { format = 'turtle', base = null, scope = 'rdf', 
       for (const t of triples) {
         if (format === 'trig' && t.p instanceof Iri && t.p.value === `${LOG_NS}nameOf` && t.o instanceof GraphTerm) {
           const g = convert(t.s, 'graph', DEFAULT_GRAPH, state);
+          if (!t.o.triples.length) namedGraphs.push(g);
           for (const inner of t.o.triples) quad(inner.s, inner.p, inner.o, g, state);
         } else quad(t.s, t.p, t.o, DEFAULT_GRAPH, state);
       }
@@ -88,7 +102,7 @@ export function parseRdf(text, { format = 'turtle', base = null, scope = 'rdf', 
     if (format !== 'trig' && format !== 'n-quads' && state.out.some((q) => q[3] !== DEFAULT_GRAPH)) {
       throw new SyntaxError(`${format} has no named graphs`);
     }
-    return { quads: state.out, prefixes: prefixesOf(parser.prefixes), base: parser.prefixes.baseIri || null };
+    return { quads: state.out, prefixes: prefixesOf(parser.prefixes), base: parser.prefixes.baseIri || null, namedGraphs };
   } catch (error) {
     if (error instanceof EyemindError) throw error;
     throw new EyemindError(`${format}: ${error.message}`);
@@ -437,7 +451,8 @@ function assertLineSyntax(text) {
 
 // Write quads, [S, P, O, G] eyemind terms, as Turtle (or TriG when a quad is
 // in a named graph) with the prefixes it uses, or as N-Triples or N-Quads.
-export function writeRdf(quads, { format = 'turtle', prefixes = {}, blankNodePrefix = '', ...jsonld } = {}) {
+export function writeRdf(quads, { format = 'turtle', prefixes = {}, blankNodePrefix = '', emptyGraphs = [], ...jsonld } = {}) {
+  if (emptyGraphs.length && format !== 'trig') throw new EyemindError(`${format} cannot represent empty named graphs; write trig`);
   if (format === 'json-ld') return `${JSON.stringify(rdfToJsonLd(neutralQuads(quads, blankNodePrefix), jsonld), null, 2)}\n`;
   // Jelly is bytes.
   if (format === 'jelly') return neutralWrite(() => writeJelly(neutralQuads(quads, blankNodePrefix), { namespaces: prefixes, ...jsonld }));
@@ -459,6 +474,10 @@ export function writeRdf(quads, { format = 'turtle', prefixes = {}, blankNodePre
     const key = q[3] === DEFAULT_GRAPH ? DEFAULT_GRAPH : write(q[3]);
     if (!graphs.has(key)) graphs.set(key, [q[3], []]);
     graphs.get(key)[1].push(q);
+  }
+  for (const name of emptyGraphs) {
+    const key = write(name);
+    if (!graphs.has(key)) graphs.set(key, [name, []]);
   }
   for (const [key, [g, qs]] of graphs) {
     // One push per line: a graph can have more lines than a call takes arguments.

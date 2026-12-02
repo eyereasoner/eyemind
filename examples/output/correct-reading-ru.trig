@@ -1,0 +1,13 @@
+PREFIX : <https://example.org/stations/>
+
+:current {
+  :south :temperatureC 21 .
+  :north :temperatureC 18 .
+  :north :status :corrected .
+}
+:corrections {
+  :north :correctedTemperatureC 18 .
+}
+:history {
+  :north :previousTemperatureC 19 .
+}

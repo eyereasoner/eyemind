@@ -14,6 +14,7 @@
 //   .srl                     a SPARQL 1.2 RL rule set, compiled to one
 //   .rq                      a SPARQL 1.2 query, compiled to one over the
 //                            dataset of the RDF inputs
+//   .ru                      a SPARQL Update request over the RDF inputs
 //   .le                      Logical English, compiled to LS
 //   .ln                      Logisch Nederlands, compiled to LS
 //
@@ -32,6 +33,7 @@ import { DEFAULT_GRAPH, parseRdf, rdfDocument, rdfFormat, writeRdf } from './rdf
 import { resultToN3, compileSources, readN3Data } from './n3.js';
 import { compileSrl, srlAnswers, srlQuads } from './srl.js';
 import { compileSparql, loadSparql, RESULT_FORMATS, writeSparql } from './sparql.js';
+import { sparqlUpdate } from './sparql-update.js';
 import { checkOdrlInput, compileOdrl } from './odrl.js';
 import { compileRdfLogic, messageReasoner, RDF_PROFILES, shaclIn as shaclInPatterns, shaclOut as shaclOutPatterns } from './rdf-logic.js';
 import { compileLe, compileLn, writeLe } from './le.js';
@@ -42,12 +44,13 @@ import { isJellyMessages } from './jelly.js';
 export const OUTPUT_FORMATS = ['eyemind', 'turtle', 'trig', 'n-triples', 'n-quads', 'rdf-xml', 'json-ld', 'jelly', 'n3', 'le', 'ln', ...RESULT_FORMATS];
 export { RDF_PROFILES };
 
-// What a file holds: 'js', 'rdf', 'n3', 'srl', 'sparql', 'le' or 'ln'.
+// What a file holds, including a SPARQL Update request in a .ru file.
 export function inputKind(name) {
   if (rdfFormat(name)) return 'rdf';
   if (/\.n3$/i.test(name)) return 'n3';
   if (/\.srl$/i.test(name)) return 'srl';
   if (/\.rq$/i.test(name)) return 'sparql';
+  if (/\.ru$/i.test(name)) return 'sparql-update';
   if (/\.le$/i.test(name)) return 'le';
   if (/\.ln$/i.test(name)) return 'ln';
   return 'js';
@@ -62,7 +65,8 @@ export function rdfMessageFormat(name) {
 // readFile, for the documents N3 and IMPORTS name, and fileIri(name), the
 // base IRI of a file. Returns { kind, program, text, prefixes, compiled }:
 // kind identifies the compiler; text is the program,
-// and compiled what writing the conclusions needs.
+// and compiled what writing the conclusions needs. An Update request
+// returns { kind, update }, whose update(limits) applies it to its dataset.
 export function loadInputs(inputs, io = null, options = {}) {
   try {
     return load(inputs, io, options);
@@ -143,9 +147,9 @@ function load(inputs, io, { base = null, messageInputs = null, srlContext = null
   const kinds = inputs.map(([text, name]) => messageInputs?.has(name) ||
     (inputKind(name) === 'n3' && isRdfMessageLog(text)) ? 'rdf' : inputKind(name));
   const baseOf = (name) => base ?? io?.fileIri?.(name) ?? null;
-  const rdf = (text, name, k) => messageInputs?.get(name) ??
+  const rdf = (text, name, k, preserveNamedGraphs = false) => messageInputs?.get(name) ??
     (isLog(text, name) ? parseRdfMessages : parseRdf)(text, {
-      format: rdfFormat(name) ?? 'trig', base: baseOf(name), scope: scopeOf(inputs, name, k), loadDocument: documentLoader(io),
+      format: rdfFormat(name) ?? 'trig', base: baseOf(name), scope: scopeOf(inputs, name, k), loadDocument: documentLoader(io), preserveNamedGraphs,
     });
   // The quads of the data inputs. A streamed message gives its own quads.
   // In LE and LN, N3 companion files supply statements in the default graph.
@@ -165,6 +169,27 @@ function load(inputs, io, { base = null, messageInputs = null, srlContext = null
     });
     return { quads, prefixes };
   };
+  if (kinds.includes('sparql-update')) {
+    const index = kinds.indexOf('sparql-update');
+    if (kinds.some((kind, k) => k !== index && kind !== 'rdf') || odrl || profiles.length || messages || shaclIn || shaclOut) {
+      throw new EyemindError('SPARQL Update takes one .ru request and RDF data, without RDF logic profiles or message streaming');
+    }
+    const [text, name] = inputs[index];
+    const data = inputs.flatMap(([t, n], k) => {
+      if (k === index) return [];
+      const parsed = rdf(t, n, k, true);
+      if (parsed.triples) throw new EyemindError('SPARQL Update takes an RDF dataset, not an RDF Message Log');
+      return [parsed];
+    });
+    const quads = data.flatMap((parsed) => parsed.quads);
+    const namedGraphs = data.flatMap((parsed) => parsed.namedGraphs);
+    const prefixes = Object.assign({}, ...data.map((parsed) => parsed.prefixes));
+    return { kind: 'sparql-update', update: (limits) => {
+      const result = sparqlUpdate(text, { base: baseOf(name), filename: name, quads, namedGraphs,
+        load: io?.loadUpdateDocument?.bind(io), limits });
+      return { ...result, prefixes: { ...prefixes, ...result.prefixes } };
+    } };
+  }
   // These rule sets are added only when requested, never from vocabulary.
   const controlled = kinds.find((kind) => kind === 'le' || kind === 'ln');
   if (controlled) {
@@ -303,9 +328,15 @@ function importResolver(io) {
 }
 
 // Default output: LE for LE, N3 for N3, Turtle for SRL and the RDF logic
-// extensions, a SPARQL query's own, and eyemind's own text for an LS program.
+// extensions, a SPARQL query's own, TriG for Update, and eyemind's own text for LS.
 // A SPARQL query's own: SPARQL JSON results, or Turtle for CONSTRUCT and DESCRIBE.
-export const defaultFormat = (kind) => RDF_PROFILES.includes(kind) ? 'turtle' : ({ le: 'le', ln: 'ln', n3: 'n3', srl: 'turtle', odrl: 'turtle', sparql: 'sparql' })[kind] ?? 'eyemind';
+export const defaultFormat = (kind) => RDF_PROFILES.includes(kind) ? 'turtle' : ({ le: 'le', ln: 'ln', n3: 'n3', srl: 'turtle', odrl: 'turtle', sparql: 'sparql', 'sparql-update': 'trig' })[kind] ?? 'eyemind';
+
+export function writeUpdateDataset({ quads, namedGraphs, prefixes }, { format = 'trig', blankNodePrefix = '' } = {}) {
+  const populated = new Set(quads.map((quad) => write(quad[3])));
+  const emptyGraphs = namedGraphs.filter((name) => !populated.has(write(name)));
+  return writeRdf(quads, { format, prefixes, blankNodePrefix, emptyGraphs });
+}
 
 // The conclusions of a run in an output format; null for eyemind's own text.
 // all also writes given RDF or N3 data. Rejects conclusions the format cannot represent.

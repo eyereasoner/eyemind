@@ -626,6 +626,14 @@
     "description": "ASK checks whether an accepted review names a recorded temperature using an RDF 1.2 triple term"
   },
   {
+    "name": "correct-reading-ru",
+    "files": [
+      "correct-reading-ru.ru",
+      "data/correct-reading-ru.trig"
+    ],
+    "description": "A station correction replaces a temperature in the current graph and records the previous reading in a history graph"
+  },
+  {
     "name": "complete-inspections-rq",
     "files": [
       "complete-inspections-rq.rq",
