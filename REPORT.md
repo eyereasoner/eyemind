@@ -2,21 +2,21 @@
 
 | Suite | Cases | Passed | Result | Time |
 | --- | ---: | ---: | --- | ---: |
-| npm test: unit tests | 1484 | 1484 | ✅ ok | 89.07 s |
-| npm test: example tests | 859 | 859 | ✅ ok | 64.95 s |
-| npm test: Logic Script conformance cases | 1250 | 1250 | ✅ ok | 2.05 s |
-| npm test: Logical English conformance cases | 655 | 655 | ✅ ok | 1.98 s |
-| npm test: MobiBench OWL 2 RL cases | 273 | 273 | ✅ ok | 10.89 s |
-| npm test: command-line cases through the eyemind command | 312 | 312 | ✅ ok | 12.38 s |
-| npm test: playground tests | 27 | 27 | ✅ ok | 73.40 s |
-| W3C RDF 1.1 and 1.2 | 1262 | 1262 | ✅ ok | 1.53 s |
-| W3C SPARQL 1.2 RL | 367 | 367 | ✅ ok | 0.86 s |
-| W3C JSON-LD toRdf and fromRdf | 522 | 522 | ✅ ok | 0.74 s |
-| Jelly-RDF conformance tests | 367 | 367 | ✅ ok | 0.63 s |
-| W3C SPARQL query tests (coverage) | 1085 | 1085 | ✅ ok | 6.15 s |
-| W3C SHACL 1.2 | 609 | 609 | ✅ ok | 16.66 s |
-| Logical English 2 examples (coverage) | 81 | 81 | ✅ ok | 0.70 s |
+| npm test: unit tests | 1484 | 1484 | ✅ ok | 89.00 s |
+| npm test: example tests | 859 | 859 | ✅ ok | 69.15 s |
+| npm test: Logic Script conformance cases | 1250 | 1250 | ✅ ok | 2.39 s |
+| npm test: Logical English conformance cases | 655 | 655 | ✅ ok | 2.25 s |
+| npm test: MobiBench OWL 2 RL cases | 273 | 273 | ✅ ok | 11.95 s |
+| npm test: command-line cases through the eyemind command | 312 | 312 | ✅ ok | 13.35 s |
+| npm test: playground tests | 27 | 27 | ✅ ok | 67.13 s |
+| W3C RDF 1.1 and 1.2 | 1262 | 1262 | ✅ ok | 1.55 s |
+| W3C SPARQL 1.2 RL | 367 | 367 | ✅ ok | 0.97 s |
+| W3C JSON-LD toRdf and fromRdf | 522 | 522 | ✅ ok | 1.10 s |
+| Jelly-RDF conformance tests | 367 | 367 | ✅ ok | 0.72 s |
+| W3C SPARQL query tests (coverage) | 1085 | 1085 | ✅ ok | 6.42 s |
+| W3C SHACL 1.2 | 609 | 609 | ✅ ok | 17.64 s |
+| Logical English 2 examples (coverage) | 81 | 81 | ✅ ok | 0.76 s |
 | RDF Messages tests | 35 | 35 | ✅ ok | 0.02 s |
-| notation3tests | 1163 | 1163 | ✅ ok | 2.32 s |
+| notation3tests | 1163 | 1163 | ✅ ok | 2.61 s |
 | QUDT unit catalog v3.5.4 | 2605 | 2605 | ✅ ok | 0.02 s |
-| **Total** | **12956** | **12956** | **100.0% ok** | **284.36 s** |
+| **Total** | **12956** | **12956** | **100.0% ok** | **287.04 s** |
