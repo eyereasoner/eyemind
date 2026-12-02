@@ -109,7 +109,7 @@ export const tests = {
   'consecutive lines with inline comments align them in one column'() {
     // Every hand-written file: documents, sources, examples and the playground.
     const sources = ['README.md', 'LS-SPEC.md', 'LE-SPEC.md', 'LN-SPEC.md', 'AGENTS.md', 'BOOK.md', 'LE-BOOK.md', 'LN-BOOK.md',
-      ...['src', 'bin', 'tools', 'test', 'conformance', 'le-conformance', 'bench', 'assets', 'playground', 'examples', 'examples/deck']
+      ...['src', 'bin', 'tools', 'test', 'conformance', 'le-conformance', 'bench', 'assets', 'playground', 'examples', 'examples/deck', 'blog', 'blog/cartoons']
         .flatMap((dir) => readdirSync(join(ROOT, dir)).filter((name) => /\.(m?js|md|html)$/.test(name)).map((name) => `${dir}/${name}`))
         .filter((path) => path !== 'src/qudt-catalog.js')];
     for (const path of sources) {

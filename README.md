@@ -28,6 +28,8 @@ program, a JavaScript library and a browser application.
   an online purchase in Logical English and a mobility dossier in Logisch
   Nederlands. [The Art of Logical English](https://eyereasoner.github.io/eyemind/LE-BOOK)
   · [De kunst van Logisch Nederlands](https://eyereasoner.github.io/eyemind/LN-BOOK)
+- [Blog](https://eyereasoner.github.io/eyemind/blog/): what changed, period
+  by period, with the books' cartoons.
 
 ## Contents
 

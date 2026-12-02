@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -12 664 284" width="664" height="284" role="img">
+<style>
+  .ln { fill: none; stroke: #1d2a44; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .thin { stroke-width: 2; }
+  .inkf { fill: #1d2a44; }
+  .paperf { fill: #ffffff; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .skyf { fill: #c7dbff; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .hif { fill: #ffd43b; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .peachf { fill: #f7c5a9; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .mintf { fill: #b8e3c9; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .okl { fill: none; stroke: #16a34a; stroke-width: 4; stroke-linejoin: round; }
+  .nol { fill: none; stroke: #dc2626; stroke-width: 4; stroke-linejoin: round; }
+  .hand { font-family: "Patrick Hand", "Comic Neue", "Comic Sans MS", "Chalkboard SE", cursive; fill: #1d2a44; }
+  .handok { font-family: "Patrick Hand", "Comic Neue", "Comic Sans MS", "Chalkboard SE", cursive; fill: #16a34a; }
+  .handno { font-family: "Patrick Hand", "Comic Neue", "Comic Sans MS", "Chalkboard SE", cursive; fill: #dc2626; }
+  .mono { font-family: "JetBrains Mono", Menlo, Consolas, monospace; fill: #1d2a44; }
+</style>
+<defs>
+    <symbol id="mind" viewBox="0 0 120 140">
+      <path class="skyf" d="M18 70 C14 34 40 12 62 12 C88 12 106 34 102 70 C100 98 86 112 60 112 C34 112 20 98 18 70 Z"/>
+      <ellipse class="paperf" cx="60" cy="58" rx="24" ry="20"/>
+      <g class="blink"><circle class="inkf" cx="64" cy="58" r="9"/><circle fill="#ffffff" cx="67" cy="55" r="3"/></g>
+      <path class="ln thin" d="M50 90 Q60 97 72 90"/>
+      <path class="ln" d="M40 112 L36 132 M80 112 L84 132 M28 132 L44 132 M76 132 L92 132"/>
+      <path class="ln" d="M60 12 L60 2"/><circle class="hif" cx="60" cy="2" r="4"/>
+    </symbol>
+    <symbol id="checker" viewBox="0 0 120 140">
+      <rect fill="#f3d697" stroke="#1d2a44" stroke-width="3" stroke-linejoin="round" x="28" y="30" width="64" height="82" rx="6"/>
+      <path class="ln thin" d="M38 48 L82 48 M38 60 L82 60 M38 72 L70 72"/>
+      <path class="ln" d="M44 112 L40 132 M76 112 L80 132 M32 132 L48 132 M72 132 L88 132"/>
+      <circle class="inkf" cx="48" cy="88" r="4"/><circle class="inkf" cx="72" cy="88" r="4"/>
+      <path class="ln thin" d="M50 102 L70 102"/>
+      <path class="ln" d="M44 80 L54 78 M66 78 L76 80"/>
+    </symbol>
+  </defs>
+<rect x="-10" y="-10" width="660" height="280" rx="6" fill="#ffffff" stroke="#1d2a44" stroke-width="2.5"/>
+        <title>Mind runs past a stopwatch showing 2.4 times, calling: forward rules, Jelly and SPARQL. Checker compares the pages from before and after and says: faster, and the same answers.</title>
+        <path class="ln thin" d="M20 230 L620 230" stroke-dasharray="2 9"/>
+        <path class="ln thin" d="M30 120 L80 120 M20 145 L76 145 M34 170 L80 170"/>
+        <g transform="rotate(8 160 150)">
+        <use href="#mind" x="90" y="70" width="140" height="163"/>
+        </g>
+        <circle class="paperf" cx="300" cy="150" r="40"/>
+        <path class="ln" d="M300 110 L300 100 M290 98 L310 98 M300 150 L322 132"/>
+        <text class="hand" x="300" y="178" font-size="16" text-anchor="middle">2.4×</text>
+        <rect class="peachf" x="380" y="120" width="56" height="70" rx="4"/><path class="ln thin" d="M390 136 L426 136 M390 150 L426 150 M390 164 L414 164"/>
+        <text class="hand" x="408" y="210" font-size="15" text-anchor="middle">before</text>
+        <rect class="peachf" x="480" y="120" width="56" height="70" rx="4"/><path class="ln thin" d="M490 136 L526 136 M490 150 L526 150 M490 164 L514 164"/>
+        <text class="hand" x="508" y="210" font-size="15" text-anchor="middle">after</text>
+        <text class="hand" x="458" y="160" font-size="26" text-anchor="middle">=</text>
+        <use href="#checker" x="530" y="70" width="112" height="130.4"/>
+        <path class="paperf" d="M52 14 L278 14 Q290 14 290 26 L290 58 Q290 70 278 70 L160 70 L150 88 L144 70 L52 70 Q40 70 40 58 L40 26 Q40 14 52 14 Z"/>
+        <text class="hand" x="165" y="37" font-size="20" text-anchor="middle">Forward rules,</text>
+        <text class="hand" x="165" y="61" font-size="20" text-anchor="middle">Jelly and SPARQL!</text>
+        <path class="paperf" d="M402 14 L618 14 Q630 14 630 26 L630 58 Q630 70 618 70 L580 70 L570 88 L564 70 L402 70 Q390 70 390 58 L390 26 Q390 14 402 14 Z"/>
+        <text class="handok" x="510" y="37" font-size="20" text-anchor="middle">Faster, and the</text>
+        <text class="handok" x="510" y="61" font-size="20" text-anchor="middle">same answers.</text>
+      </svg>

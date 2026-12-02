@@ -212,6 +212,11 @@ goals, and keep error messages specific and user-facing text direct.
   audience, with its cartoons as SVG files in `assets/book/`. `LE-BOOK.md`,
   "The Art of Logical English", its companion on Logical English, follows the
   `consumer-withdrawal-le` example, with its cartoons in `assets/le-book/`.
+- `blog/`: posts on what changed in a period, a week or two, listed in
+  `blog/README.md`, which says how to write one: `tools/blog.js` prints the
+  period's notes from Git, and a post's scene script in `blog/cartoons/`
+  draws its cartoons into `assets/blog/DATE/` with `tools/cartoon.js`, the
+  books' style and characters. `test/blog.test.js` checks the index and images.
 - `release`, `.github/workflows/`, `.zenodo.json`: releases, CI, Pages,
   GitHub releases, npm publishing and Zenodo archiving.
 - `reports/`: RDF, SPARQL RL, SHACL 1.2 and SPARQL query EARL reports, refreshed
