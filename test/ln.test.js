@@ -239,6 +239,31 @@ vraag scores is:
     assert.match(errorOf(() => compileLn([['% Commentaar\n\nZoë heeft een score van 3.', 'fout.ln']])), /fout\.ln: line 3: Logisch Nederlands: .*de sjablonen zijn:/);
   },
 
+  'Dutch yes and no match RDF booleans in rules and explanations'() {
+    const ln = `de sjablonen zijn:
+    *een dossier* heeft toestemming *een waarde*,
+    *een dossier* is toegelaten,
+    *een dossier* is geweigerd.
+de prefixen zijn:
+    ex is https://example.org/.
+de RDF-eigenschappen zijn:
+    *een dossier* heeft toestemming *een waarde* is ex:toestemming.
+de kennisbank k bevat:
+    een dossier is toegelaten als het dossier heeft toestemming ja.
+    een dossier is geweigerd als het dossier heeft toestemming nee.
+vraag toegelaten is: welk dossier is toegelaten.
+vraag geweigerd is: welk dossier is geweigerd.`;
+    const ttl = `@prefix ex: <https://example.org/> .
+ex:ada ex:toestemming true .
+ex:bo ex:toestemming false .
+ex:cy ex:toestemming "ja" .`;
+    const loaded = loadInputs([[ln, 'toestemming.ln'], [ttl, 'toestemming.ttl']]);
+    const result = run(loaded.program, { proof: true });
+    assert.equal(writeLe(result, loaded), '% vraag toegelaten\nex:ada is toegelaten.\n\n% vraag geweigerd\nex:bo is geweigerd.\n');
+    assert.equal(explainLe(loaded, result.proof), '% vraag toegelaten\nex:ada is toegelaten\n    omdat ex:ada heeft toestemming ja.\n\n' +
+      '% vraag geweigerd\nex:bo is geweigerd\n    omdat ex:bo heeft toestemming nee.\n');
+  },
+
   'the CLI prints Dutch dossier scores, assessments, explanations and checked proofs'() {
     const result = cli([demo]);
     assert.equal(result.code, 0, result.stderr);

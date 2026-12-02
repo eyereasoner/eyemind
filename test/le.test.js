@@ -779,6 +779,43 @@ ex:binary ex:amount "0.1"^^xsd:double .`;
     assert.deepEqual(run(loadText(loaded.text)).answers, result.answers);
   },
 
+  'RDF boolean spellings match LE booleans and stay distinct from text'() {
+    const le = `the prefixes are:
+    ex is https://example.org/.
+the templates are:
+    *a record* has consent *a value*,
+    *a record* is approved,
+    *a record* is refused.
+the RDF properties are:
+    *a record* has consent *a value* is ex:consent.
+the knowledge base k includes:
+    a record is approved if the record has consent true.
+    a record is refused if the record has consent false.
+query flags is: which record has consent which value.
+query approved is: which record is approved.
+query refused is: which record is refused.
+query text is: which record has consent "true".`;
+    const ttl = `@prefix ex: <https://example.org/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+ex:a ex:consent true .
+ex:b ex:consent "1"^^xsd:boolean, true .
+ex:c ex:consent false .
+ex:d ex:consent "0"^^xsd:boolean .
+ex:e ex:consent "true" .
+ex:f ex:consent "yes"^^xsd:boolean .`;
+    const loaded = loadInputs([[le, 'consent.le'], [ttl, 'consent.ttl']]);
+    const result = run(loaded.program, { proof: true });
+    assert.equal(writeLe(result, loaded), [
+      '% query flags', 'ex:a has consent true.', 'ex:b has consent true.',
+      'ex:c has consent false.', 'ex:d has consent false.', 'ex:e has consent "true".',
+      "ex:f has consent literal('yes', datatype('http://www.w3.org/2001/XMLSchema#boolean')).", '',
+      '% query approved', 'ex:a is approved.', 'ex:b is approved.', '',
+      '% query refused', 'ex:c is refused.', 'ex:d is refused.', '',
+      '% query text', 'ex:e has consent "true".', '',
+    ].join('\n'));
+    assert.equal(checkProof(loadText(loaded.text), result.proof).valid, true);
+  },
+
   'RDF bindings, prefixes and message logs are checked before any data is read'() {
     const templates = 'the templates are:\n    *a thing* has *a value*,\n    *a thing* connects *a left* with *a right* for *a purpose*.\n\n';
     const run = (rdf, data = '<https://example.org/a> <https://example.org/has> 1 .') =>

@@ -293,7 +293,8 @@ test which triples it contains.
 [Geciteerd rapport in LN](https://eyereasoner.github.io/eyemind/examples/deck/geciteerd-rapport-ln)
 
 A prefixed name such as `lib:loan1` is an IRI, an `xsd:date` an LE date and a
-string its text, and answers write IRIs as prefixed names. With
+string its text. An RDF boolean matches `true` or `false` in LE and
+`ja` or `nee` in LN. Answers write IRIs as prefixed names. With
 `--stream-messages`, the rules run over each RDF Message of a log, such as a
 Jelly stream, with the other RDF inputs as background, and each message's
 answers follow `% message N`. See the

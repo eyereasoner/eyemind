@@ -15,12 +15,17 @@ import { ROUNDING_MODES, isArithmeticFunction, takes } from './arith.js';
 import { CONTROL_KEYS, Program, RESERVED_KEYS, Source } from './program.js';
 import { loadText } from './lang.js';
 import { decimalGoal, decimalTerm, decimalText, leDecimalRules, matchesDecimal, usesDecimals } from './le-decimal.js';
-import { DEFAULT_GRAPH } from './rdf.js';
+import { DEFAULT_GRAPH, literalOf } from './rdf.js';
 import { readTerm } from './reader.js';
 import { EMPTY, EyemindError, Struct, Var, conjunction, listFromItems } from './terms.js';
 import { write } from './writer.js';
 
 const st = (name, ...args) => new Struct(name, args);
+const XSD = 'http://www.w3.org/2001/XMLSchema#';
+const BOOLEAN_DATATYPE = `${XSD}boolean`;
+const BOOLEAN_WORDS = { le: ['false', 'true'], ln: ['nee', 'ja'] };
+const BOOLEAN_VALUES = BOOLEAN_WORDS.le.map((word) => literalOf(word, BOOLEAN_DATATYPE));
+const quoteBooleanWord = (text, booleanWords) => booleanWords.includes(text) ? JSON.stringify(text) : text;
 const RESERVED = new Set([...PRIMITIVE_KEYS, ...CONTROL_KEYS, ...RESERVED_KEYS].map((key) => key.split('/')[0]));
 const SCENARIO = 'le:scenario', ANSWER = 'le:answer';
 const INTRODUCING = new Set(['a', 'an', 'some', 'each', 'which']);
@@ -537,6 +542,10 @@ class Compiler {
     const found = scope.find(tokens);
     if (found) return this.mark(scope, found, at, tokens.length);
     if (constant !== undefined) return constant;
+    if (tokens.length === 1 && first.kind === 'word') {
+      const boolean = BOOLEAN_WORDS[this.dutch ? 'ln' : 'le'].indexOf(first.text);
+      if (boolean >= 0) return BOOLEAN_VALUES[boolean];
+    }
     const called = this.call(tokens, scope);
     if (called !== null) return called;
     if (tokens.length === 1 && BARE_ID.test(first.text) && !this.fact) return this.mark(scope, scope.introduce(tokens), at, 1);
@@ -1451,6 +1460,7 @@ export function compileLn(inputs, io = null, options = {}) {
 function compile(inputs, io, { data = [], source = 'RDF data' }, dutch) {
   const items = [], read = new Set(), variableWording = new WeakMap();
   const language = dutch ? 'Logisch Nederlands' : 'Logical English', kind = dutch ? 'ln' : 'le';
+  const booleanWords = BOOLEAN_WORDS[kind];
   const prefixSection = dutch ? LN_PREFIXES_SECTION : PREFIXES_SECTION;
   const ifWord = dutch ? 'als' : 'if', onlyWord = dutch ? 'alleen' : 'only';
   const expectsWord = dutch ? 'verwacht' : 'expects', answersWord = dutch ? 'antwoorden' : 'answers';
@@ -1678,7 +1688,7 @@ function compile(inputs, io, { data = [], source = 'RDF data' }, dutch) {
       emit('backward', head, threaded ? [st(SCENARIO, compiler.scenario), ...goals] : goals, line, file, { counter, scenario: compiler.scenario });
       emit('query', head, [], line, file);
       // A quoted name is written as the name, as LE writes its answers.
-      queries.push({ name, tokens: body.map((t) => t.kind === 'string' ? t.value : t.text),
+      queries.push({ name, tokens: body.map((t) => t.kind === 'string' ? quoteBooleanWord(t.value, booleanWords) : t.text),
         attached: body.flatMap((t, i) => t.attached ? [i] : []),
         marks: scope.marks.map(({ at, length, variable }) => ({ at, length, slot: answer.indexOf(variable) })) });
       for (const h of compiler.helpers) helpers.add(h);
@@ -1910,6 +1920,7 @@ function compile(inputs, io, { data = [], source = 'RDF data' }, dutch) {
   }
   // Answers write an IRI with the document's prefixes.
   templates.prefixes = prefixes;
+  templates.booleanWords = booleanWords;
   return { kind, text: `// Compiled from ${language} to Logic Script.\n\n` + clauses.join('\n') + '\n',
     program: new Program(sources), prefixes, compiled: { templates, scenarios, threaded, queries, expectations, abductive, variableWording } };
 }
@@ -1925,14 +1936,12 @@ function iriOf(token, prefixes, error) {
   return token.kind === 'word' && ADDRESS.test(token.text) ? token.text : null;
 }
 
-const XSD = 'http://www.w3.org/2001/XMLSchema#';
 const INTEGER = new Set(['integer', 'long', 'int', 'short', 'byte', 'nonNegativeInteger', 'positiveInteger', 'nonPositiveInteger', 'negativeInteger',
   'unsignedLong', 'unsignedInt', 'unsignedShort', 'unsignedByte'].map((name) => XSD + name));
 const FLOAT = new Set(['double', 'float'].map((name) => XSD + name));
 
-// An RDF term as an LE value: text for a string, with or without a language
-// tag, an LE date for an xsd:date, and numbers for numeric literals. IRIs,
-// blank nodes and other literals stay the terms of rdf.js.
+// RDF strings become text, dates and numbers become LE values, and boolean
+// spellings are normalized. Other terms keep their RDF representation.
 function rdfValue(term) {
   if (!(term instanceof Struct) || term.name !== 'literal' || term.args.length !== 2) return term;
   const [lexical, kind] = term.args;
@@ -1940,6 +1949,12 @@ function rdfValue(term) {
   if (kind.name === 'lang') return lexical;
   const datatype = kind.args[0];
   if (datatype === `${XSD}string`) return lexical;
+  if (datatype === BOOLEAN_DATATYPE && kind.name === 'datatype') {
+    const spelling = lexical.replace(/^[\t\n\r ]+|[\t\n\r ]+$/g, '');
+    if (spelling === '1' || spelling === 'true') return lexical === 'true' ? term : BOOLEAN_VALUES[1];
+    if (spelling === '0' || spelling === 'false') return lexical === 'false' ? term : BOOLEAN_VALUES[0];
+    return term;
+  }
   if (datatype === `${XSD}date` && DATE.test(lexical) && lexical.length === 10) return st('date', ...DATE.exec(lexical).slice(1).map(BigInt));
   if (INTEGER.has(datatype) && /^[+-]?\d+$/.test(lexical)) return BigInt(lexical);
   if (datatype === `${XSD}decimal`) return decimalTerm(lexical) ?? term;
@@ -2440,9 +2455,17 @@ function javascript(term) {
 // brackets and a sentence through its template.
 export function leValue(term, templates) {
   if (term instanceof Var) return '_';
-  if (typeof term === 'string') return term === EMPTY ? '[]' : term;
+  const booleanWords = templates.booleanWords ?? BOOLEAN_WORDS.le;
+  if (typeof term === 'string') return term === EMPTY ? '[]' : quoteBooleanWord(term, booleanWords);
   if (typeof term === 'bigint' || typeof term === 'number') return write(term);
   if (term instanceof Struct) {
+    if (term.name === 'literal' && term.args.length === 2) {
+      const [lexical, kind] = term.args;
+      if (kind instanceof Struct && kind.name === 'datatype' && kind.args[0] === BOOLEAN_DATATYPE) {
+        const boolean = BOOLEAN_WORDS.le.indexOf(lexical);
+        if (boolean >= 0) return booleanWords[boolean];
+      }
+    }
     const decimal = decimalText(term);
     if (decimal !== null) return decimal;
     if (term.name === 'iri' && term.args.length === 1 && typeof term.args[0] === 'string') return leIri(term.args[0], templates.prefixes ?? {});

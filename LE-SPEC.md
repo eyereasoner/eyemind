@@ -132,9 +132,11 @@ is an error that quotes it.
 
 The tokens in a place are a term:
 
-- A number is an exact integer, or a float when it has a fraction or an
-  exponent; `-` before a number negates it. Commas may group thousands.
+- Numbers are integers, exact decimals or binary floats. A leading `-`
+  negates a number. Commas may group thousands.
 - A date is the compound `date(Year, Month, Day)`.
+- The unquoted words `true` and `false` are boolean values. Quoting either
+  word makes it text.
 - A quoted text is a name.
 - `[A, B, C]` is a list of terms.
 - `a`, `an`, `some`, `each` or `which`, followed by at most six words,
@@ -492,10 +494,11 @@ that is not declared is an error. Web addresses remain names, as in LE2. RDF
 values become LE values: an IRI is an IRI, a string or a language-tagged
 string is its text, an `xsd:date` is a date, an integer type is an integer,
 `xsd:decimal` is an exact decimal, and `xsd:double` and `xsd:float` are
-binary floats. Blank nodes and other literals stay the terms of the RDF
-reader. An answer writes an IRI as
-a prefixed name with the longest declared prefix whose remainder is a local
-name, or as the IRI.
+binary floats. An `xsd:boolean` written as `true` or `1` matches `true`
+in an LE rule. Both `false` and `0` match `false`. A boolean literal
+with an invalid spelling keeps its RDF term. Blank nodes and other literals
+stay the terms of the RDF reader. An answer writes an IRI as a prefixed name
+with the longest declared prefix whose remainder is a local name, or as the IRI.
 
 An RDF Message Log is read one message at a time, with `--stream-messages`:
 each message's triples are the RDF data of a run of their own, together with

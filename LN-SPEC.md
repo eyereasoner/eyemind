@@ -108,7 +108,8 @@ een zin waarvoor de compiler geen sjabloon vindt.
 | `*een dossier*`, daarna `*het dossier*` | Schrijft een variabele expliciet met asterisken. De vorm werkt overal waar een waarde past, ook in een vergelijking of formule, zoals `*de score* * 2 > 5`. |
 | `wat`, `wie`, `wanneer`, `waar`, `welk`, `welke` | Introduceert op zichzelf een variabele. |
 | `loopafstand`, `"gebruik van vervoer"` | Een naam of tekst. Aanhalingstekens maken de hele inhoud één waarde. |
-| `4`, `-2`, `3.5`, `1e3` | Een geheel getal, of een drijvendekommagetal bij een decimaal punt of exponent. |
+| `4`, `-2`, `3.5`, `1e3` | Een geheel getal, een exact decimaal getal of een drijvendekommagetal. |
+| `ja`, `nee` | Een booleaanse waarde. `"ja"` en `"nee"` zijn tekst. |
 | `2026-03-04`, `[2, 3, 4]` | Een kalenderdatum of een lijst van waarden. |
 | `het tarief` | De waarde van de gelijknamige constante, tenzij een variabele in de clausule die naam heeft. |
 
@@ -296,7 +297,10 @@ ex:milan ex:loopscore 4 .
 Met die bestanden als `scores.ln` en `scores.ttl` geeft
 `eyemind scores.ln scores.ttl` het antwoord
 `ex:milan heeft loopscore 4.`. IRI’s blijven IRI’s. RDF-strings worden
-tekst, getallen worden waarden en `xsd:date` wordt een datum. Dezelfde
+tekst, getallen worden waarden en `xsd:date` wordt een datum. Een
+`xsd:boolean` met `true` of `1` komt overeen met `ja` in een regel.
+`false` en `0` komen overeen met `nee`. Met aanhalingstekens zijn
+`"ja"` en `"nee"` tekst. Dezelfde
 dataconversie geldt in LN en LE. Met `--stream-messages` wordt elk
 RDF-bericht afzonderlijk beoordeeld met de andere RDF-input als
 achtergrond. Zijn antwoorden beginnen met `% bericht N`. RDF-profielen
