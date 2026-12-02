@@ -75,12 +75,15 @@ function tokens(text, line) {
       j += long ? 3 : 1;
       out.push({ k: 'string', v: text.slice(i, j) });
       i = j;
-      const tag = LANGTAG.exec(text.slice(i));
-      if (text[i] === '@') {
+      // A language tag is a token of its own: white space or a comment may
+      // come before it, as in "Alice" @en.
+      const gap = /^(?:[ \t\r\n]|#[^\r\n]*)*/.exec(text.slice(i))[0].length;
+      const tag = LANGTAG.exec(text.slice(i + gap));
+      if (text[i + gap] === '@') {
         if (!tag) fail('invalid language tag');
         if (/--/.test(tag[0]) && !/--(?:ltr|rtl)$/.test(tag[0])) fail(`invalid base direction ${tag[0]}`);
         out.push({ k: 'langtag', v: tag[0] });
-        i += tag[0].length;
+        i += gap + tag[0].length;
       }
       continue;
     }

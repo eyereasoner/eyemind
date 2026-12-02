@@ -14,6 +14,7 @@ import { jellyCases, JELLY_PATH, JELLY_SOURCE } from '../test/jelly.js';
 import { sparqlCases, SPARQL_MANIFESTS, SPARQL_UPDATE_MANIFESTS } from '../test/sparql.js';
 import { sparqlUpdateCases } from '../test/sparql-update.js';
 import { cdtsCases, CDTS_BASE, CDTS_MANIFESTS, CDTS_PATH, CDTS_SOURCE } from '../test/sparql-cdts.js';
+import { canonCases, CANON_PATH, CANON_SOURCE } from '../test/rdf-canon.js';
 import { syncBenchmarks } from './sync-bench.js';
 import { syncNotation3Tests } from './sync-notation3tests.js';
 import { cacheFiles, cachePaths, readCachedSuites, recordUpstream, writeInventory } from './test-cache.js';
@@ -27,11 +28,13 @@ const SRL_PATH = 'shacl12-test-suite/tests/sparql-rl';
 const SPARQL_TEST_MANIFESTS = [...new Set([...SPARQL_MANIFESTS, ...SPARQL_UPDATE_MANIFESTS])];
 const MOBIBENCH_SOURCE = 'https://github.com/william-vw/mobibench';
 const suiteNames = { notation3tests: 'Notation3', rdf: 'W3C RDF', srl: 'W3C SPARQL 1.2 RL',
-  shacl: 'W3C SHACL 1.2', mobibench: 'MobiBench OWL 2 RL', le: 'Logical English 2 examples', rdfm: 'RDF Messages', jsonld: 'W3C JSON-LD', jelly: 'Jelly-RDF', sparql: 'W3C SPARQL', cdts: 'SPARQL CDTs' };
+  shacl: 'W3C SHACL 1.2', mobibench: 'MobiBench OWL 2 RL', le: 'Logical English 2 examples', rdfm: 'RDF Messages', jsonld: 'W3C JSON-LD', jelly: 'Jelly-RDF', sparql: 'W3C SPARQL', cdts: 'SPARQL CDTs',
+  canon: 'W3C RDF Dataset Canonicalization' };
 const help = `Usage: npm run sync [-- OPTIONS]
 Refresh notation3tests, W3C RDF, SPARQL query, SPARQL 1.2 RL, SHACL 1.2,
 JSON-LD, MobiBench, the Logical English 2 examples, the RDF Messages tests,
-the Jelly-RDF tests and the SPARQL CDTs tests from upstream,
+the Jelly-RDF tests, the SPARQL CDTs tests and the RDF Dataset
+Canonicalization tests from upstream,
 the offline QUDT unit catalog of --qudt from the latest QUDT release, and
 the inputs of the Jelly codec benchmark: the latest rdfjs-jelly, built with
 npm ci, and RiverBench message streams.
@@ -47,6 +50,7 @@ Requires Git, npm and network access. Optional local Git checkouts:
   --logical-english PATH   LogicalContractsOrg/LogicalEnglish2 repository
   --rdf-messages PATH      w3c-cg/rsp repository
   --sparql-cdts PATH       awslabs/SPARQL-CDTs repository
+  --w3c-rdf-canon PATH     w3c/rdf-canon repository
   --qudt PATH              qudt/qudt-public-repo repository, at the release to use
   -h, --help              Print this help
 `;
@@ -326,9 +330,24 @@ export async function syncTestSuites({ root = ROOT, checkouts = {}, log = consol
     const cdtsInfo = { source: CDTS_SOURCE, revision: revision(cdtsCheckout), manifests: CDTS_MANIFESTS, cases: cdtsTests.length };
     metadata(cdts, cdtsInfo);
 
+    // The RDF Dataset Canonicalization tests, without the specification.
+    log('Syncing W3C RDF Dataset Canonicalization...');
+    const canon = join(temporary, 'rdf-canon');
+    const canonCheckout = checkout(CANON_SOURCE, checkouts['w3c-rdf-canon'], join(temporary, 'canon-upstream'), [CANON_PATH]);
+    copy(join(canonCheckout, CANON_PATH), join(canon, CANON_PATH));
+    licenses(canonCheckout, canon);
+    copy(join(canonCheckout, 'README.md'), join(canon, 'UPSTREAM.md'));
+    const canonTests = canonCases({ mirror: canon });
+    if (!canonTests.length) throw new Error('no RDF Dataset Canonicalization cases found');
+    for (const c of canonTests) for (const path of [c.action, c.result].filter(Boolean)) {
+      if (!existsSync(path)) throw new Error(`the RDF Dataset Canonicalization test ${c.id} names the missing file ${path}`);
+    }
+    const canonInfo = { source: CANON_SOURCE, revision: revision(canonCheckout), path: CANON_PATH, cases: canonTests.length };
+    metadata(canon, canonInfo);
+
     const targets = cachePaths(root);
-    const stages = { notation3tests: n3, rdf, srl, shacl, mobibench, le, rdfm, jsonld, jelly, sparql, cdts };
-    const info = { notation3tests: notation3, rdf: rdfInfo, srl: srlInfo, shacl: shaclInfo, mobibench: mobibenchInfo, le: leInfo, rdfm: rdfmInfo, jsonld: jsonldInfo, jelly: jellyInfo, sparql: sparqlInfo, cdts: cdtsInfo };
+    const stages = { notation3tests: n3, rdf, srl, shacl, mobibench, le, rdfm, jsonld, jelly, sparql, cdts, canon };
+    const info = { notation3tests: notation3, rdf: rdfInfo, srl: srlInfo, shacl: shaclInfo, mobibench: mobibenchInfo, le: leInfo, rdfm: rdfmInfo, jsonld: jsonldInfo, jelly: jellyInfo, sparql: sparqlInfo, cdts: cdtsInfo, canon: canonInfo };
     const suites = Object.keys(info).map((name) => ({ stage: stages[name], target: targets[name],
       ...suiteReport(suiteNames[name], info[name], stages[name], targets[name]) }));
     const provenance = join(temporary, 'upstream.json');
@@ -411,7 +430,8 @@ export function syncQudtCatalog({ root = ROOT, checkout: supplied = null, log = 
 
 export async function ensureTestCache({ root = ROOT, log = console.log, ...options } = {}) {
   const info = readCachedSuites(root);
-  if (info && SPARQL_TEST_MANIFESTS.every((manifest) => info.sparql.manifests?.includes(manifest))) {
+  if (info && SPARQL_TEST_MANIFESTS.every((manifest) => info.sparql.manifests?.includes(manifest)) &&
+      RDF_MANIFESTS.every((manifest) => info.rdf.manifests?.includes(manifest))) {
     recordUpstream(root, info);
     return info;
   }
@@ -424,7 +444,7 @@ export async function main(argv) {
   for (let i = 0; i < argv.length; i++) {
     const option = argv[i];
     if (['--help', '-h'].includes(option)) { console.log(help); return 0; }
-    if (!['--notation3tests', '--w3c-rdf', '--w3c-sparql-rl', '--w3c-shacl', '--mobibench', '--logical-english', '--rdf-messages', '--w3c-json-ld', '--jelly', '--sparql-cdts', '--qudt'].includes(option)) throw new Error(`unknown sync option ${option}; use --help`);
+    if (!['--notation3tests', '--w3c-rdf', '--w3c-sparql-rl', '--w3c-shacl', '--mobibench', '--logical-english', '--rdf-messages', '--w3c-json-ld', '--jelly', '--sparql-cdts', '--w3c-rdf-canon', '--qudt'].includes(option)) throw new Error(`unknown sync option ${option}; use --help`);
     if (!argv[i + 1] || argv[i + 1].startsWith('--')) throw new Error(`${option} needs a checkout path`);
     checkouts[option.slice(2)] = argv[++i];
   }

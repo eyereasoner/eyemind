@@ -433,8 +433,21 @@ expanded JSON-LD, with the `useNativeTypes`, `useRdfType` and
 | Triple term | `triple(S, P, O)` |
 | Default graph, named graph | `'default_graph'`, `iri(Name)` |
 
-All 1262 W3C RDF 1.1 and 1.2 tests pass, RDF/XML included, all 522
-`toRdf` and `fromRdf` tests of the W3C JSON-LD API, and all 367
+N-Triples and N-Quads are written in their RDF 1.2 canonical form.
+`canonicalize` of `eyemind/rdfc` implements
+[RDF Dataset Canonicalization](https://www.w3.org/TR/rdf-canon/) (RDFC-1.0),
+stopping on a poison dataset rather than hashing without end, and
+`rdfEntails` of `eyemind/entailment` decides simple, RDF and RDFS entailment
+of [RDF 1.2 Semantics](https://www.w3.org/TR/rdf12-semantics/) with
+recognized datatypes: literals are read strictly, an ill-typed one makes its
+graph inconsistent, and literals with the same value are one term. The
+premise is closed under the entailment patterns as an LS program, and the
+conclusion's blank nodes are the variables of one rule.
+
+All 1421 W3C RDF 1.1 and 1.2 tests pass, RDF/XML, canonical N-Triples and
+N-Quads and the entailment tests included, all 86 W3C RDF Dataset
+Canonicalization tests, all 522 `toRdf` and `fromRdf` tests of the W3C
+JSON-LD API, and all 367
 [Jelly-RDF conformance tests](https://w3id.org/jelly/dev/conformance/rdf-test-cases/).
 The [Jelly codec benchmark](bench/README.md#jelly-codecs) measures retained
 reads and writes alongside rdfjs-jelly.
@@ -591,8 +604,9 @@ before it in its group, asks each IRI they bind `?endpoint` to, and joins
 each answer with `?endpoint` as the endpoint that gave it. The playground
 cannot reach endpoints. Every `npm test`
 scores the cached W3C SPARQL 1.0, 1.1 and 1.2 query manifests, with the
-federated query tests, whose endpoints answer from their test data, and
-fails on incorrect results. All 1,092 cases in the current cache pass.
+federated query tests, whose endpoints answer from their test data, the
+and the CSV, TSV and JSON result format tests, and fails on incorrect
+results. All 1,106 cases in the current cache pass.
 [EARL report and suite scope](reports/README.md#sparql-query)
 
 Queries and SPARQL 1.2 RL rules also read lists and maps as RDF literals, as
@@ -1071,6 +1085,8 @@ Further entry points serve applications built on the formats and profiles:
 | `eyemind/cli` | `main(argv, io)`, the command line itself, with `io` as in `eyemind/node` |
 | `eyemind/qudt` | `unitConversion(from, to)` and `quantityKinds(unit)`, from the QUDT catalog of `--qudt` |
 | `eyemind/shacl` | `shaclRules(quads, shapes)`, the triples SHACL 1.2 inference rules infer, and `shaclOrder(shapes, { context, nodeShape, propertyShape, role })`, a SHACL 1.2 UI ordering: `'presentation'`, `'role'` or `'columns'` |
+| `eyemind/entailment` | `rdfEntails(premise, conclusion, { regime, datatypes })`, whether one graph entails another under `'simple'`, `'RDF'` or `'RDFS'` entailment with the recognized datatypes, as `{ entailed, inconsistent }` |
+| `eyemind/rdfc` | `canonicalize(quads, { hash })`, RDF Dataset Canonicalization (RDFC-1.0) with SHA-256 or SHA-384: the canonical N-Quads and the identifiers issued |
 | `eyemind/sparql` | `loadSparql(text, { data, base, load })`, a SPARQL 1.2 query compiled over RDF quads with its `nativeProgram`; `sparqlResult(loaded.query, run(loaded.nativeProgram))` gives its rows, boolean or triples, and `writeSparql(loaded.query, result, { format })` its results |
 
 `unitConversion` takes two QUDT unit IRIs and returns `{ scale, offset,

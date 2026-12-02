@@ -38,6 +38,7 @@ import { jellyCases, scoreJellyCase } from './jelly.js';
 import { sparqlCases, scoreSparqlCase } from './sparql.js';
 import { sparqlUpdateCases, scoreSparqlUpdateCase } from './sparql-update.js';
 import { cdtsCases, scoreCdtsCase } from './sparql-cdts.js';
+import { canonCases, scoreCanonCase } from './rdf-canon.js';
 import { scoreUpstreamCases } from './upstream-cases.js';
 import { shaclSummary } from '../tools/shacltests.js';
 
@@ -375,14 +376,15 @@ async function main(argv) {
   const rdfm = rdfMessagesRows();
   const jsonld = jsonLdRows();
   const jelly = jellyRows();
+  const canon = canonRows();
   let qudt = [];
   if (full) {
     qudt = qudtRows(reporter);
-    printReport([...reporter.rows, ...w3c.rows, jsonld.row, jelly.row, sparql.row, updates.row, cdts.row, ...shaclRows, le.row, rdfm.row, ...notation3Rows(reporter), ...qudt]);
+    printReport([...reporter.rows, ...w3c.rows, canon.row, jsonld.row, jelly.row, sparql.row, updates.row, cdts.row, ...shaclRows, le.row, rdfm.row, ...notation3Rows(reporter), ...qudt]);
   }
   // SHACL is a scored implementation subset, like Notation3. Missing support
   // is reported honestly; broken manifests/resources still fail the test run.
-  if (brokenHarness.length || le.failed || rdfm.failed || jsonld.failed || jelly.failed || sparql.failed || updates.failed || cdts.failed) return 1;
+  if (brokenHarness.length || le.failed || rdfm.failed || jsonld.failed || jelly.failed || canon.failed || sparql.failed || updates.failed || cdts.failed) return 1;
   return code || (passed === total && qudt.every((row) => row.passed === row.cases) ? 0 : 1);
 }
 
@@ -433,6 +435,22 @@ function jellyRows() {
   const seconds = (performance.now() - started) / 1000;
   console.log(`${counts.passed}/${cases.length} passed; ${counts.failed} failed`);
   return { failed: counts.failed, row: { suite: 'Jelly-RDF conformance tests', cases: cases.length, passed: counts.passed, seconds } };
+}
+
+// The RDF Dataset Canonicalization tests: any wrong result fails.
+function canonRows() {
+  console.log(`\n${paint('33', '== W3C RDF Dataset Canonicalization')}`);
+  const started = performance.now();
+  const counts = { passed: 0, failed: 0 };
+  const cases = canonCases();
+  for (const c of cases) {
+    const { status, message } = scoreCanonCase(c);
+    counts[status]++;
+    if (status === 'failed') console.error(`${c.id} ${c.name}: ${message}`);
+  }
+  const seconds = (performance.now() - started) / 1000;
+  console.log(`${counts.passed}/${cases.length} passed; ${counts.failed} failed`);
+  return { failed: counts.failed, row: { suite: 'W3C RDF Dataset Canonicalization', cases: cases.length, passed: counts.passed, seconds } };
 }
 
 // Unsupported features are recorded as coverage. Wrong results fail.

@@ -421,15 +421,18 @@ function assertLineSyntax(text) {
     }
     if (ch === '"' || ch === "'") {
       let j = readStringAt(text, i);
-      if (text.startsWith('@', j)) {
-        j += 1;
+      // White space or a comment may come before a language tag or ^^.
+      const at = skipWsAndComments(text, j);
+      if (text.startsWith('@', at)) {
+        j = at + 1;
         const tagStart = j;
         while (j < text.length && /[A-Za-z0-9-]/.test(text[j])) j += 1;
         const tag = text.slice(tagStart, j);
         if (!/^[A-Za-z]{1,8}(?:-[A-Za-z0-9]{1,8})*(?:--(?:ltr|rtl))?$/.test(tag)) throw new SyntaxError(`invalid RDF 1.2 language tag @${tag}`);
-      } else if (text.startsWith('^^<', j)) {
-        const end = readIriAt(text, j + 2);
-        const datatype = text.slice(j + 3, end - 1);
+      } else if (text.startsWith('^^', at) && text[skipWsAndComments(text, at + 2)] === '<') {
+        const start = skipWsAndComments(text, at + 2);
+        const end = readIriAt(text, start);
+        const datatype = text.slice(start + 1, end - 1);
         if (datatype === `${RDF_NS}langString` || datatype === `${RDF_NS}dirLangString`) {
           throw new SyntaxError(`RDF datatype ${datatype} requires a language tag in RDF line syntax`);
         }
@@ -468,7 +471,9 @@ function assertLineSyntax(text) {
 
 // Write quads, [S, P, O, G] eyemind terms, as Turtle (or TriG when a quad is
 // in a named graph) with the prefixes it uses, or as N-Triples or N-Quads.
-export function writeRdf(quads, { format = 'turtle', prefixes = {}, blankNodePrefix = '', emptyGraphs = [], ...jsonld } = {}) {
+// blankLabel, given, names a blank node term (without _:), as the canonical
+// N-Triples tests keep a document's labels and RDFC-1.0 gives its own.
+export function writeRdf(quads, { format = 'turtle', prefixes = {}, blankNodePrefix = '', emptyGraphs = [], blankLabel = null, ...jsonld } = {}) {
   if (emptyGraphs.length && format !== 'trig') throw new EyemindError(`${format} cannot represent empty named graphs; write trig`);
   if (format === 'json-ld') return `${JSON.stringify(rdfToJsonLd(neutralQuads(quads, blankNodePrefix), jsonld), null, 2)}\n`;
   // Jelly is bytes.
@@ -478,7 +483,7 @@ export function writeRdf(quads, { format = 'turtle', prefixes = {}, blankNodePre
     throw new EyemindError(`${format} has no named graphs; write trig, n-quads or json-ld`);
   }
   const line = format === 'n-triples' || format === 'n-quads';
-  const w = new RdfWriter(line ? {} : prefixes, line, blankNodePrefix);
+  const w = new RdfWriter(line ? {} : prefixes, line, blankNodePrefix, blankLabel);
   const body = [];
   if (line) {
     for (const [s, p, o, g] of quads) {
@@ -508,10 +513,16 @@ export function writeRdf(quads, { format = 'turtle', prefixes = {}, blankNodePre
   return [...head, ...body].map((l) => `${l}\n`).join('');
 }
 
+// A string's characters as canonical N-Triples escapes them: ECHAR where
+// one exists, else UCHAR, for the control characters, U+FFFE and U+FFFF.
+const ESCAPED = /[\\"\u0000-\u001F\u007F\uFFFE\uFFFF]/g;
+const ECHAR = { '\\': '\\\\', '"': '\\"', '\b': '\\b', '\t': '\\t', '\n': '\\n', '\f': '\\f', '\r': '\\r' };
+
 const PN_LOCAL = /^(?:[A-Za-z_0-9À-�]|:)(?:[A-Za-z_0-9·À-�.:-]*[A-Za-z_0-9·À-�:-])?$/u;
 
 class RdfWriter {
-  constructor(prefixes, line, blankNodePrefix) {
+  constructor(prefixes, line, blankNodePrefix, blankLabel = null) {
+    this.blankLabel = blankLabel;
     this.prefixes = new Map(Object.entries(prefixes));
     this.ordered = [...this.prefixes].sort((a, b) => b[1].length - a[1].length);
     this.line = line;
@@ -546,7 +557,7 @@ class RdfWriter {
     if (t.name === 'iri' && t.args.length === 1 && typeof a === 'string') return this.iri(a);
     if ((t.name === 'bnode' && t.args.length === 2) || (t.name === 'skolem' && t.args.length === 3)) {
       const key = write(t);
-      if (!this.bnodes.has(key)) this.bnodes.set(key, `_:${this.blankNodePrefix}b${this.bnodes.size}`);
+      if (!this.bnodes.has(key)) this.bnodes.set(key, `_:${this.blankLabel?.(t) ?? `${this.blankNodePrefix}b${this.bnodes.size}`}`);
       return this.bnodes.get(key);
     }
     if (t.name === 'literal' && t.args.length === 2) return this.literal(a, b);
@@ -557,10 +568,11 @@ class RdfWriter {
   literal(text, annotation) {
     if (typeof text !== 'string') throw new EyemindError(`a literal's text must be an atom, not ${write(text)}`);
     if (annotation instanceof Struct && annotation.name === 'datatype') text = cdtExported(text, annotation.args[0], (n) => this.term(n));
-    const lex = `"${text.replace(/[\\"\n\r]/g, (c) => ({ '\\': '\\\\', '"': '\\"', '\n': '\\n', '\r': '\\r' })[c])}"`;
+    const lex = `"${text.replace(ESCAPED, (c) => ECHAR[c] ?? `\\u${c.charCodeAt(0).toString(16).toUpperCase().padStart(4, '0')}`)}"`;
     if (annotation instanceof Struct && annotation.name === 'lang') {
       const [lang, dir] = annotation.args;
-      return `${lex}@${lang}${dir ? `--${dir}` : ''}`;
+      // N-Triples and N-Quads write the canonical lowercase tag.
+      return `${lex}@${this.line ? lang.toLowerCase() : lang}${dir ? `--${dir}` : ''}`;
     }
     if (annotation instanceof Struct && annotation.name === 'datatype' && typeof annotation.args[0] === 'string') {
       const dt = annotation.args[0];

@@ -29,7 +29,7 @@ export const TARGETS = [
   {
     repo: 'w3c/rdf-tests', base: 'main', subject: 'RDF 1.2 and SPARQL 1.2',
     page: 'https://w3c.github.io/rdf-tests/',
-    note: 'The SPARQL 1.2 report covers the query tests; eyemind does not implement SPARQL Update, so the update tests are not in it.',
+    note: 'The SPARQL 1.2 report covers the query and Update tests under sparql/sparql12/.',
     files: [
       ...RDF12.map((syntax) => ({ report: 'w3c-rdf-earl.ttl', path: `rdf/rdf12/rdf-${syntax}/reports/eyemind-rdf12-${syntax}.ttl`,
         prefix: `https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-${syntax}/` })),

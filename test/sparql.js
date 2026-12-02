@@ -1,7 +1,9 @@
 // The W3C SPARQL query tests (w3c/rdf-tests, sparql/): the SPARQL 1.0 query
 // tests, the SPARQL 1.1 query tests and the SPARQL 1.2 tests, from
-// .cache/w3c/sparql-tests. Update, protocol and service description tests are
-// not query tests and are left out.
+// .cache/w3c/sparql-tests, with the CSV, TSV and JSON result format tests.
+// Protocol and service description tests need an HTTP endpoint, and the
+// entailment regime tests reasoning eyemind's queries do not do; they are
+// left out. The update tests are scored by sparql-update.js.
 //
 // A syntax test parses its query, which must succeed or, for a negative
 // test, fail. An evaluation test runs its query over its dataset, qt:data in
@@ -13,7 +15,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { COMPILED_LIMITS, run } from '../src/engine.js';
 import { neutralTerms, parseRdf, rdfFormat, writeRdf } from '../src/rdf.js';
-import { compileSparql, loadSparql, sparqlResult, SparqlUnsupported, writeSparql } from '../src/sparql.js';
+import { compileSparql, loadSparql, sparqlResult, SparqlUnsupported, writeRows, writeSparql } from '../src/sparql.js';
 import { parseQuery } from '../src/sparql-parser.js';
 import { SrlError } from '../src/srl.js';
 import { SyntaxErrorWithLocation } from '../src/srl-tokenizer.js';
@@ -27,7 +29,7 @@ const SPARQL10 = ['basic', 'triple-match', 'open-world', 'algebra', 'bnode-coref
   'type-promotion', 'cast', 'boolean-effective-value', 'bound', 'expr-builtin', 'expr-ops', 'expr-equals', 'regex', 'i18n', 'construct', 'ask',
   'distinct', 'sort', 'solution-seq', 'reduced', 'syntax-sparql1', 'syntax-sparql2', 'syntax-sparql3', 'syntax-sparql4', 'syntax-sparql5'];
 const SPARQL11 = ['aggregates', 'bind', 'bindings', 'cast', 'construct', 'exists', 'functions', 'grouping', 'negation', 'project-expression',
-  'property-path', 'service', 'subquery', 'syntax-query'];
+  'property-path', 'service', 'subquery', 'syntax-query', 'syntax-fed', 'csv-tsv-res', 'json-res'];
 const SPARQL12 = ['grouping', 'codepoint-escapes', 'syntax-triple-terms-negative', 'syntax-triple-terms-positive', 'eval-triple-terms',
   'expression', 'lang-basedir', 'rdf11', 'version', 'syntax'];
 export const SPARQL_MANIFESTS = [
@@ -48,7 +50,7 @@ const DAWGT = 'http://www.w3.org/2001/sw/DataAccess/tests/test-dawg#';
 const RS = 'http://www.w3.org/2001/sw/DataAccess/tests/result-set#';
 const RDF = 'http://www.w3.org/1999/02/22-rdf-syntax-ns#';
 const XSD = 'http://www.w3.org/2001/XMLSchema#';
-const QUERY_TYPES = new Set(['QueryEvaluationTest', 'PositiveSyntaxTest', 'PositiveSyntaxTest11', 'NegativeSyntaxTest', 'NegativeSyntaxTest11']);
+const QUERY_TYPES = new Set(['QueryEvaluationTest', 'CSVResultFormatTest', 'PositiveSyntaxTest', 'PositiveSyntaxTest11', 'NegativeSyntaxTest', 'NegativeSyntaxTest11']);
 
 // Read the selected types in manifest entry order.
 export function sparqlManifestEntries(manifests, types, mirror = cachePaths().sparql, base = W3C_BASE) {
@@ -84,7 +86,7 @@ export function sparqlManifestEntries(manifests, types, mirror = cachePaths().sp
 export function sparqlCases({ mirror, manifests = SPARQL_MANIFESTS, base } = {}) {
   return sparqlManifestEntries(manifests, QUERY_TYPES, mirror, base).map(
     ({ action, expected, iri, local, objects, id, name, type, manifest }) => {
-      const syntax = !type.startsWith('Query');
+      const syntax = type.includes('Syntax');
       return {
         id, name, type, manifest,
         query: syntax ? iri(action) : iri(objects(action, `${QT}query`)[0]),
@@ -163,7 +165,14 @@ export function scoreSparqlCase(c) {
   }
   const values = neutralTerms(answer.rows.flat().filter((t) => t !== 'undef'));
   let k = 0;
-  const actual = answer.rows.map((row) => Object.fromEntries(answer.names.flatMap((name, i) => (row[i] === 'undef' ? [] : [[name, termKey(values[k++])]]))));
+  const rows = answer.rows.map((row) => row.map((t) => (t === 'undef' ? null : values[k++])));
+  // The rows as eyemind writes them in the result's format, read back.
+  const format = { srj: 'sparql-json', srx: 'sparql-xml', tsv: 'tsv', csv: 'csv' }[/\.(\w+)$/.exec(c.result)[1]];
+  const written = format ? readResults(writeRows(answer.names, rows, format), c.result) : null;
+  if (written && written.names && expected.names && written.names.join() !== expected.names.join()) {
+    return { status: 'failed', message: `the header names ${written.names.join(', ')}, not ${expected.names.join(', ')}` };
+  }
+  const actual = written?.rows ?? rows.map((row) => Object.fromEntries(answer.names.flatMap((name, i) => (row[i] ? [[name, termKey(row[i])]] : []))));
   // With ORDER BY, the variables it orders by must also follow the order of
   // the expected rows, as SPARQL JSON and XML results keep it.
   const keys = compiled.query.orderBy.filter((o) => o.expr.type === 'var').map((o) => o.expr.name);
@@ -237,8 +246,20 @@ function termKey(t) {
   return `${JSON.stringify(value ?? t.value)}^^<${datatype}>`;
 }
 
-// Expected results: { boolean } or { rows }, rows as objects of term keys.
+// Expected results: { boolean } or { rows }, rows as objects of term keys,
+// and for TSV and CSV the header's { names }; a CSV field is its own key.
 function readResults(text, url) {
+  if (/\.tsv$/.test(url)) {
+    const [header, ...lines] = text.replace(/\r?\n$/, '').split(/\r?\n/);
+    const names = header.split('\t').map((n) => n.replace(/^\?/, ''));
+    // A field is a term in Turtle: read it as the object of a triple.
+    const term = (field) => neutralTerms([parseRdf(`<x:s> <x:p> ${field} .`, { format: 'turtle', scope: url }).quads[0][2]])[0];
+    return { names, rows: lines.map((line) => Object.fromEntries(line.split('\t').flatMap((field, i) => (field === '' ? [] : [[names[i], termKey(term(field))]])))) };
+  }
+  if (/\.csv$/.test(url)) {
+    const [names, ...records] = readCsv(text);
+    return { names, rows: records.map((record) => Object.fromEntries(record.flatMap((field, i) => (field === '' ? [] : [[names[i], field]])))) };
+  }
   if (/\.srj$/.test(url)) {
     const json = JSON.parse(text);
     if ('boolean' in json) return { boolean: json.boolean };
@@ -279,6 +300,27 @@ function readResults(text, url) {
   const neutral = (t) => neutralTerms([t])[0];
   return { rows: objects(set, `${RS}solution`).map((solution) => Object.fromEntries(objects(solution, `${RS}binding`)
     .map((binding) => [objects(binding, `${RS}variable`)[0].args[0], termKey(neutral(objects(binding, `${RS}value`)[0]))]))) };
+}
+
+// The records of CSV text, quoted fields and CRLF or LF line ends alike.
+function readCsv(text) {
+  const records = [];
+  let record = [], field = '', quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (quoted) {
+      if (c === '"' && text[i + 1] === '"') field += c, i++;
+      else if (c === '"') quoted = false;
+      else field += c;
+    } else if (c === '"') quoted = true;
+    else if (c === ',') record.push(field), field = '';
+    else if (c === '\n' || c === '\r') {
+      if (c === '\r' && text[i + 1] === '\n') i++;
+      record.push(field), records.push(record), record = [], field = '';
+    } else field += c;
+  }
+  if (field !== '' || record.length) record.push(field), records.push(record);
+  return records;
 }
 
 // Two bags of rows, equal up to a bijection of blank node labels.

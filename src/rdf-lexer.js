@@ -126,18 +126,10 @@ function isForbiddenNoncharacterCodePoint(cp) {
 }
 
 function validateEscapedCodePoint(cp, offset = null, escapeKind = 'escape') {
-  // eyemind: RDF strings may hold U+0000.
+  // eyemind: RDF strings may hold U+0000 and the noncharacters U+FFFE and
+  // U+FFFF, which canonical N-Triples escapes.
   if (cp >= 0xd800 && cp <= 0xdfff) {
     throw new N3SyntaxError(`Invalid string literal: ${escapeKind} surrogate code points are not allowed`, offset);
-  }
-  if (isForbiddenNoncharacterCodePoint(cp)) {
-    throw new N3SyntaxError(
-      `Invalid string literal: ${escapeKind} noncharacter U+${cp
-        .toString(16)
-        .toUpperCase()
-        .padStart(cp <= 0xffff ? 4 : 6, '0')} is not allowed`,
-      offset,
-    );
   }
 }
 
@@ -307,6 +299,7 @@ function decodeIriRefEscapes(s, offset = null) {
   return out;
 }
 
+// eyemind: noncharacters are allowed, as in validateEscapedCodePoint.
 function assertValidStringLiteralValue(s, offset = null) {
   for (let i = 0; i < s.length; i++) {
     const cu = s.charCodeAt(i);
@@ -318,26 +311,12 @@ function assertValidStringLiteralValue(s, offset = null) {
       if (!(next >= 0xdc00 && next <= 0xdfff)) {
         throw new N3SyntaxError('Invalid string literal: unpaired high surrogate is not allowed', offset);
       }
-      const cp = ((cu - 0xd800) << 10) + (next - 0xdc00) + 0x10000;
-      if (isForbiddenNoncharacterCodePoint(cp)) {
-        throw new N3SyntaxError(
-          `Invalid string literal: noncharacter U+${cp.toString(16).toUpperCase().padStart(6, '0')} is not allowed`,
-          offset,
-        );
-      }
       i += 1;
       continue;
     }
 
     if (cu >= 0xdc00 && cu <= 0xdfff) {
       throw new N3SyntaxError('Invalid string literal: unpaired low surrogate is not allowed', offset);
-    }
-
-    if (isForbiddenNoncharacterCodePoint(cu)) {
-      throw new N3SyntaxError(
-        `Invalid string literal: noncharacter U+${cu.toString(16).toUpperCase().padStart(4, '0')} is not allowed`,
-        offset,
-      );
     }
   }
 }

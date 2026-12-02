@@ -14,6 +14,8 @@
     "./qudt": "./src/qudt.js",
     "./sparql": "./src/sparql.js",
     "./shacl": "./src/shacl.js",
+    "./entailment": "./src/entailment.js",
+    "./rdfc": "./src/rdfc.js",
     "./package.json": "./package.json"
   },
   "bin": {

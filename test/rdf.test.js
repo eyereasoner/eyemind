@@ -26,6 +26,24 @@ export const tests = {
     assert.equal(parseRdf(body('"Hello"^^<urn:datatype>')).quads.length, 1);
   },
 
+  'a language tag may follow white space, and strings may hold U+FFFE and U+FFFF'() {
+    for (const format of ['turtle', 'trig', 'n-triples', 'n-quads']) {
+      assert.deepEqual(terms('<http://e/s> <http://e/p> "Alice" @en .', format)[0][2], "literal('Alice', lang('en'))");
+      assert.equal(parseRdf('<http://e/s> <http://e/p> "\\uFFFE\uFFFF" .', { format }).quads[0][2].args[0], '\uFFFE\uFFFF');
+    }
+    assert.throws(() => parseRdf('<http://e/s> <http://e/p> "Alice" @ en .', { format: 'turtle' }));
+  },
+
+  'N-Triples and N-Quads are written in canonical form, with the blank node labels given'() {
+    const quads = parseRdf('_:x <http://e/p> "tab\\t, bell\\u0007, del\\u007F, \\uFFFF and \\"quotes\\""@EN-gb .', { format: 'n-triples', scope: 'd' }).quads;
+    assert.equal(writeRdf(quads, { format: 'n-triples' }), '_:b0 <http://e/p> "tab\\t, bell\\u0007, del\\u007F, \\uFFFF and \\"quotes\\""@en-gb .\n');
+    assert.equal(writeRdf(quads, { format: 'n-quads', blankLabel: (t) => t.args[1] }).slice(0, 4), '_:x ');
+    // A term a program makes keeps its tag in Turtle; N-Triples lowercases it.
+    const made = [[quads[0][0], quads[0][1], new Struct('literal', ['x', new Struct('lang', ['EN-gb'])]), DEFAULT_GRAPH]];
+    assert.match(writeRdf(made, { format: 'turtle' }), /"x"@EN-gb \.$/m);
+    assert.match(writeRdf(made, { format: 'n-triples' }), /"x"@en-gb \.$/m);
+  },
+
   'turtle maps to iri, bnode, literal and integer terms'() {
     const quads = terms('PREFIX : <http://e/>\n:s :p 42, 007, 1.50, "x"@en-GB, "y"@ar--rtl, true, _:b .');
     assert.deepEqual(quads.map((q) => q[2]), [

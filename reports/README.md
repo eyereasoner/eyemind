@@ -3,7 +3,9 @@
 Every `npm test` invocation runs the cached W3C suites and writes:
 
 - [w3c-rdf-earl.ttl](w3c-rdf-earl.ttl): RDF 1.1 and 1.2 Turtle, TriG,
-  N-Triples and N-Quads syntax and evaluation cases.
+  N-Triples, N-Quads and RDF/XML syntax and evaluation cases, the RDF 1.2
+  N-Triples and N-Quads canonicalization cases, and the RDF 1.1 and 1.2
+  entailment cases.
 - [w3c-sparql-rl-earl.ttl](w3c-sparql-rl-earl.ttl): SPARQL 1.2 RL syntax,
   well-formedness, stratification and evaluation cases.
 - [w3c-shacl-earl.ttl](w3c-shacl-earl.ttl): every SHACL 1.2 case, with
@@ -53,12 +55,14 @@ also fail the run.
 ## SPARQL query
 
 The query report covers syntax and evaluation on RDF datasets from the
-[manifest list and cached revision](../test/upstream.json). At that revision
-all 1,092 cases pass. The selected manifests cover local query evaluation,
-query syntax and federated queries, whose `qt:serviceData` gives each
-endpoint's data, answered by eyemind as SPARQL JSON results. The separate
-entailment-regime and result-format manifests are outside this report's scope. The implementation
-tests exercise result serialization and query proofs.
+[manifest list and cached revision](../test/upstream.json). The selected
+manifests cover local query evaluation, query syntax, federated queries,
+whose `qt:serviceData` gives each endpoint's data, answered by eyemind as
+SPARQL JSON results, and the CSV, TSV and JSON result formats. At that
+revision all 1,106 cases pass; the entailment-regime manifest is outside
+this report's scope. Every SELECT answer is written in its result's format
+and read back, so the result writers are tested too. The implementation
+tests exercise query proofs.
 
 ## SPARQL Update
 

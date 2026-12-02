@@ -72,7 +72,10 @@ goals, and keep error messages specific and user-facing text direct.
     of `parseXml` in `xml.js`, and writes RDF/XML; `jsonld.js` deserializes
     JSON-LD 1.2 to RDF and serializes RDF as JSON-LD; `jelly.js` reads and
     writes Jelly, with its own Protocol Buffers wire format, and reads its
-    files as one character per byte. `n3.js`, `n3-parser.js`, `n3-builtins.js`,
+    files as one character per byte. `rdfc.js` canonicalizes RDF datasets with
+    RDFC-1.0, and `entailment.js` decides simple, RDF and RDFS entailment between
+    graphs, with recognized datatypes.
+    `n3.js`, `n3-parser.js`, `n3-builtins.js`,
     `n3-writer.js`, `n3-documents.js`: Notation3 compiled to a program.
     `messages.js`: incremental RDF Message parsing, NDJSON-LD logs included,
     envelope replay, and writing message logs;
@@ -152,7 +155,8 @@ goals, and keep error messages specific and user-facing text direct.
 - `test/`: `run.js` runs every `*.test.js` module, both conformance suites and
   the playground tests of `playground.js` in a headless Chrome that
   `chrome.js` starts; `browser.mjs` runs those alone and can take screenshots.
-  `w3c.js` runs the W3C RDF and SPARQL 1.2 RL suites cached in `.cache/w3c/`;
+  `w3c.js` runs the W3C RDF and SPARQL 1.2 RL suites cached in `.cache/w3c/`,
+  the RDF suite with its canonicalization and entailment tests;
   `mobibench.js` runs MobiBench's OWL 2 RL subsuite, cached in `.cache/mobibench/`,
   as the `mobibench` section of `npm test`;
   `shacl.js` reads the W3C SHACL 1.2 manifest and scores every entry: Core,
@@ -163,9 +167,11 @@ goals, and keep error messages specific and user-facing text direct.
   `rdf-messages.js` scores the RDF Messages tests, cached in
   `.cache/w3c/rdf-messages/`, the same way.
   `jsonld.js` runs the JSON-LD `toRdf` and `fromRdf` tests, cached in
-  `.cache/w3c/json-ld/`, and `jelly.js` the Jelly-RDF tests, cached in
-  `.cache/jelly/`; a wrong result fails.
-  `sparql.js` scores the W3C SPARQL 1.0, 1.1 and 1.2 query tests, cached in
+  `.cache/w3c/json-ld/`, `jelly.js` the Jelly-RDF tests, cached in
+  `.cache/jelly/`, and `rdf-canon.js` the RDF Dataset Canonicalization tests,
+  cached in `.cache/w3c/rdf-canon/`; a wrong result fails.
+  `sparql.js` scores the W3C SPARQL 1.0, 1.1 and 1.2 query tests, with the
+  result format tests, cached in
   `.cache/w3c/sparql-tests/`, as coverage: a feature not supported yet is
   counted, and a wrong answer fails.
   `sparql-cdts.js` scores the SPARQL CDTs tests of awslabs/SPARQL-CDTs, cached
@@ -186,7 +192,7 @@ goals, and keep error messages specific and user-facing text direct.
   reports, and `report.js`
   writes `REPORT.md`, the table a whole `npm test` run ends with.
   `notation3-worker.js` is the reusable process the Notation3 scorer runs cases in.
-  `sync.js`, run with `npm run sync`, stages and refreshes all eleven upstream
+  `sync.js`, run with `npm run sync`, stages and refreshes all twelve upstream
   test caches and records their revisions, and regenerates
   `src/qudt-catalog.js` from the latest QUDT release with `qudt-catalog.js`;
   `sync-notation3tests.js` also

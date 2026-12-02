@@ -17,6 +17,7 @@ export const cachePaths = (root = ROOT) => ({
   jelly: join(root, '.cache/jelly'),
   sparql: join(root, '.cache/w3c/sparql-tests'),
   cdts: join(root, '.cache/sparql-cdts'),
+  canon: join(root, '.cache/w3c/rdf-canon'),
 });
 
 export function cacheFiles(directory) {

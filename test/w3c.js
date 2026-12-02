@@ -5,12 +5,18 @@
 //
 // A syntax test parses its action, which must succeed or, for a negative
 // test, fail; an evaluation test parses its action and its result, and the
-// two datasets must be the same up to the renaming of blank nodes.
+// two datasets must be the same up to the renaming of blank nodes. A
+// canonicalization test writes its action as N-Triples or N-Quads, keeping
+// its blank node labels, and the text must be its result's. An entailment
+// test decides whether its action entails its result, or with false for a
+// result whether its action is inconsistent, under its regime and recognized
+// datatypes: a positive test must, a negative one must not.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import assert from 'node:assert/strict';
 import { Struct, loadText, write } from '../src/index.js';
-import { DEFAULT_GRAPH, parseRdf, rdfFormat } from '../src/rdf.js';
+import { rdfEntails } from '../src/entailment.js';
+import { DEFAULT_GRAPH, parseRdf, rdfFormat, writeRdf } from '../src/rdf.js';
 import { compileRuleSet, parseRuleSet, readRuleSet, reasonSrl } from '../src/srl.js';
 import { cachePaths } from '../tools/test-cache.js';
 
@@ -20,8 +26,10 @@ export const MIRROR = cachePaths().rdf;
 export const RDF_MANIFESTS = [
   'rdf/rdf11/rdf-n-triples/manifest.ttl',
   'rdf/rdf12/rdf-n-triples/syntax/manifest.ttl',
+  'rdf/rdf12/rdf-n-triples/c14n/manifest.ttl',
   'rdf/rdf11/rdf-n-quads/manifest.ttl',
   'rdf/rdf12/rdf-n-quads/syntax/manifest.ttl',
+  'rdf/rdf12/rdf-n-quads/c14n/manifest.ttl',
   'rdf/rdf11/rdf-turtle/manifest.ttl',
   'rdf/rdf12/rdf-turtle/eval/manifest.ttl',
   'rdf/rdf12/rdf-turtle/syntax/manifest.ttl',
@@ -30,6 +38,8 @@ export const RDF_MANIFESTS = [
   'rdf/rdf12/rdf-trig/syntax/manifest.ttl',
   'rdf/rdf11/rdf-xml/manifest.ttl',
   'rdf/rdf12/rdf-xml/eval/manifest.ttl',
+  'rdf/rdf11/rdf-mt/manifest.ttl',
+  'rdf/rdf12/rdf-semantics/manifest.ttl',
 ].map((path) => W3C_BASE + path);
 
 const MF = 'http://www.w3.org/2001/sw/DataAccess/tests/test-manifest#';
@@ -60,12 +70,18 @@ export function manifestCases(manifest, { mirror = MIRROR } = {}) {
   const entries = quads.filter((q) => q[1].args[0] === `${MF}entries`).flatMap((q) => list(q[2]));
   return entries.map((entry) => {
     const types = objects(entry, `${RDF}type`).map((t) => t.args[0]);
-    const type = types.find((t) => t.startsWith(RDFT))?.slice(RDFT.length) ?? 'unknown';
+    const type = types.find((t) => t.startsWith(RDFT))?.slice(RDFT.length) ?? types.find((t) => t.startsWith(MF))?.slice(MF.length) ?? 'unknown';
     const name = objects(entry, `${MF}name`)[0]?.args[0] ?? entry.args[0];
+    const result = objects(entry, `${MF}result`)[0];
     return {
       id: entry.args[0], name, type, manifest,
       action: objects(entry, `${MF}action`)[0]?.args[0],
-      result: objects(entry, `${MF}result`)[0]?.args[0],
+      // An entailment test's result false is the inconsistency of its action.
+      result: result?.name === 'iri' ? result.args[0] : result === undefined ? undefined : false,
+      ...(type.endsWith('EntailmentTest') ? {
+        regime: objects(entry, `${MF}entailmentRegime`)[0].args[0],
+        datatypes: list(objects(entry, `${MF}recognizedDatatypes`)[0]).map((t) => t.args[0]),
+      } : {}),
     };
   });
 }
@@ -91,6 +107,16 @@ export function runCase(c) {
       accepted = false;
     }
     if (accepted) throw new Error('accepted, but the test expects a syntax error');
+  } else if (/EntailmentTest/.test(c.type)) {
+    const action = parseUrl(c.action, rdfFormat(c.action));
+    const options = { regime: c.regime, datatypes: c.datatypes };
+    const decided = c.result === false ? rdfEntails(action, [], options).inconsistent : rdfEntails(action, parseUrl(c.result, rdfFormat(c.result)), options).entailed;
+    if (decided !== (c.type === 'PositiveEntailmentTest')) {
+      throw new Error(c.result === false ? `the action is ${decided ? '' : 'not '}inconsistent` : `the action ${decided ? 'entails' : 'does not entail'} the result`);
+    }
+  } else if (/C14N/.test(c.type)) {
+    const actual = writeRdf(parseUrl(c.action, format), { format, blankLabel: (t) => t.args[1] });
+    if (actual !== read(c.result)) throw new Error(`the canonical form differs\nexpected:\n${read(c.result)}actual:\n${actual}`);
   } else if (/PositiveSyntax/.test(c.type)) {
     parseUrl(c.action, format);
   } else if (/Eval/.test(c.type)) {
