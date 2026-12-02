@@ -114,6 +114,7 @@
       "https://w3c.github.io/rdf-tests/sparql/sparql11/negation/manifest.ttl",
       "https://w3c.github.io/rdf-tests/sparql/sparql11/project-expression/manifest.ttl",
       "https://w3c.github.io/rdf-tests/sparql/sparql11/property-path/manifest.ttl",
+      "https://w3c.github.io/rdf-tests/sparql/sparql11/service/manifest.ttl",
       "https://w3c.github.io/rdf-tests/sparql/sparql11/subquery/manifest.ttl",
       "https://w3c.github.io/rdf-tests/sparql/sparql11/syntax-query/manifest.ttl",
       "https://w3c.github.io/rdf-tests/sparql/sparql12/grouping/manifest.ttl",
@@ -140,6 +141,19 @@
       "https://w3c.github.io/rdf-tests/sparql/sparql11/syntax-update-2/manifest.ttl",
       "https://w3c.github.io/rdf-tests/sparql/sparql11/update-silent/manifest.ttl"
     ],
-    "cases": 1257
+    "cases": 1264
+  },
+  "cdts": {
+    "source": "https://github.com/awslabs/SPARQL-CDTs",
+    "revision": "e0a746561ad6a2db0f70fdcccb57eadea04f50c8",
+    "manifests": [
+      "https://w3id.org/awslabs/neptune/SPARQL-CDTs/tests/list-functions/manifest.ttl",
+      "https://w3id.org/awslabs/neptune/SPARQL-CDTs/tests/map-functions/manifest.ttl",
+      "https://w3id.org/awslabs/neptune/SPARQL-CDTs/tests/fold/manifest.ttl",
+      "https://w3id.org/awslabs/neptune/SPARQL-CDTs/tests/unfold/manifest.ttl",
+      "https://w3id.org/awslabs/neptune/SPARQL-CDTs/tests/orderby/manifest.ttl",
+      "https://w3id.org/awslabs/neptune/SPARQL-CDTs/tests/bnodes/manifest.ttl"
+    ],
+    "cases": 659
   }
 }

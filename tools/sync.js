@@ -13,6 +13,7 @@ import { jsonLdCases, JSONLD_MANIFESTS, JSONLD_PATHS, JSONLD_SOURCE } from '../t
 import { jellyCases, JELLY_PATH, JELLY_SOURCE } from '../test/jelly.js';
 import { sparqlCases, SPARQL_MANIFESTS, SPARQL_UPDATE_MANIFESTS } from '../test/sparql.js';
 import { sparqlUpdateCases } from '../test/sparql-update.js';
+import { cdtsCases, CDTS_BASE, CDTS_MANIFESTS, CDTS_PATH, CDTS_SOURCE } from '../test/sparql-cdts.js';
 import { syncBenchmarks } from './sync-bench.js';
 import { syncNotation3Tests } from './sync-notation3tests.js';
 import { cacheFiles, cachePaths, readCachedSuites, recordUpstream, writeInventory } from './test-cache.js';
@@ -26,11 +27,11 @@ const SRL_PATH = 'shacl12-test-suite/tests/sparql-rl';
 const SPARQL_TEST_MANIFESTS = [...new Set([...SPARQL_MANIFESTS, ...SPARQL_UPDATE_MANIFESTS])];
 const MOBIBENCH_SOURCE = 'https://github.com/william-vw/mobibench';
 const suiteNames = { notation3tests: 'Notation3', rdf: 'W3C RDF', srl: 'W3C SPARQL 1.2 RL',
-  shacl: 'W3C SHACL 1.2', mobibench: 'MobiBench OWL 2 RL', le: 'Logical English 2 examples', rdfm: 'RDF Messages', jsonld: 'W3C JSON-LD', jelly: 'Jelly-RDF', sparql: 'W3C SPARQL' };
+  shacl: 'W3C SHACL 1.2', mobibench: 'MobiBench OWL 2 RL', le: 'Logical English 2 examples', rdfm: 'RDF Messages', jsonld: 'W3C JSON-LD', jelly: 'Jelly-RDF', sparql: 'W3C SPARQL', cdts: 'SPARQL CDTs' };
 const help = `Usage: npm run sync [-- OPTIONS]
 Refresh notation3tests, W3C RDF, SPARQL query, SPARQL 1.2 RL, SHACL 1.2,
-JSON-LD, MobiBench, the Logical English 2 examples, the RDF Messages tests
-and the Jelly-RDF tests from upstream,
+JSON-LD, MobiBench, the Logical English 2 examples, the RDF Messages tests,
+the Jelly-RDF tests and the SPARQL CDTs tests from upstream,
 the offline QUDT unit catalog of --qudt from the latest QUDT release, and
 the inputs of the Jelly codec benchmark: the latest rdfjs-jelly, built with
 npm ci, and RiverBench message streams.
@@ -45,6 +46,7 @@ Requires Git, npm and network access. Optional local Git checkouts:
   --mobibench PATH         william-vw/mobibench repository
   --logical-english PATH   LogicalContractsOrg/LogicalEnglish2 repository
   --rdf-messages PATH      w3c-cg/rsp repository
+  --sparql-cdts PATH       awslabs/SPARQL-CDTs repository
   --qudt PATH              qudt/qudt-public-repo repository, at the release to use
   -h, --help              Print this help
 `;
@@ -312,9 +314,21 @@ export async function syncTestSuites({ root = ROOT, checkouts = {}, log = consol
     const jellyInfo = { source: JELLY_SOURCE, revision: revision(jellyCheckout), path: JELLY_PATH, cases: jellyTests.length };
     metadata(jelly, jellyInfo);
 
+    // The SPARQL CDTs tests, in the manifest vocabulary of the SPARQL tests.
+    log('Syncing SPARQL CDTs...');
+    const cdts = join(temporary, 'sparql-cdts');
+    const cdtsCheckout = checkout(CDTS_SOURCE, checkouts['sparql-cdts'], join(temporary, 'cdts-upstream'), [CDTS_PATH]);
+    copy(join(cdtsCheckout, CDTS_PATH), join(cdts, CDTS_PATH));
+    licenses(cdtsCheckout, cdts);
+    copy(join(cdtsCheckout, 'README.md'), join(cdts, 'UPSTREAM.md'));
+    const cdtsTests = cdtsCases({ mirror: cdts });
+    validate(cdtsTests, CDTS_BASE, join(cdts, CDTS_PATH));
+    const cdtsInfo = { source: CDTS_SOURCE, revision: revision(cdtsCheckout), manifests: CDTS_MANIFESTS, cases: cdtsTests.length };
+    metadata(cdts, cdtsInfo);
+
     const targets = cachePaths(root);
-    const stages = { notation3tests: n3, rdf, srl, shacl, mobibench, le, rdfm, jsonld, jelly, sparql };
-    const info = { notation3tests: notation3, rdf: rdfInfo, srl: srlInfo, shacl: shaclInfo, mobibench: mobibenchInfo, le: leInfo, rdfm: rdfmInfo, jsonld: jsonldInfo, jelly: jellyInfo, sparql: sparqlInfo };
+    const stages = { notation3tests: n3, rdf, srl, shacl, mobibench, le, rdfm, jsonld, jelly, sparql, cdts };
+    const info = { notation3tests: notation3, rdf: rdfInfo, srl: srlInfo, shacl: shaclInfo, mobibench: mobibenchInfo, le: leInfo, rdfm: rdfmInfo, jsonld: jsonldInfo, jelly: jellyInfo, sparql: sparqlInfo, cdts: cdtsInfo };
     const suites = Object.keys(info).map((name) => ({ stage: stages[name], target: targets[name],
       ...suiteReport(suiteNames[name], info[name], stages[name], targets[name]) }));
     const provenance = join(temporary, 'upstream.json');
@@ -410,7 +424,7 @@ export async function main(argv) {
   for (let i = 0; i < argv.length; i++) {
     const option = argv[i];
     if (['--help', '-h'].includes(option)) { console.log(help); return 0; }
-    if (!['--notation3tests', '--w3c-rdf', '--w3c-sparql-rl', '--w3c-shacl', '--mobibench', '--logical-english', '--rdf-messages', '--w3c-json-ld', '--jelly', '--qudt'].includes(option)) throw new Error(`unknown sync option ${option}; use --help`);
+    if (!['--notation3tests', '--w3c-rdf', '--w3c-sparql-rl', '--w3c-shacl', '--mobibench', '--logical-english', '--rdf-messages', '--w3c-json-ld', '--jelly', '--sparql-cdts', '--qudt'].includes(option)) throw new Error(`unknown sync option ${option}; use --help`);
     if (!argv[i + 1] || argv[i + 1].startsWith('--')) throw new Error(`${option} needs a checkout path`);
     checkouts[option.slice(2)] = argv[++i];
   }

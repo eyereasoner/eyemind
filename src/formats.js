@@ -122,6 +122,10 @@ export function isLog(text, name) {
 
 // The remote contexts of a JSON-LD input: a file: IRI is read as a file, an
 // HTTP(S) one as the documents of N3 are.
+// SERVICE queries an endpoint where the host can (node.js), and is not
+// supported otherwise.
+const endpointOf = (io) => (io?.queryEndpoint ? (endpoint, query) => io.queryEndpoint(endpoint, query) : null);
+
 function documentLoader(io) {
   return (url) => {
     if (url.startsWith('file:') && io?.readFile) return { document: io.readFile(decodeURIComponent(new URL(url).pathname)), documentUrl: url };
@@ -219,7 +223,7 @@ function load(inputs, io, { base = null, messageInputs = null, srlContext = null
     if (profiles.length) {
       // The query reads the working graph of the profiles, entailments
       // included, with the function library stated once.
-      const compiled = compileSparql(text, { base: baseOf(name), filename: name, context: srlContext, facts: false });
+      const compiled = compileSparql(text, { base: baseOf(name), filename: name, context: srlContext, facts: false, service: endpointOf(io) });
       if (compiled.query.dataset.length) throw new EyemindError(`FROM and FROM NAMED name the dataset of a query; ${switches} reason over the RDF inputs`);
       const logic = compileRdfLogic({ quads: data, prefixes }, { profiles, source: inputs.map(([, n]) => n).join(', '), context: compiled.context ?? srlContext, stream: true, library: compiled.library });
       const rules = logic.text.includes('implied_by(srl_execution(') ? compiled.rules.split('\n').filter((line) => !line.startsWith('implied_by(srl_execution(')).join('\n') : compiled.rules;
@@ -235,7 +239,7 @@ function load(inputs, io, { base = null, messageInputs = null, srlContext = null
       if (read === null) throw new EyemindError(`FROM <${iri}>: no input is a graph of that name, and the document cannot be read`);
       return parseRdf(read, { format: rdfFormat(path) ?? 'turtle', base: iri, scope: iri, loadDocument: documentLoader(io) }).quads;
     };
-    const compiled = loadSparql(text, { base: baseOf(name), filename: name, data, load, context: srlContext });
+    const compiled = loadSparql(text, { base: baseOf(name), filename: name, data, load, service: endpointOf(io), context: srlContext });
     for (const warning of compiled.warnings) io?.stderr?.(`eyemind: warning: ${warning}\n`);
     return { kind: 'sparql', program: compiled.nativeProgram, get text() { return compiled.program; }, prefixes: compiled.prefixes, compiled };
   }

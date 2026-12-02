@@ -87,6 +87,9 @@ goals, and keep error messages specific and user-facing text direct.
     logic profiles, with SELECT rows collected by `findall_sorted` so duplicates stay,
     and their answers as SPARQL JSON, XML, CSV and TSV results, read by
     `sparql-parser.js`, which adds query forms and group graph patterns to the SRL parser.
+    `cdt.js`: SPARQL CDTs, lists and maps as `cdt:List` and `cdt:Map` literals, with their
+    functions, comparisons, FOLD and UNFOLD as LS rules over the lexical forms, the blank
+    nodes inside them read and written as the document's, and their values for Logical English.
   - `odrl.js`: the ODRL snapshot profile enabled by `--odrl`, compiling a snapshot of
     policies, requests and SOTW, one Turtle input or the union of the RDF inputs, and
     with `--stream-messages` each message with the others, into LS validation and evaluation rules; with
@@ -165,6 +168,8 @@ goals, and keep error messages specific and user-facing text direct.
   `sparql.js` scores the W3C SPARQL 1.0, 1.1 and 1.2 query tests, cached in
   `.cache/w3c/sparql-tests/`, as coverage: a feature not supported yet is
   counted, and a wrong answer fails.
+  `sparql-cdts.js` scores the SPARQL CDTs tests of awslabs/SPARQL-CDTs, cached
+  in `.cache/sparql-cdts/`, the same way.
   `helpers.js` holds what the test modules share.
   `UPSTREAM.md` describes the cache and `upstream.json` records its provenance.
   N3 and SRL examples and their saved artifacts live in `examples/`.
@@ -181,7 +186,7 @@ goals, and keep error messages specific and user-facing text direct.
   reports, and `report.js`
   writes `REPORT.md`, the table a whole `npm test` run ends with.
   `notation3-worker.js` is the reusable process the Notation3 scorer runs cases in.
-  `sync.js`, run with `npm run sync`, stages and refreshes all ten upstream
+  `sync.js`, run with `npm run sync`, stages and refreshes all eleven upstream
   test caches and records their revisions, and regenerates
   `src/qudt-catalog.js` from the latest QUDT release with `qudt-catalog.js`;
   `sync-notation3tests.js` also

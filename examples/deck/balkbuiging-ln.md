@@ -1,0 +1,65 @@
+# Balkbuiging in Logisch Nederlands
+
+*Blijft een vloerbalk onder zijn spanningsgrens als de last verdubbelt?*
+
+[bron](https://github.com/eyereasoner/eyemind/blob/main/examples/balkbuiging-ln.ln) · [antwoorden](https://github.com/eyereasoner/eyemind/blob/main/examples/output/balkbuiging-ln.ln) · [bewijs](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/balkbuiging-ln.js) · [controlerapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/balkbuiging-ln.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=balkbuiging-ln)
+
+## The question
+
+Vier illustratieve balken dragen een puntlast in het midden van hun
+overspanning, met een spanningsgrens van 12000 kPa. Welke buigspanning
+krijgt elke balk, en welke blijft binnen de grens? Wat doet een dubbele
+last, en wat een hogere balk?
+
+## What we tell eyemind
+
+Voor een vrij opgelegde balk is het grootste moment `P*L/4` en het
+weerstandsmoment van de rechthoekige doorsnede `W*H*H/6`. De spanning in
+kPa is dus de breuk `1500 * P * L` gedeeld door `W * H * H`. Het oordeel
+vergelijkt die breuk exact met de grens door kruiselings te vermenigvuldigen:
+
+```text
+B krijgt oordeel toelaatbaar
+    als B heeft spanningsgrens G kPa
+    en B heeft spanningsteller T en noemer D
+    en T <= G * D.
+```
+
+## What eyemind concludes
+
+```text
+% vraag spanningen bij scenario lasten
+lichte plank heeft buigspanning 8333.333333333334 kPa.
+vloerbalk heeft buigspanning 11250 kPa.
+overbelaste vloerbalk heeft buigspanning 22500 kPa.
+hogere vloerbalk heeft buigspanning 5000 kPa.
+
+% vraag oordelen bij scenario lasten
+lichte plank krijgt oordeel toelaatbaar.
+vloerbalk krijgt oordeel toelaatbaar.
+hogere vloerbalk krijgt oordeel toelaatbaar.
+overbelaste vloerbalk krijgt oordeel overbelast.
+```
+
+De getoonde spanning van de lichte plank is een drijvendekommagetal, omdat
+de deling niet opgaat. Het oordeel hangt daar niet van af: het vergelijkt
+alleen gehele getallen.
+
+```js
+struct('le:answer', 'oordelen', 'lasten', 'overbelaste vloerbalk', 'overbelast')
+```
+
+## What the proof establishes
+
+Het rapport geeft `verdict('checked')`. Elk oordeel rust op de berekende
+teller en noemer en op één exacte vergelijking met de grens.
+
+## Try it
+
+```sh
+node bin/eyemind.js examples/balkbuiging-ln.ln
+node bin/eyemind.js --check-proof examples/proof/balkbuiging-ln.js examples/balkbuiging-ln.ln
+```
+
+Maak de overbelaste vloerbalk 300 mm hoog. Zijn spanning daalt dan naar
+10000 kPa en hij krijgt het oordeel toelaatbaar.

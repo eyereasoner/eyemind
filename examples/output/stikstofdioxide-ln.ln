@@ -1,0 +1,19 @@
+% vraag overschrijdingen
+ex:stationsplein overschrijdt om 8 uur de uurgrenswaarde met 5 µg per m3.
+ex:stationsplein overschrijdt om 9 uur de uurgrenswaarde met 31 µg per m3.
+ex:havenkade overschrijdt om 9 uur de uurgrenswaarde met 14 µg per m3.
+ex:havenkade overschrijdt om 10 uur de uurgrenswaarde met 2 µg per m3.
+
+% vraag aantallen
+ex:stationsplein overschrijdt de uurgrenswaarde 2 keer.
+ex:parkweg overschrijdt de uurgrenswaarde 0 keer.
+ex:havenkade overschrijdt de uurgrenswaarde 2 keer.
+
+% vraag hoogste
+ex:stationsplein meet ten hoogste 231 µg per m3.
+ex:parkweg meet ten hoogste 81 µg per m3.
+ex:havenkade meet ten hoogste 214 µg per m3.
+
+% vraag ontbrekend
+ex:stationsplein mist de meting van 10 uur wegens onderhoud.
+ex:parkweg mist de meting van 9 uur wegens onbekend.

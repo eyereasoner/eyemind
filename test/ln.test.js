@@ -280,4 +280,53 @@ ex:cy ex:toestemming "ja" .`;
     assert.match(checked.stdout, /verdict\('checked'\)/);
     assert.match(cli(['--to', 'ln', 'examples/socrates.js']).stderr, /--to ln writes the answers of a Logisch Nederlands run/);
   },
+
+  'Logisch Nederlands and Logical English read SPARQL CDT lists and maps as lists'() {
+    const data = `@prefix ex: <https://example.org/> . @prefix cdt: <http://w3id.org/awslabs/neptune/SPARQL-CDTs/> .
+ex:s ex:waarden "{7: 12.5, 8: null, 9: [1, 2]}"^^cdt:Map ; ex:uren "[8]"^^cdt:List .`;
+    const ln = `de sjablonen zijn:
+    *een sensor* heeft de waarden *een tabel*,
+    *een sensor* heeft de uren *een lijst*,
+    *een sensor* meet *een waarde* om *een uur*,
+    *een sensor* mist om *een uur* een meting tijdens onderhoud.
+de prefixen zijn:
+    ex is https://example.org/.
+de RDF-eigenschappen zijn:
+    *een sensor* heeft de waarden *een tabel* is ex:waarden.
+    *een sensor* heeft de uren *een lijst* is ex:uren.
+de kennisbank meten bevat:
+    een sensor meet een waarde W om een uur U
+        als de sensor heeft de waarden een tabel
+        en [U, W] zit in de tabel
+        en W verschilt van null.
+    een sensor mist om een uur U een meting tijdens onderhoud
+        als de sensor heeft de waarden een tabel
+        en [U, null] zit in de tabel
+        en de sensor heeft de uren een lijst
+        en U zit in de lijst.
+vraag metingen is:
+    welke sensor meet welke waarde om welk uur.
+vraag onderhoud is:
+    welke sensor mist om welk uur een meting tijdens onderhoud.`;
+    const loaded = loadInputs([[ln, 'cdt.ln'], [data, 'cdt.ttl']]);
+    const result = run(loaded.program, { proof: true });
+    assert.equal(writeLe(result, loaded), '% vraag metingen\nex:s meet 12.5 om 7.\nex:s meet [1, 2] om 9.\n\n% vraag onderhoud\nex:s mist om 8 een meting tijdens onderhoud.\n');
+    assert.equal(checkProof(loaded.program, result.proof).valid, true);
+    const le = `the templates are:
+    *a sensor* has the values *a table*,
+    *a sensor* reads *a value* at *an hour*.
+the prefixes are:
+    ex is https://example.org/.
+the RDF properties are:
+    *a sensor* has the values *a table* is ex:waarden.
+the knowledge base sensors includes:
+    a sensor reads a value V at an hour H
+        if the sensor has the values a table
+        and [H, V] is in the table
+        and V is different from null.
+query readings is:
+    which sensor reads which value at which hour.`;
+    const english = loadInputs([[le, 'cdt.le'], [data, 'cdt.ttl']]);
+    assert.equal(writeLe(run(english.program), english), '% query readings\nex:s reads 12.5 at 7.\nex:s reads [1, 2] at 9.\n');
+  },
 };

@@ -15,6 +15,7 @@
 // use binary64 values. Results retain their promoted datatype.
 
 import { decimalRules } from './srl-decimal.js';
+import { CDT_DEFINITIONS } from './cdt.js';
 
 const XSD = 'http://www.w3.org/2001/XMLSchema#';
 const RDF = 'http://www.w3.org/1999/02/22-rdf-syntax-ns#';
@@ -32,6 +33,7 @@ const tested = (name, args) => String.raw`
 implied_by(${name}_t(${args}, T), or([${name}_(${args}), unify(T, 'true')], [not(${name}_(${args})), unify(T, 'false')]))`;
 
 export const DEFINITIONS = {
+  ...CDT_DEFINITIONS,
   srl_now: {
     text: String.raw`
 implied_by(srl_now(literal(Now, datatype('${XSD}dateTime'))), srl_execution(Now, _))`,
@@ -559,8 +561,9 @@ implied_by(srl_extreme([V, ...Vs], O, A, M), [srl_rank_order(V, A, P), srl_pick(
 implied_by(srl_pick(P, P, V, _, V), 'true')
 implied_by(srl_pick(P, O, _, A, A), not_identical(P, O))
 // The order of ORDER BY: blank nodes, IRIs, then literals; comparable
-// literals by value, others by their terms.
-implied_by(srl_rank_order(A, B, O), once(or(srl_order(A, B, O), [srl_term_rank(A, I), srl_term_rank(B, J), or([ne(I, J), compare(O, I, J)], [eq(I, J), compare(O, A, B)])])))
+// literals by value, others by their terms. Lists and maps order as
+// cdt_rank_order says, which only a program with SPARQL CDTs defines.
+implied_by(srl_rank_order(A, B, O), once(or(cdt_rank_order(A, B, O), srl_order(A, B, O), [srl_term_rank(A, I), srl_term_rank(B, J), or([ne(I, J), compare(O, I, J)], [eq(I, J), compare(O, A, B)])])))
 implied_by(srl_term_rank(T, 0), or(unify(T, bnode(_, _)), unify(T, skolem(_, _, _))))
 implied_by(srl_term_rank(iri(_), 1), 'true')
 implied_by(srl_term_rank(T, 2), or(is_number(T), unify(T, literal(_, _))))

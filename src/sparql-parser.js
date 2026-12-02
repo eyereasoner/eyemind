@@ -16,15 +16,17 @@
 //   { type: 'optional', group }               OPTIONAL
 //   { type: 'minus', group }                  MINUS
 //   { type: 'graph', term, group }            GRAPH
-//   { type: 'service', ... }, { type: 'subselect', query }
+//   { type: 'service', silent, term, group, query }, { type: 'subselect', query }
+//   { type: 'unfold', expr, variables }       UNFOLD(expr AS ?v) or (... AS ?v, ?w)
 //
 // Expressions add EXISTS, NOT EXISTS, BOUND, COALESCE and aggregates to those
-// of SPARQL 1.2 RL.
+// of SPARQL 1.2 RL. UNFOLD and the aggregate FOLD are those of SPARQL CDTs
+// (cdt.js).
 import { Parser } from './srl-parser.js';
 import { isBuiltinName } from './srl-builtin-names.js';
 import { resolveIriRef } from './rdf-prelude.js';
 
-const AGGREGATES = new Set(['COUNT', 'SUM', 'MIN', 'MAX', 'AVG', 'SAMPLE', 'GROUP_CONCAT']);
+const AGGREGATES = new Set(['COUNT', 'SUM', 'MIN', 'MAX', 'AVG', 'SAMPLE', 'GROUP_CONCAT', 'FOLD']);
 // Built-in calls of SPARQL 1.2 Query that SPARQL 1.2 RL does not have.
 const QUERY_BUILTINS = new Set(['BOUND', 'COALESCE', 'MD5', 'SHA1', 'SHA256', 'SHA384', 'SHA512', 'RAND']);
 
@@ -33,6 +35,15 @@ export class QueryParser extends Parser {
     super(source, options);
     // SPARQL predefines no prefixes.
     this.prefixes = { ...options.prefixes };
+    this.source = typeof source === 'string' ? source : null;
+  }
+
+  // The source text from one token to the end of another, which SERVICE
+  // sends to its endpoint; the tokenizer counts lines and columns from 1.
+  sourceBetween(first, last) {
+    this.lineStarts ??= [0, ...[...this.source.matchAll(/\n/g)].map((m) => m.index + 1)];
+    const at = (token) => this.lineStarts[token.line - 1] + token.column - 1;
+    return this.source.slice(at(first), at(last) + String(last.value).length);
   }
 
   // IRIs resolve as the RDF reader resolves those of the data, so that a
@@ -148,21 +159,28 @@ export class QueryParser extends Parser {
     }
     if (this.matchWord('ORDER')) {
       this.expectWord('BY');
-      do {
-        if (this.matchWord('ASC') || this.checkWord('DESC')) {
-          const descending = this.matchWord('DESC');
-          this.expectValue('(');
-          const expr = this.parseExpression();
-          this.expectValue(')');
-          query.orderBy.push({ expr, descending });
-        } else if (this.is('variable')) query.orderBy.push({ expr: { type: 'var', name: this.advance().value }, descending: false });
-        else query.orderBy.push({ expr: this.parseConstraint(), descending: false });
-      } while (this.is('variable') || this.checkValue('(') || this.checkWord('ASC') || this.checkWord('DESC') || this.startsCall());
+      query.orderBy = this.parseOrderConditions();
     }
     for (let k = 0; k < 2; k++) {
       if (query.limit === null && this.matchWord('LIMIT')) query.limit = this.parseCount('LIMIT');
       else if (query.offset === null && this.matchWord('OFFSET')) query.offset = this.parseCount('OFFSET');
     }
+  }
+
+  // The conditions of ORDER BY, also of FOLD.
+  parseOrderConditions() {
+    const conditions = [];
+    do {
+      if (this.matchWord('ASC') || this.checkWord('DESC')) {
+        const descending = this.matchWord('DESC');
+        this.expectValue('(');
+        const expr = this.parseExpression();
+        this.expectValue(')');
+        conditions.push({ expr, descending });
+      } else if (this.is('variable')) conditions.push({ expr: { type: 'var', name: this.advance().value }, descending: false });
+      else conditions.push({ expr: this.parseConstraint(), descending: false });
+    } while (this.is('variable') || this.checkValue('(') || this.checkWord('ASC') || this.checkWord('DESC') || this.startsCall());
+    return conditions;
   }
 
   parseCount(word) {
@@ -222,6 +240,15 @@ export class QueryParser extends Parser {
         const variable = this.expectType('variable').value;
         this.expectValue(')');
         elements.push({ type: 'bind', expr, variable });
+      } else if (this.matchWord('UNFOLD')) {
+        this.expectValue('(');
+        const expr = this.parseExpression();
+        this.expectWord('AS');
+        const variables = [this.expectType('variable').value];
+        if (this.matchValue(',')) variables.push(this.expectType('variable').value);
+        this.expectValue(')');
+        if (variables[0] === variables[1]) throw this.error(`UNFOLD names ?${variables[0]} twice`);
+        elements.push({ type: 'unfold', expr, variables });
       } else if (this.matchWord('VALUES')) elements.push(this.parseDataBlock());
       else if (this.matchWord('OPTIONAL')) elements.push({ type: 'optional', group: this.parseGroupGraphPattern() });
       else if (this.matchWord('MINUS')) elements.push({ type: 'minus', group: this.parseGroupGraphPattern() });
@@ -232,7 +259,13 @@ export class QueryParser extends Parser {
       } else if (this.matchWord('SERVICE')) {
         const silent = this.matchWord('SILENT');
         const term = this.parseTerm({ context: 'graph' });
-        elements.push({ type: 'service', silent, term, group: this.parseGroupGraphPattern() });
+        const first = this.peek();
+        const group = this.parseGroupGraphPattern();
+        // The query the endpoint answers: the group with the prologue it needs.
+        const prologue = [...(this.baseIRI ? [`BASE <${this.baseIRI}>`] : []),
+          ...Object.entries(this.prefixes).map(([name, iri]) => `PREFIX ${name}: <${iri}>`)];
+        const query = this.source ? [...prologue, `SELECT * WHERE ${this.sourceBetween(first, this.previous())}`].join('\n') : null;
+        elements.push({ type: 'service', silent, term, group, query });
       } else if (this.checkValue('{')) {
         const branches = [this.parseGroupGraphPattern()];
         while (this.matchWord('UNION')) branches.push(this.parseGroupGraphPattern());
@@ -383,7 +416,7 @@ export class QueryParser extends Parser {
   }
 
   startsElement() {
-    return this.checkValue('{') || ['FILTER', 'BIND', 'VALUES', 'OPTIONAL', 'MINUS', 'GRAPH', 'SERVICE'].some((word) => this.checkWord(word));
+    return this.checkValue('{') || ['FILTER', 'BIND', 'VALUES', 'OPTIONAL', 'MINUS', 'GRAPH', 'SERVICE', 'UNFOLD'].some((word) => this.checkWord(word));
   }
 
   parseSubSelect() {
@@ -471,6 +504,18 @@ export class QueryParser extends Parser {
       this.expectWord('SEPARATOR');
       this.expectValue('=');
       separator = this.expectType('string').value;
+    }
+    // FOLD(?v) makes a list and FOLD(?k, ?v) a map, of the group's
+    // solutions in the order of an ORDER BY of their own.
+    if (name === 'FOLD') {
+      const value = this.matchValue(',') ? this.parseExpression() : null;
+      let orderBy = [];
+      if (this.matchWord('ORDER')) {
+        this.expectWord('BY');
+        orderBy = this.parseOrderConditions();
+      }
+      this.expectValue(')');
+      return { type: 'aggregate', name, distinct, argument, value, orderBy };
     }
     this.expectValue(')');
     return { type: 'aggregate', name, distinct, argument, separator };

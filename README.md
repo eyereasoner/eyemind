@@ -3,7 +3,7 @@
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.23824021-blue.svg)](https://doi.org/10.5281/zenodo.23824021)
 [![npm](https://img.shields.io/npm/v/eyemind.svg)](https://www.npmjs.com/package/eyemind)
 
-A dependency-free Logic Script (LS) reasoner with forward and backward reasoning, checkable proofs, and support for RDF 1.2, Notation3 (N3), SPARQL 1.2 queries, SPARQL Update, SPARQL 1.2 RL (SRL), SHACL 1.2, Logical English (LE) and Logisch Nederlands (LN).
+A dependency-free Logic Script (LS) reasoner with forward and backward reasoning and checkable proofs, for RDF 1.2, Notation3, SPARQL 1.2 (queries, Update and RL), SHACL 1.2, Logical English and Logisch Nederlands.
 
 LS is a rule language with JavaScript syntax. eyemind draws conclusions from
 facts, rules and queries, and every conclusion can come with a proof that a
@@ -13,7 +13,7 @@ program, a JavaScript library and a browser application.
 - [Playground](https://eyereasoner.github.io/eyemind/playground/): run
   examples or your own inputs in the browser, with proofs for reasoning runs.
 - [Examples](https://eyereasoner.github.io/eyemind/examples/): the
-  219 runnable programs, with a card deck and saved results for each. Reasoning
+  224 runnable programs, with a card deck and saved results for each. Reasoning
   examples also save proofs and check reports, except when they stream messages.
 - [Specification](https://eyereasoner.github.io/eyemind/LS-SPEC): the
   language, the proof format and how a proof is checked.
@@ -581,10 +581,40 @@ graph about each resource it names or binds, and those about the blank
 nodes they reach. With [RDF logic profiles](#rdf-logic-profiles), such as
 `--owl2rl` or `--skos`, the query runs on their working graph, entailments
 included, in one program and one proof. Use the RDF inputs to supply the
-dataset when a profile is active. SERVICE is not supported. Every `npm test`
-scores the cached W3C SPARQL 1.0, 1.1 and 1.2 query manifests and fails on
-incorrect results. All 1,085 cases in the current cache pass.
+dataset when a profile is active. SERVICE sends its group, as a `SELECT *`
+query with the query's prefixes, to an HTTP(S) endpoint by the SPARQL
+protocol, reads the SPARQL JSON results and joins them as inline data;
+SERVICE SILENT drops an endpoint's failure. A proof cites those results as
+the query's own data, so checking it queries the endpoint again, as FROM
+reads its documents again. `SERVICE ?endpoint` first evaluates the patterns
+before it in its group, asks each IRI they bind `?endpoint` to, and joins
+each answer with `?endpoint` as the endpoint that gave it. The playground
+cannot reach endpoints. Every `npm test`
+scores the cached W3C SPARQL 1.0, 1.1 and 1.2 query manifests, with the
+federated query tests, whose endpoints answer from their test data, and
+fails on incorrect results. All 1,092 cases in the current cache pass.
 [EARL report and suite scope](reports/README.md#sparql-query)
+
+Queries and SPARQL 1.2 RL rules also read lists and maps as RDF literals, as
+the [SPARQL CDTs](https://awslabs.github.io/SPARQL-CDTs/spec/latest.html)
+proposal defines them: `"[1, 'two', null]"^^cdt:List` and
+`"{'max': 18}"^^cdt:Map`, with `cdt:` the namespace
+`http://w3id.org/awslabs/neptune/SPARQL-CDTs/`. The functions `cdt:List`,
+`cdt:Map`, `cdt:get`, `cdt:size`, `cdt:head`, `cdt:tail`, `cdt:subseq`,
+`cdt:concat`, `cdt:contains`, `cdt:reverse`, `cdt:containsKey`, `cdt:keys`,
+`cdt:merge`, `cdt:put` and `cdt:remove`, and `=`, `<` and ORDER BY on lists
+and maps, compile to LS rules that read and write the lexical forms, so
+their proofs check as any other. A query also takes the aggregate
+`FOLD(?v ORDER BY ...)`, which makes a list, or `FOLD(?k, ?v)`, which makes
+a map, and the pattern `UNFOLD(?list AS ?v, ?position)` or
+`UNFOLD(?map AS ?k, ?v)`. A blank node inside a list or map read from a
+document is the document's node of that label, and is written with the
+label it has elsewhere in the output. Where the proposal's text and its test
+suite differ, eyemind follows the suite: a list contains a blank node that
+is the same term, and in `<` two nulls, or two equal terms that `<` cannot
+order, compare as equal. Every `npm test` scores the cached
+[test suite](https://github.com/awslabs/SPARQL-CDTs/tree/main/tests); all
+659 query evaluation cases pass.
 
 ```sh
 eyemind query.rq data.ttl                                # SPARQL JSON results

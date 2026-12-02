@@ -16,6 +16,7 @@ import { CONTROL_KEYS, Program, RESERVED_KEYS, Source } from './program.js';
 import { loadText } from './lang.js';
 import { decimalGoal, decimalTerm, decimalText, leDecimalRules, matchesDecimal, usesDecimals } from './le-decimal.js';
 import { DEFAULT_GRAPH, literalOf } from './rdf.js';
+import { cdtTerm, cdtValue } from './cdt.js';
 import { readTerm } from './reader.js';
 import { EMPTY, EyemindError, Struct, Var, conjunction, listFromItems } from './terms.js';
 import { write } from './writer.js';
@@ -1959,6 +1960,10 @@ function rdfValue(term) {
   if (INTEGER.has(datatype) && /^[+-]?\d+$/.test(lexical)) return BigInt(lexical);
   if (datatype === `${XSD}decimal`) return decimalTerm(lexical) ?? term;
   if (FLOAT.has(datatype) && Number.isFinite(Number(lexical)) && lexical.trim() !== '') return Number(lexical);
+  // A SPARQL CDT list is a list of its elements' values, a map a list of
+  // [key, value] pairs, and null the name null.
+  const composite = kind.name === 'datatype' ? cdtValue(lexical, datatype) : null;
+  if (composite) return cdtTerm(composite, rdfValue);
   return term;
 }
 

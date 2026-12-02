@@ -25,6 +25,7 @@ import { readJelly, writeJelly } from './jelly.js';
 import { Blank, GraphTerm, Iri, ListTerm, Literal, LOG_NS, RDF_NS, clearParserCaches, literalParts } from './rdf-prelude.js';
 import { EyemindError, Struct } from './terms.js';
 import { write } from './writer.js';
+import { CDT_LIST, CDT_MAP, exportCdtLexical, importCdtLexical } from './cdt.js';
 
 const XSD = 'http://www.w3.org/2001/XMLSchema#';
 const RDF_TYPE = `${RDF_NS}type`;
@@ -69,7 +70,7 @@ function parseRdfData(text, { format = 'turtle', base = null, scope = 'rdf', ...
       return { quads: neutralToTerms(read.statements, scope), prefixes: read.namespaces, base: null };
     }
     text = String(text);
-    if (format === 'rdf-xml') return parseRdfXml(text, { base, scope, graph: DEFAULT_GRAPH, literal: xmlLiteralTerm });
+    if (format === 'rdf-xml') return parseRdfXml(text, { base, scope, graph: DEFAULT_GRAPH, literal: (...args) => cdtScoped(xmlLiteralTerm(...args), scope) });
     if (format === 'ndjson-ld') throw new SyntaxError('an NDJSON-LD log is read with parseRdfMessages, which keeps its messages apart');
     if (format === 'json-ld') return { quads: neutralToTerms(jsonLdToRdf(text, { ...jsonld, base }), scope), prefixes: {}, base };
     checkRdfSyntax(text, format);
@@ -131,7 +132,7 @@ function convert(term, position, graph, state, list = true) {
   if (term instanceof Blank) return st('bnode', state.scope, String(term.label).replace(/^_:/, ''));
   if (term instanceof Literal) {
     if (position !== 'object') throw new SyntaxError(`a literal cannot be an RDF ${position}`);
-    return literalTerm(term.value);
+    return cdtScoped(literalTerm(term.value), state.scope);
   }
   if (term instanceof GraphTerm) {
     // In RDF mode a quoted graph of one triple is a triple term.
@@ -217,7 +218,7 @@ function neutralTerm(blankNodePrefix) {
     if ((t.name === 'bnode' && t.args.length === 2) || (t.name === 'skolem' && t.args.length === 3)) return blank(t);
     if (t.name === 'literal' && t.args.length === 2 && typeof a === 'string' && b instanceof Struct) {
       if (b.name === 'lang') return { termType: 'literal', value: a, language: b.args[0], direction: b.args[1] ?? null };
-      if (b.name === 'datatype') return { termType: 'literal', value: a, datatype: b.args[0] };
+      if (b.name === 'datatype') return { termType: 'literal', value: cdtExported(a, b.args[0], (n) => `_:${blank(n).value}`), datatype: b.args[0] };
     }
     if (t.name === 'triple' && t.args.length === 3) return { termType: 'triple', subject: term(a), predicate: term(b), object: term(c) };
     throw new EyemindError(`${write(t)} is not an RDF term`);
@@ -227,14 +228,17 @@ function neutralTerm(blankNodePrefix) {
 
 // Neutral quads, of jsonld.js and jelly.js, as eyemind terms.
 export function neutralToTerms(quads, scope) {
-  const term = (t) => {
-    if (t.termType === 'iri') return iri(t.value);
-    if (t.termType === 'blank') return st('bnode', scope, t.value);
-    if (t.termType === 'triple') return st('triple', term(t.subject), term(t.predicate), term(t.object));
-    if (t.language) return st('literal', t.value, t.direction ? st('lang', t.language, t.direction) : st('lang', t.language));
-    return literalOf(t.value, t.datatype);
-  };
+  const term = (t) => termOfNeutral(t, scope);
   return quads.map(([s, p, o, g]) => [term(s), term(p), term(o), g ? term(g) : DEFAULT_GRAPH]);
+}
+
+// A neutral term as an eyemind term, its blank nodes of scope.
+export function termOfNeutral(t, scope) {
+  if (t.termType === 'iri') return iri(t.value);
+  if (t.termType === 'blank') return st('bnode', scope, t.value);
+  if (t.termType === 'triple') return st('triple', termOfNeutral(t.subject, scope), termOfNeutral(t.predicate, scope), termOfNeutral(t.object, scope));
+  if (t.language) return st('literal', t.value, t.direction ? st('lang', t.language, t.direction) : st('lang', t.language));
+  return cdtScoped(literalOf(t.value, t.datatype ?? `${XSD}string`), scope);
 }
 
 // The messages of an RDF/XML message log, for messages.js.
@@ -274,6 +278,19 @@ function bareDatatype(value) {
 
 // A literal term: a canonical xsd:integer is an integer, any other literal
 // keeps its lexical form and datatype.
+// A SPARQL CDT list or map literal of a document of scope: its blank node
+// labels name the document's blank nodes (cdt.js).
+function cdtScoped(term, scope) {
+  if (!(term instanceof Struct) || term.name !== 'literal' || term.args[1]?.name !== 'datatype' || typeof term.args[0] !== 'string') return term;
+  if (term.args[1].args[0] !== CDT_LIST && term.args[1].args[0] !== CDT_MAP) return term;
+  const lexical = importCdtLexical(term.args[0], scope);
+  return lexical === term.args[0] ? term : st('literal', lexical, term.args[1]);
+}
+
+// The lexical form of a literal as a document writes it: that of a list or
+// map with its blank nodes labelled by label (cdt.js).
+const cdtExported = (lexical, datatype, label) => (datatype === CDT_LIST || datatype === CDT_MAP ? exportCdtLexical(lexical, label) : lexical);
+
 export function literalOf(lexical, datatype) {
   if (datatype === `${XSD}integer` && /^(?:0|-?[1-9][0-9]*)$/.test(lexical)) return BigInt(lexical);
   return st('literal', lexical, st('datatype', datatype));
@@ -539,6 +556,7 @@ class RdfWriter {
 
   literal(text, annotation) {
     if (typeof text !== 'string') throw new EyemindError(`a literal's text must be an atom, not ${write(text)}`);
+    if (annotation instanceof Struct && annotation.name === 'datatype') text = cdtExported(text, annotation.args[0], (n) => this.term(n));
     const lex = `"${text.replace(/[\\"\n\r]/g, (c) => ({ '\\': '\\\\', '"': '\\"', '\n': '\\n', '\r': '\\r' })[c])}"`;
     if (annotation instanceof Struct && annotation.name === 'lang') {
       const [lang, dir] = annotation.args;

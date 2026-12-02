@@ -1,6 +1,6 @@
 # Upstream test suites
 
-`npm test` uses ten suites in Git-ignored `.cache/`:
+`npm test` uses eleven suites in Git-ignored `.cache/`:
 
 | Cache directory | Upstream |
 | --- | --- |
@@ -8,6 +8,7 @@
 | `.cache/logical-english/` | [LogicalContractsOrg/LogicalEnglish2](https://github.com/LogicalContractsOrg/LogicalEnglish2), `examples/moreExamples` |
 | `.cache/mobibench/` | [william-vw/mobibench](https://github.com/william-vw/mobibench), the OWL 2 RL subsuite of `web/res/owl/conf/testsuite-owl2-rdfbased.zip` |
 | `.cache/notation3tests/` | [phochste/notation3tests](https://codeberg.org/phochste/notation3tests) |
+| `.cache/sparql-cdts/` | [awslabs/SPARQL-CDTs](https://github.com/awslabs/SPARQL-CDTs), `tests/` |
 | `.cache/w3c/json-ld/` | [w3c/json-ld-api](https://github.com/w3c/json-ld-api), the `toRdf` and `fromRdf` manifests with `tests/toRdf`, `tests/fromRdf` and `tests/expand` |
 | `.cache/w3c/rdf-messages/` | [w3c-cg/rsp](https://github.com/w3c-cg/rsp), `spec/messages-tests.bs` |
 | `.cache/w3c/rdf-tests/` | [w3c/rdf-tests](https://github.com/w3c/rdf-tests), `rdf/` |
@@ -16,7 +17,7 @@
 | `.cache/w3c/sparql-tests/` | [w3c/rdf-tests](https://github.com/w3c/rdf-tests), the SPARQL 1.0, 1.1 and 1.2 query and Update test directories of `sparql/` |
 
 A normal run reuses the cache without checking upstream. If the cache is
-missing or incomplete, the runner downloads all ten suites before importing
+missing or incomplete, the runner downloads all eleven suites before importing
 the tests. This first run needs Git and network access. File inventories let
 the runner detect missing inputs instead of silently skipping their cases.
 
@@ -56,7 +57,7 @@ changes and run `npm test` after syncing; every run writes the
 Local Git checkouts can supply any of the sources:
 
 ```sh
-npm run sync -- --notation3tests /path/to/notation3tests --w3c-rdf /path/to/rdf-tests --w3c-sparql-rl /path/to/data-shapes --mobibench /path/to/mobibench --logical-english /path/to/LogicalEnglish2 --rdf-messages /path/to/rsp --w3c-json-ld /path/to/json-ld-api --jelly /path/to/jelly-protobuf --qudt /path/to/qudt-public-repo
+npm run sync -- --notation3tests /path/to/notation3tests --w3c-rdf /path/to/rdf-tests --w3c-sparql-rl /path/to/data-shapes --mobibench /path/to/mobibench --logical-english /path/to/LogicalEnglish2 --rdf-messages /path/to/rsp --w3c-json-ld /path/to/json-ld-api --jelly /path/to/jelly-protobuf --sparql-cdts /path/to/SPARQL-CDTs --qudt /path/to/qudt-public-repo
 ```
 
 A QUDT checkout is used at the release it has checked out. The data-shapes
@@ -93,6 +94,16 @@ and incorrect results fail the run.
 The same run scores the SPARQL 1.1 and 1.2 Update manifests. Each evaluation
 case supplies a request, initial dataset, and expected outcome.
 [SPARQL Update EARL report and scope](../reports/README.md#sparql-update)
+
+The same run scores the SPARQL CDTs tests of the six manifests of
+`tests/`: the functions on `cdt:List` and `cdt:Map` literals, FOLD,
+UNFOLD, ORDER BY and blank nodes. They use the vocabulary of the SPARQL
+query tests and are scored the same way, with two additions: the data of
+`qt:constructDataFile` is the graph its CONSTRUCT query makes, written in
+`qt:format` and read back, and `qt:serviceData` gives an endpoint's data, which
+SERVICE queries through eyemind's SPARQL JSON results. Unsupported cases
+are counted as coverage, and incorrect results fail the run. They have no
+EARL report.
 
 Every `npm test`, including a filtered run, also scores the Logical English 2
 examples that state the answers their queries must give, with `expects

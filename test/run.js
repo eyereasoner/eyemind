@@ -37,6 +37,7 @@ import { jsonLdCases, scoreJsonLdCase } from './jsonld.js';
 import { jellyCases, scoreJellyCase } from './jelly.js';
 import { sparqlCases, scoreSparqlCase } from './sparql.js';
 import { sparqlUpdateCases, scoreSparqlUpdateCase } from './sparql-update.js';
+import { cdtsCases, scoreCdtsCase } from './sparql-cdts.js';
 import { scoreUpstreamCases } from './upstream-cases.js';
 import { shaclSummary } from '../tools/shacltests.js';
 
@@ -362,6 +363,7 @@ async function main(argv) {
   for (const r of brokenHarness) console.error(`${r.case.id}: ${r.message}`);
   const sparql = sparqlRows('W3C SPARQL query tests', sparqlCases(), scoreSparqlCase);
   const updates = sparqlRows('W3C SPARQL Update tests', sparqlUpdateCases(), scoreSparqlUpdateCase);
+  const cdts = sparqlRows('SPARQL CDTs tests', cdtsCases(), scoreCdtsCase);
   const reports = join(ROOT, 'reports');
   writeEarlReports(reports, w3c.rdf, w3c.srl, shacl, [...sparql.results, ...updates.results]);
   checkCompleteEarlReports(reports);
@@ -376,11 +378,11 @@ async function main(argv) {
   let qudt = [];
   if (full) {
     qudt = qudtRows(reporter);
-    printReport([...reporter.rows, ...w3c.rows, jsonld.row, jelly.row, sparql.row, updates.row, ...shaclRows, le.row, rdfm.row, ...notation3Rows(reporter), ...qudt]);
+    printReport([...reporter.rows, ...w3c.rows, jsonld.row, jelly.row, sparql.row, updates.row, cdts.row, ...shaclRows, le.row, rdfm.row, ...notation3Rows(reporter), ...qudt]);
   }
   // SHACL is a scored implementation subset, like Notation3. Missing support
   // is reported honestly; broken manifests/resources still fail the test run.
-  if (brokenHarness.length || le.failed || rdfm.failed || jsonld.failed || jelly.failed || sparql.failed || updates.failed) return 1;
+  if (brokenHarness.length || le.failed || rdfm.failed || jsonld.failed || jelly.failed || sparql.failed || updates.failed || cdts.failed) return 1;
   return code || (passed === total && qudt.every((row) => row.passed === row.cases) ? 0 : 1);
 }
 

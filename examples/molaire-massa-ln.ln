@@ -1,0 +1,95 @@
+% Een scheikundelab berekent de molaire massa van zes verbindingen uit de
+% standaardatoommassa's van hun elementen, exact in hele milligram per mol.
+% Het besluit bijvoorbeeld dat water 18015 mg/mol weegt en glucose
+% 180156 mg/mol, dat zuurstof 888 promille van de massa van water uitmaakt,
+% dat glucose de zwaarste van de zes is en dat methaan en ammoniak lichter
+% zijn dan water.
+% Toont een som over de delen van een formule met een product in haar
+% voorwaarde, gehele deling voor promilles, een maximum en een vergelijking
+% van berekende waarden.
+% Atoommassa's naar de IUPAC-standaardatoommassa's, ingekort tot vijf
+% significante cijfers.
+
+de sjablonen zijn:
+    *een element* heeft een atoommassa van *een getal* mg per mol,
+    *een element* komt *een getal* keer voor in *een verbinding*,
+    de molaire massa van *een verbinding* is *een getal* mg per mol,
+    *een element* maakt *een getal* promille uit van *een verbinding*,
+    *een verbinding* is lichter dan *een verbinding*,
+    de zwaarste verbinding weegt *een getal* mg per mol,
+    *een verbinding* is de zwaarste verbinding.
+
+de kennisbank scheikunde bevat:
+
+% Een verbinding weegt de som van haar atomen: per element het aantal maal
+% de atoommassa.
+de molaire massa van een verbinding is een massa mg per mol
+    als een element komt een getal keer voor in de verbinding
+    en de massa is de som van elk deel waarvoor
+        een element E komt een getal N keer voor in de verbinding
+        en E heeft een atoommassa van een getal W mg per mol
+        en het deel = N * W.
+
+% Het aandeel van een element in hele promilles, naar beneden afgerond.
+een element maakt een aandeel promille uit van een verbinding
+    als het element komt een getal N keer voor in de verbinding
+    en het element heeft een atoommassa van een getal W mg per mol
+    en de molaire massa van de verbinding is een massa mg per mol
+    en het aandeel = 1000 * N * W // de massa.
+
+een verbinding is lichter dan een tweede verbinding
+    als de molaire massa van de verbinding is een eerste massa mg per mol
+    en de molaire massa van de tweede verbinding is een tweede massa mg per mol
+    en de eerste massa < de tweede massa.
+
+de zwaarste verbinding weegt een massa mg per mol
+    als de massa is het maximum van elke M waarvoor
+        de molaire massa van een verbinding is M mg per mol.
+
+een verbinding is de zwaarste verbinding
+    als de zwaarste verbinding weegt een massa mg per mol
+    en de molaire massa van de verbinding is de massa mg per mol.
+
+scenario laboratorium is:
+    waterstof heeft een atoommassa van 1008 mg per mol.
+    koolstof heeft een atoommassa van 12011 mg per mol.
+    stikstof heeft een atoommassa van 14007 mg per mol.
+    zuurstof heeft een atoommassa van 15999 mg per mol.
+    natrium heeft een atoommassa van 22990 mg per mol.
+    chloor heeft een atoommassa van 35453 mg per mol.
+    waterstof komt 2 keer voor in water.
+    zuurstof komt 1 keer voor in water.
+    koolstof komt 1 keer voor in koolstofdioxide.
+    zuurstof komt 2 keer voor in koolstofdioxide.
+    koolstof komt 1 keer voor in methaan.
+    waterstof komt 4 keer voor in methaan.
+    stikstof komt 1 keer voor in ammoniak.
+    waterstof komt 3 keer voor in ammoniak.
+    natrium komt 1 keer voor in natriumchloride.
+    chloor komt 1 keer voor in natriumchloride.
+    koolstof komt 6 keer voor in glucose.
+    waterstof komt 12 keer voor in glucose.
+    zuurstof komt 6 keer voor in glucose.
+    massa verwacht antwoorden ["de molaire massa van water is 18015 mg per mol",
+        "de molaire massa van koolstofdioxide is 44009 mg per mol",
+        "de molaire massa van methaan is 16043 mg per mol",
+        "de molaire massa van ammoniak is 17031 mg per mol",
+        "de molaire massa van natriumchloride is 58443 mg per mol",
+        "de molaire massa van glucose is 180156 mg per mol"].
+    zuurstof verwacht antwoorden ["zuurstof maakt 888 promille uit van water",
+        "zuurstof maakt 727 promille uit van koolstofdioxide",
+        "zuurstof maakt 532 promille uit van glucose"].
+    zwaarste verwacht antwoorden ["glucose is de zwaarste verbinding"].
+    lichter verwacht antwoorden ["methaan is lichter dan water", "ammoniak is lichter dan water"].
+
+vraag massa is:
+    de molaire massa van welke verbinding is welk getal mg per mol.
+
+vraag zuurstof is:
+    zuurstof maakt welk aandeel promille uit van welke verbinding.
+
+vraag zwaarste is:
+    welke verbinding is de zwaarste verbinding.
+
+vraag lichter is:
+    welke verbinding is lichter dan water.

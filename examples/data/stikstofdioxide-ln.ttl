@@ -1,0 +1,15 @@
+# Fictieve uurwaarden van stikstofdioxide (NO2, in µg/m³) van drie
+# meetstations, per uur als SPARQL CDT-map van uur naar waarde, met null
+# voor een uur zonder meting, en de onderhoudsuren als SPARQL CDT-lijst.
+
+@prefix cdt: <http://w3id.org/awslabs/neptune/SPARQL-CDTs/> .
+@prefix ex: <https://example.org/lucht/> .
+
+ex:stationsplein ex:uurwaarden "{7: 148, 8: 205, 9: 231, 10: null, 11: 187}"^^cdt:Map ;
+    ex:onderhoudsuren "[10]"^^cdt:List .
+
+ex:parkweg ex:uurwaarden "{7: 64, 8: 81, 9: null, 10: 77, 11: 70}"^^cdt:Map ;
+    ex:onderhoudsuren "[]"^^cdt:List .
+
+ex:havenkade ex:uurwaarden "{7: 176, 8: 199, 9: 214, 10: 202, 11: 168}"^^cdt:Map ;
+    ex:onderhoudsuren "[]"^^cdt:List .

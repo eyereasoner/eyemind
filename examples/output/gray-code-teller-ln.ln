@@ -1,0 +1,6 @@
+% vraag sporen bij scenario tellerdoorlopen
+volledige cyclus levert [[0, 0, 1], [0, 1, 1], [0, 1, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]].
+haperende klok levert [[0, 0, 1], [0, 0, 1], [0, 1, 1], [0, 1, 1], [0, 1, 0]].
+
+% vraag één bit bij scenario tellerdoorlopen
+volledige cyclus verandert één bit per stap.

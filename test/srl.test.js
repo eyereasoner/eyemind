@@ -61,6 +61,12 @@ test('parser: large DATA blocks do not use the host function argument stack', ()
   const rs = parseRuleSet(`${P}DATA { :s :p (${' :v'.repeat(70000)} ) }`);
   assert.equal(rs.data.length, 140001);
 });
+test('SPARQL CDT functions in rules, with integers in their text, give checked values', () => {
+  const C = 'PREFIX cdt: <http://w3id.org/awslabs/neptune/SPARQL-CDTs/>\n';
+  assert.equal(value(`<http://w3id.org/awslabs/neptune/SPARQL-CDTs/get>("[10, 20, 30]"^^<http://w3id.org/awslabs/neptune/SPARQL-CDTs/List>, 2)`), '20');
+  checked(`${C}DATA { :s :l "[1, 2]"^^cdt:List } RULE { :s :n ?n } WHERE { :s :l ?l SET(?n := cdt:size(?l) + 1) }`);
+});
+
 test('compiler: the native program states what running the compiled text states', () => {
   const show = (p) => p.sources.map((s) => `${s.kind} ${s.line} ${write(s.head)} :- ${s.body.map((g) => write(g)).join(', ')}`).join('\n');
   const data = toQuads([[`${P}:b :p 2, -0.0e0, 123456789012345678901234567890, "x"@en--rtl, <<( :a :p _:c )>> .`, 'data.ttl']]);

@@ -12,8 +12,8 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { COMPILED_LIMITS, run } from '../src/engine.js';
-import { neutralTerms, parseRdf, rdfFormat } from '../src/rdf.js';
-import { compileSparql, loadSparql, sparqlResult, SparqlUnsupported } from '../src/sparql.js';
+import { neutralTerms, parseRdf, rdfFormat, writeRdf } from '../src/rdf.js';
+import { compileSparql, loadSparql, sparqlResult, SparqlUnsupported, writeSparql } from '../src/sparql.js';
 import { parseQuery } from '../src/sparql-parser.js';
 import { SrlError } from '../src/srl.js';
 import { SyntaxErrorWithLocation } from '../src/srl-tokenizer.js';
@@ -27,7 +27,7 @@ const SPARQL10 = ['basic', 'triple-match', 'open-world', 'algebra', 'bnode-coref
   'type-promotion', 'cast', 'boolean-effective-value', 'bound', 'expr-builtin', 'expr-ops', 'expr-equals', 'regex', 'i18n', 'construct', 'ask',
   'distinct', 'sort', 'solution-seq', 'reduced', 'syntax-sparql1', 'syntax-sparql2', 'syntax-sparql3', 'syntax-sparql4', 'syntax-sparql5'];
 const SPARQL11 = ['aggregates', 'bind', 'bindings', 'cast', 'construct', 'exists', 'functions', 'grouping', 'negation', 'project-expression',
-  'property-path', 'subquery', 'syntax-query'];
+  'property-path', 'service', 'subquery', 'syntax-query'];
 const SPARQL12 = ['grouping', 'codepoint-escapes', 'syntax-triple-terms-negative', 'syntax-triple-terms-positive', 'eval-triple-terms',
   'expression', 'lang-basedir', 'rdf11', 'version', 'syntax'];
 export const SPARQL_MANIFESTS = [
@@ -51,8 +51,8 @@ const XSD = 'http://www.w3.org/2001/XMLSchema#';
 const QUERY_TYPES = new Set(['QueryEvaluationTest', 'PositiveSyntaxTest', 'PositiveSyntaxTest11', 'NegativeSyntaxTest', 'NegativeSyntaxTest11']);
 
 // Read the selected types in manifest entry order.
-export function sparqlManifestEntries(manifests, types, mirror = cachePaths().sparql) {
-  const local = (url) => join(mirror, ...url.slice(W3C_BASE.length).replace(/#.*$/, '').split('/'));
+export function sparqlManifestEntries(manifests, types, mirror = cachePaths().sparql, base = W3C_BASE) {
+  const local = (url) => join(mirror, ...url.slice(base.length).replace(/#.*$/, '').split('/'));
   return manifests.flatMap((manifest) => {
     const { quads } = parseRdf(readFileSync(local(manifest), 'utf8'), { format: 'turtle', base: manifest });
     const index = new Map();
@@ -81,8 +81,8 @@ export function sparqlManifestEntries(manifests, types, mirror = cachePaths().sp
   });
 }
 
-export function sparqlCases({ mirror } = {}) {
-  return sparqlManifestEntries(SPARQL_MANIFESTS, QUERY_TYPES, mirror).map(
+export function sparqlCases({ mirror, manifests = SPARQL_MANIFESTS, base } = {}) {
+  return sparqlManifestEntries(manifests, QUERY_TYPES, mirror, base).map(
     ({ action, expected, iri, local, objects, id, name, type, manifest }) => {
       const syntax = !type.startsWith('Query');
       return {
@@ -90,6 +90,13 @@ export function sparqlCases({ mirror } = {}) {
         query: syntax ? iri(action) : iri(objects(action, `${QT}query`)[0]),
         data: syntax ? [] : objects(action, `${QT}data`).map(iri),
         graphData: syntax ? [] : objects(action, `${QT}graphData`).map(iri),
+        // The SPARQL CDT suite's data made by a CONSTRUCT query and written
+        // in a format: { query, format }.
+        constructData: syntax ? null : objects(action, `${QT}constructDataFile`).map((d) =>
+          ({ query: iri(objects(d, `${QT}query`)[0]), format: objects(d, `${QT}format`)[0].args[0] }))[0] ?? null,
+        // The data of each endpoint SERVICE names: { endpoint, data }.
+        services: syntax ? [] : objects(action, `${QT}serviceData`).map((d) =>
+          ({ endpoint: iri(objects(d, `${QT}endpoint`)[0]), data: objects(d, `${QT}data`).map(iri) })),
         result: expected ? iri(expected) : null,
         local,
       };
@@ -131,9 +138,10 @@ export function scoreSparqlCase(c) {
       ...c.graphData.flatMap((url) => parseRdf(read(url), { format: rdfFormat(url) ?? 'turtle', base: url, scope: url }).quads
         .map(([s, p, o]) => [s, p, o, new Struct('iri', [url])])),
     ];
+    if (c.constructData) data.push(...constructed(c.constructData, read));
     // FROM and FROM NAMED read the suite's documents.
     const load = (url) => parseRdf(read(url), { format: rdfFormat(url) ?? 'turtle', base: url, scope: url }).quads;
-    compiled = loadSparql(query, { base: c.query, filename: c.query, data, load });
+    compiled = loadSparql(query, { base: c.query, filename: c.query, data, load, service: service(c.services, read) });
   } catch (error) {
     return error instanceof SparqlUnsupported ? { status: 'unsupported', message: error.message } : { status: 'failed', message: error.message };
   }
@@ -177,6 +185,28 @@ export function scoreSparqlCase(c) {
   };
   return { status: 'failed', message: `the rows differ from the expected ones; missing: ${less(expected.rows, actual).slice(0, 4).join(' | ') || 'none'}; ` +
     `extra: ${less(actual, expected.rows).slice(0, 4).join(' | ') || 'none'}` };
+}
+
+// An endpoint of the suite: SERVICE's query run over the endpoint's data,
+// answered as SPARQL JSON results; an endpoint without data fails. An
+// endpoint reaches the suite's other endpoints, for a nested SERVICE.
+function service(services, read) {
+  return function answer(endpoint, query) {
+    const found = services?.find((s) => s.endpoint === endpoint);
+    if (!found) throw new Error(`no data for the endpoint <${endpoint}>`);
+    const data = found.data.flatMap((url) => parseRdf(read(url), { format: rdfFormat(url) ?? 'turtle', base: url, scope: `${endpoint} ${url}` }).quads);
+    const compiled = loadSparql(query, { base: endpoint, data, service: answer });
+    return writeSparql(compiled.query, run(compiled.nativeProgram, COMPILED_LIMITS), { format: 'sparql' });
+  };
+}
+
+// The graph a CONSTRUCT query makes, written in a format and read back.
+const FORMATS = { 'text/turtle': 'turtle', 'application/n-triples': 'n-triples', 'application/rdf+xml': 'rdf-xml' };
+function constructed({ query, format }, read) {
+  const compiled = loadSparql(read(query), { base: query, filename: query });
+  const answer = sparqlResult(compiled.query, run(compiled.nativeProgram, COMPILED_LIMITS));
+  const text = writeRdf(answer.quads, { format: FORMATS[format] });
+  return parseRdf(text, { format: FORMATS[format], base: query, scope: `${query}#constructed` }).quads;
 }
 
 // A numeric literal's value as text, so that results compare by value

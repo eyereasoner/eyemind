@@ -25,23 +25,18 @@ export const nodeIO = {
       if (typeof document.text !== 'string') throw new EyemindError(`invalid saved N3 document for ${iri}`);
       return document.text;
     }
-    const child = spawnSync(process.execPath, ['--input-type=module', '-e', `
-      try {
-        const response = await fetch(process.argv[1], { signal: AbortSignal.timeout(10000) });
-        if (!response.ok) throw new Error('HTTP ' + response.status);
-        let size = 0;
-        for await (const chunk of response.body) {
-          size += chunk.byteLength;
-          if (size > 16 * 1024 * 1024) throw new Error('document exceeds 16 MiB');
-          process.stdout.write(chunk);
-        }
-      } catch (error) {
-        process.stderr.write(error.message);
-        process.exitCode = 1;
-      }
-    `, iri], { encoding: 'utf8', timeout: 11000, maxBuffer: 16 * 1024 * 1024 });
-    if (child.error || child.status !== 0) throw new EyemindError(child.error?.message ?? child.stderr.trim());
-    return child.stdout;
+    return fetchText(iri);
+  },
+  // SERVICE: the SPARQL JSON results an endpoint gives for a query, asked
+  // for by the SPARQL protocol's GET request.
+  queryEndpoint(endpoint, query) {
+    if (!/^https?:/.test(endpoint)) throw new EyemindError(`SERVICE <${endpoint}>: an endpoint needs an HTTP or HTTPS IRI`);
+    const url = `${endpoint}${endpoint.includes('?') ? '&' : '?'}query=${encodeURIComponent(query)}`;
+    try {
+      return fetchText(url, 'application/sparql-results+json');
+    } catch (error) {
+      throw new EyemindError(`SERVICE <${endpoint}>: ${error.message}`);
+    }
   },
   // The base IRI of a file, against which its relative IRIs resolve.
   fileIri: (path) => (path === '<stdin>' ? null : pathToFileURL(resolve(path)).href),
@@ -58,3 +53,25 @@ export const nodeIO = {
   },
 };
 
+// The text of a URL, fetched in a child with bounds on its time and output,
+// and with an Accept header when one is given.
+function fetchText(url, accept = null) {
+  const child = spawnSync(process.execPath, ['--input-type=module', '-e', `
+    try {
+      const headers = process.argv[2] ? { accept: process.argv[2] } : {};
+      const response = await fetch(process.argv[1], { headers, signal: AbortSignal.timeout(10000) });
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      let size = 0;
+      for await (const chunk of response.body) {
+        size += chunk.byteLength;
+        if (size > 16 * 1024 * 1024) throw new Error('document exceeds 16 MiB');
+        process.stdout.write(chunk);
+      }
+    } catch (error) {
+      process.stderr.write(error.message);
+      process.exitCode = 1;
+    }
+  `, url, accept ?? ''], { encoding: 'utf8', timeout: 11000, maxBuffer: 16 * 1024 * 1024 });
+  if (child.error || child.status !== 0) throw new EyemindError(child.error?.message ?? child.stderr.trim());
+  return child.stdout;
+}

@@ -13,6 +13,7 @@ import { loadSparql, sparqlResult, SparqlUnsupported, writeSparql } from '../src
 import { parseQuery } from '../src/sparql-parser.js';
 import { assert, cli } from './helpers.js';
 import { scoreSparqlCase } from './sparql.js';
+import { main } from '../src/cli.js';
 
 export const section = 'unit';
 
@@ -228,9 +229,41 @@ export const tests = {
     assert.match(cli(['--owl2rl', join(dir, 'from.rq'), join(dir, 'data.ttl')]).stderr, /FROM and FROM NAMED name the dataset of a query; --owl2rl reason over the RDF inputs/);
   },
 
-  'SERVICE is refused by name'() {
+  'SERVICE joins the SPARQL JSON results its endpoint gives for the group, and SILENT drops a failure'() {
+    const remote = '@prefix : <http://example/> . :a :age 30 . :b :age 41 . :z :age 9 .';
+    const asked = [];
+    // An endpoint answering with eyemind over the remote data.
+    const service = (endpoint, query) => {
+      asked.push([endpoint, query]);
+      if (endpoint !== 'http://example/sparql') throw new Error('unreachable');
+      const compiled = loadSparql(query, { data: parseRdf(remote, { format: 'turtle', scope: 'remote' }).quads });
+      return writeSparql(compiled.query, run(compiled.nativeProgram), { format: 'sparql' });
+    };
+    const rows = (query) => {
+      const compiled = loadSparql(P + query, { data: parseRdf(DATA, { format: 'turtle', scope: 'data' }).quads, service });
+      const text = writeSparql(compiled.query, run(compiled.nativeProgram), { format: 'tsv' });
+      return text.split('\n').slice(1).filter(Boolean).sort();
+    };
+    assert.deepEqual(rows('SELECT ?s ?v ?age { ?s :p ?v SERVICE <http://example/sparql> { ?s :age ?age } }'),
+      ['<http://example/a>\t1\t30', '<http://example/b>\t2\t41']);
+    // The endpoint gets the group as a SELECT * query with the prologue.
+    assert.equal(asked[0][1], 'PREFIX : <http://example/>\nSELECT * WHERE { ?s :age ?age }');
+    assert.deepEqual(rows('SELECT ?s { ?s :p 1 SERVICE SILENT <http://example/down> { ?s :age ?age } }'), ['<http://example/a>']);
+    assert.throws(() => rows('SELECT ?s { SERVICE <http://example/down> { ?s :age ?age } }'), /SERVICE <http:\/\/example\/down>: unreachable/);
+    // The command asks its host's queryEndpoint, as node.js does over HTTP(S).
+    const files = { 'q.rq': `${P}SELECT ?age { SERVICE <http://example/sparql> { :b :age ?age } }`, 'd.ttl': DATA };
+    const out = [];
+    assert.equal(main(['--to', 'tsv', 'q.rq', 'd.ttl'], { readFile: (path) => files[path], queryEndpoint: service, stdout: (s) => out.push(s), stderr: () => {} }), 0);
+    assert.equal(out.join(''), '?age\n41\n');
+    // SERVICE ?e asks each endpoint the patterns before it bind ?e to.
+    const local = '@prefix : <http://example/> . :x :endpoint <http://example/sparql>, <http://example/down> .';
+    const compiled = loadSparql(`${P}SELECT ?e ?age { ?x :endpoint ?e SERVICE SILENT ?e { :a :age ?age } }`,
+      { data: parseRdf(local, { format: 'turtle', scope: 'local' }).quads, service });
+    const text = writeSparql(compiled.query, run(compiled.nativeProgram), { format: 'tsv' });
+    assert.deepEqual(text.split('\n').slice(1).filter(Boolean).sort(), ['<http://example/down>\t', '<http://example/sparql>\t30']);
+    // Without a way to query an endpoint, as in the playground, SERVICE is unsupported.
     assert.throws(() => loadSparql(`${P}SELECT * { SERVICE <http://example/sparql> { ?s ?p ?o } }`),
-      (error) => error instanceof SparqlUnsupported && /SERVICE is not supported/.test(error.message));
+      (error) => error instanceof SparqlUnsupported && /SERVICE needs a way to query its endpoint/.test(error.message));
   },
 
   'a query run is proved and its proof checks, NOW and UUID included'() {
@@ -259,5 +292,34 @@ export const tests = {
     assert.match(cli(['-c', ...files]).stdout, /verdict\('checked'\)/);
     assert.match(cli(['--to', 'turtle', ...files]).stderr, /a SELECT query writes sparql-json/);
     assert.match(cli(['--to', 'tsv', join(dir, 'data.ttl')]).stderr, /--to tsv writes the answer of a SPARQL query/);
+  },
+
+  'SPARQL CDT lists and maps: functions, comparison, FOLD and UNFOLD, with checked proofs'() {
+    const C = 'PREFIX cdt: <http://w3id.org/awslabs/neptune/SPARQL-CDTs/>\n';
+    const list = '"[1, \'two\', <http://example/a>, null, [3, {4: 5}]]"^^cdt:List';
+    assert.deepEqual(answer(`${C}SELECT (cdt:size(${list}) AS ?n) (cdt:get(${list}, 2) AS ?g) (cdt:head(cdt:tail(${list})) AS ?h) {}`), ['5\t"two"\t"two"']);
+    // null is no value: getting it is an error, and cdt:List keeps an error as null.
+    assert.deepEqual(answer(`${C}SELECT (cdt:get(${list}, 4) AS ?x) (STR(cdt:List(1, ?unbound)) AS ?l) {}`), ['\t"[1, null]"']);
+    assert.deepEqual(answer(`${C}ASK { FILTER("[1, 2]"^^cdt:List = "[ 1 , 2.0 ]"^^cdt:List && "[1, 1, 2]"^^cdt:List < "[1, 2]"^^cdt:List) }`, { format: 'sparql' }).includes('true'), true);
+    assert.deepEqual(answer(`${C}SELECT (STR(cdt:put(cdt:remove("{1: 'a', 2: 'b'}"^^cdt:Map, 1), 3)) AS ?m) {}`), ['"{2: \\"b\\", 3: null}"']);
+    // FOLD orders its own rows; UNFOLD gives each element and its position.
+    const fold = `${C}SELECT ?x ?i { { SELECT (FOLD(?v ORDER BY DESC(?v)) AS ?l) { ?s :p ?v } } UNFOLD(?l AS ?x, ?i) }`;
+    assert.deepEqual(answer(fold), ['1\t3', '2\t1', '2\t2']);
+    assert.deepEqual(answer(`${C}SELECT (STR(FOLD(?s, ?v)) AS ?m) { ?s :p ?v }`), ['"{<http://example/a>: 1, <http://example/b>: 2, <http://example/c>: 2}"']);
+    const compiled = loadSparql(P + fold, { data: parseRdf(DATA, { format: 'turtle', scope: 'data' }).quads });
+    const result = run(compiled.nativeProgram, { proof: true });
+    assert.equal(checkProof(compiled.nativeProgram, result.proof).valid, true);
+    // A query without lists or maps leaves their rules out; ORDER BY only
+    // names the order they would define.
+    assert.ok(!loadSparql(`${P}SELECT ?v { ?s :p ?v } ORDER BY ?v`).program.includes('cdt_list_value'));
+  },
+
+  'a blank node of a CDT literal is the document node of its label, and keeps one label in output'() {
+    const data = '@prefix : <http://example/> . _:b :list "[_:b, 42]"^^<http://w3id.org/awslabs/neptune/SPARQL-CDTs/List> .';
+    const C = 'PREFIX cdt: <http://w3id.org/awslabs/neptune/SPARQL-CDTs/>\n';
+    assert.deepEqual(answer(`${C}SELECT ?same { ?b :list ?l BIND(SAMETERM(?b, cdt:get(?l, 1)) AS ?same) }`, { data }), ['"true"^^<http://www.w3.org/2001/XMLSchema#boolean>']);
+    assert.deepEqual(answer(`${C}SELECT ?b ?l { ?b :list ?l }`, { data }), ['_:b\t"[_:b, 42]"^^<http://w3id.org/awslabs/neptune/SPARQL-CDTs/List>']);
+    const constructed = answer(`${C}CONSTRUCT { ?b :list ?l } { BIND(BNODE() AS ?b) BIND(cdt:List(?b) AS ?l) }`, { format: 'turtle' });
+    assert.match(constructed, /^(_:\S+) <http:\/\/example\/list> "\[\1\]"\^\^<http:\/\/w3id\.org\/awslabs\/neptune\/SPARQL-CDTs\/List> \.$/m);
   },
 };

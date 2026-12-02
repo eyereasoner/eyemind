@@ -1,0 +1,78 @@
+% Het algoritme van Euclides vindt de grootste gemene deler van twee getallen:
+% de deler van een getal en 0 is dat getal, en die van A en B is de deler van
+% B en de rest van A gedeeld door B. Daaruit volgen het kleinste gemene
+% veelvoud, welke paren relatief priem zijn en elke breuk in haar eenvoudigste
+% vorm. 1071 en 462 hebben 21 als grootste gemene deler en 23562 als kleinste
+% gemene veelvoud, 35 en 64 zijn relatief priem, 84/126 wordt 2/3 en
+% 1071/462 wordt 51/22.
+% Toont recursie die eindigt op een basisgeval, mod en gehele deling in
+% formules en regels die een berekende waarde hergebruiken.
+% Naar Euclides, Elementen, boek VII, proposities 1 en 2.
+
+de sjablonen zijn:
+    de grootste gemene deler van *een getal* en *een getal* is *een getal*,
+    het kleinste gemene veelvoud van *een getal* en *een getal* is *een getal*,
+    *een getal* en *een getal* vormen een paar,
+    *een getal* en *een getal* zijn relatief priem,
+    het paar *een getal* en *een getal* heeft grootste gemene deler *een getal* en kleinste gemene veelvoud *een getal*,
+    *een teller* gedeeld door *een noemer* is als breuk opgegeven,
+    *een teller* gedeeld door *een noemer* vereenvoudigt tot *een teller* gedeeld door *een noemer*.
+
+de kennisbank euclides bevat:
+
+% Boek VII, propositie 2: de deler van A en 0 is A; anders is het de deler
+% van B en de rest van A gedeeld door B.
+de grootste gemene deler van een getal A en 0 is A
+    als A > 0.
+
+de grootste gemene deler van een getal A en een getal B is een getal G
+    als B > 0
+    en R = A mod B
+    en de grootste gemene deler van B en R is G.
+
+het kleinste gemene veelvoud van een getal A en een getal B is een getal M
+    als de grootste gemene deler van A en B is een getal G
+    en M = A * B // G.
+
+het paar een getal A en een getal B heeft grootste gemene deler een getal G en kleinste gemene veelvoud een getal M
+    als A en B vormen een paar
+    en de grootste gemene deler van A en B is G
+    en het kleinste gemene veelvoud van A en B is M.
+
+% Boek VII, propositie 1: getallen waarvan de eenheid de enige gemene maat
+% is, zijn ondeelbaar ten opzichte van elkaar.
+een getal A en een getal B zijn relatief priem
+    als A en B vormen een paar
+    en de grootste gemene deler van A en B is 1.
+
+een getal T gedeeld door een getal N vereenvoudigt tot een getal P gedeeld door een getal Q
+    als T gedeeld door N is als breuk opgegeven
+    en de grootste gemene deler van T en N is een getal G
+    en P = T // G
+    en Q = N // G.
+
+scenario getallen is:
+    1071 en 462 vormen een paar.
+    35 en 64 vormen een paar.
+    48 en 180 vormen een paar.
+    84 gedeeld door 126 is als breuk opgegeven.
+    1071 gedeeld door 462 is als breuk opgegeven.
+    17 gedeeld door 51 is als breuk opgegeven.
+    10 gedeeld door 7 is als breuk opgegeven.
+    paren verwacht antwoorden ["het paar 1071 en 462 heeft grootste gemene deler 21 en kleinste gemene veelvoud 23562",
+        "het paar 35 en 64 heeft grootste gemene deler 1 en kleinste gemene veelvoud 2240",
+        "het paar 48 en 180 heeft grootste gemene deler 12 en kleinste gemene veelvoud 720"].
+    priem verwacht antwoorden ["35 en 64 zijn relatief priem"].
+    breuken verwacht antwoorden ["84 gedeeld door 126 vereenvoudigt tot 2 gedeeld door 3",
+        "1071 gedeeld door 462 vereenvoudigt tot 51 gedeeld door 22",
+        "17 gedeeld door 51 vereenvoudigt tot 1 gedeeld door 3",
+        "10 gedeeld door 7 vereenvoudigt tot 10 gedeeld door 7"].
+
+vraag paren is:
+    het paar welk getal en welk ander getal heeft grootste gemene deler welke deler en kleinste gemene veelvoud welk veelvoud.
+
+vraag priem is:
+    welk getal en welk ander getal zijn relatief priem.
+
+vraag breuken is:
+    welke teller gedeeld door welke noemer vereenvoudigt tot welke nieuwe teller gedeeld door welke nieuwe noemer.

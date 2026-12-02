@@ -496,7 +496,13 @@ string is its text, an `xsd:date` is a date, an integer type is an integer,
 `xsd:decimal` is an exact decimal, and `xsd:double` and `xsd:float` are
 binary floats. An `xsd:boolean` written as `true` or `1` matches `true`
 in an LE rule. Both `false` and `0` match `false`. A boolean literal
-with an invalid spelling keeps its RDF term. Blank nodes and other literals
+with an invalid spelling keeps its RDF term. A
+[SPARQL CDTs](https://awslabs.github.io/SPARQL-CDTs/spec/latest.html) list,
+a well-formed `cdt:List` literal, is the list of its elements' values, and a
+`cdt:Map` literal is the list of its `[key, value]` pairs; `null` is the
+name `null`. A rule reads them with the list conditions, as in
+`[H, V] is in the table` after `an hour H` and `a value V` name the
+variables. Blank nodes and other literals
 stay the terms of the RDF reader. An answer writes an IRI as a prefixed name
 with the longest declared prefix whose remainder is a local name, or as the IRI.
 

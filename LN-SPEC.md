@@ -300,7 +300,12 @@ Met die bestanden als `scores.ln` en `scores.ttl` geeft
 tekst, getallen worden waarden en `xsd:date` wordt een datum. Een
 `xsd:boolean` met `true` of `1` komt overeen met `ja` in een regel.
 `false` en `0` komen overeen met `nee`. Met aanhalingstekens zijn
-`"ja"` en `"nee"` tekst. Dezelfde
+`"ja"` en `"nee"` tekst. Een goedgevormde `cdt:List`-literal van de
+[SPARQL CDTs](https://awslabs.github.io/SPARQL-CDTs/spec/latest.html) wordt
+de lijst van de waarden van zijn elementen. Een `cdt:Map`-literal wordt de
+lijst van zijn `[sleutel, waarde]`-paren, en `null` de naam `null`. Een
+regel leest ze met de lijstvoorwaarden, zoals `[T, W] zit in de tabel`.
+[Voorbeeld met uurwaarden](https://eyereasoner.github.io/eyemind/examples/deck/stikstofdioxide-ln) Dezelfde
 dataconversie geldt in LN en LE. Met `--stream-messages` wordt elk
 RDF-bericht afzonderlijk beoordeeld met de andere RDF-input als
 achtergrond. Zijn antwoorden beginnen met `% bericht N`. RDF-profielen

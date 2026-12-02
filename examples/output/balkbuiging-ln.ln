@@ -1,0 +1,11 @@
+% vraag spanningen bij scenario lasten
+lichte plank heeft buigspanning 8333.333333333334 kPa.
+vloerbalk heeft buigspanning 11250 kPa.
+overbelaste vloerbalk heeft buigspanning 22500 kPa.
+hogere vloerbalk heeft buigspanning 5000 kPa.
+
+% vraag oordelen bij scenario lasten
+lichte plank krijgt oordeel toelaatbaar.
+vloerbalk krijgt oordeel toelaatbaar.
+hogere vloerbalk krijgt oordeel toelaatbaar.
+overbelaste vloerbalk krijgt oordeel overbelast.

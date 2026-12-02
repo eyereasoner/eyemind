@@ -36,13 +36,15 @@
 // side. An expression sees only the variables its group has bound; using
 // another is an error, so its FILTER fails, as in SPARQL.
 import { libraryText } from './srl-functions.js';
+import { mentionsCdt } from './cdt.js';
 import { RuleCompiler, SrlError, Terms, executionContext } from './srl.js';
 import { parseQuery } from './sparql-parser.js';
 import { loadText, statementSources } from './lang.js';
 import { Program, Source } from './program.js';
-import { DEFAULT_GRAPH, neutralTerms, writeRdf } from './rdf.js';
+import { DEFAULT_GRAPH, neutralTerms, termOfNeutral, writeRdf } from './rdf.js';
 import { Env, EyemindError, Struct, TermIds, isGround, properListItems } from './terms.js';
 import { readTerms } from './reader.js';
+import { COMPILED_LIMITS, run } from './engine.js';
 import { write } from './writer.js';
 
 export class SparqlError extends SrlError {}
@@ -124,9 +126,17 @@ export function compileSparql(text, options) {
   return compileQuery(parseQuery(text, options), options).compiled;
 }
 
-function compileQuery(query, { filename = '<input>', data = [], load = null, context = null, facts = true, namedGraphs = [], blankScope } = {}) {
+function compileQuery(query, { filename = '<input>', data = [], load = null, service = null, context = null, facts = true, namedGraphs = [], blankScope } = {}) {
   const compiler = new QueryCompiler(query.baseIRI);
   compiler.blankScope = blankScope;
+  compiler.service = service;
+  const dataset = !facts ? [] : query.dataset.length ? datasetOf(query.dataset, data, load) : data;
+  // The values a SELECT query's one column takes over the dataset, which
+  // SERVICE ?v asks of the patterns before it for its endpoints.
+  compiler.column = (select) => {
+    const sub = compileQuery(select, { filename, data: dataset, service, blankScope }).compiled;
+    return sparqlResult(select, run(loadText(sub.program, filename), COMPILED_LIMITS)).rows.map(([value]) => value);
+  };
   const rules = [...compiler.query(query)];
   // NOW, UUID and STRUUID read a clock and a seed captured once, which a
   // saved proof keeps, as for SPARQL 1.2 RL.
@@ -134,7 +144,6 @@ function compileQuery(query, { filename = '<input>', data = [], load = null, con
     context = executionContext(context);
     rules.push(`implied_by(srl_execution(${q(context.now)}, ${q(context.seed)}), 'true')`);
   } else context = null;
-  const dataset = !facts ? [] : query.dataset.length ? datasetOf(query.dataset, data, load) : data;
   const ids = dataset.length ? new TermIds() : null;
   const unique = new Map();
   let ground = true;
@@ -145,6 +154,8 @@ function compileQuery(query, { filename = '<input>', data = [], load = null, con
     unique.set(id === -1 ? write(fact) : id, fact);
   }
   const datasetFacts = [...unique.values()];
+  // Lists and maps of the query or the dataset compare as SPARQL CDTs.
+  if (mentionsCdt(JSON.stringify(query, (k, v) => (typeof v === 'bigint' ? String(v) : v))) || datasetFacts.some((fact) => mentionsCdt(write(fact.args[2])))) compiler.need('cdt');
   // An update snapshot can also name graphs containing no quads.
   const statements = [...namedGraphs.map((graph) => `fact(sparql_graph(${write(graph)}))`), ...compiler.helpers, ...rules, LIBRARY.trim()];
   const library = libraryText(compiler.needed);
@@ -375,7 +386,10 @@ class QueryCompiler extends RuleCompiler {
       return { variable, value: evaluate(expr, variable ?? 'Key') };
     });
     const solution = `[${[...where.local.values()].map((e) => e.name).join(', ')}]`;
-    const args = aggregates.map((a) => (a.argument === '*' ? (a.distinct ? solution : "'row'") : evaluate(a.argument, 'Arg')));
+    // FOLD's argument is [Keys, Row]: the values of its ORDER BY and its
+    // one or two expressions.
+    const fold = (a) => `[[${a.orderBy.map((o) => evaluate(o.expr, 'Key')).join(', ')}], [${[a.argument, ...(a.value ? [a.value] : [])].map((e) => evaluate(e, 'Arg')).join(', ')}]]`;
+    const args = aggregates.map((a) => (a.name === 'FOLD' ? fold(a) : a.argument === '*' ? (a.distinct ? solution : "'row'") : evaluate(a.argument, 'Arg')));
     const solutions = this.fresh('Solutions'), groups = this.fresh('Groups');
     for (const name of ['srl_member', 'srl_distinct', 'srl_length', 'srl_column']) this.need(name);
     outer.push(`findall_sorted([[${keys.map((k) => k.value).join(', ')}], [${args.join(', ')}]], ${conj(goals)}, ${solutions})`,
@@ -400,6 +414,7 @@ class QueryCompiler extends RuleCompiler {
   // GROUP_CONCAT are errors with an unbound one, and MIN, MAX and SAMPLE
   // take the bound ones.
   aggregate(a, column, value) {
+    if (a.name === 'FOLD') return this.fold(a, column, value);
     const goals = [];
     let values = column;
     const next = (goal) => {
@@ -435,6 +450,36 @@ class QueryCompiler extends RuleCompiler {
       default:
         throw new SparqlError(`unknown aggregate ${a.name}`);
     }
+  }
+
+  // FOLD: the rows of a group, ordered by its own ORDER BY or as found,
+  // the distinct ones for DISTINCT, as a list or, with two expressions, a map.
+  fold(a, column, value) {
+    this.need('cdt_functions');
+    this.need('srl_aggregates');
+    const rows = this.fresh('Rows'), goals = [];
+    if (a.orderBy.length) goals.push(`sparql_sort(${column}, [${a.orderBy.map((o) => (o.descending ? "'desc'" : "'asc'")).join(', ')}], ${rows})`);
+    else goals.push(`sparql_rows(${column}, ${rows})`);
+    let items = rows;
+    if (a.distinct) {
+      items = this.fresh('Rows');
+      goals.push(`srl_distinct(${rows}, ${items})`);
+    }
+    return [...goals, `${a.value ? 'cdt_fold_map' : 'cdt_fold_list'}(${items}, ${value})`];
+  }
+
+  // UNFOLD(E AS ?v) and UNFOLD(E AS ?v, ?w): one solution per element of a
+  // list or entry of a map, applied to the group's solutions so far.
+  unfold(element, local, goals, view) {
+    for (const v of element.variables) {
+      if (local.has(v)) throw new SparqlError(`UNFOLD(... AS ?${v}): ?${v} is already in scope`);
+    }
+    this.need('cdt_functions');
+    const { goals: g, value } = this.expression(element.expr, view);
+    const x = this.fresh('Unfolded');
+    const names = element.variables.map((v) => this.fresh(v));
+    goals.push(`once(or(${branch([...g, `unify(${x}, ${value})`])}, unify(${x}, 'undef')))`, `cdt_unfold(${[x, ...names].join(', ')})`);
+    element.variables.forEach((v, k) => local.set(v, { ...entry(names[k], 'maybe', false), assigned: true }));
   }
 
   // CONSTRUCT: each solution, with a fresh blank node per template blank
@@ -507,7 +552,7 @@ class QueryCompiler extends RuleCompiler {
     const goals = [];
     const filters = [];
     const monotone = () => ({ ...ctx, shared: new Map([...ctx.shared, ...local]), seeShared: false });
-    for (const element of group.elements) {
+    for (const [index, element] of group.elements.entries()) {
       switch (element.type) {
         case 'triple':
           this.triple(element.triple, local, ctx, goals);
@@ -526,6 +571,9 @@ class QueryCompiler extends RuleCompiler {
           break;
         case 'values':
           this.values(element, local, goals);
+          break;
+        case 'unfold':
+          this.unfold(element, local, goals, this.view(local, ctx, false));
           break;
         case 'group': {
           const child = this.group(element.group, monotone());
@@ -549,7 +597,8 @@ class QueryCompiler extends RuleCompiler {
           this.subquery(element.query, local, ctx, goals);
           break;
         case 'service':
-          throw new SparqlUnsupported('SERVICE is not supported');
+          this.servicePattern(element, local, goals, group.elements.slice(0, index));
+          break;
         default:
           throw new SparqlError(`unsupported graph pattern ${element.type}`);
       }
@@ -717,7 +766,7 @@ class QueryCompiler extends RuleCompiler {
   values(element, local, goals) {
     this.need('srl_member');
     const names = element.variables.map((v) => this.fresh(v));
-    const rows = element.rows.map((row) => `[${row.map((t) => (t === null ? "'undef'" : this.terms.term(t))).join(', ')}]`);
+    const rows = element.rows.map((row) => `[${row.map((t) => (t === null ? "'undef'" : t.written ?? this.terms.term(t))).join(', ')}]`);
     goals.push(`srl_member([${names.join(', ')}], [${rows.join(', ')}])`);
     element.variables.forEach((v, k) => {
       const state = element.rows.every((row) => row[k] !== null) ? 'certain' : 'maybe';
@@ -729,6 +778,43 @@ class QueryCompiler extends RuleCompiler {
         local.set(v, entry(name, known.state === 'certain' || state === 'certain' ? 'certain' : 'maybe', known.joined));
       }
     });
+  }
+
+  // SERVICE: the endpoint's answer to the group, a SELECT * query, joined
+  // as inline data. service(endpoint, query) gives the text of its SPARQL
+  // JSON results; with SILENT, a failure is one solution binding nothing.
+  // SERVICE ?v asks each IRI the patterns before it in its group bind ?v to,
+  // found by evaluating them first, and joins each answer with ?v as that
+  // endpoint, so the program establishes which endpoint gave which row.
+  servicePattern(element, local, goals, before) {
+    if (!this.service) throw new SparqlUnsupported('SERVICE needs a way to query its endpoint');
+    const variable = element.term.type === 'var' ? element.term.value : null;
+    let endpoints = [element.term.value];
+    if (variable) {
+      if (!before.length) throw new SparqlError(`SERVICE ?${variable}: no pattern before it in its group binds ?${variable}`);
+      const select = { form: 'select', distinct: true, reduced: false, projection: [{ variable, expr: null }], template: null, describe: null,
+        dataset: [], where: { type: 'group', elements: before }, groupBy: [], having: [], orderBy: [], limit: null, offset: null, values: null,
+        prefixes: {}, baseIRI: this.base };
+      endpoints = this.column(select).filter((t) => t instanceof Struct && t.name === 'iri').map((t) => t.args[0]);
+    }
+    const names = variable ? [variable] : [];
+    const answers = [];
+    for (const endpoint of endpoints) {
+      try {
+        answers.push({ endpoint, ...readSparqlResults(this.service(endpoint, element.query), `service:${endpoint}#${++this.count}`) });
+      } catch (error) {
+        if (!element.silent) throw error instanceof EyemindError ? error : new SparqlError(`SERVICE <${endpoint}>: ${error.message}`);
+        // One solution binding nothing, or only the endpoint.
+        answers.push({ endpoint, names: [], rows: [[]] });
+      }
+      for (const name of answers.at(-1).names) if (!names.includes(name)) names.push(name);
+    }
+    const rows = answers.flatMap(({ endpoint, names: given, rows: found }) => found.map((row) => names.map((name) => {
+      if (name === variable) return { written: write(new Struct('iri', [endpoint])) };
+      const k = given.indexOf(name);
+      return k < 0 || row[k] === 'undef' ? null : { written: write(row[k]) };
+    })));
+    this.values({ variables: names, rows }, local, goals);
   }
 
   // A subquery is evaluated on its own and joined as its rows: only its
@@ -1023,6 +1109,29 @@ function writeBoolean(value, format) {
   if (format === 'sparql-json') return `${JSON.stringify({ head: {}, boolean: value }, null, 2)}\n`;
   if (format === 'sparql-xml') return `<?xml version="1.0"?>\n<sparql xmlns="http://www.w3.org/2005/sparql-results#">\n  <head/>\n  <boolean>${value}</boolean>\n</sparql>\n`;
   throw new EyemindError(`an ASK query writes sparql-json or sparql-xml, not ${format}`);
+}
+
+// SPARQL JSON results, as an endpoint answers SERVICE: { names, rows }, each
+// row a term or 'undef' per name, blank nodes of scope.
+export function readSparqlResults(text, scope) {
+  let json;
+  try {
+    json = JSON.parse(text);
+  } catch (error) {
+    throw new SparqlError(`SPARQL results are not JSON: ${error.message}`);
+  }
+  const names = json?.head?.vars, bindings = json?.results?.bindings;
+  if (!Array.isArray(names) || !Array.isArray(bindings)) throw new SparqlError('SPARQL JSON results need head.vars and results.bindings');
+  const neutral = (b) => {
+    if (b.type === 'uri') return { termType: 'iri', value: b.value };
+    if (b.type === 'bnode') return { termType: 'blank', value: b.value };
+    if (b.type === 'triple') return { termType: 'triple', subject: neutral(b.value.subject), predicate: neutral(b.value.predicate), object: neutral(b.value.object) };
+    if (b.type === 'literal' || b.type === 'typed-literal') {
+      return { termType: 'literal', value: b.value, datatype: b.datatype, language: b['xml:lang'], direction: b['its:dir'] };
+    }
+    throw new SparqlError(`a SPARQL JSON binding of type ${b.type} is no RDF term`);
+  };
+  return { names, rows: bindings.map((row) => names.map((name) => (row[name] ? termOfNeutral(neutral(row[name]), scope) : 'undef'))) };
 }
 
 // Rows of neutral terms, null for unbound, as SPARQL results.

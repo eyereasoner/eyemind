@@ -54,9 +54,10 @@ also fail the run.
 
 The query report covers syntax and evaluation on RDF datasets from the
 [manifest list and cached revision](../test/upstream.json). At that revision
-all 1,085 cases pass. The selected manifests cover local query evaluation
-and query syntax. The separate federation, entailment-regime and
-result-format manifests are outside this report's scope. The implementation
+all 1,092 cases pass. The selected manifests cover local query evaluation,
+query syntax and federated queries, whose `qt:serviceData` gives each
+endpoint's data, answered by eyemind as SPARQL JSON results. The separate
+entailment-regime and result-format manifests are outside this report's scope. The implementation
 tests exercise result serialization and query proofs.
 
 ## SPARQL Update

@@ -42,6 +42,7 @@ import { DEFAULT_GRAPH } from './rdf.js';
 import { readTerms } from './reader.js';
 import { Env, Struct, Var, conjunction, identity, isGround, properListItems } from './terms.js';
 import { write } from './writer.js';
+import { CDT, cdtCall, mentionsCdt } from './cdt.js';
 
 export class SrlError extends Error {}
 
@@ -152,6 +153,8 @@ export function compileRuleSet(ruleSet, { data = [], source = '<input>', context
       });
     }
   });
+  // Lists and maps of the data or the rules compare as SPARQL CDTs.
+  if (mentionsCdt(JSON.stringify(ruleSet.rules, (k, v) => (typeof v === 'bigint' ? String(v) : v))) || data.some(([, , o]) => mentionsCdt(write(o)))) needed.add('cdt');
   if (needed.has('srl_now') || needed.has('srl_uuid')) {
     context = executionContext(context);
     // A rule rather than a fact, so that a proof using the context holds its
@@ -581,6 +584,10 @@ export class RuleCompiler {
       const [a] = args();
       const value = this.fresh('R');
       return { goals: [...a.goals, `srl_cast(${q(expr.name)}, ${a.value}, ${value})`], value };
+    }
+    if (expr.name.startsWith(CDT)) {
+      const call = cdtCall(this, expr.name.slice(CDT.length), expr, scope, SrlError);
+      if (call) return call;
     }
     // An unknown function is an error, so its expression has no value.
     this.warnings.push(`rule ${this.number}: the function <${expr.name}> is not known, so its expression is an error`);
