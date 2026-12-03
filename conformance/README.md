@@ -18,7 +18,8 @@ node conformance/run.js 11-checking.js -v                 # one file, listing ev
 The suite also runs with `npm test -- conformance`.
 [Run the suite in your browser](https://eyereasoner.github.io/eyemind/playground/conformance).
 The [Logical English suite](https://eyereasoner.github.io/eyemind/le-conformance/)
-has its own runner and manifest.
+and the [Prolog suite](https://eyereasoner.github.io/eyemind/pl-conformance/)
+have their own runners and manifests.
 
 ## Coverage
 
@@ -50,7 +51,8 @@ This section defines the harness manifest, case format and pass criteria.
 Case files are data documents in [SPEC Section 9.1](https://eyereasoner.github.io/eyemind/LS-SPEC#91-accepted-document-syntax).
 Numeric `spec` tags refer to that specification. Tags beginning `LE-SPEC.`
 refer to headings of the Logical English reference, such as
-`LE-SPEC.facts-and-rules`. Tags beginning `README.`
+`LE-SPEC.facts-and-rules`, and tags beginning `PL-SPEC.` to headings of the
+Prolog reference, such as `PL-SPEC.aggregates`. Tags beginning `README.`
 refer to implementation features at the corresponding README heading, such
 as `README.command-line`, `README.json-check-reports` and
 `README.unused-clauses`. These tags distinguish the implementation interface

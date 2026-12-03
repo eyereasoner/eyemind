@@ -14,6 +14,11 @@ Prolog, not for how a program is evaluated: relations are sets of ground
 facts, and clause order, repeated derivations and the order of answers have
 no meaning.
 
+The [Prolog conformance suite](https://eyereasoner.github.io/eyemind/pl-conformance/)
+has cases for each section of this reference. Run them with
+`node pl-conformance/run.js` or in the
+[Prolog browser runner](https://eyereasoner.github.io/eyemind/playground/conformance?suite=pl).
+
 [Logic Script](https://eyereasoner.github.io/eyemind/LS-SPEC)
 · [Logical English](https://eyereasoner.github.io/eyemind/LE-SPEC)
 

@@ -52,6 +52,7 @@
     <details class="nav-menu"><summary>Conformance</summary><div>
       <a id="nav-ls-suite" href="conformance" aria-current="page">Logic Script</a>
       <a id="nav-le-suite" href="conformance?suite=le">Logical English</a>
+      <a id="nav-pl-suite" href="conformance?suite=pl">Prolog</a>
     </div></details>
     <details class="nav-menu"><summary>Book</summary><div>
       <a href="../BOOK">The Art of eyemind</a>
@@ -65,7 +66,8 @@
     <div>
       <h1 id="suite-title">Logic Script (LS) conformance</h1>
       <p class="suite-links"><a id="ls-suite" href="conformance" aria-current="page">Logic Script</a> ·
-        <a id="le-suite" href="conformance?suite=le">Logical English</a></p>
+        <a id="le-suite" href="conformance?suite=le">Logical English</a> ·
+        <a id="pl-suite" href="conformance?suite=pl">Prolog</a></p>
       <p>Run the <a id="suite-guide" href="../conformance/">Logic Script suite</a> in your
         browser. Cases cite the <a id="suite-spec" href="../LS-SPEC">Logic Script specification</a>
         or the <a href="../#command-line">command-line documentation</a>.</p>
@@ -103,19 +105,25 @@
     const escapeHtml = (text) => String(text).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
 
     const $ = (selector) => document.querySelector(selector);
-    const le = new URLSearchParams(location.search).get('suite') === 'le';
-    const suite = le ? 'le-conformance' : 'conformance';
-    if (le) {
-      $('#suite-title').textContent = 'Logical English (LE) conformance';
+    // The suites besides Logic Script's, by the suite parameter.
+    const other = {
+      le: { title: 'Logical English (LE) conformance', guide: 'Logical English suite', spec: 'Logical English reference', page: 'LE-SPEC' },
+      pl: { title: 'Prolog conformance', guide: 'Prolog suite', spec: 'Prolog reference', page: 'PL-SPEC' },
+    };
+    const chosen = new URLSearchParams(location.search).get('suite');
+    const named = Object.hasOwn(other, chosen) ? chosen : null;
+    const suite = named ? `${named}-conformance` : 'conformance';
+    if (named) {
+      $('#suite-title').textContent = other[named].title;
       $('#ls-suite').removeAttribute('aria-current');
-      $('#le-suite').setAttribute('aria-current', 'page');
+      $(`#${named}-suite`).setAttribute('aria-current', 'page');
       $('#nav-ls-suite').removeAttribute('aria-current');
-      $('#nav-le-suite').setAttribute('aria-current', 'page');
-      $('#suite-guide').textContent = 'Logical English suite';
-      $('#suite-guide').href = '../le-conformance/';
-      $('#suite-spec').textContent = 'Logical English reference';
-      $('#suite-spec').href = '../LE-SPEC';
-      $('#adapter-command').textContent = 'node le-conformance/run.js --command "…"';
+      $(`#nav-${named}-suite`).setAttribute('aria-current', 'page');
+      $('#suite-guide').textContent = other[named].guide;
+      $('#suite-guide').href = `../${suite}/`;
+      $('#suite-spec').textContent = other[named].spec;
+      $('#suite-spec').href = `../${other[named].page}`;
+      $('#adapter-command').textContent = `node ${suite}/run.js --command "…"`;
     }
     document.title = `${$('#suite-title').textContent} · eyemind`;
     const runButton = $('#run');

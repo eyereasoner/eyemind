@@ -5,6 +5,7 @@ import { checkReport, compileLn, loadText, run, writeLe } from '../src/index.js'
 import { loadInputs } from '../src/formats.js';
 import { loadCases, parseCases } from '../conformance/run.js';
 import { loadCases as loadLeCases } from '../le-conformance/run.js';
+import { loadCases as loadPlCases } from '../pl-conformance/run.js';
 import { sourceFiles } from '../tools/corpus.js';
 import { ROOT, assert, cli } from './helpers.js';
 
@@ -70,7 +71,8 @@ export const tests = {
       assert.deepEqual(menus, {
         Specification: [`Logic Script ${page('LS-SPEC')}`, `Logical English ${page('LE-SPEC')}`, `Logisch Nederlands ${page('LN-SPEC')}`, `Prolog ${page('PL-SPEC')}`],
         Conformance: [`Logic Script ${link(path === '_layouts/default.html' ? 'playground/conformance' : 'conformance')}`,
-          `Logical English ${link(path === '_layouts/default.html' ? 'playground/conformance?suite=le' : 'conformance?suite=le')}`],
+          `Logical English ${link(path === '_layouts/default.html' ? 'playground/conformance?suite=le' : 'conformance?suite=le')}`,
+          `Prolog ${link(path === '_layouts/default.html' ? 'playground/conformance?suite=pl' : 'conformance?suite=pl')}`],
         Book: [`The Art of eyemind ${page('BOOK')}`, `The Art of Logical English ${page('LE-BOOK')}`, `De kunst van Logisch Nederlands ${page('LN-BOOK')}`],
       }, path);
       assert.match(document(path), /nav\.css/, path);
@@ -88,7 +90,7 @@ export const tests = {
   },
 
   'documents link the guide, the specification and the decks through GitHub Pages'() {
-    for (const path of ['README.md', 'LS-SPEC.md', 'LE-SPEC.md', 'LN-SPEC.md', 'PL-SPEC.md', 'LN-BOOK.md', 'conformance/README.md', 'le-conformance/README.md', 'examples/README.md']) {
+    for (const path of ['README.md', 'LS-SPEC.md', 'LE-SPEC.md', 'LN-SPEC.md', 'PL-SPEC.md', 'LN-BOOK.md', 'conformance/README.md', 'le-conformance/README.md', 'pl-conformance/README.md', 'examples/README.md']) {
       for (const [, target] of document(path).matchAll(/\]\(([^)#][^)]*)\)/g)) {
         assert.doesNotMatch(target, /^(?!https?:)(?:.*\/)?(?:LS-SPEC|LE-SPEC|LN-SPEC|PL-SPEC|LN-BOOK|SPEC|GUIDE)(?:\.md)?(?:#|$)|^(?!https?:).*\bdeck\//,
           `${path}: ${target} should be a https://eyereasoner.github.io/eyemind/ link`);
@@ -109,7 +111,7 @@ export const tests = {
   'consecutive lines with inline comments align them in one column'() {
     // Every hand-written file: documents, sources, examples and the playground.
     const sources = ['README.md', 'LS-SPEC.md', 'LE-SPEC.md', 'LN-SPEC.md', 'PL-SPEC.md', 'AGENTS.md', 'BOOK.md', 'LE-BOOK.md', 'LN-BOOK.md',
-      ...['src', 'bin', 'tools', 'test', 'conformance', 'le-conformance', 'bench', 'assets', 'playground', 'examples', 'examples/deck', 'blog', 'blog/cartoons']
+      ...['src', 'bin', 'tools', 'test', 'conformance', 'le-conformance', 'pl-conformance', 'bench', 'assets', 'playground', 'examples', 'examples/deck', 'blog', 'blog/cartoons']
         .flatMap((dir) => readdirSync(join(ROOT, dir)).filter((name) => /\.(m?js|md|html)$/.test(name)).map((name) => `${dir}/${name}`))
         .filter((path) => path !== 'src/qudt-catalog.js')];
     for (const path of sources) {
@@ -120,7 +122,9 @@ export const tests = {
       };
       document(path).split('\n').forEach((line, index) => {
         const match = /^(\s*\S.*?\S)( +)(#|\/\/) (?!\d)/.exec(line);
-        if (match && !/^\s*(#|\/\/)/.test(line) && !/:\/\/$/.test(match[1] + match[2] + match[3])) {
+        // A marker inside a double-quoted string, as Prolog's // in a case's text, starts no comment.
+        const quoted = match && (match[1].replace(/\\./g, '').match(/"/g) ?? []).length % 2 === 1;
+        if (match && !quoted && !/^\s*(#|\/\/)/.test(line) && !/:\/\/$/.test(match[1] + match[2] + match[3])) {
           run.push([index + 1, match[1].length + match[2].length]);
         } else check();
       });
@@ -187,7 +191,7 @@ export const tests = {
     const defined = new Set([...section.matchAll(/^\| `([a-z_]+)\(/gm)].map((match) => match[1]));
     assert.deepEqual([...defined].sort(),
       ['args', 'exit', 'file', 'spec', 'stderr', 'stdin', 'stdout', 'stdout_json', 'stdout_text']);
-    for (const suite of ['conformance', 'le-conformance']) {
+    for (const suite of ['conformance', 'le-conformance', 'pl-conformance']) {
       const manifest = JSON.parse(document(`${suite}/manifest.json`));
       for (const entry of manifest) {
         assert.deepEqual(Object.keys(entry).sort(), ['file', 'spec', 'topic'], JSON.stringify(entry));
@@ -292,6 +296,7 @@ export const tests = {
     assert.match(document('README.md'), new RegExp(`\\b${count} runnable programs`));
     assert.match(document('README.md'), new RegExp(`\\b${loadCases().length} Logic Script cases`));
     assert.match(document('README.md'), new RegExp(`\\b${loadLeCases().length} Logical English cases`));
+    assert.match(document('README.md'), new RegExp(`\\b${loadPlCases().length} Prolog cases`));
   },
 
   'the contents link to the topics and every example has its deck and input language'() {

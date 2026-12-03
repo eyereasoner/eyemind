@@ -23,6 +23,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { VERSION } from '../src/index.js';
 import { check, execute, loadCases, shellSplit } from '../conformance/run.js';
 import { loadCases as loadLeCases } from '../le-conformance/run.js';
+import { loadCases as loadPlCases } from '../pl-conformance/run.js';
 import { RDF_MANIFESTS, manifestCases, runCase, runSparqlRlCase, sparqlRlCases } from './w3c.js';
 import { writeEarlReports } from '../tools/earl.js';
 import { checkCompleteEarlReports } from './earl.test.js';
@@ -44,16 +45,16 @@ import { shaclSummary } from '../tools/shacltests.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = dirname(HERE);
-const SECTIONS = ['unit', 'examples', 'conformance', 'le-conformance', 'mobibench', 'cli', 'playground'];
+const SECTIONS = ['unit', 'examples', 'conformance', 'le-conformance', 'pl-conformance', 'mobibench', 'cli', 'playground'];
 const TITLES = {
   unit: 'Unit tests', examples: 'Examples', conformance: 'Logic Script conformance',
-  'le-conformance': 'Logical English conformance', mobibench: 'MobiBench OWL 2 RL',
+  'le-conformance': 'Logical English conformance', 'pl-conformance': 'Prolog conformance', mobibench: 'MobiBench OWL 2 RL',
   cli: 'Command-line cases through the eyemind command',
   playground: 'Playground in a headless Chrome',
 };
 const COUNTED = {
   unit: 'unit tests', examples: 'example tests', conformance: 'Logic Script conformance cases',
-  'le-conformance': 'Logical English conformance cases', mobibench: 'MobiBench OWL 2 RL cases',
+  'le-conformance': 'Logical English conformance cases', 'pl-conformance': 'Prolog conformance cases', mobibench: 'MobiBench OWL 2 RL cases',
   cli: 'command-line cases through the eyemind command', playground: 'playground tests',
 };
 const COLOR = process.env.NO_COLOR === undefined && (process.stdout.isTTY || (process.env.FORCE_COLOR ?? '0') !== '0');
@@ -218,7 +219,7 @@ function throughCommand(cases) {
 async function runThroughCommandLine(reporter) {
   const { mkdtempSync, mkdirSync, rmSync, writeFileSync } = await import('node:fs');
   const { tmpdir } = await import('node:os');
-  const all = casesFor(reporter, [...loadCases(), ...loadLeCases()]);
+  const all = casesFor(reporter, [...loadCases(), ...loadLeCases(), ...loadPlCases()]);
   const cases = throughCommand(all);
   if (cases.length < all.length) {
     reporter.note(`${cases.length} of ${all.length} cases, each kind of case and every tenth; EYEMIND_CLI_ALL=1 runs them all.`);
@@ -333,6 +334,7 @@ async function main(argv) {
     reporter.section(section);
     if (section === 'conformance') runInProcess(reporter, loadCases());
     else if (section === 'le-conformance') runInProcess(reporter, loadLeCases());
+    else if (section === 'pl-conformance') runInProcess(reporter, loadPlCases());
     else if (section === 'mobibench') await runMobibench(reporter);
     else if (section === 'cli') await runThroughCommandLine(reporter);
     else if (section === 'playground') await runPlayground(reporter);

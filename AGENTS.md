@@ -157,6 +157,8 @@ goals, and keep error messages specific and user-facing text direct.
 - `le-conformance/`: black-box cases from LE-SPEC.md, with a separate runner
   and manifest. It uses the same case format and browser worker. The
   table-driven cases come from `tools/le-conformance-cases.js`.
+- `pl-conformance/`: black-box cases from PL-SPEC.md and ISO/IEC 13211-1 queries, in the same
+  format, with a separate runner and manifest; the browser runner takes `?suite=pl`.
 - `test/`: `run.js` runs every `*.test.js` module, both conformance suites and
   the playground tests of `playground.js` in a headless Chrome that
   `chrome.js` starts; `browser.mjs` runs those alone and can take screenshots.

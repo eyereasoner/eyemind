@@ -23,6 +23,9 @@ program, a JavaScript library and a browser application.
 - [Logical English conformance](https://eyereasoner.github.io/eyemind/le-conformance/)
   has 655 Logical English cases for the LE reference.
   [Run LE in your browser](https://eyereasoner.github.io/eyemind/playground/conformance?suite=le).
+- [Prolog conformance](https://eyereasoner.github.io/eyemind/pl-conformance/)
+  has 120 Prolog cases for the Prolog reference.
+  [Run Prolog in your browser](https://eyereasoner.github.io/eyemind/playground/conformance?suite=pl).
 - [Book](https://eyereasoner.github.io/eyemind/BOOK): The Art of eyemind, an
   illustrated introduction for a wide audience. Its companions follow
   an online purchase in Logical English and a mobility dossier in Logisch
@@ -1146,6 +1149,7 @@ node tools/update-examples.js                         # regenerate example artif
 npm run sync                                          # refresh the cached upstream suites, QUDT catalog and benchmark inputs
 node conformance/run.js --command "my-eyemind"        # test a Logic Script implementation
 node le-conformance/run.js --command "my-le"          # test a Logical English implementation
+node pl-conformance/run.js --command "my-prolog"      # test a Prolog implementation of the subset
 npm run bench                                         # the RDF reasoning and Jelly codec benchmarks; see bench/README.md
 ./release patch "Describe the changes"                # test, tag and publish a release
 node tools/submit-reports.js                          # submit the release's EARL reports to the W3C suites

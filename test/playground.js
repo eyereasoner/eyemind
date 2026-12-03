@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { loadCases } from '../conformance/run.js';
 import { loadCases as loadLeCases } from '../le-conformance/run.js';
+import { loadCases as loadPlCases } from '../pl-conformance/run.js';
 import { artifactPath, readManifest, sourceFiles } from '../tools/corpus.js';
 
 const expected = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).version;
@@ -745,6 +746,14 @@ query(or(q(X), r(X)))`);
     assert.equal(await page.evaluate("document.querySelector('nav [aria-current=page]').textContent"), 'Logical English');
     assert.ok(await page.evaluate("[...document.querySelectorAll('.spec')].every(node => node.textContent.startsWith('References: LE-SPEC.'))"));
     await runSuite(leCount);
+    await page.evaluate("document.getElementById('pl-suite').click()");
+    const plCount = loadPlCases().length;
+    await ready(plCount);
+    assert.equal(await page.evaluate('location.search'), '?suite=pl');
+    assert.equal(await page.evaluate("document.getElementById('suite-title').textContent"), 'Prolog conformance');
+    assert.equal(await page.evaluate("document.querySelector('nav [aria-current=page]').textContent"), 'Prolog');
+    assert.ok(await page.evaluate("[...document.querySelectorAll('.spec')].every(node => node.textContent.startsWith('References: PL-SPEC.'))"));
+    await runSuite(plCount);
     await page.evaluate("document.querySelector('nav a[href=\"./\"]').click()");
     await p.until("document.getElementById('input') && !document.getElementById('run').disabled", 'return to the playground');
   }],
