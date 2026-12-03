@@ -699,7 +699,7 @@ query(or(q(X), r(X)))`);
     }
     await page.command('Emulation.setDeviceMetricsOverride', { width: 1280, height: 1000, deviceScaleFactor: 1, mobile: false });
     assert.deepEqual(await page.evaluate("[...document.querySelectorAll('nav details:nth-of-type(1) a')].map(a => a.getAttribute('href'))"),
-      ['../LS-SPEC', '../LE-SPEC', '../LN-SPEC']);
+      ['../LS-SPEC', '../LE-SPEC', '../LN-SPEC', '../PL-SPEC']);
     assert.deepEqual(await page.evaluate("[...document.querySelectorAll('nav details:nth-of-type(3) a')].map(a => a.getAttribute('href'))"),
       ['../BOOK', '../LE-BOOK', '../LN-BOOK']);
 

@@ -914,9 +914,32 @@ export class Solver {
   // source facts, counting inferences, serials and the alternatives chosen
   // just as step() and retry() do. Any other goal is solved on its own, and
   // its solutions are chosen in the order they come.
+  //
+  // In a semi-naive window whose new facts are those of a later goal, when
+  // only goals answered by facts come before it, the search starts from that
+  // goal instead: its few new facts then bind what the goals before it look
+  // up through their indexes, where the written order would try every older
+  // fact of the first goal in each round. It does so when the new facts are
+  // at most a quarter of the older facts the first goal would try. Matching
+  // ground facts does not depend on the order of the matches, and the
+  // alternatives chosen are recorded by written position, so the firings
+  // are sorted back into the order a full search finds them (firings());
+  // only the inferences counted differ from a proof's search, which the
+  // search machine records in the written order.
   *join(goals, keys, env) {
     const count = goals.length;
     const windowed = this.window !== null && goals === this.windowGoals;
+    let sequence = null;
+    if (windowed) {
+      const delta = this.window.findIndex((window) => window !== null && window[2] === false);
+      if (delta > 0 && keys.slice(0, delta).every((goalKey) => goalKey !== null)) {
+        // The older facts the first goal would try: derived and source.
+        const [start, stop, withClauses] = this.window[0];
+        const older = stop - start + (withClauses ? (this.program.groups.get(keys[0]) || NO_NODES).length : 0);
+        if ((this.window[delta][1] - this.window[delta][0]) * 4 <= older) sequence = [delta, ...[...goals.keys()].filter((position) => position !== delta)];
+      }
+    }
+    const at = (level) => sequence === null ? level : sequence[level];
     const stats = this.stats;
     const levels = new Array(count);
     const entry = env.mark();
@@ -930,8 +953,9 @@ export class Solver {
           entering = false;
           continue;
         }
-        const goal = goals[level];
-        if (keys[level] === null) {
+        const position = at(level);
+        const goal = goals[position];
+        if (keys[position] === null) {
           if (entering) levels[level] = { solutions: this.solve([goal], env, 0), chosen: 0 };
           const state = levels[level];
           if (state.solutions.next().done) {
@@ -939,7 +963,7 @@ export class Solver {
             level--;
             entering = false;
           } else {
-            if (windowed) this.chosen[level] = [0, state.chosen];
+            if (windowed) this.chosen[position] = [0, state.chosen];
             state.chosen++;
             level++;
             entering = true;
@@ -949,15 +973,15 @@ export class Solver {
         let state;
         if (entering) {
           if (++stats.inferences > this.maxInferences) throw new EyemindError('reasoning exceeded max_inferences');
-          if (windowed) this.chosen[level] = [0, 0];
-          const goalKey = keys[level];
+          if (windowed) this.chosen[position] = [0, 0];
+          const goalKey = keys[position];
           const facts = this.facts.get(goalKey) || NO_NODES;
           const order = this.factOrder(goal, env, goalKey);
           let start = 0;
           let stop = null;
           let clauses;
           if (windowed) {
-            const window = this.window[level];
+            const window = this.window[position];
             start = window[0];
             stop = window[1];
             clauses = window[2] ? this.program.candidates(goal, env, goalKey) : NO_NODES;
@@ -980,7 +1004,7 @@ export class Solver {
           const index = state.order === null ? state.next : state.order[state.next];
           state.next++;
           if (match(goal, state.facts[index].goal, env)) {
-            if (windowed) this.chosen[level] = [0, index];
+            if (windowed) this.chosen[position] = [0, index];
             found = true;
             break;
           }
@@ -988,7 +1012,7 @@ export class Solver {
         }
         while (!found && state.clause < state.clauses.length) {
           const clause = state.clauses[state.clause++];
-          if (windowed) this.chosen[level] = [1, clause.id];
+          if (windowed) this.chosen[position] = [1, clause.id];
           this.serial++;
           if (match(goal, clause.head, env)) {
             found = true;

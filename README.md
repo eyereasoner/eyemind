@@ -3,7 +3,7 @@
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.23824021-blue.svg)](https://doi.org/10.5281/zenodo.23824021)
 [![npm](https://img.shields.io/npm/v/eyemind.svg)](https://www.npmjs.com/package/eyemind)
 
-A dependency-free Logic Script (LS) reasoner with forward and backward reasoning and checkable proofs, for RDF 1.2, Notation3, SPARQL 1.2 (queries, Update and RL), SHACL 1.2, Logical English and Logisch Nederlands.
+A dependency-free Logic Script (LS) reasoner with forward and backward reasoning and checkable proofs, for RDF 1.2, Notation3, SPARQL 1.2 (queries, Update and RL), SHACL 1.2, Logical English, Logisch Nederlands and Prolog.
 
 LS is a rule language with JavaScript syntax. eyemind draws conclusions from
 facts, rules and queries, and every conclusion can come with a proof that a
@@ -43,6 +43,7 @@ program, a JavaScript library and a browser application.
 - [Other formats](#other-formats)
   - [Logical English](#logical-english)
   - [Logisch Nederlands](#logisch-nederlands)
+  - [Prolog](#prolog)
   - [RDF 1.2](#rdf-12)
   - [Notation3](#notation3)
   - [RDF Messages](#rdf-messages)
@@ -405,6 +406,36 @@ In [Deelvoorwaarden met bewijs](https://eyereasoner.github.io/eyemind/examples/d
 volgt dezelfde leeftijds- of inkomensvoorwaarde uit gegevens of uit een
 bevestiging van een externe verifier. De demo gebruikt fictieve bevestigingen
 en controleert welke bij de persoon, aanvraag en toets passen.
+
+### Prolog
+
+A `.pl` file is a program in a pure subset of Prolog with set semantics:
+facts and rules over structural terms and lists, exact arithmetic,
+stratified negation, `aggregate_all/3`, `fresh/1` witnesses and `table`
+directives, and requests that ask queries and check goals.
+
+```prolog
+human(socrates).
+mortal(Person) :- human(Person).
+
+?- mortal(Who).
+?- check(mortal(socrates)).
+```
+
+```text
+% Answer 1
+mortal(socrates).
+
+% Goal check 2
+check_result(2, true).
+```
+
+A rule that binds its head from its body runs forward; the others run when a
+call needs them, and recursive ones are answered once per call, as tabling
+does. Cut, disjunction, `call/N` and side effects are not part of the subset.
+RDF inputs give `rdf(S, P, O, G)` facts, and `--proof` and `--prove-and-check`
+certify the answers as for every input.
+[Prolog reference](https://eyereasoner.github.io/eyemind/PL-SPEC)
 
 ### RDF 1.2
 
@@ -943,7 +974,7 @@ eyemind [OPTION ...] [FILE ...]
 
 | Option | Meaning |
 | --- | --- |
-| (none) | Load the files, or standard input, as one program and print its conclusions. `.js` files and standard input are Logic Script, `.ttl`, `.trig`, `.nt`, `.nq`, `.rdf` (RDF/XML), `.jsonld` (JSON-LD), `.ndjson` (NDJSON-LD message log) and `.jelly` (Jelly) files RDF data, `.n3` Notation3, `.srl` a SPARQL 1.2 RL rule set, `.rq` a SPARQL 1.2 query, `.le` Logical English and `.ln` Logisch Nederlands. A `.ru` request updates its RDF inputs and prints the resulting dataset. |
+| (none) | Load the files, or standard input, as one program and print its conclusions. `.js` files and standard input are Logic Script, `.ttl`, `.trig`, `.nt`, `.nq`, `.rdf` (RDF/XML), `.jsonld` (JSON-LD), `.ndjson` (NDJSON-LD message log) and `.jelly` (Jelly) files RDF data, `.n3` Notation3, `.srl` a SPARQL 1.2 RL rule set, `.rq` a SPARQL 1.2 query, `.le` Logical English, `.ln` Logisch Nederlands and `.pl` Prolog. A `.ru` request updates its RDF inputs and prints the resulting dataset. |
 | `-p`, `--proof` | Print the proof instead. |
 | `-c`, `--prove-and-check` | Generate a proof, check it, and print the checked answers with the report. |
 | `--check-proof FILE` | Check a saved proof (`-` for standard input) against the program. |
@@ -956,7 +987,7 @@ eyemind [OPTION ...] [FILE ...]
 | `--shacl-out FILE` | With an RDF logic profile, plan only the rules that conclude triples the SHACL shapes in `FILE` describe, or what those rules read, and write only those triples. |
 | `--stats` | Print reasoning statistics as JSON to standard error. |
 | `--max-depth N`, `--max-iterations N`, `--max-inferences N` | Bound backward depth (1000000), forward rounds per stratum (1000) and goals started (1000000). Compiled N3, SRL, SPARQL query, ODRL and RDF profile programs use 1000000, 100000 and 1000000000. |
-| `--to FORMAT` | Write conclusions as `turtle`, `trig`, `n-triples`, `n-quads`, `rdf-xml`, `json-ld`, `jelly`, `n3` (N3 only), `le` (LE only), `ln` (LN only) or `eyemind`. SELECT and ASK default to `sparql-json` and also accept `sparql-xml`. SELECT also accepts `csv` and `tsv`. SRL, ODRL, RDF profiles, CONSTRUCT and DESCRIBE default to Turtle. LE, LN and N3 default to their own formats. Other runs and `--goal` default to `eyemind`. |
+| `--to FORMAT` | Write conclusions as `turtle`, `trig`, `n-triples`, `n-quads`, `rdf-xml`, `json-ld`, `jelly`, `n3` (N3 only), `le` (LE only), `ln` (LN only), `pl` (Prolog only) or `eyemind`. SELECT and ASK default to `sparql-json` and also accept `sparql-xml`. SELECT also accepts `csv` and `tsv`. SRL, ODRL, RDF profiles, CONSTRUCT and DESCRIBE default to Turtle. LE, LN, Prolog and N3 default to their own formats. Other runs and `--goal` default to `eyemind`. |
 | `--all` | With RDF or N3 output, write the given data too. |
 | `--program` | Print the program the inputs compile to. |
 | `--odrl` | Add the ODRL snapshot profile's validation and evaluation LS to a snapshot: one Turtle input, or the union of the RDF inputs; with `--stream-messages`, each message and the other inputs. With RDF logic profiles, the snapshot is one input and also reads what they entail about its states, not with `--stream-messages`, `--shacl-in` or `--shacl-out`. |
@@ -1075,7 +1106,7 @@ console.log(result.bindings);
 console.log(checkProof(socrates, result.proof, { goals }).valid);
 ```
 
-`run()` returns `conclusions`, `answers`, `bindings`, `inferred`, `stdout`, `proof`, `proofReport`, `stats` and `haltCode`, and takes `goal`, `goals`, `proof`, `maxDepth`, `maxIterations` and `maxInferences`; exceeding a bound throws an `EyemindError`. `conclusions` holds the answer terms; `answers`, `bindings` and `stdout` are rendered when first read. Ground N3 conclusions are written directly from their terms. `loadSources([[text, filename], ...], io)` loads several sources as one program; pass `nodeIO` from `eyemind/node` as `io` to let `facts_from(path)` read files. `checkProof(program, document, { goals })` checks a proof. `checkReport`, `readTerm`, `readTerms` and `write` format reports and read and write the canonical text. `compileLe([[text, filename], ...], io)` returns the compiled LS `program` and standalone JavaScript `text`, reading included files with `io.readFile` when given; `writeLe(run(loaded.program), loaded)` writes the answers as LE sentences, given the value `loaded` that `compileLe` returned, and `explainLe(loaded, run(loaded.program, { proof: true }).proof)` explains each answer in English, as `--explain` does, after checking the proof.
+`run()` returns `conclusions`, `answers`, `bindings`, `inferred`, `stdout`, `proof`, `proofReport`, `stats` and `haltCode`, and takes `goal`, `goals`, `proof`, `maxDepth`, `maxIterations` and `maxInferences`; exceeding a bound throws an `EyemindError`. `conclusions` holds the answer terms; `answers`, `bindings` and `stdout` are rendered when first read. Ground N3 conclusions are written directly from their terms. `loadSources([[text, filename], ...], io)` loads several sources as one program; pass `nodeIO` from `eyemind/node` as `io` to let `facts_from(path)` read files. `checkProof(program, document, { goals })` checks a proof. `checkReport`, `readTerm`, `readTerms` and `write` format reports and read and write the canonical text. `compileLe([[text, filename], ...], io)` returns the compiled LS `program` and standalone JavaScript `text`, reading included files with `io.readFile` when given; `writeLe(run(loaded.program), loaded)` writes the answers as LE sentences, given the value `loaded` that `compileLe` returned, and `explainLe(loaded, run(loaded.program, { proof: true }).proof)` explains each answer in English, as `--explain` does, after checking the proof. `compilePl([[text, filename], ...])` compiles Prolog the same way, and `writePl(run(loaded.program), loaded)` writes its answers as a Prolog document.
 
 Further entry points serve applications built on the formats and profiles:
 

@@ -10,7 +10,8 @@ inputs write the same JavaScript proofs, citing the clauses of their compiled
 program; a SPARQL query (`.rq`) writes its answer as SPARQL results.
 Logical English (`.le`), Kowalski's controlled natural language, compiles to
 LS and writes its query answers as `.le` sentences, with the same `.js` proofs
-and check reports.
+and check reports. Prolog (`.pl`), a pure subset with set semantics, compiles
+to LS too and writes its answers as a Prolog document.
 It runs as a command-line
 program, a JavaScript library, and a browser application. Describe what it
 implements as it currently is, distinguish demonstrated behavior from design
@@ -64,6 +65,10 @@ goals, and keep error messages specific and user-facing text direct.
     says what it reads of the core that LE 1.0 and Logical English 2 share, and how
     `the RDF properties are:` makes RDF triples, also of streamed messages, sentences of templates.
     `le-explain.js`: `--explain`, each LE answer explained in English from its checked proof.
+  - `pl.js`: Prolog (`.pl`), a pure subset with set semantics, compiled to LS, and its answers as a
+    Prolog document; `PL-SPEC.md` says what it reads. Range-restricted rules run forward, other
+    demand-driven rules backward, and recursive ones forward behind demand facts (magic sets),
+    split into supplementary links; a negation over a demand its consumer derives gets its own copy.
   - `formats.js`: inputs by extension and output with `--to`. `rdf.js`:
     RDF 1.2 (Turtle, TriG, N-Triples, N-Quads) to and from eyemind terms,
     read by the RDF parser (`rdf-lexer.js`, `rdf-parser.js`,

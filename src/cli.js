@@ -18,7 +18,7 @@ Logic Script (LS) programs use JavaScript syntax. Forward rules run to a fixpoin
 Files are read by extension: .js as LS, .ttl, .trig, .nt, .nq, .rdf (RDF/XML),
 .jsonld (JSON-LD), .ndjson (NDJSON-LD log) and .jelly (Jelly) as RDF 1.2 data,
 .n3 as Notation3, .srl as SPARQL 1.2 RL, .rq as a SPARQL 1.2 query, .le as
-Logical English and .ln as Logisch Nederlands, all compiled to LS.
+Logical English, .ln as Logisch Nederlands and .pl as Prolog, all compiled to LS.
 A .ru SPARQL Update request updates the RDF input dataset and prints TriG.
   -p, --proof             Print a proof of the conclusions
   -c, --prove-and-check   Generate a proof and check it against the input program
@@ -34,9 +34,9 @@ A .ru SPARQL Update request updates the RDF input dataset and prints TriG.
       --max-iterations N  Bound forward rounds per stratum (default 1000)
       --max-inferences N  Bound reasoning work (default 1000000)
       --to FORMAT         Write the conclusions as turtle, trig, n-triples, n-quads,
-                          rdf-xml, json-ld, jelly, n3, le, ln or eyemind. SELECT and ASK
+                          rdf-xml, json-ld, jelly, n3, le, ln, pl or eyemind. SELECT and ASK
                           also take sparql-json or sparql-xml. SELECT takes csv and tsv.
-                          The defaults are le for LE, ln for LN, n3 for N3, sparql-json for SELECT and ASK,
+                          The defaults are le for LE, ln for LN, pl for Prolog, n3 for N3, sparql-json for SELECT and ASK,
                           turtle for SRL, ODRL, RDF logic profiles, CONSTRUCT and DESCRIBE,
                           eyemind otherwise or with --goal
       --all               With RDF or N3 output, write the given data too

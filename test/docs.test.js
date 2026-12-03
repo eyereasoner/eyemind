@@ -68,7 +68,7 @@ export const tests = {
       const link = (target) => path === '_layouts/default.html' ? `{{ '/${target}' | relative_url }}` : target;
       const page = (target) => link(path === '_layouts/default.html' ? target : `../${target}`);
       assert.deepEqual(menus, {
-        Specification: [`Logic Script ${page('LS-SPEC')}`, `Logical English ${page('LE-SPEC')}`, `Logisch Nederlands ${page('LN-SPEC')}`],
+        Specification: [`Logic Script ${page('LS-SPEC')}`, `Logical English ${page('LE-SPEC')}`, `Logisch Nederlands ${page('LN-SPEC')}`, `Prolog ${page('PL-SPEC')}`],
         Conformance: [`Logic Script ${link(path === '_layouts/default.html' ? 'playground/conformance' : 'conformance')}`,
           `Logical English ${link(path === '_layouts/default.html' ? 'playground/conformance?suite=le' : 'conformance?suite=le')}`],
         Book: [`The Art of eyemind ${page('BOOK')}`, `The Art of Logical English ${page('LE-BOOK')}`, `De kunst van Logisch Nederlands ${page('LN-BOOK')}`],
@@ -88,11 +88,11 @@ export const tests = {
   },
 
   'documents link the guide, the specification and the decks through GitHub Pages'() {
-    for (const path of ['README.md', 'LS-SPEC.md', 'LE-SPEC.md', 'LN-SPEC.md', 'LN-BOOK.md', 'conformance/README.md', 'le-conformance/README.md', 'examples/README.md']) {
+    for (const path of ['README.md', 'LS-SPEC.md', 'LE-SPEC.md', 'LN-SPEC.md', 'PL-SPEC.md', 'LN-BOOK.md', 'conformance/README.md', 'le-conformance/README.md', 'examples/README.md']) {
       for (const [, target] of document(path).matchAll(/\]\(([^)#][^)]*)\)/g)) {
-        assert.doesNotMatch(target, /^(?!https?:)(?:.*\/)?(?:LS-SPEC|LE-SPEC|LN-SPEC|LN-BOOK|SPEC|GUIDE)(?:\.md)?(?:#|$)|^(?!https?:).*\bdeck\//,
+        assert.doesNotMatch(target, /^(?!https?:)(?:.*\/)?(?:LS-SPEC|LE-SPEC|LN-SPEC|PL-SPEC|LN-BOOK|SPEC|GUIDE)(?:\.md)?(?:#|$)|^(?!https?:).*\bdeck\//,
           `${path}: ${target} should be a https://eyereasoner.github.io/eyemind/ link`);
-        assert.doesNotMatch(target, /^https:\/\/github\.com\/eyereasoner\/eyemind\/(?:blob|tree)\/main\/(?:(?:LS-SPEC|LE-SPEC|LN-SPEC|LN-BOOK|SPEC|GUIDE)\.md|conformance\/?$)/, `${path}: ${target}`);
+        assert.doesNotMatch(target, /^https:\/\/github\.com\/eyereasoner\/eyemind\/(?:blob|tree)\/main\/(?:(?:LS-SPEC|LE-SPEC|LN-SPEC|PL-SPEC|LN-BOOK|SPEC|GUIDE)\.md|conformance\/?$)/, `${path}: ${target}`);
       }
     }
   },
@@ -108,7 +108,7 @@ export const tests = {
 
   'consecutive lines with inline comments align them in one column'() {
     // Every hand-written file: documents, sources, examples and the playground.
-    const sources = ['README.md', 'LS-SPEC.md', 'LE-SPEC.md', 'LN-SPEC.md', 'AGENTS.md', 'BOOK.md', 'LE-BOOK.md', 'LN-BOOK.md',
+    const sources = ['README.md', 'LS-SPEC.md', 'LE-SPEC.md', 'LN-SPEC.md', 'PL-SPEC.md', 'AGENTS.md', 'BOOK.md', 'LE-BOOK.md', 'LN-BOOK.md',
       ...['src', 'bin', 'tools', 'test', 'conformance', 'le-conformance', 'bench', 'assets', 'playground', 'examples', 'examples/deck', 'blog', 'blog/cartoons']
         .flatMap((dir) => readdirSync(join(ROOT, dir)).filter((name) => /\.(m?js|md|html)$/.test(name)).map((name) => `${dir}/${name}`))
         .filter((path) => path !== 'src/qudt-catalog.js')];

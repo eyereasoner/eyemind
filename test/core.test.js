@@ -209,6 +209,28 @@ implies([node(X), not(edge(X, _))], isolated(X))
     }
   },
 
+  'a semi-naive join starts from the goal with new facts and concludes as the written order does'() {
+    // Each new r/1 fact is the second goal's; the join looks up its edge
+    // through the index rather than trying every edge in every round.
+    const edges = Array.from({ length: 400 }, (_, i) => `edge(${i}, ${i + 1})`).join(', ');
+    const source = program(`fact(${edges}, r(0))
+implies([edge(X, Y), r(X)], r(Y))
+implies([edge(X, Y), r(Y), r(X)], both(X, Y))`);
+    const saved = Solver.prototype.joinable;
+    const join = run(source);
+    Solver.prototype.joinable = () => false;
+    let machine;
+    try {
+      machine = run(source);
+    } finally {
+      Solver.prototype.joinable = saved;
+    }
+    assert.equal(join.stdout, machine.stdout);
+    assert.equal(join.answers.length, 800);
+    assert.ok(join.stats.inferences * 20 < machine.stats.inferences, `${join.stats.inferences} ${machine.stats.inferences}`);
+    assert.ok(run(source, { proof: true }).proofReport.valid);
+  },
+
   'rules with fixed backward goals search semi-naively and join as the search machine does'() {
     const next = random(11);
     const saved = { directKeys: Solver.prototype.directKeys, joinable: Solver.prototype.joinable };

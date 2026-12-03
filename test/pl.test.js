@@ -1,0 +1,142 @@
+import { assert, cli, errorOf } from './helpers.js';
+import { checkProof, compilePl, loadText, run, writePl } from '../src/index.js';
+import { loadInputs } from '../src/formats.js';
+
+// The output of a Prolog program, and its proof checked.
+function output(text) {
+  const loaded = compilePl([[text, 'test.pl']]);
+  const result = run(loaded.program, { proof: true, maxIterations: 100000 });
+  assert.equal(checkProof(loaded.program, result.proof).valid, true);
+  return writePl(result, loaded);
+}
+
+const failure = (text) => errorOf(() => output(text));
+
+export const tests = {
+  'a Prolog program compiles to a checked LS program and writes its answers as Prolog'() {
+    const text = 'human(socrates).\nmortal(Person) :- human(Person).\n?- mortal(Who).\n?- why.\n?- check(mortal(socrates)).\n?- check(mortal(zeus)).\n';
+    const loaded = compilePl([[text, 'socrates.pl']]);
+    assert.equal(loaded.kind, 'pl');
+    assert.equal(output(text), '% Answer 1\nmortal(socrates).\n\n% Goal check 2\ncheck_result(2, true).\n\n% Goal check 3\ncheck_result(3, false).\n');
+    assert.deepEqual(run(loadText(loaded.text)).answers, run(loaded.program).answers);
+    assert.equal(output('p(1).\nq(X) :- p(X).\n'), 'q(1).\n');
+  },
+
+  'answers with built-ins or anonymous variables are bindings, one per line'() {
+    assert.equal(output('score(ada, 7).\nscore(bea, 4).\n?- score(P, S), S > 5.\n?- score(_, 9).\n'),
+      '% Answer 1\nanswer(1, [\n    binding("P", ada),\n    binding("S", 7)\n]).\n\n% Answer 2\nno_answer(2).\n');
+    assert.equal(output('p(a, b).\n?- p(X, _Hidden), X = a.\n'), '% Answer 1\nanswer(1, [\n    binding("X", a)\n]).\n');
+    assert.equal(output('p(a, b).\n?- p(X, _Hidden).\n'), '% Answer 1\np(a, b).\n');
+  },
+
+  'operators follow the ISO priorities and a minus makes a negative number'() {
+    const values = output('?- A is -2^2, B is 2 ** -2, C is 2 ^ 3 ^ 2, D is 7 - 2 - 1, E is - 3 + 1.\n');
+    assert.match(values, /binding\("A", -4\)/);
+    assert.match(values, /binding\("B", 0\.25\)/);
+    assert.match(values, /binding\("C", 512\)/);
+    assert.match(values, /binding\("D", 4\)/);
+    assert.match(values, /binding\("E", -2\)/);
+    assert.match(failure('?- X is 2 ** 3 ** 2.\n'), /\*\* needs parentheses/);
+    assert.match(failure('p(X = Y).\n'), /= is a goal, not a term/);
+  },
+
+  'arithmetic keeps integers exact and checks the types ISO checks'() {
+    const values = output('?- A is 7 // -2, B is 7 rem -2, C is -7 div 2, D is -7 mod 2, E is round(-2.5), F is 1 / 4, G is 2 ^ 100, H is sign(-2.5).\n');
+    for (const [name, value] of [['A', '-3'], ['B', '1'], ['C', '-4'], ['D', '1'], ['E', '-2'], ['F', '0.25'], ['G', '1267650600228229401496703205376'], ['H', '-1.0']]) {
+      assert.match(values, new RegExp(`binding\\("${name}", ${value.replace('.', '\\.')}\\)`), name);
+    }
+    assert.match(output('?- X = 1 + 2, Y is X * 3.\n'), /binding\("Y", 9\)/);
+    assert.match(output('?- X is 1.0, 1 =:= X.\n?- 1 is 1.0.\n'), /binding\("X", 1\.0\)[\s\S]*no_answer\(2\)/);
+    assert.match(failure('?- X is round(3).\n'), /requires a real/);
+    assert.match(failure('?- X is 3.0 // 2.\n'), /requires integers/);
+    assert.match(failure('?- X is 2 ^ -1.\n'), /needs a real base/);
+    assert.match(failure('?- X is foo + 1.\n'), /foo\/0 is not an evaluable function/);
+    assert.match(failure('?- X is Y + 1.\n'), /unbound variable/);
+  },
+
+  'aggregates count distinct tuples and group only by the goals before them'() {
+    const text = 'p(a, 1).\np(a, 1).\np(b, 1).\nq(a).\nq(b).\ncount(X, N) :- q(X), aggregate_all(count, p(X, _), N).\n' +
+      'total(N) :- aggregate_all(sum(V), p(_, V), N).\nall(L) :- aggregate_all(list(X), p(X, _), L).\n' +
+      'least(M) :- aggregate_all(min(V), p(_, V), M).\nnone(M) :- aggregate_all(max(V), p(zed, V), M).\n' +
+      '?- count(X, N).\n?- total(N).\n?- all(L).\n?- least(M).\n?- none(M).\n';
+    assert.equal(output(text), '% Answer 1\ncount(a, 1).\ncount(b, 1).\n\n% Answer 2\ntotal(2).\n\n% Answer 3\nall([a, b]).\n\n% Answer 4\nleast(1).\n\n% Answer 5\nno_answer(5).\n');
+    assert.match(failure('?- aggregate_all(list(Y), p(X), L).\n'), /must bind every variable of its template/);
+  },
+
+  'negation is decided once its goal is complete'() {
+    assert.equal(output('bird(tweety).\nbird(pingu).\npenguin(pingu).\nflies(X) :- bird(X), \\+ penguin(X).\n?- flies(X).\n'),
+      '% Answer 1\nflies(tweety).\n');
+    assert.match(failure('p(X) :- q(X), \\+ (r(X), s(X)).\n'), /negates one goal/);
+  },
+
+  'recursive demand-driven predicates are answered once per call'() {
+    const fibonacci = ':- table fib/2.\nfib(0, 0).\nfib(1, 1).\nfib(N, F) :- N > 1, A is N - 1, fib(A, X), B is N - 2, fib(B, Y), F is X + Y.\n?- fib(90, F).\n';
+    assert.equal(output(fibonacci), '% Answer 1\nfib(90, 2880067194370816120).\n');
+    assert.match(compilePl([[fibonacci, 'fib.pl']]).text, /\$pl:call:fib\/2:bf/);
+    const lists = 'append([], L, L).\nappend([H | T], L, [H | R]) :- append(T, L, R).\n?- append(X, Y, [a, b]).\n';
+    assert.equal(output(lists).split('\n').slice(1).filter(Boolean).sort().join('\n'), 'append([], [a, b], [a, b]).\nappend([a, b], [], [a, b]).\nappend([a], [b], [a, b]).');
+    assert.match(failure('p(X, Y) :- q(X).\nq(1).\n?- p(1, Y).\n'), /not ground/);
+  },
+
+  'a long chain of demands costs each new fact one lookup'() {
+    const chain = (n) => run(compilePl([[`:- table fib/2.\nfib(0, 0).\nfib(1, 1).\nfib(N, F) :- N > 1, A is N - 1, fib(A, X), B is N - 2, fib(B, Y), F is X + Y.\n?- fib(${n}, F).\n`, 'fib.pl']]).program,
+      { maxIterations: 100000 }).stats.inferences;
+    const [short, long] = [chain(500), chain(2000)];
+    assert.ok(long < 5 * short, `${short} ${long}`);
+  },
+
+  'a negation over a predicate another rule demands gets its own demands'() {
+    // works/2 is recursive over a cycle of dependencies, which a search
+    // would follow forever; broken/1 negates it, and fixed/1 demands it
+    // after broken/1.
+    const text = ':- table works/2.\nmember(X, [X | _]).\nmember(X, [_ | T]) :- member(X, T).\nroot(c).\nnode(a).\nnode(b).\nnode(c).\nnode(d).\n' +
+      'dep(a, b).\ndep(b, a).\ndep(b, c).\ndep(d, e).\nrepair([e]).\nworks(X, _Plan) :- root(X).\nworks(X, Plan) :- member(X, Plan).\n' +
+      'works(X, Plan) :- dep(X, Y), works(Y, Plan).\nbroken(X) :- node(X), \\+ works(X, []).\nfixed(X) :- repair(P), broken(X), works(X, P).\n?- broken(X).\n?- fixed(X).\n';
+    assert.equal(output(text), '% Answer 1\nbroken(d).\n\n% Answer 2\nfixed(d).\n');
+    assert.match(compilePl([[text, 'works.pl']]).text, /\$pl:ctx1:works/);
+  },
+
+  'a negation over a demand its caller derives is searched instead'() {
+    const text = 'member(X, [X | _]).\nmember(X, [_ | T]) :- member(X, T).\nedge(a, b).\nedge(b, c).\nedge(c, a).\n' +
+      'path(X, X, _, [X]).\npath(X, Y, Seen, [X | P]) :- edge(X, Z), \\+ member(Z, Seen), path(Z, Y, [Z | Seen], P).\n?- path(a, c, [a], P).\n';
+    assert.equal(output(text), '% Answer 1\npath(a, c, [a], [a, b, c]).\n');
+    assert.doesNotMatch(compilePl([[text, 'path.pl']]).text, /\$pl:call:member/);
+  },
+
+  'fresh/1 makes one witness per binding of the head, which a proof certifies'() {
+    assert.equal(output('registered(ada).\nregistered(bea).\nticket(P, T) :- registered(P), fresh(T).\n?- ticket(P, T).\n'),
+      "% Answer 1\nticket(ada, skolem(3, 'T', [ada])).\nticket(bea, skolem(3, 'T', [bea])).\n");
+    assert.match(failure('p(X, W) :- q(X), fresh(W), r(X).\n'), /fresh\/1 must be the last goal/);
+  },
+
+  // atom_length/2 is not built in here: like call/1, an ordinary predicate.
+  'strings, atoms and LS names keep apart'() {
+    const values = output('call(ada).\nrule(implies(a, b)).\n?- call(X).\n?- rule(R).\n?- X = "café", string_length(X, N), string_concat(X, "!", Y).\n?- atom_length(\'café\', M).\n?- \'[]\' = [].\n?- ada @< bea.\n');
+    assert.match(values, /^call\(ada\)\.$/m);
+    assert.match(values, /^rule\(implies\(a, b\)\)\.$/m);
+    assert.match(values, /binding\("X", "café"\),\n    binding\("N", 4\),\n    binding\("Y", "café!"\)/);
+    assert.match(values, /% Answer 4\nno_answer\(4\)\./);
+    assert.match(values, /% Answer 5\nanswer\(5, \[\]\)\./);
+    assert.match(values, /% Answer 6\nanswer\(6, \[\]\)\./);
+    assert.match(failure('?- "a" @< b.\n'), /two atoms or two strings/);
+  },
+
+  'syntax outside the subset is rejected with its reason'() {
+    assert.match(failure('p :- q, !.\n'), /cut is not supported/);
+    assert.match(failure('p :- q ; r.\n'), /disjunction and if-then-else are not supported/);
+    assert.match(failure(':- dynamic p/1.\n'), /only table directives/);
+    assert.match(failure('p :- X.\n'), /a variable is not a goal/);
+    assert.match(failure('p([a | b]).\n'), /must end with \[\] or a variable/);
+    assert.match(failure('is(1, 2).\n'), /is\/2 is built in/);
+    assert.match(failure('p(0x1F).\n'), /only decimal numbers/);
+    assert.match(failure('?- why.\n'), /needs an ordinary query before it/);
+  },
+
+  'the command line runs .pl files, with RDF data as rdf/4 facts, and writes Prolog only for them'() {
+    const loaded = loadInputs([['name(S, N) :- rdf(S, iri(\'http://e/name\'), literal(N, _), default_graph).\n?- name(S, N).\n', 'names.pl'],
+      ['<http://e/a> <http://e/name> "Ada" .\n', 'names.ttl']]);
+    assert.equal(writePl(run(loaded.program), loaded), "% Answer 1\nname(iri('http://e/a'), 'Ada').\n");
+    assert.match(errorOf(() => loadInputs([['p.', 'x.pl'], ['fact(p)', 'x.js']])), /a Prolog run takes \.pl files/);
+    assert.match(cli(['--to', 'pl', 'examples/socrates.js']).stderr, /answers of a Prolog run/);
+  },
+};

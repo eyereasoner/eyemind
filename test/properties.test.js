@@ -898,7 +898,9 @@ implies(implied_by(H, B), backward_rule(H, B))`);
       assert.deepEqual([...new Set(result.answers)].sort(), expected, source);
       const plain = run(loaded, { goals });
       assert.deepEqual([...new Set(plain.answers)].sort(), expected, source);
-      assert.deepEqual(plain.stats, result.stats, source);
+      // A semi-naive join can start from a later goal's new facts, which a
+      // proof's search does not, so only the inferences counted may differ.
+      assert.deepEqual({ ...plain.stats, inferences: 0 }, { ...result.stats, inferences: 0 }, source);
       const report = checkProof(loaded, result.proof, { goals });
       assert.ok(report.valid, `${JSON.stringify(report.failures)}\n${source}`);
       // A check establishes that the claims are every answer, which the

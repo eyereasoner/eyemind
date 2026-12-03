@@ -1,5 +1,5 @@
 // The inputs of a run in other formats than Logic Script, and its output as
-// RDF, N3, Logical English or Logisch Nederlands.
+// RDF, N3, Logical English, Logisch Nederlands or Prolog.
 //
 // A file's extension says what it holds:
 //
@@ -17,6 +17,7 @@
 //   .ru                      a SPARQL Update request over the RDF inputs
 //   .le                      Logical English, compiled to LS
 //   .ln                      Logisch Nederlands, compiled to LS
+//   .pl                      Prolog, compiled to LS
 //
 // The odrl option adds the snapshot profile's validation and evaluation LS
 // to one Turtle input. Its vocabulary alone never enables the evaluator.
@@ -37,11 +38,12 @@ import { sparqlUpdate } from './sparql-update.js';
 import { checkOdrlInput, compileOdrl } from './odrl.js';
 import { compileRdfLogic, messageReasoner, RDF_PROFILES, shaclIn as shaclInPatterns, shaclOut as shaclOutPatterns } from './rdf-logic.js';
 import { compileLe, compileLn, writeLe } from './le.js';
+import { compilePl, writePl } from './pl.js';
 import { write } from './writer.js';
 import { isRdfMessageLog, parseRdfMessages } from './messages.js';
 import { isJellyMessages } from './jelly.js';
 
-export const OUTPUT_FORMATS = ['eyemind', 'turtle', 'trig', 'n-triples', 'n-quads', 'rdf-xml', 'json-ld', 'jelly', 'n3', 'le', 'ln', ...RESULT_FORMATS];
+export const OUTPUT_FORMATS = ['eyemind', 'turtle', 'trig', 'n-triples', 'n-quads', 'rdf-xml', 'json-ld', 'jelly', 'n3', 'le', 'ln', 'pl', ...RESULT_FORMATS];
 export { RDF_PROFILES };
 
 // What a file holds, including a SPARQL Update request in a .ru file.
@@ -53,6 +55,7 @@ export function inputKind(name) {
   if (/\.ru$/i.test(name)) return 'sparql-update';
   if (/\.le$/i.test(name)) return 'le';
   if (/\.ln$/i.test(name)) return 'ln';
+  if (/\.pl$/i.test(name)) return 'pl';
   return 'js';
 }
 
@@ -206,6 +209,14 @@ function load(inputs, io, { base = null, messageInputs = null, srlContext = null
     const compile = controlled === 'ln' ? compileLn : compileLe;
     return compile(inputs.filter((_, k) => kinds[k] === controlled), io, { data: data.quads, source });
   }
+  if (kinds.includes('pl')) {
+    if (kinds.some((kind) => kind !== 'pl' && kind !== 'rdf') || odrl || profiles.length) {
+      throw new EyemindError('a Prolog run takes .pl files, and RDF data for its rdf/4 facts, without RDF logic switches or other input formats');
+    }
+    const data = graphs('a Prolog run reads an RDF Message Log one message at a time, with --stream-messages');
+    const source = inputs.filter((_, k) => kinds[k] === 'rdf').map(([, name]) => name).join(', ');
+    return compilePl(inputs.filter((_, k) => kinds[k] === 'pl'), io, { data: data.quads, source });
+  }
   if (kinds.includes('sparql')) {
     if (kinds.filter((k) => k === 'sparql').length > 1 || kinds.some((k) => k !== 'sparql' && k !== 'rdf')) {
       throw new EyemindError('a SPARQL query run takes one .rq query, and RDF data for its dataset');
@@ -331,10 +342,10 @@ function importResolver(io) {
   };
 }
 
-// Default output: LE for LE, N3 for N3, Turtle for SRL and the RDF logic
+// Default output: LE for LE, Prolog for Prolog, N3 for N3, Turtle for SRL and the RDF logic
 // extensions, a SPARQL query's own, TriG for Update, and eyemind's own text for LS.
 // A SPARQL query's own: SPARQL JSON results, or Turtle for CONSTRUCT and DESCRIBE.
-export const defaultFormat = (kind) => RDF_PROFILES.includes(kind) ? 'turtle' : ({ le: 'le', ln: 'ln', n3: 'n3', srl: 'turtle', odrl: 'turtle', sparql: 'sparql', 'sparql-update': 'trig' })[kind] ?? 'eyemind';
+export const defaultFormat = (kind) => RDF_PROFILES.includes(kind) ? 'turtle' : ({ le: 'le', ln: 'ln', pl: 'pl', n3: 'n3', srl: 'turtle', odrl: 'turtle', sparql: 'sparql', 'sparql-update': 'trig' })[kind] ?? 'eyemind';
 
 export function writeUpdateDataset({ quads, namedGraphs, prefixes }, { format = 'trig', blankNodePrefix = '' } = {}) {
   const populated = new Set(quads.map((quad) => write(quad[3])));
@@ -352,6 +363,10 @@ export function writeConclusions(loaded, result, { format, all = false, blankNod
     const language = format === 'ln' ? 'Logisch Nederlands' : 'Logical English';
     if (loaded.kind !== format) throw new EyemindError(`--to ${format} writes the answers of a ${language} run`);
     return writeLe(result, loaded);
+  }
+  if (format === 'pl') {
+    if (loaded.kind !== 'pl') throw new EyemindError('--to pl writes the answers of a Prolog run');
+    return writePl(result, loaded);
   }
   if (format === 'n3') {
     if (loaded.kind !== 'n3') throw new EyemindError('--to n3 writes the conclusions of an N3 run');
