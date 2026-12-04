@@ -9,6 +9,16 @@
 For the observations [2, 4, 4, 4, 5, 5, 7, 9], what are the count, the mean,
 the population variance and the population standard deviation?
 
+## Historical background
+
+Karl Pearson first used the term "standard deviation" in writing in 1894,
+after using it in lectures; it replaced earlier names such as Gauss's
+"mean error". The observations here are the worked example of the
+Wikipedia article on standard deviation: eight values with mean 5,
+population variance 4 and standard deviation 2, the same results the
+tabled folds compute.
+[Standard deviation](https://en.wikipedia.org/wiki/Standard_deviation)
+
 ## What we tell eyemind
 
 `sum/2` and `squared_error_sum/3` fold the list of floats, and the population

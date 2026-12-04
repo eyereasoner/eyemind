@@ -12,6 +12,18 @@ Who descends from Ann along a chain of three parent links?
 
 ---
 
+## Historical background
+
+Reasoning backward from a goal goes back to Robert Kowalski's "Predicate
+Logic as a Programming Language" (Edinburgh memo, 1973; IFIP Congress,
+1974). In it, a goal is reduced to subgoals by a clause whose head matches,
+a rule that Maarten van Emden later named SLD resolution. The `<=` rules
+here are read that way: the question about ancestors becomes a question
+about a parent and then a smaller ancestor question.
+[SLD resolution, Wikipedia](https://en.wikipedia.org/wiki/SLD_resolution)
+
+---
+
 ## What the program says
 
 `family-recursion-n3.n3`:

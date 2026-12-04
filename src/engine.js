@@ -3,12 +3,12 @@ import { PRIMITIVE_KEYS, STATE_TESTS, primitive } from './builtins.js';
 import { Reliance, Settler, Unsettled, markUsed } from './closure.js';
 import { freshClause, matchHead, renaming, text, variant } from './common.js';
 import { goalTerm, subgoals } from './goals.js';
-import { callQuestions, replayer } from './fidelity.js';
+import { callQuestions, replayTables, replayer } from './fidelity.js';
 import { INSPECTION_KEYS } from './inspection.js';
 import { checkRendered, clauseDisplay, renderProof } from './proof.js';
 import { CONTROL_KEYS, Program } from './program.js';
 import {
-  Env, EyemindError, Struct, Var, conjunction, copyResolved, deref, flattenConjunction, freshTerm,
+  Env, EyemindError, Struct, Var, compareTerms, compareText, conjunction, copyResolved, deref, flattenConjunction, freshTerm,
   identity, indexKey, isAnonymous, isCallable, isGround, isGroundButAnonymous, isTerm, key, keyArity, listFromItems,
   match, sortCollected, TermIds, unify, variables,
 } from './terms.js';
@@ -18,10 +18,22 @@ const BUILTIN = 'builtin';
 const CONTROL = 'control';
 const ABSENT = 'absent';
 const COLLECTED = 'collected';
+const TABLED = 'tabled';
 
 // Programs compiled from RDF, N3 and SPARQL 1.2 RL run longer than eyemind's
 // defaults allow.
 export const COMPILED_LIMITS = { maxDepth: 1000000, maxIterations: 100000, maxInferences: 1000000000 };
+
+// A table's answers in the standard order, and among answers equal in it,
+// such as 0.0 and -0.0, by their canonical text.
+function sortTable(table) {
+  table.nodes.sort((a, b) => compareTerms(a.goal, b.goal) || compareText(text(a.goal), text(b.goal)));
+}
+
+function complete(table) {
+  table.complete = true;
+  sortTable(table);
+}
 
 // One proof step: a goal, how it was justified, and the steps it used.
 export class Node {
@@ -323,6 +335,17 @@ export class Solver {
     this.rules = new Map();
     this.ruleKeys = new Map();
     this.maxInferences = options.maxInferences || 1000000;
+    // The tables of calls to tabled relations, by call up to renaming, and
+    // those still being made, innermost last; lowest is the position of the
+    // lowest such table the current evaluation consulted.
+    this.tables = new Map();
+    this.tableStack = [];
+    this.lowest = Infinity;
+    this.bypass = null;
+    // Answers gained by any table, and the position from which tables are
+    // made for a negation or collection, which needs them complete.
+    this.gained = 0;
+    this.base = 0;
   }
 
   // Proof nodes are recorded only when a proof is asked for. Without one,
@@ -439,10 +462,14 @@ export class Solver {
       if (!isGroundButAnonymous(goal.args[0], env)) throw unboundNegation(goal, env);
       const mark = env.mark();
       const iterator = this.solve([goal.args[0]], env, frame.depth + 1);
+      const base = this.base;
       let absent;
       try {
+        // A negation decides on complete tables only.
+        this.base = this.tableStack.length;
         absent = iterator.next().done;
       } finally {
+        this.base = base;
         iterator.return();
         env.undo(mark);
       }
@@ -454,16 +481,23 @@ export class Solver {
       const scoped = [];
       const uses = recording ? new Set() : null;
       const mark = env.mark();
-      for (const [answerEnv, nodes] of this.solve([goal.args[1]], env, frame.depth + 1)) {
-        this.serial++;
-        const names = new Map();
-        items.push(freshTerm(copyResolved(goal.args[0], answerEnv), `collection${this.serial}`, names));
-        if (this.program.inspectionEnabled && names.size) {
-          for (const name of scopedVariables(nodes, answerEnv).keys()) {
-            if (names.has(name)) scoped.push(names.get(name));
+      const base = this.base;
+      // A collection gathers from complete tables only.
+      this.base = this.tableStack.length;
+      try {
+        for (const [answerEnv, nodes] of this.solve([goal.args[1]], env, frame.depth + 1)) {
+          this.serial++;
+          const names = new Map();
+          items.push(freshTerm(copyResolved(goal.args[0], answerEnv), `collection${this.serial}`, names));
+          if (this.program.inspectionEnabled && names.size) {
+            for (const name of scopedVariables(nodes, answerEnv).keys()) {
+              if (names.has(name)) scoped.push(names.get(name));
+            }
           }
+          if (recording) clausesUsed(nodes, uses);
         }
-        if (recording) clausesUsed(nodes, uses);
+      } finally {
+        this.base = base;
       }
       env.undo(mark);
       if (!unify(goal.args[2], listFromItems(goalKey === 'findall/3' ? items : sortCollected(items)), env)) {
@@ -483,6 +517,8 @@ export class Solver {
       return this.childFrame(frame, [goal.args[0]], this.controlPending(goal, cut), frame.depth + 1);
     } else if (PRIMITIVE_KEYS.has(goalKey)) {
       point = new Point('primitive', frame, env.mark(), goal, { iterator: primitive(goal, env) });
+    } else if (this.program.tabled.has(goalKey) && !this.expanding(goal)) {
+      point = new Point('resolve', frame, env.mark(), goal, { facts: this.table(goal, env, frame.depth).nodes });
     } else if (windowed && this.window[frame.index] !== null) {
       const [start, stop, withClauses] = this.window[frame.index];
       point = new Point('resolve', frame, env.mark(), goal, {
@@ -503,6 +539,103 @@ export class Solver {
     if (next === null) return null;
     if (point.kind === 'primitive' || point.position < point.count()) choices.push(point);
     return next;
+  }
+
+  // Whether a goal is the call a table is being made for, which is expanded
+  // against the program rather than answered from its own table.
+  expanding(goal) {
+    if (goal !== this.bypass) return false;
+    this.bypass = null;
+    return true;
+  }
+
+  // The table of a call to a tabled relation (SPEC Section 8.1): every
+  // answer of the call in the least model, once each, ground, in the
+  // standard order. A call that met tables still being made below it
+  // returns its answers so far, and the lowest of those tables, which made
+  // it, evaluates it again; a call that met none below it evaluates itself
+  // and the tables made above it until none gains an answer, and they are
+  // then complete. A ground call has no answer but itself, so it is complete
+  // once it has that answer: a table that would evaluate itself again is
+  // left to the nearest ground call below it, which stops as soon as it is
+  // answered and drops the tables it made, though they could go on forever.
+  // Each answer keeps the derivation that first found it.
+  table(goal, env, depth) {
+    const call = copyResolved(goal, env);
+    const callKey = variant(call, true);
+    let table = this.tables.get(callKey);
+    if (table !== undefined) {
+      if (!table.complete && table.index < this.base) {
+        throw new EyemindError(`a negation or collection needs the table of ${write(call, null, new Lettering())}, ` +
+                               'which a ground tabled call is still making');
+      }
+      if (!table.complete) this.lowest = Math.min(this.lowest, table.index);
+      return table;
+    }
+    table = { call, ground: isGround(call), nodes: [], ids: new Set(), complete: false, index: this.tableStack.length };
+    this.tables.set(callKey, table);
+    this.tableStack.push(table);
+    const outer = this.lowest;
+    const stack = this.tableStack;
+    try {
+      this.lowest = Infinity;
+      let gained = this.gained;
+      this.evaluate(table, depth);
+      if (this.lowest !== Infinity && this.lowest >= table.index && !(table.ground && table.nodes.length)) {
+        let below = table.index - 1;
+        while (below >= this.base && !(stack[below].ground && !stack[below].nodes.length)) below--;
+        if (below >= this.base) this.lowest = below;
+      }
+      while (this.lowest >= table.index) {
+        // Without a table still being made, one evaluation found every answer.
+        if (this.lowest === Infinity || this.gained === gained || (table.ground && table.nodes.length)) {
+          for (const member of stack.splice(table.index + 1)) this.tables.delete(variant(member.call, true));
+          for (const member of stack.splice(table.index)) complete(member);
+          this.lowest = outer;
+          return table;
+        }
+        // Each evaluation reads the tables in the order they will have.
+        for (let i = table.index; i < stack.length; i++) sortTable(stack[i]);
+        this.lowest = Infinity;
+        gained = this.gained;
+        for (let i = table.index; i < stack.length && !(table.ground && table.nodes.length); i++) this.evaluate(stack[i], depth);
+      }
+      this.lowest = Math.min(outer, this.lowest);
+      return table;
+    } catch (error) {
+      // A table an error interrupted is not kept, nor any made above it.
+      for (const member of stack.splice(table.index)) this.tables.delete(variant(member.call, true));
+      this.lowest = outer;
+      throw error;
+    }
+  }
+
+  // Expand a table's call once against the program, its inner calls
+  // answered by their tables as they stand, counting each answer it gains.
+  evaluate(table, depth) {
+    const call = freshTerm(table.call, `table${++this.serial}`);
+    this.bypass = call;
+    for (const [answerEnv, nodes] of this.solve([call], new Env(), depth + 1)) {
+      const answer = copyResolved(call, answerEnv);
+      if (!isGround(answer)) {
+        const lettering = new Lettering();
+        throw new EyemindError(`the tabled call ${write(table.call, null, lettering)} has an answer that is not ground: ` +
+                               `${write(answer, null, lettering)}; a tabled relation's answers bind every argument`);
+      }
+      const answerId = this.factKey(answer);
+      if (table.ids.has(answerId)) continue;
+      table.ids.add(answerId);
+      let node;
+      if (this.recording) {
+        node = resolveNode(nodes[0], answerEnv);
+        node.final = true;
+      } else {
+        node = new Node(answer, TABLED);
+      }
+      table.nodes.push(node);
+      this.gained++;
+    }
+    this.bypass = null;
   }
 
   candidates(goal, env, goalKey) {
@@ -541,6 +674,7 @@ export class Solver {
       if (!original) continue;
       const rule = Object.create(original);
       rule.instance = { bindings, children, generic };
+      if (this.tables.size) this.tables.clear();
       let instances = this.rules.get(ruleId);
       if (instances === undefined) this.rules.set(ruleId, instances = []);
       instances.push(rule);
@@ -550,6 +684,8 @@ export class Solver {
   }
 
   addFact(goalKey, node) {
+    // A table answers from the facts derived so far.
+    if (this.tables.size) this.tables.clear();
     if (node.generic) this.genericPredicates.add(goalKey);
     let facts = this.facts.get(goalKey);
     if (facts === undefined) {
@@ -740,7 +876,8 @@ export class Solver {
       if (PRIMITIVE_KEYS.has(goalKey) || INSPECTION_KEYS.has(goalKey) || goalKey === 'not/1' || goalKey === 'findall/3' ||
           goalKey === 'findall_sorted/3') {
         keys.push(null);
-      } else if (CONTROL_KEYS.has(goalKey) || (this.program.groups.get(goalKey) || []).some((item) => item.body.length)) {
+      } else if (CONTROL_KEYS.has(goalKey) || this.program.tabled.has(goalKey) ||
+                 (this.program.groups.get(goalKey) || []).some((item) => item.body.length)) {
         if (this.fixed(goal)) {
           keys.push(null);
           continue;
@@ -1364,7 +1501,9 @@ function skolemTerms(clause, head, unresolved, env, context = null) {
 // every inner call by its own table, so the tables cost what the searches
 // did; and the listings of derived facts those searches consult. Every listed
 // fact must replay its recorded firing, which consults further tables for its
-// negations and collections. firings are the nodes of a halted run's claims,
+// negations and collections. A tabled call's table is the run's own, and
+// every answer of one the searches consult replays the derivation that
+// first found it. firings are the nodes of a halted run's claims,
 // which are replayed instead. What the certificate cannot establish is left
 // out, and checking the proof then fails; an invalid one is an error, since a
 // proof must not hide it.
@@ -1380,11 +1519,29 @@ function certify(solver, questions, firings) {
   const limit = Math.min(solver.maxInferences, 500000);
   const callKeyOf = (call) => variant(call, true);
   let recorded = null;
+  // The nodes of the answers of tabled calls, whose steps their replays follow.
+  const tabled = [];
   const settler = new Settler(program, {
     answers(call) {
       const callKey = callKeyOf(call);
       if (computed.has(callKey)) return computed.get(callKey);
       if (!met.has(callKey)) met.set(callKey, met.size);
+      // A tabled call is answered by the run's table, made complete here if
+      // the run did not make it; the check closes it and replays its answers.
+      if (program.tabled.has(key(call))) {
+        let table;
+        try {
+          table = solver.table(call, new Env(), 0);
+        } catch (error) {
+          if (error instanceof EyemindError) throw new Unsettled();
+          throw error;
+        }
+        tabled.push(...table.nodes);
+        recorded = null;
+        const answers = table.nodes.map((node) => node.goal);
+        computed.set(callKey, answers);
+        return answers;
+      }
       // A search that met its own call again would not have finished, and
       // one that keeps meeting new calls is cut off.
       if (open.has(callKey) || ++budget > limit) throw new Unsettled();
@@ -1464,7 +1621,7 @@ function certify(solver, questions, firings) {
   const stepOf = (goal) => {
     if (recorded === null) {
       recorded = new Map();
-      const pending = [...[...listed.values()].flat(), ...firings];
+      const pending = [...[...listed.values()].flat(), ...firings, ...tabled];
       while (pending.length) {
         const node = pending.pop();
         const goalText = text(node.goal);
@@ -1493,11 +1650,13 @@ function certify(solver, questions, firings) {
     }
   }
   for (const node of firings) attempt(() => replays(node.goal));
+  replayTables(program, settler, used, (answer) => attempt(() => replays.answer(answer)));
   return {
     // Tables in the order their calls were first met.
     tables: [...settler.tables].filter(([callKey]) => used.tables.has(callKey))
       .sort(([a], [b]) => met.get(a) - met.get(b)).map(([, entry]) => [entry.call, entry.answers]),
     listings: [...settler.listings.keys()].filter((goalKey) => used.listings.has(goalKey)).map((goalKey) => [goalKey, listed.get(goalKey)]),
+    tabled,
     followed,
   };
 }

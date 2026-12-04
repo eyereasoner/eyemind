@@ -12,6 +12,19 @@ Which components inherit a severe vulnerability, and which are safe to deploy?
 
 ---
 
+## Historical background
+
+The Common Vulnerabilities and Exposures (CVE) list, operated by the MITRE
+Corporation, was launched for the public in September 1999. In logic
+programming, a program with negation is stratified when its predicates can
+be numbered so that a predicate defined through a negated one gets a higher
+number; stratified negation has a very effective operational semantics. The
+rules here follow that order: which components are critical is settled
+first, and only then does `NOT` decide which are safe to deploy.
+[Common Vulnerabilities and Exposures](https://en.wikipedia.org/wiki/Common_Vulnerabilities_and_Exposures) · [Stratification in logic](https://en.wikipedia.org/wiki/Stratification_(mathematics))
+
+---
+
 ## What the program says
 
 `deployment-srl.srl`:

@@ -17,6 +17,19 @@ answer that shows its arithmetic.
 
 ---
 
+## Historical background
+
+The leap-year rule used here comes from the Gregorian calendar, which went
+into effect in October 1582 following Pope Gregory XIII's bull *Inter
+gravissimas*. Every year divisible by four is a leap year, except years
+divisible by 100 but not by 400, so 1900 was not a leap year and 2000 was.
+Countries adopted it at different times; Britain and its empire did so in
+1752. The program applies the same rule when it turns dates into day
+numbers.
+[Gregorian calendar, Wikipedia](https://en.wikipedia.org/wiki/Gregorian_calendar)
+
+---
+
 ## What we tell eyemind
 
 Two facts: a birth date, and the date we ask about. Writing the date down

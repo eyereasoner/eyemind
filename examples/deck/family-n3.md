@@ -17,6 +17,18 @@ it compiles.
 
 ---
 
+## Historical background
+
+Notation3 was described in a W3C Team Submission by Tim Berners-Lee and Dan
+Connolly as "a compact and readable alternative to RDF's XML syntax". It
+goes beyond RDF with variables, logical implication and functional
+predicates, and with formulae, graphs quoted inside statements. The ancestry
+rules here are such implications, and `log:query` uses a quoted graph to say
+which answers to write back as N3.
+[Notation3 (N3): A readable RDF syntax, W3C Team Submission](https://www.w3.org/TeamSubmission/n3/)
+
+---
+
 ## What the N3 says
 
 ```n3

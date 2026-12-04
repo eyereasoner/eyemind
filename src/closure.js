@@ -12,13 +12,19 @@
 //
 // The order of derived facts cannot be checked this way, so a collection or
 // a once/1 whose answers rest on a listing cannot be established.
+//
+// The table of a call to a tabled relation holds its answers once each, in
+// the standard order, so its order never rests on a listing, and tables may
+// depend on themselves through it. Expansion then shows only that the tables
+// are closed; that each answer is derived without resting on itself, its
+// replay shows (fidelity.js).
 import { PRIMITIVE_KEYS, primitive } from './builtins.js';
 import { freshClause, sameVariant, text, variant } from './common.js';
 import { INSPECTION_KEYS } from './inspection.js';
 import { bucketEntries, positionIndexes } from './program.js';
 import { Lettering, write } from './writer.js';
 import {
-  Env, EyemindError, Struct, Var, copyResolved, deref, flattenConjunction, freshTerm, identity, indexKey, isCallable, isGround,
+  Env, EyemindError, Struct, Var, compareTerms, compareText, copyResolved, deref, flattenConjunction, freshTerm, identity, indexKey, isCallable, isGround,
   isGroundButAnonymous, key, keyArity, listFromItems, sortCollected, unify, variables,
 } from './terms.js';
 
@@ -44,6 +50,18 @@ export class Reliance {
     this.inner = ordered ? 1 : 0;
     this.inspected = false;
   }
+}
+
+// The answers a tabled call's expansion found as its table holds them: once
+// each, in the standard order, and among answers equal in it, such as 0.0
+// and -0.0, by their canonical text; or a message when one is not ground.
+export function tabledAnswers(found) {
+  const seen = new Map();
+  for (const answer of found) {
+    if (!isGround(answer)) return `a tabled call has an answer that is not ground: ${shown(answer)}`;
+    seen.set(identity(answer), answer);
+  }
+  return [...seen.values()].sort((a, b) => compareTerms(a, b) || compareText(text(a), text(b)));
 }
 
 // How a listing identifies a fact: a ground fact by identity, a derived
@@ -106,7 +124,7 @@ export class Settler {
   factsOnly(goalKey) {
     let facts = this.factGroups.get(goalKey);
     if (facts === undefined) {
-      facts = !this.derivedKeys.has(goalKey) &&
+      facts = !this.derivedKeys.has(goalKey) && !this.program.tabled.has(goalKey) &&
         (this.program.groups.get(goalKey) || []).every((clause) => !clause.body.length && clause.parentId === null);
       this.factGroups.set(goalKey, facts);
     }
@@ -143,7 +161,8 @@ export class Settler {
         const listings = new Set();
         for (const item of summaries) for (const goalKey of item.listings) listings.add(goalKey);
         const inspected = root.inspected || summaries.some((item) => item.inspected);
-        return { ...outcome, listings: [...listings], summaries, inspected, answers: found };
+        const tabled = summaries.some((item) => item.tabled);
+        return { ...outcome, listings: [...listings], summaries, inspected, tabled, answers: found };
       }
     }
     let unsettled = false;
@@ -174,6 +193,7 @@ export class Settler {
     }
     outcome.tables = [...tables];
     outcome.listings = [...listings];
+    outcome.tabled = outcome.tables.some((item) => this.tabledTable(item));
     const circular = this.checkDependencies(tables);
     if (circular !== null) {
       outcome.failures.push([`the call tables are circular at ${shown(circular.call)}`, circular.call]);
@@ -272,6 +292,7 @@ export class Settler {
         listings,
         inspected: members.some((node, i) => node.startsWith('t:') && entries[i].reliance?.inspected) ||
           [...children].some((child) => child.inspected),
+        tabled: tables.some((item) => this.tabledTable(item)) || [...children].some((child) => child.tabled),
         sound,
       };
       for (const node of members) summaries.set(node, result);
@@ -470,11 +491,19 @@ export class Settler {
     if (entry.checked) return entry;
     entry.checked = true;
     entry.reliance = new Reliance();
+    // A ground tabled call can have no answer but itself: a table holding
+    // just that is closed, and the answer's replay shows it holds.
+    if (this.tabledTable(callKey) && isGround(entry.call) && entry.answers.length === 1 &&
+        identity(entry.answers[0]) === identity(entry.call)) return entry;
     try {
       const call = freshTerm(entry.call, `table${++this.serial}`);
       const env = new Env();
-      const found = [];
+      let found = [];
       for (const _ of this.expand(call, env, entry.reliance)) found.push(copyResolved(call, env)); // eslint-disable-line no-unused-vars
+      if (this.tabledTable(callKey)) {
+        found = tabledAnswers(found);
+        if (typeof found === 'string') throw new EyemindError(found);
+      }
       const listed = entry.answers;
       let i = 0;
       while (i < found.length && i < listed.length && sameVariant(found[i], listed[i], true)) i++;
@@ -588,9 +617,16 @@ export class Settler {
     return null;
   }
 
-  // Check the table dependency graph once: detect a cycle, or cache in
-  // dependency order which tables have certified answer order: those
-  // independent of forward listings, and those with one distinct answer.
+  // Whether a table is that of a call to a tabled relation.
+  tabledTable(callKey) {
+    const entry = this.tables.get(callKey);
+    return entry !== undefined && this.program.tabled.has(key(entry.call));
+  }
+
+  // Check the table dependency graph once: detect a cycle that passes no
+  // table of a tabled call, or cache in dependency order which tables have
+  // certified answer order: those of tabled calls, those independent of
+  // forward listings, and those with one distinct answer.
   checkDependencies(tables) {
     const exact = this.exactness ??= new Map();
     const open = new Set();
@@ -605,14 +641,21 @@ export class Settler {
           const entry = this.tables.get(top[0]);
           // A table with at most one distinct answer has that order however
           // the facts it rests on were published.
-          exact.set(top[0], (!entry.reliance.listings.size && top[1].every((item) => exact.get(item))) ||
+          exact.set(top[0], this.tabledTable(top[0]) ||
+            (!entry.reliance.listings.size && top[1].every((item) => exact.get(item))) ||
             new Set(entry.answers.map((answer) => variant(answer, true))).size <= 1);
           open.delete(top[0]);
           stack.pop();
           continue;
         }
         const next = top[1][top[2]++];
-        if (open.has(next)) return this.tables.get(next);
+        if (open.has(next)) {
+          // A cycle through the table of a tabled call is the fixpoint that
+          // table is; any other would be a table vouching for itself.
+          const at = stack.findIndex((item) => item[0] === next);
+          if (stack.slice(at).some((item) => this.tabledTable(item[0]))) continue;
+          return this.tables.get(next);
+        }
         if (exact.has(next)) continue;
         open.add(next);
         stack.push(frame(next));

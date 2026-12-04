@@ -12,6 +12,16 @@ married to the doctor, the lawyer plays the piano, Chris is not the engineer,
 and Sandy is a patient of the violinist. Who plays the flute? The puzzle and
 its program follow Hector Levesque's slides for *Thinking as Computation*.
 
+## Historical background
+
+This puzzle comes from Hector Levesque's slides for *Thinking as
+Computation* (University of Toronto, 2011), in the chapter "Satisfying
+Constraints". There it is solved as constraint satisfaction: the variables
+are the doctor, lawyer, engineer, piano, violin and flute, each taking a
+value in {sandy, chris, pat}, and the clues are constraints. The slides
+solve such problems by generate and test, which this program follows.
+[Hector Levesque, Thinking as Computation slides](https://www.cs.toronto.edu/~hector/PublicTCSlides.pdf)
+
 ## What we tell eyemind
 
 `uniq_people/3` picks three distinct people, in each of the six orders.

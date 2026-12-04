@@ -2057,3 +2057,49 @@ conformance('a restricted rule nested in another statement is rejected', [
   ]),
   stdout([]),
 ])
+
+conformance('a tabled statement states no clause and takes no number', [
+  spec('3.4, 3.5'),
+  args('--proof program.js'),
+  file('program.js', [
+    "tabled('p', 1)",
+    'fact(q(1))',
+    'implied_by(p(X), q(X))',
+    'query(p(X))',
+  ]),
+  stdout([
+    '// Answers: each instance of a query() that holds.',
+    'p(1)',
+    '',
+    '// Steps: each derived fact and what it rests on: the clause or control that',
+    '// justifies it, the bindings and the goals it uses.',
+    'step(p(1), clause(2), {X: 1}, [q(1)])',
+    '',
+    '// Certificate: the derived facts and every answer of each call the questions make.',
+    'called(p(A), [p(1)])',
+  ]),
+])
+
+conformance('a tabled statement without an arity is rejected', [
+  spec('3.4'),
+  exit(1),
+  file('program.js', ["tabled('p')"]),
+  stdout([]),
+  stderr('nonempty'),
+])
+
+conformance('a tabled statement with a negative arity is rejected', [
+  spec('3.4'),
+  exit(1),
+  file('program.js', ["tabled('p', -1)"]),
+  stdout([]),
+  stderr('nonempty'),
+])
+
+conformance('a control cannot be tabled', [
+  spec('3.4'),
+  exit(1),
+  file('program.js', ["tabled('not', 1)"]),
+  stdout([]),
+  stderr('nonempty'),
+])

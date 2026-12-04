@@ -10,6 +10,15 @@ A sample's activity halves every 8 hours. It starts at 80 becquerels. After
 16 hours, how many half-lives have passed, how much activity remains, and by
 how much has it fallen?
 
+## Historical background
+
+The term half-life goes back to Ernest Rutherford's discovery of the
+principle in 1907, when it was called the half-life period; the shorter
+name came into use in the early 1950s. Rutherford applied the principle to
+estimate the ages of rocks from the decay of radium to lead-206. The
+example uses the same law: after each half-life, half the activity remains.
+[Half-life, Wikipedia](https://en.wikipedia.org/wiki/Half-life)
+
 ## What we tell eyemind
 
 The remaining activity is the initial activity times 0.5 to the number of

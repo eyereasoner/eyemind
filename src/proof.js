@@ -100,7 +100,8 @@ function relationPattern(goalKey) {
 // The proof document of a run's claims, opened by heading, the comment that
 // says what the claims are. certificate holds the listings, as [Key, Nodes]
 // with the nodes of each listed derived fact, the call tables, as
-// [Call, Answers], and followed, the goals whose steps its replays follow:
+// [Call, Answers], tabled, the nodes of the answers of tabled calls, and
+// followed, the goals whose steps its replays follow:
 // the steps the proof holds. firings holds the nodes of further claims to
 // replay, those of a halted run. With checkable, also what checkRendered() needs to check it
 // without reading the document back: the document and that, as a pair.
@@ -109,7 +110,7 @@ export function renderProof(program, claims, certificate, firings = [], checkabl
   const spellings = new Spellings();
   const steps = new Map();
   const seen = new Set();
-  const pending = [...certificate.listings.flatMap(([, nodes]) => nodes), ...firings].reverse();
+  const pending = [...certificate.listings.flatMap(([, nodes]) => nodes), ...firings, ...(certificate.tabled || [])].reverse();
   while (pending.length) {
     const node = pending.pop();
     const nodeId = spellings.spell(node.goal);

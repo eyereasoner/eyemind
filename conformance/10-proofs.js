@@ -1181,3 +1181,27 @@ conformance('an and in a body is used as its goals', [
     "called('r', ['r'])",
   ]),
 ])
+
+conformance('a tabled call table lists each answer once in the standard order, with a step for each', [
+  spec('10.2, 10.3'),
+  args("--proof program.js --goal \"path('a', Y)\""),
+  file('program.js', [
+    "tabled('path', 2)",
+    "fact(edge('a', 'b'), edge('b', 'a'))",
+    'implied_by(path(X, Y), [path(X, Z), edge(Z, Y)])',
+    'implied_by(path(X, Y), edge(X, Y))',
+  ]),
+  stdout([
+    '// Answers: each instance of a goal that holds.',
+    "path('a', 'a')",
+    "path('a', 'b')",
+    '',
+    '// Steps: each derived fact and what it rests on: the clause or control that',
+    '// justifies it, the bindings and the goals it uses.',
+    "step(path('a', 'a'), clause(3), {X: 'a', Y: 'a', Z: 'b'}, [path('a', 'b'), edge('b', 'a')])",
+    "step(path('a', 'b'), clause(4), {X: 'a', Y: 'b'}, [edge('a', 'b')])",
+    '',
+    '// Certificate: the derived facts and every answer of each call the questions make.',
+    "called(path('a', A), [path('a', 'a'), path('a', 'b')])",
+  ]),
+])

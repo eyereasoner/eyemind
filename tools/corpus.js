@@ -71,7 +71,7 @@ export function loadExampleInputs(entry) {
     const path = join(ROOT, file);
     return [readFileSync(path, 'utf8'), path];
   });
-  return loadInputs(inputs, nodeIO, { srlContext: entry.srlContext ?? null, odrl: entry.odrl ?? false,
+  return loadInputs(inputs, nodeIO, { srlContext: entry.srlContext ?? null, odrl: entry.odrl ?? false, tabling: entry.tabling ?? false,
     ...Object.fromEntries(RDF_PROFILES.map((p) => [p, entry[p] ?? false])) });
 }
 
@@ -98,6 +98,7 @@ export function certify(entry, program, output, limits = {}) {
 // The arguments of an example on the command line.
 export const exampleArgs = (entry) => [
   ...(entry.odrl ? ['--odrl'] : []), ...RDF_PROFILES.filter((p) => entry[p]).map((p) => '--' + p),
+  ...(entry.tabling ? ['--tabling'] : []),
   ...(entry.output === 'jelly' ? ['--to', 'jelly'] : []),
   ...(entry.stream_messages ? ['--stream-messages'] : []), ...fileArgs(entry),
 ];

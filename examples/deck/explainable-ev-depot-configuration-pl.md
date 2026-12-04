@@ -10,6 +10,18 @@ A depot has 60 kW of site power, needs charging at 22 kW, and has a ccs2
 connector and a three-phase supply. Which charger from a catalog of four
 should it buy, why do the others not fit, and what would make one fit?
 
+## Historical background
+
+Configuring equipment from a catalog against a customer's requirements is a
+classic task for rule-based systems. John McDermott of Carnegie Mellon
+University wrote R1, later called XCON, in OPS5 in 1978 to help Digital
+Equipment Corporation order its VAX computers by selecting components from
+the customer's requirements. It eventually had about 2500 rules. Here a much
+smaller catalog of chargers is checked against a depot's power, charge rate,
+connector and supply, and the failed requirements are kept as the
+explanation.
+[Xcon, Wikipedia](https://en.wikipedia.org/wiki/Xcon)
+
 ## What we tell eyemind
 
 Each failed requirement is a `blocker/3` that names what was offered and what

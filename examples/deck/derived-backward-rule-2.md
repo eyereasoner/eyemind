@@ -19,6 +19,18 @@ mortal?**
 
 ---
 
+## Historical background
+
+RDF Schema, a W3C Recommendation since 2004, states that if a class C is a
+subclass of a class C', then all instances of C are also instances of C',
+and that `rdfs:subClassOf` is transitive. The ordinary rule about kinds here
+applies that entailment to Socrates, a Human, with Human a subclass of
+Mortal. What is new is where its premises come from: two backward rules
+that another rule creates.
+[W3C, RDF Schema 1.1](https://www.w3.org/TR/rdf-schema/)
+
+---
+
 ## What we tell eyemind
 
 ```js

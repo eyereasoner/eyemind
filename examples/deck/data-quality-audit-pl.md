@@ -12,6 +12,18 @@ conflicting ones; which orders name an unknown customer, have a negative
 amount or share a key; and which records have a shape the batch does not
 allow?
 
+## Historical background
+
+Edgar F. Codd first described the relational model in 1969 and published
+it in 1970 as "A Relational Model of Data for Large Shared Data Banks". A
+relational database can state constraints that every change must keep:
+keys that tell tuples apart, and foreign keys that require each referencing
+tuple to match a tuple of another relation. Referential integrity is the
+property that all such references are valid. This audit checks the same
+kinds of condition after the fact, reporting duplicate order keys and
+orders that name an unknown customer instead of rejecting them.
+[Relational model](https://en.wikipedia.org/wiki/Relational_model) · [Referential integrity](https://en.wikipedia.org/wiki/Referential_integrity)
+
 ## What we tell eyemind
 
 Each record carries a row identifier, so two observations with the same

@@ -10,6 +10,16 @@ A low-pass filter is made from a 10 kΩ resistor and a 1 µF capacitor. Its
 time constant τ is R·C seconds, and its cutoff frequency is 1/(2πRC) hertz.
 Assuming ideal components and no load, what are τ and the cutoff?
 
+## Historical background
+
+RC and RL single-pole filters, built from a resistor with a capacitor or an
+inductor, are the oldest passive analog linear filters; George Campbell
+invented the constant k ladder filter in 1910. In an RC circuit the time
+constant is τ = RC, after which a charging capacitor reaches about 63.2% of
+its final voltage, and the cutoff frequency 1/(2πRC) is where the filter
+passes half the signal's power. The example computes both for one filter.
+[Electronic filter](https://en.wikipedia.org/wiki/Electronic_filter) · [RC circuit](https://en.wikipedia.org/wiki/RC_circuit)
+
 ## What we tell eyemind
 
 The components are floats, and `response/3` computes both values with `is`,

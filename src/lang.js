@@ -305,6 +305,7 @@ function exportsFor(io) {
     forward: (...args) => template('forward', args),
     backward: (...args) => template('backward', args),
     query: (...body) => builder.add('query', TRUE_ATOM, body.map(goalOf)),
+    tabled: (...args) => builder.add('tabled', new Struct('tabled', args.map(toTerm)), []),
     contradiction: (...body) => builder.add('contradiction', 'false', body.map(goalOf)),
     facts_from: (source) => {
       const line = builder.locate();
@@ -469,7 +470,7 @@ function lineOffset() {
 
 const AT = '__eyemind_at__';
 const SCOPE = '__eyemind_scope__';
-const STATEMENT_NAMES = ['fact', 'implies', 'implied_by', 'restricted', 'query', 'contradiction', 'facts_from'];
+const STATEMENT_NAMES = ['fact', 'implies', 'implied_by', 'restricted', 'query', 'contradiction', 'facts_from', 'tabled'];
 const STATEMENT_SET = new Set(STATEMENT_NAMES);
 const IDENTIFIER = /[A-Za-z0-9_$]/;
 // Words after which a slash starts a regular expression rather than a division.
@@ -741,7 +742,7 @@ export function loadSources(sources, io = null) {
 }
 
 // The clauses of statements that are document terms, read and never run:
-// fact, implies, implied_by and query, and facts_from({ text: ... }), given
+// fact, implies, implied_by, query and tabled, and facts_from({ text: ... }), given
 // the program line text starts on. A compiler's generated program has only
 // these; they state the clauses loadText states from the same text, without
 // the cost of compiling and running a large program as JavaScript. Null for
@@ -769,6 +770,8 @@ export function statementSources(text, first = 1) {
         builder.add('backward', args[0], [normalizeGoal(args[1])], line);
       } else if (name === 'query') {
         builder.add('query', TRUE_ATOM, args.map(normalizeGoal), line);
+      } else if (name === 'tabled') {
+        builder.add('tabled', new Struct('tabled', args), [], line);
       } else if (name === 'facts_from' && args.length === 1 && args[0] instanceof Struct && args[0].name === '.' &&
                  args[0].args[1] === EMPTY && args[0].args[0] instanceof Struct && args[0].args[0].name === '=' &&
                  args[0].args[0].args[0] === 'text' && typeof args[0].args[0].args[1] === 'string') {

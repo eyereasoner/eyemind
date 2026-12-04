@@ -11,6 +11,16 @@ scored 7, Luna 7 and Rex 10, and Luna's score is stated twice. How many
 players and team members are there, and what are the sum, the minimum and
 the maximum of the scores?
 
+## Historical background
+
+Edgar F. Codd first described the relational model in 1969. In it, the
+tuples of a relation form a mathematical set: unordered and unique. SQL
+tables depart from this, since a table may contain duplicate rows. Counts,
+sums, minima and maxima are aggregate functions that turn many values into
+one. Here the repeated score fact is one fact, as in Codd's sets, while
+equal scores of different players remain different solutions.
+[Relational model, Wikipedia](https://en.wikipedia.org/wiki/Relational_model) · [Aggregate function, Wikipedia](https://en.wikipedia.org/wiki/Aggregate_function)
+
 ## What we tell eyemind
 
 The facts list the players and scores, with `score(luna, 7)` twice, and a

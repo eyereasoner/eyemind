@@ -12,6 +12,7 @@ export const section = 'examples';
 const MANIFEST = readManifest();
 const inputs = (entry) => [
   ...(entry.odrl ? ['--odrl'] : []), ...RDF_PROFILES.filter((p) => entry[p]).map((p) => '--' + p),
+  ...(entry.tabling ? ['--tabling'] : []),
   ...sourceFiles(entry).map((file) => `examples/${file}`),
 ];
 const CHANGED = (kind) => `${kind} changed; review it, then run node tools/update-examples.js`;

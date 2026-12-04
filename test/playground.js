@@ -353,6 +353,35 @@ export const tests = [
     assert.equal(await p.marked(), 'Socrates is human.');
   }],
 
+  ['the tabling switch runs a Logical English example, proves and explains it, and survives shared links', async (page, base) => {
+    const p = driver(page);
+    await p.open(`${base}#example=reachable-number-le`);
+    assert.equal(await page.evaluate("document.getElementById('tabling').checked"), true);
+    assert.match(await page.evaluate("document.getElementById('command').textContent"), /^eyemind --tabling examples\/reachable-number-le\.le$/);
+    await p.run();
+    assert.match(await p.status(), /^Done · exit 0/);
+    assert.equal(await p.output(), readFileSync(new URL('../examples/output/reachable-number-le.le', import.meta.url), 'utf8'));
+    await p.select('mode', '--explain');
+    await p.run();
+    assert.match(await p.output(), /^3 is reachable\n    because 2 is reachable\n/m);
+    await p.select('mode', '--proof');
+    await p.run();
+    const proof = await p.output();
+    assert.match(proof, /^called\(is_reachable\(3\), \[is_reachable\(3\)\]\)$/m);
+    await p.select('mode', '--check-proof');
+    await p.type('proof-input', proof);
+    await page.evaluate("document.getElementById('share-link').click()");
+    await p.until("document.getElementById('share-url').value.includes('#state=')", 'the tabling switch and proof');
+    await p.open(await page.evaluate("document.getElementById('share-url').value"), 390, true);
+    assert.equal(await page.evaluate("document.getElementById('tabling').checked"), true);
+    await p.run();
+    assert.match(await p.output(), /verdict\('checked'\)/);
+    await p.select('mode', '');
+    await page.evaluate("document.getElementById('tabling').click()");
+    await p.run();
+    assert.match(await p.messages(), /exceeded max_inferences/);
+  }],
+
   ['Logisch Nederlands dossiers run, save Dutch answers and show Dutch explanations', async (page, base) => {
     const p = driver(page);
     await p.open(`${base}#example=mobiliteitsdossiers-ln`);

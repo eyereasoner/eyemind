@@ -11,6 +11,18 @@ Two production runs make a part whose dimension must lie between 10.0 and
 line 8 has 10.1 mm and 0.02 mm. A process counts as capable when its Cpk is
 at least 1.33. Which line is?
 
+## Historical background
+
+Walter A. Shewhart pioneered statistical process control at Bell
+Laboratories in the early 1920s and developed the control chart in 1924.
+A capability index compares a process with its specification limits:
+Cpk takes the smaller distance from the mean to a limit, in units of three
+standard deviations. A minimum of 1.33 is recommended for existing
+two-sided processes, and the Automotive Industry Action Group gives Cpk
+guidelines in its Production Part Approval Process. This example applies
+that formula and threshold to two runs.
+[Statistical process control](https://en.wikipedia.org/wiki/Statistical_process_control) · [Process capability index](https://en.wikipedia.org/wiki/Process_capability_index)
+
 ## What we tell eyemind
 
 Cpk is the nearer specification margin divided by three standard

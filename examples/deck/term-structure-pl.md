@@ -11,6 +11,16 @@ A batch holds `temperature(room, 21)`, `location(sensor, north, 3)`,
 temperature with two arguments and location with three. Which records are
 accepted, which are rejected, and what receipt does each accepted one get?
 
+## Historical background
+
+The DECsystem-10 Prolog User's Manual of the University of Edinburgh,
+dated 10 November 1982, lists `=..` among its meta-logical predicates: the
+list holds the principal functor of a term followed by its arguments, and
+either side can build the other. The predicate is called "univ", and ISO
+Prolog includes it. The rules here use it both ways, to take records apart
+and to build receipts.
+[DECsystem-10 Prolog User's Manual (1982)](https://pages.cs.wisc.edu/~fischer/cs538.s04/prolog/prolog-manual.txt) · [=../2, SWI-Prolog manual](https://www.swi-prolog.org/pldoc/man?predicate=%3D..%2F2)
+
 ## What we tell eyemind
 
 `=..` works both ways: it decomposes a record into `[Name | Arguments]`,

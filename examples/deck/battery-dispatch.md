@@ -23,6 +23,19 @@ nothing can be sold back to it. The battery loses no energy.
 
 ---
 
+## Historical background
+
+Storing energy when demand is low and releasing it when demand is high is
+an old practice of electricity grids. The first pumped storage was used in
+1907 at the Engeweiher facility in Switzerland: off-peak power pumps water
+uphill, and the water later drives turbines at peak demand. Economic
+dispatch, the choice of the lowest-cost operation that reliably serves
+demand, is the related planning problem. The battery here shifts energy
+between hours in the same way, at the lowest cost.
+[Pumped-storage hydroelectricity, Wikipedia](https://en.wikipedia.org/wiki/Pumped-storage_hydroelectricity) · [Economic dispatch, Wikipedia](https://en.wikipedia.org/wiki/Economic_dispatch)
+
+---
+
 ## What we tell eyemind
 
 The limits and the four slots are facts:

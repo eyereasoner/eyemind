@@ -148,7 +148,7 @@ export function loadMessageReasoner(inputs, io = null, options = {}) {
   }
 }
 
-function load(inputs, io, { base = null, messageInputs = null, srlContext = null, odrl = false, owl2rl = false, qudt = false, skos = false, shacl = false, messages = false, shaclIn = null, shaclOut = null, limits = {} }) {
+function load(inputs, io, { base = null, messageInputs = null, srlContext = null, odrl = false, owl2rl = false, qudt = false, skos = false, shacl = false, messages = false, shaclIn = null, shaclOut = null, limits = {}, tabling = false }) {
   const options = { owl2rl, qudt, skos, shacl }, profiles = RDF_PROFILES.filter((p) => options[p]);
   const switches = profiles.map((p) => '--' + p).join(' ');
   const kinds = inputs.map(([text, name]) => messageInputs?.has(name) ||
@@ -207,7 +207,7 @@ function load(inputs, io, { base = null, messageInputs = null, srlContext = null
     const data = graphs(`a ${language} run reads an RDF Message Log one message at a time, with --stream-messages`, true);
     const source = inputs.filter((_, k) => kinds[k] !== controlled).map(([, name]) => name).join(', ');
     const compile = controlled === 'ln' ? compileLn : compileLe;
-    return compile(inputs.filter((_, k) => kinds[k] === controlled), io, { data: data.quads, source });
+    return compile(inputs.filter((_, k) => kinds[k] === controlled), io, { data: data.quads, source, tabling });
   }
   if (kinds.includes('pl')) {
     if (kinds.some((kind) => kind !== 'pl' && kind !== 'rdf') || odrl || profiles.length) {

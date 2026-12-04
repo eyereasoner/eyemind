@@ -10,6 +10,16 @@ Ada follows Ben, Ben follows Cara, and Cara follows Ada. Every link is a
 route, and a route extends by one more link when that link ends at Ada. Who
 reaches Ada?
 
+## Historical background
+
+Datalog became a separate area around 1977, when Hervé Gallaire and Jack
+Minker organized a workshop on logic and databases; David Maier is credited
+with coining the name. Its standard example derives `path` from `edge`
+with a recursive rule, and evaluation repeats until a fixed point, so it
+always terminates. This example restricts that recursive rule to links
+that end at Ada, so it finds fewer paths through the cycle.
+[Datalog](https://en.wikipedia.org/wiki/Datalog)
+
 ## What we tell eyemind
 
 The second rule has the constant `ada` in its head, so it only extends

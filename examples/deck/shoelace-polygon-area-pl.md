@@ -11,6 +11,16 @@ A six-sided outline runs through (3, 2), (6, 2), (7, 6), (4, 6), (5, 5) and
 (X1·Y2 − Y1·X2)/2. What is the polygon's oriented area, and what happens
 when the points run the other way?
 
+## Historical background
+
+Albrecht Ludwig Friedrich Meister described the shoelace formula in 1769.
+It is also called Gauss's area formula and the surveyor's formula, and
+rests on the trapezoid formula described by Carl Friedrich Gauss and C. G.
+J. Jacobi. Its name comes from the cross-multiplication of coordinates,
+which looks like lacing a shoe; the example sums exactly those cross
+products, one pair of neighbouring points at a time.
+[Shoelace formula, Wikipedia](https://en.wikipedia.org/wiki/Shoelace_formula)
+
 ## What we tell eyemind
 
 `area/2` is tabled and walks the list: a single point closes the sum, and

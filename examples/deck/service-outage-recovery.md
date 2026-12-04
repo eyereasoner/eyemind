@@ -31,6 +31,19 @@ lowest cost?**
 
 ---
 
+## Historical background
+
+Fault tree analysis was developed in 1962 at Bell Laboratories by H. A.
+Watson, under a U.S. Air Force contract to evaluate the launch control
+system of the Minuteman I missile. A fault tree works back from an
+undesired top event through OR gates, where any input suffices, and AND
+gates, where all inputs are needed. The dependencies here have the same
+shape: checkout needs all of its services, and a service with alternative
+providers needs any one of them.
+[Fault tree analysis, Wikipedia](https://en.wikipedia.org/wiki/Fault_tree_analysis)
+
+---
+
 ## What we tell eyemind
 
 The situation, as facts (two per line where two are given):

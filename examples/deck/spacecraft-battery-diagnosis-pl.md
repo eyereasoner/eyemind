@@ -11,6 +11,17 @@ minute, with a cell imbalance of 0.19 volts, and a current of 32 amperes
 through 0.015625 ohms against 12 watts of cooling. A redundant sensor reads
 76 degrees. What is the diagnosis, and what should be done?
 
+## Historical background
+
+On 2 November 2006 NASA's Mars Global Surveyor turned to an angle that
+exposed one of its two batteries to direct sunlight. The battery
+overheated, and this ultimately led to the depletion of both batteries. The
+review board found that the spacecraft's programmed safety response did not
+make sure its orientation was thermally safe, and that procedures were
+insufficient to catch the errors. The rules here check temperature limits
+too, and recommend a response only when a redundant sensor confirms them.
+[Report reveals likely causes of Mars spacecraft loss, NASA JPL, 2007](https://www.jpl.nasa.gov/news/report-reveals-likely-causes-of-mars-spacecraft-loss/)
+
 ## What we tell eyemind
 
 Each finding compares one reading with its limit. The diagnosis needs all

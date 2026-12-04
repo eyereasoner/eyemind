@@ -12,6 +12,19 @@ Which ancestor links follow from a family chain three generations long?
 
 ---
 
+## Historical background
+
+Datalog grew out of logic programming as a separate field around a 1977
+workshop on logic and databases organized by Hervé Gallaire and Jack Minker,
+and David Maier is credited with coining its name. A common first example
+derives ancestors from parents with one rule for a direct parent and one
+that follows a chain of parents. Datalog is usually evaluated bottom-up,
+repeating the rules until nothing new follows, which is how this program
+reaches Dee three generations below Ann.
+[Datalog, Wikipedia](https://en.wikipedia.org/wiki/Datalog)
+
+---
+
 ## What the program says
 
 `family-srl.srl`:

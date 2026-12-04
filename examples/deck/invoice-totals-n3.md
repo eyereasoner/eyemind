@@ -12,6 +12,19 @@ Which invoice is large when all its recorded line amounts are added?
 
 ---
 
+## Historical background
+
+The Notation3 builtins are defined in the W3C N3 Community Group's report
+*Notation3 Builtin Functions*, edited by William Van Woensel and Patrick
+Hochstenbach; it is not a W3C Standard. There `log:collectAllIn` "collects
+all values matching a given clause and adds them to a list", within a scope
+that defaults to the current document, and `math:greaterThan` checks that
+one number is greater than another. This example combines the two with
+`math:sum` to total and classify invoices.
+[Notation3 Builtin Functions, W3C N3 Community Group](https://w3c-cg.github.io/n3Builtins/)
+
+---
+
 ## What the program says
 
 `invoice-totals-n3.n3`:

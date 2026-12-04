@@ -193,6 +193,24 @@ export const tests = {
     assert.throws(() => checkSnippets('symbolic-derivative', ["derivative('square', sub(…, …))"]), /symbolic-derivative/);
   },
 
+  'every deck tells its historical background, with sources, right after its question'() {
+    const missing = [];
+    const unsourced = [];
+    for (const { name } of readManifest()) {
+      const text = deck(name);
+      const headings = [...text.matchAll(/^## (.+)$/gm)];
+      const at = headings.findIndex((match) => ['Historical background', 'Historische achtergrond'].includes(match[1]));
+      if (at !== 1) {
+        missing.push(name);
+        continue;
+      }
+      const section = text.slice(headings[at].index, headings[at + 1]?.index ?? text.length);
+      if (!/\]\(https?:\/\/[^)]+\)/.test(section)) unsourced.push(name);
+    }
+    assert.deepEqual(missing, [], 'decks without a historical background section right after their question');
+    assert.deepEqual(unsourced, [], 'decks whose historical background links no source');
+  },
+
   'every deck links its own program artifacts and playground example'() {
     for (const entry of readManifest()) {
       const { name } = entry;
@@ -382,7 +400,8 @@ for (const entry of MANIFEST) {
     assert.ok(commands.length, 'no runnable commands');
     const files = new Map();
     const inputs = sourceFiles(entry).map((file) => `examples/${file}`);
-    const profiles = [...(entry.odrl ? ['--odrl'] : []), ...RDF_PROFILES.filter((p) => entry[p]).map((p) => '--' + p)];
+    const profiles = [...(entry.odrl ? ['--odrl'] : []), ...RDF_PROFILES.filter((p) => entry[p]).map((p) => '--' + p),
+      ...(entry.tabling ? ['--tabling'] : [])];
     const standard = new Set([[], ['--stats'], ['--proof'], ['-p'], ['--prove-and-check'], ['-c'],
       ['--check-proof', `examples/proof/${name}.js`]].map((mode) => commandKey([...mode, ...profiles, ...inputs])));
     const compiled = new Set();

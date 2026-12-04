@@ -20,6 +20,18 @@ The last two need something new: saying "not" and saying "all".
 
 ---
 
+## Historical background
+
+Negation as failure concludes that a statement is false when it cannot be
+derived; it has been part of logic programming since Planner and early
+Prolog. Keith Clark showed in 1978 that it is correct with respect to the
+program's completion, which reads the rules' "if" as "if and only if". The
+`not(...)` here works that way: Carol is allowed because no `blocked` triple
+can be derived for her.
+[Negation as failure, Wikipedia](https://en.wikipedia.org/wiki/Negation_as_failure)
+
+---
+
 ## What we tell eyemind
 
 The data is written as *triples*: subject, relation, object.

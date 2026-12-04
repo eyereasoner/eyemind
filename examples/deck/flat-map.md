@@ -21,6 +21,18 @@ property nobody uses?
 
 ---
 
+## Historical background
+
+Applying a function to every element of a list is one of the oldest list
+operations: Lisp introduced a map function called `maplist` in 1959, and in
+Common Lisp the corresponding function is `mapcar`. A flat map goes one step
+further: each element yields a list of results, and the lists are joined
+into one. This example does that with findall for each subject and append to
+join the lists in order.
+[Map (higher-order function), Wikipedia](https://en.wikipedia.org/wiki/Map_(higher-order_function))
+
+---
+
 ## What we tell eyemind
 
 ```js

@@ -32,9 +32,9 @@ goals, and keep error messages specific and user-facing text direct.
     `builtins.js`, `arith.js`, `xml.js`: primitives, arithmetic, and XML content validation and documents;
     `digest.js`: the message digests of `digest/3`, without Node.
     `inspection.js`: source rule inspection through `implies/2` and `implied_by/2` goals.
-  - `engine.js`: backward search as an explicit machine, semi-naive forward
-    rounds, Skolem terms, proof recording, making a proof's certificate,
-    unused clauses. `common.js`: renaming clauses apart, head matching and
+  - `engine.js`: backward search as an explicit machine, the tables of
+    tabled calls, semi-naive forward rounds, Skolem terms, proof recording,
+    making a proof's certificate, unused clauses. `common.js`: renaming clauses apart, head matching and
     variant tests, shared by the engine and the proof checker.
   - `proof.js`: proof rendering, reading and check reports; the checker
     never calls the engine. `closure.js`: answering calls from a proof's
@@ -287,10 +287,13 @@ very large proofs; redirect them to a file and inspect focused parts.
 - When adding an example, register it in `examples/manifest.json`, write its
   deck in `examples/deck/`, and generate its artifacts. The playground lists
   examples from the manifest.
-- When an example has relevant, documented history, add a
-  `## Historical background` section after the deck's question. Use the deck's
-  language for the heading, cite the sources, and connect the history to what
-  the example demonstrates.
+- Every deck has a `## Historical background` section after the deck's
+  question (`## Historische achtergrond` in a Dutch deck). Tell the documented
+  history of the example itself when it has one, and otherwise that of the
+  problem, the domain practice or the reasoning technique it demonstrates.
+  Cite the sources with links you have opened and checked, never from memory
+  alone, and connect the history to what the example demonstrates.
+  `test/decks.test.js` checks that the section is there.
 - Ordinary test runs only read the saved artifacts. After an intentional
   change, run `node tools/update-examples.js` and review the diff: no
   artifact should change unless intended.

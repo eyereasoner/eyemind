@@ -10,6 +10,17 @@ Milo, Luna and Rex are players, and Luna is tired. A tired player needs
 rest, and a player is ready when nothing says they need rest. Who is ready,
 and how many are?
 
+## Historical background
+
+Negation as failure could already be implemented in Planner, but its
+semantics remained an open issue until 1978, when Keith Clark showed it
+correct with respect to the completion of a program, in a paper published
+in *Logic and Data Bases*. The completion semantics is
+closely related to the closed world assumption. Prolog provides it as
+`\+/1`, which this example uses to select the players with no recorded
+need for rest.
+[Negation as failure](https://en.wikipedia.org/wiki/Negation_as_failure) · [Prolog](https://en.wikipedia.org/wiki/Prolog)
+
 ## What we tell eyemind
 
 The ready rule negates `needs/2`, and comes before the rule that derives it:

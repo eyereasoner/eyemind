@@ -15,6 +15,17 @@ The model is ideal: the inductor current never reaches zero and the
 capacitor has no internal resistance. Passing the limits says nothing about
 the stability of the control loop.
 
+## Historical background
+
+Switched-mode power supplies regulate by switching energy through
+inductors and capacitors instead of dissipating it as heat, as linear
+regulators do. Joseph E. Murphy and Francis J. Starzec of General Motors
+filed a transistor converter patent in 1959, and the Apollo Guidance
+Computer of the 1960s used early switched-mode supplies. The buck converter
+is named after its inductor, which bucks the supply voltage; when ideal and
+in continuous mode, its duty cycle is the output-to-input voltage ratio.
+[Switched-mode power supply, Wikipedia](https://en.wikipedia.org/wiki/Switched-mode_power_supply) · [Buck converter, Wikipedia](https://en.wikipedia.org/wiki/Buck_converter)
+
 ## What we tell eyemind
 
 `ripple/5` applies the textbook formulas for continuous conduction, with a

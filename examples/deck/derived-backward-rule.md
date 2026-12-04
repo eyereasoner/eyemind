@@ -18,6 +18,18 @@ find out who Bob's parent is?**
 
 ---
 
+## Historical background
+
+The Web Ontology Language OWL, a W3C Recommendation of 10 February 2004,
+lets an ontology declare one property the inverse of another with
+`owl:inverseOf`, and uses `hasChild` and `hasParent` as its example: for
+every pair (x, y) of one property, the pair (y, x) belongs to the other.
+Here the declaration `inv_of('parentOf', 'childOf')` becomes a backward rule
+that answers `childOf` questions by reversing `parentOf` facts.
+[W3C, OWL Web Ontology Language Reference](https://www.w3.org/TR/owl-ref/)
+
+---
+
 ## What we tell eyemind
 
 ```js

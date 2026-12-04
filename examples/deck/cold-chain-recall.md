@@ -22,6 +22,18 @@ and which destinations need notice?**
 
 ---
 
+## Historical background
+
+Mobile refrigeration began with ice-cooled reefer ships and refrigerator
+cars, and the term *cold chain* was first used in 1908. Frederick McKinley
+Jones invented mobile mechanical refrigeration, including a portable
+air-cooling unit for trucks carrying perishable food. Keeping chilled food
+within its limit at every step is the purpose of the chain, and the readings
+at each handover in this example check that.
+[Cold chain, Wikipedia](https://en.wikipedia.org/wiki/Cold_chain)
+
+---
+
 ## What we tell eyemind: the data
 
 ```js

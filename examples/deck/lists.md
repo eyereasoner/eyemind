@@ -21,6 +21,16 @@ eyemind has no special list commands for these.
 
 ---
 
+## Historical background
+
+Lisp, first implemented on the IBM 704 in the late 1950s, built lists
+from cons cells of two pointers. Its `car` operation returns the first
+element of a list and `cdr` the rest. The clauses here follow the same
+split: one for the empty list, one for the first item and the rest.
+[CAR and CDR](https://en.wikipedia.org/wiki/CAR_and_CDR)
+
+---
+
 ## The idea: first item, then the rest
 
 Every list is either *empty*, or a *first item followed by the rest*. We

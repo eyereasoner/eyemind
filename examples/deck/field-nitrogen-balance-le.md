@@ -10,6 +10,18 @@ Four illustrative fields start with different soil nitrogen, fertilizer
 inputs, loss rates and crop demand. Which fields end up within 10% of
 demand, and which has the highest modeled leaching index?
 
+## Historical background
+
+Balancing nitrogen supply against crop demand is written into European law.
+The Council Directive of 12 December 1991 on the protection of waters
+against pollution caused by nitrates from agricultural sources (91/676/EEC)
+bases limits on fertilizer application on a balance between "the foreseeable
+nitrogen requirements of the crops" and "the nitrogen supply to the crops
+from the soil and from fertilization". This example makes the same
+comparison field by field, with illustrative numbers rather than legal
+limits.
+[Directive 91/676/EEC, Annex III, legislation.gov.uk](https://www.legislation.gov.uk/eudr/1991/676/annex/III)
+
 ## What we tell eyemind
 
 Add the soil nitrogen and fertilizer, then apply the loss fraction to get

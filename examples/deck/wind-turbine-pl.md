@@ -12,6 +12,16 @@ after a year without it, when it is older than ten years and has gone six
 months without it, when it reports an issue, or when its efficiency is
 below 80%. Which turbines need maintenance, and why?
 
+## Historical background
+
+In July 1887 James Blyth installed a battery-charging wind machine to
+light his holiday home in Marykirk, Scotland, and some months later
+Charles F. Brush built the first automatically operated wind turbine.
+Wind turbines need regular maintenance to stay reliable and available,
+and their gearboxes and equipment are monitored with sensors. The rules
+here turn such reports into reasons for maintenance.
+[Wind turbine](https://en.wikipedia.org/wiki/Wind_turbine)
+
 ## What we tell eyemind
 
 Each reason is a rule of its own. The problem-based rule matches a

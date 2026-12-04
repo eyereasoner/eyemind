@@ -15,6 +15,19 @@ their longest delay, and who owes 10 or more and is blocked?
 
 ---
 
+## Historical background
+
+Libraries began charging late fees in the late 1800s; New York public
+libraries charged overdue fees of 1 cent a day. The fees were meant to get
+books returned on time, and some institutions also charge patrons the cost
+of replacing lost items. Some organizations suspend borrowing privileges
+once accumulated fees exceed a certain level, while many libraries have
+since gone fine-free. This example states such a fee schedule as rules and
+totals it per member.
+[Library fine](https://en.wikipedia.org/wiki/Library_fine)
+
+---
+
 ## What we tell eyemind
 
 A loan is a sentence such as `l1 is a loan of atlas to Alice returned 3 days

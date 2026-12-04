@@ -30,6 +30,19 @@ program, two people are cousins when they are in the *same generation* but a
 
 ---
 
+## Historical background
+
+Kinship has long been measured by counting generations. Roman civil law
+counted each generational link up to the common ancestor and down again to
+the other person, and forbade marriage within four degrees. Church law, from
+about the ninth century, counted only the generations back to the common
+ancestor, and the Fourth Lateran Council of 1215 kept that method. Like that
+later count, this example gives each person a generation number below the
+common ancestor Adam, and compares those numbers.
+[Consanguinity, Wikipedia](https://en.wikipedia.org/wiki/Consanguinity)
+
+---
+
 ## What we tell eyemind
 
 Who is whose parent, where generation 0 starts, and which branch four of the

@@ -10,6 +10,17 @@ Het proefregister bevestigt dat er geen beschikking is. De huur van
 de aanvrager en de huur van de partner zijn nog onbekend. Welke
 uitkomsten kunnen we al berekenen?
 
+## Historische achtergrond
+
+Jan Łukasiewicz en Clarence Irving Lewis legden de basis van de
+driewaardige logica; Łukasiewicz ontwikkelde ze voor het probleem van
+toekomstige contingenties. Kleene gebruikte een derde waarde voor
+wat geen algoritme als waar of onwaar kan beslissen. In zijn sterke logica
+is waar OF onbekend waar, en onwaar EN onbekend onwaar. SQL gebruikt een
+deel van die logica voor vergelijkingen met NULL. Dit voorbeeld beslist een
+conjunctie en een disjunctie op dezelfde manier als de huur onbekend is.
+[Three-valued logic](https://en.wikipedia.org/wiki/Three-valued_logic)
+
 ## What we tell eyemind
 
 Een veld kan een waarde bevatten of uitdrukkelijk als afwezig geboekt

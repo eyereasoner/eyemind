@@ -17,6 +17,7 @@ in Jon Kleinberg and Éva Tardos, *Algorithm Design* (2005), Section 6.1:
 sort by finish time, find for each interval the latest compatible one before
 it, and take the better of including or skipping each interval. The rules
 here follow that recurrence, with tables in place of a memo array.
+[Lecture slides for Kleinberg and Tardos, Algorithm Design, Section 6.1](https://www.cs.princeton.edu/~wayne/kleinberg-tardos/)
 
 ## What we tell eyemind
 

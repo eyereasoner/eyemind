@@ -10,6 +10,16 @@ A warehouse has three orders: alpha with three lines, one of them stated
 twice, beta with one line and empty with none. What is each order's pick
 list, and which lines request at least ten units?
 
+## Historical background
+
+ISO Prolog has all-solutions predicates, `findall/3`, `bagof/3` and
+`setof/3`, that collect the answers of a query in a list. The
+`library(aggregate)`, credited to Richard O'Keefe and placed in the public
+domain from the DEC-10 library, generalizes them with templates such as
+`count`, `sum`, `bag` and `set`. This example uses `aggregate_all/3` with
+`list(...)`, and under set semantics a repeated fact is collected once.
+[Prolog](https://en.wikipedia.org/wiki/Prolog) · [SWI-Prolog library(aggregate)](https://www.swi-prolog.org/pldoc/man?section=aggregate)
+
 ## What we tell eyemind
 
 `aggregate_all(list(Term), Goal, List)` collects a term for each solution of

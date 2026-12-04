@@ -120,9 +120,10 @@ export function programText(sources) {
   return sources.map((source) => {
     const body = listFromItems(source.body);
     const statement = source.kind === 'fact' ? new Struct('fact', [source.head])
-      : source.kind === 'backward' ? new Struct('implied_by', [source.head, body])
-        : source.kind === 'contradiction' ? new Struct('contradiction', [body])
-          : new Struct('implies', [body, isTerm(source.head, 'and', 2) ? listFromItems(flattenConjunction(source.head)) : source.head]);
+      : source.kind === 'tabled' ? source.head
+        : source.kind === 'backward' ? new Struct('implied_by', [source.head, body])
+          : source.kind === 'contradiction' ? new Struct('contradiction', [body])
+            : new Struct('implies', [body, isTerm(source.head, 'and', 2) ? listFromItems(flattenConjunction(source.head)) : source.head]);
     return `${write(statement, null, new Lettering())};\n`;
   }).join('');
 }

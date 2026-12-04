@@ -11,6 +11,16 @@ Young's modulus is 200 GPa and the second moment of area of its cross-section
 is 8 × 10⁻⁶ m⁴. How far does the free end bend, and does that stay within
 5 mm?
 
+## Historical background
+
+Young's modulus, the stiffness E in the deflection formula, is named after
+the British scientist Thomas Young, though Leonhard Euler developed the
+concept in 1727 and Giordano Riccati experimented with it in 1782. The
+Euler–Bernoulli beam theory, first stated around 1750, gives the end
+deflection of a cantilever under an end load as PL³/(3EI). That is the
+formula the example evaluates.
+[Young's modulus, Wikipedia](https://en.wikipedia.org/wiki/Young%27s_modulus) · [Euler–Bernoulli beam theory, Wikipedia](https://en.wikipedia.org/wiki/Euler%E2%80%93Bernoulli_beam_theory)
+
 ## What we tell eyemind
 
 `deflection_mm/2` applies δ = F L³ / (3 E I), in millimeters, after

@@ -10,6 +10,15 @@ Een fictieve tegemoetkoming vult het opgegeven inkomen aan tot
 200000 eurocent. Hoeveel krijgt een dossier met 187654,32 eurocent?
 Wat gebeurt er op de grens?
 
+## Historische achtergrond
+
+De Participatiewet geldt sinds 1 januari 2015 en verving de Wet werk en
+bijstand. Volgens artikel 19 vult de algemene bijstand het eigen inkomen
+aan tot ten hoogste de toepasselijke bijstandsnorm, het sociaal minimum.
+De fictieve tegemoetkoming hier volgt hetzelfde patroon: het bedrag is
+het verschil tussen grens en inkomen, en op de grens is het nul.
+[Participatiewet, Wikipedia](https://nl.wikipedia.org/wiki/Participatiewet)
+
 ## What we tell eyemind
 
 We schrijven de bedragen in honderdsten van een eurocent. De regels kunnen

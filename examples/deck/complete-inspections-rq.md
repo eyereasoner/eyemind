@@ -14,6 +14,18 @@ inventory nonempty, with at least one passing inspection for every machine?
 
 ---
 
+## Historical background
+
+SPARQL 1.0 became a W3C Recommendation on 15 January 2008. A 2009 working
+draft on SPARQL 1.1 features noted that negation by failure was possible in
+SPARQL 1.0 with `OPTIONAL` and `!BOUND()`, but not intuitive to write. The
+SPARQL 1.1 Recommendation of 21 March 2013 has `NOT EXISTS`, which tests
+whether a graph pattern does not match. This query uses it to look for a
+machine without a passing inspection.
+[SPARQL, Wikipedia](https://en.wikipedia.org/wiki/SPARQL) · [SPARQL New Features and Rationale, W3C](https://www.w3.org/TR/sparql-features/) · [SPARQL 1.1 Query Language, W3C](https://www.w3.org/TR/sparql11-query/)
+
+---
+
 ## What we tell eyemind
 
 The first filter requires a machine in the inventory. The second filter

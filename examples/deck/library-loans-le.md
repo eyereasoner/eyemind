@@ -9,6 +9,17 @@
 A library keeps its loans as RDF. Which loan is overdue on 28 November 2026,
 and whom does the library remind?
 
+## Historical background
+
+Robert Kowalski and Marek Sergot applied logic programming to legal
+reasoning; their 1986 paper "The British Nationality Act as a Logic
+Program" received the CodeX Prize in 2021. Kowalski has since developed
+Logical English as syntactic sugar for Prolog and other logic programming
+languages: writing it takes training, but reading it needs only a reading
+knowledge of English. Here such sentences decide overdue loans from RDF
+data.
+[Robert Kowalski](https://en.wikipedia.org/wiki/Robert_Kowalski)
+
 ## What we tell eyemind
 
 `data/library-loans-le.ttl` holds three loans, with their borrowers, due

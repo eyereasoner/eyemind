@@ -11,6 +11,16 @@ constant friction and no air resistance. In four scenarios, at city speed
 (13.9 m/s) on dry, wet and icy roads and at highway speed (27.8 m/s) with a
 short gap, is the gap ahead long enough to stop?
 
+## Historical background
+
+The first edition of the UK Highway Code was published on 14 April 1931,
+costing one penny. Its rule 126 today says never to get closer than the
+overall stopping distance, and that the gap should be at least doubled on
+wet roads and up to ten times greater on icy roads. The total stopping
+distance is the perception-reaction distance plus the braking distance
+v²/(2μg). The example computes both parts for each road.
+[The Highway Code, Wikipedia](https://en.wikipedia.org/wiki/The_Highway_Code) · [The Highway Code, rules 103 to 158](https://www.gov.uk/guidance/the-highway-code/general-rules-techniques-and-advice-for-all-drivers-and-riders-103-to-158) · [Braking distance, Wikipedia](https://en.wikipedia.org/wiki/Braking_distance)
+
 ## What we tell eyemind
 
 The stopping distance is the reaction distance, speed times reaction time,

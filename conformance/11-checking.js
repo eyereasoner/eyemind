@@ -1394,3 +1394,182 @@ conformance('a check report is written as JSON with --json', [
     "}",
   ]),
 ])
+
+conformance('a table of a tabled call may consult itself', [
+  spec('11.3'),
+  args('--check-proof proof.js program.js'),
+  file('program.js', [
+    "tabled('path', 2)",
+    "fact(edge('a', 'b'), edge('b', 'a'), edge('c', 'c'))",
+    'implied_by(path(X, Y), [path(X, Z), edge(Z, Y)])',
+    'implied_by(path(X, Y), edge(X, Y))',
+    "query(path('a', Y))",
+  ]),
+  file('proof.js', [
+    "path('a', 'a')",
+    "path('a', 'b')",
+    "step(path('a', 'a'), clause(4), {X: 'a', Y: 'a', Z: 'b'}, [path('a', 'b'), edge('b', 'a')])",
+    "step(path('a', 'b'), clause(5), {X: 'a', Y: 'b'}, [edge('a', 'b')])",
+    "called(path('a', A), [path('a', 'a'), path('a', 'b')])",
+  ]),
+  stdout([
+    '// Checked answers: these follow from the input program and are every answer of its questions.',
+    "path('a', 'a')",
+    "path('a', 'b')",
+    '',
+    '// Proof check (SPEC 11.2-11.6):',
+    '// Questions: every claim is an answer, and every required answer is claimed.',
+    '// Call tables: every consulted table matches its one-level expansion against the program.',
+    '// Derived listings: every consulted listing is closed under the forward rules.',
+    '// Replay: every required firing replays from no bindings; primitives, controls and',
+    '// Skolem witnesses are checked at the bindings where they run.',
+    '// Evidence: every recorded step, call table and listing is used by the check.',
+    '',
+    "verdict('checked')",
+  ]),
+])
+
+conformance('an answer of a tabled call that rests only on itself fails', [
+  spec('11.3, 11.4'),
+  args('--check-proof proof.js program.js'),
+  exit(2),
+  file('program.js', [
+    "tabled('path', 2)",
+    "fact(edge('a', 'b'), edge('b', 'a'), edge('c', 'c'))",
+    'implied_by(path(X, Y), [path(X, Z), edge(Z, Y)])',
+    'implied_by(path(X, Y), edge(X, Y))',
+    "query(path('a', Y))",
+  ]),
+  file('proof.js', [
+    "path('a', 'a')",
+    "path('a', 'b')",
+    "path('a', 'c')",
+    "step(path('a', 'a'), clause(4), {X: 'a', Y: 'a', Z: 'b'}, [path('a', 'b'), edge('b', 'a')])",
+    "step(path('a', 'b'), clause(5), {X: 'a', Y: 'b'}, [edge('a', 'b')])",
+    "step(path('a', 'c'), clause(4), {X: 'a', Y: 'c', Z: 'c'}, [path('a', 'c'), edge('c', 'c')])",
+    "called(path('a', A), [path('a', 'a'), path('a', 'b'), path('a', 'c')])",
+  ]),
+])
+
+conformance('a table of a tabled call that leaves out an answer fails', [
+  spec('11.3'),
+  args('--check-proof proof.js program.js'),
+  exit(2),
+  file('program.js', [
+    "tabled('path', 2)",
+    "fact(edge('a', 'b'), edge('b', 'a'), edge('c', 'c'))",
+    'implied_by(path(X, Y), [path(X, Z), edge(Z, Y)])',
+    'implied_by(path(X, Y), edge(X, Y))',
+    "query(path('a', Y))",
+  ]),
+  file('proof.js', [
+    "path('a', 'b')",
+    "step(path('a', 'a'), clause(4), {X: 'a', Y: 'a', Z: 'b'}, [path('a', 'b'), edge('b', 'a')])",
+    "step(path('a', 'b'), clause(5), {X: 'a', Y: 'b'}, [edge('a', 'b')])",
+    "called(path('a', A), [path('a', 'b')])",
+  ]),
+])
+
+conformance('a table of a tabled call out of the standard order fails', [
+  spec('11.3'),
+  args('--check-proof proof.js program.js'),
+  exit(2),
+  file('program.js', [
+    "tabled('path', 2)",
+    "fact(edge('a', 'b'), edge('b', 'a'), edge('c', 'c'))",
+    'implied_by(path(X, Y), [path(X, Z), edge(Z, Y)])',
+    'implied_by(path(X, Y), edge(X, Y))',
+    "query(path('a', Y))",
+  ]),
+  file('proof.js', [
+    "path('a', 'a')",
+    "path('a', 'b')",
+    "step(path('a', 'a'), clause(4), {X: 'a', Y: 'a', Z: 'b'}, [path('a', 'b'), edge('b', 'a')])",
+    "step(path('a', 'b'), clause(5), {X: 'a', Y: 'b'}, [edge('a', 'b')])",
+    "called(path('a', A), [path('a', 'b'), path('a', 'a')])",
+  ]),
+])
+
+conformance('a table of a tabled call that repeats an answer fails', [
+  spec('11.3'),
+  args('--check-proof proof.js program.js'),
+  exit(2),
+  file('program.js', [
+    "tabled('path', 2)",
+    "fact(edge('a', 'b'), edge('b', 'a'), edge('c', 'c'))",
+    'implied_by(path(X, Y), [path(X, Z), edge(Z, Y)])',
+    'implied_by(path(X, Y), edge(X, Y))',
+    "query(path('a', Y))",
+  ]),
+  file('proof.js', [
+    "path('a', 'a')",
+    "path('a', 'b')",
+    "step(path('a', 'a'), clause(4), {X: 'a', Y: 'a', Z: 'b'}, [path('a', 'b'), edge('b', 'a')])",
+    "step(path('a', 'b'), clause(5), {X: 'a', Y: 'b'}, [edge('a', 'b')])",
+    "called(path('a', A), [path('a', 'a'), path('a', 'a'), path('a', 'b')])",
+  ]),
+])
+
+conformance('the table of a ground tabled call that lists only the call is established by replay', [
+  spec('11.3, 11.4'),
+  args('--check-proof proof.js program.js'),
+  file('program.js', [
+    "tabled('r', 1)",
+    'fact(r(0))',
+    'implied_by(r(N), [r(M), is(N, add(M, 1))])',
+    'query(r(3))',
+  ]),
+  file('proof.js', [
+    'r(3)',
+    'step(r(3), clause(2), {N: 3, M: 2}, [r(2), is(3, add(2, 1))])',
+    'step(r(2), clause(2), {N: 2, M: 1}, [r(1), is(2, add(1, 1))])',
+    'step(r(1), clause(2), {N: 1, M: 0}, [r(0), is(1, add(0, 1))])',
+    'step(r(0), clause(1), {}, [])',
+    'called(r(3), [r(3)])',
+  ]),
+  stdout([
+    '// Checked answers: these follow from the input program and are every answer of its questions.',
+    'r(3)',
+    '',
+    '// Proof check (SPEC 11.2-11.6):',
+    '// Questions: every claim is an answer, and every required answer is claimed.',
+    '// Call tables: every consulted table matches its one-level expansion against the program.',
+    '// Derived listings: every consulted listing is closed under the forward rules.',
+    '// Replay: every required firing replays from no bindings; primitives, controls and',
+    '// Skolem witnesses are checked at the bindings where they run.',
+    '// Evidence: every recorded step, call table and listing is used by the check.',
+    '',
+    "verdict('checked')",
+  ]),
+])
+
+conformance('the table of a ground tabled call whose answer rests on itself fails', [
+  spec('11.3, 11.4'),
+  args('--check-proof proof.js program.js'),
+  exit(2),
+  file('program.js', [
+    "tabled('p', 1)",
+    'implied_by(p(X), p(X))',
+    "query(p('a'))",
+  ]),
+  file('proof.js', [
+    "p('a')",
+    "step(p('a'), clause(1), {X: 'a'}, [p('a')])",
+    "called(p('a'), [p('a')])",
+  ]),
+])
+
+conformance('the table of a ground tabled call whose answer has no step fails', [
+  spec('11.3, 11.4'),
+  args('--check-proof proof.js program.js'),
+  exit(2),
+  file('program.js', [
+    "tabled('p', 1)",
+    'implied_by(p(X), p(X))',
+    "query(p('a'))",
+  ]),
+  file('proof.js', [
+    "p('a')",
+    "called(p('a'), [p('a')])",
+  ]),
+])

@@ -19,6 +19,7 @@ Considerations on Modal Logic" (*Acta Philosophica Fennica*, 1963): a model
 is a set of worlds with an accessibility relation, necessity is truth in
 every accessible world, and possibility truth in some. This example states
 such a model as facts and those two clauses as rules.
+[Saul Kripke](https://en.wikipedia.org/wiki/Saul_Kripke) · [Modal logic, Stanford Encyclopedia of Philosophy](https://plato.stanford.edu/entries/logic-modal/)
 
 ## What we tell eyemind
 

@@ -10,6 +10,16 @@ Three records store "42" in different ways: as an atom, as a string and as
 an integer. Which record holds the string "42", and what does each record
 hold?
 
+## Historical background
+
+In traditional Prolog, single-quoted text is an atom, while double-quoted
+text is read as a list of character codes or characters. From version 7,
+SWI-Prolog reads double-quoted text as a string, a type of its own: a list
+of codes cannot be told apart from text at run time, and atoms are costly
+for temporary text. The records here keep the atom '42', the string "42"
+and the integer 42 apart.
+[Strings, SWI-Prolog manual](https://www.swi-prolog.org/pldoc/man?section=string)
+
 ## What we tell eyemind
 
 ```prolog

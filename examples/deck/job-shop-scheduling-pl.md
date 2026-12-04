@@ -12,6 +12,17 @@ A machine handles one operation at a time, and an operation may start the
 moment another ends. With start times from 0 to 6, what is the earliest
 time all jobs can be finished, and which schedules reach it?
 
+## Historical background
+
+In the job-shop problem each job is a sequence of operations, each needing a
+given machine, and the makespan is the total length of the schedule. S. M.
+Johnson's rule gives an optimal order for two machines when all jobs visit
+them in the same order, Graham introduced list scheduling in 1966, and Garey
+proved the problem NP-complete for more than two machines. This example
+stays small enough to try every start time from 0 to 6 and keep the shortest
+schedules.
+[Job-shop scheduling, Wikipedia](https://en.wikipedia.org/wiki/Job-shop_scheduling)
+
 ## What we tell eyemind
 
 A tabled `between/3` generates the start times, and two clauses say when

@@ -10,6 +10,16 @@ A path crosses three links with delays of 12, 18 and 9 milliseconds, and
 jitter adds 8 more. Its service-level agreement allows strictly less than
 50 milliseconds. Does the path comply?
 
+## Historical background
+
+XSB, developed at Stony Brook University by David S. Warren, Theresa
+Swift and Kostis Sagonas from SB-Prolog, was the first implementation of
+tabled resolution. Tabling is a memoization method: subgoals met during
+a query are kept in a table with their answers, and recursive predicates
+are supported through SLG resolution or linear tabling. Here
+`:- table latency_sum/2` tables the recursion that totals the link delays.
+[XSB](https://en.wikipedia.org/wiki/XSB) · [Prolog](https://en.wikipedia.org/wiki/Prolog)
+
 ## What we tell eyemind
 
 `latency_sum/2` walks the path's list of links and adds their delays;

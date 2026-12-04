@@ -400,6 +400,7 @@ The basic statement forms are:
 | `contradiction(G)` | Halt with conclusion `'false'` when `G` succeeds. An array denotes one conjunction. |
 | `facts_from(Path)` | Read a document from a path and state one fact per expression. |
 | `facts_from({text: Text})` | Read a document from a string and state one fact per expression. |
+| `tabled(Name, Arity)` | Table the calls of the relation `Name/Arity` ([Section 8.1](#81-goal-search)). |
 
 `implies`, `implied_by` and `restricted` require exactly two arguments. The variadic forms
 of `fact`, `query` and `contradiction` are also defined:
@@ -432,11 +433,20 @@ as [Section 6](#6-rule-structure) specifies, instead of a separate clause.
 `facts_from` input MUST be read using [Section 9.1](#91-accepted-document-syntax) and MUST NOT be executed.
 It only states facts. A path requires file access; a text string does not.
 
+`tabled(Name, Arity)` states no clause; it declares that every call to the
+relation with that name and arity is a **tabled call**. `Name` MUST be an atom
+and `Arity` a nonnegative integer, and the relation MUST NOT be a primitive, a
+control, `'true'`, `'false'` or a relation reserved by [Section 3.5](#35-clause-constraints-and-numbering);
+otherwise the statement MUST be rejected. Declaring a relation more than
+once is the same as declaring it once, and a program MAY table a relation it
+states no clause for.
+
 ### 3.5 Clause constraints and numbering
 
 After embedded rule calls have been excluded ([Section 6.2](#62-inline-rule-templates)), clauses are
 numbered from 1 in statement order. A multi-argument `fact` contributes one
-numbered clause per argument.
+numbered clause per argument. A `tabled` statement is no clause and takes no
+number.
 
 A clause MUST be rejected when:
 
@@ -1032,7 +1042,8 @@ The closure can be infinite.
 
 Forward and backward clauses both express implication in this fragment;
 their directions determine evaluation. A completed ordinary goal search
-returns the goal's instances that hold in the model. The model includes
+returns the goal's instances that hold in the model, and so does a tabled call
+([Section 8.1](#81-goal-search)), also when a search of it would meet the call again. The model includes
 source facts and consequences available only by backward search, beyond
 the newly derived facts or selected answers printed by a run.
 
@@ -1090,7 +1101,10 @@ rules calling such clauses can inherit their dependence on call bindings.
 Arithmetic, term construction and witness introduction can generate an
 infinite closure. A finite model does not ensure search termination:
 `implied_by(p(X), p(X))` has an empty least model, but searching `p('a')`
-recurs indefinitely. Exceeding a resource bound raises an error ([Section
+recurs indefinitely; with `tabled('p', 1)` the search ends without an answer.
+A tabled call ends when its answers, and those of the tabled calls it makes,
+are finite and each found by a search that ends, and a ground tabled call
+also when it has its answer ([Section 8.1](#81-goal-search)). Exceeding a resource bound raises an error ([Section
 8.3](#83-resource-bounds)). Contradictions halt without completing the closure ([Section 8.5](#85-contradictions)).
 The guarantees and limits of a checked proof are defined in
 [Section 11.1](#111-what-a-checked-proof-establishes).
@@ -1113,6 +1127,48 @@ Each clause attempt MUST rename its variables apart before unification.
 An appended backward clause is eligible only through its derived instances,
 tried in their creation order. Each instance binds its captures before its
 head meets the goal, and searches only its own body.
+
+A tabled call ([Section 3.4](#34-statements)) is not solved by steps 2 and 3. It is answered
+from its **table**: the set of the call's instances that hold, which steps 2
+and 3 would give as its answers if every inner tabled call were answered from
+its own table. A table is the least such set, and the tables of the calls
+that depend on one another are the least sets that together satisfy this. A
+tabled call's answers are its table's members, each once, in the standard
+order ([Section 2.4](#24-standard-order)), and among members equal in that order, such as answers
+that differ in `0.0` and `-0.0`, by their canonical text ([Section 9.2](#92-canonical-atoms-numbers-variables-and-lists)). Every
+answer of a tabled call MUST be ground: a search for a table that finds an
+instance that is not ground MUST raise an error. A table holds for the derived
+facts of the point at which it is called; once a forward rule publishes a
+fact, a call made later is answered from the facts it then has.
+
+An implementation MAY compute tables in any way that gives these answers. One
+way: a tabled call met for the first time starts an empty table and searches
+the call by steps 2 and 3, answering inner tabled calls from their tables as
+they stand, and adds each new instance it finds; a table still being made
+gives the answers it has so far. The calls that depend on one another are
+searched again, in turn, until none finds a new instance; their tables are
+then complete. A ground tabled call can have no answer but itself, so its
+table is complete once it has that answer, whatever the tables its search
+consults still lack. An implementation SHOULD then stop: with
+`tabled('r', 1)`, `fact(r(0))` and `implied_by(r(N), [r(M), is(N, add(M, 1))])`, the table of
+`r(M)` grows forever, but `r(3)` has its answer once that table holds `2`.
+One way is to search the tables a ground call's search starts, which would
+otherwise be searched until none gains an instance, together with the ground
+call, and to stop when it has its answer. For example:
+
+```js
+tabled('path', 2)
+fact(edge('a', 'b'), edge('b', 'a'))
+implied_by(path(X, Y), [path(X, Z), edge(Z, Y)])
+implied_by(path(X, Y), edge(X, Y))
+```
+
+Without the `tabled` statement, `path('a', Y)` recurs indefinitely. With it,
+`path('a', Y)` answers `path('a', 'a')` and then `path('a', 'b')`.
+`findall`, `findall_sorted`, `once` and `not` take a tabled call's answers in
+this order. A program's stratification ([Section 6.1](#61-dependencies-and-stratification)) does not depend on
+tabling, so a negation or collection never consults a table on which its own
+search depends.
 
 ### 8.2 Forward evaluation and witnesses
 
@@ -1228,6 +1284,10 @@ depth, goals started or forward rounds are provided, they count as follows:
 - Every forward round of a stratum counts toward the round bound,
   including the final round that adds nothing; a stratum without forward
   rules has no rounds.
+- The searches that make a table ([Section 8.1](#81-goal-search)) count as other searches
+  do. How often a table is searched, and at what depth, depends on how it is
+  computed, so the counts of a program with tabled calls are
+  implementation-defined.
 
 ### 8.4 External goals
 
@@ -1454,20 +1514,24 @@ Bindings explain a step; a checker requires only that they agree with it
 ([Section 11.4](#114-replaying-derived-facts)).
 
 A proof holds exactly the steps its check follows ([Section 11.4](#114-replaying-derived-facts)): the
-step of each listed fact and, for a halted run, of each claim; and, within
-the firings they record, the step of each use whose call the tables answer
-only through derived facts, recursively. Each distinct goal (by canonical
+step of each listed fact, of each answer of a consulted call table of a
+tabled call and, for a halted run, of each claim; and, within the firings
+and derivations they record, the step of each use of a tabled relation and
+of each use whose call the tables answer only through derived facts or
+tables of tabled calls, recursively. Each distinct goal (by canonical
 text) has at most one step; a derived pattern ([Section 6.3](#63-source-rule-inspection)) has one up to
 the renaming of its variables. Steps appear in the order of a depth-first
-walk from the listed facts, in listing order, and then from a halted run's
-claims.
+walk from the listed facts, in listing order, then from a halted run's
+claims, and then from the answers of tables of tabled calls, table by table
+in the order of [Section 10.1](#101-structure), each table's answers in order.
 
 ### 10.3 Certificate
 
 - `called(Call, Answers)` is a **call table**: `Call` is a goal as a search
   called it, before any later binding, and `Answers` the array of its
   answers, each the instance of `Call` that one solution gave, in the order
-  of [Section 8.1](#81-goal-search), repetitions included. Each answer's variables are its own:
+  of [Section 8.1](#81-goal-search), repetitions included; for a tabled call, its answers
+  as [Section 8.1](#81-goal-search) gives them, each once, in the standard order. Each answer's variables are its own:
   they are shared neither with `Call` nor with another answer.
 - `derived(Pattern, Facts)` is a **listing**: `Pattern` is the name of a
   relation that forward rules conclude, applied to distinct variables, or the
@@ -1547,7 +1611,10 @@ required answers.
 For a program with negation, "follows" is relative to the facts the
 listings hold: the check establishes that they are supported by replayed
 firings, closed under the forward rules and consistent with every negation
-decided from them. A stratified or chain-stratified program has exactly one
+decided from them. The tables of tabled calls are established the same way:
+closed by their expansions, and each answer supported by a replayed
+derivation that does not rest on itself, so they are the least tables of
+[Section 8.1](#81-goal-search). A stratified or chain-stratified program has exactly one
 such set of facts ([Section 7.4](#74-negation-and-collection)), its result, so the listings are the facts the
 original calls consult.
 
@@ -1602,7 +1669,12 @@ renamed apart, then source facts and backward rules in clause order,
 searching each rule's body in its place and answering inner calls as above.
 Each consulted call table MUST equal its expansion: the same number of
 answers, each identical up to renaming that preserves anonymous-variable
-status to the answer in the same position.
+status to the answer in the same position. For a tabled call, the expansion's
+answers are first put as [Section 8.1](#81-goal-search) puts a table's answers: each once, in
+the standard order; one that is not ground fails the check. The table of a
+ground tabled call that lists the call itself as its one answer is not
+expanded: the call can have no other answer, and the replay of
+[Section 11.4](#114-replaying-derived-facts) establishes that one, so its search need not close.
 
 A backward rule appended by a template ([Section 6.2](#62-inline-rule-templates)) answers through its
 instances. A rule whose enclosing generators are not all in the program has
@@ -1616,8 +1688,12 @@ introduce no witnesses; otherwise the search cannot be established. Captured
 values that are not ground cannot be established either.
 
 The tables a search consults, directly or through the expansions of other
-tables and the closure of listings, MUST NOT depend on themselves. A table
-has **certified answer order** exactly when it has at most one distinct
+tables and the closure of listings, MUST NOT depend on themselves, except
+through the table of a tabled call: a cycle of tables that passes one is
+the fixpoint of [Section 8.1](#81-goal-search), whose least-ness the replays of
+[Section 11.4](#114-replaying-derived-facts) establish. A table
+has **certified answer order** exactly when it is the table of a tabled call,
+whose order is that of its answers, has at most one distinct
 answer, or its expansion consults no listing and every table it depends on
 has certified answer order. A search
 whose `once`, `findall`, or `findall_sorted` with a result that is not
@@ -1652,12 +1728,39 @@ The checker expands `r(X)` against its source definition: the call `p(X)`
 is answered from the facts, giving `r('a')` and `r('b')`, which equal the
 table. A table that left out `r('b')` or listed `r('c')` fails.
 
+With the `path` program of [Section 8.1](#81-goal-search) and the question `path('a', Y)`, the
+certificate holds the table
+
+```js
+called(path('a', A), [path('a', 'a'), path('a', 'b')])
+```
+
+whose expansion consults the table itself: the first rule's call
+`path('a', Z)` is answered by it, giving `path('a', 'b')` and `path('a', 'a')`
+again, and the second rule gives `path('a', 'b')`. Put once each in the
+standard order, these equal the table. The table `[path('a', 'a'),
+path('a', 'b'), path('a', 'c')]` would also equal its expansion if `edge('c',
+'c')` were a fact; the replays of [Section 11.4](#114-replaying-derived-facts) reject it, since `path('a',
+'c')` could then only rest on itself.
+
 ### 11.4 Replaying derived facts
 
 Support and closure show which facts a listing must hold, but not that each
 was derived by a firing the run could make. Every fact of every consulted
 listing MUST therefore **replay** the firing its step records, and so MUST
-each claim of a halted proof.
+each claim of a halted proof. Closure alone likewise admits a table of a
+tabled call holding answers that rest only on themselves, so every answer of
+every consulted table of a tabled call MUST replay its step too, until the
+replays consult no table whose answers have not replayed. An answer that
+belongs to several tables replays once.
+
+An answer of a tabled call replays the step whose goal it is, starting from the
+answer itself with no other bindings: a step citing a forward rule replays
+that rule's fact as below; one citing a source fact or backward rule, renamed
+apart, has its head unified with the answer and its body, if any, replayed
+against the step's uses, as for a backward rule below. Its bindings must agree
+and each step its replay followed must be its rule's head with its body, up
+to the renaming of variables, as for a firing.
 
 A fact's step MUST cite a forward rule that has no guard and introduces no
 witnesses within a template's scope. For a rule appended by a template,
@@ -1673,8 +1776,12 @@ starting with no bindings, against the step's corresponding use:
   certified-order requirements of [Section 11.3](#113-answering-calls).
   The control MUST succeed and its resulting goal MUST still unify with
   the use.
+- A goal of a tabled relation replays as an answer of a tabled call: the
+  step of its use replays, from the use, as above, and the goal MUST then
+  unify with the use.
 - Any other goal, as it stands at that point, is answered from the
-  certificate as in [Section 11.3](#113-answering-calls), when that search consults no listing:
+  certificate as in [Section 11.3](#113-answering-calls), when that search consults no listing
+  and no table of a tabled call:
   the answer identical to the use up to renaming is taken, or else the first
   answer under which the goal can still unify with the use. An answer's
   variables are a derived pattern's only when its search read the catalogue

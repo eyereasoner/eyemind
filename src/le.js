@@ -19,7 +19,7 @@ import { decimalGoal, decimalTerm, decimalText, leDecimalRules, matchesDecimal, 
 import { DEFAULT_GRAPH, literalOf } from './rdf.js';
 import { cdtTerm, cdtValue } from './cdt.js';
 import { readTerm } from './reader.js';
-import { EMPTY, EyemindError, Struct, Var, conjunction, listFromItems } from './terms.js';
+import { EMPTY, EyemindError, Struct, Var, conjunction, keyArity, keyName, listFromItems } from './terms.js';
 import { write } from './writer.js';
 
 const st = (name, ...args) => new Struct(name, args);
@@ -1478,7 +1478,7 @@ export function compileLn(inputs, io = null, options = {}) {
   return compile(inputs, io, options, true);
 }
 
-function compile(inputs, io, { data = [], source = 'RDF data' }, dutch) {
+function compile(inputs, io, { data = [], source = 'RDF data', tabling = false }, dutch) {
   const items = [], read = new Set(), variableWording = new WeakMap();
   const language = dutch ? 'Logisch Nederlands' : 'Logical English', kind = dutch ? 'ln' : 'le';
   const booleanWords = BOOLEAN_WORDS[kind];
@@ -1906,13 +1906,24 @@ function compile(inputs, io, { data = [], source = 'RDF data' }, dutch) {
   const assumable = new Set([...templates.filter((t) => t.assumable).map((t) => `${t.name}/${t.arity + (threaded ? 1 : 0)}`),
     ...abducibles.map(({ term }) => `${term.name}/${term.args.length}`)]);
   unfold(pending, templates, threaded);
-  forwardRecursion(pending, templates, threaded, assumable);
+  const backwardRecursion = forwardRecursion(pending, templates, threaded, assumable);
   const abductive = assumable.size > 0 || constraints.length > 0;
   if (abductive) abduce(pending, { templates, threaded, assumable, abducibles, constraints, denials, helpers, emit });
   for (const clause of pending) {
     if (!clause.guard) continue;
     const { counter, scenario } = clause.guard;
     clause.body = guardNegations(clause.body, new Set(scenario instanceof Var ? [scenario] : []), counter, open, variableWording);
+  }
+  // With tabling, a recursive group that stays backward has its calls tabled,
+  // so a search that meets a call again waits for its answers rather than
+  // going round, as LE1's tabling does.
+  if (tabling && backwardRecursion.length) {
+    clauses.push('// Recursive relations whose calls are tabled.');
+    for (const relation of backwardRecursion) {
+      const [name, arity] = [keyName(relation), BigInt(keyArity(relation))];
+      clauses.push(`tabled(${javascript(name)}, ${arity})`);
+      sources.push(new Source('tabled', new Struct('tabled', [name, arity]), [], null, null));
+    }
   }
   const exactDecimals = pending.some((clause) => usesDecimals(clause.head) || clause.body?.some(usesDecimals));
   for (const clause of pending) write(exactDecimals ? { ...clause, body: clause.body.map(decimalGoal) } : clause);
@@ -2038,7 +2049,8 @@ function components(nodes, next) {
 // computes. A recursive group of rules therefore becomes forward rules when
 // each of its rules binds every variable of its conclusion through the
 // relations of its conditions; a rule whose conclusion depends on how it is
-// called, such as a counter that goes down, stays backward.
+// called, such as a counter that goes down, stays backward. Returns the
+// relations of the recursive groups that stay backward.
 function forwardRecursion(pending, templates, threaded, assumable = new Set()) {
   const keys = new Set([...templates.map((t) => `${t.name}/${t.arity + (threaded ? 1 : 0)}`), `is_a/${threaded ? 3 : 2}`]);
   const calls = (term, out = new Set()) => {
@@ -2057,6 +2069,7 @@ function forwardRecursion(pending, templates, threaded, assumable = new Set()) {
   }
   const component = components(edges.keys(), (v) => edges.get(v) ?? []);
   const recursive = (key) => component.get(key)?.length > 1 || edges.get(key)?.has(key);
+  const backward = [];
   const bound = (rule) => {
     const relations = new Set();
     for (const goal of rule.body) if (keys.has(keyOf(goal)) || keyOf(goal) === `${SCENARIO}/1`) varsOf(goal, relations);
@@ -2066,7 +2079,9 @@ function forwardRecursion(pending, templates, threaded, assumable = new Set()) {
     if (!recursive(members[0])) continue;
     const group = rules.filter((rule) => members.includes(keyOf(rule.head)));
     if (group.every(bound)) for (const rule of group) rule.kind = 'forward';
+    else backward.push(...members);
   }
+  return backward;
 }
 
 // LE2's flip queries. A changed scenario is the world le:flip(S, Changes): its

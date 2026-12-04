@@ -35,6 +35,19 @@ options are judged alone, rather than seats being shared out.
 
 ---
 
+## Historical background
+
+In England, section 444(5) of the Education Act 1996 prescribes statutory
+walking distances: 2 miles for a child under 8 and 3 miles for a child aged
+8 or over. The Department for Education's statutory guidance says the route
+measured must be the shortest one a child, accompanied as necessary, may
+walk in reasonable safety, which is not necessarily the shortest by road.
+The audit here applies the same idea: it judges schools by the walk, not by
+the straight-line distance on a map.
+[Travel to school for children of compulsory school age, Department for Education](https://assets.publishing.service.gov.uk/media/6a10649929bb11891b1cf096/Travel_to_school_for_children_of_compulsory_school_age.pdf) · [Home to school travel and transport guidance, GOV.UK](https://www.gov.uk/government/publications/home-to-school-travel-and-transport-guidance)
+
+---
+
 ## What we tell eyemind
 
 The essential part of the program (the full file has nine candidate facts):

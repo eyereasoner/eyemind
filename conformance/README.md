@@ -26,14 +26,14 @@ have their own runners and manifests.
 | File | SPEC | Cases | What it tests |
 | --- | --- | --- | --- |
 | [03-terms.js](https://github.com/eyereasoner/eyemind/blob/main/conformance/03-terms.js) | 2 | 90 | Unification, the occurs check, integers and finite floats, lists, the standard order |
-| [04-programs.js](https://github.com/eyereasoner/eyemind/blob/main/conformance/04-programs.js) | 3, 6 | 165 | Statements, clause numbering, names a program leaves undefined, reserved heads, rejected clauses, stratification, chain stratification |
+| [04-programs.js](https://github.com/eyereasoner/eyemind/blob/main/conformance/04-programs.js) | 3, 6 | 169 | Statements, tabled relations, clause numbering, names a program leaves undefined, reserved heads, rejected clauses, stratification, chain stratification |
 | [05-controls-and-primitives.js](https://github.com/eyereasoner/eyemind/blob/main/conformance/05-controls-and-primitives.js) | 4 | 217 | Every control and primitive, and the errors of their flow patterns |
 | [06-arithmetic.js](https://github.com/eyereasoner/eyemind/blob/main/conformance/06-arithmetic.js) | 5, README.resource-limits | 192 | The meaning of every arithmetic term and function, exact integers, and each error |
-| [07-reasoning.js](https://github.com/eyereasoner/eyemind/blob/main/conformance/07-reasoning.js) | 7, 8 | 166 | Search order, forward rounds, Skolem terms, restricted rules, chain strata, conclusions, halting, bounds |
+| [07-reasoning.js](https://github.com/eyereasoner/eyemind/blob/main/conformance/07-reasoning.js) | 7, 8 | 173 | Search order, tabled calls, forward rounds, Skolem terms, restricted rules, chain strata, conclusions, halting, bounds |
 | [08-canonical-text.js](https://github.com/eyereasoner/eyemind/blob/main/conformance/08-canonical-text.js) | 9 | 57 | The one spelling of atoms, numbers, variables, lists and compounds |
 | [09-reading.js](https://github.com/eyereasoner/eyemind/blob/main/conformance/09-reading.js) | 9.1 | 115 | What a document reader accepts, and what it must reject without running anything |
-| [10-proofs.js](https://github.com/eyereasoner/eyemind/blob/main/conformance/10-proofs.js) | 10 | 61 | Proof documents: claims, steps of firings and controls, call tables and listings, their order and sharing |
-| [11-checking.js](https://github.com/eyereasoner/eyemind/blob/main/conformance/11-checking.js) | 11, 11.3, 11.4, 11.6, 12, README.json-check-reports | 68 | Reading proofs, answering calls from call tables, replaying derived facts, nothing unused, and the exact reports of valid proofs |
+| [10-proofs.js](https://github.com/eyereasoner/eyemind/blob/main/conformance/10-proofs.js) | 10 | 62 | Proof documents: claims, steps of firings and controls, call tables and listings, their order and sharing |
+| [11-checking.js](https://github.com/eyereasoner/eyemind/blob/main/conformance/11-checking.js) | 11, 11.3, 11.4, 11.6, 12, README.json-check-reports | 76 | Reading proofs, answering calls from call tables, replaying derived facts, nothing unused, and the exact reports of valid proofs |
 | [12-fidelity.js](https://github.com/eyereasoner/eyemind/blob/main/conformance/12-fidelity.js) | 11.1, 11.2, 11.5 | 30 | Original questions and deciding the claims: every claim an answer, every answer claimed, halted proofs |
 | [13-unused.js](https://github.com/eyereasoner/eyemind/blob/main/conformance/13-unused.js) | README.unused-clauses | 29 | Unused clauses, including those a negation or collection consults |
 | [14-command-line.js](https://github.com/eyereasoner/eyemind/blob/main/conformance/14-command-line.js) | README.command-line | 60 | Options, their combinations, standard input, errors and exit codes |

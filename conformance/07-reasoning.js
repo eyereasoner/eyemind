@@ -2275,3 +2275,107 @@ conformance('a restricted rule whose premise leaves a head variable unbound is a
   ]),
   stdout([]),
 ])
+
+conformance('a tabled left-recursive rule ends on a cyclic graph', [
+  spec('8.1'),
+  args("program.js --goal \"path('a', Y)\""),
+  file('program.js', [
+    "tabled('path', 2)",
+    "fact(edge('a', 'b'), edge('b', 'a'))",
+    'implied_by(path(X, Y), [path(X, Z), edge(Z, Y)])',
+    'implied_by(path(X, Y), edge(X, Y))',
+  ]),
+  stdout([
+    '// Answers: each instance of a goal that holds.',
+    "path('a', 'a')",
+    "path('a', 'b')",
+  ]),
+])
+
+conformance('a tabled call that depends only on itself has no answer', [
+  spec('7.6, 8.1'),
+  file('program.js', [
+    "tabled('p', 1)",
+    'implied_by(p(X), p(X))',
+    "query(p('a'))",
+  ]),
+  stdout(['// No answers: no query() instance holds.']),
+])
+
+conformance('a tabled call gives each answer once, in the standard order', [
+  spec('8.1'),
+  file('program.js', [
+    "tabled('p', 1)",
+    'fact(p(3), p(1), p(1), p(2))',
+    'implies(findall(X, p(X), L), all(L))',
+    'implies(once(p(X)), first(X))',
+  ]),
+  stdout([
+    '// Conclusions: the facts the program derives, in the order derived.',
+    'first(1)',
+    'all([1, 2, 3])',
+  ]),
+])
+
+conformance('a tabled call answers from the facts derived so far', [
+  spec('8.1, 8.2'),
+  file('program.js', [
+    "tabled('reach', 2)",
+    "fact(e('a', 'b'), e('b', 'c'), e('c', 'd'))",
+    'implies(e(X, Y), link(X, Y))',
+    'implied_by(reach(X, Y), link(X, Y))',
+    'implied_by(reach(X, Y), [reach(X, Z), link(Z, Y)])',
+    'implies([reach(X, Y), reach(Y, Z)], link(X, Z))',
+    "query(reach('a', Y))",
+  ]),
+  stdout([
+    '// Answers: each instance of a query() that holds.',
+    "reach('a', 'b')",
+    "reach('a', 'c')",
+    "reach('a', 'd')",
+  ]),
+])
+
+conformance('an answer of a tabled call that is not ground is an error', [
+  spec('8.1'),
+  exit(1),
+  file('program.js', [
+    "tabled('p', 1)",
+    "implied_by(p(X), 'true')",
+    'query(p(X))',
+  ]),
+  stdout([]),
+  stderr('nonempty'),
+])
+
+conformance('a ground tabled call ends once it has its answer', [
+  spec('7.6, 8.1'),
+  file('program.js', [
+    "tabled('r', 1)",
+    'fact(r(0))',
+    'implied_by(r(N), [r(M), is(N, add(M, 1))])',
+    'query(r(3))',
+  ]),
+  stdout([
+    '// Answers: each instance of a query() that holds.',
+    'r(3)',
+  ]),
+])
+
+conformance('a group of tabled calls is complete only when none of them gains an answer', [
+  spec('8.1'),
+  file('program.js', [
+    "tabled('s', 1)",
+    "tabled('t', 1)",
+    'fact(base(1), next(1, 2), next(2, 3))',
+    'implied_by(s(X), [t(X), gt(X, 2)])',
+    'implied_by(t(X), base(X))',
+    'implied_by(t(X), [t(Y), next(Y, X)])',
+    'implied_by(t(X), s(X))',
+    'query(s(X))',
+  ]),
+  stdout([
+    '// Answers: each instance of a query() that holds.',
+    's(3)',
+  ]),
+])

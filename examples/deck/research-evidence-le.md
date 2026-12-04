@@ -16,6 +16,19 @@ which reports support each review?
 
 ---
 
+## Historical background
+
+The term replication crisis was coined in the early 2010s, as researchers
+became aware that many published findings did not hold up when repeated.
+In 2015 the Reproducibility Project: Psychology, coordinated by Brian
+Nosek, repeated 100 studies; of 97 original studies with significant
+effects, 36% replicated successfully. The example reasons in the same way
+about a fictional study: an assessment changes when a replication or a
+correction arrives, while earlier reviews keep the evidence they had.
+[Replication crisis, Wikipedia](https://en.wikipedia.org/wiki/Replication_crisis)
+
+---
+
 ## What we tell eyemind
 
 Keep each report as a dated fact, including the original and the corrected

@@ -13,6 +13,17 @@ cost, a belief that it succeeds and a comfort score, all illustrative. With
 at most seven actions, which plans have a belief above 0.94 and a cost
 below 0.03?
 
+## Historical background
+
+Richard Fikes and Nils Nilsson developed STRIPS at SRI International in
+1971. A STRIPS problem gives an initial state, a goal, and operators with
+the conditions that must hold before they run and the conditions they make
+true or false; a plan is a sequence of actions that leads from the initial
+state to a goal state. The drone's flights, train link, charging stops and
+permit purchases are such operators over a state of city, battery and
+permit, and the fuel list bounds the length of a plan.
+[Stanford Research Institute Problem Solver](https://en.wikipedia.org/wiki/Stanford_Research_Institute_Problem_Solver)
+
 ## What we tell eyemind
 
 A state is `state(City, Battery, Permit)`, and each `step/7` fact moves

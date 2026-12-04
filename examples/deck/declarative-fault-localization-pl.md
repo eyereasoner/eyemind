@@ -12,13 +12,15 @@ smallest list does it first show? What does a corrected rule return?
 
 ## Historical background
 
-Ehud Shapiro's *Algorithmic Program Debugging* (MIT Press, 1983) introduced
-debugging a logic program by asking whether the answers of its calls are
-correct, and descending into the subcalls of a wrong answer until a clause
-is found whose premises are right but whose conclusion is wrong. Here the
-same descent is written as goals: the base case answers correctly, the pair
-`[5, 3]` already answers wrongly from a correct subcall, so the fault is in
-the clause that handles a larger head.
+Ehud Shapiro developed algorithmic program debugging during his PhD
+research at Yale University; his thesis was selected as a 1982 ACM
+Distinguished Dissertation and published by MIT Press in 1983. The debugger
+asks whether the results of a computation and its subcomputations are
+correct, and uses the answers to discard correct parts of the program until
+the bug is isolated. Here the same questions are written as goals: the base
+case answers correctly, the pair `[5, 3]` already answers wrongly from a
+correct subcall, so the fault is in the clause that handles a larger head.
+[Algorithmic program debugging](https://en.wikipedia.org/wiki/Algorithmic_program_debugging)
 
 ## What we tell eyemind
 

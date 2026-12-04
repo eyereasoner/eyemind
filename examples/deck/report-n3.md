@@ -12,6 +12,18 @@ How can numeric calculations become an ordered text report?
 
 ---
 
+## Historical background
+
+Notation3 is the product of Tim Berners-Lee; the W3C Team Submission by
+him and Dan Connolly describes it as the product of experience with working
+code since 2000. That code includes cwm, a forward-chaining reasoner in
+Python whose `--strings` option dumps each string `:s` to standard output
+ordered by `:k` wherever `:k log:outputString :s` holds. This example's
+report is built the same way, one string per subject.
+[Notation3 (N3): A readable RDF syntax, W3C](https://www.w3.org/TeamSubmission/n3/) · [Cwm, W3C](https://www.w3.org/2000/10/swap/doc/cwm.html) · [Cwm command line help](https://www.w3.org/2000/10/swap/doc/CwmHelp)
+
+---
+
 ## What the program says
 
 `report-n3.n3`:

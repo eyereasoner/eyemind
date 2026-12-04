@@ -1,0 +1,21 @@
+% Zero is reachable, and a number is reachable when the number before it is.
+% The program concludes that 3 is reachable. Shows tabling with --tabling:
+% the rule asks for some reachable number before it adds one, so a
+% depth-first search goes on finding reachable numbers forever, and a tabled
+% call stops as soon as the ground question it asks has its answer.
+
+the target language is: prolog.
+
+the templates are:
+  *a number* is reachable.
+
+the knowledge base count includes:
+  0 is reachable.
+
+% The first condition asks for any reachable number, not the one before.
+  a number is reachable
+    if an other number is reachable
+    and the number = the other number + 1.
+
+query three is:
+  3 is reachable.

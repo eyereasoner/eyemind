@@ -12,6 +12,16 @@ latency limit 200 ms. Should the release be rolled back? The measurements
 and thresholds are illustrative, and the answer is a recommendation; nothing
 is deployed.
 
+## Historical background
+
+Miners once carried canaries in cages into coal mines: a toxic gas leak
+would affect the bird before the miners. Danilo Sato's 2014 article
+describes canary release as a technique to reduce the risk of a new
+software version by giving it to a small group of users first, with
+rollback routing users back to the old version. The example decides that
+rollback from the canary's error rate.
+[CanaryRelease, Danilo Sato, martinfowler.com](https://martinfowler.com/bliki/CanaryRelease.html)
+
 ## What we tell eyemind
 
 The error rate is a float division, and the budget is a float comparison:

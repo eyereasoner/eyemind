@@ -7,7 +7,7 @@
   {
     "file": "04-programs.js",
     "spec": "3, 6",
-    "topic": "Statements, clause numbering, names a program leaves undefined, reserved heads, rejected clauses, stratification, chain stratification"
+    "topic": "Statements, tabled relations, clause numbering, names a program leaves undefined, reserved heads, rejected clauses, stratification, chain stratification"
   },
   {
     "file": "05-controls-and-primitives.js",
@@ -22,7 +22,7 @@
   {
     "file": "07-reasoning.js",
     "spec": "7, 8",
-    "topic": "Search order, forward rounds, Skolem terms, restricted rules, chain strata, conclusions, halting, bounds"
+    "topic": "Search order, tabled calls, forward rounds, Skolem terms, restricted rules, chain strata, conclusions, halting, bounds"
   },
   {
     "file": "08-canonical-text.js",

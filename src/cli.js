@@ -29,6 +29,9 @@ A .ru SPARQL Update request updates the RDF input dataset and prints TriG.
       --unused            List the clauses that make no difference to the conclusions
       --explain           Explain each Logical English or Logisch Nederlands answer
                           in its own language, from its checked proof
+      --tabling           Table the calls of Logical English or Logisch Nederlands
+                          recursive rules that run backward, so a call met again
+                          waits for its answers instead of recurring
       --stats             Print reasoning statistics to stderr
       --max-depth N       Bound backward recursion (default 1000000)
       --max-iterations N  Bound forward rounds per stratum (default 1000)
@@ -92,6 +95,7 @@ export function main(argv, io) {
     let base = null;
     let streamMessages = false;
     let odrl = false;
+    let tabling = false;
     const updateDocuments = [];
     const rdfLogic = {};
     const shapeFiles = { shaclIn: [], shaclOut: [] };
@@ -124,6 +128,8 @@ export function main(argv, io) {
         printProgram = true;
       } else if (arg === '--odrl') {
         odrl = true;
+      } else if (arg === '--tabling') {
+        tabling = true;
       } else if (arg.startsWith('--') && RDF_PROFILES.includes(arg.slice(2))) {
         rdfLogic[arg.slice(2)] = true;
       } else if (arg === '--stream-messages') {
@@ -210,7 +216,7 @@ export function main(argv, io) {
       // message with rules specialized to its shape (rdf-logic.js).
       let reasoner = null;
       const infer = (inputs, message) => {
-        reasoner ??= loadMessageReasoner(inputs.map(([path, text]) => [text, path === '-' ? '<stdin>' : path]), io, { base, ...rdfLogic, ...shapes, limits: { ...COMPILED_LIMITS, ...options } });
+        reasoner ??= loadMessageReasoner(inputs.map(([path, text]) => [text, path === '-' ? '<stdin>' : path]), io, { base, tabling, ...rdfLogic, ...shapes, limits: { ...COMPILED_LIMITS, ...options } });
         const result = reasoner.infer(message.quads, { ...COMPILED_LIMITS, ...options });
         messageNumber++;
         if (printProgram) {
@@ -268,13 +274,17 @@ export function main(argv, io) {
       return parseRdf(readSource(file, io), { format: rdfFormat(file), base: iri, scope: iri, preserveNamedGraphs: true });
     } } : io;
     const loaded = loadInputs(files.map((file) => [readSource(file, io), file === '-' ? '<stdin>' : file]), updateIO,
-      { base, messageInputs: io.messageInputs, odrl, ...rdfLogic, shaclOut: shapes.shaclOut,
+      { base, messageInputs: io.messageInputs, odrl, tabling, ...rdfLogic, shaclOut: shapes.shaclOut,
         srlContext: document !== null && (rdfLogic.shacl || files.some((file) => ['srl', 'sparql'].includes(inputKind(file)))) ? srlContextFromProof(document) : null });
     if (loaded.kind === 'sparql-update') {
       stdout(writeUpdateDataset(loaded.update(options), { format: format ?? defaultFormat(loaded.kind), blankNodePrefix: io.blankNodePrefix }));
       return 0;
     }
     const program = loaded.program;
+    if (tabling && !['le', 'ln'].includes(loaded.kind)) {
+      throw new UsageError('--tabling tables the recursive rules of Logical English (.le) or Logisch Nederlands (.ln) inputs; ' +
+                           'a Logic Script program states tabled(Name, Arity)');
+    }
     if (printProgram) {
       stdout(loaded.text);
       return 0;

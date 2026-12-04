@@ -550,7 +550,17 @@ LE2 with a loop check, so a group of relations that depend on themselves
 compiles to forward rules (`implies`), which reach the least fixpoint, when
 each of its rules binds every variable of its conclusion through the relations
 of its conditions; a rule that depends on how it is called, such as a counter
-that goes down, stays backward.
+that goes down, stays backward. With `--tabling`, as the `tabling` option of
+`compileLe`, each relation of a recursive group that stays backward is
+declared `tabled(Name, Arity)`, as LE1 tables it: a call met again waits for
+the answers of the first rather than recurring, so a rule whose first
+condition calls its own conclusion, such as a route extended by one more leg
+under a cost bound, ends on a cyclic graph. A tabled call's answers come in
+the standard order and must be ground ([LS-SPEC Section 8.1](https://eyereasoner.github.io/eyemind/LS-SPEC#81-goal-search)),
+and an open question with infinitely many answers, such as `which number is
+reachable` with a rule that counts up without a bound, does not end. A
+ground question, such as `3 is reachable`, ends once it has its answer, even
+when the open question its rule asks has infinitely many.
 
 When a document has scenarios, every relation gets the scenario as its first
 argument, a scenario's clauses have the scenario's name there, and the

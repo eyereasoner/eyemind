@@ -25,6 +25,18 @@ A careless search could drive round the loop a → b → c → a forever.
 
 ---
 
+## Historical background
+
+Computing which nodes of a graph reach which is the transitive closure of
+its edge relation. Bernard Roy described nearly the same method in 1959,
+and Stephen Warshall published an approach for transitive closure in 1962,
+the year Robert Floyd published the related shortest-path algorithm.
+Those algorithms work over a matrix; this example reaches the same closure
+with two rules, applied in rounds until nothing new is derived.
+[Floyd–Warshall algorithm, Wikipedia](https://en.wikipedia.org/wiki/Floyd%E2%80%93Warshall_algorithm)
+
+---
+
 ## What we tell eyemind
 
 ```js

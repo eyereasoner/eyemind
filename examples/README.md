@@ -168,6 +168,7 @@ Each deck explains the result and links to the source and Playground.
 - [Shortest paths](https://eyereasoner.github.io/eyemind/examples/deck/shortest-path-le) (Logical English) — Recursive routes over lists, bounded in length, keep both cheapest routes through a graph containing a cycle
 - [The cheapest listed routes](https://eyereasoner.github.io/eyemind/examples/deck/dijkstra-srl) (SPARQL 1.2 RL) — Listed candidate routes receive total costs and the cheapest alternatives survive stratified negation
 - [Tower of Hanoi](https://eyereasoner.github.io/eyemind/examples/deck/hanoi) (Logic Script) — Recursive construction of a disk-move sequence
+- [Train network](https://eyereasoner.github.io/eyemind/examples/deck/train-network) (Logic Script) — Cities reached by trains around cycles, through a tabled left-recursive rule
 - [Weighted interval scheduling](https://eyereasoner.github.io/eyemind/examples/deck/weighted-interval-scheduling-pl) (Prolog) — Tabled dynamic programming chooses intervals 1, 4 and 8, the nonoverlapping schedule of greatest total value 13
 - [Who Killed Aunt Agatha?](https://eyereasoner.github.io/eyemind/examples/deck/aunt-agatha) (Logic Script) — Who killed Aunt Agatha? A conclusion entailed by holding in every model of the premises
 - [Who plays the flute?](https://eyereasoner.github.io/eyemind/examples/deck/flute-puzzle-pl) (Prolog) — Generating distinct assignments of occupations and instruments and testing them against the clues shows that Sandy plays the flute
@@ -221,6 +222,7 @@ Each deck explains the result and links to the source and Playground.
 - [Points-to analysis](https://eyereasoner.github.io/eyemind/examples/deck/pointer-analysis-pl) (Prolog) — Inclusion rules run to a fixpoint find which objects each pointer may reach through copies, a store and a load
 - [Polynomial Roots](https://eyereasoner.github.io/eyemind/examples/deck/polynomial) (Logic Script) — Complex roots of polynomials up to degree 4 by Cardan and Lagrange
 - [Quadratic formula](https://eyereasoner.github.io/eyemind/examples/deck/quadratic-formula-pl) (Prolog) — The quadratic formula finds the real roots of two equations, and a goal check substitutes each root back into its equation
+- [Reachable numbers in Logical English, with tabling](https://eyereasoner.github.io/eyemind/examples/deck/reachable-number-le) (Logical English) — A rule that asks for any reachable number before adding one ends with --tabling, once the ground question is answered
 - [Recover four data bits after one bit flips](https://eyereasoner.github.io/eyemind/examples/deck/hamming-code) (Logic Script) — Parity syndromes and correction of a single flipped bit in Hamming(7,4)
 - [Squares](https://eyereasoner.github.io/eyemind/examples/deck/squares) (Logic Script) — A forward rule computes exact squares of three supplied integers
 - [Statistics summary](https://eyereasoner.github.io/eyemind/examples/deck/statistics-summary-pl) (Prolog) — Tabled folds over a list of eight observations give their count, mean, population variance and standard deviation

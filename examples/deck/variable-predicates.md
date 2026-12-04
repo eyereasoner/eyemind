@@ -17,6 +17,18 @@ one rule per field, and still see where each translated value came from?**
 
 ---
 
+## Historical background
+
+Weidong Chen, Michael Kifer and David S. Warren first described HiLog in
+1989, a logic programming language with higher-order syntax and a
+first-order model theory: arbitrary terms, variables among them, may
+appear in predicate positions. Storing every statement as
+`t(Subject, Property, Value)` gives a similar freedom here, since the
+property is an argument that a variable can match.
+[HiLog](https://en.wikipedia.org/wiki/HiLog)
+
+---
+
 ## Facts as triples
 
 Here every fact is a *triple*: a subject, a property, and a value.

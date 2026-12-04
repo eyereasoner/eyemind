@@ -9,6 +9,16 @@
 Socrates is a human, and the class of humans is a subclass of the mortals.
 Written as triples with full IRIs, which things are of type Mortal?
 
+## Historical background
+
+The Resource Description Framework became a W3C Recommendation on
+22 February 1999, in the RDF Model and Syntax Specification edited by Ora
+Lassila and Ralph Swick. It calls the three parts of a statement the
+subject, the predicate and the object. RDF 1.0 followed in 2004 and RDF 1.1
+in 2014, with IRIs naming subjects and predicates. Here the same
+subject–predicate–object shape is kept in a Prolog relation of triples.
+[RDF Model and Syntax Specification, W3C](https://www.w3.org/TR/1999/REC-rdf-syntax-19990222/) · [Resource Description Framework, Wikipedia](https://en.wikipedia.org/wiki/Resource_Description_Framework)
+
 ## What we tell eyemind
 
 Two facts of `triple/3` and one rule, in the way RDF Schema reads

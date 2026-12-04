@@ -10,6 +10,16 @@ A shop sold Ada a book for 12 and a pen for 3, and Bea a map for 7; Bea is
 blocked. Every customer who spent at least 10 and is not blocked gets a
 voucher of their own. Who gets one?
 
+## Historical background
+
+Skolem normal form, named after the Norwegian mathematician Thoralf Skolem,
+removes an existential quantifier by replacing its variable with a term
+built from a new function symbol. The function's arguments are the
+universally quantified variables that precede it, so each choice of them
+names its own witness. The voucher here is such a witness: `fresh(Voucher)`
+makes the term `skolem(9, 'Voucher', [ada, 15])` from the customer and total.
+[Skolem normal form](https://en.wikipedia.org/wiki/Skolem_normal_form)
+
 ## What we tell eyemind
 
 `subtotal/2` sums each customer's lines. The customer is bound before the

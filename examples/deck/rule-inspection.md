@@ -18,6 +18,19 @@ its two halves?**
 
 ---
 
+## Historical background
+
+Prolog is homoiconic: its programs are Prolog terms, and
+`clause(Head, Body)` finds clauses of the program by unification, which
+lets a short meta-interpreter run pure Prolog. Bowen and Kowalski's 1982
+article on amalgamating language and metalanguage in logic programming
+encoded the formulas of an object language as terms of a metalanguage, and
+allowed the two languages to be the same. Here a rule likewise reads
+another rule of its own program as data.
+[Prolog, Wikipedia](https://en.wikipedia.org/wiki/Prolog) · [François Bry, In Praise of Impredicativity, arXiv](https://arxiv.org/abs/1807.06051)
+
+---
+
 ## What we tell eyemind
 
 ```js

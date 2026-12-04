@@ -10,6 +10,16 @@ A submission qualifies if it meets at least three of five checklist
 criteria. Some records also contain criteria outside the checklist. Which
 submissions qualify, and how many checklist criteria does each one meet?
 
+## Historical background
+
+Warren McCulloch and Walter Pitts proposed the artificial neuron in their
+1943 paper "A Logical Calculus of the Ideas Immanent in Nervous Activity",
+a threshold logic unit with binary inputs. It fires when the weighted sum
+of its active inputs reaches a threshold. The qualifying rule here is such a
+threshold: it counts the checklist criteria a submission meets and
+compares the count with three.
+[Artificial neuron](https://en.wikipedia.org/wiki/Artificial_neuron)
+
 ## What we tell eyemind
 
 The scoring rule enumerates criteria 1 through 5 and counts those the

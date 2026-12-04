@@ -19,6 +19,7 @@ definite clause grammars in "Definite Clause Grammars for Language Analysis"
 (*Artificial Intelligence* 13, 1980). A grammar rule there becomes a clause
 that takes a word list and returns the rest of it, as `verb/3`, `noun/3` and
 `sentence/3` do here, written out by hand.
+[Prolog, Wikipedia](https://en.wikipedia.org/wiki/Prolog) · [Definite clause grammar, Wikipedia](https://en.wikipedia.org/wiki/Definite_clause_grammar)
 
 ## What we tell eyemind
 

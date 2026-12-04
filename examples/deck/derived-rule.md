@@ -16,6 +16,19 @@ is a dog, conclude that the test is true."*
 
 ---
 
+## Historical background
+
+Tim Berners-Lee and Dan Connolly published Notation3 as a W3C Team
+Submission in 2008, writing rules as `{...} => {...}`, shorthand for
+`log:implies`, over nested formulae. The N3 Community Group's specification
+describes a rule as itself a statement whose subject and object are graph
+terms, and graph terms can be used in any position of a statement. A rule's
+conclusion can therefore hold another rule, the pattern of this example: the
+cat switches on a rule that then waits for a dog.
+[W3C Team Submission, Notation3](https://www.w3.org/TeamSubmission/n3/) · [N3 Community Group, Notation3 Language](https://w3c-cg.github.io/N3/spec/)
+
+---
+
 ## What we tell eyemind
 
 ```js

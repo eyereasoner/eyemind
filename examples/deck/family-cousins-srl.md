@@ -12,6 +12,18 @@ Which people share a generation while belonging to different family branches?
 
 ---
 
+## Historical background
+
+Property paths came to SPARQL with SPARQL 1.1 Query, a W3C Recommendation of
+21 March 2013. A property path is "a possible route through a graph between
+two graph nodes", and a sequence path `elt1 / elt2` matches `elt1` followed
+by `elt2`. The same recommendation also defines arbitrary-length paths with
+`*` and `+`, but this example uses fixed sequences such as
+`:parentOf/:parentOf` to fix each generation by its distance from Adam.
+[SPARQL 1.1 Query Language, Property Paths](https://www.w3.org/TR/sparql11-query/#propertypaths)
+
+---
+
 ## What the program says
 
 `family-cousins-srl.srl`:

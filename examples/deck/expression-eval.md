@@ -25,6 +25,19 @@ computed?**
 
 ---
 
+## Historical background
+
+John McCarthy described Lisp in "Recursive Functions of Symbolic Expressions
+and Their Computation by Machine, Part I" (*Communications of the ACM*,
+1960), where programs are themselves lists and a function eval evaluates
+them. McCarthy meant that eval for reading, but Steve Russell compiled it
+into IBM 704 machine code and so had a working Lisp interpreter. The
+evaluator here follows the same recursive pattern: a node's value is found
+by first evaluating its children.
+[Lisp (programming language), Wikipedia](https://en.wikipedia.org/wiki/Lisp_(programming_language))
+
+---
+
 ## What we tell eyemind
 
 Every part of the formula gets a name, called a **node**. These are the

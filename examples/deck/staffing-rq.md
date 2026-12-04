@@ -16,6 +16,18 @@ level 3, the tools team below it?
 
 ---
 
+## Historical background
+
+The first SPARQL Recommendation, of 15 January 2008, already had optional
+query parts and filters. SPARQL 1.1, a W3C Recommendation of 21 March 2013,
+added features such as value assignment and subqueries, and it defines two
+styles of negation: filtering results with a graph pattern, and removing
+possible solutions. The query here filters and matches optional managers,
+assigns the team with BIND, and removes members on leave with MINUS.
+[SPARQL 1.1 Overview](https://www.w3.org/TR/sparql11-overview/) · [SPARQL 1.1 Query Language](https://www.w3.org/TR/sparql11-query/)
+
+---
+
 ## What we tell eyemind
 
 `data/staffing-rq.ttl` holds the team:

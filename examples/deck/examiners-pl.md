@@ -11,6 +11,18 @@ participates in it. Participants are students, a teacher who is not a
 student is an examiner, and every course with a participant needs some
 examiner. How many examiners does the course have?
 
+## Historical background
+
+The chase has its origins in two papers of 1979, by Aho, Beeri and Ullman
+and by Maier, Mendelzon and Sagiv. Its restricted, or standard, variant
+creates a new value only if the rule is not already satisfied by an
+existing element in its place. Küchenmeister, Ivliev, Arndt and Krötzsch
+discuss it in "Stratified Negation in RDF Rules: A Correct Approach", where
+they propose chain stratification for rules that combine fresh blank nodes
+with negation. Here Russell already satisfies the rule's conclusion, so no
+fresh examiner is made.
+[Chase (algorithm)](https://en.wikipedia.org/wiki/Chase_(algorithm)) · [Küchenmeister et al., arXiv:2607.28778](https://arxiv.org/abs/2607.28778)
+
 ## What we tell eyemind
 
 `examiner/2` has two rules. The first uses negation for teachers who are not

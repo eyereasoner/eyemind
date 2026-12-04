@@ -12,6 +12,16 @@ illustrative policy, a farm qualifies with at least 5 hectares, less than 20
 millimeters of rain and a yield drop of at least 30. Is application dr01
 approved, and does it get a payment record?
 
+## Historical background
+
+Tabling keeps a table of the goals called during execution, with their
+answers, and reuses those answers when the same goal recurs. Tamaki and
+Sato developed an interpretation method based on tabling as a refinement of
+SLD resolution, and tabled Prolog was first introduced in XSB. For pure
+Prolog programs without function symbols, tabling guarantees total
+correctness. The qualification test here is declared with `table`.
+[Tabled logic programming, Wikipedia](https://en.wikipedia.org/wiki/Tabled_logic_programming)
+
 ## What we tell eyemind
 
 `qualifies/4` is tabled and states the three tests, with the drop computed

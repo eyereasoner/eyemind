@@ -13,15 +13,15 @@ program, a JavaScript library and a browser application.
 - [Playground](https://eyereasoner.github.io/eyemind/playground/): run
   examples or your own inputs in the browser, with proofs for reasoning runs.
 - [Examples](https://eyereasoner.github.io/eyemind/examples/): the
-  292 runnable programs, with a card deck and saved results for each. Reasoning
+  294 runnable programs, with a card deck and saved results for each. Reasoning
   examples also save proofs and check reports, except when they stream messages.
 - [Specification](https://eyereasoner.github.io/eyemind/LS-SPEC): the
   language, the proof format and how a proof is checked.
 - [Logic Script conformance](https://eyereasoner.github.io/eyemind/conformance/)
-  has 1250 Logic Script cases, including proof checking.
+  has 1270 Logic Script cases, including proof checking.
   [Run LS in your browser](https://eyereasoner.github.io/eyemind/playground/conformance).
 - [Logical English conformance](https://eyereasoner.github.io/eyemind/le-conformance/)
-  has 658 Logical English cases for the LE reference.
+  has 659 Logical English cases for the LE reference.
   [Run LE in your browser](https://eyereasoner.github.io/eyemind/playground/conformance?suite=le).
 - [Prolog conformance](https://eyereasoner.github.io/eyemind/pl-conformance/)
   has 120 Prolog cases for the Prolog reference.
@@ -157,6 +157,15 @@ Now add `fact(parent('carol', 'dave'))`, or remove a rule, and watch which answe
 | `query(...Body)` | Publish every instance of `Body` that holds. |
 | `contradiction(...Body)` | Stop with exit code 65 when `Body` holds: an integrity constraint. |
 | `facts_from(path)`, `facts_from({text})` | State every expression of a document as a fact, without running it. |
+| `tabled(Name, Arity)` | Table the calls of a relation: each call's answers are those of the least model, once each, in the standard order, so a recursive call met again waits for its answers rather than recurring. |
+
+**Tabling ends left recursion.** A backward rule that calls itself first,
+such as `implied_by(path(X, Y), [path(X, Z), edge(Z, Y)])`, recurs forever on
+its own; after `tabled('path', 2)` a call to `path` collects its answers
+until no more follow, even on a cyclic graph, and a proof shows each answer's
+derivation. A tabled call's answers must be ground. A call with infinitely
+many answers, such as one that counts up without a bound, does not end, but a
+ground call that depends on one ends as soon as it has its answer.
 
 **An array is a conjunction:** `implies([p(X), q(X)], [r(X), s(X)])`. Disjunction is `or(A, B)`, negation is `not(G)`, and collection is `findall(T, G, L)`, or `findall_sorted(T, G, L)` for the same list in the standard order of terms, alongside `call` and `once`.
 
@@ -273,6 +282,12 @@ proof answer every query in every scenario. A scenario can state the answers
 it expects, `q expects answers ["..."].`; the output then notes any answer set
 that differs. Proofs and check reports are `.js` and check the compiled LS; that
 the program reads the English as intended is a matter of the compiler.
+With `--tabling`, a recursive group of rules that stays backward is tabled,
+as LE1 tables recursive rules: a rule whose first condition calls its own
+conclusion, such as a route that extends a shorter route with a cost bound,
+then ends where it would otherwise recur until a bound stops it. A ground
+question, such as `3 is reachable.`, ends once it has its answer, even when
+the open question its rule asks has infinitely many.
 `--explain` writes each answer with the derivation its checked proof records,
 in English: the answer, then `because` and the conditions it rests on, each
 explained in turn below it. Several `.le` files form one document, without
@@ -985,6 +1000,7 @@ eyemind [OPTION ...] [FILE ...]
 | `--goal GOAL` | Ask `GOAL` after forward reasoning; may be repeated. |
 | `--unused` | List the clauses that make no difference to the conclusions. |
 | `--explain` | Explain each LE or LN answer in its own language, from its checked proof. |
+| `--tabling` | Table the calls of LE or LN recursive rules that run backward (`tabled(Name, Arity)`), so a call met again waits for its answers instead of recurring. |
 | `--stream-messages` | Read an RDF Message Log and run the rules independently per message; Node reads files, stdin and HTTP(S) incrementally. With an RDF logic profile, the other inputs are a background closed once and the rules are specialized per message shape. LE, LN and `--odrl` read each message's triples with the other inputs. |
 | `--shacl-in FILE` | With `--stream-messages` and an RDF logic profile, trust the SHACL shapes in `FILE` to describe the messages: the rules are planned and specialized for them before the first message, and a closed shape drops triples of other properties. |
 | `--shacl-out FILE` | With an RDF logic profile, plan only the rules that conclude triples the SHACL shapes in `FILE` describe, or what those rules read, and write only those triples. |
@@ -1089,7 +1105,7 @@ not in the proof.
 | `fcat(...) on its own states nothing` | Wrap it in `fact(...)` or fix the spelling. |
 | `negation requires a goal whose variables are bound` | Bind the variables before `not(...)`, or use `_`. |
 | `unstratified negation or collection dependency` | A negation or collection depends on its own conclusion; see [why negation and collection are safe](#why-negation-and-collection-are-safe). |
-| `exceeded max_depth` or another bound | Usually a left-recursive backward rule; make it forward, or raise the bound. |
+| `exceeded max_depth` or another bound | Usually a left-recursive backward rule; make it forward, table it with `tabled(Name, Arity)` (`--tabling` for LE and LN), or raise the bound. |
 | `the called variable p must be bound` | In goal text a bare name is a variable; write `p()` or `'p'`. |
 | `this is a proof document, not a program` | Check it with `--check-proof PROOF PROGRAM`. |
 

@@ -464,3 +464,33 @@ conformance("LE: reject a universal missing its consequent", [
   stderr("nonempty"),
   stdout([]),
 ])
+
+conformance("LE: tabling ends a left-recursive rule on a cyclic graph", [
+  spec("LE-SPEC.compilation-to-ls"),
+  args("--tabling program.le"),
+  file("program.le", [
+    "the templates are:",
+    "  *a place* connects to *an other place* at *a cost*.",
+    "  *a place* reaches *an other place* at *a cost*.",
+    "the knowledge base routes includes:",
+    "  amsterdam connects to brussels at 2.",
+    "  brussels connects to paris at 3.",
+    "  paris connects to amsterdam at 4.",
+    "  brussels connects to amsterdam at 2.",
+    "  a place reaches an other place at a cost",
+    "    if the place connects to the other place at the cost.",
+    "  a place reaches an other place at a cost",
+    "    if the place reaches a third place at an earlier cost",
+    "    and the third place connects to the other place at a step cost",
+    "    and the cost = the earlier cost + the step cost",
+    "    and the cost =< 12.",
+    "query paris is:",
+    "  amsterdam reaches paris at which cost.",
+  ]),
+  stderr("empty"),
+  stdout([
+    "% query paris",
+    "amsterdam reaches paris at 5.",
+    "amsterdam reaches paris at 9.",
+  ]),
+])

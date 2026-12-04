@@ -19,6 +19,19 @@ person's dogs, and counting means being sure we saw every dog.
 
 ---
 
+## Historical background
+
+In Great Britain the Dog Licences Act 1867 took effect in England and
+Wales on 5 April 1867, though only about half of owners had a licence. The
+Dog Licences Act 1959 replaced it, and the Local Government Act 1988
+abolished dog licensing there; Northern Ireland still requires licences
+under the Dogs (Northern Ireland) Order 1983. The rule here is made up for
+this example and depends on how many dogs an owner has, so the program must
+see all of an owner's dogs before it can count them.
+[Dog licence](https://en.wikipedia.org/wiki/Dog_licence)
+
+---
+
 ## What we tell eyemind
 
 ```js

@@ -12,6 +12,17 @@ body weight and milk 3.2 MJ per kg. Does each ration cover the cow's needs,
 and how much milk could it support after maintenance? A balance from −10
 through 10 MJ/day counts as near balance.
 
+## Historical background
+
+Calorimetry research at the USDA's Energy Metabolism Unit in Beltsville,
+Maryland, established in the 1950s, created the Net Energy for Lactation
+system (NE-L). That system estimates the energy in a diet that is available
+to the cow for lactation, and it serves as the basis for the National
+Research Council's feeding recommendations. This example keeps a simplified
+form of the same bookkeeping: the energy for maintenance is taken from the
+ration's energy, and what remains is turned into kilograms of milk.
+[USDA ARS, "More Milk With Less Feed", Agricultural Research, September 1995](https://agresearchmag.ars.usda.gov/1995/sep/milk)
+
 ## What we tell eyemind
 
 Small rules compute maintenance, milk energy, requirement, supply, balance

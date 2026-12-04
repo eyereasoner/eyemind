@@ -44,9 +44,13 @@ export function callQuestions(program, goals, claims) {
 // derived facts follows its use's step instead, never in a cycle, so derived
 // facts support each other only through steps. A use is compared with what
 // its goal can still become, since steps show goals after the whole
-// solution's bindings. stepOf(goal) gives the recorded justification and
-// uses of a goal, or nothing; used collects the tables and listings the
-// replays consult.
+// solution's bindings. A goal of a tabled relation always follows its step,
+// and so does a call whose search consults the table of one: tables may
+// depend on themselves through a tabled call, and only steps show that an
+// answer does not support itself. stepOf(goal) gives the recorded
+// justification and uses of a goal, or nothing; used collects the tables and
+// listings the replays consult. The function returned replays a listed fact;
+// its answer property, an answer of a tabled call.
 export function replayer(program, settler, stepOf, used) {
   const confirmed = new Map();
   const active = new Set();
@@ -111,8 +115,9 @@ export function replayer(program, settler, stepOf, used) {
     if (outcome === undefined) {
       const checked = settler.answers(call);
       if (checked.status === 'unsettled') return null;
-      if (checked.status === 'settled' && checked.listings.length) {
-        // The table depends on derived facts. Each use still follows its step.
+      if (checked.status === 'settled' && (checked.listings.length || checked.tabled)) {
+        // The table depends on derived facts or on tables of tabled calls.
+        // Each use still follows its step.
         settledCalls.set(id, null);
         return null;
       }
@@ -142,7 +147,7 @@ export function replayer(program, settler, stepOf, used) {
     for (let i = 0; i < goals.length; i++) if (!(yield one(goals[i], uses[i], env))) return false;
     return true;
   }
-  function* one(goal, use, env) {
+  function* one(goal, use, env, direct = false) {
     goal = deref(goal, env);
     if (!isCallable(goal) || !isCallable(use)) return false;
     const goalKey = key(goal);
@@ -164,6 +169,11 @@ export function replayer(program, settler, stepOf, used) {
       markUsed(used, outcome);
       if (outcome.status !== 'settled' || !outcome.answers.length) return false;
       return unify(goal, answer(outcome, outcome.answers[0]), env) && compatible(goal, use, env);
+    }
+    // An answer of a tabled relation is ground and replays once, whatever
+    // its caller.
+    if (!direct && program.tabled.has(goalKey)) {
+      return isGround(use) && (yield tabledAnswer(use)) && unify(goal, fresh(use), env) && compatible(goal, use, env);
     }
     const decided = answered(goal, use, env);
     if (decided !== null) return decided;
@@ -249,12 +259,53 @@ export function replayer(program, settler, stepOf, used) {
     confirmed.set(id, holds);
     return holds;
   }
-  return (goal) => finish(fact(goal));
+  // An answer of a tabled call: the backward rule, source fact or forward
+  // firing its step records, replayed from the answer itself.
+  function* tabledAnswer(goal) {
+    const id = `answer ${text(goal)}`;
+    if (confirmed.has(id)) return confirmed.get(id);
+    const outer = followed;
+    followed = [];
+    const env = new Env();
+    const holds = (yield one(fresh(goal), goal, env, true)) && followed.every((pair) => exactly(pair, env));
+    followed = outer;
+    confirmed.set(id, holds);
+    return holds;
+  }
+  const replays = (goal) => finish(fact(goal));
+  replays.answer = (goal) => finish(tabledAnswer(goal));
+  return replays;
+}
+
+// Replay every answer of every table of a tabled call that the check
+// consulted, until the replays consult no further table; failed(answer) is
+// told of each answer that does not replay.
+export function replayTables(program, settler, used, replay, failed = () => {}) {
+  const done = new Set();
+  const replayed = new Set();
+  for (let more = true; more;) {
+    more = false;
+    for (const callKey of [...used.tables]) {
+      if (done.has(callKey)) continue;
+      done.add(callKey);
+      more = true;
+      const entry = settler.tables.get(callKey);
+      if (!entry || !program.tabled.has(key(entry.call))) continue;
+      for (const answer of entry.answers) {
+        // An answer of several tables replays once.
+        const answerId = text(answer);
+        if (replayed.has(answerId)) continue;
+        replayed.add(answerId);
+        if (!replay(answer)) failed(answer);
+      }
+    }
+  }
 }
 
 // Check the claims against the original questions, adding failures to fail.
 // Each question's answers come from its certificate; every derived fact they
-// rest on must replay; each claim must be an answer and each answer claimed.
+// rest on must replay, and every answer of a tabled call they consult; each
+// claim must be an answer and each answer claimed.
 // A halted run stopped before its fixpoint, so its claims are each replayed
 // instead, which shows that they follow but not that they are every answer.
 // Returns the tables and listings the check consulted.
@@ -289,6 +340,8 @@ export function checkAnswers(program, claims, goals, certificate, stepOf, fail) 
     }
     return { question, ...outcome };
   });
+  replayTables(program, settler, used, replays.answer,
+    (answer) => fail.add(`the answer of a tabled call does not replay a recorded step: ${text(answer)}`, answer));
   for (const claim of claims) {
     const matching = outcomes.filter(({ question }) => instance(claim, question));
     if (!matching.length) fail.add(`the claim answers no question: ${text(claim)}`, claim);

@@ -9,6 +9,16 @@
 Alice and Bob are registered. Which badge belongs to each visitor? Does
 Alice have a blue badge? Whose badge is `["badge", bob]`?
 
+## Historical background
+
+Skolemization, named after the Norwegian mathematician Thoralf Skolem,
+replaces each existentially quantified variable by a term built from a new
+function symbol applied to the universal variables before it. It is often
+the first step in automated theorem proving. The badge rule here writes
+such a witness explicitly: instead of saying that some badge exists, it
+names the badge by a term built from the visitor.
+[Skolem normal form, Wikipedia](https://en.wikipedia.org/wiki/Skolem_normal_form)
+
 ## What we tell eyemind
 
 The rule concludes `a visitor has badge ["badge", the visitor]` if the

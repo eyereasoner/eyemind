@@ -22,6 +22,18 @@ Questions about choices come in different shapes:
 
 ---
 
+## Historical background
+
+Prolog was created around 1972 by Alain Colmerauer with Philippe Roussel in
+Marseille, based on Robert Kowalski's procedural interpretation of Horn
+clauses. When several clause heads match a call, Prolog creates a choice
+point, tries the first alternative, and on failure undoes its bindings and
+tries the next. Two clauses for `route/2` are such alternatives, and
+`once/1` stops after the first answer that the clause order gives.
+[Prolog, Wikipedia](https://en.wikipedia.org/wiki/Prolog)
+
+---
+
 ## What we tell eyemind
 
 ```js

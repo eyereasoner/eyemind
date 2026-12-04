@@ -14,6 +14,19 @@ an animal in every class above its own?
 
 ---
 
+## Historical background
+
+SPARQL became a W3C Recommendation on 15 January 2008, with aggregate
+functions among the issues its working group postponed. SPARQL 1.1, a
+Recommendation of 21 March 2013, defines the aggregates COUNT, SUM, MIN,
+MAX, AVG, GROUP_CONCAT and SAMPLE. The OWL 2 profiles, first recommended in
+October 2009, include OWL 2 RL, which can be implemented with rule-based
+reasoning engines. The query here counts with GROUP BY and COUNT on the
+graph those rules entail.
+[SPARQL Query Language for RDF (2008)](https://www.w3.org/TR/rdf-sparql-query/) · [SPARQL 1.1 Query Language](https://www.w3.org/TR/sparql11-query/) · [OWL 2 Web Ontology Language Profiles](https://www.w3.org/TR/owl2-profiles/)
+
+---
+
 ## What we tell eyemind
 
 `data/species-rq.ttl` holds the taxonomy and the animals:

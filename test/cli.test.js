@@ -83,7 +83,7 @@ export const tests = {
     assert.equal(help.code, 0);
     assert.equal(help.stderr, '');
     assert.deepEqual([...help.stdout.matchAll(/^(?:  -[a-z], |      )(--[a-z0-9-]+)/gm)].map((match) => match[1]), [
-      '--proof', '--prove-and-check', '--check-proof', '--json', '--goal', '--unused', '--explain', '--stats',
+      '--proof', '--prove-and-check', '--check-proof', '--json', '--goal', '--unused', '--explain', '--tabling', '--stats',
       '--max-depth', '--max-iterations', '--max-inferences', '--to', '--all', '--program', '--odrl', '--owl2rl', '--qudt', '--skos', '--shacl', '--base', '--load-document', '--stream-messages', '--shacl-in', '--shacl-out', '--version', '--help',
     ]);
     for (const [short, long] of [['-p', '--proof'], ['-c', '--prove-and-check'], ['-v', '--version'], ['-h', '--help']]) {

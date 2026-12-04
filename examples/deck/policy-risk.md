@@ -21,6 +21,18 @@ would fix each one?**
 
 ---
 
+## Historical background
+
+Terms of Service; Didn't Read was founded in June 2012 by Hugo Roy,
+Michiel de Jong and Jan-Christoph Borchardt to analyze and grade the terms
+of service and privacy policies of major Internet sites. It labels each
+aspect of a policy as positive, negative, blocker or neutral and grades
+services from A to E. This example likewise flags clauses and scores them,
+with its own illustrative weights.
+[Terms of Service; Didn't Read](https://en.wikipedia.org/wiki/Terms_of_Service;_Didn%27t_Read)
+
+---
+
 ## What we tell eyemind: the clauses
 
 ```js

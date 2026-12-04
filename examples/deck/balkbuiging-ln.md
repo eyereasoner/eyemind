@@ -11,6 +11,16 @@ overspanning, met een spanningsgrens van 12000 kPa. Welke buigspanning
 krijgt elke balk, en welke blijft binnen de grens? Wat doet een dubbele
 last, en wat een hogere balk?
 
+## Historische achtergrond
+
+Galileo Galilei deed de eerste pogingen tot een balktheorie. Jacob
+Bernoulli stelde in 1705 dat de kromming van een doorbuigende balk evenredig
+is met het buigend moment, en Euler paste in 1744 de differentiaalrekening
+toe op elastische krommen. De theorie werd rond 1750 geformuleerd, maar pas
+eind negentiende eeuw breed toegepast, onder meer bij de Eiffeltoren. De
+buigspanning σ = M·z/I uit die theorie geeft hier de spanning van elke balk.
+[Euler–Bernoulli beam theory, Wikipedia](https://en.wikipedia.org/wiki/Euler%E2%80%93Bernoulli_beam_theory)
+
 ## What we tell eyemind
 
 Voor een vrij opgelegde balk is het grootste moment `P*L/4` en het

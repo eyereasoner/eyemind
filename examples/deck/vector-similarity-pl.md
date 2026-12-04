@@ -9,6 +9,16 @@
 How similar are the vectors (1, 2, 3) and (4, -5, 6)? What are their dot
 product, their lengths and the cosine of the angle between them?
 
+## Historical background
+
+The vector space model represents documents and queries as vectors of
+terms; its first use was in the SMART Information Retrieval System, and
+Salton, Wong and Yang presented it in "A Vector Space Model for Automatic
+Indexing" (1975). It compares vectors by the cosine of the
+angle between them, which is easier to calculate than the angle itself.
+The rules here compute that cosine for two small vectors.
+[Vector space model](https://en.wikipedia.org/wiki/Vector_space_model) · [Cosine similarity](https://en.wikipedia.org/wiki/Cosine_similarity)
+
 ## What we tell eyemind
 
 `dot/3` and `sum_squares/2` fold two lists and one list recursively, and the

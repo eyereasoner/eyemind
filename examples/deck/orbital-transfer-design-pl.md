@@ -13,11 +13,14 @@ circular and in one plane, and the speed changes are instantaneous.
 
 ## Historical background
 
-Walter Hohmann described this transfer in *Die Erreichbarkeit der
-Himmelskörper* (The Attainability of Celestial Bodies, 1925): of the paths
-between two coplanar circular orbits that need two impulses, the ellipse
-tangent to both needs the least speed change. The rule here computes that
-ellipse's two impulses and half its period.
+Walter Hohmann described this transfer in his 1925 book *Die
+Erreichbarkeit der Himmelskörper* (The Attainability of Heavenly Bodies).
+Between two coplanar circular orbits, it follows an ellipse tangent to
+both, entered and left with one impulse each, and it often needs the least
+speed change; a bi-elliptic transfer can need less when one orbit is much
+larger than the other. The transfer takes half the ellipse's period. The
+rule here computes that ellipse's two impulses and half its period.
+[Hohmann transfer orbit](https://en.wikipedia.org/wiki/Hohmann_transfer_orbit)
 
 ## What we tell eyemind
 

@@ -10,6 +10,15 @@ The supplied integers are −3, 0 and 4. What is the square of each? The rule
 computes a square for each supplied integer; it does not enumerate the
 integers.
 
+## Historical background
+
+Babylonian scribes worked with pre-calculated tables, among them tables of
+squares, which could also be read in reverse to find square roots. Most
+recovered Babylonian clay tablets date from 1800 to 1600 BC. A table lists
+the squares of a whole range of numbers; the rule here computes a square
+only for each integer it is given.
+[Babylonian mathematics](https://en.wikipedia.org/wiki/Babylonian_mathematics)
+
 ## What we tell eyemind
 
 Three facts and one forward rule:

@@ -10,6 +10,15 @@ How does peak bending stress in a simply supported rectangular beam
 change when the central point load doubles or the section gets taller?
 The example compares four illustrative inputs with a stated stress limit.
 
+## Historical background
+
+Galileo Galilei's last book, *Two New Sciences*, published in Leiden in
+1638, treats the strength of materials as one of its two sciences. In it he
+examines the resistance to fracture of beams of various sizes and
+thicknesses, supported at one or both ends. The later Euler–Bernoulli beam
+theory gives the bending stress σ = M·z/I used here to compare the beams.
+[Two New Sciences, Wikipedia](https://en.wikipedia.org/wiki/Two_New_Sciences) · [Euler–Bernoulli beam theory, Wikipedia](https://en.wikipedia.org/wiki/Euler%E2%80%93Bernoulli_beam_theory)
+
 ## What we tell eyemind
 
 The central point load P on span L gives a peak bending moment of

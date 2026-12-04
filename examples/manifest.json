@@ -36,6 +36,10 @@
     "description": "Base data, negation and collection"
   },
   {
+    "name": "train-network",
+    "description": "Cities reached by trains around cycles, through a tabled left-recursive rule"
+  },
+  {
     "name": "terms",
     "description": "Quoted graphs, triple terms and residual witnesses"
   },
@@ -1521,6 +1525,12 @@
     "name": "eulerian-circuit-le",
     "files": ["eulerian-circuit-le.le"],
     "description": "Reachability and even degrees decide which of three graphs has an Eulerian circuit"
+  },
+  {
+    "name": "reachable-number-le",
+    "files": ["reachable-number-le.le"],
+    "tabling": true,
+    "description": "A rule that asks for any reachable number before adding one ends with --tabling, once the ground question is answered"
   },
   {
     "name": "sliding-window-repair-le",

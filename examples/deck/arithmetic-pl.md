@@ -10,6 +10,16 @@ What do the integer divisions of −7 by 3 give, how does −2.5 round, what are
 the bit operations on 13 and 6, and what happens to integers too large for a
 float, such as 2⁵³ + 1 and 10²¹ + 1?
 
+## Historical background
+
+The IEEE 754 floating-point standard was established in 1985, with William
+Kahan as a primary architect, and revised in 2008 and 2019. Its double
+precision format has 53 significand bits, so not every integer beyond 2⁵³
+has an exact float. Its default rounding for binary arithmetic is round to
+nearest, ties to even. The example keeps unbounded integers apart from such
+floats, so the two never get mixed up.
+[IEEE 754, Wikipedia](https://en.wikipedia.org/wiki/IEEE_754)
+
 ## What we tell eyemind
 
 Each case is a fact, and a tabled rule computes its result with `is/2`.

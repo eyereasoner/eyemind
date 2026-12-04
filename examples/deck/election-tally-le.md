@@ -16,6 +16,18 @@ half?
 
 ---
 
+## Historical background
+
+Plurality voting elects the candidate with more votes than any other; an
+absolute majority is not required. The British Empire spread it through the
+English-speaking world, including most of the United States, and the United
+Kingdom still uses it for general elections. This tally counts one vote per
+eligible voter and elects every candidate with the highest count, so Hana
+and Ravi, tied with three votes each, both win.
+[Plurality voting](https://en.wikipedia.org/wiki/Plurality_voting)
+
+---
+
 ## What we tell eyemind
 
 Each ballot is a sentence such as `v6 casts ballot 6 for Hana.` A voter is

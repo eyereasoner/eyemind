@@ -11,7 +11,7 @@ import { freshClause, variant } from './common.js';
 import { callQuestions } from './fidelity.js';
 import { answerHeading, leValue, sentence } from './le.js';
 import { checkProof, readProof } from './proof.js';
-import { Env, EyemindError, Struct, Var, copyResolved, deref, freshTerm, isAnonymous, key, unify, variables } from './terms.js';
+import { Env, EyemindError, Struct, Var, copyResolved, deref, freshTerm, isAnonymous, isGround, key, unify, variables } from './terms.js';
 import { write } from './writer.js';
 
 const ANSWER = 'le:answer';
@@ -130,7 +130,8 @@ class Explainer {
 
   derivation(goal) {
     const goalKey = key(goal);
-    const step = this.settler.derivedKeys.has(goalKey) ? this.stepOf(goal) : undefined;
+    // A derived fact, or an answer of a tabled call, rests on its step.
+    const step = this.settler.derivedKeys.has(goalKey) || this.program.tabled.has(goalKey) ? this.stepOf(goal) : undefined;
     if (step) return this.fired(goal, step);
     const entry = this.tableOf.get(variant(goal));
     if (!entry) return null;
@@ -204,6 +205,19 @@ class Explainer {
       yield* this.walk(goal.args[0], env, path);
       yield* this.walk(goal.args[1], env, path);
       return;
+    }
+    // An answer of a tabled call holds by its step, as a replay reads it.
+    if (goalKey !== null && this.program.tabled.has(goalKey)) {
+      const instance = copyResolved(goal, env);
+      if (isGround(instance) && this.stepOf(instance)) {
+        path.push(goal);
+        try {
+          yield;
+        } finally {
+          path.pop();
+        }
+        return;
+      }
     }
     // A relation forward rules derive is read from the proof's listing, as a
     // replay reads it; other calls come from the proof's tables.

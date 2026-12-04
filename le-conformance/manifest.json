@@ -7,7 +7,7 @@
   {
     "file": "02-rules.js",
     "spec": "LE-SPEC.facts-and-rules, LE-SPEC.functions, LE-SPEC.negation, LE-SPEC.embedded-prolog, LE-SPEC.compilation-to-ls",
-    "topic": "Rule grouping, ontologies, recursion, functions, negation, source scopes and Prolog"
+    "topic": "Rule grouping, ontologies, recursion, tabling, functions, negation, source scopes and Prolog"
   },
   {
     "file": "03-values.js",

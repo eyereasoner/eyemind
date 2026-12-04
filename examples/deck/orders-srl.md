@@ -12,6 +12,18 @@ Do two identical order amounts create one invoice or two?
 
 ---
 
+## Historical background
+
+RDF blank nodes have no identifiers in the abstract syntax; RDF 1.1 lets
+systems replace them with newly minted Skolem IRIs. The name comes from
+Thoralf Skolem, after whom Skolem normal form is named: there an
+existentially quantified variable is replaced by a term built from a new
+function symbol. A blank node in a rule head works the same way: each
+order gets its own new invoice.
+[RDF 1.1 Concepts, Section 3.5](https://www.w3.org/TR/rdf11-concepts/#section-skolemization) · [Skolem normal form](https://en.wikipedia.org/wiki/Skolem_normal_form)
+
+---
+
 ## What the program says
 
 `orders-srl.srl`:

@@ -16,6 +16,19 @@ arithmetic.
 
 ---
 
+## Historical background
+
+Notation3 rules with built-in functions were run by cwm, "a general-purpose
+data processor for the semantic web" written in Python, with first code by
+Dan Connolly and a documentation page maintained by Tim Berners-Lee. Cwm is
+a forward-chaining reasoner over RDF and N3 with built-in functions for
+simple math and string operations. The `math:` and `log:` namespaces this
+example declares sit under the same `http://www.w3.org/2000/10/swap/` path
+as cwm's documentation.
+[Cwm, W3C](https://www.w3.org/2000/10/swap/doc/cwm)
+
+---
+
 ## The N3 rule
 
 The source declares all three invoices and their lines. Its total rule is:

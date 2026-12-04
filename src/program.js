@@ -56,7 +56,8 @@ export class Clause {
 
 // One clause as a program states it, before validation. kind is 'fact',
 // 'backward', 'forward', 'restricted', 'query' or 'contradiction'; body is a
-// list of goals.
+// list of goals. A source of kind 'tabled' states no clause: its head is
+// tabled(Name, Arity), the relation whose calls are tabled.
 export class Source {
   constructor(kind, head, body, line = null, file = null) {
     this.kind = kind;
@@ -65,6 +66,19 @@ export class Source {
     this.line = line;
     this.file = file;
   }
+}
+
+// The relation a tabled(Name, Arity) statement names, as its key.
+function tabledKey(source) {
+  const [name, arity] = source.head.args;
+  if (source.head.args.length !== 2 || typeof name !== 'string' || typeof arity !== 'bigint' || arity < 0n) {
+    throw new EyemindError(`line ${source.line}: tabled() names a relation by its name and arity, such as tabled('path', 2)`);
+  }
+  const tabledKey = `${name}/${arity}`;
+  if (RESERVED_KEYS.has(tabledKey) || PRIMITIVE_KEYS.has(tabledKey) || CONTROL_KEYS.has(tabledKey) || tabledKey === 'true/0' || tabledKey === 'false/0') {
+    throw new EyemindError(`line ${source.line}: ${tabledKey} is a primitive, a control or a reserved relation, which cannot be tabled`);
+  }
+  return tabledKey;
 }
 
 // The keys of the names and arities met so far, so that heads sharing a
@@ -97,7 +111,11 @@ function pushGoals(goal, out) {
 export class Program {
   constructor(sources, without = null) {
     this.sources = [...sources];
-    const expanded = expandTemplates(this.sources);
+    // Tabled relations are declared, not stated as clauses, so they take no
+    // clause number.
+    const declared = this.sources.filter((source) => source.kind === 'tabled');
+    this.tabled = new Set(declared.map(tabledKey));
+    const expanded = expandTemplates(declared.length ? this.sources.filter((source) => source.kind !== 'tabled') : this.sources);
     this.hasTemplates = expanded.some((source) => source.parentId !== undefined);
     this.maxClauseId = expanded.length;
     this.clauses = [];

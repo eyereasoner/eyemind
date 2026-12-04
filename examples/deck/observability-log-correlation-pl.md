@@ -11,6 +11,16 @@ a successful login for bob, and a health check. Which lines parse, what
 fields do they carry, and do two events share a user, an IP address and a
 trace identifier?
 
+## Historical background
+
+W3C Trace Context became a W3C Recommendation on 6 February 2020, with an
+editorial update on 23 November 2021. Its `traceparent` header carries a
+version, a 32-digit trace identifier, a 16-digit parent identifier and
+trace flags in lowercase hexadecimal, so that trace data from different
+providers can be linked across services. This example parses version 00 of
+that header and links log events on the same trace.
+[Trace Context, W3C Recommendation](https://www.w3.org/TR/trace-context/)
+
 ## What we tell eyemind
 
 `parse_log/2` reads a line as a list of character codes, one field after

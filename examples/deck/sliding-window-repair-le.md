@@ -10,6 +10,15 @@ A door monitor considers the last three numbered messages. Which readings
 enter and expire, when do they disagree, and what state can the monitor
 report?
 
+## Historical background
+
+Data stream management systems, such as Aurora (SIGMOD 2003) and Stanford's
+STREAM (2004), process unbounded streams by looking at only a portion of
+the data at a time. A sliding window works like a first-in, first-out list;
+an element-based window keeps a fixed number of the most recent items. The
+door monitor here keeps such a window of its last three messages.
+[Data stream management system, Wikipedia](https://en.wikipedia.org/wiki/Data_stream_management_system)
+
 ## What we tell eyemind
 
 A window ending at message W contains messages W−2 through W. Compare

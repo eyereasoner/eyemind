@@ -18,6 +18,18 @@ timetable.
 
 ---
 
+## Historical background
+
+A version of depth-first search was investigated in the 19th century by
+the French mathematician Charles Pierre Trémaux as a strategy for solving
+mazes. On graphs too large to visit entirely, search is often limited in
+depth, and a search that remembers the nodes on its path does not repeat
+them. This example combines both: a stop limit and a visited list keep each
+route finite.
+[Depth-first search](https://en.wikipedia.org/wiki/Depth-first_search)
+
+---
+
 ## What we tell eyemind: the data
 
 The file holds 7,698 airports and 37,505 one-way connections:

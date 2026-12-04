@@ -23,6 +23,19 @@ added up *all* the lines".
 
 ---
 
+## Historical background
+
+Stratification gives a logic program a safe order of evaluation: a predicate
+derived from a negated one gets a higher stratum number, and the program is
+evaluated stratum by stratum, "from the lowest one up". Datalog keeps its
+fixed-point semantics when stratified negation is added, and it can also be
+extended with aggregate functions. A total over all lines needs the same
+care as a negation, so here the sum sits in a later stratum than the line
+totals.
+[Stratification (mathematics), Wikipedia](https://en.wikipedia.org/wiki/Stratification_(mathematics)) · [Datalog, Wikipedia](https://en.wikipedia.org/wiki/Datalog)
+
+---
+
 ## What we tell eyemind
 
 ```js

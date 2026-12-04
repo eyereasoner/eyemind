@@ -9,6 +9,16 @@
 Milo likes Luna, and Luna is a cat. In this program a friend is someone who
 likes a cat. Who is a friend, and is Luna one too?
 
+## Historical background
+
+Rules like the one here are Horn clauses, named after the logician Alfred
+Horn, who pointed out their significance in 1951. A definite clause, a Horn
+clause with exactly one positive literal, is either a fact or a rule, and
+resolving goals against such clauses is the basis of SLD resolution, the
+inference rule used to implement Prolog. The fact that Milo likes Luna and
+the rule that a friend likes a cat are two such clauses.
+[Horn clause, Wikipedia](https://en.wikipedia.org/wiki/Horn_clause)
+
 ## What we tell eyemind
 
 One rule, whose head `is_a(Person, friend)` shares its predicate with the

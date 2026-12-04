@@ -9,6 +9,16 @@
 Milo and Luna are cats, and every cat is an animal. Who is an animal, and
 is Milo a dog?
 
+## Historical background
+
+Keith Clark presented work on negation as failure at a logic programming
+workshop at Imperial College in 1976, and published it as "Negation as
+Failure" in *Logic and Data Bases* in 1978. He showed that negation as
+failure is correct with respect to the completion of the logic program.
+The negation `not p` can differ from the logical negation of p: it says that
+p cannot be shown. The failed dog call is read that way.
+[Keith Clark, Wikipedia](https://en.wikipedia.org/wiki/Keith_Clark_(computer_scientist)) · [Negation as failure, Wikipedia](https://en.wikipedia.org/wiki/Negation_as_failure)
+
 ## What we tell eyemind
 
 Two facts say that Milo and Luna are cats, and one rule says that every cat

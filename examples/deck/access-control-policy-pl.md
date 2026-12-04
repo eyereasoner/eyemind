@@ -10,6 +10,18 @@ The request `test1` carries the attributes A, B and C and asks for PolicyX.
 PolicyX requires all of A and B, at least one of C, and none of D. Does it
 accept the request, and which of its tests pass?
 
+## Historical background
+
+Attribute-based access control decides a request by evaluating attributes
+of the subject, the object, the requested operations and sometimes the
+environment against a policy. The concept existed for many years before it
+was presented as a next-generation alternative to mandatory, discretionary
+and role-based access control. NIST described it in its *Guide to Attribute
+Based Access Control (ABAC) Definition and Considerations* (SP 800-162,
+January 2014), by Vincent Hu and coauthors. PolicyX is such a policy, with
+required, alternative and forbidden attributes.
+[NIST SP 800-162](https://csrc.nist.gov/pubs/sp/800/162/upd2/final) · [Attribute-based access control, Wikipedia](https://en.wikipedia.org/wiki/Attribute-based_access_control)
+
 ## What we tell eyemind
 
 Each kind of condition has a helper that finds a violation or a match, and the
