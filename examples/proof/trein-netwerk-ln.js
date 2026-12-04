@@ -1,0 +1,38 @@
+// Answers: each instance of a query() that holds.
+struct('le:answer', 'bereikbaar', 'brussel')
+struct('le:answer', 'bereikbaar', 'amsterdam')
+struct('le:answer', 'bereikbaar', 'parijs')
+struct('le:answer', 'bereikbaar', 'lyon')
+struct('le:answer', 'onbereikbaar', 'londen')
+
+// Steps: each derived fact and what it rests on: the clause or control that
+// justifies it, the bindings and the goals it uses.
+step(bereikt('amsterdam', 'brussel'), clause(12), {Stad: 'amsterdam', AndereStad: 'brussel'}, [heeft_een_trein_naar('amsterdam', 'brussel')])
+step(bereikt('brussel', 'amsterdam'), clause(12), {Stad: 'brussel', AndereStad: 'amsterdam'}, [heeft_een_trein_naar('brussel', 'amsterdam')])
+step(bereikt('brussel', 'parijs'), clause(12), {Stad: 'brussel', AndereStad: 'parijs'}, [heeft_een_trein_naar('brussel', 'parijs')])
+step(bereikt('parijs', 'brussel'), clause(12), {Stad: 'parijs', AndereStad: 'brussel'}, [heeft_een_trein_naar('parijs', 'brussel')])
+step(bereikt('parijs', 'lyon'), clause(12), {Stad: 'parijs', AndereStad: 'lyon'}, [heeft_een_trein_naar('parijs', 'lyon')])
+step(bereikt('londen', 'parijs'), clause(12), {Stad: 'londen', AndereStad: 'parijs'}, [heeft_een_trein_naar('londen', 'parijs')])
+step(bereikt('amsterdam', 'amsterdam'), clause(13), {Stad: 'amsterdam', Tussenstad: 'brussel', AndereStad: 'amsterdam'}, [bereikt('amsterdam', 'brussel'), heeft_een_trein_naar('brussel', 'amsterdam')])
+step(bereikt('amsterdam', 'parijs'), clause(13), {Stad: 'amsterdam', Tussenstad: 'brussel', AndereStad: 'parijs'}, [bereikt('amsterdam', 'brussel'), heeft_een_trein_naar('brussel', 'parijs')])
+step(bereikt('brussel', 'brussel'), clause(13), {Stad: 'brussel', Tussenstad: 'amsterdam', AndereStad: 'brussel'}, [bereikt('brussel', 'amsterdam'), heeft_een_trein_naar('amsterdam', 'brussel')])
+step(bereikt('brussel', 'lyon'), clause(13), {Stad: 'brussel', Tussenstad: 'parijs', AndereStad: 'lyon'}, [bereikt('brussel', 'parijs'), heeft_een_trein_naar('parijs', 'lyon')])
+step(bereikt('parijs', 'amsterdam'), clause(13), {Stad: 'parijs', Tussenstad: 'brussel', AndereStad: 'amsterdam'}, [bereikt('parijs', 'brussel'), heeft_een_trein_naar('brussel', 'amsterdam')])
+step(bereikt('parijs', 'parijs'), clause(13), {Stad: 'parijs', Tussenstad: 'brussel', AndereStad: 'parijs'}, [bereikt('parijs', 'brussel'), heeft_een_trein_naar('brussel', 'parijs')])
+step(bereikt('londen', 'brussel'), clause(13), {Stad: 'londen', Tussenstad: 'parijs', AndereStad: 'brussel'}, [bereikt('londen', 'parijs'), heeft_een_trein_naar('parijs', 'brussel')])
+step(bereikt('londen', 'lyon'), clause(13), {Stad: 'londen', Tussenstad: 'parijs', AndereStad: 'lyon'}, [bereikt('londen', 'parijs'), heeft_een_trein_naar('parijs', 'lyon')])
+step(bereikt('amsterdam', 'lyon'), clause(13), {Stad: 'amsterdam', Tussenstad: 'parijs', AndereStad: 'lyon'}, [bereikt('amsterdam', 'parijs'), heeft_een_trein_naar('parijs', 'lyon')])
+step(bereikt('londen', 'amsterdam'), clause(13), {Stad: 'londen', Tussenstad: 'brussel', AndereStad: 'amsterdam'}, [bereikt('londen', 'brussel'), heeft_een_trein_naar('brussel', 'amsterdam')])
+
+// Certificate: the derived facts and every answer of each call the questions make.
+derived(bereikt(A, B), [bereikt('amsterdam', 'brussel'), bereikt('brussel', 'amsterdam'), bereikt('brussel', 'parijs'), bereikt('parijs', 'brussel'), bereikt('parijs', 'lyon'), bereikt('londen', 'parijs'), bereikt('amsterdam', 'amsterdam'), bereikt('amsterdam', 'parijs'), bereikt('brussel', 'brussel'), bereikt('brussel', 'lyon'), bereikt('parijs', 'amsterdam'), bereikt('parijs', 'parijs'), bereikt('londen', 'brussel'), bereikt('londen', 'lyon'), bereikt('amsterdam', 'lyon'), bereikt('londen', 'amsterdam')])
+called(struct('le:answer', 'bereikbaar', A), [struct('le:answer', 'bereikbaar', 'brussel'), struct('le:answer', 'bereikbaar', 'amsterdam'), struct('le:answer', 'bereikbaar', 'parijs'), struct('le:answer', 'bereikbaar', 'lyon')])
+called(bereikt('amsterdam', B), [bereikt('amsterdam', 'brussel'), bereikt('amsterdam', 'amsterdam'), bereikt('amsterdam', 'parijs'), bereikt('amsterdam', 'lyon')])
+called(bereikt(C, D), [bereikt('amsterdam', 'brussel'), bereikt('brussel', 'amsterdam'), bereikt('brussel', 'parijs'), bereikt('parijs', 'brussel'), bereikt('parijs', 'lyon'), bereikt('londen', 'parijs'), bereikt('amsterdam', 'amsterdam'), bereikt('amsterdam', 'parijs'), bereikt('brussel', 'brussel'), bereikt('brussel', 'lyon'), bereikt('parijs', 'amsterdam'), bereikt('parijs', 'parijs'), bereikt('londen', 'brussel'), bereikt('londen', 'lyon'), bereikt('amsterdam', 'lyon'), bereikt('londen', 'amsterdam')])
+called(struct('le:answer', 'onbereikbaar', E), [struct('le:answer', 'onbereikbaar', 'londen')])
+called(is_onbereikbaar_vanuit_amsterdam(F), [is_onbereikbaar_vanuit_amsterdam('londen')])
+called(bereikt('amsterdam', 'amsterdam'), [bereikt('amsterdam', 'amsterdam')])
+called(bereikt('amsterdam', 'brussel'), [bereikt('amsterdam', 'brussel')])
+called(bereikt('amsterdam', 'parijs'), [bereikt('amsterdam', 'parijs')])
+called(bereikt('amsterdam', 'lyon'), [bereikt('amsterdam', 'lyon')])
+called(bereikt('amsterdam', 'londen'), [])

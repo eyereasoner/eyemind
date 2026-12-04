@@ -13,7 +13,7 @@ program, a JavaScript library and a browser application.
 - [Playground](https://eyereasoner.github.io/eyemind/playground/): run
   examples or your own inputs in the browser, with proofs for reasoning runs.
 - [Examples](https://eyereasoner.github.io/eyemind/examples/): the
-  294 runnable programs, with a card deck and saved results for each. Reasoning
+  295 runnable programs, with a card deck and saved results for each. Reasoning
   examples also save proofs and check reports, except when they stream messages.
 - [Specification](https://eyereasoner.github.io/eyemind/LS-SPEC): the
   language, the proof format and how a proof is checked.

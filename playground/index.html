@@ -231,7 +231,7 @@
             <label class="toggle" title="Add positive SKOS Core entailments"><input id="skos" type="checkbox" /><span><code>--skos</code></span></label>
             <label class="toggle" title="Validate SHACL Core shapes after inference"><input id="shacl" type="checkbox" /><span><code>--shacl</code></span></label>
             <label class="toggle" title="Add ODRL validation and evaluation to one Turtle snapshot"><input id="odrl" type="checkbox" /><span><code>--odrl</code></span></label>
-            <label class="toggle" title="Table the calls of Logical English or Logisch Nederlands recursive rules that run backward"><input id="tabling" type="checkbox" /><span><code>--tabling</code></span></label>
+            <label class="toggle" title="Table the calls of Logical English or Logisch Nederlands recursive rules that run backward; a Logic Script program states tabled(Name, Arity) itself"><input id="tabling" type="checkbox" /><span><code>--tabling</code></span></label>
             <label class="toggle" title="With either checking mode, print the report as JSON"><input id="json" type="checkbox" /><span><code>--json</code></span></label>
             <label class="toggle" title="Print reasoning statistics"><input id="stats" type="checkbox" /><span><code>--stats</code></span></label>
           </div>
@@ -449,7 +449,7 @@
           if (byId('json').checked) args.push('--json');
         }
         if (byId('stats').checked && mode !== '--check-proof') args.push('--stats');
-        for (const id of logicFlags) if (byId(id).checked) args.push('--' + id);
+        for (const id of logicFlags) if (byId(id).checked && (id !== 'tabling' || tablingApplies())) args.push('--' + id);
         const goal = byId('goal').value.trim();
         if (goal) args.push('--goal', goal);
         for (const id of ['max-depth', 'max-inferences']) {
@@ -468,11 +468,18 @@
         return /^[a-zA-Z0-9_./:=@%+-]+$/.test(value) ? value : "'" + value.replaceAll("'", "'\\''") + "'";
       }
 
+      // --tabling tables the recursive rules of Logical English and Logisch
+      // Nederlands; a Logic Script program states tabled(Name, Arity) itself.
+      function tablingApplies() {
+        return /\.(le|ln)$/i.test(source.name);
+      }
+
       function updateOptions() {
         const mode = byId('mode').value;
         const checking = mode === '--check-proof' || mode === '--prove-and-check';
         byId('proof-panel').hidden = mode !== '--check-proof';
         byId('json').disabled = busy || !checking;
+        byId('tabling').disabled = busy || !tablingApplies();
         byId('command').textContent = 'eyemind ' + argumentsForRun().map(quoteArgument).join(' ');
         scheduleSave();
       }

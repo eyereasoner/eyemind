@@ -1472,6 +1472,11 @@
     "description": "Het algoritme van Euclides geeft grootste gemene delers en kleinste gemene veelvouden, vindt relatief priemparen en vereenvoudigt breuken"
   },
   {
+    "name": "trein-netwerk-ln",
+    "files": ["trein-netwerk-ln.ln"],
+    "description": "Steden die treinen rond cycli bereiken, met een recursieve regel die zichzelf eerst aanroept"
+  },
+  {
     "name": "gaussian-integers-le",
     "files": ["gaussian-integers-le.le"],
     "description": "Euclid's algorithm in the complex plane finds Gaussian greatest common divisors with Bézout coefficients and splits 1009 and 2029 into sums of two squares"

@@ -151,6 +151,7 @@ Each deck explains the result and links to the source and Playground.
 - [Consumable resources](https://eyereasoner.github.io/eyemind/examples/deck/linear-logic-resources-pl) (Prolog) — A bread-making plan consumes tokens from a state list, and spending one coin twice is rejected, with tabled list predicates and negation
 - [Dijkstra](https://eyereasoner.github.io/eyemind/examples/deck/dijkstra) (Logic Script) — Dijkstra's shortest route over a cost-ordered queue, with every step checked
 - [Dining philosophers](https://eyereasoner.github.io/eyemind/examples/deck/dining-philosophers-le) (Logical English) — Three chopstick schedules replay to completion, circular deadlock or a state that can continue
+- [Een treinnetwerk](https://eyereasoner.github.io/eyemind/examples/deck/trein-netwerk-ln) (Logisch Nederlands) — Steden die treinen rond cycli bereiken, met een recursieve regel die zichzelf eerst aanroept
 - [Eight queens](https://eyereasoner.github.io/eyemind/examples/deck/queens) (Logic Script) — Configurable N-queens search with diagonal constraints
 - [Eulerian circuit](https://eyereasoner.github.io/eyemind/examples/deck/eulerian-circuit-le) (Logical English) — Reachability and even degrees decide which of three graphs has an Eulerian circuit
 - [Four colours](https://eyereasoner.github.io/eyemind/examples/deck/four-color) (Logic Script) — Four-colouring the map of the European Union

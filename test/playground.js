@@ -380,6 +380,19 @@ export const tests = [
     await page.evaluate("document.getElementById('tabling').click()");
     await p.run();
     assert.match(await p.messages(), /exceeded max_inferences/);
+    // A Logic Script program states tabled() itself: the switch is off for
+    // it, and a session that kept it ticked runs without it.
+    await p.open(`${base}#example=train-network`);
+    assert.equal(await page.evaluate("document.getElementById('tabling').disabled"), true);
+    await page.evaluate(`(() => {
+      const box = document.getElementById('tabling');
+      box.checked = true;
+      box.dispatchEvent(new Event('input'));
+    })()`);
+    assert.match(await page.evaluate("document.getElementById('command').textContent"), /^eyemind examples\/train-network\.js$/);
+    await p.run();
+    assert.match(await p.status(), /^Done · exit 0/);
+    assert.equal(await p.output(), readFileSync(new URL('../examples/output/train-network.js', import.meta.url), 'utf8'));
   }],
 
   ['Logisch Nederlands dossiers run, save Dutch answers and show Dutch explanations', async (page, base) => {
