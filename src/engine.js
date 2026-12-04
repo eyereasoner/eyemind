@@ -1,6 +1,6 @@
 // Backward resolution, forward fixpoints and proof recording.
 import { PRIMITIVE_KEYS, STATE_TESTS, primitive } from './builtins.js';
-import { Reliance, Settler, Unsettled } from './closure.js';
+import { Reliance, Settler, Unsettled, markUsed } from './closure.js';
 import { freshClause, matchHead, renaming, text, variant } from './common.js';
 import { goalTerm, subgoals } from './goals.js';
 import { callQuestions, replayer } from './fidelity.js';
@@ -890,11 +890,11 @@ export class Solver {
   }
 
   // Whether a rule's body goals that consult facts are answered by them
-  // alone: derived facts and ground source facts. Without a proof, templates
-  // or inspections, such a body is a join, and join() searches it without
+  // alone: derived facts and ground source facts. Without templates or
+  // inspections, such a body is a join, and join() searches it without
   // the search machine's frames and choice points.
   joinable(clause, keys) {
-    if (this.recording || keys === null || clause.parentId !== null || clause.templates.length ||
+    if (keys === null || clause.parentId !== null || clause.templates.length ||
         clause.captures !== null || this.program.hasTemplates || this.program.inspectionEnabled) return false;
     return keys.every((goalKey) => goalKey === null || this.groundHeads(goalKey));
   }
@@ -923,9 +923,9 @@ export class Solver {
   // at most a quarter of the older facts the first goal would try. Matching
   // ground facts does not depend on the order of the matches, and the
   // alternatives chosen are recorded by written position, so the firings
-  // are sorted back into the order a full search finds them (firings());
-  // only the inferences counted differ from a proof's search, which the
-  // search machine records in the written order.
+  // are sorted back into the order a full search finds them (firings()),
+  // and a proof's evidence is put back in the written order; only the
+  // inferences counted differ from a search in the written order.
   *join(goals, keys, env) {
     const count = goals.length;
     const windowed = this.window !== null && goals === this.windowGoals;
@@ -942,13 +942,16 @@ export class Solver {
     const at = (level) => sequence === null ? level : sequence[level];
     const stats = this.stats;
     const levels = new Array(count);
+    // When recording, the evidence of each goal by its written position: a
+    // derived fact's node, a source fact's citation, or another goal's nodes.
+    const evidence = this.recording ? new Array(count) : null;
     const entry = env.mark();
     let level = 0;
     let entering = true;
     try {
       while (level >= 0) {
         if (level === count) {
-          yield [env, NO_NODES];
+          yield [env, evidence === null ? NO_NODES : evidence.flat()];
           level--;
           entering = false;
           continue;
@@ -958,12 +961,14 @@ export class Solver {
         if (keys[position] === null) {
           if (entering) levels[level] = { solutions: this.solve([goal], env, 0), chosen: 0 };
           const state = levels[level];
-          if (state.solutions.next().done) {
+          const next = state.solutions.next();
+          if (next.done) {
             levels[level] = null;
             level--;
             entering = false;
           } else {
             if (windowed) this.chosen[position] = [0, state.chosen];
+            if (evidence !== null) evidence[position] = next.value[1];
             state.chosen++;
             level++;
             entering = true;
@@ -1005,6 +1010,7 @@ export class Solver {
           state.next++;
           if (match(goal, state.facts[index].goal, env)) {
             if (windowed) this.chosen[position] = [0, index];
+            if (evidence !== null) evidence[position] = state.facts[index];
             found = true;
             break;
           }
@@ -1015,6 +1021,7 @@ export class Solver {
           if (windowed) this.chosen[position] = [1, clause.id];
           this.serial++;
           if (match(goal, clause.head, env)) {
+            if (evidence !== null) evidence[position] = new Node(goal, new Struct('clause', [BigInt(clause.id)]), []);
             found = true;
             break;
           }
@@ -1480,8 +1487,7 @@ function certify(solver, questions, firings) {
     if (outcome.status === 'failed') {
       throw new EyemindError(`cannot certify this result: ${outcome.failures[0]?.[0] ?? 'its certificate fails'}`);
     }
-    for (const item of outcome.tables) used.tables.add(item);
-    for (const item of outcome.listings) used.listings.add(item);
+    markUsed(used, outcome);
     for (const goalKey of outcome.listings) {
       for (const fact of settler.listings.get(goalKey).facts) attempt(() => replays(fact));
     }

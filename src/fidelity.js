@@ -4,7 +4,7 @@
 // record. These searches start from the original calls, before any final
 // substitution, so they see the bindings a run saw.
 import { PRIMITIVE_KEYS, primitive } from './builtins.js';
-import { Settler, plainGenerators } from './closure.js';
+import { Settler, markUsed, plainGenerators } from './closure.js';
 import { freshClause, isInstance, sameVariant, text, variant } from './common.js';
 import { goalTerm } from './goals.js';
 import {
@@ -116,7 +116,8 @@ export function replayer(program, settler, stepOf, used) {
         settledCalls.set(id, null);
         return null;
       }
-      for (const item of checked.tables) used.tables.add(item);
+      if (checked.status === 'settled') markUsed(used, checked);
+      else for (const item of checked.tables) used.tables.add(item);
       if (checked.status !== 'settled') return false;
       // Dependencies have already been checked and marked used for this call.
       outcome = { answers: checked.answers, inspected: checked.inspected };
@@ -160,8 +161,7 @@ export function replayer(program, settler, stepOf, used) {
     }
     if (['once/1', 'not/1', 'findall/3', 'findall_sorted/3'].includes(goalKey)) {
       const outcome = settler.answers(copyResolved(goal, env));
-      for (const item of outcome.tables) used.tables.add(item);
-      for (const item of outcome.listings) used.listings.add(item);
+      markUsed(used, outcome);
       if (outcome.status !== 'settled' || !outcome.answers.length) return false;
       return unify(goal, answer(outcome, outcome.answers[0]), env) && compatible(goal, use, env);
     }
@@ -273,8 +273,7 @@ export function checkAnswers(program, claims, goals, certificate, stepOf, fail) 
   }
   const outcomes = callQuestions(program, goals, claims).map((question) => {
     const outcome = settler.answers(question);
-    for (const item of outcome.tables) used.tables.add(item);
-    for (const item of outcome.listings) used.listings.add(item);
+    markUsed(used, outcome);
     for (const [detail, term] of outcome.failures) fail.add(detail, term);
     if (outcome.status === 'unsettled') {
       fail.add(`the certificate cannot establish the answers of ${text(question)}`, question);

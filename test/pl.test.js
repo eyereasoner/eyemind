@@ -85,6 +85,22 @@ export const tests = {
     assert.ok(long < 5 * short, `${short} ${long}`);
   },
 
+  'a proof of a long chain of demands is made and checked in time near linear in its length'() {
+    // Each call's check once walked every table below it, and recording
+    // searched every older demand in each round: four times the chain took
+    // sixteen times as long.
+    const time = (n) => {
+      const loaded = compilePl([[`:- table fib/2.\nfib(0, 0).\nfib(1, 1).\nfib(N, F) :- N > 1, A is N - 1, fib(A, X), B is N - 2, fib(B, Y), F is X + Y.\n?- fib(${n}, F).\n`, 'fib.pl']]);
+      const start = performance.now();
+      const result = run(loaded.program, { proof: true, maxIterations: 100000 });
+      assert.equal(checkProof(loaded.program, result.proof).valid, true);
+      return performance.now() - start;
+    };
+    time(100);
+    const [short, long] = [Math.min(time(300), time(300)), Math.min(time(1200), time(1200))];
+    assert.ok(long < 10 * short, `${Math.round(short)} ms ${Math.round(long)} ms`);
+  },
+
   'a negation over a predicate another rule demands gets its own demands'() {
     // works/2 is recursive over a cycle of dependencies, which a search
     // would follow forever; broken/1 negates it, and fixed/1 demands it

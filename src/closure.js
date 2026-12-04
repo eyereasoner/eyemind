@@ -62,6 +62,28 @@ export function plainGenerators(program, clause) {
   });
 }
 
+// Adds the tables and listings an outcome of answers() consulted to used,
+// { tables, listings }: those it lists, and those of its summaries. A
+// summary merged before is skipped with everything below it, so calls that
+// share a long chain of tables mark it once.
+export function markUsed(used, outcome) {
+  for (const item of outcome.tables) used.tables.add(item);
+  for (const item of outcome.listings) used.listings.add(item);
+  const merged = used.merged ??= new Set();
+  const pending = outcome.summaries.filter((item) => !merged.has(item));
+  for (const item of pending) merged.add(item);
+  while (pending.length) {
+    const summary = pending.pop();
+    for (const item of summary.tables) used.tables.add(item);
+    for (const item of summary.listings) used.listings.add(item);
+    for (const child of summary.children) {
+      if (merged.has(child)) continue;
+      merged.add(child);
+      pending.push(child);
+    }
+  }
+}
+
 // Answers calls from a source of certificate statements: answers(call)
 // gives the answers listed for a call, or null; facts(goalKey) the facts
 // listed for a relation forward rules derive, or null. Calls and answers are
@@ -94,11 +116,12 @@ export class Settler {
   // Every answer of a call, as its search finds them with the bindings it
   // has when it runs; inner calls come only from the certificate. The
   // outcome: status 'settled', 'unsettled' or 'failed', the failures as
-  // [detail, term] pairs, the answers, the tables and listings consulted,
-  // and whether the search read inspected rules or derived patterns.
+  // [detail, term] pairs, the answers, the tables and listings consulted
+  // (see markUsed), and whether the search read inspected rules or derived
+  // patterns.
   answers(call) {
     const root = new Reliance();
-    const outcome = { status: 'settled', failures: [], tables: [], listings: [], inspected: false };
+    const outcome = { status: 'settled', failures: [], tables: [], listings: [], summaries: [], inspected: false };
     const found = [];
     try {
       const env = new Env();
@@ -110,6 +133,18 @@ export class Settler {
       if (error instanceof Unsettled) return { ...outcome, status: 'unsettled' };
       if (!(error instanceof EyemindError)) throw error;
       outcome.failures.push([`the search of ${shown(call)} leads to an error: ${error.message}`, call]);
+    }
+    if (!outcome.failures.length) {
+      // A call whose tables and listings are all sound settles from their
+      // summaries; any other is walked below, to say what fails.
+      this.checkInOrder(root);
+      const summaries = [...root.tables].map((item) => this.summary(`t:${item}`));
+      if (summaries.every((item) => item.sound) && [...root.ordered].every((item) => this.exactness.get(item))) {
+        const listings = new Set();
+        for (const item of summaries) for (const goalKey of item.listings) listings.add(goalKey);
+        const inspected = root.inspected || summaries.some((item) => item.inspected);
+        return { ...outcome, listings: [...listings], summaries, inspected, answers: found };
+      }
     }
     let unsettled = false;
     const tables = new Set();
@@ -147,6 +182,101 @@ export class Settler {
     if (outcome.failures.length || outcome.failed) return { ...outcome, status: 'failed' };
     if (unsettled || [...ordered].some((item) => !this.exactness.get(item))) return { ...outcome, status: 'unsettled' };
     return { ...outcome, answers: found };
+  }
+
+  // Check the tables and listings a call relies on that no summary covers
+  // yet, in the order the walk of answers() checks them: certifying a proof
+  // makes each table as it is first checked, and its tables are listed in
+  // that order.
+  checkInOrder(root) {
+    const summaries = this.summaries ??= new Map();
+    const seen = new Set();
+    const pendingTables = [...root.tables];
+    const pendingListings = [];
+    while (pendingTables.length || pendingListings.length) {
+      const fromTable = pendingTables.length > 0;
+      const node = fromTable ? `t:${pendingTables.pop()}` : `l:${pendingListings.pop()}`;
+      if (seen.has(node) || summaries.has(node)) continue;
+      seen.add(node);
+      const entry = fromTable ? this.checkTable(node.slice(2)) : this.checkListing(node.slice(2));
+      if (entry.reliance === null) continue;
+      pendingTables.push(...entry.reliance.tables);
+      pendingListings.push(...entry.reliance.listings);
+    }
+  }
+
+  // What the closure of a table ('t:' and its call key) or a listing ('l:'
+  // and its relation) amounts to, shared by every entry of its strongly
+  // connected component: the tables of the component and the summaries
+  // below it, the listings in the closure, whether a table in it read
+  // inspected rules or derived patterns, and whether it is sound: no entry
+  // fails or is unsettled, no tables are circular, and every table whose
+  // order counts has an exact order. A chain of calls, each resting on the
+  // next, is then summarized once rather than walked again for every call.
+  summary(start) {
+    const summaries = this.summaries ??= new Map();
+    if (summaries.has(start)) return summaries.get(start);
+    this.exactness ??= new Map();
+    // Tarjan's algorithm, with an explicit stack: a chain is as deep as its calls.
+    const index = new Map();
+    const low = new Map();
+    const component = [];
+    const open = new Set();
+    const entryOf = (node) => (node.startsWith('t:') ? this.checkTable(node.slice(2)) : this.checkListing(node.slice(2)));
+    const frame = (node) => {
+      index.set(node, index.size);
+      low.set(node, index.get(node));
+      component.push(node);
+      open.add(node);
+      const entry = entryOf(node);
+      const reliance = entry.reliance || new Reliance();
+      const next = [...reliance.tables].map((item) => `t:${item}`).concat([...reliance.listings].map((item) => `l:${item}`));
+      return { node, entry, next, at: 0 };
+    };
+    const stack = [frame(start)];
+    while (stack.length) {
+      const top = stack[stack.length - 1];
+      if (top.at < top.next.length) {
+        const next = top.next[top.at++];
+        if (summaries.has(next)) continue;
+        if (!index.has(next)) stack.push(frame(next));
+        else if (open.has(next)) low.set(top.node, Math.min(low.get(top.node), index.get(next)));
+        continue;
+      }
+      stack.pop();
+      if (stack.length) {
+        const parent = stack[stack.length - 1].node;
+        low.set(parent, Math.min(low.get(parent), low.get(top.node)));
+      }
+      if (low.get(top.node) !== index.get(top.node)) continue;
+      const members = component.splice(component.lastIndexOf(top.node));
+      for (const node of members) open.delete(node);
+      const entries = members.map(entryOf);
+      const tables = members.filter((node) => node.startsWith('t:')).map((node) => node.slice(2));
+      const own = new Set(members);
+      const children = new Set();
+      for (const entry of entries) {
+        const reliance = entry.reliance || new Reliance();
+        for (const item of reliance.tables) if (!own.has(`t:${item}`)) children.add(summaries.get(`t:${item}`));
+        for (const item of reliance.listings) if (!own.has(`l:${item}`)) children.add(summaries.get(`l:${item}`));
+      }
+      const listings = new Set(members.filter((node) => node.startsWith('l:')).map((node) => node.slice(2)));
+      for (const child of children) for (const goalKey of child.listings) listings.add(goalKey);
+      let sound = [...children].every((child) => child.sound) &&
+        entries.every((entry) => entry.failure === null && !entry.unsettled && entry.reliance !== null);
+      if (sound && this.checkDependencies(tables) !== null) sound = false;
+      if (sound) sound = entries.every((entry) => [...entry.reliance.ordered].every((item) => this.exactness.get(item)));
+      const result = {
+        tables,
+        children: [...children],
+        listings,
+        inspected: members.some((node, i) => node.startsWith('t:') && entries[i].reliance?.inspected) ||
+          [...children].some((child) => child.inspected),
+        sound,
+      };
+      for (const node of members) summaries.set(node, result);
+    }
+    return summaries.get(start);
   }
 
   // Each solution of a goal, its bindings made in env and undone before the
