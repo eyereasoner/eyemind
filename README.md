@@ -21,7 +21,7 @@ program, a JavaScript library and a browser application.
   has 1250 Logic Script cases, including proof checking.
   [Run LS in your browser](https://eyereasoner.github.io/eyemind/playground/conformance).
 - [Logical English conformance](https://eyereasoner.github.io/eyemind/le-conformance/)
-  has 655 Logical English cases for the LE reference.
+  has 658 Logical English cases for the LE reference.
   [Run LE in your browser](https://eyereasoner.github.io/eyemind/playground/conformance?suite=le).
 - [Prolog conformance](https://eyereasoner.github.io/eyemind/pl-conformance/)
   has 120 Prolog cases for the Prolog reference.

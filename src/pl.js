@@ -743,17 +743,12 @@ export function compilePl(inputs, io = null, { data = [], source = 'RDF data' } 
   // clause derives its predicate, only its own firings can fit, so a plain
   // forward rule makes the same witnesses, and a proof can certify them.
   const witnessing = (clause) => !clause.fresh ? 'forward' : byKey.get(keyOf(clause.head)).length > 1 ? 'restricted' : 'forward';
-  const sources = [], text = [], used = new Set();
+  const sources = [], text = [], used = new Set(), need = needer(used);
   const emit = (kind, head, body, line, file) => {
     if (kind === 'query') sources.push(new Source('query', 'true', [head], line, file));
     else sources.push(new Source(kind, head, kind === 'backward' && !body.length ? ['true'] : body, line, file));
     if (line !== null) text.push(`// ${String(file).replace(/[\r\n\u2028\u2029]/g, ' ')}: line ${line}`);
     text.push(statementText(kind, head, body));
-  };
-  const need = (helper) => {
-    if (used.has(helper)) return;
-    used.add(helper);
-    for (const other of REQUIRES[helper] ?? []) need(other);
   };
   // The demands to answer: [key, adornment] pairs met so far, in order.
   // While a gated rule compiles, its demand rules wait in collected, to be
@@ -864,15 +859,67 @@ export function compilePl(inputs, io = null, { data = [], source = 'RDF data' } 
   }
   for (const [s, p, o, g] of data) emit('fact', new Struct('rdf', [s, p, o, g]), [], null, source);
   // The helpers follow the program's clauses.
-  const helpers = Object.keys(HELPERS).filter((name) => used.has(name));
-  const helperText = [...helpers.map((name) => HELPERS[name]), ...(used.has('$pl:eval') ? [evaluator()] : [])].join('\n');
-  if (helperText) {
-    text.push('// Prolog helpers.', helperText);
-    sources.push(...loadText(helperText, 'Prolog helpers').sources.map((s) => Object.assign(s, { line: null, file: null })));
+  const helpers = plHelpers(used);
+  if (helpers) {
+    text.push('// Prolog helpers.', helpers);
+    sources.push(...loadText(helpers, 'Prolog helpers').sources.map((s) => Object.assign(s, { line: null, file: null })));
   }
   const renamed = new Map([...byKey.keys()].filter((key) => LS_KEYS.has(key)).map((key) => [`$${key}`, key]));
   return { kind: 'pl', text: `// Compiled from Prolog to Logic Script.\n\n${text.join('\n')}\n`, program: new Program(sources),
     prefixes: {}, compiled: { requests, renamed } };
+}
+
+// Adds a helper, and the helpers it calls, to used.
+function needer(used) {
+  const need = (helper) => {
+    if (used.has(helper)) return;
+    used.add(helper);
+    for (const other of REQUIRES[helper] ?? []) need(other);
+  };
+  return need;
+}
+
+// The LS text of the helpers in used, or '' when there are none.
+export function plHelpers(used) {
+  const helpers = Object.keys(HELPERS).filter((name) => used.has(name));
+  return [...helpers.map((name) => HELPERS[name]), ...(used.has('$pl:eval') ? [evaluator()] : [])].join('\n');
+}
+
+// The clauses of a Prolog resource that a Logical English document includes,
+// as LS heads and bodies, and the helpers they need, added to used. Its rules
+// run backward, as Prolog runs them for LE: a call's bindings reach each
+// body, and an aggregate is grouped by them. Its directives and requests are
+// left out, unparsed, and fresh/1 is not available.
+export function compilePlResource(text, file, used) {
+  const tokens = new Reader(String(text), file).tokens(), parser = new Parser(tokens, file), need = needer(used);
+  const clauses = [];
+  for (;;) {
+    const first = parser.peek();
+    if (first?.kind === 'sym' && (first.text === ':-' || first.text === '?-')) {
+      while (parser.next().kind !== 'end');
+      continue;
+    }
+    const statement = parser.statement();
+    if (statement === null) break;
+    const { term, line } = statement;
+    const fail = (message) => {
+      throw new EyemindError(`${file}: line ${line}: Prolog: ${message}`);
+    };
+    const rule = term instanceof Struct && term.name === ':-' && term.args.length === 2;
+    const head = rule ? term.args[0] : term;
+    if (typeof head !== 'string' && !(head instanceof Struct)) fail('the head of a clause is an atom or a compound');
+    if (head === EMPTY) fail('[] is not a predicate');
+    const key = keyOf(head), name = typeof head === 'string' ? head : head.name;
+    if (BUILTIN_KEYS.has(key) || SPECIAL_NAMES.has(name)) fail(`${key} is built in and cannot be defined`);
+    if (name.startsWith('$')) fail(`predicate names beginning with $ are reserved, as in ${key}`);
+    if (head instanceof Struct) for (const arg of head.args) checkData(arg, fail);
+    const body = rule ? goalsOf(term.args[1], fail) : [];
+    if (body.some(containsFresh)) fail('fresh/1 is not available in a Prolog resource, whose rules run backward');
+    const counter = { n: statement.anonymous }, given = new Set(varNames(head));
+    const ctx = { clause: { head, line, file, counter }, prefix: null, bound: new Set(given), groups: given, need, demand: () => false };
+    clauses.push({ head: lsGoal(head), body: compileGoals(body, ctx), line, counter });
+  }
+  return clauses;
 }
 
 // Which demand-driven predicates are answered through demand facts: those

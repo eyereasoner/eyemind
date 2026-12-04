@@ -356,6 +356,73 @@ conformance("LE: embedded Prolog joins facts defined in a Prolog resource", [
   ]),
 ])
 
+conformance("LE: a Prolog resource sums with an aggregate and leaves its directives out", [
+  spec("LE-SPEC.documents, LE-SPEC.embedded-prolog"),
+  args("program.le"),
+  file("program.le", [
+    "the knowledge base demo includes these resources: stock.pl.",
+    "the templates are: *a shop* stocks *a number* items.",
+    "the knowledge base demo includes:",
+    "a shop stocks a number items if prolog total(the shop, the number).",
+    "query north is: north stocks which number items.",
+    "query south is: south stocks which number items.",
+  ]),
+  file("stock.pl", [
+    ":- dynamic item/3.",
+    "item(north, apples, 4).",
+    "item(north, pears, 6).",
+    "item(south, apples, 3).",
+    "total(Shop, N) :- aggregate_all(sum(Q), item(Shop, _, Q), N).",
+  ]),
+  stderr("empty"),
+  stdout([
+    "% query north",
+    "north stocks 10 items.",
+    "",
+    "% query south",
+    "south stocks 3 items.",
+  ]),
+])
+
+conformance("LE: a Prolog resource rule computes with is and negates with \\+", [
+  spec("LE-SPEC.documents, LE-SPEC.embedded-prolog"),
+  args("program.le"),
+  file("program.le", [
+    "the knowledge base demo includes these resources: prices.pl.",
+    "the templates are: *an item* is offered at *a number*.",
+    "the knowledge base demo includes:",
+    "an item is offered at a number if prolog offer(the item, the number).",
+    "query q is: which item is offered at which number.",
+  ]),
+  file("prices.pl", [
+    "price(tea, 3).",
+    "price(cake, 5).",
+    "sold_out(cake).",
+    "offer(Item, Total) :- price(Item, P), \\+ sold_out(Item), Total is P * 2 + 1.",
+  ]),
+  stderr("empty"),
+  stdout([
+    "% query q",
+    "tea is offered at 7.",
+  ]),
+])
+
+conformance("LE: a Prolog resource cannot use fresh/1", [
+  spec("LE-SPEC.documents"),
+  args("program.le"),
+  exit(1),
+  file("program.le", [
+    "the knowledge base demo includes these resources: witness.pl.",
+    "the templates are: the rule holds.",
+    "the knowledge base demo includes: the rule holds.",
+  ]),
+  file("witness.pl", [
+    "voucher(V) :- fresh(V).",
+  ]),
+  stderr("nonempty"),
+  stdout([]),
+])
+
 conformance("LE: an embedded Prolog goal can test an atom and fail", [
   spec("LE-SPEC.embedded-prolog"),
   args("program.le"),

@@ -22,6 +22,10 @@ has cases for each section of this reference. Run them with
 [Logic Script](https://eyereasoner.github.io/eyemind/LS-SPEC)
 · [Logical English](https://eyereasoner.github.io/eyemind/LE-SPEC)
 
+A Logical English document can include a `.pl` file as a Prolog resource;
+the [LE reference](https://eyereasoner.github.io/eyemind/LE-SPEC#documents)
+says how its clauses are read with this reference.
+
 ## A first program
 
 ```prolog

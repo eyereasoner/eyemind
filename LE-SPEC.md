@@ -21,6 +21,11 @@ has cases for each section of this reference. Run them with
 Logisch Nederlands uses the same compiler with Dutch syntax.
 [Logisch Nederlands reference](https://eyereasoner.github.io/eyemind/LN-SPEC)
 
+A `.pl` file given to eyemind on its own is a Prolog program, read as the
+[Prolog reference](https://eyereasoner.github.io/eyemind/PL-SPEC) says. A
+Prolog resource of an LE document is a `.pl` file too, whose clauses are read
+the same way; see Documents.
+
 ## Documents
 
 A document is a sequence of sections. Each section starts with a header that
@@ -52,8 +57,14 @@ and a chain of includes stops at five. The command line reads included files
 and web addresses; the library reads them through `io.readFile` and
 `io.readDocument` when `compileLe(inputs, io)` is given them. A Prolog
 resource, a file ending in `.pl`, gives its facts and rules: Prolog clauses
-`Head.` and `Head :- Body.`, with the goals of an embedded Prolog goal (see
-Embedded Prolog); its directives are left out.
+`Head.` and `Head :- Body.`, read and compiled as the
+[Prolog reference](https://eyereasoner.github.io/eyemind/PL-SPEC) reads a
+program's clauses, with its arithmetic, comparisons, negation, `aggregate_all`
+and other built-in predicates. Its directives and requests are left out
+unread. Its rules run backward, as Prolog runs them for LE: a call's bindings
+reach a rule's body, and an `aggregate_all` is grouped by them. A variable
+that occurs only in a negation stands for any value there. `fresh/1` is an
+error in a resource.
 
 `the facts background includes these resources: ...` names the programs that
 help an assistant read facts from a text; as in LE2, the answers do not depend
@@ -647,8 +658,9 @@ Answers that rest on assumptions, and flip queries, are not explained.
 These belong to Logical English 2, or to the Prolog that LE1 can embed, and
 are errors: the template additions the table above leaves out, such as
 `; prepositional` and `; via service`, `the fluents are:`, `the events are:`
-and the other dynamic and meta sections, Prolog goals other than those of
-Embedded Prolog, `otherwise`, `unless`, decision tables, services, views, LPS
+and the other dynamic and meta sections, Prolog goals in a `prolog` condition
+other than those of Embedded Prolog (a Prolog resource has more; see
+Documents), `otherwise`, `unless`, decision tables, services, views, LPS
 and s(CASP). eyemind does not check types: the head noun of a place is not a
 type constraint, except that a flip query fills a place with individuals of
 its type.

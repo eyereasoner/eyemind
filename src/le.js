@@ -14,6 +14,7 @@ import { PRIMITIVE_KEYS } from './builtins.js';
 import { ROUNDING_MODES, isArithmeticFunction, takes } from './arith.js';
 import { CONTROL_KEYS, Program, RESERVED_KEYS, Source } from './program.js';
 import { loadText } from './lang.js';
+import { compilePlResource, plHelpers } from './pl.js';
 import { decimalGoal, decimalTerm, decimalText, leDecimalRules, matchesDecimal, usesDecimals } from './le-decimal.js';
 import { DEFAULT_GRAPH, literalOf } from './rdf.js';
 import { cdtTerm, cdtValue } from './cdt.js';
@@ -1156,6 +1157,25 @@ function anonymize(head, goals, scope) {
   return n;
 }
 
+// A Prolog resource clause's body with each variable that occurs only in
+// negations renamed to a fresh anonymous one, numbered on from counter.
+function negatedOnly(head, body, counter) {
+  const outside = new Set(), inside = new Set();
+  const visit = (term, negated) => {
+    if (term instanceof Var) (negated ? inside : outside).add(term.name);
+    else if (term instanceof Struct) {
+      const deeper = negated || (term.name === 'not' && term.args.length === 1);
+      for (const arg of term.args) visit(arg, deeper);
+    }
+  };
+  visit(head, false);
+  for (const goal of body) visit(goal, false);
+  const renamed = new Map([...inside].filter((name) => !outside.has(name) && !/^_\d+$/.test(name)).map((name) => [name, new Var(`_${counter.n++}`)]));
+  const rename = (term) => term instanceof Var ? renamed.get(term.name) ?? term
+    : term instanceof Struct ? new Struct(term.name, term.args.map(rename)) : term;
+  return renamed.size ? body.map(rename) : body;
+}
+
 const varsOf = (term, out = new Set()) => {
   if (term instanceof Var) out.add(term);
   else if (term instanceof Struct) for (const arg of term.args) varsOf(arg, out);
@@ -1491,14 +1511,10 @@ function compile(inputs, io, { data = [], source = 'RDF data' }, dutch) {
           let included;
           try { included = reader(path); } catch (error) { fail(`cannot read the included ${path}: ${error.message}`); }
           read.add(path);
-          // A Prolog resource gives its facts and rules.
+          // A Prolog resource gives its facts and rules, read as the
+          // Prolog input reads a program's clauses.
           if (path.endsWith('.pl')) {
-            const tokens = tokenize(included, path, prefixed, dutch);
-            for (let start = 0, k = 0; k < tokens.length; k++) {
-              if (tokens[k].kind !== 'stop' && tokens[k].kind !== 'end') continue;
-              if (k > start) items.push(['prolog', null, tokens.slice(start, k), tokens[start].line, path]);
-              start = k + 1;
-            }
+            items.push(['prolog', null, String(included), 1, path]);
             continue;
           }
           // A resource gives its templates, rules, facts and ontology; an
@@ -1608,7 +1624,7 @@ function compile(inputs, io, { data = [], source = 'RDF data' }, dutch) {
     scenarios.push(name);
   }
   const threaded = scenarios.length > 0;
-  const clauses = [], sources = [], queries = [], expectations = [], helpers = new Set(), pending = [], necessary = new Map(), abducibles = [], constraints = [], denials = [], flips = [];
+  const clauses = [], sources = [], queries = [], expectations = [], helpers = new Set(), prologHelpers = new Set(), pending = [], necessary = new Map(), abducibles = [], constraints = [], denials = [], flips = [];
   // Clauses wait until every one is read: their negations depend on whether
   // any fact or rule leaves a variable of its conclusion open.
   const emit = (kind, head, body, line, file, guard = null) => pending.push({ kind, head, body, line, file, guard });
@@ -1643,15 +1659,16 @@ function compile(inputs, io, { data = [], source = 'RDF data' }, dutch) {
     compiler.prefixes = prefixes;
     Object.assign(compiler, { kb: kind === 'clause' ? name : null, label: tokens.label ?? null, designators: [] });
     if (kind === 'prolog') {
-      const local = new Scope(variableWording);
-      // A clause of a Prolog resource; directives are left out.
-      if (tokens[0]?.text === ':' && tokens[1]?.text === '-') continue;
-      const neck = tokens.findIndex((t, k) => t.text === ':' && tokens[k + 1]?.text === '-');
-      const head = compiler.prologArg(neck < 0 ? tokens : tokens.slice(0, neck), local, true);
-      if (!(head instanceof Struct) && typeof head !== 'string') compiler.error('a Prolog clause needs a head such as p(X)', line);
-      const body = neck < 0 ? [] : compiler.prologGoal(tokens.slice(neck + 2), local);
-      if (!body.length && isGround(head)) emit('fact', head, [], line, file);
-      else emit('backward', head, body, line, file, body.length ? { counter: { n: anonymize(head, body, local) }, scenario: null, rule: true } : null);
+      // The clauses of a Prolog resource. A variable that occurs only in a
+      // negation stands for any value there, as it does for Prolog's \+.
+      for (const { head, body, line, counter } of compilePlResource(tokens, file, prologHelpers)) {
+        if (!body.length && isGround(head)) {
+          emit('fact', head, [], line, file);
+          continue;
+        }
+        const goals = negatedOnly(head, body, counter);
+        emit('backward', head, goals.length ? goals : ['true'], line, file, goals.length ? { counter, scenario: null, rule: true } : null);
+      }
       continue;
     }
     const scope = new Scope(variableWording);
@@ -1913,6 +1930,12 @@ function compile(inputs, io, { data = [], source = 'RDF data' }, dutch) {
         }
       }
     }
+  }
+  // The helpers of Prolog resources, as the Prolog input states them.
+  const prologText = plHelpers(prologHelpers);
+  if (prologText) {
+    clauses.push('// Prolog helpers.', prologText);
+    sources.push(...loadText(prologText, 'Prolog helpers').sources.map((s) => Object.assign(s, { line: null, file: null })));
   }
   if (exactDecimals) {
     const text = leDecimalRules();
