@@ -49,5 +49,5 @@
         <path class="paperf" d="M33 17 L232 17 Q244 17 244 29 L244 54 Q244 66 232 66 L93 66 L83 84 L77 66 L33 66 Q21 66 21 54 L21 29 Q21 17 33 17 Z"/>
         <text class="hand" x="132.5" y="48" font-size="20" text-anchor="middle">Compute it once.</text>
         <path class="paperf" d="M409 17 L609 17 Q621 17 621 29 L621 54 Q621 66 609 66 L569 66 L559 84 L553 66 L409 66 Q397 66 397 54 L397 29 Q397 17 409 17 Z"/>
-        <text class="hand" x="509" y="48" font-size="20" text-anchor="middle">I can follow both links.</text>
+        <text class="hand" x="509" y="47" font-size="17" text-anchor="middle">I can follow both links.</text>
       </svg>

@@ -46,9 +46,9 @@
         <path class="ln" d="M370 139 Q399 128 424 141 M413 130 L424 141 L409 145"/>
         <use href="#checker" x="526" y="106" width="120.39999999999999" height="140.18"/>
         <g transform="translate(418 141) rotate(-6)"><rect class="mintf" width="130" height="43" rx="5"/>
-          <text class="hand" x="13" y="27" font-size="16">Wolf before cabbage</text></g>
+          <text class="hand" font-size="15" text-anchor="middle"><tspan x="65" y="18">Wolf before</tspan> <tspan x="65" y="34">cabbage</tspan></text></g>
         <g transform="translate(425 185) rotate(6)"><rect class="hif" width="147" height="43" rx="5"/>
-          <text class="hand" x="13" y="27" font-size="16">Cabbage before wolf</text></g>
+          <text class="hand" font-size="15" text-anchor="middle"><tspan x="73.5" y="18">Cabbage</tspan> <tspan x="73.5" y="34">before wolf</tspan></text></g>
         <path class="paperf" d="M45 17 L264 17 Q276 17 276 29 L276 55 Q276 67 264 67 L204 67 L194 85 L188 67 L45 67 Q33 67 33 55 L33 29 Q33 17 45 17 Z"/>
         <text class="hand" x="154.5" y="49" font-size="20" text-anchor="middle">The goat goes first.</text>
         <path class="paperf" d="M379 17 L606 17 Q618 17 618 29 L618 72 Q618 84 606 84 L560 84 L550 102 L544 84 L379 84 Q367 84 367 72 L367 29 Q367 17 379 17 Z"/>

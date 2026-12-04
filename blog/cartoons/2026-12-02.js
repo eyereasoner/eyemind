@@ -28,7 +28,7 @@ writeFrame(OUT, '02-speed.svg', {
     `        <g transform="rotate(8 160 150)">\n${character('mind', 90, 70)}        </g>\n` +
     '        <circle class="paperf" cx="300" cy="150" r="40"/>\n' +
     '        <path class="ln" d="M300 110 L300 100 M290 98 L310 98 M300 150 L322 132"/>\n' +
-    '        <text class="hand" x="300" y="178" font-size="16" text-anchor="middle">2.4×</text>\n' +
+    '        <text class="hand" x="300" y="175" font-size="16" text-anchor="middle">2.4×</text>\n' +
     [[380, 'before'], [480, 'after']].map(([x, label]) =>
       `        <rect class="peachf" x="${x}" y="120" width="56" height="70" rx="4"/><path class="ln thin" d="M${x + 10} 136 L${x + 46} 136 M${x + 10} 150 L${x + 46} 150 M${x + 10} 164 L${x + 34} 164"/>\n` +
       `        <text class="hand" x="${x + 28}" y="210" font-size="15" text-anchor="middle">${label}</text>\n`).join('') +
@@ -63,7 +63,7 @@ writeFrame(OUT, '04-formats.svg', {
       const words = label.split(' ');
       const text = words.map((word, i) => `<tspan x="${x}" y="${y + 5 + (i - (words.length - 1) / 2) * 15}">${word}</tspan>`).join(' ');
       return `        <circle cx="${x}" cy="${y}" r="36" fill="${fill}" stroke="#1d2a44" stroke-width="3"/>\n` +
-        `        <text class="hand" font-size="${label.length > 5 ? 14 : 16}" text-anchor="middle">${text}</text>\n`;
+        `        <text class="hand" font-size="${label.length > 5 ? 13 : 16}" text-anchor="middle">${text}</text>\n`;
     }).join('') +
     '        <path class="ln thin" d="M196 180 Q214 200 236 196 M444 196 Q466 200 486 182"/>\n' +
     character('checker', 550, 110, 0.7) +

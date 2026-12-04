@@ -41,7 +41,7 @@
         <use href="#quill" x="16" y="77" width="140" height="163"/>
         <use href="#mind" x="502" y="77" width="140" height="163"/>
         <g transform="translate(115 120) rotate(-8)"><rect class="paperf" width="128" height="91" rx="5"/>
-          <text class="hand" x="12" y="26" font-size="18">Trein-netwerk</text>
+          <text class="hand" x="64" y="26" font-size="15" text-anchor="middle">Trein-netwerk</text>
           <path class="ln thin" d="M13 35 H115"/>
           <text class="hand" x="12" y="58" font-size="14">Historische</text>
           <text class="hand" x="12" y="75" font-size="14">achtergrond</text></g>
@@ -56,7 +56,7 @@
         <text class="hand" x="464" y="224" font-size="16">Lyon</text>
         <text class="hand" x="326" y="222" font-size="16" text-anchor="middle">London</text>
         <path class="paperf" d="M33 17 L255 17 Q267 17 267 29 L267 54 Q267 66 255 66 L92 66 L82 84 L76 66 L33 66 Q21 66 21 54 L21 29 Q21 17 33 17 Z"/>
-        <text class="hand" x="144" y="48" font-size="20" text-anchor="middle">Every deck has a history.</text>
+        <text class="hand" x="144" y="47" font-size="17" text-anchor="middle">Every deck has a history.</text>
         <path class="paperf" d="M378 17 L608 17 Q620 17 620 29 L620 54 Q620 66 608 66 L579 66 L569 84 L563 66 L378 66 Q366 66 366 54 L366 29 Q366 17 378 17 Z"/>
-        <text class="hand" x="493" y="48" font-size="20" text-anchor="middle">Amsterdam reaches Lyon.</text>
+        <text class="hand" x="493" y="47" font-size="17" text-anchor="middle">Amsterdam reaches Lyon.</text>
       </svg>

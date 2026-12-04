@@ -42,7 +42,7 @@
         </g>
         <circle class="paperf" cx="300" cy="150" r="40"/>
         <path class="ln" d="M300 110 L300 100 M290 98 L310 98 M300 150 L322 132"/>
-        <text class="hand" x="300" y="178" font-size="16" text-anchor="middle">2.4×</text>
+        <text class="hand" x="300" y="175" font-size="16" text-anchor="middle">2.4×</text>
         <rect class="peachf" x="380" y="120" width="56" height="70" rx="4"/><path class="ln thin" d="M390 136 L426 136 M390 150 L426 150 M390 164 L414 164"/>
         <text class="hand" x="408" y="210" font-size="15" text-anchor="middle">before</text>
         <rect class="peachf" x="480" y="120" width="56" height="70" rx="4"/><path class="ln thin" d="M490 136 L526 136 M490 150 L526 150 M490 164 L514 164"/>

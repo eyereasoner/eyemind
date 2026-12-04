@@ -3,7 +3,7 @@
 // and the URL of playground/; they run in order, on one page, and each
 // opens or sets up what it needs, so -k can pick any of them.
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { loadCases } from '../conformance/run.js';
 import { loadCases as loadLeCases } from '../le-conformance/run.js';
 import { loadCases as loadPlCases } from '../pl-conformance/run.js';
@@ -832,6 +832,62 @@ query(or(q(X), r(X)))`);
     await runSuite(plCount);
     await p.follow('nav a[href="./"]', base);
     await p.until("document.getElementById('input') && !document.getElementById('run').disabled", 'return to the playground');
+  }],
+
+  ['boxed labels in blog cartoons fit with default and wide fallback fonts', async (page, base) => {
+    const cartoonsDir = new URL('../assets/blog/', import.meta.url);
+    const files = readdirSync(cartoonsDir, { withFileTypes: true })
+      .filter((entry) => entry.isDirectory())
+      .flatMap(({ name: day }) => readdirSync(new URL(`${day}/`, cartoonsDir))
+        .filter((file) => file.endsWith('.svg')).map((file) => `${day}/${file}`));
+    assert.ok(files.length > 0);
+    await driver(page).open(base);
+    const measure = async (files) => {
+      const failures = [];
+      const style = document.head.appendChild(document.createElement('style'));
+      try {
+        for (const file of files) {
+          const response = await fetch('../assets/blog/' + file);
+          if (!response.ok) throw new Error(`Could not load ${file}`);
+          const doc = new DOMParser().parseFromString(await response.text(), 'image/svg+xml');
+          const svg = document.body.appendChild(document.importNode(doc.documentElement, true));
+          svg.style.position = 'absolute';
+          svg.style.left = '-1000px';
+          try {
+            const boxes = [...svg.querySelectorAll('rect[class], circle[class], circle[stroke], path.paperf')]
+              .filter((shape) => !shape.closest('defs'));
+            const labels = svg.querySelectorAll('text');
+            for (const font of ['', 'DejaVu Sans']) {
+              style.textContent = font ? `svg .hand, svg .handok, svg .handno { font-family: "${font}", Arial, sans-serif !important }` : '';
+              for (const label of labels) {
+                const { x, y, width, height } = label.getBBox();
+                const toSvg = label.getCTM();
+                const point = (px, py) => new DOMPoint(px, py).matrixTransform(toSvg);
+                const center = point(x + width / 2, y + height / 2);
+                const contains = (box, p) => box.isPointInFill(p.matrixTransform(box.getCTM().inverse()));
+                const card = label.parentElement.localName === 'g' && label.parentElement.querySelector(':scope > rect[class]');
+                const box = card || boxes.find((shape) => contains(shape, center));
+                if (!box) continue;
+                const corners = [
+                  point(x - 3, y - 3), point(x + width + 3, y - 3),
+                  point(x - 3, y + height + 3), point(x + width + 3, y + height + 3),
+                ];
+                if (!corners.every((corner) => contains(box, corner))) {
+                  failures.push(`${file} (${font || 'default'}): ${label.textContent.trim()}`);
+                }
+              }
+            }
+          } finally {
+            svg.remove();
+          }
+        }
+      } finally {
+        style.remove();
+      }
+      return failures;
+    };
+    const overflow = await page.evaluate(`(${measure})(${JSON.stringify(files)})`);
+    assert.deepEqual(overflow, []);
   }],
 
   ['the page threw no exceptions' , async (page) => {

@@ -60,7 +60,7 @@
         <path class="paperf" d="M28 19 L210 19 Q222 19 222 31 L222 55 Q222 67 210 67 L89 67 L79 85 L73 67 L28 67 Q16 67 16 55 L16 31 Q16 19 28 19 Z"/>
         <text class="hand" x="119" y="50" font-size="20" text-anchor="middle">Who is mortal?</text>
         <path class="paperf" d="M248 16 L449 16 Q461 16 461 28 L461 52 Q461 64 449 64 L341 64 L331 82 L325 64 L248 64 Q236 64 236 52 L236 28 Q236 16 248 16 Z"/>
-        <text class="hand" x="348.5" y="47" font-size="20" text-anchor="middle">Socrates, with a proof.</text>
+        <text class="hand" x="348.5" y="46" font-size="17" text-anchor="middle">Socrates, with a proof.</text>
         <path class="paperf" d="M487 19 L611 19 Q623 19 623 31 L623 55 Q623 67 611 67 L589 67 L579 85 L573 67 L487 67 Q475 67 475 55 L475 31 Q475 19 487 19 Z"/>
         <text class="hand" x="549" y="50" font-size="20" text-anchor="middle">It checks.</text>
       </svg>

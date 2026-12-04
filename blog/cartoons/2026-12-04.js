@@ -17,7 +17,7 @@ writeFrame(OUT, '01-prolog.svg', {
     '          <path class="ln thin" d="M13 34 H78 M13 43 H90 M13 52 H66"/>\n' +
     '          <text class="handok" x="66" y="73" font-size="19" text-anchor="middle">checked</text></g>\n' +
     bubble({ x: 16, y: 19, w: 206, h: 48, tx: 79, lines: ['Who is mortal?'] }) +
-    bubble({ x: 236, y: 16, w: 225, h: 48, tx: 331, lines: ['Socrates, with a proof.'] }) +
+    bubble({ x: 236, y: 16, w: 225, h: 48, tx: 331, size: 17, lines: ['Socrates, with a proof.'] }) +
     bubble({ x: 475, y: 19, w: 148, h: 48, tx: 579, lines: ['It checks.'] }),
 });
 
@@ -35,9 +35,9 @@ writeFrame(OUT, '02-crossing.svg', {
     '        <path class="ln" d="M370 139 Q399 128 424 141 M413 130 L424 141 L409 145"/>\n' +
     character('checker', 526, 106, 0.86) +
     '        <g transform="translate(418 141) rotate(-6)"><rect class="mintf" width="130" height="43" rx="5"/>\n' +
-    '          <text class="hand" x="13" y="27" font-size="16">Wolf before cabbage</text></g>\n' +
+    '          <text class="hand" font-size="15" text-anchor="middle"><tspan x="65" y="18">Wolf before</tspan> <tspan x="65" y="34">cabbage</tspan></text></g>\n' +
     '        <g transform="translate(425 185) rotate(6)"><rect class="hif" width="147" height="43" rx="5"/>\n' +
-    '          <text class="hand" x="13" y="27" font-size="16">Cabbage before wolf</text></g>\n' +
+    '          <text class="hand" font-size="15" text-anchor="middle"><tspan x="73.5" y="18">Cabbage</tspan> <tspan x="73.5" y="34">before wolf</tspan></text></g>\n' +
     bubble({ x: 33, y: 17, w: 243, h: 50, tx: 194, lines: ['The goat goes first.'] }) +
     bubble({ x: 367, y: 17, w: 251, h: 67, tx: 550, lines: ['Two plans.', 'Seven crossings each.'] }),
 });
@@ -54,7 +54,7 @@ writeFrame(OUT, '03-fibonacci.svg', {
     '        <text class="mono" x="368" y="185" font-size="16" text-anchor="middle">F(298)</text>\n' +
     '        <path class="okl" d="M439 181 L447 190 L464 170"/>\n' +
     bubble({ x: 21, y: 17, w: 223, h: 49, tx: 83, lines: ['Compute it once.'] }) +
-    bubble({ x: 397, y: 17, w: 224, h: 49, tx: 559, lines: ['I can follow both links.'] }),
+    bubble({ x: 397, y: 17, w: 224, h: 49, tx: 559, size: 17, lines: ['I can follow both links.'] }),
 });
 
 writeFrame(OUT, '04-trains.svg', {
@@ -62,7 +62,7 @@ writeFrame(OUT, '04-trains.svg', {
   cast: ['quill', 'mind'],
   body: GROUND + character('quill', 16, 77) + character('mind', 502, 77) +
     '        <g transform="translate(115 120) rotate(-8)"><rect class="paperf" width="128" height="91" rx="5"/>\n' +
-    '          <text class="hand" x="12" y="26" font-size="18">Trein-netwerk</text>\n' +
+    '          <text class="hand" x="64" y="26" font-size="15" text-anchor="middle">Trein-netwerk</text>\n' +
     '          <path class="ln thin" d="M13 35 H115"/>\n' +
     '          <text class="hand" x="12" y="58" font-size="14">Historische</text>\n' +
     '          <text class="hand" x="12" y="75" font-size="14">achtergrond</text></g>\n' +
@@ -76,6 +76,6 @@ writeFrame(OUT, '04-trains.svg', {
     '        <text class="hand" x="439" y="147" font-size="16">Paris</text>\n' +
     '        <text class="hand" x="464" y="224" font-size="16">Lyon</text>\n' +
     '        <text class="hand" x="326" y="222" font-size="16" text-anchor="middle">London</text>\n' +
-    bubble({ x: 21, y: 17, w: 246, h: 49, tx: 82, lines: ['Every deck has a history.'] }) +
-    bubble({ x: 366, y: 17, w: 254, h: 49, tx: 569, lines: ['Amsterdam reaches Lyon.'] }),
+    bubble({ x: 21, y: 17, w: 246, h: 49, tx: 82, size: 17, lines: ['Every deck has a history.'] }) +
+    bubble({ x: 366, y: 17, w: 254, h: 49, tx: 569, size: 17, lines: ['Amsterdam reaches Lyon.'] }),
 });

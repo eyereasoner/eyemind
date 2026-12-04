@@ -38,15 +38,15 @@
         <path class="ln thin" d="M20 230 L620 230" stroke-dasharray="2 9"/>
         <use href="#mind" x="250" y="70" width="140" height="163"/>
         <circle cx="140" cy="150" r="36" fill="#c7dbff" stroke="#1d2a44" stroke-width="3"/>
-        <text class="hand" font-size="14" text-anchor="middle"><tspan x="140" y="155">RDF/XML</tspan></text>
+        <text class="hand" font-size="13" text-anchor="middle"><tspan x="140" y="155">RDF/XML</tspan></text>
         <circle cx="168" cy="84" r="36" fill="#f7c5a9" stroke="#1d2a44" stroke-width="3"/>
-        <text class="hand" font-size="14" text-anchor="middle"><tspan x="168" y="89">JSON-LD</tspan></text>
+        <text class="hand" font-size="13" text-anchor="middle"><tspan x="168" y="89">JSON-LD</tspan></text>
         <circle cx="240" cy="40" r="36" fill="#ffd43b" stroke="#1d2a44" stroke-width="3"/>
         <text class="hand" font-size="16" text-anchor="middle"><tspan x="240" y="45">Jelly</tspan></text>
         <circle cx="330" cy="26" r="36" fill="#b8e3c9" stroke="#1d2a44" stroke-width="3"/>
-        <text class="hand" font-size="14" text-anchor="middle"><tspan x="330" y="31">SPARQL</tspan></text>
+        <text class="hand" font-size="13" text-anchor="middle"><tspan x="330" y="31">SPARQL</tspan></text>
         <circle cx="420" cy="42" r="36" fill="#f3d697" stroke="#1d2a44" stroke-width="3"/>
-        <text class="hand" font-size="14" text-anchor="middle"><tspan x="420" y="39.5">SPARQL</tspan> <tspan x="420" y="54.5">Update</tspan></text>
+        <text class="hand" font-size="13" text-anchor="middle"><tspan x="420" y="39.5">SPARQL</tspan> <tspan x="420" y="54.5">Update</tspan></text>
         <circle cx="492" cy="86" r="36" fill="#c7dbff" stroke="#1d2a44" stroke-width="3"/>
         <text class="hand" font-size="16" text-anchor="middle"><tspan x="492" y="91">SHACL</tspan></text>
         <circle cx="510" cy="152" r="36" fill="#f7c5a9" stroke="#1d2a44" stroke-width="3"/>
