@@ -4,7 +4,7 @@
 
 [bron](https://github.com/eyereasoner/eyemind/blob/main/examples/onbekende-feiten-ln.ln) · [antwoorden](https://github.com/eyereasoner/eyemind/blob/main/examples/output/onbekende-feiten-ln.ln) · [bewijs](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/onbekende-feiten-ln.js) · [controlerapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/onbekende-feiten-ln.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=onbekende-feiten-ln)
 
-## The question
+## De vraag
 
 Het proefregister bevestigt dat er geen beschikking is. De huur van
 de aanvrager en de huur van de partner zijn nog onbekend. Welke
@@ -21,7 +21,7 @@ deel van die logica voor vergelijkingen met NULL. Dit voorbeeld beslist een
 conjunctie en een disjunctie op dezelfde manier als de huur onbekend is.
 [Three-valued logic](https://en.wikipedia.org/wiki/Three-valued_logic)
 
-## What we tell eyemind
+## Wat we eyemind vertellen
 
 Een veld kan een waarde bevatten of uitdrukkelijk als afwezig geboekt
 staan. Een veld zonder beide registraties is onbekend. De huurtoets
@@ -30,7 +30,7 @@ een vergelijking van de bekende dossiernaam met zichzelf of haar
 ontkenning. Bij een conjunctie beslist een onware rechterwaarde, bij
 een disjunctie beslist een ware rechterwaarde.
 
-## What eyemind concludes
+## Wat eyemind besluit
 
 Het open dossier heeft twee definitieve logische uitkomsten. De
 conjunctie met onwaar geeft onwaar en de disjunctie met waar geeft waar.
@@ -45,13 +45,13 @@ struct('le:answer', 'waarden', 'open-velden', 'open-dossier', 'hoog-of-waar', 'w
 struct('le:answer', 'waarden', 'ingevulde-velden', 'ingevuld-dossier', 'verhoogde-huur', 750)
 ```
 
-## What the proof establishes
+## Wat het bewijs vaststelt
 
 Het controlerapport eindigt met `verdict('checked')`. De checker controleert welke velden het dossier bevat en welke
 berekeningen daarvan afhangen. De beslissende waarde bij de conjunctie
 en disjunctie staat in de uitleg, ook wanneer de huur nog openstaat.
 
-## Try it
+## Probeer het
 
 ```sh
 node bin/eyemind.js examples/onbekende-feiten-ln.ln

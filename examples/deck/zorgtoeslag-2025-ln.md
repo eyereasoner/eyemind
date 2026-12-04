@@ -4,7 +4,7 @@
 
 [bron](https://github.com/eyereasoner/eyemind/blob/main/examples/zorgtoeslag-2025-ln.ln) · [antwoorden](https://github.com/eyereasoner/eyemind/blob/main/examples/output/zorgtoeslag-2025-ln.ln) · [bewijs](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/zorgtoeslag-2025-ln.js) · [controlerapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/zorgtoeslag-2025-ln.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=zorgtoeslag-2025-ln)
 
-## The question
+## De vraag
 
 Een fictieve alleenstaande is verzekerd en vraagt zorgtoeslag aan voor
 2025. Welke gegevens bepalen het aanslaginkomen, het toetsingsinkomen
@@ -17,7 +17,7 @@ en een inkomensafhankelijke normpremie. Voor 2025 stelde de
 ministeriële regeling de standaardpremie vast op 2112 euro.
 [Wet op de zorgtoeslag 2025](https://wetten.overheid.nl/BWBR0018451/2025-01-01) · [Regeling standaardpremie 2025](https://wetten.overheid.nl/BWBR0050536/2025-01-01#Artikel1)
 
-## What we tell eyemind
+## Wat we eyemind vertellen
 
 Het verzekeringsregister toont een actieve polis en het relatieregister
 bevestigt de afwezigheid van een toeslagpartner. De inkomensbestanddelen
@@ -30,7 +30,7 @@ de percentages naar gehele getallen. Het verschil tussen de standaardpremie
 en de berekende normpremie is 157730,97984 eurocent. De afrondingsregel
 rondt naar hele eurocenten en halve centen naar boven.
 
-## What eyemind concludes
+## Wat eyemind besluit
 
 Het toetsingsinkomen is **79547 eurocent** en de afgeronde zorgtoeslag
 **157731 eurocent**. De actieve polis, de vermogenstoets en het
@@ -42,14 +42,14 @@ struct('le:answer', 'inkomen', 'alleenstaande', 'zorgdossier', 2025, 79547, 'Awi
 struct('le:answer', 'toeslag', 'alleenstaande', 'zorgdossier', 2025, 157731, 'Wzt 2')
 ```
 
-## What the proof establishes
+## Wat het bewijs vaststelt
 
 Het controlerapport eindigt met `verdict('checked')`. De uitleg volgt het bedrag door de artikelen van de Wet IB 2001, de AWR,
 de Awir en de Wet op de zorgtoeslag. Het bewijs controleert de
 bronfeiten, de toetsen, de standaardpremie en de exacte berekening
 tot en met de afronding.
 
-## Try it
+## Probeer het
 
 ```sh
 node bin/eyemind.js examples/zorgtoeslag-2025-ln.ln

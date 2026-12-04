@@ -4,7 +4,7 @@
 
 [bron](https://github.com/eyereasoner/eyemind/blob/main/examples/bezwaartermijn-ln.ln) · [antwoorden](https://github.com/eyereasoner/eyemind/blob/main/examples/output/bezwaartermijn-ln.ln) · [bewijs](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/bezwaartermijn-ln.js) · [controlerapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/bezwaartermijn-ln.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=bezwaartermijn-ln)
 
-## The question
+## De vraag
 
 Een fictief besluit van 1 januari 2026 gaat over een reguliere
 verblijfsvergunning voor bepaalde tijd. Welke regelwerkversies gebruikt
@@ -20,7 +20,7 @@ artikel 3:46 Awb voor de motivering en artikel 14, eerste lid, van de
 Vreemdelingenwet 2000 voor de bevoegdheid bij deze aanvraag.
 [Algemene wet bestuursrecht](https://puc.overheid.nl/mp-bundels/doc/PUC_33354_10/20240501/) · [Staatsblad 2000, 495](https://zoek.officielebekendmakingen.nl/stb-2000-495.html)
 
-## What we tell eyemind
+## Wat we eyemind vertellen
 
 Elk besluit heeft in deze demo één soort en één peildatum. De soort bepaalt
 welke regelwerken bij het besluit horen. Per regelwerk kiest eyemind de
@@ -34,7 +34,7 @@ termijn en het algemene artikel dat zij vervangt. In deze demo is er per
 besluit hoogstens één toepasselijke afwijking. De algemene termijn geldt
 als er voor het besluit geen afwijking voor dat artikel is.
 
-## What eyemind concludes
+## Wat eyemind besluit
 
 | Scenario | Peildatum | Gekozen Vw-regelwerkversie | Termijn | Grondslag |
 | --- | --- | --- | --- | --- |
@@ -54,7 +54,7 @@ struct('le:answer', 'termijn', 'verblijf', 'verblijfsbesluit', 4, 'Vw 2000 69 li
 struct('le:answer', 'termijn', 'algemeen', 'algemeen-besluit', 6, 'Awb 6:7')
 ```
 
-## What the proof establishes
+## Wat het bewijs vaststelt
 
 Het controlerapport eindigt met `verdict('checked')`. Voor het
 verblijfsbesluit gebruikt de afleiding de begindatums van beide
@@ -63,7 +63,7 @@ artikel 69 laat voorgaan. Bij de algemene beschikking laat de afleiding
 zien dat er voor dat besluit geen afwijking geldt. Het bewijs controleert
 de uitkomst tegen de regels en gegevens van dit afgebakende voorbeeld.
 
-## Try it
+## Probeer het
 
 ```sh
 node bin/eyemind.js examples/bezwaartermijn-ln.ln

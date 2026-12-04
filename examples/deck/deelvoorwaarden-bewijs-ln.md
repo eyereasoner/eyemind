@@ -4,7 +4,7 @@
 
 [bron](https://github.com/eyereasoner/eyemind/blob/main/examples/deelvoorwaarden-bewijs-ln.ln) · [antwoorden](https://github.com/eyereasoner/eyemind/blob/main/examples/output/deelvoorwaarden-bewijs-ln.ln) · [bewijs](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/deelvoorwaarden-bewijs-ln.js) · [controlerapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/deelvoorwaarden-bewijs-ln.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=deelvoorwaarden-bewijs-ln)
 
-## The question
+## De vraag
 
 Voor een fictieve kortingspas moet je op 1 juli 2026 ouder zijn dan 65 en
 in 2025 minder dan € 20.000 verdienen. Kun je dat aantonen met behoud van
@@ -17,7 +17,7 @@ voorwaarde klopt zonder zijn geboortedatum of inkomen te onthullen.
 De leeftijdstoets is ook een voorbeeld in de W3C-handleiding.
 [W3C over predicaatbewijzen](https://www.w3.org/TR/vc-imp-guide/#predicate-proofs)
 
-## What we tell eyemind
+## Wat we eyemind vertellen
 
 Ada geeft haar geboortedatum en inkomen aan eyemind. Bo geeft twee
 bewijzen aan een controleur. eyemind krijgt voor Bo alleen de twee
@@ -27,7 +27,7 @@ Elke voorwaarde heeft een naam. Dezelfde pasregel vraagt bij Ada en Bo
 of beide voorwaarden zijn aangetoond. Per voorwaarde mag de onderbouwing
 een berekening of een bevestiging zijn.
 
-## What eyemind concludes
+## Wat eyemind besluit
 
 Ada en Bo komen allebei in aanmerking. De uitleg noemt bij Ada de
 gebruikte gegevens en bij Bo de twee bevestigingen.
@@ -37,14 +37,14 @@ struct('le:answer', 'kortingspas', 'proefaanvragen', 'aanvraag-Ada', 'Ada')
 struct('le:answer', 'kortingspas', 'proefaanvragen', 'aanvraag-Bo', 'Bo')
 ```
 
-## What the proof establishes
+## Wat het bewijs vaststelt
 
 Het rapport geeft `verdict('checked')`. eyemind controleert de
 berekeningen voor Ada en of de bevestigingen voor Bo bij zijn aanvraag
 en de twee toetsen passen. De cryptografische controle hoort bij de
 externe controleur.
 
-## Try it
+## Probeer het
 
 ```sh
 node bin/eyemind.js --explain examples/deelvoorwaarden-bewijs-ln.ln

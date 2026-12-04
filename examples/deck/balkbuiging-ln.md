@@ -4,7 +4,7 @@
 
 [bron](https://github.com/eyereasoner/eyemind/blob/main/examples/balkbuiging-ln.ln) · [antwoorden](https://github.com/eyereasoner/eyemind/blob/main/examples/output/balkbuiging-ln.ln) · [bewijs](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/balkbuiging-ln.js) · [controlerapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/balkbuiging-ln.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=balkbuiging-ln)
 
-## The question
+## De vraag
 
 Vier illustratieve balken dragen een puntlast in het midden van hun
 overspanning, met een spanningsgrens van 12000 kPa. Welke buigspanning
@@ -21,7 +21,7 @@ eind negentiende eeuw breed toegepast, onder meer bij de Eiffeltoren. De
 buigspanning σ = M·z/I uit die theorie geeft hier de spanning van elke balk.
 [Euler–Bernoulli beam theory, Wikipedia](https://en.wikipedia.org/wiki/Euler%E2%80%93Bernoulli_beam_theory)
 
-## What we tell eyemind
+## Wat we eyemind vertellen
 
 Voor een vrij opgelegde balk is het grootste moment `P*L/4` en het
 weerstandsmoment van de rechthoekige doorsnede `W*H*H/6`. De spanning in
@@ -35,7 +35,7 @@ B krijgt oordeel toelaatbaar
     en T <= G * D.
 ```
 
-## What eyemind concludes
+## Wat eyemind besluit
 
 ```text
 % vraag spanningen bij scenario lasten
@@ -59,12 +59,12 @@ alleen gehele getallen.
 struct('le:answer', 'oordelen', 'lasten', 'overbelaste vloerbalk', 'overbelast')
 ```
 
-## What the proof establishes
+## Wat het bewijs vaststelt
 
 Het rapport geeft `verdict('checked')`. Elk oordeel rust op de berekende
 teller en noemer en op één exacte vergelijking met de grens.
 
-## Try it
+## Probeer het
 
 ```sh
 node bin/eyemind.js examples/balkbuiging-ln.ln

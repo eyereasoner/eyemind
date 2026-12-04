@@ -4,7 +4,7 @@
 
 [bron](https://github.com/eyereasoner/eyemind/blob/main/examples/trein-netwerk-ln.ln) · [antwoorden](https://github.com/eyereasoner/eyemind/blob/main/examples/output/trein-netwerk-ln.ln) · [bewijs](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/trein-netwerk-ln.js) · [controlerapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/trein-netwerk-ln.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=trein-netwerk-ln)
 
-## The question
+## De vraag
 
 Treinen rijden in beide richtingen tussen Amsterdam en Brussel en tussen
 Brussel en Parijs, en in één richting van Parijs naar Lyon en van Londen
@@ -22,7 +22,7 @@ Robert Floyd publiceerde datzelfde jaar zijn algoritme voor kortste paden.
 Hier rekent de regel die afsluiting uit, ook rond de cycli van het netwerk.
 [Floyd–Warshall algorithm, Wikipedia](https://en.wikipedia.org/wiki/Floyd%E2%80%93Warshall_algorithm)
 
-## What we tell eyemind
+## Wat we eyemind vertellen
 
 De regel voor een langere reis vraagt eerst naar een kortere reis vanuit
 dezelfde stad, en dan naar een trein vanaf de tussenstad:
@@ -40,7 +40,7 @@ niets nieuws meer volgt, en eindigt zo ook rond de cycli, zonder `--tabling`.
 Een stad is onbereikbaar als ze aan het spoornet ligt en het niet zo is dat
 Amsterdam haar bereikt.
 
-## What eyemind concludes
+## Wat eyemind besluit
 
 ```text
 % vraag bereikbaar
@@ -61,7 +61,7 @@ struct('le:answer', 'onbereikbaar', 'londen')
 Amsterdam bereikt zichzelf met een rondrit via Brussel. Londen is
 onbereikbaar: er vertrekt een trein uit Londen, maar er komt er geen aan.
 
-## What the proof establishes
+## Wat het bewijs vaststelt
 
 Het rapport geeft `verdict('checked')`. Elke afgeleide reis herhaalt de
 afleiding die haar stap vastlegt, de lijst van afgeleide reizen is gesloten
@@ -75,7 +75,7 @@ amsterdam bereikt amsterdam
     en brussel heeft een trein naar amsterdam.
 ```
 
-## Try it
+## Probeer het
 
 ```sh
 node bin/eyemind.js examples/trein-netwerk-ln.ln

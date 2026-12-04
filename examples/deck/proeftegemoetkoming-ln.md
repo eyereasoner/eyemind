@@ -4,7 +4,7 @@
 
 [bron](https://github.com/eyereasoner/eyemind/blob/main/examples/proeftegemoetkoming-ln.ln) · [antwoorden](https://github.com/eyereasoner/eyemind/blob/main/examples/output/proeftegemoetkoming-ln.ln) · [bewijs](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/proeftegemoetkoming-ln.js) · [controlerapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/proeftegemoetkoming-ln.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=proeftegemoetkoming-ln)
 
-## The question
+## De vraag
 
 Een fictieve tegemoetkoming vult het opgegeven inkomen aan tot
 200000 eurocent. Hoeveel krijgt een dossier met 187654,32 eurocent?
@@ -19,14 +19,14 @@ De fictieve tegemoetkoming hier volgt hetzelfde patroon: het bedrag is
 het verschil tussen grens en inkomen, en op de grens is het nul.
 [Participatiewet, Wikipedia](https://nl.wikipedia.org/wiki/Participatiewet)
 
-## What we tell eyemind
+## Wat we eyemind vertellen
 
 We schrijven de bedragen in honderdsten van een eurocent. De regels kunnen
 daardoor de grens en beide inkomens als gehele getallen
 vergelijken en aftrekken. Toegekend betekent dat het inkomen onder
 de grens ligt. De tegemoetkoming is het verschil met een minimum van nul.
 
-## What eyemind concludes
+## Wat eyemind besluit
 
 De proefaanvraag wordt toegekend en krijgt **12345,68 eurocent**.
 Het dossier precies op de grens wordt afgewezen en krijgt nul.
@@ -37,13 +37,13 @@ struct('le:answer', 'bedrag', 'proefgevallen', 'proefaanvraag', 1234568)
 struct('le:answer', 'bedrag', 'proefgevallen', 'grensgeval', 0)
 ```
 
-## What the proof establishes
+## Wat het bewijs vaststelt
 
 Het controlerapport eindigt met `verdict('checked')`. De checker verifieert de strikte inkomensgrens en de aftrekking in
 dezelfde gehele eenheid. Het verschil van 12345,68 eurocent blijft exact,
 inclusief het deel onder één eurocent.
 
-## Try it
+## Probeer het
 
 ```sh
 node bin/eyemind.js examples/proeftegemoetkoming-ln.ln

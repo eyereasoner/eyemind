@@ -4,7 +4,7 @@
 
 [bron](https://github.com/eyereasoner/eyemind/blob/main/examples/stikstofdioxide-ln.ln) · [Turtle-gegevens](https://github.com/eyereasoner/eyemind/blob/main/examples/data/stikstofdioxide-ln.ttl) · [antwoorden](https://github.com/eyereasoner/eyemind/blob/main/examples/output/stikstofdioxide-ln.ln) · [bewijs](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/stikstofdioxide-ln.js) · [controlerapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/stikstofdioxide-ln.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=stikstofdioxide-ln)
 
-## The question
+## De vraag
 
 Drie fictieve meetstations meten van 7 tot 11 uur elk uur stikstofdioxide.
 Elk station bewaart zijn uurwaarden als één RDF-literal: een SPARQL CDT-map
@@ -26,7 +26,7 @@ functies, de aggregatie FOLD en de operator UNFOLD in SPARQL. Een reeks
 metingen blijft zo één waarde in de graaf.
 [SPARQL CDTs](https://awslabs.github.io/SPARQL-CDTs/spec/latest.html)
 
-## What we tell eyemind
+## Wat we eyemind vertellen
 
 De Turtle-gegevens geven elk station een map en een lijst:
 
@@ -49,7 +49,7 @@ een station meet om een tijdstip T uur een concentratie van een waarde W µg per
 Een uur met `[T, null]` in de tabel mist een meting. Het staat in de
 onderhoudsuren, of de reden is onbekend.
 
-## What eyemind concludes
+## Wat eyemind besluit
 
 ```text
 % vraag overschrijdingen
@@ -78,13 +78,13 @@ struct('le:answer', 'aantallen', iri('https://example.org/lucht/stationsplein'),
 struct('le:answer', 'ontbrekend', iri('https://example.org/lucht/parkweg'), 9, 'onbekend')
 ```
 
-## What the proof establishes
+## Wat het bewijs vaststelt
 
 Het rapport geeft `verdict('checked')`. Elk antwoord rust op de map zoals
 eyemind haar uit de Turtle-gegevens leest. Het aantal en het maximum
 verzamelen alle uren uit volledige tabellen.
 
-## Try it
+## Probeer het
 
 ```sh
 node bin/eyemind.js examples/stikstofdioxide-ln.ln examples/data/stikstofdioxide-ln.ttl

@@ -4,7 +4,7 @@
 
 [Programma](https://github.com/eyereasoner/eyemind/blob/main/examples/geciteerd-rapport-ln.ln) · [N3-gegevens](https://github.com/eyereasoner/eyemind/blob/main/examples/data/geciteerd-rapport-ln.n3) · [Antwoorden](https://github.com/eyereasoner/eyemind/blob/main/examples/output/geciteerd-rapport-ln.ln) · [Bewijs](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/geciteerd-rapport-ln.js) · [Controle](https://github.com/eyereasoner/eyemind/blob/main/examples/check/geciteerd-rapport-ln.js) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=geciteerd-rapport-ln)
 
-## The question
+## De vraag
 
 Twee rapporten vermelden elk een andere loopscore voor Milan. Welk rapport
 vermeldt 4? Welke score is als meting geregistreerd?
@@ -16,13 +16,13 @@ gebruiken. Dörthe Arndt en Pierre-Antoine Champin beschrijven hoe je met
 graph terms uitspraken over de inhoud van een graaf kunt doen.
 [Notation3: Graph Terms for RDF](https://arxiv.org/abs/2610.31266)
 
-## What we tell eyemind
+## Wat we eyemind vertellen
 
 Elk rapport citeert een graaf tussen accolades in N3. De LN-regel zoekt
 die graaf op en gebruikt `bevat de triple` om de vermelde score te
 vinden. De geregistreerde score staat buiten de accolades.
 
-## What eyemind concludes
+## Wat eyemind besluit
 
 ```text
 ex:original vermeldt een loopscore van 4 voor ex:milan.
@@ -34,12 +34,12 @@ struct('le:answer', 'rapporten', iri('https://example.org/study/original'))
 struct('le:answer', 'geregistreerd', 6)
 ```
 
-## What the proof establishes
+## Wat het bewijs vaststelt
 
 Het rapport geeft `verdict('checked')`. Het bewijs vindt 4 binnen het
 citaat van het oorspronkelijke rapport en 6 bij de geregistreerde meting.
 
-## Try it
+## Probeer het
 
 ```sh
 node bin/eyemind.js --explain examples/geciteerd-rapport-ln.ln examples/data/geciteerd-rapport-ln.n3

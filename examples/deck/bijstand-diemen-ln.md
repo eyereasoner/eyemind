@@ -4,7 +4,7 @@
 
 [bron](https://github.com/eyereasoner/eyemind/blob/main/examples/bijstand-diemen-ln.ln) · [antwoorden](https://github.com/eyereasoner/eyemind/blob/main/examples/output/bijstand-diemen-ln.ln) · [bewijs](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/bijstand-diemen-ln.js) · [controlerapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/bijstand-diemen-ln.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=bijstand-diemen-ln)
 
-## The question
+## De vraag
 
 Een fictieve alleenstaande van 35 jaar woont in Diemen. Het dossier valt
 in gedragscategorie 2. Hoe groot zijn de verlaging en de uitkering in
@@ -18,7 +18,7 @@ van de Diemense verordening uit 2015 verbindt de tweede categorie aan
 30 procent voor één maand.
 [Participatiewet](https://wetten.overheid.nl/BWBR0015703/2022-04-01) · [Afstemmingsverordening Diemen 2015](https://lokaleregelgeving.overheid.nl/CVDR345917/1)
 
-## What we tell eyemind
+## Wat we eyemind vertellen
 
 De peildatum, gemeentecode en gedragscategorie staan in het dossier.
 Het model gebruikt een norm van 109171 eurocent. De verlaging telt
@@ -26,7 +26,7 @@ honderdsten van een eurocent, dus norm maal percentage is meteen een
 geheel getal in de gekozen eenheid. Artikel 43 trekt de verlaging van
 de norm in dezelfde eenheid af.
 
-## What eyemind concludes
+## Wat eyemind besluit
 
 Categorie 2 geeft **30 procent gedurende één maand**. De berekening
 geeft 32751,30 eurocent verlaging en 76419,70 eurocent uitkering.
@@ -39,13 +39,13 @@ struct('le:answer', 'maatregel', 'Diemen', 'dossier-Diemen', 'Diemen art. 9', 30
 struct('le:answer', 'uitkering', 'Diemen', 'dossier-Diemen', 7641970)
 ```
 
-## What the proof establishes
+## Wat het bewijs vaststelt
 
 Het controlerapport eindigt met `verdict('checked')`. De uitleg voert de gekozen gemeentelijke regel terug op plaats, datum
 en categorie. Het bewijs controleert vervolgens de vermenigvuldiging en
 de aftrekking met gehele getallen.
 
-## Try it
+## Probeer het
 
 ```sh
 node bin/eyemind.js examples/bijstand-diemen-ln.ln

@@ -4,7 +4,7 @@
 
 [bron](https://github.com/eyereasoner/eyemind/blob/main/examples/erfgrens-amsterdam-ln.ln) · [antwoorden](https://github.com/eyereasoner/eyemind/blob/main/examples/output/erfgrens-amsterdam-ln.ln) · [bewijs](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/erfgrens-amsterdam-ln.js) · [controlerapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/erfgrens-amsterdam-ln.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=erfgrens-amsterdam-ln)
 
-## The question
+## De vraag
 
 Een dossier betreft een boom in postcodegebied 1012. Een tweede dossier
 ligt in 1019. Welke minimale afstand tot de erfgrens geeft het model, en
@@ -18,7 +18,7 @@ postcodegrenzen en de Amsterdamse regeling in het voorbeeld zijn
 fictieve testgegevens.
 [Burgerlijk Wetboek Boek 5, artikel 42](https://wetten.overheid.nl/BWBR0005288/2024-01-01#Boek5_Titeldeel4_Artikel42)
 
-## What we tell eyemind
+## Wat we eyemind vertellen
 
 De fictieve regel geldt vanaf 1 januari 2024 voor bomen in de gemeente
 Amsterdam met postcode 1011 tot en met 1018. Waar die regel geldt,
@@ -26,7 +26,7 @@ levert zij de afstand. Anders gebruikt eyemind de landelijke afstand.
 De vervolgvragen vragen om toestemming, hoogte ten opzichte van de
 scheidsmuur en de datum van aanmaning.
 
-## What eyemind concludes
+## Wat eyemind besluit
 
 In 1012 volgt **100 centimeter** uit de fictieve regel. In 1019 volgt
 **200 centimeter** uit artikel 42. Voor de overige beoordelingen
@@ -38,14 +38,14 @@ struct('le:answer', 'centimeters', 'bomen', 'buitenboom', 200, 'BW 5:42 lid 2')
 struct('le:answer', 'ontbrekend', 'bomen', 'centrumboom', 'geoorloofdheid', 'toestemming-nabuur')
 ```
 
-## What the proof establishes
+## Wat het bewijs vaststelt
 
 Het controlerapport eindigt met `verdict('checked')`. Het bewijs controleert dat de fictieve regel bij de eerste gemeente,
 peildatum en postcode past en dat het tweede dossier buiten haar
 postcodegebied ligt. De ontbrekende gegevens volgen uit de feiten die
 voor het dossier zijn opgegeven.
 
-## Try it
+## Probeer het
 
 ```sh
 node bin/eyemind.js examples/erfgrens-amsterdam-ln.ln

@@ -4,7 +4,7 @@
 
 [bron](https://github.com/eyereasoner/eyemind/blob/main/examples/euclides-ln.ln) · [antwoorden](https://github.com/eyereasoner/eyemind/blob/main/examples/output/euclides-ln.ln) · [bewijs](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/euclides-ln.js) · [controlerapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/euclides-ln.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=euclides-ln)
 
-## The question
+## De vraag
 
 Wat zijn de grootste gemene deler en het kleinste gemene veelvoud van 1071
 en 462, van 35 en 64 en van 48 en 180? Welke paren zijn relatief priem, en
@@ -18,7 +18,7 @@ gemene maat. Een rest berekenen voert een hele reeks van die aftrekkingen
 in één keer uit.
 [Euclides, *Elementen*, boek VII, propositie 2](https://mathcs.clarku.edu/~djoyce/elements/bookVII/propVII2.html)
 
-## What we tell eyemind
+## Wat we eyemind vertellen
 
 Twee regels geven de deler: het basisgeval met 0 en de recursieve stap met
 `R = A mod B`. Het kleinste gemene veelvoud hergebruikt de deler in
@@ -31,7 +31,7 @@ de grootste gemene deler van een getal A en een getal B is een getal G
     en de grootste gemene deler van B en R is G.
 ```
 
-## What eyemind concludes
+## Wat eyemind besluit
 
 ```text
 % vraag paren bij scenario getallen
@@ -54,13 +54,13 @@ struct('le:answer', 'paren', 'getallen', 1071, 462, 21, 23562)
 struct('le:answer', 'priem', 'getallen', 35, 64)
 ```
 
-## What the proof establishes
+## Wat het bewijs vaststelt
 
 Het rapport geeft `verdict('checked')`. Het bewijs volgt de reeks resten
 1071, 462, 147, 21, 0, en de controle rekent elke `mod` en elke gehele
 deling opnieuw uit.
 
-## Try it
+## Probeer het
 
 ```sh
 node bin/eyemind.js examples/euclides-ln.ln

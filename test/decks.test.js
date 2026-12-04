@@ -34,7 +34,13 @@ function savedTurtle(entry) {
 }
 const answers = (name) => output(name).map((term) => write(term));
 
+// A deck written in Dutch names its sections in Dutch.
+const DUTCH = new Map([['The question', 'De vraag'], ['What we tell eyemind', 'Wat we eyemind vertellen'],
+  ['What eyemind concludes', 'Wat eyemind besluit'], ['What the proof establishes', 'Wat het bewijs vaststelt'],
+  ['Try it', 'Probeer het']]);
+
 function section(text, heading) {
+  if (!text.includes(`## ${heading}\n`) && DUTCH.has(heading)) heading = DUTCH.get(heading);
   const marker = `## ${heading}\n`;
   assert.ok(text.includes(marker), `missing deck section: ${heading}`);
   return text.split(marker)[1].split(/\n## /)[0];
@@ -70,9 +76,9 @@ function checkSnippets(name, snippets) {
 }
 
 function proofCard(text) {
-  const heading = text.match(/^## (?:Checked\b[^\n]*|What the proof establishes)\n/m);
+  const heading = text.match(/^## (?:Checked\b[^\n]*|What the proof establishes|Wat het bewijs vaststelt)\n/m);
   assert.ok(heading, 'missing proof-checking card');
-  return text.slice(heading.index).split('\n## Try it')[0];
+  return text.slice(heading.index).split(/\n## (?:Try it|Probeer het)\n/)[0];
 }
 
 // Interpret only the commands the decks document, with redirected files

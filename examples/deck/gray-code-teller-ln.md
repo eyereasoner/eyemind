@@ -4,7 +4,7 @@
 
 [bron](https://github.com/eyereasoner/eyemind/blob/main/examples/gray-code-teller-ln.ln) · [antwoorden](https://github.com/eyereasoner/eyemind/blob/main/examples/output/gray-code-teller-ln.ln) · [bewijs](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/gray-code-teller-ln.js) · [controlerapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/gray-code-teller-ln.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=gray-code-teller-ln)
 
-## The question
+## De vraag
 
 Een drie-bits teller start in `000`. Welke toestanden doorloopt hij bij
 negen hoge kloksignalen, en welke bij de reeks `1, 0, 1, 0, 1`? Verandert
@@ -19,7 +19,7 @@ F. Clocksin over geklokte sequentiële schakelingen. Het spoor maakt de
 eigenschap van één bit direct controleerbaar.
 [Frank Gray, *Pulse code communication*](https://patents.google.com/patent/US2632058A/en) · [William F. Clocksin, *Clause and Effect*, hoofdstuk 8](https://link.springer.com/book/10.1007/978-3-642-58274-5)
 
-## What we tell eyemind
+## Wat we eyemind vertellen
 
 Een toestand is een lijst van drie bits. De regel voor een hoog signaal
 rekent de EN-, OF- en NIET-poorten uit met vermenigvuldiging, maximum en
@@ -30,7 +30,7 @@ recursieve regel verwerkt één signaal tegelijk met
 De controle telt per stap de absolute verschillen van de drie bits op. Die
 som moet bij elke stap 1 zijn, ook bij de eerste stap vanaf de begintoestand.
 
-## What eyemind concludes
+## Wat eyemind besluit
 
 ```text
 % vraag sporen bij scenario tellerdoorlopen
@@ -49,13 +49,13 @@ die doorloop niet bij elke stap één bit verandert.
 struct('le:answer', 'één bit', 'tellerdoorlopen', 'volledige cyclus')
 ```
 
-## What the proof establishes
+## Wat het bewijs vaststelt
 
 Het rapport geeft `verdict('checked')`. De controle volgt bij elke
 overgang dezelfde poortvergelijkingen en bevestigt welke doorloop aan de
 eigenschap van één bit voldoet.
 
-## Try it
+## Probeer het
 
 ```sh
 node bin/eyemind.js examples/gray-code-teller-ln.ln

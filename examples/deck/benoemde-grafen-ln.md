@@ -4,7 +4,7 @@
 
 [Programma](https://github.com/eyereasoner/eyemind/blob/main/examples/benoemde-grafen-ln.ln) · [TriG-gegevens](https://github.com/eyereasoner/eyemind/blob/main/examples/data/benoemde-grafen-ln.trig) · [Antwoorden](https://github.com/eyereasoner/eyemind/blob/main/examples/output/benoemde-grafen-ln.ln) · [Bewijs](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/benoemde-grafen-ln.js) · [Controle](https://github.com/eyereasoner/eyemind/blob/main/examples/check/benoemde-grafen-ln.js) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=benoemde-grafen-ln)
 
-## The question
+## De vraag
 
 In het oorspronkelijke rapport krijgt Milan loopscore 4. In de correctie
 krijgt hij 6. In welke graaf staat welke score?
@@ -15,13 +15,13 @@ TriG werd in 2014 een W3C-aanbeveling. Het formaat kan een RDF-dataset
 met benoemde grafen en een standaardgraaf weergeven. Hier draagt elke
 benoemde graaf de naam van een rapport. [W3C-aanbeveling voor TriG](https://www.w3.org/TR/2014/REC-trig-20140225/)
 
-## What we tell eyemind
+## Wat we eyemind vertellen
 
 Het LN-sjabloon heeft drie plaatsen voor de persoon, de score en de
 graafnaam. In de standaardgraaf staat ook een score van 9. Die score
 heeft geen graafnaam om de derde plaats te vullen.
 
-## What eyemind concludes
+## Wat eyemind besluit
 
 ```text
 ex:milan heeft een loopscore van 4 in ex:original.
@@ -33,12 +33,12 @@ struct('le:answer', 'gerapporteerde_scores', 4, iri('https://example.org/study/o
 struct('le:answer', 'gerapporteerde_scores', 6, iri('https://example.org/study/corrected'))
 ```
 
-## What the proof establishes
+## Wat het bewijs vaststelt
 
 Het rapport geeft `verdict('checked')`. De feiten die het bewijs gebruikt,
 bevatten zowel de score als de graafnaam.
 
-## Try it
+## Probeer het
 
 ```sh
 node bin/eyemind.js examples/benoemde-grafen-ln.ln examples/data/benoemde-grafen-ln.trig

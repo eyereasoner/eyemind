@@ -4,7 +4,7 @@
 
 [bron](https://github.com/eyereasoner/eyemind/blob/main/examples/molaire-massa-ln.ln) · [antwoorden](https://github.com/eyereasoner/eyemind/blob/main/examples/output/molaire-massa-ln.ln) · [bewijs](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/molaire-massa-ln.js) · [controlerapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/molaire-massa-ln.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=molaire-massa-ln)
 
-## The question
+## De vraag
 
 De molaire massa van een verbinding is de som van de atoommassa's van haar
 atomen. Met standaardatoommassa's in hele milligram per mol blijft elke som
@@ -19,7 +19,7 @@ Avogadro het aantal deeltjes in een mol vast. Het voorbeeld gebruikt de
 verwante berekening van de molaire massa: de bijdragen van de atomen in een
 formule tellen op. [BIPM, geschiedenis van de mol](https://www.bipm.org/en/history-si/mole)
 
-## What we tell eyemind
+## Wat we eyemind vertellen
 
 Een formule bestaat uit zinnen zoals `koolstof komt 6 keer voor in glucose.`
 De molaire massa is een som met een product in haar voorwaarde:
@@ -35,7 +35,7 @@ Het aandeel van een element is `1000 * N * W // de massa`, in promille en
 naar beneden afgerond door gehele deling. De zwaarste verbinding weegt
 `het maximum van elke M waarvoor de molaire massa van een verbinding is M mg per mol`.
 
-## What eyemind concludes
+## Wat eyemind besluit
 
 ```text
 % vraag massa bij scenario laboratorium
@@ -67,13 +67,13 @@ struct('le:answer', 'massa', 'laboratorium', 'glucose', 180156)
 struct('le:answer', 'zwaarste', 'laboratorium', 'glucose')
 ```
 
-## What the proof establishes
+## Wat het bewijs vaststelt
 
 Het rapport geeft `verdict('checked')`. Elke molaire massa verzamelt alle
 delen van haar formule. De controle beslist dat uit volledige tabellen, en
 de gehele getallen houden elke som en elk aandeel exact.
 
-## Try it
+## Probeer het
 
 ```sh
 node bin/eyemind.js examples/molaire-massa-ln.ln

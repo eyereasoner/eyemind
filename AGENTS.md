@@ -287,6 +287,10 @@ very large proofs; redirect them to a file and inspect focused parts.
 - When adding an example, register it in `examples/manifest.json`, write its
   deck in `examples/deck/`, and generate its artifacts. The playground lists
   examples from the manifest.
+- A deck is written in one language, its section headings included: a
+  Dutch deck has `## De vraag`, `## Historische achtergrond`,
+  `## Wat we eyemind vertellen`, `## Wat eyemind besluit`,
+  `## Wat het bewijs vaststelt` and `## Probeer het`.
 - Every deck has a `## Historical background` section after the deck's
   question (`## Historische achtergrond` in a Dutch deck). Tell the documented
   history of the example itself when it has one, and otherwise that of the
