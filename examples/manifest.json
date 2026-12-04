@@ -999,6 +999,31 @@
     "description": "Logical English templates, a rule and a query conclude that Socrates is mortal"
   },
   {
+    "name": "socrates-pl",
+    "files": ["socrates-pl.pl"],
+    "description": "A Prolog fact, a forward rule, a query and a goal check conclude that Socrates is mortal"
+  },
+  {
+    "name": "fibonacci-pl",
+    "files": ["fibonacci-pl.pl"],
+    "description": "A tabled Prolog predicate answers each Fibonacci call once and confirms Cassini's identity at 300"
+  },
+  {
+    "name": "customer-vouchers-pl",
+    "files": ["customer-vouchers-pl.pl"],
+    "description": "An aggregate, a negation and a fresh witness give each eligible customer a voucher of their own"
+  },
+  {
+    "name": "critical-path-pl",
+    "files": ["critical-path-pl.pl"],
+    "description": "Tabled recursion over task dependencies finds a 23-day release schedule and its seven critical tasks"
+  },
+  {
+    "name": "river-crossing-pl",
+    "files": ["river-crossing-pl.pl"],
+    "description": "A search with a negation as its loop check finds both seven-crossing wolf, goat and cabbage plans"
+  },
+  {
     "name": "registration-badges-le",
     "files": ["registration-badges-le.le"],
     "description": "A rule gives each registered visitor an explicit badge witness built from their name"

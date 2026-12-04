@@ -50,13 +50,14 @@ export const fileArgs = (entry) => sourceFiles(entry).flatMap((file) => {
 export const outputExtension = (entry) => entry.output ??
   (sourceFiles(entry).some((file) => file.endsWith('.le')) ? 'le' :
     sourceFiles(entry).some((file) => file.endsWith('.ln')) ? 'ln' :
+    sourceFiles(entry).some((file) => file.endsWith('.pl')) ? 'pl' :
     sourceFiles(entry).some((file) => file.endsWith('.rq')) ? 'srj' :
     sourceFiles(entry).some((file) => file.endsWith('.ru')) ? 'trig' :
     sourceFiles(entry).some((file) => file.endsWith('.n3')) ? 'n3' :
     sourceFiles(entry).some((file) => file.endsWith('.srl')) ? 'ttl' : 'js');
 // Every file of an example, sources, data and artifacts alike, is named
 // after the example, with the input language's extension in the name.
-const nativeSource = (entry) => sourceFiles(entry).find((file) => /\.(n3|srl|rq|ru|le|ln)$/.test(file));
+const nativeSource = (entry) => sourceFiles(entry).find((file) => /\.(n3|srl|rq|ru|le|ln|pl)$/.test(file));
 // Proofs and check reports are eyemind's own JavaScript expressions for
 // every example, so all examples keep them in one standard form.
 export function artifactPath(kind, entry) {

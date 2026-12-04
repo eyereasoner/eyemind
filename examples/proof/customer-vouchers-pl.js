@@ -1,0 +1,37 @@
+// Answers: each instance of a query() that holds.
+struct('$pl:answer', 1, ['ada', skolem(9, 'Voucher', ['ada', 15]), 15])
+struct('$pl:check', 2)
+struct('$pl:check', 3)
+
+// Steps: each derived fact and what it rests on: the clause or control that
+// justifies it, the bindings and the goals it uses.
+step(voucher('ada', skolem(9, 'Voucher', ['ada', 15]), 15), clause(9), {Customer: 'ada', Total: 15, Voucher: skolem(9, 'Voucher', ['ada', 15])}, [eligible('ada', 15)])
+step(eligible('ada', 15), clause(8), {Customer: 'ada', Total: 15, _0: 15}, [subtotal('ada', 15), not(blocked('ada')), once(or(and(is_number(15), unify(15, 15)), struct('$pl:eval', 15, 15))), ge(15, 10)])
+step(subtotal('ada', 15), clause(7), {Customer: 'ada', 'Price#1': A, _2: B, _3: [[[3, 'pen'], 3], [[12, 'book'], 12]], _4: [[[3, 'pen'], 3], [[12, 'book'], 12]], _5: 15, Total: 15}, [customer('ada'), findall_sorted([[A, B], A], line('ada', B, A), [[[3, 'pen'], 3], [[12, 'book'], 12]]), struct('$pl:distinct', [[[3, 'pen'], 3], [[12, 'book'], 12]], [[[3, 'pen'], 3], [[12, 'book'], 12]]), struct('$pl:sum', [[[3, 'pen'], 3], [[12, 'book'], 12]], 15), unify(15, 15)])
+step(subtotal('bea', 7), clause(7), {Customer: 'bea', 'Price#1': A, _2: B, _3: [[[7, 'map'], 7]], _4: [[[7, 'map'], 7]], _5: 7, Total: 7}, [customer('bea'), findall_sorted([[A, B], A], line('bea', B, A), [[[7, 'map'], 7]]), struct('$pl:distinct', [[[7, 'map'], 7]], [[[7, 'map'], 7]]), struct('$pl:sum', [[[7, 'map'], 7]], 7), unify(7, 7)])
+
+// Certificate: the derived facts and every answer of each call the questions make.
+derived(voucher(C, D, E), [voucher('ada', skolem(9, 'Voucher', ['ada', 15]), 15)])
+derived(eligible(C, D), [eligible('ada', 15)])
+derived(subtotal(C, D), [subtotal('ada', 15), subtotal('bea', 7)])
+called(struct('$pl:answer', 1, [A, B, C]), [struct('$pl:answer', 1, ['ada', skolem(9, 'Voucher', ['ada', 15]), 15])])
+called(voucher(D, E, F), [voucher('ada', skolem(9, 'Voucher', ['ada', 15]), 15)])
+called(eligible(G, H), [eligible('ada', 15)])
+called(subtotal(I, J), [subtotal('ada', 15), subtotal('bea', 7)])
+called(struct('$pl:distinct', [[[3, 'pen'], 3], [[12, 'book'], 12]], _10), [struct('$pl:distinct', [[[3, 'pen'], 3], [[12, 'book'], 12]], [[[3, 'pen'], 3], [[12, 'book'], 12]])])
+called(struct('$pl:distinct', [[[12, 'book'], 12]], L), [struct('$pl:distinct', [[[12, 'book'], 12]], [[[12, 'book'], 12]])])
+called(struct('$pl:sum', [[[3, 'pen'], 3], [[12, 'book'], 12]], _12), [struct('$pl:sum', [[[3, 'pen'], 3], [[12, 'book'], 12]], 15)])
+called(struct('$pl:sum', [[[3, 'pen'], 3], [[12, 'book'], 12]], 0, N), [struct('$pl:sum', [[[3, 'pen'], 3], [[12, 'book'], 12]], 0, 15)])
+called(struct('$pl:eval', 3, O), [struct('$pl:eval', 3, 3)])
+called(struct('$pl:sum', [[[12, 'book'], 12]], 3, P), [struct('$pl:sum', [[[12, 'book'], 12]], 3, 15)])
+called(struct('$pl:eval', 12, Q), [struct('$pl:eval', 12, 12)])
+called(struct('$pl:sum', [], 15, R), [struct('$pl:sum', [], 15, 15)])
+called(struct('$pl:distinct', [[[7, 'map'], 7]], _10), [struct('$pl:distinct', [[[7, 'map'], 7]], [[[7, 'map'], 7]])])
+called(struct('$pl:sum', [[[7, 'map'], 7]], _12), [struct('$pl:sum', [[[7, 'map'], 7]], 7)])
+called(struct('$pl:sum', [[[7, 'map'], 7]], 0, S), [struct('$pl:sum', [[[7, 'map'], 7]], 0, 7)])
+called(struct('$pl:eval', 7, T), [struct('$pl:eval', 7, 7)])
+called(struct('$pl:sum', [], 7, U), [struct('$pl:sum', [], 7, 7)])
+called(struct('$pl:check', 2), [struct('$pl:check', 2)])
+called(subtotal('bea', 7), [subtotal('bea', 7)])
+called(struct('$pl:check', 3), [struct('$pl:check', 3)])
+called(eligible('bea', _21), [])

@@ -832,7 +832,7 @@ export function compilePl(inputs, io = null, { data = [], source = 'RDF data' } 
       const given = args.filter((_, i) => adornment[i] === 'b');
       const gate = given.length ? new Struct(demandName(key, adornment), given) : demandName(key, adornment);
       const start = new Set(given.flatMap(varNames));
-      const where = `${clause.file}: line ${clause.line}: Prolog: ${key}`;
+      const where = `${clause.file}: line ${clause.line}: Prolog: ${shownKey(key)}`;
       const called = adornment.includes('b') ? `called with argument${adornment.split('').filter((a) => a === 'b').length > 1 ? 's' : ''} ${[...adornment].flatMap((a, i) => a === 'b' ? [i + 1] : []).join(', ')} bound` : 'called with no argument bound';
       const { bound, failed } = modes(clause.body, clause.restricted ? new Set() : start);
       if (failed !== null) throw new EyemindError(`${where}, ${called}, cannot run ${writePlTerm(failed)}: it needs more of its variables bound`);
@@ -1116,8 +1116,11 @@ function outerVars(goal, out = new Map()) {
   return out;
 }
 
+// A predicate's key as the program names it: a copy's key names its original.
+const shownKey = (key) => key.replace(/^\$pl:ctx\d+:/, '');
+
 function groundCheck(head) {
-  const message = `Prolog: an answer of ${keyOf(head)} is not ground; call it with more of its arguments bound`;
+  const message = `Prolog: an answer of ${shownKey(keyOf(head))} is not ground; call it with more of its arguments bound`;
   return new Struct('once', [new Struct('or', [new Struct('is_ground', [lsGoal(head)]), new Struct('raise_error', [message])])]);
 }
 

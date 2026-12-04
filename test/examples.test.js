@@ -75,9 +75,9 @@ function checkCheck(entry) {
 export const tests = {
   'the manifest covers every source, artifact and deck'() {
     const examples = join(ROOT, 'examples');
-    const sources = readdirSync(examples).filter((name) => /\.(js|n3|srl|rq|ru|le|ln|ttl|trig)$/.test(name));
-    assert.ok(sources.every((file) => !/\.(n3|srl|rq|ru|le|ln)$/.test(file) || /-(n3|srl|rq|ru|le|ln)\.\1$/.test(file)),
-      'N3, SRL, SPARQL, LE and LN source names repeat the extension, as in NAME-ru.ru');
+    const sources = readdirSync(examples).filter((name) => /\.(js|n3|srl|rq|ru|le|ln|pl|ttl|trig)$/.test(name));
+    assert.ok(sources.every((file) => !/\.(n3|srl|rq|ru|le|ln|pl)$/.test(file) || /-(n3|srl|rq|ru|le|ln|pl)\.\1$/.test(file)),
+      'N3, SRL, SPARQL, LE, LN and Prolog source names repeat the extension, as in NAME-ru.ru');
     assert.ok(sources.every((file) => !/^(n3-|rdf12-)/.test(file)));
     sources.push(...readdirSync(join(examples, 'data')).map((name) => `data/${name}`));
     assert.deepEqual(sources.sort(), MANIFEST.flatMap(sourceFiles).sort());

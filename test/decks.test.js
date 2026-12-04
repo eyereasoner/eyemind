@@ -345,7 +345,7 @@ for (const entry of MANIFEST) {
     tests[`${name} deck displayed conclusions agree with its output`] = () => {
       const saved = new Set(savedTurtle(entry).split('\n'));
       const path = artifactPath('output', entry);
-      const language = /\.(le|ln)$/.test(path) ? 'text' : path.endsWith('.trig') ? 'trig' : 'turtle';
+      const language = /\.(le|ln|pl)$/.test(path) ? 'text' : path.endsWith('.trig') ? 'trig' : 'turtle';
       const lines = blocks(section(deck(name), 'What eyemind concludes'), language).flatMap((block) => block.split('\n')).filter(Boolean);
       assert.ok(lines.length, `${name}: no displayed conclusions checked`);
       for (const line of lines) assert.ok(saved.has(line), `${name}: ${line}`);
@@ -431,7 +431,7 @@ for (const entry of MANIFEST) {
         }
         const proofMode = args.some((arg) => ['--proof', '-p', '--check-proof', '--prove-and-check', '-c', '--unused'].includes(arg));
         const explicitFormat = args.includes('--to') ? args[args.indexOf('--to') + 1] : null;
-        const native = args.some((arg) => /\.(n3|srl|rq|ru|le|ln|ttl)$/.test(arg));
+        const native = args.some((arg) => /\.(n3|srl|rq|ru|le|ln|pl|ttl)$/.test(arg));
         if (!proofMode && (native || explicitFormat) && explicitFormat !== 'eyemind') {
           assert.equal(result.code, entry.halt_code ?? 0, result.stderr);
           const saved = explicitFormat === 'jelly' ? readFileSync(artifactPath('output', entry), 'latin1')

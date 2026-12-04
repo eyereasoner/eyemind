@@ -136,7 +136,8 @@ goals, and keep error messages specific and user-facing text direct.
   `proof/socrates-n3.js`, `check/socrates-n3.js` and
   `deck/socrates-n3.md`. TriG joins N3 as quoted `graph:content` formulas.
   Logical English examples use `name-le.le` for sources and conclusions,
-  and `name-le.js` for compiled programs, proofs and check reports.
+  and `name-le.js` for compiled programs, proofs and check reports; Prolog
+  examples use `name-pl.pl` and `name-pl.js` the same way.
   SPARQL query examples use `name-rq.rq` with data in
   `examples/data/name-rq.ttl`. SELECT and ASK save SPARQL JSON results in
   `output/name-rq.srj`. CONSTRUCT and DESCRIBE save Turtle in

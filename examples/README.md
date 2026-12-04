@@ -1,6 +1,6 @@
 # Examples
 
-Browse examples in Logic Script (LS), Logical English, Notation3, SPARQL 1.2
+Browse examples in Logic Script (LS), Logical English, Prolog, Notation3, SPARQL 1.2
 queries, SPARQL 1.2 RL, SPARQL Update and RDF, or [run Socrates in the Playground](https://eyereasoner.github.io/eyemind/playground/#example=socrates-le).
 Each deck explains the result and links to the source and Playground.
 
@@ -51,6 +51,7 @@ Each deck explains the result and links to the source and Playground.
 - [Socrates](https://eyereasoner.github.io/eyemind/examples/deck/socrates) (Logic Script) — Class membership derived through a subclass rule
 - [Socrates](https://eyereasoner.github.io/eyemind/examples/deck/socrates-le) (Logical English) — Logical English templates, a rule and a query conclude that Socrates is mortal
 - [Socrates](https://eyereasoner.github.io/eyemind/examples/deck/socrates-n3) (Notation3) — Class membership follows the subclass hierarchy in Notation3
+- [Socrates](https://eyereasoner.github.io/eyemind/examples/deck/socrates-pl) (Prolog) — A Prolog fact, a forward rule, a query and a goal check conclude that Socrates is mortal
 - [Socrates in SPARQL rules](https://eyereasoner.github.io/eyemind/examples/deck/socrates-srl) (SPARQL 1.2 RL) — Class membership follows the subclass hierarchy in SPARQL 1.2 RL
 - [Terms](https://eyereasoner.github.io/eyemind/examples/deck/terms) (Logic Script) — Quoted graphs, triple terms and residual witnesses
 - [Two derived backward rules](https://eyereasoner.github.io/eyemind/examples/deck/derived-backward-rule-2) (Logic Script) — A conjunction of backward templates supplies premises for forward reasoning
@@ -66,6 +67,7 @@ Each deck explains the result and links to the source and Playground.
 - [A text invoice](https://eyereasoner.github.io/eyemind/examples/deck/report-n3) (Notation3) — A formatted text report of fruit quantities, prices and costs
 - [Adding invoice lines](https://eyereasoner.github.io/eyemind/examples/deck/invoice-totals-n3) (Notation3) — Collected line amounts produce invoice totals and a large-invoice classification
 - [Can this component deploy?](https://eyereasoner.github.io/eyemind/examples/deck/deployment-srl) (SPARQL 1.2 RL) — Service dependencies propagate severe vulnerabilities and safe deployment decisions
+- [Customer vouchers](https://eyereasoner.github.io/eyemind/examples/deck/customer-vouchers-pl) (Prolog) — An aggregate, a negation and a fresh witness give each eligible customer a voucher of their own
 - [Does every machine have a passing inspection?](https://eyereasoner.github.io/eyemind/examples/deck/complete-inspections-rq) (SPARQL 1.2) — ASK finds that the workshop records lack a passing inspection for one machine
 - [Election tally](https://eyereasoner.github.io/eyemind/examples/deck/election-tally-le) (Logical English) — Each eligible voter's first ballot counts, spoiled votes are excluded and a tie gives two winners
 - [Exact invoice totals and floating measurements](https://eyereasoner.github.io/eyemind/examples/deck/exact-decimals-srl) (SPARQL 1.2 RL) — Exact decimal invoice totals and division alongside binary64 double arithmetic
@@ -81,6 +83,7 @@ Each deck explains the result and links to the source and Playground.
 - [State transitions](https://eyereasoner.github.io/eyemind/examples/deck/state-transitions) (Logic Script) — Account balances from an ordered event log
 - [Stock across locations](https://eyereasoner.github.io/eyemind/examples/deck/inventory-srl) (SPARQL 1.2 RL) — Grouped stock records yield location counts, totals, minimums and maximums
 - [The critical path of a house build](https://eyereasoner.github.io/eyemind/examples/deck/critical-path-le) (Logical English) — The critical path of a house build: earliest and latest starts through a maximum and a minimum, slack and critical tasks
+- [The critical path of a release](https://eyereasoner.github.io/eyemind/examples/deck/critical-path-pl) (Prolog) — Tabled recursion over task dependencies finds a 23-day release schedule and its seven critical tasks
 - [Three out of five](https://eyereasoner.github.io/eyemind/examples/deck/three-out-of-five-le) (Logical English) — A checklist qualifies submissions that meet at least three of its five criteria and ignores extra criteria in the record
 - [When should the battery charge?](https://eyereasoner.github.io/eyemind/examples/deck/battery-dispatch) (Logic Script) — Cheapest four-slot battery schedule under energy and power limits
 - [Which tasks determine the launch date?](https://eyereasoner.github.io/eyemind/examples/deck/critical-path-schedule) (Logic Script) — Earliest task times and every critical predecessor in a launch schedule
@@ -135,6 +138,7 @@ Each deck explains the result and links to the source and Playground.
 - [Path discovery](https://eyereasoner.github.io/eyemind/examples/deck/path-discovery) (Logic Script) — Full airport network with configurable endpoints and maximum stopovers
 - [Reachability](https://eyereasoner.github.io/eyemind/examples/deck/reachability) (Logic Script) — Finite closure in a graph containing a cycle
 - [River crossing](https://eyereasoner.github.io/eyemind/examples/deck/river-crossing-le) (Logical English) — States as lists and a safety rule find both seven-crossing wolf, goat and cabbage plans
+- [River crossing](https://eyereasoner.github.io/eyemind/examples/deck/river-crossing-pl) (Prolog) — A search with a negation as its loop check finds both seven-crossing wolf, goat and cabbage plans
 - [Shortest Path](https://eyereasoner.github.io/eyemind/examples/deck/shortest-path) (Logic Script) — Weighted paths and stratified minimum selection
 - [Shortest paths](https://eyereasoner.github.io/eyemind/examples/deck/shortest-path-le) (Logical English) — Recursive routes over lists, bounded in length, keep both cheapest routes through a graph containing a cycle
 - [The cheapest listed routes](https://eyereasoner.github.io/eyemind/examples/deck/dijkstra-srl) (SPARQL 1.2 RL) — Listed candidate routes receive total costs and the cheapest alternatives survive stratified negation
@@ -155,6 +159,7 @@ Each deck explains the result and links to the source and Playground.
 - [Euclid's algorithm](https://eyereasoner.github.io/eyemind/examples/deck/euclid-le) (Logical English) — Euclid's algorithm gives greatest common divisors and least common multiples, finds coprime pairs and reduces fractions
 - [Expression Evaluation](https://eyereasoner.github.io/eyemind/examples/deck/expression-eval) (Logic Script) — Recursive expression graphs used in forward inference
 - [Fibonacci](https://eyereasoner.github.io/eyemind/examples/deck/fibonacci) (Logic Script) — Fast doubling for exact Fibonacci numbers, and the golden ratio
+- [Fibonacci numbers](https://eyereasoner.github.io/eyemind/examples/deck/fibonacci-pl) (Prolog) — A tabled Prolog predicate answers each Fibonacci call once and confirms Cassini's identity at 300
 - [Fit a line and explain when fitting fails](https://eyereasoner.github.io/eyemind/examples/deck/least-squares-regression) (Logic Script) — Straight-line fits from exact sufficient statistics, with explicit degenerate cases
 - [Gaussian integers](https://eyereasoner.github.io/eyemind/examples/deck/gaussian-integers-le) (Logical English) — Euclid's algorithm in the complex plane finds Gaussian greatest common divisors with Bézout coefficients and splits 1009 and 2029 into sums of two squares
 - [Goldbach](https://eyereasoner.github.io/eyemind/examples/deck/goldbach) (Logic Script) — Goldbach splits of every power of two up to 2^25

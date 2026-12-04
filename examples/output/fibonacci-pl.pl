@@ -1,0 +1,11 @@
+% Answer 1
+fibonacci(10, 55).
+
+% Answer 2
+fibonacci(100, 354224848179261915075).
+
+% Answer 3
+fibonacci(300, 222232244629420445529739893461909967206666939096499764990979600).
+
+% Goal check 4
+check_result(4, true).

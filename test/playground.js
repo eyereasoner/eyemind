@@ -272,6 +272,24 @@ export const tests = [
     assert.equal(await page.evaluate("document.getElementById('shacl').checked"), true);
   }],
 
+  ['Prolog examples download Prolog answers and check their JavaScript proofs', async (page, base) => {
+    const p = driver(page);
+    for (const name of ['socrates-pl', 'customer-vouchers-pl', 'river-crossing-pl']) {
+      await p.open(`${base}#example=${name}`);
+      await p.run();
+      assert.match(await p.status(), /^Done · exit 0/);
+      assert.equal(await p.output(), readFileSync(new URL(`../examples/output/${name}.pl`, import.meta.url), 'utf8'));
+    }
+    await page.evaluate(`(() => {
+      HTMLAnchorElement.prototype.click = function () { window.savedFilename = this.download; };
+      document.getElementById('save-output').click();
+    })()`);
+    assert.equal(await page.evaluate('window.savedFilename'), 'output.pl');
+    await p.select('mode', '--prove-and-check');
+    await p.run();
+    assert.match(await p.output(), /verdict\('checked'\)/);
+  }],
+
   ['Logical English examples download LE conclusions and keep JavaScript proofs', async (page, base) => {
     const p = driver(page);
     for (const name of ['socrates-le', 'british-citizenship-le', 'breach-notification-le', 'shortest-path-le', 'river-crossing-le']) {
