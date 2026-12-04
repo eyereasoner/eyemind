@@ -127,6 +127,8 @@ for (const entry of MANIFEST) {
   tests[`${source} proof`] = () => checkProofOf(entry);
   tests[`${source} check`] = () => checkCheck(entry);
   tests[`examples/check/${entry.name}.js checked answers agree with the proof and conclusions`] = () => {
+    // The example's last test reads only saved files: its run and proof can go.
+    states.delete(entry.name);
     const saved = read(artifactPath('check', entry));
     const answers = saved.slice(0, saved.lastIndexOf('\nverdict('));
     const claims = readTerms(read(artifactPath('proof', entry))).map(([term]) => term)

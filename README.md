@@ -1157,8 +1157,10 @@ node tools/submit-reports.js                          # submit the release's EAR
 
 The full suite needs a few GB of memory; on a small machine run it under a
 cap, such as `systemd-run --user --scope -q -p MemoryMax=3G -p MemorySwapMax=0 -- npm test`.
-The playground tests need Chrome (`CHROME` names it). A full run writes
-[REPORT.md](REPORT.md). Full and filtered runs write the
+The playground tests need Chrome (`CHROME` names it). Beside the unit tests,
+the examples and then the playground run in a child process, so a full run
+takes about four minutes and holds at most about 2.6 GB. A full run writes
+[REPORT.md](REPORT.md), whose total is the run's own time. Full and filtered runs write the
 [W3C EARL reports](reports/README.md) from the
 [upstream suites](test/UPSTREAM.md) cached in Git-ignored `.cache/`.
 

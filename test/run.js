@@ -15,9 +15,14 @@
 // end with a total. Every invocation runs the W3C format suites and writes
 // their EARL reports. A whole run also reports Notation3 progress and prints
 // the combined table and writes it to REPORT.md.
+//
+// When the unit tests run, the examples and then the playground run beside
+// them in child processes, one at a time, and their results are reported in
+// section order afterwards: a whole run then holds at most the unit tests
+// and the examples at once, within the 3 GB the release script allows.
 import { spawn, spawnSync } from 'node:child_process';
-import { existsSync, readdirSync, writeFileSync } from 'node:fs';
-import { cpus } from 'node:os';
+import { closeSync, existsSync, mkdtempSync, openSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { cpus, tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { VERSION } from '../src/index.js';
@@ -82,11 +87,13 @@ class Reporter {
     this.sectionStart = [performance.now(), this.passed, this.total];
   }
 
-  endSection(name) {
+  // A section run in a child process ends with the time it took there.
+  endSection(name, ms = null) {
     const [started, passed, total] = this.sectionStart;
     if (this.total === total) return;
-    this.summary(this.passed - passed, this.total - total, COUNTED[name], performance.now() - started);
-    this.rows.push({ suite: `npm test: ${COUNTED[name]}`, cases: this.total - total, passed: this.passed - passed, seconds: (performance.now() - started) / 1000 });
+    ms ??= performance.now() - started;
+    this.summary(this.passed - passed, this.total - total, COUNTED[name], ms);
+    this.rows.push({ suite: `npm test: ${COUNTED[name]}`, cases: this.total - total, passed: this.passed - passed, seconds: ms / 1000 });
   }
 
   summary(passed, total, what, ms) {
@@ -134,6 +141,48 @@ class Reporter {
     for (const [number, label] of this.failures) console.log(`${paint('31', 'FAIL')} ${number} ${label}`);
     return this.passed === this.total ? 0 : 1;
   }
+}
+
+// What a section run in a child process reports, kept to be replayed by
+// the parent: its notes and results, in order.
+class Recorder extends Reporter {
+  constructor(pattern) {
+    super(pattern);
+    this.events = [];
+  }
+
+  note(text) {
+    this.events.push({ note: text });
+  }
+
+  result(label, ms, problem = null) {
+    this.events.push({ label, ms, problem });
+  }
+}
+
+// Run a section in a child process: a promise of its events and the time
+// it took. The child writes them to a file rather than a pipe, which the
+// parent, busy with its own tests, would not empty.
+function childSection(section, pattern) {
+  const directory = mkdtempSync(join(tmpdir(), 'eyemind-test-'));
+  const results = join(directory, 'results.json');
+  const log = openSync(join(directory, 'log.txt'), 'w');
+  const started = performance.now();
+  const args = [join(HERE, 'run.js'), '--child', section, results, ...(pattern === null ? [] : ['-k', pattern])];
+  const child = spawn(process.execPath, args, { stdio: ['ignore', log, log] });
+  return new Promise((resolve) => child.on('exit', (code) => {
+    closeSync(log);
+    const ms = performance.now() - started;
+    let events;
+    try {
+      events = JSON.parse(readFileSync(results, 'utf8'));
+    } catch {
+      const output = readFileSync(join(directory, 'log.txt'), 'utf8');
+      events = [{ label: `${section}: the section runs in a child process`, ms, problem: `exit ${code}\n${output}` }];
+    }
+    rmSync(directory, { recursive: true, force: true });
+    resolve({ events, ms });
+  }));
 }
 
 // Every test of the test modules, as [section, label, fn]. A module exports
@@ -314,7 +363,20 @@ async function runPlayground(reporter) {
   }
 }
 
+// One section, in a child process of a whole run, its events written to a file.
+async function child(section, file, pattern) {
+  const recorder = new Recorder(pattern);
+  const tests = await moduleTests();
+  if (section === 'playground') await runPlayground(recorder);
+  else await runTests(recorder, tests.filter(([name]) => name === section));
+  writeFileSync(file, JSON.stringify(recorder.events));
+  return 0;
+}
+
+const CHILD_SECTIONS = ['examples', 'playground'];
+
 async function main(argv) {
+  if (argv[0] === '--child') return child(argv[1], argv[2], argv[3] === '-k' ? argv[4] : null);
   let pattern = null;
   const sections = [];
   for (let i = 0; i < argv.length; i++) {
@@ -329,9 +391,29 @@ async function main(argv) {
   console.log(paint('2', `eyemind ${VERSION} on Node.js ${process.versions.node}`));
   await ensureTestCache();
   const tests = await moduleTests();
+  const included = (section) => !sections.length || sections.includes(section);
+  // Beside the unit tests, the examples and the playground run in turn in a
+  // child process (see the top of this file).
+  const children = new Map();
+  if (included('unit')) {
+    let lane = Promise.resolve();
+    for (const section of CHILD_SECTIONS.filter(included)) {
+      lane = lane.then(() => childSection(section, pattern));
+      children.set(section, lane);
+    }
+  }
   for (const section of SECTIONS) {
-    if (sections.length && !sections.includes(section)) continue;
+    if (!included(section)) continue;
     reporter.section(section);
+    if (children.has(section)) {
+      const { events, ms } = await children.get(section);
+      for (const event of events) {
+        if ('note' in event) reporter.note(event.note);
+        else reporter.result(event.label, event.ms, event.problem);
+      }
+      reporter.endSection(section, ms);
+      continue;
+    }
     if (section === 'conformance') runInProcess(reporter, loadCases());
     else if (section === 'le-conformance') runInProcess(reporter, loadLeCases());
     else if (section === 'pl-conformance') runInProcess(reporter, loadPlCases());
@@ -382,7 +464,7 @@ async function main(argv) {
   let qudt = [];
   if (full) {
     qudt = qudtRows(reporter);
-    printReport([...reporter.rows, ...w3c.rows, canon.row, jsonld.row, jelly.row, sparql.row, updates.row, cdts.row, ...shaclRows, le.row, rdfm.row, ...notation3Rows(reporter), ...qudt]);
+    printReport([...reporter.rows, ...w3c.rows, canon.row, jsonld.row, jelly.row, sparql.row, updates.row, cdts.row, ...shaclRows, le.row, rdfm.row, ...notation3Rows(reporter), ...qudt], (performance.now() - reporter.started) / 1000);
   }
   // SHACL is a scored implementation subset, like Notation3. Missing support
   // is reported honestly; broken manifests/resources still fail the test run.
@@ -559,11 +641,12 @@ function qudtRows(reporter) {
   return [{ suite: `QUDT unit catalog ${catalog.release}`, cases, passed, seconds }];
 }
 
-// The rows as a Markdown table with a total, as REPORT.md has it.
-function printReport(rows) {
+// The rows as a Markdown table with a total, as REPORT.md has it. Sections
+// that run beside each other overlap, so the total time is the run's own.
+function printReport(rows, seconds) {
   const time = (seconds) => `${seconds.toFixed(2)} s`;
   const sum = (key) => rows.reduce((n, row) => n + row[key], 0);
-  const total = { cases: sum('cases'), passed: sum('passed'), seconds: sum('seconds') };
+  const total = { cases: sum('cases'), passed: sum('passed'), seconds };
   const lines = [
     '| Suite | Cases | Passed | Result | Time |',
     '| --- | ---: | ---: | --- | ---: |',

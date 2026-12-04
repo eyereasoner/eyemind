@@ -260,6 +260,8 @@ This machine has little memory and has frozen under heavy jobs. Run the full
 suite and large examples under a cap with no swap, and never start a second
 heavy job alongside one already running:
 `systemd-run --user --scope -q -p MemoryMax=3G -p MemorySwapMax=0 -- npm test`.
+`npm test` already runs the examples and then the playground in a child
+process beside the unit tests, which peaks at about 2.6 GB.
 Large examples such as `deep-taxonomy-100000` and `path-discovery` produce
 very large proofs; redirect them to a file and inspect focused parts.
 
