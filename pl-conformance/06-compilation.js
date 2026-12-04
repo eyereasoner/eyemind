@@ -59,3 +59,27 @@ conformance("PL: a negation inside a recursion over its demand is decided", [
     "path(a, c, [a], [a, b, c]).",
   ]),
 ])
+conformance("PL: univ preserves strings and the names of rule terms", [
+  spec("PL-SPEC.built-in-predicates, PL-SPEC.compilation-to-ls"),
+  args("program.pl"),
+  file("program.pl", [
+    "?- check(implies(a, b) =.. [implies, a, b]).",
+    "?- check((T =.. [implies, a, b], T = implies(a, b))).",
+    "?- check(\"text\" =.. [\"text\"]).",
+    "?- check((T =.. [\"text\"], T = \"text\")).",
+  ]),
+  stderr("empty"),
+  stdout([
+    "% Goal check 1",
+    "check_result(1, true).",
+    "",
+    "% Goal check 2",
+    "check_result(2, true).",
+    "",
+    "% Goal check 3",
+    "check_result(3, true).",
+    "",
+    "% Goal check 4",
+    "check_result(4, true).",
+  ]),
+])

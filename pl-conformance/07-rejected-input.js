@@ -109,3 +109,25 @@ conformance("PL rejects: a predicate name beginning with $", [
   stderr("nonempty"),
   stdout([]),
 ])
+
+conformance("PL rejects: a compound name beginning with $ inside a term", [
+  spec("PL-SPEC.terms"),
+  args("program.pl"),
+  exit(1),
+  file("program.pl", [
+    "p('$string'(abc)).",
+  ]),
+  stderr("nonempty"),
+  stdout([]),
+])
+
+conformance("PL rejects: a negative arity in a table directive", [
+  spec("PL-SPEC.documents"),
+  args("program.pl"),
+  exit(1),
+  file("program.pl", [
+    ":- table p/-1.",
+  ]),
+  stderr("nonempty"),
+  stdout([]),
+])

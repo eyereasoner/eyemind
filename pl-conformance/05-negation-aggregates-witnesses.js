@@ -163,6 +163,64 @@ conformance("PL: fresh/1 must be the last goal", [
   stdout([]),
 ])
 
+conformance("PL: a table directive still lets a witness rule use known facts", [
+  spec("PL-SPEC.evaluation, PL-SPEC.witnesses"),
+  args("program.pl"),
+  file("program.pl", [
+    ":- table ticket/2.",
+    "registered(ada).",
+    "registered(bea).",
+    "ticket(ada, t1).",
+    "ticket(P, T) :- registered(P), fresh(T).",
+    "?- ticket(ada, T).",
+    "?- check(aggregate_all(count, ticket(bea, _), 1)).",
+  ]),
+  stderr("empty"),
+  stdout([
+    "% Answer 1",
+    "ticket(ada, t1).",
+    "",
+    "% Goal check 2",
+    "check_result(2, true).",
+  ]),
+])
+
+conformance("PL: fresh/1 needs a variable in the rule head", [
+  spec("PL-SPEC.witnesses"),
+  args("program.pl"),
+  exit(1),
+  file("program.pl", [
+    "ready :- fresh(W).",
+  ]),
+  stderr("nonempty"),
+  stdout([]),
+])
+
+conformance("PL: fresh/1 cannot be queried", [
+  spec("PL-SPEC.witnesses"),
+  args("program.pl"),
+  exit(1),
+  file("program.pl", [
+    "?- fresh(W).",
+  ]),
+  stderr("nonempty"),
+  stdout([]),
+])
+
+conformance("PL: a bound concatenation supplies all splits in a forward rule", [
+  spec("PL-SPEC.built-in-predicates, PL-SPEC.binding-modes"),
+  args("program.pl"),
+  file("program.pl", [
+    "split(A, B) :- atom_concat(A, B, ab).",
+  ]),
+  stderr("empty"),
+  stdout([
+    "split('', ab).",
+    "split(a, b).",
+    "split(ab, '').",
+  ]),
+])
+
 conformance("PL: facts and answers are sets", [
   spec("PL-SPEC.evaluation"),
   args("program.pl"),

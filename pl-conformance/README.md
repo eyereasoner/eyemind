@@ -1,6 +1,6 @@
 # Prolog conformance suite
 
-These 120 black-box cases test the Prolog subset described by the
+These 127 black-box cases test the Prolog subset described by the
 [Prolog reference](https://eyereasoner.github.io/eyemind/PL-SPEC). Each case
 gives the adapter its `.pl` input and compares the output and exit code with
 the expected result. The cases in the files named `iso` take their queries and
@@ -30,7 +30,7 @@ defines the manifest, settings and pass criteria.
 | [02-iso-terms.js](https://github.com/eyereasoner/eyemind/blob/main/pl-conformance/02-iso-terms.js) | PL-SPEC.names-variables-and-quotes, PL-SPEC.clauses-and-goals, PL-SPEC.terms, PL-SPEC.operators | 5 | ISO lexical forms, variables, unification, lists and operator priorities |
 | [03-iso-clauses-and-built-ins.js](https://github.com/eyereasoner/eyemind/blob/main/pl-conformance/03-iso-clauses-and-built-ins.js) | PL-SPEC.evaluation, PL-SPEC.clauses-and-goals, PL-SPEC.negation, PL-SPEC.built-in-predicates | 8 | ISO clauses, control, atom order, univ and the atom and number predicates |
 | [04-iso-arithmetic.js](https://github.com/eyereasoner/eyemind/blob/main/pl-conformance/04-iso-arithmetic.js) | PL-SPEC.arithmetic | 7 | ISO evaluation, quotients, functions, powers, rounding, the integer model and bits |
-| [05-negation-aggregates-witnesses.js](https://github.com/eyereasoner/eyemind/blob/main/pl-conformance/05-negation-aggregates-witnesses.js) | PL-SPEC.negation, PL-SPEC.binding-modes, PL-SPEC.aggregates, PL-SPEC.witnesses, PL-SPEC.evaluation, PL-SPEC.built-in-predicates, PL-SPEC.clauses-and-goals | 16 | Goals, binding modes, evaluation, built-ins, negation, aggregates and witnesses |
-| [06-compilation.js](https://github.com/eyereasoner/eyemind/blob/main/pl-conformance/06-compilation.js) | PL-SPEC.compilation-to-ls | 4 | Proofs of the compiled program, LS names and negations over demands |
-| [07-rejected-input.js](https://github.com/eyereasoner/eyemind/blob/main/pl-conformance/07-rejected-input.js) | PL-SPEC.not-supported, PL-SPEC.terms, PL-SPEC.syntax | 10 | Syntax and directives outside the subset |
+| [05-negation-aggregates-witnesses.js](https://github.com/eyereasoner/eyemind/blob/main/pl-conformance/05-negation-aggregates-witnesses.js) | PL-SPEC.negation, PL-SPEC.binding-modes, PL-SPEC.aggregates, PL-SPEC.witnesses, PL-SPEC.evaluation, PL-SPEC.built-in-predicates, PL-SPEC.clauses-and-goals | 20 | Goals, binding modes, evaluation, built-ins, negation, aggregates and witnesses |
+| [06-compilation.js](https://github.com/eyereasoner/eyemind/blob/main/pl-conformance/06-compilation.js) | PL-SPEC.compilation-to-ls, PL-SPEC.built-in-predicates | 5 | Proofs of the compiled program, LS names, term construction and negations over demands |
+| [07-rejected-input.js](https://github.com/eyereasoner/eyemind/blob/main/pl-conformance/07-rejected-input.js) | PL-SPEC.not-supported, PL-SPEC.terms, PL-SPEC.syntax, PL-SPEC.documents | 12 | Syntax and directives outside the subset |
 | [08-rejected-iso.js](https://github.com/eyereasoner/eyemind/blob/main/pl-conformance/08-rejected-iso.js) | PL-SPEC.arithmetic, PL-SPEC.not-supported | 48 | Arithmetic and other errors ISO requires, and unsupported input |

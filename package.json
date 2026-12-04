@@ -28,6 +28,7 @@
     "LS-SPEC.md",
     "LE-SPEC.md",
     "LN-SPEC.md",
+    "PL-SPEC.md",
     "LICENSE.md"
   ],
   "scripts": {

@@ -64,17 +64,19 @@ followed by layout, a comment or the end of the text:
 
 The whole input is read before anything runs, so a request can use facts and
 rules that come after it. Several `.pl` files are read as one program, in the
-order given, and their table directives are joined. The only directive is
-`table`; it makes every rule of the predicates it names
-[demand-driven](#evaluation), wherever it stands, and a predicate it names
-need not have clauses. Any other directive, such as `:- dynamic p/1.`, is an
-error.
+order given, and their table directives are joined. The `table` directive
+takes predicate names and nonnegative arities. It makes their ordinary rules
+[demand-driven](#evaluation), wherever the directive stands. Facts and rules
+with `fresh/1` remain available to forward reasoning. A declared predicate
+may have no clauses. Any other directive, such as `:- dynamic p/1.`, is an error.
 
-RDF data given with the program, in any format eyemind reads, states one
+RDF data given with the program states one
 fact `rdf(S, P, O, G)` per quad, as for an LS program: an IRI is
 `iri('...')`, a literal `literal(Lexical, datatype(IRI))` or
 `literal(Lexical, lang(Tag))`, an `xsd:integer` an integer, and the default
-graph `default_graph`.
+graph `default_graph`. With `--stream-messages`, each RDF message supplies
+its own facts for a separate run. Direct inputs to a Prolog run are
+`.pl` sources and RDF data. RDF logic profile switches are unavailable.
 
 ## Syntax
 
@@ -201,8 +203,8 @@ A variable's scope is its statement. A variable is not a goal, and
 
 ### Binding modes
 
-Goals run from left to right, and eyemind tracks which variables each goal
-needs bound and which it binds:
+Goals run from left to right. The compiler uses these modes to select rules
+that can run forward and to plan demand-driven calls.
 
 | Goal | Needs bound | Binds |
 | --- | --- | --- |
@@ -210,7 +212,7 @@ needs bound and which it binds:
 | `true`, `false` | nothing | nothing |
 | `X = Y`, `T =.. L`, `atom_chars(A, L)`, `atom_codes(A, L)`, `number_chars(N, L)`, `string_codes(S, L)` | one argument | all its variables |
 | `X is E` | `E` | all its variables |
-| `atom_concat(A, B, C)` | two arguments | all its variables |
+| `atom_concat(A, B, C)` | `C`, or both `A` and `B` | all its variables |
 | `string_concat(A, B, C)` | `A` and `B` | `C` |
 | `string_length(S, N)` | `S` | `N` |
 | `X \= Y`, comparisons, `contains_text/2` | every variable | nothing |
@@ -223,10 +225,11 @@ bindings, meets every goal's needs and binds every variable of its head.
 
 ### Evaluation
 
-A range-restricted rule runs forward: it derives every fact it can, whether
-or not a request asks for it. Every other rule is **demand-driven**: a
-unit clause, a rule of a predicate named in a `table` directive, and a rule
-that is not range-restricted. A demand-driven rule is used only for the
+A range-restricted rule normally runs forward and derives every fact it can,
+whether or not a request asks for it. Unit clauses with variables, ordinary
+rules of predicates named in a `table` directive and rules that need bindings
+from their caller are **demand-driven**. Rules with `fresh/1` run forward.
+A demand-driven rule is used only for the
 calls that need it, with the bindings those calls supply, and every answer
 it gives must be ground: an answer that leaves a variable of its head unbound
 is an error.
@@ -248,7 +251,7 @@ error.
 | `A < B`, `A =< B`, `A > B`, `A >= B` | Compares the values of `A` and `B`, exactly across integers and reals. |
 | `A =:= B`, `A =\= B` | The values are equal, or not: `1 =:= 1.0` succeeds. |
 | `A @< B`, `A @=< B`, `A @> B`, `A @>= B` | Compares two atoms, or two strings, by the code points of their characters; anything else is an error. |
-| `T =.. L` | `L` is `T`'s name followed by its arguments; for an atomic `T`, `[T]`; for a list, `['.', H, T]`. |
+| `T =.. L` | `L` is `T`'s name followed by its arguments. For an atom, number, string or empty list, it is `[T]`. For a nonempty list with head `H` and tail `Tail`, it is `['.', H, Tail]`. |
 | `atom_chars(A, L)`, `atom_codes(A, L)` | `L` is the list of `A`'s characters as one-character atoms, or as code points. |
 | `atom_concat(A, B, C)` | `C` is `A` followed by `B`; with `C` alone bound, every split, shortest `A` first. |
 | `number_chars(N, L)` | `L` spells `N`; a bound `L` is read as a number after leading layout, and fails if it spells none. |
@@ -366,8 +369,9 @@ bindings its calls supply.
 ticket(Person, Ticket) :- registered(Person), fresh(Ticket).
 ```
 
-`fresh(W)`, as the last goal of a rule, binds the variable `W`, which no
-goal before it may mention, to a new value: a witness, distinct from every
+`fresh(W)`, as the last goal of a rule, binds the named variable `W` to a new
+value. The variable occurs in the head and no preceding goal may mention it.
+The value is a witness, distinct from every
 atom, number and string. The rule's body must bind every other variable of
 its head. The rule makes one witness for each binding of the other variables
 of its head, and none when a known fact already fits its head with some value
@@ -388,8 +392,9 @@ show as such.
 
 Queries and goal checks are numbered together, from 1, in the order of the
 program. A `why` or `check` without a query before it is an error. A query
-is read with no variables bound, and a goal that lacks a binding it needs
-raises an error when it runs.
+is read with no variables bound. At run time, unification can link two
+unbound variables, and `X \= a` fails while `X` is unbound. Arithmetic
+expressions and negation require their input bindings.
 
 ### Output
 
@@ -402,7 +407,7 @@ goal check in order, separated by an empty line:
 | `% Goal check N` | `check_result(N, true).` or `check_result(N, false).` |
 
 When every goal of a query is an ordinary call and no goal has `_`, each
-distinct instance of its goals is a fact. Otherwise an answer is
+distinct ground instance of each goal is printed as a fact. Otherwise an answer is
 `answer(N, [binding("Name", Value), ...])`, with the variables in order of
 first occurrence, leaving out those that begin with `_` and the producers' own
 variables of aggregates. Every value written must be ground; an answer that
@@ -437,8 +442,8 @@ writes the answers of the compiled program.
 
 ## Compilation to LS
 
-Each fact compiles to an LS `fact`, and each range-restricted rule to a
-forward rule (`implies`). A demand-driven rule compiles to a backward rule
+Each fact compiles to an LS `fact`, and each ordinary forward rule to
+`implies`. A demand-driven rule normally compiles to a backward rule
 (`implied_by`), which a search answers, ending with a goal that raises an
 error when an answer is not ground. A forward rule's call of such a
 predicate is answered by that search.
@@ -479,8 +484,9 @@ A query `N` compiles to a backward rule for `'$pl:answer'(N, [V1, ...])`,
 with the query's variables outside the producers of its aggregates, and the
 statement `query('$pl:answer'(N, [V1, ...]))`; a goal check compiles to
 `'$pl:check'(N)`, solved once. A rule with `fresh/1` compiles to a forward
-rule whose head-only variable gets the witness; when another clause derives
-the same predicate, to a `restricted` rule
+rule whose head-only variable gets the witness. It uses a `restricted` rule
+when another clause defines the same predicate or companion RDF supplies
+facts for `rdf/4`
 ([LS-SPEC 7.2](https://eyereasoner.github.io/eyemind/LS-SPEC#72-variables-and-witnesses)),
 whose firings a proof cannot certify.
 
@@ -507,8 +513,8 @@ tests; a checked proof establishes the answers under the compiled rules.
 
 These belong to Prolog but not to this subset, and are errors where the
 reader meets them: cut, disjunction, if-then-else, curly terms, operator
-declarations, directives other than `table`, variables as goals and
-`call/N`. `assert/1` and `retract/1`, `findall/3`, `bagof/3` and `setof/3`,
+declarations, directives other than `table`, and variables as goals.
+`call/N`, `assert/1` and `retract/1`, `findall/3`, `bagof/3` and `setof/3`,
 I/O, streams, exceptions and `catch/3`, flags, modules and DCGs have no
 built-in meaning; such a name is an ordinary predicate without clauses unless
 the program defines it. Use `aggregate_all/3` to collect solutions.

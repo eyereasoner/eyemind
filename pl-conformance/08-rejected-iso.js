@@ -113,7 +113,7 @@ conformance("PL ISO rejects: division zero", [
   args("program.pl"),
   exit(1),
   file("program.pl", [
-    "% ISO arithmetic error condition; diagnostic follows eyepl's API.",
+    "% ISO requires an arithmetic error for division by zero.",
     "?- X is 1 / 0.",
   ]),
   stderr("nonempty"),
@@ -446,7 +446,7 @@ conformance("PL ISO rejects: cut", [
   args("program.pl"),
   exit(1),
   file("program.pl", [
-    "% Cut is outside eyepl's declarative execution model.",
+    "% The Prolog subset rejects cut.",
     "?- !.",
   ]),
   stderr("nonempty"),
@@ -458,7 +458,7 @@ conformance("PL ISO rejects: disjunction", [
   args("program.pl"),
   exit(1),
   file("program.pl", [
-    "% Disjunction is outside eyepl's control syntax.",
+    "% The Prolog subset rejects disjunction.",
     "?- (true; true).",
   ]),
   stderr("nonempty"),
@@ -470,7 +470,7 @@ conformance("PL ISO rejects: general term order", [
   args("program.pl"),
   exit(1),
   file("program.pl", [
-    "% eyepl's lexical comparisons do not implement ISO general term order.",
+    "% The subset's lexical comparisons require two atoms or two strings.",
     "?- 1 @< a.",
   ]),
   stderr("nonempty"),
@@ -494,7 +494,7 @@ conformance("PL ISO rejects: improper list", [
   args("program.pl"),
   exit(1),
   file("program.pl", [
-    "% ISO permits improper lists; eyepl requires proper/partial lists.",
+    "% The subset requires a list tail to be a list or a variable.",
     "?- X = [a|b].",
   ]),
   stderr("nonempty"),
@@ -532,7 +532,7 @@ conformance("PL ISO rejects: non ground answer", [
   args("program.pl"),
   exit(1),
   file("program.pl", [
-    "% eyepl requires displayed answers to be ground.",
+    "% Displayed answers must be ground.",
     "?- X = Y.",
   ]),
   stderr("nonempty"),
@@ -544,8 +544,7 @@ conformance("PL ISO rejects: non ground decision", [
   args("program.pl"),
   exit(1),
   file("program.pl", [
-    "% Non-unifiability can succeed with free variables in ISO Prolog, but eyepl",
-    "% cannot record this successful decision as ground built-in evidence.",
+    "% The displayed binding for X would be unbound.",
     "?- f(X,a) \\= f(b,X).",
   ]),
   stderr("nonempty"),

@@ -34,23 +34,23 @@
     </symbol>
   </defs>
 <rect x="-10" y="-10" width="660" height="280" rx="6" fill="#ffffff" stroke="#1d2a44" stroke-width="2.5"/>
-        <title>Mind juggles seven balls labelled RDF/XML, JSON-LD, Jelly, SPARQL, Update, SHACL and CDTs, while Checker watches and a bubble says: not one dropped.</title>
+        <title>Mind juggles seven balls labelled RDF/XML, JSON-LD, Jelly, SPARQL, SPARQL Update, SHACL and CDTs, while Checker watches and a bubble says: not one dropped.</title>
         <path class="ln thin" d="M20 230 L620 230" stroke-dasharray="2 9"/>
         <use href="#mind" x="250" y="70" width="140" height="163"/>
         <circle cx="140" cy="150" r="36" fill="#c7dbff" stroke="#1d2a44" stroke-width="3"/>
-        <text class="hand" x="140" y="155" font-size="14" text-anchor="middle">RDF/XML</text>
+        <text class="hand" font-size="14" text-anchor="middle"><tspan x="140" y="155">RDF/XML</tspan></text>
         <circle cx="168" cy="84" r="36" fill="#f7c5a9" stroke="#1d2a44" stroke-width="3"/>
-        <text class="hand" x="168" y="89" font-size="14" text-anchor="middle">JSON-LD</text>
+        <text class="hand" font-size="14" text-anchor="middle"><tspan x="168" y="89">JSON-LD</tspan></text>
         <circle cx="240" cy="40" r="36" fill="#ffd43b" stroke="#1d2a44" stroke-width="3"/>
-        <text class="hand" x="240" y="45" font-size="16" text-anchor="middle">Jelly</text>
+        <text class="hand" font-size="16" text-anchor="middle"><tspan x="240" y="45">Jelly</tspan></text>
         <circle cx="330" cy="26" r="36" fill="#b8e3c9" stroke="#1d2a44" stroke-width="3"/>
-        <text class="hand" x="330" y="31" font-size="14" text-anchor="middle">SPARQL</text>
+        <text class="hand" font-size="14" text-anchor="middle"><tspan x="330" y="31">SPARQL</tspan></text>
         <circle cx="420" cy="42" r="36" fill="#f3d697" stroke="#1d2a44" stroke-width="3"/>
-        <text class="hand" x="420" y="47" font-size="14" text-anchor="middle">Update</text>
+        <text class="hand" font-size="14" text-anchor="middle"><tspan x="420" y="39.5">SPARQL</tspan> <tspan x="420" y="54.5">Update</tspan></text>
         <circle cx="492" cy="86" r="36" fill="#c7dbff" stroke="#1d2a44" stroke-width="3"/>
-        <text class="hand" x="492" y="91" font-size="16" text-anchor="middle">SHACL</text>
+        <text class="hand" font-size="16" text-anchor="middle"><tspan x="492" y="91">SHACL</tspan></text>
         <circle cx="510" cy="152" r="36" fill="#f7c5a9" stroke="#1d2a44" stroke-width="3"/>
-        <text class="hand" x="510" y="157" font-size="16" text-anchor="middle">CDTs</text>
+        <text class="hand" font-size="16" text-anchor="middle"><tspan x="510" y="157">CDTs</tspan></text>
         <path class="ln thin" d="M196 180 Q214 200 236 196 M444 196 Q466 200 486 182"/>
         <use href="#checker" x="550" y="110" width="98" height="114.1"/>
         <path class="paperf" d="M32 204 L114 204 L120 186 L130 204 L198 204 Q210 204 210 216 L210 232 Q210 244 198 244 L32 244 Q20 244 20 232 L20 216 Q20 204 32 204 Z"/>

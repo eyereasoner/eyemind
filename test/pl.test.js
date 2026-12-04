@@ -123,6 +123,8 @@ export const tests = {
     assert.equal(output('registered(ada).\nregistered(bea).\nticket(P, T) :- registered(P), fresh(T).\n?- ticket(P, T).\n'),
       "% Answer 1\nticket(ada, skolem(3, 'T', [ada])).\nticket(bea, skolem(3, 'T', [bea])).\n");
     assert.match(failure('p(X, W) :- q(X), fresh(W), r(X).\n'), /fresh\/1 must be the last goal/);
+    assert.equal(output(':- table ticket/1.\nticket(T) :- fresh(T).\n?- ticket(T).\n'),
+      "% Answer 1\nticket(skolem(1, 'T', [])).\n");
   },
 
   // atom_length/2 is not built in here: like call/1, an ordinary predicate.
@@ -135,6 +137,7 @@ export const tests = {
     assert.match(values, /% Answer 5\nanswer\(5, \[\]\)\./);
     assert.match(values, /% Answer 6\nanswer\(6, \[\]\)\./);
     assert.match(failure('?- "a" @< b.\n'), /two atoms or two strings/);
+    assert.equal(output(':- table implies/2.\nbase(a, b).\nimplies(X, Y) :- base(X, Y).\n'), '');
   },
 
   'syntax outside the subset is rejected with its reason'() {
@@ -144,6 +147,7 @@ export const tests = {
     assert.match(failure('p :- X.\n'), /a variable is not a goal/);
     assert.match(failure('p([a | b]).\n'), /must end with \[\] or a variable/);
     assert.match(failure('is(1, 2).\n'), /is\/2 is built in/);
+    assert.match(failure('"text".\n'), /a string or a list is not a predicate/);
     assert.match(failure('p(0x1F).\n'), /only decimal numbers/);
     assert.match(failure('?- why.\n'), /needs an ordinary query before it/);
   },
@@ -154,5 +158,13 @@ export const tests = {
     assert.equal(writePl(run(loaded.program), loaded), "% Answer 1\nname(iri('http://e/a'), 'Ada').\n");
     assert.match(errorOf(() => loadInputs([['p.', 'x.pl'], ['fact(p)', 'x.js']])), /a Prolog run takes \.pl files/);
     assert.match(cli(['--to', 'pl', 'examples/socrates.js']).stderr, /answers of a Prolog run/);
+  },
+
+  'a Prolog witness rule reuses a matching fact from companion RDF data'() {
+    const loaded = loadInputs([["rdf(iri('http://e/a'), iri('http://e/p'), O, default_graph) :- fresh(O).\n" +
+      "?- rdf(iri('http://e/a'), iri('http://e/p'), O, default_graph).\n", 'x.pl'],
+    ['<http://e/a> <http://e/p> <http://e/o> .\n', 'x.ttl']]);
+    assert.equal(writePl(run(loaded.program), loaded),
+      "% Answer 1\nrdf(iri('http://e/a'), iri('http://e/p'), iri('http://e/o'), default_graph).\n");
   },
 };

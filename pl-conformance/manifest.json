@@ -26,12 +26,12 @@
   },
   {
     "file": "06-compilation.js",
-    "spec": "PL-SPEC.compilation-to-ls",
+    "spec": "PL-SPEC.compilation-to-ls, PL-SPEC.built-in-predicates",
     "topic": "Proofs of the compiled program, LS names and negations over demands"
   },
   {
     "file": "07-rejected-input.js",
-    "spec": "PL-SPEC.not-supported, PL-SPEC.terms, PL-SPEC.syntax",
+    "spec": "PL-SPEC.not-supported, PL-SPEC.terms, PL-SPEC.syntax, PL-SPEC.documents",
     "topic": "Syntax and directives outside the subset"
   },
   {

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -12 664 284" width="664" height="284" role="img">
+<style>
+  .ln { fill: none; stroke: #1d2a44; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .thin { stroke-width: 2; }
+  .inkf { fill: #1d2a44; }
+  .paperf { fill: #ffffff; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .skyf { fill: #c7dbff; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .hif { fill: #ffd43b; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .peachf { fill: #f7c5a9; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .mintf { fill: #b8e3c9; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .okl { fill: none; stroke: #16a34a; stroke-width: 4; stroke-linejoin: round; }
+  .nol { fill: none; stroke: #dc2626; stroke-width: 4; stroke-linejoin: round; }
+  .hand { font-family: "Patrick Hand", "Comic Neue", "Comic Sans MS", "Chalkboard SE", cursive; fill: #1d2a44; }
+  .handok { font-family: "Patrick Hand", "Comic Neue", "Comic Sans MS", "Chalkboard SE", cursive; fill: #16a34a; }
+  .handno { font-family: "Patrick Hand", "Comic Neue", "Comic Sans MS", "Chalkboard SE", cursive; fill: #dc2626; }
+  .mono { font-family: "JetBrains Mono", Menlo, Consolas, monospace; fill: #1d2a44; }
+</style>
+<defs>
+    <symbol id="mind" viewBox="0 0 120 140">
+      <path class="skyf" d="M18 70 C14 34 40 12 62 12 C88 12 106 34 102 70 C100 98 86 112 60 112 C34 112 20 98 18 70 Z"/>
+      <ellipse class="paperf" cx="60" cy="58" rx="24" ry="20"/>
+      <g class="blink"><circle class="inkf" cx="64" cy="58" r="9"/><circle fill="#ffffff" cx="67" cy="55" r="3"/></g>
+      <path class="ln thin" d="M50 90 Q60 97 72 90"/>
+      <path class="ln" d="M40 112 L36 132 M80 112 L84 132 M28 132 L44 132 M76 132 L92 132"/>
+      <path class="ln" d="M60 12 L60 2"/><circle class="hif" cx="60" cy="2" r="4"/>
+    </symbol>
+    <symbol id="checker" viewBox="0 0 120 140">
+      <rect fill="#f3d697" stroke="#1d2a44" stroke-width="3" stroke-linejoin="round" x="28" y="30" width="64" height="82" rx="6"/>
+      <path class="ln thin" d="M38 48 L82 48 M38 60 L82 60 M38 72 L70 72"/>
+      <path class="ln" d="M44 112 L40 132 M76 112 L80 132 M32 132 L48 132 M72 132 L88 132"/>
+      <circle class="inkf" cx="48" cy="88" r="4"/><circle class="inkf" cx="72" cy="88" r="4"/>
+      <path class="ln thin" d="M50 102 L70 102"/>
+      <path class="ln" d="M44 80 L54 78 M66 78 L76 80"/>
+    </symbol>
+  </defs>
+<rect x="-10" y="-10" width="660" height="280" rx="6" fill="#ffffff" stroke="#1d2a44" stroke-width="2.5"/>
+        <title>Two Fibonacci calls both point to the same F(298) card. Mind says to compute it once, and Checker follows the recorded links.</title>
+        <path class="ln thin" d="M20 230 L620 230" stroke-dasharray="2 9"/>
+        <use href="#mind" x="12" y="73" width="140" height="163"/>
+        <use href="#checker" x="490" y="73" width="140" height="163"/>
+        <path class="ln" d="M319 112 H365 M354 105 L365 112 L354 119 M254 138 Q255 176 311 175 M300 168 L311 175 L302 182 M412 138 L395 154 M398 143 L395 154 L406 150"/>
+        <rect class="skyf" x="207" y="90" width="112" height="45" rx="5"/>
+        <rect class="paperf" x="366" y="90" width="112" height="45" rx="5"/>
+        <rect class="hif" x="312" y="155" width="112" height="48" rx="5"/>
+        <text class="mono" x="263" y="118" font-size="16" text-anchor="middle">F(300)</text>
+        <text class="mono" x="422" y="118" font-size="16" text-anchor="middle">F(299)</text>
+        <text class="mono" x="368" y="185" font-size="16" text-anchor="middle">F(298)</text>
+        <path class="okl" d="M439 181 L447 190 L464 170"/>
+        <path class="paperf" d="M33 17 L232 17 Q244 17 244 29 L244 54 Q244 66 232 66 L93 66 L83 84 L77 66 L33 66 Q21 66 21 54 L21 29 Q21 17 33 17 Z"/>
+        <text class="hand" x="132.5" y="48" font-size="20" text-anchor="middle">Compute it once.</text>
+        <path class="paperf" d="M409 17 L609 17 Q621 17 621 29 L621 54 Q621 66 609 66 L569 66 L559 84 L553 66 L409 66 Q397 66 397 54 L397 29 Q397 17 409 17 Z"/>
+        <text class="hand" x="509" y="48" font-size="20" text-anchor="middle">I can follow both links.</text>
+      </svg>

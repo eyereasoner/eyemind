@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -12 664 284" width="664" height="284" role="img">
+<style>
+  .ln { fill: none; stroke: #1d2a44; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .thin { stroke-width: 2; }
+  .inkf { fill: #1d2a44; }
+  .paperf { fill: #ffffff; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .skyf { fill: #c7dbff; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .hif { fill: #ffd43b; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .peachf { fill: #f7c5a9; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .mintf { fill: #b8e3c9; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .okl { fill: none; stroke: #16a34a; stroke-width: 4; stroke-linejoin: round; }
+  .nol { fill: none; stroke: #dc2626; stroke-width: 4; stroke-linejoin: round; }
+  .hand { font-family: "Patrick Hand", "Comic Neue", "Comic Sans MS", "Chalkboard SE", cursive; fill: #1d2a44; }
+  .handok { font-family: "Patrick Hand", "Comic Neue", "Comic Sans MS", "Chalkboard SE", cursive; fill: #16a34a; }
+  .handno { font-family: "Patrick Hand", "Comic Neue", "Comic Sans MS", "Chalkboard SE", cursive; fill: #dc2626; }
+  .mono { font-family: "JetBrains Mono", Menlo, Consolas, monospace; fill: #1d2a44; }
+</style>
+<defs>
+    <symbol id="mind" viewBox="0 0 120 140">
+      <path class="skyf" d="M18 70 C14 34 40 12 62 12 C88 12 106 34 102 70 C100 98 86 112 60 112 C34 112 20 98 18 70 Z"/>
+      <ellipse class="paperf" cx="60" cy="58" rx="24" ry="20"/>
+      <g class="blink"><circle class="inkf" cx="64" cy="58" r="9"/><circle fill="#ffffff" cx="67" cy="55" r="3"/></g>
+      <path class="ln thin" d="M50 90 Q60 97 72 90"/>
+      <path class="ln" d="M40 112 L36 132 M80 112 L84 132 M28 132 L44 132 M76 132 L92 132"/>
+      <path class="ln" d="M60 12 L60 2"/><circle class="hif" cx="60" cy="2" r="4"/>
+    </symbol>
+    <symbol id="checker" viewBox="0 0 120 140">
+      <rect fill="#f3d697" stroke="#1d2a44" stroke-width="3" stroke-linejoin="round" x="28" y="30" width="64" height="82" rx="6"/>
+      <path class="ln thin" d="M38 48 L82 48 M38 60 L82 60 M38 72 L70 72"/>
+      <path class="ln" d="M44 112 L40 132 M76 112 L80 132 M32 132 L48 132 M72 132 L88 132"/>
+      <circle class="inkf" cx="48" cy="88" r="4"/><circle class="inkf" cx="72" cy="88" r="4"/>
+      <path class="ln thin" d="M50 102 L70 102"/>
+      <path class="ln" d="M44 80 L54 78 M66 78 L76 80"/>
+    </symbol>
+  </defs>
+<rect x="-10" y="-10" width="660" height="280" rx="6" fill="#ffffff" stroke="#1d2a44" stroke-width="2.5"/>
+        <title>Mind pilots a boat with the goat aboard. On the far bank, Checker holds two route cards, one with the wolf first and the other with the cabbage first. Both plans take seven crossings.</title>
+        <path fill="#dbeafe" d="M56 147 Q179 133 257 145 T490 153 L452 239 H23 Z"/>
+        <path class="ln thin" d="M20 241 Q112 232 184 242 T354 246 T620 234 M51 186 Q76 179 102 186 M373 203 Q396 196 420 203 M92 221 Q129 213 161 222"/>
+        <use href="#mind" x="139" y="66" width="120.39999999999999" height="140.18"/>
+        <path class="peachf" d="M131 171 H363 L332 211 H164 Z"/>
+        <path class="ln" d="M212 163 L179 221 M173 216 L186 224 L177 238 L166 230 Z"/>
+        <path class="paperf" d="M251 157 Q254 139 284 140 L302 119 L319 124 L323 141 L308 147 L304 167 H293 L287 156 L278 156 L276 169 H263 L263 155 Z"/>
+        <path class="ln thin" d="M304 121 L300 110 M311 121 L311 109 M322 140 L324 151"/>
+        <circle class="inkf" cx="313" cy="132" r="2"/>
+        <path class="ln" d="M370 139 Q399 128 424 141 M413 130 L424 141 L409 145"/>
+        <use href="#checker" x="526" y="106" width="120.39999999999999" height="140.18"/>
+        <g transform="translate(418 141) rotate(-6)"><rect class="mintf" width="130" height="43" rx="5"/>
+          <text class="hand" x="13" y="27" font-size="16">Wolf before cabbage</text></g>
+        <g transform="translate(425 185) rotate(6)"><rect class="hif" width="147" height="43" rx="5"/>
+          <text class="hand" x="13" y="27" font-size="16">Cabbage before wolf</text></g>
+        <path class="paperf" d="M45 17 L264 17 Q276 17 276 29 L276 55 Q276 67 264 67 L204 67 L194 85 L188 67 L45 67 Q33 67 33 55 L33 29 Q33 17 45 17 Z"/>
+        <text class="hand" x="154.5" y="49" font-size="20" text-anchor="middle">The goat goes first.</text>
+        <path class="paperf" d="M379 17 L606 17 Q618 17 618 29 L618 72 Q618 84 606 84 L560 84 L550 102 L544 84 L379 84 Q367 84 367 72 L367 29 Q367 17 379 17 Z"/>
+        <text class="hand" x="492.5" y="45" font-size="20" text-anchor="middle">Two plans.</text>
+        <text class="hand" x="492.5" y="69" font-size="20" text-anchor="middle">Seven crossings each.</text>
+      </svg>

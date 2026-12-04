@@ -552,11 +552,11 @@ conformance("PL ISO: ISO arithmetic through Corrigenda 1-3: rounding", [
   ]),
 ])
 
-conformance("PL ISO: ISO permits unbounded integers; these cases exercise eyepl's choice", [
+conformance("PL ISO: unbounded integers", [
   spec("PL-SPEC.arithmetic"),
   args("program.pl"),
   file("program.pl", [
-    "% ISO permits unbounded integers; these cases exercise eyepl's choice.",
+    "% ISO permits the unbounded integers required by the Prolog reference.",
     "?- X is 9223372036854775807 + 1.",
     "?- X is -9223372036854775808 - 1.",
     "?- X is 9007199254740993 * 3.",
@@ -596,11 +596,11 @@ conformance("PL ISO: ISO permits unbounded integers; these cases exercise eyepl'
   ]),
 ])
 
-conformance("PL ISO: ISO integer bit operations under eyepl's unbounded signed integer model", [
+conformance("PL ISO: bit operations on unbounded signed integers", [
   spec("PL-SPEC.arithmetic"),
   args("program.pl"),
   file("program.pl", [
-    "% ISO integer bit operations under eyepl's unbounded signed integer model.",
+    "% Bit operations on the subset's unbounded signed integers.",
     "?- X is 13 /\\ 6.",
     "?- X is 13 \\/ 6.",
     "?- X is \\ 13.",

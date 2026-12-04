@@ -1,6 +1,6 @@
 # Examples
 
-Browse examples in Logic Script (LS), Logical English, Prolog, Notation3, SPARQL 1.2
+Browse examples in Logic Script (LS), Logical English, Logisch Nederlands, Prolog, Notation3, SPARQL 1.2
 queries, SPARQL 1.2 RL, SPARQL Update and RDF, or [run Socrates in the Playground](https://eyereasoner.github.io/eyemind/playground/#example=socrates-le).
 Each deck explains the result and links to the source and Playground.
 

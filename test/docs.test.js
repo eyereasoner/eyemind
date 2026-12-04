@@ -1,7 +1,7 @@
 // Runnable documentation stays tied to what eyemind does.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
-import { checkReport, compileLn, loadText, run, writeLe } from '../src/index.js';
+import { basename, join } from 'node:path';
+import { checkProof, checkReport, compileLn, compilePl, loadText, run, writeLe, writePl } from '../src/index.js';
 import { loadInputs } from '../src/formats.js';
 import { loadCases, parseCases } from '../conformance/run.js';
 import { loadCases as loadLeCases } from '../le-conformance/run.js';
@@ -296,7 +296,27 @@ export const tests = {
     assert.match(document('README.md'), new RegExp(`\\b${count} runnable programs`));
     assert.match(document('README.md'), new RegExp(`\\b${loadCases().length} Logic Script cases`));
     assert.match(document('README.md'), new RegExp(`\\b${loadLeCases().length} Logical English cases`));
-    assert.match(document('README.md'), new RegExp(`\\b${loadPlCases().length} Prolog cases`));
+    const plCases = loadPlCases();
+    assert.match(document('README.md'), new RegExp(`\\b${plCases.length} Prolog cases`));
+    const guide = document('pl-conformance/README.md');
+    assert.match(guide, new RegExp(`\\b${plCases.length} black-box cases`));
+    for (const { file } of JSON.parse(document('pl-conformance/manifest.json'))) {
+      const count = plCases.filter(({ path }) => basename(path) === file).length;
+      const row = guide.split('\n').find((line) => line.startsWith(`| [${file}]`));
+      assert.equal(Number(row?.split('|')[3]), count, file);
+    }
+  },
+
+  'the published Prolog reference and guide run their first programs'() {
+    assert.ok(JSON.parse(document('package.json')).files.includes('PL-SPEC.md'));
+    for (const [file, section] of [['README.md', '### Prolog'], ['PL-SPEC.md', '## A first program']]) {
+      const [source] = blocks(file, section, 'prolog');
+      const [expected] = blocks(file, section, 'text');
+      const loaded = compilePl([[source, 'socrates.pl']]);
+      const result = run(loaded.program, { proof: true });
+      assert.equal(writePl(result, loaded), expected, file);
+      assert.equal(checkProof(loadText(loaded.text), result.proof).valid, true, file);
+    }
   },
 
   'the contents link to the topics and every example has its deck and input language'() {

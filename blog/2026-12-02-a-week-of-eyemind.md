@@ -69,7 +69,7 @@ values.
 
 ## More formats, not one dropped
 
-![Mind juggles seven balls labelled RDF/XML, JSON-LD, Jelly, SPARQL, Update, SHACL and CDTs, while Checker watches and a bubble says: not one dropped.](../assets/blog/2026-12-02/04-formats.svg)
+![Mind juggles seven balls labelled RDF/XML, JSON-LD, Jelly, SPARQL, SPARQL Update, SHACL and CDTs, while Checker watches and a bubble says: not one dropped.](../assets/blog/2026-12-02/04-formats.svg)
 
 eyemind now reads and writes RDF/XML, JSON-LD 1.2 and Jelly, and RDF
 Message logs in every format, NDJSON-LD included. Logical English rules and
@@ -84,7 +84,7 @@ complete with SHACL-SPARQL, inference rules and UI ordering.
 
 ## Every suite passes
 
-![Mind stands by a table of W3C suites with green ticks, RDF 1421, SPARQL 1106, Update 172, SHACL 609 and RL 367, and says: every suite passes. Checker holds an envelope addressed to the W3C and says: EARL reports, ready to send.](../assets/blog/2026-12-02/05-reports.svg)
+![Mind stands by a table of W3C suites with green ticks, RDF 1421, SPARQL 1106, SPARQL Update 172, SHACL 609 and RL 367, and says: every suite passes. Checker holds an envelope addressed to the W3C and says: EARL reports, ready to send.](../assets/blog/2026-12-02/05-reports.svg)
 
 The upstream suites decide what is correct, and `npm test` runs them all.
 Every case of every suite eyemind runs passes:

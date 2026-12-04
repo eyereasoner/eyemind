@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -12 664 284" width="664" height="284" role="img">
+<style>
+  .ln { fill: none; stroke: #1d2a44; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .thin { stroke-width: 2; }
+  .inkf { fill: #1d2a44; }
+  .paperf { fill: #ffffff; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .skyf { fill: #c7dbff; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .hif { fill: #ffd43b; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .peachf { fill: #f7c5a9; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .mintf { fill: #b8e3c9; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .okl { fill: none; stroke: #16a34a; stroke-width: 4; stroke-linejoin: round; }
+  .nol { fill: none; stroke: #dc2626; stroke-width: 4; stroke-linejoin: round; }
+  .hand { font-family: "Patrick Hand", "Comic Neue", "Comic Sans MS", "Chalkboard SE", cursive; fill: #1d2a44; }
+  .handok { font-family: "Patrick Hand", "Comic Neue", "Comic Sans MS", "Chalkboard SE", cursive; fill: #16a34a; }
+  .handno { font-family: "Patrick Hand", "Comic Neue", "Comic Sans MS", "Chalkboard SE", cursive; fill: #dc2626; }
+  .mono { font-family: "JetBrains Mono", Menlo, Consolas, monospace; fill: #1d2a44; }
+</style>
+<defs>
+    <symbol id="quill" viewBox="0 0 120 140">
+      <g transform="translate(0 14)">
+        <rect fill="#b8e3c9" stroke="#1d2a44" stroke-width="3" stroke-linejoin="round" x="40" y="8" width="40" height="80" rx="16"/>
+        <path class="ln thin" d="M40 32 L80 32 M74 12 L74 44"/>
+        <circle class="inkf" cx="52" cy="54" r="4"/><circle class="inkf" cx="68" cy="54" r="4"/>
+        <path class="ln thin" d="M52 68 Q60 75 68 68"/>
+        <path class="paperf" d="M44 88 L76 88 L60 118 Z"/>
+        <path class="ln thin" d="M60 96 L60 110"/><circle class="inkf" cx="60" cy="96" r="2.5"/>
+      </g>
+    </symbol>
+    <symbol id="mind" viewBox="0 0 120 140">
+      <path class="skyf" d="M18 70 C14 34 40 12 62 12 C88 12 106 34 102 70 C100 98 86 112 60 112 C34 112 20 98 18 70 Z"/>
+      <ellipse class="paperf" cx="60" cy="58" rx="24" ry="20"/>
+      <g class="blink"><circle class="inkf" cx="64" cy="58" r="9"/><circle fill="#ffffff" cx="67" cy="55" r="3"/></g>
+      <path class="ln thin" d="M50 90 Q60 97 72 90"/>
+      <path class="ln" d="M40 112 L36 132 M80 112 L84 132 M28 132 L44 132 M76 132 L92 132"/>
+      <path class="ln" d="M60 12 L60 2"/><circle class="hif" cx="60" cy="2" r="4"/>
+    </symbol>
+  </defs>
+<rect x="-10" y="-10" width="660" height="280" rx="6" fill="#ffffff" stroke="#1d2a44" stroke-width="2.5"/>
+        <title>Quill adds a history page to a Dutch train example while Mind traces the route from Amsterdam through Brussels and Paris to Lyon. London has an arrow to Paris.</title>
+        <path class="ln thin" d="M20 230 L620 230" stroke-dasharray="2 9"/>
+        <use href="#quill" x="16" y="77" width="140" height="163"/>
+        <use href="#mind" x="502" y="77" width="140" height="163"/>
+        <g transform="translate(115 120) rotate(-8)"><rect class="paperf" width="128" height="91" rx="5"/>
+          <text class="hand" x="12" y="26" font-size="18">Trein-netwerk</text>
+          <path class="ln thin" d="M13 35 H115"/>
+          <text class="hand" x="12" y="58" font-size="14">Historische</text>
+          <text class="hand" x="12" y="75" font-size="14">achtergrond</text></g>
+        <path class="ln" d="M272 125 H350 M365 125 L420 157 M430 164 L478 203 M333 199 L418 165"/>
+        <path class="ln thin" d="M293 118 L301 125 L293 132 M326 118 L318 125 L326 132 M386 131 L391 140 L381 144 M405 141 L400 145 L403 153 M457 178 L463 190 L451 190 M394 166 L406 170 L401 181"/>
+        <circle class="mintf" cx="266" cy="125" r="7"/><circle class="mintf" cx="357" cy="125" r="7"/>
+        <circle class="mintf" cx="424" cy="161" r="7"/><circle class="mintf" cx="483" cy="207" r="7"/>
+        <circle class="paperf" cx="326" cy="201" r="7"/>
+        <text class="hand" x="269" y="101" font-size="16" text-anchor="middle">Amsterdam</text>
+        <text class="hand" x="357" y="108" font-size="16" text-anchor="middle">Brussels</text>
+        <text class="hand" x="439" y="147" font-size="16">Paris</text>
+        <text class="hand" x="464" y="224" font-size="16">Lyon</text>
+        <text class="hand" x="326" y="222" font-size="16" text-anchor="middle">London</text>
+        <path class="paperf" d="M33 17 L255 17 Q267 17 267 29 L267 54 Q267 66 255 66 L92 66 L82 84 L76 66 L33 66 Q21 66 21 54 L21 29 Q21 17 33 17 Z"/>
+        <text class="hand" x="144" y="48" font-size="20" text-anchor="middle">Every deck has a history.</text>
+        <path class="paperf" d="M378 17 L608 17 Q620 17 620 29 L620 54 Q620 66 608 66 L579 66 L569 84 L563 66 L378 66 Q366 66 366 54 L366 29 Q366 17 378 17 Z"/>
+        <text class="hand" x="493" y="48" font-size="20" text-anchor="middle">Amsterdam reaches Lyon.</text>
+      </svg>

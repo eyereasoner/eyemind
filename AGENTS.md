@@ -160,7 +160,7 @@ goals, and keep error messages specific and user-facing text direct.
   table-driven cases come from `tools/le-conformance-cases.js`.
 - `pl-conformance/`: black-box cases from PL-SPEC.md and ISO/IEC 13211-1 queries, in the same
   format, with a separate runner and manifest; the browser runner takes `?suite=pl`.
-- `test/`: `run.js` runs every `*.test.js` module, both conformance suites and
+- `test/`: `run.js` runs every `*.test.js` module, all three conformance suites and
   the playground tests of `playground.js` in a headless Chrome that
   `chrome.js` starts; `browser.mjs` runs those alone and can take screenshots.
   `w3c.js` runs the W3C RDF and SPARQL 1.2 RL suites cached in `.cache/w3c/`,
@@ -307,8 +307,9 @@ very large proofs; redirect them to a file and inspect focused parts.
 
 ## Other formats
 
-RDF data, N3, SPARQL 1.2 RL, SPARQL 1.2 queries and Logical English are inputs of the command line, compiled to
-ordinary LS programs; they are implementation extensions described in README.md,
+RDF data, N3, SPARQL 1.2 RL, SPARQL 1.2 queries, Logical English, Logisch Nederlands
+and Prolog are inputs of the command line, compiled to ordinary LS programs.
+They are implementation extensions described in README.md,
 outside the language and proof specification. For Logical English, the upstream
 implementations decide what is correct, and their examples that state
 `expects answers` show it: every `npm test` scores the cached Logical English 2

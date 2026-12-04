@@ -7,6 +7,8 @@ Quill, the characters of
 
 ## Posts
 
+- [Prolog joins eyemind](2026-12-04-prolog-joins-eyemind.md) · 4 December 2026 ·
+  Prolog with checked proofs, tabled rules, and the history behind the example decks.
 - [A week of eyemind](2026-12-02-a-week-of-eyemind.md) · 2 December 2026 ·
   faster reasoning, Logical English and Logisch Nederlands, more formats,
   every W3C suite passing, and RDF Dataset Canonicalization.

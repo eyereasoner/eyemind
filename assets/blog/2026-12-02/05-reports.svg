@@ -34,20 +34,20 @@
     </symbol>
   </defs>
 <rect x="-10" y="-10" width="660" height="280" rx="6" fill="#ffffff" stroke="#1d2a44" stroke-width="2.5"/>
-        <title>Mind stands by a table of W3C suites with green ticks, RDF 1421, SPARQL 1106, Update 172, SHACL 609 and RL 367, and says: every suite passes. Checker holds an envelope addressed to the W3C and says: EARL reports, ready to send.</title>
+        <title>Mind stands by a table of W3C suites with green ticks, RDF 1421, SPARQL 1106, SPARQL Update 172, SHACL 609 and RL 367, and says: every suite passes. Checker holds an envelope addressed to the W3C and says: EARL reports, ready to send.</title>
         <path class="ln thin" d="M20 230 L620 230" stroke-dasharray="2 9"/>
         <use href="#mind" x="20" y="70" width="140" height="163"/>
         <rect class="paperf" x="170" y="96" width="210" height="110" rx="4"/>
-        <text class="mono" x="184" y="116" font-size="13">RDF</text><text class="mono" x="300" y="116" font-size="13" text-anchor="end">1421</text>
-        <path class="okl" d="M318 110 L324 116 L336 104"/>
-        <text class="mono" x="184" y="135" font-size="13">SPARQL</text><text class="mono" x="300" y="135" font-size="13" text-anchor="end">1106</text>
-        <path class="okl" d="M318 129 L324 135 L336 123"/>
-        <text class="mono" x="184" y="154" font-size="13">Update</text><text class="mono" x="300" y="154" font-size="13" text-anchor="end">172</text>
-        <path class="okl" d="M318 148 L324 154 L336 142"/>
-        <text class="mono" x="184" y="173" font-size="13">SHACL</text><text class="mono" x="300" y="173" font-size="13" text-anchor="end">609</text>
-        <path class="okl" d="M318 167 L324 173 L336 161"/>
-        <text class="mono" x="184" y="192" font-size="13">RL</text><text class="mono" x="300" y="192" font-size="13" text-anchor="end">367</text>
-        <path class="okl" d="M318 186 L324 192 L336 180"/>
+        <text class="mono" x="184" y="116" font-size="13">RDF</text><text class="mono" x="327" y="116" font-size="13" text-anchor="end">1421</text>
+        <path class="okl" d="M345 110 L351 116 L363 104"/>
+        <text class="mono" x="184" y="135" font-size="13">SPARQL</text><text class="mono" x="327" y="135" font-size="13" text-anchor="end">1106</text>
+        <path class="okl" d="M345 129 L351 135 L363 123"/>
+        <text class="mono" x="184" y="154" font-size="13">SPARQL Update</text><text class="mono" x="327" y="154" font-size="13" text-anchor="end">172</text>
+        <path class="okl" d="M345 148 L351 154 L363 142"/>
+        <text class="mono" x="184" y="173" font-size="13">SHACL</text><text class="mono" x="327" y="173" font-size="13" text-anchor="end">609</text>
+        <path class="okl" d="M345 167 L351 173 L363 161"/>
+        <text class="mono" x="184" y="192" font-size="13">RL</text><text class="mono" x="327" y="192" font-size="13" text-anchor="end">367</text>
+        <path class="okl" d="M345 186 L351 192 L363 180"/>
         <use href="#checker" x="400" y="70" width="140" height="163"/>
         <path class="paperf" d="M520 110 L600 110 L600 160 L520 160 Z"/><path class="ln thin" d="M520 110 L560 138 L600 110"/>
         <text class="hand" x="560" y="182" font-size="16" text-anchor="middle">to the W3C</text>

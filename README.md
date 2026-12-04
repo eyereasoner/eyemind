@@ -24,7 +24,7 @@ program, a JavaScript library and a browser application.
   has 659 Logical English cases for the LE reference.
   [Run LE in your browser](https://eyereasoner.github.io/eyemind/playground/conformance?suite=le).
 - [Prolog conformance](https://eyereasoner.github.io/eyemind/pl-conformance/)
-  has 120 Prolog cases for the Prolog reference.
+  has 127 Prolog cases for the Prolog reference.
   [Run Prolog in your browser](https://eyereasoner.github.io/eyemind/playground/conformance?suite=pl).
 - [Book](https://eyereasoner.github.io/eyemind/BOOK): The Art of eyemind, an
   illustrated introduction for a wide audience. Its companions follow
@@ -80,11 +80,10 @@ available at the time and the rules used to assess them. You can reopen an old
 decision, see what supported it, and test which changes to the evidence or rules
 would lead to a different answer. [Try the fictional research example.](https://eyereasoner.github.io/eyemind/playground/#example=research-evidence-le)
 
-Logic Script (LS) is the assembler level for rule languages. N3, SRL, SPARQL
-queries, Logical English and the OWL 2 RL, SKOS, QUDT, SHACL and ODRL profiles of RDF 1.2 keep
-their own syntax and meaning, and compile to ordinary LS programs that one
-engine runs and one checker verifies. A new language gets reasoning and
-checkable proofs as soon as it compiles to LS.
+Notation3, SPARQL queries and RL, Logical English, Logisch Nederlands and
+Prolog keep their own syntax and compile to Logic Script (LS). The OWL 2 RL,
+SKOS, QUDT, SHACL and ODRL profiles also generate LS rules. One engine runs
+the compiled programs and one checker verifies their proofs.
 
 - **So conclusions can be checked, not trusted.** A proof is verified against
   the program by a checker that never runs the reasoner, and a forged proof
@@ -448,11 +447,23 @@ mortal(socrates).
 check_result(2, true).
 ```
 
-A rule that binds its head from its body runs forward; the others run when a
-call needs them, and recursive ones are answered once per call, as tabling
-does. Cut, disjunction, `call/N` and side effects are not part of the subset.
-RDF inputs give `rdf(S, P, O, G)` facts, and `--proof` and `--prove-and-check`
-certify the answers as for every input.
+A rule that binds its head from its body normally runs forward. Unit
+clauses with variables, rules that need the caller's bindings, and ordinary
+rules of predicates declared with `:- table name/arity.` run on demand.
+Recursive demand-driven calls generally share answers via demand facts.
+Several `.pl` files form one program, and companion RDF inputs supply
+`rdf(S, P, O, G)` facts.
+
+```sh
+eyemind examples/socrates-pl.pl
+eyemind --program examples/socrates-pl.pl
+eyemind --proof examples/socrates-pl.pl > proof.js
+eyemind --check-proof proof.js examples/socrates-pl.pl
+```
+
+The default answers are Prolog. `--program` prints the compiled Logic Script,
+and `--proof` and `--check-proof` use JavaScript documents. A checked proof
+certifies the answers to the compiled rules.
 [Prolog reference](https://eyereasoner.github.io/eyemind/PL-SPEC)
 
 ### RDF 1.2
@@ -1105,7 +1116,7 @@ not in the proof.
 | `fcat(...) on its own states nothing` | Wrap it in `fact(...)` or fix the spelling. |
 | `negation requires a goal whose variables are bound` | Bind the variables before `not(...)`, or use `_`. |
 | `unstratified negation or collection dependency` | A negation or collection depends on its own conclusion; see [why negation and collection are safe](#why-negation-and-collection-are-safe). |
-| `exceeded max_depth` or another bound | Usually a left-recursive backward rule; make it forward, table it with `tabled(Name, Arity)` (`--tabling` for LE and LN), or raise the bound. |
+| `exceeded max_depth` or another bound | A left-recursive backward rule can exhaust the depth bound. Use a forward rule, `tabled(Name, Arity)` in LS, `--tabling` for LE and LN, or `:- table name/arity.` in Prolog. An otherwise finite run may need a higher bound. |
 | `the called variable p must be bound` | In goal text a bare name is a variable; write `p()` or `'p'`. |
 | `this is a proof document, not a program` | Check it with `--check-proof PROOF PROGRAM`. |
 
@@ -1150,7 +1161,7 @@ caller may refuse.
 
 ## What is deliberately absent
 
-Cut, conditional commitment, mutable databases, attributed variables, constraint libraries, tabling, and filesystem or network built-ins. Without cut and a mutable database, a derivation is a function of the program and its input, which is what makes a certificate meaningful. Undefined predicates fail.
+Cut, conditional commitment, mutable databases, attributed variables, constraint libraries, and filesystem or network built-ins. Without cut and a mutable database, a derivation is a function of the program and its input, which is what makes a certificate meaningful. Undefined predicates fail.
 
 ## Development
 

@@ -289,6 +289,7 @@ class Parser {
     if (token.kind === 'name' || token.kind === 'qname' || (token.kind === 'sym' && PREFIX.has(token.text))) {
       const after = this.peek();
       if (after?.kind === 'sym' && after.text === '(' && !after.layout) {
+        if (token.text.startsWith('$')) this.error(`compound names beginning with $ are reserved, as in ${token.text}`, token);
         this.next();
         const args = [this.parse(999).term];
         while (this.peek()?.kind === 'sym' && this.peek().text === ',') {
@@ -438,6 +439,24 @@ implied_by(struct('$pl:layout', L, R), once(or([unify(L, [C, ...T]), or(unify(C,
   '$pl:fractional_part': `implied_by(struct('$pl:fractional_part', X, R), [struct('$pl:real', X), is(R, sub(X, float(trunc(X))))])`,
   // Lexicographic comparison of two atoms or two strings.
   '$pl:lex': `implied_by(struct('$pl:lex', A, B, O), [once(or([is_atom(A), is_atom(B)], [is_compound(A), is_compound(B), unify(A, struct('${STRING}', _)), unify(B, struct('${STRING}', _))], raise_error('Prolog: @<, @=<, @> and @>= compare two atoms or two strings'))), compare(O, A, B)])`,
+  // Keep the LS encodings of strings and rule templates out of Prolog's term lists.
+  '$pl:univ': `implied_by(struct('$pl:univ', T, L), [
+  is_nonvar(T),
+  once(or([unify(T, struct('${STRING}', _)), unify(R, [T])],
+    [univ(T, Raw), once(or([unify(Raw, [F, A, B]), struct('$pl:functor_name', Name, F), unify(R, [Name, A, B])], unify(R, Raw)))])),
+  unify(L, R)
+])
+implied_by(struct('$pl:univ', T, L), [
+  is_var(T), univ(Raw, L),
+  once(or([unify(L, [Name, A, ...Args]),
+    once(or([atom_concat('$', _, Name), raise_error('Prolog: compound names beginning with $ are reserved')],
+      [unify(Args, [B]), struct('$pl:functor_name', Name, F), univ(R, [F, A, B])], unify(R, Raw)))], unify(R, Raw))),
+  unify(T, R)
+])
+${[...TEMPLATES].map((key) => {
+    const name = key.split('/')[0];
+    return `fact(struct('$pl:functor_name', '${name}', '$${name}'))`;
+  }).join('\n')}`,
   '$pl:text': `implied_by(struct('$pl:text', S, A), once(or([is_compound(S), unify(S, struct('${STRING}', A))], raise_error('Prolog: this predicate requires a string'))))`,
   '$pl:string_codes': `implied_by(struct('$pl:string_codes', S, L), [is_nonvar(S), struct('$pl:text', S, A), atom_codes(A, L)])
 implied_by(struct('$pl:string_codes', S, L), [is_var(S), atom_codes(A, L), unify(S, struct('${STRING}', A))])`,
@@ -534,10 +553,13 @@ function readProgram(inputs) {
         const declared = term.args[0];
         if (!(declared instanceof Struct && declared.name === 'table' && declared.args.length === 1)) fail('only table directives are supported');
         for (const item of conjuncts(declared.args[0])) {
-          if (!(item instanceof Struct && item.name === '/' && item.args.length === 2 && typeof item.args[0] === 'string' && typeof item.args[1] === 'bigint')) {
-            fail('a table directive names predicates as Name/Arity');
+          if (!(item instanceof Struct && item.name === '/' && item.args.length === 2 && typeof item.args[0] === 'string' &&
+              typeof item.args[1] === 'bigint' && item.args[1] >= 0n)) {
+            fail('a table directive names predicates as Name/Arity with a nonnegative arity');
           }
-          tables.add(`${item.args[0]}/${item.args[1]}`);
+          const [name, arity] = item.args;
+          if (name.startsWith('$')) fail(`predicate names beginning with $ are reserved, as in ${name}/${arity}`);
+          tables.add(`${escape(name, arity)}/${arity}`);
         }
         continue;
       }
@@ -560,20 +582,21 @@ function readProgram(inputs) {
       const head = rule ? term.args[0] : term;
       if (head instanceof Var) fail('a variable cannot be the head of a clause');
       if (typeof head !== 'string' && !(head instanceof Struct)) fail('the head of a clause is an atom or a compound');
-      if (head === EMPTY) fail('[] is not a predicate');
+      if (head === EMPTY || (head instanceof Struct && head.name === STRING)) fail('a string or a list is not a predicate');
       const key = keyOf(head), name = typeof head === 'string' ? head : head.name;
       if (BUILTIN_KEYS.has(key) || SPECIAL_NAMES.has(name)) fail(`${key} is built in and cannot be defined`);
-      if (name.startsWith('$') && name === unescape(name, typeof head === 'string' ? 0 : head.args.length)) {
+      if (typeof head === 'string' && name.startsWith('$')) {
         fail(`predicate names beginning with $ are reserved, as in ${key}`);
       }
       if (head instanceof Struct) for (const arg of head.args) checkData(arg, fail);
-      const body = rule ? goalsOf(term.args[1], fail) : [];
+      const body = rule ? goalsOf(term.args[1], fail, true) : [];
       let fresh = null;
       const at = body.findIndex((goal) => goal instanceof Struct && goal.name === 'fresh' && goal.args.length === 1);
       if (at >= 0) {
         const witness = body[at].args[0];
         if (at !== body.length - 1) fail('fresh/1 must be the last goal of its rule');
         if (!(witness instanceof Var) || isAnonymous(witness)) fail('fresh/1 takes a named variable');
+        if (!varsOf(head).has(witness.name)) fail(`the variable ${witness.name} of fresh/1 must occur in the rule head`);
         if (body.slice(0, at).some((goal) => varsOf(goal).has(witness.name))) fail(`the variable ${witness.name} of fresh/1 must not occur before it`);
         if (body.slice(0, at).some((goal) => containsFresh(goal))) fail('fresh/1 is allowed once per rule');
         fresh = witness;
@@ -600,9 +623,12 @@ function containsFresh(goal) {
 }
 
 // The goals of a body or request, checked: a goal's arguments are data.
-function goalsOf(term, fail) {
+function goalsOf(term, fail, ruleBody = false) {
   const goals = conjuncts(term);
-  for (const goal of goals) checkGoal(goal, fail);
+  for (const goal of goals) {
+    checkGoal(goal, fail);
+    if (!ruleBody && containsFresh(goal)) fail('fresh/1 is allowed only as the last goal of a rule');
+  }
   return goals;
 }
 
@@ -628,21 +654,15 @@ function checkGoal(goal, fail) {
     const ok = template === 'count' || (template instanceof Struct && template.args.length === 1 && ['sum', 'min', 'max', 'list'].includes(template.name));
     if (!ok) fail('aggregate_all/3 takes count, sum(V), min(V), max(V) or list(T) as its template');
     if (template instanceof Struct) checkData(template.args[0], fail);
-    for (const inner of goalsOf(producer, fail)) {
-      if (inner instanceof Struct && inner.name === 'fresh') fail('fresh/1 is not allowed in an aggregate');
-    }
+    goalsOf(producer, fail);
     checkData(result, fail);
     return;
-  }
-  if (goal.name.startsWith('$') && goal.name === unescape(goal.name, goal.args.length)) {
-    fail(`predicate names beginning with $ are reserved, as in ${keyOf(goal)}`);
   }
   for (const arg of goal.args) checkData(arg, fail);
 }
 
 function checkData(term, fail) {
   if (!(term instanceof Struct)) return;
-  if (term.name.startsWith('$') && term.name !== STRING && term.name === unescape(term.name, term.args.length)) fail(`compound names beginning with $ are reserved, as in ${keyOf(term)}`);
   if (GOAL_SYNTAX.has(term)) fail(`${term.name} is a goal, not a term; write '${term.name}'(...) for the term`);
   if (term.name === '.' && term.args.length === 2) {
     let tail = term;
@@ -677,7 +697,7 @@ function step(goal, bound) {
     case '=/2': case '=../2': case 'atom_chars/2': case 'atom_codes/2': case 'number_chars/2': case 'string_codes/2':
       return all(a) || all(b) ? binding(a, b) : null;
     case 'is/2': return all(b) ? binding(a) : null;
-    case 'atom_concat/3': return [all(a), all(b), all(c)].filter(Boolean).length >= 2 ? binding(a, b, c) : null;
+    case 'atom_concat/3': return all(c) || (all(a) && all(b)) ? binding(a, b, c) : null;
     case 'string_concat/3': return all(a) && all(b) ? binding(c) : null;
     case 'string_length/2': return all(a) ? binding(b) : null;
     case '\\=/2': case 'contains_text/2':
@@ -727,13 +747,14 @@ export function compilePl(inputs, io = null, { data = [], source = 'RDF data' } 
   const { clauses, requests, tables } = readProgram(inputs);
   // A rule runs forward when its body binds every variable of its head
   // from no bindings; tabled predicates and unit clauses are demand-driven.
+  // Witness rules run forward so they see the facts that can satisfy their head.
   for (const clause of clauses) {
     if (clause.fact) continue;
     const { bound, failed } = modes(clause.body, new Set());
     if (clause.fresh) bound.add(clause.fresh.name);
     clause.restricted = failed === null && boundIn(clause.head, bound);
-    clause.demand = clause.unit || tables.has(keyOf(clause.head)) || !clause.restricted;
-    if (clause.fresh && clause.demand && !clause.restricted) {
+    clause.demand = !clause.fresh && (clause.unit || tables.has(keyOf(clause.head)) || !clause.restricted);
+    if (clause.fresh && !clause.restricted) {
       throw new EyemindError(`${clause.file}: line ${clause.line}: Prolog: a rule with fresh/1 must bind every other variable of its head from its body`);
     }
   }
@@ -742,7 +763,10 @@ export function compilePl(inputs, io = null, { data = [], source = 'RDF data' } 
   // head: LS's restricted rule, whose guard checks that. When no other
   // clause derives its predicate, only its own firings can fit, so a plain
   // forward rule makes the same witnesses, and a proof can certify them.
-  const witnessing = (clause) => !clause.fresh ? 'forward' : byKey.get(keyOf(clause.head)).length > 1 ? 'restricted' : 'forward';
+  const witnessing = (clause) => {
+    const key = keyOf(clause.head);
+    return clause.fresh && (byKey.get(key).length > 1 || (key === 'rdf/4' && data.length)) ? 'restricted' : 'forward';
+  };
   const sources = [], text = [], used = new Set(), need = needer(used);
   const emit = (kind, head, body, line, file) => {
     if (kind === 'query') sources.push(new Source('query', 'true', [head], line, file));
@@ -908,12 +932,12 @@ export function compilePlResource(text, file, used) {
     const rule = term instanceof Struct && term.name === ':-' && term.args.length === 2;
     const head = rule ? term.args[0] : term;
     if (typeof head !== 'string' && !(head instanceof Struct)) fail('the head of a clause is an atom or a compound');
-    if (head === EMPTY) fail('[] is not a predicate');
+    if (head === EMPTY || (head instanceof Struct && head.name === STRING)) fail('a string or a list is not a predicate');
     const key = keyOf(head), name = typeof head === 'string' ? head : head.name;
     if (BUILTIN_KEYS.has(key) || SPECIAL_NAMES.has(name)) fail(`${key} is built in and cannot be defined`);
-    if (name.startsWith('$')) fail(`predicate names beginning with $ are reserved, as in ${key}`);
+    if (typeof head === 'string' && name.startsWith('$')) fail(`predicate names beginning with $ are reserved, as in ${key}`);
     if (head instanceof Struct) for (const arg of head.args) checkData(arg, fail);
-    const body = rule ? goalsOf(term.args[1], fail) : [];
+    const body = rule ? goalsOf(term.args[1], fail, true) : [];
     if (body.some(containsFresh)) fail('fresh/1 is not available in a Prolog resource, whose rules run backward');
     const counter = { n: statement.anonymous }, given = new Set(varNames(head));
     const ctx = { clause: { head, line, file, counter }, prefix: null, bound: new Set(given), groups: given, need, demand: () => false };
@@ -1222,7 +1246,9 @@ function compileGoal(goal, ctx) {
       const order = temp(ctx);
       return [new Struct('$pl:lex', [a, b, order]), new Struct('not_unify', [order, goal.name === '@=<' ? '>' : '<'])];
     }
-    case '=../2': return [new Struct('univ', [a, b])];
+    case '=../2':
+      ctx.need('$pl:univ');
+      return [new Struct('$pl:univ', [a, b])];
     case 'atom_chars/2': case 'atom_codes/2': case 'atom_concat/3': return [goal];
     case 'number_chars/2':
       ctx.need('$pl:number_chars');
