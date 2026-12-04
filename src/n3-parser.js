@@ -33,6 +33,7 @@ export class N3SyntaxError extends SyntaxError {
 }
 
 const NUMBER = /[+-]?(?:[0-9]+\.[0-9]*[eE][+-]?[0-9]+|\.[0-9]+[eE][+-]?[0-9]+|[0-9]+[eE][+-]?[0-9]+|[0-9]*\.[0-9]+|[0-9]+)/y;
+const IRIREF = /<(?:[^\u0000-\u0020\s<>"{}|^`\\]|\\u[0-9A-Fa-f]{4}|\\U[0-9A-Fa-f]{8})*>/y;
 const PUNCT = ['^^', '=>', '<=', '<-', '.', ';', ',', '[', ']', '(', ')', '{', '}', '=', '!', '^'];
 const punctuation = new Map();
 for (const p of PUNCT) punctuation.set(p[0], [...(punctuation.get(p[0]) || []), p]);
@@ -98,17 +99,21 @@ function* tokens(src) {
       i += v.length;
       continue;
     }
-    if (c === '<' && src[i + 1] !== '=' && src[i + 1] !== '-') {
-      const end = src.indexOf('>', i + 1);
-      if (end < 0) throw new N3SyntaxError('unterminated IRI', line);
-      const raw = src.slice(i + 1, end);
-      if (/[\s<"{}|^`]/.test(raw)) throw new N3SyntaxError(`invalid character in IRI <${raw}>`, line);
-      const decoded = decodeEscapes(raw, line);
-      // An escape may not bring in what the IRI could not hold as written.
-      if (/[\u0000-\u0020<>"{}|^`\\]/.test(decoded)) throw new N3SyntaxError(`invalid character in IRI <${raw}>`, line);
-      yield push('iri', decoded);
-      i = end + 1;
-      continue;
+    if (c === '<' && src[i + 1] !== '=') {
+      // A complete IRI reference wins over the shorter inverse marker.
+      IRIREF.lastIndex = i;
+      if (src[i + 1] !== '-' || IRIREF.test(src)) {
+        const end = src.indexOf('>', i + 1);
+        if (end < 0) throw new N3SyntaxError('unterminated IRI', line);
+        const raw = src.slice(i + 1, end);
+        if (/[\s<"{}|^`]/.test(raw)) throw new N3SyntaxError(`invalid character in IRI <${raw}>`, line);
+        const decoded = decodeEscapes(raw, line);
+        // An escape may not bring in what the IRI could not hold as written.
+        if (/[\u0000-\u0020<>"{}|^`\\]/.test(decoded)) throw new N3SyntaxError(`invalid character in IRI <${raw}>`, line);
+        yield push('iri', decoded);
+        i = end + 1;
+        continue;
+      }
     }
     if (c === '"' || c === "'") {
       const long = src.startsWith(c.repeat(3), i);

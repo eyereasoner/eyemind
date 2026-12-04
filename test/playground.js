@@ -33,13 +33,25 @@ function exampleCatalog(base) {
 // What the tests do with the page.
 export function driver(page) {
   const { command, evaluate } = page;
-  async function until(expression, what, ms = 30000) {
+  async function duringNavigation(expression) {
+    try {
+      return await evaluate(expression);
+    } catch (error) {
+      // Chrome can discard an evaluation when it replaces the document.
+      const message = error.cause?.message;
+      if (message !== 'Inspected target navigated or closed' &&
+          message !== 'Cannot find default execution context' &&
+          message !== 'Cannot find context with specified id') throw error;
+      return false;
+    }
+  }
+  async function until(expression, what, ms = 30000, read = evaluate) {
     const end = Date.now() + ms;
     while (Date.now() < end) {
-      if (await evaluate(expression)) return;
+      if (await read(expression)) return;
       await new Promise((resolve) => setTimeout(resolve, 50));
     }
-    const status = await evaluate("document.getElementById('status')?.textContent ?? ''");
+    const status = await read("document.getElementById('status')?.textContent ?? ''");
     throw new Error(`timed out waiting for ${what}${status ? ': ' + status : ''}`);
   }
   return {
@@ -49,9 +61,13 @@ export function driver(page) {
       // A fresh document each time: a navigation that changes only the
       // fragment would keep the previous page until it reloads itself.
       await command('Page.navigate', { url: 'about:blank' });
-      await until("location.href === 'about:blank'", 'a blank page');
+      await until("location.href === 'about:blank'", 'a blank page', 30000, duringNavigation);
       await command('Page.navigate', { url });
-      await until("document.readyState === 'complete' && !!document.getElementById('status') && /^(Ready|Could)/.test(document.getElementById('status').textContent)", 'the page');
+      await until("document.readyState === 'complete' && !!document.getElementById('status') && /^(Ready|Could)/.test(document.getElementById('status').textContent)", 'the page', 30000, duringNavigation);
+    },
+    async follow(selector, url) {
+      await duringNavigation(`document.querySelector(${JSON.stringify(selector)}).click()`);
+      await until(`location.href === ${JSON.stringify(url)} && document.readyState === 'complete'`, `navigation to ${url}`, 30000, duringNavigation);
     },
     status: () => evaluate("document.getElementById('status').textContent"),
     output: () => evaluate("document.getElementById('output').value"),
@@ -724,7 +740,7 @@ query(or(q(X), r(X)))`);
 
     const ready = (count) => p.until(`document.querySelectorAll('.cases > li').length === ${count} && !document.getElementById('run').disabled`, 'conformance cases');
     const count = loadCases().length;
-    await page.evaluate("document.querySelector('nav a[href=\"conformance\"]').click()");
+    await p.follow('nav a[href="conformance"]', new URL('conformance', base).href);
     await ready(count);
     assert.equal(await page.evaluate('location.pathname'), '/playground/conformance');
     assert.deepEqual(await page.evaluate(topLabels), labels);
@@ -755,7 +771,7 @@ query(or(q(X), r(X)))`);
     assert.ok(filtered > 0 && filtered < count);
     await p.type('filter', '');
     await runSuite(count);
-    await page.evaluate("document.getElementById('le-suite').click()");
+    await p.follow('#le-suite', new URL('conformance?suite=le', base).href);
     const leCount = loadLeCases().length;
     await ready(leCount);
     assert.equal(await page.evaluate('location.search'), '?suite=le');
@@ -764,7 +780,7 @@ query(or(q(X), r(X)))`);
     assert.equal(await page.evaluate("document.querySelector('nav [aria-current=page]').textContent"), 'Logical English');
     assert.ok(await page.evaluate("[...document.querySelectorAll('.spec')].every(node => node.textContent.startsWith('References: LE-SPEC.'))"));
     await runSuite(leCount);
-    await page.evaluate("document.getElementById('pl-suite').click()");
+    await p.follow('#pl-suite', new URL('conformance?suite=pl', base).href);
     const plCount = loadPlCases().length;
     await ready(plCount);
     assert.equal(await page.evaluate('location.search'), '?suite=pl');
@@ -772,7 +788,7 @@ query(or(q(X), r(X)))`);
     assert.equal(await page.evaluate("document.querySelector('nav [aria-current=page]').textContent"), 'Prolog');
     assert.ok(await page.evaluate("[...document.querySelectorAll('.spec')].every(node => node.textContent.startsWith('References: PL-SPEC.'))"));
     await runSuite(plCount);
-    await page.evaluate("document.querySelector('nav a[href=\"./\"]').click()");
+    await p.follow('nav a[href="./"]', base);
     await p.until("document.getElementById('input') && !document.getElementById('run').disabled", 'return to the playground');
   }],
 

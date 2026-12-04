@@ -112,6 +112,20 @@ test('parser: paths, inverse verbs and blank-node property lists', () => {
   assert.equal(triples.length, 5);
   assert.equal(triples[2].s.v, 'http://example.org/#d');
 });
+test('parser: inverse markers and hyphen-leading IRI references', () => {
+  const base = 'https://example.org/input.n3';
+  const ns = 'https://example.org/';
+  for (const [source, expected] of [
+    ['<-s> <-<-p> <-o>.', ['-o', '-p', '-s']],
+    ['<-s> <- <-p> <-o>.', ['-o', '-p', '-s']],
+    ['<-s> <-p> <-o>.', ['-s', '-p', '-o']],
+    [String.raw`<-s> <-<-\u0070> <-o>.`, ['-o', '-p', '-s']],
+    ['<-s> <-:p <-o>.', ['-o', 'p', '-s']],
+  ]) {
+    const { triples } = parseN3(`@prefix : <${ns}> . ${source}`, { base });
+    assert.deepEqual(triples.map(({ s, p, o }) => [s.v, p.v, o.v]), [expected.map((iri) => ns + iri)]);
+  }
+});
 test('parser: syntax errors name their line', () => {
   assert.throws(() => parseN3(`${P}\n:s :p .`), /line 3/);
   assert.throws(() => parseN3('nope:s :p :o.'), /undeclared prefix 'nope:'/);

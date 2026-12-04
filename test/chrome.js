@@ -154,13 +154,21 @@ export async function connect(debugUrl) {
     if (message.id && pending.has(message.id)) {
       const { resolve, reject } = pending.get(message.id);
       pending.delete(message.id);
-      if (message.error) reject(new Error(JSON.stringify(message.error)));
+      if (message.error) reject(new Error(JSON.stringify(message.error), { cause: message.error }));
       else resolve(message.result);
     } else if (message.method === 'Runtime.exceptionThrown') {
       exceptions.push(message.params.exceptionDetails);
     }
   };
+  socket.onclose = () => {
+    for (const { reject } of pending.values()) reject(new Error('Chrome DevTools connection closed'));
+    pending.clear();
+  };
   const command = (method, params = {}) => new Promise((resolve, reject) => {
+    if (socket.readyState !== WebSocket.OPEN) {
+      reject(new Error('Chrome DevTools connection closed'));
+      return;
+    }
     const id = ++nextId;
     pending.set(id, { resolve, reject });
     socket.send(JSON.stringify({ id, method, params }));
