@@ -1024,6 +1024,321 @@
     "description": "A search with a negation as its loop check finds both seven-crossing wolf, goat and cabbage plans"
   },
   {
+    "name": "abstract-interpretation-pl",
+    "files": ["abstract-interpretation-pl.pl"],
+    "description": "A sign analysis, grown to a fixpoint by recursion, finds that a countdown program may divide by zero and a guarded one never does"
+  },
+  {
+    "name": "access-control-policy-pl",
+    "files": ["access-control-policy-pl.pl"],
+    "description": "A request satisfies a policy whose all-of, any-of and none-of tests are decided by negation over helper predicates"
+  },
+  {
+    "name": "aggregation-pl",
+    "files": ["aggregation-pl.pl"],
+    "description": "aggregate_all counts, sums and takes the minimum and maximum of player scores, where a repeated fact counts once and equal scores of different players count apart"
+  },
+  {
+    "name": "agri-drought-relief-pl",
+    "files": ["agri-drought-relief-pl.pl"],
+    "description": "Three policy tests approve a farm's drought-relief application, which gets a fresh payment record and keeps its submitted status"
+  },
+  {
+    "name": "animals-pl",
+    "files": ["animals-pl.pl"],
+    "description": "Two cats are inferred to be animals, and a call with no supporting fact fails, with a count and negation as failure"
+  },
+  {
+    "name": "arithmetic-pl",
+    "files": ["arithmetic-pl.pl"],
+    "description": "Exact integers and floats side by side give integer divisions, roundings, bit operations, extrema of a large integer and a float, and a trigonometric round trip"
+  },
+  {
+    "name": "beam-deflection-pl",
+    "files": ["beam-deflection-pl.pl"],
+    "description": "A cantilever under an end load bends 3.90625 mm, within its 5 mm limit, by the formula F L^3 / (3 E I) in float arithmetic"
+  },
+  {
+    "name": "braking-distance-pl",
+    "files": ["braking-distance-pl.pl"],
+    "description": "Reaction plus braking distance compared with the available gap in four road scenarios, with float arithmetic"
+  },
+  {
+    "name": "buck-converter-design-pl",
+    "files": ["buck-converter-design-pl.pl"],
+    "description": "Duty cycle, current ripple and voltage ripple of an ideal buck converter computed with floats and checked against design limits"
+  },
+  {
+    "name": "canary-release-pl",
+    "files": ["canary-release-pl.pl"],
+    "description": "A canary release whose 1.5 percent error rate exceeds its budget is rolled back while its latency passes, with float arithmetic and comparisons"
+  },
+  {
+    "name": "catalan-convolution-pl",
+    "files": ["catalan-convolution-pl.pl"],
+    "description": "A tabled convolution computes Catalan numbers exactly, counting the triangulations of a 14-gon and the parenthesizations of 13 factors"
+  },
+  {
+    "name": "competitive-enzyme-kinetics-pl",
+    "files": ["competitive-enzyme-kinetics-pl.pl"],
+    "description": "Michaelis-Menten rates with and without a competitive inhibitor show a significant decrease of 3/7, with float arithmetic"
+  },
+  {
+    "name": "continued-fraction-sqrt2-pl",
+    "files": ["continued-fraction-sqrt2-pl.pl"],
+    "description": "Tabled recursion computes the convergents of the square root of two as exact fractions and checks Pell's equation at every index up to 15"
+  },
+  {
+    "name": "dairy-energy-balance-pl",
+    "files": ["dairy-energy-balance-pl.pl"],
+    "description": "Chained float rules compare four cows' feed energy with their needs and classify each balance as negative, near or positive"
+  },
+  {
+    "name": "data-quality-audit-pl",
+    "files": ["data-quality-audit-pl.pl"],
+    "description": "Seven problems in a batch of customer and order records, found with =.., negation over the completed batch, the standard order and a count"
+  },
+  {
+    "name": "declarative-fault-localization-pl",
+    "files": ["declarative-fault-localization-pl.pl"],
+    "description": "Calling a faulty list-maximum rule on shorter lists localizes its fault to one recursive clause, and the corrected rule agrees with an aggregate maximum"
+  },
+  {
+    "name": "drone-corridor-planner-pl",
+    "files": ["drone-corridor-planner-pl.pl"],
+    "description": "Tabled recursion over battery and permit states lists the 17 drone routes from Gent to Oostende, within seven actions, that meet a belief and cost threshold"
+  },
+  {
+    "name": "electrical-rc-filter-pl",
+    "files": ["electrical-rc-filter-pl.pl"],
+    "description": "The time constant and cutoff frequency of a resistor-capacitor low-pass filter, computed with floats and pi and rounded to eight decimals"
+  },
+  {
+    "name": "examiners-pl",
+    "files": ["examiners-pl.pl"],
+    "description": "Negation finds a course's one examiner and a count confirms it, with a fresh examiner introduced only when no known one satisfies the rule"
+  },
+  {
+    "name": "explainable-ev-depot-configuration-pl",
+    "files": ["explainable-ev-depot-configuration-pl.pl"],
+    "description": "Blockers explain why three electric-vehicle chargers do not fit a depot, and the cheapest compatible one is recommended with an aggregate minimum"
+  },
+  {
+    "name": "fft8-numeric-pl",
+    "files": ["fft8-numeric-pl.pl"],
+    "description": "A radix-2 fast Fourier transform, as tabled rules over complex terms, turns eight samples into eight frequency components"
+  },
+  {
+    "name": "flute-puzzle-pl",
+    "files": ["flute-puzzle-pl.pl"],
+    "description": "Generating distinct assignments of occupations and instruments and testing them against the clues shows that Sandy plays the flute"
+  },
+  {
+    "name": "friends-pl",
+    "files": ["friends-pl.pl"],
+    "description": "Milo is a friend because he likes Luna, a cat, and the relation is not mutual"
+  },
+  {
+    "name": "grammar-pl",
+    "files": ["grammar-pl.pl"],
+    "description": "List patterns that consume one word each parse open and close commands, return the words left over and reject incomplete commands"
+  },
+  {
+    "name": "hamiltonian-path-pl",
+    "files": ["hamiltonian-path-pl.pl"],
+    "description": "A finite rule, a tabled list helper and aggregate_all count the 120 directed Hamiltonian paths of a six-vertex graph"
+  },
+  {
+    "name": "heat-loss-pl",
+    "files": ["heat-loss-pl.pl"],
+    "description": "A wall's thermal resistance and its 1200 W conductive heat loss, above a 1000 W limit, with float arithmetic"
+  },
+  {
+    "name": "ideal-gas-law-pl",
+    "files": ["ideal-gas-law-pl.pl"],
+    "description": "Float arithmetic gives a gas cell's pressure from the ideal gas law and finds it inside a tolerance band around one atmosphere"
+  },
+  {
+    "name": "integer-partitions-pl",
+    "files": ["integer-partitions-pl.pl"],
+    "description": "A tabled recurrence on the largest part counts partitions exactly, p(12) = 77 and p(15) = 176, and an aggregate sums p(1) to p(8)"
+  },
+  {
+    "name": "intuitionistic-logic-kripke-pl",
+    "files": ["intuitionistic-logic-kripke-pl.pl"],
+    "description": "The formulas a Kripke model forces at its root, decided by folding Boolean values over every later world instead of recursive negation"
+  },
+  {
+    "name": "job-shop-scheduling-pl",
+    "files": ["job-shop-scheduling-pl.pl"],
+    "description": "Three jobs on a mill and a lathe have a minimum makespan of 9, reached by 11 of their 35 feasible schedules with start times up to 6"
+  },
+  {
+    "name": "lagrange-cosets-pl",
+    "files": ["lagrange-cosets-pl.pl"],
+    "description": "The three left cosets of a two-element subgroup of S3 confirm Lagrange's identity 6 = 2 × 3 with counts and show the subgroup is not normal"
+  },
+  {
+    "name": "law-of-cosines-pl",
+    "files": ["law-of-cosines-pl.pl"],
+    "description": "The law of cosines gives the third side of six triangles from two sides and the included angle, with floats, cos and sqrt"
+  },
+  {
+    "name": "linear-logic-resources-pl",
+    "files": ["linear-logic-resources-pl.pl"],
+    "description": "A bread-making plan consumes tokens from a state list, and spending one coin twice is rejected, with tabled list predicates and negation"
+  },
+  {
+    "name": "list-collection-pl",
+    "files": ["list-collection-pl.pl"],
+    "description": "aggregate_all(list(...)) collects each order's items into a pick list, keeping distinct lines apart and giving an order without lines the empty list"
+  },
+  {
+    "name": "manufacturing-quality-control-pl",
+    "files": ["manufacturing-quality-control-pl.pl"],
+    "description": "Process capability indexes from summary statistics show that line 7 needs adjustment and line 8 is capable"
+  },
+  {
+    "name": "matrix-multiplication-pl",
+    "files": ["matrix-multiplication-pl.pl"],
+    "description": "Two 2-by-2 matrices multiplied in both orders with exact integers give the commutator m(6, 0, 0, -6)"
+  },
+  {
+    "name": "modal-logic-kripke-pl",
+    "files": ["modal-logic-kripke-pl.pl"],
+    "description": "Box and diamond formulas are evaluated over a four-world Kripke model by folding the values at the accessible worlds"
+  },
+  {
+    "name": "modular-exponentiation-pl",
+    "files": ["modular-exponentiation-pl.pl"],
+    "description": "Repeated squaring with exact integers computes large powers modulo an integer, and the composite 561 passes Fermat's test for base 7"
+  },
+  {
+    "name": "negation-pl",
+    "files": ["negation-pl.pl"],
+    "description": "Negation as failure selects the players with no recorded need for rest, decided after the rule it negates whatever the order in the file"
+  },
+  {
+    "name": "network-sla-pl",
+    "files": ["network-sla-pl.pl"],
+    "description": "A tabled list recursion totals a path's link delays and finds its 47 ms latency below a strict 50 ms limit"
+  },
+  {
+    "name": "newton-raphson-pl",
+    "files": ["newton-raphson-pl.pl"],
+    "description": "Tabled recursion over floats approximates the square root of two, e and pi by Newton-Raphson iteration"
+  },
+  {
+    "name": "nilakantha-pi-pl",
+    "files": ["nilakantha-pi-pl.pl"],
+    "description": "A tabled recursion with an accumulator and a sign sums the Nilakantha series for pi, each approximation within the next correction"
+  },
+  {
+    "name": "observability-log-correlation-pl",
+    "files": ["observability-log-correlation-pl.pl"],
+    "description": "Service-log lines parsed over character codes raise one alert where a failed login and a denied payment share user, IP address and trace"
+  },
+  {
+    "name": "orbital-transfer-design-pl",
+    "files": ["orbital-transfer-design-pl.pl"],
+    "description": "A Hohmann transfer from Earth to Mars needs about 5.59 km/s and takes about 259 days, computed with floats"
+  },
+  {
+    "name": "padovan-pl",
+    "files": ["padovan-pl.pl"],
+    "description": "A tabled accumulator computes Padovan numbers exactly up to the 35-digit P(283), and their ratios approach the plastic constant"
+  },
+  {
+    "name": "paths-pl",
+    "files": ["paths-pl.pl"],
+    "description": "A recursive rule restricted to a final link to Ada finds who reaches her in a three-person cycle, without concluding that Ada reaches herself"
+  },
+  {
+    "name": "pendulum-period-pl",
+    "files": ["pendulum-period-pl.pl"],
+    "description": "The small-angle period of a one-meter pendulum, within tolerance of two seconds, computed with a real power"
+  },
+  {
+    "name": "pointer-analysis-pl",
+    "files": ["pointer-analysis-pl.pl"],
+    "description": "Inclusion rules run to a fixpoint find which objects each pointer may reach through copies, a store and a load"
+  },
+  {
+    "name": "quadratic-formula-pl",
+    "files": ["quadratic-formula-pl.pl"],
+    "description": "The quadratic formula finds the real roots of two equations, and a goal check substitutes each root back into its equation"
+  },
+  {
+    "name": "radioactive-decay-pl",
+    "files": ["radioactive-decay-pl.pl"],
+    "description": "A sample at 80 becquerels keeps 20.0 after two half-lives, with float arithmetic and a power"
+  },
+  {
+    "name": "rdf-pl",
+    "files": ["rdf-pl.pl"],
+    "description": "Socrates is of type Mortal by a subclass rule over RDF-shaped triples with full IRIs"
+  },
+  {
+    "name": "sbom-vulnerability-response-pl",
+    "files": ["sbom-vulnerability-response-pl.pl"],
+    "description": "Unwaived vulnerabilities on its dependency paths block a deployment, and the cheapest upgrade plan that fixes them is a platform rollup at cost 4"
+  },
+  {
+    "name": "shoelace-polygon-area-pl",
+    "files": ["shoelace-polygon-area-pl.pl"],
+    "description": "The shoelace formula, with tabled recursion over a list of points, gives a six-sided polygon's oriented area of 7.5"
+  },
+  {
+    "name": "spacecraft-battery-diagnosis-pl",
+    "files": ["spacecraft-battery-diagnosis-pl.pl"],
+    "description": "Battery telemetry over its limits combines into a thermal runaway precursor and, with a redundant sensor, an isolate-and-cool recommendation"
+  },
+  {
+    "name": "statistics-summary-pl",
+    "files": ["statistics-summary-pl.pl"],
+    "description": "Tabled folds over a list of eight observations give their count, mean, population variance and standard deviation"
+  },
+  {
+    "name": "stirling-bell-numbers-pl",
+    "files": ["stirling-bell-numbers-pl.pl"],
+    "description": "Tabled recurrences with exact integers give Stirling numbers by inclusion-exclusion and Bell numbers by the binomial recurrence"
+  },
+  {
+    "name": "term-structure-pl",
+    "files": ["term-structure-pl.pl"],
+    "description": "Records are checked against a schema by taking them apart with =.., and each accepted one gets a receipt"
+  },
+  {
+    "name": "text-processing-pl",
+    "files": ["text-processing-pl.pl"],
+    "description": "Code lists build the name sensor_0042, read 42 and a 21-digit number exactly, and count an emoji as one code point"
+  },
+  {
+    "name": "totient-summatory-pl",
+    "files": ["totient-summatory-pl.pl"],
+    "description": "Euler's totient by Euclid's algorithm and a count, and the sum of the totients through 30, 278, with exact integers"
+  },
+  {
+    "name": "values-pl",
+    "files": ["values-pl.pl"],
+    "description": "The record that holds the string \"42\" is selected rather than the atom or the integer, alongside every record and a label with an IRI"
+  },
+  {
+    "name": "vector-similarity-pl",
+    "files": ["vector-similarity-pl.pl"],
+    "description": "The dot product, lengths and cosine similarity of two vectors, computed with tabled list folds"
+  },
+  {
+    "name": "weighted-interval-scheduling-pl",
+    "files": ["weighted-interval-scheduling-pl.pl"],
+    "description": "Tabled dynamic programming chooses intervals 1, 4 and 8, the nonoverlapping schedule of greatest total value 13"
+  },
+  {
+    "name": "wind-turbine-pl",
+    "files": ["wind-turbine-pl.pl"],
+    "description": "Four rules give each wind turbine its reasons for maintenance, all four for t456 and none for t123"
+  },
+  {
     "name": "registration-badges-le",
     "files": ["registration-badges-le.le"],
     "description": "A rule gives each registered visitor an explicit badge witness built from their name"

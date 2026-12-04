@@ -1,0 +1,36 @@
+// Answers: each instance of a query() that holds.
+struct('$pl:answer', 1, ['milo'])
+struct('$pl:answer', 1, ['luna'])
+struct('$pl:answer', 2, [])
+struct('$pl:check', 4)
+struct('$pl:check', 5)
+struct('$pl:check', 7)
+struct('$pl:check', 6)
+
+// Steps: each derived fact and what it rests on: the clause or control that
+// justifies it, the bindings and the goals it uses.
+step(is_a('milo', 'animal'), clause(3), {Animal: 'milo'}, [is_a('milo', 'cat')])
+step(is_a('milo', 'cat'), clause(1), {}, [])
+step(is_a('luna', 'animal'), clause(3), {Animal: 'luna'}, [is_a('luna', 'cat')])
+step(is_a('luna', 'cat'), clause(2), {}, [])
+
+// Certificate: the derived facts and every answer of each call the questions make.
+derived(is_a(A, B), [is_a('milo', 'animal'), is_a('luna', 'animal')])
+called(struct('$pl:answer', 1, [A]), [struct('$pl:answer', 1, ['milo']), struct('$pl:answer', 1, ['luna'])])
+called(is_a(B, 'animal'), [is_a('milo', 'animal'), is_a('luna', 'animal')])
+called(is_a(C, 'cat'), [is_a('milo', 'cat'), is_a('luna', 'cat')])
+called(struct('$pl:answer', 2, []), [struct('$pl:answer', 2, [])])
+called(is_a('milo', 'animal'), [is_a('milo', 'animal')])
+called(struct('$pl:answer', 3, []), [])
+called(is_a('milo', 'dog'), [])
+called(struct('$pl:check', 4), [struct('$pl:check', 4)])
+called(struct('$pl:check', 5), [struct('$pl:check', 5)])
+called(is_a('luna', 'animal'), [is_a('luna', 'animal')])
+called(struct('$pl:check', 6), [struct('$pl:check', 6)])
+called(struct('$pl:distinct', [['luna'], ['milo']], _3), [struct('$pl:distinct', [['luna'], ['milo']], [['luna'], ['milo']])])
+called(struct('$pl:distinct', [['milo']], E), [struct('$pl:distinct', [['milo']], [['milo']])])
+called(struct('$pl:count', [['luna'], ['milo']], _5), [struct('$pl:count', [['luna'], ['milo']], 2)])
+called(struct('$pl:count', [['luna'], ['milo']], 0, G), [struct('$pl:count', [['luna'], ['milo']], 0, 2)])
+called(struct('$pl:count', [['milo']], 1, H), [struct('$pl:count', [['milo']], 1, 2)])
+called(struct('$pl:count', [], 2, I), [struct('$pl:count', [], 2, 2)])
+called(struct('$pl:check', 7), [struct('$pl:check', 7)])

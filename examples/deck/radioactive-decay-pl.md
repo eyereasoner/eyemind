@@ -1,0 +1,57 @@
+# Activity after radioactive decay
+
+*Float arithmetic with a power gives the activity left after two half-lives.*
+
+[radioactive-decay-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/radioactive-decay-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/radioactive-decay-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/radioactive-decay-pl.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/radioactive-decay-pl.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=radioactive-decay-pl)
+
+## The question
+
+A sample's activity halves every 8 hours. It starts at 80 becquerels. After
+16 hours, how many half-lives have passed, how much activity remains, and by
+how much has it fallen?
+
+## What we tell eyemind
+
+The remaining activity is the initial activity times 0.5 to the number of
+half-lives elapsed:
+
+```prolog
+decay(Sample, HalfLives, Remaining, Decayed) :-
+  sample(Sample, Initial, HalfLife, Elapsed),
+  Initial >= 0, HalfLife > 0, Elapsed >= 0,
+  HalfLives is Elapsed/HalfLife,
+  Remaining is Initial*0.5**HalfLives,
+  Decayed is Initial-Remaining.
+```
+
+The model assumes no replenishment, and `Decayed` is the decrease in
+activity, not a count of decayed atoms.
+
+## What eyemind concludes
+
+```text
+% Answer 1
+decay(demo, 2.0, 20.0, 60.0).
+```
+
+Two half-lives leave 20.0 becquerels, and a goal check confirms that the
+remaining and decayed activity add up to the initial 80.0.
+
+The proof records each answer as a term, such as
+
+```js
+struct('$pl:answer', 1, ['demo', 2.0, 20.0, 60.0])
+```
+
+## What the proof establishes
+
+The saved proof is **checked**: the answer is recomputed from the sample
+with the same float operations.
+
+## Try it
+
+```sh
+node bin/eyemind.js examples/radioactive-decay-pl.pl
+node bin/eyemind.js --proof examples/radioactive-decay-pl.pl
+node bin/eyemind.js --check-proof examples/proof/radioactive-decay-pl.js examples/radioactive-decay-pl.pl
+```

@@ -1,0 +1,61 @@
+# Vector similarity
+
+*Tabled list folds give a dot product, lengths and a cosine similarity.*
+
+[vector-similarity-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/vector-similarity-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/vector-similarity-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/vector-similarity-pl.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/vector-similarity-pl.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=vector-similarity-pl)
+
+## The question
+
+How similar are the vectors (1, 2, 3) and (4, -5, 6)? What are their dot
+product, their lengths and the cosine of the angle between them?
+
+## What we tell eyemind
+
+`dot/3` and `sum_squares/2` fold two lists and one list recursively, and the
+cosine divides the dot product by the product of the lengths:
+
+```prolog
+dot([], [], 0.0).
+dot([A | As], [B | Bs], Dot) :-
+    Product is A * B,
+    dot(As, Bs, Rest),
+    Dot is Product + Rest.
+```
+
+## What eyemind concludes
+
+```text
+% Answer 1
+dotProduct(pair1, 12.0).
+
+% Answer 2
+normA(pair1, 3.7416573867739413).
+
+% Answer 3
+normB(pair1, 8.774964387392123).
+
+% Answer 4
+cosineSimilarity(pair1, 0.3654869423239036).
+```
+
+The dot product is 4 - 10 + 18 = 12, the lengths are sqrt(14) and sqrt(77),
+and the cosine similarity is about 0.365. A goal check confirms that
+`dot([1.0], [], 0.0)` fails: lists of unequal length have no dot product.
+
+```js
+struct('$pl:answer', 4, [0.3654869423239036])
+```
+
+## What the proof establishes
+
+The saved proof is **checked**: each fold replays its firing one coordinate at
+a time, from the demanded calls. The lengths come from the host's `pow`, which
+may differ in the last place on another implementation.
+
+## Try it
+
+```sh
+node bin/eyemind.js examples/vector-similarity-pl.pl
+node bin/eyemind.js --proof examples/vector-similarity-pl.pl
+node bin/eyemind.js --check-proof examples/proof/vector-similarity-pl.js examples/vector-similarity-pl.pl
+```

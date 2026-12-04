@@ -1,0 +1,68 @@
+# Declarative fault localization
+
+*Calling a faulty list-maximum rule on shorter lists finds the smallest call that goes wrong.*
+
+[declarative-fault-localization-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/declarative-fault-localization-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/declarative-fault-localization-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/declarative-fault-localization-pl.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/declarative-fault-localization-pl.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=declarative-fault-localization-pl)
+
+## The question
+
+A rule for the maximum of a list returns 1 for `[1, 5, 3]`. Where is the
+fault: in the base case, or in one of the recursive clauses, and on which
+smallest list does it first show? What does a corrected rule return?
+
+## Historical background
+
+Ehud Shapiro's *Algorithmic Program Debugging* (MIT Press, 1983) introduced
+debugging a logic program by asking whether the answers of its calls are
+correct, and descending into the subcalls of a wrong answer until a clause
+is found whose premises are right but whose conclusion is wrong. Here the
+same descent is written as goals: the base case answers correctly, the pair
+`[5, 3]` already answers wrongly from a correct subcall, so the fault is in
+the clause that handles a larger head.
+
+## What we tell eyemind
+
+The faulty rule has one clause for each comparison branch; the second keeps
+the smaller candidate:
+
+```prolog
+buggy_list_max([X], X).
+buggy_list_max([X | Rest], M) :- buggy_list_max(Rest, Before), X > Before, M = Before.
+buggy_list_max([X | Rest], X) :- buggy_list_max(Rest, Before), X =< Before.
+```
+
+`fixed_list_max/2` keeps `X` in that branch. Both are tabled, and
+`answer/4` calls the faulty rule on the list, its tail and its last element,
+and the corrected rule on the list.
+
+## What eyemind concludes
+
+```text
+% Answer 1
+answer(1, 3, 3, 5).
+```
+
+The faulty rule answers 1 for the list and 3 for `[5, 3]`, where 5 is
+right, while the base case `[3]` gives 3. The corrected rule answers 5. The
+goal checks confirm that `aggregate_all(max(Value), ...)` over the sample
+values agrees with it, that it handles a tie, and that it does not answer 1.
+
+The proof records each answer as a term, such as
+
+```js
+struct('$pl:answer', 1, [1, 3, 3, 5])
+```
+
+## What the proof establishes
+
+The saved proof is **checked**: each list call follows the clauses that
+answered it, the maximum rests on the complete listing of the sample values,
+and the negated check on the corrected rule having no answer 1.
+
+## Try it
+
+```sh
+node bin/eyemind.js examples/declarative-fault-localization-pl.pl
+node bin/eyemind.js --proof examples/declarative-fault-localization-pl.pl
+node bin/eyemind.js --check-proof examples/proof/declarative-fault-localization-pl.js examples/declarative-fault-localization-pl.pl
+```

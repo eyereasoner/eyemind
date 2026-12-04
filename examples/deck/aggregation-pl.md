@@ -1,0 +1,57 @@
+# Summarizing player scores
+
+*Count, sum, minimum and maximum aggregates, where a repeated fact counts once and equal scores of different players count apart.*
+
+[aggregation-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/aggregation-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/aggregation-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/aggregation-pl.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/aggregation-pl.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=aggregation-pl)
+
+## The question
+
+Milo, Luna and Rex are players, and every player is a team member. Milo
+scored 7, Luna 7 and Rex 10, and Luna's score is stated twice. How many
+players and team members are there, and what are the sum, the minimum and
+the maximum of the scores?
+
+## What we tell eyemind
+
+The facts list the players and scores, with `score(luna, 7)` twice, and a
+rule makes each player a team member. The queries are aggregates:
+
+```prolog
+?- aggregate_all(count, is_a(Subject, 'team-member'), Result).
+?- aggregate_all(sum(Value), score(Subject, Value), Result).
+```
+
+eyemind reads a program with set semantics, so the two `score(luna, 7)`
+facts are one fact. An aggregate ranges over the distinct solutions of its
+goal, `Subject` and `Value` together, so Milo's 7 and Luna's 7 are two
+solutions.
+
+## What eyemind concludes
+
+```text
+% Answer 3
+answer(3, [
+    binding("Result", 24)
+]).
+```
+
+The answers bind `Result` to 3 players, 3 team members, a sum of 24, a
+minimum of 7 and a maximum of 10, and the five goal checks confirm them.
+
+```js
+struct('$pl:answer', 3, [24])
+```
+
+## What the proof establishes
+
+The saved proof is **checked**: each aggregate rests on the complete listing
+of the solutions of its goal, the score facts and the team members the rule
+derived.
+
+## Try it
+
+```sh
+node bin/eyemind.js examples/aggregation-pl.pl
+node bin/eyemind.js --proof examples/aggregation-pl.pl
+node bin/eyemind.js --check-proof examples/proof/aggregation-pl.js examples/aggregation-pl.pl
+```

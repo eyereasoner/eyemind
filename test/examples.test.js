@@ -3,7 +3,7 @@
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { basename, join, relative } from 'node:path';
 import { checkProof, checkReport, publicReport, readTerms, run, write } from '../src/index.js';
-import { KINDS, artifactEncoding, artifactKinds, artifactPath, certify, cliOutput, loadExampleInputs, outputText, readManifest, sourceFiles } from '../tools/corpus.js';
+import { KINDS, artifactEncoding, artifactKinds, artifactPath, certify, cliOutput, exampleLimits, loadExampleInputs, outputText, readManifest, sourceFiles } from '../tools/corpus.js';
 import { ROOT, assert, cli } from './helpers.js';
 import { RDF_PROFILES } from '../src/formats.js';
 
@@ -38,13 +38,13 @@ function stateOf(entry) {
 
 function outputOf(entry) {
   const state = stateOf(entry);
-  state.output ??= run(state.program);
+  state.output ??= run(state.program, exampleLimits(state.loaded));
   return state.output;
 }
 
 function provedOf(entry) {
   const state = stateOf(entry);
-  state.proved ??= certify(entry, state.program, outputOf(entry));
+  state.proved ??= certify(entry, state.program, outputOf(entry), exampleLimits(state.loaded));
   return state.proved;
 }
 

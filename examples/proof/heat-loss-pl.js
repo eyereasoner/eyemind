@@ -1,0 +1,35 @@
+// Answers: each instance of a query() that holds.
+struct('$pl:answer', 1, ['wall1', 25.0])
+struct('$pl:answer', 2, ['wall1', 0.020833333333333332])
+struct('$pl:answer', 3, ['wall1', 1200.0])
+struct('$pl:answer', 4, ['wall1', 'high_heat_loss'])
+struct('$pl:check', 5)
+struct('$pl:check', 6)
+struct('$pl:check', 7)
+
+// Steps: each derived fact and what it rests on: the clause or control that
+// justifies it, the bindings and the goals it uses.
+step(temperature_difference('wall1', 25.0), clause(6), {Wall: 'wall1', Indoor: 21.0, Outdoor: -4.0, _0: 21.0, _1: -4.0, DeltaT: 25.0}, [wall('wall1', 'indoor_C', 21.0), wall('wall1', 'outdoor_C', -4.0), once(or(and(is_number(21.0), unify(21.0, 21.0)), struct('$pl:eval', 21.0, 21.0))), once(or(and(is_number(-4.0), unify(-4.0, -4.0)), struct('$pl:eval', -4.0, -4.0))), is(25.0, sub(21.0, -4.0))])
+step(thermal_resistance('wall1', 0.020833333333333332), clause(7), {Wall: 'wall1', Thickness: 0.2, Conductivity: 0.8, Area: 12.0, _0: 0.8, _1: 12.0, Conductance: 9.600000000000001, _2: 0.2, _3: 9.600000000000001, Resistance: 0.020833333333333332}, [wall('wall1', 'thickness_m', 0.2), wall('wall1', 'conductivity_W_mK', 0.8), wall('wall1', 'area_m2', 12.0), once(or(and(is_number(0.8), unify(0.8, 0.8)), struct('$pl:eval', 0.8, 0.8))), once(or(and(is_number(12.0), unify(12.0, 12.0)), struct('$pl:eval', 12.0, 12.0))), is(9.600000000000001, mul(0.8, 12.0)), once(or(and(is_number(0.2), unify(0.2, 0.2)), struct('$pl:eval', 0.2, 0.2))), once(or(and(is_number(9.600000000000001), unify(9.600000000000001, 9.600000000000001)), struct('$pl:eval', 9.600000000000001, 9.600000000000001))), is(0.020833333333333332, div(0.2, 9.600000000000001))])
+step(heat_loss('wall1', 1200.0), clause(8), {Wall: 'wall1', DeltaT: 25.0, Resistance: 0.020833333333333332, _0: 25.0, _1: 0.020833333333333332, HeatLoss: 1200.0}, [temperature_difference('wall1', 25.0), thermal_resistance('wall1', 0.020833333333333332), once(or(and(is_number(25.0), unify(25.0, 25.0)), struct('$pl:eval', 25.0, 25.0))), once(or(and(is_number(0.020833333333333332), unify(0.020833333333333332, 0.020833333333333332)), struct('$pl:eval', 0.020833333333333332, 0.020833333333333332))), is(1200.0, div(25.0, 0.020833333333333332))])
+step(status('wall1', 'high_heat_loss'), clause(10), {Wall: 'wall1', HeatLoss: 1200.0, _0: 1200.0}, [heat_loss('wall1', 1200.0), once(or(and(is_number(1200.0), unify(1200.0, 1200.0)), struct('$pl:eval', 1200.0, 1200.0))), gt(1200.0, 1000.0)])
+
+// Certificate: the derived facts and every answer of each call the questions make.
+derived(temperature_difference(A, B), [temperature_difference('wall1', 25.0)])
+derived(thermal_resistance(A, B), [thermal_resistance('wall1', 0.020833333333333332)])
+derived(heat_loss(A, B), [heat_loss('wall1', 1200.0)])
+derived(status(A, B), [status('wall1', 'high_heat_loss')])
+called(struct('$pl:answer', 1, [A, B]), [struct('$pl:answer', 1, ['wall1', 25.0])])
+called(temperature_difference(C, D), [temperature_difference('wall1', 25.0)])
+called(struct('$pl:answer', 2, [E, F]), [struct('$pl:answer', 2, ['wall1', 0.020833333333333332])])
+called(thermal_resistance(G, H), [thermal_resistance('wall1', 0.020833333333333332)])
+called(struct('$pl:answer', 3, [I, J]), [struct('$pl:answer', 3, ['wall1', 1200.0])])
+called(heat_loss(K, L), [heat_loss('wall1', 1200.0)])
+called(thermal_resistance('wall1', M), [thermal_resistance('wall1', 0.020833333333333332)])
+called(struct('$pl:answer', 4, [N, O]), [struct('$pl:answer', 4, ['wall1', 'high_heat_loss'])])
+called(status(P, Q), [status('wall1', 'high_heat_loss')])
+called(struct('$pl:check', 5), [struct('$pl:check', 5)])
+called(temperature_difference('wall1', 25.0), [temperature_difference('wall1', 25.0)])
+called(struct('$pl:check', 6), [struct('$pl:check', 6)])
+called(heat_loss('wall1', R), [heat_loss('wall1', 1200.0)])
+called(struct('$pl:check', 7), [struct('$pl:check', 7)])

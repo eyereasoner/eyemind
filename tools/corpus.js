@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { basename, dirname, extname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { checkReport, run } from '../src/index.js';
+import { COMPILED_LIMITS } from '../src/engine.js';
 import { RDF_PROFILES, defaultFormat, loadInputs, writeConclusions } from '../src/formats.js';
 import { nodeIO } from '../src/node.js';
 import { main } from '../src/cli.js';
@@ -77,10 +78,14 @@ export function loadExampleInputs(entry) {
 export const loadExample = (entry) => loadExampleInputs(entry).program;
 export const outputText = (loaded, result) => writeConclusions(loaded, result, { format: defaultFormat(loaded.kind) }) ?? result.stdout;
 
+// The bounds a run of an example has, as on the command line: compiled
+// inputs other than Logical English and Logisch Nederlands have larger ones.
+export const exampleLimits = (loaded) => (['js', 'le', 'ln'].includes(loaded.kind) ? {} : COMPILED_LIMITS);
+
 // A certified run holds a proof that checks and agrees with the plain run.
-export function certify(entry, program, output) {
+export function certify(entry, program, output, limits = {}) {
   const { name } = entry;
-  const proved = run(program, { proof: true });
+  const proved = run(program, { ...limits, proof: true });
   const report = proved.proofReport;
   if (!report || !report.valid) throw new Error(`${name}: no valid proof`);
   if (output.haltCode !== (entry.halt_code ?? null) || proved.haltCode !== output.haltCode) {
@@ -113,7 +118,8 @@ export function evaluate(entry) {
   if (artifactKinds(entry).length === 1) return { output: cliOutput(entry) };
   const loaded = loadExampleInputs(entry);
   const { program } = loaded;
-  const output = run(program);
-  const proved = certify(entry, program, output);
+  const limits = exampleLimits(loaded);
+  const output = run(program, limits);
+  const proved = certify(entry, program, output, limits);
   return { output: outputText(loaded, output), proof: proved.proof, check: checkReport(proved.proofReport) };
 }
