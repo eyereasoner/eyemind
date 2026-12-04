@@ -1,12 +1,12 @@
 {
   "notation3tests": {
     "source": "https://codeberg.org/phochste/notation3tests",
-    "revision": "b260849df351f0f948cb63dd845e1124c85bdb6b",
+    "revision": "1b1a02ecf7ba6f9c180d4c2b6c614fc7ad5ee6e2",
     "cases": 1163
   },
   "rdf": {
     "source": "https://github.com/w3c/rdf-tests",
-    "revision": "c68f23406f98e880073304552177a43836735e63",
+    "revision": "5d724d7c47aa213e62d396e914093b80c734fb34",
     "manifests": [
       "https://w3c.github.io/rdf-tests/rdf/rdf11/rdf-n-triples/manifest.ttl",
       "https://w3c.github.io/rdf-tests/rdf/rdf12/rdf-n-triples/syntax/manifest.ttl",
@@ -29,13 +29,13 @@
   },
   "srl": {
     "source": "https://github.com/w3c/data-shapes",
-    "revision": "0d4b2d0bb12fffa152a47f3a052dbef683768038",
+    "revision": "bdfb636fc09d2e8c6de37a27962a78e6845b2486",
     "path": "shacl12-test-suite/tests/sparql-rl",
     "cases": 367
   },
   "shacl": {
     "source": "https://github.com/w3c/data-shapes",
-    "revision": "0d4b2d0bb12fffa152a47f3a052dbef683768038",
+    "revision": "bdfb636fc09d2e8c6de37a27962a78e6845b2486",
     "path": "shacl12-test-suite/tests",
     "manifest": "https://w3c.github.io/data-shapes/shacl12-test-suite/tests/manifest.ttl",
     "cases": 609
@@ -49,7 +49,7 @@
   },
   "le": {
     "source": "https://github.com/LogicalContractsOrg/LogicalEnglish2",
-    "revision": "c33d4718b5b2b2a8c0d20ce09fad26740ce17ac1",
+    "revision": "fa008dbabecf37327b205db1f2af1c73829cddb0",
     "path": "examples/moreExamples",
     "cases": 81
   },
@@ -76,7 +76,7 @@
   },
   "sparql": {
     "source": "https://github.com/w3c/rdf-tests",
-    "revision": "c68f23406f98e880073304552177a43836735e63",
+    "revision": "5d724d7c47aa213e62d396e914093b80c734fb34",
     "manifests": [
       "https://w3c.github.io/rdf-tests/sparql/sparql10/basic/manifest.ttl",
       "https://w3c.github.io/rdf-tests/sparql/sparql10/triple-match/manifest.ttl",
