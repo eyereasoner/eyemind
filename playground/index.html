@@ -102,7 +102,7 @@
       .t-number { color: #9a5200; }
       .t-brace { color: var(--accent); }
       .t-punct { color: var(--muted); }
-      .messages { margin: 0.85rem 0 0; max-height: 18rem; padding: 0.75rem; border-radius: 0.5rem; background: #fef2f2; color: #991b1b; font-size: 0.82rem; line-height: 1.45; white-space: pre-wrap; overflow: auto; overflow-wrap: anywhere; }
+      .messages { flex: 1 1 100%; min-width: 0; margin: 0; max-height: min(10rem, 25vh); padding: 0.75rem; border-radius: 0.5rem; background: #fef2f2; color: #991b1b; font-size: 0.82rem; line-height: 1.45; white-space: pre-wrap; overflow: auto; overflow-wrap: anywhere; }
       .run-toolbar { grid-area: actions; align-self: stretch; position: sticky; top: 0; z-index: 10; display: flex; align-items: center; align-content: start; flex-wrap: wrap; gap: 0.6rem 1.25rem; box-shadow: 0 3px 8px #1118270a; }
       .run-toolbar .status { flex: 1 1 12rem; min-width: 0; margin: 0; overflow-wrap: anywhere; }
       .run-toolbar #share-status { flex-basis: 100%; }
@@ -182,6 +182,7 @@
           <button id="create-gist-share" type="button" title="Upload the current inputs, proof, and options to an unlisted GitHub Gist and copy a short link.">Create Gist share</button>
         </div>
         <p id="status" class="status" role="status">Loading eyemind…</p>
+        <pre id="messages" class="messages" aria-label="Command messages" hidden></pre>
         <p id="share-status" class="status" role="status" hidden></p>
         <label id="share-result" class="field share-result" hidden><span>Share link</span><input id="share-url" type="text" readonly spellcheck="false" /></label>
       </section>
@@ -240,7 +241,6 @@
         <div class="card output-card">
           <div class="panel-heading"><h2>Output</h2><button id="save-output" class="secondary" type="button" disabled>Save output</button></div>
           <textarea id="output" spellcheck="false" aria-label="Command output"></textarea>
-          <pre id="messages" class="messages" aria-label="Command messages" hidden></pre>
         </div>
       </div>
     </main>
@@ -260,6 +260,16 @@
         /(?<brace>[[\]{}])/,
         /(?<punct>[(),;.]|\.\.\.)/,
       ].map((part) => part.source).join('|'), 'g');
+      const plTokens = new RegExp([
+        /(?<comment>%[^\n]*|\/\*[\s\S]*?(?:\*\/|$))/,
+        /(?<string>'(?:[^'\\]|\\[\s\S]|'')*'?|"(?:[^"\\]|\\[\s\S]|"")*"?)/,
+        /(?<number>\b\d+(?:\.\d+)?(?:[eE][+-]?\d+)?\b)/,
+        /(?<variable>\b[A-Z_][A-Za-z0-9_]*\b)/,
+        /(?<keyword>:-|\?-|\\\+|\\=|=:=|=\\=|=\.\.|@=<|@>=|@<|@>|=<|>=|\/\/|\/\\|\\\/|\*\*|<<|>>|[+*/^=<>\\-]|\b(?:table|is|xor|div|rem|mod|aggregate_all|fresh|why|check)\b)/,
+        /(?<name>\b[a-z][A-Za-z0-9_]*\b)/,
+        /(?<brace>[[\]])/,
+        /(?<punct>[(),.|])/,
+      ].map((part) => part.source).join('|'), 'g');
       const tokenClasses = { comment: 't-comment', string: 't-string', number: 't-number', variable: 't-var',
         keyword: 't-keyword', name: 't-iri', brace: 't-brace', punct: 't-punct' };
       // Coloring a very large document would stall typing; it is shown plain.
@@ -269,11 +279,9 @@
         return text.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
       }
 
-      /** Programs, proofs and reports share one lexical coloring. The text
-          from marked[0] to marked[1], the line an error names, is wrapped in
-          marks, piece by piece, so a token that runs past the line stays
-          whole. */
-      function highlight(text, marked = null, colored = true) {
+      /** Wrap the line an error names in marks, retaining the color of tokens
+          that extend beyond the line. */
+      function highlight(text, marked, tokens) {
         let html = '';
         let at = 0;
         const wrap = (piece, kind) => (!piece ? '' : kind ? `<span class="${kind}">${escapeHtml(piece)}</span>` : escapeHtml(piece));
@@ -286,8 +294,8 @@
           const to = Math.min(marked[1] - offset, piece.length);
           html += wrap(piece.slice(0, from), kind) + `<mark class="error-line">${wrap(piece.slice(from, to), kind)}</mark>` + wrap(piece.slice(to), kind);
         };
-        if (colored) {
-          for (const match of text.matchAll(jsTokens)) {
+        if (tokens) {
+          for (const match of text.matchAll(tokens)) {
             const [kind] = Object.entries(match.groups).find(([, value]) => value !== undefined);
             emit(text.slice(at, match.index), null, at);
             emit(match[0], tokenClasses[kind], match.index);
@@ -310,8 +318,6 @@
         return [start, end < 0 ? text.length : end];
       }
 
-      // The subset of an editor the page uses: value, change events, a
-      // read-only switch, and whether to color its text.
       function createEditor(textarea, { label, readOnly = false } = {}) {
         const frame = document.createElement('div');
         frame.className = 'editor';
@@ -327,7 +333,7 @@
         textarea.readOnly = readOnly;
         if (label) textarea.setAttribute('aria-label', label);
         const listeners = [];
-        let colored = true;
+        let tokens = jsTokens;
         let pending = [];
         let frameRequested = false;
         let markedLine = null;
@@ -336,9 +342,10 @@
           if (pending.length) { textarea.value += pending.join(''); pending = []; }
           const text = textarea.value;
           const marked = markedLine === null ? null : lineRange(text, markedLine);
+          const coloring = text.length <= maxHighlighted ? tokens : null;
           // A trailing space keeps a final empty line as tall as the textarea's.
-          if (marked !== null || (colored && text.length <= maxHighlighted)) {
-            layer.innerHTML = highlight(text, marked, colored && text.length <= maxHighlighted) + ' ';
+          if (marked !== null || coloring) {
+            layer.innerHTML = highlight(text, marked, coloring) + ' ';
           } else layer.textContent = text + ' ';
           placeBar();
         }
@@ -362,8 +369,9 @@
         paint();
         return {
           getValue: () => { if (pending.length) paint(); return textarea.value; },
-          setValue(text) {
+          setValue(text, syntax = tokens) {
             pending = [];
+            tokens = syntax;
             textarea.value = text;
             paint();
             for (const listener of listeners) listener();
@@ -375,10 +383,7 @@
           on(event, listener) { if (event === 'change') listeners.push(listener); },
           // Mark line n (from 1) as the one an error names, or no line.
           markLine(n) { markedLine = n; paint(); },
-          setOption(name, value) {
-            if (name === 'readOnly') textarea.readOnly = value;
-            if (name === 'colored') { colored = value; paint(); }
-          },
+          setReadOnly(value) { textarea.readOnly = value; },
         };
       }
 
@@ -428,7 +433,7 @@
       function showSource() {
         const wasRestoring = restoring;
         restoring = true;
-        input.setValue(source.text);
+        input.setValue(source.text, /\.pl$/i.test(source.name.trim()) ? plTokens : jsTokens);
         byId('input-source').textContent = [source.name, ...(source.companions ?? []).map((file) => file.name)].join(' + ');
         byId('input-source').hidden = source.name === '-';
         const entry = exampleNamed(byId('examples').value);
@@ -505,8 +510,8 @@
         }
         byId('stop').disabled = !value;
         byId('save-output').disabled = !output.getValue();
-        input.setOption('readOnly', value);
-        proof.setOption('readOnly', value);
+        input.setReadOnly(value);
+        proof.setReadOnly(value);
         updateShareButtons();
         updateOptions();
       }
@@ -784,35 +789,39 @@
           if (!byId(id).checkValidity()) { byId(id).reportValidity(); return; }
         }
         setBusy(true);
+        const name = source.name.trim() || '-';
+        const mode = byId('mode').value;
+        const defaultOutput = mode === '' && !byId('goal').value.trim();
+        const answerFormat = defaultOutput ? name.match(/\.(le|ln|pl)$/i)?.[1].toLowerCase() : undefined;
+        const jsonReport = byId('json').checked && ['--check-proof', '--prove-and-check'].includes(mode);
+        const messages = byId('messages');
         outputName = args.includes('--proof') || args.includes('-p') ? 'proof.js' : 'output.js';
-        output.setValue('');
+        output.setValue('', answerFormat === 'pl' ? plTokens : jsonReport ? null : jsTokens);
         input.markLine(null);
-        output.setOption('colored', !byId('json').checked || !['--check-proof', '--prove-and-check'].includes(byId('mode').value));
-        byId('messages').hidden = true;
-        byId('messages').textContent = '';
+        messages.hidden = true;
+        messages.textContent = '';
         const started = performance.now();
         setStatus('Running…');
         try {
           await ensureWorker();
-          const name = source.name.trim() || '-';
           const files = [[name, source.text], ...(source.companions ?? []).map((file) => [file.name, file.text]), [proofName, proof.getValue()]];
           const report = await new Promise((resolve, reject) => { finishRun = resolve; failRun = reject; worker.postMessage({ args, files }); });
           if ((logicFlags.some((id) => byId(id).checked) || /\.(ttl|srl)$/i.test(name)) && /^PREFIX /m.test(output.getValue())) outputName = 'output.ttl';
-          const controlled = name.match(/\.(le|ln|pl)$/i);
-          if (controlled && byId('mode').value === '' && !byId('goal').value.trim()) outputName = `output.${controlled[1].toLowerCase()}`;
+          if (answerFormat) outputName = `output.${answerFormat}`;
           // A SPARQL query writes its results as SPARQL JSON, or Turtle for CONSTRUCT.
-          if (/\.rq$/i.test(name) && byId('mode').value === '' && !byId('goal').value.trim()) outputName = /^\{/.test(output.getValue()) ? 'output.srj' : 'output.ttl';
+          if (defaultOutput && /\.rq$/i.test(name)) outputName = /^\{/.test(output.getValue()) ? 'output.srj' : 'output.ttl';
           if (/\.ru$/i.test(name) && report.exitCode === 0) outputName = 'output.trig';
-          if (byId('mode').value === '--explain') outputName = 'explanation.txt';
-          byId('messages').textContent = report.stderr;
-          byId('messages').hidden = !report.stderr;
+          if (mode === '--explain') outputName = 'explanation.txt';
+          messages.textContent = report.stderr;
+          messages.hidden = !report.stderr;
           // An error in the program names its line: mark it in the input.
           const failedLine = report.stderr.replace(`eyemind: ${name}: `, 'eyemind: ').match(/^eyemind: line (\d+):/m);
           if (failedLine && report.exitCode !== 0) input.markLine(Number(failedLine[1]));
           const verdict = report.exitCode === 0 ? 'Done' : report.exitCode === 65 ? 'Contradiction' :
             report.exitCode === 2 ? 'Proof not valid' : 'Failed';
           setStatus(`${verdict} · exit ${report.exitCode} · ${((performance.now() - started) / 1000).toFixed(2)} s`, report.exitCode === 0 ? 'ok' : 'error');
-          revealPanel(document.querySelector('.output-card'));
+          if (report.exitCode !== 0 && report.stderr && !output.getValue()) messages.scrollIntoView({ block: 'nearest' });
+          else revealPanel(document.querySelector('.output-card'));
         } catch (error) {
           setStatus(error.message, error.message === 'Stopped.' ? '' : 'error');
         } finally { setBusy(false); }

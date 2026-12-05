@@ -301,9 +301,34 @@ export const tests = [
       document.getElementById('save-output').click();
     })()`);
     assert.equal(await page.evaluate('window.savedFilename'), 'output.pl');
+    assert.equal(await page.evaluate("document.querySelector('.output-card .t-comment').textContent"), '% Answer 1');
     await p.select('mode', '--prove-and-check');
     await p.run();
     assert.match(await p.output(), /verdict\('checked'\)/);
+    assert.match(await page.evaluate("document.querySelector('.output-card .t-comment').textContent"), /^\/\//);
+  }],
+
+  ['the Prolog editor colors its comments, quotes, variables and operators', async (page, base) => {
+    const p = driver(page);
+    await p.open(`${base}#example=socrates-pl`);
+    const source = String.raw`% comment with :- and uppercase Name
+/* comment with ?- */
+fact('it''s 50%', "a""b\"c").
+mortal(Person) :- human(Person), \+ immortal(Person).
+?- Value is 6 // 2, _Result = -1.5e+2.
+`;
+    await p.type('input', source);
+    const tokens = await page.evaluate(`(() => {
+      const layer = document.querySelector('.input-card .highlight');
+      return [...layer.querySelectorAll('span')].map((span) => [span.className, span.textContent]);
+    })()`);
+    for (const token of [
+      ['t-comment', '% comment with :- and uppercase Name'], ['t-comment', '/* comment with ?- */'],
+      ['t-iri', 'fact'], ['t-string', "'it''s 50%'"], ['t-string', String.raw`"a""b\"c"`],
+      ['t-var', 'Person'], ['t-var', '_Result'], ['t-number', '1.5e+2'],
+      ['t-keyword', ':-'], ['t-keyword', '\\+'], ['t-keyword', '?-'], ['t-keyword', 'is'], ['t-keyword', '//'],
+    ]) assert.ok(tokens.some(([kind, text]) => kind === token[0] && text === token[1]), JSON.stringify(token));
+    assert.equal(await page.evaluate("document.querySelector('.input-card .highlight').textContent"), source + ' ');
   }],
 
   ['Logical English examples download LE conclusions and keep JavaScript proofs', async (page, base) => {
@@ -691,6 +716,34 @@ query(or(q(X), r(X)))`);
     assert.match(await p.status(), /^Done · exit 0/);
     assert.match(await p.output(), /verdict\('checked'\)/);
     await p.select('mode', '');
+  }],
+
+  ['a shared Prolog run shows its error by Run on desktop and phone', async (page, base) => {
+    const p = driver(page);
+    const name = 'examples/socrates-pl.pl';
+    const source = { name, text: readFileSync(new URL(`../${name}`, import.meta.url), 'utf8') };
+    const snapshot = { v: 1, source, mode: '--explain', example: 'socrates-pl' };
+    const state = Buffer.from(JSON.stringify(snapshot)).toString('base64url');
+    for (const [width, mobile] of [[1280, false], [390, true]]) {
+      await p.open(`${base}#state=j.${state}`, width, mobile);
+      assert.equal(await page.evaluate("document.querySelector('.input-card .t-comment')?.textContent"),
+        '% Socrates is human, and every human is mortal.');
+      const top = await page.evaluate('scrollY');
+      await p.run();
+      assert.match(await p.status(), /^Failed · exit 1/);
+      assert.match(await p.messages(), /^eyemind: --explain explains the answers of Logical English/);
+      const visible = await page.evaluate(`(() => {
+        const messages = document.getElementById('messages');
+        const { top, bottom } = messages.getBoundingClientRect();
+        return messages.closest('.run-toolbar') && !messages.hidden && top >= 0 && bottom <= innerHeight;
+      })()`);
+      assert.ok(visible, `run diagnostic is outside the viewport at ${width}px`);
+      assert.equal(await page.evaluate('scrollY'), top);
+      await p.select('mode', '');
+      await p.run();
+      assert.match(await p.status(), /^Done · exit 0/);
+      assert.ok(await page.evaluate("document.getElementById('messages').hidden"));
+    }
   }],
 
   ['syntax and execution errors mark their lines and editing clears them', async (page, base) => {
