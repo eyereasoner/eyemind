@@ -270,10 +270,45 @@
         /(?<brace>[[\]])/,
         /(?<punct>[(),.|])/,
       ].map((part) => part.source).join('|'), 'g');
-      const tokenClasses = { comment: 't-comment', string: 't-string', number: 't-number', variable: 't-var',
-        keyword: 't-keyword', name: 't-iri', brace: 't-brace', punct: 't-punct' };
+      // Following Patrick Hochstenbach's LE Vim highlighting, distinguish
+      // section headings, template places and rule phrases from prose.
+      // https://codeberg.org/phochste/logical_english#vim
+      const leSections = [
+        /the[ \t]+(?:templates|predicates|functions|prefixes|rdf[ \t]+properties|constants)[ \t]+are(?=[ \t]*:)/,
+        /the[ \t]+(?:ontology|target[ \t]+language)[ \t]+is\b|the[ \t]+knowledge[ \t]+base\b/,
+        /the[ \t]+contract(?=[ \t]+\S[^:\n]*?\bstates[ \t]+that[ \t]*:)/,
+        /(?:query|scenario|section|rule)(?=[ \t]+\S[^:\n]*:)/,
+      ].map((part) => part.source).join('|');
+      const leWords = [
+        /(?:it\s+is\s+)?not\s+the\s+case\s+that|it\s+is\s+the\s+case\s+that|for\s+all\s+cases\s+in\s+which/,
+        /for\s+which|such\s+that|according\s+to|at\s+least\s+one\s+of|(?:any|all)\s+of/,
+        /is\s+the\s+(?:sum|count|average|min|minimum|max|maximum|list)\s+of\s+each|is\s+a\s+collection\s+of/,
+        /if|and|or|either|where|which|who|what|when|true|false/,
+      ].map((part) => part.source).join('|');
+      const leTokens = new RegExp([
+        /(?<comment>[%#][^\n]*|\/\*[\s\S]*?(?:\*\/|(?![\s\S])))/,
+        /(?<string>"(?:[^"\\\n]|\\.)*"?|(?!(?<=\S)'s(?![\p{L}\p{N}_']))'(?:[^'\\\n]|\\.)*'?)/,
+        /(?<name>(?:https?|ftp):\/\/\S*[^\s.,;:]|[a-z][\w-]*:[\p{L}\p{N}_](?:[\p{L}\p{N}_.-]*[\p{L}\p{N}_-])?)/,
+        /(?<date>\d{4}-\d{2}-\d{2}(?:[t:]\d{2}(?::\d{2}){1,2}(?:\.\d+)?(?:z|[+-]\d{2}:\d{2})?)?(?![\p{L}\p{N}_]))/,
+        /(?<number>^[ \t]*\d+(?:\.\d+)*\.(?=[ \t]*\p{L})|-?(?:(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?(?![\p{L}\p{N}_]))/,
+        /(?<variable>\*[\p{L}_][\p{L}\p{N}_'’\-]*(?:[ \t]+[\p{L}_][\p{L}\p{N}_'’\-]*)*\*)/,
+        new RegExp(String.raw`(?<keyword>^[ \t]*(?:${leSections})|(?:${leWords})(?![\p{L}\p{N}_]|[-'’][\p{L}\p{N}_])|(?:includes|states[ \t]+that|is)(?=[ \t]*:))`),
+        /(?<operator>\\==|>=|=<|<=|==|!=|\\=|\/\/|[+*/^=<>-])/,
+        /(?<brace>[[\]{}()])/,
+        /(?<punct>[.,;:])/,
+        // Consume names and prose whole, so their hyphens and apostrophes
+        // cannot start operators, keywords or strings.
+        /(?<plain>(?:\p{N}+\p{L}|[\p{L}_])[\p{L}\p{N}_]*(?:[-'’][\p{L}\p{N}_]+)*|['’]s(?![\p{L}\p{N}_]))/,
+      ].map((part) => part.source).join('|'), 'gimu');
+      const tokenClasses = { comment: 't-comment', string: 't-string', number: 't-number', date: 't-number', variable: 't-var',
+        keyword: 't-keyword', operator: 't-keyword', name: 't-iri', brace: 't-brace', punct: 't-punct' };
       // Coloring a very large document would stall typing; it is shown plain.
       const maxHighlighted = 200000;
+
+      function tokensForFile(name) {
+        const filename = name.trim().toLowerCase();
+        return filename.endsWith('.le') ? leTokens : filename.endsWith('.pl') ? plTokens : jsTokens;
+      }
 
       function escapeHtml(text) {
         return text.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
@@ -433,7 +468,7 @@
       function showSource() {
         const wasRestoring = restoring;
         restoring = true;
-        input.setValue(source.text, /\.pl$/i.test(source.name.trim()) ? plTokens : jsTokens);
+        input.setValue(source.text, tokensForFile(source.name));
         byId('input-source').textContent = [source.name, ...(source.companions ?? []).map((file) => file.name)].join(' + ');
         byId('input-source').hidden = source.name === '-';
         const entry = exampleNamed(byId('examples').value);
@@ -796,7 +831,7 @@
         const jsonReport = byId('json').checked && ['--check-proof', '--prove-and-check'].includes(mode);
         const messages = byId('messages');
         outputName = args.includes('--proof') || args.includes('-p') ? 'proof.js' : 'output.js';
-        output.setValue('', answerFormat === 'pl' ? plTokens : jsonReport ? null : jsTokens);
+        output.setValue('', jsonReport ? null : tokensForFile(answerFormat ? 'output.' + answerFormat : outputName));
         input.markLine(null);
         messages.hidden = true;
         messages.textContent = '';

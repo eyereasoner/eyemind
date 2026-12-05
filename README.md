@@ -447,6 +447,15 @@ mortal(socrates).
 check_result(2, true).
 ```
 
+Use `aggregate_all(list(T), Goal, List)` to collect a list in a `.pl` program.
+It collects one item per distinct tuple of the goal's local variables, in
+unspecified order. For example, given `score(ana, 5)` and `score(ben, 5)`,
+`aggregate_all(list(Value), score(Person, Value), Values)` gives `[5, 5]`.
+Another derivation of `score(ana, 5)` adds no item. In Logic Script,
+`findall/3` and `findall_sorted/3` collect each search solution, including
+repeated derivations. The former uses search order and the latter uses term
+order. [Prolog aggregates](https://eyereasoner.github.io/eyemind/PL-SPEC#aggregates) · [Logic Script controls](https://eyereasoner.github.io/eyemind/LS-SPEC#42-controls)
+
 A rule that binds its head from its body normally runs forward. Unit
 clauses with variables, rules that need the caller's bindings, and ordinary
 rules of predicates declared with `:- table name/arity.` run on demand.

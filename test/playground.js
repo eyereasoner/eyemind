@@ -331,6 +331,50 @@ mortal(Person) :- human(Person), \+ immortal(Person).
     assert.equal(await page.evaluate("document.querySelector('.input-card .highlight').textContent"), source + ' ');
   }],
 
+  ['the Logical English editor colors headings, template places and rule phrases', async (page, base) => {
+    const p = driver(page);
+    const source = String.raw`% comment with if and *a person*
+# another comment
+/* comment across
+   two lines */
+THE TEMPLATES ARE:
+    the *a person's full name* is *a name*.
+
+the knowledge base people includes:
+Jean-Luc's name is ['Jean', 'Luc', "a \"name\" # still quoted"].
+A date is 2026-03-04.
+A time is 2026-03-04T12:30:18+01:00.
+A page is https://example.org/a#part.
+A number is 1,000.25e-2.
+the *person*'s record exists IF:
+1. it is not the case that the person is absent.
+A number is 2 * the number * 3.
+
+query names is:
+    which person is Jean-Luc.
+`;
+    for (const [width, mobile] of [[1280, false], [390, true]]) {
+      await p.open(`${base}#example=socrates-le`, width, mobile);
+      await p.type('input', source);
+      const { text, tokens } = await page.evaluate(`(() => {
+        const layer = document.querySelector('.input-card .highlight');
+        return { text: layer.textContent, tokens: [...layer.querySelectorAll('span')].map((span) => [span.className, span.textContent]) };
+      })()`);
+      assert.equal(text, source + ' ');
+      for (const token of [
+        ['t-comment', '% comment with if and *a person*'], ['t-comment', '# another comment'], ['t-comment', '/* comment across\n   two lines */'],
+        ['t-keyword', 'THE TEMPLATES ARE'], ['t-keyword', 'the knowledge base'], ['t-keyword', 'includes'], ['t-keyword', 'query'],
+        ['t-keyword', 'IF'], ['t-keyword', 'it is not the case that'], ['t-keyword', 'which'], ['t-keyword', '*'],
+        ['t-var', "*a person's full name*"], ['t-var', '*a name*'], ['t-var', '*person*'],
+        ['t-string', "'Jean'"], ['t-string', "'Luc'"], ['t-string', String.raw`"a \"name\" # still quoted"`],
+        ['t-number', '2026-03-04'], ['t-number', '2026-03-04T12:30:18+01:00'], ['t-number', '1,000.25e-2'], ['t-number', '1.'],
+        ['t-iri', 'https://example.org/a#part'], ['t-brace', '['], ['t-punct', '.'],
+      ]) assert.ok(tokens.some(([kind, text]) => kind === token[0] && text === token[1]), JSON.stringify(token));
+      assert.equal(tokens.filter(([kind]) => kind === 't-string').length, 3);
+      assert.ok(!tokens.some(([, text]) => text.includes('Jean-Luc') || text === '* the number *'));
+    }
+  }],
+
   ['Logical English examples download LE conclusions and keep JavaScript proofs', async (page, base) => {
     const p = driver(page);
     for (const name of ['socrates-le', 'british-citizenship-le', 'breach-notification-le', 'shortest-path-le', 'river-crossing-le']) {
@@ -339,6 +383,7 @@ mortal(Person) :- human(Person), \+ immortal(Person).
       assert.match(await p.status(), /^Done · exit 0/);
       assert.equal(await p.output(), readFileSync(new URL(`../examples/output/${name}.le`, import.meta.url), 'utf8'));
     }
+    await p.until("document.querySelector('.output-card .t-comment')?.textContent.startsWith('%')", 'LE answer coloring');
     // The river crossing's lists appear in its LE answers and JavaScript proof.
     await page.evaluate(`(() => {
       HTMLAnchorElement.prototype.click = function () { window.savedFilename = this.download; };
@@ -349,6 +394,7 @@ mortal(Person) :- human(Person), \+ immortal(Person).
     await p.run();
     const proof = await p.output();
     assert.match(proof, /^called\(/m);
+    await p.until("document.querySelector('.output-card .t-comment')?.textContent.startsWith('//')", 'JavaScript proof coloring');
     await page.evaluate("document.getElementById('save-output').click()");
     assert.equal(await page.evaluate('window.savedFilename'), 'proof.js');
     await p.select('mode', '--check-proof');
