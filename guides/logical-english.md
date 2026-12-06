@@ -72,9 +72,9 @@ Dutch documents used the extension `.ln` before they joined the others; eyemind
 now refuses a `.ln` file and says to rename it to `.le` and start it with
 `de doeltaal is: prolog.`
 
-## A case in Dutch: mobility dossiers
+## A case in Dutch: mobiliteitsdossiers
 
-The [mobility dossiers](https://eyereasoner.github.io/eyemind/examples/deck/mobiliteitsdossiers-le)
+The [mobiliteitsdossiers](https://eyereasoner.github.io/eyemind/examples/deck/mobiliteitsdossiers-le)
 example assesses fictional dossiers for two provisions, a reserved parking
 space and an EU disability card, with one set of rules. Each provision states
 which parts of an assessment count and the minimum score of each, so another
@@ -341,8 +341,8 @@ the [diamond property](https://eyereasoner.github.io/eyemind/examples/deck/diamo
 [river-crossing plans](https://eyereasoner.github.io/eyemind/examples/deck/river-crossing-le).
 
 The Dutch examples include
-[mobility dossiers](https://eyereasoner.github.io/eyemind/examples/deck/mobiliteitsdossiers-le),
-which the Dutch book follows from score to checked proof, and legal cases:
+[mobiliteitsdossiers](https://eyereasoner.github.io/eyemind/examples/deck/mobiliteitsdossiers-le),
+which [the case above](#a-case-in-dutch-mobiliteitsdossiers) follows from score to checked proof, and legal cases:
 [the objection period](https://eyereasoner.github.io/eyemind/examples/deck/bezwaartermijn-le),
 which chooses the version of the rules for each reference date,
 [social assistance in Diemen](https://eyereasoner.github.io/eyemind/examples/deck/bijstand-diemen-le)

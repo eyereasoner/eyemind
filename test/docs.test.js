@@ -155,7 +155,7 @@ export const tests = {
 
   'the Dutch case of the Logical English guide quotes its rule and checked explanation'() {
     const demo = 'examples/mobiliteitsdossiers-le.le';
-    const [rule, explanation] = blocks('guides/logical-english.md', '## A case in Dutch: mobility dossiers', 'text');
+    const [rule, explanation] = blocks('guides/logical-english.md', '## A case in Dutch: mobiliteitsdossiers', 'text');
     assert.ok(document(demo).includes(rule));
     const explained = cli(['--explain', demo]);
     assert.equal(explained.code, 0, explained.stderr);
