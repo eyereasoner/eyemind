@@ -1052,7 +1052,7 @@ export function readSources(sources, { base = '', baseOf = () => '' } = {}) {
   return doc;
 }
 
-// N3 as data for LE and LN. A quoted formula is a value, including any
+// N3 as data for LE. A quoted formula is a value, including any
 // rules it contains. The surrounding document only supplies stated triples.
 export function readN3Data(text, { base, source, scope }) {
   let doc;
@@ -1068,9 +1068,9 @@ export function readN3Data(text, { base, source, scope }) {
   const ctx = new Context(false);
   return relabel(doc.triples, `${scope}.`).map((triple) => {
     const { s, p, o } = triple;
-    if (isRule(triple)) throw new N3CompileError(`${source}: N3 data for LE or LN cannot state a top-level rule or query`);
+    if (isRule(triple)) throw new N3CompileError(`${source}: N3 data for LE cannot state a top-level rule or query`);
     if (p.t !== 'iri' || [s, o].some(outsideQuote)) {
-      throw new N3CompileError(`${source}: N3 data for LE or LN needs top-level triples with IRI predicates and variables only inside quoted graphs`);
+      throw new N3CompileError(`${source}: N3 data for LE needs top-level triples with IRI predicates and variables only inside quoted graphs`);
     }
     return readTerm(ctx.rdf(triple)).args;
   });

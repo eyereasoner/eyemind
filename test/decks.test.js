@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { basename, isAbsolute, join } from 'node:path';
 import { checkProof, loadText, readGoal, readTerm, readTerms, run, write } from '../src/index.js';
 import { main } from '../src/cli.js';
+import { leLanguage } from '../src/le-languages.js';
 import { RDF_PROFILES } from '../src/formats.js';
 import { nodeIO } from '../src/node.js';
 import { Env, properListItems, unify } from '../src/terms.js';
@@ -34,13 +35,24 @@ function savedTurtle(entry) {
 }
 const answers = (name) => output(name).map((term) => write(term));
 
-// A deck written in Dutch names its sections in Dutch.
-const DUTCH = new Map([['The question', 'De vraag'], ['What we tell eyemind', 'Wat we eyemind vertellen'],
-  ['What eyemind concludes', 'Wat eyemind besluit'], ['What the proof establishes', 'Wat het bewijs vaststelt'],
-  ['Try it', 'Probeer het']]);
+// A deck for a localized LE program uses its language for the section titles.
+const HEADINGS = {
+  en: ['The question', 'Historical background', 'What we tell eyemind', 'What eyemind concludes', 'What the proof establishes', 'Try it'],
+  nl: ['De vraag', 'Historische achtergrond', 'Wat we eyemind vertellen', 'Wat eyemind besluit', 'Wat het bewijs vaststelt', 'Probeer het'],
+  pt: ['A pergunta', 'Contexto histórico', 'O que dizemos ao eyemind', 'O que o eyemind conclui', 'O que a prova estabelece', 'Experimente'],
+  es: ['La pregunta', 'Contexto histórico', 'Qué le decimos a eyemind', 'Qué concluye eyemind', 'Qué establece la prueba', 'Pruébalo'],
+  fr: ['La question', 'Contexte historique', 'Ce que nous indiquons à eyemind', 'Ce qu’eyemind conclut', 'Ce que la preuve établit', 'Essayez'],
+  it: ['La domanda', 'Contesto storico', 'Che cosa diciamo a eyemind', 'Che cosa conclude eyemind', 'Che cosa stabilisce la prova', 'Provalo'],
+  de: ['Die Frage', 'Historischer Hintergrund', 'Was wir eyemind mitteilen', 'Was eyemind folgert', 'Was der Beweis zeigt', 'Ausprobieren'],
+};
+const headingsFor = (heading) => Object.values(HEADINGS).map((headings) => headings[HEADINGS.en.indexOf(heading)]).filter(Boolean);
+const languageOf = (entry) => {
+  const file = sourceFiles(entry).find((name) => name.endsWith('.le'));
+  return file ? leLanguage(read(file)) ?? 'en' : 'en';
+};
 
 function section(text, heading) {
-  if (!text.includes(`## ${heading}\n`) && DUTCH.has(heading)) heading = DUTCH.get(heading);
+  if (!text.includes(`## ${heading}\n`)) heading = headingsFor(heading).find((title) => text.includes(`## ${title}\n`)) ?? heading;
   const marker = `## ${heading}\n`;
   assert.ok(text.includes(marker), `missing deck section: ${heading}`);
   return text.split(marker)[1].split(/\n## /)[0];
@@ -76,9 +88,11 @@ function checkSnippets(name, snippets) {
 }
 
 function proofCard(text) {
-  const heading = text.match(/^## (?:Checked\b[^\n]*|What the proof establishes|Wat het bewijs vaststelt)\n/m);
+  const proofHeadings = headingsFor('What the proof establishes');
+  const heading = [...text.matchAll(/^## (.+)\n/gm)].find((match) => /^Checked\b/.test(match[1]) || proofHeadings.includes(match[1]));
   assert.ok(heading, 'missing proof-checking card');
-  return text.slice(heading.index).split(/\n## (?:Try it|Probeer het)\n/)[0];
+  const next = [...text.matchAll(/^## (.+)\n/gm)].find((match) => match.index > heading.index && headingsFor('Try it').includes(match[1]));
+  return text.slice(heading.index, next?.index);
 }
 
 // Interpret only the commands the decks document, with redirected files
@@ -202,10 +216,15 @@ export const tests = {
   'every deck tells its historical background, with sources, right after its question'() {
     const missing = [];
     const unsourced = [];
-    for (const { name } of readManifest()) {
+    for (const entry of MANIFEST) {
+      const { name } = entry;
       const text = deck(name);
       const headings = [...text.matchAll(/^## (.+)$/gm)];
-      const at = headings.findIndex((match) => ['Historical background', 'Historische achtergrond'].includes(match[1]));
+      const language = languageOf(entry);
+      if (language !== 'en') {
+        for (const title of HEADINGS[language]) assert.ok(headings.some((m) => m[1] === title), `${name}: missing ${title}`);
+      }
+      const at = headings.findIndex((match) => match[1] === HEADINGS[language][1]);
       if (at !== 1) {
         missing.push(name);
         continue;
@@ -344,7 +363,7 @@ export const tests = {
   },
 
   'the discount-pass deck requires a matching confirmation for Bo'() {
-    const name = 'deelvoorwaarden-bewijs-ln.ln';
+    const name = 'deelvoorwaarden-bewijs-le.le';
     const path = `examples/${name}`;
     const source = read(name);
     const confirmation = 'de controleur bevestigt dat Bo bij aanvraag-Bo over 2025 minder verdient dan 2000000 eurocent.';
@@ -369,7 +388,7 @@ for (const entry of MANIFEST) {
     tests[`${name} deck displayed conclusions agree with its output`] = () => {
       const saved = new Set(savedTurtle(entry).split('\n'));
       const path = artifactPath('output', entry);
-      const language = /\.(le|ln|pl)$/.test(path) ? 'text' : path.endsWith('.trig') ? 'trig' : 'turtle';
+      const language = /\.(le|pl)$/.test(path) ? 'text' : path.endsWith('.trig') ? 'trig' : 'turtle';
       const lines = blocks(section(deck(name), 'What eyemind concludes'), language).flatMap((block) => block.split('\n')).filter(Boolean);
       assert.ok(lines.length, `${name}: no displayed conclusions checked`);
       for (const line of lines) assert.ok(saved.has(line), `${name}: ${line}`);
@@ -382,6 +401,14 @@ for (const entry of MANIFEST) {
       const conclusions = section(text, heading);
       if (name === 'path-discovery') return checkRouteLabels(conclusions);
       const snippets = blocks(conclusions, 'js');
+      const path = artifactPath('output', entry);
+      if (!snippets.length && path.endsWith('.le')) {
+        const displayed = blocks(conclusions, 'text').flatMap((block) => block.trim().split('\n'));
+        const saved = new Set(readFileSync(path, 'utf8').split('\n'));
+        assert.ok(displayed.length, `${name}: no displayed conclusions checked`);
+        for (const line of displayed) assert.ok(saved.has(line), `${name}: ${line}`);
+        return;
+      }
       if (name === 'least-squares-regression') snippets.push(...blocks(section(text, 'Rejection is an answer too'), 'js'));
       checkSnippets(name, snippets);
       if (name === 'research-portal' || name === 'package-holiday') checkAssessmentTable(name, text);
@@ -456,13 +483,13 @@ for (const entry of MANIFEST) {
         }
         const proofMode = args.some((arg) => ['--proof', '-p', '--check-proof', '--prove-and-check', '-c', '--unused'].includes(arg));
         const explicitFormat = args.includes('--to') ? args[args.indexOf('--to') + 1] : null;
-        const native = args.some((arg) => /\.(n3|srl|rq|ru|le|ln|pl|ttl)$/.test(arg));
+        const native = args.some((arg) => /\.(n3|srl|rq|ru|le|pl|ttl)$/.test(arg));
         if (!proofMode && (native || explicitFormat) && explicitFormat !== 'eyemind') {
           assert.equal(result.code, entry.halt_code ?? 0, result.stderr);
           const saved = explicitFormat === 'jelly' ? readFileSync(artifactPath('output', entry), 'latin1')
             : args.includes('--stream-messages') ? savedTurtle(entry) : readFileSync(artifactPath('output', entry), 'utf8');
           if (explicitFormat === 'jelly') assert.equal(result.stdout, saved);
-          else if (args.includes('--stream-messages') && !/\.(le|ln)$/.test(artifactPath('output', entry))) {
+          else if (args.includes('--stream-messages') && !/\.le$/.test(artifactPath('output', entry))) {
             const triples = (text) => parseN3(text).triples.map((t) => tripleToEyemind(t).map((term) => write(term)));
             assert.deepEqual(triples(result.stdout), triples(saved));
           } else if (explicitFormat === 'turtle' && args.some((arg) => compiled.has(arg))) {

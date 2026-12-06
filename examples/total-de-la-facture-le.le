@@ -1,0 +1,24 @@
+% Trois lignes, dont deux du même montant, donnent un total exact de 5,8 euros.
+% Peppol BIS Billing
+
+la langue cible est: prolog.
+
+les modèles sont:
+    *une facture* est émise.
+    *une facture* contient la ligne *une référence* pour *un montant* euros.
+    *une facture* totalise *un total* euros.
+
+la base de connaissances exemple comprend:
+    une facture totalise un total euros
+        si la facture est émise
+        et le total est la somme de chaque montant tel que
+            la facture contient la ligne une référence pour le montant euros.
+
+scénario achat est:
+    Facture-A est émise.
+    Facture-A contient la ligne L1 pour 2,35 euros.
+    Facture-A contient la ligne L2 pour 2,35 euros.
+    Facture-A contient la ligne L3 pour 1,1 euros.
+    montant attend les réponses ["Facture-A totalise 5,8 euros"].
+
+requête montant est: Facture-A totalise quel total euros.

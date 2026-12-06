@@ -1,0 +1,246 @@
+import { assert, errorOf } from './helpers.js';
+import { main } from '../src/cli.js';
+import { checkProof, compileLe, explainLe, run, writeLe } from '../src/index.js';
+import { loadInputs } from '../src/formats.js';
+
+export const localizedCases = [
+  {
+    name: 'Português Lógico',
+    heading: 'os modelos são',
+    number: '1.250,5',
+    predicate: 'está apta',
+    expected: '% consulta aptos no cenário teste\nAlice está apta.\n\n% consulta pontos no cenário teste\nAlice tem 1250,5 pontos.\n',
+    because: 'porque Alice tem 1250,5 pontos',
+    source: `a linguagem alvo é: prolog.
+os modelos são:
+    *uma pessoa* tem *uma pontuação* pontos.
+    *uma pessoa* está apta.
+    *uma pessoa* está bloqueada.
+a base de conhecimento seleção inclui:
+    uma pessoa está apta
+        se a pessoa tem uma pontuação pontos
+        e a pontuação é superior a 1.000
+        e não é o caso que a pessoa está bloqueada.
+cenário teste é:
+    Alice tem 1.250,5 pontos.
+    Bob tem 1.500 pontos.
+    Bob está bloqueada.
+    aptos espera respostas ["Alice está apta"].
+    pontos espera respostas ["Alice tem 1.250,50 pontos"].
+consulta aptos é: qual pessoa está apta.
+consulta pontos é: Alice tem qual pontuação pontos.`,
+  },
+  {
+    name: 'Español Lógico',
+    heading: 'las plantillas son',
+    number: '1.250,5',
+    predicate: 'está admitida',
+    expected: '% consulta aptos en el escenario prueba\nAlice está admitida.\n\n% consulta puntos en el escenario prueba\nAlice tiene 1250,5 puntos.\n',
+    because: 'porque Alice tiene 1250,5 puntos',
+    source: `el lenguaje objetivo es: prolog.
+las plantillas son:
+    *una persona* tiene *una puntuación* puntos.
+    *una persona* está admitida.
+    *una persona* está excluida.
+la base de conocimiento selección incluye:
+    una persona está admitida
+        si la persona tiene una puntuación puntos
+        y la puntuación es superior a 1.000
+        y no es el caso que la persona está excluida.
+escenario prueba es:
+    Alice tiene 1.250,5 puntos.
+    Bob tiene 1.500 puntos.
+    Bob está excluida.
+    aptos espera respuestas ["Alice está admitida"].
+    puntos espera respuestas ["Alice tiene 1.250,50 puntos"].
+consulta aptos es: qué persona está admitida.
+consulta puntos es: Alice tiene qué puntuación puntos.`,
+  },
+  {
+    name: 'Français Logique',
+    heading: 'les modèles sont',
+    number: '1.250,5',
+    predicate: 'est admise',
+    expected: '% requête aptos dans le scénario essai\nAlice est admise.\n\n% requête points dans le scénario essai\nAlice a 1250,5 points.\n',
+    because: 'car Alice a 1250,5 points',
+    source: `la langue cible est: prolog.
+les modèles sont:
+    *une élève* a *un score* points.
+    *une élève* est admise.
+    *une élève* est exclue.
+la base de connaissances sélection comprend:
+    une élève est admise
+        si l’élève a un score points
+        et le score est supérieur à 1.000
+        et il est faux que l'élève est exclue.
+scénario essai est:
+    Alice a 1.250,5 points.
+    Bob a 1.500 points.
+    Bob est exclue.
+    aptos attend les réponses ["Alice est admise"].
+    points attend les réponses ["Alice a 1.250,50 points"].
+requête aptos est: quelle élève est admise.
+requête points est: Alice a quel score points.`,
+  },
+  {
+    name: 'Italiano Logico',
+    heading: 'i modelli sono',
+    number: '1.250,5',
+    predicate: 'è ammessa',
+    expected: '% interrogazione aptos nello scenario prova\nAlice è ammessa.\n\n% interrogazione punti nello scenario prova\nAlice ha 1250,5 punti.\n',
+    because: 'perché Alice ha 1250,5 punti',
+    source: `il linguaggio obiettivo è: prolog.
+i modelli sono:
+    *una persona* ha *un punteggio* punti.
+    *una persona* è ammessa.
+    *una persona* è esclusa.
+la base di conoscenza selezione include:
+    una persona è ammessa
+        se la persona ha un punteggio punti
+        e il punteggio è superiore a 1.000
+        e non è il caso che la persona è esclusa.
+scenario prova è:
+    Alice ha 1.250,5 punti.
+    Bob ha 1.500 punti.
+    Bob è esclusa.
+    aptos attende risposte ["Alice è ammessa"].
+    punti attende risposte ["Alice ha 1.250,50 punti"].
+interrogazione aptos è: quale persona è ammessa.
+interrogazione punti è: Alice ha quale punteggio punti.`,
+  },
+  {
+    name: 'Logisches Deutsch',
+    heading: 'Die Vorlagen sind',
+    number: '1.250,5',
+    predicate: 'ist zugelassen',
+    expected: '% Abfrage aptos im Szenario Versuch\nAlice ist zugelassen.\n\n% Abfrage Punkte im Szenario Versuch\nAlice hat 1250,5 Punkte.\n',
+    because: 'denn Alice hat 1250,5 Punkte',
+    source: `Die Zielsprache ist: prolog.
+Die Vorlagen sind:
+    *eine Person* hat *eine Zahl* Punkte.
+    *eine Person* ist zugelassen.
+    *eine Person* ist gesperrt.
+Die Wissensbasis Auswahl enthält:
+    Eine Person ist zugelassen,
+        wenn die Person eine Zahl Punkte hat
+        und die Zahl größer als 1.000 ist
+        und es nicht der Fall ist, dass die Person gesperrt ist.
+Szenario Versuch ist:
+    Alice hat 1.250,5 Punkte.
+    Bob hat 1.500 Punkte.
+    Bob ist gesperrt.
+    aptos erwartet die Antworten ["Alice ist zugelassen"].
+    Punkte erwartet die Antworten ["Alice hat 1.250,50 Punkte"].
+Abfrage aptos ist: welche Person ist zugelassen.
+Abfrage Punkte ist: Alice hat welche Zahl Punkte.`,
+  },
+];
+
+export const dutchLe = `de doeltaal is: prolog.
+de sjablonen zijn:
+    *een persoon* kent *een naam*.
+    *een persoon* is goedgekeurd.
+de kennisbank demo bevat:
+    een persoon is goedgekeurd als de persoon kent Ada.
+    Noor kent Ada.
+vraag goed is: welke persoon is goedgekeurd.`;
+
+export const tests = {
+  ...Object.fromEntries(localizedCases.map(({ name, source, expected, because }) => [
+    `${name} runs localized rules, checks a proof and writes the expected answers`,
+    () => {
+      const loaded = compileLe([[source, 'source.le']]);
+      const result = run(loaded.program, { proof: true });
+      assert.equal(writeLe(result, loaded), expected);
+      assert.equal(checkProof(loaded.program, result.proof).valid, true);
+      assert.ok(explainLe(loaded, result.proof).includes(because));
+      let output = '', errors = '';
+      const code = main(['source.le'], { readFile: () => source, stdout: (text) => { output += text; }, stderr: (text) => { errors += text; } });
+      assert.equal(code, 0, errors);
+      assert.equal(output, expected);
+    },
+  ])),
+
+  'a Dutch declaration uses the Logical English program and output format'() {
+    const le = compileLe([[dutchLe, 'source.le']]);
+    const loaded = loadInputs([[dutchLe, 'source.le']]);
+    assert.equal(le.kind, 'le');
+    assert.equal(le.text, loaded.text);
+    const proof = run(le.program, { proof: true });
+    assert.equal(writeLe(proof, le), '% vraag goed\nNoor is goedgekeurd.\n');
+    assert.match(explainLe(le, proof.proof), /omdat Noor kent Ada/);
+    assert.equal(checkProof(loaded.program, proof.proof).valid, true);
+    assert.match(errorOf(() => loadInputs([[dutchLe, 'source.ln']])), /rename the file to .le and start it with "de doeltaal is: prolog."/);
+  },
+
+  'different language declarations in one run get a specific error'() {
+    assert.match(errorOf(() => compileLe([[dutchLe, 'dutch.le'], [localizedCases[0].source, 'portuguese.le']])),
+      /portuguese\.le: line 1: Logisch Nederlands: all documents in one run must use Logisch Nederlands/);
+  },
+
+  'French template words match elided prepositions and nest a stated sentence'() {
+    const source = `# Français Logique
+la langue cible est: prolog.
+les modèles sont:
+    *une personne* cite *une source*.
+    *une personne* accepte la raison de *une personne*.
+    *une personne* explique que *une phrase*.
+la base de connaissances reasons comprend:
+    une personne accepte la raison d'une autre personne
+        si la personne explique que l'autre personne cite un document.
+    Ada explique que Bob cite un journal.
+requête q est: quelle personne accepte la raison de quelle autre personne.`;
+    const loaded = compileLe([[source, 'source.le']]);
+    assert.equal(writeLe(run(loaded.program), loaded), '% requête q\nAda accepte la raison de Bob.\n');
+  },
+
+  'Spanish universal conditions can compare lists through embedded Prolog membership'() {
+    const source = `el lenguaje objetivo es: prolog.
+las plantillas son:
+    *un conjunto* es parte de *un conjunto*.
+    *un conjunto* es un conjunto.
+    *una cosa* pertenece a *un conjunto*.
+la base de conocimiento ejemplo incluye:
+    un conjunto A es parte de un conjunto B
+        si A es un conjunto
+        y B es un conjunto
+        y para todos los casos en que
+            una cosa pertenece a A
+        es el caso que
+            la cosa pertenece a B.
+    una cosa pertenece a un conjunto si prolog member(la cosa, el conjunto).
+    [a, b] es un conjunto.
+    [a] es un conjunto.
+consulta q es: cuál conjunto es parte de cuál otro conjunto.`;
+    const loaded = compileLe([[source, 'source.le']]);
+    assert.equal(writeLe(run(loaded.program), loaded),
+      '% consulta q\n[a, b] es parte de [a, b].\n[a] es parte de [a, b].\n[a] es parte de [a].\n');
+  },
+
+  'German conditions handle genitives, verb order, negation, universal clauses and dotted dates'() {
+    const source = `Die Zielsprache ist: prolog.
+Die Vorlagen sind:
+    *ein Kind* ist zufrieden.
+    *ein Kind* ist laut.
+    *ein Kind* ist der Freund *eines Kindes*.
+    *ein Kind* spielt an *einem Datum*.
+Die Wissensbasis Spiel enthält:
+    Ein Kind ist zufrieden,
+        wenn das Kind der Freund von Ben ist
+        und das Kind nicht laut ist
+        und für alle Fälle, in denen
+            das Kind der Freund eines anderen Kindes ist,
+        gilt, dass
+            das andere Kind am 02.03.2026 spielt.
+    Anna ist der Freund von Ben.
+    Ben spielt am 02.03.2026.
+    Chris ist laut.
+    Chris ist der Freund von Ben.
+Abfrage q ist: welches Kind ist zufrieden und welches Kind ist der Freund von Ben.
+Abfrage r ist: Ben spielt an welchem Datum.`;
+    const loaded = compileLe([[source, 'source.le']]);
+    const result = run(loaded.program, { proof: true });
+    assert.equal(writeLe(result, loaded), '% Abfrage q\nAnna ist zufrieden und Anna ist der Freund von Ben.\n\n% Abfrage r\nBen spielt am 2026-03-02.\n');
+    assert.equal(checkProof(loaded.program, result.proof).valid, true);
+  },
+};

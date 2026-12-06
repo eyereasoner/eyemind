@@ -1,0 +1,15 @@
+% Aus der allgemeinen Regel für Menschen folgt, dass Sokrates sterblich ist.
+% Aristoteles
+
+Die Zielsprache ist: prolog.
+
+Die Vorlagen sind:
+    *eine Person* ist ein Mensch.
+    *eine Person* ist sterblich.
+
+Die Wissensbasis Beispiel enthält:
+    eine Person ist sterblich
+        wenn die Person ein Mensch ist.
+    Sokrates ist ein Mensch.
+
+Abfrage Sterblich ist: welche Person ist sterblich.

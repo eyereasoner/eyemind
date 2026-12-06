@@ -1,0 +1,21 @@
+% As ligações diretas e uma regra recursiva mostram que do Norte se chega ao Centro e ao Sul.
+% Leonhard Euler (1741)
+
+a linguagem alvo é: prolog.
+
+os modelos são:
+    *um lugar* tem ligação direta com *um lugar*.
+    *um lugar* pode chegar a *um lugar*.
+
+a base de conhecimento exemplo inclui:
+    um lugar A pode chegar a um lugar B
+        se A tem ligação direta com B.
+    um lugar A pode chegar a um lugar C
+        se A tem ligação direta com B
+        e B pode chegar a C.
+
+    Norte tem ligação direta com Centro.
+    Centro tem ligação direta com Sul.
+    Oeste tem ligação direta com Sul.
+
+consulta destinos é: Norte pode chegar a qual lugar.

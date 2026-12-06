@@ -1,0 +1,24 @@
+% Three lines, two with the same amount, total exactly 5.8 euros.
+% Peppol BIS Billing
+
+the target language is: prolog.
+
+the templates are:
+    *an invoice* is issued.
+    *an invoice* has a line *a reference* for *an amount* euros.
+    *an invoice* totals *a total* euros.
+
+the knowledge base example includes:
+    an invoice totals a total euros
+        if the invoice is issued
+        and the total is the sum of each amount such that
+            the invoice has a line a reference for the amount euros.
+
+scenario purchase is:
+    Invoice-A is issued.
+    Invoice-A has a line L1 for 2.35 euros.
+    Invoice-A has a line L2 for 2.35 euros.
+    Invoice-A has a line L3 for 1.1 euros.
+    total expects answers ["Invoice-A totals 5.8 euros"].
+
+query total is: Invoice-A totals which total euros.

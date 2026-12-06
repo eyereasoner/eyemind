@@ -1,0 +1,24 @@
+% Drei Positionen, davon zwei mit gleichem Betrag, ergeben genau 5,8 Euro.
+% Peppol BIS Billing
+
+Die Zielsprache ist: prolog.
+
+Die Vorlagen sind:
+    *eine Rechnung* ist ausgestellt.
+    *eine Rechnung* enthält die Position *eine Nummer* über *einen Betrag* Euro.
+    *eine Rechnung* ergibt *einen Gesamtbetrag* Euro.
+
+Die Wissensbasis Beispiel enthält:
+    eine Rechnung ergibt einen Gesamtbetrag Euro
+        wenn die Rechnung ausgestellt ist
+        und der Gesamtbetrag ist die Summe von jedem Betrag so dass
+            die Rechnung enthält die Position eine Nummer über den Betrag Euro.
+
+Szenario Einkauf ist:
+    Rechnung-A ist ausgestellt.
+    Rechnung-A enthält die Position L1 über 2,35 Euro.
+    Rechnung-A enthält die Position L2 über 2,35 Euro.
+    Rechnung-A enthält die Position L3 über 1,1 Euro.
+    Summe erwartet die Antworten ["Rechnung-A ergibt 5,8 Euro"].
+
+Abfrage Summe ist: Rechnung-A ergibt welchen Gesamtbetrag Euro.

@@ -13,7 +13,7 @@ program, a JavaScript library and a browser application.
 - [Playground](https://eyereasoner.github.io/eyemind/playground/): run
   examples or your own inputs in the browser, with proofs for reasoning runs.
 - [Examples](https://eyereasoner.github.io/eyemind/examples/): the
-  295 runnable programs, with a card deck and saved results for each. Reasoning
+  313 runnable programs, with a card deck and saved results for each. Reasoning
   examples also save proofs and check reports, except when they stream messages.
 - [Specification](https://eyereasoner.github.io/eyemind/LS-SPEC): the
   language, the proof format and how a proof is checked.
@@ -21,7 +21,7 @@ program, a JavaScript library and a browser application.
   has 1270 Logic Script cases, including proof checking.
   [Run LS in your browser](https://eyereasoner.github.io/eyemind/playground/conformance).
 - [Logical English conformance](https://eyereasoner.github.io/eyemind/le-conformance/)
-  has 659 Logical English cases for the LE reference.
+  has 665 Logical English cases for the LE reference.
   [Run LE in your browser](https://eyereasoner.github.io/eyemind/playground/conformance?suite=le).
 - [Prolog conformance](https://eyereasoner.github.io/eyemind/pl-conformance/)
   has 127 Prolog cases for the Prolog reference.
@@ -228,6 +228,10 @@ the controlled natural language of Robert Kowalski and his colleagues for
 legal and business rules. eyemind reads the core that the original
 implementation and Logical English 2 share and compiles it to LS, as the
 [LE specification](https://eyereasoner.github.io/eyemind/LE-SPEC) describes.
+A `.le` file can also select Dutch, Portuguese, Spanish, French, Italian or
+German in its opening sentence. The CLI writes answers in that language, and
+the playground colors its syntax. [Languages of a Logical English document](https://eyereasoner.github.io/eyemind/LE-LANGUAGES)
+
 A document declares its sentence patterns, states a knowledge base of facts
 and rules, and asks queries, optionally in scenarios:
 
@@ -292,7 +296,7 @@ in English: the answer, then `because` and the conditions it rests on, each
 explained in turn below it. Several `.le` files form one document, without
 RDF logic switches.
 
-**RDF data.** LE and LN runs also take RDF data as an eyemind extension.
+**RDF data.** LE runs also take RDF data as an eyemind extension.
 `the prefixes are:` declares prefixes, and `the RDF properties are:` binds
 templates to RDF properties. Each triple of a property states a sentence
 of its template with the subject first and the object second.
@@ -306,12 +310,12 @@ the RDF properties are:
 ```
 
 Use a third place to read triples from named graphs and keep the graph name.
-An LE or LN run can also read a quoted graph from a `.n3` data file and
+An LE run can also read a quoted graph from a `.n3` data file and
 test which triples it contains.
 [Named graphs in LE](https://eyereasoner.github.io/eyemind/examples/deck/named-graphs-le) ·
-[Benoemde grafen in LN](https://eyereasoner.github.io/eyemind/examples/deck/benoemde-grafen-ln) ·
+[Benoemde grafen in LN](https://eyereasoner.github.io/eyemind/examples/deck/benoemde-grafen-le) ·
 [Quoted report in LE](https://eyereasoner.github.io/eyemind/examples/deck/quoted-report-le) ·
-[Geciteerd rapport in LN](https://eyereasoner.github.io/eyemind/examples/deck/geciteerd-rapport-ln)
+[Geciteerd rapport in LN](https://eyereasoner.github.io/eyemind/examples/deck/geciteerd-rapport-le)
 
 A prefixed name such as `lib:loan1` is an IRI, an `xsd:date` an LE date and a
 string its text. An RDF boolean matches `true` or `false` in LE and
@@ -376,11 +380,14 @@ the [diamond property](https://eyereasoner.github.io/eyemind/examples/deck/diamo
 
 ### Logisch Nederlands
 
-Schrijf sjablonen, feiten, regels, scenario’s en vragen in een `.ln`-bestand.
+Schrijf sjablonen, feiten, regels, scenario’s en vragen in een `.le`-bestand
+dat begint met `de doeltaal is: prolog.`.
 Logisch Nederlands gebruikt dezelfde compiler en bewijscontrole als Logical
 English. Dit programma leidt af dat Socrates sterfelijk is.
 
 ```text
+de doeltaal is: prolog.
+
 de sjablonen zijn:
     *een persoon* is mens,
     *een persoon* is sterfelijk.
@@ -397,7 +404,7 @@ De opdrachtregel en de playground geven antwoorden in het Nederlands.
 Met `--explain` krijg je de afleiding in het Nederlands. Bewijzen en
 controlerapporten gebruiken dezelfde JavaScript-vorm als bij LE.
 
-De demo [Mobiliteitsdossiers](https://eyereasoner.github.io/eyemind/examples/deck/mobiliteitsdossiers-ln)
+De demo [Mobiliteitsdossiers](https://eyereasoner.github.io/eyemind/examples/deck/mobiliteitsdossiers-le)
 vraagt scores op en beoordeelt fictieve dossiers voor een voorbehouden
 parkeerplaats en een EU-handicaptenkaart. Beide voorzieningen gebruiken
 dezelfde regels met eigen criteria. De drempels zijn verzonnen voor de demo.
@@ -405,21 +412,21 @@ Het boek volgt één dossier van score tot gecontroleerd bewijs. De referentie
 beschrijft de Nederlandse taalvormen, ook voor bronnen (`volgens`), aannames
 en minimale wijzigingen.
 [De kunst van Logisch Nederlands](https://eyereasoner.github.io/eyemind/LN-BOOK)
-· [Taalreferentie](https://eyereasoner.github.io/eyemind/LN-SPEC)
+· [Taalreferentie](https://eyereasoner.github.io/eyemind/LE-LANGUAGES#logisch-nederlands)
 
-De demo [Bezwaartermijn](https://eyereasoner.github.io/eyemind/examples/deck/bezwaartermijn-ln)
+De demo [Bezwaartermijn](https://eyereasoner.github.io/eyemind/examples/deck/bezwaartermijn-le)
 kiest per peildatum de regelwerkversie en laat in de uitleg zien waarom het
 bijzondere artikel voor een verblijfsbesluit vier weken geeft.
-De voorbeelden [Bijstand in Diemen](https://eyereasoner.github.io/eyemind/examples/deck/bijstand-diemen-ln)
-en [Erfgrens in Amsterdam](https://eyereasoner.github.io/eyemind/examples/deck/erfgrens-amsterdam-ln)
+De voorbeelden [Bijstand in Diemen](https://eyereasoner.github.io/eyemind/examples/deck/bijstand-diemen-le)
+en [Erfgrens in Amsterdam](https://eyereasoner.github.io/eyemind/examples/deck/erfgrens-amsterdam-le)
 tonen hoe een plaatselijke regel een landelijke regel aanvult.
-[Onbekende feiten](https://eyereasoner.github.io/eyemind/examples/deck/onbekende-feiten-ln)
+[Onbekende feiten](https://eyereasoner.github.io/eyemind/examples/deck/onbekende-feiten-le)
 laat zien wat een open veld voor de uitkomst betekent.
-[Proeftegemoetkoming](https://eyereasoner.github.io/eyemind/examples/deck/proeftegemoetkoming-ln)
-en [Zorgtoeslag 2025](https://eyereasoner.github.io/eyemind/examples/deck/zorgtoeslag-2025-ln)
+[Proeftegemoetkoming](https://eyereasoner.github.io/eyemind/examples/deck/proeftegemoetkoming-le)
+en [Zorgtoeslag 2025](https://eyereasoner.github.io/eyemind/examples/deck/zorgtoeslag-2025-le)
 laten de berekening van bedragen controleren.
 
-In [Deelvoorwaarden met bewijs](https://eyereasoner.github.io/eyemind/examples/deck/deelvoorwaarden-bewijs-ln)
+In [Deelvoorwaarden met bewijs](https://eyereasoner.github.io/eyemind/examples/deck/deelvoorwaarden-bewijs-le)
 volgt dezelfde leeftijds- of inkomensvoorwaarde uit gegevens of uit een
 bevestiging van een externe verifier. De demo gebruikt fictieve bevestigingen
 en controleert welke bij de persoon, aanvraag en toets passen.
@@ -1002,7 +1009,7 @@ A clause is listed when no conclusion's proof uses it; a clause only a negation 
 
 The [examples](https://eyereasoner.github.io/eyemind/examples/) range from classics (Ackermann, the zebra puzzle) to planning, policy reasoning, mathematics, RDF 1.2 data and a hundred-thousand-level taxonomy. Each has its conclusions saved in `examples/output/`, all but the three streamed examples their proof and check report in `examples/proof/` and `examples/check/`, and each a card deck for a wide audience. Change a fact, run it, and compare with the saved output.
 
-The [playground](https://eyereasoner.github.io/eyemind/playground/) runs eyemind in a worker in your browser, so **Stop** ends a long run. Choose an example, edit it, pick an output (conclusions, proof, checked answers, check of a saved proof, unused clauses, LE or LN explanations, or independent RDF Messages) and press **Run** or Ctrl+Enter. A line an error names is marked red, the options panel shows the equivalent command, and **Share link** copies a link with the program and options.
+The [playground](https://eyereasoner.github.io/eyemind/playground/) runs eyemind in a worker in your browser, so **Stop** ends a long run. Choose an example, edit it, pick an output (conclusions, proof, checked answers, check of a saved proof, unused clauses, LE explanations, or independent RDF Messages) and press **Run** or Ctrl+Enter. A line an error names is marked red, the options panel shows the equivalent command, and **Share link** copies a link with the program and options.
 
 ## Command line
 
@@ -1012,21 +1019,21 @@ eyemind [OPTION ...] [FILE ...]
 
 | Option | Meaning |
 | --- | --- |
-| (none) | Load the files, or standard input, as one program and print its conclusions. `.js` files and standard input are Logic Script, `.ttl`, `.trig`, `.nt`, `.nq`, `.rdf` (RDF/XML), `.jsonld` (JSON-LD), `.ndjson` (NDJSON-LD message log) and `.jelly` (Jelly) files RDF data, `.n3` Notation3, `.srl` a SPARQL 1.2 RL rule set, `.rq` a SPARQL 1.2 query, `.le` Logical English, `.ln` Logisch Nederlands and `.pl` Prolog. A `.ru` request updates its RDF inputs and prints the resulting dataset. |
+| (none) | Load the files, or standard input, as one program and print its conclusions. `.js` files and standard input are Logic Script, `.ttl`, `.trig`, `.nt`, `.nq`, `.rdf` (RDF/XML), `.jsonld` (JSON-LD), `.ndjson` (NDJSON-LD message log) and `.jelly` (Jelly) files RDF data, `.n3` Notation3, `.srl` a SPARQL 1.2 RL rule set, `.rq` a SPARQL 1.2 query, `.le` Logical English in its declared language and `.pl` Prolog. A `.ru` request updates its RDF inputs and prints the resulting dataset. |
 | `-p`, `--proof` | Print the proof instead. |
 | `-c`, `--prove-and-check` | Generate a proof, check it, and print the checked answers with the report. |
 | `--check-proof FILE` | Check a saved proof (`-` for standard input) against the program. |
 | `--json` | With a checking mode, print the report as JSON. |
 | `--goal GOAL` | Ask `GOAL` after forward reasoning; may be repeated. |
 | `--unused` | List the clauses that make no difference to the conclusions. |
-| `--explain` | Explain each LE or LN answer in its own language, from its checked proof. |
-| `--tabling` | Table the calls of LE or LN recursive rules that run backward (`tabled(Name, Arity)`), so a call met again waits for its answers instead of recurring. |
+| `--explain` | Explain each LE answer in its own language, from its checked proof. |
+| `--tabling` | Table the calls of LE recursive rules that run backward (`tabled(Name, Arity)`), so a call met again waits for its answers instead of recurring. |
 | `--stream-messages` | Read an RDF Message Log and run the rules independently per message; Node reads files, stdin and HTTP(S) incrementally. With an RDF logic profile, the other inputs are a background closed once and the rules are specialized per message shape. LE, LN and `--odrl` read each message's triples with the other inputs. |
 | `--shacl-in FILE` | With `--stream-messages` and an RDF logic profile, trust the SHACL shapes in `FILE` to describe the messages: the rules are planned and specialized for them before the first message, and a closed shape drops triples of other properties. |
 | `--shacl-out FILE` | With an RDF logic profile, plan only the rules that conclude triples the SHACL shapes in `FILE` describe, or what those rules read, and write only those triples. |
 | `--stats` | Print reasoning statistics as JSON to standard error. |
 | `--max-depth N`, `--max-iterations N`, `--max-inferences N` | Bound backward depth (1000000), forward rounds per stratum (1000) and goals started (1000000). Compiled N3, SRL, SPARQL query, ODRL and RDF profile programs use 1000000, 100000 and 1000000000. |
-| `--to FORMAT` | Write conclusions as `turtle`, `trig`, `n-triples`, `n-quads`, `rdf-xml`, `json-ld`, `jelly`, `n3` (N3 only), `le` (LE only), `ln` (LN only), `pl` (Prolog only) or `eyemind`. SELECT and ASK default to `sparql-json` and also accept `sparql-xml`. SELECT also accepts `csv` and `tsv`. SRL, ODRL, RDF profiles, CONSTRUCT and DESCRIBE default to Turtle. LE, LN, Prolog and N3 default to their own formats. Other runs and `--goal` default to `eyemind`. |
+| `--to FORMAT` | Write conclusions as `turtle`, `trig`, `n-triples`, `n-quads`, `rdf-xml`, `json-ld`, `jelly`, `n3` (N3 only), `le` (LE in the input language), `pl` (Prolog only) or `eyemind`. SELECT and ASK default to `sparql-json` and also accept `sparql-xml`. SELECT also accepts `csv` and `tsv`. SRL, ODRL, RDF profiles, CONSTRUCT and DESCRIBE default to Turtle. LE, Prolog and N3 default to their own formats. Other runs and `--goal` default to `eyemind`. |
 | `--all` | With RDF or N3 output, write the given data too. |
 | `--program` | Print the program the inputs compile to. |
 | `--odrl` | Add the ODRL snapshot profile's validation and evaluation LS to a snapshot: one Turtle input, or the union of the RDF inputs; with `--stream-messages`, each message and the other inputs. With RDF logic profiles, the snapshot is one input and also reads what they entail about its states, not with `--stream-messages`, `--shacl-in` or `--shacl-out`. |
@@ -1125,7 +1132,7 @@ not in the proof.
 | `fcat(...) on its own states nothing` | Wrap it in `fact(...)` or fix the spelling. |
 | `negation requires a goal whose variables are bound` | Bind the variables before `not(...)`, or use `_`. |
 | `unstratified negation or collection dependency` | A negation or collection depends on its own conclusion; see [why negation and collection are safe](#why-negation-and-collection-are-safe). |
-| `exceeded max_depth` or another bound | A left-recursive backward rule can exhaust the depth bound. Use a forward rule, `tabled(Name, Arity)` in LS, `--tabling` for LE and LN, or `:- table name/arity.` in Prolog. An otherwise finite run may need a higher bound. |
+| `exceeded max_depth` or another bound | A left-recursive backward rule can exhaust the depth bound. Use a forward rule, `tabled(Name, Arity)` in LS, `--tabling` for LE, or `:- table name/arity.` in Prolog. An otherwise finite run may need a higher bound. |
 | `the called variable p must be bound` | In goal text a bare name is a variable; write `p()` or `'p'`. |
 | `this is a proof document, not a program` | Check it with `--check-proof PROOF PROGRAM`. |
 
@@ -1145,7 +1152,7 @@ console.log(result.bindings);
 console.log(checkProof(socrates, result.proof, { goals }).valid);
 ```
 
-`run()` returns `conclusions`, `answers`, `bindings`, `inferred`, `stdout`, `proof`, `proofReport`, `stats` and `haltCode`, and takes `goal`, `goals`, `proof`, `maxDepth`, `maxIterations` and `maxInferences`; exceeding a bound throws an `EyemindError`. `conclusions` holds the answer terms; `answers`, `bindings` and `stdout` are rendered when first read. Ground N3 conclusions are written directly from their terms. `loadSources([[text, filename], ...], io)` loads several sources as one program; pass `nodeIO` from `eyemind/node` as `io` to let `facts_from(path)` read files. `checkProof(program, document, { goals })` checks a proof. `checkReport`, `readTerm`, `readTerms` and `write` format reports and read and write the canonical text. `compileLe([[text, filename], ...], io)` returns the compiled LS `program` and standalone JavaScript `text`, reading included files with `io.readFile` when given; `writeLe(run(loaded.program), loaded)` writes the answers as LE sentences, given the value `loaded` that `compileLe` returned, and `explainLe(loaded, run(loaded.program, { proof: true }).proof)` explains each answer in English, as `--explain` does, after checking the proof. `compilePl([[text, filename], ...])` compiles Prolog the same way, and `writePl(run(loaded.program), loaded)` writes its answers as a Prolog document.
+`run()` returns `conclusions`, `answers`, `bindings`, `inferred`, `stdout`, `proof`, `proofReport`, `stats` and `haltCode`, and takes `goal`, `goals`, `proof`, `maxDepth`, `maxIterations` and `maxInferences`; exceeding a bound throws an `EyemindError`. `conclusions` holds the answer terms; `answers`, `bindings` and `stdout` are rendered when first read. Ground N3 conclusions are written directly from their terms. `loadSources([[text, filename], ...], io)` loads several sources as one program; pass `nodeIO` from `eyemind/node` as `io` to let `facts_from(path)` read files. `checkProof(program, document, { goals })` checks a proof. `checkReport`, `readTerm`, `readTerms` and `write` format reports and read and write the canonical text. `compileLe([[text, filename], ...], io)` returns the compiled LS `program` and standalone JavaScript `text`, reading included files with `io.readFile` when given; `writeLe(run(loaded.program), loaded)` writes the answers as LE sentences, given the value `loaded` that `compileLe` returned, and `explainLe(loaded, run(loaded.program, { proof: true }).proof)` explains each answer in the document’s language, as `--explain` does, after checking the proof. `compilePl([[text, filename], ...])` compiles Prolog the same way, and `writePl(run(loaded.program), loaded)` writes its answers as a Prolog document.
 
 Further entry points serve applications built on the formats and profiles:
 

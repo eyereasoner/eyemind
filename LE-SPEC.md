@@ -19,7 +19,11 @@ has cases for each section of this reference. Run them with
 [LE browser runner](https://eyereasoner.github.io/eyemind/playground/conformance?suite=le).
 
 Logisch Nederlands uses the same compiler with Dutch syntax.
-[Logisch Nederlands reference](https://eyereasoner.github.io/eyemind/LN-SPEC)
+[Logisch Nederlands reference](https://eyereasoner.github.io/eyemind/LE-LANGUAGES#logisch-nederlands)
+
+A first sentence can select Dutch, Portuguese, Spanish, French, Italian or
+German in a `.le` file. The language reference gives the opening sentences
+and the supported localized grammar. [Languages of a Logical English document](https://eyereasoner.github.io/eyemind/LE-LANGUAGES)
 
 A `.pl` file given to eyemind on its own is a Prolog program, read as the
 [Prolog reference](https://eyereasoner.github.io/eyemind/PL-SPEC) says. A
@@ -27,6 +31,9 @@ Prolog resource of an LE document is a `.pl` file too, whose clauses are read
 the same way; see Documents.
 
 ## Documents
+
+A language declaration, when present, comes before the sections. The
+declaration selects the language for the whole run.
 
 A document is a sequence of sections. Each section starts with a header that
 ends with `:`:
@@ -327,7 +334,8 @@ words contain `according to`, a condition is read as that template first.
 A condition `prolog GOAL` runs a Prolog goal, as LE2 writes one: goals joined
 by `,` and `;`, `\+ GOAL` for negation, `Module:GOAL`, and the tests `=`,
 `\=`, `==`, `\==`, `<`, `>`, `=<`, `>=`, `atom/1`, `number/1`, `integer/1`,
-`var/1`, `nonvar/1`, `true` and `fail`. An argument is a Prolog variable, atom,
+`var/1`, `nonvar/1`, `true` and `fail`. `member/2` tests list membership
+unless a Prolog resource supplies its definition. An argument is a Prolog variable, atom,
 number, list or compound, or an LE phrase such as `the person`; a definite
 phrase that refers to no variable starts one. Other goals call the relations of
 Prolog resources. LE2's system predicates are:

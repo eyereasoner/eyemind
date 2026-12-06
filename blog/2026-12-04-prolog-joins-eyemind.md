@@ -52,7 +52,7 @@ generate numbers indefinitely. The Dutch train example shows a different
 case. Its network is finite, and the compiler can run the recursion forward.
 The result includes a round trip to Amsterdam and finds that London is
 unreachable from Amsterdam.
-[Reachable numbers](https://eyereasoner.github.io/eyemind/examples/deck/reachable-number-le) · [Trein-netwerk](https://eyereasoner.github.io/eyemind/playground/#example=trein-netwerk-ln)
+[Reachable numbers](https://eyereasoner.github.io/eyemind/examples/deck/reachable-number-le) · [Trein-netwerk](https://eyereasoner.github.io/eyemind/playground/#example=trein-netwerk-le)
 
 ## More examples, and the story behind each
 

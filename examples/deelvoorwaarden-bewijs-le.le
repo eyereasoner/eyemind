@@ -1,0 +1,70 @@
+% Ada deelt haar gegevens. Bo gebruikt twee fictieve bewijsbevestigingen.
+% Dezelfde regel geeft hun allebei een kortingspas, omdat ze elk de
+% leeftijds- en inkomensvoorwaarde aantonen.
+% Achtergrond: https://www.w3.org/TR/vc-imp-guide/#predicate-proofs
+
+de doeltaal is: prolog.
+
+de sjablonen zijn:
+    *een aanvraag* van *een persoon* vermeldt geboortedatum *een datum*,
+    *een aanvraag* van *een persoon* vermeldt over *een jaar* een inkomen van *een bedrag* eurocent,
+    op *een peildatum* ligt de geboortedatumgrens op *een grensdatum*,
+    voor *een jaar* ligt de inkomensgrens op *een grens* eurocent,
+    de controleur bevestigt dat *een persoon* bij *een aanvraag* op *een peildatum* ouder is dan 65,
+    de controleur bevestigt dat *een persoon* bij *een aanvraag* over *een jaar* minder verdient dan *een grens* eurocent,
+    *een aanvraag* van *een persoon* toont *een voorwaarde* aan via *een onderbouwing*,
+    *een aanvraag* van *een persoon* voldoet aan de voorwaarden voor de kortingspas.
+
+de kennisbank kortingspas bevat:
+
+% Eén pasregel. Per voorwaarde mag de onderbouwing verschillen.
+een aanvraag van een persoon voldoet aan de voorwaarden voor de kortingspas
+    als de aanvraag van de persoon toont ouder-dan-65 aan via een leeftijdsgrond
+    en de aanvraag van de persoon toont inkomen-onder-grens aan via een inkomensgrond.
+
+% Op de peildatum is iemand geboren op de grensdatum precies 66 jaar.
+op 2026-07-01 ligt de geboortedatumgrens op 1960-07-01.
+voor 2025 ligt de inkomensgrens op 2000000 eurocent.
+
+% Bereken de twee voorwaarden uit de gegevens van de aanvraag.
+een aanvraag van een persoon toont ouder-dan-65 aan via geboortedatum
+    als de aanvraag van de persoon vermeldt geboortedatum een datum
+    en op een peildatum ligt de geboortedatumgrens op een grensdatum
+    en de datum valt op of voor de grensdatum.
+
+een aanvraag van een persoon toont inkomen-onder-grens aan via inkomensgegeven
+    als de aanvraag van de persoon vermeldt over een jaar een inkomen van een bedrag eurocent
+    en voor het jaar ligt de inkomensgrens op een grens eurocent
+    en het bedrag < de grens.
+
+% Dezelfde voorwaarden kunnen volgen uit een passende bevestiging.
+een aanvraag van een persoon toont ouder-dan-65 aan via bewijsbevestiging
+    als op een peildatum ligt de geboortedatumgrens op een grensdatum
+    en de controleur bevestigt dat de persoon bij de aanvraag op de peildatum ouder is dan 65.
+
+een aanvraag van een persoon toont inkomen-onder-grens aan via bewijsbevestiging
+    als voor een jaar ligt de inkomensgrens op een grens eurocent
+    en de controleur bevestigt dat de persoon bij de aanvraag over het jaar minder verdient dan de grens eurocent.
+
+% Deze testfeiten stellen de uitvoer van de externe controleur voor.
+de controleur bevestigt dat Bo bij aanvraag-Bo op 2026-07-01 ouder is dan 65.
+de controleur bevestigt dat Bo bij aanvraag-Bo over 2025 minder verdient dan 2000000 eurocent.
+
+scenario proefaanvragen is:
+    aanvraag-Ada van Ada vermeldt geboortedatum 1959-04-04.
+    aanvraag-Ada van Ada vermeldt over 2025 een inkomen van 1800000 eurocent.
+
+    onderbouwing verwacht antwoorden [
+        "aanvraag-Ada van Ada toont ouder-dan-65 aan via geboortedatum",
+        "aanvraag-Ada van Ada toont inkomen-onder-grens aan via inkomensgegeven",
+        "aanvraag-Bo van Bo toont ouder-dan-65 aan via bewijsbevestiging",
+        "aanvraag-Bo van Bo toont inkomen-onder-grens aan via bewijsbevestiging"].
+    kortingspas verwacht antwoorden [
+        "aanvraag-Ada van Ada voldoet aan de voorwaarden voor de kortingspas",
+        "aanvraag-Bo van Bo voldoet aan de voorwaarden voor de kortingspas"].
+
+vraag onderbouwing is:
+    welke aanvraag van welke persoon toont welke voorwaarde aan via welke onderbouwing.
+
+vraag kortingspas is:
+    welke aanvraag van welke persoon voldoet aan de voorwaarden voor de kortingspas.

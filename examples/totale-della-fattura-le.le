@@ -1,0 +1,24 @@
+% Tre righe, due con lo stesso importo, danno un totale esatto di 5,8 euro.
+% Peppol BIS Billing
+
+il linguaggio obiettivo è: prolog.
+
+i modelli sono:
+    *una fattura* è emessa.
+    *una fattura* contiene la riga *un riferimento* per *un importo* euro.
+    *una fattura* totalizza *un totale* euro.
+
+la base di conoscenza esempio include:
+    una fattura totalizza un totale euro
+        se la fattura è emessa
+        e il totale è la somma di ogni importo tale che
+            la fattura contiene la riga un riferimento per l'importo euro.
+
+scenario acquisto è:
+    Fattura-A è emessa.
+    Fattura-A contiene la riga L1 per 2,35 euro.
+    Fattura-A contiene la riga L2 per 2,35 euro.
+    Fattura-A contiene la riga L3 per 1,1 euro.
+    totale attende risposte ["Fattura-A totalizza 5,8 euro"].
+
+interrogazione totale è: Fattura-A totalizza quale totale euro.

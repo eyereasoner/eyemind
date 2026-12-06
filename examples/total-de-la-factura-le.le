@@ -1,0 +1,24 @@
+% Tres líneas, dos con el mismo importe, dan un total exacto de 5,8 euros.
+% Peppol BIS Billing
+
+el lenguaje objetivo es: prolog.
+
+las plantillas son:
+    *una factura* está emitida.
+    *una factura* tiene la línea *una referencia* de *una cantidad* euros.
+    *una factura* suma *un total* euros.
+
+la base de conocimiento ejemplo incluye:
+    una factura suma un total euros
+        si la factura está emitida
+        y el total es la suma de cada cantidad tal que
+            la factura tiene la línea una referencia de la cantidad euros.
+
+escenario compra es:
+    Factura-A está emitida.
+    Factura-A tiene la línea L1 de 2,35 euros.
+    Factura-A tiene la línea L2 de 2,35 euros.
+    Factura-A tiene la línea L3 de 1,1 euros.
+    total espera respuestas ["Factura-A suma 5,8 euros"].
+
+consulta total es: Factura-A suma qué total euros.

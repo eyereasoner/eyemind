@@ -1,0 +1,108 @@
+% Een fictief bijstandsdossier in Diemen gebruikt een landelijke norm en
+% een gemeentelijke verlaging. Bij gedragscategorie 2 volgt 30 procent
+% verlaging voor één maand. Het voorbeeld bewaart honderdsten van een
+% eurocent en leidt ook de algemene regels voor motivering en bezwaar af.
+% Bronnen: Participatiewet art. 8, 21 en 43, Afstemmingsverordening Diemen
+% 2015 art. 9, en Awb art. 3:46 en 6:7.
+% https://wetten.overheid.nl/BWBR0015703/2022-04-01
+% https://lokaleregelgeving.overheid.nl/CVDR345917/1
+% https://puc.overheid.nl/mp-bundels/doc/PUC_33354_10/20240501/
+
+de doeltaal is: prolog.
+
+de sjablonen zijn:
+    *een dossier* wordt beoordeeld op *een datum* in *een gemeente*,
+    *een dossier* betreft een alleenstaande van *een leeftijd* jaar,
+    *een dossier* heeft de pensioenstatus *een status*,
+    *een dossier* heeft gedragscategorie *een categorie*,
+    *een regeling* geldt in *een gemeente* vanaf *een begindatum*,
+    *een regeling* geeft in *een artikel* voor categorie *een categorie* een verlaging van *een percentage* procent voor *een duur* maand,
+    *een dossier* voldoet in het model aan artikel 21 van de Participatiewet,
+    *een dossier* heeft volgens artikel 21 een norm van *een norm* eurocent,
+    *een dossier* krijgt onder artikel 8 via *een artikel* een verlaging van *een percentage* procent voor *een duur* maand,
+    *een dossier* krijgt onder artikel 43 een verlaging van *een bedrag* honderdsten van een eurocent,
+    *een dossier* krijgt onder artikel 43 een uitkering van *een bedrag* honderdsten van een eurocent,
+    *een dossier* moet worden gemotiveerd op grond van *een artikel*,
+    *een dossier* krijgt een bezwaartermijn van *een aantal* weken op grond van *een artikel*.
+
+de kennisbank bijstand bevat:
+
+% Het voorbeeld gebruikt de norm uit het gekozen landelijke regelwerk.
+een dossier voldoet in het model aan artikel 21 van de Participatiewet
+    als het dossier betreft een alleenstaande van een leeftijd jaar
+    en de leeftijd >= 21
+    en het dossier heeft de pensioenstatus onder-pensioenleeftijd.
+
+een dossier heeft volgens artikel 21 een norm van 109171 eurocent
+    als het dossier voldoet in het model aan artikel 21 van de Participatiewet.
+
+% Artikel 8 laat de gemeentelijke regeling de verlaging en duur invullen.
+Diemen-2015 geldt in GM0384 vanaf 2015-01-01.
+Diemen-2015 geeft in "Diemen art. 9" voor categorie 1 een verlaging van 5 procent voor 1 maand.
+Diemen-2015 geeft in "Diemen art. 9" voor categorie 2 een verlaging van 30 procent voor 1 maand.
+
+een dossier krijgt onder artikel 8 via een artikel een verlaging van een percentage procent voor een duur maand
+    als het dossier wordt beoordeeld op een datum in een gemeente
+    en een regeling geldt in de gemeente vanaf een begindatum
+    en de begindatum valt op of voor de datum
+    en het dossier heeft gedragscategorie een categorie
+    en de regeling geeft in het artikel voor categorie de categorie een verlaging van het percentage procent voor de duur maand.
+
+% Norm maal percentage levert het bedrag in honderdsten van een eurocent.
+een dossier krijgt onder artikel 43 een verlaging van een bedrag honderdsten van een eurocent
+    als het dossier heeft volgens artikel 21 een norm van een norm eurocent
+    en het dossier krijgt onder artikel 8 via een artikel een verlaging van een percentage procent voor een duur maand
+    en het bedrag = de norm * het percentage.
+
+een dossier krijgt onder artikel 43 een uitkering van een bedrag honderdsten van een eurocent
+    als het dossier heeft volgens artikel 21 een norm van een norm eurocent
+    en het dossier krijgt onder artikel 43 een verlaging van een verlaging honderdsten van een eurocent
+    en het bedrag = de norm * 100 - de verlaging.
+
+een dossier moet worden gemotiveerd op grond van "Awb 3:46"
+    als het dossier krijgt onder artikel 43 een uitkering van een bedrag honderdsten van een eurocent.
+
+een dossier krijgt een bezwaartermijn van 6 weken op grond van "Awb 6:7"
+    als het dossier krijgt onder artikel 43 een uitkering van een bedrag honderdsten van een eurocent.
+
+scenario Diemen is:
+    dossier-Diemen wordt beoordeeld op 2024-06-01 in GM0384.
+    dossier-Diemen betreft een alleenstaande van 35 jaar.
+    dossier-Diemen heeft de pensioenstatus onder-pensioenleeftijd.
+    dossier-Diemen heeft gedragscategorie 2.
+    toets verwacht antwoorden ["dossier-Diemen voldoet in het model aan artikel 21 van de Participatiewet"].
+    maatregel verwacht antwoorden ["dossier-Diemen krijgt onder artikel 8 via Diemen art. 9 een verlaging van 30 procent voor 1 maand"].
+    verlaging verwacht antwoorden ["dossier-Diemen krijgt onder artikel 43 een verlaging van 3275130 honderdsten van een eurocent"].
+    uitkering verwacht antwoorden ["dossier-Diemen krijgt onder artikel 43 een uitkering van 7641970 honderdsten van een eurocent"].
+    motivering verwacht antwoorden ["dossier-Diemen moet worden gemotiveerd op grond van Awb 3:46"].
+    bezwaar verwacht antwoorden ["dossier-Diemen krijgt een bezwaartermijn van 6 weken op grond van Awb 6:7"].
+
+scenario categorie-1 is:
+    dossier-lichter wordt beoordeeld op 2024-06-01 in GM0384.
+    dossier-lichter betreft een alleenstaande van 35 jaar.
+    dossier-lichter heeft de pensioenstatus onder-pensioenleeftijd.
+    dossier-lichter heeft gedragscategorie 1.
+    toets verwacht antwoorden ["dossier-lichter voldoet in het model aan artikel 21 van de Participatiewet"].
+    maatregel verwacht antwoorden ["dossier-lichter krijgt onder artikel 8 via Diemen art. 9 een verlaging van 5 procent voor 1 maand"].
+    verlaging verwacht antwoorden ["dossier-lichter krijgt onder artikel 43 een verlaging van 545855 honderdsten van een eurocent"].
+    uitkering verwacht antwoorden ["dossier-lichter krijgt onder artikel 43 een uitkering van 10371245 honderdsten van een eurocent"].
+    motivering verwacht antwoorden ["dossier-lichter moet worden gemotiveerd op grond van Awb 3:46"].
+    bezwaar verwacht antwoorden ["dossier-lichter krijgt een bezwaartermijn van 6 weken op grond van Awb 6:7"].
+
+vraag toets is:
+    welk dossier voldoet in het model aan artikel 21 van de Participatiewet.
+
+vraag maatregel is:
+    welk dossier krijgt onder artikel 8 via welk artikel een verlaging van welk percentage procent voor welke duur maand.
+
+vraag verlaging is:
+    welk dossier krijgt onder artikel 43 een verlaging van welk bedrag honderdsten van een eurocent.
+
+vraag uitkering is:
+    welk dossier krijgt onder artikel 43 een uitkering van welk bedrag honderdsten van een eurocent.
+
+vraag motivering is:
+    welk dossier moet worden gemotiveerd op grond van welk artikel.
+
+vraag bezwaar is:
+    welk dossier krijgt een bezwaartermijn van welk aantal weken op grond van welk artikel.

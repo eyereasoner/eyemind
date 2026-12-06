@@ -1,0 +1,15 @@
+% De algemene regel voor mensen levert op dat Socrates sterfelijk is.
+% Aristoteles
+
+de doeltaal is: prolog.
+
+de sjablonen zijn:
+    *een persoon* is een mens.
+    *een persoon* is sterfelijk.
+
+de kennisbank voorbeeld bevat:
+    een persoon is sterfelijk
+        als de persoon is een mens.
+    Socrates is een mens.
+
+vraag sterfelijk is: welke persoon is sterfelijk.

@@ -842,43 +842,43 @@
     "description": "One ODRL and SOTW snapshot allows Alice's handicap card and reports the conflict that blocks Bob's"
   },
   {
-    "name": "mobiliteitsdossiers-ln",
-    "files": ["mobiliteitsdossiers-ln.ln"],
+    "name": "mobiliteitsdossiers-le",
+    "files": ["mobiliteitsdossiers-le.le"],
     "description": "Drie fictieve mobiliteitsdossiers met scores en één beoordelingsmodel voor een parkeerplaats en een EU-handicaptenkaart"
   },
   {
-    "name": "bezwaartermijn-ln",
-    "files": ["bezwaartermijn-ln.ln"],
+    "name": "bezwaartermijn-le",
+    "files": ["bezwaartermijn-le.le"],
     "description": "Een bezwaartermijn van vier of zes weken met een controleerbare afleiding van de regelwerkversie en de voorrang van het bijzondere artikel"
   },
   {
-    "name": "bijstand-diemen-ln",
-    "files": ["bijstand-diemen-ln.ln"],
+    "name": "bijstand-diemen-le",
+    "files": ["bijstand-diemen-le.le"],
     "description": "Diemen vult een verlaging van 30 procent voor één maand in en het model berekent de uitkering zonder tussentijdse afronding"
   },
   {
-    "name": "erfgrens-amsterdam-ln",
-    "files": ["erfgrens-amsterdam-ln.ln"],
+    "name": "erfgrens-amsterdam-le",
+    "files": ["erfgrens-amsterdam-le.le"],
     "description": "Een fictieve Amsterdamse regel geeft één meter binnen het postcodegebied en de landelijke modelregel geeft twee meter erbuiten"
   },
   {
-    "name": "onbekende-feiten-ln",
-    "files": ["onbekende-feiten-ln.ln"],
+    "name": "onbekende-feiten-le",
+    "files": ["onbekende-feiten-le.le"],
     "description": "Een proefregister onderscheidt bevestigde afwezigheid van onbekende huur en toont wanneer een bekende waarde de uitkomst al bepaalt"
   },
   {
-    "name": "proeftegemoetkoming-ln",
-    "files": ["proeftegemoetkoming-ln.ln"],
+    "name": "proeftegemoetkoming-le",
+    "files": ["proeftegemoetkoming-le.le"],
     "description": "Een fictieve tegemoetkoming vult het inkomen aan tot een vaste grens en rekent exact in honderdsten van een eurocent"
   },
   {
-    "name": "zorgtoeslag-2025-ln",
-    "files": ["zorgtoeslag-2025-ln.ln"],
+    "name": "zorgtoeslag-2025-le",
+    "files": ["zorgtoeslag-2025-le.le"],
     "description": "Een fictief dossier voor 2025 leidt toetsingsinkomen en zorgtoeslag af uit verzekerings-, relatie- en belastinggegevens"
   },
   {
-    "name": "deelvoorwaarden-bewijs-ln",
-    "files": ["deelvoorwaarden-bewijs-ln.ln"],
+    "name": "deelvoorwaarden-bewijs-le",
+    "files": ["deelvoorwaarden-bewijs-le.le"],
     "description": "Een kortingspas accepteert voor elke deelvoorwaarde berekende gegevens of een passende externe bewijsbevestiging"
   },
   {
@@ -1447,8 +1447,8 @@
     "description": "Molar masses summed exactly from atomic weights, each element's share per mille, and the heaviest and lighter compounds"
   },
   {
-    "name": "molaire-massa-ln",
-    "files": ["molaire-massa-ln.ln"],
+    "name": "molaire-massa-le",
+    "files": ["molaire-massa-le.le"],
     "description": "Molaire massa’s exact opgeteld uit atoommassa’s, het aandeel van elk element in promille, en de zwaarste en lichtere verbindingen"
   },
   {
@@ -1467,13 +1467,13 @@
     "description": "Euclid's algorithm gives greatest common divisors and least common multiples, finds coprime pairs and reduces fractions"
   },
   {
-    "name": "euclides-ln",
-    "files": ["euclides-ln.ln"],
+    "name": "euclides-le",
+    "files": ["euclides-le.le"],
     "description": "Het algoritme van Euclides geeft grootste gemene delers en kleinste gemene veelvouden, vindt relatief priemparen en vereenvoudigt breuken"
   },
   {
-    "name": "trein-netwerk-ln",
-    "files": ["trein-netwerk-ln.ln"],
+    "name": "trein-netwerk-le",
+    "files": ["trein-netwerk-le.le"],
     "description": "Steden die treinen rond cycli bereiken, met een recursieve regel die zichzelf eerst aanroept"
   },
   {
@@ -1512,8 +1512,8 @@
     "description": "A three-bit circuit traces a Gray code cycle, checks one-bit transitions and holds its state on low clock signals"
   },
   {
-    "name": "gray-code-teller-ln",
-    "files": ["gray-code-teller-ln.ln"],
+    "name": "gray-code-teller-le",
+    "files": ["gray-code-teller-le.le"],
     "description": "Een drie-bits schakeling doorloopt een Gray-codecyclus, controleert overgangen van één bit en houdt haar toestand vast bij een laag kloksignaal"
   },
   {
@@ -1558,8 +1558,8 @@
     "description": "Four illustrative beams compare bending stresses with a limit using exact cross-multiplication"
   },
   {
-    "name": "balkbuiging-ln",
-    "files": ["balkbuiging-ln.ln"],
+    "name": "balkbuiging-le",
+    "files": ["balkbuiging-le.le"],
     "description": "Vier illustratieve balken vergelijken hun buigspanning exact met een grens door kruiselings te vermenigvuldigen"
   },
   {
@@ -1583,8 +1583,8 @@
     "description": "Logical English reads the original and corrected walking scores with their TriG graph names attached"
   },
   {
-    "name": "benoemde-grafen-ln",
-    "files": ["benoemde-grafen-ln.ln", "data/benoemde-grafen-ln.trig"],
+    "name": "benoemde-grafen-le",
+    "files": ["benoemde-grafen-le.le", "data/benoemde-grafen-le.trig"],
     "description": "Logisch Nederlands leest de oorspronkelijke en gecorrigeerde loopscore met hun graafnamen uit TriG"
   },
   {
@@ -1593,13 +1593,13 @@
     "description": "Logical English finds a claim inside a quoted report and reads the recorded score from the outer data"
   },
   {
-    "name": "geciteerd-rapport-ln",
-    "files": ["geciteerd-rapport-ln.ln", "data/geciteerd-rapport-ln.n3"],
+    "name": "geciteerd-rapport-le",
+    "files": ["geciteerd-rapport-le.le", "data/geciteerd-rapport-le.n3"],
     "description": "Logisch Nederlands zoekt een bewering binnen een geciteerd rapport en leest de geregistreerde loopscore uit de gegevens buiten het citaat"
   },
   {
-    "name": "stikstofdioxide-ln",
-    "files": ["stikstofdioxide-ln.ln", "data/stikstofdioxide-ln.ttl"],
+    "name": "stikstofdioxide-le",
+    "files": ["stikstofdioxide-le.le", "data/stikstofdioxide-le.ttl"],
     "description": "Uurwaarden van stikstofdioxide als SPARQL CDT-map met null voor een ontbrekend uur geven overschrijdingen van de uurgrenswaarde, de hoogste waarde en verklaarde en onverklaarde gaten"
   },
   {
@@ -1607,5 +1607,95 @@
     "files": ["badge-requests-le.le", "data/badge-requests-le.ttl", "data/badge-requests-le.jelly"],
     "stream_messages": true,
     "description": "Badge requests streamed as Jelly are granted or refused, message by message, by Logical English rules that compare clearances with department requirements"
+  },
+  {
+    "name": "socrates-e-mortal-le",
+    "files": ["socrates-e-mortal-le.le"],
+    "description": "Sócrates é mortal pela regra geral sobre os seres humanos."
+  },
+  {
+    "name": "ligacoes-ferroviarias-le",
+    "files": ["ligacoes-ferroviarias-le.le"],
+    "description": "As ligações diretas e uma regra recursiva mostram que do Norte se chega ao Centro e ao Sul."
+  },
+  {
+    "name": "total-da-fatura-le",
+    "files": ["total-da-fatura-le.le"],
+    "description": "Três linhas, duas com o mesmo valor, dão um total exato de 5,8 euros."
+  },
+  {
+    "name": "socrates-es-mortal-le",
+    "files": ["socrates-es-mortal-le.le"],
+    "description": "La regla general sobre los seres humanos permite concluir que Sócrates es mortal."
+  },
+  {
+    "name": "enlaces-ferroviarios-le",
+    "files": ["enlaces-ferroviarios-le.le"],
+    "description": "Las conexiones directas y una regla recursiva permiten llegar del Norte al Centro y al Sur."
+  },
+  {
+    "name": "total-de-la-factura-le",
+    "files": ["total-de-la-factura-le.le"],
+    "description": "Tres líneas, dos con el mismo importe, dan un total exacto de 5,8 euros."
+  },
+  {
+    "name": "socrate-est-mortel-le",
+    "files": ["socrate-est-mortel-le.le"],
+    "description": "La règle sur les êtres humains permet de conclure que Socrate est mortel."
+  },
+  {
+    "name": "liaisons-ferroviaires-le",
+    "files": ["liaisons-ferroviaires-le.le"],
+    "description": "Les liaisons directes et une règle récursive montrent que le Centre et le Sud sont accessibles depuis le Nord."
+  },
+  {
+    "name": "total-de-la-facture-le",
+    "files": ["total-de-la-facture-le.le"],
+    "description": "Trois lignes, dont deux du même montant, donnent un total exact de 5,8 euros."
+  },
+  {
+    "name": "socrate-e-mortale-le",
+    "files": ["socrate-e-mortale-le.le"],
+    "description": "La regola sugli esseri umani permette di concludere che Socrate è mortale."
+  },
+  {
+    "name": "collegamenti-ferroviari-le",
+    "files": ["collegamenti-ferroviari-le.le"],
+    "description": "I collegamenti diretti e una regola ricorsiva mostrano che dal Nord si raggiungono il Centro e il Sud."
+  },
+  {
+    "name": "totale-della-fattura-le",
+    "files": ["totale-della-fattura-le.le"],
+    "description": "Tre righe, due con lo stesso importo, danno un totale esatto di 5,8 euro."
+  },
+  {
+    "name": "sokrates-ist-sterblich-le",
+    "files": ["sokrates-ist-sterblich-le.le"],
+    "description": "Aus der allgemeinen Regel für Menschen folgt, dass Sokrates sterblich ist."
+  },
+  {
+    "name": "bahnverbindungen-le",
+    "files": ["bahnverbindungen-le.le"],
+    "description": "Direktverbindungen und eine rekursive Regel zeigen, dass man aus Nord nach Mitte und Süd gelangt."
+  },
+  {
+    "name": "rechnungssumme-le",
+    "files": ["rechnungssumme-le.le"],
+    "description": "Drei Positionen, davon zwei mit gleichem Betrag, ergeben genau 5,8 Euro."
+  },
+  {
+    "name": "socrates-is-sterfelijk-le",
+    "files": ["socrates-is-sterfelijk-le.le"],
+    "description": "De algemene regel voor mensen levert op dat Socrates sterfelijk is."
+  },
+  {
+    "name": "factuurbedrag-le",
+    "files": ["factuurbedrag-le.le"],
+    "description": "Drie posten, waarvan twee met hetzelfde bedrag, geven exact 5.8 euro."
+  },
+  {
+    "name": "invoice-line-total-le",
+    "files": ["invoice-line-total-le.le"],
+    "description": "Three lines, two with the same amount, total exactly 5.8 euros."
   }
 ]

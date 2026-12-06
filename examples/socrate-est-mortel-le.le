@@ -1,0 +1,15 @@
+% La règle sur les êtres humains permet de conclure que Socrate est mortel.
+% Aristote
+
+la langue cible est: prolog.
+
+les modèles sont:
+    *une personne* est un être humain.
+    *une personne* est mortel.
+
+la base de connaissances exemple comprend:
+    une personne est mortel
+        si la personne est un être humain.
+    Socrate est un être humain.
+
+requête mortels est: quelle personne est mortel.

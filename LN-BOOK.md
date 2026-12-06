@@ -17,8 +17,8 @@ En voor een EU-handicaptenkaart?
 We volgen die twee vragen door één programma in Logisch Nederlands.
 Alle dossiers en drempels in dit boek zijn fictieve demogegevens.
 Je kunt het programma in je browser openen en onderweg zelf een score
-veranderen. [Open Mobiliteitsdossiers in de playground](https://eyereasoner.github.io/eyemind/playground/#example=mobiliteitsdossiers-ln)
-· [Bronbestand](https://github.com/eyereasoner/eyemind/blob/main/examples/mobiliteitsdossiers-ln.ln)
+veranderen. [Open Mobiliteitsdossiers in de playground](https://eyereasoner.github.io/eyemind/playground/#example=mobiliteitsdossiers-le)
+· [Bronbestand](https://github.com/eyereasoner/eyemind/blob/main/examples/mobiliteitsdossiers-le.le)
 
 1. [Hetzelfde model voor twee voorzieningen](#hetzelfde-model-voor-twee-voorzieningen)
 2. [Een zin met lege plaatsen](#een-zin-met-lege-plaatsen)
@@ -229,9 +229,9 @@ uit dezelfde invoer komt.
 Voer vanuit de repository dezelfde stappen uit als in de playground.
 
 ```sh
-node bin/eyemind.js --explain examples/mobiliteitsdossiers-ln.ln
-node bin/eyemind.js --proof examples/mobiliteitsdossiers-ln.ln > /tmp/mobiliteit-proof.js
-node bin/eyemind.js --check-proof /tmp/mobiliteit-proof.js examples/mobiliteitsdossiers-ln.ln
+node bin/eyemind.js --explain examples/mobiliteitsdossiers-le.le
+node bin/eyemind.js --proof examples/mobiliteitsdossiers-le.le > /tmp/mobiliteit-proof.js
+node bin/eyemind.js --check-proof /tmp/mobiliteit-proof.js examples/mobiliteitsdossiers-le.le
 ```
 
 De laatste opdracht schrijft het controlerapport. Bij een geslaagde
@@ -242,5 +242,5 @@ vragen voor de mensen die de dossiers en regels beheren.
 
 Probeer dezelfde stappen met een gewijzigd scenario. Vraag eerst de
 nieuwe beoordeling op en maak dan een nieuw bewijs dat bij die
-invoer hoort. [Taalreferentie Logisch Nederlands](https://eyereasoner.github.io/eyemind/LN-SPEC)
-· [Voorbeeldkaart met opgeslagen antwoorden, bewijs en controle](https://eyereasoner.github.io/eyemind/examples/deck/mobiliteitsdossiers-ln)
+invoer hoort. [Taalreferentie Logisch Nederlands](https://eyereasoner.github.io/eyemind/LE-LANGUAGES#logisch-nederlands)
+· [Voorbeeldkaart met opgeslagen antwoorden, bewijs en controle](https://eyereasoner.github.io/eyemind/examples/deck/mobiliteitsdossiers-le)

@@ -1,0 +1,15 @@
+% La regla general sobre los seres humanos permite concluir que Sócrates es mortal.
+% Aristóteles
+
+el lenguaje objetivo es: prolog.
+
+las plantillas son:
+    *una persona* es un ser humano.
+    *una persona* es mortal.
+
+la base de conocimiento ejemplo incluye:
+    una persona es mortal
+        si la persona es un ser humano.
+    Sócrates es un ser humano.
+
+consulta mortales es: qué persona es mortal.

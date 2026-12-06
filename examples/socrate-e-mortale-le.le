@@ -1,0 +1,15 @@
+% La regola sugli esseri umani permette di concludere che Socrate è mortale.
+% Aristotele
+
+il linguaggio obiettivo è: prolog.
+
+i modelli sono:
+    *una persona* è un essere umano.
+    *una persona* è mortale.
+
+la base di conoscenza esempio include:
+    una persona è mortale
+        se la persona è un essere umano.
+    Socrate è un essere umano.
+
+interrogazione mortali è: quale persona è mortale.

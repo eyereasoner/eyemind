@@ -58,12 +58,12 @@ to the same Logic Script and give the same checkable proofs. It came with a
 reference, its own book,
 [De kunst van Logisch Nederlands](https://eyereasoner.github.io/eyemind/LN-BOOK),
 and 15 examples, among them legal cases such as
-[the objection period](https://eyereasoner.github.io/eyemind/examples/deck/bezwaartermijn-ln)
-and [the 2025 healthcare allowance](https://eyereasoner.github.io/eyemind/examples/deck/zorgtoeslag-2025-ln),
+[the objection period](https://eyereasoner.github.io/eyemind/examples/deck/bezwaartermijn-le)
+and [the 2025 healthcare allowance](https://eyereasoner.github.io/eyemind/examples/deck/zorgtoeslag-2025-le),
 conditions backed by checkable evidence, and four STEM examples, one each for
 science, technology, engineering and mathematics. Both languages now read RDF
 booleans, named and quoted graphs, and the lists and maps of SPARQL CDTs: the
-[nitrogen dioxide](https://eyereasoner.github.io/eyemind/examples/deck/stikstofdioxide-ln)
+[nitrogen dioxide](https://eyereasoner.github.io/eyemind/examples/deck/stikstofdioxide-le)
 example finds the hours a station exceeded the limit from a map of hourly
 values.
 

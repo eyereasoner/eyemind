@@ -1,0 +1,80 @@
+% Drie fictieve meetstations meten elk uur stikstofdioxide (NO2). De
+% uurwaarden staan in RDF als SPARQL CDT-map van uur naar waarde, met null
+% voor een uur zonder meting, en de onderhoudsuren als SPARQL CDT-lijst.
+% Het programma vindt de uren boven de Europese uurgrenswaarde van 200 µg/m³,
+% telt ze per station, geeft de hoogste uurwaarde en onderscheidt een
+% ontbrekende meting tijdens onderhoud van een onverklaarde.
+% Toont SPARQL CDT-literals als lijsten in Logisch Nederlands: een map als
+% lijst van [sleutel, waarde]-paren, null als de naam null, en lidmaatschap,
+% aantal en maximum over die lijsten.
+
+de doeltaal is: prolog.
+
+de sjablonen zijn:
+    *een station* heeft de uurwaarden *een tabel*,
+    *een station* heeft de onderhoudsuren *een lijst*,
+    de uurgrenswaarde is *een grens* µg per m3,
+    *een station* meet om *een tijdstip* uur een concentratie van *een waarde* µg per m3,
+    *een station* overschrijdt om *een tijdstip* uur de uurgrenswaarde met *een waarde* µg per m3,
+    *een station* overschrijdt de uurgrenswaarde *een aantal* keer,
+    *een station* meet ten hoogste *een waarde* µg per m3,
+    *een station* mist de meting van *een tijdstip* uur wegens *een reden*.
+
+de prefixen zijn:
+    ex is https://example.org/lucht/.
+
+de RDF-eigenschappen zijn:
+    *een station* heeft de uurwaarden *een tabel* is ex:uurwaarden.
+    *een station* heeft de onderhoudsuren *een lijst* is ex:onderhoudsuren.
+
+de kennisbank luchtkwaliteit bevat:
+
+% De uurgrenswaarde voor NO2 van Richtlijn 2008/50/EG.
+de uurgrenswaarde is 200 µg per m3.
+
+% Elk paar van de map is een uur met zijn waarde; null is geen meting.
+een station meet om een tijdstip T uur een concentratie van een waarde W µg per m3
+    als het station heeft de uurwaarden een tabel
+    en [T, W] zit in de tabel
+    en W verschilt van null.
+
+een station overschrijdt om een tijdstip uur de uurgrenswaarde met een overschot µg per m3
+    als het station meet om het tijdstip uur een concentratie van een waarde µg per m3
+    en de uurgrenswaarde is een grens µg per m3
+    en de waarde > de grens
+    en het overschot = de waarde - de grens.
+
+een station overschrijdt de uurgrenswaarde een aantal keer
+    als het station heeft de uurwaarden een tabel
+    en het aantal is het aantal van elk tijdstip waarvoor
+        het station overschrijdt om het tijdstip uur de uurgrenswaarde met een overschot µg per m3.
+
+een station meet ten hoogste een hoogste µg per m3
+    als het station heeft de uurwaarden een tabel
+    en het hoogste is het maximum van elke waarde waarvoor
+        het station meet om een tijdstip uur een concentratie van de waarde µg per m3.
+
+% Een uur zonder meting tijdens onderhoud is verklaard.
+een station mist de meting van een tijdstip T uur wegens onderhoud
+    als het station heeft de uurwaarden een tabel
+    en [T, null] zit in de tabel
+    en het station heeft de onderhoudsuren een lijst
+    en T zit in de lijst.
+
+een station mist de meting van een tijdstip T uur wegens onbekend
+    als het station heeft de uurwaarden een tabel
+    en [T, null] zit in de tabel
+    en het station heeft de onderhoudsuren een lijst
+    en het is niet zo dat T zit in de lijst.
+
+vraag overschrijdingen is:
+    welk station overschrijdt om welk tijdstip uur de uurgrenswaarde met welk overschot µg per m3.
+
+vraag aantallen is:
+    welk station overschrijdt de uurgrenswaarde welk aantal keer.
+
+vraag hoogste is:
+    welk station meet ten hoogste welke waarde µg per m3.
+
+vraag ontbrekend is:
+    welk station mist de meting van welk tijdstip uur wegens welke reden.

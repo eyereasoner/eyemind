@@ -50,7 +50,6 @@ export const fileArgs = (entry) => sourceFiles(entry).flatMap((file) => {
 });
 export const outputExtension = (entry) => entry.output ??
   (sourceFiles(entry).some((file) => file.endsWith('.le')) ? 'le' :
-    sourceFiles(entry).some((file) => file.endsWith('.ln')) ? 'ln' :
     sourceFiles(entry).some((file) => file.endsWith('.pl')) ? 'pl' :
     sourceFiles(entry).some((file) => file.endsWith('.rq')) ? 'srj' :
     sourceFiles(entry).some((file) => file.endsWith('.ru')) ? 'trig' :
@@ -58,7 +57,7 @@ export const outputExtension = (entry) => entry.output ??
     sourceFiles(entry).some((file) => file.endsWith('.srl')) ? 'ttl' : 'js');
 // Every file of an example, sources, data and artifacts alike, is named
 // after the example, with the input language's extension in the name.
-const nativeSource = (entry) => sourceFiles(entry).find((file) => /\.(n3|srl|rq|ru|le|ln|pl)$/.test(file));
+const nativeSource = (entry) => sourceFiles(entry).find((file) => /\.(n3|srl|rq|ru|le|pl)$/.test(file));
 // Proofs and check reports are eyemind's own JavaScript expressions for
 // every example, so all examples keep them in one standard form.
 export function artifactPath(kind, entry) {
@@ -79,8 +78,8 @@ export const loadExample = (entry) => loadExampleInputs(entry).program;
 export const outputText = (loaded, result) => writeConclusions(loaded, result, { format: defaultFormat(loaded.kind) }) ?? result.stdout;
 
 // The bounds a run of an example has, as on the command line: compiled
-// inputs other than Logical English and Logisch Nederlands have larger ones.
-export const exampleLimits = (loaded) => (['js', 'le', 'ln'].includes(loaded.kind) ? {} : COMPILED_LIMITS);
+// inputs other than Logical English have larger ones.
+export const exampleLimits = (loaded) => (['js', 'le'].includes(loaded.kind) ? {} : COMPILED_LIMITS);
 
 // A certified run holds a proof that checks and agrees with the plain run.
 export function certify(entry, program, output, limits = {}) {

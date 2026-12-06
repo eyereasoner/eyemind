@@ -1,0 +1,80 @@
+% Een drie-bits Gray-codeteller gaat verder bij een hoog kloksignaal en houdt
+% zijn toestand vast bij een laag signaal. Negen hoge signalen doorlopen alle
+% acht toestanden en beginnen de cyclus opnieuw. Tussengevoegde lage signalen
+% herhalen de toestand.
+% Toont poortvergelijkingen als regels, recursie over een lijst van
+% kloksignalen en een controle dat elke stap van het spoor met hoge signalen
+% precies één bit verandert.
+% Schakeling uit William F. Clocksin, Clause and Effect, hoofdstuk 8.
+% De gereflecteerde binaire code staat in het Amerikaanse octrooi 2632058
+% van Frank Gray.
+
+de doeltaal is: prolog.
+
+de sjablonen zijn:
+    de toestand na *een toestand* bij klok *een signaal* is *een toestand*,
+    het spoor vanaf *een toestand* bij klokken *een lijst* is *een spoor*,
+    *een doorloop* begint in *een toestand* met klokken *een lijst*,
+    *een doorloop* levert *een spoor*,
+    *een spoor* verandert bij elke stap één bit vanaf *een toestand*,
+    *een doorloop* verandert één bit per stap.
+
+de kennisbank gray-codeteller bevat:
+
+% Bij een hoog signaal nemen de drie flipflops de uitgangen van het
+% poortnetwerk over. Voor bits is vermenigvuldigen EN, het maximum OF en
+% aftrekken van 1 NIET.
+de toestand na [A, B, C] bij klok 1 is [X, Y, Z]
+    als M = B * (1 - C)
+    en P = A * C
+    en Q = (1 - A) * C
+    en R = A * B
+    en S = (1 - A) * (1 - B)
+    en het maximum van P en M is X
+    en het maximum van M en Q is Y
+    en het maximum van R en S is Z.
+
+de toestand na een toestand bij klok 0 is de toestand.
+
+% Elk signaal levert de toestand die volgt, gevolgd door het spoor van de
+% overige signalen vanaf die nieuwe toestand.
+het spoor vanaf een toestand bij klokken [] is [].
+
+het spoor vanaf een toestand bij klokken een lijst is een spoor
+    als de lijst heeft een signaal als eerste element en een overige lijst als rest
+    en de toestand na de toestand bij klok het signaal is een nieuwe toestand
+    en het spoor vanaf de nieuwe toestand bij klokken de overige lijst is een vervolg
+    en het spoor heeft de nieuwe toestand als eerste element en het vervolg als rest.
+
+een doorloop levert een spoor
+    als de doorloop begint in een toestand met klokken een lijst
+    en het spoor vanaf de toestand bij klokken de lijst is het spoor.
+
+% De som van de absolute verschillen van de drie bits is hun
+% Hammingafstand. De overgang vanaf de begintoestand telt mee.
+[] verandert bij elke stap één bit vanaf een toestand.
+
+een spoor verandert bij elke stap één bit vanaf [A, B, C]
+    als het spoor heeft [X, Y, Z] als eerste element en een vervolg als rest
+    en abs(A - X) + abs(B - Y) + abs(C - Z) = 1
+    en het vervolg verandert bij elke stap één bit vanaf [X, Y, Z].
+
+een doorloop verandert één bit per stap
+    als de doorloop begint in een toestand met klokken een lijst
+    en de doorloop levert een spoor
+    en het spoor verandert bij elke stap één bit vanaf de toestand.
+
+scenario tellerdoorlopen is:
+    volledige cyclus begint in [0, 0, 0] met klokken [1, 1, 1, 1, 1, 1, 1, 1, 1].
+    haperende klok begint in [0, 0, 0] met klokken [1, 0, 1, 0, 1].
+
+    sporen verwacht antwoorden [
+        "volledige cyclus levert [[0, 0, 1], [0, 1, 1], [0, 1, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]]",
+        "haperende klok levert [[0, 0, 1], [0, 0, 1], [0, 1, 1], [0, 1, 1], [0, 1, 0]]"].
+    één bit verwacht antwoorden ["volledige cyclus verandert één bit per stap"].
+
+vraag sporen is:
+    welke doorloop levert welk spoor.
+
+vraag één bit is:
+    welke doorloop verandert één bit per stap.

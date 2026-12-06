@@ -8,6 +8,7 @@ import { loadCases } from '../conformance/run.js';
 import { loadCases as loadLeCases } from '../le-conformance/run.js';
 import { loadCases as loadPlCases } from '../pl-conformance/run.js';
 import { artifactPath, readManifest, sourceFiles } from '../tools/corpus.js';
+import { dutchLe, localizedCases } from './le-languages.test.js';
 
 const expected = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).version;
 const socrates = readFileSync(new URL('../examples/output/socrates.js', import.meta.url), 'utf8');
@@ -381,6 +382,7 @@ query names is:
 # toelichting
 /* commentaar op
    twee regels */
+de doeltaal is: prolog.
 DE SJABLONEN ZIJN:
     *een dossier* heeft *een score*.
 de RDF-eigenschappen zijn:
@@ -397,7 +399,7 @@ vraag scores is:
     welk dossier heeft welke score.
 `;
     for (const [width, mobile] of [[1280, false], [390, true]]) {
-      await p.open(`${base}#example=mobiliteitsdossiers-ln`, width, mobile);
+      await p.open(`${base}#example=mobiliteitsdossiers-le`, width, mobile);
       await p.type('input', source);
       const { text, tokens } = await page.evaluate(`(() => {
         const layer = document.querySelector('.input-card .highlight');
@@ -417,6 +419,33 @@ vraag scores is:
         ['t-iri', 'ex:score'], ['t-brace', '['], ['t-punct', '.'],
       ]) assert.ok(tokens.some(([kind, text]) => kind === token[0] && text === token[1]), JSON.stringify(token));
       assert.ok(!tokens.some(([, text]) => text === '-'));
+    }
+  }],
+
+  ['declared .le languages switch syntax coloring and write localized answers', async (page, base) => {
+    const p = driver(page);
+    const cases = [...localizedCases, {
+      name: 'Logisch Nederlands', source: dutchLe, heading: 'de sjablonen zijn', expected: '% vraag goed\nNoor is goedgekeurd.\n',
+    }];
+    for (const [width, mobile] of [[1280, false], [390, true]]) {
+      await p.open(`${base}#example=socrates-le`, width, mobile);
+      for (const { name, source, heading, number, expected } of cases) {
+        await p.type('input', source);
+        const colored = await page.evaluate(`(() => {
+          const layer = document.querySelector('.input-card .highlight');
+          return {
+            text: layer.textContent,
+            keywords: [...layer.querySelectorAll('.t-keyword')].map((node) => node.textContent),
+            numbers: [...layer.querySelectorAll('.t-number')].map((node) => node.textContent),
+          };
+        })()`);
+        assert.equal(colored.text, source + ' ', name);
+        assert.ok(colored.keywords.includes(heading), name);
+        if (number) assert.ok(colored.numbers.includes(number), name);
+        await p.run();
+        assert.match(await p.status(), /^Done · exit 0/, name);
+        assert.equal(await p.output(), expected, name);
+      }
     }
   }],
 
@@ -513,17 +542,17 @@ vraag scores is:
 
   ['Logisch Nederlands dossiers run, save Dutch answers and show Dutch explanations', async (page, base) => {
     const p = driver(page);
-    await p.open(`${base}#example=mobiliteitsdossiers-ln`);
+    await p.open(`${base}#example=mobiliteitsdossiers-le`);
     await p.run();
     assert.match(await p.status(), /^Done · exit 0/);
-    const saved = readFileSync(new URL('../examples/output/mobiliteitsdossiers-ln.ln', import.meta.url), 'utf8');
+    const saved = readFileSync(new URL('../examples/output/mobiliteitsdossiers-le.le', import.meta.url), 'utf8');
     assert.equal(await p.output(), saved);
     await p.until("document.querySelector('.output-card .t-comment')?.textContent.startsWith('% vraag')", 'LN answer coloring');
     await page.evaluate(`(() => {
       HTMLAnchorElement.prototype.click = function () { window.savedFilename = this.download; };
       document.getElementById('save-output').click();
     })()`);
-    assert.equal(await page.evaluate('window.savedFilename'), 'output.ln');
+    assert.equal(await page.evaluate('window.savedFilename'), 'output.le');
     await p.select('mode', '--explain');
     await p.run();
     assert.match(await p.output(), /oordeel onvolledig\n    omdat dossier-Milan mist voor EU-handicaptenkaart/);
@@ -531,7 +560,7 @@ vraag scores is:
     await p.run();
     assert.match(await p.output(), /verdict\('checked'\)/);
     await p.select('mode', '');
-    const source = readFileSync(new URL('../examples/mobiliteitsdossiers-ln.ln', import.meta.url), 'utf8');
+    const source = readFileSync(new URL('../examples/mobiliteitsdossiers-le.le', import.meta.url), 'utf8');
     await p.type('input', source.replace('welk dossier heeft voor welk onderdeel', 'dossier-Milan heeft voor welk onderdeel'));
     await p.run();
     assert.match(await p.output(), /^% vraag scores bij scenario dossier-Zoë\n% geen antwoorden/m);
@@ -542,12 +571,13 @@ vraag scores is:
     const p = driver(page);
     // The corpus checks every example. Here exercise representative browser
     // loads for planning, exact arithmetic and list-valued answers.
-    for (const name of ['battery-dispatch', 'pell-equation', 'hamming-code']) {
+    for (const name of ['battery-dispatch', 'pell-equation', 'hamming-code', 'socrate-est-mortel-le', 'rechnungssumme-le']) {
       await p.open(`${base}#example=${name}`);
       assert.equal(await page.evaluate("document.getElementById('examples').value"), name);
       await p.run();
       assert.match(await p.status(), /^Done · exit 0/, name);
-      assert.equal(await p.output(), readFileSync(new URL(`../examples/output/${name}.js`, import.meta.url), 'utf8'), name);
+      const entry = manifest.find((entry) => entry.name === name);
+      assert.equal(await p.output(), readFileSync(artifactPath('output', entry), 'utf8'), name);
     }
   }],
 
@@ -590,7 +620,7 @@ vraag scores is:
       'family-n3', 'triple-term-n3', 'trig-named-graph-n3', 'distances-srl',
       'staffing-rq', 'public-catalog-rq', 'reviewed-measurement-rq', 'complete-inspections-rq',
       'fuse-n3', 'message-boundaries-n3', 'library-n3',
-      'named-graphs-le', 'benoemde-grafen-ln', 'quoted-report-le', 'geciteerd-rapport-ln',
+      'named-graphs-le', 'benoemde-grafen-le', 'quoted-report-le', 'geciteerd-rapport-le',
     ]) {
       const entry = manifest.find(({ name }) => name === example);
       assert.ok(entry, `missing browser example: ${example}`);
@@ -921,7 +951,7 @@ query(or(q(X), r(X)))`);
     }
     await page.command('Emulation.setDeviceMetricsOverride', { width: 1280, height: 1000, deviceScaleFactor: 1, mobile: false });
     assert.deepEqual(await page.evaluate("[...document.querySelectorAll('nav details:nth-of-type(1) a')].map(a => a.getAttribute('href'))"),
-      ['../LS-SPEC', '../LE-SPEC', '../LN-SPEC', '../PL-SPEC']);
+      ['../LS-SPEC', '../LE-SPEC', '../LE-LANGUAGES', '../PL-SPEC']);
     assert.deepEqual(await page.evaluate("[...document.querySelectorAll('nav details:nth-of-type(3) a')].map(a => a.getAttribute('href'))"),
       ['../BOOK', '../LE-BOOK', '../LN-BOOK']);
 

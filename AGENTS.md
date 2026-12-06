@@ -64,6 +64,10 @@ goals, and keep error messages specific and user-facing text direct.
   - `le.js`: Logical English (`.le`) compiled to LS, and its answers as `.le` sentences; `LE-SPEC.md`
     says what it reads of the core that LE 1.0 and Logical English 2 share, and how
     `the RDF properties are:` makes RDF triples, also of streamed messages, sentences of templates.
+    `le-languages.js`: the vocabularies of the localized `.le` languages, selected by a document's
+    first sentence (`de doeltaal is: prolog.`, `la langue cible est: prolog.`, ...): English, Dutch,
+    Portuguese, Spanish, French, Italian and German; `LE-LANGUAGES.md` describes them, and a `.ln`
+    file is refused with the sentence that renames it.
     `le-explain.js`: `--explain`, each LE answer explained in English from its checked proof.
   - `pl.js`: Prolog (`.pl`), a pure subset with set semantics, compiled to LS, and its answers as a
     Prolog document; `PL-SPEC.md` says what it reads. Range-restricted rules run forward, other
@@ -135,7 +139,7 @@ goals, and keep error messages specific and user-facing text direct.
   `data/annotation-n3.ttl`, `output/socrates-srl.ttl`,
   `proof/socrates-n3.js`, `check/socrates-n3.js` and
   `deck/socrates-n3.md`. TriG joins N3 as quoted `graph:content` formulas.
-  Logical English examples use `name-le.le` for sources and conclusions,
+  Logical English examples, in every one of its languages, use `name-le.le` for sources and conclusions,
   and `name-le.js` for compiled programs, proofs and check reports; Prolog
   examples use `name-pl.pl` and `name-pl.js` the same way.
   SPARQL query examples use `name-rq.rq` with data in
@@ -219,7 +223,8 @@ goals, and keep error messages specific and user-facing text direct.
 - `BOOK.md`, "The Art of eyemind": an illustrated introduction for a wide
   audience, with its cartoons as SVG files in `assets/book/`. `LE-BOOK.md`,
   "The Art of Logical English", its companion on Logical English, follows the
-  `consumer-withdrawal-le` example, with its cartoons in `assets/le-book/`.
+  `consumer-withdrawal-le` example, with its cartoons in `assets/le-book/`;
+  `LN-BOOK.md`, "De kunst van Logisch Nederlands", does the same in Dutch, with `assets/ln-book/`.
 - `blog/`: posts on what changed in a period, a week or two, listed in
   `blog/README.md`, which says how to write one: `tools/blog.js` prints the
   period's notes from Git, and a post's scene script in `blog/cartoons/`
@@ -307,7 +312,7 @@ very large proofs; redirect them to a file and inspect focused parts.
 
 ## Other formats
 
-RDF data, N3, SPARQL 1.2 RL, SPARQL 1.2 queries, Logical English, Logisch Nederlands
+RDF data, N3, SPARQL 1.2 RL, SPARQL 1.2 queries, Logical English in its seven languages
 and Prolog are inputs of the command line, compiled to ordinary LS programs.
 They are implementation extensions described in README.md,
 outside the language and proof specification. For Logical English, the upstream

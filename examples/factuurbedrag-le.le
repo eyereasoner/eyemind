@@ -1,0 +1,24 @@
+% Drie posten, waarvan twee met hetzelfde bedrag, geven exact 5.8 euro.
+% Peppol BIS Billing
+
+de doeltaal is: prolog.
+
+de sjablonen zijn:
+    *een factuur* is uitgeschreven.
+    *een factuur* bevat de post *een referentie* van *een bedrag* euro.
+    *een factuur* bedraagt *een totaal* euro.
+
+de kennisbank voorbeeld bevat:
+    een factuur bedraagt een totaal euro
+        als de factuur is uitgeschreven
+        en het totaal is de som van elk bedrag waarvoor
+            de factuur bevat de post een referentie van het bedrag euro.
+
+scenario aankoop is:
+    Factuur-A is uitgeschreven.
+    Factuur-A bevat de post L1 van 2.35 euro.
+    Factuur-A bevat de post L2 van 2.35 euro.
+    Factuur-A bevat de post L3 van 1.1 euro.
+    totaal verwacht antwoorden ["Factuur-A bedraagt 5.8 euro"].
+
+vraag totaal is: Factuur-A bedraagt welk totaal euro.

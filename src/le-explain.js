@@ -29,7 +29,7 @@ const COMPARISONS = { lt: '<', gt: '>', le: '=<', ge: '>=', eq: '=', ne: '!=' };
 // The proof is checked first; an explanation is only given for a checked one.
 export function explainLe(loaded, document) {
   const { compiled, program } = loaded;
-  const dutch = loaded.kind === 'ln';
+  const { dutch, locale } = compiled;
   if (compiled.abductive) throw new EyemindError('--explain does not explain answers that rest on assumptions; ask for the answers or a proof instead');
   if (compiled.queries.some((query) => query.flip)) throw new EyemindError('--explain does not explain flip queries; ask for the answers or a proof instead');
   const report = checkProof(program, document);
@@ -66,13 +66,13 @@ export function explainLe(loaded, document) {
   for (const scenario of threaded ? scenarios : [null]) {
     for (const query of queries) {
       const answers = found.get(`${scenario}\u0000${query.name}`) ?? new Map();
-      const lines = [answerHeading(query.name, scenario, dutch)];
+      const lines = [answerHeading(query.name, scenario, dutch, locale)];
       [...answers.values()].forEach((explained, i) => lines.push(...(i ? ['', ...explained] : explained)));
-      if (!answers.size) lines.push(dutch ? '% geen antwoorden' : '% no answers');
+      if (!answers.size) lines.push(`% ${locale?.phrases.noAnswers[0] ?? (dutch ? 'geen antwoorden' : 'no answers')}`);
       blocks.push(lines.join('\n'));
     }
   }
-  return blocks.length ? blocks.join('\n\n') + '\n' : dutch ? '% geen vragen\n' : '% no queries\n';
+  return blocks.length ? blocks.join('\n\n') + '\n' : `% ${locale?.phrases.noQueries[0] ?? (dutch ? 'geen vragen' : 'no queries')}\n`;
 }
 
 class Explainer {
@@ -122,7 +122,7 @@ class Explainer {
 
   lines(conditions, depth, out) {
     (conditions ?? []).forEach((condition, i) => {
-      const connective = this.dutch ? (i ? 'en' : 'omdat') : (i ? 'and' : 'because');
+      const connective = this.compiled.locale?.phrases[i ? 'and' : 'because'][0] ?? (this.dutch ? (i ? 'en' : 'omdat') : (i ? 'and' : 'because'));
       out.push(`${'    '.repeat(depth)}${connective} ${condition.text}`);
       if (condition.goal) this.lines(this.because(condition.goal), depth + 1, out);
     });
@@ -265,7 +265,9 @@ class Writer {
     this.compiled = compiled;
     this.env = env;
     this.dutch = dutch;
-    this.and = dutch ? 'en' : 'and';
+    this.locale = compiled.locale;
+    this.and = this.locale?.phrases.and[0] ?? (dutch ? 'en' : 'and');
+    this.or = this.locale?.phrases.or[0] ?? (dutch ? 'of' : 'or');
     this.names = new Map([...names].map(([name, variable]) => [variable, name]));
     this.wording = new Map();
     if (compiled.variableWording && [...names.values()].some(isAnonymous)) {
@@ -290,6 +292,12 @@ class Writer {
     if (name && ID.test(name)) return name;
     const words = wording?.noun ?? (name && !name.startsWith('_') && !name.endsWith('_')
       ? name.replace(/([a-z0-9])([A-Z])/g, '$1 $2').toLowerCase() : noun ?? (this.dutch ? 'zaak' : 'something'));
+    if (this.locale) {
+      if (!wording?.noun && !noun && (!name || name.startsWith('_') || name.endsWith('_'))) return this.locale.phrases.nominal[0];
+      const article = this.seen.has(variable) ? wording?.definite ?? this.locale.definite[0] : wording?.article ?? this.locale.articles[0];
+      this.seen.add(variable);
+      return article.endsWith("'") ? article + words : `${article} ${words}`;
+    }
     if (this.seen.has(variable)) return `${wording?.definite ?? (this.dutch ? 'de' : 'the')} ${words}`;
     this.seen.add(variable);
     if (this.dutch) return `een ${words}`;
@@ -312,6 +320,7 @@ class Writer {
       return precedence < minPrecedence ? `(${text})` : text;
     }
     if (term instanceof Struct && (term.name === 'min' || term.name === 'max') && term.args.length === 2) {
+      if (this.locale) return `${term.name}(${term.args.map((arg) => this.value(arg)).join(', ')})`;
       const bound = term.name === 'min' ? 'minimum' : 'maximum';
       return `${this.dutch ? `het ${bound} van` : `the ${bound} of`} ${this.value(term.args[0])} ${this.and} ${this.value(term.args[1])}`;
     }
@@ -336,12 +345,20 @@ class Writer {
   relation(term) {
     const { template, args } = this.template(term) ?? { template: null, args: this.compiled.threaded ? term.args.slice(1) : term.args };
     if (!template) {
-      if (term.name === 'is_a' && args.length === 2) return `${this.value(args[0])} ${this.dutch ? 'is een' : 'is a'} ${this.value(args[1])}`;
-      if (term.name === 'is_admissible_under' && args.length === 2) return `${this.value(args[0])} ${this.dutch ? 'is toelaatbaar onder' : 'is admissible under'} ${this.value(args[1])}`;
+      if (term.name === 'is_a' && args.length === 2) return `${this.value(args[0])} ${this.locale?.phrases.isA[0] ?? (this.dutch ? 'is een' : 'is a')} ${this.value(args[1])}`;
+      if (term.name === 'is_admissible_under' && args.length === 2) return this.localized('admissible', args)
+        ?? `${this.value(args[0])} ${this.dutch ? 'is toelaatbaar onder' : 'is admissible under'} ${this.value(args[1])}`;
       return write(copyResolved(term, this.env));
     }
     let n = 0;
     return template.parts.map((p) => p.place ? this.value(args[n++], p.name) : p.text).join(' ');
+  }
+
+  localized(op, args) {
+    const form = this.locale?.builtins.find(([name]) => name === op)?.[1];
+    if (!form) return null;
+    let i = 0;
+    return form.replaceAll('*x*', () => this.value(args[i++]));
   }
 
   // A condition as a sentence, or null when it only computes a value that a
@@ -352,9 +369,10 @@ class Writer {
     if (name === 'le:numeric_compare') [name, ...args] = args;
     if (name === 'not' && args.length === 1) {
       const inner = this.conjunction(args[0]);
-      return inner === null ? null : `${this.dutch ? 'het is niet zo dat' : 'it is not the case that'} ${inner}`;
+      return inner === null ? null : `${this.locale?.phrases.not[0] ?? (this.dutch ? 'het is niet zo dat' : 'it is not the case that')} ${inner}`;
     }
-    if (name === 'le:member' && args.length === 2) return `${this.value(args[0])} ${this.dutch ? 'zit in' : 'is in'} ${this.value(args[1])}`;
+    if (name === 'le:member' && args.length === 2) return this.localized('member', args)
+      ?? `${this.value(args[0])} ${this.dutch ? 'zit in' : 'is in'} ${this.value(args[1])}`;
     if (name === 'le:graph_contains' && args.length === 4) {
       const [graph, subject, predicate, object] = args.map((arg) => this.value(arg));
       return `${graph} ${this.dutch ? 'bevat de triple' : 'contains the triple'} (${subject}, ${predicate}, ${object})`;
@@ -371,13 +389,20 @@ class Writer {
       const each = wording?.id ?? wording?.noun ??
         (named === undefined ? null : ID.test(named) ? named : named.replace(/([a-z0-9])([A-Z])/g, '$1 $2').toLowerCase());
       if (item instanceof Var) this.seen.add(item);
-      const such = `${this.dutch ? 'elke' : 'each'} ${each ?? this.value(item)} ${this.dutch ? 'waarvoor' : 'such that'} ${this.conjunction(args[1])}`;
+      const eachWord = this.locale?.words.ofEach[0].at(-1) ?? (this.dutch ? 'elke' : 'each');
+      const delimiter = this.locale?.phrases.suchThat[0] ?? (this.dutch ? 'waarvoor' : 'such that');
+      const such = `${eachWord} ${each ?? this.value(item)} ${delimiter} ${this.conjunction(args[1])}`;
       this.pending.set(args[2] instanceof Var ? args[2] : list, { such });
       return null;
     }
     if (AGGREGATE_WORDS[name] && args.length === 2) {
       const collected = this.collected(args[0]);
       const total = this.value(args[1]);
+      if (this.locale) {
+        const words = this.locale.phrases, op = AGGREGATE_WORDS[name], of = this.locale.words.ofEach[0].slice(0, -1).join(' ');
+        return collected ? `${total} ${words.isThe[0]} ${words[op][0]} ${of} ${collected.such} [${collected.items}]`
+          : `${total} = ${op}(${this.value(args[0])})`;
+      }
       if (this.dutch) {
         if (collected) return `${total} is ${LN_AGGREGATE_WORDS[name]} van ${collected.such}, namelijk ${collected.items}`;
         return name === 'le:count' ? `de lengte van ${this.value(args[0])} is ${total}` : `${total} is ${LN_AGGREGATE_WORDS[name]} van ${this.value(args[0])}`;
@@ -394,14 +419,15 @@ class Writer {
       }
       return `${this.value(args[2])} = ${this.value(formula)}`;
     }
-    if (name === 'le:days_after' && args.length === 3) return this.dutch
+    if (name === 'le:days_after' && args.length === 3) return this.localized('daysAfter', args) ?? (this.dutch
       ? `${this.value(args[0])} valt ${this.value(args[1])} dagen na ${this.value(args[2])}`
-      : `${this.value(args[0])} is ${this.value(args[1])} days after ${this.value(args[2])}`;
+      : `${this.value(args[0])} is ${this.value(args[1])} days after ${this.value(args[2])}`);
     if (name === 'is' && args.length === 2) {
       // The minimum and maximum read as their built-in templates do.
       const formula = deref(args[1], this.env);
       if (formula instanceof Struct && (formula.name === 'min' || formula.name === 'max') && formula.args.length === 2) {
-        return `${this.value(formula)} is ${this.value(args[0])}`;
+        return this.localized(formula.name === 'min' ? 'minimum' : 'maximum', [...formula.args, args[0]])
+          ?? `${this.value(formula)} is ${this.value(args[0])}`;
       }
       const right = this.value(args[1]);
       const left = this.value(args[0]);
@@ -413,7 +439,8 @@ class Writer {
       const date = (t) => { t = deref(t, this.env); return t instanceof Struct && t.name === 'date'; };
       const days = this.dutch ? { '<': 'valt voor', '>': 'valt na', '=': 'valt op dezelfde dag als' }
         : { '<': 'is before', '>': 'is after', '=': 'is the same day as' };
-      const words = date(args[1]) || date(args[2]) ? days : { '<': '<', '>': '>', '=': '=' };
+      const symbols = { '<': '<', '>': '>', '=': '=' };
+      const words = !this.locale && (date(args[1]) || date(args[2])) ? days : symbols;
       return `${a} ${words[op] ?? op} ${b}`;
     }
     if (COMPARISONS[name] && args.length === 2) return `${this.value(args[0])} ${COMPARISONS[name]} ${this.value(args[1])}`;
@@ -423,7 +450,8 @@ class Writer {
       const [left, right] = [this.value(args[0]), this.value(args[1])];
       return left === right ? null : `${left} = ${right}`;
     }
-    if ((name === 'not_unify' || name === 'not_identical') && args.length === 2) return `${this.value(args[0])} ${this.dutch ? 'verschilt van' : 'is different from'} ${this.value(args[1])}`;
+    if ((name === 'not_unify' || name === 'not_identical') && args.length === 2) return this.localized('different', args)
+      ?? `${this.value(args[0])} ${this.dutch ? 'verschilt van' : 'is different from'} ${this.value(args[1])}`;
     if (name.startsWith('le:') && !this.template(goal)) return null;
     return this.relation(goal);
   }
@@ -439,7 +467,7 @@ class Writer {
       values.push(leValue(rest.args[0], this.compiled.templates));
       rest = rest.args[1];
     }
-    const namely = !values.length ? (this.dutch ? 'geen' : 'none')
+    const namely = !values.length ? (this.locale ? '' : this.dutch ? 'geen' : 'none')
       : values.length === 1 ? values[0] : `${values.slice(0, -1).join(', ')} ${this.and} ${values.at(-1)}`;
     return { such: pending.such, items: namely };
   }
@@ -449,7 +477,7 @@ class Writer {
     goal = deref(goal, this.env);
     if (goal instanceof Struct && (goal.name === 'and' || goal.name === 'or') && goal.args.length === 2) {
       const parts = goal.args.map((arg) => this.conjunction(arg)).filter((part) => part !== null);
-      return parts.join(` ${goal.name === 'and' ? this.and : this.dutch ? 'of' : 'or'} `) || null;
+      return parts.join(` ${goal.name === 'and' ? this.and : this.or} `) || null;
     }
     if (goal instanceof Struct && SILENT.has(key(goal))) return null;
     if (Array.isArray(goal)) return goal.map((g) => this.conjunction(g)).filter((p) => p !== null).join(` ${this.and} `);

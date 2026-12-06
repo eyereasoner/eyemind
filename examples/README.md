@@ -1,6 +1,6 @@
 # Examples
 
-Browse examples in Logic Script (LS), Logical English, Logisch Nederlands, Prolog, Notation3, SPARQL 1.2
+Browse examples in Logic Script (LS), Logical English in seven languages, Prolog, Notation3, SPARQL 1.2
 queries, SPARQL 1.2 RL, SPARQL Update and RDF, or [run Socrates in the Playground](https://eyereasoner.github.io/eyemind/playground/#example=socrates-le).
 Each deck explains the result and links to the source and Playground.
 
@@ -14,6 +14,7 @@ Each deck explains the result and links to the source and Playground.
 - [People and places](#people-and-places)
 - [Linked data and evidence](#linked-data-and-evidence)
 - [Science and measurements](#science-and-measurements)
+- [Logical English in several languages](#logical-english-in-several-languages)
 
 ## Rules and proofs
 
@@ -117,33 +118,33 @@ Each deck explains the result and links to the source and Playground.
 - [Access control policy](https://eyereasoner.github.io/eyemind/examples/deck/access-control-policy-pl) (Prolog) — A request satisfies a policy whose all-of, any-of and none-of tests are decided by negation over helper predicates
 - [Audited grants](https://eyereasoner.github.io/eyemind/examples/deck/audited-grants) (Logic Script) — A grant policy whose own proof and check report are read back as facts and audited, in the same language
 - [Badge requests streamed as Jelly](https://eyereasoner.github.io/eyemind/examples/deck/badge-requests-le) (Logical English) — Badge requests streamed as Jelly are granted or refused, message by message, by Logical English rules that compare clearances with department requirements
-- [Bezwaartermijn](https://eyereasoner.github.io/eyemind/examples/deck/bezwaartermijn-ln) (Logisch Nederlands) — Een bezwaartermijn van vier of zes weken met een controleerbare afleiding van de regelwerkversie en de voorrang van het bijzondere artikel
-- [Bijstand in Diemen](https://eyereasoner.github.io/eyemind/examples/deck/bijstand-diemen-ln) (Logisch Nederlands) — Diemen vult een verlaging van 30 procent voor één maand in en het model berekent de uitkering zonder tussentijdse afronding
+- [Bezwaartermijn](https://eyereasoner.github.io/eyemind/examples/deck/bezwaartermijn-le) (Logisch Nederlands) — Een bezwaartermijn van vier of zes weken met een controleerbare afleiding van de regelwerkversie en de voorrang van het bijzondere artikel
+- [Bijstand in Diemen](https://eyereasoner.github.io/eyemind/examples/deck/bijstand-diemen-le) (Logisch Nederlands) — Diemen vult een verlaging van 30 procent voor één maand in en het model berekent de uitkering zonder tussentijdse afronding
 - [Breach notification](https://eyereasoner.github.io/eyemind/examples/deck/breach-notification-le) (Logical English) — GDPR Articles 33 and 34 decide which of four breaches need notices, and who breaches which article
 - [British citizenship](https://eyereasoner.github.io/eyemind/examples/deck/british-citizenship-le) (Logical English) — Section 1 of the British Nationality Act 1981 grants citizenship by birth to a citizen or settled parent, or to a foundling unless the contrary is shown
-- [Deelvoorwaarden met bewijs](https://eyereasoner.github.io/eyemind/examples/deck/deelvoorwaarden-bewijs-ln) (Logisch Nederlands) — Een kortingspas accepteert voor elke deelvoorwaarde berekende gegevens of een passende externe bewijsbevestiging
+- [Deelvoorwaarden met bewijs](https://eyereasoner.github.io/eyemind/examples/deck/deelvoorwaarden-bewijs-le) (Logisch Nederlands) — Een kortingspas accepteert voor elke deelvoorwaarde berekende gegevens of een passende externe bewijsbevestiging
 - [Delfour](https://eyereasoner.github.io/eyemind/examples/deck/delfour) (Logic Script) — A store scanner gives low-sugar advice from a signed, scoped insight, without learning the household's diabetes
 - [Deontic Logic](https://eyereasoner.github.io/eyemind/examples/deck/deontic-logic) (Logic Script) — Obligations, prohibitions and compensation that does not erase a violation
 - [Dog license](https://eyereasoner.github.io/eyemind/examples/deck/dog-license) (Logic Script) — A licensing threshold based on collected dog counts
 - [Drought relief for a farm](https://eyereasoner.github.io/eyemind/examples/deck/agri-drought-relief-pl) (Prolog) — Three policy tests approve a farm's drought-relief application, which gets a fresh payment record and keeps its submitted status
-- [Erfgrens in Amsterdam](https://eyereasoner.github.io/eyemind/examples/deck/erfgrens-amsterdam-ln) (Logisch Nederlands) — Een fictieve Amsterdamse regel geeft één meter binnen het postcodegebied en de landelijke modelregel geeft twee meter erbuiten
+- [Erfgrens in Amsterdam](https://eyereasoner.github.io/eyemind/examples/deck/erfgrens-amsterdam-le) (Logisch Nederlands) — Een fictieve Amsterdamse regel geeft één meter binnen het postcodegebied en de landelijke modelregel geeft twee meter erbuiten
 - [Evolvable trust](https://eyereasoner.github.io/eyemind/examples/deck/evolvable-trust-le) (Logical English) — Each data request of a growing music-streaming relationship is justified just in time under its own GDPR legal basis, while the same requests on the first visit are refused
 - [Handicap card](https://eyereasoner.github.io/eyemind/examples/deck/handicap-card) (RDF) — One ODRL and SOTW snapshot allows Alice's handicap card and reports the conflict that blocks Bob's
 - [Inheritance without a will](https://eyereasoner.github.io/eyemind/examples/deck/intestate-succession-le) (Logical English) — French intestate succession divides two estates by branch through represented, renouncing and unworthy heirs, gives the spouse a usufruct or a quarter, and checks that every share adds up
 - [International data transfers](https://eyereasoner.github.io/eyemind/examples/deck/data-transfers-le) (Logical English) — GDPR Chapter V allows transfers on adequacy, assessed clauses or explicit consent, and finds a prohibited, a pending and an unfounded one
-- [Mobiliteitsdossiers](https://eyereasoner.github.io/eyemind/examples/deck/mobiliteitsdossiers-ln) (Logisch Nederlands) — Drie fictieve mobiliteitsdossiers met scores en één beoordelingsmodel voor een parkeerplaats en een EU-handicaptenkaart
-- [Onbekende feiten](https://eyereasoner.github.io/eyemind/examples/deck/onbekende-feiten-ln) (Logisch Nederlands) — Een proefregister onderscheidt bevestigde afwezigheid van onbekende huur en toont wanneer een bekende waarde de uitkomst al bepaalt
+- [Mobiliteitsdossiers](https://eyereasoner.github.io/eyemind/examples/deck/mobiliteitsdossiers-le) (Logisch Nederlands) — Drie fictieve mobiliteitsdossiers met scores en één beoordelingsmodel voor een parkeerplaats en een EU-handicaptenkaart
+- [Onbekende feiten](https://eyereasoner.github.io/eyemind/examples/deck/onbekende-feiten-le) (Logisch Nederlands) — Een proefregister onderscheidt bevestigde afwezigheid van onbekende huur en toont wanneer een bekende waarde de uitkomst al bepaalt
 - [Package holiday terms with ODRL and SHACL](https://eyereasoner.github.io/eyemind/examples/deck/package-holiday-odrl) (RDF) — A tour operator's ODRL cancellation terms as a snapshot, with SHACL checking the state of the world it reads
 - [Permissions](https://eyereasoner.github.io/eyemind/examples/deck/permissions) (Logic Script) — Role permissions with exclusions
 - [Policy Risk](https://eyereasoner.github.io/eyemind/examples/deck/policy-risk) (Logic Script) — Ranked findings with explanations and suggested mitigations
-- [Proeftegemoetkoming](https://eyereasoner.github.io/eyemind/examples/deck/proeftegemoetkoming-ln) (Logisch Nederlands) — Een fictieve tegemoetkoming vult het inkomen aan tot een vaste grens en rekent exact in honderdsten van een eurocent
+- [Proeftegemoetkoming](https://eyereasoner.github.io/eyemind/examples/deck/proeftegemoetkoming-le) (Logisch Nederlands) — Een fictieve tegemoetkoming vult het inkomen aan tot een vaste grens en rekent exact in honderdsten van een eurocent
 - [Research access with ODRL, OWL 2 RL and SKOS](https://eyereasoner.github.io/eyemind/examples/deck/research-access-odrl) (RDF) — OWL 2 RL derives consent status and SKOS maps local purposes to DPV before an ODRL snapshot decides three research requests
 - [Research requests streamed to ODRL](https://eyereasoner.github.io/eyemind/examples/deck/research-requests-odrl) (RDF) — Research requests streamed as Jelly each get an ODRL report against policies in a Turtle background: one allowed, one awaiting duty evidence, one not applicable
 - [Research scope and duties in ODRL](https://eyereasoner.github.io/eyemind/examples/deck/research-snapshot-odrl) (RDF) — An ODRL snapshot in Turtle checks a compound constraint over DPV purpose and data categories and looks for request-local duty evidence
 - [Right to erasure](https://eyereasoner.github.io/eyemind/examples/deck/right-to-erasure-le) (Logical English) — GDPR Article 17 erases on request unless a retention period or a litigation hold applies, and Article 19 tells the recipients
 - [Temporal policy conflicts](https://eyereasoner.github.io/eyemind/examples/deck/temporal-policy-conflicts-le) (Logical English) — Date windows, recurring access and coupled duration bounds give conflict, unknown and compatible verdicts for a manuscript negotiation
 - [Withdrawing from an online purchase](https://eyereasoner.github.io/eyemind/examples/deck/consumer-withdrawal-le) (Logical English) — The EU Consumer Rights Directive dates seven withdrawal periods, excludes personalised, unsealed and performed orders, and sets refunds and their deadlines
-- [Zorgtoeslag 2025](https://eyereasoner.github.io/eyemind/examples/deck/zorgtoeslag-2025-ln) (Logisch Nederlands) — Een fictief dossier voor 2025 leidt toetsingsinkomen en zorgtoeslag af uit verzekerings-, relatie- en belastinggegevens
+- [Zorgtoeslag 2025](https://eyereasoner.github.io/eyemind/examples/deck/zorgtoeslag-2025-le) (Logisch Nederlands) — Een fictief dossier voor 2025 leidt toetsingsinkomen en zorgtoeslag af uit verzekerings-, relatie- en belastinggegevens
 
 ## Puzzles, plans and routes
 
@@ -151,7 +152,7 @@ Each deck explains the result and links to the source and Playground.
 - [Consumable resources](https://eyereasoner.github.io/eyemind/examples/deck/linear-logic-resources-pl) (Prolog) — A bread-making plan consumes tokens from a state list, and spending one coin twice is rejected, with tabled list predicates and negation
 - [Dijkstra](https://eyereasoner.github.io/eyemind/examples/deck/dijkstra) (Logic Script) — Dijkstra's shortest route over a cost-ordered queue, with every step checked
 - [Dining philosophers](https://eyereasoner.github.io/eyemind/examples/deck/dining-philosophers-le) (Logical English) — Three chopstick schedules replay to completion, circular deadlock or a state that can continue
-- [Een treinnetwerk](https://eyereasoner.github.io/eyemind/examples/deck/trein-netwerk-ln) (Logisch Nederlands) — Steden die treinen rond cycli bereiken, met een recursieve regel die zichzelf eerst aanroept
+- [Een treinnetwerk](https://eyereasoner.github.io/eyemind/examples/deck/trein-netwerk-le) (Logisch Nederlands) — Steden die treinen rond cycli bereiken, met een recursieve regel die zichzelf eerst aanroept
 - [Eight queens](https://eyereasoner.github.io/eyemind/examples/deck/queens) (Logic Script) — Configurable N-queens search with diagonal constraints
 - [Eulerian circuit](https://eyereasoner.github.io/eyemind/examples/deck/eulerian-circuit-le) (Logical English) — Reachability and even degrees decide which of three graphs has an Eulerian circuit
 - [Four colours](https://eyereasoner.github.io/eyemind/examples/deck/four-color) (Logic Script) — Four-colouring the map of the European Union
@@ -200,10 +201,10 @@ Each deck explains the result and links to the source and Playground.
 - [Gaussian integers](https://eyereasoner.github.io/eyemind/examples/deck/gaussian-integers-le) (Logical English) — Euclid's algorithm in the complex plane finds Gaussian greatest common divisors with Bézout coefficients and splits 1009 and 2029 into sums of two squares
 - [Goldbach](https://eyereasoner.github.io/eyemind/examples/deck/goldbach) (Logic Script) — Goldbach splits of every power of two up to 2^25
 - [Gray code counter](https://eyereasoner.github.io/eyemind/examples/deck/gray-code-counter-le) (Logical English) — A three-bit circuit traces a Gray code cycle, checks one-bit transitions and holds its state on low clock signals
-- [Gray-codeteller](https://eyereasoner.github.io/eyemind/examples/deck/gray-code-teller-ln) (Logisch Nederlands) — Een drie-bits schakeling doorloopt een Gray-codecyclus, controleert overgangen van één bit en houdt haar toestand vast bij een laag kloksignaal
+- [Gray-codeteller](https://eyereasoner.github.io/eyemind/examples/deck/gray-code-teller-le) (Logisch Nederlands) — Een drie-bits schakeling doorloopt een Gray-codecyclus, controleert overgangen van één bit en houdt haar toestand vast bij een laag kloksignaal
 - [Group Inverse Uniqueness](https://eyereasoner.github.io/eyemind/examples/deck/group-inverse-uniqueness) (Logic Script) — Uniqueness of group inverses derived from the associativity, identity and inverse laws
 - [Heron's formula](https://eyereasoner.github.io/eyemind/examples/deck/heron-theorem-le) (Logical English) — Heron's formula computes areas from side lengths, distinguishes flat and invalid triples and checks a squared-area identity exactly
-- [Het algoritme van Euclides](https://eyereasoner.github.io/eyemind/examples/deck/euclides-ln) (Logisch Nederlands) — Het algoritme van Euclides geeft grootste gemene delers en kleinste gemene veelvouden, vindt relatief priemparen en vereenvoudigt breuken
+- [Het algoritme van Euclides](https://eyereasoner.github.io/eyemind/examples/deck/euclides-le) (Logisch Nederlands) — Het algoritme van Euclides geeft grootste gemene delers en kleinste gemene veelvouden, vindt relatief priemparen en vereenvoudigt breuken
 - [Integer and float arithmetic](https://eyereasoner.github.io/eyemind/examples/deck/arithmetic-pl) (Prolog) — Exact integers and floats side by side give integer divisions, roundings, bit operations, extrema of a large integer and a float, and a trigonometric round trip
 - [Integer partitions](https://eyereasoner.github.io/eyemind/examples/deck/integer-partitions-pl) (Prolog) — A tabled recurrence on the largest part counts partitions exactly, p(12) = 77 and p(15) = 176, and an aggregate sums p(1) to p(8)
 - [Interval Relations](https://eyereasoner.github.io/eyemind/examples/deck/interval-relations) (Logic Script) — All thirteen interval relations and endpoint completion
@@ -278,7 +279,7 @@ Each deck explains the result and links to the source and Playground.
 - [Counting species with a query over OWL 2 RL](https://eyereasoner.github.io/eyemind/examples/deck/species-rq) (SPARQL 1.2) — A SPARQL 1.2 query counts the animals of each class on the graph OWL 2 RL entails from a small taxonomy
 - [Describing quoted graphs with lists](https://eyereasoner.github.io/eyemind/examples/deck/graph-term-emulation-srl) (SPARQL 1.2 RL) — Closed lists of quoted triples yield graph metadata through recursive list traversal
 - [Exact OWL numeric values](https://eyereasoner.github.io/eyemind/examples/deck/datatypes-owl2rl) (RDF) — OWL exact numeric values substitute across lexical forms and an invalid byte range yields a conflict
-- [In welke graaf staat Milans loopscore?](https://eyereasoner.github.io/eyemind/examples/deck/benoemde-grafen-ln) (Logisch Nederlands) — Logisch Nederlands leest de oorspronkelijke en gecorrigeerde loopscore met hun graafnamen uit TriG
+- [In welke graaf staat Milans loopscore?](https://eyereasoner.github.io/eyemind/examples/deck/benoemde-grafen-le) (Logisch Nederlands) — Logisch Nederlands leest de oorspronkelijke en gecorrigeerde loopscore met hun graafnamen uit TriG
 - [Joining a graph and its reporter](https://eyereasoner.github.io/eyemind/examples/deck/trig-graph-join-n3) (Notation3) — Data about a named graph in the default graph joined with data inside that graph
 - [Labels that keep their direction](https://eyereasoner.github.io/eyemind/examples/deck/directional-language-n3) (Notation3) — RDF 1.2 directional language strings keep their base direction through a display rule
 - [Messages keep their boundaries](https://eyereasoner.github.io/eyemind/examples/deck/message-boundaries-n3) (Notation3) — Ordered RDF Messages preserve an empty heartbeat and distinguish reused blank-node labels
@@ -289,7 +290,7 @@ Each deck explains the result and links to the source and Playground.
 - [Reading a nested collection](https://eyereasoner.github.io/eyemind/examples/deck/collection-nesting-srl) (SPARQL 1.2 RL) — Property paths read nested RDF lists and a blank node property
 - [Sliding-window message repair](https://eyereasoner.github.io/eyemind/examples/deck/sliding-window-repair-le) (Logical English) — Three-message windows track entry and expiry, retain a priority tie as unresolved and resolve a later conflict
 - [Strong links and their sources](https://eyereasoner.github.io/eyemind/examples/deck/provenance-srl) (SPARQL 1.2 RL) — Strong annotated links yield connections and source-attributed triple terms
-- [Wat beweert het rapport?](https://eyereasoner.github.io/eyemind/examples/deck/geciteerd-rapport-ln) (Logisch Nederlands) — Logisch Nederlands zoekt een bewering binnen een geciteerd rapport en leest de geregistreerde loopscore uit de gegevens buiten het citaat
+- [Wat beweert het rapport?](https://eyereasoner.github.io/eyemind/examples/deck/geciteerd-rapport-le) (Logisch Nederlands) — Logisch Nederlands zoekt een bewering binnen een geciteerd rapport en leest de geregistreerde loopscore uit de gegevens buiten het citaat
 - [What does the report claim?](https://eyereasoner.github.io/eyemind/examples/deck/quoted-report-le) (Logical English) — Logical English finds a claim inside a quoted report and reads the recorded score from the outer data
 - [Which graph reported Milan's score?](https://eyereasoner.github.io/eyemind/examples/deck/named-graphs-le) (Logical English) — Logical English reads the original and corrected walking scores with their TriG graph names attached
 - [Who borrowed which book?](https://eyereasoner.github.io/eyemind/examples/deck/library-n3) (Notation3) — A catalog in RDF/XML and loans in JSON-LD joined by N3 rules into who borrowed which title and which loans are overdue
@@ -302,7 +303,7 @@ Each deck explains the result and links to the source and Playground.
 - [ABO blood groups](https://eyereasoner.github.io/eyemind/examples/deck/blood-groups-le) (Logical English) — ABO blood groups give each person's possible genotypes and a child's possible types, and exclude the men who cannot be a child's father
 - [Activity after radioactive decay](https://eyereasoner.github.io/eyemind/examples/deck/radioactive-decay-pl) (Prolog) — A sample at 80 becquerels keeps 20.0 after two half-lives, with float arithmetic and a power
 - [An alert belongs to one observation](https://eyereasoner.github.io/eyemind/examples/deck/message-alerts-n3) (Notation3) — Independent sensor messages raise an alert only for the observation above the temperature threshold
-- [Balkbuiging](https://eyereasoner.github.io/eyemind/examples/deck/balkbuiging-ln) (Logisch Nederlands) — Vier illustratieve balken vergelijken hun buigspanning exact met een grens door kruiselings te vermenigvuldigen
+- [Balkbuiging](https://eyereasoner.github.io/eyemind/examples/deck/balkbuiging-le) (Logisch Nederlands) — Vier illustratieve balken vergelijken hun buigspanning exact met een grens door kruiselings te vermenigvuldigen
 - [Bayes Diagnosis](https://eyereasoner.github.io/eyemind/examples/deck/bayes-diagnosis) (Logic Script) — Normalized probabilities for illustrative printer faults
 - [Beam bending](https://eyereasoner.github.io/eyemind/examples/deck/beam-bending-le) (Logical English) — Four illustrative beams compare bending stresses with a limit using exact cross-multiplication
 - [Beam deflection](https://eyereasoner.github.io/eyemind/examples/deck/beam-deflection-pl) (Prolog) — A cantilever under an end load bends 3.90625 mm, within its 5 mm limit, by the formula F L^3 / (3 E I) in float arithmetic
@@ -319,7 +320,7 @@ Each deck explains the result and links to the source and Playground.
 - [Heat loss through a wall](https://eyereasoner.github.io/eyemind/examples/deck/heat-loss-pl) (Prolog) — A wall's thermal resistance and its 1200 W conductive heat loss, above a 1000 W limit, with float arithmetic
 - [Leg Length Discrepancy](https://eyereasoner.github.io/eyemind/examples/deck/lldm) (Logic Script) — Leg length discrepancy measured from radiograph landmarks, with an alarm and its reason
 - [Local units with QUDT](https://eyereasoner.github.io/eyemind/examples/deck/local-units-qudt) (RDF) — Units added in the input: a local alias of a QUDT unit by owl:sameAs and a Réaumur scale QUDT lacks
-- [Molaire massa](https://eyereasoner.github.io/eyemind/examples/deck/molaire-massa-ln) (Logisch Nederlands) — Molaire massa’s exact opgeteld uit atoommassa’s, het aandeel van elk element in promille, en de zwaarste en lichtere verbindingen
+- [Molaire massa](https://eyereasoner.github.io/eyemind/examples/deck/molaire-massa-le) (Logisch Nederlands) — Molaire massa’s exact opgeteld uit atoommassa’s, het aandeel van elk element in promille, en de zwaarste en lichtere verbindingen
 - [Molar masses](https://eyereasoner.github.io/eyemind/examples/deck/molar-mass-le) (Logical English) — Molar masses summed exactly from atomic weights, each element's share per mille, and the heaviest and lighter compounds
 - [Normalize, then validate](https://eyereasoner.github.io/eyemind/examples/deck/measurement-shacl) (RDF) — QUDT converts speed readings before SHACL checks a sequence path against a numeric limit
 - [Orbital transfer design](https://eyereasoner.github.io/eyemind/examples/deck/orbital-transfer-design-pl) (Prolog) — A Hohmann transfer from Earth to Mars needs about 5.59 km/s and takes about 259 days, computed with floats
@@ -328,8 +329,29 @@ Each deck explains the result and links to the source and Playground.
 - [QUDT quantities](https://eyereasoner.github.io/eyemind/examples/deck/quantities-qudt) (RDF) — QUDT normalizes CDT literals, Fahrenheit, decibels and a locally defined length unit
 - [Sensor messages become SOSA observations](https://eyereasoner.github.io/eyemind/examples/deck/observations-owl2rl) (RDF) — Streamed sensor messages each yield the SOSA triples an output contract asks for, through rules specialized once to the shape of the messages
 - [Shapes plan the rules for sensor messages](https://eyereasoner.github.io/eyemind/examples/deck/shape-planning-owl2rl) (RDF) — SHACL input and output shapes let streamed sensor messages run rules specialized before the first message and yield only the SOSA triples asked for
-- [Stikstofdioxide per uur](https://eyereasoner.github.io/eyemind/examples/deck/stikstofdioxide-ln) (Logisch Nederlands) — Uurwaarden van stikstofdioxide als SPARQL CDT-map met null voor een ontbrekend uur geven overschrijdingen van de uurgrenswaarde, de hoogste waarde en verklaarde en onverklaarde gaten
+- [Stikstofdioxide per uur](https://eyereasoner.github.io/eyemind/examples/deck/stikstofdioxide-le) (Logisch Nederlands) — Uurwaarden van stikstofdioxide als SPARQL CDT-map met null voor een ontbrekend uur geven overschrijdingen van de uurgrenswaarde, de hoogste waarde en verklaarde en onverklaarde gaten
 - [Stopping distances and available gaps](https://eyereasoner.github.io/eyemind/examples/deck/braking-distance-pl) (Prolog) — Reaction plus braking distance compared with the available gap in four road scenarios, with float arithmetic
 - [Superdense Coding](https://eyereasoner.github.io/eyemind/examples/deck/superdense-coding) (Logic Script) — Superdense coding in discrete quantum theory, with interference as odd path counts
 - [Teleportation](https://eyereasoner.github.io/eyemind/examples/deck/teleportation) (Logic Script) — Quantum teleportation in discrete quantum theory, checked for every state and outcome
 - [Weather readings in and out of Jelly](https://eyereasoner.github.io/eyemind/examples/deck/readings-skos-qudt) (RDF) — Weather readings streamed as Jelly are normalized to SI units and placed in a SKOS hierarchy by rules that SHACL shapes specialize, and written back as Jelly
+
+## Logical English in several languages
+
+- [Bahnverbindungen](https://eyereasoner.github.io/eyemind/examples/deck/bahnverbindungen-le) (Logisches Deutsch) — Direktverbindungen und eine rekursive Regel zeigen, dass man aus Nord nach Mitte und Süd gelangt.
+- [Collegamenti ferroviari](https://eyereasoner.github.io/eyemind/examples/deck/collegamenti-ferroviari-le) (Italiano Logico) — I collegamenti diretti e una regola ricorsiva mostrano che dal Nord si raggiungono il Centro e il Sud.
+- [Enlaces ferroviarios](https://eyereasoner.github.io/eyemind/examples/deck/enlaces-ferroviarios-le) (Español Lógico) — Las conexiones directas y una regla recursiva permiten llegar del Norte al Centro y al Sur.
+- [Factuurbedrag](https://eyereasoner.github.io/eyemind/examples/deck/factuurbedrag-le) (Logisch Nederlands) — Drie posten, waarvan twee met hetzelfde bedrag, geven exact 5.8 euro.
+- [Invoice line total](https://eyereasoner.github.io/eyemind/examples/deck/invoice-line-total-le) (Logical English) — Three lines, two with the same amount, total exactly 5.8 euros.
+- [Liaisons ferroviaires](https://eyereasoner.github.io/eyemind/examples/deck/liaisons-ferroviaires-le) (Français Logique) — Les liaisons directes et une règle récursive montrent que le Centre et le Sud sont accessibles depuis le Nord.
+- [Ligações ferroviárias](https://eyereasoner.github.io/eyemind/examples/deck/ligacoes-ferroviarias-le) (Português Lógico) — As ligações diretas e uma regra recursiva mostram que do Norte se chega ao Centro e ao Sul.
+- [Rechnungssumme](https://eyereasoner.github.io/eyemind/examples/deck/rechnungssumme-le) (Logisches Deutsch) — Drei Positionen, davon zwei mit gleichem Betrag, ergeben genau 5,8 Euro.
+- [Socrate est mortel](https://eyereasoner.github.io/eyemind/examples/deck/socrate-est-mortel-le) (Français Logique) — La règle sur les êtres humains permet de conclure que Socrate est mortel.
+- [Socrate è mortale](https://eyereasoner.github.io/eyemind/examples/deck/socrate-e-mortale-le) (Italiano Logico) — La regola sugli esseri umani permette di concludere che Socrate è mortale.
+- [Socrates is sterfelijk](https://eyereasoner.github.io/eyemind/examples/deck/socrates-is-sterfelijk-le) (Logisch Nederlands) — De algemene regel voor mensen levert op dat Socrates sterfelijk is.
+- [Sokrates ist sterblich](https://eyereasoner.github.io/eyemind/examples/deck/sokrates-ist-sterblich-le) (Logisches Deutsch) — Aus der allgemeinen Regel für Menschen folgt, dass Sokrates sterblich ist.
+- [Sócrates es mortal](https://eyereasoner.github.io/eyemind/examples/deck/socrates-es-mortal-le) (Español Lógico) — La regla general sobre los seres humanos permite concluir que Sócrates es mortal.
+- [Sócrates é mortal](https://eyereasoner.github.io/eyemind/examples/deck/socrates-e-mortal-le) (Português Lógico) — Sócrates é mortal pela regra geral sobre os seres humanos.
+- [Total da fatura](https://eyereasoner.github.io/eyemind/examples/deck/total-da-fatura-le) (Português Lógico) — Três linhas, duas com o mesmo valor, dão um total exato de 5,8 euros.
+- [Total de la factura](https://eyereasoner.github.io/eyemind/examples/deck/total-de-la-factura-le) (Español Lógico) — Tres líneas, dos con el mismo importe, dan un total exacto de 5,8 euros.
+- [Total de la facture](https://eyereasoner.github.io/eyemind/examples/deck/total-de-la-facture-le) (Français Logique) — Trois lignes, dont deux du même montant, donnent un total exact de 5,8 euros.
+- [Totale della fattura](https://eyereasoner.github.io/eyemind/examples/deck/totale-della-fattura-le) (Italiano Logico) — Tre righe, due con lo stesso importo, danno un totale esatto di 5,8 euro.

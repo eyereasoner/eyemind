@@ -3,7 +3,7 @@
 // original implementation and Logical English 2 share: templates, a knowledge
 // base of facts and rules, scenarios, queries and their expected answers.
 // Logisch Nederlands shares the compiler and has its own sentence syntax.
-// LE-SPEC.md and LN-SPEC.md describe the two forms. No input text is executed.
+// LE-SPEC.md and LE-LANGUAGES.md describe the syntax. No input text is executed.
 //
 // A template is a predicate whose name joins the template's words. Rules are
 // backward clauses, as in LE's Prolog target. When a document has scenarios,
@@ -18,6 +18,7 @@ import { compilePlResource, plHelpers } from './pl.js';
 import { decimalGoal, decimalTerm, decimalText, leDecimalRules, matchesDecimal, usesDecimals } from './le-decimal.js';
 import { DEFAULT_GRAPH, literalOf } from './rdf.js';
 import { cdtTerm, cdtValue } from './cdt.js';
+import { dutchOpener, leLanguage, leLanguages } from './le-languages.js';
 import { readTerm } from './reader.js';
 import { EMPTY, EyemindError, Struct, Var, conjunction, keyArity, keyName, listFromItems } from './terms.js';
 import { write } from './writer.js';
@@ -25,7 +26,7 @@ import { write } from './writer.js';
 const st = (name, ...args) => new Struct(name, args);
 const XSD = 'http://www.w3.org/2001/XMLSchema#';
 const BOOLEAN_DATATYPE = `${XSD}boolean`;
-const BOOLEAN_WORDS = { le: ['false', 'true'], ln: ['nee', 'ja'] };
+const BOOLEAN_WORDS = { le: ['false', 'true'], nl: ['nee', 'ja'] };
 const BOOLEAN_VALUES = BOOLEAN_WORDS.le.map((word) => literalOf(word, BOOLEAN_DATATYPE));
 const quoteBooleanWord = (text, booleanWords) => booleanWords.includes(text) ? JSON.stringify(text) : text;
 const RESERVED = new Set([...PRIMITIVE_KEYS, ...CONTROL_KEYS, ...RESERVED_KEYS].map((key) => key.split('/')[0]));
@@ -97,6 +98,7 @@ implied_by(struct('le:pairs', [struct('le:pair', T, W), ...Ps], [T, ...Ts], [W, 
 implied_by(struct('le:consistent', S, U, V), [once(struct('le:violation', S, U, F)), not_unify(F, 'none'), struct('le:consistent', S, [F, ...U], V)])`,
   'le:member': `implied_by(struct('le:member', X, [X, ..._]), 'true')
 implied_by(struct('le:member', X, [_, ...T]), struct('le:member', X, T))`,
+  member: `implied_by(member(X, L), struct('le:member', X, L))`,
   'le:graph_contains': `implied_by(struct('le:graph_contains', graph(T), S, P, O), [is_nonvar(T), struct('le:member', rdf(X, P, Y), T), struct('le:graph_value', X, S), struct('le:graph_value', Y, O)])
 implied_by(struct('le:graph_value', T, V), struct('le:graph_literal', T, V))
 implied_by(struct('le:graph_value', T, T), not(struct('le:graph_literal', T, _)))`,
@@ -144,14 +146,17 @@ const PREFIXES_SECTION = /^[ \t]*the[ \t]+prefixes[ \t]+are[ \t]*:/im;
 const LN_PREFIXES_SECTION = /^[ \t]*de[ \t]+prefixen[ \t]+zijn[ \t]*:/im;
 // Numbers may group thousands with commas, as in 1,000,000.
 const NUMBER = /^(?:(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?|\.\d+)(?:[eE][+-]?\d+)?(?![\p{L}\p{N}_])/u;
+const COMMA_NUMBER = /^(?:\d{1,3}(?:\.\d{3})+|\d+)(?:,\d+)?(?:[eE][+-]?\d+)?(?![\p{L}\p{N}_])/u;
+const DOTTED_DATE = /^(\d{2})\.(\d{2})\.(\d{4})(?![\p{L}\p{N}_])/u;
 const SYMBOLS = ['\\==', '>=', '=<', '<=', '==', '!=', '\\=', '//'];
 
 // Tokens carry their line, the indentation of that line (a tab counts four
 // spaces, as LE's editor shows it) and whether they begin it.
-function tokenize(text, file, prefixed = false, dutch = false) {
+function tokenize(text, file, prefixed = false, dutch = false, locale = null) {
   const tokens = [];
   let line = 1, indent = 0, bol = true, pos = 0;
-  const fail = (message) => languageError(file, line, dutch, message);
+  const fail = (message) => languageError(file, line, dutch, message, locale);
+  const number = locale ? COMMA_NUMBER : NUMBER;
   while (pos < text.length) {
     const c = text[pos];
     if (c === '\n') { line++; indent = 0; bol = true; pos++; continue; }
@@ -164,9 +169,11 @@ function tokenize(text, file, prefixed = false, dutch = false) {
       pos = end + 2;
       continue;
     }
-    const tail = text.slice(pos);
+    const tail = text.slice(pos), elision = locale?.elision?.exec(tail)?.[0];
     let token;
-    if (POSSESSIVE.test(tail) && pos > 0 && !/\s/.test(text[pos - 1])) {
+    if (elision) {
+      token = { text: elision, kind: 'word' };
+    } else if (POSSESSIVE.test(tail) && pos > 0 && !/\s/.test(text[pos - 1])) {
       token = { text: tail.slice(0, 2), kind: 'word' };
     } else if (c === '"' || c === "'") {
       const match = (c === '"' ? /^"(?:[^"\\\n]|\\.)*"/ : /^'(?:[^'\\\n]|\\.)*'/).exec(tail);
@@ -184,9 +191,12 @@ function tokenize(text, file, prefixed = false, dutch = false) {
     } else if (DATE.test(tail)) {
       const [raw, y, m, d] = DATE.exec(tail);
       token = { text: raw, kind: 'date', value: [BigInt(y), BigInt(m), BigInt(d)] };
-    } else if (NUMBER.test(tail)) {
-      const raw = NUMBER.exec(tail)[0];
-      const digits = raw.replaceAll(',', '');
+    } else if (locale?.code === 'de' && DOTTED_DATE.test(tail)) {
+      const [raw, d, m, y] = DOTTED_DATE.exec(tail);
+      token = { text: raw, kind: 'date', value: [BigInt(y), BigInt(m), BigInt(d)] };
+    } else if (number.test(tail)) {
+      const raw = number.exec(tail)[0];
+      const digits = locale ? raw.replaceAll('.', '').replace(',', '.') : raw.replaceAll(',', '');
       token = { text: raw, kind: 'number', value: /[eE]/.test(digits) ? Number(digits) : digits.includes('.') ? decimalTerm(digits) : BigInt(digits) };
     } else if (WORD.test(tail)) {
       token = { text: WORD.exec(tail)[0], kind: 'word' };
@@ -196,8 +206,17 @@ function tokenize(text, file, prefixed = false, dutch = false) {
       // A full stop ends a sentence when white space or the end follows it.
       if (symbol === '.' && (pos + 1 === text.length || /\s/.test(text[pos + 1]))) token.kind = 'stop';
     }
-    const attached = c === '(' && pos > 0 && !/\s/.test(text[pos - 1]);
-    tokens.push({ ...token, line, indent, bol, attached });
+    const attached = c === '(' && pos > 0 && !/\s/.test(text[pos - 1]) || tokens.at(-1)?.elision && !/\s/.test(text[pos - 1]);
+    const contraction = token.kind === 'word' && locale?.contractions[lower(token)];
+    if (contraction) {
+      const [preposition, article] = contraction.split(' ');
+      const followedByValue = locale.code === 'de' && /^\s+[+-]?\d/.test(tail.slice(token.text.length));
+      tokens.push({ text: preposition, kind: 'word', line, indent, bol, surface: followedByValue ? token.text : undefined });
+      if (!followedByValue) tokens.push({ text: article, kind: 'word', line, indent, bol: false });
+    } else {
+      const folded = locale && token.kind === 'word' ? token.text.toLowerCase().replaceAll('’', "'") : undefined;
+      tokens.push({ ...token, line, indent, bol, attached, folded, elision: Boolean(elision) });
+    }
     bol = false;
     pos += token.text.length;
   }
@@ -216,10 +235,10 @@ function bracketedName(tokens) {
   }) && !open;
 }
 
-const lower = (token) => token.kind === 'word' ? token.text.toLowerCase() : token.text;
-const isWord = (token, ...words) => token.kind === 'word' && words.includes(token.text.toLowerCase());
-function languageError(file, line, dutch, message) {
-  throw new EyemindError(`${file}: line ${line}: ${dutch ? 'Logisch Nederlands' : 'Logical English'}: ${message}`);
+const lower = (token) => token.kind === 'word' ? token.folded ?? token.text.toLowerCase() : token.text;
+const isWord = (token, ...words) => token.kind === 'word' && words.includes(lower(token));
+function languageError(file, line, dutch, message, locale = null) {
+  throw new EyemindError(`${file}: line ${line}: ${locale?.name ?? (dutch ? 'Logisch Nederlands' : 'Logical English')}: ${message}`);
 }
 // Words joined as written: no space before a comma, a closing bracket or 's.
 const joined = (words) => words.join(' ').replace(/ ([,:\])])/g, '$1').replace(/([[(]) /g, '$1').replace(/ (['’]s)(?= |$)/g, '$1').replace(/ +$/, '');
@@ -230,6 +249,14 @@ const indexOfWords = (tokens, words, from = 0) => {
   for (let i = from; i + words.length <= tokens.length; i++) if (startsWith(tokens, words, i)) return i;
   return -1;
 };
+const wordsAt = (tokens, forms, at = 0) => forms.find((words) => startsWith(tokens, words, at));
+function findWords(tokens, forms, from = 0) {
+  for (let at = from; at < tokens.length; at++) {
+    const words = wordsAt(tokens, forms, at);
+    if (words) return { at, words };
+  }
+  return null;
+}
 
 // Brackets balance in a slice, and its words lie outside them.
 function balanced(tokens) {
@@ -256,11 +283,12 @@ function depths(tokens) {
 
 // A template's parts are words and places. A place after "that" holds a
 // sentence; a place after "is a" in the built-in type template holds a type.
-function readTemplate(tokens, error, starred = true, dutch = false) {
+function readTemplate(tokens, error, starred = true, dutch = false, locale = null) {
   const parts = [];
-  const articles = dutch ? ['een'] : ['a', 'an'];
-  const introducing = dutch ? LN_INTRODUCING : INTRODUCING, definite = dutch ? LN_DEFINITE : DEFINITE;
-  const meta = dutch ? 'dat' : 'that';
+  const articles = locale?.articles ?? (dutch ? ['een'] : ['a', 'an']);
+  const introducing = locale?.introducing ?? (dutch ? LN_INTRODUCING : INTRODUCING);
+  const definite = locale?.definite ?? (dutch ? LN_DEFINITE : DEFINITE);
+  const meta = locale?.words.that[0][0] ?? (dutch ? 'dat' : 'that');
   // In a document without asterisks, as LE1 also writes templates, "a" or
   // "an" and the word after it make a place, in a template that starts with
   // one; a sentence such as "the applicant has a good credit score" keeps its
@@ -268,6 +296,7 @@ function readTemplate(tokens, error, starred = true, dutch = false) {
   if (!isWord(tokens[0] ?? {}, ...articles)) starred = true;
   for (let i = 0; i < tokens.length; i++) {
     const token = tokens[i];
+    if (locale?.code === 'de' && token.text === ',' && isWord(tokens[i + 1] ?? {}, 'dass')) continue;
     if (!starred && isWord(token, ...articles) && tokens[i + 1]?.kind === 'word') {
       parts.push({ place: true, name: tokens[i + 1].text, meta: parts.at(-1)?.word === meta });
       i++;
@@ -275,15 +304,20 @@ function readTemplate(tokens, error, starred = true, dutch = false) {
       const end = tokens.findIndex((t, j) => j > i && t.text === '*');
       if (end < 0) error('a place in a template needs a closing *', token.line);
       const words = tokens.slice(i + 1, end);
-      if (!words.length || !words.every((t) => t.kind === 'word')) error(`a place in a template is a phrase such as ${dutch ? '*een persoon*' : '*a person*'}`, token.line);
+      if (!words.length || !words.every((t) => t.kind === 'word')) {
+        error(`a place in a template is a phrase such as *${locale?.phrases.nominal[0] ?? (dutch ? 'een persoon' : 'a person')}*`, token.line);
+      }
       const named = introducing.has(lower(words[0])) || isWord(words[0], ...definite) ? words.slice(1) : words;
-      parts.push({ place: true, name: named.map((t) => t.text).join(' ') || words[0].text, meta: parts.at(-1)?.word === meta });
+      parts.push({ place: true, name: named.map((t) => t.text).join(' ') || words[0].text, meta: parts.at(-1)?.word === meta,
+        genitive: locale?.code === 'de' && isWord(words[0], 'einer', 'eines', 'des') });
       i = end;
     } else if (token.text === ';') {
       error('template additions after ";" belong to Logical English 2 and are not supported', token.line);
     } else {
       const word = lower(token);
-      const alternate = !dutch && (word === 'a' ? 'an' : word === 'an' ? 'a' : null);
+      const elided = locale?.code === 'fr' ? { de: "d'", le: "l'", la: "l'", que: "qu'" }
+        : locale?.code === 'it' ? { di: "d'", lo: "l'", la: "l'", una: "un'" } : {};
+      const alternate = locale ? elided[word] : !dutch && (word === 'a' ? 'an' : word === 'an' ? 'a' : null);
       parts.push({ word, text: token.text, alternate });
     }
   }
@@ -296,32 +330,33 @@ function templateName(parts) {
   return RESERVED.has(name) || name === 'date' ? `le_${name}` : name;
 }
 
-// Built-in templates. Each compiles its arguments to goals; expr marks a
-// place that also takes an arithmetic formula.
+// Built-in templates. Each compiles its arguments to goals. The fourth
+// entry allows formulas, and the optional operation names the same binding
+// in the localized template table.
 const BUILTIN_FORMS = [
-  ['*a* is equal to *b*', '*a* is gelijk aan *b*', (c, [a, b]) => c.equal(a, b), true],
-  ['*a* is different from *b*', '*a* verschilt van *b*', (c, [a, b]) => c.different(a, b), true],
+  ['*a* is equal to *b*', '*a* is gelijk aan *b*', (c, [a, b]) => c.equal(a, b), true, 'equal'],
+  ['*a* is different from *b*', '*a* verschilt van *b*', (c, [a, b]) => c.different(a, b), true, 'different'],
   ['*a* is not equal to *b*', '*a* is niet gelijk aan *b*', (c, [a, b]) => c.different(a, b), true],
-  ['*a* is greater than or equal to *b*', '*a* is groter dan of gelijk aan *b*', (c, [a, b]) => c.compare('ge', a, b), true],
+  ['*a* is greater than or equal to *b*', '*a* is groter dan of gelijk aan *b*', (c, [a, b]) => c.compare('ge', a, b), true, 'ge'],
   ['*a* is greater or equal to *b*', '*a* is groter of gelijk aan *b*', (c, [a, b]) => c.compare('ge', a, b), true],
-  ['*a* is less than or equal to *b*', '*a* is kleiner dan of gelijk aan *b*', (c, [a, b]) => c.compare('le', a, b), true],
+  ['*a* is less than or equal to *b*', '*a* is kleiner dan of gelijk aan *b*', (c, [a, b]) => c.compare('le', a, b), true, 'le'],
   ['*a* is less or equal to *b*', '*a* is kleiner of gelijk aan *b*', (c, [a, b]) => c.compare('le', a, b), true],
-  ['*a* is greater than *b*', '*a* is groter dan *b*', (c, [a, b]) => c.compare('gt', a, b), true],
-  ['*a* is less than *b*', '*a* is kleiner dan *b*', (c, [a, b]) => c.compare('lt', a, b), true],
-  ['*a* is after or equal to *b*', '*a* valt op of na *b*', (c, [a, b]) => [st('or', st('compare', '>', a, b), st('compare', '=', a, b))]],
-  ['*a* is before or equal to *b*', '*a* valt op of voor *b*', (c, [a, b]) => [st('or', st('compare', '<', a, b), st('compare', '=', a, b))]],
+  ['*a* is greater than *b*', '*a* is groter dan *b*', (c, [a, b]) => c.compare('gt', a, b), true, 'gt'],
+  ['*a* is less than *b*', '*a* is kleiner dan *b*', (c, [a, b]) => c.compare('lt', a, b), true, 'lt'],
+  ['*a* is after or equal to *b*', '*a* valt op of na *b*', (c, [a, b]) => [st('or', st('compare', '>', a, b), st('compare', '=', a, b))], false, 'geDate'],
+  ['*a* is before or equal to *b*', '*a* valt op of voor *b*', (c, [a, b]) => [st('or', st('compare', '<', a, b), st('compare', '=', a, b))], false, 'leDate'],
   ['*a* is not before *b*', '*a* valt niet voor *b*', (c, [a, b]) => [st('or', st('compare', '>', a, b), st('compare', '=', a, b))]],
-  ['*a* is after *b*', '*a* valt na *b*', (c, [a, b]) => [st('compare', '>', a, b)]],
-  ['*a* is before *b*', '*a* valt voor *b*', (c, [a, b]) => [st('compare', '<', a, b)]],
-  ['*a* is *n* days after *b*', '*a* valt *n* dagen na *b*', (c, [a, n, b]) => [c.helper('le:days_after', a, n, b)]],
+  ['*a* is after *b*', '*a* valt na *b*', (c, [a, b]) => [st('compare', '>', a, b)], false, 'gtDate'],
+  ['*a* is before *b*', '*a* valt voor *b*', (c, [a, b]) => [st('compare', '<', a, b)], false, 'ltDate'],
+  ['*a* is *n* days after *b*', '*a* valt *n* dagen na *b*', (c, [a, n, b]) => [c.helper('le:days_after', a, n, b)], false, 'daysAfter'],
   ['*a* is *n* day after *b*', '*a* valt *n* dag na *b*', (c, [a, n, b]) => [c.helper('le:days_after', a, n, b)]],
-  ['*a* is in *b*', '*a* zit in *b*', (c, [a, b]) => [c.helper('le:member', a, b)]],
+  ['*a* is in *b*', '*a* zit in *b*', (c, [a, b]) => [c.helper('le:member', a, b)], false, 'member'],
   ['*a graph* contains the triple (*a subject*, *a predicate*, *an object*)',
     '*een graaf* bevat de triple (*een onderwerp*, *een predicaat*, *een object*)',
     (c, args) => [c.helper('le:graph_contains', ...args)]],
-  ['*a* is known', '*a* is bekend', (c, [a]) => [st('is_nonvar', a)]],
-  ['the minimum of *a* and *b* is *c*', 'het minimum van *a* en *b* is *c*', (c, [a, b, m]) => [st('is', m, st('min', a, b))]],
-  ['the maximum of *a* and *b* is *c*', 'het maximum van *a* en *b* is *c*', (c, [a, b, m]) => [st('is', m, st('max', a, b))]],
+  ['*a* is known', '*a* is bekend', (c, [a]) => [st('is_nonvar', a)], false, 'known'],
+  ['the minimum of *a* and *b* is *c*', 'het minimum van *a* en *b* is *c*', (c, [a, b, m]) => [st('is', m, st('min', a, b))], false, 'minimum'],
+  ['the maximum of *a* and *b* is *c*', 'het maximum van *a* en *b* is *c*', (c, [a, b, m]) => [st('is', m, st('max', a, b))], false, 'maximum'],
   ['the length of *a* is *b*', 'de lengte van *a* is *b*', (c, [a, n]) => [c.helper('le:count', a, n)]],
   ['*a* is the reverse of *b*', '*a* is de omkering van *b*', (c, [a, b]) => [c.helper('le:reverse', b, a)]],
   ['appending *a* then *b* gives *c*', '*a* gevolgd door *b* geeft *c*', (c, [a, b, d]) => [c.helper('le:append', a, b, d)]],
@@ -329,11 +364,11 @@ const BUILTIN_FORMS = [
   // LE1's "X is Y" equates, or evaluates a formula; it yields to any other
   // template. Between two names it would only fail, so it does not apply,
   // and a sentence no template matches is reported.
-  ['*a* is *b*', '*a* is *b*', (c, [a, b]) => a.formula || b.formula || a.term instanceof Var || b.term instanceof Var ? c.equal(a, b) : null, true],
+  ['*a* is *b*', '*a* is *b*', (c, [a, b]) => a.formula || b.formula || a.term instanceof Var || b.term instanceof Var ? c.equal(a, b) : null, true, 'is'],
 ];
 
-function builtinParts(text, dutch) {
-  return readTemplate(tokenize(text, 'built-in').slice(0, -1), (m) => { throw new Error(m); }, true, dutch);
+function builtinParts(text, dutch, locale = null) {
+  return readTemplate(tokenize(text, 'built-in', false, dutch, locale).slice(0, -1), (m) => { throw new Error(m); }, true, dutch, locale);
 }
 
 const builtins = (dutch) => BUILTIN_FORMS.map(([en, nl, compile, expr]) => {
@@ -363,6 +398,32 @@ function standardTemplates(dutch) {
 const BUILTINS = builtins(false), LN_BUILTINS = builtins(true);
 const TYPE_TEMPLATES = standardTemplates(false), LN_TYPE_TEMPLATES = standardTemplates(true);
 
+// Localized spellings reuse the same operations and relation names as LE.
+const LOCAL_OPERATIONS = new Map(BUILTIN_FORMS.flatMap(([, , compile, expr, op]) => op ? [[op, [compile, expr]]] : []));
+function localizedTemplates(locale) {
+  const form = (text) => {
+    const parts = builtinParts(text, false, locale);
+    return { parts, words: parts.filter((p) => p.word).length };
+  };
+  const standard = locale.phrases.isA.map((phrase) => {
+    const template = form(`*x* ${phrase} *x*`);
+    template.parts.at(-1).type = true;
+    return { ...template, name: 'is_a', arity: 2, typed: true };
+  });
+  const builtins = [];
+  for (const [op, text] of locale.builtins) {
+    const template = form(text);
+    if (op === 'admissible') standard.push({ ...template, name: ADMISSIBLE, arity: 2 });
+    else {
+      const [compile, expr] = LOCAL_OPERATIONS.get(op);
+      for (const part of template.parts) if (part.place) part.expr = expr;
+      builtins.push({ ...template, compile, builtin: true });
+    }
+  }
+  return { standard, builtins };
+}
+const LOCAL_TEMPLATES = Object.fromEntries(Object.values(leLanguages).map((locale) => [locale.code, localizedTemplates(locale)]));
+
 // Every way a template's words meet the tokens, as the slices of its places:
 // each place takes at least one token, and its brackets balance.
 function* matches(parts, tokens, i = 0, j = 0, fills = []) {
@@ -378,6 +439,27 @@ function* matches(parts, tokens, i = 0, j = 0, fills = []) {
     if (!balanced(slice)) continue;
     yield* matches(parts, tokens, i + 1, k, [...fills, slice]);
     if (last) break;
+  }
+}
+
+// A German subordinate clause can move the template's finite verb to the
+// end, where a separable prefix and the verb form one word.
+const GERMAN_PREFIXES = new Set(['ab', 'an', 'auf', 'aus', 'bei', 'ein', 'fest', 'fort', 'her', 'hin', 'los', 'mit',
+  'nach', 'vor', 'weg', 'weiter', 'zu', 'zurück', 'zusammen']);
+const GERMAN_ARTICLES = new Set([...leLanguages.de.definite, ...leLanguages.de.articles]);
+function* germanMatches(parts, tokens) {
+  yield* matches(parts, tokens);
+  if (!parts[0]?.place || !parts[1]?.word || parts.length < 3) return;
+  const [subject, verb, ...rest] = parts;
+  const prefix = rest.at(-1)?.word;
+  const moved = [[subject, ...rest, verb]];
+  if (GERMAN_PREFIXES.has(prefix)) moved.push([subject, ...rest.slice(0, -1), { word: prefix + verb.word }]);
+  // Moving the verb can leave two places next to each other. Keep an
+  // article with its noun when trying the resulting splits.
+  for (const form of moved) {
+    for (const fills of matches(form, tokens)) {
+      if (!fills.some((fill) => fill.length === 1 && GERMAN_ARTICLES.has(lower(fill[0])))) yield fills;
+    }
   }
 }
 
@@ -460,24 +542,65 @@ class Scope {
 // ---------------------------------------------------------------- Compiler
 
 class Compiler {
-  constructor(file, templates, dutch) {
+  constructor(file, templates, dutch, locale = null) {
     this.file = file;
     this.templates = templates;
     this.dutch = dutch;
-    this.introducing = dutch ? LN_INTRODUCING : INTRODUCING;
-    this.definite = dutch ? LN_DEFINITE : DEFINITE;
+    this.locale = locale;
+    this.introducing = locale?.introducing ?? (dutch ? LN_INTRODUCING : INTRODUCING);
+    this.definite = locale?.definite ?? (dutch ? LN_DEFINITE : DEFINITE);
     this.negation = dutch ? LN_NEGATION : NEGATION;
     this.universal = dutch ? ['voor', 'alle', 'gevallen', 'waarin'] : ['for', 'all', 'cases', 'in', 'which'];
     this.consequence = dutch ? ['geldt', 'dat'] : ['it', 'is', 'the', 'case', 'that'];
+    this.negations = locale?.words.not ?? (dutch ? [this.negation] : [this.negation, ['not', 'the', 'case', 'that']]);
+    this.universals = locale?.words.forAll ?? [this.universal];
+    this.consequences = locale?.words.consequence ?? [this.consequence];
+    this.andWords = locale?.words.and.flat() ?? [dutch ? 'en' : 'and'];
+    this.orWords = locale?.words.or.flat() ?? [dutch ? 'of' : 'or'];
+    this.questions = locale?.questions ?? (dutch ? ['welk', 'welke', 'wat', 'wie', 'wanneer', 'waar'] : ['which', 'what', 'who', 'when', 'where']);
+    this.stopInVariable = locale ? [...locale.words.that.flat(), ...locale.words.if.flat()] : dutch ? ['dat', 'als'] : ['that', 'if'];
+    this.booleanWords = locale ? [locale.phrases.boolFalse[0], locale.phrases.boolTrue[0]] : BOOLEAN_WORDS[dutch ? 'nl' : 'le'];
     this.helpers = new Set();
   }
 
-  error(message, line) { languageError(this.file, line, this.dutch, message); }
+  error(message, line) { languageError(this.file, line, this.dutch, message, this.locale); }
 
   connective(token) {
-    if (isWord(token, this.dutch ? 'en' : 'and')) return 'and';
-    if (isWord(token, this.dutch ? 'of' : 'or')) return 'or';
+    if (isWord(token, ...this.andWords)) return 'and';
+    if (isWord(token, ...this.orWords)) return 'or';
     return null;
+  }
+
+  qualified(words) {
+    if (this.locale?.code !== 'de') return words;
+    return words.map((word, i) => {
+      if (i === words.length - 1) return word;
+      const base = /^(ander|weiter|neu|vorherig|nächst|aktuell|letzt|gleich|ursprünglich|einzig|gegeben|erst|zweit|dritt|viert|fünft|sechst|siebt|acht|neunt|zehnt)(?:en|er|es|em|e)$/i.exec(word.text);
+      return base ? { ...word, text: base[1] + 'e' } : word;
+    });
+  }
+
+  reference(scope, words, article) {
+    const definite = this.dutch || this.locale ? article : null;
+    const exact = scope.find(words, definite);
+    if (exact || this.locale?.code !== 'de') return exact;
+    // German definite phrases can use an oblique ending for the same noun
+    // or qualifier. Try the exact spelling first, then the documented endings.
+    const qualified = this.qualified(words);
+    const noun = qualified.at(-1), found = scope.find(qualified, definite);
+    if (found || !noun) return found;
+    const spellings = [];
+    for (const ending of ['ses', 'en', 'es', 'ns', 'n', 's', 'e']) {
+      if (noun.text.endsWith(ending) && noun.text.length > ending.length + 1) spellings.push(noun.text.slice(0, -ending.length));
+      spellings.push(noun.text + ending);
+    }
+    const candidates = new Map();
+    for (const text of spellings) {
+      const inflected = [...qualified.slice(0, -1), { ...noun, text }];
+      const variable = scope.find(inflected);
+      if (variable) candidates.set(variable, inflected);
+    }
+    return candidates.size === 1 ? scope.find(candidates.values().next().value, definite) : undefined;
   }
 
   helper(name, ...args) {
@@ -504,7 +627,9 @@ class Compiler {
       const literal = tokens.slice(2, -1);
       if (literal.length === 1 && literal[0].kind === 'number' ||
           literal.length === 2 && literal[0].text === '-' && literal[1].kind === 'number') {
-        return Number(literal.map((t) => t.text).join('').replaceAll(',', ''));
+        const { value } = literal.at(-1);
+        const magnitude = value instanceof Struct ? Number(decimalText(value)) : Number(value);
+        return literal.length === 2 ? -magnitude : magnitude;
       }
     }
     if (first.text === '[' && tokens.at(-1).text === ']' && balanced(tokens.slice(1, -1))) {
@@ -526,35 +651,36 @@ class Compiler {
       const words = tokens.slice(1, -1), article = lower(words[0]);
       const definite = this.definite.includes(article);
       const named = this.introducing.has(article) || definite ? words.slice(1) : words;
-      return this.mark(scope, scope.find(named, this.dutch && definite ? article : null) ??
-        scope.introduce(named.length ? named : words, article), this.offset(tokens), tokens.length);
+      const existing = definite ? this.reference(scope, named, article) : scope.find(named);
+      return this.mark(scope, existing ??
+        scope.introduce(this.qualified(named.length ? named : words), article), this.offset(tokens), tokens.length);
     }
     if (!tokens.every((t) => t.kind === 'word' || t.kind === 'number' || t.text === '&') && !bracketedName(tokens)) {
       return tokens.some((t) => t.kind === 'value') ? this.call(tokens, scope) : null;
     }
     // A lone which, what, who, when or where asks for a value.
-    if (tokens.length === 1 && isWord(first, ...(this.dutch ? ['welk', 'welke', 'wat', 'wie', 'wanneer', 'waar'] : ['which', 'what', 'who', 'when', 'where']))) {
+    if (tokens.length === 1 && isWord(first, ...this.questions)) {
       return this.mark(scope, scope.introduce([{ ...first, text: first.text[0].toUpperCase() + first.text.slice(1) }]), this.offset(tokens), 1);
     }
     const head = lower(first), rest = tokens.slice(1);
     // A kind is a name, unless a phrase such as "which type" asks for it.
     if (type && !(this.introducing.has(head) && rest.length && scope.find(rest) === undefined && rest.length <= 2)) return tokens.map((t) => t.text).join(' ');
     const at = this.offset(tokens);
-    if (this.introducing.has(head) && rest.length && rest.length <= 6 && rest.every((t) => t.kind === 'word' && !isWord(t, ...(this.dutch ? ['dat', 'als'] : ['that', 'if'])))) {
-      return this.mark(scope, scope.introduce(rest, head), at, tokens.length);
+    if (this.introducing.has(head) && rest.length && rest.length <= 6 && rest.every((t) => t.kind === 'word' && !isWord(t, ...this.stopInVariable))) {
+      return this.mark(scope, scope.introduce(this.qualified(rest), head), at, tokens.length);
     }
     const constant = this.constants?.get(tokens.map((t) => t.text.toLowerCase()).join(' '));
     if (this.definite.includes(head) && rest.length) {
-      const found = scope.find(rest, this.dutch ? head : null);
+      const found = this.reference(scope, rest, head);
       if (found) return this.mark(scope, found, at, tokens.length);
       if (constant !== undefined) return constant;
-      return this.call(tokens, scope) ?? joined([head, ...rest.map((t) => t.text)]);
+      return this.call(tokens, scope) ?? (first.elision ? first.text + phrase(rest) : joined([head, ...rest.map((t) => t.text)]));
     }
     const found = scope.findBare(tokens);
     if (found) return this.mark(scope, found, at, tokens.length);
     if (constant !== undefined) return constant;
     if (tokens.length === 1 && first.kind === 'word') {
-      const boolean = BOOLEAN_WORDS[this.dutch ? 'ln' : 'le'].indexOf(first.text);
+      const boolean = this.booleanWords.indexOf(this.locale ? lower(first) : first.text);
       if (boolean >= 0) return BOOLEAN_VALUES[boolean];
     }
     const called = this.call(tokens, scope);
@@ -745,7 +871,19 @@ class Compiler {
       if (op === '\\==') return [st('not_identical', a.term, b.term)];
       return this.compare({ '<': 'lt', '>': 'gt', '<=': 'le', '=<': 'le', '>=': 'ge' }[op], a, b);
     }
-    const sentence = this.sentenceOf(tokens, scope);
+    let sentence = this.sentenceOf(tokens, scope, { condition: true });
+    if (!sentence && this.locale?.code === 'de') {
+      const level = depths(tokens);
+      const not = tokens.findIndex((t, i) => level[i] === 0 && isWord(t, 'nicht'));
+      if (not >= 0) {
+        const after = not + (isWord(tokens[not + 1] ?? {}, 'mehr') ? 2 : 1);
+        sentence = this.sentenceOf([...tokens.slice(0, not), ...tokens.slice(after)], scope, { condition: true });
+        if (sentence) {
+          const goals = sentence.builtin ? sentence.goals : [this.relation(sentence.name, sentence.args)];
+          return [st('not', conjunction(goals))];
+        }
+      }
+    }
     if (!sentence) return null;
     if (sentence.builtin) return sentence.goals;
     return [this.relation(sentence.name, sentence.args)];
@@ -754,24 +892,32 @@ class Compiler {
   // The best template for a sentence: as in LE, one with a "that" place
   // first, then the one with the most words, a declared template before a
   // built-in one. Its arguments are the places' terms.
-  sentenceOf(tokens, scope, { data = false } = {}) {
+  sentenceOf(tokens, scope, { data = false, condition = false } = {}) {
+    if (this.locale?.code === 'de') tokens = tokens.filter((t, i) => t.text !== ',' || !isWord(tokens[i + 1] ?? {}, 'dass'));
     const meta = (t) => t.parts.some((p) => p.meta) ? 1 : 0;
-    const builtins = this.dutch ? LN_BUILTINS : BUILTINS, types = this.dutch ? LN_TYPE_TEMPLATES : TYPE_TEMPLATES;
+    const localized = LOCAL_TEMPLATES[this.locale?.code];
+    const builtins = localized?.builtins ?? (this.dutch ? LN_BUILTINS : BUILTINS);
+    const types = localized?.standard ?? (this.dutch ? LN_TYPE_TEMPLATES : TYPE_TEMPLATES);
     const candidates = [...this.templates, ...(data ? [] : builtins), ...types].sort((a, b) => meta(b) - meta(a) || b.words - a.words);
     for (const template of candidates) {
-      for (const fills of matches(template.parts, tokens)) {
+      const fillsOf = condition && this.locale?.code === 'de' ? germanMatches : matches;
+      for (const fills of fillsOf(template.parts, tokens)) {
+        // A German "nicht" inside a place belongs to the condition, while
+        // a literal "nicht" in a declared template is matched as a word.
+        if (condition && this.locale?.code === 'de' && fills.some((fill) => fill.some((t) => isWord(t, 'nicht')))) continue;
         const saved = scope.save();
         const args = [];
         const places = template.parts.filter((p) => p.place);
         for (let i = 0; i < fills.length && args.length === i; i++) {
           const place = places[i];
+          const fill = place.genitive && isWord(fills[i][0], 'von') && fills[i].length > 1 ? fills[i].slice(1) : fills[i];
           let value = null;
           if (place.meta) {
-            const inner = this.sentenceOf(fills[i], scope, { data: true });
+            const inner = this.sentenceOf(fill, scope, { data: true, condition: true });
             if (inner) value = inner.builtin ? null : st(inner.name, ...inner.args);
           }
-          if (value === null && place.expr) value = this.expression(fills[i], scope);
-          else if (value === null) value = this.term(fills[i], scope, { type: place.type });
+          if (value === null && place.expr) value = this.expression(fill, scope);
+          else if (value === null) value = this.term(fill, scope, { type: place.type });
           if (value !== null) args.push(value);
         }
         if (args.length === fills.length) {
@@ -792,6 +938,12 @@ class Compiler {
   // indentation binds tighter, as in LE. Negations, universals and aggregates
   // take the deeper lines that follow them.
   body(tokens, scope) {
+    if (this.locale?.code === 'de') {
+      const level = depths(tokens);
+      tokens = tokens.filter((t, i) => t.text !== ',' || level[i] !== 0 ||
+        !(this.connective(tokens[i + 1] ?? {}) || isWord(tokens[i + 1] ?? {}, 'dass', 'gilt') ||
+          startsWith(tokens, ['in', 'denen'], i + 1)));
+    }
     const entries = this.entries(tokens, scope);
     return this.combine(entries);
   }
@@ -813,12 +965,12 @@ class Compiler {
         return tokens.length;
       };
       let construct = null, next = i;
-      const negation = startsWith(tokens, this.negation, i) ? this.negation.length
-        : !this.dutch && startsWith(tokens, ['not', 'the', 'case', 'that'], i) ? 4 : 0;
+      const negation = wordsAt(tokens, this.negations, i)?.length ?? 0;
+      const universal = wordsAt(tokens, this.universals, i);
       if (negation) {
         next = end(i + negation);
         const inner = tokens.slice(i + negation, next);
-        if (!inner.length) this.error(`"${this.negation.join(' ')}" needs a condition`, t.line);
+        if (!inner.length) this.error(`"${this.negations[0].join(' ')}" needs a condition`, t.line);
         construct = [st('not', conjunction(this.body(inner, scope)))];
       } else if (isWord(t, 'prolog') && i + 1 < tokens.length && !tokens[i + 1].bol) {
         next = end(i + 1);
@@ -836,14 +988,14 @@ class Compiler {
         }
         if (!items.length) this.error(`"${words.join(' ')}" needs conditions on the lines below it`, t.line);
         construct = this.join(items.map((item) => this.body(item, scope)), op);
-      } else if (startsWith(tokens, this.universal, i)) {
-        next = end(i + this.universal.length);
-        const inner = tokens.slice(i + this.universal.length, next);
-        const split = indexOfWords(inner, this.consequence);
-        if (split < 0) this.error(`"${this.universal.join(' ')}" needs "${this.consequence.join(' ')}"`, t.line);
-        const after = split + this.consequence.length;
+      } else if (universal) {
+        next = end(i + universal.length);
+        const inner = tokens.slice(i + universal.length, next);
+        const split = findWords(inner, this.consequences);
+        if (!split) this.error(`"${universal.join(' ')}" needs "${this.consequences[0].join(' ')}"`, t.line);
+        const after = split.at + split.words.length;
         const then = inner.slice(after + (inner[after]?.text === ':' ? 1 : 0));
-        const conditions = this.body(inner.slice(0, split), scope), consequence = this.body(then, scope);
+        const conditions = this.body(inner.slice(0, split.at), scope), consequence = this.body(then, scope);
         construct = [st('not', conjunction([...conditions, st('not', conjunction(consequence))]))];
       } else {
         const aggregate = this.aggregate(tokens, i, scope, end);
@@ -860,13 +1012,13 @@ class Compiler {
         // A construct inside the segment, after a connective, ends it there.
         let cut = k;
         for (let m = i + 1; m < k; m++) {
-          if (this.connective(tokens[m - 1]) && (startsWith(tokens, this.negation, m) ||
-              startsWith(tokens, this.universal, m) || this.aggregateAt(tokens, m))) { cut = m - 1; break; }
+          if (this.connective(tokens[m - 1]) && (wordsAt(tokens, this.negations, m) ||
+              wordsAt(tokens, this.universals, m) || this.aggregateAt(tokens, m))) { cut = m - 1; break; }
         }
         // "C according to S" proves C from the evidence admissible under S.
         // When a template's own words say "according to", the whole segment
         // is read as conditions first.
-        const by = this.dutch ? ['volgens'] : ['according', 'to'];
+        const by = this.locale?.words.accordingTo[0] ?? (this.dutch ? ['volgens'] : ['according', 'to']);
         const own = this.templates.some((t) => t.parts.some((p, k) => by.every((w, m) => t.parts[k + m]?.word === w)));
         let according = indexOfWords(tokens.slice(i, cut), by), whole = null;
         if (according < 0 || own) {
@@ -893,7 +1045,7 @@ class Compiler {
       }
       if (i < tokens.length) {
         op = this.connective(tokens[i]);
-        if (!op) this.error(`expected ${this.dutch ? '"en" or "of"' : '"and" or "or"'} before "${phrase(tokens.slice(i, i + 6))}"`, tokens[i].line);
+        if (!op) this.error(`expected "${this.andWords[0]}" or "${this.orWords[0]}" before "${phrase(tokens.slice(i, i + 6))}"`, tokens[i].line);
         indent = tokens[i].indent;
         i++;
       }
@@ -942,6 +1094,7 @@ class Compiler {
     }[`${name}/${args.length}`];
     if (system) return [system()];
     if (typeof name !== 'string' || RESERVED.has(name)) fail(`the Prolog goal "${phrase(tokens)}" is not supported`);
+    if (name === 'member' && args.length === 2) this.helpers.add('member');
     return [goal];
   }
 
@@ -988,7 +1141,7 @@ class Compiler {
 
   // A grouped alternative at i: its words and how it joins its conditions.
   group(tokens, i) {
-    for (const [words, op] of this.dutch ? LN_GROUPS : GROUPS) {
+    for (const [words, op] of this.locale?.groups ?? (this.dutch ? LN_GROUPS : GROUPS)) {
       const after = tokens[i + words.length];
       if (startsWith(tokens, words, i) && after && (after.text === ':' || after.bol)) return [words, op];
     }
@@ -1033,7 +1186,7 @@ class Compiler {
         let goals;
         const group = item.opens ? this.group([...item.words, { text: ':' }], 0) : null;
         if (group && group[0].length === item.words.length) goals = this.join(level(i + 1, item.depth + 1).map((p) => p.goals), group[1]);
-        else if (item.opens && startsWith(item.words, this.negation) && item.words.length === this.negation.length) {
+        else if (item.opens && wordsAt(item.words, this.negations)?.length === item.words.length) {
           goals = [st('not', conjunction(this.join(level(i + 1, item.depth + 1).map((p) => p.goals), 'and')))];
         } else {
           if (j > i + 1) this.error(`the numbered condition "${phrase(item.words)}" has conditions below it; end it with "either:", "all of:" or "it is not the case that:"`, item.line);
@@ -1058,16 +1211,26 @@ class Compiler {
   aggregateAt(tokens, i) {
     for (let k = i; k < tokens.length && !(k > i && this.connective(tokens[k])); k++) {
       const name = lower(tokens[k + 2] ?? {});
-      if (this.dutch) {
+      if (this.locale) {
+        const words = this.locale.words;
+        const start = wordsAt(tokens, words.isThe, k);
+        if (!start) continue;
+        const at = k + start.length;
+        const op = ['sum', 'count', 'average', 'min', 'max', 'list'].find((name) => wordsAt(tokens, words[name], at));
+        if (!op) continue;
+        const after = at + wordsAt(tokens, words[op], at).length;
+        const each = wordsAt(tokens, words.ofEach, after);
+        if (each) return { at: k, op, item: after + each.length - 1, delimiters: words.suchThat };
+      } else if (this.dutch) {
         if (startsWith(tokens, ['is'], k) && isWord(tokens[k + 1] ?? {}, ...LN_DEFINITE) && Object.hasOwn(LN_AGGREGATES, name) &&
             isWord(tokens[k + 3] ?? {}, 'van') && isWord(tokens[k + 4] ?? {}, 'elk', 'elke')) {
-          return { at: k, op: LN_AGGREGATES[name], item: k + 4, delimiter: ['waarvoor'] };
+          return { at: k, op: LN_AGGREGATES[name], item: k + 4, delimiters: [['waarvoor']] };
         }
       } else {
         if (startsWith(tokens, ['is', 'the'], k) && AGGREGATES[name] !== undefined && startsWith(tokens, ['of', 'each'], k + 3)) {
-          return { at: k, op: name, item: k + 4, delimiter: ['such', 'that'] };
+          return { at: k, op: name, item: k + 4, delimiters: [['such', 'that']] };
         }
-        if (startsWith(tokens, ['is', 'a', 'collection', 'of'], k)) return { at: k, op: 'list', item: k + 4, delimiter: ['where'] };
+        if (startsWith(tokens, ['is', 'a', 'collection', 'of'], k)) return { at: k, op: 'list', item: k + 4, delimiters: [['where']] };
       }
     }
     return null;
@@ -1076,11 +1239,11 @@ class Compiler {
   aggregate(tokens, i, scope, end) {
     const aggregate = this.aggregateAt(tokens, i);
     if (!aggregate) return null;
-    const { at, op, item, delimiter } = aggregate;
-    const split = indexOfWords(tokens, delimiter, item + 1);
-    if (split < 0) return null;
-    const after = split + delimiter.length, next = end(after);
-    return [this.collect(tokens.slice(i, at), tokens.slice(item, split), tokens.slice(after, next), op, scope), next];
+    const { at, op, item, delimiters } = aggregate;
+    const split = findWords(tokens, delimiters, item + 1);
+    if (!split) return null;
+    const after = split.at + split.words.length, next = end(after);
+    return [this.collect(tokens.slice(i, at), tokens.slice(item, split.at), tokens.slice(after, next), op, scope), next];
   }
 
   collect(result, each, conditions, op, scope) {
@@ -1269,10 +1432,14 @@ function sourceTerm(words) {
   return words.map((t) => t.text).join(' ');
 }
 
-function sections(tokens, file, dutch) {
-  const error = (message, line) => languageError(file, line, dutch, message);
-  const templates = dutch ? ['sjablonen', 'predicaten', 'functies'] : ['templates', 'predicates', 'functions'];
-  const sections = dutch ? [
+function sections(tokens, file, dutch, locale) {
+  const error = (message, line) => languageError(file, line, dutch, message, locale);
+  const words = locale?.words;
+  const templateSections = Object.entries(dutch ? { templates: 'de sjablonen zijn', predicates: 'de predicaten zijn', functions: 'de functies zijn' }
+    : { templates: 'the templates are', predicates: 'the predicates are', functions: 'the functions are' })
+    .flatMap(([kind, text]) => (words?.[kind] ?? [text.split(' ')]).map((form) => [form, kind === 'functions']));
+  const sections = locale ? ['prefixes', 'properties', 'ontology', 'constants'].flatMap((kind) =>
+    words[kind].map((form) => [form.join(' '), kind])) : dutch ? [
     ['de prefixen zijn', 'prefixes'], ['de rdf-eigenschappen zijn', 'properties'],
     ['de ontologie is', 'ontology'], ['de constanten zijn', 'constants'],
   ] : [
@@ -1280,34 +1447,53 @@ function sections(tokens, file, dutch) {
     ['the ontology is', 'ontology'], ['the constants are', 'constants'],
   ];
   const headers = sections.map(([words, kind]) => [[...words.split(' '), ':'], kind]);
-  const kb = dutch ? ['de', 'kennisbank'] : ['the', 'knowledge', 'base'];
-  const includes = dutch ? 'bevat' : 'includes';
-  const resources = dutch ? 'bronnen' : 'resources', scenarios = dutch ? 'scenario-bestanden' : 'scenarios';
-  const query = dutch ? 'vraag' : 'query', rule = dutch ? 'regel' : 'rule', ifWord = dutch ? 'als' : 'if';
-  const templateHeader = dutch ? 'de sjablonen zijn:' : 'the templates are:';
+  const kb = words?.kb[0] ?? (dutch ? ['de', 'kennisbank'] : ['the', 'knowledge', 'base']);
+  const includes = words?.includes ?? [[dutch ? 'bevat' : 'includes']];
+  const includesThese = dutch ? 'bevat deze' : 'includes these';
+  const resources = words?.resources ?? [[...includesThese.split(' '), dutch ? 'bronnen' : 'resources']];
+  const scenarios = words?.scenarios ?? [[...includesThese.split(' '), dutch ? 'scenario-bestanden' : 'scenarios']];
+  const query = words?.query.flat() ?? [dutch ? 'vraag' : 'query'];
+  const scenario = words?.scenario.flat() ?? ['scenario'];
+  const rule = words?.rule.flat() ?? [dutch ? 'regel' : 'rule'];
+  const ifWords = words?.if.flat() ?? [dutch ? 'als' : 'if'];
+  const copula = words?.is.flat() ?? ['is'];
+  const templateHeader = templateSections[0][0].join(' ') + ':';
   // LE2's provenance, in the words of the document's language.
-  const statedIn = dutch ? ['zoals', 'vermeld', 'in'] : ['as', 'stated', 'in'], atWord = dutch ? 'op' : 'at';
-  const accordingTo = dutch ? ['volgens'] : ['according', 'to'], notes = dutch ? ['omdat', 'vergelijk'] : ['because', 'confer'];
+  const statedIn = words?.statedIn[0] ?? (dutch ? ['zoals', 'vermeld', 'in'] : ['as', 'stated', 'in']);
+  const atWord = words?.at[0][0] ?? (dutch ? 'op' : 'at');
+  const accordingTo = words?.accordingTo[0] ?? (dutch ? ['volgens'] : ['according', 'to']);
+  const notes = words ? [...words.because, ...words.confer] : (dutch ? [['omdat'], ['vergelijk']] : [['because'], ['confer']]);
   const publishedAt = dutch ? ['is', 'gepubliceerd', 'op'] : ['is', 'published', 'at'];
   const textOf = dutch ? ['de', 'tekst', 'van'] : ['the', 'text', 'of'], textAt = dutch ? ['staat', 'op'] : ['is', 'at'];
-  const withProvenance = dutch ? ['met', 'herkomst'] : ['with', 'provenance'];
+  const withProvenance = words?.withProvenance[0] ?? (dutch ? ['met', 'herkomst'] : ['with', 'provenance']);
   const out = [];
   let i = 0, section = null, label = null, part = 'main';
   const colon = (from) => {
     for (let k = from; k < tokens.length && tokens[k].kind !== 'stop' && tokens[k].kind !== 'end'; k++) if (tokens[k].text === ':') return k;
     return -1;
   };
+  const ends = (forms, at) => forms.find((form) => startsWith(tokens, form, at - form.length));
   while (tokens[i].kind !== 'end') {
     const line = tokens[i].line;
-    if (startsWith(tokens, ['the', 'target', 'language', 'is'], i)) {
-      while (tokens[i].kind !== 'stop' && tokens[i].kind !== 'end') i++;
-      i++;
+    const opener = wordsAt(tokens, words?.opener ?? (dutch ? [dutchOpener.split(' ')] : []), i);
+    if (opener) {
+      if (!startsWith(tokens, [':', 'prolog'], i + opener.length) || tokens[i + opener.length + 2]?.kind !== 'stop') {
+        error(`write "${opener.join(' ')}: prolog."`, line);
+      }
+      i += opener.length + 3;
       continue;
     }
-    if (isWord(tokens[i], dutch ? 'de' : 'the') && isWord(tokens[i + 1] ?? {}, ...templates) && isWord(tokens[i + 2] ?? {}, dutch ? 'zijn' : 'are')) {
-      if (tokens[i + 3]?.text !== ':') error(`expected ":" after "${phrase(tokens.slice(i, i + 3)).toLowerCase()}"`, line);
-      section = { kind: 'templates', functions: isWord(tokens[i + 1], templates[2]) };
-      i += 4;
+    if (startsWith(tokens, ['the', 'target', 'language', 'is'], i)) {
+      while (tokens[i].kind !== 'stop' && tokens[i].kind !== 'end') i++;
+      if (tokens[i].kind === 'stop') i++;
+      continue;
+    }
+    const matchedTemplate = templateSections.find(([form]) => startsWith(tokens, form, i));
+    if (matchedTemplate) {
+      const [form, functions] = matchedTemplate;
+      if (tokens[i + form.length]?.text !== ':') error(`expected ":" after "${form.join(' ')}"`, line);
+      section = { kind: 'templates', functions };
+      i += form.length + 1;
       continue;
     }
     const header = headers.find(([words]) => startsWith(tokens, words, i));
@@ -1317,8 +1503,10 @@ function sections(tokens, file, dutch) {
       continue;
     }
     // LE2 also opens a knowledge base with "the contract NAME states that:".
-    if (startsWith(tokens, ['the', 'contract'], i) && colon(i) > 0 && startsWith(tokens, ['states', 'that'], colon(i) - 2)) {
-      section = { kind: 'kb', name: tokens.slice(i + 2, colon(i) - 2).map((t) => t.text).join(' ') };
+    const contract = wordsAt(tokens, words?.contract ?? [['the', 'contract']], i);
+    const states = contract && colon(i) > 0 && ends(words?.states ?? [['states', 'that']], colon(i));
+    if (states) {
+      section = { kind: 'kb', name: tokens.slice(i + contract.length, colon(i) - states.length).map((t) => t.text).join(' ') };
       i = colon(i) + 1;
       continue;
     }
@@ -1326,7 +1514,8 @@ function sections(tokens, file, dutch) {
       const at = colon(i);
       // "includes these resources:" or "includes these scenarios:" names other
       // files, separated by commas, up to a full stop.
-      if (at > 0 && startsWith(tokens, [includes, dutch ? 'deze' : 'these'], at - 3) && isWord(tokens[at - 1], resources, scenarios)) {
+      const scenarioFiles = at > 0 && ends(scenarios, at);
+      if (scenarioFiles || at > 0 && ends(resources, at)) {
         let end = at + 1;
         while (tokens[end].kind !== 'stop' && tokens[end].kind !== 'end') end++;
         const names = [];
@@ -1336,30 +1525,31 @@ function sections(tokens, file, dutch) {
           if (name.length) names.push(name.join(''));
           name = [];
         }
-        out.push(['include', isWord(tokens[at - 1], scenarios) ? 'scenarios' : 'resources', names, line]);
+        out.push(['include', scenarioFiles ? 'scenarios' : 'resources', names, line]);
         i = end + 1;
         continue;
       }
-      if (!(at > 0 && isWord(tokens[at - 1], includes))) error(`expected "${dutch ? 'de kennisbank NAAM bevat:' : 'the knowledge base NAME includes:'}"`, line);
-      section = { kind: 'kb', name: tokens.slice(i + kb.length, at - 1).map((t) => t.text).join(' ') };
+      const inclusion = at > 0 && ends(includes, at);
+      if (!inclusion) error(`expected "${kb.join(' ')} ${dutch ? 'NAAM' : 'NAME'} ${includes[0].join(' ')}:"`, line);
+      section = { kind: 'kb', name: tokens.slice(i + kb.length, at - inclusion.length).map((t) => t.text).join(' ') };
       i = at + 1;
       continue;
     }
-    if (isWord(tokens[i], 'scenario', query) && tokens[i].bol) {
+    if (isWord(tokens[i], ...scenario, ...query) && tokens[i].bol) {
       const at = colon(i);
       // LE2's "scenario NAME is, as stated in DOCUMENT:" names the default
       // document of the scenario's facts.
       const stated = indexOfWords(tokens.slice(i, at), [',', ...statedIn]);
       const isAt = stated > 0 ? i + stated - 1 : at - 1;
-      if (at > i + 2 && isWord(tokens[isAt], 'is') && (stated < 0 || tokens[i + stated]?.text === ',')) {
+      if (at > i + 2 && isWord(tokens[isAt], ...copula) && (stated < 0 || tokens[i + stated]?.text === ',')) {
         const name = tokens.slice(i + 1, isAt).map((t) => t.text).join(' ');
-        const document = stated > 0 ? sourceTerm(tokens.slice(i + stated + 4, at)) : null;
-        section = { kind: isWord(tokens[i], query) ? 'query' : 'scenario', name, line, document };
+        const document = stated > 0 ? sourceTerm(tokens.slice(i + stated + 1 + statedIn.length, at)) : null;
+        section = { kind: isWord(tokens[i], ...query) ? 'query' : 'scenario', name, line, document };
         if (section.kind === 'scenario') out.push(['scenario', name, [], line]);
         i = at + 1;
         continue;
       }
-      if (at > 0) error(dutch ? `expected "${lower(tokens[i])} NAAM is:"`
+      if (at > 0) error(dutch || locale ? `expected "${lower(tokens[i])} ${dutch ? 'NAAM' : 'NAME'} ${copula[0]}:"`
         : `the header "${phrase(tokens.slice(i, at + 1))}" belongs to Logical English 2 and is not supported`, line);
     }
     // LE2 labels a rule with "rule NAME:", and marks sections of rules with
@@ -1367,9 +1557,9 @@ function sections(tokens, file, dutch) {
     // changes what the rules mean.
     // A label may give the rule's provenance, "rule NAME with provenance
     // DOCUMENT, confer ...:", which changes nothing in the proof.
-    const provenance = isWord(tokens[i], rule) ? indexOfWords(tokens.slice(i, Math.max(colon(i), i)), withProvenance) : -1;
+    const provenance = isWord(tokens[i], ...rule) ? indexOfWords(tokens.slice(i, Math.max(colon(i), i)), withProvenance) : -1;
     const labelEnd = provenance > 1 ? i + provenance : colon(i);
-    if (isWord(tokens[i], rule) && colon(i) > i + 1 && labelEnd < i + 5 && tokens.slice(i + 1, labelEnd).every((t) => t.kind === 'word' || t.kind === 'number')) {
+    if (isWord(tokens[i], ...rule) && colon(i) > i + 1 && labelEnd < i + 5 && tokens.slice(i + 1, labelEnd).every((t) => t.kind === 'word' || t.kind === 'number')) {
       label = tokens.slice(i + 1, labelEnd).map((t) => t.text).join(' ');
       i = colon(i) + 1;
       continue;
@@ -1381,7 +1571,7 @@ function sections(tokens, file, dutch) {
       i++;
       continue;
     }
-    if (isWord(tokens[i], 'section') && tokens[i].bol && colon(i) > 0 && isWord(tokens[colon(i) - 1], 'is')) {
+    if (isWord(tokens[i], ...(words?.section.flat() ?? ['section'])) && tokens[i].bol && colon(i) > 0 && isWord(tokens[colon(i) - 1], ...copula)) {
       part = tokens.slice(i + 1, colon(i) - 1).map((t) => t.text).join(' ');
       i = colon(i) + 1;
       continue;
@@ -1438,9 +1628,9 @@ function sections(tokens, file, dutch) {
       // at LOCATOR", ", because ..." and ", confer ...", keep its source.
       let fact = sentence, source = section.document ?? null;
       const level = depths(sentence), trailer = (k) => sentence[k]?.text === ',' && level[k] === 0 &&
-        (startsWith(sentence, accordingTo, k + 1) || startsWith(sentence, statedIn, k + 1) || isWord(sentence[k + 1] ?? {}, ...notes));
+        (startsWith(sentence, accordingTo, k + 1) || startsWith(sentence, statedIn, k + 1) || wordsAt(sentence, notes, k + 1));
       const first = sentence.findIndex((t, k) => trailer(k));
-      if (first > 0 && !sentence.slice(0, first).some((t, k) => level[k] === 0 && isWord(t, ifWord))) {
+      if (first > 0 && !sentence.slice(0, first).some((t, k) => level[k] === 0 && isWord(t, ...ifWords))) {
         fact = sentence.slice(0, first);
         let according = null, document = null;
         for (let k = first; k < sentence.length; k++) {
@@ -1450,8 +1640,8 @@ function sections(tokens, file, dutch) {
           const words = sentence.slice(k + 1, stop);
           if (startsWith(words, accordingTo)) according = sourceTerm(words.slice(accordingTo.length));
           if (startsWith(words, statedIn)) {
-            const at = words.findIndex((t, m) => m > 3 && isWord(t, atWord));
-            document = sourceTerm(words.slice(3, at > 0 ? at : words.length));
+            const at = words.findIndex((t, m) => m > statedIn.length && isWord(t, atWord));
+            document = sourceTerm(words.slice(statedIn.length, at > 0 ? at : words.length));
           }
         }
         source = according ?? document ?? source;
@@ -1480,39 +1670,47 @@ const LN_ADDITIONS = new Map([['aanneembaar', 'assumable'], ['onbekend', 'unknow
 // RDF quads, eyemind terms (rdf.js) from source: each statement whose property
 // "the RDF properties are:" binds to a template states a sentence of it.
 export function compileLe(inputs, io = null, options = {}) {
-  return compile(inputs, io, options, false);
+  const code = inputs.map(([text]) => leLanguage(text)).find(Boolean);
+  return compile(inputs, io, options, code === 'nl', leLanguages[code] ?? null);
 }
 
-export function compileLn(inputs, io = null, options = {}) {
-  return compile(inputs, io, options, true);
-}
-
-function compile(inputs, io, { data = [], source = 'RDF data', tabling = false }, dutch) {
+function compile(inputs, io, { data = [], source = 'RDF data', tabling = false }, dutch, locale) {
   const items = [], read = new Set(), variableWording = new WeakMap();
-  const language = dutch ? 'Logisch Nederlands' : 'Logical English', kind = dutch ? 'ln' : 'le';
-  const booleanWords = BOOLEAN_WORDS[kind];
-  const prefixSection = dutch ? LN_PREFIXES_SECTION : PREFIXES_SECTION;
-  const ifWord = dutch ? 'als' : 'if', onlyWord = dutch ? 'alleen' : 'only';
-  const expectsWord = dutch ? 'verwacht' : 'expects', answersWord = dutch ? 'antwoorden' : 'answers';
-  const unknownsWords = dutch ? ['en', 'onbekenden'] : ['and', 'unknowns'];
-  const anyUnknownsWords = dutch ? ['en', 'eventuele', 'onbekenden'] : ['and', 'any', 'unknowns'];
-  const mustNot = dutch ? ['het', 'mag', 'niet', 'waar', 'zijn', 'dat'] : ['it', 'must', 'not', 'be', 'true', 'that'];
+  const language = locale?.name ?? (dutch ? 'Logisch Nederlands' : 'Logical English');
+  const words = locale?.words;
+  const code = locale?.code ?? (dutch ? 'nl' : 'en');
+  const booleanWords = locale ? [locale.phrases.boolFalse[0], locale.phrases.boolTrue[0]] : BOOLEAN_WORDS[dutch ? 'nl' : 'le'];
+  const prefixSection = locale ? new RegExp(`^[ \\t]*${locale.phrases.prefixes[0].replaceAll(' ', '[ \\t]+')}[ \\t]*:`, 'im')
+    : dutch ? LN_PREFIXES_SECTION : PREFIXES_SECTION;
+  const ifWords = words?.if.flat() ?? [dutch ? 'als' : 'if'];
+  const onlyIfForms = words?.onlyIf ?? [[dutch ? 'alleen' : 'only', ifWords[0]]];
+  const copula = words?.is.flat() ?? ['is'];
+  const expectsWords = words?.expects.flat() ?? [dutch ? 'verwacht' : 'expects'];
+  const answerForms = words?.answers ?? [[dutch ? 'antwoorden' : 'answers']];
+  const changesForms = words?.changes ?? [[dutch ? 'wijzigingen' : 'changes']];
+  const unknownsForms = words?.unknowns ?? [dutch ? ['en', 'onbekenden'] : ['and', 'unknowns']];
+  const anyUnknownsForms = words?.anyUnknowns ?? [dutch ? ['en', 'eventuele', 'onbekenden'] : ['and', 'any', 'unknowns']];
+  const mustNot = words?.mustNot ?? [dutch ? ['het', 'mag', 'niet', 'waar', 'zijn', 'dat'] : ['it', 'must', 'not', 'be', 'true', 'that']];
   const unknownWhether = dutch ? [['het', 'is', 'onbekend', 'of']]
     : ['unknown', 'assumed', 'assumable'].map((word) => ['it', 'is', word, 'whether']);
-  const negation = dutch ? LN_NEGATION : NEGATION;
+  const negations = words?.not ?? [dutch ? LN_NEGATION : NEGATION];
   const prefixed = inputs.some(([text]) => prefixSection.test(String(text)));
   const load = (text, file, keep, depth) => {
-    for (const item of sections(tokenize(String(text), file, prefixed || prefixSection.test(String(text)), dutch), file, dutch)) {
+    const declared = leLanguage(text);
+    if (declared && declared !== code) {
+      languageError(file, 1, dutch, `all documents in one run must use ${language}`, locale);
+    }
+    for (const item of sections(tokenize(String(text), file, prefixed || prefixSection.test(String(text)), dutch, locale), file, dutch, locale)) {
       if (item[0] === 'include') {
         const [, includeKind, names, line] = item;
-        const fail = (message) => languageError(file, line, dutch, message);
+        const fail = (message) => languageError(file, line, dutch, message, locale);
         for (const name of names) {
           // A web address is read with io.readDocument; a path, relative to
           // the including file or web address, with io.readFile.
           const web = /^https?:/i.test(name), base = String(file);
           if (/^[a-z]+:/i.test(name) && !web) fail(`cannot include ${name}; include a file or an HTTP(S) address`);
           const dir = web ? '' : base.includes('/') ? base.slice(0, base.lastIndexOf('/') + 1) : '';
-          const path = dir + name + (name.endsWith('.' + kind) || name.endsWith('.pl') ? '' : '.' + kind);
+          const path = dir + name + (/\.(le|pl)$/i.test(name) ? '' : '.le');
           if (read.has(path)) continue;
           if (depth >= 5) fail(`including ${name} makes a chain of more than five includes`);
           const reader = /^https?:/i.test(path) ? io?.readDocument : io?.readFile;
@@ -1544,7 +1742,7 @@ function compile(inputs, io, { data = [], source = 'RDF data', tabling = false }
   const templates = [], byName = new Map();
   const starred = items.some((item) => item[0] === 'template' && item[2].some((t) => t.text === '*'));
   const declare = (tokens, error, relation = null) => {
-    const parts = readTemplate(tokens, error, starred, dutch);
+    const parts = readTemplate(tokens, error, starred, dutch, locale);
     const arity = parts.filter((p) => p.place).length;
     if (relation && relation.arity !== arity) error(`a synonym needs the ${relation.arity} places of "${relation.text}"`);
     const name = relation?.name ?? templateName(parts), key = `${name}/${arity}`;
@@ -1559,7 +1757,7 @@ function compile(inputs, io, { data = [], source = 'RDF data', tabling = false }
     return template;
   };
   for (const [, role, tokens, line, file] of items.filter((item) => item[0] === 'template')) {
-    const error = (message, at = line) => languageError(file, at, dutch, message);
+    const error = (message, at = line) => languageError(file, at, dutch, message, locale);
     // A template, then its additions after ";".
     const pieces = [[]];
     let inside = false;
@@ -1572,19 +1770,28 @@ function compile(inputs, io, { data = [], source = 'RDF data', tabling = false }
     // A function "... is *a value*" can be written without its value.
     if (role === 'function') {
       const parts = template.parts;
-      if (parts.length < 2 || !parts.at(-1).place || parts.at(-2).word !== 'is') error(`a function has the form "... is ${dutch ? '*een waarde*' : '*a value*'}"`);
+      if (parts.length < 2 || !parts.at(-1).place || !copula.includes(parts.at(-2).word)) {
+        error(`a function has the form "... ${copula[0]} ${dutch ? '*een waarde*' : '*a value*'}"`);
+      }
       template.function = parts.slice(0, -2);
     }
     for (const addition of pieces.slice(1)) {
       let words = addition.map((t) => t.text.toLowerCase()).join(' ');
       if (dutch && LN_ADDITIONS.has(words)) words = LN_ADDITIONS.get(words);
+      if (locale) {
+        for (const kind of ['undefined', 'memorable', 'assumable']) {
+          if (locale.words[kind]?.some((form) => form.length === addition.length && startsWith(addition, form))) words = kind;
+        }
+      }
       if (['undefined', 'scenario element'].includes(words)) template.scenarioElement = true;
       if (IGNORED.includes(words) || isWord(addition[0] ?? {}, 'image')) continue;
       if (ASSUMABLE.includes(words)) { template.assumable = true; if (['judged', 'open textured', 'evaluative'].includes(words)) template.scenarioElement = true; continue; }
       // A synonym is another wording of the same relation; an opposite is the
       // wording of a separate relation, which only its own rules conclude.
-      if (isWord(addition[0] ?? {}, dutch ? 'synoniem' : 'synonym')) { declare(addition.slice(1), error, template); continue; }
-      if (isWord(addition[0] ?? {}, dutch ? 'tegengestelde' : 'opposite')) { template.opposite = declare(addition.slice(addition[1]?.text === ':' ? 2 : 1), error); continue; }
+      const synonym = wordsAt(addition, locale?.words.synonym ?? [[dutch ? 'synoniem' : 'synonym']]);
+      if (synonym) { declare(addition.slice(synonym.length), error, template); continue; }
+      const opposite = wordsAt(addition, locale?.words.opposite ?? [[dutch ? 'tegengestelde' : 'opposite']]);
+      if (opposite) { template.opposite = declare(addition.slice(opposite.length + (addition[opposite.length]?.text === ':' ? 1 : 0)), error); continue; }
       error(`the template addition "; ${phrase(addition)}" belongs to Logical English 2 and is not supported`);
     }
   }
@@ -1592,16 +1799,16 @@ function compile(inputs, io, { data = [], source = 'RDF data', tabling = false }
   // no variable of the clause has that name.
   const constants = new Map();
   for (const [, , tokens, line, file] of items.filter((item) => item[0] === 'constant')) {
-    const at = tokens.findLastIndex((t) => isWord(t, 'is'));
-    const value = at > 0 ? new Compiler(file, [], dutch).term(tokens.slice(at + 1), new Scope()) : null;
-    if (value === null || value instanceof Var) languageError(file, line, dutch, `a constant is written "${dutch ? 'het tarief is 5.' : 'the fee is 5.'}"`);
+    const at = tokens.findLastIndex((t) => isWord(t, ...copula));
+    const value = at > 0 ? new Compiler(file, [], dutch, locale).term(tokens.slice(at + 1), new Scope()) : null;
+    if (value === null || value instanceof Var) languageError(file, line, dutch, `a constant is written "${dutch ? 'het tarief is 5.' : 'the fee is 5.'}"`, locale);
     constants.set(tokens.slice(0, at).map((t) => t.text.toLowerCase()).join(' '), value);
   }
   // The prefixes of IRIs: "ex is https://example.org/."
   const prefixes = {};
   for (const [, , tokens, line, file] of items.filter((item) => item[0] === 'prefix')) {
-    if (tokens.length !== 3 || tokens[0].kind !== 'word' || !isWord(tokens[1], 'is') || !/^[a-z][a-z0-9+.-]*:/i.test(tokens[2].text)) {
-      languageError(file, line, dutch, 'a prefix is written "ex is https://example.org/."');
+    if (tokens.length !== 3 || tokens[0].kind !== 'word' || !isWord(tokens[1], ...copula) || !/^[a-z][a-z0-9+.-]*:/i.test(tokens[2].text)) {
+      languageError(file, line, dutch, `a prefix is written "ex ${copula[0]} https://example.org/."`, locale);
     }
     prefixes[tokens[0].text] = tokens[2].text;
   }
@@ -1610,13 +1817,14 @@ function compile(inputs, io, { data = [], source = 'RDF data', tabling = false }
   // followed, for a template of three places, by the name of the graph.
   const properties = new Map();
   for (const [, , tokens, line, file] of items.filter((item) => item[0] === 'property')) {
-    const error = (message) => languageError(file, line, dutch, message);
-    const at = tokens.findLastIndex((t) => isWord(t, 'is'));
+    const error = (message) => languageError(file, line, dutch, message, locale);
+    const at = tokens.findLastIndex((t) => isWord(t, ...copula));
     if (at < 1 || at !== tokens.length - 2) error(`an RDF property is written "${dutch ? '*een persoon* werkt voor *een organisatie*' : '*a person* works for *an organisation*'} is ex:worksFor."`);
     const property = iriOf(tokens[at + 1], prefixes, error);
     if (property === null) error(`"${tokens[at + 1].text}" is not an IRI; write a prefixed name or a web address`);
-    const parts = readTemplate(tokens.slice(0, at), error, starred, dutch), shape = parts.map((p) => p.word ?? '*').join(' ');
-    const template = shape === (dutch ? '* is een *' : '* is a *') ? { name: 'is_a', arity: 2 }
+    const parts = readTemplate(tokens.slice(0, at), error, starred, dutch, locale), shape = parts.map((p) => p.word ?? '*').join(' ');
+    const typeShapes = words?.isA.map((form) => `* ${form.join(' ')} *`) ?? [dutch ? '* is een *' : '* is a *'];
+    const template = typeShapes.includes(shape) ? { name: 'is_a', arity: 2 }
       : templates.find((t) => t.parts.map((p) => p.word ?? '*').join(' ') === shape);
     // A template as written, its places in asterisks without inner spaces.
     const written = phrase(tokens.slice(0, at)).replace(/\* ([^*]*?) \*/g, '*$1*');
@@ -1625,11 +1833,11 @@ function compile(inputs, io, { data = [], source = 'RDF data', tabling = false }
     if (!properties.has(property)) properties.set(property, []);
     properties.get(property).push(template);
   }
-  if (data.length && !properties.size) throw new EyemindError(`RDF data joins a ${language} run through "${dutch ? 'de RDF-eigenschappen zijn:' : 'the RDF properties are:'}", which binds templates to properties`);
+  if (data.length && !properties.size) throw new EyemindError(`RDF data joins a ${language} run through "${locale ? locale.phrases.properties[0] + ':' : dutch ? 'de RDF-eigenschappen zijn:' : 'the RDF properties are:'}", which binds templates to properties`);
   const scenarios = [];
   for (const [kind, name, , line, file] of items) {
     if (kind !== 'scenario') continue;
-    if (scenarios.includes(name)) languageError(file, line, dutch, `scenario ${name} is stated twice`);
+    if (scenarios.includes(name)) languageError(file, line, dutch, `scenario ${name} is stated twice`, locale);
     scenarios.push(name);
   }
   const threaded = scenarios.length > 0;
@@ -1663,7 +1871,7 @@ function compile(inputs, io, { data = [], source = 'RDF data', tabling = false }
   const kinds = [];
   for (let [kind, name, tokens, line, file] of items) {
     if (kind === 'template' || kind === 'scenario' || kind === 'constant' || kind === 'prefix' || kind === 'property') continue;
-    const compiler = new Compiler(file, templates, dutch);
+    const compiler = new Compiler(file, templates, dutch, locale);
     compiler.constants = constants;
     compiler.prefixes = prefixes;
     Object.assign(compiler, { kb: kind === 'clause' ? name : null, label: tokens.label ?? null, designators: [] });
@@ -1694,13 +1902,14 @@ function compile(inputs, io, { data = [], source = 'RDF data', tabling = false }
       }
       // LE2's flip query: "which minimal change to the scenario makes it the
       // case that GOAL". Its goal runs in the world of a scenario with changes.
-      const FLIP = dutch ? ['welke', 'minimale', 'wijziging', 'van', 'het', 'scenario', 'zorgt', 'ervoor', 'dat']
+      const flip = dutch ? ['welke', 'minimale', 'wijziging', 'van', 'het', 'scenario', 'zorgt', 'ervoor', 'dat']
         : ['which', 'minimal', 'change', 'to', 'the', 'scenario', 'makes', 'it', 'the', 'case', 'that'];
-      if (startsWith(body, FLIP)) {
+      const flipWords = wordsAt(body, words?.flip ?? [flip]);
+      if (flipWords) {
         if (!threaded) compiler.error('a flip query changes a scenario; the document has none', line);
         const S = new Var('Scenario'), changes = new Var('Changes_');
         compiler.scenario = st('le:flip', S, changes);
-        const goals = compiler.body(body.slice(FLIP.length), scope);
+        const goals = compiler.body(body.slice(flipWords.length), scope);
         anonymize(st('le:flip', S, changes), goals, scope);
         flips.push({ name, goals, S, changes, line, file });
         queries.push({ name, flip: true });
@@ -1715,7 +1924,7 @@ function compile(inputs, io, { data = [], source = 'RDF data', tabling = false }
       emit('backward', head, threaded ? [st(SCENARIO, compiler.scenario), ...goals] : goals, line, file, { counter, scenario: compiler.scenario });
       emit('query', head, [], line, file);
       // A quoted name is written as the name, as LE writes its answers.
-      queries.push({ name, tokens: body.map((t) => t.kind === 'string' ? quoteBooleanWord(t.value, booleanWords) : t.text),
+      queries.push({ name, tokens: body.map((t) => t.kind === 'string' ? quoteBooleanWord(t.value, booleanWords) : t.surface ?? t.text),
         attached: body.flatMap((t, i) => t.attached ? [i] : []),
         marks: scope.marks.map(({ at, length, variable }) => ({ at, length, slot: answer.indexOf(variable) })) });
       for (const h of compiler.helpers) helpers.add(h);
@@ -1723,14 +1932,15 @@ function compile(inputs, io, { data = [], source = 'RDF data', tabling = false }
     }
     const inScenario = kind === 'scenario clause';
     // An expected answer: "one expects answers [...] and unknowns [...]."
-    const expects = tokens.findIndex((t, k) => isWord(t, expectsWord) && (tokens[k + 1]?.text === '[' || (isWord(tokens[k + 1] ?? {}, answersWord) && tokens[k + 2]?.text === '[')));
+    const listStart = (k) => k + 1 + (wordsAt(tokens, answerForms, k + 1)?.length ?? 0);
+    const expects = tokens.findIndex((t, k) => isWord(t, ...expectsWords) && tokens[listStart(k)]?.text === '[');
     // "NAME expects changes [[...], ...]": the minimal change sets of a flip.
-    const changesAt = tokens.findIndex((t, k) => isWord(t, expectsWord) && isWord(tokens[k + 1] ?? {}, dutch ? 'wijzigingen' : 'changes'));
+    const changesAt = tokens.findIndex((t, k) => isWord(t, ...expectsWords) && wordsAt(tokens, changesForms, k + 1));
     if (changesAt > 0) {
       if (!inScenario) compiler.error('an expectation belongs to a scenario', line);
       const sets = [];
       let current = null;
-      for (const t of tokens.slice(changesAt + 2)) {
+      for (const t of tokens.slice(changesAt + 1 + wordsAt(tokens, changesForms, changesAt + 1).length)) {
         if (t.text === '[' && current === null && sets.started) current = [];
         else if (t.text === '[') sets.started = true;
         else if (t.text === ']' && current !== null) { sets.push(current); current = null; }
@@ -1755,29 +1965,32 @@ function compile(inputs, io, { data = [], source = 'RDF data', tabling = false }
         }
         return [items, close];
       };
-      const [answers, close] = list(expects + 1 + (isWord(tokens[expects + 1] ?? {}, answersWord) ? 1 : 0));
+      const [answers, close] = list(listStart(expects));
       // Expected unknowns are assumptions eyemind does not make.
       // Without "and unknowns", the answers must rest on no unknowns.
-      const unknowns = startsWith(tokens, unknownsWords, close + 1) ? list(close + 3)[0]
-        : startsWith(tokens, anyUnknownsWords, close + 1) ? 'any' : [];
+      const unknownWords = wordsAt(tokens, unknownsForms, close + 1);
+      const unknowns = unknownWords ? list(close + 1 + unknownWords.length)[0]
+        : wordsAt(tokens, anyUnknownsForms, close + 1) ? 'any' : [];
       expectations.push({ scenario: name, query: tokens.slice(0, expects).map((t) => t.text).join(' '), answers, unknowns, line });
       continue;
     }
     compiler.scenario = !threaded ? null : inScenario ? name : new Var('Scenario');
     // An integrity constraint, "it must not be true that C": no answer's
     // assumptions may make C true.
-    if (startsWith(tokens, mustNot)) {
-      const goals = compiler.body(tokens.slice(mustNot.length), scope);
+    const constraint = wordsAt(tokens, mustNot);
+    if (constraint) {
+      const goals = compiler.body(tokens.slice(constraint.length), scope);
       anonymize(st('true'), goals, scope);
       constraints.push({ goals, line, file, scenario: compiler.scenario });
       for (const h of compiler.helpers) helpers.add(h);
       continue;
     }
     // A scenario may deny a sentence: it is then neither stated nor assumed.
-    if (startsWith(tokens, negation)) {
+    const denied = wordsAt(tokens, negations);
+    if (denied) {
       if (!inScenario) compiler.error('a negated fact belongs to a scenario', line);
-      const sentence = compiler.sentenceOf(tokens.slice(negation.length), scope, { data: true });
-      if (!sentence) compiler.error(`no template matches "${phrase(tokens.slice(negation.length))}"`, line);
+      const sentence = compiler.sentenceOf(tokens.slice(denied.length), scope, { data: true });
+      if (!sentence) compiler.error(`no template matches "${phrase(tokens.slice(denied.length))}"`, line);
       denials.push({ term: compiler.relation(sentence.name, sentence.args), line, file });
       continue;
     }
@@ -1793,27 +2006,34 @@ function compile(inputs, io, { data = [], source = 'RDF data', tabling = false }
     const semicolon = tokens.findIndex((t) => t.text === ';');
     if (semicolon > 0 && isWord(tokens[semicolon + 1] ?? {}, 'image')) tokens = tokens.slice(0, semicolon);
     const level = depths(tokens);
+    const onlyAt = (k) => onlyIfForms.find((form) => startsWith(tokens, form, k - form.length + 1));
+    const endOfHead = (k, only) => {
+      const end = only ? k - only.length + 1 : k;
+      return locale?.code === 'de' && tokens[end - 1]?.text === ',' ? end - 1 : end;
+    };
     const ifAt = tokens.findIndex((t, k) => {
-      if (level[k] !== 0 || !isWord(t, ifWord)) return false;
-      if (!dutch || k === 0) return true;
-      // In Dutch, "als" can also be a template word, as in "werkt als".
-      // A rule's separator must come after a complete head.
-      const head = tokens.slice(0, isWord(tokens[k - 1], onlyWord) ? k - 1 : k);
-      return [...templates, ...LN_TYPE_TEMPLATES].some((t) => !matches(t.parts, head).next().done);
+      if (level[k] !== 0 || !isWord(t, ...ifWords)) return false;
+      if ((!dutch && !locale) || k === 0) return true;
+      // These connectives can also be template words. A separator comes
+      // after a complete head, as in Dutch "werkt als".
+      const head = tokens.slice(0, endOfHead(k, onlyAt(k)));
+      const types = LOCAL_TEMPLATES[locale?.code]?.standard ?? LN_TYPE_TEMPLATES;
+      return [...templates, ...types].some((t) => !matches(t.parts, head).next().done);
     });
     // "Head only if Body" makes Body necessary: the opposite of the head holds
     // when Body does not, and the head then fails.
-    const onlyIf = ifAt > 0 && isWord(tokens[ifAt - 1], onlyWord);
-    let headTokens = ifAt < 0 ? tokens : tokens.slice(0, onlyIf ? ifAt - 1 : ifAt);
+    const onlyIf = ifAt > 0 && onlyAt(ifAt);
+    let headTokens = ifAt < 0 ? tokens : tokens.slice(0, endOfHead(ifAt, onlyIf));
     // In an ontology, "a student is a person" is about the kinds themselves.
-    if (kind === 'ontology clause' && ifAt < 0 && isWord(headTokens[0], ...(dutch ? ['een'] : ['a', 'an'])) && !isWord(headTokens[1] ?? {}, 'is')) headTokens = headTokens.slice(1);
-    if (!headTokens.length) compiler.error(`a rule needs a conclusion before "${ifWord}"`, line);
+    if (kind === 'ontology clause' && ifAt < 0 && isWord(headTokens[0], ...(locale?.articles ?? (dutch ? ['een'] : ['a', 'an']))) &&
+        !isWord(headTokens[1] ?? {}, ...copula)) headTokens = headTokens.slice(1);
+    if (!headTokens.length) compiler.error(`a rule needs a conclusion before "${tokens[ifAt].text}"`, line);
     // In a fact, an id that no phrase introduces is a name, as in Q1.
     compiler.fact = ifAt < 0;
     let head = compiler.sentenceOf(headTokens, scope, { data: true });
     // A scenario may state "A is B" with no template for it, as LE2 accepts;
     // it is a fact of the relation le_is.
-    const isAt = headTokens.findIndex((t) => isWord(t, 'is'));
+    const isAt = headTokens.findIndex((t) => isWord(t, ...copula));
     if (!head && inScenario && ifAt < 0 && isAt > 0) {
       const a = compiler.term(headTokens.slice(0, isAt), scope), b = compiler.term(headTokens.slice(isAt + 1), scope);
       if (a !== null && b !== null) head = { name: 'le_is', args: [a, b] };
@@ -1844,7 +2064,7 @@ function compile(inputs, io, { data = [], source = 'RDF data', tabling = false }
       if (inScenario) pending.at(-1).evidence = tokens.source ?? null;
       continue;
     }
-    if (ifAt === tokens.length - 1) compiler.error(`a rule needs conditions after "${ifWord}"`, line);
+    if (ifAt === tokens.length - 1) compiler.error(`a rule needs conditions after "${tokens[ifAt].text}"`, line);
     // LE1 also writes "if" followed by a line that starts with "and".
     const goals = tokens[ifAt + 1]?.text === ':' ? compiler.numbered(tokens.slice(ifAt + 2), scope)
       : compiler.body(tokens.slice(ifAt + (compiler.connective(tokens[ifAt + 1]) === 'and' ? 2 : 1)), scope);
@@ -1937,6 +2157,11 @@ function compile(inputs, io, { data = [], source = 'RDF data', tabling = false }
   const exactDecimals = pending.some((clause) => usesDecimals(clause.head) || clause.body?.some(usesDecimals));
   for (const clause of pending) write(exactDecimals ? { ...clause, body: clause.body.map(decimalGoal) } : clause);
   // The helpers follow every stated clause.
+  if (helpers.has('member')) {
+    // An included Prolog resource can supply its own member/2.
+    if (pending.some(({ head }) => head instanceof Struct && head.name === 'member' && head.args.length === 2)) helpers.delete('member');
+    else helpers.add('le:member');
+  }
   const used = Object.keys(HELPERS).filter((name) => helpers.has(name));
   if (used.length) {
     const adapted = new Set(['le:divide', 'le:sum', 'le:min', 'le:max']);
@@ -1965,8 +2190,9 @@ function compile(inputs, io, { data = [], source = 'RDF data', tabling = false }
   // Answers write an IRI with the document's prefixes.
   templates.prefixes = prefixes;
   templates.booleanWords = booleanWords;
-  return { kind, text: `// Compiled from ${language} to Logic Script.\n\n` + clauses.join('\n') + '\n',
-    program: new Program(sources), prefixes, compiled: { templates, scenarios, threaded, queries, expectations, abductive, variableWording } };
+  templates.locale = locale;
+  return { kind: 'le', text: `// Compiled from ${language} to Logic Script.\n\n` + clauses.join('\n') + '\n',
+    program: new Program(sources), prefixes, compiled: { templates, scenarios, threaded, queries, expectations, abductive, variableWording, dutch, locale } };
 }
 
 // The IRI a token names: a prefixed name of a declared prefix, or a web
@@ -2509,7 +2735,10 @@ export function leValue(term, templates) {
   if (term instanceof Var) return '_';
   const booleanWords = templates.booleanWords ?? BOOLEAN_WORDS.le;
   if (typeof term === 'string') return term === EMPTY ? '[]' : quoteBooleanWord(term, booleanWords);
-  if (typeof term === 'bigint' || typeof term === 'number') return write(term);
+  if (typeof term === 'bigint' || typeof term === 'number') {
+    const text = write(term);
+    return templates.locale ? text.replace('.', ',') : text;
+  }
   if (term instanceof Struct) {
     if (term.name === 'literal' && term.args.length === 2) {
       const [lexical, kind] = term.args;
@@ -2519,7 +2748,7 @@ export function leValue(term, templates) {
       }
     }
     const decimal = decimalText(term);
-    if (decimal !== null) return decimal;
+    if (decimal !== null) return templates.locale ? decimal.replace('.', ',') : decimal;
     if (term.name === 'iri' && term.args.length === 1 && typeof term.args[0] === 'string') return leIri(term.args[0], templates.prefixes ?? {});
     if (term.name === 'date' && term.args.length === 3 && term.args.every((a) => typeof a === 'bigint')) {
       const [y, m, d] = term.args.map(String);
@@ -2561,6 +2790,9 @@ export function sentence(query, values, templates) {
     const value = mark && mark.slot >= 0 ? values[mark.slot] : undefined;
     // An answer that leaves a variable open writes _ there, as LE does.
     if (value !== undefined) {
+      if (templates.locale?.code === 'de' && value instanceof Struct && value.name === 'date' && words.at(-1)?.toLowerCase() === 'an') {
+        words[words.length - 1] = 'am';
+      }
       words.push(value instanceof Var ? '_' : leValue(value, templates));
       i += mark.length - 1;
     } else if (words.length && query.attached?.includes(i)) words[words.length - 1] += query.tokens[i];
@@ -2569,24 +2801,28 @@ export function sentence(query, values, templates) {
   return joined(words);
 }
 
-export function answerHeading(query, scenario, dutch) {
-  const label = dutch ? 'vraag' : 'query', withScenario = dutch ? 'bij scenario' : 'with scenario';
+export function answerHeading(query, scenario, dutch, locale = null) {
+  const label = locale?.phrases.query[0] ?? (dutch ? 'vraag' : 'query');
+  const withScenario = locale?.phrases.withScenario[0] ?? (dutch ? 'bij scenario' : 'with scenario');
   return `% ${label} ${query}${scenario === null ? '' : ` ${withScenario} ${scenario}`}`;
 }
 
 // The conclusions of a run: each query's answers in each scenario, as
 // sentences, and any expected answers that differ from them.
 export function writeLe(result, loaded) {
-  const { templates, scenarios, threaded, queries, expectations, abductive } = loaded.compiled;
-  const dutch = loaded.kind === 'ln';
-  const and = dutch ? ' en ' : ' and ', noChange = dutch ? 'geen wijziging nodig' : 'no change is needed';
+  const { templates, scenarios, threaded, queries, expectations, abductive, dutch, locale } = loaded.compiled;
+  const wording = (key, en, nl) => locale?.phrases[key][0] ?? (dutch ? nl : en);
+  const and = ` ${wording('and', 'and', 'en')} `;
+  const noChange = wording('noChange', 'no change is needed', 'geen wijziging nodig');
+  const differs = wording('differs', 'not as expected', 'afwijking');
+  const expects = wording('expects', 'expects', 'verwacht');
   // Per scenario and query, each answer with the sets of unknowns it rests
   // on; an answer that also holds without any is definite.
   const found = new Map();
   // A negative assumption reads "it is not the case that S".
   const unknown = (term) => {
     if (term instanceof Struct && term.name === 'le:not' && term.args.length === 1) {
-      return `${(dutch ? LN_NEGATION : NEGATION).join(' ')} ${unknown(term.args[0])}`;
+      return `${wording('not', NEGATION.join(' '), LN_NEGATION.join(' '))} ${unknown(term.args[0])}`;
     }
     // Without a scenario argument a sentence with no places is an atom.
     if (typeof term === 'string') return leValue(new Struct(term, []), templates);
@@ -2604,7 +2840,7 @@ export function writeLe(result, loaded) {
     if (!found.has(key)) found.set(key, new Map());
     // A flip's answer is its changes: "add: S and remove: T".
     const flip = (changes) => listTerms(changes)
-      .map((c) => `${dutch ? { add: 'voeg toe', remove: 'verwijder' }[c.name] : c.name}: ${leValue(c.args[0], templates)}`).sort().join(and) || noChange;
+      .map((c) => `${wording(c.name, c.name, { add: 'voeg toe', remove: 'verwijder' }[c.name])}: ${leValue(c.args[0], templates)}`).sort().join(and) || noChange;
     const text = query.flip ? flip(rest[0]) : sentence(query, rest, templates), answers = found.get(key);
     if (!answers.has(text)) answers.set(text, []);
     const sets = answers.get(text), set = [...new Set(assumed)].sort();
@@ -2619,8 +2855,12 @@ export function writeLe(result, loaded) {
     const w = want.split(' '), g = got.split(' ');
     return w.length === g.length && w.every((word, i) => {
       if (word === g[i]) return true;
-      const decimals = /^-?\d+\.(\d+)$/.exec(word);
-      return decimals !== null && /^-?\d+(\.\d+)?(e[+-]?\d+)?$/.test(g[i]) && matchesDecimal(word, g[i], decimals[1].length);
+      const localized = (n) => locale && /^-?(?:\d{1,3}(?:\.\d{3})+|\d+)(?:,\d+)?(?:e[+-]?\d+)?$/i.test(n)
+        ? n.replaceAll('.', '').replace(',', '.') : n;
+      const expected = localized(word), actual = localized(g[i]);
+      if (expected !== word && expected === actual) return true;
+      const decimals = /^-?\d+\.(\d+)$/.exec(expected);
+      return decimals !== null && /^-?\d+(\.\d+)?(e[+-]?\d+)?$/.test(actual) && matchesDecimal(expected, actual, decimals[1].length);
     });
   };
   const equal = (a, b) => {
@@ -2631,36 +2871,37 @@ export function writeLe(result, loaded) {
   for (const scenario of threaded ? scenarios : [null]) {
     for (const query of queries) {
       const answers = found.get(`${scenario}\u0000${query.name}`) ?? new Map();
-      const lines = [answerHeading(query.name, scenario, dutch)];
+      const lines = [answerHeading(query.name, scenario, dutch, locale)];
       const unknowns = new Set();
       for (const [text, sets] of answers) {
         lines.push(`${text}.`);
         if (sets.some((set) => !set.length)) continue;
-        sets.forEach((set, i) => lines.push(`% ${dutch ? (i ? 'of aangenomen dat' : 'aangenomen dat') : (i ? 'or assuming that' : 'assuming that')} ${set.join(and)}`));
+        const assuming = wording('assuming', 'assuming that', 'aangenomen dat');
+        sets.forEach((set, i) => lines.push(`% ${i ? wording('or', 'or', 'of') + ' ' : ''}${assuming} ${set.join(and)}`));
         for (const set of sets) for (const u of set) unknowns.add(u);
       }
-      if (!answers.size) lines.push(dutch ? '% geen antwoorden' : '% no answers');
+      if (!answers.size) lines.push(`% ${wording('noAnswers', 'no answers', 'geen antwoorden')}`);
       // An expectation without "and unknowns", or with an empty list, wants
       // answers that rest on nothing; "and any unknowns" compares the answers.
       for (const expected of expectations.filter((e) => e.scenario === scenario && e.query === query.name)) {
         if (expected.changes) {
           const sets = expected.changes.map((set) => [...set].sort().join(and) || noChange);
           if (!equal(sets, [...answers.keys()])) {
-            lines.push(`% ${dutch ? 'afwijking' : 'not as expected'}: ${query.name} ${dutch ? 'verwacht wijzigingen' : 'expects changes'} [${expected.changes.map((set) => `[${set.map((c) => JSON.stringify(c)).join(', ')}]`).join(', ')}]`);
+            lines.push(`% ${differs}: ${query.name} ${expects} ${wording('changes', 'changes', 'wijzigingen')} [${expected.changes.map((set) => `[${set.map((c) => JSON.stringify(c)).join(', ')}]`).join(', ')}]`);
           }
           continue;
         }
         const ok = equal(expected.answers, [...answers.keys()]) && (expected.unknowns === 'any' || equal(expected.unknowns, [...unknowns]));
         if (ok) continue;
         const quoted = (items) => `[${items.map((a) => JSON.stringify(a)).join(', ')}]`;
-        const tail = expected.unknowns === 'any' ? (dutch ? ' en eventuele onbekenden' : ' and any unknowns')
-          : expected.unknowns.length ? ` ${dutch ? 'en onbekenden' : 'and unknowns'} ${quoted(expected.unknowns)}` : '';
-        lines.push(`% ${dutch ? 'afwijking' : 'not as expected'}: ${query.name} ${dutch ? 'verwacht antwoorden' : 'expects answers'} ${quoted(expected.answers)}${tail}`);
+        const tail = expected.unknowns === 'any' ? ` ${wording('anyUnknowns', 'and any unknowns', 'en eventuele onbekenden')}`
+          : expected.unknowns.length ? ` ${wording('unknowns', 'and unknowns', 'en onbekenden')} ${quoted(expected.unknowns)}` : '';
+        lines.push(`% ${differs}: ${query.name} ${expects} ${wording('answers', 'answers', 'antwoorden')} ${quoted(expected.answers)}${tail}`);
       }
       blocks.push(lines.join('\n'));
     }
   }
-  return blocks.length ? blocks.join('\n\n') + '\n' : dutch ? '% geen vragen\n' : '% no queries\n';
+  return blocks.length ? blocks.join('\n\n') + '\n' : `% ${wording('noQueries', 'no queries', 'geen vragen')}\n`;
 }
 
 function listTerms(term) {

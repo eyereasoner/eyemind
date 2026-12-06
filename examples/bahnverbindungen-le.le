@@ -1,0 +1,21 @@
+% Direktverbindungen und eine rekursive Regel zeigen, dass man aus Nord nach Mitte und Süd gelangt.
+% Leonhard Euler (1741)
+
+Die Zielsprache ist: prolog.
+
+Die Vorlagen sind:
+    *ein Ort* hat eine Direktverbindung nach *einem Ort*.
+    *ein Ort* erreicht *einen Ort*.
+
+Die Wissensbasis Beispiel enthält:
+    ein Ort A erreicht einen Ort B
+        wenn A eine Direktverbindung nach B hat.
+    ein Ort A erreicht einen Ort C
+        wenn A eine Direktverbindung nach B hat
+        und B C erreicht.
+
+    Nord hat eine Direktverbindung nach Mitte.
+    Mitte hat eine Direktverbindung nach Süd.
+    West hat eine Direktverbindung nach Süd.
+
+Abfrage Ziele ist: Nord erreicht welchen Ort.

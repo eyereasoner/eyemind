@@ -1,0 +1,16 @@
+% Een oorspronkelijk rapport en een correctie geven Milan een andere loopscore.
+% Logisch Nederlands leest beide scores met hun graafnaam uit TriG.
+
+de doeltaal is: prolog.
+
+de sjablonen zijn:
+    *een persoon* heeft een loopscore van *een score* in *een graaf*.
+
+de prefixen zijn:
+    ex is https://example.org/study/.
+
+de RDF-eigenschappen zijn:
+    *een persoon* heeft een loopscore van *een score* in *een graaf* is ex:walkingScore.
+
+vraag gerapporteerde_scores is:
+    ex:milan heeft een loopscore van welke score in welke graaf.

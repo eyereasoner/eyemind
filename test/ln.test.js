@@ -1,12 +1,13 @@
 import { assert, cli, errorOf } from './helpers.js';
-import { checkProof, compileLn, explainLe, loadText, run, writeLe } from '../src/index.js';
+import { checkProof, compileLe, explainLe, loadText, run, writeLe } from '../src/index.js';
 import { loadInputs } from '../src/formats.js';
 
-const demo = 'examples/mobiliteitsdossiers-ln.ln';
+const demo = 'examples/mobiliteitsdossiers-le.le';
 
 export const tests = {
   'Logisch Nederlands compiles Dutch syntax to the same kind of checked Logic Script program'() {
-    const loaded = compileLn([[`de sjablonen zijn:
+    const loaded = compileLe([[`de doeltaal is: prolog.
+de sjablonen zijn:
     *een dossier* heeft een score van *een getal*.
     *een dossier* is goedgekeurd.
     *een dossier* is geblokkeerd.
@@ -21,9 +22,9 @@ scenario dossiers is:
     Milan is geblokkeerd.
     q verwacht antwoorden ["Zoë is goedgekeurd"].
 vraag q is:
-    welk dossier is goedgekeurd.`, 'demo.ln']]);
+    welk dossier is goedgekeurd.`, 'demo.le']]);
     const result = run(loaded.program, { proof: true });
-    assert.equal(loaded.kind, 'ln');
+    assert.equal(loaded.kind, 'le');
     assert.equal(writeLe(result, loaded), '% vraag q bij scenario dossiers\nZoë is goedgekeurd.\n');
     assert.deepEqual(run(loadText(loaded.text)).answers, result.answers);
     assert.equal(checkProof(loaded.program, result.proof).valid, true);
@@ -31,7 +32,8 @@ vraag q is:
   },
 
   'Dutch names without an article keep their capitalization beside variable phrases'() {
-    const loaded = compileLn([[`de sjablonen zijn:
+    const loaded = compileLe([[`de doeltaal is: prolog.
+de sjablonen zijn:
     *een zaak* behoort tot *een klasse*.
     *een zaak* houdt van katten.
 de kennisbank personen bevat:
@@ -41,13 +43,14 @@ de kennisbank personen bevat:
 scenario alice is:
     Alice behoort tot Persoon.
     Alice houdt van katten.
-vraag liefhebbers is: welke persoon behoort tot Kattenliefhebber.`, 'katten.ln']]);
+vraag liefhebbers is: welke persoon behoort tot Kattenliefhebber.`, 'katten.le']]);
     assert.equal(writeLe(run(loaded.program), loaded),
       '% vraag liefhebbers bij scenario alice\nAlice behoort tot Kattenliefhebber.\n');
   },
 
   'Dutch conditions, aggregates and values retain their spelling in answers'() {
-    const loaded = compileLn([[`de sjablonen zijn:
+    const loaded = compileLe([[`de doeltaal is: prolog.
+de sjablonen zijn:
     *een item* heeft een score van *een score*.
     *een naam* heeft totaalscore *een totaal*.
 de kennisbank demo bevat:
@@ -59,7 +62,7 @@ de kennisbank demo bevat:
 vraag kandidaten is:
     welk item heeft een score van 3 of het item heeft een score van 4.
 vraag totaal is:
-    demo heeft totaalscore welk totaal.`, 'voorwaarden.ln']]);
+    demo heeft totaalscore welk totaal.`, 'voorwaarden.le']]);
     const result = run(loaded.program, { proof: true });
     assert.equal(writeLe(result, loaded), '% vraag kandidaten\nAda of Bob heeft een score van 3 of Ada of Bob heeft een score van 4.\n' +
       'Zoë heeft een score van 3 of Zoë heeft een score van 4.\n\n% vraag totaal\ndemo heeft totaalscore 7.\n');
@@ -67,7 +70,8 @@ vraag totaal is:
   },
 
   'Dutch explanations keep the source wording for a local variable inside a negation'() {
-    const text = `de sjablonen zijn:
+    const text = `de doeltaal is: prolog.
+de sjablonen zijn:
     *een regeling* geldt vanaf *een datum*,
     *een regeling* geldt tot en met *een datum*,
     *een regeling* is van kracht op *een datum*.
@@ -86,7 +90,7 @@ de kennisbank k bevat:
 vraag q is:
     welke regeling is van kracht op 2026-12-01.`;
     const explain = (source) => {
-      const loaded = compileLn([[source, 'geldigheid.ln']]);
+      const loaded = compileLe([[source, 'geldigheid.le']]);
       return explainLe(loaded, run(loaded.program, { proof: true }).proof).trimEnd().split('\n').at(-1);
     };
     const negation = '    en het is niet zo dat Regeling-A geldt tot en met ';
@@ -98,21 +102,23 @@ vraag q is:
   },
 
   'Dutch recursion through negation reports the templates and source lines'() {
-    const loaded = compileLn([[`de sjablonen zijn: *een persoon* is x, *een persoon* is y, *een persoon* is beoordeeld.
+    const loaded = compileLe([[`de doeltaal is: prolog.
+de sjablonen zijn: *een persoon* is x, *een persoon* is y, *een persoon* is beoordeeld.
 de kennisbank k bevat:
     een persoon is x als de persoon is beoordeeld en het is niet zo dat de persoon is y.
     een persoon is y als de persoon is beoordeeld en het is niet zo dat de persoon is x.
 scenario s is:
     Ann is beoordeeld.
-vraag q is: welke persoon is x.`, 'cyclus.ln']]);
+vraag q is: welke persoon is x.`, 'cyclus.le']]);
     const error = errorOf(() => run(loaded.program));
     assert.match(error, /^unstratified negation or collection dependency/);
-    assert.match(error, /"een persoon is x" \(cyclus\.ln:3\)/);
-    assert.match(error, /"een persoon is y" \(cyclus\.ln:4\)/);
+    assert.match(error, /"een persoon is x" \(cyclus\.le:4\)/);
+    assert.match(error, /"een persoon is y" \(cyclus\.le:5\)/);
   },
 
   'Dutch monetary arithmetic uses exact decimals and selectable rounding'() {
-    const loaded = compileLn([[`de sjablonen zijn: *een test* geeft *een waarde*.
+    const loaded = compileLe([[`de doeltaal is: prolog.
+de sjablonen zijn: *een test* geeft *een waarde*.
 de kennisbank k bevat:
     t01-som geeft W als W = 0.1 + 0.2.
     t02-gelijk geeft ja als 0.1 + 0.2 == 0.3.
@@ -130,7 +136,7 @@ de kennisbank k bevat:
     t14-groep geeft 0.1.
     t14-groep geeft 0.2.
     t15-som geeft W als W is de som van elke waarde waarvoor t14-groep geeft de waarde.
-vraag q is: welke test geeft welke waarde.`, 'geld.ln']]);
+vraag q is: welke test geeft welke waarde.`, 'geld.le']]);
     const result = run(loaded.program, { proof: true });
     assert.deepEqual(writeLe(result, loaded).trim().split('\n'), [
       '% vraag q',
@@ -145,7 +151,8 @@ vraag q is: welke test geeft welke waarde.`, 'geld.ln']]);
   },
 
   'explicit Dutch variables between asterisks fill built-in templates, comparisons and formulas'() {
-    const loaded = compileLn([[`de sjablonen zijn:
+    const loaded = compileLe([[`de doeltaal is: prolog.
+de sjablonen zijn:
     *een dossier* heeft een score van *een score*.
     *een dossier* haalt de drempel.
     *een dossier* is sterk.
@@ -161,14 +168,15 @@ de kennisbank demo bevat:
 vraag drempel is:
     voor welk dossier: het dossier haalt de drempel.
 vraag sterk is:
-    welk dossier is sterk.`, 'sterren.ln']]);
+    welk dossier is sterk.`, 'sterren.le']]);
     const result = run(loaded.program, { proof: true });
     assert.equal(writeLe(result, loaded), '% vraag drempel\nd2 haalt de drempel.\n\n% vraag sterk\nd2 is sterk.\n');
     assert.equal(checkProof(loaded.program, result.proof).valid, true);
   },
 
   'Dutch provenance scopes evidence with volgens, zoals vermeld in, omdat and vergelijk'() {
-    const loaded = compileLn([[`de sjablonen zijn: *een melding* is aanvaard, *een melding* is gemeld.
+    const loaded = compileLe([[`de doeltaal is: prolog.
+de sjablonen zijn: *een melding* is aanvaard, *een melding* is gemeld.
 de kennisbank demo bevat:
     een melding is aanvaard als de melding is gemeld volgens geverifieerd.
     veldlogboek is toelaatbaar onder geverifieerd.
@@ -182,14 +190,15 @@ scenario controle is, zoals vermeld in concept:
     melding3 is gemeld, volgens concept, vergelijk "nota".
     melding4 is gemeld, zoals vermeld in veldlogboek op p 3.
     melding5 is gemeld.
-vraag q is: welke melding is aanvaard.`, 'bronnen.ln']]);
+vraag q is: welke melding is aanvaard.`, 'bronnen.le']]);
     const result = run(loaded.program, { proof: true });
     assert.equal(writeLe(result, loaded), '% vraag q bij scenario controle\nmelding1 is aanvaard.\nmelding0 is aanvaard.\nmelding2 is aanvaard.\nmelding4 is aanvaard.\n');
     assert.equal(checkProof(loaded.program, result.proof).valid, true);
   },
 
   'Dutch assumptions, constraints and expected unknowns'() {
-    const loaded = compileLn([[`de sjablonen zijn: *een apparaat* brandt; aanneembaar. de schuur is verlicht.
+    const loaded = compileLe([[`de doeltaal is: prolog.
+de sjablonen zijn: *een apparaat* brandt; aanneembaar. de schuur is verlicht.
     het pad is gesloten; onbekend. het pad is overstroomd.
 de kennisbank demo bevat:
     de schuur is verlicht als een apparaat brandt.
@@ -201,7 +210,7 @@ scenario lamp is:
     het is onbekend of lamp brandt.
     licht verwacht antwoorden ["de schuur is verlicht"] en eventuele onbekenden.
 vraag licht is: de schuur is verlicht.
-vraag pad is: het pad is gesloten.`, 'aannames.ln']]);
+vraag pad is: het pad is gesloten.`, 'aannames.le']]);
     const out = writeLe(run(loaded.program), loaded);
     assert.doesNotMatch(out, /afwijking/);
     assert.match(out, /% vraag licht bij scenario lamp\nde schuur is verlicht\.\n% aangenomen dat _ brandt\n% of aangenomen dat lamp brandt\n/);
@@ -209,7 +218,8 @@ vraag pad is: het pad is gesloten.`, 'aannames.ln']]);
   },
 
   'Dutch flip queries name minimal changes and their expectations'() {
-    const loaded = compileLn([[`de sjablonen zijn: *een vogel* is geringd; beoordeeld. *een vogel* nestelt; open norm.
+    const loaded = compileLe([[`de doeltaal is: prolog.
+de sjablonen zijn: *een vogel* is geringd; beoordeeld. *een vogel* nestelt; open norm.
     *een vogel* is geregistreerd.
 de kennisbank demo bevat:
     een vogel is geregistreerd als de vogel is geringd.
@@ -219,7 +229,7 @@ scenario veld is:
     q verwacht wijzigingen [["voeg toe: stern is geringd"], ["voeg toe: stern nestelt"]].
     r verwacht wijzigingen [["voeg toe: stern is geringd"]].
 vraag q is: welke minimale wijziging van het scenario zorgt ervoor dat stern is geregistreerd.
-vraag r is: welke minimale wijziging van het scenario zorgt ervoor dat het is niet zo dat stern is geregistreerd.`, 'wijzigingen.ln']]);
+vraag r is: welke minimale wijziging van het scenario zorgt ervoor dat het is niet zo dat stern is geregistreerd.`, 'wijzigingen.le']]);
     const result = run(loaded.program, { proof: true });
     assert.equal(writeLe(result, loaded), '% vraag q bij scenario veld\nvoeg toe: stern is geringd.\nvoeg toe: stern nestelt.\n\n' +
       '% vraag r bij scenario veld\ngeen wijziging nodig.\n% afwijking: r verwacht wijzigingen [["voeg toe: stern is geringd"]]\n');
@@ -227,36 +237,38 @@ vraag r is: welke minimale wijziging van het scenario zorgt ervoor dat het is ni
   },
 
   'als can be a Dutch template word as well as a rule separator'() {
-    const loaded = compileLn([[`de sjablonen zijn:
+    const loaded = compileLe([[`de doeltaal is: prolog.
+de sjablonen zijn:
     *een persoon* werkt als *een rol*.
 de kennisbank rollen bevat:
     Zoë werkt als adviseur.
     een persoon werkt als begeleider als de persoon werkt als adviseur.
 vraag begeleiders is:
-    welke persoon werkt als begeleider.`, 'rollen.ln']]);
+    welke persoon werkt als begeleider.`, 'rollen.le']]);
     assert.equal(writeLe(run(loaded.program), loaded), '% vraag begeleiders\nZoë werkt als begeleider.\n');
   },
 
   'Dutch templates and RDF property mappings can be loaded from separate files'() {
-    const files = new Map([['dir/scores.ln', `de sjablonen zijn:
+    const files = new Map([['dir/scores.le', `de sjablonen zijn:
     *een dossier* heeft mobiliteitsscore *een score*.
 de prefixen zijn:
     ex is https://example.org/.
 de RDF-eigenschappen zijn:
     *een dossier* heeft mobiliteitsscore *een score* is ex:score.`]]);
     const io = { readFile: (name) => { assert.ok(files.has(name), name); return files.get(name); } };
-    const loaded = loadInputs([[`de kennisbank demo bevat deze bronnen:
+    const loaded = loadInputs([[`de doeltaal is: prolog.
+de kennisbank demo bevat deze bronnen:
     scores.
 vraag scores is:
-    welk dossier heeft mobiliteitsscore welke score.`, 'dir/main.ln'],
+    welk dossier heeft mobiliteitsscore welke score.`, 'dir/main.le'],
     ['@prefix ex: <https://example.org/> . ex:dossier ex:score 2 .', 'data.ttl']], io);
     assert.equal(writeLe(run(loaded.program), loaded), '% vraag scores\nex:dossier heeft mobiliteitsscore 2.\n');
-    assert.match(errorOf(() => loadInputs([['', 'bestand.ln'], ['', 'input.le']])), /a Logisch Nederlands run takes .ln files/);
-    assert.match(errorOf(() => compileLn([['% Commentaar\n\nZoë heeft een score van 3.', 'fout.ln']])), /fout\.ln: line 3: Logisch Nederlands: .*de sjablonen zijn:/);
+    assert.match(errorOf(() => compileLe([['% Commentaar\n\nde doeltaal is: prolog.\nZoë heeft een score van 3.', 'fout.le']])), /fout\.le: line 4: Logisch Nederlands: .*de sjablonen zijn:/);
   },
 
   'Dutch yes and no match RDF booleans in rules and explanations'() {
-    const ln = `de sjablonen zijn:
+    const ln = `de doeltaal is: prolog.
+de sjablonen zijn:
     *een dossier* heeft toestemming *een waarde*,
     *een dossier* is toegelaten,
     *een dossier* is geweigerd.
@@ -273,7 +285,7 @@ vraag geweigerd is: welk dossier is geweigerd.`;
 ex:ada ex:toestemming true .
 ex:bo ex:toestemming false .
 ex:cy ex:toestemming "ja" .`;
-    const loaded = loadInputs([[ln, 'toestemming.ln'], [ttl, 'toestemming.ttl']]);
+    const loaded = loadInputs([[ln, 'toestemming.le'], [ttl, 'toestemming.ttl']]);
     const result = run(loaded.program, { proof: true });
     assert.equal(writeLe(result, loaded), '% vraag toegelaten\nex:ada is toegelaten.\n\n% vraag geweigerd\nex:bo is geweigerd.\n');
     assert.equal(explainLe(loaded, result.proof), '% vraag toegelaten\nex:ada is toegelaten\n    omdat ex:ada heeft toestemming ja.\n\n' +
@@ -283,7 +295,7 @@ ex:cy ex:toestemming "ja" .`;
   'the CLI prints Dutch dossier scores, assessments, explanations and checked proofs'() {
     const result = cli([demo]);
     assert.equal(result.code, 0, result.stderr);
-    assert.equal(cli(['--to', 'ln', demo]).stdout, result.stdout);
+    assert.equal(cli(['--to', 'le', demo]).stdout, result.stdout);
     assert.match(result.stdout, /^dossier-Milan heeft voor loopafstand een score van 4\.$/m);
     assert.match(result.stdout, /^dossier-Zoë krijgt voor EU-handicaptenkaart het oordeel niet in aanmerking\.$/m);
     assert.match(result.stdout, /^dossier-Samira krijgt voor EU-handicaptenkaart het oordeel in aanmerking\.$/m);
@@ -291,16 +303,17 @@ ex:cy ex:toestemming "ja" .`;
     const explained = cli(['--explain', demo]);
     assert.equal(explained.code, 0, explained.stderr);
     assert.match(explained.stdout, /oordeel onvolledig\n    omdat dossier-Milan mist voor EU-handicaptenkaart de score voor gebruik van vervoer/);
-    const checked = cli(['--check-proof', 'examples/proof/mobiliteitsdossiers-ln.js', demo]);
+    const checked = cli(['--check-proof', 'examples/proof/mobiliteitsdossiers-le.js', demo]);
     assert.equal(checked.code, 0, checked.stderr);
     assert.match(checked.stdout, /verdict\('checked'\)/);
-    assert.match(cli(['--to', 'ln', 'examples/socrates.js']).stderr, /--to ln writes the answers of a Logisch Nederlands run/);
+    assert.match(cli(['--to', 'le', 'examples/socrates.js']).stderr, /--to le writes the answers of a Logical English run/);
   },
 
   'Logisch Nederlands and Logical English read SPARQL CDT lists and maps as lists'() {
     const data = `@prefix ex: <https://example.org/> . @prefix cdt: <http://w3id.org/awslabs/neptune/SPARQL-CDTs/> .
 ex:s ex:waarden "{7: 12.5, 8: null, 9: [1, 2]}"^^cdt:Map ; ex:uren "[8]"^^cdt:List .`;
-    const ln = `de sjablonen zijn:
+    const ln = `de doeltaal is: prolog.
+de sjablonen zijn:
     *een sensor* heeft de waarden *een tabel*,
     *een sensor* heeft de uren *een lijst*,
     *een sensor* meet *een waarde* om *een uur*,
@@ -324,7 +337,7 @@ vraag metingen is:
     welke sensor meet welke waarde om welk uur.
 vraag onderhoud is:
     welke sensor mist om welk uur een meting tijdens onderhoud.`;
-    const loaded = loadInputs([[ln, 'cdt.ln'], [data, 'cdt.ttl']]);
+    const loaded = loadInputs([[ln, 'cdt.le'], [data, 'cdt.ttl']]);
     const result = run(loaded.program, { proof: true });
     assert.equal(writeLe(result, loaded), '% vraag metingen\nex:s meet 12.5 om 7.\nex:s meet [1, 2] om 9.\n\n% vraag onderhoud\nex:s mist om 8 een meting tijdens onderhoud.\n');
     assert.equal(checkProof(loaded.program, result.proof).valid, true);

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="{% if page.path == 'LN-SPEC.md' or page.path == 'LN-BOOK.md' %}nl{% else %}en{% endif %}">
+<html lang="{% if page.path == 'LN-BOOK.md' %}nl{% else %}en{% endif %}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -20,7 +20,7 @@
         <details class="nav-menu"><summary>Specification</summary><div>
           <a href="{{ '/LS-SPEC' | relative_url }}"{% if page.path == 'LS-SPEC.md' %} aria-current="page"{% endif %}>Logic Script</a>
           <a href="{{ '/LE-SPEC' | relative_url }}"{% if page.path == 'LE-SPEC.md' %} aria-current="page"{% endif %}>Logical English</a>
-          <a href="{{ '/LN-SPEC' | relative_url }}" lang="nl"{% if page.path == 'LN-SPEC.md' %} aria-current="page"{% endif %}>Logisch Nederlands</a>
+          <a href="{{ '/LE-LANGUAGES' | relative_url }}"{% if page.path == 'LE-LANGUAGES.md' %} aria-current="page"{% endif %}>LE languages</a>
           <a href="{{ '/PL-SPEC' | relative_url }}"{% if page.path == 'PL-SPEC.md' %} aria-current="page"{% endif %}>Prolog</a>
         </div></details>
         <details class="nav-menu"><summary>Conformance</summary><div>

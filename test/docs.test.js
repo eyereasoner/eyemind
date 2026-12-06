@@ -1,8 +1,9 @@
 // Runnable documentation stays tied to what eyemind does.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
-import { checkProof, checkReport, compileLn, compilePl, loadText, run, writeLe, writePl } from '../src/index.js';
+import { checkProof, checkReport, compileLe, compilePl, loadText, run, writeLe, writePl } from '../src/index.js';
 import { loadInputs } from '../src/formats.js';
+import { leLanguage, leLanguages } from '../src/le-languages.js';
 import { loadCases, parseCases } from '../conformance/run.js';
 import { loadCases as loadLeCases } from '../le-conformance/run.js';
 import { loadCases as loadPlCases } from '../pl-conformance/run.js';
@@ -63,13 +64,13 @@ export const tests = {
         ['Playground', 'Examples', 'Specification', 'Conformance', 'Book', 'Repository ↗'], path);
       assert.match(top, /href="[^"]*examples\/[^"]*"/, path);
 
-      // Both controlled languages have a reference and a book.
+      // The LE references and introductory books share the same navigation.
       const menus = Object.fromEntries([...nav.matchAll(/<summary>([^<]+)<\/summary><div>([\s\S]*?)<\/div>/g)]
         .map(([, label, items]) => [label, [...items.matchAll(/href="([^"]*)"[^>]*>([^<]+)</g)].map((m) => `${m[2]} ${m[1]}`)]));
       const link = (target) => path === '_layouts/default.html' ? `{{ '/${target}' | relative_url }}` : target;
       const page = (target) => link(path === '_layouts/default.html' ? target : `../${target}`);
       assert.deepEqual(menus, {
-        Specification: [`Logic Script ${page('LS-SPEC')}`, `Logical English ${page('LE-SPEC')}`, `Logisch Nederlands ${page('LN-SPEC')}`, `Prolog ${page('PL-SPEC')}`],
+        Specification: [`Logic Script ${page('LS-SPEC')}`, `Logical English ${page('LE-SPEC')}`, `LE languages ${page('LE-LANGUAGES')}`, `Prolog ${page('PL-SPEC')}`],
         Conformance: [`Logic Script ${link(path === '_layouts/default.html' ? 'playground/conformance' : 'conformance')}`,
           `Logical English ${link(path === '_layouts/default.html' ? 'playground/conformance?suite=le' : 'conformance?suite=le')}`,
           `Prolog ${link(path === '_layouts/default.html' ? 'playground/conformance?suite=pl' : 'conformance?suite=pl')}`],
@@ -90,11 +91,11 @@ export const tests = {
   },
 
   'documents link the guide, the specification and the decks through GitHub Pages'() {
-    for (const path of ['README.md', 'LS-SPEC.md', 'LE-SPEC.md', 'LN-SPEC.md', 'PL-SPEC.md', 'LN-BOOK.md', 'conformance/README.md', 'le-conformance/README.md', 'pl-conformance/README.md', 'examples/README.md']) {
+    for (const path of ['README.md', 'LS-SPEC.md', 'LE-SPEC.md', 'LE-LANGUAGES.md', 'PL-SPEC.md', 'LN-BOOK.md', 'conformance/README.md', 'le-conformance/README.md', 'pl-conformance/README.md', 'examples/README.md']) {
       for (const [, target] of document(path).matchAll(/\]\(([^)#][^)]*)\)/g)) {
-        assert.doesNotMatch(target, /^(?!https?:)(?:.*\/)?(?:LS-SPEC|LE-SPEC|LN-SPEC|PL-SPEC|LN-BOOK|SPEC|GUIDE)(?:\.md)?(?:#|$)|^(?!https?:).*\bdeck\//,
+        assert.doesNotMatch(target, /^(?!https?:)(?:.*\/)?(?:LS-SPEC|LE-SPEC|LE-LANGUAGES|PL-SPEC|LN-BOOK|SPEC|GUIDE)(?:\.md)?(?:#|$)|^(?!https?:).*\bdeck\//,
           `${path}: ${target} should be a https://eyereasoner.github.io/eyemind/ link`);
-        assert.doesNotMatch(target, /^https:\/\/github\.com\/eyereasoner\/eyemind\/(?:blob|tree)\/main\/(?:(?:LS-SPEC|LE-SPEC|LN-SPEC|PL-SPEC|LN-BOOK|SPEC|GUIDE)\.md|conformance\/?$)/, `${path}: ${target}`);
+        assert.doesNotMatch(target, /^https:\/\/github\.com\/eyereasoner\/eyemind\/(?:blob|tree)\/main\/(?:(?:LS-SPEC|LE-SPEC|LE-LANGUAGES|PL-SPEC|LN-BOOK|SPEC|GUIDE)\.md|conformance\/?$)/, `${path}: ${target}`);
       }
     }
   },
@@ -110,7 +111,7 @@ export const tests = {
 
   'consecutive lines with inline comments align them in one column'() {
     // Every hand-written file: documents, sources, examples and the playground.
-    const sources = ['README.md', 'LS-SPEC.md', 'LE-SPEC.md', 'LN-SPEC.md', 'PL-SPEC.md', 'AGENTS.md', 'BOOK.md', 'LE-BOOK.md', 'LN-BOOK.md',
+    const sources = ['README.md', 'LS-SPEC.md', 'LE-SPEC.md', 'LE-LANGUAGES.md', 'PL-SPEC.md', 'AGENTS.md', 'BOOK.md', 'LE-BOOK.md', 'LN-BOOK.md',
       ...['src', 'bin', 'tools', 'test', 'conformance', 'le-conformance', 'pl-conformance', 'bench', 'assets', 'playground', 'examples', 'examples/deck', 'blog', 'blog/cartoons']
         .flatMap((dir) => readdirSync(join(ROOT, dir)).filter((name) => /\.(m?js|md|html)$/.test(name)).map((name) => `${dir}/${name}`))
         .filter((path) => path !== 'src/qudt-catalog.js')];
@@ -133,33 +134,34 @@ export const tests = {
   },
 
   'the Dutch reference examples run and both Dutch documents link to their headings'() {
-    const [program, expected] = blocks('LN-SPEC.md', '## Een eerste document', 'text');
-    const loaded = compileLn([[program, 'loopscore.ln']]);
+    const [program, expected] = blocks('LE-LANGUAGES.md', '### Een eerste document', 'text');
+    const loaded = compileLe([[program, 'loopscore.le']]);
     assert.equal(writeLe(run(loaded.program), loaded), expected);
 
-    const [source] = blocks('LN-SPEC.md', '## RDF-gegevens', 'text');
-    const [data] = blocks('LN-SPEC.md', '## RDF-gegevens', 'turtle');
-    const rdf = loadInputs([[source, 'scores.ln'], [data, 'scores.ttl']]);
+    const [source] = blocks('LE-LANGUAGES.md', '### RDF-gegevens', 'text');
+    const [data] = blocks('LE-LANGUAGES.md', '### RDF-gegevens', 'turtle');
+    const rdf = loadInputs([[source, 'scores.le'], [data, 'scores.ttl']]);
     assert.equal(writeLe(run(rdf.program), rdf), '% vraag scores\nex:milan heeft loopscore 4.\n');
 
-    const [assuming, assumed] = blocks('LN-SPEC.md', '## Bronnen, aannames en wijzigingen', 'text');
-    const abductive = compileLn([[assuming, 'aannames.ln']]);
+    const [assuming, assumed] = blocks('LE-LANGUAGES.md', '### Bronnen, aannames en wijzigingen', 'text');
+    const abductive = compileLe([[assuming, 'aannames.le']]);
     assert.equal(writeLe(run(abductive.program), abductive), assumed);
 
-    for (const path of ['LN-SPEC.md', 'LN-BOOK.md']) {
-      const text = document(path);
-      const headings = [...text.matchAll(/^## (.+)$/gm)].map(([, title]) => slug(title));
+    for (const path of ['LE-LANGUAGES.md', 'LN-BOOK.md']) {
+      const text = path === 'LE-LANGUAGES.md' ? document(path).split('## Logisch Nederlands\n')[1] : document(path);
+      const level = path === 'LE-LANGUAGES.md' ? /^### (.+)$/gm : /^## (.+)$/gm;
+      const headings = [...text.matchAll(level)].map(([, title]) => slug(title));
       const links = [...text.matchAll(/\]\(#([^)]*)\)/g)].map(([, anchor]) => anchor);
       assert.deepEqual(links, headings, path);
     }
   },
 
   'the Dutch book follows the demo through a scenario edit and a checked explanation'() {
-    const path = 'LN-BOOK.md', demo = 'examples/mobiliteitsdossiers-ln.ln', source = document(demo);
+    const path = 'LN-BOOK.md', demo = 'examples/mobiliteitsdossiers-le.le', source = document(demo);
     const [scenario, added] = blocks(path, '## Een scenario als test', 'text');
     assert.ok(source.includes(scenario));
     const edited = source.replace(scenario, scenario.replace('    beoordeling verwacht', `    ${added}    beoordeling verwacht`));
-    const loaded = compileLn([[edited, demo]]);
+    const loaded = compileLe([[edited, demo]]);
     const answers = writeLe(run(loaded.program), loaded);
     assert.match(answers, /^dossier-Milan krijgt voor EU-handicaptenkaart het oordeel in aanmerking\.$/m);
     assert.match(answers, /^% afwijking: beoordeling verwacht antwoorden \[.*dossier-Milan/m);
@@ -341,10 +343,11 @@ export const tests = {
       const title = deck.match(/^# (.+)$/m)[1];
       for (const file of files) assert.ok(deck.includes(`/examples/${file})`), file);
       assert.ok(deck.includes(`/playground/#example=${entry.name})`), entry.name);
-      const languages = { le: 'Logical English', ln: 'Logisch Nederlands', pl: 'Prolog', n3: 'Notation3', srl: 'SPARQL 1.2 RL', rq: 'SPARQL 1.2', ru: 'SPARQL Update' };
-      const native = files.find((file) => /\.(le|ln|pl|n3|srl|rq|ru)$/.test(file));
-      const input = native ? languages[native.split('.').at(-1)]
-        : files.some((file) => /\.(ttl|trig|nt|nq)$/.test(file)) ? 'RDF' : 'Logic Script';
+      const languages = { le: 'Logical English', pl: 'Prolog', n3: 'Notation3', srl: 'SPARQL 1.2 RL', rq: 'SPARQL 1.2', ru: 'SPARQL Update' };
+      const native = files.find((file) => /\.(le|pl|n3|srl|rq|ru)$/.test(file));
+      const code = native?.endsWith('.le') ? leLanguage(document(`examples/${native}`)) : null;
+      const input = code === 'nl' ? 'Logisch Nederlands' : leLanguages[code]?.name ?? (native ? languages[native.split('.').at(-1)]
+        : files.some((file) => /\.(ttl|trig|nt|nq)$/.test(file)) ? 'RDF' : 'Logic Script');
       // The row's input tag already names the language, so a title does not
       // repeat it, as "Socrates in Logical English" in its deck.
       const shown = title.replace(new RegExp(` in ${input}$`), '');

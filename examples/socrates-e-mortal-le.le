@@ -1,0 +1,15 @@
+% Sócrates é mortal pela regra geral sobre os seres humanos.
+% Aristóteles
+
+a linguagem alvo é: prolog.
+
+os modelos são:
+    *uma pessoa* é um ser humano.
+    *uma pessoa* é mortal.
+
+a base de conhecimento exemplo inclui:
+    uma pessoa é mortal
+        se a pessoa é um ser humano.
+    Sócrates é um ser humano.
+
+consulta mortais é: qual pessoa é mortal.

@@ -251,6 +251,6 @@ export const tests = {
   '--tabling is for Logical English and Logisch Nederlands inputs'() {
     const outcome = cli(['--tabling', 'examples/socrates.js']);
     assert.equal(outcome.code, 1);
-    assert.match(outcome.stderr, /--tabling tables the recursive rules of Logical English \(\.le\) or Logisch Nederlands \(\.ln\) inputs/);
+    assert.match(outcome.stderr, /--tabling tables the recursive rules of Logical English \(\.le\) inputs/);
   },
 };

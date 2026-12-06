@@ -14,7 +14,7 @@ export { readTerm, readTerms } from './reader.js';
 export { EyemindError, Struct, Var } from './terms.js';
 export { write } from './writer.js';
 export { RdfMessageReader, parseRdfMessages, writeRdfMessages } from './messages.js';
-export { compileLe, compileLn, writeLe } from './le.js';
+export { compileLe, writeLe } from './le.js';
 export { compilePl, writePl } from './pl.js';
 export { explainLe } from './le-explain.js';
 export { parseSparqlUpdate, sparqlUpdate } from './sparql-update.js';

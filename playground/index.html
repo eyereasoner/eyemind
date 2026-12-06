@@ -149,7 +149,7 @@
         <details class="nav-menu"><summary>Specification</summary><div>
           <a href="../LS-SPEC">Logic Script</a>
           <a href="../LE-SPEC">Logical English</a>
-          <a href="../LN-SPEC" lang="nl">Logisch Nederlands</a>
+          <a href="../LE-LANGUAGES">LE languages</a>
           <a href="../PL-SPEC">Prolog</a>
         </div></details>
         <details class="nav-menu"><summary>Conformance</summary><div>
@@ -169,7 +169,7 @@
         <a class="home" href="../" aria-label="eyemind home"><img class="logo" src="../assets/eye.png" alt="" width="64" height="64"></a>
         <div class="header-copy">
           <h1>The eyemind Playground</h1>
-          <p>Write <a href="../LS-SPEC" target="_blank" rel="noopener">Logic Script (LS)</a> in JavaScript syntax, bring <a href="https://www.w3.org/TR/rdf12-concepts/" target="_blank" rel="noopener">RDF 1.2</a>, <a href="https://w3c.github.io/N3/spec/" target="_blank" rel="noopener">Notation3</a>, <a href="https://www.w3.org/TR/sparql12-query/" target="_blank" rel="noopener">SPARQL 1.2 queries</a>, <a href="https://www.w3.org/TR/sparql12-rl/" target="_blank" rel="noopener">SPARQL 1.2 RL</a> or <a href="../LE-SPEC" target="_blank" rel="noopener">Logical English</a>, <a href="../LN-SPEC" target="_blank" rel="noopener">Logisch Nederlands</a> or <a href="../PL-SPEC" target="_blank" rel="noopener">Prolog</a>, or try <a href="../examples/" target="_blank" rel="noopener">an example</a>. eyemind draws conclusions from facts, rules and queries with <a href="../#how-eyemind-reasons" target="_blank" rel="noopener">forward and backward reasoning</a>, adds <a href="https://www.w3.org/TR/owl2-profiles/#Reasoning_in_OWL_2_RL_and_RDF_Graphs" target="_blank" rel="noopener">OWL 2 RL</a>, <a href="https://www.w3.org/TR/skos-reference/" target="_blank" rel="noopener">SKOS</a>, <a href="https://www.w3.org/TR/shacl12-core/" target="_blank" rel="noopener">SHACL 1.2</a>, <a href="https://qudt.org/" target="_blank" rel="noopener">QUDT</a> and <a href="https://www.w3.org/TR/odrl-model/" target="_blank" rel="noopener">ODRL</a> on request, and backs every conclusion with <a href="../#proofs-and-what-checking-one-means" target="_blank" rel="noopener">a proof that a separate checker verifies</a> against your program, all in your browser.</p>
+          <p>Write <a href="../LS-SPEC" target="_blank" rel="noopener">Logic Script (LS)</a> in JavaScript syntax, bring <a href="https://www.w3.org/TR/rdf12-concepts/" target="_blank" rel="noopener">RDF 1.2</a>, <a href="https://w3c.github.io/N3/spec/" target="_blank" rel="noopener">Notation3</a>, <a href="https://www.w3.org/TR/sparql12-query/" target="_blank" rel="noopener">SPARQL 1.2 queries</a>, <a href="https://www.w3.org/TR/sparql12-rl/" target="_blank" rel="noopener">SPARQL 1.2 RL</a> or <a href="../LE-SPEC" target="_blank" rel="noopener">Logical English</a> in <a href="../LE-LANGUAGES" target="_blank" rel="noopener">seven languages</a> or <a href="../PL-SPEC" target="_blank" rel="noopener">Prolog</a>, or try <a href="../examples/" target="_blank" rel="noopener">an example</a>. eyemind draws conclusions from facts, rules and queries with <a href="../#how-eyemind-reasons" target="_blank" rel="noopener">forward and backward reasoning</a>, adds <a href="https://www.w3.org/TR/owl2-profiles/#Reasoning_in_OWL_2_RL_and_RDF_Graphs" target="_blank" rel="noopener">OWL 2 RL</a>, <a href="https://www.w3.org/TR/skos-reference/" target="_blank" rel="noopener">SKOS</a>, <a href="https://www.w3.org/TR/shacl12-core/" target="_blank" rel="noopener">SHACL 1.2</a>, <a href="https://qudt.org/" target="_blank" rel="noopener">QUDT</a> and <a href="https://www.w3.org/TR/odrl-model/" target="_blank" rel="noopener">ODRL</a> on request, and backs every conclusion with <a href="../#proofs-and-what-checking-one-means" target="_blank" rel="noopener">a proof that a separate checker verifies</a> against your program, all in your browser.</p>
           <p class="hint">Version <strong id="version">…</strong></p>
         </div>
       </header>
@@ -218,7 +218,7 @@
                 <option value="--prove-and-check">--prove-and-check · Checked answers</option>
                 <option value="--check-proof">--check-proof FILE · Check a saved proof</option>
                 <option value="--unused">--unused · Clauses that make no difference</option>
-                <option value="--explain">--explain · Explain LE or LN answers</option>
+                <option value="--explain">--explain · Explain LE answers</option>
                 <option value="--stream-messages">--stream-messages · Independent RDF Messages</option>
               </select>
             </label>
@@ -232,7 +232,7 @@
             <label class="toggle" title="Add positive SKOS Core entailments"><input id="skos" type="checkbox" /><span><code>--skos</code></span></label>
             <label class="toggle" title="Validate SHACL Core shapes after inference"><input id="shacl" type="checkbox" /><span><code>--shacl</code></span></label>
             <label class="toggle" title="Add ODRL validation and evaluation to one Turtle snapshot"><input id="odrl" type="checkbox" /><span><code>--odrl</code></span></label>
-            <label class="toggle" title="Table the calls of Logical English or Logisch Nederlands recursive rules that run backward; a Logic Script program states tabled(Name, Arity) itself"><input id="tabling" type="checkbox" /><span><code>--tabling</code></span></label>
+            <label class="toggle" title="Table the calls of Logical English recursive rules that run backward; a Logic Script program states tabled(Name, Arity) itself"><input id="tabling" type="checkbox" /><span><code>--tabling</code></span></label>
             <label class="toggle" title="With either checking mode, print the report as JSON"><input id="json" type="checkbox" /><span><code>--json</code></span></label>
             <label class="toggle" title="Print reasoning statistics"><input id="stats" type="checkbox" /><span><code>--stats</code></span></label>
           </div>
@@ -245,6 +245,8 @@
       </div>
     </main>
     <script type="module">
+      import { leLanguage, leLanguages } from '../src/le-languages.js';
+
       const projectRoot = new URL('../', location.href);
       const byId = (id) => document.getElementById(id);
       // One pass over a program or document: comments, strings, numbers,
@@ -287,6 +289,7 @@
       ].map((part) => part.source).join('|');
       const lnSections = [
         /de[ \t]+(?:sjablonen|predicaten|functies|prefixen|rdf-eigenschappen|constanten)[ \t]+zijn(?=[ \t]*:)/,
+        /de[ \t]+doeltaal[ \t]+is(?=[ \t]*:)/,
         /de[ \t]+ontologie[ \t]+is\b|de[ \t]+kennisbank\b/,
         /(?:vraag|scenario|section|regel)(?=[ \t]+\S[^:\n]*:)/,
       ].map((part) => part.source).join('|');
@@ -297,13 +300,17 @@
         /als|en|of|waar|welke?|wie|wat|wanneer|ja|nee/,
       ].map((part) => part.source).join('|');
 
-      function sentenceTokens(sections, words, sectionEnds) {
+      function sentenceTokens(sections, words, sectionEnds, locale = null) {
+        const number = locale
+          ? /(?<number>^[ \t]*\d+(?:\.\d+)*\.(?=[ \t]*\p{L})|-?(?:\d{1,3}(?:\.\d{3})+|\d+)(?:,\d+)?(?:e[+-]?\d+)?(?![\p{L}\p{N}_]))/
+          : /(?<number>^[ \t]*\d+(?:\.\d+)*\.(?=[ \t]*\p{L})|-?(?:(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?(?![\p{L}\p{N}_]))/;
+        const isoDate = /\d{4}-\d{2}-\d{2}(?:[t:]\d{2}(?::\d{2}){1,2}(?:\.\d+)?(?:z|[+-]\d{2}:\d{2})?)?/;
+        const date = new RegExp(String.raw`(?<date>(?:${isoDate.source}${locale?.code === 'de' ? String.raw`|\d{2}\.\d{2}\.\d{4}` : ''})(?![\p{L}\p{N}_]))`);
         return new RegExp([
           /(?<comment>[%#][^\n]*|\/\*[\s\S]*?(?:\*\/|(?![\s\S])))/,
           /(?<string>"(?:[^"\\\n]|\\.)*"?|(?!(?<=\S)'s(?![\p{L}\p{N}_']))'(?:[^'\\\n]|\\.)*'?)/,
           /(?<name>(?:https?|ftp):\/\/\S*[^\s.,;:]|[a-z][\w-]*:[\p{L}\p{N}_](?:[\p{L}\p{N}_.-]*[\p{L}\p{N}_-])?)/,
-          /(?<date>\d{4}-\d{2}-\d{2}(?:[t:]\d{2}(?::\d{2}){1,2}(?:\.\d+)?(?:z|[+-]\d{2}:\d{2})?)?(?![\p{L}\p{N}_]))/,
-          /(?<number>^[ \t]*\d+(?:\.\d+)*\.(?=[ \t]*\p{L})|-?(?:(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?(?![\p{L}\p{N}_]))/,
+          date, number,
           /(?<variable>\*[\p{L}_][\p{L}\p{N}_'’\-]*(?:[ \t]+[\p{L}_][\p{L}\p{N}_'’\-]*)*\*)/,
           new RegExp(String.raw`(?<keyword>^[ \t]*(?:${sections})|(?:${words})(?![\p{L}\p{N}_]|[-'’][\p{L}\p{N}_])|(?:${sectionEnds.source})(?=[ \t]*:))`),
           /(?<operator>\\==|>=|=<|<=|==|!=|\\=|\/\/|[+*/^=<>-])/,
@@ -317,15 +324,36 @@
 
       const leTokens = sentenceTokens(leSections, leWords, /includes|states[ \t]+that|is/);
       const lnTokens = sentenceTokens(lnSections, lnWords, /bevat(?:[ \t]+deze[ \t]+(?:bronnen|scenario-bestanden))?|is/);
+      function syntaxPhrases(phrases, keys, space) {
+        return keys.flatMap((key) => phrases[key]).sort((a, b) => b.length - a.length)
+          .map((phrase) => phrase.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replaceAll("'", "['’]").replaceAll(' ', space)).join('|');
+      }
+
+      const localizedTokens = Object.fromEntries(Object.values(leLanguages).map((locale) => {
+        const { code, phrases } = locale;
+        const headers = syntaxPhrases(phrases, ['opener', 'templates', 'predicates', 'functions', 'prefixes', 'properties',
+          'constants', 'ontology'], '[ \\t]+');
+        const named = syntaxPhrases(phrases, ['kb', 'contract', 'rule', 'scenario', 'query', 'section'], '[ \\t]+');
+        const sections = `(?:${headers})(?=[ \\t]*:)|(?:${named})(?=[ \\t]+\\S[^:\\n]*:)`;
+        const control = syntaxPhrases(phrases, ['if', 'onlyIf', 'and', 'or', 'not', 'forAll', 'consequence', 'suchThat',
+          'either', 'any', 'all', 'atLeastOne', 'which', 'who', 'what', 'when', 'where', 'boolFalse', 'boolTrue'], '\\s+');
+        const aggregate = ['isThe', 'sum count average min max list', 'ofEach']
+          .map((keys) => `(?:${syntaxPhrases(phrases, keys.split(' '), '\\s+')})`).join('\\s+');
+        const words = `${aggregate}|${control}`;
+        const ends = new RegExp(syntaxPhrases(phrases, ['resources', 'scenarios', 'includes', 'states', 'is'], '[ \\t]+'));
+        return [code, sentenceTokens(sections, words, ends, locale)];
+      }));
       const tokenClasses = { comment: 't-comment', string: 't-string', number: 't-number', date: 't-number', variable: 't-var',
         keyword: 't-keyword', operator: 't-keyword', name: 't-iri', brace: 't-brace', punct: 't-punct' };
       // Coloring a very large document would stall typing; it is shown plain.
       const maxHighlighted = 200000;
 
-      function tokensForFile(name) {
+      function tokensForFile(name, text = '') {
         const filename = name.trim().toLowerCase();
-        if (filename.endsWith('.le')) return leTokens;
-        if (filename.endsWith('.ln')) return lnTokens;
+        if (filename.endsWith('.le')) {
+          const code = leLanguage(text);
+          return code === 'nl' ? lnTokens : localizedTokens[code] ?? leTokens;
+        }
         return filename.endsWith('.pl') ? plTokens : jsTokens;
       }
 
@@ -396,7 +424,7 @@
           if (pending.length) { textarea.value += pending.join(''); pending = []; }
           const text = textarea.value;
           const marked = markedLine === null ? null : lineRange(text, markedLine);
-          const coloring = text.length <= maxHighlighted ? tokens : null;
+          const coloring = text.length <= maxHighlighted ? (typeof tokens === 'function' ? tokens(text) : tokens) : null;
           // A trailing space keeps a final empty line as tall as the textarea's.
           if (marked !== null || coloring) {
             layer.innerHTML = highlight(text, marked, coloring) + ' ';
@@ -487,7 +515,7 @@
       function showSource() {
         const wasRestoring = restoring;
         restoring = true;
-        input.setValue(source.text, tokensForFile(source.name));
+        input.setValue(source.text, (text) => tokensForFile(source.name, text));
         byId('input-source').textContent = [source.name, ...(source.companions ?? []).map((file) => file.name)].join(' + ');
         byId('input-source').hidden = source.name === '-';
         const entry = exampleNamed(byId('examples').value);
@@ -527,10 +555,9 @@
         return /^[a-zA-Z0-9_./:=@%+-]+$/.test(value) ? value : "'" + value.replaceAll("'", "'\\''") + "'";
       }
 
-      // --tabling tables the recursive rules of Logical English and Logisch
-      // Nederlands; a Logic Script program states tabled(Name, Arity) itself.
+      // --tabling tables the recursive rules of Logical English; a Logic Script program states tabled(Name, Arity) itself.
       function tablingApplies() {
-        return /\.(le|ln)$/i.test(source.name);
+        return /\.le$/i.test(source.name);
       }
 
       function updateOptions() {
@@ -846,11 +873,11 @@
         const name = source.name.trim() || '-';
         const mode = byId('mode').value;
         const defaultOutput = mode === '' && !byId('goal').value.trim();
-        const answerFormat = defaultOutput ? name.match(/\.(le|ln|pl)$/i)?.[1].toLowerCase() : undefined;
+        const answerFormat = defaultOutput ? name.match(/\.(le|pl)$/i)?.[1].toLowerCase() : undefined;
         const jsonReport = byId('json').checked && ['--check-proof', '--prove-and-check'].includes(mode);
         const messages = byId('messages');
         outputName = args.includes('--proof') || args.includes('-p') ? 'proof.js' : 'output.js';
-        output.setValue('', jsonReport ? null : tokensForFile(answerFormat ? 'output.' + answerFormat : outputName));
+        output.setValue('', jsonReport ? null : tokensForFile(answerFormat ? 'output.' + answerFormat : outputName, source.text));
         input.markLine(null);
         messages.hidden = true;
         messages.textContent = '';

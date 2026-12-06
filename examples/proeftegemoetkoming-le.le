@@ -1,0 +1,49 @@
+% Een fictieve tegemoetkoming vult het inkomen aan tot een vaste grens.
+% Onder de grens volgen een positief oordeel en een exact bedrag, op de
+% grens is het bedrag nul. Gehele honderdsten van een eurocent voorkomen
+% afronding van de bedragen uit het proefgeval.
+
+de doeltaal is: prolog.
+
+de sjablonen zijn:
+    de inkomensgrens is *een grens* honderdsten van een eurocent,
+    *een dossier* heeft een inkomen van *een inkomen* honderdsten van een eurocent,
+    *een dossier* krijgt als oordeel *een oordeel*,
+    *een dossier* krijgt een tegemoetkoming van *een bedrag* honderdsten van een eurocent.
+
+de kennisbank proeftegemoetkoming bevat:
+
+% De fictieve grens is 200000 eurocent.
+de inkomensgrens is 20000000 honderdsten van een eurocent.
+
+een dossier krijgt als oordeel toegekend
+    als het dossier heeft een inkomen van een inkomen honderdsten van een eurocent
+    en de inkomensgrens is een grens honderdsten van een eurocent
+    en het inkomen < de grens.
+
+een dossier krijgt als oordeel afgewezen
+    als het dossier heeft een inkomen van een inkomen honderdsten van een eurocent
+    en de inkomensgrens is een grens honderdsten van een eurocent
+    en het inkomen >= de grens.
+
+% Nul is de ondergrens van het bedrag.
+een dossier krijgt een tegemoetkoming van een bedrag honderdsten van een eurocent
+    als het dossier heeft een inkomen van een inkomen honderdsten van een eurocent
+    en de inkomensgrens is een grens honderdsten van een eurocent
+    en het bedrag = max(0, de grens - het inkomen).
+
+scenario proefgevallen is:
+    proefaanvraag heeft een inkomen van 18765432 honderdsten van een eurocent.
+    grensgeval heeft een inkomen van 20000000 honderdsten van een eurocent.
+    oordeel verwacht antwoorden [
+        "proefaanvraag krijgt als oordeel toegekend",
+        "grensgeval krijgt als oordeel afgewezen"].
+    bedrag verwacht antwoorden [
+        "proefaanvraag krijgt een tegemoetkoming van 1234568 honderdsten van een eurocent",
+        "grensgeval krijgt een tegemoetkoming van 0 honderdsten van een eurocent"].
+
+vraag oordeel is:
+    welk dossier krijgt als oordeel welk oordeel.
+
+vraag bedrag is:
+    welk dossier krijgt een tegemoetkoming van welk bedrag honderdsten van een eurocent.

@@ -1,0 +1,50 @@
+% Treinen rijden in beide richtingen tussen Amsterdam, Brussel en Parijs, en
+% in één richting van Parijs naar Lyon en van Londen naar Parijs. Een stad
+% bereikt een andere stad met één trein, of door eerst een tussenstad te
+% bereiken van waar een trein verder rijdt. Het programma besluit welke
+% steden Amsterdam bereikt, Amsterdam zelf met een rondrit, en dat Londen de
+% enige stad is die Amsterdam niet bereikt. Toont recursie die zichzelf
+% eerst aanroept: de regel wordt een voorwaartse regel, zodat de cycli het
+% zoeken niet laten rondlopen.
+
+de doeltaal is: prolog.
+
+de sjablonen zijn:
+    *een stad* ligt aan het spoornet,
+    *een stad* heeft een trein naar *een stad*,
+    *een stad* bereikt *een stad*,
+    *een stad* is onbereikbaar vanuit amsterdam.
+
+de kennisbank treinen bevat:
+
+amsterdam ligt aan het spoornet.
+brussel ligt aan het spoornet.
+parijs ligt aan het spoornet.
+lyon ligt aan het spoornet.
+londen ligt aan het spoornet.
+
+amsterdam heeft een trein naar brussel.
+brussel heeft een trein naar amsterdam.
+brussel heeft een trein naar parijs.
+parijs heeft een trein naar brussel.
+parijs heeft een trein naar lyon.
+londen heeft een trein naar parijs.
+
+% Een reis is één trein, of een kortere reis en dan nog één trein.
+een stad bereikt een andere stad
+    als de stad heeft een trein naar de andere stad.
+
+een stad bereikt een andere stad
+    als de stad bereikt een tussenstad
+    en de tussenstad heeft een trein naar de andere stad.
+
+% Een ontkenning vraagt naar alle steden die Amsterdam bereikt.
+een stad is onbereikbaar vanuit amsterdam
+    als de stad ligt aan het spoornet
+    en het is niet zo dat amsterdam bereikt de stad.
+
+vraag bereikbaar is:
+    amsterdam bereikt welke stad.
+
+vraag onbereikbaar is:
+    welke stad is onbereikbaar vanuit amsterdam.

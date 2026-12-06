@@ -1,0 +1,203 @@
+% Een proefregister bevestigt dat een beschikking afwezig is en laat de
+% huur van de aanvrager en partner open. De uitkomsten noemen de ontbrekende
+% gegevens. Onwaar beslist een conjunctie en waar beslist een disjunctie,
+% ook als de huur onbekend is. Een ingevuld dossier toont de overige antwoorden.
+
+de doeltaal is: prolog.
+
+de sjablonen zijn:
+    *een dossier* staat in het proefregister,
+    *een veld* is een veld van het proefregister,
+    *een dossier* heeft in het proefregister voor *een veld* het bedrag *een bedrag*,
+    *een dossier* heeft in het proefregister voor *een veld* de code *een code*,
+    *een dossier* heeft in het proefregister *een veld* als afwezig,
+    *een dossier* heeft voor *een veld* de registerstatus *een status*,
+    *een uitkomst* vereist *een veld*,
+    *een uitkomst* vergelijkt de huur met de partnercode,
+    *een uitkomst* combineert huur-hoog via *een bewerking* met *een toets*,
+    *een dossier* heeft voor de toets *een toets* de waarheid *een waarde*,
+    bij *een bewerking* beslist de rechterwaarde *een waarde* de uitkomst,
+    bij *een bewerking* laat de rechterwaarde *een waarde* de huurtoets beslissen,
+    *een dossier* mist voor *een uitkomst* het gegeven *een veld*,
+    *een dossier* krijgt voor *een uitkomst* de waarde *een waarde*.
+
+de kennisbank proefregister bevat:
+
+huur is een veld van het proefregister.
+partnerhuur is een veld van het proefregister.
+partnercode is een veld van het proefregister.
+beschikking is een veld van het proefregister.
+
+% Afwezig is een verklaring van het register. Onbekend is een open veld.
+een dossier heeft voor een veld de registerstatus afwezig
+    als het dossier heeft in het proefregister het veld als afwezig.
+
+een dossier heeft voor een veld de registerstatus bekend
+    als het dossier heeft in het proefregister voor het veld het bedrag een bedrag.
+
+een dossier heeft voor een veld de registerstatus bekend
+    als het dossier heeft in het proefregister voor het veld de code een code.
+
+een dossier heeft voor een veld de registerstatus onbekend
+    als het dossier staat in het proefregister
+    en het veld is een veld van het proefregister
+    en het is niet zo dat het dossier heeft voor het veld de registerstatus bekend
+    en het is niet zo dat het dossier heeft voor het veld de registerstatus afwezig.
+
+% De drie vergelijkingen gebruiken een lijst met één getal en één met een code.
+lijsten-gelijk vergelijkt de huur met de partnercode.
+lijst-in-lijsten vergelijkt de huur met de partnercode.
+verzamelingen-gelijk vergelijkt de huur met de partnercode.
+
+een uitkomst vereist huur
+    als de uitkomst vergelijkt de huur met de partnercode.
+
+een uitkomst vereist partnercode
+    als de uitkomst vergelijkt de huur met de partnercode.
+
+huur-hoog vereist huur.
+verhoogde-huur vereist huur.
+niet-hoog vereist huur.
+huurklasse vereist huur.
+huur-gelijk-aan-partner vereist huur.
+huur-gelijk-aan-partner vereist partnerhuur.
+
+een dossier mist voor een uitkomst het gegeven een veld
+    als de uitkomst vereist het veld
+    en het dossier heeft voor het veld de registerstatus onbekend.
+
+een dossier krijgt voor huur-hoog de waarde "waar"
+    als het dossier heeft in het proefregister voor huur het bedrag een huur
+    en de huur > 500.
+
+een dossier krijgt voor huur-hoog de waarde onwaar
+    als het dossier heeft in het proefregister voor huur het bedrag een huur
+    en de huur <= 500.
+
+een dossier krijgt voor verhoogde-huur de waarde een verhoogd-bedrag
+    als het dossier heeft in het proefregister voor huur het bedrag een huur
+    en het verhoogd-bedrag = de huur + 100.
+
+een dossier krijgt voor niet-hoog de waarde "waar"
+    als het dossier krijgt voor huur-hoog de waarde onwaar.
+
+een dossier krijgt voor niet-hoog de waarde onwaar
+    als het dossier krijgt voor huur-hoog de waarde "waar".
+
+een dossier krijgt voor huurklasse de waarde hoog
+    als het dossier krijgt voor huur-hoog de waarde "waar".
+
+een dossier krijgt voor huurklasse de waarde laag
+    als het dossier krijgt voor huur-hoog de waarde onwaar.
+
+% De proef vergelijkt de bekende dossiernaam met zichzelf. Een beslissende
+% rechterwaarde kan het antwoord geven zonder de huur te raadplegen.
+hoog-en-bekend combineert huur-hoog via conjunctie met zelfgelijk.
+hoog-en-onwaar combineert huur-hoog via conjunctie met zelfongelijk.
+hoog-of-onbekend combineert huur-hoog via disjunctie met zelfongelijk.
+hoog-of-waar combineert huur-hoog via disjunctie met zelfgelijk.
+
+een dossier heeft voor de toets zelfgelijk de waarheid "waar"
+    als het dossier staat in het proefregister
+    en het dossier is gelijk aan het dossier.
+
+een dossier heeft voor de toets zelfongelijk de waarheid onwaar
+    als het dossier staat in het proefregister
+    en het dossier is gelijk aan het dossier.
+
+bij conjunctie beslist de rechterwaarde onwaar de uitkomst.
+bij disjunctie beslist de rechterwaarde "waar" de uitkomst.
+bij conjunctie laat de rechterwaarde "waar" de huurtoets beslissen.
+bij disjunctie laat de rechterwaarde onwaar de huurtoets beslissen.
+
+een dossier krijgt voor een uitkomst de waarde een waarde
+    als de uitkomst combineert huur-hoog via een bewerking met een toets
+    en het dossier heeft voor de toets de toets de waarheid de waarde
+    en bij de bewerking beslist de rechterwaarde de waarde de uitkomst.
+
+een dossier krijgt voor een uitkomst de waarde een waarde
+    als de uitkomst combineert huur-hoog via een bewerking met een toets
+    en het dossier heeft voor de toets de toets de waarheid een rechterwaarde
+    en bij de bewerking laat de rechterwaarde de rechterwaarde de huurtoets beslissen
+    en het dossier krijgt voor huur-hoog de waarde de waarde.
+
+een dossier mist voor een uitkomst het gegeven huur
+    als de uitkomst combineert huur-hoog via een bewerking met een toets
+    en het dossier heeft voor de toets de toets de waarheid een rechterwaarde
+    en bij de bewerking laat de rechterwaarde de rechterwaarde de huurtoets beslissen
+    en het dossier heeft voor huur de registerstatus onbekend.
+
+een dossier krijgt voor huur-gelijk-aan-partner de waarde "waar"
+    als het dossier heeft in het proefregister voor huur het bedrag een huur
+    en het dossier heeft in het proefregister voor partnerhuur het bedrag de huur.
+
+een dossier krijgt voor huur-gelijk-aan-partner de waarde onwaar
+    als het dossier heeft in het proefregister voor huur het bedrag een huur
+    en het dossier heeft in het proefregister voor partnerhuur het bedrag een partnerhuur
+    en de huur verschilt van de partnerhuur.
+
+een dossier krijgt voor een uitkomst de waarde onwaar
+    als de uitkomst vergelijkt de huur met de partnercode
+    en het dossier heeft in het proefregister voor huur het bedrag een huur
+    en het dossier heeft in het proefregister voor partnercode de code een code
+    en de huur verschilt van de code.
+
+scenario open-velden is:
+    open-dossier staat in het proefregister.
+    open-dossier heeft in het proefregister voor partnercode de code partner-A.
+    open-dossier heeft in het proefregister beschikking als afwezig.
+    registerstatus verwacht antwoorden [
+        "open-dossier heeft voor huur de registerstatus onbekend",
+        "open-dossier heeft voor partnerhuur de registerstatus onbekend",
+        "open-dossier heeft voor partnercode de registerstatus bekend",
+        "open-dossier heeft voor beschikking de registerstatus afwezig"].
+    waarden verwacht antwoorden [
+        "open-dossier krijgt voor hoog-en-onwaar de waarde onwaar",
+        "open-dossier krijgt voor hoog-of-waar de waarde waar"].
+    ontbrekend verwacht antwoorden [
+        "open-dossier mist voor huur-hoog het gegeven huur",
+        "open-dossier mist voor verhoogde-huur het gegeven huur",
+        "open-dossier mist voor niet-hoog het gegeven huur",
+        "open-dossier mist voor huurklasse het gegeven huur",
+        "open-dossier mist voor hoog-en-bekend het gegeven huur",
+        "open-dossier mist voor hoog-of-onbekend het gegeven huur",
+        "open-dossier mist voor huur-gelijk-aan-partner het gegeven huur",
+        "open-dossier mist voor huur-gelijk-aan-partner het gegeven partnerhuur",
+        "open-dossier mist voor lijsten-gelijk het gegeven huur",
+        "open-dossier mist voor lijst-in-lijsten het gegeven huur",
+        "open-dossier mist voor verzamelingen-gelijk het gegeven huur"].
+
+scenario ingevulde-velden is:
+    ingevuld-dossier staat in het proefregister.
+    ingevuld-dossier heeft in het proefregister voor huur het bedrag 650.
+    ingevuld-dossier heeft in het proefregister voor partnerhuur het bedrag 650.
+    ingevuld-dossier heeft in het proefregister voor partnercode de code partner-A.
+    ingevuld-dossier heeft in het proefregister beschikking als afwezig.
+    registerstatus verwacht antwoorden [
+        "ingevuld-dossier heeft voor huur de registerstatus bekend",
+        "ingevuld-dossier heeft voor partnerhuur de registerstatus bekend",
+        "ingevuld-dossier heeft voor partnercode de registerstatus bekend",
+        "ingevuld-dossier heeft voor beschikking de registerstatus afwezig"].
+    waarden verwacht antwoorden [
+        "ingevuld-dossier krijgt voor huur-hoog de waarde waar",
+        "ingevuld-dossier krijgt voor verhoogde-huur de waarde 750",
+        "ingevuld-dossier krijgt voor niet-hoog de waarde onwaar",
+        "ingevuld-dossier krijgt voor huurklasse de waarde hoog",
+        "ingevuld-dossier krijgt voor hoog-en-bekend de waarde waar",
+        "ingevuld-dossier krijgt voor hoog-en-onwaar de waarde onwaar",
+        "ingevuld-dossier krijgt voor hoog-of-onbekend de waarde waar",
+        "ingevuld-dossier krijgt voor hoog-of-waar de waarde waar",
+        "ingevuld-dossier krijgt voor huur-gelijk-aan-partner de waarde waar",
+        "ingevuld-dossier krijgt voor lijsten-gelijk de waarde onwaar",
+        "ingevuld-dossier krijgt voor lijst-in-lijsten de waarde onwaar",
+        "ingevuld-dossier krijgt voor verzamelingen-gelijk de waarde onwaar"].
+    ontbrekend verwacht antwoorden [].
+
+vraag registerstatus is:
+    welk dossier heeft voor welk veld de registerstatus welke status.
+
+vraag waarden is:
+    welk dossier krijgt voor welke uitkomst de waarde welke waarde.
+
+vraag ontbrekend is:
+    welk dossier mist voor welke uitkomst het gegeven welk veld.

@@ -1,0 +1,21 @@
+% I collegamenti diretti e una regola ricorsiva mostrano che dal Nord si raggiungono il Centro e il Sud.
+% Leonhard Euler (1741)
+
+il linguaggio obiettivo è: prolog.
+
+i modelli sono:
+    *un luogo* ha un collegamento diretto con *un luogo*.
+    *un luogo* può raggiungere *un luogo*.
+
+la base di conoscenza esempio include:
+    un luogo A può raggiungere un luogo B
+        se A ha un collegamento diretto con B.
+    un luogo A può raggiungere un luogo C
+        se A ha un collegamento diretto con B
+        e B può raggiungere C.
+
+    Nord ha un collegamento diretto con Centro.
+    Centro ha un collegamento diretto con Sud.
+    Ovest ha un collegamento diretto con Sud.
+
+interrogazione destinazioni è: Nord può raggiungere quale luogo.
