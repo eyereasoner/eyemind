@@ -223,10 +223,13 @@ a person has some parent as parent
 concludes `has_as_parent(P, le:some('some', 'parent', N, [P]))` for each `P`
 that is human. In conditions and queries `some` reads as `a`. Each language
 has its own words for `some` ([languages](https://eyereasoner.github.io/eyemind/LE-LANGUAGES)).
-LE2 reads `some` in a fact as it reads `a`; eyemind departs from it here, as
+LE2 reads `some` in a fact or a conclusion as it reads `a`, for each value,
+warns about every fact that has a variable, and recommends not writing `some`
+there ([LE2 language reference, 6.3](https://le2.logicalcontracts.com/docs/user/reference/language#63-a-variable-in-a-fact-each-not-one)). eyemind departs from it here, as
 [LogicalEnglish issue 45](https://github.com/LogicalContractsOrg/LogicalEnglish/issues/45)
-discusses, and the one Logical English 2 example whose expected answer rests on
-that reading is counted as a known difference.
+discusses. The two agree on `a` and `an`, and on `some` in conditions and
+queries, and a program that names its individuals has the same answers in
+both.
 
 `Head only if Body.` makes Body necessary for Head, as in LE2: it concludes the
 opposite of Head, the template's `; opposite` wording or else an internal

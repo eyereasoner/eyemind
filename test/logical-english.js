@@ -15,11 +15,6 @@ export const LE_PATH = 'examples/moreExamples';
 // Files whose upstream text eyemind reads differently, and why. A listed file
 // that passes fails the run, so that the list stays current.
 export const KNOWN = {
-  // Its scenario states "some non-aggressive attitude" in two facts and
-  // expects them to join; eyemind reads each "some" in a fact as its own
-  // witness (LE-SPEC, Facts and rules), so the expected answer does not
-  // follow. LogicalContractsOrg/LogicalEnglish issue 45 asks which is right.
-  'collections/logical-thinking-talk/leniency.le': '"some" in a fact is existential',
 };
 
 const UNSUPPORTED = /not supported|unstratified negation/;

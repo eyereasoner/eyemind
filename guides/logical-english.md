@@ -247,9 +247,11 @@ the knowledge base demo includes:
 parent. The answers check like any other. Each language has its word for
 *some*: `enig` or `enige`, `algum` or `alguma`, `algún` or `alguna`,
 `quelque`, `qualche`, and `irgendein`, `irgendeine` or `einige`. Logical
-English 2 reads `some` in a fact as it reads `a`, and eyemind departs from it
-there, as [LogicalEnglish issue 45](https://github.com/LogicalContractsOrg/LogicalEnglish/issues/45)
-discusses.
+English 2 reads `some` in a fact as it reads `a`, warns about every fact with a
+variable, and recommends naming the individual instead
+([LE2 language reference, 6.3](https://le2.logicalcontracts.com/docs/user/reference/language#63-a-variable-in-a-fact-each-not-one)). eyemind departs from it there, as
+[LogicalEnglish issue 45](https://github.com/LogicalContractsOrg/LogicalEnglish/issues/45)
+discusses; a program that names its individuals has the same answers in both.
 [Facts and rules](https://eyereasoner.github.io/eyemind/LE-SPEC#facts-and-rules)
 
 ## Data from the Web
