@@ -104,6 +104,7 @@ een zin waarvoor de compiler geen sjabloon vindt.
 | --- | --- |
 | `een dossier`, `elk dossier`, `elke score`, `welk dossier`, `welke score` | Introduceert een variabele. Dezelfde woordgroep verwijst binnen de clausule naar dezelfde variabele. |
 | `het dossier`, `de score` | Verwijst naar de variabele met die naam. Een bepaalde woordgroep zonder zo’n variabele is een naam, zoals `de blauwe kaart`. |
+| `dossier` zonder lidwoord | Verwijst naar een variabele als de spelling overeenkomt met de introductie, inclusief hoofdletters en kleine letters. Spaties en underscores zijn uitwisselbaar in variabelenamen. |
 | `een dossier D`, daarna `D` | Geeft de variabele een naam die ook op zichzelf bruikbaar is. Een losse hoofdletter, eventueel met cijfers, kan zelf een variabele zijn in een regel of vraag. |
 | `*een dossier*`, daarna `*het dossier*` | Schrijft een variabele expliciet met asterisken. De vorm werkt overal waar een waarde past, ook in een vergelijking of formule, zoals `*de score* * 2 > 5`. |
 | `wat`, `wie`, `wanneer`, `waar`, `welk`, `welke` | Introduceert op zichzelf een variabele. |

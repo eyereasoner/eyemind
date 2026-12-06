@@ -79,6 +79,7 @@ query q is: which person is accused of which crime.`), /not as expected/);
     for (const rule of [
       'a person is a grandparent of an other person if the person is a parent of a third person and the third person is a parent of the other person.',
       'a person X is a grandparent of a person Y if X is a parent of a person Z and Z is a parent of Y.',
+      'a person PERSON is a grandparent of a person if PERSON is a parent of a third person and the third person is a parent of the person.',
       'X is a grandparent of Y if X is a parent of Z and Z is a parent of Y.',
     ]) {
       assert.deepEqual(sentences(document(templates, `${rule}\n${facts}`, 'which person is a grandparent of which other person.')), ['ann is a grandparent of cid.'], rule);
@@ -88,6 +89,25 @@ query q is: which person is accused of which crime.`), /not as expected/);
     assert.deepEqual(sentences(named), ['ann is happy.']);
     const acronym = document('*a person* pays *a tax*, *a person* is taxed.', 'a person is taxed if the person pays GST.\nann pays GST.\nbob pays VAT.', 'which person is taxed.');
     assert.deepEqual(sentences(acronym), ['ann is taxed.']);
+  },
+
+  'an unadorned name keeps its case when a variable has the same words'() {
+    const text = `the target language is: prolog.
+the templates are:
+    *a thing* is a kind of *a class*,
+    *a thing* likes cats,
+    *a thing* likes dogs.
+the knowledge base persons includes:
+    a person is a kind of CatPerson
+    if the person is a kind of Person
+    and the person likes cats.
+scenario alice is:
+    Alice is a kind of Person.
+    Alice likes cats.
+query catperson is: which person is a kind of CatPerson.`;
+    const expected = '% query catperson with scenario alice\nAlice is a kind of CatPerson.\n';
+    assert.equal(output(text), expected);
+    assert.equal(output(text.replaceAll('the person', 'the PERSON')), expected);
   },
 
   'a "that" place holds a sentence, and templates with "that" are tried first'() {

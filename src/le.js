@@ -394,7 +394,7 @@ function sameWord(token, part) {
 // Alone, before any phrase introduces it, only a capital letter with
 // possibly digits is a variable: LE1 programs use acronyms such as GST and
 // CET as names.
-const key = (words) => words.map((t) => t.text.toLowerCase()).join(' ').replaceAll('_', ' ');
+const spelling = (words) => words.map((t) => t.text).join(' ').replaceAll('_', ' ');
 const ID = /^(?:[A-Z][0-9]*|(?!UK$)[A-Z][A-Z0-9_]{1,5})$/;
 const BARE_ID = /^[A-Z][0-9]*$/;
 
@@ -422,10 +422,17 @@ class Scope {
   // A name's underscores are spaces, as LE2 reads them: the phrase
   // "Sales Associates" refers to "a Sales_Associates".
   find(words, definite = null) {
-    const variable = this.names.get(key(words)) ??
+    const variable = this.names.get(spelling(words).toLowerCase()) ??
       (words.length === 1 ? this.names.get(`#${words[0].text}`) : undefined);
     if (variable && definite) this.definites.push([variable, definite]);
     return variable;
+  }
+
+  // Without an article, preserve case so a name such as Person can stand
+  // alongside the variable introduced by "a person".
+  findBare(words) {
+    const id = words.length === 1 ? this.names.get(`#${words[0].text}`) : undefined;
+    return id ?? this.names.get(`=${spelling(words)}`);
   }
 
   introduce(words, article = null) {
@@ -442,7 +449,9 @@ class Scope {
     this.used.add(name);
     const variable = new Var(name);
     this.variableWording?.set(variable, { id, noun: phrase(words), article });
-    this.names.set(key(words), variable);
+    const spelled = spelling(words);
+    this.names.set(spelled.toLowerCase(), variable);
+    this.names.set(`=${spelled}`, variable);
     if (id) this.names.set(`#${id}`, variable);
     return variable;
   }
@@ -541,7 +550,7 @@ class Compiler {
       if (constant !== undefined) return constant;
       return this.call(tokens, scope) ?? joined([head, ...rest.map((t) => t.text)]);
     }
-    const found = scope.find(tokens);
+    const found = scope.findBare(tokens);
     if (found) return this.mark(scope, found, at, tokens.length);
     if (constant !== undefined) return constant;
     if (tokens.length === 1 && first.kind === 'word') {
@@ -566,9 +575,9 @@ class Compiler {
   expression(tokens, scope) {
     // In a formula, ET-P is ET - P when its parts are variables.
     tokens = tokens.flatMap((t) => {
-      if (t.kind !== 'word' || !t.text.includes('-') || scope.find([t])) return [t];
+      if (t.kind !== 'word' || !t.text.includes('-') || scope.findBare([t])) return [t];
       const parts = t.text.split('-').map((text) => ({ ...t, text }));
-      if (!parts.every((part) => scope.find([part]))) return [t];
+      if (!parts.every((part) => scope.findBare([part]))) return [t];
       return parts.flatMap((part, i) => i ? [{ ...t, text: '-', kind: 'punct' }, part] : [part]);
     });
     const level = depths(tokens);

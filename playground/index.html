@@ -285,21 +285,38 @@
         /is\s+the\s+(?:sum|count|average|min|minimum|max|maximum|list)\s+of\s+each|is\s+a\s+collection\s+of/,
         /if|and|or|either|where|which|who|what|when|true|false/,
       ].map((part) => part.source).join('|');
-      const leTokens = new RegExp([
-        /(?<comment>[%#][^\n]*|\/\*[\s\S]*?(?:\*\/|(?![\s\S])))/,
-        /(?<string>"(?:[^"\\\n]|\\.)*"?|(?!(?<=\S)'s(?![\p{L}\p{N}_']))'(?:[^'\\\n]|\\.)*'?)/,
-        /(?<name>(?:https?|ftp):\/\/\S*[^\s.,;:]|[a-z][\w-]*:[\p{L}\p{N}_](?:[\p{L}\p{N}_.-]*[\p{L}\p{N}_-])?)/,
-        /(?<date>\d{4}-\d{2}-\d{2}(?:[t:]\d{2}(?::\d{2}){1,2}(?:\.\d+)?(?:z|[+-]\d{2}:\d{2})?)?(?![\p{L}\p{N}_]))/,
-        /(?<number>^[ \t]*\d+(?:\.\d+)*\.(?=[ \t]*\p{L})|-?(?:(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?(?![\p{L}\p{N}_]))/,
-        /(?<variable>\*[\p{L}_][\p{L}\p{N}_'’\-]*(?:[ \t]+[\p{L}_][\p{L}\p{N}_'’\-]*)*\*)/,
-        new RegExp(String.raw`(?<keyword>^[ \t]*(?:${leSections})|(?:${leWords})(?![\p{L}\p{N}_]|[-'’][\p{L}\p{N}_])|(?:includes|states[ \t]+that|is)(?=[ \t]*:))`),
-        /(?<operator>\\==|>=|=<|<=|==|!=|\\=|\/\/|[+*/^=<>-])/,
-        /(?<brace>[[\]{}()])/,
-        /(?<punct>[.,;:])/,
-        // Consume names and prose whole, so their hyphens and apostrophes
-        // cannot start operators, keywords or strings.
-        /(?<plain>(?:\p{N}+\p{L}|[\p{L}_])[\p{L}\p{N}_]*(?:[-'’][\p{L}\p{N}_]+)*|['’]s(?![\p{L}\p{N}_]))/,
-      ].map((part) => part.source).join('|'), 'gimu');
+      const lnSections = [
+        /de[ \t]+(?:sjablonen|predicaten|functies|prefixen|rdf-eigenschappen|constanten)[ \t]+zijn(?=[ \t]*:)/,
+        /de[ \t]+ontologie[ \t]+is\b|de[ \t]+kennisbank\b/,
+        /(?:vraag|scenario|section|regel)(?=[ \t]+\S[^:\n]*:)/,
+      ].map((part) => part.source).join('|');
+      const lnWords = [
+        /het\s+is\s+niet\s+zo\s+dat|voor\s+alle\s+gevallen\s+waarin|geldt\s+dat|alleen\s+als/,
+        /waarvoor|zoals\s+vermeld\s+in|volgens|minstens\s+één\s+van|alle\s+volgende/,
+        /is\s+(?:de|het)\s+(?:som|aantal|gemiddelde|minimum|maximum|lijst)\s+van\s+elke?/,
+        /als|en|of|waar|welke?|wie|wat|wanneer|ja|nee/,
+      ].map((part) => part.source).join('|');
+
+      function sentenceTokens(sections, words, sectionEnds) {
+        return new RegExp([
+          /(?<comment>[%#][^\n]*|\/\*[\s\S]*?(?:\*\/|(?![\s\S])))/,
+          /(?<string>"(?:[^"\\\n]|\\.)*"?|(?!(?<=\S)'s(?![\p{L}\p{N}_']))'(?:[^'\\\n]|\\.)*'?)/,
+          /(?<name>(?:https?|ftp):\/\/\S*[^\s.,;:]|[a-z][\w-]*:[\p{L}\p{N}_](?:[\p{L}\p{N}_.-]*[\p{L}\p{N}_-])?)/,
+          /(?<date>\d{4}-\d{2}-\d{2}(?:[t:]\d{2}(?::\d{2}){1,2}(?:\.\d+)?(?:z|[+-]\d{2}:\d{2})?)?(?![\p{L}\p{N}_]))/,
+          /(?<number>^[ \t]*\d+(?:\.\d+)*\.(?=[ \t]*\p{L})|-?(?:(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?(?![\p{L}\p{N}_]))/,
+          /(?<variable>\*[\p{L}_][\p{L}\p{N}_'’\-]*(?:[ \t]+[\p{L}_][\p{L}\p{N}_'’\-]*)*\*)/,
+          new RegExp(String.raw`(?<keyword>^[ \t]*(?:${sections})|(?:${words})(?![\p{L}\p{N}_]|[-'’][\p{L}\p{N}_])|(?:${sectionEnds.source})(?=[ \t]*:))`),
+          /(?<operator>\\==|>=|=<|<=|==|!=|\\=|\/\/|[+*/^=<>-])/,
+          /(?<brace>[[\]{}()])/,
+          /(?<punct>[.,;:])/,
+          // Consume names and prose whole, so their hyphens and apostrophes
+          // cannot start operators, keywords or strings.
+          /(?<plain>(?:\p{N}+\p{L}|[\p{L}_])[\p{L}\p{N}_]*(?:[-'’][\p{L}\p{N}_]+)*|['’]s(?![\p{L}\p{N}_]))/,
+        ].map((part) => part.source).join('|'), 'gimu');
+      }
+
+      const leTokens = sentenceTokens(leSections, leWords, /includes|states[ \t]+that|is/);
+      const lnTokens = sentenceTokens(lnSections, lnWords, /bevat(?:[ \t]+deze[ \t]+(?:bronnen|scenario-bestanden))?|is/);
       const tokenClasses = { comment: 't-comment', string: 't-string', number: 't-number', date: 't-number', variable: 't-var',
         keyword: 't-keyword', operator: 't-keyword', name: 't-iri', brace: 't-brace', punct: 't-punct' };
       // Coloring a very large document would stall typing; it is shown plain.
@@ -307,7 +324,9 @@
 
       function tokensForFile(name) {
         const filename = name.trim().toLowerCase();
-        return filename.endsWith('.le') ? leTokens : filename.endsWith('.pl') ? plTokens : jsTokens;
+        if (filename.endsWith('.le')) return leTokens;
+        if (filename.endsWith('.ln')) return lnTokens;
+        return filename.endsWith('.pl') ? plTokens : jsTokens;
       }
 
       function escapeHtml(text) {

@@ -86,7 +86,8 @@ source-scoped proof (see Negation).
 
 Sentences end with a full stop followed by white space or the end of the file;
 a sentence can span lines. `%` or `#` starts a comment through the end of the
-line, and `/* ... */` is a block comment. Words are compared without case.
+line, and `/* ... */` is a block comment. Section and template words are
+compared without case.
 
 A token is a word (letters, digits and underscores, joined by hyphens or
 apostrophes, as in `JE-201` and `don't`), a final `'s` as a word of its own, a
@@ -157,6 +158,10 @@ The tokens in a place are a term:
   refers to it: `the person`, `the other person`. A definite phrase that refers
   to no variable is a name, written with its article: `the UK`, `the white
   rabbit`. This follows LE2; the same phrase names the same thing everywhere.
+- Variable phrases with an article are compared without case. Without an
+  article, the words must match the spelling of the introduction, including
+  capitalization. Spaces and underscores are interchangeable in variable
+  phrases.
 - A phrase whose last word is an id names its variable by the id: `a person X`
   is the variable `X`, and `X` alone then refers to it. An id is one capital
   letter with optional digits, or a word of at most six capitals and digits

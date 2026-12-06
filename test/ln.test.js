@@ -30,6 +30,22 @@ vraag q is:
     assert.match(explainLe(loaded, result.proof), /omdat Zoë heeft een score van 3\n    en 3 >= 3/);
   },
 
+  'Dutch names without an article keep their capitalization beside variable phrases'() {
+    const loaded = compileLn([[`de sjablonen zijn:
+    *een zaak* behoort tot *een klasse*.
+    *een zaak* houdt van katten.
+de kennisbank personen bevat:
+    een persoon behoort tot Kattenliefhebber
+        als de persoon behoort tot Persoon
+        en de persoon houdt van katten.
+scenario alice is:
+    Alice behoort tot Persoon.
+    Alice houdt van katten.
+vraag liefhebbers is: welke persoon behoort tot Kattenliefhebber.`, 'katten.ln']]);
+    assert.equal(writeLe(run(loaded.program), loaded),
+      '% vraag liefhebbers bij scenario alice\nAlice behoort tot Kattenliefhebber.\n');
+  },
+
   'Dutch conditions, aggregates and values retain their spelling in answers'() {
     const loaded = compileLn([[`de sjablonen zijn:
     *een item* heeft een score van *een score*.

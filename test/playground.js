@@ -375,6 +375,51 @@ query names is:
     }
   }],
 
+  ['the Logisch Nederlands editor colors headings, template places and rule phrases', async (page, base) => {
+    const p = driver(page);
+    const source = `% commentaar met als en *een zaak*
+# toelichting
+/* commentaar op
+   twee regels */
+DE SJABLONEN ZIJN:
+    *een dossier* heeft *een score*.
+de RDF-eigenschappen zijn:
+    *een dossier* heeft *een score* is ex:score.
+de kennisbank dossiers bevat:
+regel beoordeling:
+    een dossier is aanvaard ALS:
+1. het is niet zo dat dossier-Zoë ontbreekt.
+2. voor alle gevallen waarin het dossier een score heeft geldt dat de score >= 3.
+    een totaal is de som van elke score waarvoor het dossier de score heeft.
+scenario dossiers is:
+    dossier-Zoë heeft [2026-03-04, "ja", nee, 1,000.25].
+vraag scores is:
+    welk dossier heeft welke score.
+`;
+    for (const [width, mobile] of [[1280, false], [390, true]]) {
+      await p.open(`${base}#example=mobiliteitsdossiers-ln`, width, mobile);
+      await p.type('input', source);
+      const { text, tokens } = await page.evaluate(`(() => {
+        const layer = document.querySelector('.input-card .highlight');
+        return { text: layer.textContent, tokens: [...layer.querySelectorAll('span')].map((span) => [span.className, span.textContent]) };
+      })()`);
+      assert.equal(text, source + ' ');
+      for (const token of [
+        ['t-comment', '% commentaar met als en *een zaak*'], ['t-comment', '# toelichting'],
+        ['t-comment', '/* commentaar op\n   twee regels */'],
+        ['t-keyword', 'DE SJABLONEN ZIJN'], ['t-keyword', 'de RDF-eigenschappen zijn'],
+        ['t-keyword', 'de kennisbank'], ['t-keyword', 'bevat'], ['t-keyword', 'regel'],
+        ['t-keyword', 'scenario'], ['t-keyword', 'vraag'], ['t-keyword', 'ALS'],
+        ['t-keyword', 'het is niet zo dat'], ['t-keyword', 'voor alle gevallen waarin'], ['t-keyword', 'geldt dat'],
+        ['t-keyword', 'is de som van elke'], ['t-keyword', 'waarvoor'], ['t-keyword', 'welk'], ['t-keyword', 'welke'],
+        ['t-keyword', '>='], ['t-keyword', 'nee'], ['t-var', '*een dossier*'], ['t-var', '*een score*'],
+        ['t-string', '"ja"'], ['t-number', '2026-03-04'], ['t-number', '1,000.25'], ['t-number', '1.'],
+        ['t-iri', 'ex:score'], ['t-brace', '['], ['t-punct', '.'],
+      ]) assert.ok(tokens.some(([kind, text]) => kind === token[0] && text === token[1]), JSON.stringify(token));
+      assert.ok(!tokens.some(([, text]) => text === '-'));
+    }
+  }],
+
   ['Logical English examples download LE conclusions and keep JavaScript proofs', async (page, base) => {
     const p = driver(page);
     for (const name of ['socrates-le', 'british-citizenship-le', 'breach-notification-le', 'shortest-path-le', 'river-crossing-le']) {
@@ -473,6 +518,7 @@ query names is:
     assert.match(await p.status(), /^Done · exit 0/);
     const saved = readFileSync(new URL('../examples/output/mobiliteitsdossiers-ln.ln', import.meta.url), 'utf8');
     assert.equal(await p.output(), saved);
+    await p.until("document.querySelector('.output-card .t-comment')?.textContent.startsWith('% vraag')", 'LN answer coloring');
     await page.evaluate(`(() => {
       HTMLAnchorElement.prototype.click = function () { window.savedFilename = this.download; };
       document.getElementById('save-output').click();
