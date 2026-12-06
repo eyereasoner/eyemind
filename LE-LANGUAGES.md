@@ -164,8 +164,8 @@ betekenis van een gecompileerd programma ligt vast in de specificatie van
 Logic Script. [Logical English](https://eyereasoner.github.io/eyemind/LE-SPEC)
 · [Logic Script](https://eyereasoner.github.io/eyemind/LS-SPEC)
 
-Wie de taal wil leren aan de hand van één voorbeeld kan beginnen bij
-[De kunst van Logisch Nederlands](https://eyereasoner.github.io/eyemind/LN-BOOK).
+De Engelstalige gids [Logical English in seven languages](https://eyereasoner.github.io/eyemind/guides/logical-english)
+volgt ook een Nederlands voorbeeld, de mobiliteitsdossiers.
 
 - [Een eerste document](#een-eerste-document)
 - [Documenten en secties](#documenten-en-secties)

@@ -10,13 +10,36 @@ proof and Checker verifies it against that program.
 
 ## Reading and writing RDF
 
-eyemind reads and writes RDF 1.2 as Turtle, TriG, N-Triples, N-Quads,
-RDF/XML, JSON-LD 1.2 and Jelly, the binary RDF format of Protocol Buffers,
-each with its own grammar and without a library. RDF Message logs work in
-every one of these formats, NDJSON-LD included, and `--stream-messages`
-reasons over each message as it arrives, beside a background graph.
-Notation3 rules run over the same data.
-[RDF 1.2](https://eyereasoner.github.io/eyemind/#rdf-12) ·
+`.ttl`, `.trig`, `.nt`, `.nq`, `.rdf` (RDF/XML), `.jsonld` (JSON-LD) and
+`.jelly` (Jelly) files are read with the formats' own grammars, as data:
+their quads become `rdf(Subject, Predicate, Object, Graph)` facts.
+`--to turtle`, `trig`, `n-triples`, `n-quads`, `rdf-xml`, `json-ld` or `jelly`
+writes the conclusions back; Turtle, N-Triples and RDF/XML refuse named
+graphs, which they cannot hold, and JSON-LD refuses triple terms.
+[Jelly](https://w3id.org/jelly/) is a binary format of Protocol Buffers,
+read and written without a library: eyemind reads Jelly-RDF 1.2 (the column
+layout) and Jelly-RDF 1.0 and 1.1 (the row layout), and writes Jelly-RDF 1.2. JSON-LD follows the JSON-LD 1.2 draft of
+the Processing Algorithms and API, in the processing mode `json-ld-1.2`, or
+`json-ld-1.1` or `json-ld-1.0` through `parseRdf` of `eyemind/rdf`, which also
+takes `expandContext`, `rdfDirection` and `produceGeneralizedRdf`; a JSON-LD
+context that is not in the document is read from its file, or fetched as
+Notation3 documents are. JSON-LD keeps a base direction only with its
+`rdfDirection` option, as the specification has it. `writeRdf` writes
+expanded JSON-LD, with the `useNativeTypes`, `useRdfType` and
+`rdfDirection` options.
+
+| RDF 1.2 | eyemind term |
+| --- | --- |
+| IRI | `iri('https://example.org/bob')` |
+| Blank node | `bnode(Scope, Label)`, the scope naming the file |
+| `xsd:integer` with a canonical lexical form | an integer, `42`, exact at any size |
+| Other literal | `literal('1.50', datatype(Iri))`, or `literal('chat', lang('fr'))`, with an optional direction |
+| Triple term | `triple(S, P, O)` |
+| Default graph, named graph | `'default_graph'`, `iri(Name)` |
+
+RDF Message logs work in every one of these formats, NDJSON-LD included, and
+`--stream-messages` reasons over each message as it arrives, beside a
+background graph. Notation3 rules run over the same data.
 [RDF Messages and streaming](rdf-messages.md) ·
 [Notation3 rules](notation3.md)
 
@@ -32,8 +55,7 @@ Labs give queries and rules lists and maps as literals. SPARQL 1.2 RL runs
 rules written in SPARQL syntax. SHACL 1.2 validates data, with node
 expressions, SHACL-SPARQL, inference rules and UI ordering, and the RDF
 logic profiles add OWL 2 RL, SKOS and QUDT unit conversion.
-[SPARQL 1.2 queries](https://eyereasoner.github.io/eyemind/#sparql-12-queries) ·
-[SPARQL Update](https://eyereasoner.github.io/eyemind/#sparql-update) ·
+[SPARQL queries, Update and RL](sparql.md) ·
 [Reasoning over RDF](rdf-profiles.md)
 
 ## Every suite passes
@@ -49,7 +71,8 @@ writes EARL reports for the W3C suites, and `node tools/submit-reports.js`
 offers a release's reports to the W3C test repositories as pull requests,
 after asking.
 [Test report](https://github.com/eyereasoner/eyemind/blob/main/REPORT.md) ·
-[EARL reports](https://github.com/eyereasoner/eyemind/blob/main/reports/README.md)
+[EARL reports](https://github.com/eyereasoner/eyemind/blob/main/reports/README.md) ·
+[Jelly codec benchmark](https://github.com/eyereasoner/eyemind/blob/main/bench/README.md#jelly-codecs)
 
 ## One canonical form
 
@@ -60,8 +83,11 @@ canonical N-Quads under
 [RDF Dataset Canonicalization](https://www.w3.org/TR/rdf-canon/) (RDFC-1.0),
 with SHA-256 or SHA-384, and a dataset crafted to make the hashing explode
 stops at a work limit instead. N-Triples and N-Quads are written in their
-RDF 1.2 canonical form. eyemind also decides simple, RDF and RDFS entailment
-between graphs, with recognized datatypes: the premise is closed under the
-entailment patterns as a Logic Script program, and the conclusion's blank
-nodes are the variables of one rule.
-[RDF 1.2](https://eyereasoner.github.io/eyemind/#rdf-12)
+RDF 1.2 canonical form. `rdfEntails` of `eyemind/entailment` decides simple,
+RDF and RDFS entailment of [RDF 1.2 Semantics](https://www.w3.org/TR/rdf12-semantics/)
+with recognized datatypes: literals are read strictly, an ill-typed one makes
+its graph inconsistent, and literals with the same value are one term. The
+premise is closed under the entailment patterns as a Logic Script program,
+and the conclusion's blank nodes are the variables of one rule. `canonicalize`
+of `eyemind/rdfc` gives the canonical form.
+[Reading and writing RDF](#reading-and-writing-rdf)

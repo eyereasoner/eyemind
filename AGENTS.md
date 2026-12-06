@@ -216,15 +216,16 @@ goals, and keep error messages specific and user-facing text direct.
   pull request with a release's EARL reports in w3c/data-shapes and in w3c/rdf-tests, after asking. `npm test` reuses `.cache/` or creates it when incomplete;
   creating or refreshing it needs Git and network access. Never vendor the
   upstream suites into Git.
-- `README.md` (the guide: why eyemind, running, writing programs, proofs,
-  playground, CLI, library, development), served by Pages as the site root;
+- `README.md` (the essentials: why eyemind, running, a first program, the
+  inputs and their guides, proofs in brief, the playground, the command-line
+  and library interfaces, development), served by Pages as the site root;
+  the rest of the guidance lives in `guides/`;
   `LS-SPEC.md` (RFC-style specification: terms, programs, arithmetic,
   reasoning, canonical text, proof documents and proof checking).
 - `BOOK.md`, "The Art of eyemind": an illustrated introduction for a wide
   audience, with its cartoons as SVG files in `assets/book/`. `LE-BOOK.md`,
   "The Art of Logical English", its companion on Logical English, follows the
-  `consumer-withdrawal-le` example, with its cartoons in `assets/le-book/`;
-  `LN-BOOK.md`, "De kunst van Logisch Nederlands", does the same in Dutch, with `assets/ln-book/`.
+  `consumer-withdrawal-le` example, with its cartoons in `assets/le-book/`.
 - `guides/`: illustrated guides, one per topic, that describe eyemind as it is
   now, listed in `guides/README.md` with the date of their last update, the
   most recent first; it says how to write or update one. A guide's scene script
@@ -316,7 +317,7 @@ very large proofs; redirect them to a file and inspect focused parts.
 
 RDF data, N3, SPARQL 1.2 RL, SPARQL 1.2 queries, Logical English in its seven languages
 and Prolog are inputs of the command line, compiled to ordinary LS programs.
-They are implementation extensions described in README.md,
+They are implementation extensions described in the guides,
 outside the language and proof specification. For Logical English, the upstream
 implementations decide what is correct, and their examples that state
 `expects answers` show it: every `npm test` scores the cached Logical English 2

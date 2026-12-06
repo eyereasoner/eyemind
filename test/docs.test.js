@@ -74,7 +74,7 @@ export const tests = {
         Conformance: [`Logic Script ${link(path === '_layouts/default.html' ? 'playground/conformance' : 'conformance')}`,
           `Logical English ${link(path === '_layouts/default.html' ? 'playground/conformance?suite=le' : 'conformance?suite=le')}`,
           `Prolog ${link(path === '_layouts/default.html' ? 'playground/conformance?suite=pl' : 'conformance?suite=pl')}`],
-        Book: [`The Art of eyemind ${page('BOOK')}`, `The Art of Logical English ${page('LE-BOOK')}`, `De kunst van Logisch Nederlands ${page('LN-BOOK')}`],
+        Book: [`The Art of eyemind ${page('BOOK')}`, `The Art of Logical English ${page('LE-BOOK')}`],
       }, path);
       assert.match(document(path), /nav\.css/, path);
       assert.match(document(path), /nav\.js/, path);
@@ -91,11 +91,11 @@ export const tests = {
   },
 
   'documents link the guide, the specification and the decks through GitHub Pages'() {
-    for (const path of ['README.md', 'LS-SPEC.md', 'LE-SPEC.md', 'LE-LANGUAGES.md', 'PL-SPEC.md', 'LN-BOOK.md', 'conformance/README.md', 'le-conformance/README.md', 'pl-conformance/README.md', 'examples/README.md']) {
+    for (const path of ['README.md', 'LS-SPEC.md', 'LE-SPEC.md', 'LE-LANGUAGES.md', 'PL-SPEC.md', 'conformance/README.md', 'le-conformance/README.md', 'pl-conformance/README.md', 'examples/README.md']) {
       for (const [, target] of document(path).matchAll(/\]\(([^)#][^)]*)\)/g)) {
-        assert.doesNotMatch(target, /^(?!https?:)(?:.*\/)?(?:LS-SPEC|LE-SPEC|LE-LANGUAGES|PL-SPEC|LN-BOOK|SPEC|GUIDE)(?:\.md)?(?:#|$)|^(?!https?:).*\bdeck\//,
+        assert.doesNotMatch(target, /^(?!https?:)(?:.*\/)?(?:LS-SPEC|LE-SPEC|LE-LANGUAGES|PL-SPEC|SPEC|GUIDE)(?:\.md)?(?:#|$)|^(?!https?:).*\bdeck\//,
           `${path}: ${target} should be a https://eyereasoner.github.io/eyemind/ link`);
-        assert.doesNotMatch(target, /^https:\/\/github\.com\/eyereasoner\/eyemind\/(?:blob|tree)\/main\/(?:(?:LS-SPEC|LE-SPEC|LE-LANGUAGES|PL-SPEC|LN-BOOK|SPEC|GUIDE)\.md|conformance\/?$)/, `${path}: ${target}`);
+        assert.doesNotMatch(target, /^https:\/\/github\.com\/eyereasoner\/eyemind\/(?:blob|tree)\/main\/(?:(?:LS-SPEC|LE-SPEC|LE-LANGUAGES|PL-SPEC|SPEC|GUIDE)\.md|conformance\/?$)/, `${path}: ${target}`);
       }
     }
   },
@@ -111,7 +111,7 @@ export const tests = {
 
   'consecutive lines with inline comments align them in one column'() {
     // Every hand-written file: documents, sources, examples and the playground.
-    const sources = ['README.md', 'LS-SPEC.md', 'LE-SPEC.md', 'LE-LANGUAGES.md', 'PL-SPEC.md', 'AGENTS.md', 'BOOK.md', 'LE-BOOK.md', 'LN-BOOK.md',
+    const sources = ['README.md', 'LS-SPEC.md', 'LE-SPEC.md', 'LE-LANGUAGES.md', 'PL-SPEC.md', 'AGENTS.md', 'BOOK.md', 'LE-BOOK.md',
       ...['src', 'bin', 'tools', 'test', 'conformance', 'le-conformance', 'pl-conformance', 'bench', 'assets', 'playground', 'examples', 'examples/deck', 'guides', 'guides/cartoons']
         .flatMap((dir) => readdirSync(join(ROOT, dir)).filter((name) => /\.(m?js|md|html)$/.test(name)).map((name) => `${dir}/${name}`))
         .filter((path) => path !== 'src/qudt-catalog.js')];
@@ -133,7 +133,7 @@ export const tests = {
     }
   },
 
-  'the Dutch reference examples run and both Dutch documents link to their headings'() {
+  'the Dutch reference examples run and the Dutch reference links its headings'() {
     const [program, expected] = blocks('LE-LANGUAGES.md', '### Een eerste document', 'text');
     const loaded = compileLe([[program, 'loopscore.le']]);
     assert.equal(writeLe(run(loaded.program), loaded), expected);
@@ -147,33 +147,19 @@ export const tests = {
     const abductive = compileLe([[assuming, 'aannames.le']]);
     assert.equal(writeLe(run(abductive.program), abductive), assumed);
 
-    for (const path of ['LE-LANGUAGES.md', 'LN-BOOK.md']) {
-      const text = path === 'LE-LANGUAGES.md' ? document(path).split('## Logisch Nederlands\n')[1] : document(path);
-      const level = path === 'LE-LANGUAGES.md' ? /^### (.+)$/gm : /^## (.+)$/gm;
-      const headings = [...text.matchAll(level)].map(([, title]) => slug(title));
-      const links = [...text.matchAll(/\]\(#([^)]*)\)/g)].map(([, anchor]) => anchor);
-      assert.deepEqual(links, headings, path);
-    }
+    const text = document('LE-LANGUAGES.md').split('## Logisch Nederlands\n')[1];
+    const headings = [...text.matchAll(/^### (.+)$/gm)].map(([, title]) => slug(title));
+    const links = [...text.matchAll(/\]\(#([^)]*)\)/g)].map(([, anchor]) => anchor);
+    assert.deepEqual(links, headings);
   },
 
-  'the Dutch book follows the demo through a scenario edit and a checked explanation'() {
-    const path = 'LN-BOOK.md', demo = 'examples/mobiliteitsdossiers-le.le', source = document(demo);
-    const [scenario, added] = blocks(path, '## Een scenario als test', 'text');
-    assert.ok(source.includes(scenario));
-    const edited = source.replace(scenario, scenario.replace('    beoordeling verwacht', `    ${added}    beoordeling verwacht`));
-    const loaded = compileLe([[edited, demo]]);
-    const answers = writeLe(run(loaded.program), loaded);
-    assert.match(answers, /^dossier-Milan krijgt voor EU-handicaptenkaart het oordeel in aanmerking\.$/m);
-    assert.match(answers, /^% afwijking: beoordeling verwacht antwoorden \[.*dossier-Milan/m);
-    assert.match(answers, /^% afwijking: ontbrekende-scores verwacht antwoorden \[.*dossier-Milan/m);
-
-    const [explanation] = blocks(path, '## Lees de afleiding', 'text');
+  'the Dutch case of the Logical English guide quotes its rule and checked explanation'() {
+    const demo = 'examples/mobiliteitsdossiers-le.le';
+    const [rule, explanation] = blocks('guides/logical-english.md', '## A case in Dutch: mobility dossiers', 'text');
+    assert.ok(document(demo).includes(rule));
     const explained = cli(['--explain', demo]);
     assert.equal(explained.code, 0, explained.stderr);
     assert.ok(explained.stdout.includes(explanation));
-    for (const [, file] of document(path).matchAll(/!\[[^\]]+\]\((assets\/ln-book\/[^)]+)\)/g)) {
-      assert.ok(existsSync(join(ROOT, file)), file);
-    }
   },
 
   'the specification keeps implementation interfaces in the guide'() {
@@ -249,7 +235,7 @@ export const tests = {
   },
 
   'the guide proof and report are the socrates proof and report'() {
-    const [proof, report] = blocks('README.md', '## Proofs, and what checking one means');
+    const [proof, report] = blocks('guides/proofs.md', '## What a proof holds');
     assert.equal(proof, document('examples/proof/socrates.js'));
     assert.equal(report, document('examples/check/socrates.js'));
   },
@@ -260,20 +246,20 @@ export const tests = {
   },
 
   'the guide unused clauses are what --unused lists'() {
-    const [source] = blocks('README.md', '## Checking the translation');
-    const [listing] = blocks('README.md', '## Checking the translation', 'text');
+    const [source] = blocks('guides/proofs.md', '## Checking the translation');
+    const [listing] = blocks('guides/proofs.md', '## Checking the translation', 'text');
     assert.equal(cli(['--unused'], source).stdout, listing.split('\n').slice(1).join('\n'));
   },
 
   'the guide derives conjunction templates with local variables'() {
-    const [source] = blocks('README.md', '### Deriving rules');
+    const [source] = blocks('guides/logic-script.md', '## Deriving rules');
     const result = run(loadText(source), { proof: true });
     assert.deepEqual(result.answers, ["and(known('demo', 'a'), available('demo', 'a'))"]);
     assert.ok(result.proofReport.valid);
   },
 
   'the guide inspects a rule and preserves its shared variable'() {
-    const [source] = blocks('README.md', '### Inspecting rules');
+    const [source] = blocks('guides/logic-script.md', '## Inspecting rules');
     const result = run(loadText(source), { proof: true });
     assert.deepEqual(result.answers, ['test(a(A), c(A))']);
     assert.ok(result.proofReport.valid);
@@ -311,7 +297,7 @@ export const tests = {
 
   'the published Prolog reference and guide run their first programs'() {
     assert.ok(JSON.parse(document('package.json')).files.includes('PL-SPEC.md'));
-    for (const [file, section] of [['README.md', '### Prolog'], ['PL-SPEC.md', '## A first program']]) {
+    for (const [file, section] of [['guides/prolog.md', '## Requests and answers'], ['PL-SPEC.md', '## A first program']]) {
       const [source] = blocks(file, section, 'prolog');
       const [expected] = blocks(file, section, 'text');
       const loaded = compilePl([[source, 'socrates.pl']]);

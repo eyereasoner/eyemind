@@ -83,6 +83,8 @@ export const tests = {
           [file, fragment] = [sitePage(page), hash];
         } else if (target.startsWith('https://github.com/eyereasoner/eyemind/blob/main/')) {
           [file, fragment] = target.slice('https://github.com/eyereasoner/eyemind/blob/main/'.length).split('#');
+        } else if (target.startsWith('#')) {
+          [file, fragment] = [`guides/${guide}`, target.slice(1)];
         } else if (/^[a-z0-9-]+\.md(#|$)/.test(target)) {
           const [name, hash] = target.split('#');
           [file, fragment] = [`guides/${name}`, hash];

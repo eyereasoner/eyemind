@@ -36,7 +36,6 @@ the [Data Privacy Vocabulary](https://w3id.org/dpv) (DPV): a request for
 academic research, with a work email address, matches a policy written for
 research and development over contact data, following the taxonomies'
 broader links.
-[ODRL snapshots in the README](https://eyereasoner.github.io/eyemind/#odrl-snapshots) ·
 [Research snapshot](https://eyereasoner.github.io/eyemind/examples/deck/research-snapshot-odrl)
 
 ## Duties and their evidence
@@ -63,3 +62,30 @@ a local category to DPV, and the output adds the profiles' own reports.
 [Research access with OWL 2 RL and SKOS](https://eyereasoner.github.io/eyemind/examples/deck/research-access-odrl) ·
 [Package holiday with SHACL](https://eyereasoner.github.io/eyemind/examples/deck/package-holiday-odrl) ·
 [Reasoning over RDF](rdf-profiles.md)
+
+## In detail
+
+`--odrl` evaluates a snapshot of ODRL policies, candidate requests and their
+state of the world, selected by an `eval:Evaluation` resource: one Turtle
+file, or the union of several RDF inputs. The
+report gives each request's decision (`Allowed`, `Prohibited`,
+`NotApplicable` or `Undetermined`) and the permission/prohibition conflicts.
+Each rule has one assignee, action and target. The snapshot compares state
+properties with scalar or DPV category constraints and combines constraints
+with `odrl:and`, `odrl:or` or `odrl:xone`. Permissions can require duties,
+with fulfillment evidence attached to each request.
+
+With `--stream-messages`, each RDF Message of a log, such as a Jelly stream,
+joins the other inputs as a snapshot of its own and gets its own report: the
+policies can be a background file and each message a request with its
+evaluation and state of the world. See the
+[research requests](https://eyereasoner.github.io/eyemind/examples/deck/research-requests-odrl) deck.
+
+`--odrl` combines with `--owl2rl`, `--skos`, `--qudt` and `--shacl`, though
+then not with `--stream-messages`, `--shacl-in` or `--shacl-out`. The
+snapshot then reads the given triples, what the profiles entail about each
+request's state, such as an observation a property chain derives, and entailed
+SKOS links between categories, such as a `skos:broadMatch` to DPV. Other
+entailments, such as an `rdfs:Resource` type for every node, stay out of the
+snapshot, whose validation would reject them. The output is the ODRL report
+with the profiles' own reports, such as a SHACL validation report.

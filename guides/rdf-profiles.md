@@ -19,7 +19,6 @@ eyemind --owl2rl -c examples/family-owl2rl.ttl           # with a checked proof
 eyemind --qudt --shacl examples/measurement-shacl.ttl    # profiles combine
 ```
 
-[RDF logic profiles in the README](https://eyereasoner.github.io/eyemind/#rdf-logic-profiles)
 
 ## OWL 2 RL and RDFS
 
@@ -72,6 +71,77 @@ messages.
 The profiles also run under SPARQL queries, which then ask the entailed
 graph, under ODRL snapshots, and over streams of RDF Messages, where an
 output contract keeps only the rules a consumer needs.
-[SPARQL 1.2 queries](https://eyereasoner.github.io/eyemind/#sparql-12-queries) ·
+[SPARQL queries, Update and RL](sparql.md) ·
 [Policies with ODRL](odrl.md) ·
 [RDF Messages and streaming](rdf-messages.md)
+
+## Output contracts
+
+A `.js` input is an output contract: a Logic Script program whose statements
+are `query(rdf(S, P, O))` or `query(rdf(S, P, O, G))`. The output then holds
+only the new triples matching one of them, and a proof answers those queries.
+`--shacl-out FILE` gives the same contract as SHACL output shapes.
+
+```js
+const sosa = (name) => iri('http://www.w3.org/ns/sosa/' + name);
+query(rdf(O, sosa('madeBySensor'), S));
+query(rdf(O, iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), sosa('Observation')));
+```
+
+## In detail
+
+- `--owl2rl` adds the RDFS and [OWL 2 RL](https://www.w3.org/TR/owl2-profiles/#Reasoning_in_OWL_2_RL_and_RDF_Graphs)
+  rules, including the datatype map of its table 8: value equality and
+  difference, membership across lexical forms, and ill-typed literals for the
+  XSD numeric, string, temporal and binary types, `rdf:PlainLiteral` and
+  `rdf:XMLLiteral`. XML literal validation checks well-formed content and
+  namespaces. Equality and difference for XML literals use their lexical forms.
+  It reports contradictions as `ent:Conflict` records
+  instead of inferring everything from them, and passes all 273 cases of the
+  [MobiBench](https://github.com/william-vw/mobibench) OWL 2 RL suite.
+- `--qudt` normalizes QUDT quantity values and CDT literals to SI units from
+  an offline catalog adapted from [QUDT.org](https://qudt.org/) (CC BY 4.0):
+  `"36 km/h"^^cdt:speed` yields `"10.0 m/s"^^cdt:speed`. Input metadata adds
+  units: with `qudt:conversionMultiplier` and `qudt:hasDimensionVector`,
+  composed from QUDT units with `qudt:hasFactorUnit` and an optional
+  `qudt:factorUnitScalar`, derived from `qudt:prefix` and `qudt:scalingOf`,
+  or aligned with `owl:sameAs` or `skos:exactMatch`, which are symmetric and
+  read in either direction, or with `qconv:alignedQudtUnit` from the local
+  unit to the QUDT one; a local `qudt:symbol` or `qudt:ucumCode` then names
+  the unit in a CDT literal. The
+  other units of the QUDT unit vocabulary with a fixed conversion, such as
+  `unit:W-PER-M2`, come from an offline catalog that `tools/qudt-catalog.js`
+  generates from a QUDT release, also by the UCUM code of a CDT literal. A
+  unit of a dimension without a CDT datatype normalizes, as a `cdt:ucum`
+  literal, to a coherent SI unit of the catalog chosen from the unit alone, so
+  separate runs agree: one that shares a quantity kind with it (QUDT's, or
+  those the input states with `qudt:hasQuantityKind`), then one of SI base
+  units, then the one with the fewest UCUM factors. So kW/m² is W/m² in any
+  run, and a radiance stays W/(m²·sr). A property can choose another unit
+  with `qconv:normalizationProfile`. That profile supplies `qconv:targetUnit`,
+  `qconv:targetUcumCode` and `qconv:datatype`.
+  `qconv:unresolvedUnit` reports quantity values whose units lack a usable
+  conversion, including composed units whose multipliers are zero or
+  overflow binary64.
+- `--skos` adds positive [SKOS Core](https://www.w3.org/TR/skos-reference/)
+  entailments, without integrity checks or SKOS-XL.
+- `--shacl` compiles shapes to LS and writes a standard `sh:ValidationReport`.
+  It implements SHACL 1.2 Core, including list, reifier and targeting
+  constraints and `sh:condition`, SHACL 1.2 node expressions with the
+  `sparql:` functions and custom functions, and SHACL-SPARQL: `sh:sparql`
+  constraints, SPARQL-based constraint components with ASK and SELECT
+  validators, select and SPARQL expressions, and SPARQL calls of the
+  functions a shapes graph declares. The SPARQL query compiler turns each
+  query into goals over the working graph. A pre-bound variable such as
+  `$this` is replaced by its value in every group of the query, subqueries
+  included. A query with `MINUS`, with `VALUES` or `AS` for a pre-bound
+  variable, or with `SERVICE` is rejected. A solution that binds `?failure`
+  to true stops validation without a report. When the shapes graph names
+  `sh:RulesEntailment` or a rule set as its `sh:entailment`, the SHACL 1.2
+  inference rules run first and the data with their inferences is validated:
+  SPARQL rules, SPARQL rule templates and triple rules, by layer, order and
+  run-once rule, with expected predicates, temporary triples and the base
+  graph as the named graph `urn:graph:base`. Each group of rules of one order
+  is one LS run over the graph as it is when the group starts. All 609 cases
+  of the W3C SHACL 1.2 suite pass: Core, node expressions, SHACL-SPARQL,
+  inference rules and UI ordering. Recursive shapes are not supported.

@@ -76,7 +76,6 @@ tail -f readings.nt | eyemind --stream-messages alerts.n3 -         # or from st
 ```
 
 The playground runs the same: choose an output of independent RDF Messages.
-[RDF Messages in the README](https://eyereasoner.github.io/eyemind/#rdf-messages) ·
 [Try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=message-alerts-n3)
 
 ## A background, closed once
@@ -118,6 +117,59 @@ each streamed request against a background of policies.
 [Shape planning](https://eyereasoner.github.io/eyemind/examples/deck/shape-planning-owl2rl) ·
 [Readings with SKOS and QUDT](https://eyereasoner.github.io/eyemind/examples/deck/readings-skos-qudt) ·
 [Policies with ODRL](odrl.md)
+
+## In detail
+
+With an [RDF logic profile](rdf-profiles.md), `--stream-messages` treats
+the other inputs as a background graph and writes, for each message, the
+triples it adds to what the background alone concludes. The background is
+closed once. Each shape of message, its properties and whether its values
+are IRIs or literals of a datatype, gets the rule instances that can use one
+of its triples, with background facts unfolded where they fix a property or
+class; later messages of that shape only add their own facts. The result is
+the same as running the whole program over the background and the message,
+and the whole program runs instead when new triples could have any property,
+as `owl:sameAs` between individuals makes, or when a negation could retract
+a background conclusion. With `--qudt`, the compiler reads the units and
+metadata of each message: a message whose units need catalog facts the
+background lacks runs the whole program, compiled with its own units, and the
+others, such as those of QUDT's builtin units, use the specialized rules.
+`--program` prints the specialized program of each new shape, and `--stats`
+says whether each message used one. `--to` writes each message's triples as
+`turtle`, `trig`, `n-triples`, `n-quads` or `jelly`; Jelly messages, one per
+message, form one Jelly stream. Streamed messages have no proofs.
+
+An [output contract](rdf-profiles.md#output-contracts) prunes the specialized rules to
+those that can contribute to a triple it asks for, following premises back
+to the rules concluding them. A value counts only where a reader uses it:
+a triple that `owl:sameAs` copies to an equal object serves no rule that
+reads only its subject. See the
+[observations](https://eyereasoner.github.io/eyemind/examples/deck/observations-owl2rl) deck.
+
+SHACL shapes state both contracts, which are trusted and not validated, and
+plan the rules as [rdfjs-inference-engine](https://github.com/pietercolpaert/rdfjs-inference-engine/blob/main/SHACL-OPTIMIZATION.md)
+does, by property and class. A rule whose schema premise, such as
+`rdfs:domain` or `owl:FunctionalProperty`, the background lacks is left out.
+`--shacl-in FILE` reads the input shapes: each property shape is a pattern of
+message triples, its path the property and its value what `sh:datatype`,
+`sh:nodeKind`, `sh:class`, `sh:hasValue` or `sh:in` allows, in the default
+graph; other paths allow triples of each of their predicates. Only rules that
+can read a property or class of the background, the messages or a kept rule
+stay, and they are specialized to these patterns when the background loads;
+a message whose triples are all instances of them uses that program, and one
+with other triples gets rules of its own shape. When every input shape is
+closed, a message triple whose property no shape names or ignores is dropped
+first; `--stats` reports `conforms` and `dropped` per message.
+`--shacl-out FILE` reads output shapes as an output contract. Each property
+shape asks for triples of its path with the values it allows. Planning
+keeps rules that conclude those triples and rules they depend on. A variable
+property or class in a rule takes the values its schema premise has in the
+background, as partial evaluation gives them. Planned rules derive what the shapes lead to,
+not every OWL 2 RL consequence: equality that the output does not ask for is
+not derived. See the
+[shape-planning](https://eyereasoner.github.io/eyemind/examples/deck/shape-planning-owl2rl) deck,
+and the [readings](https://eyereasoner.github.io/eyemind/examples/deck/readings-skos-qudt)
+deck for SKOS and QUDT over messages in Jelly.
 
 ## Standards
 

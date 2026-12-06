@@ -346,5 +346,6 @@ or browse the [examples catalog](https://eyereasoner.github.io/eyemind/examples/
 See the [Logical English reference](https://eyereasoner.github.io/eyemind/LE-SPEC)
 for the syntax eyemind reads and the Logic Script it compiles to.
 
-The Dutch companion follows a mobility dossier from scores and criteria to a
-checked proof. [De kunst van Logisch Nederlands](https://eyereasoner.github.io/eyemind/LN-BOOK)
+The same language in Dutch, Portuguese, Spanish, French, Italian and German,
+with a Dutch mobility dossier from scores to a checked proof, is in the guide
+[Logical English in seven languages](https://eyereasoner.github.io/eyemind/guides/logical-english).

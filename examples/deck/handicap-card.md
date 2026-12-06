@@ -43,7 +43,7 @@ ODRL's policy vocabulary and conflict strategies come from the
 [W3C ODRL Information Model](https://www.w3.org/TR/odrl-model/) and
 [ODRL Vocabulary](https://www.w3.org/TR/odrl-vocab/). The `eval:` vocabulary,
 state-property lookup and cross-policy composition are the example's documented
-[snapshot profile](https://eyereasoner.github.io/eyemind/#odrl-snapshots).
+[snapshot profile](https://eyereasoner.github.io/eyemind/guides/odrl).
 
 ---
 

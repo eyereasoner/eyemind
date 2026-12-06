@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="{% if page.path == 'LN-BOOK.md' %}nl{% else %}en{% endif %}">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -31,7 +31,6 @@
         <details class="nav-menu"><summary>Book</summary><div>
           <a href="{{ '/BOOK' | relative_url }}"{% if page.path == 'BOOK.md' %} aria-current="page"{% endif %}>The Art of eyemind</a>
           <a href="{{ '/LE-BOOK' | relative_url }}"{% if page.path == 'LE-BOOK.md' %} aria-current="page"{% endif %}>The Art of Logical English</a>
-          <a href="{{ '/LN-BOOK' | relative_url }}" lang="nl"{% if page.path == 'LN-BOOK.md' %} aria-current="page"{% endif %}>De kunst van Logisch Nederlands</a>
         </div></details>
         <a href="{{ '/guides/' | relative_url }}"{% if page.path contains 'guides/' %} aria-current="page"{% endif %}>Guides</a>
         <a href="https://github.com/eyereasoner/eyemind">Repository ↗</a>

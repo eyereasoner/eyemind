@@ -9,6 +9,11 @@ so the most recently updated guide comes first.*
 
 ## Guides
 
+- [Writing Logic Script](logic-script.md) · updated 6 December 2026 ·
+  statements, terms and names, derived and inspected rules, how eyemind
+  reasons, why negation is safe, and troubleshooting.
+- [SPARQL queries, Update and RL](sparql.md) · updated 6 December 2026 ·
+  queries with checked proofs, lists and maps, updates, and rules in SPARQL.
 - [RDF Messages and streaming](rdf-messages.md) · updated 6 December 2026 ·
   message logs with a checked proof, one message at a time, rules specialized
   to a background and an output contract.
@@ -22,7 +27,8 @@ so the most recently updated guide comes first.*
   rules over graphs, graph terms, scoped negation and Skolem witnesses.
 - [Logical English in seven languages](logical-english.md) · updated 6 December 2026 ·
   one `.le` extension for English, Dutch, Portuguese, Spanish, French, Italian
-  and German, answers explained in their own language, and recursive rules.
+  and German, a Dutch case, answers explained in their own language, and the
+  language in full.
 - [Prolog with checked proofs](prolog.md) · updated 6 December 2026 ·
   a pure Prolog with set semantics, puzzles and schedules, and tabled calls.
 - [Standards and formats](standards.md) · updated 6 December 2026 ·

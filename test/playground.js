@@ -953,7 +953,7 @@ query(or(q(X), r(X)))`);
     assert.deepEqual(await page.evaluate("[...document.querySelectorAll('nav details:nth-of-type(1) a')].map(a => a.getAttribute('href'))"),
       ['../LS-SPEC', '../LE-SPEC', '../LE-LANGUAGES', '../PL-SPEC']);
     assert.deepEqual(await page.evaluate("[...document.querySelectorAll('nav details:nth-of-type(3) a')].map(a => a.getAttribute('href'))"),
-      ['../BOOK', '../LE-BOOK', '../LN-BOOK']);
+      ['../BOOK', '../LE-BOOK']);
 
     const ready = (count) => p.until(`document.querySelectorAll('.cases > li').length === ${count} && !document.getElementById('run').disabled`, 'conformance cases');
     const count = loadCases().length;

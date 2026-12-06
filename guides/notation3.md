@@ -26,7 +26,6 @@ eyemind -c socrates.n3    # with a checked proof
 contradiction. Backward rules and `log:query` work too, as in the family
 example, and `log:semantics` reads the documents a rule names before the
 program is compiled.
-[Notation3 in the README](https://eyereasoner.github.io/eyemind/#notation3) ·
 [Family](https://eyereasoner.github.io/eyemind/examples/deck/family-n3)
 
 ## Graphs as terms

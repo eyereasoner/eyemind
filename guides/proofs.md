@@ -21,27 +21,81 @@ eyemind --check-proof proof.js examples/socrates.js             # its check
 eyemind -c examples/socrates.js                                 # both at once
 ```
 
-A proof is a JavaScript document that is read as data, never run. It holds
-the claims, the answers to the program's questions; a step for each derived
-fact, naming the clause that fired, its bindings and the facts it used; and a
-certificate, the call tables and listings of derived facts that the
-questions consulted:
+A proof is a JavaScript document that is read as data, never run. Every
+input writes the same kind: an N3 document or SRL rule set is compiled to an
+LS program, and its proof cites that program's clauses, with triples as
+`rdf(S, P, O)` (an SRL inference as `inf(S, P, O)`) over `iri(...)` and
+`literal(...)` terms. The proof of `examples/socrates.js` shows its parts:
 
 ```js
+// Answers: each instance of a query() that holds.
 type('socrates', 'mortal')
 type('socrates', 'human')
 
+// Steps: each derived fact and what it rests on: the clause or control that
+// justifies it, the bindings and the goals it uses.
 step(type('socrates', 'mortal'), clause(3), {S: 'socrates', A: 'human', B: 'mortal'}, [type('socrates', 'human'), subclass_of('human', 'mortal')])
 step(type('socrates', 'human'), clause(1), {}, [])
+
+// Certificate: the derived facts and every answer of each call the questions make.
+derived(type(A, B), [type('socrates', 'mortal')])
+called(type(A, B), [type('socrates', 'mortal'), type('socrates', 'human')])
 ```
 
-Checker answers each question again from the certificate, one level at a
-time against the program, and replays each recorded firing from the source
-rule. The claims must be exactly the answers: no more, and no fewer. A step
-or table the check does not use fails it too, so nothing in a proof goes
-unchecked. The report ends with `verdict('checked')`.
-[Proofs in the README](https://eyereasoner.github.io/eyemind/#proofs-and-what-checking-one-means) ·
-[Proof checking in the specification](https://eyereasoner.github.io/eyemind/LS-SPEC#11-proof-checking)
+- **The claims** are the run's conclusions.
+- **The call tables**, `called(Call, Answers)`, list every answer of each call
+  the original questions make: here the query `type(X, Y)`.
+- **The listings**, `derived(Pattern, Facts)`, list every fact forward rules
+  derived for a relation those searches consult.
+- **The steps** record the firing behind each listed fact: the rule, its
+  bindings and the goals it used; and, for a goal whose call rests on derived
+  facts, how that goal was derived. `type(_, _)` is a relation the rule
+  derives, so the stated fact `type('socrates', 'human')` has a step citing
+  clause 1.
+
+Checking is one procedure. The checker answers each original question by
+searching it against the program, one level at a time, with every inner call
+answered from its call table, and checks each table the same way, so a wrong
+table shows up as a disagreement. Each listing must be closed under the
+forward rules, and each listed fact must **replay** its recorded firing: the
+checker re-runs the rule from no bindings, with primitives computed and
+negations, collections and first answers taken from the tables at the
+bindings they had when they ran, and each witness bound to the Skolem term of
+its firing. The claims must then be exactly the answers: a claim the question
+does not return fails, and so does an answer the proof leaves out. A step,
+table or listing the check does not use fails it too, so nothing in a proof
+goes unchecked.
+
+The report is a document too, or JSON with `--json`:
+
+```js
+// Checked answers: these follow from the input program and are every answer of its questions.
+type('socrates', 'mortal')
+type('socrates', 'human')
+
+// Proof check (SPEC 11.2-11.6):
+// Questions: every claim is an answer, and every required answer is claimed.
+// Call tables: every consulted table matches its one-level expansion against the program.
+// Derived listings: every consulted listing is closed under the forward rules.
+// Replay: every required firing replays from no bindings; primitives, controls and
+// Skolem witnesses are checked at the bindings where they run.
+// Evidence: every recorded step, call table and listing is used by the check.
+
+verdict('checked')
+```
+
+A `checked` verdict establishes that every claim follows from the program
+and every required answer of the original questions is claimed. When the
+run reports only derived facts, source facts and backward-only answers are
+not required conclusions. A failed check lists `failure(Detail)` facts, ends with `verdict(failed(N))` and exits
+with code 2. A halted run's proof establishes that its claims follow, without
+establishing answer completeness. To check answers to `--goal` questions,
+pass the same goals when checking. The report's comments explain which
+checks succeeded, with references to Sections 11.2–11.6 of the
+specification; they are JavaScript comments, so reading the report with
+`facts_from` still gives just its claims, failures and verdict.
+[Proof checking in the specification](https://eyereasoner.github.io/eyemind/LS-SPEC#11-proof-checking) ·
+[JSON check reports](https://eyereasoner.github.io/eyemind/#json-check-reports)
 
 ## A forged proof fails
 
@@ -63,6 +117,13 @@ code. Every proof eyemind returns has been checked first; a result this
 format cannot certify, such as an order that rests on derived facts, is
 refused rather than returned unchecked.
 
+Some results cannot be certified by this format, and `--proof` then reports an error while a plain run still gives the answers:
+
+- a first answer or a collection whose order rests on derived facts with more than one answer, since a listing does not show the order facts were derived in (a `findall_sorted` of ground items does not depend on it);
+- a firing of a `restricted` rule whose guard is a negation, which held before the firing but no longer does after it;
+- `compare/3` on terms that are not ground, and rules appended by templates whose generators consult derived facts or introduce witnesses;
+- a call table larger than the bound of [Resource limits](https://eyereasoner.github.io/eyemind/#resource-limits).
+
 ## Explaining an answer
 
 A Logical English proof can also be read aloud: `--explain` checks the proof,
@@ -77,8 +138,15 @@ document's own language.
 A checked proof shows that the conclusions follow from the program, not
 that the program says what the law or the textbook says. `--unused` points
 at the clauses no conclusion needs, where a translation is most likely
-decorative, incomplete or untested. A clause only a negation consults is
-listed only if leaving it out changes no conclusion.
+decorative, incomplete or untested:
+
+```js
+fact(p('a'))
+fact(q('b'))
+implied_by(s(X), q(X))
+fact(z('c'))
+implies([p('a'), not(s('a'))], ok)
+```
 
 ```text
 $ eyemind --unused program.js
@@ -87,8 +155,11 @@ unused(line(3), implied_by(s(X), q(X)))
 unused(line(4), fact(z('c')))
 ```
 
-[Unused clauses](https://eyereasoner.github.io/eyemind/#unused-clauses) ·
-[Checking the translation](https://eyereasoner.github.io/eyemind/#checking-the-translation)
+A clause is listed when no conclusion's proof uses it; a clause only a
+negation consults, as `not(s('a'))` consults `q('b')`, is listed only if
+leaving it out changes no conclusion.
+
+[Unused clauses](https://eyereasoner.github.io/eyemind/#unused-clauses)
 
 ## Try it
 

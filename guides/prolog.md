@@ -18,6 +18,57 @@ eyemind socrates.pl                     # the answers, as a Prolog document
 eyemind --prove-and-check socrates.pl   # and the proof, checked
 ```
 
+## Requests and answers
+
+A `.pl` file is a program in a pure subset of Prolog with set semantics:
+facts and rules over structural terms and lists, exact arithmetic,
+stratified negation, `aggregate_all/3`, `fresh/1` witnesses and `table`
+directives, and requests that ask queries and check goals.
+
+```prolog
+human(socrates).
+mortal(Person) :- human(Person).
+
+?- mortal(Who).
+?- check(mortal(socrates)).
+```
+
+```text
+% Answer 1
+mortal(socrates).
+
+% Goal check 2
+check_result(2, true).
+```
+
+Use `aggregate_all(list(T), Goal, List)` to collect a list in a `.pl` program.
+It collects one item per distinct tuple of the goal's local variables, in
+unspecified order. For example, given `score(ana, 5)` and `score(ben, 5)`,
+`aggregate_all(list(Value), score(Person, Value), Values)` gives `[5, 5]`.
+Another derivation of `score(ana, 5)` adds no item. In Logic Script,
+`findall/3` and `findall_sorted/3` collect each search solution, including
+repeated derivations. The former uses search order and the latter uses term
+order. [Prolog aggregates](https://eyereasoner.github.io/eyemind/PL-SPEC#aggregates) · [Logic Script controls](https://eyereasoner.github.io/eyemind/LS-SPEC#42-controls)
+
+A rule that binds its head from its body normally runs forward. Unit
+clauses with variables, rules that need the caller's bindings, and ordinary
+rules of predicates declared with `:- table name/arity.` run on demand.
+Recursive demand-driven calls generally share answers via demand facts.
+Several `.pl` files form one program, and companion RDF inputs supply
+`rdf(S, P, O, G)` facts.
+
+```sh
+eyemind examples/socrates-pl.pl
+eyemind --program examples/socrates-pl.pl
+eyemind --proof examples/socrates-pl.pl > proof.js
+eyemind --check-proof proof.js examples/socrates-pl.pl
+```
+
+The default answers are Prolog. `--program` prints the compiled Logic Script,
+and `--proof` and `--check-proof` use JavaScript documents. A checked proof
+certifies the answers to the compiled rules.
+[Prolog reference](https://eyereasoner.github.io/eyemind/PL-SPEC)
+
 ## Answers are sets
 
 eyemind reads a pure subset of Prolog whose relations and answers are sets.
