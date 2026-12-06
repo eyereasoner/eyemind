@@ -932,7 +932,7 @@ query(or(q(X), r(X)))`);
   ['the navigation opens conformance and every case passes in the browser', async (page, base) => {
     const p = driver(page);
     await p.open(`${base}#example=socrates`);
-    const labels = ['Playground', 'Examples', 'Specification', 'Conformance', 'Book', 'Repository ↗'];
+    const labels = ['Playground', 'Examples', 'Specification', 'Conformance', 'Book', 'Guides', 'Repository ↗'];
     const topLabels = "[...document.querySelectorAll('nav > a, nav > details > summary')].map(item => item.textContent)";
     assert.deepEqual(await page.evaluate(topLabels), labels);
 
@@ -1009,8 +1009,8 @@ query(or(q(X), r(X)))`);
     await p.until("document.getElementById('input') && !document.getElementById('run').disabled", 'return to the playground');
   }],
 
-  ['boxed labels in blog cartoons fit with default and wide fallback fonts', async (page, base) => {
-    const cartoonsDir = new URL('../assets/blog/', import.meta.url);
+  ['boxed labels in guide cartoons fit with default and wide fallback fonts', async (page, base) => {
+    const cartoonsDir = new URL('../assets/guides/', import.meta.url);
     const files = readdirSync(cartoonsDir, { withFileTypes: true })
       .filter((entry) => entry.isDirectory())
       .flatMap(({ name: day }) => readdirSync(new URL(`${day}/`, cartoonsDir))
@@ -1022,7 +1022,7 @@ query(or(q(X), r(X)))`);
       const style = document.head.appendChild(document.createElement('style'));
       try {
         for (const file of files) {
-          const response = await fetch('../assets/blog/' + file);
+          const response = await fetch('../assets/guides/' + file);
           if (!response.ok) throw new Error(`Could not load ${file}`);
           const doc = new DOMParser().parseFromString(await response.text(), 'image/svg+xml');
           const svg = document.body.appendChild(document.importNode(doc.documentElement, true));

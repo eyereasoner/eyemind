@@ -34,22 +34,19 @@
     </symbol>
   </defs>
 <rect x="-10" y="-10" width="660" height="280" rx="6" fill="#ffffff" stroke="#1d2a44" stroke-width="2.5"/>
-        <title>Mind unrolls a long strip of release tags from v0.9.1 to v0.9.49 and says: 48 releases in one week. Checker holds a checklist with three green ticks and says: 14,113 tests, all passed.</title>
+        <title>Mind holds up an answer card that reads: Socrate est mortel, car Socrate est un être humain, and says: here is why, in French. Checker, with a green tick, says: and every reason is checked.</title>
         <path class="ln thin" d="M20 230 L620 230" stroke-dasharray="2 9"/>
-        <use href="#mind" x="10" y="70" width="140" height="163"/>
-        <path class="paperf" d="M140 150 L420 138 L422 178 L142 190 Z"/>
-        <text class="mono" x="160" y="172" font-size="13" transform="rotate(-2.5 160 172)">v0.9.1</text>
-        <text class="mono" x="254" y="168" font-size="13" transform="rotate(-2.5 254 168)">v0.9.25</text>
-        <text class="mono" x="348" y="164" font-size="13" transform="rotate(-2.5 348 164)">v0.9.49</text>
-        <text class="hand" x="236" y="172" font-size="16">…</text><text class="hand" x="330" y="168" font-size="16">…</text>
-        <use href="#checker" x="480" y="70" width="140" height="163"/>
-        <rect class="paperf" x="446" y="112" width="58" height="72" rx="4"/>
-        <path class="okl" d="M456 130 L462 137 L474 124 M456 152 L462 159 L474 146 M456 174 L462 181 L474 168"/>
-        <path class="ln thin" d="M480 132 L496 132 M480 154 L496 154 M480 176 L496 176"/>
-        <path class="paperf" d="M32 14 L238 14 Q250 14 250 26 L250 58 Q250 70 238 70 L100 70 L90 88 L84 70 L32 70 Q20 70 20 58 L20 26 Q20 14 32 14 Z"/>
-        <text class="hand" x="135" y="37" font-size="20" text-anchor="middle">48 releases</text>
-        <text class="hand" x="135" y="61" font-size="20" text-anchor="middle">in one week.</text>
-        <path class="paperf" d="M392 14 L618 14 Q630 14 630 26 L630 58 Q630 70 618 70 L570 70 L560 88 L554 70 L392 70 Q380 70 380 58 L380 26 Q380 14 392 14 Z"/>
-        <text class="handok" x="505" y="37" font-size="20" text-anchor="middle">14,113 tests,</text>
-        <text class="handok" x="505" y="61" font-size="20" text-anchor="middle">all passed!</text>
+        <use href="#mind" x="20" y="70" width="140" height="163"/>
+        <g transform="translate(176 104) rotate(-3)"><rect class="paperf" width="236" height="78" rx="5"/>
+          <text class="mono" x="12" y="26" font-size="13">Socrate est mortel</text>
+          <text class="mono" x="32" y="46" font-size="13">car Socrate est</text>
+          <text class="mono" x="32" y="66" font-size="13">un être humain.</text></g>
+        <use href="#checker" x="470" y="70" width="140" height="163"/>
+        <path class="okl" d="M432 150 L442 162 L462 136"/>
+        <path class="paperf" d="M32 14 L258 14 Q270 14 270 26 L270 58 Q270 70 258 70 L100 70 L90 88 L84 70 L32 70 Q20 70 20 58 L20 26 Q20 14 32 14 Z"/>
+        <text class="hand" x="145" y="37" font-size="20" text-anchor="middle">Here is why,</text>
+        <text class="hand" x="145" y="61" font-size="20" text-anchor="middle">in French.</text>
+        <path class="paperf" d="M392 14 L618 14 Q630 14 630 26 L630 58 Q630 70 618 70 L550 70 L540 88 L534 70 L392 70 Q380 70 380 58 L380 26 Q380 14 392 14 Z"/>
+        <text class="handok" x="505" y="37" font-size="20" text-anchor="middle">And every reason</text>
+        <text class="handok" x="505" y="61" font-size="20" text-anchor="middle">is checked.</text>
       </svg>

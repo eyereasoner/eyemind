@@ -61,7 +61,7 @@ export const tests = {
       const nav = document(path).match(/<nav\b[^>]*>([\s\S]*?)<\/nav>/)[1];
       const top = nav.replace(/<div>[\s\S]*?<\/div>/g, '');
       assert.deepEqual([...top.matchAll(/<(?:a\b[^>]*|summary)>([^<]+)<\/(?:a|summary)>/g)].map((m) => m[1]),
-        ['Playground', 'Examples', 'Specification', 'Conformance', 'Book', 'Repository ↗'], path);
+        ['Playground', 'Examples', 'Specification', 'Conformance', 'Book', 'Guides', 'Repository ↗'], path);
       assert.match(top, /href="[^"]*examples\/[^"]*"/, path);
 
       // The LE references and introductory books share the same navigation.
@@ -112,7 +112,7 @@ export const tests = {
   'consecutive lines with inline comments align them in one column'() {
     // Every hand-written file: documents, sources, examples and the playground.
     const sources = ['README.md', 'LS-SPEC.md', 'LE-SPEC.md', 'LE-LANGUAGES.md', 'PL-SPEC.md', 'AGENTS.md', 'BOOK.md', 'LE-BOOK.md', 'LN-BOOK.md',
-      ...['src', 'bin', 'tools', 'test', 'conformance', 'le-conformance', 'pl-conformance', 'bench', 'assets', 'playground', 'examples', 'examples/deck', 'blog', 'blog/cartoons']
+      ...['src', 'bin', 'tools', 'test', 'conformance', 'le-conformance', 'pl-conformance', 'bench', 'assets', 'playground', 'examples', 'examples/deck', 'guides', 'guides/cartoons']
         .flatMap((dir) => readdirSync(join(ROOT, dir)).filter((name) => /\.(m?js|md|html)$/.test(name)).map((name) => `${dir}/${name}`))
         .filter((path) => path !== 'src/qudt-catalog.js')];
     for (const path of sources) {

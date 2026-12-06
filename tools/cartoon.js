@@ -1,7 +1,7 @@
-// The cartoon kit of the books and the blog: their style, the characters
+// The cartoon kit of the books and the guides: their style, the characters
 // Mind, Checker and Quill as SVG symbols, speech bubbles, and a writer for one
-// frame. A blog post's scene script (blog/cartoons/DATE.js) draws its frames
-// with it, so every post keeps the look of The Art of eyemind.
+// frame. A guide's scene script (guides/cartoons/TOPIC.js) draws its frames
+// with it, so every guide keeps the look of The Art of eyemind.
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 

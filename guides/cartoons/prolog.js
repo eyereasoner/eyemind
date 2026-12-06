@@ -1,8 +1,9 @@
-// The weekend edition's four cartoons, with the books' characters.
+// The cartoons of the Prolog guide, written to assets/guides/prolog/ by:
+// node guides/cartoons/prolog.js
 import { fileURLToPath } from 'node:url';
 import { GROUND, bubble, character, writeFrame } from '../../tools/cartoon.js';
 
-const OUT = fileURLToPath(new URL('../../assets/blog/2026-12-04/', import.meta.url));
+const OUT = fileURLToPath(new URL('../../assets/guides/prolog/', import.meta.url));
 
 writeFrame(OUT, '01-prolog.svg', {
   title: 'Quill hands Mind a Prolog card that asks who is mortal. Mind sends Checker a JavaScript proof, and Checker stamps it checked.',
@@ -55,27 +56,4 @@ writeFrame(OUT, '03-fibonacci.svg', {
     '        <path class="okl" d="M439 181 L447 190 L464 170"/>\n' +
     bubble({ x: 21, y: 17, w: 223, h: 49, tx: 83, lines: ['Compute it once.'] }) +
     bubble({ x: 397, y: 17, w: 224, h: 49, tx: 559, size: 17, lines: ['I can follow both links.'] }),
-});
-
-writeFrame(OUT, '04-trains.svg', {
-  title: 'Quill adds a history page to a Dutch train example while Mind traces the route from Amsterdam through Brussels and Paris to Lyon. London has an arrow to Paris.',
-  cast: ['quill', 'mind'],
-  body: GROUND + character('quill', 16, 77) + character('mind', 502, 77) +
-    '        <g transform="translate(115 120) rotate(-8)"><rect class="paperf" width="128" height="91" rx="5"/>\n' +
-    '          <text class="hand" x="64" y="26" font-size="15" text-anchor="middle">Trein-netwerk</text>\n' +
-    '          <path class="ln thin" d="M13 35 H115"/>\n' +
-    '          <text class="hand" x="12" y="58" font-size="14">Historische</text>\n' +
-    '          <text class="hand" x="12" y="75" font-size="14">achtergrond</text></g>\n' +
-    '        <path class="ln" d="M272 125 H350 M365 125 L420 157 M430 164 L478 203 M333 199 L418 165"/>\n' +
-    '        <path class="ln thin" d="M293 118 L301 125 L293 132 M326 118 L318 125 L326 132 M386 131 L391 140 L381 144 M405 141 L400 145 L403 153 M457 178 L463 190 L451 190 M394 166 L406 170 L401 181"/>\n' +
-    '        <circle class="mintf" cx="266" cy="125" r="7"/><circle class="mintf" cx="357" cy="125" r="7"/>\n' +
-    '        <circle class="mintf" cx="424" cy="161" r="7"/><circle class="mintf" cx="483" cy="207" r="7"/>\n' +
-    '        <circle class="paperf" cx="326" cy="201" r="7"/>\n' +
-    '        <text class="hand" x="269" y="101" font-size="16" text-anchor="middle">Amsterdam</text>\n' +
-    '        <text class="hand" x="357" y="108" font-size="16" text-anchor="middle">Brussels</text>\n' +
-    '        <text class="hand" x="439" y="147" font-size="16">Paris</text>\n' +
-    '        <text class="hand" x="464" y="224" font-size="16">Lyon</text>\n' +
-    '        <text class="hand" x="326" y="222" font-size="16" text-anchor="middle">London</text>\n' +
-    bubble({ x: 21, y: 17, w: 246, h: 49, tx: 82, size: 17, lines: ['Every deck has a history.'] }) +
-    bubble({ x: 366, y: 17, w: 254, h: 49, tx: 569, size: 17, lines: ['Amsterdam reaches Lyon.'] }),
 });

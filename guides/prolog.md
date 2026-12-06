@@ -1,0 +1,71 @@
+# Prolog with checked proofs
+
+*Updated 6 December 2026*
+
+![Quill hands Mind a Prolog card that asks who is mortal. Mind sends Checker a JavaScript proof, and Checker stamps it checked.](../assets/guides/prolog/01-prolog.svg)
+
+In a `.pl` file, the fact `human(socrates).` and the rule
+`mortal(X) :- human(X).` let Mind answer `?- mortal(Who).` with
+`mortal(socrates).` Mind compiles the program to Logic Script and runs it,
+then gives Checker a JavaScript proof to verify against the compiled
+program. The answer itself is still Prolog: a document of facts, one
+section per question.
+[Run Socrates in the playground](https://eyereasoner.github.io/eyemind/playground/#example=socrates-pl) ·
+[Prolog reference](https://eyereasoner.github.io/eyemind/PL-SPEC)
+
+```sh
+eyemind socrates.pl                     # the answers, as a Prolog document
+eyemind --prove-and-check socrates.pl   # and the proof, checked
+```
+
+## Answers are sets
+
+eyemind reads a pure subset of Prolog whose relations and answers are sets.
+If two derivations reach the same answer, it appears once, and the order of
+the clauses does not change what is true. Rules can take apart lists and
+records, compute with exact integers, test what is absent from a completed
+relation with `\+`, and count, sum or collect the answers they find. Rules
+whose variables are all bound by their bodies run forward; other rules run
+backward on demand, and recursive ones run forward behind the demand that
+asks for them. Logical English documents can include a `.pl` file as a
+resource, so a sentence rule can call predicates already written in Prolog.
+[Aggregates](https://eyereasoner.github.io/eyemind/PL-SPEC#aggregates) ·
+[Compilation to LS](https://eyereasoner.github.io/eyemind/PL-SPEC#compilation-to-ls) ·
+[Embedded Prolog in Logical English](https://eyereasoner.github.io/eyemind/LE-SPEC#embedded-prolog)
+
+## Both ways across
+
+![Mind pilots a boat with the goat aboard. On the far bank, Checker holds two route cards, one with the wolf first and the other with the cabbage first. Both plans take seven crossings.](../assets/guides/prolog/02-crossing.svg)
+
+The Prolog examples range from Socrates to scheduling jobs on a mill and a
+lathe. In the wolf, goat and cabbage puzzle, each step moves between safe
+states. A negated membership test keeps a route from revisiting a state,
+and an aggregate finds the minimum number of crossings. Both shortest
+routes take seven. The goat crosses first in both, then the farmer comes
+back alone and chooses whether to take the wolf or the cabbage next. The
+checked proof supports the minimum and both routes.
+[River crossing](https://eyereasoner.github.io/eyemind/examples/deck/river-crossing-pl) ·
+[Job shop scheduling](https://eyereasoner.github.io/eyemind/examples/deck/job-shop-scheduling-pl)
+
+## Reusing an answer
+
+![Two Fibonacci calls both point to the same F(298) card. Mind says to compute it once, and Checker follows the recorded links.](../assets/guides/prolog/03-fibonacci.svg)
+
+Computing F(300) calls for F(299) and F(298), and F(299) also needs F(298).
+The Fibonacci example declares `:- table fibonacci/2.`, so recursive calls
+share the answers for each index and the recursion takes time linear in
+the index. The proof records each table once, and Checker follows its links
+rather than computing anything again. The example computes F(300) exactly
+and checks Cassini's identity with its neighbours. Logic Script has the
+same declaration as `tabled(Name, Arity)`, and Logical English has
+`--tabling`.
+[Fibonacci numbers](https://eyereasoner.github.io/eyemind/examples/deck/fibonacci-pl) ·
+[Rules that recur in Logical English](logical-english.md#rules-that-recur)
+
+## Conformance
+
+The Prolog conformance suite holds cases from the Prolog reference and
+queries from ISO/IEC 13211-1, and runs on every `npm test`. It also runs in
+the browser, beside the Logic Script and Logical English suites.
+[Run the Prolog suite in your browser](https://eyereasoner.github.io/eyemind/playground/conformance?suite=pl) ·
+[Prolog examples](https://eyereasoner.github.io/eyemind/examples/)

@@ -115,7 +115,7 @@ goals, and keep error messages specific and user-facing text direct.
   `playground/conformance.html` and `conformance/worker.js` run the shared suite in a browser.
 - `_config.yml`, `_layouts/default.html`, `assets/docs.css`: GitHub Pages
   renders the Markdown documents with one masthead (Playground,
-  Examples, Specification, Conformance, Book, Repository; the logo links home), the same nav the playground shows.
+  Examples, Specification, Conformance, Book, Guides, Repository; the logo links home), the same nav the playground shows.
   Specification, Conformance and Book are menus for Logic Script and Logical English,
   styled by `assets/nav.css` and closed and kept on screen by `assets/nav.js`.
 - `examples/`: runnable examples, listed in `examples/manifest.json` with
@@ -225,11 +225,13 @@ goals, and keep error messages specific and user-facing text direct.
   "The Art of Logical English", its companion on Logical English, follows the
   `consumer-withdrawal-le` example, with its cartoons in `assets/le-book/`;
   `LN-BOOK.md`, "De kunst van Logisch Nederlands", does the same in Dutch, with `assets/ln-book/`.
-- `blog/`: posts on what changed in a period, a week or two, listed in
-  `blog/README.md`, which says how to write one: `tools/blog.js` prints the
-  period's notes from Git, and a post's scene script in `blog/cartoons/`
-  draws its cartoons into `assets/blog/DATE/` with `tools/cartoon.js`, the
-  books' style and characters. `test/blog.test.js` checks the index and images.
+- `guides/`: illustrated guides, one per topic, that describe eyemind as it is
+  now, listed in `guides/README.md` with the date of their last update, the
+  most recent first; it says how to write or update one. A guide's scene script
+  in `guides/cartoons/` draws its cartoons into `assets/guides/TOPIC/` with
+  `tools/cartoon.js`, the books' style and characters. When a change makes a
+  guide wrong, update it with the change, with its date. `test/guides.test.js`
+  checks the index, the images and every link to an example, deck or document.
 - `release`, `.github/workflows/`, `.zenodo.json`: releases, CI, Pages,
   GitHub releases, npm publishing and Zenodo archiving.
 - `reports/`: RDF, SPARQL RL, SHACL 1.2 and SPARQL query EARL reports, refreshed
@@ -274,7 +276,7 @@ very large proofs; redirect them to a file and inspect focused parts.
 
 - Read the relevant section of `LS-SPEC.md` before changing language behavior,
   and Sections 10–12 before changing proofs. Keep the implementation, SPEC,
-  README, examples, conformance cases and tests consistent.
+  README, guides, examples, conformance cases and tests consistent.
 - Operators never build terms: `add(X, 1)`, `gt(X, 1)`, and an array for a
   conjunction. A term used with an operator must raise an error that says
   what to write instead.
