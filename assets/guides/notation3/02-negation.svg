@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -12 664 284" width="664" height="284" role="img">
+<style>
+  .ln { fill: none; stroke: #1d2a44; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .thin { stroke-width: 2; }
+  .inkf { fill: #1d2a44; }
+  .paperf { fill: #ffffff; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .skyf { fill: #c7dbff; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .hif { fill: #ffd43b; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .peachf { fill: #f7c5a9; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .mintf { fill: #b8e3c9; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .okl { fill: none; stroke: #16a34a; stroke-width: 4; stroke-linejoin: round; }
+  .nol { fill: none; stroke: #dc2626; stroke-width: 4; stroke-linejoin: round; }
+  .hand { font-family: "Patrick Hand", "Comic Neue", "Comic Sans MS", "Chalkboard SE", cursive; fill: #1d2a44; }
+  .handok { font-family: "Patrick Hand", "Comic Neue", "Comic Sans MS", "Chalkboard SE", cursive; fill: #16a34a; }
+  .handno { font-family: "Patrick Hand", "Comic Neue", "Comic Sans MS", "Chalkboard SE", cursive; fill: #dc2626; }
+  .mono { font-family: "JetBrains Mono", Menlo, Consolas, monospace; fill: #1d2a44; }
+</style>
+<defs>
+    <symbol id="mind" viewBox="0 0 120 140">
+      <path class="skyf" d="M18 70 C14 34 40 12 62 12 C88 12 106 34 102 70 C100 98 86 112 60 112 C34 112 20 98 18 70 Z"/>
+      <ellipse class="paperf" cx="60" cy="58" rx="24" ry="20"/>
+      <g class="blink"><circle class="inkf" cx="64" cy="58" r="9"/><circle fill="#ffffff" cx="67" cy="55" r="3"/></g>
+      <path class="ln thin" d="M50 90 Q60 97 72 90"/>
+      <path class="ln" d="M40 112 L36 132 M80 112 L84 132 M28 132 L44 132 M76 132 L92 132"/>
+      <path class="ln" d="M60 12 L60 2"/><circle class="hif" cx="60" cy="2" r="4"/>
+    </symbol>
+    <symbol id="checker" viewBox="0 0 120 140">
+      <rect fill="#f3d697" stroke="#1d2a44" stroke-width="3" stroke-linejoin="round" x="28" y="30" width="64" height="82" rx="6"/>
+      <path class="ln thin" d="M38 48 L82 48 M38 60 L82 60 M38 72 L70 72"/>
+      <path class="ln" d="M44 112 L40 132 M76 112 L80 132 M32 132 L48 132 M72 132 L88 132"/>
+      <circle class="inkf" cx="48" cy="88" r="4"/><circle class="inkf" cx="72" cy="88" r="4"/>
+      <path class="ln thin" d="M50 102 L70 102"/>
+      <path class="ln" d="M44 80 L54 78 M66 78 L76 80"/>
+    </symbol>
+  </defs>
+<rect x="-10" y="-10" width="660" height="280" rx="6" fill="#ffffff" stroke="#1d2a44" stroke-width="2.5"/>
+        <title>Three orders: order1 paid and shipped, order2 paid but on hold for an address check, order3 still open. Mind says: ship what is paid and has no hold. Checker says: once every hold is known.</title>
+        <path class="ln thin" d="M20 230 L620 230" stroke-dasharray="2 9"/>
+        <use href="#mind" x="10" y="70" width="140" height="163"/>
+        <rect class="paperf" x="150" y="120" width="112" height="72" rx="5"/>
+        <text class="hand" x="206" y="146" font-size="17" text-anchor="middle">order1</text>
+        <text class="handok" x="206" y="176" font-size="16" text-anchor="middle">ship</text>
+        <rect class="paperf" x="272" y="120" width="112" height="72" rx="5"/>
+        <text class="hand" x="328" y="146" font-size="17" text-anchor="middle">order2</text>
+        <text class="handno" x="328" y="176" font-size="16" text-anchor="middle">hold</text>
+        <rect class="paperf" x="394" y="120" width="112" height="72" rx="5"/>
+        <text class="hand" x="450" y="146" font-size="17" text-anchor="middle">order3</text>
+        <text class="hand" x="450" y="176" font-size="16" text-anchor="middle">open</text>
+        <use href="#checker" x="510" y="90" width="119" height="138.54999999999998"/>
+        <path class="paperf" d="M32 14 L268 14 Q280 14 280 26 L280 58 Q280 70 268 70 L100 70 L90 88 L84 70 L32 70 Q20 70 20 58 L20 26 Q20 14 32 14 Z"/>
+        <text class="hand" x="150" y="37" font-size="20" text-anchor="middle">Ship what is paid</text>
+        <text class="hand" x="150" y="61" font-size="20" text-anchor="middle">and has no hold.</text>
+        <path class="paperf" d="M392 14 L618 14 Q630 14 630 26 L630 58 Q630 70 618 70 L580 70 L570 88 L564 70 L392 70 Q380 70 380 58 L380 26 Q380 14 392 14 Z"/>
+        <text class="hand" x="505" y="37" font-size="20" text-anchor="middle">Once every hold</text>
+        <text class="hand" x="505" y="61" font-size="20" text-anchor="middle">is known.</text>
+      </svg>

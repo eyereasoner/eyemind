@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -12 664 284" width="664" height="284" role="img">
+<style>
+  .ln { fill: none; stroke: #1d2a44; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .thin { stroke-width: 2; }
+  .inkf { fill: #1d2a44; }
+  .paperf { fill: #ffffff; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .skyf { fill: #c7dbff; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .hif { fill: #ffd43b; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .peachf { fill: #f7c5a9; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .mintf { fill: #b8e3c9; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .okl { fill: none; stroke: #16a34a; stroke-width: 4; stroke-linejoin: round; }
+  .nol { fill: none; stroke: #dc2626; stroke-width: 4; stroke-linejoin: round; }
+  .hand { font-family: "Patrick Hand", "Comic Neue", "Comic Sans MS", "Chalkboard SE", cursive; fill: #1d2a44; }
+  .handok { font-family: "Patrick Hand", "Comic Neue", "Comic Sans MS", "Chalkboard SE", cursive; fill: #16a34a; }
+  .handno { font-family: "Patrick Hand", "Comic Neue", "Comic Sans MS", "Chalkboard SE", cursive; fill: #dc2626; }
+  .mono { font-family: "JetBrains Mono", Menlo, Consolas, monospace; fill: #1d2a44; }
+</style>
+<defs>
+    <symbol id="mind" viewBox="0 0 120 140">
+      <path class="skyf" d="M18 70 C14 34 40 12 62 12 C88 12 106 34 102 70 C100 98 86 112 60 112 C34 112 20 98 18 70 Z"/>
+      <ellipse class="paperf" cx="60" cy="58" rx="24" ry="20"/>
+      <g class="blink"><circle class="inkf" cx="64" cy="58" r="9"/><circle fill="#ffffff" cx="67" cy="55" r="3"/></g>
+      <path class="ln thin" d="M50 90 Q60 97 72 90"/>
+      <path class="ln" d="M40 112 L36 132 M80 112 L84 132 M28 132 L44 132 M76 132 L92 132"/>
+      <path class="ln" d="M60 12 L60 2"/><circle class="hif" cx="60" cy="2" r="4"/>
+    </symbol>
+  </defs>
+<rect x="-10" y="-10" width="660" height="280" rx="6" fill="#ffffff" stroke="#1d2a44" stroke-width="2.5"/>
+        <title>Three envelopes on a conveyor carry sensor readings of 21, 29 and 22 degrees. A bell rings above the middle one only, and Mind says: each message on its own.</title>
+        <path class="ln thin" d="M20 230 L620 230" stroke-dasharray="2 9"/>
+        <path class="ln" d="M24 214 L380 214"/>
+        <circle class="paperf" cx="60" cy="222" r="6"/>
+        <circle class="paperf" cx="150" cy="222" r="6"/>
+        <circle class="paperf" cx="240" cy="222" r="6"/>
+        <circle class="paperf" cx="330" cy="222" r="6"/>
+        <rect class="paperf" x="30" y="150" width="96" height="60" rx="3"/><path class="ln thin" d="M30 150 L78 178 L126 150"/>
+        <text class="hand" x="78" y="202" font-size="17" text-anchor="middle">21 °C</text>
+        <rect class="peachf" x="150" y="150" width="96" height="60" rx="3"/><path class="ln thin" d="M150 150 L198 178 L246 150"/>
+        <text class="hand" x="198" y="202" font-size="17" text-anchor="middle">29 °C</text>
+        <rect class="paperf" x="270" y="150" width="96" height="60" rx="3"/><path class="ln thin" d="M270 150 L318 178 L366 150"/>
+        <text class="hand" x="318" y="202" font-size="17" text-anchor="middle">22 °C</text>
+        <path class="hif" d="M184 132 Q184 98 198 98 Q212 98 212 132 Z"/><circle class="inkf" cx="198" cy="136" r="4"/>
+        <path class="nol" d="M170 104 L162 98 M226 104 L234 98 M166 118 L156 118 M230 118 L240 118"/>
+        <path class="ln" d="M386 214 L424 214 M412 206 L424 214 L412 222"/>
+        <use href="#mind" x="470" y="70" width="140" height="163"/>
+        <path class="paperf" d="M32 14 L238 14 Q250 14 250 26 L250 58 Q250 70 238 70 L210 70 L200 88 L194 70 L32 70 Q20 70 20 58 L20 26 Q20 14 32 14 Z"/>
+        <text class="hand" x="135" y="37" font-size="20" text-anchor="middle">Only 29 °C</text>
+        <text class="hand" x="135" y="61" font-size="20" text-anchor="middle">rings the bell.</text>
+        <path class="paperf" d="M392 14 L618 14 Q630 14 630 26 L630 58 Q630 70 618 70 L550 70 L540 88 L534 70 L392 70 Q380 70 380 58 L380 26 Q380 14 392 14 Z"/>
+        <text class="hand" x="505" y="37" font-size="20" text-anchor="middle">Each message</text>
+        <text class="hand" x="505" y="61" font-size="20" text-anchor="middle">on its own.</text>
+      </svg>

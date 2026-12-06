@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -12 664 284" width="664" height="284" role="img">
+<style>
+  .ln { fill: none; stroke: #1d2a44; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .thin { stroke-width: 2; }
+  .inkf { fill: #1d2a44; }
+  .paperf { fill: #ffffff; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .skyf { fill: #c7dbff; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .hif { fill: #ffd43b; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .peachf { fill: #f7c5a9; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .mintf { fill: #b8e3c9; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .okl { fill: none; stroke: #16a34a; stroke-width: 4; stroke-linejoin: round; }
+  .nol { fill: none; stroke: #dc2626; stroke-width: 4; stroke-linejoin: round; }
+  .hand { font-family: "Patrick Hand", "Comic Neue", "Comic Sans MS", "Chalkboard SE", cursive; fill: #1d2a44; }
+  .handok { font-family: "Patrick Hand", "Comic Neue", "Comic Sans MS", "Chalkboard SE", cursive; fill: #16a34a; }
+  .handno { font-family: "Patrick Hand", "Comic Neue", "Comic Sans MS", "Chalkboard SE", cursive; fill: #dc2626; }
+  .mono { font-family: "JetBrains Mono", Menlo, Consolas, monospace; fill: #1d2a44; }
+</style>
+<defs>
+    <symbol id="quill" viewBox="0 0 120 140">
+      <g transform="translate(0 14)">
+        <rect fill="#b8e3c9" stroke="#1d2a44" stroke-width="3" stroke-linejoin="round" x="40" y="8" width="40" height="80" rx="16"/>
+        <path class="ln thin" d="M40 32 L80 32 M74 12 L74 44"/>
+        <circle class="inkf" cx="52" cy="54" r="4"/><circle class="inkf" cx="68" cy="54" r="4"/>
+        <path class="ln thin" d="M52 68 Q60 75 68 68"/>
+        <path class="paperf" d="M44 88 L76 88 L60 118 Z"/>
+        <path class="ln thin" d="M60 96 L60 110"/><circle class="inkf" cx="60" cy="96" r="2.5"/>
+      </g>
+    </symbol>
+    <symbol id="checker" viewBox="0 0 120 140">
+      <rect fill="#f3d697" stroke="#1d2a44" stroke-width="3" stroke-linejoin="round" x="28" y="30" width="64" height="82" rx="6"/>
+      <path class="ln thin" d="M38 48 L82 48 M38 60 L82 60 M38 72 L70 72"/>
+      <path class="ln" d="M44 112 L40 132 M76 112 L80 132 M32 132 L48 132 M72 132 L88 132"/>
+      <circle class="inkf" cx="48" cy="88" r="4"/><circle class="inkf" cx="72" cy="88" r="4"/>
+      <path class="ln thin" d="M50 102 L70 102"/>
+      <path class="ln" d="M44 80 L54 78 M66 78 L76 80"/>
+    </symbol>
+  </defs>
+<rect x="-10" y="-10" width="660" height="280" rx="6" fill="#ffffff" stroke="#1d2a44" stroke-width="2.5"/>
+        <title>Quill slips an extra line, plato is mortal, into a proof. Checker marks that line with a red cross and says: no step supports this claim, failed.</title>
+        <path class="ln thin" d="M20 230 L620 230" stroke-dasharray="2 9"/>
+        <use href="#quill" x="10" y="70" width="140" height="163"/>
+        <rect class="paperf" x="170" y="96" width="250" height="68" rx="4"/>
+        <text class="mono" x="180" y="116" font-size="12">mortal(socrates)</text>
+        <rect fill="#ffd43b" x="176" y="120" width="238" height="17" rx="2"/>
+        <text class="mono" x="180" y="134" font-size="12">mortal(plato)</text>
+        <text class="mono" x="180" y="152" font-size="12">step(mortal(socrates), ...)</text>
+        <path class="nol" d="M396 120 L410 134 M410 120 L396 134"/>
+        <text class="handno" x="295" y="190" font-size="22" text-anchor="middle">failed</text>
+        <use href="#checker" x="470" y="70" width="140" height="163"/>
+        <path class="paperf" d="M32 14 L238 14 Q250 14 250 26 L250 58 Q250 70 238 70 L100 70 L90 88 L84 70 L32 70 Q20 70 20 58 L20 26 Q20 14 32 14 Z"/>
+        <text class="hand" x="135" y="37" font-size="20" text-anchor="middle">Just one</text>
+        <text class="hand" x="135" y="61" font-size="20" text-anchor="middle">more answer…</text>
+        <path class="paperf" d="M392 14 L618 14 Q630 14 630 26 L630 58 Q630 70 618 70 L550 70 L540 88 L534 70 L392 70 Q380 70 380 58 L380 26 Q380 14 392 14 Z"/>
+        <text class="handno" x="505" y="37" font-size="20" text-anchor="middle">No step supports</text>
+        <text class="handno" x="505" y="61" font-size="20" text-anchor="middle">this claim.</text>
+      </svg>

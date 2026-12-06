@@ -17,7 +17,8 @@ every one of these formats, NDJSON-LD included, and `--stream-messages`
 reasons over each message as it arrives, beside a background graph.
 Notation3 rules run over the same data.
 [RDF 1.2](https://eyereasoner.github.io/eyemind/#rdf-12) ·
-[RDF Messages](https://eyereasoner.github.io/eyemind/#rdf-messages)
+[RDF Messages and streaming](rdf-messages.md) ·
+[Notation3 rules](notation3.md)
 
 ## Asking and checking
 
@@ -33,7 +34,7 @@ expressions, SHACL-SPARQL, inference rules and UI ordering, and the RDF
 logic profiles add OWL 2 RL, SKOS and QUDT unit conversion.
 [SPARQL 1.2 queries](https://eyereasoner.github.io/eyemind/#sparql-12-queries) ·
 [SPARQL Update](https://eyereasoner.github.io/eyemind/#sparql-update) ·
-[RDF logic profiles](https://eyereasoner.github.io/eyemind/#rdf-logic-profiles)
+[Reasoning over RDF](rdf-profiles.md)
 
 ## Every suite passes
 

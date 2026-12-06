@@ -1,0 +1,79 @@
+# Notation3 rules
+
+*Updated 6 December 2026*
+
+![Quill holds an N3 rule card, braces around a human pattern and an arrow to a mortal pattern, and says: braces hold a graph. An arrow leads to Mind, who holds the implies rule it compiles to and says: a rule, with a proof.](../assets/guides/notation3/01-rule.svg)
+
+[Notation3](https://w3c.github.io/N3/spec/) (N3) extends Turtle with
+rules: a graph between braces is a formula, and `=>` says that whenever the
+first formula holds, so does the second. eyemind compiles a `.n3` file to a
+Logic Script program, with the N3 built-ins it uses written as Logic Script
+rules, and writes its conclusions back as N3, with a checked proof like
+every other input.
+
+```text
+@prefix : <https://example.org/> .
+:socrates a :Human .
+{ ?x a :Human } => { ?x a :Mortal } .
+```
+
+```sh
+eyemind socrates.n3       # :socrates a :Mortal .
+eyemind -c socrates.n3    # with a checked proof
+```
+
+`=>` becomes `implies`, `<=` `implied_by`, and `{ ... } => false` a
+contradiction. Backward rules and `log:query` work too, as in the family
+example, and `log:semantics` reads the documents a rule names before the
+program is compiled.
+[Notation3 in the README](https://eyereasoner.github.io/eyemind/#notation3) ·
+[Family](https://eyereasoner.github.io/eyemind/examples/deck/family-n3)
+
+## Graphs as terms
+
+A quoted formula is a graph term, as in D. Arndt and P.-A. Champin,
+["Notation3: Graph Terms for RDF"](https://arxiv.org/abs/2610.31266): it can
+be the subject or object of a triple without being asserted, two formulas
+are the same when they differ only in the names of their blank nodes, and a
+universal inside a quote stays inside it. RDF named graphs from TriG join N3
+the same way, as `graph:content` formulas, so N3 rules read who said what in
+which graph.
+[Graph terms](https://eyereasoner.github.io/eyemind/examples/deck/graph-terms-n3) ·
+[A TriG named graph](https://eyereasoner.github.io/eyemind/examples/deck/trig-named-graph-n3)
+
+## Scoped negation
+
+![Three orders: order1 paid and shipped, order2 paid but on hold for an address check, order3 still open. Mind says: ship what is paid and has no hold. Checker says: once every hold is known.](../assets/guides/notation3/02-negation.svg)
+
+`log:notIncludes` asks what a formula does not contain, and with `[]` as its
+subject, what the reasoner's own conclusions do not contain. eyemind waits
+until everything that could add to those conclusions has been derived:
+
+```text
+{ ?order :status :paid . [] log:notIncludes { ?order :hold ?reason } } => { ?order :action :ship } .
+{ ?order :address :unverified } => { ?order :hold :addressCheck } .
+```
+
+Order 2 is paid, but its address is unverified, so a hold is derived and only
+order 1 ships. Checker confirms it: the proof lists the holds, and that
+listing must be closed under the rules, so a hold left out fails the check.
+[Scoped negation](https://eyereasoner.github.io/eyemind/examples/deck/scoped-negation-n3)
+
+## A witness only where none is known
+
+![Jo's card points to Bob, a known father. Ann has none on record, so Mind writes a new name card for her father and says: a witness only where none is known.](../assets/guides/notation3/03-witness.svg)
+
+A rule with a blank node in its conclusion says that something exists. An
+unrestricted reasoner would make a new node every time the rule fires. eyemind
+runs such a rule as a restricted rule: it makes a Skolem witness only where
+no known node already does the job. In the restricted chase example, Jo's
+father is Bob, who is on record, and Ann gets a new, stable name for hers.
+[Restricted chase](https://eyereasoner.github.io/eyemind/examples/deck/restricted-chase-n3) ·
+[Existentials](https://eyereasoner.github.io/eyemind/examples/deck/existential-n3)
+
+## The test suite
+
+Every case of the [Notation3 test suite](https://codeberg.org/phochste/notation3tests)
+passes, and `npm test` runs it.
+[Test report](https://github.com/eyereasoner/eyemind/blob/main/REPORT.md) ·
+[Standards and formats](standards.md)

@@ -9,6 +9,17 @@ so the most recently updated guide comes first.*
 
 ## Guides
 
+- [RDF Messages and streaming](rdf-messages.md) · updated 6 December 2026 ·
+  message logs with a checked proof, one message at a time, rules specialized
+  to a background and an output contract.
+- [Proofs you can check](proofs.md) · updated 6 December 2026 ·
+  what a proof holds, how a forged one fails, and the clauses no conclusion needs.
+- [Reasoning over RDF: OWL 2 RL, SKOS, QUDT and SHACL](rdf-profiles.md) · updated 6 December 2026 ·
+  the profile switches, units in SI, and standard validation reports.
+- [Policies with ODRL](odrl.md) · updated 6 December 2026 ·
+  decisions and conflicts, DPV categories, duties and streamed requests.
+- [Notation3 rules](notation3.md) · updated 6 December 2026 ·
+  rules over graphs, graph terms, scoped negation and Skolem witnesses.
 - [Logical English in seven languages](logical-english.md) · updated 6 December 2026 ·
   one `.le` extension for English, Dutch, Portuguese, Spanish, French, Italian
   and German, answers explained in their own language, and recursive rules.

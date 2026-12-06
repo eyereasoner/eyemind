@@ -123,4 +123,5 @@ properties to templates, so the triples of RDF inputs become sentences,
 named and quoted graphs and streamed RDF Messages included. A Prolog resource can supply predicates that sentence rules call.
 [RDF data](https://eyereasoner.github.io/eyemind/LE-SPEC#rdf-data) ·
 [Embedded Prolog](https://eyereasoner.github.io/eyemind/LE-SPEC#embedded-prolog) ·
-[Nitrogen dioxide per hour](https://eyereasoner.github.io/eyemind/examples/deck/stikstofdioxide-le)
+[Nitrogen dioxide per hour](https://eyereasoner.github.io/eyemind/examples/deck/stikstofdioxide-le) ·
+[RDF Messages and streaming](rdf-messages.md)

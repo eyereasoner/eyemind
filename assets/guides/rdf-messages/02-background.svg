@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -12 664 284" width="664" height="284" role="img">
+<style>
+  .ln { fill: none; stroke: #1d2a44; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .thin { stroke-width: 2; }
+  .inkf { fill: #1d2a44; }
+  .paperf { fill: #ffffff; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .skyf { fill: #c7dbff; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .hif { fill: #ffd43b; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .peachf { fill: #f7c5a9; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .mintf { fill: #b8e3c9; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .okl { fill: none; stroke: #16a34a; stroke-width: 4; stroke-linejoin: round; }
+  .nol { fill: none; stroke: #dc2626; stroke-width: 4; stroke-linejoin: round; }
+  .hand { font-family: "Patrick Hand", "Comic Neue", "Comic Sans MS", "Chalkboard SE", cursive; fill: #1d2a44; }
+  .handok { font-family: "Patrick Hand", "Comic Neue", "Comic Sans MS", "Chalkboard SE", cursive; fill: #16a34a; }
+  .handno { font-family: "Patrick Hand", "Comic Neue", "Comic Sans MS", "Chalkboard SE", cursive; fill: #dc2626; }
+  .mono { font-family: "JetBrains Mono", Menlo, Consolas, monospace; fill: #1d2a44; }
+</style>
+<defs>
+    <symbol id="mind" viewBox="0 0 120 140">
+      <path class="skyf" d="M18 70 C14 34 40 12 62 12 C88 12 106 34 102 70 C100 98 86 112 60 112 C34 112 20 98 18 70 Z"/>
+      <ellipse class="paperf" cx="60" cy="58" rx="24" ry="20"/>
+      <g class="blink"><circle class="inkf" cx="64" cy="58" r="9"/><circle fill="#ffffff" cx="67" cy="55" r="3"/></g>
+      <path class="ln thin" d="M50 90 Q60 97 72 90"/>
+      <path class="ln" d="M40 112 L36 132 M80 112 L84 132 M28 132 L44 132 M76 132 L92 132"/>
+      <path class="ln" d="M60 12 L60 2"/><circle class="hif" cx="60" cy="2" r="4"/>
+    </symbol>
+    <symbol id="checker" viewBox="0 0 120 140">
+      <rect fill="#f3d697" stroke="#1d2a44" stroke-width="3" stroke-linejoin="round" x="28" y="30" width="64" height="82" rx="6"/>
+      <path class="ln thin" d="M38 48 L82 48 M38 60 L82 60 M38 72 L70 72"/>
+      <path class="ln" d="M44 112 L40 132 M76 112 L80 132 M32 132 L48 132 M72 132 L88 132"/>
+      <circle class="inkf" cx="48" cy="88" r="4"/><circle class="inkf" cx="72" cy="88" r="4"/>
+      <path class="ln thin" d="M50 102 L70 102"/>
+      <path class="ln" d="M44 80 L54 78 M66 78 L76 80"/>
+    </symbol>
+  </defs>
+<rect x="-10" y="-10" width="660" height="280" rx="6" fill="#ffffff" stroke="#1d2a44" stroke-width="2.5"/>
+        <title>Checker holds a large background graph with a green tick and says: background closed once. Mind sorts arriving envelopes that share one shape onto one rule card and says: same shape, same rules.</title>
+        <path class="ln thin" d="M20 230 L620 230" stroke-dasharray="2 9"/>
+        <use href="#checker" x="10" y="70" width="140" height="163"/>
+        <rect class="skyf" x="150" y="96" width="120" height="118" rx="5"/>
+        <text class="hand" x="210" y="122" font-size="17" text-anchor="middle">background</text>
+        <path class="ln thin" d="M166 138 L254 138 M166 154 L254 154 M166 170 L236 170 M166 186 L246 186"/>
+        <path class="okl" d="M226 196 L236 206 L256 184"/>
+        <rect class="paperf" x="300" y="92" width="96" height="60" rx="3"/><path class="ln thin" d="M300 92 L348 120 L396 92"/>
+        <text class="hand" x="348" y="144" font-size="17" text-anchor="middle">shape A</text>
+        <rect class="paperf" x="318" y="160" width="96" height="60" rx="3"/><path class="ln thin" d="M318 160 L366 188 L414 160"/>
+        <text class="hand" x="366" y="212" font-size="17" text-anchor="middle">shape A</text>
+        <path class="ln" d="M424 156 L452 156 M440 148 L452 156 L440 164"/>
+        <use href="#mind" x="470" y="70" width="140" height="163"/>
+        <rect class="mintf" x="524" y="168" width="66" height="40" rx="4"/><text class="hand" x="557" y="194" font-size="16" text-anchor="middle">rules</text>
+        <path class="paperf" d="M32 14 L258 14 Q270 14 270 26 L270 58 Q270 70 258 70 L100 70 L90 88 L84 70 L32 70 Q20 70 20 58 L20 26 Q20 14 32 14 Z"/>
+        <text class="handok" x="145" y="37" font-size="20" text-anchor="middle">Background:</text>
+        <text class="handok" x="145" y="61" font-size="20" text-anchor="middle">closed once.</text>
+        <path class="paperf" d="M392 14 L618 14 Q630 14 630 26 L630 58 Q630 70 618 70 L550 70 L540 88 L534 70 L392 70 Q380 70 380 58 L380 26 Q380 14 392 14 Z"/>
+        <text class="hand" x="505" y="37" font-size="20" text-anchor="middle">Same shape,</text>
+        <text class="hand" x="505" y="61" font-size="20" text-anchor="middle">same rules.</text>
+      </svg>
