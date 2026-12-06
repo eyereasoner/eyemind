@@ -773,6 +773,22 @@ ex:b ex:worth 1 ; ex:unbound ex:c .`;
     assert.equal(checkProof(loaded.program, forged).valid, false);
   },
 
+  'an RDF blank node is a term of its own, written with its label in an answer'() {
+    const le = `the target language is: prolog.
+the prefixes are:
+    ex is https://example.org/.
+the templates are:
+    *a person* likes *a thing*.
+the RDF properties are:
+    *a person* likes *a thing* is ex:likes.
+query q is: 42 likes ex:cats.
+query w is: which person likes ex:cats.`;
+    const loaded = loadInputs([[le, 'likes.le'], ['@prefix ex: <https://example.org/> . _:p ex:likes ex:cats .', 'data.ttl']]);
+    const result = run(loaded.program, { proof: true });
+    assert.equal(writeConclusions(loaded, result, { format: 'le' }), '% query q\n% no answers\n\n% query w\n_:p likes ex:cats.\n');
+    assert.equal(checkProof(loaded.program, result.proof).valid, true);
+  },
+
   'RDF decimals retain their digits and explicit floats retain binary arithmetic'() {
     const text = `the prefixes are:
     ex is https://example.org/.

@@ -630,8 +630,9 @@ The default output of an LE run is LE text: for each scenario, in the order of
 the document, and each query, a heading comment and the answers as sentences.
 An answer is the query's words with each variable it found a value for
 written as that value; an open variable is written `_`, as LE writes it. A date
-is written `YYYY-MM-DD`, a list in brackets, and a sentence term through its
-template. An opening parenthesis attached to its preceding word in the query
+is written `YYYY-MM-DD`, a list in brackets, an RDF blank node of the data as
+`_:` and the label it has in its document, as in `_:p likes ex:cats.`, and a
+sentence term through its template. An opening parenthesis attached to its preceding word in the query
 stays attached in the answer, as in `the computation of add(2, 3) gives 5`.
 
 ```text

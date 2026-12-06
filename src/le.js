@@ -2777,8 +2777,10 @@ export function leValue(term, templates) {
     const decimal = decimalText(term);
     if (decimal !== null) return templates.locale ? decimal.replace('.', ',') : decimal;
     if (term.name === 'iri' && term.args.length === 1 && typeof term.args[0] === 'string') return leIri(term.args[0], templates.prefixes ?? {});
-    // A witness reads as the phrase that introduced it, "some person".
+    // A witness reads as the phrase that introduced it, "some person", and
+    // an RDF blank node as the label it has in its document, _:p.
     if (term.name === 'le:some' && term.args.length === 4) return `${term.args[0]} ${term.args[1]}`;
+    if (term.name === 'bnode' && term.args.length === 2 && typeof term.args[1] === 'string') return `_:${term.args[1]}`;
     if (term.name === 'date' && term.args.length === 3 && term.args.every((a) => typeof a === 'bigint')) {
       const [y, m, d] = term.args.map(String);
       return `${y.padStart(4, '0')}-${m.padStart(2, '0')}-${d.padStart(2, '0')}`;
