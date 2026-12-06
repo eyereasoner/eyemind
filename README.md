@@ -3,7 +3,7 @@
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.23824021-blue.svg)](https://doi.org/10.5281/zenodo.23824021)
 [![npm](https://img.shields.io/npm/v/eyemind.svg)](https://www.npmjs.com/package/eyemind)
 
-A dependency-free Logic Script (LS) reasoner with forward and backward reasoning and checkable proofs, for RDF 1.2, Notation3, SPARQL 1.2 (queries, Update and RL), SHACL 1.2, Logical English, Logisch Nederlands and Prolog.
+A dependency-free Logic Script (LS) reasoner with forward and backward reasoning and checkable proofs, for RDF 1.2, Notation3, SPARQL 1.2 (queries, Update and RL), SHACL 1.2, Logical English and Prolog.
 
 LS is a rule language with JavaScript syntax. eyemind draws conclusions from
 facts, rules and queries, and every conclusion can come with a proof that a
@@ -81,10 +81,10 @@ available at the time and the rules used to assess them. You can reopen an old
 decision, see what supported it, and test which changes to the evidence or rules
 would lead to a different answer. [Try the fictional research example.](https://eyereasoner.github.io/eyemind/playground/#example=research-evidence-le)
 
-Notation3, SPARQL queries and RL, Logical English, Logisch Nederlands and
-Prolog keep their own syntax and compile to Logic Script (LS). The OWL 2 RL,
-SKOS, QUDT, SHACL and ODRL profiles also generate LS rules. One engine runs
-the compiled programs and one checker verifies their proofs.
+Notation3, SPARQL queries and RL, Logical English and Prolog keep their own
+syntax and compile to Logic Script (LS). The OWL 2 RL, SKOS, QUDT, SHACL and
+ODRL profiles also generate LS rules. One engine runs the compiled programs
+and one checker verifies their proofs.
 
 - **So conclusions can be checked, not trusted.** A proof is verified against
   the program by a checker that never runs the reasoner, and a forged proof
