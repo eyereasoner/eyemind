@@ -197,11 +197,36 @@ relation with its arguments, as data.
 In a knowledge base or a scenario, a sentence is a fact, or a rule
 `conclusion if conditions.` The conclusion matches a declared template or the
 type template `*an object* is a *type*` (the relation `is_a/2`, whose type is a
-name). A fact with a variable holds for every value. In an ontology, a fact
+name). A fact with a variable holds for every value: `a person likes cats.`
+states that anyone likes cats, LE's generic reading. In an ontology, a fact
 whose subject starts with `a` or `an` is about the kind: `a student is a person.`
 states `is_a('student', 'person')`. An ontology's kinds are transitive: for
 each such ground fact `b is a c`, whatever is a `b` is a `c`. A fact or rule
 may end with LE2's `; image ...`, which is ignored.
+
+`some` in a fact or in a rule's conclusion says that something exists. A
+variable that `some` introduces there, and that no condition binds, is a
+witness: the term `le:some(Article, Noun, N, Others)`, where `Article` and
+`Noun` are the words that introduced it, `N` numbers the witnesses of the
+program in the order they are read, and `Others` lists the clause's other
+variables in the order of their names, so that a rule gives a witness of its
+own to each instance. `some person likes cats.` states
+`likes(le:some('some', 'person', 1, []), 'cats')`, so `42 likes cats` does not
+follow, and an answer writes the witness as the words that introduced it:
+`some person likes cats.` The rule
+
+```text
+a person has some parent as parent
+    if the person is human.
+```
+
+concludes `has_as_parent(P, le:some('some', 'parent', N, [P]))` for each `P`
+that is human. In conditions and queries `some` reads as `a`. Each language
+has its own words for `some` ([languages](https://eyereasoner.github.io/eyemind/LE-LANGUAGES)).
+LE2 reads `some` in a fact as it reads `a`; eyemind departs from it here, as
+[LogicalEnglish issue 45](https://github.com/LogicalContractsOrg/LogicalEnglish/issues/45)
+discusses, and the one Logical English 2 example whose expected answer rests on
+that reading is counted as a known difference.
 
 `Head only if Body.` makes Body necessary for Head, as in LE2: it concludes the
 opposite of Head, the template's `; opposite` wording or else an internal

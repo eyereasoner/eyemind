@@ -35,6 +35,7 @@ const vocabulary = {
   consequence: ["é o caso que|verifica-se que", "es el caso que|se cumple que", "il est avéré que", "è il caso che|risulta che", "ist es der Fall dass|es ist der Fall dass|es der Fall ist dass|gilt dass"],
   articles: ["um|uma|o|a|os|as|uns|umas|algum|alguma", "un|una|el|la|los|las|unos|unas|algún|alguna", "un|une|le|la|les|quelque", "un|una|uno|il|lo|la|i|gli|le|qualche", "ein|eine|einen|einem|einer|eines|der|die|das|den|dem|des|einige|irgendein|irgendeine"],
   definite: ["o|a|os|as", "el|la|los|las", "le|la|les", "il|lo|la|i|gli|le", "der|die|das|den|dem|des"],
+  some: ["algum|alguma", "algún|alguna", "quelque", "qualche", "irgendein|irgendeine|einige"],
   each: ["cada", "cada", "chaque", "ogni|ciascun|ciascuna", "jeder|jede|jedes|jeden|jedem"],
   which: ["qual|quais", "cuál|cuáles|qué", "quel|quelle|quels|quelles", "quale|quali", "welcher|welche|welches|welchen|welchem|was für ein|was für eine"],
   who: ["quem", "quién", "qui", "chi", "wer"],

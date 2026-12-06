@@ -221,6 +221,37 @@ explained in turn below it. Several `.le` files form one document, without
 RDF logic switches.
 [LE specification](https://eyereasoner.github.io/eyemind/LE-SPEC)
 
+## Something exists
+
+In a fact, `a` and `an` have LE's generic reading: `a person likes cats.`
+says that anyone likes cats, so `42 likes cats` follows. `some` says instead
+that something exists. In a fact or a rule's conclusion, a variable `some`
+introduces, that no condition binds, becomes a witness of its own:
+
+```text
+the templates are:
+    *a person* likes *a thing*.
+    *a person* is human.
+    *a person* has *a parent* as parent.
+
+the knowledge base demo includes:
+    some person likes cats.
+    a person has some parent as parent
+        if the person is human.
+    Ann is human.
+```
+
+`42 likes cats` no longer follows, `which person likes cats` answers
+`some person likes cats.`, and Ann has a parent of her own,
+`Ann has some parent as parent.`, without Ann having Bob or anyone else as
+parent. The answers check like any other. Each language has its word for
+*some*: `enig` or `enige`, `algum` or `alguma`, `algún` or `alguna`,
+`quelque`, `qualche`, and `irgendein`, `irgendeine` or `einige`. Logical
+English 2 reads `some` in a fact as it reads `a`, and eyemind departs from it
+there, as [LogicalEnglish issue 45](https://github.com/LogicalContractsOrg/LogicalEnglish/issues/45)
+discusses.
+[Facts and rules](https://eyereasoner.github.io/eyemind/LE-SPEC#facts-and-rules)
+
 ## Data from the Web
 
 LE runs also take RDF data as an eyemind extension.

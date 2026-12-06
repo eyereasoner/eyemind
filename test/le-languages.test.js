@@ -243,4 +243,29 @@ Abfrage r ist: Ben spielt an welchem Datum.`;
     assert.equal(writeLe(result, loaded), '% Abfrage q\nAnna ist zufrieden und Anna ist der Freund von Ben.\n\n% Abfrage r\nBen spielt am 2026-03-02.\n');
     assert.equal(checkProof(loaded.program, result.proof).valid, true);
   },
+
+  'the word for some in each language makes a fact state one witness'() {
+    const documents = [
+      ['the target language is: prolog.\nthe templates are:\n    *a person* likes *a thing*.\nthe knowledge base cats includes:\n    some person likes cats.\nquery v is: which person likes cats.\nquery w is: 42 likes cats.',
+        '% query v\nsome person likes cats.\n\n% query w\n% no answers\n'],
+      ['de doeltaal is: prolog.\nde sjablonen zijn:\n    *een persoon* houdt van *een ding*.\nde kennisbank katten bevat:\n    enig persoon houdt van katten.\nvraag v is: welke persoon houdt van katten.\nvraag w is: 42 houdt van katten.',
+        '% vraag v\nenig persoon houdt van katten.\n\n% vraag w\n% geen antwoorden\n'],
+      ['a linguagem alvo é: prolog.\nos modelos são:\n    *uma pessoa* gosta de *uma coisa*.\na base de conhecimento gatos inclui:\n    alguma pessoa gosta de gatos.\nconsulta v é: qual pessoa gosta de gatos.\nconsulta w é: 42 gosta de gatos.',
+        '% consulta v\nalguma pessoa gosta de gatos.\n\n% consulta w\n% sem respostas\n'],
+      ['el lenguaje objetivo es: prolog.\nlas plantillas son:\n    *una persona* quiere *una cosa*.\nla base de conocimiento gatos incluye:\n    alguna persona quiere gatos.\nconsulta v es: qué persona quiere gatos.\nconsulta w es: 42 quiere gatos.',
+        '% consulta v\nalguna persona quiere gatos.\n\n% consulta w\n% sin respuestas\n'],
+      ['la langue cible est: prolog.\nles modèles sont:\n    *une personne* aime *une chose*.\nla base de connaissances chats comprend:\n    quelque personne aime les chats.\nrequête v est: quelle personne aime les chats.\nrequête w est: 42 aime les chats.',
+        '% requête v\nquelque personne aime les chats.\n\n% requête w\n% aucune réponse\n'],
+      ['il linguaggio obiettivo è: prolog.\ni modelli sono:\n    *una persona* ama *una cosa*.\nla base di conoscenza gatti include:\n    qualche persona ama i gatti.\ninterrogazione v è: quale persona ama i gatti.\ninterrogazione w è: 42 ama i gatti.',
+        '% interrogazione v\nqualche persona ama i gatti.\n\n% interrogazione w\n% nessuna risposta\n'],
+      ['Die Zielsprache ist: prolog.\nDie Vorlagen sind:\n    *eine Person* mag *ein Ding*.\nDie Wissensbasis Katzen enthält:\n    irgendeine Person mag Katzen.\nAbfrage v ist: welche Person mag Katzen.\nAbfrage w ist: 42 mag Katzen.',
+        '% Abfrage v\nirgendeine Person mag Katzen.\n\n% Abfrage w\n% keine Antworten\n'],
+    ];
+    for (const [source, expected] of documents) {
+      const loaded = compileLe([[source, 'cats.le']]);
+      const result = run(loaded.program, { proof: true });
+      assert.equal(writeLe(result, loaded), expected);
+      assert.equal(checkProof(loaded.program, result.proof).valid, true);
+    }
+  },
 };

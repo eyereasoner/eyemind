@@ -16,6 +16,49 @@ conformance("LE: a variable in a fact holds for every value", [
   ]),
 ])
 
+conformance("LE: some in a fact states one witness, not every value", [
+  spec("LE-SPEC.facts-and-rules"),
+  args("program.le"),
+  file("program.le", [
+    "the templates are: *a person* likes *a thing*.",
+    "the knowledge base demo includes:",
+    "some person likes cats.",
+    "query q is: 42 likes cats.",
+    "query w is: which person likes cats.",
+  ]),
+  stderr("empty"),
+  stdout([
+    "% query q",
+    "% no answers",
+    "",
+    "% query w",
+    "some person likes cats.",
+  ]),
+])
+
+conformance("LE: some in a rule conclusion gives each instance its own witness", [
+  spec("LE-SPEC.facts-and-rules"),
+  args("program.le"),
+  file("program.le", [
+    "the templates are:",
+    "    *a person* is human.",
+    "    *a person* has *a parent* as parent.",
+    "the knowledge base demo includes:",
+    "a person has some parent as parent if the person is human.",
+    "Ann is human.",
+    "query q is: Ann has which parent as parent.",
+    "query r is: Ann has Bob as parent.",
+  ]),
+  stderr("empty"),
+  stdout([
+    "% query q",
+    "Ann has some parent as parent.",
+    "",
+    "% query r",
+    "% no answers",
+  ]),
+])
+
 conformance("LE: ontology kinds are transitive", [
   spec("LE-SPEC.facts-and-rules"),
   args("program.le"),

@@ -69,6 +69,13 @@ and a question word introduces a variable in a query.
 | Italiano | `una persona` | `la persona` | `quale persona` |
 | Deutsch | `eine Person` | `die Person` | `welche Person` |
 
+In a fact or in a rule's conclusion, the word for *some* says that something
+exists, as `some` does in English: `algum` or `alguma`, `algún` or `alguna`,
+`quelque`, `qualche`, and `irgendein`, `irgendeine` or `einige`. A variable it
+introduces that no condition binds is a witness of its own, and an answer
+writes it with the same words, as in `quelque personne aime les chats.`
+[Facts and rules](https://eyereasoner.github.io/eyemind/LE-SPEC#facts-and-rules)
+
 For example, save this as `mortel.le` and run `eyemind mortel.le`.
 
 ```text
@@ -265,6 +272,7 @@ een zin waarvoor de compiler geen sjabloon vindt.
 | `dossier` zonder lidwoord | Verwijst naar een variabele als de spelling overeenkomt met de introductie, inclusief hoofdletters en kleine letters. Spaties en underscores zijn uitwisselbaar in variabelenamen. |
 | `een dossier D`, daarna `D` | Geeft de variabele een naam die ook op zichzelf bruikbaar is. Een losse hoofdletter, eventueel met cijfers, kan zelf een variabele zijn in een regel of vraag. |
 | `*een dossier*`, daarna `*het dossier*` | Schrijft een variabele expliciet met asterisken. De vorm werkt overal waar een waarde past, ook in een vergelijking of formule, zoals `*de score* * 2 > 5`. |
+| `enig persoon`, `enige score` | In een feit of in de conclusie van een regel: er bestaat er een. Een variabele die geen voorwaarde bindt, wordt een eigen getuige, en een antwoord schrijft die met dezelfde woorden, zoals `enig persoon houdt van katten.` |
 | `wat`, `wie`, `wanneer`, `waar`, `welk`, `welke` | Introduceert op zichzelf een variabele. |
 | `loopafstand`, `"gebruik van vervoer"` | Een naam of tekst. Aanhalingstekens maken de hele inhoud één waarde. |
 | `4`, `-2`, `3.5`, `1e3` | Een geheel getal, een exact decimaal getal of een drijvendekommagetal. |

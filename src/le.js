@@ -32,7 +32,7 @@ const quoteBooleanWord = (text, booleanWords) => booleanWords.includes(text) ? J
 const RESERVED = new Set([...PRIMITIVE_KEYS, ...CONTROL_KEYS, ...RESERVED_KEYS].map((key) => key.split('/')[0]));
 const SCENARIO = 'le:scenario', ANSWER = 'le:answer';
 const INTRODUCING = new Set(['a', 'an', 'some', 'each', 'which']);
-const LN_INTRODUCING = new Set(['een', 'elk', 'elke', 'welk', 'welke']);
+const LN_INTRODUCING = new Set(['een', 'enig', 'enige', 'elk', 'elke', 'welk', 'welke']);
 const DEFINITE = ['the'], LN_DEFINITE = ['de', 'het'];
 const NEGATION = ['it', 'is', 'not', 'the', 'case', 'that'];
 const LN_NEGATION = ['het', 'is', 'niet', 'zo', 'dat'];
@@ -549,6 +549,7 @@ class Compiler {
     this.locale = locale;
     this.introducing = locale?.introducing ?? (dutch ? LN_INTRODUCING : INTRODUCING);
     this.definite = locale?.definite ?? (dutch ? LN_DEFINITE : DEFINITE);
+    this.existential = new Set(locale?.words.some.flat() ?? (dutch ? ['enig', 'enige'] : ['some']));
     this.negation = dutch ? LN_NEGATION : NEGATION;
     this.universal = dutch ? ['voor', 'alle', 'gevallen', 'waarin'] : ['for', 'all', 'cases', 'in', 'which'];
     this.consequence = dutch ? ['geldt', 'dat'] : ['it', 'is', 'the', 'case', 'that'];
@@ -610,6 +611,29 @@ class Compiler {
 
   // A relation's goal: the scenario comes first when the document has any.
   relation(name, args) { return this.scenario === null ? st(name, ...args) : st(name, this.scenario, ...args); }
+
+  // "some" in a conclusion says that something exists. A variable it
+  // introduces that no condition binds becomes a witness,
+  // le:some(Article, Noun, N, Others): a term of the clause's other
+  // variables, so that the fact or rule states one such thing, not every
+  // thing, while "a" and "an" keep LE's generic reading.
+  witnesses(args, goals, scope) {
+    const bound = new Set(), existential = new Map();
+    for (const goal of goals) varsOf(goal, bound);
+    if (this.scenario instanceof Var) bound.add(this.scenario);
+    const own = new Set();
+    for (const arg of args) varsOf(arg, own);
+    for (const v of own) {
+      const wording = scope.variableWording?.get(v);
+      if (!bound.has(v) && wording && this.existential.has(wording.article)) existential.set(v, wording);
+    }
+    if (!existential.size) return args;
+    const others = [...own, ...bound].filter((v, i, all) => !existential.has(v) && all.indexOf(v) === i)
+      .sort((a, b) => a.name.localeCompare(b.name));
+    const map = new Map([...existential].map(([v, { article, noun }]) =>
+      [v, new Struct('le:some', [article, noun, BigInt(++this.witnessed.n), listFromItems(others)])]));
+    return args.map((arg) => substitute(arg, map));
+  }
 
   // The term a slice of tokens names, or null when it names none.
   term(tokens, scope, { type = false } = {}) {
@@ -1868,13 +1892,13 @@ function compile(inputs, io, { data = [], source = 'RDF data', tabling = false }
   // An ontology's kinds are transitive: what is a b is a c when the ontology
   // says that b is a c. One rule per such fact keeps the dependencies of
   // rules that negate other kinds apart.
-  const kinds = [];
+  const kinds = [], witnessed = { n: 0 };
   for (let [kind, name, tokens, line, file] of items) {
     if (kind === 'template' || kind === 'scenario' || kind === 'constant' || kind === 'prefix' || kind === 'property') continue;
     const compiler = new Compiler(file, templates, dutch, locale);
     compiler.constants = constants;
     compiler.prefixes = prefixes;
-    Object.assign(compiler, { kb: kind === 'clause' ? name : null, label: tokens.label ?? null, designators: [] });
+    Object.assign(compiler, { kb: kind === 'clause' ? name : null, label: tokens.label ?? null, designators: [], witnessed });
     if (kind === 'prolog') {
       // The clauses of a Prolog resource. A variable that occurs only in a
       // negation stands for any value there, as it does for Prolog's \+.
@@ -2043,7 +2067,8 @@ function compile(inputs, io, { data = [], source = 'RDF data', tabling = false }
       if (builtin?.builtin) compiler.error(`"${phrase(headTokens)}" is a built-in condition and cannot be concluded`, line);
       compiler.error(`no template matches "${phrase(headTokens)}"`, line);
     }
-    const headTerm = compiler.relation(head.name, head.args);
+    if (ifAt < 0) head = { ...head, args: compiler.witnesses(head.args, scope.pre, scope) };
+    let headTerm = compiler.relation(head.name, head.args);
     // A function in the conclusion is asked after the conditions.
     const headCalls = scope.pre.splice(0);
     if (kind === 'ontology clause' && ifAt < 0 && head.name === 'is_a' && head.args.every(isGround)) kinds.push({ term: headTerm, line, file });
@@ -2079,6 +2104,8 @@ function compile(inputs, io, { data = [], source = 'RDF data', tabling = false }
       continue;
     }
     goals.push(...headCalls);
+    const concluded = compiler.witnesses(head.args, goals, scope);
+    if (concluded !== head.args) headTerm = compiler.relation(head.name, concluded);
     const counter = { n: anonymize(headTerm, goals, scope) };
     emit('backward', headTerm, goals, line, file, { counter, scenario: compiler.scenario, rule: true });
     // LE2's system predicates: the section of a labelled rule, and the
@@ -2750,6 +2777,8 @@ export function leValue(term, templates) {
     const decimal = decimalText(term);
     if (decimal !== null) return templates.locale ? decimal.replace('.', ',') : decimal;
     if (term.name === 'iri' && term.args.length === 1 && typeof term.args[0] === 'string') return leIri(term.args[0], templates.prefixes ?? {});
+    // A witness reads as the phrase that introduced it, "some person".
+    if (term.name === 'le:some' && term.args.length === 4) return `${term.args[0]} ${term.args[1]}`;
     if (term.name === 'date' && term.args.length === 3 && term.args.every((a) => typeof a === 'bigint')) {
       const [y, m, d] = term.args.map(String);
       return `${y.padStart(4, '0')}-${m.padStart(2, '0')}-${d.padStart(2, '0')}`;

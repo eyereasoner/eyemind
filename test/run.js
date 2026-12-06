@@ -486,7 +486,7 @@ function logicalEnglishRows() {
   }
   const seconds = (performance.now() - started) / 1000;
   console.log(`${counts.passed}/${cases.length} passed; ${counts.unsupported} unsupported; ${counts.known} known differences; ${counts.failed} failed`);
-  return { failed: counts.failed, row: { suite: 'Logical English 2 examples (coverage)', cases: cases.length, passed: counts.passed, seconds, coverage: true } };
+  return { failed: counts.failed, row: { suite: 'Logical English 2 examples (coverage)', cases: cases.length, passed: counts.passed, known: counts.known, seconds, coverage: true } };
 }
 
 // The JSON-LD toRdf and fromRdf tests: any wrong result fails.
@@ -652,7 +652,10 @@ function printReport(rows, seconds) {
     '| --- | ---: | ---: | --- | ---: |',
   ];
   for (const row of rows) {
-    const result = row.passed === row.cases ? '✅ ok' : `❌ ${row.cases - row.passed} ${row.coverage ? 'not passed' : 'failed'}`;
+    // A known difference is listed with its reason and is not a failure.
+    const known = row.known ?? 0, open = row.cases - row.passed - known;
+    const result = open ? `❌ ${open} ${row.coverage ? 'not passed' : 'failed'}`
+      : known ? `✅ ok, ${known} known difference${known === 1 ? '' : 's'}` : '✅ ok';
     lines.push(`| ${row.suite} | ${row.cases} | ${row.passed} | ${result} | ${time(row.seconds)} |`);
   }
   lines.push(`| **Total** | **${total.cases}** | **${total.passed}** | **${(100 * total.passed / total.cases).toFixed(1)}% ok** | **${time(total.seconds)}** |`);
