@@ -893,7 +893,7 @@ _:report { ex:item ex:value 3 . }`;
       '% query named with scenario supplied',
       'ex:item has 2 in ex:first.',
       'ex:item has 2 in ex:second.',
-      "ex:item has 3 in bnode('data.trig', 'report').", '',
+      'ex:item has 3 in _:report.', '',
       '% query any with scenario supplied',
       'ex:item has 1.', 'ex:item has 2.', 'ex:item has 3.', '',
     ].join('\n'));
