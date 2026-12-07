@@ -16,8 +16,12 @@ const headingSlugs = (file, before) => {
   const text = readFileSync(join(ROOT, file), 'utf8');
   const section = before ? text.split(`\n## ${before}\n`)[0] : text;
   return new Set([...section.matchAll(/^#{2,3} (.+)$/gm)]
+    .filter(([, title]) => title !== 'Table of Contents')
     .map((match) => match[1].toLowerCase().replace(/[^\p{L}\p{N}_\- ]/gu, '').replace(/ /g, '-')));
 };
+// The numbers of the sections and subsections from..to of a specification.
+const behavioralSections = (file, from, to) => [...readFileSync(join(ROOT, file), 'utf8').matchAll(/^#{2,3} (\d+(?:\.\d+)?)\.? /gm)]
+  .map((match) => match[1]).filter((id) => Number(id.split('.')[0]) >= from && Number(id.split('.')[0]) <= to);
 const tagsOf = (cases) => new Set(cases.flatMap((item) => item.spec.split(/,\s*/)));
 
 export const tests = {
@@ -38,14 +42,14 @@ export const tests = {
 
   'the LE suite covers each shared grammar section and runs only LE inputs'() {
     const cases = loadLeCases();
-    // The language appendix has its own runnable examples in docs.test.js.
-    assert.deepEqual([...tagsOf(cases)].sort(), [...headingSlugs('LE-SPEC.md', 'Languages')].map((heading) => `LE-SPEC.${heading}`).sort());
+    // Languages (18) has its own runnable examples in docs.test.js.
+    assert.deepEqual([...tagsOf(cases)].sort(), behavioralSections('LE-SPEC.md', 2, 17).map((id) => `LE-SPEC.${id}`).sort());
     for (const item of cases) assert.ok(Object.keys(item.files).some((file) => file.endsWith('.le')), item.name);
   },
 
   'the Prolog suite covers each Prolog reference section and runs only Prolog inputs'() {
     const cases = loadPlCases();
-    assert.deepEqual([...tagsOf(cases)].sort(), [...headingSlugs('PL-SPEC.md')].map((heading) => `PL-SPEC.${heading}`).sort());
+    assert.deepEqual([...tagsOf(cases)].sort(), behavioralSections('PL-SPEC.md', 2, 13).map((id) => `PL-SPEC.${id}`).sort());
     for (const item of cases) assert.ok(Object.keys(item.files).some((file) => file.endsWith('.pl')), item.name);
   },
 

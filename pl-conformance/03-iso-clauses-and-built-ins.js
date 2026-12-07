@@ -2,7 +2,7 @@
 // and operations the subset shares with Prolog, with PL-SPEC answers.
 
 conformance("PL ISO: ISO clauses: compare finite ground answer sets, without solution order", [
-  spec("PL-SPEC.evaluation"),
+  spec("PL-SPEC.5.2"),
   args("program.pl"),
   file("program.pl", [
     "% ISO clauses: compare finite ground answer sets, without solution order.",
@@ -34,7 +34,7 @@ conformance("PL ISO: ISO clauses: compare finite ground answer sets, without sol
 ])
 
 conformance("PL ISO: ISO 7.8: true, conjunction, and ground negation of single goals", [
-  spec("PL-SPEC.clauses-and-goals, PL-SPEC.negation"),
+  spec("PL-SPEC.5, PL-SPEC.8"),
   args("program.pl"),
   file("program.pl", [
     "% ISO 7.8: true, conjunction, and ground negation of single goals.",
@@ -82,7 +82,7 @@ conformance("PL ISO: ISO 7.8: true, conjunction, and ground negation of single g
 ])
 
 conformance("PL ISO: ISO 8.4 overlap: ASCII atom ordering only, not general term ordering", [
-  spec("PL-SPEC.built-in-predicates"),
+  spec("PL-SPEC.6"),
   args("program.pl"),
   file("program.pl", [
     "% ISO 8.4 overlap: ASCII atom ordering only, not general term ordering.",
@@ -124,7 +124,7 @@ conformance("PL ISO: ISO 8.4 overlap: ASCII atom ordering only, not general term
 ])
 
 conformance("PL ISO: ISO 8.5: =../2 decomposition and construction, with proper lists", [
-  spec("PL-SPEC.built-in-predicates"),
+  spec("PL-SPEC.6"),
   args("program.pl"),
   file("program.pl", [
     "% ISO 8.5: =../2 decomposition and construction, with proper lists.",
@@ -193,7 +193,7 @@ conformance("PL ISO: ISO 8.5: =../2 decomposition and construction, with proper 
 ])
 
 conformance("PL ISO: ISO 8.16.4: atom_chars/2 in both directions, including the empty atom", [
-  spec("PL-SPEC.built-in-predicates"),
+  spec("PL-SPEC.6"),
   args("program.pl"),
   file("program.pl", [
     "% ISO 8.16.4: atom_chars/2 in both directions, including the empty atom.",
@@ -238,7 +238,7 @@ conformance("PL ISO: ISO 8.16.4: atom_chars/2 in both directions, including the 
 ])
 
 conformance("PL ISO: ISO 8.16: atom_codes/2 on the common character set and supported modes", [
-  spec("PL-SPEC.built-in-predicates"),
+  spec("PL-SPEC.6"),
   args("program.pl"),
   file("program.pl", [
     "% ISO 8.16: atom_codes/2 on the common character set and supported modes.",
@@ -287,7 +287,7 @@ conformance("PL ISO: ISO 8.16: atom_codes/2 on the common character set and supp
 ])
 
 conformance("PL ISO: ISO 8.16.2: atom_concat/3 in modes where two arguments are bound atoms", [
-  spec("PL-SPEC.built-in-predicates"),
+  spec("PL-SPEC.6"),
   args("program.pl"),
   file("program.pl", [
     "% ISO 8.16.2: atom_concat/3 in modes where two arguments are bound atoms.",
@@ -345,7 +345,7 @@ conformance("PL ISO: ISO 8.16.2: atom_concat/3 in modes where two arguments are 
 ])
 
 conformance("PL ISO: ISO 8.16.7: number_chars/2 writing numbers and reading them back", [
-  spec("PL-SPEC.built-in-predicates"),
+  spec("PL-SPEC.6"),
   args("program.pl"),
   file("program.pl", [
     "% ISO 8.16.7: number_chars/2 writing numbers and reading them back.",

@@ -2,7 +2,7 @@
 // the subset: the run fails and writes no answers.
 
 conformance("PL ISO rejects: arithmetic type", [
-  spec("PL-SPEC.arithmetic"),
+  spec("PL-SPEC.7"),
   args("program.pl"),
   exit(1),
   file("program.pl", [
@@ -14,7 +14,7 @@ conformance("PL ISO rejects: arithmetic type", [
 ])
 
 conformance("PL ISO rejects: arithmetic unbound", [
-  spec("PL-SPEC.arithmetic"),
+  spec("PL-SPEC.7"),
   args("program.pl"),
   exit(1),
   file("program.pl", [
@@ -26,7 +26,7 @@ conformance("PL ISO rejects: arithmetic unbound", [
 ])
 
 conformance("PL ISO rejects: atan2 origin", [
-  spec("PL-SPEC.arithmetic"),
+  spec("PL-SPEC.7"),
   args("program.pl"),
   exit(1),
   file("program.pl", [
@@ -38,7 +38,7 @@ conformance("PL ISO rejects: atan2 origin", [
 ])
 
 conformance("PL ISO rejects: atom codes domain", [
-  spec("PL-SPEC.arithmetic"),
+  spec("PL-SPEC.7"),
   args("program.pl"),
   exit(1),
   file("program.pl", [
@@ -50,7 +50,7 @@ conformance("PL ISO rejects: atom codes domain", [
 ])
 
 conformance("PL ISO rejects: atom codes type", [
-  spec("PL-SPEC.arithmetic"),
+  spec("PL-SPEC.7"),
   args("program.pl"),
   exit(1),
   file("program.pl", [
@@ -62,7 +62,7 @@ conformance("PL ISO rejects: atom codes type", [
 ])
 
 conformance("PL ISO rejects: atom codes unbound", [
-  spec("PL-SPEC.arithmetic"),
+  spec("PL-SPEC.7"),
   args("program.pl"),
   exit(1),
   file("program.pl", [
@@ -74,7 +74,7 @@ conformance("PL ISO rejects: atom codes unbound", [
 ])
 
 conformance("PL ISO rejects: atom concat type", [
-  spec("PL-SPEC.arithmetic"),
+  spec("PL-SPEC.7"),
   args("program.pl"),
   exit(1),
   file("program.pl", [
@@ -86,7 +86,7 @@ conformance("PL ISO rejects: atom concat type", [
 ])
 
 conformance("PL ISO rejects: ceiling integer", [
-  spec("PL-SPEC.arithmetic"),
+  spec("PL-SPEC.7"),
   args("program.pl"),
   exit(1),
   file("program.pl", [
@@ -98,7 +98,7 @@ conformance("PL ISO rejects: ceiling integer", [
 ])
 
 conformance("PL ISO rejects: chained real power", [
-  spec("PL-SPEC.arithmetic"),
+  spec("PL-SPEC.7"),
   args("program.pl"),
   exit(1),
   file("program.pl", [
@@ -109,7 +109,7 @@ conformance("PL ISO rejects: chained real power", [
 ])
 
 conformance("PL ISO rejects: division zero", [
-  spec("PL-SPEC.arithmetic"),
+  spec("PL-SPEC.7"),
   args("program.pl"),
   exit(1),
   file("program.pl", [
@@ -121,7 +121,7 @@ conformance("PL ISO rejects: division zero", [
 ])
 
 conformance("PL ISO rejects: float fractional part integer", [
-  spec("PL-SPEC.arithmetic"),
+  spec("PL-SPEC.7"),
   args("program.pl"),
   exit(1),
   file("program.pl", [
@@ -133,7 +133,7 @@ conformance("PL ISO rejects: float fractional part integer", [
 ])
 
 conformance("PL ISO rejects: float integer part integer", [
-  spec("PL-SPEC.arithmetic"),
+  spec("PL-SPEC.7"),
   args("program.pl"),
   exit(1),
   file("program.pl", [
@@ -145,7 +145,7 @@ conformance("PL ISO rejects: float integer part integer", [
 ])
 
 conformance("PL ISO rejects: float overflow", [
-  spec("PL-SPEC.arithmetic"),
+  spec("PL-SPEC.7"),
   args("program.pl"),
   exit(1),
   file("program.pl", [
@@ -157,7 +157,7 @@ conformance("PL ISO rejects: float overflow", [
 ])
 
 conformance("PL ISO rejects: floor division zero", [
-  spec("PL-SPEC.arithmetic"),
+  spec("PL-SPEC.7"),
   args("program.pl"),
   exit(1),
   file("program.pl", [
@@ -169,7 +169,7 @@ conformance("PL ISO rejects: floor division zero", [
 ])
 
 conformance("PL ISO rejects: floor integer", [
-  spec("PL-SPEC.arithmetic"),
+  spec("PL-SPEC.7"),
   args("program.pl"),
   exit(1),
   file("program.pl", [
@@ -181,7 +181,7 @@ conformance("PL ISO rejects: floor integer", [
 ])
 
 conformance("PL ISO rejects: integer type", [
-  spec("PL-SPEC.arithmetic"),
+  spec("PL-SPEC.7"),
   args("program.pl"),
   exit(1),
   file("program.pl", [
@@ -193,7 +193,7 @@ conformance("PL ISO rejects: integer type", [
 ])
 
 conformance("PL ISO rejects: log domain", [
-  spec("PL-SPEC.arithmetic"),
+  spec("PL-SPEC.7"),
   args("program.pl"),
   exit(1),
   file("program.pl", [
@@ -205,7 +205,7 @@ conformance("PL ISO rejects: log domain", [
 ])
 
 conformance("PL ISO rejects: mixed power priorities", [
-  spec("PL-SPEC.arithmetic"),
+  spec("PL-SPEC.7"),
   args("program.pl"),
   exit(1),
   file("program.pl", [
@@ -216,7 +216,7 @@ conformance("PL ISO rejects: mixed power priorities", [
 ])
 
 conformance("PL ISO rejects: modulo zero", [
-  spec("PL-SPEC.arithmetic"),
+  spec("PL-SPEC.7"),
   args("program.pl"),
   exit(1),
   file("program.pl", [
@@ -228,7 +228,7 @@ conformance("PL ISO rejects: modulo zero", [
 ])
 
 conformance("PL ISO rejects: negative big integer power", [
-  spec("PL-SPEC.arithmetic"),
+  spec("PL-SPEC.7"),
   args("program.pl"),
   exit(1),
   file("program.pl", [
@@ -240,7 +240,7 @@ conformance("PL ISO rejects: negative big integer power", [
 ])
 
 conformance("PL ISO rejects: negative fractional power", [
-  spec("PL-SPEC.arithmetic"),
+  spec("PL-SPEC.7"),
   args("program.pl"),
   exit(1),
   file("program.pl", [
@@ -252,7 +252,7 @@ conformance("PL ISO rejects: negative fractional power", [
 ])
 
 conformance("PL ISO rejects: negative integer power", [
-  spec("PL-SPEC.arithmetic"),
+  spec("PL-SPEC.7"),
   args("program.pl"),
   exit(1),
   file("program.pl", [
@@ -264,7 +264,7 @@ conformance("PL ISO rejects: negative integer power", [
 ])
 
 conformance("PL ISO rejects: negative real power exponent", [
-  spec("PL-SPEC.arithmetic"),
+  spec("PL-SPEC.7"),
   args("program.pl"),
   exit(1),
   file("program.pl", [
@@ -276,7 +276,7 @@ conformance("PL ISO rejects: negative real power exponent", [
 ])
 
 conformance("PL ISO rejects: non evaluable", [
-  spec("PL-SPEC.arithmetic"),
+  spec("PL-SPEC.7"),
   args("program.pl"),
   exit(1),
   file("program.pl", [
@@ -288,7 +288,7 @@ conformance("PL ISO rejects: non evaluable", [
 ])
 
 conformance("PL ISO rejects: power underflow", [
-  spec("PL-SPEC.arithmetic"),
+  spec("PL-SPEC.7"),
   args("program.pl"),
   exit(1),
   file("program.pl", [
@@ -300,7 +300,7 @@ conformance("PL ISO rejects: power underflow", [
 ])
 
 conformance("PL ISO rejects: quotient zero", [
-  spec("PL-SPEC.arithmetic"),
+  spec("PL-SPEC.7"),
   args("program.pl"),
   exit(1),
   file("program.pl", [
@@ -312,7 +312,7 @@ conformance("PL ISO rejects: quotient zero", [
 ])
 
 conformance("PL ISO rejects: remainder zero", [
-  spec("PL-SPEC.arithmetic"),
+  spec("PL-SPEC.7"),
   args("program.pl"),
   exit(1),
   file("program.pl", [
@@ -324,7 +324,7 @@ conformance("PL ISO rejects: remainder zero", [
 ])
 
 conformance("PL ISO rejects: round integer", [
-  spec("PL-SPEC.arithmetic"),
+  spec("PL-SPEC.7"),
   args("program.pl"),
   exit(1),
   file("program.pl", [
@@ -336,7 +336,7 @@ conformance("PL ISO rejects: round integer", [
 ])
 
 conformance("PL ISO rejects: sqrt domain", [
-  spec("PL-SPEC.arithmetic"),
+  spec("PL-SPEC.7"),
   args("program.pl"),
   exit(1),
   file("program.pl", [
@@ -348,7 +348,7 @@ conformance("PL ISO rejects: sqrt domain", [
 ])
 
 conformance("PL ISO rejects: truncate integer", [
-  spec("PL-SPEC.arithmetic"),
+  spec("PL-SPEC.7"),
   args("program.pl"),
   exit(1),
   file("program.pl", [
@@ -360,7 +360,7 @@ conformance("PL ISO rejects: truncate integer", [
 ])
 
 conformance("PL ISO rejects: unclosed quote", [
-  spec("PL-SPEC.arithmetic"),
+  spec("PL-SPEC.7"),
   args("program.pl"),
   exit(1),
   file("program.pl", [
@@ -372,7 +372,7 @@ conformance("PL ISO rejects: unclosed quote", [
 ])
 
 conformance("PL ISO rejects: univ empty", [
-  spec("PL-SPEC.arithmetic"),
+  spec("PL-SPEC.7"),
   args("program.pl"),
   exit(1),
   file("program.pl", [
@@ -384,7 +384,7 @@ conformance("PL ISO rejects: univ empty", [
 ])
 
 conformance("PL ISO rejects: univ functor", [
-  spec("PL-SPEC.arithmetic"),
+  spec("PL-SPEC.7"),
   args("program.pl"),
   exit(1),
   file("program.pl", [
@@ -396,7 +396,7 @@ conformance("PL ISO rejects: univ functor", [
 ])
 
 conformance("PL ISO rejects: univ unbound", [
-  spec("PL-SPEC.arithmetic"),
+  spec("PL-SPEC.7"),
   args("program.pl"),
   exit(1),
   file("program.pl", [
@@ -408,7 +408,7 @@ conformance("PL ISO rejects: univ unbound", [
 ])
 
 conformance("PL ISO rejects: unparenthesized power plus", [
-  spec("PL-SPEC.arithmetic"),
+  spec("PL-SPEC.7"),
   args("program.pl"),
   exit(1),
   file("program.pl", [
@@ -419,7 +419,7 @@ conformance("PL ISO rejects: unparenthesized power plus", [
 ])
 
 conformance("PL ISO rejects: unparenthesized power prefix", [
-  spec("PL-SPEC.arithmetic"),
+  spec("PL-SPEC.7"),
   args("program.pl"),
   exit(1),
   file("program.pl", [
@@ -430,7 +430,7 @@ conformance("PL ISO rejects: unparenthesized power prefix", [
 ])
 
 conformance("PL ISO rejects: zero negative power", [
-  spec("PL-SPEC.arithmetic"),
+  spec("PL-SPEC.7"),
   args("program.pl"),
   exit(1),
   file("program.pl", [
@@ -442,7 +442,7 @@ conformance("PL ISO rejects: zero negative power", [
 ])
 
 conformance("PL ISO rejects: cut", [
-  spec("PL-SPEC.not-supported"),
+  spec("PL-SPEC.13"),
   args("program.pl"),
   exit(1),
   file("program.pl", [
@@ -454,7 +454,7 @@ conformance("PL ISO rejects: cut", [
 ])
 
 conformance("PL ISO rejects: disjunction", [
-  spec("PL-SPEC.not-supported"),
+  spec("PL-SPEC.13"),
   args("program.pl"),
   exit(1),
   file("program.pl", [
@@ -466,7 +466,7 @@ conformance("PL ISO rejects: disjunction", [
 ])
 
 conformance("PL ISO rejects: general term order", [
-  spec("PL-SPEC.not-supported"),
+  spec("PL-SPEC.13"),
   args("program.pl"),
   exit(1),
   file("program.pl", [
@@ -478,7 +478,7 @@ conformance("PL ISO rejects: general term order", [
 ])
 
 conformance("PL ISO rejects: improper constructor", [
-  spec("PL-SPEC.not-supported"),
+  spec("PL-SPEC.13"),
   args("program.pl"),
   exit(1),
   file("program.pl", [
@@ -490,7 +490,7 @@ conformance("PL ISO rejects: improper constructor", [
 ])
 
 conformance("PL ISO rejects: improper list", [
-  spec("PL-SPEC.not-supported"),
+  spec("PL-SPEC.13"),
   args("program.pl"),
   exit(1),
   file("program.pl", [
@@ -502,7 +502,7 @@ conformance("PL ISO rejects: improper list", [
 ])
 
 conformance("PL ISO rejects: improper runtime", [
-  spec("PL-SPEC.not-supported"),
+  spec("PL-SPEC.13"),
   args("program.pl"),
   exit(1),
   file("program.pl", [
@@ -514,7 +514,7 @@ conformance("PL ISO rejects: improper runtime", [
 ])
 
 conformance("PL ISO rejects: negative cycle", [
-  spec("PL-SPEC.not-supported"),
+  spec("PL-SPEC.13"),
   args("program.pl"),
   exit(1),
   file("program.pl", [
@@ -528,7 +528,7 @@ conformance("PL ISO rejects: negative cycle", [
 ])
 
 conformance("PL ISO rejects: non ground answer", [
-  spec("PL-SPEC.not-supported"),
+  spec("PL-SPEC.13"),
   args("program.pl"),
   exit(1),
   file("program.pl", [
@@ -540,7 +540,7 @@ conformance("PL ISO rejects: non ground answer", [
 ])
 
 conformance("PL ISO rejects: non ground decision", [
-  spec("PL-SPEC.not-supported"),
+  spec("PL-SPEC.13"),
   args("program.pl"),
   exit(1),
   file("program.pl", [
@@ -552,7 +552,7 @@ conformance("PL ISO rejects: non ground decision", [
 ])
 
 conformance("PL ISO rejects: non ground negation", [
-  spec("PL-SPEC.not-supported"),
+  spec("PL-SPEC.13"),
   args("program.pl"),
   exit(1),
   file("program.pl", [
@@ -564,7 +564,7 @@ conformance("PL ISO rejects: non ground negation", [
 ])
 
 conformance("PL ISO rejects: operator directive", [
-  spec("PL-SPEC.not-supported"),
+  spec("PL-SPEC.13"),
   args("program.pl"),
   exit(1),
   file("program.pl", [

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Write the version of package.json everywhere else it appears: the
-// library's VERSION and the version the specification describes.
+// library's VERSION and the version the specifications describe.
 //
 //     node tools/version.js            sync from package.json
 //     node tools/version.js --check    exit 1 when a file disagrees
@@ -13,6 +13,8 @@ const { version } = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'))
 const PLACES = [
   ['src/version.js', /export const VERSION = '[^']*';/g, `export const VERSION = '${version}';`],
   ['LS-SPEC.md', /eyemind \d+\.\d+\.\d+/g, `eyemind ${version}`],
+  ['LE-SPEC.md', /eyemind \d+\.\d+\.\d+/g, `eyemind ${version}`],
+  ['PL-SPEC.md', /eyemind \d+\.\d+\.\d+/g, `eyemind ${version}`],
 ];
 
 const stale = [];

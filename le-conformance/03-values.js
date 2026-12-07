@@ -1,7 +1,7 @@
 // LE-SPEC arithmetic, comparisons, built-in templates and aggregates.
 
 conformance("LE: sum and count keep repeated values and return zero for no solutions", [
-  spec("LE-SPEC.facts-and-rules"),
+  spec("LE-SPEC.5"),
   args("program.le"),
   file("program.le", [
     "the templates are: *a lot* contains *an item* worth *an amount*. the total is *an amount*. the count is *a number*.",
@@ -33,7 +33,7 @@ conformance("LE: sum and count keep repeated values and return zero for no solut
 ])
 
 conformance("LE: min max and average have no result for an empty collection", [
-  spec("LE-SPEC.facts-and-rules"),
+  spec("LE-SPEC.5"),
   args("program.le"),
   file("program.le", [
     "the templates are: *a box* holds *an amount*.",
@@ -66,7 +66,7 @@ conformance("LE: min max and average have no result for an empty collection", [
 ])
 
 conformance("LE: list and LE1 collection preserve discovery order and duplicates", [
-  spec("LE-SPEC.facts-and-rules"),
+  spec("LE-SPEC.5"),
   args("program.le"),
   file("program.le", [
     "the templates are: *a box* holds *an amount*. the ordered weights are *a list*. the observed weights are *a list*.",
@@ -91,7 +91,7 @@ conformance("LE: list and LE1 collection preserve discovery order and duplicates
 ])
 
 conformance("LE: multiplication binds more tightly than addition", [
-  spec("LE-SPEC.arithmetic-comparisons-and-built-in-templates"),
+  spec("LE-SPEC.9"),
   args("program.le"),
   file("program.le", [
     "the templates are: the result is *a number*.",
@@ -107,7 +107,7 @@ conformance("LE: multiplication binds more tightly than addition", [
 ])
 
 conformance("LE: parentheses change the order of operations", [
-  spec("LE-SPEC.arithmetic-comparisons-and-built-in-templates"),
+  spec("LE-SPEC.9"),
   args("program.le"),
   file("program.le", [
     "the templates are: the result is *a number*.",
@@ -123,7 +123,7 @@ conformance("LE: parentheses change the order of operations", [
 ])
 
 conformance("LE: equal-precedence subtraction evaluates left to right", [
-  spec("LE-SPEC.arithmetic-comparisons-and-built-in-templates"),
+  spec("LE-SPEC.9"),
   args("program.le"),
   file("program.le", [
     "the templates are: the result is *a number*.",
@@ -139,7 +139,7 @@ conformance("LE: equal-precedence subtraction evaluates left to right", [
 ])
 
 conformance("LE: whole quotients are integers", [
-  spec("LE-SPEC.arithmetic-comparisons-and-built-in-templates"),
+  spec("LE-SPEC.9"),
   args("program.le"),
   file("program.le", [
     "the templates are: the result is *a number*.",
@@ -155,7 +155,7 @@ conformance("LE: whole quotients are integers", [
 ])
 
 conformance("LE: non-whole quotients are floats", [
-  spec("LE-SPEC.arithmetic-comparisons-and-built-in-templates"),
+  spec("LE-SPEC.9"),
   args("program.le"),
   file("program.le", [
     "the templates are: the result is *a number*.",
@@ -171,7 +171,7 @@ conformance("LE: non-whole quotients are floats", [
 ])
 
 conformance("LE: floor division of a negative dividend rounds downward", [
-  spec("LE-SPEC.arithmetic-comparisons-and-built-in-templates"),
+  spec("LE-SPEC.9"),
   args("program.le"),
   file("program.le", [
     "the templates are: the result is *a number*.",
@@ -187,7 +187,7 @@ conformance("LE: floor division of a negative dividend rounds downward", [
 ])
 
 conformance("LE: the remainder has the sign of the divisor", [
-  spec("LE-SPEC.arithmetic-comparisons-and-built-in-templates"),
+  spec("LE-SPEC.9"),
   args("program.le"),
   file("program.le", [
     "the templates are: the result is *a number*.",
@@ -203,7 +203,7 @@ conformance("LE: the remainder has the sign of the divisor", [
 ])
 
 conformance("LE: thousands separators do not affect exact integers", [
-  spec("LE-SPEC.arithmetic-comparisons-and-built-in-templates"),
+  spec("LE-SPEC.9"),
   args("program.le"),
   file("program.le", [
     "the templates are: the result is *a number*.",
@@ -219,7 +219,7 @@ conformance("LE: thousands separators do not affect exact integers", [
 ])
 
 conformance("LE: a unary minus applies to the parenthesized formula", [
-  spec("LE-SPEC.arithmetic-comparisons-and-built-in-templates"),
+  spec("LE-SPEC.9"),
   args("program.le"),
   file("program.le", [
     "the templates are: the result is *a number*.",
@@ -235,7 +235,7 @@ conformance("LE: a unary minus applies to the parenthesized formula", [
 ])
 
 conformance("LE: built-in arithmetic functions compose", [
-  spec("LE-SPEC.arithmetic-comparisons-and-built-in-templates"),
+  spec("LE-SPEC.9"),
   args("program.le"),
   file("program.le", [
     "the templates are: the result is *a number*.",
@@ -251,7 +251,7 @@ conformance("LE: built-in arithmetic functions compose", [
 ])
 
 conformance("LE: arithmetic comparisons compare numbers from both formulas", [
-  spec("LE-SPEC.arithmetic-comparisons-and-built-in-templates"),
+  spec("LE-SPEC.9"),
   args("program.le"),
   file("program.le", [
     "the templates are: *a box* weighs *a number*, *a box* is heavy.",
@@ -269,7 +269,7 @@ conformance("LE: arithmetic comparisons compare numbers from both formulas", [
 ])
 
 conformance("LE: explicit variables are values of comparisons, formulas and built-in templates", [
-  spec("LE-SPEC.sentences, LE-SPEC.arithmetic-comparisons-and-built-in-templates"),
+  spec("LE-SPEC.4, LE-SPEC.9"),
   args("program.le"),
   file("program.le", [
     "the templates are: *a box* weighs *a number*, *a box* is heavy, *a box* is light.",
@@ -292,7 +292,7 @@ conformance("LE: explicit variables are values of comparisons, formulas and buil
 ])
 
 conformance("LE: a formula over a name fails", [
-  spec("LE-SPEC.arithmetic-comparisons-and-built-in-templates, LE-SPEC.not-supported"),
+  spec("LE-SPEC.9, LE-SPEC.17"),
   args("program.le"),
   file("program.le", [
     "the templates are: the result is *a number*.",
@@ -308,7 +308,7 @@ conformance("LE: a formula over a name fails", [
 ])
 
 conformance("LE: term equality distinguishes an integer and a float", [
-  spec("LE-SPEC.arithmetic-comparisons-and-built-in-templates"),
+  spec("LE-SPEC.9"),
   args("program.le"),
   file("program.le", [
     "the templates are: equal numbers.",
@@ -324,7 +324,7 @@ conformance("LE: term equality distinguishes an integer and a float", [
 ])
 
 conformance("LE: arithmetic equality compares integer and float values", [
-  spec("LE-SPEC.arithmetic-comparisons-and-built-in-templates"),
+  spec("LE-SPEC.9"),
   args("program.le"),
   file("program.le", [
     "the templates are: equal numbers.",
@@ -340,7 +340,7 @@ conformance("LE: arithmetic equality compares integer and float values", [
 ])
 
 conformance("LE: dates compare chronologically across a leap day", [
-  spec("LE-SPEC.arithmetic-comparisons-and-built-in-templates"),
+  spec("LE-SPEC.9"),
   args("program.le"),
   file("program.le", [
     "the templates are: *a date* is on record, *a date* is late.",
@@ -359,7 +359,7 @@ conformance("LE: dates compare chronologically across a leap day", [
 ])
 
 conformance("LE: date addition and subtraction both traverse a leap day", [
-  spec("LE-SPEC.arithmetic-comparisons-and-built-in-templates"),
+  spec("LE-SPEC.9"),
   args("program.le"),
   file("program.le", [
     "the templates are: a date test.",
@@ -381,7 +381,7 @@ conformance("LE: date addition and subtraction both traverse a leap day", [
 ])
 
 conformance("LE: minimum and maximum are built-in conditions", [
-  spec("LE-SPEC.arithmetic-comparisons-and-built-in-templates"),
+  spec("LE-SPEC.9"),
   args("program.le"),
   file("program.le", [
     "the templates are: a number test.",
@@ -399,7 +399,7 @@ conformance("LE: minimum and maximum are built-in conditions", [
 ])
 
 conformance("LE: list membership length reversal append and head-tail matching", [
-  spec("LE-SPEC.arithmetic-comparisons-and-built-in-templates"),
+  spec("LE-SPEC.9"),
   args("program.le"),
   file("program.le", [
     "the templates are: a list test.",

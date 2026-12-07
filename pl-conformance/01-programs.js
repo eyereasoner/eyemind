@@ -1,7 +1,7 @@
 // PL-SPEC A first program, Documents, Syntax, Requests and Output.
 
 conformance("PL: the first program", [
-  spec("PL-SPEC.a-first-program"),
+  spec("PL-SPEC.11"),
   args("program.pl"),
   file("program.pl", [
     "human(socrates).",
@@ -22,7 +22,7 @@ conformance("PL: the first program", [
 ])
 
 conformance("PL: a request uses rules that come after it", [
-  spec("PL-SPEC.documents"),
+  spec("PL-SPEC.2"),
   args("program.pl"),
   file("program.pl", [
     "?- grandparent(ada, Who).",
@@ -38,7 +38,7 @@ conformance("PL: a request uses rules that come after it", [
 ])
 
 conformance("PL: several files are one program", [
-  spec("PL-SPEC.documents"),
+  spec("PL-SPEC.2"),
   args("rules.pl facts.pl"),
   file("rules.pl", [
     "mortal(P) :- human(P).",
@@ -56,7 +56,7 @@ conformance("PL: several files are one program", [
 ])
 
 conformance("PL: a table directive may name a predicate without clauses", [
-  spec("PL-SPEC.documents"),
+  spec("PL-SPEC.2"),
   args("program.pl"),
   file("program.pl", [
     ":- table unused/2.",
@@ -71,7 +71,7 @@ conformance("PL: a table directive may name a predicate without clauses", [
 ])
 
 conformance("PL: a directive other than table is rejected", [
-  spec("PL-SPEC.documents"),
+  spec("PL-SPEC.2"),
   args("program.pl"),
   exit(1),
   file("program.pl", [
@@ -83,7 +83,7 @@ conformance("PL: a directive other than table is rejected", [
 ])
 
 conformance("PL: RDF data states rdf/4 facts", [
-  spec("PL-SPEC.documents"),
+  spec("PL-SPEC.2"),
   args("program.pl data.ttl"),
   file("program.pl", [
     "name(S, N) :- rdf(S, iri('http://example.org/name'), literal(N, _), default_graph).",
@@ -100,7 +100,7 @@ conformance("PL: RDF data states rdf/4 facts", [
 ])
 
 conformance("PL: comments and a full stop before a comment", [
-  spec("PL-SPEC.layout-and-comments"),
+  spec("PL-SPEC.3.1"),
   args("program.pl"),
   file("program.pl", [
     "% A line comment.",
@@ -117,7 +117,7 @@ conformance("PL: comments and a full stop before a comment", [
 ])
 
 conformance("PL: an unclosed block comment is rejected", [
-  spec("PL-SPEC.layout-and-comments"),
+  spec("PL-SPEC.3.1"),
   args("program.pl"),
   exit(1),
   file("program.pl", [
@@ -129,7 +129,7 @@ conformance("PL: an unclosed block comment is rejected", [
 ])
 
 conformance("PL: quoted atoms, strings, reals and escapes", [
-  spec("PL-SPEC.names-variables-and-quotes"),
+  spec("PL-SPEC.3.2"),
   args("program.pl"),
   file("program.pl", [
     "p('red-fox', \"text\", 'it''s', 0.5, 1.0e3, 'a\\nb', '\\u00e9').",
@@ -143,7 +143,7 @@ conformance("PL: quoted atoms, strings, reals and escapes", [
 ])
 
 conformance("PL: a quoted atom that needs no quotes is the same atom", [
-  spec("PL-SPEC.names-variables-and-quotes, PL-SPEC.terms"),
+  spec("PL-SPEC.3.2, PL-SPEC.4"),
   args("program.pl"),
   file("program.pl", [
     "?- socrates = 'socrates', '[]' = [].",
@@ -156,7 +156,7 @@ conformance("PL: a quoted atom that needs no quotes is the same atom", [
 ])
 
 conformance("PL: a real needs digits before its point", [
-  spec("PL-SPEC.names-variables-and-quotes"),
+  spec("PL-SPEC.3.2"),
   args("program.pl"),
   exit(1),
   file("program.pl", [
@@ -167,7 +167,7 @@ conformance("PL: a real needs digits before its point", [
 ])
 
 conformance("PL: a negative number binds tightest and ^ groups to the right", [
-  spec("PL-SPEC.operators"),
+  spec("PL-SPEC.3.3"),
   args("program.pl"),
   file("program.pl", [
     "?- X is 2 ** -2, Y is -2 ^ 2, Z is 2 ^ 3 ^ 2.",
@@ -184,7 +184,7 @@ conformance("PL: a negative number binds tightest and ^ groups to the right", [
 ])
 
 conformance("PL: a comparison is a goal, not a term", [
-  spec("PL-SPEC.syntax, PL-SPEC.operators"),
+  spec("PL-SPEC.3, PL-SPEC.3.3"),
   args("program.pl"),
   exit(1),
   file("program.pl", [
@@ -195,7 +195,7 @@ conformance("PL: a comparison is a goal, not a term", [
 ])
 
 conformance("PL: functional notation writes a comparison term", [
-  spec("PL-SPEC.syntax, PL-SPEC.terms"),
+  spec("PL-SPEC.3, PL-SPEC.4"),
   args("program.pl"),
   file("program.pl", [
     "?- X = '='(a, b), X =.. L.",
@@ -211,7 +211,7 @@ conformance("PL: functional notation writes a comparison term", [
 ])
 
 conformance("PL: queries and goal checks share their numbers", [
-  spec("PL-SPEC.requests, PL-SPEC.output"),
+  spec("PL-SPEC.11, PL-SPEC.11.1"),
   args("program.pl"),
   file("program.pl", [
     "p(a).",
@@ -242,7 +242,7 @@ conformance("PL: queries and goal checks share their numbers", [
 ])
 
 conformance("PL: why needs a query before it", [
-  spec("PL-SPEC.requests"),
+  spec("PL-SPEC.11"),
   args("program.pl"),
   exit(1),
   file("program.pl", [
@@ -254,7 +254,7 @@ conformance("PL: why needs a query before it", [
 ])
 
 conformance("PL: answers are facts or bindings", [
-  spec("PL-SPEC.output"),
+  spec("PL-SPEC.11.1"),
   args("program.pl"),
   file("program.pl", [
     "score(ada, 7).",
@@ -281,7 +281,7 @@ conformance("PL: answers are facts or bindings", [
 ])
 
 conformance("PL: a program without requests writes what its rules derive", [
-  spec("PL-SPEC.output, PL-SPEC.evaluation"),
+  spec("PL-SPEC.11.1, PL-SPEC.5.2"),
   args("program.pl"),
   file("program.pl", [
     "p(1).",
@@ -296,7 +296,7 @@ conformance("PL: a program without requests writes what its rules derive", [
 ])
 
 conformance("PL: reals keep a fraction or an exponent", [
-  spec("PL-SPEC.output"),
+  spec("PL-SPEC.11.1"),
   args("program.pl"),
   file("program.pl", [
     "?- X is 10.0 ** 21, Y is 4.8 / 100000, Z is 15 * 1.0.",
@@ -313,7 +313,7 @@ conformance("PL: reals keep a fraction or an exponent", [
 ])
 
 conformance("PL: a record longer than 88 columns puts each argument on a line", [
-  spec("PL-SPEC.output"),
+  spec("PL-SPEC.11.1"),
   args("program.pl"),
   file("program.pl", [
     "record(alpha_beta_gamma_delta, [one, two, three, four, five, six, seven, eight, nine, ten, eleven]).",
@@ -330,7 +330,7 @@ conformance("PL: a record longer than 88 columns puts each argument on a line", 
 ])
 
 conformance("PL: a list too long for its line fills lines", [
-  spec("PL-SPEC.output"),
+  spec("PL-SPEC.11.1"),
   args("program.pl"),
   file("program.pl", [
     "numbers([1000001, 1000002, 1000003, 1000004, 1000005, 1000006, 1000007, 1000008, 1000009, 1000010, 1000011, 1000012]).",
@@ -347,7 +347,7 @@ conformance("PL: a list too long for its line fills lines", [
 ])
 
 conformance("PL: quotes and control characters are escaped", [
-  spec("PL-SPEC.output"),
+  spec("PL-SPEC.11.1"),
   args("program.pl"),
   file("program.pl", [
     "p(\"a\\\"b\", 'tab\\there').",

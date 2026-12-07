@@ -1,42 +1,42 @@
 [
   {
     "file": "01-programs.js",
-    "spec": "PL-SPEC.a-first-program, PL-SPEC.documents, PL-SPEC.layout-and-comments, PL-SPEC.names-variables-and-quotes, PL-SPEC.terms, PL-SPEC.operators, PL-SPEC.syntax, PL-SPEC.requests, PL-SPEC.output, PL-SPEC.evaluation",
+    "spec": "PL-SPEC.11, PL-SPEC.2, PL-SPEC.3.1, PL-SPEC.3.2, PL-SPEC.4, PL-SPEC.3.3, PL-SPEC.3, PL-SPEC.11.1, PL-SPEC.5.2",
     "topic": "Programs, documents, layout, names, operators, requests and the output document"
   },
   {
     "file": "02-iso-terms.js",
-    "spec": "PL-SPEC.names-variables-and-quotes, PL-SPEC.clauses-and-goals, PL-SPEC.terms, PL-SPEC.operators",
+    "spec": "PL-SPEC.3.2, PL-SPEC.5, PL-SPEC.4, PL-SPEC.3.3",
     "topic": "ISO lexical forms, variables, unification, lists and operator priorities"
   },
   {
     "file": "03-iso-clauses-and-built-ins.js",
-    "spec": "PL-SPEC.evaluation, PL-SPEC.clauses-and-goals, PL-SPEC.negation, PL-SPEC.built-in-predicates",
+    "spec": "PL-SPEC.5.2, PL-SPEC.5, PL-SPEC.8, PL-SPEC.6",
     "topic": "ISO clauses, control, atom order, univ and the atom and number predicates"
   },
   {
     "file": "04-iso-arithmetic.js",
-    "spec": "PL-SPEC.arithmetic",
+    "spec": "PL-SPEC.7",
     "topic": "ISO evaluation, quotients, functions, powers, rounding, the integer model and bits"
   },
   {
     "file": "05-negation-aggregates-witnesses.js",
-    "spec": "PL-SPEC.negation, PL-SPEC.binding-modes, PL-SPEC.aggregates, PL-SPEC.witnesses, PL-SPEC.evaluation, PL-SPEC.built-in-predicates, PL-SPEC.clauses-and-goals",
+    "spec": "PL-SPEC.8, PL-SPEC.5.1, PL-SPEC.9, PL-SPEC.10, PL-SPEC.5.2, PL-SPEC.6, PL-SPEC.5",
     "topic": "Goals, binding modes, evaluation, built-ins, negation, aggregates and witnesses"
   },
   {
     "file": "06-compilation.js",
-    "spec": "PL-SPEC.compilation-to-ls, PL-SPEC.built-in-predicates",
+    "spec": "PL-SPEC.12, PL-SPEC.6",
     "topic": "Proofs of the compiled program, LS names and negations over demands"
   },
   {
     "file": "07-rejected-input.js",
-    "spec": "PL-SPEC.not-supported, PL-SPEC.terms, PL-SPEC.syntax, PL-SPEC.documents",
+    "spec": "PL-SPEC.13, PL-SPEC.4, PL-SPEC.3, PL-SPEC.2",
     "topic": "Syntax and directives outside the subset"
   },
   {
     "file": "08-rejected-iso.js",
-    "spec": "PL-SPEC.arithmetic, PL-SPEC.not-supported",
+    "spec": "PL-SPEC.7, PL-SPEC.13",
     "topic": "Arithmetic and other errors ISO requires, and unsupported input"
   }
 ]

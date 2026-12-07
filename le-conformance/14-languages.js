@@ -1,5 +1,5 @@
 conformance("Português Lógico: a .le language declaration selects syntax and answers", [
-  spec("LE-SPEC.documents, LE-SPEC.output"),
+  spec("LE-SPEC.2, LE-SPEC.15"),
   args("program.le"),
   file("program.le", [
     "a linguagem alvo é: prolog.",
@@ -13,7 +13,7 @@ conformance("Português Lógico: a .le language declaration selects syntax and a
 ])
 
 conformance("Español Lógico: a .le language declaration selects syntax and answers", [
-  spec("LE-SPEC.documents, LE-SPEC.output"),
+  spec("LE-SPEC.2, LE-SPEC.15"),
   args("program.le"),
   file("program.le", [
     "el lenguaje objetivo es: prolog.",
@@ -27,7 +27,7 @@ conformance("Español Lógico: a .le language declaration selects syntax and ans
 ])
 
 conformance("Français Logique: a .le language declaration selects syntax and answers", [
-  spec("LE-SPEC.documents, LE-SPEC.output"),
+  spec("LE-SPEC.2, LE-SPEC.15"),
   args("program.le"),
   file("program.le", [
     "la langue cible est: prolog.",
@@ -41,7 +41,7 @@ conformance("Français Logique: a .le language declaration selects syntax and an
 ])
 
 conformance("Italiano Logico: a .le language declaration selects syntax and answers", [
-  spec("LE-SPEC.documents, LE-SPEC.output"),
+  spec("LE-SPEC.2, LE-SPEC.15"),
   args("program.le"),
   file("program.le", [
     "il linguaggio obiettivo è: prolog.",
@@ -55,7 +55,7 @@ conformance("Italiano Logico: a .le language declaration selects syntax and answ
 ])
 
 conformance("Logisches Deutsch: a .le language declaration selects syntax and answers", [
-  spec("LE-SPEC.documents, LE-SPEC.output"),
+  spec("LE-SPEC.2, LE-SPEC.15"),
   args("program.le"),
   file("program.le", [
     "Die Zielsprache ist: prolog.",
@@ -69,7 +69,7 @@ conformance("Logisches Deutsch: a .le language declaration selects syntax and an
 ])
 
 conformance("Logisch Nederlands: a .le language declaration selects syntax and answers", [
-  spec("LE-SPEC.documents, LE-SPEC.output"),
+  spec("LE-SPEC.2, LE-SPEC.15"),
   args("program.le"),
   file("program.le", [
     "de doeltaal is: prolog.",

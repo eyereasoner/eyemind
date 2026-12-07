@@ -418,7 +418,7 @@ release. The script rejects empty and version-only messages before doing work.
 
 The script requires a clean working tree, switches to `main`, pulls with
 `--ff-only`, runs `npm test` under a memory cap, bumps the version with
-`npm version`, writes it into `src/version.js` and LS-SPEC.md with
+`npm version`, writes it into `src/version.js` and the three specifications with
 `node tools/version.js`, commits, creates an annotated `v*` tag, and pushes
 the branch and tag atomically. A push to `main` runs CI and deploys GitHub
 Pages; a `v*` tag creates the GitHub release (which Zenodo archives) and

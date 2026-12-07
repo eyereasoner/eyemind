@@ -133,29 +133,24 @@ export const tests = {
     }
   },
 
-  'the Dutch reference examples run and the Dutch reference links its headings'() {
-    const [program, expected] = blocks('LE-SPEC.md', '#### Een eerste document', 'text');
+  'the Dutch reference examples run'() {
+    const [program, expected] = blocks('LE-SPEC.md', '### A.1 Een eerste document', 'text');
     const loaded = compileLe([[program, 'loopscore.le']]);
     assert.equal(writeLe(run(loaded.program), loaded), expected);
 
-    const [source] = blocks('LE-SPEC.md', '#### RDF-gegevens', 'text');
-    const [data] = blocks('LE-SPEC.md', '#### RDF-gegevens', 'turtle');
+    const [source] = blocks('LE-SPEC.md', '### A.7 RDF-gegevens', 'text');
+    const [data] = blocks('LE-SPEC.md', '### A.7 RDF-gegevens', 'turtle');
     const rdf = loadInputs([[source, 'scores.le'], [data, 'scores.ttl']]);
     assert.equal(writeLe(run(rdf.program), rdf), '% vraag scores\nex:milan heeft loopscore 4.\n');
 
-    const [assuming, assumed] = blocks('LE-SPEC.md', '#### Bronnen, aannames en wijzigingen', 'text');
+    const [assuming, assumed] = blocks('LE-SPEC.md', '### A.9 Bronnen, aannames en wijzigingen', 'text');
     const abductive = compileLe([[assuming, 'aannames.le']]);
     assert.equal(writeLe(run(abductive.program), abductive), assumed);
 
-    const text = document('LE-SPEC.md').split('### Logisch Nederlands\n')[1];
-    const headings = [...text.matchAll(/^#### (.+)$/gm)].map(([, title]) => slug(title));
-    const index = text.split('\n#### Een eerste document')[0];
-    const links = [...index.matchAll(/^- \[[^\]]+\]\(#([^)]+)\)$/gm)].map(([, anchor]) => anchor);
-    assert.deepEqual(links, headings);
   },
 
   'the language reference tables give runnable syntax in all seven languages'() {
-    const text = document('LE-SPEC.md').split('## Languages\n')[1].split('### Logisch Nederlands\n')[0];
+    const text = document('LE-SPEC.md').split('## 18. Languages\n')[1].split('## 19. Conformance\n')[0];
     const languages = ['English', 'Nederlands', 'Português', 'Español', 'Français', 'Italiano', 'Deutsch'];
     const codes = ['en', 'nl', ...Object.keys(leLanguages)];
     for (const [, headings] of text.matchAll(/^\| [^|]+ \|(.+)\|\n\| ---/gm)) {
@@ -200,7 +195,7 @@ ${query.replace('NAME', 'total')} total ${result}.`;
         assert.ok(output.includes('total 5.\n'), output);
       }
     }
-    const [program, expected] = blocks('LE-SPEC.md', '### Sections and sentences', 'text');
+    const [program, expected] = blocks('LE-SPEC.md', '### 18.1 Sections and sentences', 'text');
     const loaded = compileLe([[program, 'mortel.le']]);
     assert.equal(writeLe(run(loaded.program), loaded), expected);
   },
@@ -271,21 +266,25 @@ ${query.replace('NAME', 'total')} total ${result}.`;
     }
   },
 
-  'the specification links every section it mentions, and every link within it has a heading'() {
-    const spec = document('LS-SPEC.md');
-    const headings = [...spec.matchAll(/^(#{2,3}) (.+)$/gm)].filter((match) => match[2] !== 'Table of Contents');
-    const contents = spec.split('## Table of Contents\n')[1].split(/\n---\n/)[0];
-    const listed = [...contents.matchAll(/^( *)- \[(.+)\]\(#([^)]+)\)$/gm)];
-    assert.deepEqual(
-      listed.map(([, indent, title, anchor]) => [indent.length / 2 + 2, title, anchor]),
-      headings.map(([, hashes, title]) => [hashes.length, title, slug(title)]),
-    );
-    const anchors = new Set([...spec.matchAll(/^#{1,6} (.+)$/gm)].map((match) => slug(match[1])));
-    for (const [, anchor] of spec.matchAll(/\]\(#([^)]+)\)/g)) assert.ok(anchors.has(anchor), `#${anchor} names no heading`);
+  'each specification lists its headings in order and has valid internal links'() {
+    for (const path of ['LS-SPEC.md', 'LE-SPEC.md', 'PL-SPEC.md']) {
+      const spec = document(path).replace(/^```[^\n]*\n[\s\S]*?^```$/gm, '');
+      const headings = [...spec.matchAll(/^(#{2,6}) (.+)$/gm)].filter(([, , title]) => title !== 'Table of Contents');
+      const contents = spec.split('## Table of Contents\n')[1].split(/\n---\n/)[0];
+      const listed = [...contents.matchAll(/^( *)- \[(.+)\]\(#([^)]+)\)$/gm)];
+      assert.deepEqual(
+        listed.map(([, indent, title, anchor]) => [indent.length / 2 + 2, title, anchor]),
+        headings.map(([, hashes, title]) => [hashes.length, title, slug(title)]), path,
+      );
+      const anchors = new Set([...spec.matchAll(/^#{1,6} (.+)$/gm)].map(([, title]) => slug(title)));
+      for (const [, anchor] of spec.matchAll(/\]\(#([^)]+)\)/g)) assert.ok(anchors.has(anchor), `${path}: #${anchor} names no heading`);
+    }
+
     // Prose outside headings, code blocks and code spans: a section or an
     // appendix it names is a link, written [Section 9.1](#...) or as
     // Sections [9.2](#...) and [9.4](#...).
-    const prose = spec.split(/\n---\n/).slice(1).join('\n').replace(/^```[\s\S]*?^```$/gm, '').replace(/^#{1,6} .*$/gm, '')
+    const prose = document('LS-SPEC.md').split(/\n---\n/).slice(1).join('\n')
+      .replace(/^```[\s\S]*?^```$/gm, '').replace(/^#{1,6} .*$/gm, '')
       .replace(/``[\s\S]*?``|`[^`]*`/g, '').replace(/\[[^\]]*\]\(#[^)]+\)/g, '');
     assert.doesNotMatch(prose, /\bSections?\s+\d|\bAppendix [A-Z]\b/);
   },
@@ -348,7 +347,7 @@ ${query.replace('NAME', 'total')} total ${result}.`;
 
   'the published Prolog reference and guide run their first programs'() {
     assert.ok(JSON.parse(document('package.json')).files.includes('PL-SPEC.md'));
-    for (const [file, section] of [['guides/prolog.md', '## Requests and answers'], ['PL-SPEC.md', '## A first program']]) {
+    for (const [file, section] of [['guides/prolog.md', '## Requests and answers'], ['PL-SPEC.md', '## Appendix A. Example']]) {
       const [source] = blocks(file, section, 'prolog');
       const [expected] = blocks(file, section, 'text');
       const loaded = compilePl([[source, 'socrates.pl']]);

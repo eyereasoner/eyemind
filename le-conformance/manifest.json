@@ -1,72 +1,72 @@
 [
   {
     "file": "01-documents.js",
-    "spec": "LE-SPEC.documents, LE-SPEC.templates, LE-SPEC.sentences, LE-SPEC.not-supported, LE-SPEC.rdf-data, LE-SPEC.quoted-graphs",
+    "spec": "LE-SPEC.2, LE-SPEC.3, LE-SPEC.4, LE-SPEC.17, LE-SPEC.13, LE-SPEC.13.1",
     "topic": "Document sections, resources, template matching, variables, names, RDF data and rejected syntax"
   },
   {
     "file": "02-rules.js",
-    "spec": "LE-SPEC.facts-and-rules, LE-SPEC.functions, LE-SPEC.negation, LE-SPEC.embedded-prolog, LE-SPEC.compilation-to-ls",
+    "spec": "LE-SPEC.5, LE-SPEC.6, LE-SPEC.7, LE-SPEC.8, LE-SPEC.14",
     "topic": "Rule grouping, ontologies, recursion, tabling, functions, negation, source scopes and Prolog"
   },
   {
     "file": "03-values.js",
-    "spec": "LE-SPEC.facts-and-rules, LE-SPEC.arithmetic-comparisons-and-built-in-templates",
+    "spec": "LE-SPEC.5, LE-SPEC.9",
     "topic": "Aggregates, exact arithmetic, comparisons, dates and lists"
   },
   {
     "file": "04-scenarios.js",
-    "spec": "LE-SPEC.scenarios-queries-and-expected-answers, LE-SPEC.abduction, LE-SPEC.flip-queries, LE-SPEC.output",
+    "spec": "LE-SPEC.10, LE-SPEC.11, LE-SPEC.12, LE-SPEC.15",
     "topic": "Scenario isolation, expected answers, assumptions, constraints and minimal changes"
   },
   {
     "file": "05-proof-and-explanations.js",
-    "spec": "LE-SPEC.compilation-to-ls, LE-SPEC.output, LE-SPEC.explanations",
+    "spec": "LE-SPEC.14, LE-SPEC.15, LE-SPEC.16",
     "topic": "Answer formats, checking proofs against LE inputs and explaining answers"
   },
   {
     "file": "06-names-and-variables.js",
-    "spec": "LE-SPEC.sentences",
+    "spec": "LE-SPEC.4",
     "topic": "Names, quoted literals, URLs, dates, lists and variable forms"
   },
   {
     "file": "07-arithmetic-operators.js",
-    "spec": "LE-SPEC.arithmetic-comparisons-and-built-in-templates",
+    "spec": "LE-SPEC.9",
     "topic": "Precedence, associativity, exact integers and signed division"
   },
   {
     "file": "08-comparisons-and-functions.js",
-    "spec": "LE-SPEC.arithmetic-comparisons-and-built-in-templates, LE-SPEC.output",
+    "spec": "LE-SPEC.9, LE-SPEC.15",
     "topic": "Comparison truth tables, term equality, arithmetic functions and call answers"
   },
   {
     "file": "09-calendar.js",
-    "spec": "LE-SPEC.arithmetic-comparisons-and-built-in-templates",
+    "spec": "LE-SPEC.9",
     "topic": "Calendar order and date arithmetic in all three modes"
   },
   {
     "file": "10-rule-conditions.js",
-    "spec": "LE-SPEC.facts-and-rules",
+    "spec": "LE-SPEC.5",
     "topic": "Truth tables for grouping, numbered conditions, universals and ontology entailment"
   },
   {
     "file": "11-collections-and-lists.js",
-    "spec": "LE-SPEC.facts-and-rules, LE-SPEC.arithmetic-comparisons-and-built-in-templates",
+    "spec": "LE-SPEC.5, LE-SPEC.9",
     "topic": "Empty and nonempty aggregates, duplicate solutions and list operations"
   },
   {
     "file": "12-assumptions-and-changes.js",
-    "spec": "LE-SPEC.abduction, LE-SPEC.flip-queries",
+    "spec": "LE-SPEC.11, LE-SPEC.12",
     "topic": "Proved, absent and denied facts and minimal changes across conjunction and disjunction"
   },
   {
     "file": "13-rejected-input.js",
-    "spec": "LE-SPEC.documents, LE-SPEC.templates, LE-SPEC.sentences, LE-SPEC.facts-and-rules, LE-SPEC.functions, LE-SPEC.arithmetic-comparisons-and-built-in-templates, LE-SPEC.scenarios-queries-and-expected-answers, LE-SPEC.abduction, LE-SPEC.not-supported",
+    "spec": "LE-SPEC.2, LE-SPEC.3, LE-SPEC.4, LE-SPEC.5, LE-SPEC.6, LE-SPEC.9, LE-SPEC.10, LE-SPEC.11, LE-SPEC.17",
     "topic": "Input errors and unsupported syntax"
   },
   {
     "file": "14-languages.js",
-    "spec": "LE-SPEC.documents, LE-SPEC.output",
+    "spec": "LE-SPEC.2, LE-SPEC.15",
     "topic": "Language declarations and localized answers"
   }
 ]

@@ -2,7 +2,7 @@
 // and operations the subset shares with Prolog, with PL-SPEC answers.
 
 conformance("PL ISO: ISO 6.4: quoted atoms, decimal numbers, layout, and comments", [
-  spec("PL-SPEC.names-variables-and-quotes"),
+  spec("PL-SPEC.3.2"),
   args("program.pl"),
   file("program.pl", [
     "% ISO 6.4: quoted atoms, decimal numbers, layout, and comments.",
@@ -62,7 +62,7 @@ conformance("PL ISO: ISO 6.4: quoted atoms, decimal numbers, layout, and comment
 ])
 
 conformance("PL ISO: ISO 6.1 / 7.4: anonymous variables, sharing, and clause scope", [
-  spec("PL-SPEC.names-variables-and-quotes, PL-SPEC.clauses-and-goals"),
+  spec("PL-SPEC.3.2, PL-SPEC.5"),
   args("program.pl"),
   file("program.pl", [
     "% ISO 6.1 / 7.4: anonymous variables, sharing, and clause scope.",
@@ -107,7 +107,7 @@ conformance("PL ISO: ISO 6.1 / 7.4: anonymous variables, sharing, and clause sco
 ])
 
 conformance("PL ISO: ISO 8.2: finite structural unification and non-unifiability", [
-  spec("PL-SPEC.terms"),
+  spec("PL-SPEC.4"),
   args("program.pl"),
   file("program.pl", [
     "% ISO 8.2: finite structural unification and non-unifiability.",
@@ -181,7 +181,7 @@ conformance("PL ISO: ISO 8.2: finite structural unification and non-unifiability
 ])
 
 conformance("PL ISO: ISO list notation and '.'/2, restricted here to proper/partial lists", [
-  spec("PL-SPEC.terms"),
+  spec("PL-SPEC.4"),
   args("program.pl"),
   file("program.pl", [
     "% ISO list notation and '.'/2, restricted here to proper/partial lists.",
@@ -229,7 +229,7 @@ conformance("PL ISO: ISO list notation and '.'/2, restricted here to proper/part
 ])
 
 conformance("PL ISO: ISO arithmetic through Corrigenda 1-3: operator priorities", [
-  spec("PL-SPEC.operators"),
+  spec("PL-SPEC.3.3"),
   args("program.pl"),
   file("program.pl", [
     "% ISO arithmetic through Corrigenda 1-3: operator priorities.",

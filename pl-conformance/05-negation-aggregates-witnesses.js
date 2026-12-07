@@ -1,7 +1,7 @@
 // PL-SPEC Clauses and goals, Evaluation, Negation, Aggregates and Witnesses.
 
 conformance("PL: a negation succeeds when its goal has no solution", [
-  spec("PL-SPEC.negation"),
+  spec("PL-SPEC.8"),
   args("program.pl"),
   file("program.pl", [
     "bird(tweety).",
@@ -22,7 +22,7 @@ conformance("PL: a negation succeeds when its goal has no solution", [
 ])
 
 conformance("PL: a negated conjunction is rejected", [
-  spec("PL-SPEC.negation"),
+  spec("PL-SPEC.8"),
   args("program.pl"),
   exit(1),
   file("program.pl", [
@@ -33,7 +33,7 @@ conformance("PL: a negated conjunction is rejected", [
 ])
 
 conformance("PL: a negation with an unbound variable is an error", [
-  spec("PL-SPEC.negation, PL-SPEC.binding-modes"),
+  spec("PL-SPEC.8, PL-SPEC.5.1"),
   args("program.pl"),
   exit(1),
   file("program.pl", [
@@ -46,7 +46,7 @@ conformance("PL: a negation with an unbound variable is an error", [
 ])
 
 conformance("PL: aggregates count distinct tuples, and min and max fail on none", [
-  spec("PL-SPEC.aggregates"),
+  spec("PL-SPEC.9"),
   args("program.pl"),
   file("program.pl", [
     "p(a, 1).",
@@ -94,7 +94,7 @@ conformance("PL: aggregates count distinct tuples, and min and max fail on none"
 ])
 
 conformance("PL: only the goals before an aggregate group it", [
-  spec("PL-SPEC.aggregates"),
+  spec("PL-SPEC.9"),
   args("program.pl"),
   file("program.pl", [
     "p(a).",
@@ -116,7 +116,7 @@ conformance("PL: only the goals before an aggregate group it", [
 ])
 
 conformance("PL: the producer must bind the template", [
-  spec("PL-SPEC.aggregates"),
+  spec("PL-SPEC.9"),
   args("program.pl"),
   exit(1),
   file("program.pl", [
@@ -128,7 +128,7 @@ conformance("PL: the producer must bind the template", [
 ])
 
 conformance("PL: a witness is made only where no known value fits", [
-  spec("PL-SPEC.witnesses"),
+  spec("PL-SPEC.10"),
   args("program.pl"),
   file("program.pl", [
     "registered(ada).",
@@ -153,7 +153,7 @@ conformance("PL: a witness is made only where no known value fits", [
 ])
 
 conformance("PL: fresh/1 must be the last goal", [
-  spec("PL-SPEC.witnesses"),
+  spec("PL-SPEC.10"),
   args("program.pl"),
   exit(1),
   file("program.pl", [
@@ -164,7 +164,7 @@ conformance("PL: fresh/1 must be the last goal", [
 ])
 
 conformance("PL: a table directive still lets a witness rule use known facts", [
-  spec("PL-SPEC.evaluation, PL-SPEC.witnesses"),
+  spec("PL-SPEC.5.2, PL-SPEC.10"),
   args("program.pl"),
   file("program.pl", [
     ":- table ticket/2.",
@@ -186,7 +186,7 @@ conformance("PL: a table directive still lets a witness rule use known facts", [
 ])
 
 conformance("PL: fresh/1 needs a variable in the rule head", [
-  spec("PL-SPEC.witnesses"),
+  spec("PL-SPEC.10"),
   args("program.pl"),
   exit(1),
   file("program.pl", [
@@ -197,7 +197,7 @@ conformance("PL: fresh/1 needs a variable in the rule head", [
 ])
 
 conformance("PL: fresh/1 cannot be queried", [
-  spec("PL-SPEC.witnesses"),
+  spec("PL-SPEC.10"),
   args("program.pl"),
   exit(1),
   file("program.pl", [
@@ -208,7 +208,7 @@ conformance("PL: fresh/1 cannot be queried", [
 ])
 
 conformance("PL: a bound concatenation supplies all splits in a forward rule", [
-  spec("PL-SPEC.built-in-predicates, PL-SPEC.binding-modes"),
+  spec("PL-SPEC.6, PL-SPEC.5.1"),
   args("program.pl"),
   file("program.pl", [
     "split(A, B) :- atom_concat(A, B, ab).",
@@ -222,7 +222,7 @@ conformance("PL: a bound concatenation supplies all splits in a forward rule", [
 ])
 
 conformance("PL: facts and answers are sets", [
-  spec("PL-SPEC.evaluation"),
+  spec("PL-SPEC.5.2"),
   args("program.pl"),
   file("program.pl", [
     "p(a).",
@@ -238,7 +238,7 @@ conformance("PL: facts and answers are sets", [
 ])
 
 conformance("PL: a recursive demand-driven call is answered once per call", [
-  spec("PL-SPEC.evaluation"),
+  spec("PL-SPEC.5.2"),
   args("program.pl"),
   file("program.pl", [
     ":- table fib/2.",
@@ -255,7 +255,7 @@ conformance("PL: a recursive demand-driven call is answered once per call", [
 ])
 
 conformance("PL: an answer that is not ground is an error", [
-  spec("PL-SPEC.evaluation"),
+  spec("PL-SPEC.5.2"),
   args("program.pl"),
   exit(1),
   file("program.pl", [
@@ -268,7 +268,7 @@ conformance("PL: an answer that is not ground is an error", [
 ])
 
 conformance("PL: \\= fails while its variable is unbound", [
-  spec("PL-SPEC.binding-modes, PL-SPEC.built-in-predicates"),
+  spec("PL-SPEC.5.1, PL-SPEC.6"),
   args("program.pl"),
   file("program.pl", [
     "?- X \\= a.",
@@ -287,7 +287,7 @@ conformance("PL: \\= fails while its variable is unbound", [
 ])
 
 conformance("PL: names without a built-in meaning are ordinary predicates", [
-  spec("PL-SPEC.clauses-and-goals"),
+  spec("PL-SPEC.5"),
   args("program.pl"),
   file("program.pl", [
     "call(ada).",
@@ -310,7 +310,7 @@ conformance("PL: names without a built-in meaning are ordinary predicates", [
 ])
 
 conformance("PL: a built-in predicate cannot be defined", [
-  spec("PL-SPEC.clauses-and-goals"),
+  spec("PL-SPEC.5"),
   args("program.pl"),
   exit(1),
   file("program.pl", [
@@ -321,7 +321,7 @@ conformance("PL: a built-in predicate cannot be defined", [
 ])
 
 conformance("PL: string predicates", [
-  spec("PL-SPEC.built-in-predicates"),
+  spec("PL-SPEC.6"),
   args("program.pl"),
   file("program.pl", [
     "?- X = \"café\", string_length(X, N), string_concat(X, \"!\", Y), contains_text(\"Grand Café\", \"CAFÉ\").",
@@ -338,7 +338,7 @@ conformance("PL: string predicates", [
 ])
 
 conformance("PL: @< compares two atoms or two strings", [
-  spec("PL-SPEC.built-in-predicates"),
+  spec("PL-SPEC.6"),
   args("program.pl"),
   exit(1),
   file("program.pl", [

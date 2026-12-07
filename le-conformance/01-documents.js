@@ -1,7 +1,7 @@
 // LE-SPEC Documents, Templates, Sentences and Not supported.
 
 conformance("LE: section order and the predicates and contract headers", [
-  spec("LE-SPEC.documents"),
+  spec("LE-SPEC.2"),
   args("program.le"),
   file("program.le", [
     "query q is: which bird migrates.",
@@ -17,7 +17,7 @@ conformance("LE: section order and the predicates and contract headers", [
 ])
 
 conformance("LE: comments and multiline sentences", [
-  spec("LE-SPEC.documents"),
+  spec("LE-SPEC.2"),
   args("program.le"),
   file("program.le", [
     "the templates are: *a bird* builds *a nest*.",
@@ -35,7 +35,7 @@ conformance("LE: comments and multiline sentences", [
 ])
 
 conformance("LE: relative LE resources contribute definitions only", [
-  spec("LE-SPEC.documents"),
+  spec("LE-SPEC.2"),
   args("lib/main.le"),
   file("lib/main.le", [
     "the knowledge base migration includes these resources:",
@@ -56,7 +56,7 @@ conformance("LE: relative LE resources contribute definitions only", [
 ])
 
 conformance("LE: scenario resources contribute their queries and local facts", [
-  spec("LE-SPEC.documents"),
+  spec("LE-SPEC.2"),
   args("main.le"),
   file("main.le", [
     "the templates are: *a bird* flies.",
@@ -75,7 +75,7 @@ conformance("LE: scenario resources contribute their queries and local facts", [
 ])
 
 conformance("LE: two LE inputs share templates and rules", [
-  spec("LE-SPEC.documents"),
+  spec("LE-SPEC.2"),
   args("templates.le birds.le"),
   file("templates.le", ["the templates are: *a bird* is winged, *a bird* flies."]),
   file("birds.le", [
@@ -92,7 +92,7 @@ conformance("LE: two LE inputs share templates and rules", [
 ])
 
 conformance("LE: case-insensitive template words", [
-  spec("LE-SPEC.documents"),
+  spec("LE-SPEC.2"),
   args("program.le"),
   file("program.le", [
     "the templates are: *a bird* migrates.",
@@ -108,7 +108,7 @@ conformance("LE: case-insensitive template words", [
 ])
 
 conformance("LE: a web address at sentence end is a name", [
-  spec("LE-SPEC.documents, LE-SPEC.sentences"),
+  spec("LE-SPEC.2, LE-SPEC.4"),
   args("program.le"),
   file("program.le", [
     "the templates are: *a file* has address *an address*.",
@@ -124,7 +124,7 @@ conformance("LE: a web address at sentence end is a name", [
 ])
 
 conformance("LE: a date with a time is a name", [
-  spec("LE-SPEC.documents, LE-SPEC.sentences"),
+  spec("LE-SPEC.2, LE-SPEC.4"),
   args("program.le"),
   file("program.le", [
     "the templates are: *a map* has timestamp *a timestamp*.",
@@ -142,7 +142,7 @@ conformance("LE: a date with a time is a name", [
 ])
 
 conformance("LE: unstarred LE1 places", [
-  spec("LE-SPEC.templates"),
+  spec("LE-SPEC.3"),
   args("program.le"),
   file("program.le", [
     "the templates are: a bird migrates.",
@@ -158,7 +158,7 @@ conformance("LE: unstarred LE1 places", [
 ])
 
 conformance("LE: an article is literal when the document uses starred templates", [
-  spec("LE-SPEC.templates"),
+  spec("LE-SPEC.3"),
   args("program.le"),
   file("program.le", [
     "the templates are: a bird migrates, *a bird* flies.",
@@ -174,7 +174,7 @@ conformance("LE: an article is literal when the document uses starred templates"
 ])
 
 conformance("LE: synonyms share facts in the same argument order", [
-  spec("LE-SPEC.templates"),
+  spec("LE-SPEC.3"),
   args("program.le"),
   file("program.le", [
     "the templates are: *a bird* rests on *a place*; synonym *a bird* perches on *a place*.",
@@ -190,7 +190,7 @@ conformance("LE: synonyms share facts in the same argument order", [
 ])
 
 conformance("LE: ignored template additions leave the answers intact", [
-  spec("LE-SPEC.templates"),
+  spec("LE-SPEC.3"),
   args("program.le"),
   file("program.le", [
     "the templates are: *a bird* migrates; memorable; image \"bird.png\".",
@@ -206,7 +206,7 @@ conformance("LE: ignored template additions leave the answers intact", [
 ])
 
 conformance("LE: a sentence term in a that place round trips through its template", [
-  spec("LE-SPEC.templates, LE-SPEC.sentences"),
+  spec("LE-SPEC.3, LE-SPEC.4"),
   args("program.le"),
   file("program.le", [
     "the templates are: *a bird* migrates, *a witness* says that *a sentence*.",
@@ -222,7 +222,7 @@ conformance("LE: a sentence term in a that place round trips through its templat
 ])
 
 conformance("LE: quoted punctuation and parenthesized words in names", [
-  spec("LE-SPEC.sentences"),
+  spec("LE-SPEC.4"),
   args("program.le"),
   file("program.le", [
     "the templates are: *a code* names *a thing*.",
@@ -240,7 +240,7 @@ conformance("LE: quoted punctuation and parenthesized words in names", [
 ])
 
 conformance("LE: constants supply values", [
-  spec("LE-SPEC.sentences"),
+  spec("LE-SPEC.4"),
   args("program.le"),
   file("program.le", [
     "the templates are: *a parcel* costs *an amount*.",
@@ -257,7 +257,7 @@ conformance("LE: constants supply values", [
 ])
 
 conformance("LE: a definite description without a variable is a name", [
-  spec("LE-SPEC.sentences"),
+  spec("LE-SPEC.4"),
   args("program.le"),
   file("program.le", [
     "the templates are: *a parcel* goes to *a place*.",
@@ -273,7 +273,7 @@ conformance("LE: a definite description without a variable is a name", [
 ])
 
 conformance("LE: an introduced ID is reused at both places", [
-  spec("LE-SPEC.sentences"),
+  spec("LE-SPEC.4"),
   args("program.le"),
   file("program.le", [
     "the templates are: *a bird* greets *a bird*, *a bird* greets itself.",
@@ -291,7 +291,7 @@ conformance("LE: an introduced ID is reused at both places", [
 ])
 
 conformance("LE: an explicit variable can carry a rule value", [
-  spec("LE-SPEC.sentences"),
+  spec("LE-SPEC.4"),
   args("program.le"),
   file("program.le", [
     "the templates are: *a bird* covers *a distance* km, *a bird* flies far.",
@@ -308,7 +308,7 @@ conformance("LE: an explicit variable can carry a rule value", [
 ])
 
 conformance("LE: a lone which is a variable", [
-  spec("LE-SPEC.sentences"),
+  spec("LE-SPEC.4"),
   args("program.le"),
   file("program.le", [
     "the templates are: *a parcel* weighs *a number* kg.",
@@ -324,7 +324,7 @@ conformance("LE: a lone which is a variable", [
 ])
 
 conformance("LE: reject a sentence with no full stop", [
-  spec("LE-SPEC.documents"),
+  spec("LE-SPEC.2"),
   args("program.le"),
   exit(1),
   file("program.le", [
@@ -336,7 +336,7 @@ conformance("LE: reject a sentence with no full stop", [
 ])
 
 conformance("LE: reject a sentence with no matching template", [
-  spec("LE-SPEC.sentences"),
+  spec("LE-SPEC.4"),
   args("program.le"),
   exit(1),
   file("program.le", [
@@ -348,7 +348,7 @@ conformance("LE: reject a sentence with no matching template", [
 ])
 
 conformance("LE: reject two wordings with a colliding relation name and arity", [
-  spec("LE-SPEC.templates"),
+  spec("LE-SPEC.3"),
   args("program.le"),
   exit(1),
   file("program.le", [
@@ -360,7 +360,7 @@ conformance("LE: reject two wordings with a colliding relation name and arity", 
 ])
 
 conformance("LE: reject prepositional template additions", [
-  spec("LE-SPEC.templates, LE-SPEC.not-supported"),
+  spec("LE-SPEC.3, LE-SPEC.17"),
   args("program.le"),
   exit(1),
   file("program.le", ["the templates are: *a bird* migrates; prepositional."]),
@@ -369,7 +369,7 @@ conformance("LE: reject prepositional template additions", [
 ])
 
 conformance("LE: reject dynamic sections", [
-  spec("LE-SPEC.not-supported"),
+  spec("LE-SPEC.17"),
   args("program.le"),
   exit(1),
   file("program.le", ["the fluents are: *a bird* migrates."]),
@@ -378,7 +378,7 @@ conformance("LE: reject dynamic sections", [
 ])
 
 conformance("LE: RDF triples of a bound property state sentences of its template", [
-  spec("LE-SPEC.rdf-data"),
+  spec("LE-SPEC.13"),
   args("program.le data.ttl"),
   file("program.le", [
     "the prefixes are:",
@@ -414,7 +414,7 @@ conformance("LE: RDF triples of a bound property state sentences of its template
 ])
 
 conformance("LE: each streamed RDF Message is the RDF data of its own run", [
-  spec("LE-SPEC.rdf-data"),
+  spec("LE-SPEC.13"),
   args("--stream-messages program.le log.ttl"),
   file("program.le", [
     "the prefixes are:",
@@ -444,7 +444,7 @@ conformance("LE: each streamed RDF Message is the RDF data of its own run", [
 ])
 
 conformance("LE: a third RDF place reads the names of named graphs", [
-  spec("LE-SPEC.rdf-data"),
+  spec("LE-SPEC.13"),
   args("program.le data.trig"),
   file("program.le", [
     "the prefixes are: ex is https://example.org/.",
@@ -462,7 +462,7 @@ conformance("LE: a third RDF place reads the names of named graphs", [
 ])
 
 conformance("LE: a quoted graph is a value whose triples can be matched", [
-  spec("LE-SPEC.quoted-graphs"),
+  spec("LE-SPEC.13.1"),
   args("program.le data.n3"),
   file("program.le", [
     "the prefixes are: ex is https://example.org/.",
@@ -496,7 +496,7 @@ conformance("LE: a quoted graph is a value whose triples can be matched", [
 ])
 
 conformance("LE: a prefixed name needs its prefix declared", [
-  spec("LE-SPEC.rdf-data"),
+  spec("LE-SPEC.13"),
   args("program.le"),
   exit(1),
   file("program.le", [

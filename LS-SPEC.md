@@ -9,6 +9,9 @@ This document specifies Logic Script (LS): the syntax and meaning of its
 programs and data documents, their observable evaluation, their proofs, and
 how a proof is checked. eyemind is an implementation of LS.
 
+Related specifications: [Logical English](https://eyereasoner.github.io/eyemind/LE-SPEC)
+· [Prolog](https://eyereasoner.github.io/eyemind/PL-SPEC)
+
 ## Table of Contents
 
 - [1. Scope and Conventions](#1-scope-and-conventions)
@@ -95,15 +98,19 @@ independently of those choices.
 
 Command-line options, exit codes, library APIs, browser interfaces,
 additional input formats, installation and release
-procedures are outside this specification. [Section 1.3](#13-terminology)
+procedures are outside this specification. The Logical English and Prolog
+specifications define two input formats that compile to LS programs. [Section 1.3](#13-terminology)
 defines the terms used throughout.
 
 ### 1.2 Requirements and notation
 
-The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT",
-"SHOULD", "SHOULD NOT", "RECOMMENDED", "MAY" and "OPTIONAL" are to be
-interpreted as described in BCP 14 (RFC 2119, RFC 8174) when they appear in
-all capitals.
+The uppercase requirement terms follow [BCP 14](https://www.rfc-editor.org/info/bcp14)
+(RFC 2119 and RFC 8174). This applies to MUST, MUST NOT, REQUIRED, SHALL,
+SHALL NOT, SHOULD, SHOULD NOT, RECOMMENDED, NOT RECOMMENDED, MAY and OPTIONAL.
+
+An error ends the processing of the program or document that raises it. A
+processor MUST report the error, and MUST NOT present a partial result as
+complete. The wording of an error message is informative.
 
 In syntax descriptions, `T` denotes a term, `G` a goal, `Body` a premise and
 `Head` a conclusion. Subscripts distinguish arguments; `T1, ..., Tn` means
@@ -123,8 +130,9 @@ Terms and matching:
 - **Substitution**: an assignment of terms to variables.
 - **Instance**: the result of applying a substitution to a term or clause.
 - **Ground**: containing no variable.
-- **Identical**: equal by canonical text, with each variable identical only
-  to itself.
+- **Identical**: having the same atom text, numeric kind and value (including
+  the sign of a floating-point zero), variable identity, or compound
+  constructor with pairwise identical arguments.
 - **Renamed apart**: with fresh variables, preserving all sharing within
   the renamed terms and avoiding capture of other variables.
 - **Anonymous variable**: an occurrence of `_`, or a variable named `_`
@@ -270,11 +278,17 @@ make the terms identical.
 
 ### 2.4 Standard order
 
-Terms are totally ordered: variables, numbers, atoms, then compounds.
-Numbers are ordered by value, compared exactly across integers and floats;
-a float precedes an integer of equal value. Atoms are ordered by Unicode
-code point. Compounds are ordered by arity, then name, then arguments from
-left to right. Lists follow their compound structure ([Section 2.2](#22-lists)).
+The standard order places variables first, then numbers, atoms and
+compounds. Numbers are compared by exact value across both numeric kinds.
+A float precedes an integer of equal value. Signed floating-point zeros
+compare equal. Atoms are ordered by Unicode code point. Compounds are
+ordered by arity, then name, then arguments from left to right. Lists follow
+their compound structure ([Section 2.2](#22-lists)).
+
+Terms that compare equal can still differ in identity
+([Section 2.3](#23-identity-and-unification)). Sorted collections preserve
+the search order of ties ([Section 4.2](#42-controls)). Tabled calls use
+canonical text to break ties ([Section 8.1](#81-goal-search)).
 
 Variables are ordered by the code points of their names. Fresh variables
 introduced by renaming apart have unspecified names, so programs SHOULD NOT
@@ -542,7 +556,9 @@ in a document is a compound `not/2`, not the unary control.
 
 In a flow pattern, `+` marks an argument that MUST be bound when the goal
 runs, `-` one that MUST be unbound, `?` either, and `@` one only inspected. A
-primitive called outside its patterns raises an error.
+compound is bound at its outer level even when it contains variables.
+The primitive's description gives any additional requirements on its
+arguments. A primitive called outside its patterns raises an error.
 
 | Primitive | Pattern | Meaning |
 | --- | --- | --- |
@@ -1337,8 +1353,10 @@ proof replays its claims instead. A reasoner MUST check every proof it
 generates ([Section 11](#11-proof-checking)) before returning it, and MUST fail with an error
 rather than return a proof that does not check, as for results the format
 cannot establish ([Section 11.1](#111-what-a-checked-proof-establishes)) or a table that would meet an error. It
-MAY bound the work of making tables; exceeding the bound is such an error
-and MUST NOT change the run's answers. A run without conclusions has a proof
+MAY bound the work of constructing the certificate. If those bounds prevent
+it from producing evidence that passes the check, it MUST report an error.
+The answers of evaluation are independent of the work spent constructing
+their certificate. A successful run without conclusions has a proof
 without claims, whose certificate establishes that there are no required
 answers ([Section 11.5](#115-deciding-the-claims)).
 
@@ -1429,11 +1447,16 @@ Object keys may also use these reserved names, since keys denote atom text.
   surrogates use `\uHHHH` with four lowercase hexadecimal digits. Other
   characters are written literally. The empty-list atom is written `[]`.
 - An integer is decimal without a suffix, leading zeros or a plus sign.
-  A float uses the shortest significant decimal digits that recover its
-  binary64 value. For decimal exponents from -4 through 15, use fixed-point
-  form with at least one fractional digit, such as `0.1`, `2.0`, `-0.0`.
-  Otherwise use `e`, an explicit exponent sign and at least two exponent
-  digits, such as `1e+22` or `1e-05`.
+  Write floating-point zeros as `0.0` and `-0.0` according to their sign.
+  For a nonzero float, choose a decimal with the fewest significant digits
+  that rounds to the binary64 value. Among equally short candidates, use
+  the one closest to the exact value. Break a tie by choosing an even last
+  significant digit. With a normalized decimal exponent from -4 through 15,
+  use fixed-point form with at least one fractional digit, as in `0.1` or
+  `2.0`. Otherwise use scientific notation with one digit before the decimal
+  point, omitting the point for a single significant digit. Write `e`, an
+  explicit exponent sign and at least two exponent digits, as in `1e+22`
+  or `1e-05`.
 - A variable is written as its name when the name is an ASCII identifier
   (letters, digits and `_`, not starting with a digit), not a reserved name
   of [Section 9.1](#91-accepted-document-syntax), not `_` and does not begin with `VAR_`. Any other name is

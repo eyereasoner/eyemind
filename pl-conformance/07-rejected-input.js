@@ -1,7 +1,7 @@
 // PL-SPEC Not supported: syntax and directives outside the subset.
 
 conformance("PL rejects: cut", [
-  spec("PL-SPEC.not-supported"),
+  spec("PL-SPEC.13"),
   args("program.pl"),
   exit(1),
   file("program.pl", [
@@ -12,7 +12,7 @@ conformance("PL rejects: cut", [
 ])
 
 conformance("PL rejects: disjunction", [
-  spec("PL-SPEC.not-supported"),
+  spec("PL-SPEC.13"),
   args("program.pl"),
   exit(1),
   file("program.pl", [
@@ -23,7 +23,7 @@ conformance("PL rejects: disjunction", [
 ])
 
 conformance("PL rejects: if-then-else", [
-  spec("PL-SPEC.not-supported"),
+  spec("PL-SPEC.13"),
   args("program.pl"),
   exit(1),
   file("program.pl", [
@@ -34,7 +34,7 @@ conformance("PL rejects: if-then-else", [
 ])
 
 conformance("PL rejects: a variable as a goal", [
-  spec("PL-SPEC.not-supported"),
+  spec("PL-SPEC.13"),
   args("program.pl"),
   exit(1),
   file("program.pl", [
@@ -45,7 +45,7 @@ conformance("PL rejects: a variable as a goal", [
 ])
 
 conformance("PL rejects: a curly term", [
-  spec("PL-SPEC.not-supported"),
+  spec("PL-SPEC.13"),
   args("program.pl"),
   exit(1),
   file("program.pl", [
@@ -56,7 +56,7 @@ conformance("PL rejects: a curly term", [
 ])
 
 conformance("PL rejects: an operator declaration", [
-  spec("PL-SPEC.not-supported"),
+  spec("PL-SPEC.13"),
   args("program.pl"),
   exit(1),
   file("program.pl", [
@@ -67,7 +67,7 @@ conformance("PL rejects: an operator declaration", [
 ])
 
 conformance("PL rejects: an improper list", [
-  spec("PL-SPEC.not-supported, PL-SPEC.terms"),
+  spec("PL-SPEC.13, PL-SPEC.4"),
   args("program.pl"),
   exit(1),
   file("program.pl", [
@@ -78,7 +78,7 @@ conformance("PL rejects: an improper list", [
 ])
 
 conformance("PL rejects: a hexadecimal number", [
-  spec("PL-SPEC.not-supported"),
+  spec("PL-SPEC.13"),
   args("program.pl"),
   exit(1),
   file("program.pl", [
@@ -89,7 +89,7 @@ conformance("PL rejects: a hexadecimal number", [
 ])
 
 conformance("PL rejects: a statement without its full stop", [
-  spec("PL-SPEC.syntax"),
+  spec("PL-SPEC.3"),
   args("program.pl"),
   exit(1),
   file("program.pl", [
@@ -100,7 +100,7 @@ conformance("PL rejects: a statement without its full stop", [
 ])
 
 conformance("PL rejects: a predicate name beginning with $", [
-  spec("PL-SPEC.terms"),
+  spec("PL-SPEC.4"),
   args("program.pl"),
   exit(1),
   file("program.pl", [
@@ -111,7 +111,7 @@ conformance("PL rejects: a predicate name beginning with $", [
 ])
 
 conformance("PL rejects: a compound name beginning with $ inside a term", [
-  spec("PL-SPEC.terms"),
+  spec("PL-SPEC.4"),
   args("program.pl"),
   exit(1),
   file("program.pl", [
@@ -122,7 +122,7 @@ conformance("PL rejects: a compound name beginning with $ inside a term", [
 ])
 
 conformance("PL rejects: a negative arity in a table directive", [
-  spec("PL-SPEC.documents"),
+  spec("PL-SPEC.2"),
   args("program.pl"),
   exit(1),
   file("program.pl", [

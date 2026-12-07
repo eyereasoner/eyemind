@@ -2,7 +2,7 @@
 // and operations the subset shares with Prolog, with PL-SPEC answers.
 
 conformance("PL ISO: ISO 8.6-8.7 / 9: numeric types, expression evaluation, and comparisons", [
-  spec("PL-SPEC.arithmetic"),
+  spec("PL-SPEC.7"),
   args("program.pl"),
   file("program.pl", [
     "% ISO 8.6-8.7 / 9: numeric types, expression evaluation, and comparisons.",
@@ -122,7 +122,7 @@ conformance("PL ISO: ISO 8.6-8.7 / 9: numeric types, expression evaluation, and 
 ])
 
 conformance("PL ISO: ISO integer quotients/remainders, including Corrigendum 2 div/2", [
-  spec("PL-SPEC.arithmetic"),
+  spec("PL-SPEC.7"),
   args("program.pl"),
   file("program.pl", [
     "% ISO integer quotients/remainders, including Corrigendum 2 div/2.",
@@ -188,7 +188,7 @@ conformance("PL ISO: ISO integer quotients/remainders, including Corrigendum 2 d
 ])
 
 conformance("PL ISO: ISO evaluable functors on their shared input modes", [
-  spec("PL-SPEC.arithmetic"),
+  spec("PL-SPEC.7"),
   args("program.pl"),
   file("program.pl", [
     "% ISO evaluable functors on their shared input modes.",
@@ -311,7 +311,7 @@ conformance("PL ISO: ISO evaluable functors on their shared input modes", [
 ])
 
 conformance("PL ISO: ISO arithmetic through Corrigenda 1-3: powers", [
-  spec("PL-SPEC.arithmetic"),
+  spec("PL-SPEC.7"),
   args("program.pl"),
   file("program.pl", [
     "% ISO arithmetic through Corrigenda 1-3: powers.",
@@ -441,7 +441,7 @@ conformance("PL ISO: ISO arithmetic through Corrigenda 1-3: powers", [
 ])
 
 conformance("PL ISO: ISO arithmetic through Corrigenda 1-3: rounding", [
-  spec("PL-SPEC.arithmetic"),
+  spec("PL-SPEC.7"),
   args("program.pl"),
   file("program.pl", [
     "% ISO arithmetic through Corrigenda 1-3: rounding.",
@@ -553,7 +553,7 @@ conformance("PL ISO: ISO arithmetic through Corrigenda 1-3: rounding", [
 ])
 
 conformance("PL ISO: unbounded integers", [
-  spec("PL-SPEC.arithmetic"),
+  spec("PL-SPEC.7"),
   args("program.pl"),
   file("program.pl", [
     "% ISO permits the unbounded integers required by the Prolog reference.",
@@ -597,7 +597,7 @@ conformance("PL ISO: unbounded integers", [
 ])
 
 conformance("PL ISO: bit operations on unbounded signed integers", [
-  spec("PL-SPEC.arithmetic"),
+  spec("PL-SPEC.7"),
   args("program.pl"),
   file("program.pl", [
     "% Bit operations on the subset's unbounded signed integers.",

@@ -1,7 +1,7 @@
 // LE-SPEC Facts and rules, Functions, Negation, Embedded Prolog and Compilation to LS.
 
 conformance("LE: a variable in a fact holds for every value", [
-  spec("LE-SPEC.facts-and-rules"),
+  spec("LE-SPEC.5"),
   args("program.le"),
   file("program.le", [
     "the templates are: *a bird* has wings.",
@@ -17,7 +17,7 @@ conformance("LE: a variable in a fact holds for every value", [
 ])
 
 conformance("LE: some in a fact states one witness, not every value", [
-  spec("LE-SPEC.facts-and-rules"),
+  spec("LE-SPEC.5"),
   args("program.le"),
   file("program.le", [
     "the templates are: *a person* likes *a thing*.",
@@ -37,7 +37,7 @@ conformance("LE: some in a fact states one witness, not every value", [
 ])
 
 conformance("LE: some in a rule conclusion gives each instance its own witness", [
-  spec("LE-SPEC.facts-and-rules"),
+  spec("LE-SPEC.5"),
   args("program.le"),
   file("program.le", [
     "the templates are:",
@@ -60,7 +60,7 @@ conformance("LE: some in a rule conclusion gives each instance its own witness",
 ])
 
 conformance("LE: ontology kinds are transitive", [
-  spec("LE-SPEC.facts-and-rules"),
+  spec("LE-SPEC.5"),
   args("program.le"),
   file("program.le", [
     "the templates are: *a bird* migrates.",
@@ -79,7 +79,7 @@ conformance("LE: ontology kinds are transitive", [
 ])
 
 conformance("LE: equal indentation and deeper indentation yield distinct groups", [
-  spec("LE-SPEC.facts-and-rules"),
+  spec("LE-SPEC.5"),
   args("program.le"),
   file("program.le", [
     "the templates are: *a user* is local, *a user* is a member, *a user* is an adult,",
@@ -111,7 +111,7 @@ conformance("LE: equal indentation and deeper indentation yield distinct groups"
 ])
 
 conformance("LE: grouped any of and all of select the matching participants", [
-  spec("LE-SPEC.facts-and-rules"),
+  spec("LE-SPEC.5"),
   args("program.le"),
   file("program.le", [
     "the templates are: *a user* is local, *a user* is a member, *a user* is an adult, *a user* may enter.",
@@ -135,7 +135,7 @@ conformance("LE: grouped any of and all of select the matching participants", [
 ])
 
 conformance("LE: numbered rule items support nested alternatives and conjunctions", [
-  spec("LE-SPEC.facts-and-rules"),
+  spec("LE-SPEC.5"),
   args("program.le"),
   file("program.le", [
     "the templates are: *a user* is local, *a user* is a member, *a user* is an adult, *a user* may enter.",
@@ -161,7 +161,7 @@ conformance("LE: numbered rule items support nested alternatives and conjunction
 ])
 
 conformance("LE: only if blocks a base fact and derives its declared opposite", [
-  spec("LE-SPEC.facts-and-rules"),
+  spec("LE-SPEC.5"),
   args("program.le"),
   file("program.le", [
     "the templates are:",
@@ -186,7 +186,7 @@ conformance("LE: only if blocks a base fact and derives its declared opposite", 
 ])
 
 conformance("LE: a local variable under negation ranges over every possible value", [
-  spec("LE-SPEC.negation"),
+  spec("LE-SPEC.7"),
   args("program.le"),
   file("program.le", [
     "the templates are: *a parcel* is waiting, *a parcel* reached *a place*, *a parcel* is undelivered.",
@@ -205,7 +205,7 @@ conformance("LE: a local variable under negation ranges over every possible valu
 ])
 
 conformance("LE: an open negated variable is existential", [
-  spec("LE-SPEC.negation"),
+  spec("LE-SPEC.7"),
   args("program.le"),
   file("program.le", [
     "the templates are: *a bird* nests, *a bird* is free.",
@@ -222,7 +222,7 @@ conformance("LE: an open negated variable is existential", [
 ])
 
 conformance("LE: a bound negated variable tests that value", [
-  spec("LE-SPEC.negation"),
+  spec("LE-SPEC.7"),
   args("program.le"),
   file("program.le", [
     "the templates are: *a bird* nests, *a bird* is free.",
@@ -239,7 +239,7 @@ conformance("LE: a bound negated variable tests that value", [
 ])
 
 conformance("LE: a universal fails on a counterexample and holds vacuously", [
-  spec("LE-SPEC.facts-and-rules"),
+  spec("LE-SPEC.5"),
   args("program.le"),
   file("program.le", [
     "the templates are: *a bird* nests, *a bird* is tagged. all nests are known.",
@@ -264,7 +264,7 @@ conformance("LE: a universal fails on a counterexample and holds vacuously", [
 ])
 
 conformance("LE: acyclic data can pass through a recursive negation", [
-  spec("LE-SPEC.negation"),
+  spec("LE-SPEC.7"),
   args("program.le"),
   file("program.le", [
     "the templates are: *a bird* settles, *a bird* watches *a rival*.",
@@ -282,7 +282,7 @@ conformance("LE: acyclic data can pass through a recursive negation", [
 ])
 
 conformance("LE: source-scoped proof excludes unsourced and inadmissible scenario facts", [
-  spec("LE-SPEC.negation"),
+  spec("LE-SPEC.7"),
   args("program.le"),
   file("program.le", [
     "the templates are: *a claim* is accepted, *a claim* is reported.",
@@ -305,7 +305,7 @@ conformance("LE: source-scoped proof excludes unsourced and inadmissible scenari
 ])
 
 conformance("LE: positive recursion reaches a fixpoint through a cycle", [
-  spec("LE-SPEC.compilation-to-ls"),
+  spec("LE-SPEC.14"),
   args("program.le"),
   file("program.le", [
     "the templates are: *a station* links to *a destination*, *a station* reaches *a destination*.",
@@ -325,7 +325,7 @@ conformance("LE: positive recursion reaches a fixpoint through a cycle", [
 ])
 
 conformance("LE: call-dependent recursion counts down", [
-  spec("LE-SPEC.compilation-to-ls"),
+  spec("LE-SPEC.14"),
   args("program.le"),
   file("program.le", [
     "the templates are: *a number* can count down.",
@@ -342,7 +342,7 @@ conformance("LE: call-dependent recursion counts down", [
 ])
 
 conformance("LE: a function supplies an operand and accepts a formula in brackets", [
-  spec("LE-SPEC.functions"),
+  spec("LE-SPEC.6"),
   args("program.le"),
   file("program.le", [
     "the templates are: *a parcel* costs *an amount*.",
@@ -360,7 +360,7 @@ conformance("LE: a function supplies an operand and accepts a formula in bracket
 ])
 
 conformance("LE: a function in a conclusion makes the fact a rule", [
-  spec("LE-SPEC.functions"),
+  spec("LE-SPEC.6"),
   args("program.le"),
   file("program.le", [
     "the templates are: *a parcel* costs *an amount*.",
@@ -378,7 +378,7 @@ conformance("LE: a function in a conclusion makes the fact a rule", [
 ])
 
 conformance("LE: embedded Prolog joins facts defined in a Prolog resource", [
-  spec("LE-SPEC.documents, LE-SPEC.embedded-prolog"),
+  spec("LE-SPEC.2, LE-SPEC.8"),
   args("program.le"),
   file("program.le", [
     "the knowledge base demo includes these resources: routes.pl.",
@@ -400,7 +400,7 @@ conformance("LE: embedded Prolog joins facts defined in a Prolog resource", [
 ])
 
 conformance("LE: a Prolog resource sums with an aggregate and leaves its directives out", [
-  spec("LE-SPEC.documents, LE-SPEC.embedded-prolog"),
+  spec("LE-SPEC.2, LE-SPEC.8"),
   args("program.le"),
   file("program.le", [
     "the knowledge base demo includes these resources: stock.pl.",
@@ -428,7 +428,7 @@ conformance("LE: a Prolog resource sums with an aggregate and leaves its directi
 ])
 
 conformance("LE: a Prolog resource rule computes with is and negates with \\+", [
-  spec("LE-SPEC.documents, LE-SPEC.embedded-prolog"),
+  spec("LE-SPEC.2, LE-SPEC.8"),
   args("program.le"),
   file("program.le", [
     "the knowledge base demo includes these resources: prices.pl.",
@@ -451,7 +451,7 @@ conformance("LE: a Prolog resource rule computes with is and negates with \\+", 
 ])
 
 conformance("LE: a Prolog resource cannot use fresh/1", [
-  spec("LE-SPEC.documents"),
+  spec("LE-SPEC.2"),
   args("program.le"),
   exit(1),
   file("program.le", [
@@ -467,7 +467,7 @@ conformance("LE: a Prolog resource cannot use fresh/1", [
 ])
 
 conformance("LE: an embedded Prolog goal can test an atom and fail", [
-  spec("LE-SPEC.embedded-prolog"),
+  spec("LE-SPEC.8"),
   args("program.le"),
   file("program.le", [
     "the templates are: *a number* has a label, *a value* is labeled.",
@@ -487,7 +487,7 @@ conformance("LE: an embedded Prolog goal can test an atom and fail", [
 ])
 
 conformance("LE: reject a function template without a result introduced by is", [
-  spec("LE-SPEC.functions"),
+  spec("LE-SPEC.6"),
   args("program.le"),
   exit(1),
   file("program.le", ["the functions are: the double of *a number* plus *a number*."]),
@@ -496,7 +496,7 @@ conformance("LE: reject a function template without a result introduced by is", 
 ])
 
 conformance("LE: reject a universal missing its consequent", [
-  spec("LE-SPEC.facts-and-rules"),
+  spec("LE-SPEC.5"),
   args("program.le"),
   exit(1),
   file("program.le", [
@@ -509,7 +509,7 @@ conformance("LE: reject a universal missing its consequent", [
 ])
 
 conformance("LE: tabling ends a left-recursive rule on a cyclic graph", [
-  spec("LE-SPEC.compilation-to-ls"),
+  spec("LE-SPEC.14"),
   args("--tabling program.le"),
   file("program.le", [
     "the templates are:",

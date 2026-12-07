@@ -1,7 +1,7 @@
 // PL-SPEC Compilation to LS: the compiled program, its proofs and its names.
 
 conformance("PL: a proof of the answers checks", [
-  spec("PL-SPEC.compilation-to-ls"),
+  spec("PL-SPEC.12"),
   args("--prove-and-check program.pl"),
   file("program.pl", [
     "human(socrates).",
@@ -13,7 +13,7 @@ conformance("PL: a proof of the answers checks", [
 ])
 
 conformance("PL: the compiled program prints", [
-  spec("PL-SPEC.compilation-to-ls"),
+  spec("PL-SPEC.12"),
   args("--program program.pl"),
   file("program.pl", [
     "p(1).",
@@ -24,7 +24,7 @@ conformance("PL: the compiled program prints", [
 ])
 
 conformance("PL: terms named as LS rules stay data", [
-  spec("PL-SPEC.compilation-to-ls"),
+  spec("PL-SPEC.12"),
   args("program.pl"),
   file("program.pl", [
     "rule(implies(a, b)).",
@@ -40,7 +40,7 @@ conformance("PL: terms named as LS rules stay data", [
 ])
 
 conformance("PL: a negation inside a recursion over its demand is decided", [
-  spec("PL-SPEC.compilation-to-ls"),
+  spec("PL-SPEC.12"),
   args("program.pl"),
   file("program.pl", [
     ":- table member/2.",
@@ -60,7 +60,7 @@ conformance("PL: a negation inside a recursion over its demand is decided", [
   ]),
 ])
 conformance("PL: univ preserves strings and the names of rule terms", [
-  spec("PL-SPEC.built-in-predicates, PL-SPEC.compilation-to-ls"),
+  spec("PL-SPEC.6, PL-SPEC.12"),
   args("program.pl"),
   file("program.pl", [
     "?- check(implies(a, b) =.. [implies, a, b]).",

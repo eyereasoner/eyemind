@@ -42,7 +42,7 @@ for (const [input, output = input] of [
   ['2018-06-29:00:00'], ['2024-02-29T23:59:59Z'], ['2021-10-09'],
   ['1,234,567', '1234567'], ['-42'], ['1.25'], ['0.0'], ['[east, west]'], ['[[room, hall], []]'],
 ]) {
-  query(lexical, 'sentences', `term in a template place: ${input}`, '*a code* denotes *a value*.',
+  query(lexical, '4', `term in a template place: ${input}`, '*a code* denotes *a value*.',
     [`mark denotes ${input}.`], 'mark denotes which value', [`mark denotes ${output}.`]);
 }
 
@@ -51,19 +51,19 @@ for (const [introduction, reference] of [
   ['a royal blue bird', 'the royal blue bird'], ['a bird T1', 'T1'], ['a bird BIRD', 'BIRD'],
   ['T1', 'T1'], ['*a bird*', 'the bird'], ['*an animal*', '*an animal*'],
 ]) {
-  query(lexical, 'sentences', `variable sharing: ${introduction} / ${reference}`,
+  query(lexical, '4', `variable sharing: ${introduction} / ${reference}`,
     '*a bird* perches on *a place*, *a bird* is settled.',
     ['tern perches on ledge.', `${introduction} is settled if ${reference} perches on ledge.`],
     'which bird is settled', ['tern is settled.']);
 }
 for (const word of ['which', 'what', 'who', 'when', 'where']) {
-  query(lexical, 'sentences', `lone question word: ${word}`, 'the marker is *a name*.',
+  query(lexical, '4', `lone question word: ${word}`, 'the marker is *a name*.',
     ['the marker is landing.'], `the marker is ${word}`, ['the marker is landing.']);
 }
 
 const operators = '07-arithmetic-operators.js';
 function calculation(file, name, formula, result) {
-  add(file, 'arithmetic-comparisons-and-built-in-templates', name, [
+  add(file, '9', name, [
     'the templates are: the result is *a number*.',
     `the knowledge base test includes: the result is a number N if N = ${formula}.`,
     'query q is: the result is which number.',
@@ -118,7 +118,7 @@ for (const [operator, accepts] of [
 ]) {
   for (const [a, order] of [[1, -1], [2, 0], [3, 1]]) {
     const expression = `${a} + 0 ${operator} 1.0 + 1.0`;
-    query(comparisons, 'arithmetic-comparisons-and-built-in-templates', `comparison: ${expression}`,
+    query(comparisons, '9', `comparison: ${expression}`,
       'the condition holds.', [`the condition holds if ${expression}.`],
       'the condition holds', accepts.includes(order) ? ['the condition holds.'] : []);
   }
@@ -130,7 +130,7 @@ for (const [operator, left, right, succeeds] of [
   ['is equal to', '[east, west]', '[east, west]', true], ['is not equal to', 'east', 'east', false],
 ]) {
   const expression = `${left} ${operator} ${right}`;
-  query(comparisons, 'arithmetic-comparisons-and-built-in-templates', `term test: ${expression}`,
+  query(comparisons, '9', `term test: ${expression}`,
     'the condition holds.', [`the condition holds if ${expression}.`], 'the condition holds',
     succeeds ? ['the condition holds.'] : []);
 }
@@ -163,7 +163,7 @@ for (const [call, expected] of [
   ['fmod(-7, 3)', '-1.0'], ['copysign(2, -1)', '-2.0'],
   ['gcd(24, 18, 30)', '6'], ['lcm(2, 3, 4)', '12'],
 ]) calculation(comparisons, `arithmetic function: ${call}`, call, expected);
-add(comparisons, 'output', 'an answer keeps a call bracket attached to its function name', [
+add(comparisons, '15', 'an answer keeps a call bracket attached to its function name', [
   'the templates are: the computation of *a function*(*a first number*, *a second number*) gives *a result*.',
   'the knowledge base test includes: the computation of add(A, B) gives R if R = A + B.',
   'query q is: the computation of add(2, 3) gives which result.',
@@ -188,7 +188,7 @@ for (const [start, n, end] of datePairs) {
     ['start', `${end} is ${n} ${relation} which date`],
     ['distance', `${end} is which number ${relation} ${start}`],
   ]) {
-    query(dates, 'arithmetic-comparisons-and-built-in-templates', `calendar ${part}: ${start} to ${end}`,
+    query(dates, '9', `calendar ${part}: ${start} to ${end}`,
       'the calendar is ready.', [], question, [answer]);
   }
 }
@@ -198,7 +198,7 @@ for (const [form, accepted] of [
 ]) {
   for (const [day, order] of [['1999-12-31', -1], ['2000-01-01', 0], ['2000-01-02', 1]]) {
     const question = `${day} is ${form} 2000-01-01`;
-    query(dates, 'arithmetic-comparisons-and-built-in-templates', `calendar order: ${question}`,
+    query(dates, '9', `calendar order: ${question}`,
       'the calendar is ready.', [], question, accepted.includes(order) ? [`${question}.`] : []);
   }
 }
@@ -230,13 +230,13 @@ for (const [form, body, holds] of [
     (a, b, c) => !(a && b) && c],
 ]) {
   for (const [a, b, c] of states) {
-    query(logic, 'facts-and-rules', `rule ${form}: lit=${a}, watched=${b}, audible=${c}`,
+    query(logic, '5', `rule ${form}: lit=${a}, watched=${b}, audible=${c}`,
       ruleTemplates, ['a beacon is noticed', ...body, ...beaconFacts(a, b, c)],
       'hill is noticed', holds(a, b, c) ? ['hill is noticed.'] : []);
   }
 }
 for (const [ternNests, ternTagged, gullTagged] of states) {
-  query(logic, 'facts-and-rules', `universal: tern nests=${ternNests}, tern tagged=${ternTagged}, gull tagged=${gullTagged}`,
+  query(logic, '5', `universal: tern nests=${ternNests}, tern tagged=${ternTagged}, gull tagged=${gullTagged}`,
     '*a bird* nests, *a bird* is tagged. all nests are marked.', [
       'all nests are marked if for all cases in which a bird nests it is the case that the bird is tagged.',
       'gull nests.', ...(ternNests ? ['tern nests.'] : []), ...(ternTagged ? ['tern is tagged.'] : []),
@@ -247,7 +247,7 @@ for (const [term, expected] of [
   ['an object', 'tern'], ['a seabird', 'tern'], ['an animal', 'tern'],
   ['a shorebird', null], ['a plant', null],
 ]) {
-  query(logic, 'facts-and-rules', `ontology class selection: ${term}`, 'the register is ready.', [
+  query(logic, '5', `ontology class selection: ${term}`, 'the register is ready.', [
     'the ontology is:', '    a tern is a seabird.', '    a seabird is an animal.', '    an animal is an object.',
     'the knowledge base test includes: tern is a tern.',
   ], `tern is ${term}`, expected ? [`${expected} is ${term}.`] : []);
@@ -269,7 +269,7 @@ for (const [label, values, sum, min, max, mean] of [
     ['sum', sum], ['count', values.length], ['min', min], ['minimum', min],
     ['max', max], ['maximum', max], ['average', mean], ['list', `[${values.join(', ')}]`],
   ]) {
-    query(collection, 'facts-and-rules', `aggregate ${op}: ${label}`,
+    query(collection, '5', `aggregate ${op}: ${label}`,
       '*a box* holds *a weight*. the result is *a value*.', [
         `the result is a total if the total is the ${op} of each W such that a box holds W.`, ...facts,
       ], 'the result is which value', expected === null ? [] : [`the result is ${expected}.`]);
@@ -290,7 +290,7 @@ for (const [first, second, joined, reversed, n] of [
   ]) {
     if (listQuestions.has(q)) continue;
     listQuestions.add(q);
-    query(collection, 'arithmetic-comparisons-and-built-in-templates', `list operation: ${q}`,
+    query(collection, '9', `list operation: ${q}`,
       'the list is ready.', [], q, [a]);
   }
 }
@@ -300,7 +300,7 @@ for (const [item, list, found] of [
   ['2', '[2.0]', false], ['2', '[2, 2.0]', true],
 ]) {
   const question = `${item} is in ${list}`;
-  query(collection, 'arithmetic-comparisons-and-built-in-templates', `membership: ${question}`,
+  query(collection, '9', `membership: ${question}`,
     'the list is ready.', [], question, found ? [`${question}.`] : []);
 }
 
@@ -321,7 +321,7 @@ for (const [a, b] of lampStates.flatMap((left) => lampStates.map((right) => [lef
         missing.forEach((condition, index) => output.push(`% ${index ? 'or assuming' : 'assuming'} that ${condition}`));
       }
     }
-    add(scenarios, 'abduction', `assumable lamps: ${a} ${operator} ${b}`, [
+    add(scenarios, '11', `assumable lamps: ${a} ${operator} ${b}`, [
       'the templates are: *a device* is lit; assumable. the shed is bright.',
       `the knowledge base test includes: the shed is bright if lamp is lit ${operator} torch is lit.`,
       'scenario evening is:', ...facts, 'query q is: the shed is bright.',
@@ -342,7 +342,7 @@ for (const [a, b] of [[false, false], [false, true], [true, false], [true, true]
       const needBoth = positive === (operator === 'and');
       output.push(...(needBoth ? [`${changes.join(' and ')}.`] : changes.map((change) => `${change}.`)));
     }
-    add(scenarios, 'flip-queries', `minimal changes: lit=${a}, torch=${b}, ${operator} expected=${positive}`, [
+    add(scenarios, '12', `minimal changes: lit=${a}, torch=${b}, ${operator} expected=${positive}`, [
       'the templates are: *a device* is lit; judged. the shed is bright.',
       `the knowledge base test includes: the shed is bright if lamp is lit ${operator} torch is lit.`,
       'scenario evening is:', '    lamp is a device.', '    torch is a device.', ...facts,
@@ -353,30 +353,30 @@ for (const [a, b] of [[false, false], [false, true], [true, false], [true, true]
 
 const rejection = '13-rejected-input.js';
 for (const [part, spec, source] of [
-  ['missing declaration', 'sentences', ['the templates are: *a bird* nests.', 'query q is: tern swims.']],
-  ['missing period on a query', 'documents', ['the templates are: *a bird* nests.', 'query q is: tern nests']],
-  ['text before the first section', 'documents', ['tern nests.', 'the templates are: *a bird* nests.']],
-  ['broken list brackets', 'sentences', ['the templates are: *a bag* contains *a list*.', 'query q is: bag contains [bread, cheese.']],
-  ['unsupported otherwise', 'not-supported', ['the templates are: raining. shining. thunder.', 'the knowledge base test includes: thunder if raining otherwise shining.']],
-  ['unsupported unless', 'not-supported', ['the templates are: raining. shining. thunder.', 'the knowledge base test includes: thunder if raining unless shining.']],
-  ['prepositional qualifier', 'not-supported', ['the templates are: *a bird* nests; prepositional.']],
-  ['service qualifier', 'not-supported', ['the templates are: *a bird* nests; via service habitat.']],
-  ['fluents header', 'not-supported', ['the fluents are:', '*a bird* nests.']],
-  ['events header', 'not-supported', ['the events are:', '*a bird* nests.']],
-  ['event predicates header', 'not-supported', ['the event predicates are:', '*a bird* nests.']],
-  ['meta templates header', 'not-supported', ['the meta templates are:', '*a bird* nests.']],
-  ['bad function head', 'functions', ['the functions are: the double of *a number* plus *a number*.']],
+  ['missing declaration', '4', ['the templates are: *a bird* nests.', 'query q is: tern swims.']],
+  ['missing period on a query', '2', ['the templates are: *a bird* nests.', 'query q is: tern nests']],
+  ['text before the first section', '2', ['tern nests.', 'the templates are: *a bird* nests.']],
+  ['broken list brackets', '4', ['the templates are: *a bag* contains *a list*.', 'query q is: bag contains [bread, cheese.']],
+  ['unsupported otherwise', '17', ['the templates are: raining. shining. thunder.', 'the knowledge base test includes: thunder if raining otherwise shining.']],
+  ['unsupported unless', '17', ['the templates are: raining. shining. thunder.', 'the knowledge base test includes: thunder if raining unless shining.']],
+  ['prepositional qualifier', '17', ['the templates are: *a bird* nests; prepositional.']],
+  ['service qualifier', '17', ['the templates are: *a bird* nests; via service habitat.']],
+  ['fluents header', '17', ['the fluents are:', '*a bird* nests.']],
+  ['events header', '17', ['the events are:', '*a bird* nests.']],
+  ['event predicates header', '17', ['the event predicates are:', '*a bird* nests.']],
+  ['meta templates header', '17', ['the meta templates are:', '*a bird* nests.']],
+  ['bad function head', '6', ['the functions are: the double of *a number* plus *a number*.']],
   ...['pow(2)', 'sqrt(1, 2)', 'gcd()'].map((call) => [`arithmetic arity in ${call}`,
-    'arithmetic-comparisons-and-built-in-templates', ['the templates are: the result is *a number*.',
+    '9', ['the templates are: the result is *a number*.',
       `the knowledge base test includes: the result is N if N = ${call}.`]]),
-  ['predicate-name collision', 'templates', ['the templates are:', '    *a bird* visits *a place*,', '    visits *a bird* *a place*.']],
-  ['expected answers outside a scenario', 'scenarios-queries-and-expected-answers', ['the templates are: *a bird* nests.',
+  ['predicate-name collision', '3', ['the templates are:', '    *a bird* visits *a place*,', '    visits *a bird* *a place*.']],
+  ['expected answers outside a scenario', '10', ['the templates are: *a bird* nests.',
     'the knowledge base test includes: q expects answers [].']],
-  ['negated fact outside a scenario', 'abduction', ['the templates are: *a bird* nests; assumable.',
+  ['negated fact outside a scenario', '11', ['the templates are: *a bird* nests; assumable.',
     'the knowledge base test includes: it is not the case that tern nests.']],
-  ['missing universal consequent', 'facts-and-rules', ['the templates are: the rule holds. *a bird* nests.',
+  ['missing universal consequent', '5', ['the templates are: the rule holds. *a bird* nests.',
     'the knowledge base test includes: the rule holds if for all cases in which a bird nests.']],
-  ['unsupported Prolog goal', 'not-supported', ['the templates are: the rule holds.',
+  ['unsupported Prolog goal', '17', ['the templates are: the rule holds.',
     'the knowledge base test includes: the rule holds if prolog call(true).']],
 ]) add(rejection, spec, `reject ${part}`, source, [], { exit: 1 });
 

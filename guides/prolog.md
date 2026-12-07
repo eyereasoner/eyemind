@@ -48,7 +48,7 @@ unspecified order. For example, given `score(ana, 5)` and `score(ben, 5)`,
 Another derivation of `score(ana, 5)` adds no item. In Logic Script,
 `findall/3` and `findall_sorted/3` collect each search solution, including
 repeated derivations. The former uses search order and the latter uses term
-order. [Prolog aggregates](https://eyereasoner.github.io/eyemind/PL-SPEC#aggregates) · [Logic Script controls](https://eyereasoner.github.io/eyemind/LS-SPEC#42-controls)
+order. [Prolog aggregates](https://eyereasoner.github.io/eyemind/PL-SPEC#9-aggregates) · [Logic Script controls](https://eyereasoner.github.io/eyemind/LS-SPEC#42-controls)
 
 A rule that binds its head from its body normally runs forward. Unit
 clauses with variables, rules that need the caller's bindings, and ordinary
@@ -80,9 +80,9 @@ whose variables are all bound by their bodies run forward; other rules run
 backward on demand, and recursive ones run forward behind the demand that
 asks for them. Logical English documents can include a `.pl` file as a
 resource, so a sentence rule can call predicates already written in Prolog.
-[Aggregates](https://eyereasoner.github.io/eyemind/PL-SPEC#aggregates) ·
-[Compilation to LS](https://eyereasoner.github.io/eyemind/PL-SPEC#compilation-to-ls) ·
-[Embedded Prolog in Logical English](https://eyereasoner.github.io/eyemind/LE-SPEC#embedded-prolog)
+[Aggregates](https://eyereasoner.github.io/eyemind/PL-SPEC#9-aggregates) ·
+[Compilation to LS](https://eyereasoner.github.io/eyemind/PL-SPEC#12-compilation-to-ls) ·
+[Embedded Prolog in Logical English](https://eyereasoner.github.io/eyemind/LE-SPEC#8-embedded-prolog)
 
 ## Both ways across
 

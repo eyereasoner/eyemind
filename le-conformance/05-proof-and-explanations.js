@@ -1,7 +1,7 @@
 // LE-SPEC compilation, output, checked proofs and explanations.
 
 conformance("LE: explicit LE output writes the same answer sentences", [
-  spec("LE-SPEC.output"),
+  spec("LE-SPEC.15"),
   args("--to le program.le"),
   file("program.le", [
     "the templates are: *a bird* migrates.",
@@ -16,7 +16,7 @@ conformance("LE: explicit LE output writes the same answer sentences", [
 ])
 
 conformance("LE: eyemind output writes the answer relation and its query variables", [
-  spec("LE-SPEC.compilation-to-ls, LE-SPEC.output"),
+  spec("LE-SPEC.14, LE-SPEC.15"),
   args("--to eyemind program.le"),
   file("program.le", [
     "the templates are: *a bird* migrates.",
@@ -31,7 +31,7 @@ conformance("LE: eyemind output writes the answer relation and its query variabl
 ])
 
 conformance("LE: an LS proof checks against the compiled LE program", [
-  spec("LE-SPEC.output"),
+  spec("LE-SPEC.15"),
   args("--check-proof proof.js program.le"),
   file("program.le", [
     "the templates are: *a bird* migrates.",
@@ -61,7 +61,7 @@ conformance("LE: an LS proof checks against the compiled LE program", [
 ])
 
 conformance("LE: a proof with a forged LE answer does not check", [
-  spec("LE-SPEC.output"),
+  spec("LE-SPEC.15"),
   args("--check-proof proof.js program.le"),
   exit(2),
   file("program.le", [
@@ -78,7 +78,7 @@ conformance("LE: a proof with a forged LE answer does not check", [
 ])
 
 conformance("LE: an explanation follows each relation back to its premises", [
-  spec("LE-SPEC.explanations"),
+  spec("LE-SPEC.16"),
   args("--explain program.le"),
   file("program.le", [
     "the templates are: *a bird* has feathers, *a bird* is winged, *a bird* migrates.",
@@ -98,7 +98,7 @@ conformance("LE: an explanation follows each relation back to its premises", [
 ])
 
 conformance("LE: an explanation displays the negated condition", [
-  spec("LE-SPEC.explanations"),
+  spec("LE-SPEC.16"),
   args("--explain program.le"),
   file("program.le", [
     "the templates are: *a bird* nests, *a bird* is tagged, *a bird* is unmarked.",
@@ -117,7 +117,7 @@ conformance("LE: an explanation displays the negated condition", [
 ])
 
 conformance("LE: an explanation preserves a grouped divisor", [
-  spec("LE-SPEC.explanations"),
+  spec("LE-SPEC.16"),
   args("--explain program.le"),
   file("program.le", [
     "the templates are: the result is *a number*.",
@@ -133,7 +133,7 @@ conformance("LE: an explanation preserves a grouped divisor", [
 ])
 
 conformance("LE: an unanswered query has no explanation", [
-  spec("LE-SPEC.explanations"),
+  spec("LE-SPEC.16"),
   args("--explain program.le"),
   file("program.le", [
     "the templates are: *a bird* migrates.",
@@ -147,7 +147,7 @@ conformance("LE: an unanswered query has no explanation", [
 ])
 
 conformance("LE: answers resting on assumptions cannot be explained", [
-  spec("LE-SPEC.explanations"),
+  spec("LE-SPEC.16"),
   args("--explain program.le"),
   exit(1),
   file("program.le", [
@@ -159,7 +159,7 @@ conformance("LE: answers resting on assumptions cannot be explained", [
 ])
 
 conformance("LE: flip queries cannot be explained", [
-  spec("LE-SPEC.explanations"),
+  spec("LE-SPEC.16"),
   args("--explain program.le"),
   exit(1),
   file("program.le", [

@@ -1,7 +1,7 @@
 // LE-SPEC scenarios, expected answers, abduction, flip queries and output.
 
 conformance("LE: knowledge-base facts are shared and scenario rules stay local", [
-  spec("LE-SPEC.scenarios-queries-and-expected-answers, LE-SPEC.compilation-to-ls"),
+  spec("LE-SPEC.10, LE-SPEC.14"),
   args("program.le"),
   file("program.le", [
     "the templates are: *a bird* flies, *a bird* migrates.",
@@ -35,7 +35,7 @@ conformance("LE: knowledge-base facts are shared and scenario rules stay local",
 ])
 
 conformance("LE: expected answers compare as a set", [
-  spec("LE-SPEC.scenarios-queries-and-expected-answers, LE-SPEC.output"),
+  spec("LE-SPEC.10, LE-SPEC.15"),
   args("program.le"),
   file("program.le", [
     "the templates are: *a parcel* reached the port.",
@@ -54,7 +54,7 @@ conformance("LE: expected answers compare as a set", [
 ])
 
 conformance("LE: an unmet expectation is reported after the actual answers", [
-  spec("LE-SPEC.scenarios-queries-and-expected-answers, LE-SPEC.output"),
+  spec("LE-SPEC.10, LE-SPEC.15"),
   args("program.le"),
   file("program.le", [
     "the templates are: *a parcel* reached the port.",
@@ -72,7 +72,7 @@ conformance("LE: an unmet expectation is reported after the actual answers", [
 ])
 
 conformance("LE: an unanswered query still has its heading", [
-  spec("LE-SPEC.output"),
+  spec("LE-SPEC.15"),
   args("program.le"),
   file("program.le", [
     "the templates are: *a bird* migrates.",
@@ -86,7 +86,7 @@ conformance("LE: an unanswered query still has its heading", [
 ])
 
 conformance("LE: an unbound query variable is written as an underscore", [
-  spec("LE-SPEC.output"),
+  spec("LE-SPEC.15"),
   args("program.le"),
   file("program.le", [
     "the templates are: *a bird* has wings.",
@@ -102,7 +102,7 @@ conformance("LE: an unbound query variable is written as an underscore", [
 ])
 
 conformance("LE: an assumption is reported only when the sentence cannot be proved", [
-  spec("LE-SPEC.abduction"),
+  spec("LE-SPEC.11"),
   args("program.le"),
   file("program.le", [
     "the templates are: *a door* opens, *a door* is unlocked; assumable.",
@@ -124,7 +124,7 @@ conformance("LE: an assumption is reported only when the sentence cannot be prov
 ])
 
 conformance("LE: a scenario denial prevents making the assumption", [
-  spec("LE-SPEC.abduction"),
+  spec("LE-SPEC.11"),
   args("program.le"),
   file("program.le", [
     "the templates are: *a door* opens, *a door* is unlocked; unknown.",
@@ -148,7 +148,7 @@ conformance("LE: a scenario denial prevents making the assumption", [
 ])
 
 conformance("LE: negation can require a negative assumption", [
-  spec("LE-SPEC.abduction"),
+  spec("LE-SPEC.11"),
   args("program.le"),
   file("program.le", [
     "the templates are: the trail is closed; assumable. the trail is open.",
@@ -165,7 +165,7 @@ conformance("LE: negation can require a negative assumption", [
 ])
 
 conformance("LE: different derivations can give alternative assumption sets", [
-  spec("LE-SPEC.abduction"),
+  spec("LE-SPEC.11"),
   args("program.le"),
   file("program.le", [
     "the templates are: the lamp is on; unknown. the window is open; unknown. the room is lit.",
@@ -184,7 +184,7 @@ conformance("LE: different derivations can give alternative assumption sets", [
 ])
 
 conformance("LE: an integrity constraint rejects an incompatible assumption", [
-  spec("LE-SPEC.abduction"),
+  spec("LE-SPEC.11"),
   args("program.le"),
   file("program.le", [
     "the templates are: the trail is closed; assumable. the trail is flooded.",
@@ -200,7 +200,7 @@ conformance("LE: an integrity constraint rejects an incompatible assumption", [
 ])
 
 conformance("LE: flip queries report a minimal addition and no change in another scenario", [
-  spec("LE-SPEC.flip-queries"),
+  spec("LE-SPEC.12"),
   args("program.le"),
   file("program.le", [
     "the templates are: *a door* is locked; judged. *a door* is marked.",
@@ -229,7 +229,7 @@ conformance("LE: flip queries report a minimal addition and no change in another
 ])
 
 conformance("LE: flip queries exclude larger sets when one change suffices", [
-  spec("LE-SPEC.flip-queries"),
+  spec("LE-SPEC.12"),
   args("program.le"),
   file("program.le", [
     "the templates are: *a bird* is tagged; judged. *a bird* nests; judged. *a bird* is recorded.",

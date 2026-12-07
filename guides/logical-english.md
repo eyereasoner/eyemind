@@ -52,7 +52,7 @@ sterblich.` The rule's condition puts its verb at the end, as German does,
 and still matches the template. Every language reads its own numbers and
 dates too: `2,35` is two and thirty-five hundredths in the Romance
 languages and German, and `02.03.2026` is a German date.
-[Language reference](https://eyereasoner.github.io/eyemind/LE-SPEC#languages) ·
+[Language reference](https://eyereasoner.github.io/eyemind/LE-SPEC#18-languages) ·
 [Run Socrates in German](https://eyereasoner.github.io/eyemind/playground/#example=sokrates-ist-sterblich-le)
 
 The same program is in the examples in every language, with an invoice
@@ -128,7 +128,7 @@ A scenario can state the answers its query `expects`, and eyemind reports
 any difference under that query. The Logical English 2 examples that state
 their expected answers are scored on every `npm test`, and a wrong answer
 fails it; the language has its own conformance suite as well.
-[Explanations](https://eyereasoner.github.io/eyemind/LE-SPEC#explanations) ·
+[Explanations](https://eyereasoner.github.io/eyemind/LE-SPEC#16-explanations) ·
 [Logical English conformance](https://eyereasoner.github.io/eyemind/le-conformance/) ·
 [Test report](https://github.com/eyereasoner/eyemind/blob/main/REPORT.md)
 
@@ -145,7 +145,7 @@ Amsterdam, since its only train runs the other way. A rule that could generate a
 as [the reachable numbers](https://eyereasoner.github.io/eyemind/examples/deck/reachable-number-le),
 stays a backward rule, and `--tabling` tables its calls, so proving that 3
 is reachable takes just the steps from 0 to 3.
-[Facts and rules](https://eyereasoner.github.io/eyemind/LE-SPEC#facts-and-rules)
+[Facts and rules](https://eyereasoner.github.io/eyemind/LE-SPEC#5-facts-and-rules)
 
 Every example deck, in every language, tells the history of its problem or
 its domain, with sources, and ends with commands to try.
@@ -248,7 +248,7 @@ variable, and recommends naming the individual instead
 ([LE2 language reference, 6.3](https://le2.logicalcontracts.com/docs/user/reference/language#63-a-variable-in-a-fact-each-not-one)). eyemind departs from it there, as
 [LogicalEnglish issue 45](https://github.com/LogicalContractsOrg/LogicalEnglish/issues/45)
 discusses; a program that names its individuals has the same answers in both.
-[Facts and rules](https://eyereasoner.github.io/eyemind/LE-SPEC#facts-and-rules)
+[Facts and rules](https://eyereasoner.github.io/eyemind/LE-SPEC#5-facts-and-rules)
 
 ## Data from the Web
 
@@ -281,7 +281,7 @@ Jelly stream, with the other RDF inputs as background, and each message's
 answers follow `% message N`. See the
 [library loans](https://eyereasoner.github.io/eyemind/examples/deck/library-loans-le) and
 [badge requests](https://eyereasoner.github.io/eyemind/examples/deck/badge-requests-le)
-decks, [RDF data](https://eyereasoner.github.io/eyemind/LE-SPEC#rdf-data) in the
+decks, [RDF data](https://eyereasoner.github.io/eyemind/LE-SPEC#13-rdf-data) in the
 LE specification, and [RDF Messages and streaming](rdf-messages.md).
 
 ## Logical English 2
@@ -298,7 +298,7 @@ unsupported feature is counted as not passed.
 
 LE formulas also accept Logic Script's named arithmetic functions,
 including `atan2(Y, X)`, `log(X, B)`, and `gcd(A, B, C)`.
-[Arithmetic in the LE specification](https://eyereasoner.github.io/eyemind/LE-SPEC#arithmetic-comparisons-and-built-in-templates)
+[Arithmetic in the LE specification](https://eyereasoner.github.io/eyemind/LE-SPEC#9-arithmetic-comparisons-and-built-in-templates)
 
 ## More examples
 
@@ -352,4 +352,4 @@ the [2025 healthcare allowance](https://eyereasoner.github.io/eyemind/examples/d
 and [conditions with proof](https://eyereasoner.github.io/eyemind/examples/deck/deelvoorwaarden-bewijs-le),
 where a condition follows from data or from an external verifier's
 confirmation.
-[Dutch language reference](https://eyereasoner.github.io/eyemind/LE-SPEC#logisch-nederlands)
+[Dutch language reference](https://eyereasoner.github.io/eyemind/LE-SPEC#appendix-a-logisch-nederlands)
