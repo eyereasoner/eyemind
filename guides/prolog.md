@@ -86,6 +86,10 @@ whose variables are all bound by their bodies run forward; other rules run
 backward on demand, and recursive ones run forward behind the demand that
 asks for them. Logical English documents can include a `.pl` file as a
 resource, so a sentence rule can call predicates already written in Prolog.
+[A family tree](https://eyereasoner.github.io/eyemind/examples/deck/family-tree-pl) ·
+[An expression grammar](https://eyereasoner.github.io/eyemind/examples/deck/expression-grammar-pl) ·
+[Five queens](https://eyereasoner.github.io/eyemind/examples/deck/five-queens-pl) ·
+[Anagram groups](https://eyereasoner.github.io/eyemind/examples/deck/anagram-groups-pl) ·
 [Aggregates](https://eyereasoner.github.io/eyemind/PL-SPEC#9-aggregates) ·
 [Library predicates](https://eyereasoner.github.io/eyemind/PL-SPEC#61-library-predicates) ·
 [Compilation to LS](https://eyereasoner.github.io/eyemind/PL-SPEC#12-compilation-to-ls) ·

@@ -1343,6 +1343,26 @@
     "description": "Four rules give each wind turbine its reasons for maintenance, all four for t456 and none for t123"
   },
   {
+    "name": "family-tree-pl",
+    "files": ["family-tree-pl.pl"],
+    "description": "Disjunction, a negated conjunction, forall, findall, bagof and setof ask a family tree about relatives, daughters, grandchildren and children"
+  },
+  {
+    "name": "expression-grammar-pl",
+    "files": ["expression-grammar-pl.pl"],
+    "description": "Grammar rules read arithmetic written as text and compute its value, with phrase and the atom library"
+  },
+  {
+    "name": "five-queens-pl",
+    "files": ["five-queens-pl.pl"],
+    "description": "The library's numlist, permutation and nth1 with forall place five queens in all ten ways"
+  },
+  {
+    "name": "anagram-groups-pl",
+    "files": ["anagram-groups-pl.pl"],
+    "description": "Sorted letters as a key and setof group the words that are anagrams of one another"
+  },
+  {
     "name": "registration-badges-le",
     "files": ["registration-badges-le.le"],
     "description": "A rule gives each registered visitor an explicit badge witness built from their name"

@@ -149,12 +149,14 @@ Each deck explains the result and links to the source and Playground.
 ## Puzzles, plans and routes
 
 - [Alternatives](https://eyereasoner.github.io/eyemind/examples/deck/alternatives) (Logic Script) — Alternative routes, disjunction and once
+- [Anagram groups](https://eyereasoner.github.io/eyemind/examples/deck/anagram-groups-pl) (Prolog) — Sorted letters as a key and setof group the words that are anagrams of one another
 - [Consumable resources](https://eyereasoner.github.io/eyemind/examples/deck/linear-logic-resources-pl) (Prolog) — A bread-making plan consumes tokens from a state list, and spending one coin twice is rejected, with tabled list predicates and negation
 - [Dijkstra](https://eyereasoner.github.io/eyemind/examples/deck/dijkstra) (Logic Script) — Dijkstra's shortest route over a cost-ordered queue, with every step checked
 - [Dining philosophers](https://eyereasoner.github.io/eyemind/examples/deck/dining-philosophers-le) (Logical English) — Three chopstick schedules replay to completion, circular deadlock or a state that can continue
 - [Een treinnetwerk](https://eyereasoner.github.io/eyemind/examples/deck/trein-netwerk-le) (Logisch Nederlands) — Steden die treinen rond cycli bereiken, met een recursieve regel die zichzelf eerst aanroept
 - [Eight queens](https://eyereasoner.github.io/eyemind/examples/deck/queens) (Logic Script) — Configurable N-queens search with diagonal constraints
 - [Eulerian circuit](https://eyereasoner.github.io/eyemind/examples/deck/eulerian-circuit-le) (Logical English) — Reachability and even degrees decide which of three graphs has an Eulerian circuit
+- [Five queens](https://eyereasoner.github.io/eyemind/examples/deck/five-queens-pl) (Prolog) — The library's numlist, permutation and nth1 with forall place five queens in all ten ways
 - [Four colours](https://eyereasoner.github.io/eyemind/examples/deck/four-color) (Logic Script) — Four-colouring the map of the European Union
 - [GPS: goal-driven routes](https://eyereasoner.github.io/eyemind/examples/deck/gps) (Logic Script) — Goal-driven parallel sequences: routes to a goal state within duration, cost, belief and comfort limits
 - [Hamiltonian paths in a small graph](https://eyereasoner.github.io/eyemind/examples/deck/hamiltonian-path-pl) (Prolog) — A finite rule, a tabled list helper and aggregate_all count the 120 directed Hamiltonian paths of a six-vertex graph
@@ -183,6 +185,7 @@ Each deck explains the result and links to the source and Playground.
 - [A polygon's area by the shoelace formula](https://eyereasoner.github.io/eyemind/examples/deck/shoelace-polygon-area-pl) (Prolog) — The shoelace formula, with tabled recursion over a list of points, gives a six-sided polygon's oriented area of 7.5
 - [A Turing Machine](https://eyereasoner.github.io/eyemind/examples/deck/turing) (Logic Script) — A Turing machine interpreter running a binary incrementer
 - [Ackermann](https://eyereasoner.github.io/eyemind/examples/deck/ackermann) (Logic Script) — The Ackermann function through the hyperoperation sequence, exactly
+- [An expression grammar](https://eyereasoner.github.io/eyemind/examples/deck/expression-grammar-pl) (Prolog) — Grammar rules read arithmetic written as text and compute its value, with phrase and the atom library
 - [Boolean minimization](https://eyereasoner.github.io/eyemind/examples/deck/boolean-minimization-le) (Logical English) — Prime implicants cover a four-input truth table with two minimum covers and a canonical first answer
 - [Catalan numbers by convolution](https://eyereasoner.github.io/eyemind/examples/deck/catalan-convolution-pl) (Prolog) — A tabled convolution computes Catalan numbers exactly, counting the triangulations of a 14-gon and the parenthesizations of 13 factors
 - [Collatz](https://eyereasoner.github.io/eyemind/examples/deck/collatz) (Logic Script) — Parity-based recursive trajectories over a range of starts
@@ -244,6 +247,7 @@ Each deck explains the result and links to the source and Playground.
 
 ## People and places
 
+- [A family tree](https://eyereasoner.github.io/eyemind/examples/deck/family-tree-pl) (Prolog) — Disjunction, a negated conjunction, forall, findall, bagof and setof ask a family tree about relatives, daughters, grandchildren and children
 - [A family with OWL 2 RL](https://eyereasoner.github.io/eyemind/examples/deck/family-owl2rl) (RDF) — OWL 2 RL chains infer grandparents and functional properties expose a sameAs/differentFrom conflict
 - [A Skolem mother for each person](https://eyereasoner.github.io/eyemind/examples/deck/existential-n3) (Notation3) — Skolem mother IRIs and reciprocal child relations for each person
 - [A trade inside a list](https://eyereasoner.github.io/eyemind/examples/deck/good-cobbler-srl) (SPARQL 1.2 RL) — RDF list patterns extract a trade from a structured description

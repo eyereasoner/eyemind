@@ -88,6 +88,9 @@ export const tests = {
     assert.equal(checkProof(loadText(loaded.text), result.proof).valid, true);
     assert.match(failure('p :- (q -> r ; s).\n'), /if-then-else is not supported/);
     assert.match(failure('p --> "ab".\n'), /a DCG terminal is a list/);
+    // A grammar rule whose body binds its head still reads only the list its call gives it.
+    assert.equal(output('pair(X, Y) --> item(X), item(Y).\nitem(X) --> [X].\n?- phrase(pair(A, B), [a, b]).\n'),
+      '% Answer 1\nanswer(1, [\n    binding("A", a),\n    binding("B", b)\n]).\n');
     assert.match(failure('findall(a, b, c).\n'), /findall\/3 is built in/);
   },
 
@@ -104,6 +107,8 @@ export const tests = {
     assert.equal(output('member(x, _).\n?- member(x, [a]).\n'), '% Answer 1\nmember(x, [a]).\n');
     assert.equal(output('length(_, seven).\n?- length([a], N).\n'), '% Answer 1\nlength([a], seven).\n');
     assert.match(failure('?- sort([X, a], S).\n'), /sorting needs a ground list/);
+    // A rule that calls numlist/3 needs its bounds, so it answers only the calls that give them.
+    assert.equal(output('count_up(N, L) :- numlist(1, N, L).\n?- count_up(3, L).\n'), '% Answer 1\ncount_up(3, [1, 2, 3]).\n');
     // Each program gets its own copy of the library: compiling one changes its clauses.
     for (let i = 0; i < 2; i++) assert.equal(output('?- subtract([1, 2, 3], [2], D).\n'), '% Answer 1\nsubtract([1, 2, 3], [2], [1, 3]).\n');
     const loaded = compilePl([['?- permutation([1, 2, 3], P), sum_list(P, 6).\n', 'perm.pl']]);

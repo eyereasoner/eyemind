@@ -355,6 +355,11 @@ and the list that remains, and its body passes them on from left to right:
 | `\+ B` | Consumes nothing, when `B` cannot be read here |
 | `{ Goals }` | Runs `Goals` and consumes nothing |
 
+A grammar rule is demand-driven, like the rules of
+[Section 5.2](#52-evaluation) that need bindings from their caller: it reads
+the list its call gives it, even when its body would bind its head from no
+bindings.
+
 `phrase(Body, List)` holds when `Body` reads all of `List`, and
 `phrase(Body, List, Rest)` when it reads `List` up to `Rest`. A string is not
 a terminal, since strings and lists are distinct terms here: write `[h, i]`.
@@ -437,9 +442,14 @@ says of the other goals, the library predicates need some arguments bound:
 `length/2` its list or its length, `between/3` and `numlist/3` their bounds,
 `succ/2` one argument, `sub_atom/5`, `atom_length/2` and the case conversions
 their atom, `atom_number/2`, `number_codes/2` and `char_code/2` one argument,
-and the sorts their list. A list predicate called with too little bound, such
-as `append(X, Y, Z)`, has infinitely many answers and stops at a resource
-bound with an error.
+and the sorts their list. The list predicates need `append/3` both lists or
+the whole, `member/2`, `select/3` and the `nth` predicates their list,
+`subtract/3` both lists, and the others their first argument. The binding
+analysis of [Section 5.1](#51-binding-modes) uses these needs, so a rule such
+as `queens(N, Q) :- numlist(1, N, Rows), ...` is demand-driven and answers
+calls that bind `N`. A list predicate called with too little bound, such as
+`append(X, Y, Z)`, has infinitely many answers and stops at a resource bound
+with an error.
 
 ## 7. Arithmetic
 

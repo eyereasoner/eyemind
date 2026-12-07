@@ -668,6 +668,7 @@ function readProgram(inputs) {
       if (term instanceof Struct && term.name === '-->' && term.args.length === 2) {
         const [head, body] = dcgRule(term.args[0], term.args[1], counter, fail);
         addClause(head, body, true, line, file, counter, fail);
+        clauses.at(-1).grammar = true;
         continue;
       }
       const rule = term instanceof Struct && term.name === ':-' && term.args.length === 2;
@@ -874,8 +875,16 @@ const LIBRARY_BUILTINS = new Map([['length/2', '$pl:length'], ['atom_length/2', 
   ['upcase_atom/2', '$pl:upcase_atom'], ['downcase_atom/2', '$pl:downcase_atom'], ['succ/2', '$pl:succ'],
   ['msort/2', '$pl:msort'], ['sort/2', '$pl:sort'], ['keysort/2', '$pl:keysort']]);
 
-// The library predicates that the program being compiled does not define.
+// The binding modes of the library's Prolog predicates: the arguments,
+// counted from 0, that a call must bind, as alternatives.
+const LIBRARY_MODES = new Map([['append/3', [[0, 1], [2]]], ['member/2', [[1]]], ['select/3', [[1]]], ['permutation/2', [[0]]],
+  ['reverse/2', [[0]]], ['nth0/3', [[1]]], ['nth1/3', [[1]]], ['last/2', [[0]]], ['sum_list/2', [[0]]], ['max_list/2', [[0]]],
+  ['min_list/2', [[0]]], ['between/3', [[0, 1]]], ['numlist/3', [[0, 1]]], ['list_to_set/2', [[0]]], ['subtract/3', [[0, 1]]]]);
+
+// The library predicates that the program being compiled does not define:
+// built-ins answered by LS helpers, and the Prolog predicates it calls.
 let library = new Set();
+let libraryPredicates = new Set();
 const isBuiltin = (key) => BUILTIN_KEYS.has(key) || library.has(key) || key === '$pl:setof_sort/2';
 
 // The library's clauses, read afresh for each program, since compiling a
@@ -901,6 +910,7 @@ function addLibrary(clauses, requests) {
   const defined = new Set(clauses.map((clause) => keyOf(clause.head)));
   library = new Set([...LIBRARY_BUILTINS.keys()].filter((key) => !defined.has(key)));
   const lib = libraryByKey(), added = new Set();
+  libraryPredicates = added;
   const visit = (goals) => {
     for (const goal of goals) {
       for (const call of callsOf(goal)) {
@@ -1012,6 +1022,9 @@ function step(goal, bound) {
       return all(goal) ? bound : null;
     case '$pl:setof_sort/2': return all(a) ? binding(b) : null;
     default:
+      if (libraryPredicates.has(key) && LIBRARY_MODES.has(key)) {
+        return LIBRARY_MODES.get(key).some((need) => need.every((i) => all(goal.args[i]))) ? binding(goal) : null;
+      }
       if (library.has(key)) {
         switch (key) {
           case 'atom_length/2': case 'upcase_atom/2': case 'downcase_atom/2': case 'msort/2': case 'sort/2': case 'keysort/2':
@@ -1071,7 +1084,8 @@ export function compilePl(inputs, io = null, { data = [], source = 'RDF data' } 
     if (clause.fresh) bound.add(clause.fresh.name);
     clause.restricted = failed === null && boundIn(clause.head, bound);
     // Library predicates answer only the calls that need them.
-    clause.demand = !clause.fresh && (clause.unit || clause.library || tables.has(keyOf(clause.head)) || !clause.restricted);
+    // Grammar rules read the list their call gives them.
+    clause.demand = !clause.fresh && (clause.unit || clause.library || clause.grammar || tables.has(keyOf(clause.head)) || !clause.restricted);
     if (clause.fresh && !clause.restricted) {
       throw new EyemindError(`${clause.file}: line ${clause.line}: Prolog: a rule with fresh/1 must bind every other variable of its head from its body`);
     }
@@ -1234,6 +1248,7 @@ export function plHelpers(used) {
 // left out, unparsed, and fresh/1 is not available.
 export function compilePlResource(text, file, used) {
   library = new Set();
+  libraryPredicates = new Set();
   // The helpers the lowering names are numbered across a document's resources.
   const shared = used.lowered ??= { n: 0 };
   const tokens = new Reader(String(text), file).tokens(), parser = new Parser(tokens, file), need = needer(used);
