@@ -1,7 +1,7 @@
 /* The menus of the top navigation, shared by the documentation pages, the
-   playground and the conformance runner. Specification, Conformance and Book
-   each open a menu for Logic Script and Logical English, so the bar keeps
-   one entry per topic. nav.js keeps an open menu on screen. */
+   playground and the conformance runner. Specification and Conformance
+   open menus for the three rule languages. nav.js keeps an open menu
+   on screen. */
 .nav-menu {
   position: relative;
 }

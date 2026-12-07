@@ -6,6 +6,8 @@
   .paperf { fill: #ffffff; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
   .skyf { fill: #c7dbff; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
   .hif { fill: #ffd43b; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .peachf { fill: #f7c5a9; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .mintf { fill: #b8e3c9; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
   .okl { fill: none; stroke: #16a34a; stroke-width: 4; stroke-linejoin: round; }
   .nol { fill: none; stroke: #dc2626; stroke-width: 4; stroke-linejoin: round; }
   .hand { font-family: "Patrick Hand", "Comic Neue", "Comic Sans MS", "Chalkboard SE", cursive; fill: #1d2a44; }
@@ -22,25 +24,10 @@
       <path class="ln" d="M40 112 L36 132 M80 112 L84 132 M28 132 L44 132 M76 132 L92 132"/>
       <path class="ln" d="M60 12 L60 2"/><circle class="hif" cx="60" cy="2" r="4"/>
     </symbol>
-    <symbol id="checker" viewBox="0 0 120 140">
-      <rect fill="#f3d697" stroke="#1d2a44" stroke-width="3" stroke-linejoin="round" x="28" y="30" width="64" height="82" rx="6"/>
-      <path class="ln thin" d="M38 48 L82 48 M38 60 L82 60 M38 72 L70 72"/>
-      <circle class="paperf" cx="48" cy="20" r="0"/>
-      <circle class="inkf" cx="50" cy="40" r="0"/>
-      <path class="ln" d="M44 112 L40 132 M76 112 L80 132 M32 132 L48 132 M72 132 L88 132"/>
-      <circle class="inkf" cx="48" cy="88" r="4"/><circle class="inkf" cx="72" cy="88" r="4"/>
-      <path class="ln thin" d="M50 102 L70 102"/>
-      <path class="ln" d="M44 80 L54 78 M66 78 L76 80"/>
-    </symbol>
-    <symbol id="chatty" viewBox="0 0 140 140">
-      <path class="paperf" d="M20 30 Q20 12 40 12 L100 12 Q120 12 120 30 L120 80 Q120 98 100 98 L56 98 L34 122 L38 98 Q20 98 20 80 Z"/>
-      <circle class="inkf" cx="52" cy="48" r="6"/><circle class="inkf" cx="88" cy="48" r="6"/>
-      <path class="ln" d="M46 70 Q70 88 94 70"/>
-      <path class="ln thin" d="M124 22 L134 14 M126 40 L138 40 M124 58 L134 66"/>
-    </symbol>
   </defs>
 <rect x="-10" y="-10" width="660" height="230" rx="6" fill="#ffffff" stroke="#1d2a44" stroke-width="2.5"/>
-<title>Mind beside a board with three sums. Float: 0.1 + 0.2 = 0.30000000000000004. Decimal: 0.1 + 0.2 = 0.3. Integer: 10^20 + 1 = 100000000000000000001. Mind says: no surprises.</title>
+        <title>Mind beside a board with three sums. Float: 0.1 + 0.2 = 0.30000000000000004. Decimal: 0.1 + 0.2 = 0.3. Integer: 10^20 + 1 = 100000000000000000001. Mind says: no surprises.</title>
+
         <use href="#mind" x="24" y="96" width="92" height="107"/>
         <path class="paperf" d="M20 46 L150 46 Q160 46 160 56 L160 80 Q160 90 150 90 L84 90 L72 102 L72 90 L30 90 Q20 90 20 80 L20 56 Q20 46 30 46 Z"/>
         <text class="hand" x="90" y="75" font-size="20" text-anchor="middle">No surprises.</text>
@@ -56,4 +43,4 @@
         <rect class="hif" x="196" y="152" width="86" height="34" rx="17"/>
         <text class="hand" x="239" y="175" font-size="18" text-anchor="middle">integer</text>
         <text class="mono" x="298" y="174" font-size="14">10^20 + 1 = 100000000000000000001</text>
-</svg>
+      </svg>

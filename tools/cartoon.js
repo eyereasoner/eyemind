@@ -1,7 +1,5 @@
-// The cartoon kit of the books and the guides: their style, the characters
-// Mind, Checker and Quill as SVG symbols, speech bubbles, and a writer for one
-// frame. A guide's scene script (guides/cartoons/TOPIC.js) draws its frames
-// with it, so every guide keeps the look of The Art of eyemind.
+// The guides share Mind, Checker and Quill as SVG symbols, speech bubbles,
+// and a frame writer for the scene scripts in guides/cartoons/.
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -51,7 +49,7 @@ export const CHARACTERS = {
     </symbol>`,
 };
 
-// A character standing at x, y; scale 1 is the books' size, 140 by 163.
+// A character standing at x, y; scale 1 is 140 by 163.
 export const character = (name, x, y, scale = 1) => `        <use href="#${name}" x="${x}" y="${y}" width="${140 * scale}" height="${163 * scale}"/>\n`;
 
 // The dotted ground line the characters stand on.

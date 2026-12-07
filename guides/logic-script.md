@@ -1,6 +1,6 @@
 # Writing Logic Script
 
-*Updated 6 December 2026*
+*Updated 7 December 2026*
 
 ![Quill asks which way a rule runs. Between them, an implies card has an arrow forward, round after round, and an implied_by card an arrow back, when a goal asks. Mind says: the statement says which.](../assets/guides/logic-script/01-directions.svg)
 
@@ -9,8 +9,7 @@ and queries written as JavaScript calls, in files with the `.js` extension.
 This guide covers the statements, terms and names of a program, how eyemind
 runs it, and what to do when it stops with an error. The
 [specification](https://eyereasoner.github.io/eyemind/LS-SPEC) defines the
-language exactly; [Your first program](https://eyereasoner.github.io/eyemind/#your-first-program)
-in the README is a good place to start.
+language. [Your first program](https://eyereasoner.github.io/eyemind/#your-first-program)
 
 ## Statements
 
@@ -85,6 +84,18 @@ for (let level = 1; level <= 10; level++) {
   another's proof, as
   [audited-grants](https://github.com/eyereasoner/eyemind/blob/main/examples/audited-grants.js)
   does.
+
+## Exact integers, decimal values and floats
+
+![Mind beside a board with three sums. Float: 0.1 + 0.2 = 0.30000000000000004. Decimal: 0.1 + 0.2 = 0.3. Integer: 10^20 + 1 = 100000000000000000001. Mind says: no surprises.](../assets/guides/logic-script/07-numbers.svg)
+
+With binary floats, `add(0.1, 0.2)` gives `0.30000000000000004`.
+Logic Script integers are exact, so `add(100000000000000000000n, 1)`
+gives `100000000000000000001n`. Logical English and SPARQL decimal
+operations give exactly `0.3` for the decimal sum of `0.1` and `0.2`.
+Use the QUDT profile for unit normalization.
+[LS arithmetic](https://eyereasoner.github.io/eyemind/LS-SPEC#5-arithmetic) ·
+[Reasoning over RDF](rdf-profiles.md)
 
 ## Deriving rules
 

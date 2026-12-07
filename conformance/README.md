@@ -4,7 +4,7 @@ These black-box cases test Logic Script (LS) against its [language and proof
 specification](https://eyereasoner.github.io/eyemind/LS-SPEC).
 Each case creates files, runs the implementation's command line and compares
 its output and exit code with the expected result. The command adapter follows
-the [README command-line interface](https://eyereasoner.github.io/eyemind/#command-line).
+the [command-line guide](https://eyereasoner.github.io/eyemind/guides/command-line).
 An implementation can provide an adapter for this harness. Cases tagged
 `README.` exercise interface features.
 
@@ -53,16 +53,16 @@ Numeric `spec` tags refer to that specification. Tags beginning `LE-SPEC.`
 refer to headings of the Logical English reference, such as
 `LE-SPEC.facts-and-rules`, and tags beginning `PL-SPEC.` to headings of the
 Prolog reference, such as `PL-SPEC.aggregates`. Tags beginning `README.`
-refer to implementation features at the corresponding README heading, such
-as `README.command-line`, `README.json-check-reports` and
+retain their original prefix and refer to headings in the command-line
+guide, such as `README.command-line`, `README.json-check-reports` and
 `README.unused-clauses`. These tags distinguish the implementation interface
 from the language and proof requirements.
 
 **Manifest.** `manifest.json` is a JSON array that lists the case files in
 the order they run. Each element is an object with three string members:
-`file`, the name of a case file in the same directory; `spec`, its SPEC
-section or README heading references, separated by commas; and `topic`, a
-description. The cases of a file run in the order they appear in it.
+`file` names a case file in the same directory. `spec` gives the SPEC
+sections or command-line guide headings separated by commas. `topic`
+describes the cases. They run in the order they appear in the file.
 
 **Case files.** A case file is a document ([Section 9.1](https://eyereasoner.github.io/eyemind/LS-SPEC#91-accepted-document-syntax)), read as data and
 never executed, whatever its file name extension. Each of its terms is one
@@ -144,5 +144,5 @@ reference. When a case and an implementation disagree, the cited reference
 decides which one is wrong. A case whose proof check fails
 compares only the exit code, since the wording, number and order of failures
 are informative ([Section 12](https://eyereasoner.github.io/eyemind/LS-SPEC#12-check-reports)). Interface compatibility cases take
-their expectations from the README. Keep these references explicit; passing
+their expectations from the command-line guide. Keep these references explicit; passing
 implementation interface checks is not a language conformance requirement.

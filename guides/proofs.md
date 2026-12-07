@@ -1,17 +1,12 @@
 # Proofs you can check
 
-*Updated 6 December 2026*
+*Updated 7 December 2026*
 
 ![Mind hands Checker a proof card. Checker compares it with the program card, not with anything Mind says, and says: I check it against the program, not against you.](../assets/guides/proofs/01-check.svg)
 
-A reasoner that only gives answers asks you to trust it. eyemind gives each
-answer with a proof, and a separate checker decides whether the proof holds:
-Mind reasons, Checker never takes Mind's word for anything, as
-[The Art of eyemind](https://eyereasoner.github.io/eyemind/BOOK) tells.
-Every input gets the same kind of proof, whether it was written in Logic
-Script, Logical English, Prolog, Notation3, SPARQL or one of the RDF
-profiles, because each compiles to a Logic Script program and the proof
-cites that program's clauses.
+Reasoning with Logic Script, Logical English, Prolog, Notation3, SPARQL or
+an RDF profile uses the same proof format. The proof cites clauses of the
+Logic Script program that eyemind ran.
 
 ## What a proof holds
 
@@ -21,11 +16,10 @@ eyemind --check-proof proof.js examples/socrates.js             # its check
 eyemind -c examples/socrates.js                                 # both at once
 ```
 
-A proof is a JavaScript document that is read as data, never run. Every
-input writes the same kind: an N3 document or SRL rule set is compiled to an
-LS program, and its proof cites that program's clauses, with triples as
-`rdf(S, P, O)` (an SRL inference as `inf(S, P, O)`) over `iri(...)` and
-`literal(...)` terms. The proof of `examples/socrates.js` shows its parts:
+A proof is a JavaScript document that the checker reads as data. Compiled
+Notation3 and SRL use terms such as `rdf(S, P, O)` for triples and
+`inf(S, P, O)` for SRL inferences. The proof of `examples/socrates.js`
+shows the format's three parts.
 
 ```js
 // Answers: each instance of a query() that holds.
@@ -95,7 +89,7 @@ checks succeeded, with references to Sections 11.2–11.6 of the
 specification; they are JavaScript comments, so reading the report with
 `facts_from` still gives just its claims, failures and verdict.
 [Proof checking in the specification](https://eyereasoner.github.io/eyemind/LS-SPEC#11-proof-checking) ·
-[JSON check reports](https://eyereasoner.github.io/eyemind/#json-check-reports)
+[JSON check reports](command-line.md#json-check-reports)
 
 ## A forged proof fails
 
@@ -122,7 +116,7 @@ Some results cannot be certified by this format, and `--proof` then reports an e
 - a first answer or a collection whose order rests on derived facts with more than one answer, since a listing does not show the order facts were derived in (a `findall_sorted` of ground items does not depend on it);
 - a firing of a `restricted` rule whose guard is a negation, which held before the firing but no longer does after it;
 - `compare/3` on terms that are not ground, and rules appended by templates whose generators consult derived facts or introduce witnesses;
-- a call table larger than the bound of [Resource limits](https://eyereasoner.github.io/eyemind/#resource-limits).
+- a call table larger than the bound of [Resource limits](command-line.md#resource-limits).
 
 ## Explaining an answer
 
@@ -159,7 +153,7 @@ A clause is listed when no conclusion's proof uses it; a clause only a
 negation consults, as `not(s('a'))` consults `q('b')`, is listed only if
 leaving it out changes no conclusion.
 
-[Unused clauses](https://eyereasoner.github.io/eyemind/#unused-clauses)
+[Unused clauses](command-line.md#unused-clauses)
 
 ## Try it
 

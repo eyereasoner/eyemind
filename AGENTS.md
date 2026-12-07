@@ -115,8 +115,8 @@ goals, and keep error messages specific and user-facing text direct.
   `playground/conformance.html` and `conformance/worker.js` run the shared suite in a browser.
 - `_config.yml`, `_layouts/default.html`, `assets/docs.css`: GitHub Pages
   renders the Markdown documents with one masthead (Playground,
-  Examples, Specification, Conformance, Book, Guides, Repository; the logo links home), the same nav the playground shows.
-  Specification, Conformance and Book are menus for Logic Script and Logical English,
+  Examples, Specification, Conformance, Guides, Repository; the logo links home), the same nav the playground shows.
+  Specification and Conformance are menus for the language references and suites,
   styled by `assets/nav.css` and closed and kept on screen by `assets/nav.js`.
 - `examples/`: runnable examples, listed in `examples/manifest.json` with
   their description and halt code. An entry can list its
@@ -154,8 +154,8 @@ goals, and keep error messages specific and user-facing text direct.
   `NAME-shacl-in.ttl` and `NAME-shacl-out.ttl` are given with `--shacl-in`
   and `--shacl-out`, also in the playground.
 - `conformance/`: black-box language and proof cases from LS-SPEC.md, plus
-  implementation interface checks tagged with their README headings. Each case file is an
-  eyemind document of `conformance(Name, [Setting, ...])` terms, listed in
+  implementation interface checks tagged with their headings in the command-line guide.
+  Each case file is an eyemind document of `conformance(Name, [Setting, ...])` terms, listed in
   order by `manifest.json` and read by `conformance/run.js`; `cases.js` parses
   and compares cases for the Node runner and the browser `worker.js`, which
   runs them in memory through `memory.js`. `conformance/README.md` describes the format.
@@ -216,21 +216,16 @@ goals, and keep error messages specific and user-facing text direct.
   pull request with a release's EARL reports in w3c/data-shapes and in w3c/rdf-tests, after asking. `npm test` reuses `.cache/` or creates it when incomplete;
   creating or refreshing it needs Git and network access. Never vendor the
   upstream suites into Git.
-- `README.md` (the essentials: why eyemind, running, a first program, the
-  inputs and their guides, proofs in brief, the playground, the command-line
-  and library interfaces, development), served by Pages as the site root;
+- `README.md` (a quick start and links to the playground, examples,
+  language references and guides), served by Pages as the site root;
   the rest of the guidance lives in `guides/`;
   `LS-SPEC.md` (RFC-style specification: terms, programs, arithmetic,
   reasoning, canonical text, proof documents and proof checking).
-- `BOOK.md`, "The Art of eyemind": an illustrated introduction for a wide
-  audience, with its cartoons as SVG files in `assets/book/`. `LE-BOOK.md`,
-  "The Art of Logical English", its companion on Logical English, follows the
-  `consumer-withdrawal-le` example, with its cartoons in `assets/le-book/`.
 - `guides/`: illustrated guides, one per topic, that describe eyemind as it is
   now, listed in `guides/README.md` with the date of their last update, the
   most recent first; it says how to write or update one. A guide's scene script
   in `guides/cartoons/` draws its cartoons into `assets/guides/TOPIC/` with
-  `tools/cartoon.js`, the books' style and characters. When a change makes a
+  `tools/cartoon.js` and its characters. When a change makes a
   guide wrong, update it with the change, with its date. `test/guides.test.js`
   checks the index, the images and every link to an example, deck or document.
 - `release`, `.github/workflows/`, `.zenodo.json`: releases, CI, Pages,
@@ -243,6 +238,9 @@ goals, and keep error messages specific and user-facing text direct.
   `node tools/shacltests.js --strict` fails for any non-passing SHACL case.
 
 ## Commands
+
+Run `npm test` when verification calls for it. The user authorizes test
+runs without a separate confirmation. Apply the memory cap below.
 
 ```sh
 node bin/eyemind.js examples/socrates.js
@@ -311,7 +309,7 @@ very large proofs; redirect them to a file and inspect focused parts.
   artifact should change unless intended.
 - Expected conformance outputs come from the specification, not from running
   eyemind. When a language or proof case and eyemind disagree, LS-SPEC.md decides
-  which is wrong. Interface compatibility cases cite the README instead.
+  which is wrong. Interface compatibility cases cite the command-line guide.
 
 ## Other formats
 
@@ -400,6 +398,9 @@ Commit directly to `main`. Do not use closing keywords such as `Fixes #N` in
 commit messages; issues are closed by hand. Follow the user's instructions
 about committing, pushing, and releasing.
 
+When the user asks for a release, run `./release` without asking for a
+second confirmation.
+
 `package.json` is the version source; never bump it by hand. Releases are cut
 with the release script:
 
@@ -424,7 +425,7 @@ the branch and tag atomically. A push to `main` runs CI and deploys GitHub
 Pages; a `v*` tag creates the GitHub release (which Zenodo archives) and
 publishes the npm package `eyemind` through
 `.github/workflows/publish-npm.yml`, only through npm trusted publishing. See
-the README for existing-tag dispatch.
+`guides/development.md` for existing-tag dispatch.
 
 After the bump and version sync, the script runs the filtered EARL tests,
 which rerun all complete W3C suites, so the committed reports identify the

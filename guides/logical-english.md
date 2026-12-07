@@ -1,6 +1,6 @@
 # Logical English in seven languages
 
-*Updated 6 December 2026*
+*Updated 7 December 2026*
 
 ![Quill holds seven slips that say Socrates is mortal in English, Dutch, Portuguese, Spanish, French, Italian and German, and says: seven ways to say it. An arrow leads to Mind, who says: one program, one proof.](../assets/guides/logical-english/01-languages.svg)
 
@@ -8,9 +8,8 @@ Logical English (LE) is Kowalski's controlled natural language: facts, rules
 and questions written as ordinary sentences, with a small, fixed grammar
 around words the author chooses. Quill drafts the rules, Mind compiles them to
 Logic Script and answers the questions, and Checker verifies every answer's
-proof against the compiled program, as
-[The Art of Logical English](https://eyereasoner.github.io/eyemind/LE-BOOK)
-tells.
+proof against the compiled program.
+[Modeling consumer withdrawals in Logical English](consumer-withdrawal.md)
 
 ## One extension, seven languages
 

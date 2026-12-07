@@ -14,67 +14,40 @@ is the default for documents without a declaration.
 | Italiano Logico | `il linguaggio obiettivo è: prolog.` |
 | Logisches Deutsch | `die Zielsprache ist: prolog.` |
 
-A run uses one language for all its `.le` documents, including its resources
-and scenario files. Files without a declaration inherit that language. The
-five localized grammars below use the [Logical English reference](https://eyereasoner.github.io/eyemind/LE-SPEC)
-for term, template, rule, query and output semantics. The Dutch grammar
-follows in [Logisch Nederlands](#logisch-nederlands).
+A run uses one language for all its `.le` documents, including resources
+and scenario files. Files without a declaration inherit that language.
+The [Logical English reference](https://eyereasoner.github.io/eyemind/LE-SPEC)
+describes the shared semantics. The [Dutch reference](#logisch-nederlands)
+gives an example and further details in Dutch.
 
-The declarations and vocabulary follow the published program syntax of
-Logical English 2. eyemind compiles the program to Logic Script. Logic Script
-defines the meaning of the result, and its checker verifies a proof against
-that compiled program. [Logical English 2 language guide](https://github.com/LogicalContractsOrg/LogicalEnglish2/blob/main/docs/user/guide/languages.md) ·
+The declarations and vocabulary follow Logical English 2. eyemind compiles
+each document to Logic Script (LS) and checks proofs against that program.
+[Logical English 2 language guide](https://github.com/LogicalContractsOrg/LogicalEnglish2/blob/main/docs/user/guide/languages.md) ·
 [Logic Script specification](https://eyereasoner.github.io/eyemind/LS-SPEC)
 
 ## Sections and sentences
 
-These are the main section forms. Write a colon after a section heading and
-a full stop after a sentence. A place in a template is a phrase between
-asterisks. Authors supply the words of their templates.
+Write a colon after a section heading and a full stop after a sentence.
+Replace `NAME` with the name of the section, rule or query. A place in a
+template is a phrase between asterisks. Authors supply its words.
 
-| Section | Português | Español | Français | Italiano | Deutsch |
-| --- | --- | --- | --- | --- | --- |
-| Templates | `os modelos são` | `las plantillas son` | `les modèles sont` | `i modelli sono` | `die Vorlagen sind` |
-| Functions | `as funções são` | `las funciones son` | `les fonctions sont` | `le funzioni sono` | `die Funktionen sind` |
-| Constants | `as constantes são` | `las constantes son` | `les constantes sont` | `le costanti sono` | `die Konstanten sind` |
-| Knowledge base | `a base de conhecimento NAME inclui` | `la base de conocimiento NAME incluye` | `la base de connaissances NAME comprend` | `la base di conoscenza NAME include` | `die Wissensbasis NAME enthält` |
-| Ontology | `a ontologia é` | `la ontología es` | `la taxonomie est` | `la tassonomia è` | `die Ontologie ist` |
-| Scenario | `cenário NAME é` | `escenario NAME es` | `scénario NAME est` | `scenario NAME è` | `Szenario NAME ist` |
-| Query | `consulta NAME é` | `consulta NAME es` | `requête NAME est` | `interrogazione NAME è` | `Abfrage NAME ist` |
-| Expected answers | `NAME espera respostas` | `NAME espera respuestas` | `NAME attend les réponses` | `NAME attende risposte` | `NAME erwartet die Antworten` |
-
-Expected answers are followed by a list of sentences in a scenario, as in
-`aptos espera respostas ["Alice está apta"].`. A mismatch is reported under
-that scenario's query. Query answers use the words of the query with the
-values substituted for its variables.
-
-| Rule form | Português | Español | Français | Italiano | Deutsch |
-| --- | --- | --- | --- | --- | --- |
-| If | `se` | `si` | `si` | `se` | `wenn`, `falls` |
-| Only if | `apenas se` | `solo si` | `seulement si` | `solo se` | `nur wenn` |
-| And / or | `e` / `ou` | `y` / `o` | `et` / `ou` | `e` / `o` | `und` / `oder` |
-| Negation | `não é o caso que` | `no es el caso que` | `il est faux que` | `non è il caso che` | `es ist nicht der Fall, dass` |
-| Universal | `para todos os casos em que` … `é o caso que` | `para todos los casos en que` … `es el caso que` | `pour tous les cas où` … `il est avéré que` | `per tutti i casi in cui` … `è il caso che` | `für alle Fälle, in denen` … `gilt, dass` |
-| Nested sentence marker | `que` | `que` | `que` | `che` | `dass` |
-
-The same indentation rules apply in each language. An indefinite article
-introduces a named variable phrase, a definite article refers back to it,
-and a question word introduces a variable in a query.
-
-| Example | Introduce | Refer back | Query |
-| --- | --- | --- | --- |
-| Português | `uma pessoa` | `a pessoa` | `qual pessoa` |
-| Español | `una persona` | `la persona` | `qué persona` |
-| Français | `une personne` | `la personne` | `quelle personne` |
-| Italiano | `una persona` | `la persona` | `quale persona` |
-| Deutsch | `eine Person` | `die Person` | `welche Person` |
-
-In a fact or in a rule's conclusion, the word for *some* says that something
-exists, as `some` does in English: `algum` or `alguma`, `algún` or `alguna`,
-`quelque`, `qualche`, and `irgendein`, `irgendeine` or `einige`. A variable it
-introduces that no condition binds is a witness of its own, and an answer
-writes it with the same words, as in `quelque personne aime les chats.`
-[Facts and rules](https://eyereasoner.github.io/eyemind/LE-SPEC#facts-and-rules)
+| Form | English | Nederlands | Português | Español | Français | Italiano | Deutsch |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Templates | `the templates are:` | `de sjablonen zijn:` | `os modelos são:` | `las plantillas son:` | `les modèles sont:` | `i modelli sono:` | `die Vorlagen sind:`, `die Satzmuster sind:` |
+| Predicates | `the predicates are:` | `de predicaten zijn:` | `os predicados são:` | `los predicados son:` | `les prédicats sont:` | `i predicati sono:` | `die Prädikate sind:` |
+| Functions | `the functions are:` | `de functies zijn:` | `as funções são:` | `las funciones son:` | `les fonctions sont:` | `le funzioni sono:` | `die Funktionen sind:` |
+| Constants | `the constants are:` | `de constanten zijn:` | `as constantes são:` | `las constantes son:` | `les constantes sont:` | `le costanti sono:` | `die Konstanten sind:` |
+| Ontology | `the ontology is:` | `de ontologie is:` | `a ontologia é:` | `la ontología es:` | `la taxonomie est:`, `l'ontologie est:` | `la tassonomia è:` | `die Ontologie ist:` |
+| Knowledge base | `the knowledge base NAME includes:` | `de kennisbank NAME bevat:` | `a base de conhecimento NAME inclui:` | `la base de conocimiento NAME incluye:` | `la base de connaissances NAME comprend:`, `la base de connaissances NAME inclut:` | `la base di conoscenza NAME include:` | `die Wissensbasis NAME enthält:`, `die Wissensbasis NAME umfasst:` |
+| Contract | `the contract NAME states that:` | `the contract NAME states that:` | `o contrato NAME estabelece que:` | `el contrato NAME establece que:` | `le contrat NAME stipule que:` | `il contratto NAME stabilisce che:` | `der Vertrag NAME bestimmt dass:`, `der Vertrag NAME legt fest dass:` |
+| Include resources | `the knowledge base NAME includes these resources:` | `de kennisbank NAME bevat deze bronnen:` | `a base de conhecimento NAME inclui estes recursos:` | `la base de conocimiento NAME incluye estos recursos:` | `la base de connaissances NAME comprend ces ressources:`, `la base de connaissances NAME inclut ces ressources:` | `la base di conoscenza NAME include queste risorse:` | `die Wissensbasis NAME enthält diese Ressourcen:`, `die Wissensbasis NAME umfasst diese Ressourcen:` |
+| Include scenarios | `the knowledge base NAME includes these scenarios:` | `de kennisbank NAME bevat deze scenario-bestanden:` | `a base de conhecimento NAME inclui estes cenários:` | `la base de conocimiento NAME incluye estos escenarios:` | `la base de connaissances NAME comprend ces scénarios:`, `la base de connaissances NAME inclut ces scénarios:` | `la base di conoscenza NAME include questi scenari:` | `die Wissensbasis NAME enthält diese Szenarien:`, `die Wissensbasis NAME umfasst diese Szenarien:` |
+| Scenario | `scenario NAME is:` | `scenario NAME is:` | `cenário NAME é:` | `escenario NAME es:` | `scénario NAME est:` | `scenario NAME è:` | `szenario NAME ist:`, `sachverhalt NAME ist:` |
+| Query | `query NAME is:` | `vraag NAME is:` | `consulta NAME é:` | `consulta NAME es:` | `requête NAME est:` | `interrogazione NAME è:` | `abfrage NAME ist:`, `fallfrage NAME ist:` |
+| Section marker | `section NAME is:` | `section NAME is:` | `secção NAME é:`, `seção NAME é:` | `sección NAME es:` | `section NAME est:` | `sezione NAME è:` | `abschnitt NAME ist:` |
+| Rule label | `rule NAME:` | `regel NAME:` | `regra NAME:` | `regla NAME:` | `règle NAME:` | `regola NAME:` | `regel NAME:` |
+| IRI prefixes | `the prefixes are:` | `de prefixen zijn:` | `os prefixos são:` | `los prefijos son:` | `les préfixes sont:` | `i prefissi sono:` | `die Präfixe sind:` |
+| RDF properties | `the RDF properties are:` | `de RDF-eigenschappen zijn:` | `as propriedades RDF são:` | `las propiedades RDF son:` | `les propriétés RDF sont:` | `le proprietà RDF sono:` | `die RDF-Eigenschaften sind:` |
 
 For example, save this as `mortel.le` and run `eyemind mortel.le`.
 
@@ -98,36 +71,169 @@ requête mortels est: quelle personne est mortelle.
 Hypatie est mortelle.
 ```
 
+## Language-specific words
+
+Commas between code spans separate forms. A dash indicates a feature without
+a separate spelling in that language. The reference covers punctuation and
+operators shared by all seven languages.
+[Logical English reference](https://eyereasoner.github.io/eyemind/LE-SPEC)
+
+### Rules and conditions
+
+Use a colon after a group marker. A numbered body starts after the word for
+`if` followed by a colon. Indentation groups conditions in every language.
+Template additions such as synonyms and opposites follow a semicolon.
+
+| Use | English | Nederlands | Português | Español | Français | Italiano | Deutsch |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| If | `if` | `als` | `se` | `si` | `si` | `se` | `Wenn`, `Falls` |
+| Only if | `only if` | `alleen als` | `apenas se`, `somente se` | `solo si`, `sólo si` | `seulement si`, `uniquement si` | `solo se`, `soltanto se` | `nur wenn`, `nur falls` |
+| And | `and` | `en` | `e` | `y` | `et` | `e` | `und` |
+| Or | `or` | `of` | `ou` | `o` | `ou` | `o`, `oppure` | `oder` |
+| All of | `all of:` | `alle volgende:` | `todas as seguintes:`, `todos os seguintes:` | `todas las siguientes:`, `todos los siguientes:` | `toutes les conditions suivantes:`, `toutes les suivantes:`, `tous les suivants:` | `tutte le seguenti:`, `tutti i seguenti:` | `alle folgenden Bedingungen:`, `alle der folgenden:`, `alle folgenden:` |
+| At least one of | `at least one of:` | `minstens één van:` | `pelo menos uma das seguintes:`, `pelo menos um dos seguintes:` | `al menos una de las siguientes:`, `al menos uno de los siguientes:` | `au moins une des conditions suivantes:`, `au moins une des suivantes:`, `au moins un des suivants:` | `almeno una delle seguenti:`, `almeno uno dei seguenti:` | `mindestens eine der folgenden Bedingungen:`, `mindestens eine der folgenden:`, `mindestens eines der folgenden:` |
+| Any of | `any of:` | — | `alguma das seguintes:`, `algum dos seguintes:` | `alguna de las siguientes:`, `alguno de los siguientes:` | `l'une quelconque des conditions suivantes:`, `une quelconque des suivantes:`, `un quelconque des suivants:` | `qualcuna delle seguenti:`, `qualcuno dei seguenti:` | `irgendeine der folgenden Bedingungen:`, `irgendeine der folgenden:`, `irgendeines der folgenden:` |
+| Either | `either:` | — | `uma das seguintes:`, `um dos seguintes:` | `una de las siguientes:`, `uno de los siguientes:` | `une des conditions suivantes:`, `une des suivantes:`, `un des suivants:` | `una delle seguenti:`, `uno dei seguenti:` | `eine der folgenden Bedingungen:`, `eine der folgenden:`, `eines der folgenden:` |
+| Negation | `it is not the case that`, `not the case that` | `het is niet zo dat` | `não é o caso que`, `não se verifica que` | `no es el caso que`, `no se cumple que` | `il n'est pas vrai que`, `il est faux que`, `il est exclu que` | `non è il caso che`, `non risulta che` | `es ist nicht der Fall, dass`, `ist es nicht der Fall, dass`, `es nicht der Fall ist, dass`, `es trifft nicht zu, dass`, `trifft es nicht zu, dass`, `es nicht zutrifft, dass`, `es gilt nicht mehr, dass`, `gilt nicht mehr, dass`, `es gilt nicht, dass`, `gilt nicht, dass`, `nicht gilt, dass`, `nicht der Fall, dass` |
+| Universal condition | `for all cases in which` | `voor alle gevallen waarin` | `para todos os casos em que` | `para todos los casos en que` | `pour tous les cas où`, `dans tous les cas où` | `per tutti i casi in cui` | `für alle Fälle, in denen`, `in allen Fällen, in denen`, `immer wenn` |
+| Universal consequence | `it is the case that` | `geldt dat` | `é o caso que`, `verifica-se que` | `es el caso que`, `se cumple que` | `il est avéré que` | `è il caso che`, `risulta che` | `ist es der Fall, dass`, `es ist der Fall, dass`, `es der Fall ist, dass`, `gilt, dass` |
+| Nested sentence marker | `that` | `dat` | `que` | `que` | `que` | `che` | `dass` |
+| Integrity constraint | `it must not be true that` | `het mag niet waar zijn dat` | `não pode ser verdade que` | `no puede ser cierto que` | `il ne doit pas être vrai que` | `non deve essere vero che` | `Es darf nicht sein dass`, `Es ist unzulässig dass`, `Es darf nicht wahr sein dass` |
+| Synonym | `synonym` | `synoniem` | `sinónimo`, `sinônimo` | `sinónimo` | `synonyme` | `sinonimo` | `Synonym` |
+| Opposite | `opposite` | `tegengestelde` | `oposto` | `opuesto` | `opposé` | `opposto` | `Gegenteil` |
+
+### Articles, variables and values
+
+An indefinite article introduces a named variable phrase, a definite article
+refers back to it, and a question word asks for a value. The words for *some*
+introduce a witness in a fact or rule conclusion when no condition binds that
+variable. Answers write the witness with the original wording.
+[Facts and rules](https://eyereasoner.github.io/eyemind/LE-SPEC#facts-and-rules)
+
+| Use | English | Nederlands | Português | Español | Français | Italiano | Deutsch |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Introduce a variable | `a`, `an` | `een` | `um`, `uma`, `uns`, `umas` | `un`, `una`, `unos`, `unas` | `un`, `une` | `un`, `una`, `uno`, `un'` | `ein`, `eine`, `einen`, `einem`, `einer`, `eines` |
+| Refer to a variable | `the` | `de`, `het` | `o`, `a`, `os`, `as` | `el`, `la`, `los`, `las` | `le`, `la`, `les`, `l'` | `il`, `lo`, `la`, `i`, `gli`, `le`, `l'` | `der`, `die`, `das`, `den`, `dem`, `des` |
+| Existential witness | `some` | `enig`, `enige` | `algum`, `alguma` | `algún`, `alguna` | `quelque` | `qualche` | `irgendein`, `irgendeine`, `einige` |
+| Each | `each` | `elk`, `elke` | `cada` | `cada` | `chaque` | `ogni`, `ciascun`, `ciascuna` | `jeder`, `jede`, `jedes`, `jeden`, `jedem` |
+| Which | `which` | `welk`, `welke` | `qual`, `quais` | `cuál`, `cuáles`, `qué` | `quel`, `quelle`, `quels`, `quelles` | `quale`, `quali` | `welcher`, `welche`, `welches`, `welchen`, `welchem` |
+| Who | `who` | `wie` | `quem` | `quién` | `qui` | `chi` | `wer` |
+| What | `what` | `wat` | `quê` | `qué` | `quoi` | `cosa` | `was` |
+| When | `when` | `wanneer` | `quando` | `cuándo` | `quand` | `quando` | `wann` |
+| Where | `where` | `waar` | `onde` | `dónde` | `où` | `dove` | `wo` |
+| True | `true` | `ja` | `verdadeiro` | `verdadero` | `vrai` | `vero` | `wahr` |
+| False | `false` | `nee` | `falso` | `falso` | `faux` | `falso` | `falsch` |
+
+| Variable phrase | English | Nederlands | Português | Español | Français | Italiano | Deutsch |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Introduce | `a person` | `een persoon` | `uma pessoa` | `una persona` | `une personne` | `una persona` | `eine Person` |
+| Refer back | `the person` | `de persoon` | `a pessoa` | `la persona` | `la personne` | `la persona` | `die Person` |
+| Ask for a value | `which person` | `welke persoon` | `qual pessoa` | `qué persona` | `quelle personne` | `quale persona` | `welche Person` |
+
 ## Values and conditions
 
-Portuguese, Spanish, French, Italian and German use a comma as the decimal
-separator and periods in groups of three digits for thousands. Thus
-`1.250,5` is one thousand two hundred fifty and a half. Use a space after
-a list comma between numbers, as in `[1, 5]`. Numbers substituted into
-answers omit thousands separators and use a decimal comma. Dates can be
-written `2026-03-02`. German also reads `02.03.2026`. Dates substituted into
-answers use the year-first form. English and Dutch follow the number
-syntax of their own references.
+English and Dutch write a decimal point. Portuguese, Spanish, French,
+Italian and German use a decimal comma and may group thousands with periods,
+as in `1.250,5`. Use a space after the comma between numbers in a list,
+as in `[1, 5]`. Answers omit thousands separators. Write dates as `2026-03-02`.
+German also reads `02.03.2026`. Answers use the year-first form. French and
+Italian accept elisions such as `l'élève` and `un'amica`.
 
-The symbolic comparison and arithmetic operators are the same in all
-languages. Localized built-in templates include equality, numeric and date
-comparisons, days after a date and list membership. For example, write
-`é superior a`, `es superior a`, `est supérieur à`, `è superiore a`, or
-`ist größer als` for a numeric greater-than test. French reads elided
-articles and prepositions such as `l'élève` and `d'une personne`; Italian
-also reads forms such as `l'allievo` and `un'amica`.
+### Collections
 
-| Sum example | Condition begins with |
-| --- | --- |
-| `um total é a soma de cada valor` | `tal que` |
-| `un total es la suma de cada valor` | `tal que` |
-| `un total est la somme de chaque valeur` | `tel que` |
-| `un totale è la somma di ogni valore` | `tale che` |
-| `eine Summe ist die Summe von jedem Betrag` | `so dass` |
+Put a result phrase before the collection and its conditions after the
+delimiter. English also accepts `is a collection of … where` for a list.
 
-Count, average, minimum, maximum and list collection use the same structure.
-Collections and proof checking have the meaning defined by the Logical
-English reference.
+| Use | English | Nederlands | Português | Español | Français | Italiano | Deutsch |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Start after the result | `is the` | `is de`, `is het` | `é a`, `é o` | `es la`, `es el` | `est la`, `est le` | `è la`, `è il` | `ist die`, `ist der`, `ist das` |
+| Sum | `sum` | `som` | `soma` | `suma` | `somme` | `somma` | `Summe` |
+| Count | `count` | `aantal` | `contagem` | `recuento`, `cuenta` | `nombre`, `compte` | `conteggio`, `conto` | `Anzahl` |
+| Average | `average` | `gemiddelde` | `média` | `promedio`, `media` | `moyenne` | `media` | `Durchschnitt`, `Mittelwert` |
+| Minimum | `min`, `minimum` | `minimum` | `mínimo`, `mín` | `mínimo`, `mín` | `minimum`, `min` | `minimo`, `min` | `Minimum`, `Min` |
+| Maximum | `max`, `maximum` | `maximum` | `máximo`, `máx` | `máximo`, `máx` | `maximum`, `max` | `massimo`, `max` | `Maximum`, `Max` |
+| List | `list` | `lijst` | `lista` | `lista` | `liste` | `lista` | `Liste` |
+| Introduce the item | `of each` | `van elk`, `van elke` | `de cada` | `de cada` | `de chaque` | `di ogni`, `di ciascun` | `von jedem`, `von jeder` |
+| Start the condition | `such that` | `waarvoor` | `tal que`, `tais que` | `tal que`, `tales que` | `tel que`, `telle que`, `tels que`, `telles que` | `tale che`, `tali che` | `so dass`, `sodass`, `für die gilt dass`, `für den gilt dass`, `für das gilt dass` |
+| Sum example | `a total is the sum of each value such that` | `een totaal is de som van elke waarde waarvoor` | `um total é a soma de cada valor tal que` | `un total es la suma de cada valor tal que` | `un total est la somme de chaque valeur tel que` | `un totale è la somma di ogni valore tale che` | `eine Summe ist die Summe von jedem Betrag so dass` |
+
+### Built-in conditions
+
+`A`, `B`, `C` and `N` stand for values or variable phrases that fill the
+built-in template. Symbolic comparisons and arithmetic operators are shared.
+
+| Use | English | Nederlands | Português | Español | Français | Italiano | Deutsch |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Type or kind (A … B) | `is a`, `is an`, `is of type` | `is een`, `is van het type` | `é um`, `é uma`, `é de` | `es un`, `es una`, `es de` | `est un`, `est une`, `est de` | `è un`, `è una`, `è uno`, `è di` | `ist ein`, `ist eine`, `ist von` |
+| Assign or equate | `A is B` | `A is B` | `A é B` | `A es B` | `A est B` | `A è B` | `A ist B`, `A beträgt B` |
+| Equality | `A is equal to B` | `A is gelijk aan B` | `A é igual a B` | `A es igual a B` | `A est égal à B`, `A est égale à B` | `A è uguale a B` | `A ist gleich B` |
+| Inequality | `A is different from B`, `A is not equal to B` | `A verschilt van B`, `A is niet gelijk aan B` | `A não é igual a B`, `A é diferente de B` | `A no es igual a B`, `A es diferente de B` | `A est différent de B`, `A est différente de B` | `A non è uguale a B`, `A è diverso da B`, `A è diversa da B` | `A ist nicht gleich B`, `A ist ungleich B`, `A ist verschieden von B` |
+| At least | `A is greater than or equal to B`, `A is greater or equal to B` | `A is groter dan of gelijk aan B`, `A is groter of gelijk aan B` | `A é superior ou igual a B` | `A es superior o igual a B` | `A est supérieur ou égal à B`, `A est supérieure ou égale à B` | `A è superiore o uguale a B` | `A ist größer oder gleich B`, `A ist größer als oder gleich B`, `A ist mindestens B`, `A beträgt mindestens B` |
+| At most | `A is less than or equal to B`, `A is less or equal to B` | `A is kleiner dan of gelijk aan B`, `A is kleiner of gelijk aan B` | `A é inferior ou igual a B` | `A es inferior o igual a B` | `A est inférieur ou égal à B`, `A est inférieure ou égale à B` | `A è inferiore o uguale a B` | `A ist kleiner oder gleich B`, `A ist kleiner als oder gleich B`, `A ist höchstens B`, `A beträgt höchstens B` |
+| Greater than | `A is greater than B` | `A is groter dan B` | `A é superior a B` | `A es superior a B` | `A est supérieur à B`, `A est supérieure à B` | `A è superiore a B` | `A ist größer als B`, `A übersteigt B` |
+| Less than | `A is less than B` | `A is kleiner dan B` | `A é inferior a B` | `A es inferior a B` | `A est inférieur à B`, `A est inférieure à B` | `A è inferiore a B` | `A ist kleiner als B`, `A unterschreitet B` |
+| On or after | `A is after or equal to B`, `A is not before B` | `A valt op of na B`, `A valt niet voor B` | `A é posterior ou igual a B` | `A es posterior o igual a B` | `A est postérieur ou égal à B`, `A est postérieure ou égale à B` | `A è posteriore o uguale a B` | `A liegt nicht vor B`, `A ist nach oder gleich B`, `A liegt nach oder auf B` |
+| On or before | `A is before or equal to B` | `A valt op of voor B` | `A é anterior ou igual a B` | `A es anterior o igual a B` | `A est antérieur ou égal à B`, `A est antérieure ou égale à B` | `A è anteriore o uguale a B` | `A liegt nicht nach B`, `A ist vor oder gleich B`, `A liegt vor oder auf B` |
+| After | `A is after B` | `A valt na B` | `A é posterior a B` | `A es posterior a B` | `A est postérieur à B`, `A est postérieure à B` | `A è posteriore a B` | `A ist nach B`, `A liegt nach B` |
+| Before | `A is before B` | `A valt voor B` | `A é anterior a B` | `A es anterior a B` | `A est antérieur à B`, `A est antérieure à B` | `A è anteriore a B` | `A ist vor B`, `A liegt vor B` |
+| Days after | `A is N days after B`, `A is N day after B` | `A valt N dagen na B`, `A valt N dag na B` | `A é N dias depois de B` | `A es N días después de B` | `A est N jours après B` | `A è N giorni dopo B` | `A ist N Tage nach B`, `A liegt N Tage nach B` |
+| Known value | `A is known` | `A is bekend` | `A é conhecido`, `A é conhecida` | `A es conocido`, `A es conocida` | `A est connu`, `A est connue` | `A è noto`, `A è nota` | `A ist bekannt` |
+| List membership | `A is in B` | `A zit in B` | `A está em B` | `A está en B` | `A est dans B`, `A figure dans B` | `A è in B` | `A ist in B`, `A ist enthalten in B` |
+| Minimum of two values | `the minimum of A and B is C` | `het minimum van A en B is C` | `o mínimo de A e B é C` | `el mínimo de A y B es C` | `le minimum de A et B est C` | `il minimo di A e B è C` | `das Minimum von A und B ist C` |
+| Maximum of two values | `the maximum of A and B is C` | `het maximum van A en B is C` | `o máximo de A e B é C` | `el máximo de A y B es C` | `le maximum de A et B est C` | `il massimo di A e B è C` | `das Maximum von A und B ist C` |
+| Admissible source | `A is admissible under B` | `A is toelaatbaar onder B` | `A é admissível segundo B`, `A é admissível sob B` | `A es admisible según B`, `A es admisible bajo B` | `A est admissible selon B`, `A est recevable selon B` | `A è ammissibile secondo B`, `A è ammissibile per B` | `A ist zulässig nach B`, `A ist zulässig gemäß B` |
+| List length | `the length of A is B` | `de lengte van A is B` | — | — | — | — | — |
+| Reverse a list | `A is the reverse of B` | `A is de omkering van B` | — | — | — | — | — |
+| Append lists | `appending A then B gives C` | `A gevolgd door B geeft C` | — | — | — | — | — |
+| List head and tail | `A has B as head before C` | `A heeft B als eerste element en C als rest` | — | — | — | — | — |
+| Triple in a graph | `G contains the triple (S, P, O)` | `G bevat de triple (S, P, O)` | — | — | — | — | — |
+
+### Scenarios, assumptions and sources
+
+Put expected answers in a scenario, as in
+`aptos espera respostas ["Alice está apta"].`. The output for that
+scenario reports a mismatch. A minimal-change query asks which facts
+must change for its condition to hold.
+[Logical English reference](https://eyereasoner.github.io/eyemind/LE-SPEC#abduction)
+
+The English template annotations also work in the other languages. A fact's
+source and notes follow a comma. A scenario can give its facts a default
+document with the phrase for `as stated in`. A rule label can name its source
+with the phrase for `with provenance`.
+
+| Use | English | Nederlands | Português | Español | Français | Italiano | Deutsch |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Expected answers | `NAME expects answers` | `NAME verwacht antwoorden` | `NAME espera respostas` | `NAME espera respuestas` | `NAME attend les réponses`, `NAME attend réponses` | `NAME attende risposte` | `NAME erwartet die Antworten`, `NAME erwartet Antworten` |
+| Expected unknowns | `and unknowns` | `en onbekenden` | `e desconhecidos` | `y desconocidos` | `et les inconnues`, `et inconnues`, `et inconnus` | `e sconosciuti`, `e sconosciute` | `und Unbekannte` |
+| Any unknowns | `and any unknowns` | `en eventuele onbekenden` | `e quaisquer desconhecidos` | `y cualesquiera desconocidos` | `et quelles que soient les inconnues`, `et toutes inconnues`, `et tous inconnus` | `e qualsiasi sconosciuto`, `e qualunque sconosciuto` | `und beliebige Unbekannte` |
+| Assumable template | `assumable`, `unknown`, `assumed`, `judged`, `open textured`, `evaluative` | `aanneembaar`, `onbekend`, `aangenomen`, `beoordeeld`, `open norm`, `evaluatief` | `desconhecido`, `desconhecida`, `assumível` | `desconocido`, `desconocida`, `asumible` | `inconnu`, `inconnue`, `supposable` | `sconosciuto`, `sconosciuta`, `assumibile` | `unbekannt`, `annehmbar` |
+| Memoization annotation | `memorable`, `memoised`, `memoized`, `cached` | — | `memorável`, `memorizável`, `memorizado`, `memorizada` | `memorable`, `memorizable`, `memorizado`, `memorizada` | `mémorisable`, `mémorisé`, `mémorisée` | `memorabile`, `memorizzabile`, `memorizzato`, `memorizzata` | `gemerkt`, `zwischengespeichert` |
+| Undefined or scenario annotation | `undefined`, `scenario element` | — | `indefinido`, `indefinida`, `elemento de cenário` | `indefinido`, `indefinida`, `elemento de escenario` | `indéfini`, `indéfinie`, `élément de scénario` | `indefinito`, `indefinita`, `elemento di scenario` | `undefiniert`, `Szenarioelement` |
+| Minimum-change query | `which minimal change to the scenario makes it the case that` | `welke minimale wijziging van het scenario zorgt ervoor dat` | `que alteração mínima ao cenário faz com que`, `que alterações mínimas ao cenário fazem com que` | `qué cambio mínimo al escenario hace que`, `qué cambios mínimos al escenario hacen que` | `quel changement minimal du scénario fait que`, `quels changements minimaux du scénario font que` | `quale cambiamento minimo dello scenario fa sì che`, `quali cambiamenti minimi dello scenario fanno sì che` | `welche minimale Änderung des Szenarios bewirkt dass`, `welche minimalen Änderungen des Szenarios bewirken dass` |
+| Expected changes | `NAME expects changes` | `NAME verwacht wijzigingen` | `NAME espera alterações` | `NAME espera cambios` | `NAME attend les changements`, `NAME attend changements` | `NAME attende cambiamenti` | `NAME erwartet die Änderungen`, `NAME erwartet Änderungen` |
+| According to | `according to` | `volgens` | `de acordo com` | `de acuerdo con` | `selon` | `secondo` | `gemäß` |
+| As stated in | `as stated in` | `zoals vermeld in` | `conforme consta em` | `como consta en` | `comme indiqué dans` | `come indicato in` | `wie angegeben in` |
+| At a location | `at` | `op` | `em` | `en` | `à` | `a` | `bei` |
+| With provenance | `with provenance` | `met herkomst` | `com proveniência` | `con procedencia` | `avec pour source` | `con provenienza` | `mit Quellenangabe` |
+| Because | `because` | `omdat` | `porque` | `porque` | `car`, `parce que`, `au motif que` | `perché`, `poiché` | `denn`, `weil`, `da` |
+| Refer to a source | `confer` | `vergelijk` | `confer`, `confira` | `confer`, `véase` | `confer`, `voir` | `confer`, `confronta` | `vergleiche`, `siehe` |
+
+### Words in answers
+
+Query answers use the words of the query with values substituted for its
+variables. These phrases appear in answer comments and in results of
+minimal-change queries.
+
+| Use | English | Nederlands | Português | Español | Français | Italiano | Deutsch |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| In a scenario | `with scenario` | `bij scenario` | `no cenário` | `en el escenario` | `dans le scénario` | `nello scenario` | `im Szenario` |
+| No answers | `no answers` | `geen antwoorden` | `sem respostas` | `sin respuestas` | `aucune réponse` | `nessuna risposta` | `keine Antworten` |
+| No queries | `no queries` | `geen vragen` | `sem consultas` | `sin consultas` | `aucune requête` | `nessuna interrogazione` | `keine Abfragen` |
+| Expectation mismatch | `not as expected` | `afwijking` | `diferente do esperado` | `distinto de lo esperado` | `différent de ce qui était attendu` | `diverso dal previsto` | `weicht von der Erwartung ab` |
+| Assumption | `assuming that` | `aangenomen dat` | `assumindo` | `asumiendo` | `en supposant que` | `assumendo` | `unter der Annahme dass` |
+| No change needed | `no change is needed` | `geen wijziging nodig` | `nenhuma alteração necessária` | `no se necesita ningún cambio` | `aucun changement nécessaire` | `nessun cambiamento necessario` | `keine Änderung erforderlich` |
+| Add a fact | `add` | `voeg toe` | `adicionar` | `añadir` | `ajouter` | `aggiungi` | `hinzufügen` |
+| Remove a fact | `remove` | `verwijder` | `remover` | `quitar` | `retirer` | `rimuovi` | `entfernen` |
 
 ## German clauses
 

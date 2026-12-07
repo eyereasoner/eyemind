@@ -1,0 +1,40 @@
+# Reviewing decisions with checked proofs
+
+*Updated 7 December 2026*
+
+![Quill compares two reports. The corrected report changes from unclear to cooling, and Checker checks the new assessment.](../assets/guides/checked-decisions/01-review.svg)
+
+In a fictional review of reflective roofs, one study reports cooling and a
+replication initially reports an unclear effect. A corrected replication
+reports cooling. The example asks for an assessment as of each review date
+and for the exact report used for each study.
+[Open the research example](https://eyereasoner.github.io/eyemind/playground/#example=research-evidence-le) ·
+[See the rules and saved answers](https://eyereasoner.github.io/eyemind/examples/deck/research-evidence-le)
+
+## Review the rules and the evidence
+
+Read each rule against the policy, contract or procedure it represents.
+This is also the review step for rules drafted by a language model. Give
+the program scenarios with known answers, including a changed fact or an
+exception. In the roof example the March assessment reports mixed findings and
+the April assessment reports replicated support. The proof cites
+the rule that selects the latest report available at each review date.
+
+## Share a decision someone else can check
+
+Keep the inputs, the question and its proof together. If you ask a question
+with `--goal`, supply it again when checking. A colleague can check that
+the result follows and that the proof accounts for all required answers.
+
+```sh
+node bin/eyemind.js --proof examples/research-evidence-le.le > proof.js
+node bin/eyemind.js --check-proof proof.js examples/research-evidence-le.le
+```
+
+Logical English, Prolog, Notation3 and SPARQL reasoning inputs compile to
+Logic Script. RDF profiles also supply Logic Script rules, so the proof
+cites clauses in the same format whichever input supplied them. For an
+access decision, the ODRL guide shows how checked results can accompany
+permissions, prohibitions and duties.
+[Proofs you can check](proofs.md) ·
+[Policies with ODRL](odrl.md)

@@ -4,13 +4,14 @@ import { basename, join } from 'node:path';
 import { checkProof, checkReport, compileLe, compilePl, loadText, run, writeLe, writePl } from '../src/index.js';
 import { loadInputs } from '../src/formats.js';
 import { leLanguage, leLanguages } from '../src/le-languages.js';
-import { loadCases, parseCases } from '../conformance/run.js';
-import { loadCases as loadLeCases } from '../le-conformance/run.js';
+import { parseCases } from '../conformance/run.js';
 import { loadCases as loadPlCases } from '../pl-conformance/run.js';
 import { sourceFiles } from '../tools/corpus.js';
 import { ROOT, assert, cli } from './helpers.js';
 
 const document = (path) => readFileSync(join(ROOT, path), 'utf8');
+const commandGuide = 'guides/command-line.md';
+const libraryGuide = 'guides/javascript.md';
 
 // The code blocks of one section, by language.
 function blocks(path, heading, language = 'js') {
@@ -39,18 +40,18 @@ export const tests = {
   async 'the package entry points give the functions the guide lists'() {
     const entries = { rdf: ['parseRdf', 'writeRdf'], messages: ['parseRdfMessages', 'RdfMessageReader'],
       formats: ['loadInputs', 'loadMessageReasoner'], cli: ['main'], qudt: ['unitConversion', 'quantityKinds'] };
-    const readme = document('README.md');
+    const guide = document(libraryGuide);
     for (const [entry, names] of Object.entries(entries)) {
       const module = await import(`eyemind/${entry}`);
       for (const name of names) {
         assert.equal(typeof module[name], 'function', `eyemind/${entry} ${name}`);
-        assert.ok(readme.includes(`\`${name}`), `README lists ${name}`);
+        assert.ok(guide.includes(`\`${name}`), `the library guide lists ${name}`);
       }
     }
   },
 
   'the guide and command help list the same options and aliases'() {
-    const guide = document('README.md').split('## Command line\n')[1].split('### Resource limits\n')[0];
+    const guide = document(commandGuide).split('## Command line\n')[1].split('### Resource limits\n')[0];
     const options = guide.split('\n').filter((line) => line.startsWith('| `')).map((line) => line.split('|')[1]).join('\n');
     const flags = (text) => [...new Set(text.match(/--[a-z0-9-]+|(?<![\w-])-[a-z]\b/g))].sort();
     assert.deepEqual(flags(options), flags(cli(['--help']).stdout));
@@ -61,10 +62,10 @@ export const tests = {
       const nav = document(path).match(/<nav\b[^>]*>([\s\S]*?)<\/nav>/)[1];
       const top = nav.replace(/<div>[\s\S]*?<\/div>/g, '');
       assert.deepEqual([...top.matchAll(/<(?:a\b[^>]*|summary)>([^<]+)<\/(?:a|summary)>/g)].map((m) => m[1]),
-        ['Playground', 'Examples', 'Specification', 'Conformance', 'Book', 'Guides', 'Repository ↗'], path);
+        ['Playground', 'Examples', 'Specification', 'Conformance', 'Guides', 'Repository ↗'], path);
       assert.match(top, /href="[^"]*examples\/[^"]*"/, path);
 
-      // The LE references and introductory books share the same navigation.
+      // The language references and suites share the same navigation.
       const menus = Object.fromEntries([...nav.matchAll(/<summary>([^<]+)<\/summary><div>([\s\S]*?)<\/div>/g)]
         .map(([, label, items]) => [label, [...items.matchAll(/href="([^"]*)"[^>]*>([^<]+)</g)].map((m) => `${m[2]} ${m[1]}`)]));
       const link = (target) => path === '_layouts/default.html' ? `{{ '/${target}' | relative_url }}` : target;
@@ -74,7 +75,6 @@ export const tests = {
         Conformance: [`Logic Script ${link(path === '_layouts/default.html' ? 'playground/conformance' : 'conformance')}`,
           `Logical English ${link(path === '_layouts/default.html' ? 'playground/conformance?suite=le' : 'conformance?suite=le')}`,
           `Prolog ${link(path === '_layouts/default.html' ? 'playground/conformance?suite=pl' : 'conformance?suite=pl')}`],
-        Book: [`The Art of eyemind ${page('BOOK')}`, `The Art of Logical English ${page('LE-BOOK')}`],
       }, path);
       assert.match(document(path), /nav\.css/, path);
       assert.match(document(path), /nav\.js/, path);
@@ -82,7 +82,7 @@ export const tests = {
     assert.match(document('README.md'), /https:\/\/eyereasoner\.github\.io\/eyemind\/playground\/conformance/);
   },
 
-  'the guide is the README at the site root, which every logo links'() {
+  'every logo links the README at the site root'() {
     assert.ok(!existsSync(join(ROOT, 'GUIDE.md')));
     assert.match(document('_layouts/default.html'), /<a class="brand" href="\{\{ '\/' \| relative_url \}\}"><img /);
     for (const path of ['playground/index.html', 'playground/conformance.html']) {
@@ -111,7 +111,7 @@ export const tests = {
 
   'consecutive lines with inline comments align them in one column'() {
     // Every hand-written file: documents, sources, examples and the playground.
-    const sources = ['README.md', 'LS-SPEC.md', 'LE-SPEC.md', 'LE-LANGUAGES.md', 'PL-SPEC.md', 'AGENTS.md', 'BOOK.md', 'LE-BOOK.md',
+    const sources = ['README.md', 'LS-SPEC.md', 'LE-SPEC.md', 'LE-LANGUAGES.md', 'PL-SPEC.md', 'AGENTS.md',
       ...['src', 'bin', 'tools', 'test', 'conformance', 'le-conformance', 'pl-conformance', 'bench', 'assets', 'playground', 'examples', 'examples/deck', 'guides', 'guides/cartoons']
         .flatMap((dir) => readdirSync(join(ROOT, dir)).filter((name) => /\.(m?js|md|html)$/.test(name)).map((name) => `${dir}/${name}`))
         .filter((path) => path !== 'src/qudt-catalog.js')];
@@ -153,6 +153,67 @@ export const tests = {
     assert.deepEqual(links, headings);
   },
 
+  'the language reference tables give runnable syntax in all seven languages'() {
+    const text = document('LE-LANGUAGES.md').split('## Logisch Nederlands\n')[0];
+    const languages = ['English', 'Nederlands', 'Português', 'Español', 'Français', 'Italiano', 'Deutsch'];
+    const codes = ['en', 'nl', ...Object.keys(leLanguages)];
+    for (const [, headings] of text.matchAll(/^\| [^|]+ \|(.+)\|\n\| ---/gm)) {
+      const columns = headings.split('|').map((column) => column.trim());
+      if (columns[0] !== 'Opening sentence') assert.deepEqual(columns, languages);
+    }
+    const openers = [...text.matchAll(/^\| [^|]+ \| `([^`]+: prolog\.)` \|$/gm)].map(([, opener]) => opener);
+    assert.deepEqual(openers.map(leLanguage), codes);
+    const spellings = (name, i) => {
+      const line = text.split('\n').find((line) => line.startsWith(`| ${name} | `));
+      return [...line.split('|')[i + 2].matchAll(/`([^`]+)`/g)].map(([, spelling]) => spelling);
+    };
+    for (const [i, opener] of openers.entries()) {
+      const [templates] = spellings('Templates', i);
+      const [knowledge] = spellings('Knowledge base', i);
+      const [query] = spellings('Query', i);
+      const [introduce] = spellings('Introduce', i);
+      const [reference] = spellings('Refer back', i);
+      const [question] = spellings('Ask for a value', i);
+      const [sum] = spellings('Sum example', i);
+      const [delimiter] = spellings('Start the condition', i);
+      const sumWords = sum.slice(0, -delimiter.length).trimEnd().split(' ');
+      const result = sumWords.slice(0, 2).join(' '), item = sumWords.at(-1);
+      for (const ifWord of spellings('If', i)) {
+        const source = `${opener}
+${templates}
+    input *${introduce}*.
+    accepted *${introduce}*.
+    points *${introduce}*.
+    total *${result}*.
+${knowledge.replace('NAME', 'demo')}
+    input Hypatie.
+    points 2.
+    points 3.
+    accepted ${introduce} ${ifWord} input ${reference}.
+    total ${result} ${ifWord} ${sum} points ${item}.
+${query.replace('NAME', 'people')} accepted ${question}.
+${query.replace('NAME', 'total')} total ${result}.`;
+        const loaded = compileLe([[source, `${codes[i]}.le`]]);
+        const output = writeLe(run(loaded.program), loaded);
+        assert.ok(output.includes('accepted Hypatie.\n'), output);
+        assert.ok(output.includes('total 5.\n'), output);
+      }
+    }
+    const [program, expected] = blocks('LE-LANGUAGES.md', '## Sections and sentences', 'text');
+    const loaded = compileLe([[program, 'mortel.le']]);
+    assert.equal(writeLe(run(loaded.program), loaded), expected);
+  },
+
+  'the consumer withdrawal guide changes the expected answer with its new fact'() {
+    const [fact] = blocks('guides/consumer-withdrawal.md', '## Test a change in the scenario', 'text');
+    const example = document('examples/consumer-withdrawal-le.le');
+    const changed = example.replace('scenario web shop is:\n', `scenario web shop is:\n    ${fact}`);
+    const loaded = compileLe([[changed, 'consumer-withdrawal-le.le']]);
+    const output = writeLe(run(loaded.program), loaded);
+    assert.match(output, /% query withheld with scenario web shop\n% no answers\n% not as expected:/);
+    assert.match(output, /\nthe withdrawal from the coffee machine order is valid\./);
+  },
+
   'the Dutch case of the Logical English guide quotes its rule and checked explanation'() {
     const demo = 'examples/mobiliteitsdossiers-le.le';
     const [rule, explanation] = blocks('guides/logical-english.md', '## A case in Dutch: mobiliteitsdossiers', 'text');
@@ -170,7 +231,7 @@ export const tests = {
     assert.ok(!headings.some((heading) => /Command.Line|JSON form|Unused clauses|Conformance test suite/.test(heading)));
     assert.doesNotMatch(spec, /`--[a-z]|halt code \d|50,000|8,388,608|2\^26|srl_execution|urn:eyemind:proof/);
     for (const heading of ['JSON check reports', 'Resource limits', 'Unused clauses']) {
-      assert.ok(document('README.md').includes(`### ${heading}\n`), heading);
+      assert.ok(document(commandGuide).includes(`### ${heading}\n`), heading);
     }
   },
 
@@ -202,17 +263,11 @@ export const tests = {
     assert.equal(checkReport(result.proofReport), report);
   },
 
-  'the guide contents list every section, and every link within the guide has a heading'() {
-    const guide = document('README.md');
-    const headings = [...guide.matchAll(/^(#{2,3}) (.+)$/gm)].filter((match) => match[2] !== 'Contents');
-    const contents = guide.split('## Contents\n')[1].split(/\n## /)[0];
-    const listed = [...contents.matchAll(/^( *)- \[(.+)\]\(#([^)]+)\)$/gm)];
-    assert.deepEqual(
-      listed.map(([, indent, title, anchor]) => [indent.length / 2 + 2, title, anchor]),
-      headings.map(([, hashes, title]) => [hashes.length, title, slug(title)]),
-    );
-    const anchors = new Set([...guide.matchAll(/^#{1,6} (.+)$/gm)].map((match) => slug(match[1])));
-    for (const [, anchor] of guide.matchAll(/\]\(#([^)]+)\)/g)) assert.ok(anchors.has(anchor), `#${anchor} names no heading`);
+  'the README links the guides for each implementation interface'() {
+    const readme = document('README.md');
+    for (const guide of [commandGuide, libraryGuide, 'guides/development.md']) {
+      assert.ok(readme.includes(`https://eyereasoner.github.io/eyemind/${guide.slice(0, -3)}`), guide);
+    }
   },
 
   'the specification links every section it mentions, and every link within it has a heading'() {
@@ -266,7 +321,7 @@ export const tests = {
   },
 
   async 'the guide library example runs with the documented results'() {
-    const [source] = blocks('README.md', '## JavaScript library');
+    const [source] = blocks(libraryGuide, '## JavaScript library');
     const logged = [];
     const saved = console.log;
     console.log = (value) => logged.push(value);
@@ -279,13 +334,8 @@ export const tests = {
     assert.deepEqual(logged, [["mortal('socrates')"], [{ X: "'socrates'" }], true]);
   },
 
-  'documented example and conformance counts match the manifests'() {
-    const count = JSON.parse(document('examples/manifest.json')).length;
-    assert.match(document('README.md'), new RegExp(`\\b${count} runnable programs`));
-    assert.match(document('README.md'), new RegExp(`\\b${loadCases().length} Logic Script cases`));
-    assert.match(document('README.md'), new RegExp(`\\b${loadLeCases().length} Logical English cases`));
+  'documented Prolog conformance counts match the manifest'() {
     const plCases = loadPlCases();
-    assert.match(document('README.md'), new RegExp(`\\b${plCases.length} Prolog cases`));
     const guide = document('pl-conformance/README.md');
     assert.match(guide, new RegExp(`\\b${plCases.length} black-box cases`));
     for (const { file } of JSON.parse(document('pl-conformance/manifest.json'))) {

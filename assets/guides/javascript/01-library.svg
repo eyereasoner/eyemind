@@ -6,6 +6,8 @@
   .paperf { fill: #ffffff; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
   .skyf { fill: #c7dbff; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
   .hif { fill: #ffd43b; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .peachf { fill: #f7c5a9; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .mintf { fill: #b8e3c9; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
   .okl { fill: none; stroke: #16a34a; stroke-width: 4; stroke-linejoin: round; }
   .nol { fill: none; stroke: #dc2626; stroke-width: 4; stroke-linejoin: round; }
   .hand { font-family: "Patrick Hand", "Comic Neue", "Comic Sans MS", "Chalkboard SE", cursive; fill: #1d2a44; }
@@ -14,6 +16,16 @@
   .mono { font-family: "JetBrains Mono", Menlo, Consolas, monospace; fill: #1d2a44; }
 </style>
 <defs>
+    <symbol id="quill" viewBox="0 0 120 140">
+      <g transform="translate(0 14)">
+        <rect fill="#b8e3c9" stroke="#1d2a44" stroke-width="3" stroke-linejoin="round" x="40" y="8" width="40" height="80" rx="16"/>
+        <path class="ln thin" d="M40 32 L80 32 M74 12 L74 44"/>
+        <circle class="inkf" cx="52" cy="54" r="4"/><circle class="inkf" cx="68" cy="54" r="4"/>
+        <path class="ln thin" d="M52 68 Q60 75 68 68"/>
+        <path class="paperf" d="M44 88 L76 88 L60 118 Z"/>
+        <path class="ln thin" d="M60 96 L60 110"/><circle class="inkf" cx="60" cy="96" r="2.5"/>
+      </g>
+    </symbol>
     <symbol id="mind" viewBox="0 0 120 140">
       <path class="skyf" d="M18 70 C14 34 40 12 62 12 C88 12 106 34 102 70 C100 98 86 112 60 112 C34 112 20 98 18 70 Z"/>
       <ellipse class="paperf" cx="60" cy="58" rx="24" ry="20"/>
@@ -25,33 +37,25 @@
     <symbol id="checker" viewBox="0 0 120 140">
       <rect fill="#f3d697" stroke="#1d2a44" stroke-width="3" stroke-linejoin="round" x="28" y="30" width="64" height="82" rx="6"/>
       <path class="ln thin" d="M38 48 L82 48 M38 60 L82 60 M38 72 L70 72"/>
-      <circle class="paperf" cx="48" cy="20" r="0"/>
-      <circle class="inkf" cx="50" cy="40" r="0"/>
       <path class="ln" d="M44 112 L40 132 M76 112 L80 132 M32 132 L48 132 M72 132 L88 132"/>
       <circle class="inkf" cx="48" cy="88" r="4"/><circle class="inkf" cx="72" cy="88" r="4"/>
       <path class="ln thin" d="M50 102 L70 102"/>
       <path class="ln" d="M44 80 L54 78 M66 78 L76 80"/>
     </symbol>
-    <symbol id="chatty" viewBox="0 0 140 140">
-      <path class="paperf" d="M20 30 Q20 12 40 12 L100 12 Q120 12 120 30 L120 80 Q120 98 100 98 L56 98 L34 122 L38 98 Q20 98 20 80 Z"/>
-      <circle class="inkf" cx="52" cy="48" r="6"/><circle class="inkf" cx="88" cy="48" r="6"/>
-      <path class="ln" d="M46 70 Q70 88 94 70"/>
-      <path class="ln thin" d="M124 22 L134 14 M126 40 L138 40 M124 58 L134 66"/>
-    </symbol>
   </defs>
 <rect x="-10" y="-10" width="660" height="280" rx="6" fill="#ffffff" stroke="#1d2a44" stroke-width="2.5"/>
-        <title>Chatty, a speech-bubble robot, says: trust me. Mind, holding a proof, says: check me. Between them a conveyor belt carries a rule in plain English to Mind and a proof onward to Checker.</title>
-        <path class="ln thin" d="M20 236 L620 236" stroke-dasharray="2 9"/>
-        <use href="#chatty" x="20" y="80" width="140" height="140"/>
-        <path class="paperf" d="M20 14 L150 14 Q160 14 160 24 L160 52 Q160 62 150 62 L90 62 L80 76 L80 62 L30 62 Q20 62 20 52 L20 24 Q20 14 30 14 Z"/>
-        <text class="hand" x="90" y="46" font-size="22" text-anchor="middle">Trust me!</text>
-        <path class="ln" d="M160 206 L250 206"/><path class="ln" d="M238 196 L250 206 L238 216"/>
-        <rect class="skyf" x="170" y="160" width="74" height="36" rx="3"/><text class="hand" x="207" y="184" font-size="15" text-anchor="middle">a rule</text>
-        <use href="#mind" x="258" y="96" width="110" height="128"/>
-        <path class="paperf" d="M246 14 L380 14 Q390 14 390 24 L390 52 Q390 62 380 62 L330 62 L318 76 L318 62 L256 62 Q246 62 246 52 L246 24 Q246 14 256 14 Z"/>
-        <text class="hand" x="318" y="46" font-size="22" text-anchor="middle">Check me.</text>
-        <path class="ln" d="M380 206 L470 206"/><path class="ln" d="M458 196 L470 206 L458 216"/>
-        <rect fill="#f7c5a9" stroke="#1d2a44" stroke-width="3" stroke-linejoin="round" x="390" y="160" width="74" height="36" rx="3"/><text class="hand" x="427" y="184" font-size="15" text-anchor="middle">a proof</text>
-        <use href="#checker" x="480" y="96" width="110" height="128"/>
-        <g transform="translate(520 30) rotate(-8)"><rect class="okl" x="0" y="0" width="110" height="40" rx="4"/><text class="handok" x="55" y="29" font-size="24" text-anchor="middle">CHECKED</text></g>
+        <title>Quill passes a program to run and hands the program and its proof to checkProof. Checker returns valid.</title>
+        <path class="ln thin" d="M20 230 L620 230" stroke-dasharray="2 9"/>
+        <use href="#quill" x="14" y="70" width="140" height="163"/>
+        <use href="#mind" x="252" y="70" width="140" height="163"/>
+        <use href="#checker" x="480" y="70" width="140" height="163"/>
+        <path class="paperf" d="M32 10 L168 10 Q180 10 180 22 L180 48 Q180 60 168 60 L90 60 L80 78 L74 60 L32 60 Q20 60 20 48 L20 22 Q20 10 32 10 Z"/>
+        <text class="hand" x="100" y="40" font-size="15" text-anchor="middle">Here are the rules.</text>
+        <path class="paperf" d="M236 10 L402 10 Q414 10 414 22 L414 48 Q414 60 402 60 L330 60 L320 78 L314 60 L236 60 Q224 60 224 48 L224 22 Q224 10 236 10 Z"/>
+        <text class="hand" x="319" y="41" font-size="17" text-anchor="middle">Here is the proof.</text>
+        <path class="paperf" d="M484 10 L606 10 Q618 10 618 22 L618 48 Q618 60 606 60 L558 60 L548 78 L542 60 L484 60 Q472 60 472 48 L472 22 Q472 10 484 10 Z"/>
+        <text class="handok" x="545" y="42" font-size="20" text-anchor="middle">valid: true</text>
+        <path class="ln" d="M148 152 H250 L239 143 M250 152 L239 161 M383 152 H496 L485 143 M496 152 L485 161"/>
+        <text class="mono" x="198" y="139" font-size="14" text-anchor="middle">run</text>
+        <text class="mono" x="431" y="139" font-size="14" text-anchor="middle">checkProof</text>
       </svg>

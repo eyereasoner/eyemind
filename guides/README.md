@@ -1,34 +1,40 @@
 # eyemind guides
 
-*Illustrated guides to what eyemind does, told with Mind, Checker and Quill,
-the characters of
-[The Art of eyemind](https://eyereasoner.github.io/eyemind/BOOK) and
-[The Art of Logical English](https://eyereasoner.github.io/eyemind/LE-BOOK).
-Each guide describes eyemind as it is now and is updated when that changes,
-so the most recently updated guide comes first.*
+*Illustrated guides to eyemind, with Mind, Checker and Quill. Each guide
+covers one topic. The most recently updated guides come first.*
 
 ## Guides
 
-- [Writing Logic Script](logic-script.md) · updated 6 December 2026 ·
+- [Reviewing decisions with checked proofs](checked-decisions.md) · updated 7 December 2026 ·
+  trace a changed research assessment to its evidence and share a checkable result.
+- [Modeling consumer withdrawals in Logical English](consumer-withdrawal.md) · updated 7 December 2026 ·
+  write rules for deadlines and exceptions and test them in a web-shop scenario.
+- [Running eyemind from the command line](command-line.md) · updated 7 December 2026 ·
+  input and output options, exit codes, JSON reports and resource limits.
+- [Using eyemind from JavaScript](javascript.md) · updated 7 December 2026 ·
+  run a program, check a proof and work with the format and profile APIs.
+- [Testing and releasing eyemind](development.md) · updated 7 December 2026 ·
+  run the tests and benchmarks, refresh the upstream data and publish a release.
+- [Writing Logic Script](logic-script.md) · updated 7 December 2026 ·
   statements, terms and names, derived and inspected rules, how eyemind
   reasons, why negation is safe, and troubleshooting.
+- [Proofs you can check](proofs.md) · updated 7 December 2026 ·
+  what a proof holds, how a forged one fails, and the clauses no conclusion needs.
+- [Logical English in seven languages](logical-english.md) · updated 7 December 2026 ·
+  one `.le` extension for English, Dutch, Portuguese, Spanish, French, Italian
+  and German, a Dutch case, answers explained in their own language, and the
+  language in full.
 - [SPARQL queries, Update and RL](sparql.md) · updated 6 December 2026 ·
   queries with checked proofs, lists and maps, updates, and rules in SPARQL.
 - [RDF Messages and streaming](rdf-messages.md) · updated 6 December 2026 ·
   message logs with a checked proof, one message at a time, rules specialized
   to a background and an output contract.
-- [Proofs you can check](proofs.md) · updated 6 December 2026 ·
-  what a proof holds, how a forged one fails, and the clauses no conclusion needs.
 - [Reasoning over RDF: OWL 2 RL, SKOS, QUDT and SHACL](rdf-profiles.md) · updated 6 December 2026 ·
   the profile switches, units in SI, and standard validation reports.
 - [Policies with ODRL](odrl.md) · updated 6 December 2026 ·
   decisions and conflicts, DPV categories, duties and streamed requests.
 - [Notation3 rules](notation3.md) · updated 6 December 2026 ·
   rules over graphs, graph terms, scoped negation and Skolem witnesses.
-- [Logical English in seven languages](logical-english.md) · updated 6 December 2026 ·
-  one `.le` extension for English, Dutch, Portuguese, Spanish, French, Italian
-  and German, a Dutch case, answers explained in their own language, and the
-  language in full.
 - [Prolog with checked proofs](prolog.md) · updated 6 December 2026 ·
   a pure Prolog with set semantics, puzzles and schedules, and tabled calls.
 - [Standards and formats](standards.md) · updated 6 December 2026 ·
@@ -37,17 +43,15 @@ so the most recently updated guide comes first.*
 
 ## Writing or updating a guide
 
-A guide covers one topic and describes the current behavior, as every
-document of eyemind does. When a change makes a guide wrong or incomplete,
-update the guide in the same change.
+A guide covers one topic. Keep it to the steps and details the reader needs.
+When a change affects a guide, update the guide in the same change.
 
 1. Name a new guide `guides/topic.md`, with its title as the first heading
    and `*Updated D Month YYYY*` in the line below.
 2. Draw its cartoons with a scene script, `guides/cartoons/topic.js`, that
-   uses `tools/cartoon.js`, the style and characters of the books; running
-   it writes the frames to `assets/guides/topic/`. Every image needs alt
-   text that describes the scene, the same as its SVG title. Draw what stays
-   true: leave counts and versions out of cartoons and text, and link the
+   uses `tools/cartoon.js` and its characters. Run the script to write the
+   frames to `assets/guides/topic/`. Use the scene description from the SVG
+   title as alt text. Leave counts and versions out of cartoons and link the
    [test report](https://github.com/eyereasoner/eyemind/blob/main/REPORT.md)
    for numbers.
 3. Link examples, decks and documents through

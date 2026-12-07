@@ -932,15 +932,15 @@ query(or(q(X), r(X)))`);
   ['the navigation opens conformance and every case passes in the browser', async (page, base) => {
     const p = driver(page);
     await p.open(`${base}#example=socrates`);
-    const labels = ['Playground', 'Examples', 'Specification', 'Conformance', 'Book', 'Guides', 'Repository ↗'];
+    const labels = ['Playground', 'Examples', 'Specification', 'Conformance', 'Guides', 'Repository ↗'];
     const topLabels = "[...document.querySelectorAll('nav > a, nav > details > summary')].map(item => item.textContent)";
     assert.deepEqual(await page.evaluate(topLabels), labels);
 
-    // Specification, Conformance and Book open menus that stay on screen at
+    // Specification and Conformance open menus that stay on screen at
     // both widths; opening one closes the others, and Escape closes them all.
     for (const width of [1280, 390]) {
       await page.command('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: width === 390 });
-      for (const label of ['Specification', 'Conformance', 'Book']) {
+      for (const label of ['Specification', 'Conformance']) {
         await page.evaluate(`[...document.querySelectorAll('nav summary')].find(s => s.textContent === '${label}').click()`);
         assert.deepEqual(await page.evaluate("[...document.querySelectorAll('nav details[open] summary')].map(s => s.textContent)"), [label]);
         assert.ok(await page.evaluate(`(() => { const box = document.querySelector('nav details[open] > div').getBoundingClientRect();
@@ -952,8 +952,7 @@ query(or(q(X), r(X)))`);
     await page.command('Emulation.setDeviceMetricsOverride', { width: 1280, height: 1000, deviceScaleFactor: 1, mobile: false });
     assert.deepEqual(await page.evaluate("[...document.querySelectorAll('nav details:nth-of-type(1) a')].map(a => a.getAttribute('href'))"),
       ['../LS-SPEC', '../LE-SPEC', '../LE-LANGUAGES', '../PL-SPEC']);
-    assert.deepEqual(await page.evaluate("[...document.querySelectorAll('nav details:nth-of-type(3) a')].map(a => a.getAttribute('href'))"),
-      ['../BOOK', '../LE-BOOK']);
+    assert.equal(await page.evaluate("[...document.querySelectorAll('nav > a')].find(a => a.textContent === 'Guides').getAttribute('href')"), '../guides/');
 
     const ready = (count) => p.until(`document.querySelectorAll('.cases > li').length === ${count} && !document.getElementById('run').disabled`, 'conformance cases');
     const count = loadCases().length;
@@ -961,6 +960,8 @@ query(or(q(X), r(X)))`);
     await ready(count);
     assert.equal(await page.evaluate('location.pathname'), '/playground/conformance');
     assert.deepEqual(await page.evaluate(topLabels), labels);
+    assert.equal(await page.evaluate("[...document.querySelectorAll('header a')].find(a => a.textContent === 'command-line guide').getAttribute('href')"),
+      '../guides/command-line');
     assert.equal(await page.evaluate("document.querySelector('nav [aria-current=page]').textContent"), 'Logic Script');
     assert.equal(await page.evaluate("document.querySelector('nav [aria-current=page]').closest('details').querySelector('summary').textContent"), 'Conformance');
     assert.equal(await page.evaluate("document.getElementById('suite-title').textContent"), 'Logic Script (LS) conformance');

@@ -28,10 +28,6 @@
           <a href="{{ '/playground/conformance?suite=le' | relative_url }}">Logical English</a>
           <a href="{{ '/playground/conformance?suite=pl' | relative_url }}">Prolog</a>
         </div></details>
-        <details class="nav-menu"><summary>Book</summary><div>
-          <a href="{{ '/BOOK' | relative_url }}"{% if page.path == 'BOOK.md' %} aria-current="page"{% endif %}>The Art of eyemind</a>
-          <a href="{{ '/LE-BOOK' | relative_url }}"{% if page.path == 'LE-BOOK.md' %} aria-current="page"{% endif %}>The Art of Logical English</a>
-        </div></details>
         <a href="{{ '/guides/' | relative_url }}"{% if page.path contains 'guides/' %} aria-current="page"{% endif %}>Guides</a>
         <a href="https://github.com/eyereasoner/eyemind">Repository ↗</a>
       </nav>
