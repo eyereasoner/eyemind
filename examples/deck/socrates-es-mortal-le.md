@@ -4,7 +4,7 @@
 
 ## La pregunta
 
-¿Qué podemos concluir sobre Sócrates?
+Sócrates es un ser humano, y la clase de los humanos es una subclase de los mortales. ¿A qué clases pertenece Sócrates? Las versiones en Logic Script, Notation3 y SPARQL 1.2 RL hacen la misma pregunta con la misma estructura: una regla general sigue la jerarquía de clases.
 
 ## Contexto histórico
 
@@ -12,19 +12,21 @@ Aristóteles sistematizó el estudio de los silogismos. El ejemplo de Sócrates 
 
 ## Qué le decimos a eyemind
 
-Todo ser humano es mortal y Sócrates es un ser humano.
+Las plantillas `*una cosa* es un tipo de *una clase*` y `*una clase* es una subclase de *una clase*` dan las dos formas de frase. La regla dice que una cosa es un tipo de una superclase si la cosa es un tipo de una clase y la clase es una subclase de la superclase. Los hechos dicen que Sócrates es un tipo de Humano y que Humano es una subclase de Mortal.
 
 ## Qué concluye eyemind
 
-La regla general sobre los seres humanos permite concluir que Sócrates es mortal.
+La regla sigue la jerarquía: Sócrates es un tipo de Humano y, por tanto, también de Mortal.
 
 ```text
-Sócrates es mortal.
+% consulta mortales
+Sócrates es un tipo de Mortal.
+Sócrates es un tipo de Humano.
 ```
 
 ## Qué establece la prueba
 
-La prueba aplica la regla de mortalidad al hecho de que Sócrates es un ser humano. El verificador da el resultado **checked** para las respuestas y el programa.
+La prueba aplica la regla a los dos hechos, igual que en la versión en Logic Script. La comprobación confirma las respuestas en el programa con el veredicto **checked**.
 
 ## Pruébalo
 

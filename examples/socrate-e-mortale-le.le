@@ -1,15 +1,21 @@
-% La regola sugli esseri umani permette di concludere che Socrate è mortale.
+% Socrate è un essere umano, e la classe degli umani è una sottoclasse dei
+% mortali. Una regola che segue la gerarchia delle classi conclude che Socrate
+% è mortale, come le versioni in Logic Script, Notation3 e SPARQL 1.2 RL.
+% Mostra modelli, una regola generale con variabili nominate da un id, fatti e
+% un'interrogazione in Italiano Logico.
 % Aristotele
 
 il linguaggio obiettivo è: prolog.
 
 i modelli sono:
-    *una persona* è un essere umano.
-    *una persona* è mortale.
+    *una cosa* è un tipo di *una classe*.
+    *una classe* è una sottoclasse di *una classe*.
 
 la base di conoscenza esempio include:
-    una persona è mortale
-        se la persona è un essere umano.
-    Socrate è un essere umano.
+    una cosa X è un tipo di una classe B
+        se X è un tipo di una classe A
+        e A è una sottoclasse di B.
+    Socrate è un tipo di Umano.
+    Umano è una sottoclasse di Mortale.
 
-interrogazione mortali è: quale persona è mortale.
+interrogazione mortali è: quale cosa è un tipo di quale classe.

@@ -4,9 +4,11 @@
 
 ![Quill hands Mind a Prolog card that asks who is mortal. Mind sends Checker a JavaScript proof, and Checker stamps it checked.](../assets/guides/prolog/01-prolog.svg)
 
-In a `.pl` file, the fact `human(socrates).` and the rule
-`mortal(X) :- human(X).` let Mind answer `?- mortal(Who).` with
-`mortal(socrates).` Mind compiles the program to Logic Script and runs it,
+In a `.pl` file, the facts `type(socrates, human).` and
+`subclass_of(human, mortal).` and the rule
+`type(S, B) :- type(S, A), subclass_of(A, B).` let Mind answer
+`?- type(socrates, Class).` with `type(socrates, human).` and
+`type(socrates, mortal).` Mind compiles the program to Logic Script and runs it,
 then gives Checker a JavaScript proof to verify against the compiled
 program. The answer itself is still Prolog: a document of facts, one
 section per question.

@@ -1,5 +1,6 @@
 // Checked answers: these follow from the input program and are every answer of its questions.
-struct('le:answer', 'mortales', 'Sócrates')
+struct('le:answer', 'mortales', 'Sócrates', 'Mortal')
+struct('le:answer', 'mortales', 'Sócrates', 'Humano')
 
 // Proof check (SPEC 11.2-11.6):
 // Questions: every claim is an answer, and every required answer is claimed.

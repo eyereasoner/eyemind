@@ -1,5 +1,6 @@
 % Answer 1
-mortal(socrates).
+type(socrates, mortal).
+type(socrates, human).
 
 % Goal check 2
 check_result(2, true).

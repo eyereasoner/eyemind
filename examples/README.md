@@ -59,9 +59,9 @@ Each deck explains the result and links to the source and Playground.
 - [Scoped audit](https://eyereasoner.github.io/eyemind/examples/deck/scoped-audit) (Logic Script) — Presence and absence within separate quoted graphs
 - [Shared existential](https://eyereasoner.github.io/eyemind/examples/deck/shared-existential-n3) (Notation3) — A top-level @forSome witness is the one individual a universal conclusion talks about
 - [Socrates](https://eyereasoner.github.io/eyemind/examples/deck/socrates) (Logic Script) — Class membership derived through a subclass rule
-- [Socrates](https://eyereasoner.github.io/eyemind/examples/deck/socrates-le) (Logical English) — Logical English templates, a rule and a query conclude that Socrates is mortal
+- [Socrates](https://eyereasoner.github.io/eyemind/examples/deck/socrates-le) (Logical English) — Class membership follows the subclass hierarchy in Logical English
 - [Socrates](https://eyereasoner.github.io/eyemind/examples/deck/socrates-n3) (Notation3) — Class membership follows the subclass hierarchy in Notation3
-- [Socrates](https://eyereasoner.github.io/eyemind/examples/deck/socrates-pl) (Prolog) — A Prolog fact, a forward rule, a query and a goal check conclude that Socrates is mortal
+- [Socrates](https://eyereasoner.github.io/eyemind/examples/deck/socrates-pl) (Prolog) — Class membership follows the subclass hierarchy in Prolog, with a goal check
 - [Socrates in SPARQL rules](https://eyereasoner.github.io/eyemind/examples/deck/socrates-srl) (SPARQL 1.2 RL) — Class membership follows the subclass hierarchy in SPARQL 1.2 RL
 - [Summarizing player scores](https://eyereasoner.github.io/eyemind/examples/deck/aggregation-pl) (Prolog) — aggregate_all counts, sums and takes the minimum and maximum of player scores, where a repeated fact counts once and equal scores of different players count apart
 - [Terms](https://eyereasoner.github.io/eyemind/examples/deck/terms) (Logic Script) — Quoted graphs, triple terms and residual witnesses
@@ -349,12 +349,12 @@ Each deck explains the result and links to the source and Playground.
 - [Liaisons ferroviaires](https://eyereasoner.github.io/eyemind/examples/deck/liaisons-ferroviaires-le) (Français Logique) — Les liaisons directes et une règle récursive montrent que le Centre et le Sud sont accessibles depuis le Nord.
 - [Ligações ferroviárias](https://eyereasoner.github.io/eyemind/examples/deck/ligacoes-ferroviarias-le) (Português Lógico) — As ligações diretas e uma regra recursiva mostram que do Norte se chega ao Centro e ao Sul.
 - [Rechnungssumme](https://eyereasoner.github.io/eyemind/examples/deck/rechnungssumme-le) (Logisches Deutsch) — Drei Positionen, davon zwei mit gleichem Betrag, ergeben genau 5,8 Euro.
-- [Socrate est mortel](https://eyereasoner.github.io/eyemind/examples/deck/socrate-est-mortel-le) (Français Logique) — La règle sur les êtres humains permet de conclure que Socrate est mortel.
-- [Socrate è mortale](https://eyereasoner.github.io/eyemind/examples/deck/socrate-e-mortale-le) (Italiano Logico) — La regola sugli esseri umani permette di concludere che Socrate è mortale.
-- [Socrates is sterfelijk](https://eyereasoner.github.io/eyemind/examples/deck/socrates-is-sterfelijk-le) (Logisch Nederlands) — De algemene regel voor mensen levert op dat Socrates sterfelijk is.
-- [Sokrates ist sterblich](https://eyereasoner.github.io/eyemind/examples/deck/sokrates-ist-sterblich-le) (Logisches Deutsch) — Aus der allgemeinen Regel für Menschen folgt, dass Sokrates sterblich ist.
-- [Sócrates es mortal](https://eyereasoner.github.io/eyemind/examples/deck/socrates-es-mortal-le) (Español Lógico) — La regla general sobre los seres humanos permite concluir que Sócrates es mortal.
-- [Sócrates é mortal](https://eyereasoner.github.io/eyemind/examples/deck/socrates-e-mortal-le) (Português Lógico) — Sócrates é mortal pela regra geral sobre os seres humanos.
+- [Socrate est mortel](https://eyereasoner.github.io/eyemind/examples/deck/socrate-est-mortel-le) (Français Logique) — L'appartenance à une classe suit la hiérarchie des sous-classes : Socrate est mortel.
+- [Socrate è mortale](https://eyereasoner.github.io/eyemind/examples/deck/socrate-e-mortale-le) (Italiano Logico) — L'appartenenza a una classe segue la gerarchia delle sottoclassi: Socrate è mortale.
+- [Socrates is sterfelijk](https://eyereasoner.github.io/eyemind/examples/deck/socrates-is-sterfelijk-le) (Logisch Nederlands) — Het lidmaatschap van een klasse volgt de hiërarchie van deelklassen: Socrates is sterfelijk.
+- [Sokrates ist sterblich](https://eyereasoner.github.io/eyemind/examples/deck/sokrates-ist-sterblich-le) (Logisches Deutsch) — Die Zugehörigkeit zu einer Klasse folgt der Unterklassenhierarchie: Sokrates ist sterblich.
+- [Sócrates es mortal](https://eyereasoner.github.io/eyemind/examples/deck/socrates-es-mortal-le) (Español Lógico) — La pertenencia a una clase sigue la jerarquía de subclases: Sócrates es mortal.
+- [Sócrates é mortal](https://eyereasoner.github.io/eyemind/examples/deck/socrates-e-mortal-le) (Português Lógico) — A pertença a uma classe segue a hierarquia de subclasses: Sócrates é mortal.
 - [Total da fatura](https://eyereasoner.github.io/eyemind/examples/deck/total-da-fatura-le) (Português Lógico) — Três linhas, duas com o mesmo valor, dão um total exato de 5,8 euros.
 - [Total de la factura](https://eyereasoner.github.io/eyemind/examples/deck/total-de-la-factura-le) (Español Lógico) — Tres líneas, dos con el mismo importe, dan un total exacto de 5,8 euros.
 - [Total de la facture](https://eyereasoner.github.io/eyemind/examples/deck/total-de-la-facture-le) (Français Logique) — Trois lignes, dont deux du même montant, donnent un total exact de 5,8 euros.

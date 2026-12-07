@@ -29,27 +29,30 @@ name the language they compile to:
 | Deutsch | `die Zielsprache ist: prolog.` |
 
 Here is Socrates in German. The templates name the sentences the program
-uses, the knowledge base gives a rule and a fact, and the query asks for
-every person who is mortal:
+uses, the knowledge base gives a rule that follows the class hierarchy and
+two facts, and the query asks for every class of every thing:
 
 ```text
 Die Zielsprache ist: prolog.
 
 Die Vorlagen sind:
-    *eine Person* ist ein Mensch.
-    *eine Person* ist sterblich.
+    *ein Ding* ist eine Instanz von *einer Klasse*.
+    *eine Klasse* ist eine Unterklasse von *einer Klasse*.
 
 Die Wissensbasis Beispiel enthält:
-    eine Person ist sterblich
-        wenn die Person ein Mensch ist.
-    Sokrates ist ein Mensch.
+    ein Ding ist eine Instanz von einer Oberklasse
+        wenn das Ding eine Instanz von einer Klasse ist
+        und die Klasse eine Unterklasse von der Oberklasse ist.
+    Sokrates ist eine Instanz von Mensch.
+    Mensch ist eine Unterklasse von Sterblich.
 
-Abfrage Sterblich ist: welche Person ist sterblich.
+Abfrage Sterblich ist: welches Ding ist eine Instanz von welcher Klasse.
 ```
 
-`eyemind sokrates.le` answers in the same language, `Sokrates ist
-sterblich.` The rule's condition puts its verb at the end, as German does,
-and still matches the template. Every language reads its own numbers and
+`eyemind sokrates.le` answers in the same language, `Sokrates ist eine
+Instanz von Sterblich.` and `Sokrates ist eine Instanz von Mensch.` The
+rule's conditions put their verb at the end, as German does, and still match
+the templates. Every language reads its own numbers and
 dates too: `2,35` is two and thirty-five hundredths in the Romance
 languages and German, and `02.03.2026` is a German date.
 [Language reference](https://eyereasoner.github.io/eyemind/LE-SPEC#18-languages) ·
@@ -156,25 +159,28 @@ base of facts and rules, and asks queries, optionally in scenarios:
 
 ```text
 the templates are:
-    *a thing* is human,
-    *a thing* is mortal.
+    *a thing* is a type of *a class*,
+    *a class* is a subclass of *a class*.
 
 the knowledge base socrates includes:
 
-a person is mortal
-    if the person is human.
+a thing is a type of another class
+    if the thing is a type of a class
+    and the class is a subclass of the other class.
 
-Socrates is human.
+Socrates is a type of Human.
+Human is a subclass of Mortal.
 
 query mortal is:
-    which thing is mortal.
+    which thing is a type of which class.
 ```
 
 `eyemind examples/socrates-le.le` prints the answers as sentences:
 
 ```text
 % query mortal
-Socrates is mortal.
+Socrates is a type of Mortal.
+Socrates is a type of Human.
 ```
 
 **Templates and variables.** A template such as

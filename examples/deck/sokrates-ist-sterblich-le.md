@@ -4,7 +4,7 @@
 
 ## Die Frage
 
-Was folgt über Sokrates?
+Sokrates ist ein Mensch, und die Klasse der Menschen ist eine Unterklasse der Sterblichen. Zu welchen Klassen gehört Sokrates? Die Fassungen in Logic Script, Notation3 und SPARQL 1.2 RL stellen dieselbe Frage mit derselben Struktur: Eine allgemeine Regel folgt der Klassenhierarchie.
 
 ## Historischer Hintergrund
 
@@ -12,19 +12,21 @@ Aristoteles entwickelte eine systematische Lehre der Syllogismen. Das Beispiel m
 
 ## Was wir eyemind mitteilen
 
-Alle Menschen sind sterblich und Sokrates ist ein Mensch.
+Die Vorlagen `*ein Ding* ist eine Instanz von *einer Klasse*` und `*eine Klasse* ist eine Unterklasse von *einer Klasse*` geben die beiden Satzformen. Die Regel sagt, dass ein Ding eine Instanz von einer Oberklasse ist, wenn das Ding eine Instanz von einer Klasse ist und die Klasse eine Unterklasse von der Oberklasse ist. Die Bedingungen sind Nebensätze mit dem Verb am Ende. Die Fakten sagen, dass Sokrates eine Instanz von Mensch ist und Mensch eine Unterklasse von Sterblich.
 
 ## Was eyemind folgert
 
-Aus der allgemeinen Regel für Menschen folgt, dass Sokrates sterblich ist.
+Die Regel folgt der Hierarchie: Sokrates ist eine Instanz von Mensch und damit auch von Sterblich.
 
 ```text
-Sokrates ist sterblich.
+% Abfrage Sterblich
+Sokrates ist eine Instanz von Sterblich.
+Sokrates ist eine Instanz von Mensch.
 ```
 
 ## Was der Beweis zeigt
 
-Der Beweis wendet die Sterblichkeitsregel auf die Tatsache an, dass Sokrates ein Mensch ist. Der Prüfer bestätigt die Antworten zum Programm mit dem Ergebnis **checked**.
+Der Beweis wendet die Regel auf die beiden Fakten an, wie in der Fassung in Logic Script. Die Prüfung bestätigt die Antworten im Programm mit dem Urteil **checked**.
 
 ## Ausprobieren
 

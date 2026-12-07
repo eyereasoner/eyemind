@@ -4,7 +4,7 @@
 
 ## De vraag
 
-Wat volgt er over Socrates?
+Socrates is een mens, en de klasse van de mensen is een deelklasse van de sterfelijken. Tot welke klassen behoort Socrates? De versies in Logic Script, Notation3 en SPARQL 1.2 RL stellen dezelfde vraag met dezelfde structuur: één algemene regel volgt de klassenhiërarchie.
 
 ## Historische achtergrond
 
@@ -12,19 +12,21 @@ Aristoteles werkte de leer van de syllogismen systematisch uit. Het voorbeeld va
 
 ## Wat we eyemind vertellen
 
-Elke mens is sterfelijk en Socrates is een mens.
+De sjablonen `*een ding* is een type van *een klasse*` en `*een klasse* is een deelklasse van *een klasse*` geven de twee zinsvormen. De regel zegt dat een ding een type van een andere klasse is als het ding een type van een klasse is en de klasse een deelklasse van de andere klasse is. De voorwaarden zijn bijzinnen met het werkwoord achteraan. De feiten zeggen dat Socrates een type van Mens is en dat Mens een deelklasse van Sterfelijk is.
 
 ## Wat eyemind besluit
 
-De algemene regel voor mensen levert op dat Socrates sterfelijk is.
+De regel volgt de hiërarchie: Socrates is een type van Mens, dus ook van Sterfelijk.
 
 ```text
-Socrates is sterfelijk.
+% vraag sterfelijk
+Socrates is een type van Sterfelijk.
+Socrates is een type van Mens.
 ```
 
 ## Wat het bewijs vaststelt
 
-Het bewijs past de regel voor sterfelijkheid toe op het feit dat Socrates een mens is. De controle bevestigt de antwoorden bij het programma met het verdict **checked**.
+Het bewijs past de regel toe op de twee feiten, net zoals in de versie in Logic Script. De controle bevestigt de antwoorden bij het programma met het verdict **checked**.
 
 ## Probeer het
 

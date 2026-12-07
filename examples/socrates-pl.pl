@@ -1,13 +1,16 @@
-% Socrates is human, and every human is mortal.
+% Socrates is a human, and the class of humans is a subclass of the mortals.
 %
-% The query asks who is mortal and finds Socrates; a goal check confirms it.
-% It shows the smallest Prolog program: a fact, a rule that runs forward, a
-% query and a goal check.
+% A rule that follows the class hierarchy concludes that Socrates is mortal,
+% as the Logic Script, Notation3 and SPARQL 1.2 RL versions conclude. The
+% query asks for every class membership, and a goal check confirms the one in
+% question. It shows the smallest Prolog program: facts, a rule that runs
+% forward, a query and a goal check.
 
-human(socrates).
+type(socrates, human).
+subclass_of(human, mortal).
 
 % The rule binds its head from its body, so it runs forward.
-mortal(Person) :- human(Person).
+type(S, B) :- type(S, A), subclass_of(A, B).
 
-?- mortal(Who).
-?- check(mortal(socrates)).
+?- type(X, Y).
+?- check(type(socrates, mortal)).

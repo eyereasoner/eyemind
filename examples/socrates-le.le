@@ -1,17 +1,23 @@
-% Socrates is human, and every human is mortal.
-% The query concludes that Socrates is mortal, showing templates, a rule,
-% a fact and a query in Logical English, compiled to LS.
+% Socrates is a human, and the class of humans is a subclass of the mortals.
+%
+% A rule that follows the class hierarchy concludes that Socrates is mortal,
+% as the Logic Script, Notation3 and SPARQL 1.2 RL versions conclude. Shows
+% templates, one general rule, facts and a query in Logical English.
 
 the templates are:
-    *a thing* is human,
-    *a thing* is mortal.
+    *a thing* is a type of *a class*,
+    *a class* is a subclass of *a class*.
 
 the knowledge base socrates includes:
 
-a person is mortal
-    if the person is human.
+% Membership follows the hierarchy: what belongs to a class belongs to each
+% class it is a subclass of.
+a thing is a type of another class
+    if the thing is a type of a class
+    and the class is a subclass of the other class.
 
-Socrates is human.
+Socrates is a type of Human.
+Human is a subclass of Mortal.
 
 query mortal is:
-    which thing is mortal.
+    which thing is a type of which class.

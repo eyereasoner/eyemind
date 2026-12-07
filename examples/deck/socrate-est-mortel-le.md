@@ -4,7 +4,7 @@
 
 ## La question
 
-Que peut-on conclure au sujet de Socrate ?
+Socrate est un être humain, et la classe des humains est une sous-classe des mortels. À quelles classes Socrate appartient-il ? Les versions en Logic Script, Notation3 et SPARQL 1.2 RL posent la même question avec la même structure : une règle générale suit la hiérarchie des classes.
 
 ## Contexte historique
 
@@ -12,19 +12,21 @@ Aristote a systématisé l’étude des syllogismes. L’exemple de Socrate appl
 
 ## Ce que nous indiquons à eyemind
 
-Tout être humain est mortel, et Socrate est un être humain.
+Les modèles `*une chose* appartient à *une classe*` et `*une classe* est une sous-classe de *une classe*` donnent les deux formes de phrase. La règle dit qu’une chose appartient à une superclasse si la chose appartient à une classe et si la classe est une sous-classe de la superclasse. Les faits disent que Socrate appartient à Humain et que Humain est une sous-classe de Mortel.
 
 ## Ce qu’eyemind conclut
 
-La règle sur les êtres humains permet de conclure que Socrate est mortel.
+La règle suit la hiérarchie : Socrate appartient à Humain, et donc aussi à Mortel.
 
 ```text
-Socrate est mortel.
+% requête mortels
+Socrate appartient à Mortel.
+Socrate appartient à Humain.
 ```
 
 ## Ce que la preuve établit
 
-La preuve applique la règle de mortalité au fait que Socrate est un être humain. Le vérificateur donne le verdict **checked** pour les réponses et le programme.
+La preuve applique la règle aux deux faits, comme dans la version en Logic Script. La vérification confirme les réponses dans le programme avec le verdict **checked**.
 
 ## Essayez
 

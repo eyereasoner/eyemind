@@ -1,15 +1,21 @@
-% De algemene regel voor mensen levert op dat Socrates sterfelijk is.
+% Socrates is een mens, en de klasse van de mensen is een deelklasse van de
+% sterfelijken. Een regel die de klassenhiërarchie volgt, besluit dat Socrates
+% sterfelijk is, zoals de versies in Logic Script, Notation3 en SPARQL 1.2 RL.
+% Toont sjablonen, één algemene regel met een voorwaarde waarvan het werkwoord
+% achteraan staat, feiten en een vraag in Logisch Nederlands.
 % Aristoteles
 
 de doeltaal is: prolog.
 
 de sjablonen zijn:
-    *een persoon* is een mens.
-    *een persoon* is sterfelijk.
+    *een ding* is een type van *een klasse*.
+    *een klasse* is een deelklasse van *een klasse*.
 
 de kennisbank voorbeeld bevat:
-    een persoon is sterfelijk
-        als de persoon een mens is.
-    Socrates is een mens.
+    een ding is een type van een andere klasse
+        als het ding een type van een klasse is
+        en de klasse een deelklasse van de andere klasse is.
+    Socrates is een type van Mens.
+    Mens is een deelklasse van Sterfelijk.
 
-vraag sterfelijk is: welke persoon is sterfelijk.
+vraag sterfelijk is: welk ding is een type van welke klasse.

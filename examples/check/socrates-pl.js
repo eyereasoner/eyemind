@@ -1,5 +1,6 @@
 // Checked answers: these follow from the input program and are every answer of its questions.
-struct('$pl:answer', 1, ['socrates'])
+struct('$pl:answer', 1, ['socrates', 'mortal'])
+struct('$pl:answer', 1, ['socrates', 'human'])
 struct('$pl:check', 2)
 
 // Proof check (SPEC 11.2-11.6):

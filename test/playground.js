@@ -850,7 +850,7 @@ query(or(q(X), r(X)))`);
     for (const [width, mobile] of [[1280, false], [390, true]]) {
       await p.open(`${base}#state=j.${state}`, width, mobile);
       assert.equal(await page.evaluate("document.querySelector('.input-card .t-comment')?.textContent"),
-        '% Socrates is human, and every human is mortal.');
+        '% Socrates is a human, and the class of humans is a subclass of the mortals.');
       const top = await page.evaluate('scrollY');
       await p.run();
       assert.match(await p.status(), /^Failed · exit 1/);

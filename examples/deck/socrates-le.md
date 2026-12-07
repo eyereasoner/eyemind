@@ -1,12 +1,15 @@
 # Socrates in Logical English
 
-*Templates, a rule and a query in Logical English, compiled to LS.*
+*Class membership follows the subclass hierarchy, in Logical English compiled to LS.*
 
 [socrates-le.le](https://github.com/eyereasoner/eyemind/blob/main/examples/socrates-le.le) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/socrates-le.le) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/socrates-le.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/socrates-le.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=socrates-le)
 
 ## The question
 
-Socrates is human. Every human is mortal. Which thing is mortal?
+Socrates is a human, and the class of humans is a subclass of the mortals.
+To which classes does Socrates belong? The Logic Script, Notation3 and
+SPARQL 1.2 RL versions ask the same question with the same structure: one
+general rule follows the class hierarchy.
 
 ## Historical background
 
@@ -20,10 +23,21 @@ as prose and followed as a computation.
 
 The input is [Logical English](https://eyereasoner.github.io/eyemind/LE-SPEC),
 the controlled natural language of Robert Kowalski and his colleagues. The
-templates `*a thing* is human` and `*a thing* is mortal` declare the two
-sentence patterns. The rule `a person is mortal if the person is human` uses
-them: `a person` introduces a variable and `the person` refers back to it.
-The query `which thing is mortal` asks for every value of `which thing`.
+templates `*a thing* is a type of *a class*` and
+`*a class* is a subclass of *a class*` declare the two sentence patterns.
+The rule
+
+```text
+a thing is a type of another class
+    if the thing is a type of a class
+    and the class is a subclass of the other class.
+```
+
+uses them: `a thing` and `a class` introduce variables, `another class` is
+`an other class`, and `the thing`, `the class` and `the other class` refer
+back to them. The facts `Socrates is a type of Human.` and
+`Human is a subclass of Mortal.` state the premises, and the query
+`which thing is a type of which class` asks for every membership.
 
 ## What eyemind concludes
 
@@ -32,22 +46,25 @@ sentences:
 
 ```text
 % query mortal
-Socrates is mortal.
+Socrates is a type of Mortal.
+Socrates is a type of Human.
 ```
 
-The JavaScript check report holds the same answer as an LS term:
+The JavaScript check report holds the same answers as LS terms:
 
 ```js
-struct('le:answer', 'mortal', 'Socrates')
+struct('le:answer', 'mortal', 'Socrates', 'Mortal')
+struct('le:answer', 'mortal', 'Socrates', 'Human')
 ```
 
 ## What the proof establishes
 
-The saved proof is **checked** against the compiled LS program, in which the
-rule is a backward rule `is_mortal(Person)` with the body `is_human(Person)`.
-That the compilation reads the English as intended is a matter of the
-compiler and its tests; the proof establishes the answer under the rule and
-fact.
+The saved proof is **checked** against the compiled LS program. The rule
+depends on itself, so it compiles to the forward rule
+`implies([is_a_type_of(Thing, Class), is_a_subclass_of(Class, OtherClass)], is_a_type_of(Thing, OtherClass))`,
+as in the Logic Script version. That the compilation reads the English as
+intended is a matter of the compiler and its tests; the proof establishes the
+answers under the rule and facts.
 
 ## Try it
 
@@ -59,6 +76,5 @@ node bin/eyemind.js --check-proof examples/proof/socrates-le.js examples/socrate
 node bin/eyemind.js --explain examples/socrates-le.le
 ```
 
-Add the template `*a thing* is an animal` and the rule
-`a thing is an animal if the thing is mortal.`, then ask
-`which thing is an animal.`
+Add the fact `Mortal is a subclass of Being.` and ask the query again:
+Socrates is then also a type of Being.

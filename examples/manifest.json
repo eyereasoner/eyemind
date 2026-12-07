@@ -1000,12 +1000,12 @@
   {
     "name": "socrates-le",
     "files": ["socrates-le.le"],
-    "description": "Logical English templates, a rule and a query conclude that Socrates is mortal"
+    "description": "Class membership follows the subclass hierarchy in Logical English"
   },
   {
     "name": "socrates-pl",
     "files": ["socrates-pl.pl"],
-    "description": "A Prolog fact, a forward rule, a query and a goal check conclude that Socrates is mortal"
+    "description": "Class membership follows the subclass hierarchy in Prolog, with a goal check"
   },
   {
     "name": "fibonacci-pl",
@@ -1631,7 +1631,7 @@
   {
     "name": "socrates-e-mortal-le",
     "files": ["socrates-e-mortal-le.le"],
-    "description": "Sócrates é mortal pela regra geral sobre os seres humanos."
+    "description": "A pertença a uma classe segue a hierarquia de subclasses: Sócrates é mortal."
   },
   {
     "name": "ligacoes-ferroviarias-le",
@@ -1646,7 +1646,7 @@
   {
     "name": "socrates-es-mortal-le",
     "files": ["socrates-es-mortal-le.le"],
-    "description": "La regla general sobre los seres humanos permite concluir que Sócrates es mortal."
+    "description": "La pertenencia a una clase sigue la jerarquía de subclases: Sócrates es mortal."
   },
   {
     "name": "enlaces-ferroviarios-le",
@@ -1661,7 +1661,7 @@
   {
     "name": "socrate-est-mortel-le",
     "files": ["socrate-est-mortel-le.le"],
-    "description": "La règle sur les êtres humains permet de conclure que Socrate est mortel."
+    "description": "L'appartenance à une classe suit la hiérarchie des sous-classes : Socrate est mortel."
   },
   {
     "name": "liaisons-ferroviaires-le",
@@ -1676,7 +1676,7 @@
   {
     "name": "socrate-e-mortale-le",
     "files": ["socrate-e-mortale-le.le"],
-    "description": "La regola sugli esseri umani permette di concludere che Socrate è mortale."
+    "description": "L'appartenenza a una classe segue la gerarchia delle sottoclassi: Socrate è mortale."
   },
   {
     "name": "collegamenti-ferroviari-le",
@@ -1691,7 +1691,7 @@
   {
     "name": "sokrates-ist-sterblich-le",
     "files": ["sokrates-ist-sterblich-le.le"],
-    "description": "Aus der allgemeinen Regel für Menschen folgt, dass Sokrates sterblich ist."
+    "description": "Die Zugehörigkeit zu einer Klasse folgt der Unterklassenhierarchie: Sokrates ist sterblich."
   },
   {
     "name": "bahnverbindungen-le",
@@ -1706,7 +1706,7 @@
   {
     "name": "socrates-is-sterfelijk-le",
     "files": ["socrates-is-sterfelijk-le.le"],
-    "description": "De algemene regel voor mensen levert op dat Socrates sterfelijk is."
+    "description": "Het lidmaatschap van een klasse volgt de hiërarchie van deelklassen: Socrates is sterfelijk."
   },
   {
     "name": "factuurbedrag-le",

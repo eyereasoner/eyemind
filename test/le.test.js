@@ -710,10 +710,11 @@ query two is: which thing is an employee.`;
     assert.equal(inputKind('Socrates.LE'), 'le');
     const command = cli(['examples/socrates-le.le']);
     assert.equal(command.code, 0, command.stderr);
-    assert.equal(command.stdout, '% query mortal\nSocrates is mortal.\n');
+    assert.equal(command.stdout, '% query mortal\nSocrates is a type of Mortal.\nSocrates is a type of Human.\n');
     assert.equal(cli(['--check-proof', 'examples/proof/socrates-le.js', 'examples/socrates-le.le']).code, 0);
     assert.equal(cli(['--prove-and-check', 'examples/socrates-le.le']).code, 0);
-    assert.equal(cli(['--to', 'eyemind', 'examples/socrates-le.le']).stdout, "// Answers: each instance of a query() that holds.\nstruct('le:answer', 'mortal', 'Socrates')\n");
+    assert.equal(cli(['--to', 'eyemind', 'examples/socrates-le.le']).stdout,
+      "// Answers: each instance of a query() that holds.\nstruct('le:answer', 'mortal', 'Socrates', 'Mortal')\nstruct('le:answer', 'mortal', 'Socrates', 'Human')\n");
     assert.match(cli(['--to', 'le', 'examples/socrates.js']).stderr, /answers of a Logical English run/);
     assert.match(errorOf(() => loadInputs([['the templates are: *a thing* is human.', 'x.le'], ['fact(p)', 'x.js']])), /takes .le files/);
     assert.match(cli(['--owl2rl', 'examples/socrates-le.le']).stderr, /without RDF logic switches/);

@@ -51,6 +51,19 @@ jobs:
           '
           node tools/version.js --check
 
+      # The upstream test suites, kept between runs so that a run needs no
+      # network: the key changes when npm run sync records new revisions.
+      - uses: actions/cache@v4
+        with:
+          path: |
+            .cache/w3c
+            .cache/notation3tests
+            .cache/mobibench
+            .cache/logical-english
+            .cache/jelly
+            .cache/sparql-cdts
+          key: upstream-${{ hashFiles('test/upstream.json') }}
+
       - name: Test
         run: npm test
 

@@ -23,7 +23,10 @@ with `node tools/update-examples.js [NAME ...]` and review the diff.
 ## Upstream suites and benchmarks
 
 `npm run sync` refreshes the upstream suites in `.cache/`, the QUDT
-catalog and benchmark inputs. A full test run writes `REPORT.md`. Full
+catalog and benchmark inputs, and records their revisions in
+`test/upstream.json`. GitHub Actions keeps the suites of `.cache/` between
+runs, keyed on that file, so a run fetches them again only after a sync
+changes it. A full test run writes `REPORT.md`. Full
 and filtered runs refresh the W3C EARL reports. `npm run bench` runs the
 RDF reasoning and Jelly codec benchmarks.
 [Upstream test inputs](https://github.com/eyereasoner/eyemind/blob/main/test/UPSTREAM.md) ·

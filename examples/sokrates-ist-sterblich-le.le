@@ -1,15 +1,21 @@
-% Aus der allgemeinen Regel für Menschen folgt, dass Sokrates sterblich ist.
+% Sokrates ist ein Mensch, und die Klasse der Menschen ist eine Unterklasse der
+% Sterblichen. Eine Regel, die der Klassenhierarchie folgt, schließt, dass
+% Sokrates sterblich ist, wie die Fassungen in Logic Script, Notation3 und
+% SPARQL 1.2 RL. Zeigt Vorlagen, eine allgemeine Regel mit einer Bedingung, deren
+% Verb am Ende steht, Fakten und eine Abfrage in Logischem Deutsch.
 % Aristoteles
 
 Die Zielsprache ist: prolog.
 
 Die Vorlagen sind:
-    *eine Person* ist ein Mensch.
-    *eine Person* ist sterblich.
+    *ein Ding* ist eine Instanz von *einer Klasse*.
+    *eine Klasse* ist eine Unterklasse von *einer Klasse*.
 
 Die Wissensbasis Beispiel enthält:
-    eine Person ist sterblich
-        wenn die Person ein Mensch ist.
-    Sokrates ist ein Mensch.
+    ein Ding ist eine Instanz von einer Oberklasse
+        wenn das Ding eine Instanz von einer Klasse ist
+        und die Klasse eine Unterklasse von der Oberklasse ist.
+    Sokrates ist eine Instanz von Mensch.
+    Mensch ist eine Unterklasse von Sterblich.
 
-Abfrage Sterblich ist: welche Person ist sterblich.
+Abfrage Sterblich ist: welches Ding ist eine Instanz von welcher Klasse.

@@ -1,12 +1,15 @@
 # Socrates in Prolog
 
-*A fact, a rule, a query and a goal check in the Prolog subset, compiled to LS.*
+*Class membership follows the subclass hierarchy, in the Prolog subset compiled to LS.*
 
 [socrates-pl.pl](https://github.com/eyereasoner/eyemind/blob/main/examples/socrates-pl.pl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/socrates-pl.pl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/socrates-pl.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/socrates-pl.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=socrates-pl)
 
 ## The question
 
-Socrates is human. Every human is mortal. Who is mortal, and is Socrates?
+Socrates is a human, and the class of humans is a subclass of the mortals.
+To which classes does Socrates belong, and is he mortal? The Logic Script,
+Notation3 and SPARQL 1.2 RL versions ask the same question with the same
+structure: one general rule follows the class hierarchy.
 
 ## Historical background
 
@@ -21,11 +24,12 @@ logic that runs.
 ## What we tell eyemind
 
 The input is [Prolog](https://eyereasoner.github.io/eyemind/PL-SPEC), a pure
-subset with set semantics. The fact `human(socrates).` states the first
-premise. The rule `mortal(Person) :- human(Person).` binds its head from
-its body, so it runs forward and derives `mortal(socrates)`. The query
-`?- mortal(Who).` asks for every `Who`, and the goal check
-`?- check(mortal(socrates)).` asks whether Socrates is mortal.
+subset with set semantics. The facts `type(socrates, human).` and
+`subclass_of(human, mortal).` state the premises. The rule
+`type(S, B) :- type(S, A), subclass_of(A, B).` binds its head from its body,
+so it runs forward and derives `type(socrates, mortal)`. The query
+`?- type(X, Y).` asks for every membership, and the goal check
+`?- check(type(socrates, mortal)).` asks whether Socrates is mortal.
 
 ## What eyemind concludes
 
@@ -34,7 +38,8 @@ check:
 
 ```text
 % Answer 1
-mortal(socrates).
+type(socrates, mortal).
+type(socrates, human).
 
 % Goal check 2
 check_result(2, true).
@@ -43,17 +48,19 @@ check_result(2, true).
 The check report holds the same answers as terms of the compiled LS program:
 
 ```js
-struct('$pl:answer', 1, ['socrates'])
+struct('$pl:answer', 1, ['socrates', 'mortal'])
+struct('$pl:answer', 1, ['socrates', 'human'])
 struct('$pl:check', 2)
 ```
 
 ## What the proof establishes
 
 The saved proof is **checked** against the compiled LS program, in which the
-rule is the forward rule `implies(human(Person), mortal(Person))` and the
-query a backward rule for `'$pl:answer'(1, [Who])`. That the compilation
+rule is the forward rule
+`implies([type(S, A), subclass_of(A, B)], type(S, B))`, as in the Logic
+Script version, and the query a backward rule for `'$pl:answer'(1, [X, Y])`. That the compilation
 reads the Prolog as intended is a matter of the compiler and its tests; the
-proof establishes the answers under the rule and fact.
+proof establishes the answers under the rule and facts.
 
 ## Try it
 

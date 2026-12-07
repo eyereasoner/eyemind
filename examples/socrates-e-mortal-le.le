@@ -1,15 +1,20 @@
-% Sócrates é mortal pela regra geral sobre os seres humanos.
+% Sócrates é um ser humano, e a classe dos humanos é uma subclasse dos mortais.
+% Uma regra que segue a hierarquia de classes conclui que Sócrates é mortal,
+% como as versões em Logic Script, Notation3 e SPARQL 1.2 RL. Mostra modelos,
+% uma regra geral, factos e uma consulta em Português Lógico.
 % Aristóteles
 
 a linguagem alvo é: prolog.
 
 os modelos são:
-    *uma pessoa* é um ser humano.
-    *uma pessoa* é mortal.
+    *uma coisa* é um tipo de *uma classe*.
+    *uma classe* é uma subclasse de *uma classe*.
 
 a base de conhecimento exemplo inclui:
-    uma pessoa é mortal
-        se a pessoa é um ser humano.
-    Sócrates é um ser humano.
+    uma coisa é um tipo de uma superclasse
+        se a coisa é um tipo de uma classe
+        e a classe é uma subclasse da superclasse.
+    Sócrates é um tipo de Humano.
+    Humano é uma subclasse de Mortal.
 
-consulta mortais é: qual pessoa é mortal.
+consulta mortais é: qual coisa é um tipo de qual classe.
