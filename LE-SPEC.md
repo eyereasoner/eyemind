@@ -75,9 +75,10 @@ rules as English that a computer runs. This specification covers the core
 that the original implementation, LE 1.0 with its
 [syntax document](https://github.com/LogicalContractsOrg/LogicalEnglish/blob/main/le_syntax.md),
 shares with [Logical English 2](https://github.com/LogicalContractsOrg/LogicalEnglish2).
-It also covers the seven languages of [Section 18](#18-languages), and two
+It also covers the seven languages of [Section 18](#18-languages), and three
 additions of eyemind: witnesses for `some` in facts and conclusions
-([Section 5](#5-facts-and-rules)) and RDF data ([Section 13](#13-rdf-data)).
+([Section 5](#5-facts-and-rules)), indefinite pronouns such as `someone`
+([Section 4](#4-sentences)) and RDF data ([Section 13](#13-rdf-data)).
 
 For the shared core, the upstream implementations decide what is correct:
 their examples that state expected answers show it. Where this specification
@@ -299,6 +300,12 @@ The tokens in a place are a term:
   also as a side of a comparison or an operand of a formula:
   `*the weight* * 2 > 7`.
 - A lone `which`, `what`, `who`, `when` or `where` introduces a variable.
+- An indefinite pronoun, `someone`, `somebody` or `something` in English,
+  introduces a variable on its own, and the same pronoun again in the clause
+  refers to it. A pronoun commits to no gender, number or noun: Portuguese
+  `alguém gosta de gatos.` says that someone, one being or more, likes cats.
+  This is an addition of eyemind; each language has its own pronouns
+  ([Section 18.3](#183-articles-variables-and-values)).
 - A phrase that names a constant of `the constants are:` is its value, unless a
   variable of the clause has that name.
 - Other words are a name, written as they are, such as `Socrates` or
@@ -330,7 +337,11 @@ variables in the order of their names, so that a rule gives a witness of its
 own to each instance. `some person likes cats.` states
 `likes(le:some('some', 'person', 1, []), 'cats')`, so `42 likes cats` does not
 follow, and an answer writes the witness as the words that introduced it:
-`some person likes cats.` The rule
+`some person likes cats.` An indefinite pronoun says the same: a variable it
+introduces in a fact or conclusion, and that no condition binds, is a witness
+whose `Noun` is empty. `someone likes cats.` states
+`likes(le:some('someone', '', 1, []), 'cats')`, and an answer writes it as
+`someone likes cats.` The rule
 
 ```text
 a person has some parent as parent
@@ -338,7 +349,8 @@ a person has some parent as parent
 ```
 
 concludes `has_as_parent(P, le:some('some', 'parent', N, [P]))` for each `P`
-that is human. In conditions and queries `some` reads as `a`. Each language
+that is human. In conditions and queries `some` reads as `a`, and a pronoun
+introduces an ordinary variable. Each language
 has its own words for `some` ([Section 18.3](#183-articles-variables-and-values)).
 LE2 reads `some` in a fact or a conclusion as it reads `a`, for each value,
 warns about every fact that has a variable, and recommends not writing `some`
@@ -945,16 +957,18 @@ Template additions such as synonyms and opposites follow a semicolon.
 ### 18.3 Articles, variables and values
 
 An indefinite article introduces a named variable phrase, a definite article
-refers back to it, and a question word asks for a value. The words for *some*
-introduce a witness in a fact or rule conclusion when no condition binds that
-variable, and answers write the witness with the original wording
-([Section 5](#5-facts-and-rules)).
+refers back to it, and a question word asks for a value. The words for *some*,
+and the indefinite pronouns, introduce a witness in a fact or rule conclusion
+when no condition binds that variable, and answers write the witness with the
+original wording ([Section 5](#5-facts-and-rules)). A pronoun stands without a
+noun, and commits to no gender or number, as in `alguém gosta de gatos.`
 
 | Use | English | Nederlands | Português | Español | Français | Italiano | Deutsch |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Introduce a variable | `a`, `an` | `een` | `um`, `uma`, `uns`, `umas` | `un`, `una`, `unos`, `unas` | `un`, `une` | `un`, `una`, `uno`, `un'` | `ein`, `eine`, `einen`, `einem`, `einer`, `eines` |
 | Refer to a variable | `the` | `de`, `het` | `o`, `a`, `os`, `as` | `el`, `la`, `los`, `las` | `le`, `la`, `les`, `l'` | `il`, `lo`, `la`, `i`, `gli`, `le`, `l'` | `der`, `die`, `das`, `den`, `dem`, `des` |
-| Existential witness | `some` | `enig`, `enige` | `algum`, `alguma` | `algún`, `alguna` | `quelque` | `qualche` | `irgendein`, `irgendeine`, `einige` |
+| Existential witness | `some` | `enig`, `enige` | `algum`, `alguma`, `alguns`, `algumas` | `algún`, `alguna`, `algunos`, `algunas` | `quelque`, `quelques` | `qualche`, `alcuni`, `alcune` | `irgendein`, `irgendeine`, `irgendeinen`, `irgendeinem`, `irgendeiner`, `irgendeines`, `einige`, `einigen` |
+| Indefinite pronoun | `someone`, `somebody`, `something` | `iemand`, `iets` | `alguém`, `algo` | `alguien`, `algo` | `quelqu'un`, `quelqu'une` | `qualcuno`, `qualcuna`, `qualcosa` | `jemand`, `etwas` |
 | Each | `each` | `elk`, `elke` | `cada` | `cada` | `chaque` | `ogni`, `ciascun`, `ciascuna` | `jeder`, `jede`, `jedes`, `jeden`, `jedem` |
 | Which | `which` | `welk`, `welke` | `qual`, `quais` | `cuál`, `cuáles`, `qué` | `quel`, `quelle`, `quels`, `quelles` | `quale`, `quali` | `welcher`, `welche`, `welches`, `welchen`, `welchem` |
 | Who | `who` | `wie` | `quem` | `quién` | `qui` | `chi` | `wer` |
@@ -1248,6 +1262,7 @@ een zin waarvoor de compiler geen sjabloon vindt.
 | `een dossier D`, daarna `D` | Geeft de variabele een naam die ook op zichzelf bruikbaar is. Een losse hoofdletter, eventueel met cijfers, kan zelf een variabele zijn in een regel of vraag. |
 | `*een dossier*`, daarna `*het dossier*` | Schrijft een variabele expliciet met asterisken. De vorm werkt overal waar een waarde past, ook in een vergelijking of formule, zoals `*de score* * 2 > 5`. |
 | `enig persoon`, `enige score` | In een feit of in de conclusie van een regel: er bestaat er een. Een variabele die geen voorwaarde bindt, wordt een eigen getuige, en een antwoord schrijft die met dezelfde woorden, zoals `enig persoon houdt van katten.` |
+| `iemand`, `iets` | Een onbepaald voornaamwoord: een variabele zonder zelfstandig naamwoord. In een feit of conclusie is het een getuige, zoals bij `enig`: `iemand houdt van katten.` |
 | `wat`, `wie`, `wanneer`, `waar`, `welk`, `welke` | Introduceert op zichzelf een variabele. |
 | `loopafstand`, `"gebruik van vervoer"` | Een naam of tekst. Aanhalingstekens maken de hele inhoud één waarde. |
 | `4`, `-2`, `3.5`, `1e3` | Een geheel getal, een exact decimaal getal of een drijvendekommagetal. |

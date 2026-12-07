@@ -241,8 +241,11 @@ the knowledge base demo includes:
 `some person likes cats.`, and Ann has a parent of her own,
 `Ann has some parent as parent.`, without Ann having Bob or anyone else as
 parent. The answers check like any other. Each language has its word for
-*some*: `enig` or `enige`, `algum` or `alguma`, `algún` or `alguna`,
-`quelque`, `qualche`, and `irgendein`, `irgendeine` or `einige`. Logical
+*some*, such as `enig`, `algum`, `algún`, `quelque`, `qualche` and
+`irgendein`, and its pronouns that need no noun and commit to no gender:
+`someone likes cats.`, `iemand houdt van katten.`, `alguém gosta de gatos.`,
+`alguien quiere gatos.`, `quelqu'un aime les chats.`, `qualcuno ama i gatti.`
+and `jemand mag Katzen.` each state one witness. Logical
 English 2 reads `some` in a fact as it reads `a`, warns about every fact with a
 variable, and recommends naming the individual instead
 ([LE2 language reference, 6.3](https://le2.logicalcontracts.com/docs/user/reference/language#63-a-variable-in-a-fact-each-not-one)). eyemind departs from it there, as

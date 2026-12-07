@@ -289,6 +289,8 @@ class Writer {
     const wording = this.wording.get(name);
     // A variable named by an id, such as T, is written as its id.
     if (wording?.id) return wording.id;
+    // A pronoun is written as the source writes it, each time: alguém.
+    if (wording?.pronoun) return wording.noun;
     if (name && ID.test(name)) return name;
     const words = wording?.noun ?? (name && !name.startsWith('_') && !name.endsWith('_')
       ? name.replace(/([a-z0-9])([A-Z])/g, '$1 $2').toLowerCase() : noun ?? (this.dutch ? 'zaak' : 'something'));

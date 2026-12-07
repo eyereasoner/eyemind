@@ -33,9 +33,12 @@ const vocabulary = {
   not: ["não é o caso que|não se verifica que", "no es el caso que|no se cumple que", "il n'est pas vrai que|il est faux que|il est exclu que", "non è il caso che|non risulta che", "es ist nicht der Fall dass|ist es nicht der Fall dass|es nicht der Fall ist dass|es trifft nicht zu dass|trifft es nicht zu dass|es nicht zutrifft dass|es gilt nicht mehr dass|gilt nicht mehr dass|es gilt nicht dass|gilt nicht dass|nicht gilt dass|nicht der Fall dass"],
   forAll: ["para todos os casos em que", "para todos los casos en que", "pour tous les cas où|dans tous les cas où", "per tutti i casi in cui", "für alle Fälle in denen|in allen Fällen in denen|immer wenn"],
   consequence: ["é o caso que|verifica-se que", "es el caso que|se cumple que", "il est avéré que", "è il caso che|risulta che", "ist es der Fall dass|es ist der Fall dass|es der Fall ist dass|gilt dass"],
-  articles: ["um|uma|o|a|os|as|uns|umas|algum|alguma", "un|una|el|la|los|las|unos|unas|algún|alguna", "un|une|le|la|les|quelque", "un|una|uno|il|lo|la|i|gli|le|qualche", "ein|eine|einen|einem|einer|eines|der|die|das|den|dem|des|einige|irgendein|irgendeine"],
+  articles: ["um|uma|o|a|os|as|uns|umas|algum|alguma|alguns|algumas", "un|una|el|la|los|las|unos|unas|algún|alguna|algunos|algunas", "un|une|le|la|les|quelque|quelques", "un|una|uno|il|lo|la|i|gli|le|qualche|alcuni|alcune", "ein|eine|einen|einem|einer|eines|der|die|das|den|dem|des|einige|einigen|irgendein|irgendeine|irgendeinen|irgendeinem|irgendeiner|irgendeines"],
   definite: ["o|a|os|as", "el|la|los|las", "le|la|les", "il|lo|la|i|gli|le", "der|die|das|den|dem|des"],
-  some: ["algum|alguma", "algún|alguna", "quelque", "qualche", "irgendein|irgendeine|einige"],
+  some: ["algum|alguma|alguns|algumas", "algún|alguna|algunos|algunas", "quelque|quelques", "qualche|alcuni|alcune", "irgendein|irgendeine|irgendeinen|irgendeinem|irgendeiner|irgendeines|einige|einigen"],
+  // Indefinite pronouns stand for some person or thing on their own, without
+  // committing to a gender: alguém gosta de gatos.
+  pronouns: ["alguém|algo", "alguien|algo", "quelqu'un|quelqu'une", "qualcuno|qualcuna|qualcosa", "jemand|etwas"],
   each: ["cada", "cada", "chaque", "ogni|ciascun|ciascuna", "jeder|jede|jedes|jeden|jedem"],
   which: ["qual|quais", "cuál|cuáles|qué", "quel|quelle|quels|quelles", "quale|quali", "welcher|welche|welches|welchen|welchem|was für ein|was für eine"],
   who: ["quem", "quién", "qui", "chi", "wer"],

@@ -268,4 +268,30 @@ Abfrage r ist: Ben spielt an welchem Datum.`;
       assert.equal(checkProof(loaded.program, result.proof).valid, true);
     }
   },
+
+  'an indefinite pronoun in each language introduces a variable and in a fact one witness'() {
+    // The pronoun stands without a noun and commits to no gender: alguém gosta de gatos.
+    const documents = [
+      ['the target language is: prolog.\nthe templates are:\n    *a person* likes *a thing*.\n    *a person* is happy.\nthe knowledge base cats includes:\n    someone likes cats.\n    someone is happy if someone likes cats.\nquery v is: who is happy.\nquery w is: 42 likes cats.',
+        '% query v\nsomeone is happy.\n\n% query w\n% no answers\n'],
+      ['de doeltaal is: prolog.\nde sjablonen zijn:\n    *een persoon* houdt van *een ding*.\nde kennisbank katten bevat:\n    iemand houdt van katten.\n    iets houdt van muizen.\nvraag v is: wie houdt van welk ding.\nvraag w is: 42 houdt van katten.',
+        '% vraag v\niemand houdt van katten.\niets houdt van muizen.\n\n% vraag w\n% geen antwoorden\n'],
+      ['a linguagem alvo é: prolog.\nos modelos são:\n    *uma pessoa* gosta de *uma coisa*.\na base de conhecimento gatos inclui:\n    alguém gosta de gatos.\n    alguns gatos gosta de peixe.\nconsulta v é: quem gosta de qual coisa.\nconsulta w é: 42 gosta de gatos.',
+        '% consulta v\nalguém gosta de gatos.\nalguns gatos gosta de peixe.\n\n% consulta w\n% sem respostas\n'],
+      ['el lenguaje objetivo es: prolog.\nlas plantillas son:\n    *una persona* quiere *una cosa*.\nla base de conocimiento gatos incluye:\n    alguien quiere gatos.\nconsulta v es: quién quiere qué cosa.\nconsulta w es: 42 quiere gatos.',
+        '% consulta v\nalguien quiere gatos.\n\n% consulta w\n% sin respuestas\n'],
+      ["la langue cible est: prolog.\nles modèles sont:\n    *une personne* aime *une chose*.\nla base de connaissances chats comprend:\n    quelqu'un aime les chats.\nrequête v est: qui aime quelle chose.\nrequête w est: 42 aime les chats.",
+        "% requête v\nquelqu'un aime les chats.\n\n% requête w\n% aucune réponse\n"],
+      ['il linguaggio obiettivo è: prolog.\ni modelli sono:\n    *una persona* ama *una cosa*.\nla base di conoscenza gatti include:\n    qualcuno ama i gatti.\ninterrogazione v è: chi ama quale cosa.\ninterrogazione w è: 42 ama i gatti.',
+        '% interrogazione v\nqualcuno ama i gatti.\n\n% interrogazione w\n% nessuna risposta\n'],
+      ['Die Zielsprache ist: prolog.\nDie Vorlagen sind:\n    *eine Person* mag *ein Ding*.\nDie Wissensbasis Katzen enthält:\n    jemand mag Katzen.\nAbfrage v ist: wer mag welches Ding.\nAbfrage w ist: 42 mag Katzen.',
+        '% Abfrage v\njemand mag Katzen.\n\n% Abfrage w\n% keine Antworten\n'],
+    ];
+    for (const [source, expected] of documents) {
+      const loaded = compileLe([[source, 'cats.le']]);
+      const result = run(loaded.program, { proof: true });
+      assert.equal(writeLe(result, loaded), expected);
+      assert.equal(checkProof(loaded.program, result.proof).valid, true);
+    }
+  },
 };

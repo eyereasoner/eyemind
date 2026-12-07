@@ -34,6 +34,8 @@ const SCENARIO = 'le:scenario', ANSWER = 'le:answer';
 const INTRODUCING = new Set(['a', 'an', 'some', 'each', 'which']);
 const LN_INTRODUCING = new Set(['een', 'enig', 'enige', 'elk', 'elke', 'welk', 'welke']);
 const DEFINITE = ['the'], LN_DEFINITE = ['de', 'het'];
+// Indefinite pronouns, which stand for some person or thing on their own.
+const PRONOUNS = ['someone', 'somebody', 'something'], LN_PRONOUNS = ['iemand', 'iets'];
 const NEGATION = ['it', 'is', 'not', 'the', 'case', 'that'];
 const LN_NEGATION = ['het', 'is', 'niet', 'zo', 'dat'];
 const OPERATORS = new Set(['+', '-', '*', '/', '//', 'mod']);
@@ -549,7 +551,8 @@ class Compiler {
     this.locale = locale;
     this.introducing = locale?.introducing ?? (dutch ? LN_INTRODUCING : INTRODUCING);
     this.definite = locale?.definite ?? (dutch ? LN_DEFINITE : DEFINITE);
-    this.existential = new Set(locale?.words.some.flat() ?? (dutch ? ['enig', 'enige'] : ['some']));
+    this.pronouns = locale?.words.pronouns.flat() ?? (dutch ? LN_PRONOUNS : PRONOUNS);
+    this.existential = new Set([...locale?.words.some.flat() ?? (dutch ? ['enig', 'enige'] : ['some']), ...this.pronouns]);
     this.negation = dutch ? LN_NEGATION : NEGATION;
     this.universal = dutch ? ['voor', 'alle', 'gevallen', 'waarin'] : ['for', 'all', 'cases', 'in', 'which'];
     this.consequence = dutch ? ['geldt', 'dat'] : ['it', 'is', 'the', 'case', 'that'];
@@ -630,8 +633,9 @@ class Compiler {
     if (!existential.size) return args;
     const others = [...own, ...bound].filter((v, i, all) => !existential.has(v) && all.indexOf(v) === i)
       .sort((a, b) => a.name.localeCompare(b.name));
-    const map = new Map([...existential].map(([v, { article, noun }]) =>
-      [v, new Struct('le:some', [article, noun, BigInt(++this.witnessed.n), listFromItems(others)])]));
+    // A pronoun's witness has no noun: alguém, not alguém alguém.
+    const map = new Map([...existential].map(([v, { article, noun, pronoun }]) =>
+      [v, new Struct('le:some', [article, pronoun ? '' : noun, BigInt(++this.witnessed.n), listFromItems(others)])]));
     return args.map((arg) => substitute(arg, map));
   }
 
@@ -681,6 +685,14 @@ class Compiler {
     }
     if (!tokens.every((t) => t.kind === 'word' || t.kind === 'number' || t.text === '&') && !bracketedName(tokens)) {
       return tokens.some((t) => t.kind === 'value') ? this.call(tokens, scope) : null;
+    }
+    // An indefinite pronoun, such as someone or alguém, introduces a variable
+    // on its own, and the same pronoun again in the clause refers to it.
+    if (tokens.length === 1 && isWord(first, ...this.pronouns)) {
+      const variable = scope.introduce([first], lower(first));
+      const wording = scope.variableWording?.get(variable);
+      if (wording) wording.pronoun = true;
+      return this.mark(scope, variable, this.offset(tokens), 1);
     }
     // A lone which, what, who, when or where asks for a value.
     if (tokens.length === 1 && isWord(first, ...this.questions)) {
@@ -2779,7 +2791,7 @@ export function leValue(term, templates) {
     if (term.name === 'iri' && term.args.length === 1 && typeof term.args[0] === 'string') return leIri(term.args[0], templates.prefixes ?? {});
     // A witness reads as the phrase that introduced it, "some person", and
     // an RDF blank node as the label it has in its document, _:p.
-    if (term.name === 'le:some' && term.args.length === 4) return `${term.args[0]} ${term.args[1]}`;
+    if (term.name === 'le:some' && term.args.length === 4) return term.args[1] ? `${term.args[0]} ${term.args[1]}` : `${term.args[0]}`;
     if (term.name === 'bnode' && term.args.length === 2 && typeof term.args[1] === 'string') return `_:${term.args[1]}`;
     if (term.name === 'date' && term.args.length === 3 && term.args.every((a) => typeof a === 'bigint')) {
       const [y, m, d] = term.args.map(String);

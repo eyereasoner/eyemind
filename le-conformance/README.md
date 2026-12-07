@@ -26,7 +26,7 @@ its own runner and manifest.
 | File | Reference | Cases | What it tests |
 | --- | --- | ---: | --- |
 | [01-documents.js](https://github.com/eyereasoner/eyemind/blob/main/le-conformance/01-documents.js) | LE-SPEC.2, LE-SPEC.3, LE-SPEC.4, LE-SPEC.17, LE-SPEC.13, LE-SPEC.13.1 | 29 | Document sections, resources, template matching, variables, names, RDF data and rejected syntax |
-| [02-rules.js](https://github.com/eyereasoner/eyemind/blob/main/le-conformance/02-rules.js) | LE-SPEC.5, LE-SPEC.6, LE-SPEC.7, LE-SPEC.8, LE-SPEC.14 | 26 | Rule grouping, ontologies, recursion, tabling, functions, negation, source scopes, Prolog and Prolog resources |
+| [02-rules.js](https://github.com/eyereasoner/eyemind/blob/main/le-conformance/02-rules.js) | LE-SPEC.5, LE-SPEC.6, LE-SPEC.7, LE-SPEC.8, LE-SPEC.14, LE-SPEC.4 | 27 | Rule grouping, ontologies, recursion, tabling, functions, negation, source scopes, Prolog and Prolog resources |
 | [03-values.js](https://github.com/eyereasoner/eyemind/blob/main/le-conformance/03-values.js) | LE-SPEC.5, LE-SPEC.9 | 22 | Aggregates, exact arithmetic, comparisons, dates and lists |
 | [04-scenarios.js](https://github.com/eyereasoner/eyemind/blob/main/le-conformance/04-scenarios.js) | LE-SPEC.10, LE-SPEC.11, LE-SPEC.12, LE-SPEC.15 | 12 | Scenario isolation, expected answers, assumptions, constraints and minimal changes |
 | [05-proof-and-explanations.js](https://github.com/eyereasoner/eyemind/blob/main/le-conformance/05-proof-and-explanations.js) | LE-SPEC.14, LE-SPEC.15, LE-SPEC.16 | 10 | Answer formats, checking proofs against LE inputs and explaining answers |

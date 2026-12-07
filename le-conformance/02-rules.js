@@ -36,6 +36,29 @@ conformance("LE: some in a fact states one witness, not every value", [
   ]),
 ])
 
+conformance("LE: an indefinite pronoun in a fact states one witness and needs no noun", [
+  spec("LE-SPEC.4, LE-SPEC.5"),
+  args("program.le"),
+  file("program.le", [
+    "the templates are:",
+    "    *a person* likes *a thing*.",
+    "    *a person* is happy.",
+    "the knowledge base demo includes:",
+    "someone likes cats.",
+    "a person is happy if the person likes cats.",
+    "query q is: 42 likes cats.",
+    "query w is: who is happy.",
+  ]),
+  stderr("empty"),
+  stdout([
+    "% query q",
+    "% no answers",
+    "",
+    "% query w",
+    "someone is happy.",
+  ]),
+])
+
 conformance("LE: some in a rule conclusion gives each instance its own witness", [
   spec("LE-SPEC.5"),
   args("program.le"),

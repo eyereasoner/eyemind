@@ -6,7 +6,7 @@
   },
   {
     "file": "02-rules.js",
-    "spec": "LE-SPEC.5, LE-SPEC.6, LE-SPEC.7, LE-SPEC.8, LE-SPEC.14",
+    "spec": "LE-SPEC.5, LE-SPEC.6, LE-SPEC.7, LE-SPEC.8, LE-SPEC.14, LE-SPEC.4",
     "topic": "Rule grouping, ontologies, recursion, tabling, functions, negation, source scopes and Prolog"
   },
   {
