@@ -1491,3 +1491,22 @@ conformance("an answer keeps a call bracket attached to its function name", [
   stderr("empty"),
   stdout(["% query q","the computation of add(2, 3) gives 5."]),
 ])
+
+conformance("an answer keeps a number attached to its minus sign", [
+  spec("LE-SPEC.15"),
+  args("program.le"),
+  file("program.le", [
+    "the templates are: *a number* gives *a result*.",
+    "the knowledge base test includes: a number gives a result if the result = the number - 2.",
+    "query q is: -7 gives which result.",
+    "query r is: - 7 gives which result.",
+  ]),
+  stderr("empty"),
+  stdout([
+    "% query q",
+    "-7 gives -9.",
+    "",
+    "% query r",
+    "- 7 gives -9.",
+  ]),
+])

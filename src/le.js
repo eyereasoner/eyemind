@@ -208,7 +208,10 @@ function tokenize(text, file, prefixed = false, dutch = false, locale = null) {
       // A full stop ends a sentence when white space or the end follows it.
       if (symbol === '.' && (pos + 1 === text.length || /\s/.test(text[pos + 1]))) token.kind = 'stop';
     }
-    const attached = c === '(' && pos > 0 && !/\s/.test(text[pos - 1]) || tokens.at(-1)?.elision && !/\s/.test(text[pos - 1]);
+    // A bracket written against its word, a word after an elision and a number
+    // written against its minus sign stay together when an answer repeats them.
+    const attached = c === '(' && pos > 0 && !/\s/.test(text[pos - 1]) || tokens.at(-1)?.elision && !/\s/.test(text[pos - 1]) ||
+      token.kind === 'number' && tokens.at(-1)?.text === '-' && text[pos - 1] === '-';
     const contraction = token.kind === 'word' && locale?.contractions[lower(token)];
     if (contraction) {
       const [preposition, article] = contraction.split(' ');

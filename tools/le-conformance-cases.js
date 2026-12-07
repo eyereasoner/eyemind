@@ -168,6 +168,12 @@ add(comparisons, '15', 'an answer keeps a call bracket attached to its function 
   'the knowledge base test includes: the computation of add(A, B) gives R if R = A + B.',
   'query q is: the computation of add(2, 3) gives which result.',
 ], ['% query q', 'the computation of add(2, 3) gives 5.']);
+add(comparisons, '15', 'an answer keeps a number attached to its minus sign', [
+  'the templates are: *a number* gives *a result*.',
+  'the knowledge base test includes: a number gives a result if the result = the number - 2.',
+  'query q is: -7 gives which result.',
+  'query r is: - 7 gives which result.',
+], ['% query q', '-7 gives -9.', '', '% query r', '- 7 gives -9.']);
 
 const dates = '09-calendar.js';
 const datePairs = [

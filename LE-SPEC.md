@@ -768,7 +768,9 @@ written as that value; an open variable is written `_`, as LE writes it. A date
 is written `YYYY-MM-DD`, a list in brackets, an RDF blank node of the data as
 `_:` and the label it has in its document, as in `_:p likes ex:cats.`, and a
 sentence term through its template. An opening parenthesis attached to its preceding word in the query
-stays attached in the answer, as in `the computation of add(2, 3) gives 5`.
+stays attached in the answer, as in `the computation of add(2, 3) gives 5`, and
+so does a number written against its minus sign, as in `-7 gives -9`; a minus
+with space around it keeps that space.
 
 ```text
 % query one with scenario alice
