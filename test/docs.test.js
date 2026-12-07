@@ -151,21 +151,22 @@ export const tests = {
 
   'the language reference tables give runnable syntax in all twelve languages'() {
     const all = document('LE-SPEC.md').split('## 18. Languages\n')[1].split('## 19. Conformance\n')[0];
-    const [main, more] = all.split('### 18.10 ');
-    const openers = [...main.matchAll(/^\| [^|]+ \| `([^`]+: prolog\.)` \|$/gm)].map(([, opener]) => opener);
+    const openers = [...all.matchAll(/^\| [^|]+ \| `([^`]+: prolog\.)` \|$/gm)].map(([, opener]) => opener);
     assert.deepEqual(openers.map(leLanguage), ['en', 'nl', ...Object.keys(leLanguages)]);
-    // Sections 18.1 to 18.9 have a column for each of the first seven
-    // languages, and Section 18.10 one for each of the other five.
-    for (const [text, languages, first] of [
-      [main, ['English', 'Nederlands', 'Português', 'Español', 'Français', 'Italiano', 'Deutsch'], 0],
-      [more, ['Svenska', 'Dansk', 'Norsk', 'Ελληνικά', 'Polski'], 7],
-    ]) {
-      for (const [, headings] of text.matchAll(/^\| [^|]+ \|(.+)\|\n\| ---/gm)) {
-        const columns = headings.split('|').map((column) => column.trim());
-        if (columns[0] !== 'Opening sentence') assert.deepEqual(columns, languages);
-      }
+    // Each table of Sections 18.1 to 18.8 has a column for each of the first
+    // seven languages, and a twin below it one for each of the other five.
+    const tables = [...all.matchAll(/^\| [^|]+ \|(.+)\|\n\| ---.*\n((?:\|.*\|\n)*)/gm)]
+      .map(([, headings, rows]) => ({ columns: headings.split('|').map((column) => column.trim()), rows: rows.split('\n') }));
+    const groups = [['English', 'Nederlands', 'Português', 'Español', 'Français', 'Italiano', 'Deutsch'], ['Svenska', 'Dansk', 'Norsk', 'Ελληνικά', 'Polski']];
+    for (const { columns } of tables) {
+      if (columns[0] !== 'Opening sentence') assert.ok(groups.some((group) => group.join() === columns.join()), columns.join());
+    }
+    assert.equal(tables.filter(({ columns }) => columns.join() === groups[0].join()).length,
+      tables.filter(({ columns }) => columns.join() === groups[1].join()).length);
+    for (const [languages, first] of [[groups[0], 0], [groups[1], 7]]) {
+      const own = tables.filter(({ columns }) => columns.join() === languages.join());
       const spellings = (name, i) => {
-        const line = text.split('\n').find((line) => line.startsWith(`| ${name} | `));
+        const line = own.flatMap(({ rows }) => rows).find((line) => line.startsWith(`| ${name} | `));
         return [...line.split('|')[i + 2].matchAll(/`([^`]+)`/g)].map(([, spelling]) => spelling);
       };
       for (const [i] of languages.entries()) {

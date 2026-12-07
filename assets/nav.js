@@ -14,3 +14,14 @@ const fit = (menu) => {
 for (const menu of menus) menu.addEventListener('toggle', () => { if (menu.open) { close(menu); fit(menu); } });
 document.addEventListener('click', (event) => { if (!event.target.closest('.nav-menu')) close(); });
 document.addEventListener('keydown', (event) => { if (event.key === 'Escape') close(); });
+
+// A table of three or more columns can show each row as a card on a phone;
+// each cell carries its column's heading for the card to show.
+for (const table of document.querySelectorAll('article table')) {
+  const headings = [...table.querySelectorAll('thead th')].map((cell) => cell.textContent.trim());
+  if (headings.length < 3) continue;
+  table.classList.add('cards');
+  for (const row of table.querySelectorAll('tbody tr')) {
+    [...row.cells].forEach((cell, i) => { cell.dataset.label = headings[i] ?? ''; });
+  }
+}

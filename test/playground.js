@@ -112,6 +112,36 @@ export const tests = [
     assert.equal(await evaluate("document.getElementById('inline-template').innerText"), template);
     assert.equal(await evaluate("document.getElementById('template-block').innerText"), block);
   }],
+  ['documentation tables fit the page on desktop and show their rows as cards on a phone', async (page, base) => {
+    const { command, evaluate } = page, p = driver(page);
+    // The widest table of the Logical English reference, as GitHub Pages renders it.
+    const spec = readFileSync(new URL('../LE-SPEC.md', import.meta.url), 'utf8');
+    const rows = spec.split('### 18.7 ')[1].split('\n\n').find((part) => part.startsWith('| Use | English')).split('\n');
+    const cells = (row) => row.split('|').slice(1, -1).map((cell) => cell.trim()
+      .replaceAll('&', '&amp;').replaceAll('<', '&lt;').replace(/`([^`]+)`/g, '<code>$1</code>'));
+    const table = `<table><thead><tr>${cells(rows[0]).map((cell) => `<th>${cell}</th>`).join('')}</tr></thead><tbody>${
+      rows.slice(2).map((row) => `<tr>${cells(row).map((cell) => `<td>${cell}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+    for (const [width, mobile] of [[1280, false], [390, true]]) {
+      await p.open(base, width, mobile);
+      const { frameTree } = await command('Page.getFrameTree');
+      await command('Page.setDocumentContent', { frameId: frameTree.frame.id, html: `<!doctype html>
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="${new URL('../assets/docs.css', base)}">
+        <main class="documentation"><article>${table}</article></main>` });
+      // A script of the content does not run; the layout's nav.js is loaded as the page loads it.
+      await evaluate(`import(${JSON.stringify(String(new URL('../assets/nav.js', base)))})`);
+      await p.until("document.styleSheets.length === 1 && document.querySelector('table.cards')", 'the documentation table');
+      const layout = await evaluate(`(() => {
+        const table = document.querySelector('article table'), cell = table.querySelector('tbody td:nth-child(3)');
+        return { page: document.documentElement.scrollWidth, table: table.getBoundingClientRect().width,
+          article: document.querySelector('article').clientWidth, display: getComputedStyle(table).display, label: cell.dataset.label };
+      })()`);
+      assert.ok(layout.page <= width, `${width}: the page scrolls sideways`);
+      assert.ok(layout.table <= layout.article + 1, `${width}: the table is wider than the article`);
+      assert.equal(layout.label, 'Nederlands');
+      assert.equal(layout.display, mobile ? 'block' : 'table');
+    }
+  }],
   ['the example contents jump to visible topics on desktop and phone', async (page, base) => {
     const { command, evaluate } = page, p = driver(page);
     for (const [width, mobile] of [[1280, false], [390, true]]) {
