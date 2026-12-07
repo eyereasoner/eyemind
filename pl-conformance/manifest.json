@@ -38,5 +38,10 @@
     "file": "08-rejected-iso.js",
     "spec": "PL-SPEC.7, PL-SPEC.13",
     "topic": "Arithmetic and other errors ISO requires, and unsupported input"
+  },
+  {
+    "file": "09-extensions.js",
+    "spec": "PL-SPEC.5.2, PL-SPEC.5.3, PL-SPEC.6.1, PL-SPEC.8, PL-SPEC.9.1",
+    "topic": "Disjunction, grammar rules, library predicates, forall, findall, bagof and setof"
   }
 ]

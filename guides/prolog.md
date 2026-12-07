@@ -1,6 +1,6 @@
 # Prolog with checked proofs
 
-*Updated 6 December 2026*
+*Updated 7 December 2026*
 
 ![Quill hands Mind a Prolog card that asks who is mortal. Mind sends Checker a JavaScript proof, and Checker stamps it checked.](../assets/guides/prolog/01-prolog.svg)
 
@@ -75,12 +75,19 @@ eyemind reads a pure subset of Prolog whose relations and answers are sets.
 If two derivations reach the same answer, it appears once, and the order of
 the clauses does not change what is true. Rules can take apart lists and
 records, compute with exact integers, test what is absent from a completed
-relation with `\+`, and count, sum or collect the answers they find. Rules
+relation with `\+` or `forall/2`, and count, sum or collect the answers they
+find with `aggregate_all/3`, `findall/3`, `bagof/3` or `setof/3`. A body can
+branch with `;`, grammar rules read lists with `-->` and `phrase/2`, and a
+library supplies `append/3`, `member/2`, `length/2`, `between/3`, `sort/2`
+and other pure list and atom predicates to programs that do not define them.
+Cut, if-then-else and `assert/1` stay out, because their answers depend on
+the order of a search. Rules
 whose variables are all bound by their bodies run forward; other rules run
 backward on demand, and recursive ones run forward behind the demand that
 asks for them. Logical English documents can include a `.pl` file as a
 resource, so a sentence rule can call predicates already written in Prolog.
 [Aggregates](https://eyereasoner.github.io/eyemind/PL-SPEC#9-aggregates) ·
+[Library predicates](https://eyereasoner.github.io/eyemind/PL-SPEC#61-library-predicates) ·
 [Compilation to LS](https://eyereasoner.github.io/eyemind/PL-SPEC#12-compilation-to-ls) ·
 [Embedded Prolog in Logical English](https://eyereasoner.github.io/eyemind/LE-SPEC#8-embedded-prolog)
 

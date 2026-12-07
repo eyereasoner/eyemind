@@ -28,10 +28,13 @@ Related specifications: [Logic Script](https://eyereasoner.github.io/eyemind/LS-
 - [5. Clauses and Goals](#5-clauses-and-goals)
   - [5.1 Binding modes](#51-binding-modes)
   - [5.2 Evaluation](#52-evaluation)
+  - [5.3 Grammar rules](#53-grammar-rules)
 - [6. Built-in Predicates](#6-built-in-predicates)
+  - [6.1 Library predicates](#61-library-predicates)
 - [7. Arithmetic](#7-arithmetic)
 - [8. Negation](#8-negation)
 - [9. Aggregates](#9-aggregates)
+  - [9.1 findall, bagof and setof](#91-findall-bagof-and-setof)
 - [10. Witnesses](#10-witnesses)
 - [11. Requests](#11-requests)
   - [11.1 Output](#111-output)
@@ -50,8 +53,11 @@ Related specifications: [Logic Script](https://eyereasoner.github.io/eyemind/LS-
 This specification defines the Prolog texts a processor accepts, the meaning
 of their facts, rules and requests, their compilation to an LS program, and
 the document that reports their answers. The subset has facts and rules over
-structural terms and lists, exact arithmetic, stratified negation, aggregates,
-fresh witnesses, and requests that ask queries and check goals.
+structural terms and lists, disjunction, exact arithmetic, stratified
+negation, aggregates with `findall/3`, `bagof/3` and `setof/3`, grammar rules,
+a library of list and atom predicates, fresh witnesses, and requests that ask
+queries and check goals. Each of these keeps set semantics: no answer depends
+on the order of clauses or on the order in which a search finds solutions.
 
 [ISO/IEC 13211-1:1995](https://www.iso.org/standard/21413.html), with
 Technical Corrigenda 1:2007, 2:2012 and 3:2017, defines the notation and the
@@ -99,6 +105,8 @@ and blocks marked `text` show output.
   the bindings those calls supply ([Section 5.2](#52-evaluation)).
 - **Group** and **producer**: the variables an aggregate groups by, and the
   goal whose solutions it collects ([Section 9](#9-aggregates)).
+- **Library predicate**: a predicate of [Section 6.1](#61-library-predicates),
+  available to a program that does not define it.
 - **Witness**: the new value `fresh/1` gives a variable
   ([Section 10](#10-witnesses)).
 - **Request**: a query, which asks for answers, or a goal check, which asks
@@ -117,6 +125,7 @@ followed by layout, a comment or the end of the text:
 | Fact | `Head.` with a ground head |
 | Unit clause | `Head.` with a variable in its head |
 | Rule | `Head :- Goal1, ..., GoalN.` |
+| Grammar rule | `Head --> Body.` ([Section 5.3](#53-grammar-rules)) |
 | Request | `?- Goals.`, `?- why.`, `?- why(Goals).`, `?- check.`, `?- check(Goals).` |
 | Directive | `:- table Name/Arity, ... .` |
 
@@ -183,9 +192,11 @@ loosest binding to the tightest:
 
 | Priority | Type | Operators |
 | --- | --- | --- |
-| 1200 | `xfx` | `:-` |
+| 1200 | `xfx` | `:-`, `-->` |
 | 1200 | `fx` | `:-`, `?-` |
 | 1150 | `fx` | `table` |
+| 1100 | `xfy` | `;` |
+| 1050 | `xfy` | `->` |
 | 1000 | `xfy` | `,` |
 | 900 | `fy` | `\+` |
 | 700 | `xfx` | `=`, `\=`, `is`, `<`, `=<`, `>`, `>=`, `=:=`, `=\=`, `@<`, `@=<`, `@>`, `@>=`, `=..` |
@@ -210,13 +221,15 @@ A name directly followed by `(`, without layout, starts a compound:
 `point(2, 3)`, `'+'(1, 2)`, `-(3)`. `xor`, `is`, `div`, `rem` and `mod` are
 names that act as infix operators.
 
-The operators of priority 700, `\+`, `:-` and `?-` build goals, not data:
+The operators of priority 700, `\+`, `;`, `->`, `:-`, `-->` and `?-`, and
+curly terms `{...}`, build goals, not data:
 `p(X = Y)` is an error, while `p('='(X, Y))` is the term. The arithmetic
 operators build ordinary compounds: `p(1 + 2)` has the argument `'+'(1, 2)`,
 which is evaluated only where arithmetic is.
 
-Cut `!`, disjunction `;`, if-then-else, curly terms `{...}` and operator
-declarations are not supported, and using them is an error.
+Cut `!`, if-then-else and operator declarations are not supported, and using
+them is an error. `->` is read only to report if-then-else, and a curly term
+is a goal only in the body of a grammar rule.
 
 ## 4. Terms
 
@@ -261,8 +274,13 @@ defines `call/1`, and `fail` is an ordinary predicate too.
 | `true`, `false` | Succeeds; fails |
 | `Left Op Right` | A built-in comparison or unification ([Section 6](#6-built-in-predicates)) |
 | A built-in call, such as `string_length(S, N)` | A built-in predicate ([Section 6](#6-built-in-predicates)) |
-| `\+ Goal` | Negation of one goal ([Section 8](#8-negation)) |
+| `(Goals1 ; Goals2)` | Disjunction: a solution of either |
+| `\+ Goals` | Negation ([Section 8](#8-negation)) |
+| `forall(Condition, Action)` | Every solution of `Condition` meets `Action` ([Section 8](#8-negation)) |
 | `aggregate_all(Template, Goal, Result)` | An aggregate ([Section 9](#9-aggregates)) |
+| `findall/3`, `bagof/3`, `setof/3` | Collections ([Section 9.1](#91-findall-bagof-and-setof)) |
+| `phrase(Body, List)`, `phrase(Body, List, Rest)` | A grammar body over a list ([Section 5.3](#53-grammar-rules)) |
+| A library call, such as `append(A, B, C)` | A library predicate ([Section 6.1](#61-library-predicates)) |
 | `fresh(W)` | A new witness, as the last goal of a rule ([Section 10](#10-witnesses)) |
 
 A variable's scope is its statement. A variable is not a goal, and `call/N`
@@ -286,8 +304,11 @@ both only after one of them is bound.
 | `string_concat(A, B, C)` | `A` and `B` | `C` |
 | `string_length(S, N)` | `S` | `N` |
 | `X \= Y`, comparisons, `contains_text/2` | every variable | nothing |
-| `\+ Goal` | every variable of `Goal` other than `_` | nothing |
-| `aggregate_all(T, G, R)` | nothing | the variables of `R` |
+| `(G1 ; G2)` | nothing | all its variables |
+| `\+ Goal`, `forall(C, A)` | every variable it shares with the rest of its clause | nothing |
+| `aggregate_all(T, G, R)`, `findall(T, G, R)` | nothing | the variables of `R` |
+| `bagof(T, G, R)`, `setof(T, G, R)` | nothing | `R` and the free variables of `G` |
+| `phrase(B, L)`, `phrase(B, L, R)` | as the goals of `B` | all its variables |
 | `fresh(W)` | nothing; `W` MUST NOT be bound | `W` |
 
 A rule is **range-restricted** when its body, read this way from no
@@ -310,6 +331,42 @@ in the output reflects the search. Clause order can decide whether a search
 completes or reaches a resource bound. For example,
 `:- table p/1. p(X) :- p(f(X)). ?- p(a).` demands `p(a)`, `p(f(a))` and ever
 deeper calls until a bound stops the run with an error.
+
+A disjunction `(Goals1 ; Goals2)` has the solutions of each branch, and
+nested disjunctions have those of every branch. Its variables that the rest of
+its clause also uses are passed to it and returned from it, so every answer
+MUST bind them, as an answer of a demand-driven rule does: a branch that
+leaves such a variable unbound is an error when it answers. In a request, every
+variable of a disjunction is an answer variable.
+
+### 5.3 Grammar rules
+
+A grammar rule `Head --> Body.` is a clause over a difference list, as in
+ISO Prolog's DCGs. Its head gets two more arguments, the list it starts from
+and the list that remains, and its body passes them on from left to right:
+
+| Body | Meaning |
+| --- | --- |
+| `[]` | Consumes nothing |
+| `[T1, ..., Tn]` | Consumes `T1`, ..., `Tn` |
+| `p(A1, ..., Ak)` or `p` | Calls `p(A1, ..., Ak, S0, S)`, a grammar rule or any predicate with those arguments |
+| `B1, B2` | `B1`, then `B2` on what remains |
+| `(B1 ; B2)` | `B1` or `B2` |
+| `\+ B` | Consumes nothing, when `B` cannot be read here |
+| `{ Goals }` | Runs `Goals` and consumes nothing |
+
+`phrase(Body, List)` holds when `Body` reads all of `List`, and
+`phrase(Body, List, Rest)` when it reads `List` up to `Rest`. A string is not
+a terminal, since strings and lists are distinct terms here: write `[h, i]`.
+Pushback, `call//N` and a variable as a grammar body are errors.
+
+```prolog
+greeting --> [hello], name.
+name --> [world].
+name --> [prolog].
+
+?- phrase(greeting, [hello, prolog]).
+```
 
 ## 6. Built-in Predicates
 
@@ -339,6 +396,50 @@ leading spaces, tabs, carriage returns and line feeds. `string_codes/2` takes
 a string or a list of code points. `string_concat/3` takes two input strings,
 `string_length/2` one, and `contains_text/2` two. Any other argument is an
 error.
+
+### 6.1 Library predicates
+
+A program can call the library predicates below without defining them.
+A program that defines a predicate of the same name and arity uses its own
+definition instead, and the library's is not added. Each library predicate is
+pure: it has the same answers in any order, and a proof checks its answers
+like those of the program's own rules.
+
+| Predicate | Meaning |
+| --- | --- |
+| `append(A, B, C)` | `C` is `A` followed by `B` |
+| `member(X, L)` | `X` is an element of `L` |
+| `select(X, L, R)` | `R` is `L` without one occurrence of `X` |
+| `permutation(L, P)` | `P` is a permutation of the list `L` |
+| `reverse(L, R)` | `R` is `L` reversed |
+| `nth0(I, L, E)`, `nth1(I, L, E)` | `E` is the element of `L` at index `I`, counted from 0 or 1 |
+| `last(L, X)` | `X` is the last element of `L` |
+| `length(L, N)` | `L` has `N` elements; with `L` unbound, `L` is a list of `N` fresh variables |
+| `sum_list(L, S)`, `max_list(L, M)`, `min_list(L, M)` | The sum, greatest or least of a list of numbers; `max_list` and `min_list` fail for `[]` |
+| `between(L, H, X)` | `X` is an integer from `L` to `H` |
+| `numlist(L, H, R)` | `R` is the list of the integers from `L` to `H` |
+| `succ(X, Y)` | `Y` is `X + 1`, both nonnegative integers |
+| `list_to_set(L, S)` | `S` is `L` with each later duplicate removed |
+| `subtract(L, D, R)` | `R` is `L` without the elements of `D` |
+| `msort(L, S)`, `sort(L, S)` | `S` is `L` sorted; `sort/2` also removes duplicates |
+| `keysort(L, S)` | `S` is the pairs `Key-Value` of `L` sorted by key, equal keys keeping their order |
+| `atom_length(A, N)` | `N` is the number of characters of the atom `A` |
+| `sub_atom(A, B, L, F, S)` | `S` is the part of the atom `A` after `B` characters, `L` long, with `F` after it |
+| `atom_number(A, N)` | The atom `A` spells the number `N`; fails when it spells none |
+| `number_codes(N, L)` | `L` is the list of the code points that spell `N` |
+| `char_code(C, X)` | `X` is the code point of the one-character atom `C` |
+| `upcase_atom(A, U)`, `downcase_atom(A, D)` | `U` or `D` is `A` in upper or lower case |
+
+Sorting uses the
+[LS standard order](https://eyereasoner.github.io/eyemind/LS-SPEC#24-standard-order),
+as aggregates do, and its list MUST be ground. As [Section 5.1](#51-binding-modes)
+says of the other goals, the library predicates need some arguments bound:
+`length/2` its list or its length, `between/3` and `numlist/3` their bounds,
+`succ/2` one argument, `sub_atom/5`, `atom_length/2` and the case conversions
+their atom, `atom_number/2`, `number_codes/2` and `char_code/2` one argument,
+and the sorts their list. A list predicate called with too little bound, such
+as `append(X, Y, Z)`, has infinitely many answers and stops at a resource
+bound with an error.
 
 ## 7. Arithmetic
 
@@ -402,12 +503,16 @@ allows.
 
 ## 8. Negation
 
-`\+ Goal` succeeds when `Goal` has no solution, once everything that derives
-it is complete, and it binds nothing. `Goal` is one ordinary call or built-in
-test, and every variable in it other than `_` MUST be bound when it runs. A
-negated conjunction, a nested negation, and a negated aggregate or witness
-are errors, and the program has to define a helper predicate instead.
-`\+ X = Y` is `\+ (X = Y)`.
+`\+ Goals` succeeds when `Goals` has no solution, once everything that derives
+it is complete, and it binds nothing. `Goals` can be one goal, a conjunction,
+a disjunction, another negation or an aggregate. Its variables that the rest
+of its clause also uses MUST be bound when it runs; its other variables stand
+for any value, as `_` does. A negated witness is an error. `\+ X = Y` is
+`\+ (X = Y)`.
+
+`forall(Condition, Action)` succeeds when every solution of `Condition`
+meets `Action`: it is `\+ (Condition, \+ Action)`. For example,
+`all_daughters(X) :- parent(X, _), forall(parent(X, C), \+ male(C)).`
 
 The compiled rules MUST allow LS to stratify each negation, so that it reads
 completed relations
@@ -459,6 +564,40 @@ group, even when a call binds the rule's head. For example,
 `total(X, N) :- aggregate_all(count, p(X), N), q(X).` counts every `p` fact,
 whatever `total(a, N)` asks. A rule that is not range-restricted can group by
 the bindings its calls supply.
+
+### 9.1 findall, bagof and setof
+
+`findall(Template, Producer, List)` is
+`aggregate_all(list(Template), Producer, List)`: `List` has the instances of
+`Template`, one per distinct tuple of the producer's own variables, in the
+LS standard order of those tuples, and is `[]` when there are none. ISO Prolog
+lists them in the order its search finds them; set semantics gives that order
+no meaning.
+
+`bagof(Template, Producer, List)` groups the solutions by the producer's free
+variables: those not in `Template` and not hidden with `^`, as in
+`bagof(C, P^parent(P, C), L)`. It binds the free variables to each group in
+turn, and `List` to that group's instances of `Template`, in the same order as
+`findall/3`. It fails when there is no solution. `setof/3` is `bagof/3` with
+its list sorted and its duplicates removed.
+
+```prolog
+parent(tom, bob). parent(tom, liz). parent(bob, ann).
+
+?- setof(C, parent(P, C), L).
+```
+
+```text
+% Answer 1
+answer(1, [
+    binding("P", tom),
+    binding("L", [bob, liz])
+]).
+answer(1, [
+    binding("P", bob),
+    binding("L", [ann])
+]).
+```
 
 ## 10. Witnesses
 
@@ -548,6 +687,19 @@ eyemind writes this document by default for a Prolog run, and with
 
 ## 12. Compilation to LS
 
+The extensions are lowered first, to clauses of the subset. A disjunction
+becomes a call of a helper predicate `$pl:or:N` with one clause for each
+branch, over the variables it shares with the rest of its clause. A negation
+of anything but one call or built-in test negates a helper `$pl:not:N`, and
+`forall(C, A)` negates `$pl:forall:N`, whose body is `C, \+ A`. `findall/3`
+becomes an aggregate, and `bagof/3` and `setof/3` an aggregate after a helper
+`$pl:group:N` that gives each group of their free variables. A grammar rule
+becomes a clause with two more arguments, and `phrase/2` and `phrase/3`
+become its body over the list. The library's clauses join the program's for
+the library predicates it calls and does not define, and run only for the
+calls that need them; its atom, length, sorting and `succ/2` predicates
+compile to helpers of their own.
+
 Each fact compiles to an LS `fact`, and each ordinary forward rule compiles
 to `implies`. A demand-driven rule normally compiles to a backward rule
 (`implied_by`), which a search answers. The rule ends with a goal that raises
@@ -614,13 +766,15 @@ what the Prolog text says depends on the compiler and its tests.
 
 ## 13. Not Supported
 
-The following Prolog features are outside this subset, and the reader raises
-an error where it meets them: cut, disjunction, if-then-else, curly terms,
-operator declarations, directives other than `table`, and variables as goals.
-The names `call/N`, `assert/1`, `retract/1`, `findall/3`, `bagof/3`,
-`setof/3`, I/O, streams, exceptions, `catch/3`, flags, modules and DCGs have
-no built-in meaning. Each such name is an ordinary predicate without clauses
-unless the program defines it. `aggregate_all/3` collects solutions.
+The following Prolog features are outside this subset, because their
+answers depend on the order of a search or they change the program while it
+runs. The reader raises an error where it meets them: cut, if-then-else,
+operator declarations, directives other than `table`, variables as goals,
+and pushback and `call//N` in grammar rules. The names `call/N`, `once/1`,
+`var/1`, `nonvar/1`, `assert/1`, `retract/1`, `dif/2`, `maplist/N`, I/O,
+streams, exceptions, `catch/3`, flags and modules have no built-in meaning.
+Each such name is an ordinary predicate without clauses unless the program
+defines it.
 
 ## 14. Conformance
 

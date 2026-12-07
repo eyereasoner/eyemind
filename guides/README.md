@@ -24,6 +24,9 @@ covers one topic. The most recently updated guides come first.*
   reasons, why negation is safe, and troubleshooting.
 - [Proofs you can check](proofs.md) · updated 7 December 2026 ·
   what a proof holds, how a forged one fails, and the clauses no conclusion needs.
+- [Prolog with checked proofs](prolog.md) · updated 7 December 2026 ·
+  a pure Prolog with set semantics, disjunction, grammar rules and a list
+  library, puzzles and schedules, and tabled calls.
 - [SPARQL queries, Update and RL](sparql.md) · updated 6 December 2026 ·
   queries with checked proofs, lists and maps, updates, and rules in SPARQL.
 - [RDF Messages and streaming](rdf-messages.md) · updated 6 December 2026 ·
@@ -35,8 +38,6 @@ covers one topic. The most recently updated guides come first.*
   decisions and conflicts, DPV categories, duties and streamed requests.
 - [Notation3 rules](notation3.md) · updated 6 December 2026 ·
   rules over graphs, graph terms, scoped negation and Skolem witnesses.
-- [Prolog with checked proofs](prolog.md) · updated 6 December 2026 ·
-  a pure Prolog with set semantics, puzzles and schedules, and tabled calls.
 - [Standards and formats](standards.md) · updated 6 December 2026 ·
   RDF in every syntax, SPARQL, SHACL and the profiles, the upstream suites,
   and canonical RDF.

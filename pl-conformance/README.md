@@ -1,6 +1,6 @@
 # Prolog conformance suite
 
-These 127 black-box cases test the Prolog subset described by the
+These 135 black-box cases test the Prolog subset described by the
 [Prolog reference](https://eyereasoner.github.io/eyemind/PL-SPEC). Each case
 gives the adapter its `.pl` input and compares the output and exit code with
 the expected result. The cases in the files named `iso` take their queries and
@@ -34,3 +34,4 @@ defines the manifest, settings and pass criteria.
 | [06-compilation.js](https://github.com/eyereasoner/eyemind/blob/main/pl-conformance/06-compilation.js) | PL-SPEC.12, PL-SPEC.6 | 5 | Proofs of the compiled program, LS names, term construction and negations over demands |
 | [07-rejected-input.js](https://github.com/eyereasoner/eyemind/blob/main/pl-conformance/07-rejected-input.js) | PL-SPEC.13, PL-SPEC.4, PL-SPEC.3, PL-SPEC.2 | 12 | Syntax and directives outside the subset |
 | [08-rejected-iso.js](https://github.com/eyereasoner/eyemind/blob/main/pl-conformance/08-rejected-iso.js) | PL-SPEC.7, PL-SPEC.13 | 48 | Arithmetic and other errors ISO requires, and unsupported input |
+| [09-extensions.js](https://github.com/eyereasoner/eyemind/blob/main/pl-conformance/09-extensions.js) | PL-SPEC.5.2, PL-SPEC.5.3, PL-SPEC.6.1, PL-SPEC.8, PL-SPEC.9.1 | 8 | Disjunction, grammar rules, library predicates, forall, findall, bagof and setof |

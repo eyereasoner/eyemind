@@ -32,13 +32,13 @@ const unescape = (name, arity) => name.startsWith('$') && TEMPLATES.has(`${name.
 // ---------------------------------------------------------------- Reading
 
 // Punctuation and operator symbols, longest first so the longest matches.
-const SYMBOLS = ['=\\=', '=:=', '@=<', '@>=', '=..', ':-', '?-', '\\+', '\\=', '=<', '>=', '@<', '@>', '//', '**', '<<', '>>',
-  '\\/', '/\\', '(', ')', '[', ']', '|', ',', '+', '-', '*', '/', '^', '\\', '=', '<', '>'];
+const SYMBOLS = ['-->', '=\\=', '=:=', '@=<', '@>=', '=..', ':-', '?-', '\\+', '\\=', '=<', '>=', '@<', '@>', '//', '**', '<<', '>>',
+  '->', '\\/', '/\\', '(', ')', '[', ']', '{', '}', '|', ',', ';', '+', '-', '*', '/', '^', '\\', '=', '<', '>'];
 
 // Infix operators: priority and type, after ISO 6.3.4.4. xor, is, div, rem
 // and mod are names that act as operators.
 const INFIX = new Map([
-  [':-', [1200, 'xfx']], [',', [1000, 'xfy']],
+  [':-', [1200, 'xfx']], ['-->', [1200, 'xfx']], [';', [1100, 'xfy']], ['->', [1050, 'xfy']], [',', [1000, 'xfy']],
   ...['=', '\\=', 'is', '<', '=<', '>', '>=', '=:=', '=\\=', '@<', '@=<', '@>', '@>=', '=..'].map((op) => [op, [700, 'xfx']]),
   ...['+', '-', '\\/', '/\\', 'xor'].map((op) => [op, [500, 'yfx']]),
   ...['*', '/', '//', 'div', 'rem', 'mod', '<<', '>>'].map((op) => [op, [400, 'yfx']]),
@@ -128,8 +128,7 @@ class Reader {
       return { kind: 'sym', text: symbol, line };
     }
     if (ch === '.') this.error('a full stop ends a statement only before layout or a comment');
-    const why = { '!': ': cut is not supported', ';': ': disjunction and if-then-else are not supported; write one rule for each case',
-      '{': ': curly terms are not supported', '~': ': witnesses have no source syntax' }[ch] ?? '; quote names that use other characters';
+    const why = { '!': ': cut is not supported', '~': ': witnesses have no source syntax' }[ch] ?? '; quote names that use other characters';
     this.error(`unexpected character '${String.fromCodePoint(text.codePointAt(start))}'${why}`);
   }
 
@@ -216,7 +215,8 @@ class Reader {
 
 // Statements as terms, read by operator precedence.
 class Parser {
-  constructor(tokens, file) {
+  constructor(tokens, file, internal = false) {
+    this.internal = internal;
     this.tokens = tokens;
     this.file = file;
     this.at = 0;
@@ -286,10 +286,18 @@ class Parser {
       return { term: inner.term, prec: 0 };
     }
     if (token.kind === 'sym' && token.text === '[') return { term: this.list(), prec: 0 };
+    // A curly term is a goal of a DCG body.
+    if (token.kind === 'sym' && token.text === '{') {
+      const inner = this.parse(1200);
+      this.expect('}');
+      const term = new Struct('{}', [inner.term]);
+      GOAL_SYNTAX.add(term);
+      return { term, prec: 0 };
+    }
     if (token.kind === 'name' || token.kind === 'qname' || (token.kind === 'sym' && PREFIX.has(token.text))) {
       const after = this.peek();
       if (after?.kind === 'sym' && after.text === '(' && !after.layout) {
-        if (token.text.startsWith('$')) this.error(`compound names beginning with $ are reserved, as in ${token.text}`, token);
+        if (token.text.startsWith('$') && !this.internal) this.error(`compound names beginning with $ are reserved, as in ${token.text}`, token);
         this.next();
         const args = [this.parse(999).term];
         while (this.peek()?.kind === 'sym' && this.peek().text === ',') {
@@ -335,7 +343,7 @@ class Parser {
       this.next();
       const right = this.parse(type === 'xfy' ? priority : priority - 1);
       term = new Struct(op, [term, right.term]);
-      if (COMPARISONS.has(op) || op === ':-') GOAL_SYNTAX.add(term);
+      if (COMPARISONS.has(op) || op === ':-' || op === '-->' || op === ';' || op === '->') GOAL_SYNTAX.add(term);
       prec = priority;
       literal = false;
     }
@@ -483,6 +491,40 @@ implied_by(struct('$pl:max', [], M, M), 'true')
 implied_by(struct('$pl:max', [[_, V], ...T], A, M), [struct('$pl:eval', V, X), is(B, max(A, X)), struct('$pl:max', T, B, M)])`,
   '$pl:items': `implied_by(struct('$pl:items', [], []), 'true')
 implied_by(struct('$pl:items', [[_, I], ...T], [I, ...R]), struct('$pl:items', T, R))`,
+  // The library built-ins. A list's length is counted, or a list of that
+  // many fresh variables is made.
+  '$pl:length': `implied_by(struct('$pl:length', L, N), [is_nonvar(L), once(or(is_var(N), is_int(N), raise_error('Prolog: length/2 needs an integer length'))), struct('$pl:count_list', L, 0, N)])
+implied_by(struct('$pl:length', L, N), [is_var(L), once(or([is_int(N), ge(N, 0)], raise_error('Prolog: length/2 needs a list or a nonnegative integer length'))), struct('$pl:make_list', N, L)])
+implied_by(struct('$pl:count_list', [], N, N), 'true')
+implied_by(struct('$pl:count_list', [_, ...T], A, N), [once(or(is_var(N), lt(A, N))), is(B, add(A, 1)), struct('$pl:count_list', T, B, N)])
+implied_by(struct('$pl:make_list', 0, []), 'true')
+implied_by(struct('$pl:make_list', N, [_, ...T]), [gt(N, 0), is(M, sub(N, 1)), struct('$pl:make_list', M, T)])`,
+  '$pl:atom': `implied_by(struct('$pl:atom', A), once(or(is_atom(A), raise_error('Prolog: this predicate requires an atom'))))`,
+  '$pl:atom_length': `implied_by(struct('$pl:atom_length', A, N), [struct('$pl:atom', A), atom_length(A, N)])`,
+  '$pl:sub_atom': `implied_by(struct('$pl:sub_atom', A, B, L, F, S), [struct('$pl:atom', A), atom_concat(X, R, A), atom_concat(S, Y, R), atom_length(X, B), atom_length(S, L), atom_length(Y, F)])`,
+  '$pl:upcase_atom': `implied_by(struct('$pl:upcase_atom', A, U), [struct('$pl:atom', A), atom_upper(A, U)])`,
+  '$pl:downcase_atom': `implied_by(struct('$pl:downcase_atom', A, D), [struct('$pl:atom', A), atom_lower(A, D)])`,
+  '$pl:atom_number': `implied_by(struct('$pl:atom_number', A, N), [is_nonvar(A), struct('$pl:atom', A), atom_chars(A, C), struct('$pl:number_chars', N, C)])
+implied_by(struct('$pl:atom_number', A, N), [is_var(A), once(or(is_number(N), raise_error('Prolog: atom_number/2 needs an atom or a number'))), number_chars(N, C), atom_chars(A, C)])`,
+  '$pl:number_codes': `implied_by(struct('$pl:number_codes', N, L), [is_nonvar(N), number_chars(N, C), atom_chars(A, C), atom_codes(A, L)])
+implied_by(struct('$pl:number_codes', N, L), [is_var(N), atom_codes(A, L), atom_chars(A, C), struct('$pl:number_chars', N, C)])`,
+  '$pl:char_code': `implied_by(struct('$pl:char_code', C, X), [once(or([is_atom(C), atom_length(C, 1)], [is_var(C), is_int(X)], raise_error('Prolog: char_code/2 needs a one-character atom or a code'))), atom_codes(C, [X])])`,
+  '$pl:succ': `implied_by(struct('$pl:succ', X, Y), [is_nonvar(X), once(or([is_int(X), ge(X, 0)], raise_error('Prolog: succ/2 needs nonnegative integers'))), is(Z, add(X, 1)), unify(Y, Z)])
+implied_by(struct('$pl:succ', X, Y), [is_var(X), once(or([is_int(Y), ge(Y, 0)], raise_error('Prolog: succ/2 needs nonnegative integers'))), gt(Y, 0), is(X, sub(Y, 1))])`,
+  // Sorting is in LS's standard order, as aggregates are, over a ground list.
+  '$pl:sortable': `implied_by(struct('$pl:sortable', L), once(or([is_ground(L), struct('$pl:proper', L)], raise_error('Prolog: sorting needs a ground list'))))
+implied_by(struct('$pl:proper', []), 'true')
+implied_by(struct('$pl:proper', [_, ...T]), struct('$pl:proper', T))
+implied_by(struct('$pl:member', X, [X, ..._]), 'true')
+implied_by(struct('$pl:member', X, [_, ...T]), struct('$pl:member', X, T))`,
+  '$pl:msort': `implied_by(struct('$pl:msort', L, S), [struct('$pl:sortable', L), findall_sorted(X, struct('$pl:member', X, L), R), unify(S, R)])`,
+  '$pl:sort': `implied_by(struct('$pl:sort', L, S), [struct('$pl:msort', L, M), struct('$pl:distinct', M, R), unify(S, R)])`,
+  // keysort/2 is stable: equal keys keep their order in the list.
+  '$pl:keysort': `implied_by(struct('$pl:keysort', L, S), [struct('$pl:sortable', L), findall_sorted([K, I, P], [struct('$pl:indexed', L, 0, I, P), once(or(unify(P, struct('-', K, _)), raise_error('Prolog: keysort/2 sorts pairs Key-Value')))], R), struct('$pl:thirds', R, T), unify(S, T)])
+implied_by(struct('$pl:indexed', [X, ..._], I, I, X), 'true')
+implied_by(struct('$pl:indexed', [_, ...T], A, I, X), [is(B, add(A, 1)), struct('$pl:indexed', T, B, I, X)])
+implied_by(struct('$pl:thirds', [], []), 'true')
+implied_by(struct('$pl:thirds', [[_, _, P], ...T], [P, ...R]), struct('$pl:thirds', T, R))`,
 };
 
 const REQUIRES = {
@@ -491,6 +533,9 @@ const REQUIRES = {
   '$pl:integer_part': ['$pl:real'], '$pl:power': ['$pl:real_pow'], '$pl:real_power': ['$pl:real_pow'], '$pl:fractional_part': ['$pl:real'], '$pl:string_codes': ['$pl:text'],
   '$pl:string_concat': ['$pl:text'], '$pl:string_length': ['$pl:text'], '$pl:contains_text': ['$pl:text'],
   '$pl:sum': ['$pl:eval'], '$pl:min': ['$pl:eval'], '$pl:max': ['$pl:eval'],
+  '$pl:atom_length': ['$pl:atom'], '$pl:sub_atom': ['$pl:atom'], '$pl:upcase_atom': ['$pl:atom'], '$pl:downcase_atom': ['$pl:atom'],
+  '$pl:atom_number': ['$pl:atom', '$pl:number_chars'], '$pl:number_codes': ['$pl:number_chars'],
+  '$pl:msort': ['$pl:sortable'], '$pl:sort': ['$pl:msort', '$pl:distinct'], '$pl:keysort': ['$pl:sortable'],
   '$pl:eval': [...new Set(CHECKED.values())],
 };
 
@@ -537,9 +582,44 @@ const SPECIAL_NAMES = new Set(['aggregate_all', 'fresh', 'why', 'check']);
 const keyOf = (term) => typeof term === 'string' ? `${term}/0` : `${term.name}/${term.args.length}`;
 
 // Read every input into facts, rules, requests and table declarations.
+// The pure extensions are lowered to the subset as they are read, and the
+// library adds the clauses of the predicates the program uses but does not
+// define.
 function readProgram(inputs) {
-  const clauses = [], requests = [], tables = new Set();
+  const clauses = [], requests = [], tables = new Set(), shared = { n: 0 };
   let numbered = 0;
+  // A clause, after its body is lowered. Helper clauses that the lowering
+  // makes follow it; their names begin with $pl: and are not checked.
+  const addClause = (head, bodyTerm, rule, line, file, counter, fail, internal = false) => {
+    if (head instanceof Var) fail('a variable cannot be the head of a clause');
+    if (typeof head !== 'string' && !(head instanceof Struct)) fail('the head of a clause is an atom or a compound');
+    if (head === EMPTY || (head instanceof Struct && head.name === STRING)) fail('a string or a list is not a predicate');
+    const key = keyOf(head), name = typeof head === 'string' ? head : head.name;
+    if (!internal) {
+      if (BUILTIN_KEYS.has(key) || SPECIAL_NAMES.has(name) || LOWERED.has(key)) fail(`${key} is built in and cannot be defined`);
+      if (typeof head === 'string' && name.startsWith('$')) fail(`predicate names beginning with $ are reserved, as in ${key}`);
+    }
+    if (head instanceof Struct) for (const arg of head.args) checkData(arg, fail);
+    const helpers = [];
+    const lowering = new Lowering(rule ? new Struct(':-', [head, bodyTerm]) : head, false, counter, shared, fail, helpers);
+    const body = rule ? goalsOf(conjunctionTerm(lowering.goals(bodyTerm)), fail, true) : [];
+    let fresh = null;
+    const at = body.findIndex((goal) => goal instanceof Struct && goal.name === 'fresh' && goal.args.length === 1);
+    if (at >= 0) {
+      const witness = body[at].args[0];
+      if (at !== body.length - 1) fail('fresh/1 must be the last goal of its rule');
+      if (!(witness instanceof Var) || isAnonymous(witness)) fail('fresh/1 takes a named variable');
+      if (!varsOf(head).has(witness.name)) fail(`the variable ${witness.name} of fresh/1 must occur in the rule head`);
+      if (body.slice(0, at).some((goal) => varsOf(goal).has(witness.name))) fail(`the variable ${witness.name} of fresh/1 must not occur before it`);
+      if (body.slice(0, at).some((goal) => containsFresh(goal))) fail('fresh/1 is allowed once per rule');
+      fresh = witness;
+      body.pop();
+    }
+    if (body.some(containsFresh)) fail('fresh/1 is allowed only as the last goal of a rule');
+    const ground = varsOf(head).size === 0;
+    clauses.push({ head, body, fresh, line, file, unit: !rule && !ground, fact: !rule && ground, counter });
+    for (const helper of helpers) addClause(helper.head, helper.body, true, line, file, counter, fail, true);
+  };
   for (const [text, file] of inputs) {
     const reader = new Reader(String(text), file);
     const parser = new Parser(reader.tokens(), file);
@@ -565,49 +645,277 @@ function readProgram(inputs) {
       }
       if (term instanceof Struct && term.name === '?-' && term.args.length === 1) {
         const asked = term.args[0];
+        // A request's goals are lowered as a clause whose every variable is seen.
+        const lowered = (goals) => {
+          const helpers = [];
+          const result = goalsOf(conjunctionTerm(new Lowering(goals, true, counter, shared, fail, helpers).goals(goals)), fail);
+          for (const helper of helpers) addClause(helper.head, helper.body, true, line, file, counter, fail, true);
+          return result;
+        };
         if (asked === 'why' || asked === 'check') {
           if (!requests.some((r) => r.kind === 'query')) fail(`?- ${asked} needs an ordinary query before it`);
           requests.push({ kind: asked, line, file });
         } else if (asked instanceof Struct && asked.name === 'check' && asked.args.length === 1) {
-          requests.push({ kind: 'check', n: ++numbered, goals: goalsOf(asked.args[0], fail), line, file, counter });
+          requests.push({ kind: 'check', n: ++numbered, goals: lowered(asked.args[0]), line, file, counter });
         } else if (asked instanceof Struct && asked.name === 'why' && asked.args.length === 1) {
-          requests.push({ kind: 'query', n: ++numbered, goals: goalsOf(asked.args[0], fail), line, file, counter });
+          requests.push({ kind: 'query', n: ++numbered, goals: lowered(asked.args[0]), written: conjuncts(asked.args[0]), line, file, counter });
           requests.push({ kind: 'why', line, file });
         } else {
-          requests.push({ kind: 'query', n: ++numbered, goals: goalsOf(asked, fail), line, file, counter });
+          requests.push({ kind: 'query', n: ++numbered, goals: lowered(asked), written: conjuncts(asked), line, file, counter });
         }
         continue;
       }
+      if (term instanceof Struct && term.name === '-->' && term.args.length === 2) {
+        const [head, body] = dcgRule(term.args[0], term.args[1], counter, fail);
+        addClause(head, body, true, line, file, counter, fail);
+        continue;
+      }
       const rule = term instanceof Struct && term.name === ':-' && term.args.length === 2;
-      const head = rule ? term.args[0] : term;
-      if (head instanceof Var) fail('a variable cannot be the head of a clause');
-      if (typeof head !== 'string' && !(head instanceof Struct)) fail('the head of a clause is an atom or a compound');
-      if (head === EMPTY || (head instanceof Struct && head.name === STRING)) fail('a string or a list is not a predicate');
-      const key = keyOf(head), name = typeof head === 'string' ? head : head.name;
-      if (BUILTIN_KEYS.has(key) || SPECIAL_NAMES.has(name)) fail(`${key} is built in and cannot be defined`);
-      if (typeof head === 'string' && name.startsWith('$')) {
-        fail(`predicate names beginning with $ are reserved, as in ${key}`);
-      }
-      if (head instanceof Struct) for (const arg of head.args) checkData(arg, fail);
-      const body = rule ? goalsOf(term.args[1], fail, true) : [];
-      let fresh = null;
-      const at = body.findIndex((goal) => goal instanceof Struct && goal.name === 'fresh' && goal.args.length === 1);
-      if (at >= 0) {
-        const witness = body[at].args[0];
-        if (at !== body.length - 1) fail('fresh/1 must be the last goal of its rule');
-        if (!(witness instanceof Var) || isAnonymous(witness)) fail('fresh/1 takes a named variable');
-        if (!varsOf(head).has(witness.name)) fail(`the variable ${witness.name} of fresh/1 must occur in the rule head`);
-        if (body.slice(0, at).some((goal) => varsOf(goal).has(witness.name))) fail(`the variable ${witness.name} of fresh/1 must not occur before it`);
-        if (body.slice(0, at).some((goal) => containsFresh(goal))) fail('fresh/1 is allowed once per rule');
-        fresh = witness;
-        body.pop();
-      }
-      if (body.some(containsFresh)) fail('fresh/1 is allowed only as the last goal of a rule');
-      const ground = varsOf(head).size === 0;
-      clauses.push({ head, body, fresh, line, file, unit: !rule && !ground, fact: !rule && ground, counter });
+      addClause(rule ? term.args[0] : term, rule ? term.args[1] : null, rule, line, file, counter, fail);
     }
   }
+  addLibrary(clauses, requests);
   return { clauses, requests, tables };
+}
+
+// ---------------------------------------------------------------- Lowering
+
+// The pure extensions are rewritten to the subset: a disjunction, a negated
+// conjunction and forall/2 become helper predicates of the variables they
+// share with the rest of their clause; findall/3, bagof/3 and setof/3 become
+// aggregates; phrase/2 and phrase/3 call a DCG body. In a request every
+// variable is seen, so a disjunction keeps all its variables.
+const LOWERED = new Set(['findall/3', 'bagof/3', 'setof/3', 'forall/2', 'phrase/2', 'phrase/3']);
+const PLAIN = new Set([',', ';', '->', '\\+', 'forall', 'findall', 'bagof', 'setof', 'aggregate_all', 'phrase', 'fresh', '{}']);
+
+class Lowering {
+  constructor(whole, request, counter, shared, fail, helpers) {
+    this.request = request;
+    this.counter = counter;
+    this.shared = shared;
+    this.fail = fail;
+    this.helpers = helpers;
+    this.counts = occurrences(whole);
+  }
+
+  fresh(name) { return new Var(`_${name}__${this.counter.n++}`); }
+  anonymous() { return new Var(`_${this.counter.n++}`); }
+
+  // The variables of part that the rest of the clause also has, in order.
+  sharedVars(part, all = false) {
+    const own = occurrences(part);
+    return [...varsOf(part).values()].filter((v) => !isAnonymous(v) && (all || (this.counts.get(v.name) ?? 0) > own.get(v.name)));
+  }
+
+  helper(kind, part, body, all = false) {
+    const args = this.sharedVars(part, all), name = `$pl:${kind}:${++this.shared.n}`;
+    const head = args.length ? new Struct(name, args) : name;
+    for (const branch of body) this.helpers.push({ head, body: branch });
+    return head;
+  }
+
+  goals(term) { return conjuncts(term).flatMap((goal) => this.goal(goal)); }
+
+  goal(goal) {
+    if (typeof goal === 'string' && goal.startsWith('$')) this.fail(`predicate names beginning with $ are reserved, as in ${goal}`);
+    if (!(goal instanceof Struct)) return [goal];
+    const [a, b, c] = goal.args, key = keyOf(goal);
+    if (key === '->/2' || (key === ';/2' && a instanceof Struct && keyOf(a) === '->/2')) {
+      this.fail('if-then-else is not supported; write one rule for each case, with the condition and its negation');
+    }
+    if (key === ';/2') return [this.helper('or', goal, disjuncts(goal), this.request)];
+    if (key === '{}/1') this.fail('a curly term is a goal only in a DCG body');
+    if (key === '\\+/1') {
+      if (a instanceof Struct && PLAIN.has(a.name) || a instanceof Var) {
+        if (a instanceof Var) return [goal];
+        return [new Struct('\\+', [this.helper('not', goal, [a])])];
+      }
+      return [goal];
+    }
+    if (key === 'forall/2') return [new Struct('\\+', [this.helper('forall', goal, [new Struct(',', [a, new Struct('\\+', [b])])])])];
+    if (key === 'findall/3') return this.goal(new Struct('aggregate_all', [new Struct('list', [a]), b, c]));
+    if (key === 'bagof/3' || key === 'setof/3') return this.collect(goal);
+    if (key === 'aggregate_all/3') return [new Struct('aggregate_all', [a, conjunctionTerm(this.goals(b)), c])];
+    if (key === 'phrase/2' || key === 'phrase/3') return this.goals(dcgBody(a, b, goal.args.length === 3 ? c : EMPTY, this, this.fail));
+    return [goal];
+  }
+
+  // bagof/3 and setof/3: an aggregate for each group of the producer's free
+  // variables, those not in the template and not marked with ^. A group
+  // exists only when the producer has a solution in it, so the list is
+  // never empty; setof/3 sorts it and removes duplicates.
+  collect(goal) {
+    let [template, producer, result] = goal.args;
+    const hidden = new Set(varNames(template));
+    while (producer instanceof Struct && producer.name === '^' && producer.args.length === 2) {
+      for (const name of varNames(producer.args[0])) hidden.add(name);
+      producer = producer.args[1];
+    }
+    const free = [...varsOf(producer).values()].filter((v) => !isAnonymous(v) && !hidden.has(v.name));
+    const list = goal.name === 'setof' ? this.fresh('List') : result;
+    const out = [];
+    if (free.length) {
+      const name = `$pl:group:${++this.shared.n}`, head = new Struct(name, free);
+      this.helpers.push({ head, body: producer });
+      out.push(head);
+    }
+    out.push(...this.goal(new Struct('aggregate_all', [new Struct('list', [template]), producer, list])));
+    if (!free.length) out.push(new Struct('\\=', [list, EMPTY]));
+    if (goal.name === 'setof') out.push(new Struct('$pl:setof_sort', [list, result]));
+    return out;
+  }
+}
+
+function occurrences(term, out = new Map()) {
+  if (term instanceof Var) out.set(term.name, (out.get(term.name) ?? 0) + 1);
+  else if (term instanceof Struct) for (const arg of term.args) occurrences(arg, out);
+  return out;
+}
+
+function disjuncts(term) {
+  return term instanceof Struct && term.name === ';' && term.args.length === 2 ? [...disjuncts(term.args[0]), ...disjuncts(term.args[1])] : [term];
+}
+
+const conjunctionTerm = (goals) => goals.length ? goals.reduceRight((rest, goal) => new Struct(',', [goal, rest])) : 'true';
+
+// A DCG rule as a clause over a difference list: the head gets the list it
+// starts from and the rest it leaves, and each body element passes them on.
+function dcgRule(head, body, counter, fail) {
+  if (head instanceof Struct && head.name === ',' && head.args.length === 2) fail('pushback in a DCG rule head is not supported');
+  if (!(typeof head === 'string' || head instanceof Struct) || head === EMPTY || head instanceof Struct && head.name === STRING) {
+    fail('the head of a DCG rule is an atom or a compound');
+  }
+  const names = { fresh: (name) => new Var(`_${name}__${counter.n++}`), anonymous: () => new Var(`_${counter.n++}`) };
+  const s0 = names.fresh('S0'), s = names.fresh('S');
+  return [nonterminal(head, s0, s), dcgBody(body, s0, s, names, fail)];
+}
+
+function nonterminal(term, s0, s) {
+  return typeof term === 'string' ? new Struct(term, [s0, s]) : new Struct(term.name, [...term.args, s0, s]);
+}
+
+function dcgBody(body, s0, s, names, fail) {
+  if (body instanceof Var) fail('a variable is not a DCG body; call//N is not supported');
+  if (typeof body === 'bigint' || typeof body === 'number') fail(`the number ${body} is not a DCG body`);
+  if (body === EMPTY) return new Struct('=', [s0, s]);
+  if (body instanceof Struct && body.name === STRING) fail('a DCG terminal is a list, such as [a, b]; strings are distinct terms here');
+  if (body instanceof Struct && body.name === '.' && body.args.length === 2) {
+    const items = [];
+    let tail = body;
+    for (; tail instanceof Struct && tail.name === '.' && tail.args.length === 2; tail = tail.args[1]) items.push(tail.args[0]);
+    if (tail !== EMPTY) fail('a DCG terminal is a proper list');
+    return new Struct('=', [s0, items.reduceRight((rest, item) => new Struct('.', [item, rest]), s)]);
+  }
+  if (body instanceof Struct) {
+    const [a, b] = body.args, key = keyOf(body);
+    if (key === ',/2') {
+      const middle = names.fresh('S');
+      return new Struct(',', [dcgBody(a, s0, middle, names, fail), dcgBody(b, middle, s, names, fail)]);
+    }
+    if (key === ';/2') return new Struct(';', [dcgBody(a, s0, s, names, fail), dcgBody(b, s0, s, names, fail)]);
+    if (key === '->/2') fail('if-then-else is not supported in a DCG body');
+    if (key === '\\+/1') return new Struct(',', [new Struct('\\+', [dcgBody(a, s0, names.anonymous(), names, fail)]), new Struct('=', [s0, s])]);
+    if (key === '{}/1') return new Struct(',', [a, new Struct('=', [s0, s])]);
+    if (key === 'call/1' || body.name === 'call') fail('call//N is not supported in a DCG body');
+  }
+  return nonterminal(body, s0, s);
+}
+
+// ---------------------------------------------------------------- Library
+
+// Pure list and number predicates, added when a program uses one and does
+// not define it. Each is ordinary Prolog, run and proved like the program's
+// own rules.
+const LIBRARY_TEXT = `
+append([], L, L).
+append([H|T], L, [H|R]) :- append(T, L, R).
+member(X, [X|_]).
+member(X, [_|T]) :- member(X, T).
+reverse(L, R) :- '$pl:reverse'(L, [], R).
+'$pl:reverse'([], R, R).
+'$pl:reverse'([X|T], A, R) :- '$pl:reverse'(T, [X|A], R).
+nth0(I, L, E) :- '$pl:nth'(L, 0, I, E).
+nth1(I, L, E) :- '$pl:nth'(L, 1, I, E).
+'$pl:nth'([E|_], I, I, E).
+'$pl:nth'([_|T], A, I, E) :- B is A + 1, '$pl:nth'(T, B, I, E).
+last([X|T], Y) :- '$pl:last'(T, X, Y).
+'$pl:last'([], X, X).
+'$pl:last'([X|T], _, Y) :- '$pl:last'(T, X, Y).
+sum_list(L, S) :- '$pl:sum_list'(L, 0, S).
+'$pl:sum_list'([], S, S).
+'$pl:sum_list'([X|T], A, S) :- B is A + X, '$pl:sum_list'(T, B, S).
+max_list([X|T], M) :- '$pl:max_list'(T, X, M).
+'$pl:max_list'([], M, M).
+'$pl:max_list'([X|T], A, M) :- B is max(A, X), '$pl:max_list'(T, B, M).
+min_list([X|T], M) :- '$pl:min_list'(T, X, M).
+'$pl:min_list'([], M, M).
+'$pl:min_list'([X|T], A, M) :- B is min(A, X), '$pl:min_list'(T, B, M).
+select(X, [X|T], T).
+select(X, [H|T], [H|R]) :- select(X, T, R).
+permutation([], []).
+permutation(L, [H|T]) :- select(H, L, R), permutation(R, T).
+list_to_set(L, S) :- '$pl:list_to_set'(L, [], S).
+'$pl:list_to_set'([], _, []).
+'$pl:list_to_set'([X|T], Seen, [X|R]) :- \\+ member(X, Seen), '$pl:list_to_set'(T, [X|Seen], R).
+'$pl:list_to_set'([X|T], Seen, R) :- member(X, Seen), '$pl:list_to_set'(T, Seen, R).
+subtract([], _, []).
+subtract([X|T], D, R) :- member(X, D), subtract(T, D, R).
+subtract([X|T], D, [X|R]) :- \\+ member(X, D), subtract(T, D, R).
+between(L, H, L) :- L =< H.
+between(L, H, X) :- L < H, M is L + 1, between(M, H, X).
+numlist(L, H, R) :- L =< H, '$pl:numlist'(L, H, R).
+'$pl:numlist'(H, H, [H]).
+'$pl:numlist'(L, H, [L|T]) :- L < H, M is L + 1, '$pl:numlist'(M, H, T).
+`;
+
+// The library predicates that LS helpers answer, with the helper of each.
+const LIBRARY_BUILTINS = new Map([['length/2', '$pl:length'], ['atom_length/2', '$pl:atom_length'], ['sub_atom/5', '$pl:sub_atom'],
+  ['atom_number/2', '$pl:atom_number'], ['number_codes/2', '$pl:number_codes'], ['char_code/2', '$pl:char_code'],
+  ['upcase_atom/2', '$pl:upcase_atom'], ['downcase_atom/2', '$pl:downcase_atom'], ['succ/2', '$pl:succ'],
+  ['msort/2', '$pl:msort'], ['sort/2', '$pl:sort'], ['keysort/2', '$pl:keysort']]);
+
+// The library predicates that the program being compiled does not define.
+let library = new Set();
+const isBuiltin = (key) => BUILTIN_KEYS.has(key) || library.has(key) || key === '$pl:setof_sort/2';
+
+// The library's clauses, read afresh for each program, since compiling a
+// program changes its clauses.
+function libraryByKey() {
+  const libraryClauses = new Map();
+  const parser = new Parser(new Reader(LIBRARY_TEXT, 'Prolog library').tokens(), 'Prolog library', true);
+  for (let statement; (statement = parser.statement()) !== null;) {
+    const { term, line } = statement;
+    const rule = term instanceof Struct && term.name === ':-' && term.args.length === 2;
+    const head = rule ? term.args[0] : term, body = rule ? conjuncts(term.args[1]) : [];
+    const ground = varsOf(head).size === 0;
+    const key = keyOf(head);
+    if (!libraryClauses.has(key)) libraryClauses.set(key, []);
+    libraryClauses.get(key).push({ head, body, fresh: null, line, file: 'Prolog library', unit: !rule && !ground, fact: !rule && ground, anonymous: statement.anonymous });
+  }
+  return libraryClauses;
+}
+
+// Adds the clauses of each library predicate the program calls and does not
+// define, and of those they call, and selects the library built-ins.
+function addLibrary(clauses, requests) {
+  const defined = new Set(clauses.map((clause) => keyOf(clause.head)));
+  library = new Set([...LIBRARY_BUILTINS.keys()].filter((key) => !defined.has(key)));
+  const lib = libraryByKey(), added = new Set();
+  const visit = (goals) => {
+    for (const goal of goals) {
+      for (const call of callsOf(goal)) {
+        const key = keyOf(call);
+        if (defined.has(key) || added.has(key) || !lib.has(key)) continue;
+        added.add(key);
+        for (const clause of lib.get(key)) {
+          clauses.push({ ...clause, library: true, counter: { n: clause.anonymous } });
+          visit(clause.body);
+        }
+      }
+    }
+  };
+  for (const clause of [...clauses]) visit(clause.body);
+  for (const request of requests) if (request.goals) visit(request.goals);
 }
 
 function conjuncts(term) {
@@ -637,7 +945,7 @@ function checkGoal(goal, fail) {
   if (typeof goal === 'bigint' || typeof goal === 'number') fail(`the number ${goal} is not a goal`);
   if (goal === EMPTY || (goal instanceof Struct && (goal.name === STRING || goal.name === '.'))) fail('a string or a list is not a goal');
   if (typeof goal === 'string') {
-    if (goal.startsWith('$')) fail(`predicate names beginning with $ are reserved, as in ${goal}`);
+    if (goal.startsWith('$') && !goal.startsWith('$pl:')) fail(`predicate names beginning with $ are reserved, as in ${goal}`);
     return;
   }
   if (goal.name === '\\+' && goal.args.length === 1) {
@@ -702,7 +1010,16 @@ function step(goal, bound) {
     case 'string_length/2': return all(a) ? binding(b) : null;
     case '\\=/2': case 'contains_text/2':
       return all(goal) ? bound : null;
+    case '$pl:setof_sort/2': return all(a) ? binding(b) : null;
     default:
+      if (library.has(key)) {
+        switch (key) {
+          case 'atom_length/2': case 'upcase_atom/2': case 'downcase_atom/2': case 'msort/2': case 'sort/2': case 'keysort/2':
+            return all(a) ? binding(b) : null;
+          case 'sub_atom/5': return all(a) ? binding(goal) : null;
+          default: return all(a) || all(b) ? binding(goal) : null;
+        }
+      }
       if (COMPARISONS.has(goal.name) && goal.args.length === 2) return all(goal) ? bound : null;
       return binding(goal);
   }
@@ -725,11 +1042,11 @@ function modes(goals, bound) {
 // producers included.
 function callsOf(goal, out = []) {
   if (typeof goal === 'string') {
-    if (!BUILTIN_KEYS.has(`${goal}/0`)) out.push(goal);
+    if (!isBuiltin(`${goal}/0`)) out.push(goal);
   } else if (goal instanceof Struct) {
     if (goal.name === '\\+' && goal.args.length === 1) callsOf(goal.args[0], out);
     else if (goal.name === 'aggregate_all' && goal.args.length === 3) for (const inner of conjuncts(goal.args[1])) callsOf(inner, out);
-    else if (!BUILTIN_KEYS.has(keyOf(goal))) out.push(goal);
+    else if (!isBuiltin(keyOf(goal))) out.push(goal);
   }
   return out;
 }
@@ -753,7 +1070,8 @@ export function compilePl(inputs, io = null, { data = [], source = 'RDF data' } 
     const { bound, failed } = modes(clause.body, new Set());
     if (clause.fresh) bound.add(clause.fresh.name);
     clause.restricted = failed === null && boundIn(clause.head, bound);
-    clause.demand = !clause.fresh && (clause.unit || tables.has(keyOf(clause.head)) || !clause.restricted);
+    // Library predicates answer only the calls that need them.
+    clause.demand = !clause.fresh && (clause.unit || clause.library || tables.has(keyOf(clause.head)) || !clause.restricted);
     if (clause.fresh && !clause.restricted) {
       throw new EyemindError(`${clause.file}: line ${clause.line}: Prolog: a rule with fresh/1 must bind every other variable of its head from its body`);
     }
@@ -915,6 +1233,9 @@ export function plHelpers(used) {
 // body, and an aggregate is grouped by them. Its directives and requests are
 // left out, unparsed, and fresh/1 is not available.
 export function compilePlResource(text, file, used) {
+  library = new Set();
+  // The helpers the lowering names are numbered across a document's resources.
+  const shared = used.lowered ??= { n: 0 };
   const tokens = new Reader(String(text), file).tokens(), parser = new Parser(tokens, file), need = needer(used);
   const clauses = [];
   for (;;) {
@@ -937,11 +1258,20 @@ export function compilePlResource(text, file, used) {
     if (BUILTIN_KEYS.has(key) || SPECIAL_NAMES.has(name)) fail(`${key} is built in and cannot be defined`);
     if (typeof head === 'string' && name.startsWith('$')) fail(`predicate names beginning with $ are reserved, as in ${key}`);
     if (head instanceof Struct) for (const arg of head.args) checkData(arg, fail);
-    const body = rule ? goalsOf(term.args[1], fail, true) : [];
-    if (body.some(containsFresh)) fail('fresh/1 is not available in a Prolog resource, whose rules run backward');
-    const counter = { n: statement.anonymous }, given = new Set(varNames(head));
-    const ctx = { clause: { head, line, file, counter }, prefix: null, bound: new Set(given), groups: given, need, demand: () => false };
-    clauses.push({ head: lsGoal(head), body: compileGoals(body, ctx), line, counter });
+    if (term instanceof Struct && term.name === '-->') fail('a DCG rule is not available in a Prolog resource');
+    // The extensions are lowered as in a program; helper clauses follow.
+    const counter = { n: statement.anonymous };
+    const pending = [{ head, body: rule ? term.args[1] : null }];
+    while (pending.length) {
+      const next = pending.shift(), helpers = [];
+      const whole = next.body === null ? next.head : new Struct(':-', [next.head, next.body]);
+      const body = next.body === null ? [] : goalsOf(conjunctionTerm(new Lowering(whole, false, counter, shared, fail, helpers).goals(next.body)), fail, true);
+      if (body.some(containsFresh)) fail('fresh/1 is not available in a Prolog resource, whose rules run backward');
+      const given = new Set(varNames(next.head));
+      const ctx = { clause: { head: next.head, line, file, counter }, prefix: null, bound: new Set(given), groups: given, need, demand: () => false };
+      clauses.push({ head: lsGoal(next.head), body: compileGoals(body, ctx), line, counter });
+      pending.push(...helpers);
+    }
   }
   return clauses;
 }
@@ -1256,7 +1586,15 @@ function compileGoal(goal, ctx) {
     case 'string_codes/2': case 'string_concat/3': case 'string_length/2': case 'contains_text/2':
       ctx.need(`$pl:${goal.name}`);
       return [new Struct(`$pl:${goal.name}`, goal.args)];
+    case '$pl:setof_sort/2':
+      ctx.need('$pl:sort');
+      return [new Struct('$pl:sort', goal.args)];
     default:
+      if (library.has(keyOf(goal))) {
+        const helper = LIBRARY_BUILTINS.get(keyOf(goal));
+        ctx.need(helper);
+        return [new Struct(helper, goal.args)];
+      }
       if (ctx.prefix !== null) ctx.demand(goal, ctx.bound, ctx.prefix);
       return [lsGoal(goal)];
   }
@@ -1305,7 +1643,7 @@ function aggregate(goal, ctx) {
   const outer = new Set([...ctx.bound, ...ctx.groups]);
   const own = new Map();
   for (const v of [...varsOf(template).values(), ...varsOf(producer).values()]) {
-    if (!outer.has(v.name) && !own.has(v.name)) own.set(v.name, isAnonymous(v) ? temp(ctx) : new Var(`${v.name}#${ctx.clause.counter.n++}`));
+    if (!outer.has(v.name) && !own.has(v.name)) own.set(v.name, isAnonymous(v) ? temp(ctx) : new Var(`${v.name}__${ctx.clause.counter.n++}`));
   }
   const goals = conjuncts(rename(producer, own));
   const item = template instanceof Struct ? rename(template.args[0], own) : null;
@@ -1477,7 +1815,10 @@ export function writePl(result, loaded) {
     const lines = [`% Answer ${request.n}`], seen = new Set();
     // Answers are facts when every goal calls an ordinary predicate and no
     // goal has an anonymous variable.
-    const plain = request.goals.every((goal) => (typeof goal === 'string' || goal instanceof Struct) && !BUILTIN_KEYS.has(keyOf(goal)) &&
+    // The goals as the query writes them, before the extensions are lowered.
+    const goals = request.written ?? request.goals;
+    const plain = goals.every((goal) => (typeof goal === 'string' || goal instanceof Struct) && !isBuiltin(keyOf(goal)) &&
+      !LOWERED.has(keyOf(goal)) && !(goal instanceof Struct && PLAIN.has(goal.name)) &&
       !(goal instanceof Struct && (SPECIAL_NAMES.has(goal.name) || goal.name === '\\+')) && [...varsOf(goal).values()].every((v) => !isAnonymous(v)));
     for (const list of got) {
       const items = [];
@@ -1490,7 +1831,7 @@ export function writePl(result, loaded) {
       }
       const bindings = listFromItems(shown.map((v) => new Struct('binding', [new Struct(STRING, [v.name.replace(/'$/, '')]), values.get(v.name)])));
       const texts = plain
-        ? request.goals.map((goal) => `${layout(substitute(goal, values))}.`)
+        ? goals.map((goal) => `${layout(substitute(goal, values))}.`)
         : [`answer(${request.n}, ${layout(bindings, 0, true)}).`];
       for (const line of texts) {
         if (seen.has(line)) continue;

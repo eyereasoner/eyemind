@@ -6,7 +6,7 @@ struct('$pl:answer', 2, ['philosophy', 1])
 // justifies it, the bindings and the goals it uses.
 step(examiner('philosophy', 'russell'), clause(5), {Course: 'philosophy', Person: 'russell'}, [teacher('philosophy', 'russell'), not(student('russell'))])
 step(student('wittgenstein'), clause(4), {Course: 'philosophy', Person: 'wittgenstein'}, [participant('philosophy', 'wittgenstein')])
-step(examiners('philosophy', 1), clause(7), {Course: 'philosophy', Person: 'wittgenstein', 'Examiner#0': A, _1: [['russell']], _2: [['russell']], _3: 1, Count: 1}, [participant('philosophy', 'wittgenstein'), findall_sorted([A], examiner('philosophy', A), [['russell']]), struct('$pl:distinct', [['russell']], [['russell']]), struct('$pl:count', [['russell']], 1), unify(1, 1)])
+step(examiners('philosophy', 1), clause(7), {Course: 'philosophy', Person: 'wittgenstein', Examiner__0: A, _1: [['russell']], _2: [['russell']], _3: 1, Count: 1}, [participant('philosophy', 'wittgenstein'), findall_sorted([A], examiner('philosophy', A), [['russell']]), struct('$pl:distinct', [['russell']], [['russell']]), struct('$pl:count', [['russell']], 1), unify(1, 1)])
 
 // Certificate: the derived facts and every answer of each call the questions make.
 derived(examiner(B, C), [examiner('philosophy', 'russell')])

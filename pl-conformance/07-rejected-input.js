@@ -11,12 +11,12 @@ conformance("PL rejects: cut", [
   stdout([]),
 ])
 
-conformance("PL rejects: disjunction", [
+conformance("PL rejects: if-then-else inside a disjunction", [
   spec("PL-SPEC.13"),
   args("program.pl"),
   exit(1),
   file("program.pl", [
-    "p :- q ; r.",
+    "p :- ( q ; r -> s ).",
   ]),
   stderr("nonempty"),
   stdout([]),

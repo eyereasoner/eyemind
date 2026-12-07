@@ -66,7 +66,49 @@ export const tests = {
   'negation is decided once its goal is complete'() {
     assert.equal(output('bird(tweety).\nbird(pingu).\npenguin(pingu).\nflies(X) :- bird(X), \\+ penguin(X).\n?- flies(X).\n'),
       '% Answer 1\nflies(tweety).\n');
-    assert.match(failure('p(X) :- q(X), \\+ (r(X), s(X)).\n'), /negates one goal/);
+    assert.equal(output('q(a).\nq(b).\nr(a).\nr(b).\ns(b).\np(X) :- q(X), \\+ (r(X), s(X)).\n?- p(X).\n'), '% Answer 1\np(a).\n');
+  },
+
+  'disjunction, forall, findall, bagof, setof and DCGs are lowered to the subset'() {
+    const family = 'parent(tom, bob).\nparent(tom, liz).\nparent(bob, ann).\nmale(tom).\nmale(bob).\n';
+    assert.equal(output(`${family}person(X) :- (parent(X, _) ; parent(_, X)).\n?- person(X).\n`),
+      '% Answer 1\nperson(tom).\nperson(bob).\nperson(liz).\nperson(ann).\n');
+    assert.equal(output(`${family}daughters(X) :- parent(X, _), forall(parent(X, C), \\+ male(C)).\n?- daughters(X).\n`), '% Answer 1\ndaughters(bob).\n');
+    assert.equal(output(`${family}?- findall(C, parent(tom, C), L).\n?- findall(C, parent(liz, C), L).\n`),
+      '% Answer 1\nanswer(1, [\n    binding("L", [bob, liz])\n]).\n\n% Answer 2\nanswer(2, [\n    binding("L", [])\n]).\n');
+    // bagof/3 and setof/3 group by their free variables, fail when nothing is found, and ^ hides a variable.
+    assert.equal(output(`${family}?- setof(C, parent(P, C), L).\n?- bagof(C, P^parent(P, C), L).\n?- bagof(C, parent(ann, C), L).\n`),
+      '% Answer 1\nanswer(1, [\n    binding("P", tom),\n    binding("L", [bob, liz])\n]).\nanswer(1, [\n    binding("P", bob),\n    binding("L", [ann])\n]).\n\n' +
+      '% Answer 2\nanswer(2, [\n    binding("L", [ann, bob, liz])\n]).\n\n% Answer 3\nno_answer(3).\n');
+    const dcg = 'greeting --> [hello], name.\nname --> [world].\nname --> [prolog], { true }.\n';
+    assert.equal(output(`${dcg}?- phrase(greeting, [hello, prolog]).\n?- phrase(greeting, [hello, there]).\n?- phrase(name, [world, x], R).\n`),
+      '% Answer 1\nanswer(1, []).\n\n% Answer 2\nno_answer(2).\n\n% Answer 3\nanswer(3, [\n    binding("R", [x])\n]).\n');
+    const loaded = compilePl([[`${family}person(X) :- (parent(X, _) ; parent(_, X)).\n?- person(X).\n?- setof(C, parent(P, C), L).\n`, 'family.pl']]);
+    const result = run(loaded.program, { proof: true });
+    assert.equal(checkProof(loadText(loaded.text), result.proof).valid, true);
+    assert.match(failure('p :- (q -> r ; s).\n'), /if-then-else is not supported/);
+    assert.match(failure('p --> "ab".\n'), /a DCG terminal is a list/);
+    assert.match(failure('findall(a, b, c).\n'), /findall\/3 is built in/);
+  },
+
+  'the library adds the pure list and atom predicates a program uses and does not define'() {
+    assert.equal(output('?- append(X, [c], [a, b, c]).\n?- between(1, 3, B).\n'),
+      '% Answer 1\nappend([a, b], [c], [a, b, c]).\n\n% Answer 2\nbetween(1, 3, 1).\nbetween(1, 3, 2).\nbetween(1, 3, 3).\n');
+    assert.match(output('?- length([a, b], N), reverse([a, b, c], R), nth0(1, [a, b], E), last([a, b], L), sum_list([1, 2], S), max_list([3, 7], M).\n'),
+      /"N", 2\),\n    binding\("R", \[c, b, a\]\),\n    binding\("E", b\),\n    binding\("L", b\),\n    binding\("S", 3\),\n    binding\("M", 7\)/);
+    assert.match(output('?- msort([b, a, b], M), sort([b, a, b], S), keysort([b-1, a-2, b-0], K).\n'),
+      /"M", \[a, b, b\]\),\n    binding\("S", \[a, b\]\),\n    binding\("K", \['-'\(a, 2\), '-'\(b, 1\), '-'\(b, 0\)\]\)/);
+    assert.match(output("?- sub_atom(hello, 1, 3, A, S), atom_number('42', N), upcase_atom(hi, U), char_code(C, 97), succ(P, 4).\n"),
+      /"A", 1\),\n    binding\("S", ell\),\n    binding\("N", 42\),\n    binding\("U", 'HI'\),\n    binding\("C", a\),\n    binding\("P", 3\)/);
+    // A program's own definition replaces the library's.
+    assert.equal(output('member(x, _).\n?- member(x, [a]).\n'), '% Answer 1\nmember(x, [a]).\n');
+    assert.equal(output('length(_, seven).\n?- length([a], N).\n'), '% Answer 1\nlength([a], seven).\n');
+    assert.match(failure('?- sort([X, a], S).\n'), /sorting needs a ground list/);
+    // Each program gets its own copy of the library: compiling one changes its clauses.
+    for (let i = 0; i < 2; i++) assert.equal(output('?- subtract([1, 2, 3], [2], D).\n'), '% Answer 1\nsubtract([1, 2, 3], [2], [1, 3]).\n');
+    const loaded = compilePl([['?- permutation([1, 2, 3], P), sum_list(P, 6).\n', 'perm.pl']]);
+    const result = run(loaded.program, { proof: true });
+    assert.equal(checkProof(loadText(loaded.text), result.proof).valid, true);
   },
 
   'recursive demand-driven predicates are answered once per call'() {
@@ -133,7 +175,7 @@ export const tests = {
     assert.match(values, /^call\(ada\)\.$/m);
     assert.match(values, /^rule\(implies\(a, b\)\)\.$/m);
     assert.match(values, /binding\("X", "café"\),\n    binding\("N", 4\),\n    binding\("Y", "café!"\)/);
-    assert.match(values, /% Answer 4\nno_answer\(4\)\./);
+    assert.match(values, /% Answer 4\nanswer\(4, \[\n    binding\("M", 4\)\n\]\)\./);
     assert.match(values, /% Answer 5\nanswer\(5, \[\]\)\./);
     assert.match(values, /% Answer 6\nanswer\(6, \[\]\)\./);
     assert.match(failure('?- "a" @< b.\n'), /two atoms or two strings/);
@@ -142,7 +184,7 @@ export const tests = {
 
   'syntax outside the subset is rejected with its reason'() {
     assert.match(failure('p :- q, !.\n'), /cut is not supported/);
-    assert.match(failure('p :- q ; r.\n'), /disjunction and if-then-else are not supported/);
+    assert.match(failure('p :- (q -> r ; s).\n'), /if-then-else is not supported/);
     assert.match(failure(':- dynamic p/1.\n'), /only table directives/);
     assert.match(failure('p :- X.\n'), /a variable is not a goal/);
     assert.match(failure('p([a | b]).\n'), /must end with \[\] or a variable/);

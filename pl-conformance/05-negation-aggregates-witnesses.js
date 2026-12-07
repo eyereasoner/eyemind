@@ -21,15 +21,19 @@ conformance("PL: a negation succeeds when its goal has no solution", [
   ]),
 ])
 
-conformance("PL: a negated conjunction is rejected", [
+conformance("PL: a negated conjunction holds when no solution meets every goal", [
   spec("PL-SPEC.8"),
   args("program.pl"),
-  exit(1),
   file("program.pl", [
+    "q(a). q(b). r(a). r(b). s(b).",
     "p(X) :- q(X), \\+ (r(X), s(X)).",
+    "?- p(X).",
   ]),
-  stderr("nonempty"),
-  stdout([]),
+  stderr("empty"),
+  stdout([
+    "% Answer 1",
+    "p(a).",
+  ]),
 ])
 
 conformance("PL: a negation with an unbound variable is an error", [
@@ -294,7 +298,7 @@ conformance("PL: names without a built-in meaning are ordinary predicates", [
     "fail.",
     "?- call(X).",
     "?- fail.",
-    "?- atom_length(abc, N).",
+    "?- atomic_list_concat([a, b], N).",
   ]),
   stderr("empty"),
   stdout([

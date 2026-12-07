@@ -453,13 +453,13 @@ conformance("PL ISO rejects: cut", [
   stdout([]),
 ])
 
-conformance("PL ISO rejects: disjunction", [
+conformance("PL ISO rejects: if-then-else", [
   spec("PL-SPEC.13"),
   args("program.pl"),
   exit(1),
   file("program.pl", [
-    "% The Prolog subset rejects disjunction.",
-    "?- (true; true).",
+    "% The Prolog subset rejects if-then-else, which commits to the first solution of its condition.",
+    "?- (true -> true ; true).",
   ]),
   stderr("nonempty"),
   stdout([]),
