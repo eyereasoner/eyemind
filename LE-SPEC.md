@@ -1217,8 +1217,8 @@ de kennisbank mobiliteit bevat:
     dossier-Milan heeft een loopscore van 4.
 
     een dossier haalt de loopdrempel
-        als het dossier heeft een loopscore van een score
-        en de score is groter dan of gelijk aan 3.
+        als het dossier een loopscore van een score heeft
+        en de score groter dan of gelijk aan 3 is.
 
 vraag loopdrempel is:
     welk dossier haalt de loopdrempel.
@@ -1353,8 +1353,8 @@ score bekend is.
 
 ```text
 een dossier mist voor een voorziening de score voor een onderdeel
-    als het dossier wordt beoordeeld
-    en de voorziening vereist voor het onderdeel minstens een grens punten
+    als het dossier beoordeeld wordt
+    en de voorziening voor het onderdeel minstens een grens punten vereist
     en het is niet zo dat
         het dossier heeft voor het onderdeel een score van een score.
 ```
@@ -1577,8 +1577,8 @@ de sjablonen zijn:
 
 de kennisbank mobiliteit bevat:
     een dossier is volledig
-        als het dossier heeft een score
-        en het dossier heeft een verklaring van een arts.
+        als het dossier een score heeft
+        en het dossier een verklaring van een arts heeft.
 
 scenario dossier-Milan is:
     dossier-Milan heeft een score.

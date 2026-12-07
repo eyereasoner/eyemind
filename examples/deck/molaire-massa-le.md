@@ -27,7 +27,7 @@ De molaire massa is een som met een product in haar voorwaarde:
 ```text
 de massa is de som van elk deel waarvoor
     een element E komt een getal N keer voor in de verbinding
-    en E heeft een atoommassa van een getal W mg per mol
+    en E een atoommassa van een getal W mg per mol heeft
     en het deel = N * W.
 ```
 

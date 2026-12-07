@@ -36,7 +36,7 @@ an element makes up a share per mille of a compound
     and the molar mass of the compound is a mass mg per mole
     and the share = 1000 * N * W // the mass.
 
-a compound is lighter than an other compound
+a compound is lighter than another compound
     if the molar mass of the compound is a first mass mg per mole
     and the molar mass of the other compound is a second mass mg per mole
     and the first mass < the second mass.

@@ -29,8 +29,8 @@ the knowledge base boolean minimization includes:
 % Row numbers encode the inputs as binary, most significant bit first.
 N is a false row
     if N is in [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
-    and it is not the case that N is a required row
-    and it is not the case that N is a don't care row.
+    and N is not a required row
+    and N is not a don't care row.
 
 [A, B, C, D] is a mask
     if A is in [0, 1, either]
@@ -57,7 +57,7 @@ P is unsafe
 
 P is safe
     if P is a mask
-    and it is not the case that P is unsafe.
+    and P is not unsafe.
 
 % Replacing one fixed bit by either drops a literal. If no such change
 % preserves safety, the mask is a prime implicant.

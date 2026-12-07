@@ -41,9 +41,9 @@ regels gebruiken daarom gewone lijstvoorwaarden:
 
 ```text
 een station meet om een tijdstip T uur een concentratie van een waarde W µg per m3
-    als het station heeft de uurwaarden een tabel
-    en [T, W] zit in de tabel
-    en W verschilt van null.
+    als het station de uurwaarden een tabel heeft
+    en [T, W] in de tabel zit
+    en W van null verschilt.
 ```
 
 Een uur met `[T, null]` in de tabel mist een meting. Het staat in de

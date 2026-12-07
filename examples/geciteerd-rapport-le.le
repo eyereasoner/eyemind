@@ -18,8 +18,8 @@ de RDF-eigenschappen zijn:
 
 de kennisbank bevat:
     een rapport vermeldt een loopscore van een score voor een persoon
-        als het rapport citeert een graaf
-        en de graaf bevat de triple (de persoon, ex:walkingScore, de score).
+        als het rapport een graaf citeert
+        en de graaf de triple (de persoon, ex:walkingScore, de score) bevat.
 
 vraag rapporten is:
     welk rapport vermeldt een loopscore van 4 voor ex:milan.

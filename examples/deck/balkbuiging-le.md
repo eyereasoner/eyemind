@@ -30,8 +30,8 @@ vergelijkt die breuk exact met de grens door kruiselings te vermenigvuldigen:
 
 ```text
 B krijgt oordeel toelaatbaar
-    als B heeft spanningsgrens G kPa
-    en B heeft spanningsteller T en noemer D
+    als B spanningsgrens G kPa heeft
+    en B spanningsteller T en noemer D heeft
     en T <= G * D.
 ```
 

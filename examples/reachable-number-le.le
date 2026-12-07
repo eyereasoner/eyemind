@@ -14,7 +14,7 @@ the knowledge base count includes:
 
 % The first condition asks for any reachable number, not the one before.
   a number is reachable
-    if an other number is reachable
+    if another number is reachable
     and the number = the other number + 1.
 
 query three is:

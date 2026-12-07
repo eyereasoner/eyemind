@@ -86,10 +86,9 @@ a known fact:
 
 ```text
 een dossier mist voor een voorziening de score voor een onderdeel
-    als het dossier wordt beoordeeld
-    en de voorziening vereist voor het onderdeel minstens een grens punten
-    en het is niet zo dat
-        het dossier heeft voor het onderdeel een score van een score.
+    als het dossier beoordeeld wordt
+    en de voorziening voor het onderdeel minstens een grens punten vereist
+    en het dossier niet voor het onderdeel een score van een score heeft.
 ```
 
 So Milan is eligible for the parking space and, at the same time,

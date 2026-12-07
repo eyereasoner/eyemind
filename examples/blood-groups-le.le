@@ -7,7 +7,7 @@
 % excluded and Sam and Ken are not. Eva, type O, excludes Sam, type AB.
 % Shows alternative rules for dominance, genotypes enumerated from a list of
 % alleles, possibility through every combination of the parents' alleles, and
-% an exclusion as "it is not the case that" over all of them.
+% an exclusion as a negation, "can not have", over all of them.
 % After Landsteiner's ABO blood group system and its Mendelian inheritance.
 
 the templates are:
@@ -66,8 +66,7 @@ a man is excluded as the father of a child
     and the child has blood type a type
     and the man is male
     and the man has blood type a second type
-    and it is not the case that
-        a child of the mother and the man can have blood type the type.
+    and a child of the mother and the man can not have blood type the type.
 
 scenario paternity is:
     Maria has blood type A.

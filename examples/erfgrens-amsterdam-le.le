@@ -29,24 +29,24 @@ Amsterdam-model geldt in GM0363 vanaf 2024-01-01.
 Amsterdam-model geeft in "fictieve APV 2.75" voor bomen van postcode 1011 tot 1018 een afstand van 100 centimeter.
 
 een dossier krijgt lokaal een afstand van een afstand centimeter op grond van een artikel
-    als het dossier betreft boom in een gemeente op een datum
-    en een regeling geldt in de gemeente vanaf een begindatum
-    en de begindatum valt op of voor de datum
-    en het dossier heeft postcode een postcode
-    en de regeling geeft in het artikel voor bomen van postcode een ondergrens tot een bovengrens een afstand van de afstand centimeter
+    als het dossier boom in een gemeente op een datum betreft
+    en een regeling in de gemeente vanaf een begindatum geldt
+    en de begindatum op of voor de datum valt
+    en het dossier postcode een postcode heeft
+    en de regeling in het artikel voor bomen van postcode een ondergrens tot een bovengrens een afstand van de afstand centimeter geeft
     en de postcode >= de ondergrens
     en de postcode <= de bovengrens.
 
 een dossier krijgt een minimale afstand van een afstand centimeter op grond van een artikel
-    als het dossier krijgt lokaal een afstand van de afstand centimeter op grond van het artikel.
+    als het dossier lokaal een afstand van de afstand centimeter op grond van het artikel krijgt.
 
 een dossier krijgt een minimale afstand van een afstand centimeter op grond van een artikel
-    als het dossier betreft een beplanting in een gemeente op een datum
-    en de beplanting heeft volgens het artikel een landelijke afstand van de afstand centimeter
-    en het is niet zo dat het dossier krijgt lokaal een afstand van een lokale-afstand centimeter op grond van een lokaal-artikel.
+    als het dossier een beplanting in een gemeente op een datum betreft
+    en de beplanting volgens het artikel een landelijke afstand van de afstand centimeter heeft
+    en het dossier niet lokaal een afstand van een lokale-afstand centimeter op grond van een lokaal-artikel krijgt.
 
 een dossier krijgt een minimale afstand van een meters meter
-    als het dossier krijgt een minimale afstand van een centimeters centimeter op grond van een artikel
+    als het dossier een minimale afstand van een centimeters centimeter op grond van een artikel krijgt
     en de meters = de centimeters / 100.
 
 % Dit zijn de eerste gegevens die de drie vervolgvragen nodig hebben.
@@ -55,9 +55,9 @@ verzetsrecht begint met hoger-dan-scheidsmuur.
 schadevergoeding begint met datum-aanmaning.
 
 een dossier mist voor een beoordeling het gegeven een gegeven
-    als het dossier betreft een beplanting in een gemeente op een datum
-    en de beoordeling begint met het gegeven
-    en het is niet zo dat het dossier heeft voor het gegeven de waarde een waarde.
+    als het dossier een beplanting in een gemeente op een datum betreft
+    en de beoordeling met het gegeven begint
+    en het dossier niet voor het gegeven de waarde een waarde heeft.
 
 scenario bomen is:
     centrumboom betreft boom in GM0363 op 2024-06-01.

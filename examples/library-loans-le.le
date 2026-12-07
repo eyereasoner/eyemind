@@ -30,8 +30,7 @@ the knowledge base loans includes:
 a loan is overdue on a day
     if the loan is due on a due date
     and the day is after the due date
-    and it is not the case that
-        the loan is returned on a return date.
+    and the loan is not returned on a return date.
 
 a name gets a reminder on a day
     if a loan is overdue on the day

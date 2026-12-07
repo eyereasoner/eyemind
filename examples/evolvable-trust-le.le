@@ -109,12 +109,9 @@ a purpose rests on contract
         the service needs a data point for the purpose
         and the service is a subscription
     and C > 0
-    and it is not the case that
-        the purpose is an option the person may refuse
-    and it is not the case that
-        the purpose is required by law
-    and it is not the case that
-        the purpose is scoped until step a number.
+    and the purpose is not an option the person may refuse
+    and the purpose is not required by law
+    and the purpose is not scoped until step a number.
 
 % Necessity: the first step at which a service the person asked for needs
 % the data.

@@ -52,7 +52,7 @@ window W favors S
 window W has verdict S
     if window W favors S
     and it is not the case that
-        window W favors an other state
+        window W favors another state
         and the other state is different from S.
 
 window W has verdict unresolved

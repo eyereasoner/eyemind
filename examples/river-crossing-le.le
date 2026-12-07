@@ -26,22 +26,22 @@ a state is safe
             and G is different from C.
 
 % The farmer crosses alone or with an item on the farmer's bank.
-a state moves to an other state carrying nothing
+a state moves to another state carrying nothing
     if the state = [F, W, G, C]
     and F is opposite a bank B
     and the other state = [B, W, G, C].
 
-a state moves to an other state carrying wolf
+a state moves to another state carrying wolf
     if the state = [F, F, G, C]
     and F is opposite a bank B
     and the other state = [B, B, G, C].
 
-a state moves to an other state carrying goat
+a state moves to another state carrying goat
     if the state = [F, W, F, C]
     and F is opposite a bank B
     and the other state = [B, W, B, C].
 
-a state moves to an other state carrying cabbage
+a state moves to another state carrying cabbage
     if the state = [F, W, G, F]
     and F is opposite a bank B
     and the other state = [B, W, G, B].

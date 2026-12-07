@@ -13,23 +13,22 @@ the knowledge base walks includes:
 
 % A route is the list of the places it passes. It never returns to its
 % start, and it takes at most the given number of roads, so the cycle ends.
-a route leads from a place to an other place in a number N minutes using at most a number L roads
+a route leads from a place to another place in a number N minutes using at most a number L roads
     if L > 0
     and the place has a road to the other place taking N minutes
     and the route = [the place, the other place].
 
-a route leads from a place to an other place in a number N minutes using at most a number L roads
+a route leads from a place to another place in a number N minutes using at most a number L roads
     if L > 1
     and the place has a road to a middle place taking a number A minutes
     and a number K = L - 1
     and a rest leads from the middle place to the other place in a number B minutes using at most K roads
-    and it is not the case that
-        the place is in the rest
+    and the place is not in the rest
     and the route has the place as head before the rest
     and N = A + B.
 
 % Every route of the least time is a best route, so a tie keeps both.
-a route is a best route from a place to an other place in a number N minutes
+a route is a best route from a place to another place in a number N minutes
     if the route leads from the place to the other place in N minutes using at most 4 roads
     and a number M is the min of each T such that
         a second route leads from the place to the other place in T minutes using at most 4 roads

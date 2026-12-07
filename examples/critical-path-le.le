@@ -26,10 +26,10 @@ the knowledge base critical path includes:
 a task can start on day 0
     if the task takes a number days
     and it is not the case that
-        the task comes after an other task.
+        the task comes after another task.
 
 a task can start on day a number S
-    if the task comes after an other task
+    if the task comes after another task
     and S is the max of each F such that
         the task comes after a previous task
         and the previous task can finish on day F.
@@ -47,11 +47,11 @@ the house is finished on day a number N
 a task must finish by day a number L
     if the task takes a number days
     and it is not the case that
-        an other task comes after the task
+        another task comes after the task
     and the house is finished on day L.
 
 a task must finish by day a number L
-    if an other task comes after the task
+    if another task comes after the task
     and L is the min of each X such that
         a next task comes after the task
         and the next task must start by day X.

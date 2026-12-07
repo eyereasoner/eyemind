@@ -38,7 +38,7 @@ X has degree D
 
 the graph has verdict disconnected
     if X belongs to the graph
-    and it is not the case that X is reachable.
+    and X is not reachable.
 
 the graph has verdict odd degree
     if X has degree D

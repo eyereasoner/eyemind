@@ -31,8 +31,8 @@ Logical English, developed by Kowalski and his colleagues.
 
 The templates declare sentences such as
 `*a person* is born in *a place* on *a date*`. Each subsection is one rule.
-Subsection 1(2) ends with `it is not the case that the contrary is shown for
-the person`, the rebuttable presumption, on its own indented line.
+Subsection 1(2) ends with `the contrary is not shown for the person`, the
+rebuttable presumption, negated in place.
 
 A parent qualifies as a British citizen, or as settled on or before the birth.
 The rule writes the alternatives with indentation: the `or` line is deeper than

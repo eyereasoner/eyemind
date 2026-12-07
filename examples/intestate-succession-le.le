@@ -69,7 +69,7 @@ a person is an heir in person of a deceased
         the person does not inherit in person from the deceased.
 
 a person is an heir in person of a deceased
-    if the person is a child of an other person
+    if the person is a child of another person
     and the other person does not inherit in person from a deceased
     and it is not the case that
         the person does not inherit in person from the deceased.
@@ -79,7 +79,7 @@ a person leads to an heir of a deceased
     if the person is an heir in person of the deceased.
 
 a person leads to an heir of a deceased
-    if an other person is a child of the person
+    if another person is a child of the person
     and the other person leads to an heir of the deceased.
 
 % A child with no heir in person anywhere below them takes no share, and the
@@ -93,8 +93,7 @@ a person is cut off from the estate of a deceased
 a person is a branch of a parent in the estate of a deceased
     if the person is a child of the parent
     and the deceased died leaving an estate of an amount
-    and it is not the case that
-        the person is cut off from the estate of the deceased.
+    and the person is not cut off from the estate of the deceased.
 
 % Article 757: the spouse chooses the usufruct of the whole estate only when
 % every branch descends from both spouses.
@@ -104,9 +103,8 @@ a person has the usufruct of the estate of a deceased
         the person died before the deceased
     and the person chose the usufruct
     and it is not the case that
-        an other person is a branch of the deceased in the estate of the deceased
-        and it is not the case that
-            the other person is a child of the person.
+        another person is a branch of the deceased in the estate of the deceased
+        and the other person is not a child of the person.
 
 a person takes a quarter of the estate of a deceased
     if the person is the spouse of the deceased
@@ -139,8 +137,7 @@ a deceased passes on an amount in the estate of the deceased
 
 a person passes on an amount in the estate of a deceased
     if the person is a branch of a parent in the estate of the deceased
-    and it is not the case that
-        the person is an heir in person of the deceased
+    and the person is not an heir in person of the deceased
     and the parent passes on a portion in the estate of the deceased
     and N is the count of each child such that
         the child is a branch of the parent in the estate of the deceased

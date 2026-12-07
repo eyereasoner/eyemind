@@ -65,8 +65,7 @@ a record awaits its retention period
 the recipients of a record must be informed
     if the record must be erased
     and the record was disclosed to recipients
-    and it is not the case that
-        the recipients of the record were informed.
+    and the recipients of the record were not informed.
 
 scenario erasure request is:
     the customer asked to erase the profile.

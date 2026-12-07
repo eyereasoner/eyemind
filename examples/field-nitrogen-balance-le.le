@@ -62,7 +62,7 @@ F has nitrogen status over supplied
 F has the highest leaching index
     if F has leaching index I in ten thousandths
     and I is the maximum of each J such that
-        an other field has leaching index J in ten thousandths.
+        another field has leaching index J in ten thousandths.
 
 scenario field budgets is:
     dry field starts with soil nitrogen 40 and fertilizer 60 with loss 15 percent and demand 130.

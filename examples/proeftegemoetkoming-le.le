@@ -17,18 +17,18 @@ de kennisbank proeftegemoetkoming bevat:
 de inkomensgrens is 20000000 honderdsten van een eurocent.
 
 een dossier krijgt als oordeel toegekend
-    als het dossier heeft een inkomen van een inkomen honderdsten van een eurocent
+    als het dossier een inkomen van een inkomen honderdsten van een eurocent heeft
     en de inkomensgrens is een grens honderdsten van een eurocent
     en het inkomen < de grens.
 
 een dossier krijgt als oordeel afgewezen
-    als het dossier heeft een inkomen van een inkomen honderdsten van een eurocent
+    als het dossier een inkomen van een inkomen honderdsten van een eurocent heeft
     en de inkomensgrens is een grens honderdsten van een eurocent
     en het inkomen >= de grens.
 
 % Nul is de ondergrens van het bedrag.
 een dossier krijgt een tegemoetkoming van een bedrag honderdsten van een eurocent
-    als het dossier heeft een inkomen van een inkomen honderdsten van een eurocent
+    als het dossier een inkomen van een inkomen honderdsten van een eurocent heeft
     en de inkomensgrens is een grens honderdsten van een eurocent
     en het bedrag = max(0, de grens - het inkomen).
 

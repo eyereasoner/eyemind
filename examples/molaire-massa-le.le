@@ -29,13 +29,13 @@ de molaire massa van een verbinding is een massa mg per mol
     als een element komt een getal keer voor in de verbinding
     en de massa is de som van elk deel waarvoor
         een element E komt een getal N keer voor in de verbinding
-        en E heeft een atoommassa van een getal W mg per mol
+        en E een atoommassa van een getal W mg per mol heeft
         en het deel = N * W.
 
 % Het aandeel van een element in hele promilles, naar beneden afgerond.
 een element maakt een aandeel promille uit van een verbinding
     als het element komt een getal N keer voor in de verbinding
-    en het element heeft een atoommassa van een getal W mg per mol
+    en het element een atoommassa van een getal W mg per mol heeft
     en de molaire massa van de verbinding is een massa mg per mol
     en het aandeel = 1000 * N * W // de massa.
 

@@ -30,7 +30,7 @@ voor 2025 ligt de inkomensgrens op 2000000 eurocent.
 een aanvraag van een persoon toont ouder-dan-65 aan via geboortedatum
     als de aanvraag van de persoon vermeldt geboortedatum een datum
     en op een peildatum ligt de geboortedatumgrens op een grensdatum
-    en de datum valt op of voor de grensdatum.
+    en de datum op of voor de grensdatum valt.
 
 een aanvraag van een persoon toont inkomen-onder-grens aan via inkomensgegeven
     als de aanvraag van de persoon vermeldt over een jaar een inkomen van een bedrag eurocent

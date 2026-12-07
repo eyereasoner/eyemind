@@ -11,7 +11,8 @@
 % helpdesk transfer awaits its assessment, and the bulk archive in Brazil
 % has no legal basis.
 % Shows alternatives of a legal basis grouped by indentation, exceptions as
-% "it is not the case that", and names written as definite phrases.
+% "it is not the case that" or negated in place, as "is not prohibited", and
+% names written as definite phrases.
 % The adequacy decisions are facts of this scenario, not a register of the
 % decisions in force.
 % Source https://eur-lex.europa.eu/eli/reg/2016/679/oj (Articles 9 and 44-49)
@@ -72,13 +73,11 @@ a transfer is allowed
     if the transfer rests on an adequacy decision
         or the transfer rests on appropriate safeguards
         or the transfer rests on a derogation
-    and it is not the case that
-        the transfer is prohibited.
+    and the transfer is not prohibited.
 
 a transfer awaits a transfer impact assessment
     if the transfer relies on standard contractual clauses
-    and it is not the case that
-        the transfer impact of the transfer is assessed.
+    and the transfer impact of the transfer is not assessed.
 
 a transfer has no legal basis
     if the company plans the transfer of a category to a recipient

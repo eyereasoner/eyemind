@@ -36,8 +36,8 @@ so a type A person can be AA or AO (in either order). A child of two people can
 have every type that one allele of each parent's possible genotypes gives,
 taken with `an allele X is in [M1, M2]`.
 
-A man is excluded as a child's father when `it is not the case that` a child
-of the mother and him can have the child's type: every combination has to fail.
+A man is excluded as a child's father when a child of the mother and him
+`can not have` the child's type: every combination has to fail.
 
 ---
 

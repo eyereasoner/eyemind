@@ -14,7 +14,7 @@ harder for a search than it looks:
 
 ```text
   a number is reachable
-    if an other number is reachable
+    if another number is reachable
     and the number = the other number + 1.
 ```
 
@@ -36,7 +36,7 @@ exactly that remembering of calls and answers to stop.
 ## What we tell eyemind
 
 Run without `--tabling`, the rule stays a backward rule, as in LE's Prolog
-target. To decide `3 is reachable`, the search asks `an other number is
+target. To decide `3 is reachable`, the search asks `another number is
 reachable` with the other number still open. Searched depth-first, that
 question gives 0, then 1, then 2, each from one more level of the same rule,
 and 2 + 1 is 3: Prolog's first solution. But eyemind answers a question with

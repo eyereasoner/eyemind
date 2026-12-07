@@ -44,15 +44,15 @@ removing D from H gives G
 
 [take, D] moves [H, F] to [G, F]
     if D needs chopstick L before chopstick R
-    and it is not the case that D is in H
-    and it is not the case that D is in F
-    and it is not the case that chopstick L is held in H
+    and D is not in H
+    and D is not in F
+    and chopstick L is not held in H
     and G has D as head before H.
 
 [eat, D] moves [H, F] to [G, E]
     if D is in H
     and D needs chopstick L before chopstick R
-    and it is not the case that chopstick R is held in H
+    and chopstick R is not held in H
     and removing D from H gives G
     and E has D as head before F.
 

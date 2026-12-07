@@ -36,8 +36,7 @@ a request is granted
 
 a request is refused
     if the request is for a department
-    and it is not the case that
-        the request is granted.
+    and the request is not granted.
 
 query granted is:
     which request is granted.

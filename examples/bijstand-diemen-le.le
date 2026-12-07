@@ -29,12 +29,12 @@ de kennisbank bijstand bevat:
 
 % Het voorbeeld gebruikt de norm uit het gekozen landelijke regelwerk.
 een dossier voldoet in het model aan artikel 21 van de Participatiewet
-    als het dossier betreft een alleenstaande van een leeftijd jaar
+    als het dossier een alleenstaande van een leeftijd jaar betreft
     en de leeftijd >= 21
-    en het dossier heeft de pensioenstatus onder-pensioenleeftijd.
+    en het dossier de pensioenstatus onder-pensioenleeftijd heeft.
 
 een dossier heeft volgens artikel 21 een norm van 109171 eurocent
-    als het dossier voldoet in het model aan artikel 21 van de Participatiewet.
+    als het dossier in het model aan artikel 21 van de Participatiewet voldoet.
 
 % Artikel 8 laat de gemeentelijke regeling de verlaging en duur invullen.
 Diemen-2015 geldt in GM0384 vanaf 2015-01-01.
@@ -43,27 +43,27 @@ Diemen-2015 geeft in "Diemen art. 9" voor categorie 2 een verlaging van 30 proce
 
 een dossier krijgt onder artikel 8 via een artikel een verlaging van een percentage procent voor een duur maand
     als het dossier wordt beoordeeld op een datum in een gemeente
-    en een regeling geldt in de gemeente vanaf een begindatum
-    en de begindatum valt op of voor de datum
-    en het dossier heeft gedragscategorie een categorie
-    en de regeling geeft in het artikel voor categorie de categorie een verlaging van het percentage procent voor de duur maand.
+    en een regeling in de gemeente vanaf een begindatum geldt
+    en de begindatum op of voor de datum valt
+    en het dossier gedragscategorie een categorie heeft
+    en de regeling in het artikel voor categorie de categorie een verlaging van het percentage procent voor de duur maand geeft.
 
 % Norm maal percentage levert het bedrag in honderdsten van een eurocent.
 een dossier krijgt onder artikel 43 een verlaging van een bedrag honderdsten van een eurocent
-    als het dossier heeft volgens artikel 21 een norm van een norm eurocent
-    en het dossier krijgt onder artikel 8 via een artikel een verlaging van een percentage procent voor een duur maand
+    als het dossier volgens artikel 21 een norm van een norm eurocent heeft
+    en het dossier onder artikel 8 via een artikel een verlaging van een percentage procent voor een duur maand krijgt
     en het bedrag = de norm * het percentage.
 
 een dossier krijgt onder artikel 43 een uitkering van een bedrag honderdsten van een eurocent
-    als het dossier heeft volgens artikel 21 een norm van een norm eurocent
-    en het dossier krijgt onder artikel 43 een verlaging van een verlaging honderdsten van een eurocent
+    als het dossier volgens artikel 21 een norm van een norm eurocent heeft
+    en het dossier onder artikel 43 een verlaging van een verlaging honderdsten van een eurocent krijgt
     en het bedrag = de norm * 100 - de verlaging.
 
 een dossier moet worden gemotiveerd op grond van "Awb 3:46"
-    als het dossier krijgt onder artikel 43 een uitkering van een bedrag honderdsten van een eurocent.
+    als het dossier onder artikel 43 een uitkering van een bedrag honderdsten van een eurocent krijgt.
 
 een dossier krijgt een bezwaartermijn van 6 weken op grond van "Awb 6:7"
-    als het dossier krijgt onder artikel 43 een uitkering van een bedrag honderdsten van een eurocent.
+    als het dossier onder artikel 43 een uitkering van een bedrag honderdsten van een eurocent krijgt.
 
 scenario Diemen is:
     dossier-Diemen wordt beoordeeld op 2024-06-01 in GM0384.

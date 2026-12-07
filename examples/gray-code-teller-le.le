@@ -41,13 +41,13 @@ de toestand na een toestand bij klok 0 is de toestand.
 het spoor vanaf een toestand bij klokken [] is [].
 
 het spoor vanaf een toestand bij klokken een lijst is een spoor
-    als de lijst heeft een signaal als eerste element en een overige lijst als rest
+    als de lijst een signaal als eerste element en een overige lijst als rest heeft
     en de toestand na de toestand bij klok het signaal is een nieuwe toestand
     en het spoor vanaf de nieuwe toestand bij klokken de overige lijst is een vervolg
-    en het spoor heeft de nieuwe toestand als eerste element en het vervolg als rest.
+    en het spoor de nieuwe toestand als eerste element en het vervolg als rest heeft.
 
 een doorloop levert een spoor
-    als de doorloop begint in een toestand met klokken een lijst
+    als de doorloop in een toestand met klokken een lijst begint
     en het spoor vanaf de toestand bij klokken de lijst is het spoor.
 
 % De som van de absolute verschillen van de drie bits is hun
@@ -55,14 +55,14 @@ een doorloop levert een spoor
 [] verandert bij elke stap één bit vanaf een toestand.
 
 een spoor verandert bij elke stap één bit vanaf [A, B, C]
-    als het spoor heeft [X, Y, Z] als eerste element en een vervolg als rest
+    als het spoor [X, Y, Z] als eerste element en een vervolg als rest heeft
     en abs(A - X) + abs(B - Y) + abs(C - Z) = 1
-    en het vervolg verandert bij elke stap één bit vanaf [X, Y, Z].
+    en het vervolg bij elke stap één bit vanaf [X, Y, Z] verandert.
 
 een doorloop verandert één bit per stap
-    als de doorloop begint in een toestand met klokken een lijst
-    en de doorloop levert een spoor
-    en het spoor verandert bij elke stap één bit vanaf de toestand.
+    als de doorloop in een toestand met klokken een lijst begint
+    en de doorloop een spoor levert
+    en het spoor bij elke stap één bit vanaf de toestand verandert.
 
 scenario tellerdoorlopen is:
     volledige cyclus begint in [0, 0, 0] met klokken [1, 1, 1, 1, 1, 1, 1, 1, 1].

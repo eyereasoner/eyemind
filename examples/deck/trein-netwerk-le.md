@@ -29,8 +29,8 @@ dezelfde stad, en dan naar een trein vanaf de tussenstad:
 
 ```text
 een stad bereikt een andere stad
-    als de stad bereikt een tussenstad
-    en de tussenstad heeft een trein naar de andere stad.
+    als de stad een tussenstad bereikt
+    en de tussenstad een trein naar de andere stad heeft.
 ```
 
 Achterwaarts gezocht zou die regel zichzelf eindeloos opnieuw aanroepen. Elke

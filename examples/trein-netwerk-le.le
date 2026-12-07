@@ -32,16 +32,16 @@ londen heeft een trein naar parijs.
 
 % Een reis is één trein, of een kortere reis en dan nog één trein.
 een stad bereikt een andere stad
-    als de stad heeft een trein naar de andere stad.
+    als de stad een trein naar de andere stad heeft.
 
 een stad bereikt een andere stad
-    als de stad bereikt een tussenstad
-    en de tussenstad heeft een trein naar de andere stad.
+    als de stad een tussenstad bereikt
+    en de tussenstad een trein naar de andere stad heeft.
 
 % Een ontkenning vraagt naar alle steden die Amsterdam bereikt.
 een stad is onbereikbaar vanuit amsterdam
-    als de stad ligt aan het spoornet
-    en het is niet zo dat amsterdam bereikt de stad.
+    als de stad aan het spoornet ligt
+    en amsterdam niet de stad bereikt.
 
 vraag bereikbaar is:
     amsterdam bereikt welke stad.

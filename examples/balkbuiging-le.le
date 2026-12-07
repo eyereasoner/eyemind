@@ -18,24 +18,24 @@ de kennisbank balkbuiging bevat:
 % grootste moment P*L/4. Het weerstandsmoment van een rechthoekige doorsnede
 % is W*H*H/6. Hun verhouding is in N/mm². Maal 1000 geeft de spanning in kPa.
 B heeft spanningsteller T en noemer D
-    als B overspant L mm onder P N met breedte W mm en hoogte H mm
+    als B L mm onder P N met breedte W mm en hoogte H mm overspant
     en T = 1500 * P * L
     en D = W * H * H
     en D > 0.
 
 B heeft buigspanning S kPa
-    als B heeft spanningsteller T en noemer D
+    als B spanningsteller T en noemer D heeft
     en S = T / D.
 
 % Kruiselings vermenigvuldigen vergelijkt de breuk T/D exact met de grens.
 B krijgt oordeel toelaatbaar
-    als B heeft spanningsgrens G kPa
-    en B heeft spanningsteller T en noemer D
+    als B spanningsgrens G kPa heeft
+    en B spanningsteller T en noemer D heeft
     en T <= G * D.
 
 B krijgt oordeel overbelast
-    als B heeft spanningsgrens G kPa
-    en B heeft spanningsteller T en noemer D
+    als B spanningsgrens G kPa heeft
+    en B spanningsteller T en noemer D heeft
     en T > G * D.
 
 scenario lasten is:

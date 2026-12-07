@@ -39,57 +39,57 @@ de sjablonen zijn:
 de kennisbank zorgtoeslag bevat:
 
 een dossier is verzekerd op grond van "Zvw 2"
-    als het dossier heeft in het verzekeringsregister polisstatus een status
-    en de status zit in [ACTIEF, GESCHORST-MET-TERUGWERKENDE-KRACHT].
+    als het dossier in het verzekeringsregister polisstatus een status heeft
+    en de status in [ACTIEF, GESCHORST-MET-TERUGWERKENDE-KRACHT] zit.
 
 een dossier is verzekerd op grond van "Zvw 2"
-    als het dossier heeft in het verzekeringsregister verdragsinschrijving ja.
+    als het dossier in het verzekeringsregister verdragsinschrijving ja heeft.
 
 een dossier valt zonder toeslagpartner onder "Awir 3"
-    als het dossier heeft in het relatieregister partnertype GEEN
-    en het dossier heeft in het relatieregister partneridentificatie afwezig.
+    als het dossier in het relatieregister partnertype GEEN heeft
+    en het dossier in het relatieregister partneridentificatie afwezig heeft.
 
 % De lijsten voor box 1 en 2 bevatten de registerbedragen in eurocent.
 een dossier heeft voor een jaar in box 1 een inkomen van een bedrag eurocent onder "Wet IB 2001 3.1"
-    als het dossier vraagt zorgtoeslag voor het jaar op een datum
-    en het dossier heeft in box 1 de inkomensbestanddelen [L, U, W, O, E]
+    als het dossier zorgtoeslag voor het jaar op een datum vraagt
+    en het dossier in box 1 de inkomensbestanddelen [L, U, W, O, E] heeft
     en het bedrag = L + U + W + O + E.
 
 een dossier heeft voor een jaar in box 2 een inkomen van een bedrag eurocent onder "Wet IB 2001 4.12"
-    als het dossier vraagt zorgtoeslag voor het jaar op een datum
-    en het dossier heeft in box 2 de inkomensbestanddelen [R, V]
+    als het dossier zorgtoeslag voor het jaar op een datum vraagt
+    en het dossier in box 2 de inkomensbestanddelen [R, V] heeft
     en het bedrag = R + V.
 
 een dossier heeft voor een jaar een verzamelinkomen van een bedrag eurocent onder "Wet IB 2001 2.18"
-    als het dossier heeft voor het jaar in box 1 een inkomen van een box-een eurocent onder een artikel-een
-    en het dossier heeft voor het jaar in box 2 een inkomen van een box-twee eurocent onder een artikel-twee
+    als het dossier voor het jaar in box 1 een inkomen van een box-een eurocent onder een artikel-een heeft
+    en het dossier voor het jaar in box 2 een inkomen van een box-twee eurocent onder een artikel-twee heeft
     en het bedrag = de box-een + de box-twee.
 
 % De aanslagstatus bepaalt welke waarde artikel 21 van de AWR gebruikt.
 een dossier heeft voor een jaar een inkomensgegeven van een bedrag eurocent onder "AWR 21"
-    als het dossier heeft voor het jaar een vastgestelde aanslag met status ja
-    en het dossier heeft voor het jaar een verzamelinkomen van het bedrag eurocent onder een artikel.
+    als het dossier voor het jaar een vastgestelde aanslag met status ja heeft
+    en het dossier voor het jaar een verzamelinkomen van het bedrag eurocent onder een artikel heeft.
 
 een dossier heeft voor een jaar een inkomensgegeven van een bedrag eurocent onder "AWR 21"
-    als het dossier heeft voor het jaar een vastgestelde aanslag met status nee
-    en het dossier heeft voor het jaar belastbaar loon van het bedrag eurocent.
+    als het dossier voor het jaar een vastgestelde aanslag met status nee heeft
+    en het dossier voor het jaar belastbaar loon van het bedrag eurocent heeft.
 
 een dossier heeft voor een jaar een toetsingsinkomen van een bedrag eurocent onder "Awir 8"
-    als het dossier heeft voor het jaar een inkomensgegeven van een inkomen eurocent onder een artikel
-    en het dossier heeft voor het jaar buitenlands inkomen van een buitenland eurocent
+    als het dossier voor het jaar een inkomensgegeven van een inkomen eurocent onder een artikel heeft
+    en het dossier voor het jaar buitenlands inkomen van een buitenland eurocent heeft
     en het bedrag = het inkomen + het buitenland.
 
 een dossier heeft voor een jaar een rendementsgrondslag van een bedrag eurocent onder "Wet IB 2001 5.2"
-    als het dossier vraagt zorgtoeslag voor het jaar op een datum
-    en het dossier heeft in box 3 de bezittingen [S, B, O] met schulden van een schulden eurocent
+    als het dossier zorgtoeslag voor het jaar op een datum vraagt
+    en het dossier in box 3 de bezittingen [S, B, O] met schulden van een schulden eurocent heeft
     en het bedrag = S + B + O - de schulden.
 
 voor 2025 geeft "Regeling standaardpremie 1" een standaardpremie van 211200 eurocent.
 voor 2025 gebruikt het model een drempelinkomen van 2820096 eurocent en een vermogensgrens van 14189600 eurocent.
 
 een dossier voldoet voor een jaar aan de vermogenstoets onder "Wzt 3"
-    als het dossier valt zonder toeslagpartner onder een partnerartikel
-    en het dossier heeft voor het jaar een rendementsgrondslag van een vermogen eurocent onder een belastingartikel
+    als het dossier zonder toeslagpartner onder een partnerartikel valt
+    en het dossier voor het jaar een rendementsgrondslag van een vermogen eurocent onder een belastingartikel heeft
     en voor het jaar gebruikt het model een drempelinkomen van een drempel eurocent en een vermogensgrens van een grens eurocent
     en het vermogen <= de grens.
 
@@ -97,8 +97,8 @@ een dossier voldoet voor een jaar aan de vermogenstoets onder "Wzt 3"
 % Artikel 2 gebruikt 1,896 procent over de drempel en 13,700 procent
 % over het meerdere. Reken in 1/100000 eurocent en rond half naar boven.
 een dossier krijgt voor een jaar een zorgtoeslag van een bedrag eurocent onder "Wzt 2"
-    als het dossier valt zonder toeslagpartner onder een partnerartikel
-    en het dossier heeft voor het jaar een toetsingsinkomen van een inkomen eurocent onder een inkomensartikel
+    als het dossier zonder toeslagpartner onder een partnerartikel valt
+    en het dossier voor het jaar een toetsingsinkomen van een inkomen eurocent onder een inkomensartikel heeft
     en voor het jaar geeft een premieregeling een standaardpremie van een premie eurocent
     en voor het jaar gebruikt het model een drempelinkomen van een drempel eurocent en een vermogensgrens van een grens eurocent
     en een meerdere = max(0, het inkomen - de drempel)
@@ -107,16 +107,16 @@ een dossier krijgt voor een jaar een zorgtoeslag van een bedrag eurocent onder "
     en het bedrag = (het verschil + 50000) // 100000.
 
 een dossier komt onder "Wzt 2" in aanmerking voor zorgtoeslag
-    als het dossier is verzekerd op grond van een verzekeringsartikel
-    en het dossier voldoet voor een jaar aan de vermogenstoets onder een vermogensartikel
-    en het dossier krijgt voor het jaar een zorgtoeslag van een bedrag eurocent onder "Wzt 2"
+    als het dossier verzekerd op grond van een verzekeringsartikel is
+    en het dossier voor een jaar aan de vermogenstoets onder een vermogensartikel voldoet
+    en het dossier voor het jaar een zorgtoeslag van een bedrag eurocent onder "Wzt 2" krijgt
     en het bedrag > 0.
 
 een dossier moet worden gemotiveerd op grond van "Awb 3:46"
-    als het dossier komt onder "Wzt 2" in aanmerking voor zorgtoeslag.
+    als het dossier onder "Wzt 2" in aanmerking voor zorgtoeslag komt.
 
 een dossier krijgt een bezwaartermijn van 6 weken op grond van "Awb 6:7"
-    als het dossier komt onder "Wzt 2" in aanmerking voor zorgtoeslag.
+    als het dossier onder "Wzt 2" in aanmerking voor zorgtoeslag komt.
 
 scenario alleenstaande is:
     zorgdossier vraagt zorgtoeslag voor 2025 op 2025-01-01.

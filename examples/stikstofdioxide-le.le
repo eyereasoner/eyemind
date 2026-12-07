@@ -34,38 +34,38 @@ de uurgrenswaarde is 200 µg per m3.
 
 % Elk paar van de map is een uur met zijn waarde; null is geen meting.
 een station meet om een tijdstip T uur een concentratie van een waarde W µg per m3
-    als het station heeft de uurwaarden een tabel
-    en [T, W] zit in de tabel
-    en W verschilt van null.
+    als het station de uurwaarden een tabel heeft
+    en [T, W] in de tabel zit
+    en W van null verschilt.
 
 een station overschrijdt om een tijdstip uur de uurgrenswaarde met een overschot µg per m3
-    als het station meet om het tijdstip uur een concentratie van een waarde µg per m3
+    als het station om het tijdstip uur een concentratie van een waarde µg per m3 meet
     en de uurgrenswaarde is een grens µg per m3
     en de waarde > de grens
     en het overschot = de waarde - de grens.
 
 een station overschrijdt de uurgrenswaarde een aantal keer
-    als het station heeft de uurwaarden een tabel
+    als het station de uurwaarden een tabel heeft
     en het aantal is het aantal van elk tijdstip waarvoor
         het station overschrijdt om het tijdstip uur de uurgrenswaarde met een overschot µg per m3.
 
 een station meet ten hoogste een hoogste µg per m3
-    als het station heeft de uurwaarden een tabel
+    als het station de uurwaarden een tabel heeft
     en het hoogste is het maximum van elke waarde waarvoor
         het station meet om een tijdstip uur een concentratie van de waarde µg per m3.
 
 % Een uur zonder meting tijdens onderhoud is verklaard.
 een station mist de meting van een tijdstip T uur wegens onderhoud
-    als het station heeft de uurwaarden een tabel
-    en [T, null] zit in de tabel
-    en het station heeft de onderhoudsuren een lijst
-    en T zit in de lijst.
+    als het station de uurwaarden een tabel heeft
+    en [T, null] in de tabel zit
+    en het station de onderhoudsuren een lijst heeft
+    en T in de lijst zit.
 
 een station mist de meting van een tijdstip T uur wegens onbekend
-    als het station heeft de uurwaarden een tabel
-    en [T, null] zit in de tabel
-    en het station heeft de onderhoudsuren een lijst
-    en het is niet zo dat T zit in de lijst.
+    als het station de uurwaarden een tabel heeft
+    en [T, null] in de tabel zit
+    en het station de onderhoudsuren een lijst heeft
+    en T niet in de lijst zit.
 
 vraag overschrijdingen is:
     welk station overschrijdt om welk tijdstip uur de uurgrenswaarde met welk overschot µg per m3.

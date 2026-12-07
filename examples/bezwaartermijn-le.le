@@ -41,36 +41,36 @@ Vw2000-2000 geeft in "Vw 2000 69 lid 1" voor reguliere-verblijfsbeschikking een 
 
 % Kies de laatste versie waarvan de begindatum op of voor de peildatum valt.
 een wet heeft op een datum een latere regelwerkversie dan een begindatum
-    als de wet heeft de regelwerkversie een versie vanaf een latere-datum
-    en de latere-datum valt na de begindatum
-    en de latere-datum valt op of voor de datum.
+    als de wet de regelwerkversie een versie vanaf een latere-datum heeft
+    en de latere-datum na de begindatum valt
+    en de latere-datum op of voor de datum valt.
 
 een besluit valt op een datum onder de regelwerkversie een versie van een wet
-    als het besluit is van de soort een soort op de datum
-    en de soort valt onder de wet
-    en de wet heeft de regelwerkversie de versie vanaf een begindatum
-    en de begindatum valt op of voor de datum
-    en het is niet zo dat de wet heeft op de datum een latere regelwerkversie dan de begindatum.
+    als het besluit van de soort een soort op de datum is
+    en de soort onder de wet valt
+    en de wet de regelwerkversie de versie vanaf een begindatum heeft
+    en de begindatum op of voor de datum valt
+    en de wet niet op de datum een latere regelwerkversie dan de begindatum heeft.
 
 % De twee Awb-gevolgen volgen uit het besluit en de gekozen Awb-versie.
 een besluit moet worden gemotiveerd op grond van een artikel
-    als het besluit valt op een datum onder de regelwerkversie een versie van Awb
+    als het besluit op een datum onder de regelwerkversie een versie van Awb valt
     en de versie bepaalt in het artikel dat het besluit moet worden gemotiveerd.
 
 voor een besluit geeft een artikel een algemene bezwaartermijn van een aantal weken
-    als het besluit valt op een datum onder de regelwerkversie een versie van Awb
-    en de versie geeft in het artikel de algemene bezwaartermijn van het aantal weken.
+    als het besluit op een datum onder de regelwerkversie een versie van Awb valt
+    en de versie in het artikel de algemene bezwaartermijn van het aantal weken geeft.
 
 de minister is bevoegd voor een besluit op grond van een artikel
-    als het besluit is van de soort een soort op een datum
-    en het besluit valt op de datum onder de regelwerkversie een versie van Vw2000
-    en de versie maakt de minister in het artikel bevoegd voor de soort.
+    als het besluit van de soort een soort op een datum is
+    en het besluit op de datum onder de regelwerkversie een versie van Vw2000 valt
+    en de versie de minister in het artikel bevoegd voor de soort maakt.
 
 % De afwijking noemt zowel het bijzondere artikel als het algemene artikel.
 voor een besluit vervangt een bijzonder artikel de termijn uit een algemeen artikel door een aantal weken
-    als het besluit is van de soort een soort op een datum
-    en het besluit valt op de datum onder de regelwerkversie een versie van een wet
-    en de versie geeft in het bijzonder artikel voor de soort een termijn van het aantal weken in afwijking van het algemeen artikel
+    als het besluit van de soort een soort op een datum is
+    en het besluit op de datum onder de regelwerkversie een versie van een wet valt
+    en de versie in het bijzonder artikel voor de soort een termijn van het aantal weken in afwijking van het algemeen artikel geeft
     en voor het besluit geeft het algemeen artikel een algemene bezwaartermijn van een algemene-termijn weken.
 
 een besluit krijgt een bezwaartermijn van een aantal weken op grond van een artikel

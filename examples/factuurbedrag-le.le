@@ -10,7 +10,7 @@ de sjablonen zijn:
 
 de kennisbank voorbeeld bevat:
     een factuur bedraagt een totaal euro
-        als de factuur is uitgeschreven
+        als de factuur uitgeschreven is
         en het totaal is de som van elk bedrag waarvoor
             de factuur bevat de post een referentie van het bedrag euro.
 

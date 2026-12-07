@@ -29,7 +29,7 @@ a voter is eligible
 
 a voter spoils their vote
     if the voter casts ballot a number for a candidate
-    and the voter casts ballot a second number for an other candidate
+    and the voter casts ballot a second number for another candidate
     and the other candidate is different from the candidate.
 
 % Of the ballots a voter casts for a candidate, only the first counts.
@@ -51,7 +51,7 @@ a candidate receives a number N votes
 a candidate wins
     if the candidate receives a number N votes
     and a number M is the max of each V such that
-        an other candidate receives V votes
+        another candidate receives V votes
     and N = M.
 
 % An eligible voter takes part with their first ballot, spoiled or not.
@@ -59,7 +59,7 @@ a voter takes part
     if the voter is eligible
     and the voter casts ballot a number for a candidate
     and it is not the case that
-        the voter casts ballot a second number for an other candidate
+        the voter casts ballot a second number for another candidate
         and the second number < the number.
 
 the quorum is met

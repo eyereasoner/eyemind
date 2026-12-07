@@ -22,8 +22,8 @@ over them.
 
 A route is the list of places it passes, such as `[atrium, library, harbor]`.
 One rule takes a single road; the other takes a road to a middle place and a
-route from there, never returning to its start (`it is not the case that the
-place is in the rest`), and puts the place in front of the rest with
+route from there, never returning to its start (`the place is not in
+the rest`), and puts the place in front of the rest with
 `the route has the place as head before the rest`.
 
 Logical English rules run backward, as Prolog runs them, so the number of

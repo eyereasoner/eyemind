@@ -40,8 +40,7 @@ a member owes a cost for a loan
 a member owes a cost for a loan
     if the loan is a loan of an item to the member returned a number days late
     and the loan is lost
-    and it is not the case that
-        the loan is damaged
+    and the loan is not damaged
     and the item has a replacement cost of the cost.
 
 % The sum counts each charge it finds, so a member without any owes 0.

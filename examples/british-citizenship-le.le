@@ -24,19 +24,18 @@ the knowledge base british nationality act includes:
 a person is a British citizen
     if the person is born in the UK on a date
     and the date is after commencement
-    and an other person is a qualifying parent of the person.
+    and another person is a qualifying parent of the person.
 
 % Section 1(2): found abandoned in the UK as a new-born infant after
 % commencement, unless the contrary is shown.
 a person is a British citizen
     if the person is found as a new-born infant in the UK on a date
     and the date is after commencement
-    and it is not the case that
-        the contrary is shown for the person.
+    and the contrary is not shown for the person.
 
 % The deeper lines bind tighter: a parent qualifies as a citizen, or as
 % settled on or before the birth.
-a person is a qualifying parent of an other person
+a person is a qualifying parent of another person
     if the person is a parent of the other person
     and the person is a British citizen
         or the other person is born in a place on a date

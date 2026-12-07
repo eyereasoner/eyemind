@@ -30,19 +30,19 @@ beschikking is een veld van het proefregister.
 
 % Afwezig is een verklaring van het register. Onbekend is een open veld.
 een dossier heeft voor een veld de registerstatus afwezig
-    als het dossier heeft in het proefregister het veld als afwezig.
+    als het dossier in het proefregister het veld als afwezig heeft.
 
 een dossier heeft voor een veld de registerstatus bekend
-    als het dossier heeft in het proefregister voor het veld het bedrag een bedrag.
+    als het dossier in het proefregister voor het veld het bedrag een bedrag heeft.
 
 een dossier heeft voor een veld de registerstatus bekend
-    als het dossier heeft in het proefregister voor het veld de code een code.
+    als het dossier in het proefregister voor het veld de code een code heeft.
 
 een dossier heeft voor een veld de registerstatus onbekend
-    als het dossier staat in het proefregister
-    en het veld is een veld van het proefregister
-    en het is niet zo dat het dossier heeft voor het veld de registerstatus bekend
-    en het is niet zo dat het dossier heeft voor het veld de registerstatus afwezig.
+    als het dossier in het proefregister staat
+    en het veld een veld van het proefregister is
+    en het dossier niet voor het veld de registerstatus bekend heeft
+    en het dossier niet voor het veld de registerstatus afwezig heeft.
 
 % De drie vergelijkingen gebruiken een lijst met één getal en één met een code.
 lijsten-gelijk vergelijkt de huur met de partnercode.
@@ -50,10 +50,10 @@ lijst-in-lijsten vergelijkt de huur met de partnercode.
 verzamelingen-gelijk vergelijkt de huur met de partnercode.
 
 een uitkomst vereist huur
-    als de uitkomst vergelijkt de huur met de partnercode.
+    als de uitkomst de huur met de partnercode vergelijkt.
 
 een uitkomst vereist partnercode
-    als de uitkomst vergelijkt de huur met de partnercode.
+    als de uitkomst de huur met de partnercode vergelijkt.
 
 huur-hoog vereist huur.
 verhoogde-huur vereist huur.
@@ -63,32 +63,32 @@ huur-gelijk-aan-partner vereist huur.
 huur-gelijk-aan-partner vereist partnerhuur.
 
 een dossier mist voor een uitkomst het gegeven een veld
-    als de uitkomst vereist het veld
-    en het dossier heeft voor het veld de registerstatus onbekend.
+    als de uitkomst het veld vereist
+    en het dossier voor het veld de registerstatus onbekend heeft.
 
 een dossier krijgt voor huur-hoog de waarde "waar"
-    als het dossier heeft in het proefregister voor huur het bedrag een huur
+    als het dossier in het proefregister voor huur het bedrag een huur heeft
     en de huur > 500.
 
 een dossier krijgt voor huur-hoog de waarde onwaar
-    als het dossier heeft in het proefregister voor huur het bedrag een huur
+    als het dossier in het proefregister voor huur het bedrag een huur heeft
     en de huur <= 500.
 
 een dossier krijgt voor verhoogde-huur de waarde een verhoogd-bedrag
-    als het dossier heeft in het proefregister voor huur het bedrag een huur
+    als het dossier in het proefregister voor huur het bedrag een huur heeft
     en het verhoogd-bedrag = de huur + 100.
 
 een dossier krijgt voor niet-hoog de waarde "waar"
-    als het dossier krijgt voor huur-hoog de waarde onwaar.
+    als het dossier voor huur-hoog de waarde onwaar krijgt.
 
 een dossier krijgt voor niet-hoog de waarde onwaar
-    als het dossier krijgt voor huur-hoog de waarde "waar".
+    als het dossier voor huur-hoog de waarde "waar" krijgt.
 
 een dossier krijgt voor huurklasse de waarde hoog
-    als het dossier krijgt voor huur-hoog de waarde "waar".
+    als het dossier voor huur-hoog de waarde "waar" krijgt.
 
 een dossier krijgt voor huurklasse de waarde laag
-    als het dossier krijgt voor huur-hoog de waarde onwaar.
+    als het dossier voor huur-hoog de waarde onwaar krijgt.
 
 % De proef vergelijkt de bekende dossiernaam met zichzelf. Een beslissende
 % rechterwaarde kan het antwoord geven zonder de huur te raadplegen.
@@ -98,12 +98,12 @@ hoog-of-onbekend combineert huur-hoog via disjunctie met zelfongelijk.
 hoog-of-waar combineert huur-hoog via disjunctie met zelfgelijk.
 
 een dossier heeft voor de toets zelfgelijk de waarheid "waar"
-    als het dossier staat in het proefregister
-    en het dossier is gelijk aan het dossier.
+    als het dossier in het proefregister staat
+    en het dossier gelijk aan het dossier is.
 
 een dossier heeft voor de toets zelfongelijk de waarheid onwaar
-    als het dossier staat in het proefregister
-    en het dossier is gelijk aan het dossier.
+    als het dossier in het proefregister staat
+    en het dossier gelijk aan het dossier is.
 
 bij conjunctie beslist de rechterwaarde onwaar de uitkomst.
 bij disjunctie beslist de rechterwaarde "waar" de uitkomst.
@@ -111,36 +111,36 @@ bij conjunctie laat de rechterwaarde "waar" de huurtoets beslissen.
 bij disjunctie laat de rechterwaarde onwaar de huurtoets beslissen.
 
 een dossier krijgt voor een uitkomst de waarde een waarde
-    als de uitkomst combineert huur-hoog via een bewerking met een toets
-    en het dossier heeft voor de toets de toets de waarheid de waarde
+    als de uitkomst huur-hoog via een bewerking met een toets combineert
+    en het dossier voor de toets de toets de waarheid de waarde heeft
     en bij de bewerking beslist de rechterwaarde de waarde de uitkomst.
 
 een dossier krijgt voor een uitkomst de waarde een waarde
-    als de uitkomst combineert huur-hoog via een bewerking met een toets
-    en het dossier heeft voor de toets de toets de waarheid een rechterwaarde
+    als de uitkomst huur-hoog via een bewerking met een toets combineert
+    en het dossier voor de toets de toets de waarheid een rechterwaarde heeft
     en bij de bewerking laat de rechterwaarde de rechterwaarde de huurtoets beslissen
-    en het dossier krijgt voor huur-hoog de waarde de waarde.
+    en het dossier voor huur-hoog de waarde de waarde krijgt.
 
 een dossier mist voor een uitkomst het gegeven huur
-    als de uitkomst combineert huur-hoog via een bewerking met een toets
-    en het dossier heeft voor de toets de toets de waarheid een rechterwaarde
+    als de uitkomst huur-hoog via een bewerking met een toets combineert
+    en het dossier voor de toets de toets de waarheid een rechterwaarde heeft
     en bij de bewerking laat de rechterwaarde de rechterwaarde de huurtoets beslissen
-    en het dossier heeft voor huur de registerstatus onbekend.
+    en het dossier voor huur de registerstatus onbekend heeft.
 
 een dossier krijgt voor huur-gelijk-aan-partner de waarde "waar"
-    als het dossier heeft in het proefregister voor huur het bedrag een huur
-    en het dossier heeft in het proefregister voor partnerhuur het bedrag de huur.
+    als het dossier in het proefregister voor huur het bedrag een huur heeft
+    en het dossier in het proefregister voor partnerhuur het bedrag de huur heeft.
 
 een dossier krijgt voor huur-gelijk-aan-partner de waarde onwaar
-    als het dossier heeft in het proefregister voor huur het bedrag een huur
-    en het dossier heeft in het proefregister voor partnerhuur het bedrag een partnerhuur
-    en de huur verschilt van de partnerhuur.
+    als het dossier in het proefregister voor huur het bedrag een huur heeft
+    en het dossier in het proefregister voor partnerhuur het bedrag een partnerhuur heeft
+    en de huur van de partnerhuur verschilt.
 
 een dossier krijgt voor een uitkomst de waarde onwaar
-    als de uitkomst vergelijkt de huur met de partnercode
-    en het dossier heeft in het proefregister voor huur het bedrag een huur
-    en het dossier heeft in het proefregister voor partnercode de code een code
-    en de huur verschilt van de code.
+    als de uitkomst de huur met de partnercode vergelijkt
+    en het dossier in het proefregister voor huur het bedrag een huur heeft
+    en het dossier in het proefregister voor partnercode de code een code heeft
+    en de huur van de code verschilt.
 
 scenario open-velden is:
     open-dossier staat in het proefregister.
