@@ -130,14 +130,32 @@ class Parser {
   parseRuleBodyWithBlankNodeScope() {
     const previous = this.bodyBnodeLabels;
     this.bodyBnodeLabels = new Map();
+    // eyemind: a blank node label belongs to one triple pattern block of the
+    // rule body. FILTER, SET, NOT and GROUP end a block, and the bodies of NOT
+    // and GROUP have blocks of their own.
+    this.blockLabels = new Map();
+    this.block = 0;
+    this.inBlock = false;
     try {
       return this.parseBodyBlockAlreadyOpen();
     } finally {
       this.bodyBnodeLabels = previous;
+      this.blockLabels = null;
     }
   }
 
+  // A triple statement continues the current block or starts a new one.
+  enterBlock() {
+    if (!this.inBlock) this.block++;
+    this.inBlock = true;
+  }
+
   bodyBlankNodeVariable(label) {
+    if (this.blockLabels) {
+      const at = this.blockLabels.get(label);
+      if (at !== undefined && at !== this.block) throw this.error(`the blank node _:${label} is used in two triple pattern blocks of the rule body`);
+      this.blockLabels.set(label, this.block);
+    }
     if (!this.bodyBnodeLabels) this.bodyBnodeLabels = new Map();
     if (!this.bodyBnodeLabels.has(label)) {
       this.bodyBnodeLabels.set(label, this.freshGraphNode({ context: 'body' }));
@@ -368,6 +386,7 @@ class Parser {
 
   parseBodyBlockAlreadyOpen() {
     const clauses = [];
+    this.inBlock = false;
     while (!this.matchValue('}')) {
       if (this.matchWord('FILTER')) {
         clauses.push(this.parseFilterClause());
@@ -383,13 +402,18 @@ class Parser {
         const body = this.parseBodyBasicAlreadyOpen();
         clauses.push({ type: 'not', body, groundData });
       } else {
+        this.enterBlock();
         for (const triple of this.parseTripleStatement({ allowPath: true, context: 'body' })) {
           if (triple.p && triple.p.type === 'path') clauses.push({ type: 'path', triple });
           else clauses.push({ type: 'triple', triple });
         }
+        this.consumeOptionalDot();
+        continue;
       }
+      this.inBlock = false;
       this.consumeOptionalDot();
     }
+    this.inBlock = false;
     return clauses;
   }
 
@@ -422,6 +446,7 @@ class Parser {
 
   parseBodyBasicAlreadyOpen(context = 'NOT') {
     const clauses = [];
+    this.inBlock = false;
     while (!this.matchValue('}')) {
       if (this.matchWord('FILTER')) {
         clauses.push(this.parseFilterClause());
@@ -435,13 +460,18 @@ class Parser {
       } else if (this.matchWord('GROUP')) {
         throw this.error(`GROUP is not allowed inside ${context} blocks by the SRL grammar`);
       } else {
+        this.enterBlock();
         for (const triple of this.parseTripleStatement({ allowPath: true, context: 'body' })) {
           if (triple.p && triple.p.type === 'path') clauses.push({ type: 'path', triple });
           else clauses.push({ type: 'triple', triple });
         }
+        this.consumeOptionalDot();
+        continue;
       }
+      this.inBlock = false;
       this.consumeOptionalDot();
     }
+    this.inBlock = false;
     return clauses;
   }
 

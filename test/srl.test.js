@@ -87,6 +87,13 @@ test('parser: the grammar is SPARQL 1.2 RL', () => {
   assert.throws(() => parseRuleSet(`${P}RULE { ?x :q ?y } WHERE { ?x :p ?y BIND(1 AS ?z) }`), /BIND is not part of the SPARQL 1.2 RL grammar/);
   assert.throws(() => parseRuleSet(`${P}IF { ?x :p ?y } THEN { ?x :q ?y }`), /Expected PREFIX, BASE, VERSION, IMPORTS, DATA, or RULE/);
 });
+test('parser: a blank node label belongs to one triple pattern block of a rule body', () => {
+  parseRuleSet(`${P}RULE { ?s :q ?o } WHERE { _:b :p ?s . _:b :p2 ?o }`);
+  parseRuleSet(`${P}RULE { ?s :q 1 } WHERE { _:a :p ?s FILTER(?s != :z) _:b :p2 ?s }`);
+  for (const body of ['_:b :p ?s FILTER(?s != :z) _:b :p2 ?o', '_:b :p ?s . NOT { _:b :r ?s }', '?s :p 1 . NOT { _:b :r ?o FILTER(?o > 1) _:b :t ?o }']) {
+    assert.throws(() => parseRuleSet(`${P}RULE { ?s :q ?o } WHERE { ${body} }`), /the blank node _:b is used in two triple pattern blocks/);
+  }
+});
 test('analysis: unbound variables and unstratified rule sets are rejected', () => {
   assert.throws(() => readRuleSet(`${P}RULE { ?x :q ?z } WHERE { ?x :p ?y }`), /unbound head variable \?z/);
   assert.throws(() => readRuleSet(`${P}RULE { ?s :p "a" } WHERE { ?s :d "" NOT { ?s :p "a" } }`), /Stratification condition violated/);
