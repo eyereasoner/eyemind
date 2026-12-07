@@ -59,6 +59,34 @@ conformance("LE: an indefinite pronoun in a fact states one witness and needs no
   ]),
 ])
 
+conformance("LE: an inline not negates a condition, and another person is an other person", [
+  spec("LE-SPEC.4, LE-SPEC.7"),
+  args("program.le"),
+  file("program.le", [
+    "the templates are:",
+    "    *a person* is a citizen,",
+    "    *a person* is a parent of *a person*,",
+    "    the contrary is shown for *a person*,",
+    "    *a person* is eligible.",
+    "the knowledge base demo includes:",
+    "a person is eligible",
+    "    if the person is a parent of another person",
+    "    and the other person is not a citizen",
+    "    and the contrary is not shown for the person.",
+    "Ann is a parent of Bob.",
+    "Cy is a parent of Dee.",
+    "Dee is a citizen.",
+    "Eve is a parent of Fay.",
+    "the contrary is shown for Eve.",
+    "query q is: which person is eligible.",
+  ]),
+  stderr("empty"),
+  stdout([
+    "% query q",
+    "Ann is eligible.",
+  ]),
+])
+
 conformance("LE: some in a rule conclusion gives each instance its own witness", [
   spec("LE-SPEC.5"),
   args("program.le"),

@@ -45,7 +45,7 @@ Related specifications: [Logic Script](https://eyereasoner.github.io/eyemind/LS-
   - [18.6 Built-in conditions](#186-built-in-conditions)
   - [18.7 Scenarios, assumptions and sources](#187-scenarios-assumptions-and-sources)
   - [18.8 Words in answers](#188-words-in-answers)
-  - [18.9 German clauses](#189-german-clauses)
+  - [18.9 German and Dutch clauses](#189-german-and-dutch-clauses)
 - [19. Conformance](#19-conformance)
 - [20. Security](#20-security)
 - [Appendix A. Logisch Nederlands](#appendix-a-logisch-nederlands)
@@ -75,10 +75,11 @@ rules as English that a computer runs. This specification covers the core
 that the original implementation, LE 1.0 with its
 [syntax document](https://github.com/LogicalContractsOrg/LogicalEnglish/blob/main/le_syntax.md),
 shares with [Logical English 2](https://github.com/LogicalContractsOrg/LogicalEnglish2).
-It also covers the seven languages of [Section 18](#18-languages), and three
+It also covers the seven languages of [Section 18](#18-languages), and four
 additions of eyemind: witnesses for `some` in facts and conclusions
 ([Section 5](#5-facts-and-rules)), indefinite pronouns such as `someone`
-([Section 4](#4-sentences)) and RDF data ([Section 13](#13-rdf-data)).
+([Section 4](#4-sentences)), inline negation such as `is not`
+([Section 7](#7-negation)) and RDF data ([Section 13](#13-rdf-data)).
 
 For the shared core, the upstream implementations decide what is correct:
 their examples that state expected answers show it. Where this specification
@@ -276,7 +277,8 @@ The tokens in a place are a term:
 - `[A, B, C]` is a list of terms.
 - `a`, `an`, `some`, `each` or `which`, followed by at most six words,
   introduces a variable: `a person`, `an other person`, `a second date`. The
-  same phrase again is the same variable.
+  same phrase again is the same variable. `another person` is `an other
+  person`, so `the other person` refers to it.
 - `the` followed by the words of a variable introduced earlier in the clause
   refers to it: `the person`, `the other person`. A definite phrase that refers
   to no variable is a name, written with its article: `the UK`, `the white
@@ -457,6 +459,16 @@ is the words up to the next operator, and a function's last argument may be a
 formula in brackets: `the double of (the fee + 1)`.
 
 ## 7. Negation
+
+Besides `it is not the case that C`, a condition can carry its negation
+inline, as natural sentences do: `the contrary is not shown for the person`
+is `it is not the case that the contrary is shown for the person`. When a
+condition matches no template, and removing its negating word gives a
+sentence of a template, the condition is the negation of that sentence.
+[Section 18.2](#182-rules-and-conditions) gives the negating words of each
+language; a negating word that a declared template writes is matched as a
+word, and a place of a condition never holds one, except a place after
+`that`. This is an addition of eyemind.
 
 Variables that occur only inside a negation stand for any value there; eyemind
 renames them `_0`, `_1`, ..., which LS negation treats as anonymous. LE's rules
@@ -948,6 +960,7 @@ Template additions such as synonyms and opposites follow a semicolon.
 | At least one of | `at least one of:` | `minstens één van:` | `pelo menos uma das seguintes:`, `pelo menos um dos seguintes:` | `al menos una de las siguientes:`, `al menos uno de los siguientes:` | `au moins une des conditions suivantes:`, `au moins une des suivantes:`, `au moins un des suivants:` | `almeno una delle seguenti:`, `almeno uno dei seguenti:` | `mindestens eine der folgenden Bedingungen:`, `mindestens eine der folgenden:`, `mindestens eines der folgenden:` |
 | Any of | `any of:` | — | `alguma das seguintes:`, `algum dos seguintes:` | `alguna de las siguientes:`, `alguno de los siguientes:` | `l'une quelconque des conditions suivantes:`, `une quelconque des suivantes:`, `un quelconque des suivants:` | `qualcuna delle seguenti:`, `qualcuno dei seguenti:` | `irgendeine der folgenden Bedingungen:`, `irgendeine der folgenden:`, `irgendeines der folgenden:` |
 | Either | `either:` | — | `uma das seguintes:`, `um dos seguintes:` | `una de las siguientes:`, `uno de los siguientes:` | `une des conditions suivantes:`, `une des suivantes:`, `un des suivants:` | `una delle seguenti:`, `uno dei seguenti:` | `eine der folgenden Bedingungen:`, `eine der folgenden:`, `eines der folgenden:` |
+| Inline negation | `not` | `niet`, `niet meer` | `não` | `no` | `ne … pas`, `n'… pas` | `non` | `nicht`, `nicht mehr` |
 | Negation | `it is not the case that`, `not the case that` | `het is niet zo dat` | `não é o caso que`, `não se verifica que` | `no es el caso que`, `no se cumple que` | `il n'est pas vrai que`, `il est faux que`, `il est exclu que` | `non è il caso che`, `non risulta che` | `es ist nicht der Fall, dass`, `ist es nicht der Fall, dass`, `es nicht der Fall ist, dass`, `es trifft nicht zu, dass`, `trifft es nicht zu, dass`, `es nicht zutrifft, dass`, `es gilt nicht mehr, dass`, `gilt nicht mehr, dass`, `es gilt nicht, dass`, `gilt nicht, dass`, `nicht gilt, dass`, `nicht der Fall, dass` |
 | Universal condition | `for all cases in which` | `voor alle gevallen waarin` | `para todos os casos em que` | `para todos los casos en que` | `pour tous les cas où`, `dans tous les cas où` | `per tutti i casi in cui` | `für alle Fälle, in denen`, `in allen Fällen, in denen`, `immer wenn` |
 | Universal consequence | `it is the case that` | `geldt dat` | `é o caso que`, `verifica-se que` | `es el caso que`, `se cumple que` | `il est avéré que` | `è il caso che`, `risulta che` | `ist es der Fall, dass`, `es ist der Fall, dass`, `es der Fall ist, dass`, `gilt, dass` |
@@ -1091,16 +1104,28 @@ minimal-change queries.
 | Add a fact | `add` | `voeg toe` | `adicionar` | `añadir` | `ajouter` | `aggiungi` | `hinzufügen` |
 | Remove a fact | `remove` | `verwijder` | `remover` | `quitar` | `retirer` | `rimuovi` | `entfernen` |
 
-### 18.9 German clauses
+### 18.9 German and Dutch clauses
 
-Write templates as main clauses. A condition can use the template's word
-order or move the fixed verb immediately after its first place to the end.
-For example, `*ein Kind* spielt an *einem Datum*` also matches
-`das Kind an dem Datum spielt`. A supported separable prefix and the verb
-are joined at the end of the condition, as in `die Nachricht ankommt` for
-`*eine Nachricht* kommt an`. A comma before the rule's `wenn` or `falls`
-is allowed. A `nicht` or `nicht mehr` that occupies a place can negate a
-condition when removing it yields a template sentence.
+Write templates as main clauses. In German and Dutch, a condition is a
+subordinate clause, and it can use the template's word order or move the
+fixed verb immediately after its first place to the end. For example,
+`*ein Kind* spielt an *einem Datum*` also matches `das Kind an dem Datum
+spielt`, and `*een dossier* heeft in het register polisstatus *een status*`
+also matches `het dossier in het register polisstatus een status heeft`. A
+separable prefix and the verb are joined at the end of the condition, as in
+`die Nachricht ankommt` for `*eine Nachricht* kommt an` and
+`het dossier zorgtoeslag aanvraagt` for `*een dossier* vraagt *een toeslag* aan`.
+The German prefixes are `ab`, `an`, `auf`, `aus`, `bei`, `ein`, `fest`,
+`fort`, `her`, `hin`, `los`, `mit`, `nach`, `vor`, `weg`, `weiter`, `zu`,
+`zurück` and `zusammen`; the Dutch ones are `aan`, `af`, `bij`, `door`, `in`,
+`mee`, `na`, `om`, `op`, `terug`, `toe`, `uit`, `vast`, `weg` and `samen`. A
+comma before the rule's `wenn` or `falls` is allowed. An inline `nicht` or
+`niet` can stand anywhere in the clause, as in `het dossier niet geblokkeerd
+is` ([Section 7](#7-negation)).
+
+In Dutch, a qualifier drops its `-e` after `een` before a neuter noun, so
+`een ander dossier` and `het andere dossier` are one variable; this holds for
+`ander`, `nieuw`, `vorig`, `volgend`, `oud`, `eerder` and `later`.
 
 Definite references can share a variable across changes in article and
 case, as in `eine andere Person` and `der anderen Person`. The reader tries
@@ -1304,9 +1329,18 @@ uitgelijnde regels eronder met respectievelijk `en` en `of`. `als:` opent
 een genummerde lijst met voorwaarden, met bijvoorbeeld `1.` en `2.1.`
 aan het begin van een regel, zoals [Sectie 5](#5-facts-and-rules) beschrijft.
 
+Een voorwaarde is een bijzin: ze mag de woordvolgorde van het sjabloon
+volgen, of het werkwoord achteraan zetten. Het sjabloon
+`*een dossier* heeft in het register polisstatus *een status*` past zo ook
+op `als het dossier in het register polisstatus ACTIEF heeft`, en
+`*een dossier* vraagt *een toeslag* aan` op `en het dossier zorgtoeslag aanvraagt`
+([Sectie 18.9](#189-german-and-dutch-clauses)). `een ander dossier` en
+`het andere dossier` zijn dezelfde variabele.
+
 | Voorwaarde | Betekenis |
 | --- | --- |
 | `het is niet zo dat A` | Slaagt als het programma geen oplossing voor `A` vindt. |
+| `het dossier is niet verzekerd`, `het dossier niet verzekerd is` | Hetzelfde, met `niet` in de zin zelf: `het is niet zo dat het dossier is verzekerd`. |
 | `voor alle gevallen waarin A geldt dat B` | Slaagt als er geen oplossing voor `A` gevonden wordt waarbij `B` faalt. |
 | `conclusie alleen als A.` | Maakt `A` noodzakelijk. Andere regels leveren de conclusie, die wegvalt zodra haar tegengestelde is afgeleid. |
 

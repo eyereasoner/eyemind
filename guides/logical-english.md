@@ -195,7 +195,11 @@ indentation read from the top. `it is not the case that`,
 `list`) take the more deeply indented lines below them. Arithmetic uses
 `=`, `<`, `>=`, `+`, `*`, `/` and the like, and built-in templates compare
 dates (`is after`, `is before or equal to`), count days (`is N days after`) and
-take list members (`is in`).
+take list members (`is in`). A condition can also carry its negation inline,
+`the contrary is not shown for the person`, and `another person` is
+`an other person`. In Dutch and German, a condition can put its verb last, as
+a subordinate clause does: `als het dossier in het register polisstatus ACTIEF
+heeft en het dossier niet geblokkeerd is`.
 
 **Meaning.** Rules are backward LS rules, as in LE's Prolog target: aggregates
 count every solution they find, and a negation whose variable no condition has

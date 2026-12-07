@@ -447,26 +447,42 @@ function* matches(parts, tokens, i = 0, j = 0, fills = []) {
   }
 }
 
-// A German subordinate clause can move the template's finite verb to the
-// end, where a separable prefix and the verb form one word.
-const GERMAN_PREFIXES = new Set(['ab', 'an', 'auf', 'aus', 'bei', 'ein', 'fest', 'fort', 'her', 'hin', 'los', 'mit',
-  'nach', 'vor', 'weg', 'weiter', 'zu', 'zurück', 'zusammen']);
-const GERMAN_ARTICLES = new Set([...leLanguages.de.definite, ...leLanguages.de.articles]);
-function* germanMatches(parts, tokens) {
-  yield* matches(parts, tokens);
-  if (!parts[0]?.place || !parts[1]?.word || parts.length < 3) return;
-  const [subject, verb, ...rest] = parts;
-  const prefix = rest.at(-1)?.word;
-  const moved = [[subject, ...rest, verb]];
-  if (GERMAN_PREFIXES.has(prefix)) moved.push([subject, ...rest.slice(0, -1), { word: prefix + verb.word }]);
-  // Moving the verb can leave two places next to each other. Keep an
-  // article with its noun when trying the resulting splits.
-  for (const form of moved) {
-    for (const fills of matches(form, tokens)) {
-      if (!fills.some((fill) => fill.length === 1 && GERMAN_ARTICLES.has(lower(fill[0])))) yield fills;
+// A German or Dutch subordinate clause can move the template's finite verb
+// to the end, where a separable prefix and the verb form one word.
+const VERB_FINAL = {
+  de: {
+    prefixes: new Set(['ab', 'an', 'auf', 'aus', 'bei', 'ein', 'fest', 'fort', 'her', 'hin', 'los', 'mit',
+      'nach', 'vor', 'weg', 'weiter', 'zu', 'zurück', 'zusammen']),
+    articles: new Set([...leLanguages.de.definite, ...leLanguages.de.articles]),
+  },
+  nl: {
+    prefixes: new Set(['aan', 'af', 'bij', 'door', 'in', 'mee', 'na', 'om', 'op', 'terug', 'toe', 'uit', 'vast', 'weg', 'samen']),
+    articles: new Set(['de', 'het', 'een', 'enig', 'enige', 'elk', 'elke', 'welk', 'welke']),
+  },
+};
+function verbFinalMatches({ prefixes, articles }) {
+  return function* (parts, tokens) {
+    yield* matches(parts, tokens);
+    if (!parts[0]?.place || !parts[1]?.word || parts.length < 3) return;
+    const [subject, verb, ...rest] = parts;
+    const prefix = rest.at(-1)?.word;
+    const moved = [[subject, ...rest, verb]];
+    if (prefixes.has(prefix)) moved.push([subject, ...rest.slice(0, -1), { word: prefix + verb.word }]);
+    // Moving the verb can leave two places next to each other. Keep an
+    // article with its noun when trying the resulting splits.
+    for (const form of moved) {
+      for (const fills of matches(form, tokens)) {
+        if (!fills.some((fill) => fill.length === 1 && articles.has(lower(fill[0])))) yield fills;
+      }
     }
-  }
+  };
 }
+const VERB_FINAL_MATCHES = Object.fromEntries(Object.entries(VERB_FINAL).map(([code, words]) => [code, verbFinalMatches(words)]));
+
+// The words that negate a condition in place, as in "the contrary is not
+// shown" or "het dossier is niet verzekerd"; a second word may follow, as
+// in "nicht mehr". French negates with ne ... pas around the verb.
+const INLINE_NEGATION = { en: ['not'], nl: ['niet', 'meer'], de: ['nicht', 'mehr'], pt: ['não'], es: ['no'], it: ['non'], fr: ['pas'] };
 
 function sameWord(token, part) {
   const word = lower(token);
@@ -555,6 +571,7 @@ class Compiler {
     this.introducing = locale?.introducing ?? (dutch ? LN_INTRODUCING : INTRODUCING);
     this.definite = locale?.definite ?? (dutch ? LN_DEFINITE : DEFINITE);
     this.pronouns = locale?.words.pronouns.flat() ?? (dutch ? LN_PRONOUNS : PRONOUNS);
+    this.language = locale?.code ?? (dutch ? 'nl' : 'en');
     this.existential = new Set([...locale?.words.some.flat() ?? (dutch ? ['enig', 'enige'] : ['some']), ...this.pronouns]);
     this.negation = dutch ? LN_NEGATION : NEGATION;
     this.universal = dutch ? ['voor', 'alle', 'gevallen', 'waarin'] : ['for', 'all', 'cases', 'in', 'which'];
@@ -579,6 +596,12 @@ class Compiler {
   }
 
   qualified(words) {
+    // A Dutch qualifier drops its -e after een before a neuter noun: een ander
+    // dossier and het andere dossier are one variable.
+    if (this.dutch) {
+      return words.map((word, i) => i < words.length - 1 && /^(ander|nieuw|vorig|volgend|oud|eerder|later)$/i.test(word.text)
+        ? { ...word, text: word.text + 'e' } : word);
+    }
     if (this.locale?.code !== 'de') return words;
     return words.map((word, i) => {
       if (i === words.length - 1) return word;
@@ -705,6 +728,11 @@ class Compiler {
     // A kind is a name, unless a phrase such as "which type" asks for it.
     if (type && !(this.introducing.has(head) && rest.length && scope.find(rest) === undefined && rest.length <= 2)) return tokens.map((t) => t.text).join(' ');
     const at = this.offset(tokens);
+    // English "another person" is "an other person": the other person refers to it.
+    if (!this.dutch && !this.locale && head === 'another' && rest.length && rest.length <= 5 &&
+        rest.every((t) => t.kind === 'word' && !isWord(t, ...this.stopInVariable))) {
+      return this.mark(scope, scope.introduce([{ ...first, text: 'other' }, ...rest], 'an'), at, tokens.length);
+    }
     if (this.introducing.has(head) && rest.length && rest.length <= 6 && rest.every((t) => t.kind === 'word' && !isWord(t, ...this.stopInVariable))) {
       return this.mark(scope, scope.introduce(this.qualified(rest), head), at, tokens.length);
     }
@@ -911,21 +939,32 @@ class Compiler {
       return this.compare({ '<': 'lt', '>': 'gt', '<=': 'le', '=<': 'le', '>=': 'ge' }[op], a, b);
     }
     let sentence = this.sentenceOf(tokens, scope, { condition: true });
-    if (!sentence && this.locale?.code === 'de') {
-      const level = depths(tokens);
-      const not = tokens.findIndex((t, i) => level[i] === 0 && isWord(t, 'nicht'));
-      if (not >= 0) {
-        const after = not + (isWord(tokens[not + 1] ?? {}, 'mehr') ? 2 : 1);
-        sentence = this.sentenceOf([...tokens.slice(0, not), ...tokens.slice(after)], scope, { condition: true });
-        if (sentence) {
-          const goals = sentence.builtin ? sentence.goals : [this.relation(sentence.name, sentence.args)];
-          return [st('not', conjunction(goals))];
-        }
+    const positive = sentence ? null : this.withoutNegation(tokens);
+    if (positive) {
+      sentence = this.sentenceOf(positive, scope, { condition: true });
+      if (sentence) {
+        const goals = sentence.builtin ? sentence.goals : [this.relation(sentence.name, sentence.args)];
+        return [st('not', conjunction(goals))];
       }
     }
     if (!sentence) return null;
     if (sentence.builtin) return sentence.goals;
     return [this.relation(sentence.name, sentence.args)];
+  }
+
+  // A condition without its inline negation, or null when it has none.
+  withoutNegation(tokens) {
+    const [word, after] = INLINE_NEGATION[this.language];
+    const level = depths(tokens);
+    const not = tokens.findIndex((t, i) => level[i] === 0 && isWord(t, word));
+    if (not < 0) return null;
+    if (this.language === 'fr') {
+      const ne = tokens.findLastIndex((t, i) => i < not && level[i] === 0 && isWord(t, 'ne', "n'"));
+      if (ne < 0) return null;
+      return tokens.filter((_, i) => i !== ne && i !== not);
+    }
+    const end = not + (after && isWord(tokens[not + 1] ?? {}, after) ? 2 : 1);
+    return [...tokens.slice(0, not), ...tokens.slice(end)];
   }
 
   // The best template for a sentence: as in LE, one with a "that" place
@@ -939,14 +978,14 @@ class Compiler {
     const types = localized?.standard ?? (this.dutch ? LN_TYPE_TEMPLATES : TYPE_TEMPLATES);
     const candidates = [...this.templates, ...(data ? [] : builtins), ...types].sort((a, b) => meta(b) - meta(a) || b.words - a.words);
     for (const template of candidates) {
-      const fillsOf = condition && this.locale?.code === 'de' ? germanMatches : matches;
+      const fillsOf = condition && VERB_FINAL_MATCHES[this.language] || matches;
+      const places = template.parts.filter((p) => p.place);
       for (const fills of fillsOf(template.parts, tokens)) {
-        // A German "nicht" inside a place belongs to the condition, while
-        // a literal "nicht" in a declared template is matched as a word.
-        if (condition && this.locale?.code === 'de' && fills.some((fill) => fill.some((t) => isWord(t, 'nicht')))) continue;
+        // A negating word inside a place belongs to the condition, while a
+        // literal one in a declared template is matched as a word.
+        if (condition && fills.some((fill, i) => !places[i]?.meta && fill.some((t) => isWord(t, INLINE_NEGATION[this.language][0])))) continue;
         const saved = scope.save();
         const args = [];
-        const places = template.parts.filter((p) => p.place);
         for (let i = 0; i < fills.length && args.length === i; i++) {
           const place = places[i];
           const fill = place.genitive && isWord(fills[i][0], 'von') && fills[i].length > 1 ? fills[i].slice(1) : fills[i];

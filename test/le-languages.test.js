@@ -269,6 +269,56 @@ Abfrage r ist: Ben spielt an welchem Datum.`;
     }
   },
 
+  'a Dutch condition can put its verb last and carry niet, and een ander is het andere'() {
+    const source = `de doeltaal is: prolog.
+de sjablonen zijn:
+    *een dossier* heeft in het register polisstatus *een status*.
+    *een dossier* vraagt *een toeslag* aan.
+    *een dossier* is geblokkeerd.
+    *een dossier* is volledig.
+    *een dossier* volgt *een dossier*.
+de kennisbank k bevat:
+    een dossier is volledig
+        als het dossier in het register polisstatus ACTIEF heeft
+        en het dossier zorgtoeslag aanvraagt
+        en het dossier niet geblokkeerd is.
+    een dossier volgt een ander dossier
+        als het andere dossier is geblokkeerd
+        en het dossier vraagt huurtoeslag aan
+        en het dossier is niet geblokkeerd.
+milan heeft in het register polisstatus ACTIEF.
+milan vraagt zorgtoeslag aan.
+anna heeft in het register polisstatus ACTIEF.
+anna vraagt zorgtoeslag aan.
+anna is geblokkeerd.
+bram vraagt huurtoeslag aan.
+vraag v is: welk dossier is volledig.
+vraag w is: welk dossier volgt anna.`;
+    const loaded = compileLe([[source, 'dossiers.le']]);
+    const result = run(loaded.program, { proof: true });
+    assert.equal(writeLe(result, loaded), '% vraag v\nmilan is volledig.\n\n% vraag w\nbram volgt anna.\n');
+    assert.equal(checkProof(loaded.program, result.proof).valid, true);
+  },
+
+  'each language negates a condition inline'() {
+    const documents = [
+      ['a linguagem alvo é: prolog.\nos modelos são:\n    *uma pessoa* está bloqueada.\n    *uma pessoa* é admitida.\n    *uma pessoa* gosta de *uma coisa*.\na base de conhecimento k inclui:\n    uma pessoa é admitida se a pessoa gosta de pão e a pessoa não está bloqueada.\n    Ana gosta de pão.\n    Rui gosta de pão.\n    Rui está bloqueada.\nconsulta q é: quem é admitida.',
+        '% consulta q\nAna é admitida.\n'],
+      ['el lenguaje objetivo es: prolog.\nlas plantillas son:\n    *una persona* está bloqueada.\n    *una persona* es admitida.\n    *una persona* come *una cosa*.\nla base de conocimiento k incluye:\n    una persona es admitida si la persona come pan y la persona no está bloqueada.\n    Ana come pan.\n    Eva come pan.\n    Eva está bloqueada.\nconsulta q es: quién es admitida.',
+        '% consulta q\nAna es admitida.\n'],
+      ["la langue cible est: prolog.\nles modèles sont:\n    *une personne* est bloquée.\n    *une personne* est admise.\n    *une personne* aime *une chose*.\nla base de connaissances k comprend:\n    une personne est admise si la personne aime le pain et la personne n'est pas bloquée.\n    Ana aime le pain.\n    Léa aime le pain.\n    Léa est bloquée.\nrequête q est: qui est admise.",
+        '% requête q\nAna est admise.\n'],
+      ['il linguaggio obiettivo è: prolog.\ni modelli sono:\n    *una persona* è bloccata.\n    *una persona* è ammessa.\n    *una persona* ama *una cosa*.\nla base di conoscenza k include:\n    una persona è ammessa se la persona ama il pane e la persona non è bloccata.\n    Ana ama il pane.\n    Eva ama il pane.\n    Eva è bloccata.\ninterrogazione q è: chi è ammessa.',
+        '% interrogazione q\nAna è ammessa.\n'],
+    ];
+    for (const [source, expected] of documents) {
+      const loaded = compileLe([[source, 'negation.le']]);
+      const result = run(loaded.program, { proof: true });
+      assert.equal(writeLe(result, loaded), expected);
+      assert.equal(checkProof(loaded.program, result.proof).valid, true);
+    }
+  },
+
   'an indefinite pronoun in each language introduces a variable and in a fact one witness'() {
     // The pronoun stands without a noun and commits to no gender: alguém gosta de gatos.
     const documents = [
