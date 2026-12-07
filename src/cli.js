@@ -34,8 +34,10 @@ A .ru SPARQL Update request updates the RDF input dataset and prints TriG.
                           waits for its answers instead of recurring
       --stats             Print reasoning statistics to stderr
       --max-depth N       Bound backward recursion (default 1000000)
-      --max-iterations N  Bound forward rounds per stratum (default 1000)
-      --max-inferences N  Bound reasoning work (default 1000000)
+      --max-iterations N  Bound forward rounds per stratum
+                          (1000 for LS, 100000 for compiled inputs)
+      --max-inferences N  Bound goals started
+                          (1000000 for LS, 1000000000 for compiled inputs)
       --to FORMAT         Write the conclusions as turtle, trig, n-triples, n-quads,
                           rdf-xml, json-ld, jelly, n3, le, pl or eyemind. SELECT and ASK
                           also take sparql-json or sparql-xml. SELECT takes csv and tsv.
@@ -289,9 +291,8 @@ export function main(argv, io) {
       stdout(loaded.text);
       return 0;
     }
-    // Compiled RDF inputs, rules and queries have larger default bounds.
-    const controlled = loaded.kind === 'le';
-    if (loaded.kind !== 'js' && !controlled) for (const [name, value] of Object.entries(COMPILED_LIMITS)) options[name] ??= value;
+    // Compiled inputs have larger default bounds.
+    if (loaded.kind !== 'js') for (const [name, value] of Object.entries(COMPILED_LIMITS)) options[name] ??= value;
     if (proofFile !== null) {
       const report = checkProof(program, document, { goals });
       stdout(asJson ? `${JSON.stringify(publicReport(report), null, 2)}\n` : checkReport(report));
@@ -303,7 +304,7 @@ export function main(argv, io) {
       return 0;
     }
     if (explain) {
-      if (!controlled) throw new UsageError('--explain explains the answers of Logical English (.le) inputs');
+      if (loaded.kind !== 'le') throw new UsageError('--explain explains the answers of Logical English (.le) inputs');
       // The explanations are read from the proof, which is checked first.
       const result = run(program, { ...options, proof: true });
       stdout(explainLe(loaded, result.proof));
@@ -339,7 +340,8 @@ export function main(argv, io) {
     return result.haltCode || 0;
   } catch (error) {
     if (error instanceof UsageError || error instanceof EyemindError || error instanceof SrlError || error instanceof SyntaxErrorWithLocation) {
-      stderr(`eyemind: ${error.message}\n`);
+      const hint = error.message.endsWith('reasoning exceeded max_inferences') ? '. Use --max-inferences N to raise the limit.' : '';
+      stderr(`eyemind: ${error.message}${hint}\n`);
       return 1;
     }
     if (error && (error.code === 'ENOENT' || error.code === 'EISDIR' || error.code === 'EACCES')) {

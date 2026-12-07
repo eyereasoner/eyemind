@@ -44,7 +44,6 @@ set semantics. Its RDF profiles cover OWL 2 RL, SKOS, QUDT, SHACL and ODRL.
 
 [Logic Script specification](https://eyereasoner.github.io/eyemind/LS-SPEC) ·
 [Logical English reference](https://eyereasoner.github.io/eyemind/LE-SPEC) ·
-[LE languages](https://eyereasoner.github.io/eyemind/LE-LANGUAGES) ·
 [Prolog reference](https://eyereasoner.github.io/eyemind/PL-SPEC) ·
 [Standards and formats](https://eyereasoner.github.io/eyemind/guides/standards)
 

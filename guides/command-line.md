@@ -78,10 +78,11 @@ concerned). Its variables keep the names the document gives them.
 
 ### Resource limits
 
-The JavaScript implementation defaults to a depth limit of 1000000, an
-inference limit of 1000000 and a limit of 1000 forward rounds per stratum.
-Compiled N3, SRL, SPARQL query, ODRL and RDF profile programs use the same
-depth limit, 1000000000 inferences and 100000 rounds per stratum.
+The command defaults to a depth limit of 1000000. Logic Script inputs get
+1000000 inferences and 1000 forward rounds per stratum. Compiled inputs,
+including Logical English in every supported language, get 1000000000
+inferences and 100000 rounds per stratum. Use `--max-inferences N` to set the
+limit for the run.
 Each supplied bound must be a positive integer no greater than
 9007199254740991.
 
@@ -92,8 +93,10 @@ Arithmetic also limits integer growth. `pow(A, B)` with integer `B > 0` and
 
 Making a proof's call tables is bounded per question by the smaller of the
 run's inference limit and 500,000 calls plus answers, and by 8,388,608 UTF-16
-code units of answer text. Exceeding these bounds makes `--proof` report an
-error. A plain run can still give the answers.
+code units of answer text. The same count limit caps the extra inferences
+spent completing missing tabled calls. If the certificate needs evidence
+beyond these bounds, `--proof` reports an error. A plain run can still
+give the answers.
 
 ### Unused clauses
 

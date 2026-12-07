@@ -1,6 +1,7 @@
 import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { executeMemory } from '../conformance/memory.js';
 import { EyemindError, VERSION, readTerm } from '../src/index.js';
 import { main } from '../src/cli.js';
 import { parseRdf } from '../src/rdf.js';
@@ -210,6 +211,26 @@ export const tests = {
         assert.equal(result.stderr, `eyemind: ${option} needs a positive safe integer\n`);
       }
     }
+  },
+
+  'Logical English uses compiled reasoning limits and honors an explicit inference limit'() {
+    const files = { 'inventory.le': [
+      'de doeltaal is: prolog.',
+      'de sjablonen zijn:',
+      '    *een artikel* is beschikbaar.',
+      'de kennisbank voorraad bevat:',
+      ...Array.from({ length: 1024 }, (_, i) => `    artikel${i} is beschikbaar.`),
+      'vraag onmogelijk is:',
+      '    een artikel is beschikbaar en een tweede artikel is beschikbaar en 0 > 1.',
+    ].join('\n') };
+    const [code, stdout, stderr] = executeMemory({ files, args: '--stats inventory.le' });
+    assert.equal(code, 0, stderr);
+    assert.equal(stdout, '% vraag onmogelijk\n% geen antwoorden\n');
+    assert.ok(JSON.parse(stderr).inferences > 1000000, stderr);
+
+    assert.deepEqual(executeMemory({ files, args: '--max-inferences 1000 inventory.le' }), [
+      1, '', 'eyemind: reasoning exceeded max_inferences. Use --max-inferences N to raise the limit.\n',
+    ]);
   },
 
   'failed checks print their failures and verdict and exit unsuccessfully'() {

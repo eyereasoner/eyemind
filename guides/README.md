@@ -5,12 +5,16 @@ covers one topic. The most recently updated guides come first.*
 
 ## Guides
 
+- [Running eyemind from the command line](command-line.md) · updated 7 December 2026 ·
+  input and output options, exit codes, JSON reports and resource limits.
+- [Logical English in seven languages](logical-english.md) · updated 7 December 2026 ·
+  one `.le` extension for English, Dutch, Portuguese, Spanish, French, Italian
+  and German, a Dutch case, answers explained in their own language, and the
+  language in full.
 - [Reviewing decisions with checked proofs](checked-decisions.md) · updated 7 December 2026 ·
   trace a changed research assessment to its evidence and share a checkable result.
 - [Modeling consumer withdrawals in Logical English](consumer-withdrawal.md) · updated 7 December 2026 ·
   write rules for deadlines and exceptions and test them in a web-shop scenario.
-- [Running eyemind from the command line](command-line.md) · updated 7 December 2026 ·
-  input and output options, exit codes, JSON reports and resource limits.
 - [Using eyemind from JavaScript](javascript.md) · updated 7 December 2026 ·
   run a program, check a proof and work with the format and profile APIs.
 - [Testing and releasing eyemind](development.md) · updated 7 December 2026 ·
@@ -20,10 +24,6 @@ covers one topic. The most recently updated guides come first.*
   reasons, why negation is safe, and troubleshooting.
 - [Proofs you can check](proofs.md) · updated 7 December 2026 ·
   what a proof holds, how a forged one fails, and the clauses no conclusion needs.
-- [Logical English in seven languages](logical-english.md) · updated 7 December 2026 ·
-  one `.le` extension for English, Dutch, Portuguese, Spanish, French, Italian
-  and German, a Dutch case, answers explained in their own language, and the
-  language in full.
 - [SPARQL queries, Update and RL](sparql.md) · updated 6 December 2026 ·
   queries with checked proofs, lists and maps, updates, and rules in SPARQL.
 - [RDF Messages and streaming](rdf-messages.md) · updated 6 December 2026 ·

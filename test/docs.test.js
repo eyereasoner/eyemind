@@ -71,7 +71,7 @@ export const tests = {
       const link = (target) => path === '_layouts/default.html' ? `{{ '/${target}' | relative_url }}` : target;
       const page = (target) => link(path === '_layouts/default.html' ? target : `../${target}`);
       assert.deepEqual(menus, {
-        Specification: [`Logic Script ${page('LS-SPEC')}`, `Logical English ${page('LE-SPEC')}`, `LE languages ${page('LE-LANGUAGES')}`, `Prolog ${page('PL-SPEC')}`],
+        Specification: [`Logic Script ${page('LS-SPEC')}`, `Logical English ${page('LE-SPEC')}`, `Prolog ${page('PL-SPEC')}`],
         Conformance: [`Logic Script ${link(path === '_layouts/default.html' ? 'playground/conformance' : 'conformance')}`,
           `Logical English ${link(path === '_layouts/default.html' ? 'playground/conformance?suite=le' : 'conformance?suite=le')}`,
           `Prolog ${link(path === '_layouts/default.html' ? 'playground/conformance?suite=pl' : 'conformance?suite=pl')}`],
@@ -91,11 +91,11 @@ export const tests = {
   },
 
   'documents link the guide, the specification and the decks through GitHub Pages'() {
-    for (const path of ['README.md', 'LS-SPEC.md', 'LE-SPEC.md', 'LE-LANGUAGES.md', 'PL-SPEC.md', 'conformance/README.md', 'le-conformance/README.md', 'pl-conformance/README.md', 'examples/README.md']) {
+    for (const path of ['README.md', 'LS-SPEC.md', 'LE-SPEC.md', 'PL-SPEC.md', 'conformance/README.md', 'le-conformance/README.md', 'pl-conformance/README.md', 'examples/README.md']) {
       for (const [, target] of document(path).matchAll(/\]\(([^)#][^)]*)\)/g)) {
-        assert.doesNotMatch(target, /^(?!https?:)(?:.*\/)?(?:LS-SPEC|LE-SPEC|LE-LANGUAGES|PL-SPEC|SPEC|GUIDE)(?:\.md)?(?:#|$)|^(?!https?:).*\bdeck\//,
+        assert.doesNotMatch(target, /^(?!https?:)(?:.*\/)?(?:LS-SPEC|LE-SPEC|PL-SPEC|SPEC|GUIDE)(?:\.md)?(?:#|$)|^(?!https?:).*\bdeck\//,
           `${path}: ${target} should be a https://eyereasoner.github.io/eyemind/ link`);
-        assert.doesNotMatch(target, /^https:\/\/github\.com\/eyereasoner\/eyemind\/(?:blob|tree)\/main\/(?:(?:LS-SPEC|LE-SPEC|LE-LANGUAGES|PL-SPEC|SPEC|GUIDE)\.md|conformance\/?$)/, `${path}: ${target}`);
+        assert.doesNotMatch(target, /^https:\/\/github\.com\/eyereasoner\/eyemind\/(?:blob|tree)\/main\/(?:(?:LS-SPEC|LE-SPEC|PL-SPEC|SPEC|GUIDE)\.md|conformance\/?$)/, `${path}: ${target}`);
       }
     }
   },
@@ -111,7 +111,7 @@ export const tests = {
 
   'consecutive lines with inline comments align them in one column'() {
     // Every hand-written file: documents, sources, examples and the playground.
-    const sources = ['README.md', 'LS-SPEC.md', 'LE-SPEC.md', 'LE-LANGUAGES.md', 'PL-SPEC.md', 'AGENTS.md',
+    const sources = ['README.md', 'LS-SPEC.md', 'LE-SPEC.md', 'PL-SPEC.md', 'AGENTS.md',
       ...['src', 'bin', 'tools', 'test', 'conformance', 'le-conformance', 'pl-conformance', 'bench', 'assets', 'playground', 'examples', 'examples/deck', 'guides', 'guides/cartoons']
         .flatMap((dir) => readdirSync(join(ROOT, dir)).filter((name) => /\.(m?js|md|html)$/.test(name)).map((name) => `${dir}/${name}`))
         .filter((path) => path !== 'src/qudt-catalog.js')];
@@ -134,27 +134,28 @@ export const tests = {
   },
 
   'the Dutch reference examples run and the Dutch reference links its headings'() {
-    const [program, expected] = blocks('LE-LANGUAGES.md', '### Een eerste document', 'text');
+    const [program, expected] = blocks('LE-SPEC.md', '#### Een eerste document', 'text');
     const loaded = compileLe([[program, 'loopscore.le']]);
     assert.equal(writeLe(run(loaded.program), loaded), expected);
 
-    const [source] = blocks('LE-LANGUAGES.md', '### RDF-gegevens', 'text');
-    const [data] = blocks('LE-LANGUAGES.md', '### RDF-gegevens', 'turtle');
+    const [source] = blocks('LE-SPEC.md', '#### RDF-gegevens', 'text');
+    const [data] = blocks('LE-SPEC.md', '#### RDF-gegevens', 'turtle');
     const rdf = loadInputs([[source, 'scores.le'], [data, 'scores.ttl']]);
     assert.equal(writeLe(run(rdf.program), rdf), '% vraag scores\nex:milan heeft loopscore 4.\n');
 
-    const [assuming, assumed] = blocks('LE-LANGUAGES.md', '### Bronnen, aannames en wijzigingen', 'text');
+    const [assuming, assumed] = blocks('LE-SPEC.md', '#### Bronnen, aannames en wijzigingen', 'text');
     const abductive = compileLe([[assuming, 'aannames.le']]);
     assert.equal(writeLe(run(abductive.program), abductive), assumed);
 
-    const text = document('LE-LANGUAGES.md').split('## Logisch Nederlands\n')[1];
-    const headings = [...text.matchAll(/^### (.+)$/gm)].map(([, title]) => slug(title));
-    const links = [...text.matchAll(/\]\(#([^)]*)\)/g)].map(([, anchor]) => anchor);
+    const text = document('LE-SPEC.md').split('### Logisch Nederlands\n')[1];
+    const headings = [...text.matchAll(/^#### (.+)$/gm)].map(([, title]) => slug(title));
+    const index = text.split('\n#### Een eerste document')[0];
+    const links = [...index.matchAll(/^- \[[^\]]+\]\(#([^)]+)\)$/gm)].map(([, anchor]) => anchor);
     assert.deepEqual(links, headings);
   },
 
   'the language reference tables give runnable syntax in all seven languages'() {
-    const text = document('LE-LANGUAGES.md').split('## Logisch Nederlands\n')[0];
+    const text = document('LE-SPEC.md').split('## Languages\n')[1].split('### Logisch Nederlands\n')[0];
     const languages = ['English', 'Nederlands', 'Português', 'Español', 'Français', 'Italiano', 'Deutsch'];
     const codes = ['en', 'nl', ...Object.keys(leLanguages)];
     for (const [, headings] of text.matchAll(/^\| [^|]+ \|(.+)\|\n\| ---/gm)) {
@@ -199,7 +200,7 @@ ${query.replace('NAME', 'total')} total ${result}.`;
         assert.ok(output.includes('total 5.\n'), output);
       }
     }
-    const [program, expected] = blocks('LE-LANGUAGES.md', '## Sections and sentences', 'text');
+    const [program, expected] = blocks('LE-SPEC.md', '### Sections and sentences', 'text');
     const loaded = compileLe([[program, 'mortel.le']]);
     assert.equal(writeLe(run(loaded.program), loaded), expected);
   },

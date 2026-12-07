@@ -42,10 +42,10 @@ question gives 0, then 1, then 2, each from one more level of the same rule,
 and 2 + 1 is 3: Prolog's first solution. But eyemind answers a question with
 every answer, which its proof must show, so the search goes on for another
 way to reach 3. It tries 3, 4, 5 and so on, each one level deeper, and never
-comes back; eyemind stops when it exceeds its bound:
+comes back. With `--max-inferences 1000`, eyemind stops with this error.
 
 ```text
-eyemind: reasoning exceeded max_inferences
+eyemind: reasoning exceeded max_inferences. Use --max-inferences N to raise the limit.
 ```
 
 The relation depends on itself, and its rule is not one whose conclusion its

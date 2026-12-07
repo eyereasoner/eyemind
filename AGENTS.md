@@ -66,8 +66,7 @@ goals, and keep error messages specific and user-facing text direct.
     `the RDF properties are:` makes RDF triples, also of streamed messages, sentences of templates.
     `le-languages.js`: the vocabularies of the localized `.le` languages, selected by a document's
     first sentence (`de doeltaal is: prolog.`, `la langue cible est: prolog.`, ...): English, Dutch,
-    Portuguese, Spanish, French, Italian and German; `LE-LANGUAGES.md` describes them, and a `.ln`
-    file is refused with the sentence that renames it.
+    Portuguese, Spanish, French, Italian and German. `LE-SPEC.md` describes them.
     `le-explain.js`: `--explain`, each LE answer explained in English from its checked proof.
   - `pl.js`: Prolog (`.pl`), a pure subset with set semantics, compiled to LS, and its answers as a
     Prolog document; `PL-SPEC.md` says what it reads. Range-restricted rules run forward, other

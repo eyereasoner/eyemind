@@ -3,7 +3,7 @@
 // original implementation and Logical English 2 share: templates, a knowledge
 // base of facts and rules, scenarios, queries and their expected answers.
 // Logisch Nederlands shares the compiler and has its own sentence syntax.
-// LE-SPEC.md and LE-LANGUAGES.md describe the syntax. No input text is executed.
+// LE-SPEC.md describes the syntax. No input text is executed.
 //
 // A template is a predicate whose name joins the template's words. Rules are
 // backward clauses, as in LE's Prolog target. When a document has scenarios,

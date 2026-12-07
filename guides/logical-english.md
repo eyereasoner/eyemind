@@ -52,7 +52,7 @@ sterblich.` The rule's condition puts its verb at the end, as German does,
 and still matches the template. Every language reads its own numbers and
 dates too: `2,35` is two and thirty-five hundredths in the Romance
 languages and German, and `02.03.2026` is a German date.
-[Language reference](https://eyereasoner.github.io/eyemind/LE-LANGUAGES) ·
+[Language reference](https://eyereasoner.github.io/eyemind/LE-SPEC#languages) ·
 [Run Socrates in German](https://eyereasoner.github.io/eyemind/playground/#example=sokrates-ist-sterblich-le)
 
 The same program is in the examples in every language, with an invoice
@@ -67,9 +67,6 @@ and the others.
 Dutch has the most examples of the localized languages, from
 [the objection period](https://eyereasoner.github.io/eyemind/examples/deck/bezwaartermijn-le)
 to [the 2025 healthcare allowance](https://eyereasoner.github.io/eyemind/examples/deck/zorgtoeslag-2025-le).
-Dutch documents used the extension `.ln` before they joined the others; eyemind
-now refuses a `.ln` file and says to rename it to `.le` and start it with
-`de doeltaal is: prolog.`
 
 ## A case in Dutch: mobiliteitsdossiers
 
@@ -355,4 +352,4 @@ the [2025 healthcare allowance](https://eyereasoner.github.io/eyemind/examples/d
 and [conditions with proof](https://eyereasoner.github.io/eyemind/examples/deck/deelvoorwaarden-bewijs-le),
 where a condition follows from data or from an external verifier's
 confirmation.
-[Dutch language reference](https://eyereasoner.github.io/eyemind/LE-LANGUAGES#logisch-nederlands)
+[Dutch language reference](https://eyereasoner.github.io/eyemind/LE-SPEC#logisch-nederlands)

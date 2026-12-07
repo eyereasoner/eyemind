@@ -1516,7 +1516,9 @@ function certify(solver, questions, firings) {
   let budget = 0;
   let depth = 0;
   let volume = 0;
-  const limit = Math.min(solver.maxInferences, 500000);
+  const runLimit = solver.maxInferences;
+  const limit = Math.min(runLimit, 500000);
+  let tableLimit = Math.min(runLimit, solver.stats.inferences + limit);
   const callKeyOf = (call) => variant(call, true);
   let recorded = null;
   // The nodes of the answers of tabled calls, whose steps their replays follow.
@@ -1530,11 +1532,16 @@ function certify(solver, questions, firings) {
       // the run did not make it; the check closes it and replays its answers.
       if (program.tabled.has(key(call))) {
         let table;
+        // A certificate can ask for an open table that the run did not need
+        // to finish. Bound that extra search even with large reasoning limits.
+        solver.maxInferences = tableLimit;
         try {
           table = solver.table(call, new Env(), 0);
         } catch (error) {
           if (error instanceof EyemindError) throw new Unsettled();
           throw error;
+        } finally {
+          solver.maxInferences = runLimit;
         }
         tabled.push(...table.nodes);
         recorded = null;
@@ -1639,6 +1646,7 @@ function certify(solver, questions, firings) {
   for (const question of questions) {
     budget = 0;
     volume = 0;
+    tableLimit = Math.min(runLimit, solver.stats.inferences + limit);
     const outcome = attempt(() => settler.answers(question));
     if (outcome === null || outcome.status === 'unsettled') continue;
     if (outcome.status === 'failed') {

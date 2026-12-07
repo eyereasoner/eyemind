@@ -522,9 +522,10 @@ vraag scores is:
     await p.run();
     assert.match(await p.output(), /verdict\('checked'\)/);
     await p.select('mode', '');
+    await p.type('max-inferences', '1000');
     await page.evaluate("document.getElementById('tabling').click()");
     await p.run();
-    assert.match(await p.messages(), /exceeded max_inferences/);
+    assert.match(await p.messages(), /exceeded max_inferences\. Use --max-inferences N to raise the limit/);
     // A Logic Script program states tabled() itself: the switch is off for
     // it, and a session that kept it ticked runs without it.
     await p.open(`${base}#example=train-network`);
@@ -951,7 +952,7 @@ query(or(q(X), r(X)))`);
     }
     await page.command('Emulation.setDeviceMetricsOverride', { width: 1280, height: 1000, deviceScaleFactor: 1, mobile: false });
     assert.deepEqual(await page.evaluate("[...document.querySelectorAll('nav details:nth-of-type(1) a')].map(a => a.getAttribute('href'))"),
-      ['../LS-SPEC', '../LE-SPEC', '../LE-LANGUAGES', '../PL-SPEC']);
+      ['../LS-SPEC', '../LE-SPEC', '../PL-SPEC']);
     assert.equal(await page.evaluate("[...document.querySelectorAll('nav > a')].find(a => a.textContent === 'Guides').getAttribute('href')"), '../guides/');
 
     const ready = (count) => p.until(`document.querySelectorAll('.cases > li').length === ${count} && !document.getElementById('run').disabled`, 'conformance cases');
