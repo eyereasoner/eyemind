@@ -1,0 +1,21 @@
+% Sokrates jest człowiekiem, a klasa ludzi jest podklasą klasy istot
+% śmiertelnych. Reguła podążająca za hierarchią klas wnioskuje, że Sokrates
+% jest śmiertelny, tak jak wersje w Logic Script, Notation3 i SPARQL 1.2 RL.
+% Pokazuje szablony, ogólną regułę z dwoma warunkami, fakty i zapytanie
+% w Logicznym Polskim.
+% Arystoteles
+
+Językiem docelowym jest: prolog.
+
+Szablony są:
+    *pewna rzecz* jest instancją klasy *pewna klasa*.
+    *pewna klasa* jest podklasą klasy *pewna klasa*.
+
+Baza wiedzy Przykład zawiera:
+    pewna rzecz jest instancją klasy pewna nadklasa
+        jeżeli ta rzecz jest instancją klasy pewna klasa
+        i ta klasa jest podklasą klasy ta nadklasa.
+    Sokrates jest instancją klasy Człowiek.
+    Człowiek jest podklasą klasy Śmiertelnik.
+
+Zapytanie Śmiertelni jest: która rzecz jest instancją klasy która klasa.

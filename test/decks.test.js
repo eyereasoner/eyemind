@@ -44,6 +44,11 @@ const HEADINGS = {
   fr: ['La question', 'Contexte historique', 'Ce que nous indiquons à eyemind', 'Ce qu’eyemind conclut', 'Ce que la preuve établit', 'Essayez'],
   it: ['La domanda', 'Contesto storico', 'Che cosa diciamo a eyemind', 'Che cosa conclude eyemind', 'Che cosa stabilisce la prova', 'Provalo'],
   de: ['Die Frage', 'Historischer Hintergrund', 'Was wir eyemind mitteilen', 'Was eyemind folgert', 'Was der Beweis zeigt', 'Ausprobieren'],
+  sv: ['Frågan', 'Historisk bakgrund', 'Vad vi berättar för eyemind', 'Vad eyemind drar för slutsats', 'Vad beviset visar', 'Prova själv'],
+  da: ['Spørgsmålet', 'Historisk baggrund', 'Hvad vi fortæller eyemind', 'Hvad eyemind konkluderer', 'Hvad beviset viser', 'Prøv selv'],
+  no: ['Spørsmålet', 'Historisk bakgrunn', 'Hva vi forteller eyemind', 'Hva eyemind konkluderer', 'Hva beviset viser', 'Prøv selv'],
+  el: ['Το ερώτημα', 'Ιστορικό πλαίσιο', 'Τι λέμε στο eyemind', 'Τι συμπεραίνει το eyemind', 'Τι αποδεικνύει η απόδειξη', 'Δοκιμάστε το'],
+  pl: ['Pytanie', 'Tło historyczne', 'Co mówimy eyemind', 'Co wnioskuje eyemind', 'Co ustala dowód', 'Wypróbuj'],
 };
 const headingsFor = (heading) => Object.values(HEADINGS).map((headings) => headings[HEADINGS.en.indexOf(heading)]).filter(Boolean);
 const languageOf = (entry) => {

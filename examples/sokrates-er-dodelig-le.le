@@ -1,0 +1,21 @@
+% Sokrates er et menneske, og klassen af mennesker er en underklasse af de
+% dødelige. En regel, der følger klassehierarkiet, konkluderer, at Sokrates er
+% dødelig, ligesom versionerne i Logic Script, Notation3 og SPARQL 1.2 RL.
+% Viser skabeloner, en generel regel med betingelser i hovedsætningens ordstilling,
+% fakta og en forespørgsel på dansk logisk sprog.
+% Aristoteles
+
+Målsproget er: prolog.
+
+Skabelonerne er:
+    *en ting* er en instans af *en klasse*.
+    *en klasse* er en underklasse af *en klasse*.
+
+Vidensbasen eksempel indeholder:
+    en ting er en instans af en overklasse
+        hvis tingen er en instans af en klasse
+        og klassen er en underklasse af overklassen.
+    Sokrates er en instans af Menneske.
+    Menneske er en underklasse af Dødelig.
+
+Forespørgsel Dødelig er: hvilken ting er en instans af hvilken klasse.

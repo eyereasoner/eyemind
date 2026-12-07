@@ -1,0 +1,24 @@
+% Tre fakturarader, varav två med samma belopp, ger exakt 5,8 euro.
+% Peppol BIS Billing
+
+Målspråket är: prolog.
+
+Mallarna är:
+    *en faktura* är utfärdad.
+    *en faktura* innehåller raden *ett nummer* på *ett belopp* euro.
+    *en faktura* summeras till *ett totalbelopp* euro.
+
+Kunskapsbasen exempel innehåller:
+    en faktura summeras till ett totalbelopp euro
+        om fakturan är utfärdad
+        och totalbeloppet är summan av varje belopp så att
+            fakturan innehåller raden ett nummer på beloppet euro.
+
+Scenario Inköp är:
+    Faktura-A är utfärdad.
+    Faktura-A innehåller raden L1 på 2,35 euro.
+    Faktura-A innehåller raden L2 på 2,35 euro.
+    Faktura-A innehåller raden L3 på 1,1 euro.
+    Totalsumma förväntar sig svaren ["Faktura-A summeras till 5,8 euro"].
+
+Fråga Totalsumma är: Faktura-A summeras till vilket totalbelopp euro.

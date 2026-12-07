@@ -78,5 +78,5 @@ own words. `--program` shows the compiled Logic Script clauses that the
 proof cites. Review the source rules against the articles they model and
 use the scenarios to test how those rules apply.
 [Logical English reference](https://eyereasoner.github.io/eyemind/LE-SPEC) ·
-[Logical English in seven languages](logical-english.md) ·
+[Logical English in twelve languages](logical-english.md) ·
 [Proofs you can check](proofs.md)

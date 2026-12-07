@@ -123,7 +123,7 @@ Some results cannot be certified by this format, and `--proof` then reports an e
 A Logical English proof can also be read aloud: `--explain` checks the proof,
 then fills the document's own templates with the values it records, in the
 document's own language.
-[Logical English in seven languages](logical-english.md#answers-that-explain-themselves)
+[Logical English in twelve languages](logical-english.md#answers-that-explain-themselves)
 
 ## Checking the translation
 

@@ -482,7 +482,37 @@ const VERB_FINAL_MATCHES = Object.fromEntries(Object.entries(VERB_FINAL).map(([c
 // The words that negate a condition in place, as in "the contrary is not
 // shown" or "het dossier is niet verzekerd"; a second word may follow, as
 // in "nicht mehr". French negates with ne ... pas around the verb.
-const INLINE_NEGATION = { en: ['not'], nl: ['niet', 'meer'], de: ['nicht', 'mehr'], pt: ['não'], es: ['no'], it: ['non'], fr: ['pas'] };
+const INLINE_NEGATION = { en: ['not'], nl: ['niet', 'meer'], de: ['nicht', 'mehr'], pt: ['não'], es: ['no'], it: ['non'], fr: ['pas'],
+  sv: ['inte'], da: ['ikke'], no: ['ikke'], el: ['δεν'], pl: ['nie'] };
+
+// How a reference may differ from its introduction, by language. In Swedish,
+// Danish and Norwegian the noun takes a definite suffix, and a qualifier its
+// definite form: en annan person, den andra personen. Greek and Polish nouns
+// and qualifiers decline, so their words compare by stem, Greek without its
+// accents.
+const unaccented = (word) => word.normalize('NFD').replace(/\p{M}/gu, '').normalize('NFC');
+const stemmer = (endings, accents = false) => (word) => {
+  const plain = accents ? unaccented(word) : word;
+  const ending = endings.find((e) => plain.endsWith(e) && plain.length - e.length >= 2);
+  return ending ? plain.slice(0, -ending.length) : plain;
+};
+const byLength = (endings) => [...endings].sort((a, b) => b.length - a.length);
+const GREEK_ENDINGS = byLength(['ους', 'ων', 'ου', 'ος', 'ας', 'ες', 'ης', 'εις', 'οι', 'αι', 'α', 'ο', 'η', 'ε', 'ι', 'υ', 'ς', 'ν']);
+const POLISH_ENDINGS = byLength(['ami', 'ach', 'owi', 'ego', 'emu', 'iej', 'ymi', 'imi', 'ów', 'om', 'ej', 'ie', 'ią', 'ię', 'ym', 'im', 'ą', 'ę', 'a', 'e', 'i', 'o', 'u', 'y']);
+const scandinavian = (suffixes, qualifiers) => ({
+  suffixed: true,
+  same: (introduced, referred, last) => last
+    ? referred === introduced || suffixes.some((s) => referred === introduced + s || (introduced.endsWith('e') && referred === introduced + s.slice(1)))
+    : referred === introduced || qualifiers[introduced]?.includes(referred),
+});
+const stemmed = (stem) => ({ same: (introduced, referred) => stem(introduced) === stem(referred) });
+const INFLECTED = {
+  sv: scandinavian(['en', 'et', 'n', 't', 'na', 'arna', 'erna', 'orna'], { annan: ['andra'], annat: ['andra'], ny: ['nya'], nytt: ['nya'] }),
+  da: scandinavian(['en', 'et', 'n', 't', 'ene', 'ne'], { anden: ['anden'], andet: ['andet'], ny: ['nye'], nyt: ['nye'] }),
+  no: scandinavian(['en', 'et', 'a', 'n', 't', 'ene', 'ne'], { annen: ['andre'], anna: ['andre'], annet: ['andre'], ny: ['nye'], nytt: ['nye'] }),
+  el: stemmed(stemmer(GREEK_ENDINGS, true)),
+  pl: stemmed(stemmer(POLISH_ENDINGS)),
+};
 
 function sameWord(token, part) {
   const word = lower(token);
@@ -613,7 +643,9 @@ class Compiler {
   reference(scope, words, article) {
     const definite = this.dutch || this.locale ? article : null;
     const exact = scope.find(words, definite);
-    if (exact || this.locale?.code !== 'de') return exact;
+    if (exact) return exact;
+    if (INFLECTED[this.language]) return this.inflectedReference(scope, words, definite);
+    if (this.locale?.code !== 'de') return exact;
     // German definite phrases can use an oblique ending for the same noun
     // or qualifier. Try the exact spelling first, then the documented endings.
     const qualified = this.qualified(words);
@@ -631,6 +663,24 @@ class Compiler {
       if (variable) candidates.set(variable, inflected);
     }
     return candidates.size === 1 ? scope.find(candidates.values().next().value, definite) : undefined;
+  }
+
+  // A reference whose words differ from the introduction by their endings:
+  // a Scandinavian definite suffix, as personen for en person, or a Greek or
+  // Polish case, as τον άνθρωπο for ένας άνθρωπος and tej osoby for pewna
+  // osoba. Only a reference that fits exactly one variable resolves.
+  inflectedReference(scope, words, definite = null) {
+    const { same } = INFLECTED[this.language];
+    const candidates = new Set();
+    for (const [spelled, variable] of scope.names) {
+      if (spelled.startsWith('=') || spelled.startsWith('#')) continue;
+      const introduced = spelled.split(' ');
+      if (introduced.length === words.length && introduced.every((word, i) => same(word, lower(words[i]), i === words.length - 1))) candidates.add(variable);
+    }
+    if (candidates.size !== 1) return undefined;
+    const [variable] = candidates;
+    if (definite) scope.definites.push([variable, definite]);
+    return variable;
   }
 
   helper(name, ...args) {
@@ -745,6 +795,11 @@ class Compiler {
     }
     const found = scope.findBare(tokens);
     if (found) return this.mark(scope, found, at, tokens.length);
+    // A Scandinavian noun refers back with its definite suffix and no article.
+    if (INFLECTED[this.language]?.suffixed && tokens.every((t) => t.kind === 'word')) {
+      const suffixed = this.inflectedReference(scope, tokens);
+      if (suffixed) return this.mark(scope, suffixed, at, tokens.length);
+    }
     if (constant !== undefined) return constant;
     if (tokens.length === 1 && first.kind === 'word') {
       const boolean = this.booleanWords.indexOf(this.locale ? lower(first) : first.text);

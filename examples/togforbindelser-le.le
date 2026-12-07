@@ -1,0 +1,21 @@
+% Direkte forbindelser og en rekursiv regel viser, at man fra Nord kan nå Midt og Syd.
+% Leonhard Euler (1741)
+
+Målsproget er: prolog.
+
+Skabelonerne er:
+    *et sted* har en direkte forbindelse til *et sted*.
+    *et sted* når *et sted*.
+
+Vidensbasen eksempel indeholder:
+    et sted A når et sted B
+        hvis A har en direkte forbindelse til B.
+    et sted A når et sted C
+        hvis A har en direkte forbindelse til B
+        og B når C.
+
+    Nord har en direkte forbindelse til Midt.
+    Midt har en direkte forbindelse til Syd.
+    Vest har en direkte forbindelse til Syd.
+
+Forespørgsel Mål er: Nord når hvilket sted.

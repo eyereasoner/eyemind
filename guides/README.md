@@ -7,7 +7,7 @@ covers one topic. The most recently updated guides come first.*
 
 - [Running eyemind from the command line](command-line.md) · updated 7 December 2026 ·
   input and output options, exit codes, JSON reports and resource limits.
-- [Logical English in seven languages](logical-english.md) · updated 7 December 2026 ·
+- [Logical English in twelve languages](logical-english.md) · updated 7 December 2026 ·
   one `.le` extension for English, Dutch, Portuguese, Spanish, French, Italian
   and German, a Dutch case, answers explained in their own language, and the
   language in full.

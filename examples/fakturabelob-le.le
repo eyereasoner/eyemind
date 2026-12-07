@@ -1,0 +1,24 @@
+% Tre fakturalinjer, heraf to med samme beløb, giver præcis 5,8 euro.
+% Peppol BIS Billing
+
+Målsproget er: prolog.
+
+Skabelonerne er:
+    *en faktura* er udstedt.
+    *en faktura* indeholder linjen *et nummer* på *et beløb* euro.
+    *en faktura* lyder på *et totalbeløb* euro.
+
+Vidensbasen eksempel indeholder:
+    en faktura lyder på et totalbeløb euro
+        hvis fakturaen er udstedt
+        og totalbeløbet er summen af hvert beløb således at
+            fakturaen indeholder linjen et nummer på beløbet euro.
+
+Scenarie Indkøb er:
+    Faktura-A er udstedt.
+    Faktura-A indeholder linjen L1 på 2,35 euro.
+    Faktura-A indeholder linjen L2 på 2,35 euro.
+    Faktura-A indeholder linjen L3 på 1,1 euro.
+    Sum forventer svarene ["Faktura-A lyder på 5,8 euro"].
+
+Forespørgsel Sum er: Faktura-A lyder på hvilket totalbeløb euro.

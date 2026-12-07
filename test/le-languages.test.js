@@ -319,6 +319,27 @@ vraag w is: welk dossier volgt anna.`;
     }
   },
 
+  'a reference follows a Scandinavian definite suffix and a Greek or Polish case'() {
+    // personen and den andra personen refer to en person and en annan person;
+    // τον άνθρωπο to ένας άνθρωπος; ta osoba to pewnej osoby.
+    const documents = [
+      ["målspråket är: prolog.\nmallarna är: *en person* känner *en person*. *en person* är bekant med *en person*.\nkunskapsbasen test innehåller:\nen person är bekant med en annan person om personen känner den andra personen.\nAnna känner Bo.\nfråga b är: vem är bekant med vilken person.\n",
+        "% fråga b\nAnna är bekant med Bo.\n"],
+      ["η γλώσσα-στόχος είναι: prolog.\nτα πρότυπα είναι: *ένας άνθρωπος* είναι πολίτης. *ένας άνθρωπος* ψηφίζει.\nη βάση γνώσης test περιλαμβάνει:\nένας άνθρωπος ψηφίζει αν ο άνθρωπος είναι πολίτης.\nΆννα είναι πολίτης.\nερώτημα ψ είναι: ποιος ψηφίζει.\n",
+        "% ερώτημα ψ\nΆννα ψηφίζει.\n"],
+      ["η γλώσσα-στόχος είναι: prolog.\nτα πρότυπα είναι: *ένας άνθρωπος* γνωρίζει *ένας άνθρωπος*. *ένας άνθρωπος* έχει φίλο.\nη βάση γνώσης test περιλαμβάνει:\nένας άνθρωπος έχει φίλο αν κάποιος γνωρίζει τον άνθρωπο.\nΆννα γνωρίζει Βασίλη.\nερώτημα φ είναι: ποιος έχει φίλο.\n",
+        "% ερώτημα φ\nΒασίλη έχει φίλο.\n"],
+      ["językiem docelowym jest: prolog.\nszablony są: *pewna osoba* jest obywatelem. *pewna osoba* głosuje. *pewien wniosek* dotyczy *pewna osoba*. *pewien wniosek* jest ważny.\nbaza wiedzy test zawiera:\npewna osoba głosuje jeżeli ta osoba jest obywatelem.\npewien wniosek jest ważny jeżeli ten wniosek dotyczy pewnej osoby i ta osoba jest obywatelem.\nAnna jest obywatelem.\nWniosek-1 dotyczy Anna.\nWniosek-2 dotyczy Jan.\nzapytanie g jest: która osoba głosuje.\nzapytanie w jest: który wniosek jest ważny.\n",
+        "% zapytanie g\nAnna głosuje.\n\n% zapytanie w\nWniosek-1 jest ważny.\n"],
+    ];
+    for (const [source, expected] of documents) {
+      const loaded = compileLe([[source, 'references.le']]);
+      const result = run(loaded.program, { proof: true });
+      assert.equal(writeLe(result, loaded), expected);
+      assert.equal(checkProof(loaded.program, result.proof).valid, true);
+    }
+  },
+
   'an indefinite pronoun in each language introduces a variable and in a fact one witness'() {
     // The pronoun stands without a noun and commits to no gender: alguém gosta de gatos.
     const documents = [

@@ -149,33 +149,39 @@ export const tests = {
 
   },
 
-  'the language reference tables give runnable syntax in all seven languages'() {
-    const text = document('LE-SPEC.md').split('## 18. Languages\n')[1].split('## 19. Conformance\n')[0];
-    const languages = ['English', 'Nederlands', 'Português', 'Español', 'Français', 'Italiano', 'Deutsch'];
-    const codes = ['en', 'nl', ...Object.keys(leLanguages)];
-    for (const [, headings] of text.matchAll(/^\| [^|]+ \|(.+)\|\n\| ---/gm)) {
-      const columns = headings.split('|').map((column) => column.trim());
-      if (columns[0] !== 'Opening sentence') assert.deepEqual(columns, languages);
-    }
-    const openers = [...text.matchAll(/^\| [^|]+ \| `([^`]+: prolog\.)` \|$/gm)].map(([, opener]) => opener);
-    assert.deepEqual(openers.map(leLanguage), codes);
-    const spellings = (name, i) => {
-      const line = text.split('\n').find((line) => line.startsWith(`| ${name} | `));
-      return [...line.split('|')[i + 2].matchAll(/`([^`]+)`/g)].map(([, spelling]) => spelling);
-    };
-    for (const [i, opener] of openers.entries()) {
-      const [templates] = spellings('Templates', i);
-      const [knowledge] = spellings('Knowledge base', i);
-      const [query] = spellings('Query', i);
-      const [introduce] = spellings('Introduce', i);
-      const [reference] = spellings('Refer back', i);
-      const [question] = spellings('Ask for a value', i);
-      const [sum] = spellings('Sum example', i);
-      const [delimiter] = spellings('Start the condition', i);
-      const sumWords = sum.slice(0, -delimiter.length).trimEnd().split(' ');
-      const result = sumWords.slice(0, 2).join(' '), item = sumWords.at(-1);
-      for (const ifWord of spellings('If', i)) {
-        const source = `${opener}
+  'the language reference tables give runnable syntax in all twelve languages'() {
+    const all = document('LE-SPEC.md').split('## 18. Languages\n')[1].split('## 19. Conformance\n')[0];
+    const [main, more] = all.split('### 18.10 ');
+    const openers = [...main.matchAll(/^\| [^|]+ \| `([^`]+: prolog\.)` \|$/gm)].map(([, opener]) => opener);
+    assert.deepEqual(openers.map(leLanguage), ['en', 'nl', ...Object.keys(leLanguages)]);
+    // Sections 18.1 to 18.9 have a column for each of the first seven
+    // languages, and Section 18.10 one for each of the other five.
+    for (const [text, languages, first] of [
+      [main, ['English', 'Nederlands', 'Português', 'Español', 'Français', 'Italiano', 'Deutsch'], 0],
+      [more, ['Svenska', 'Dansk', 'Norsk', 'Ελληνικά', 'Polski'], 7],
+    ]) {
+      for (const [, headings] of text.matchAll(/^\| [^|]+ \|(.+)\|\n\| ---/gm)) {
+        const columns = headings.split('|').map((column) => column.trim());
+        if (columns[0] !== 'Opening sentence') assert.deepEqual(columns, languages);
+      }
+      const spellings = (name, i) => {
+        const line = text.split('\n').find((line) => line.startsWith(`| ${name} | `));
+        return [...line.split('|')[i + 2].matchAll(/`([^`]+)`/g)].map(([, spelling]) => spelling);
+      };
+      for (const [i] of languages.entries()) {
+        const opener = openers[first + i], code = leLanguage(opener);
+        const [templates] = spellings('Templates', i);
+        const [knowledge] = spellings('Knowledge base', i);
+        const [query] = spellings('Query', i);
+        const [introduce] = spellings('Introduce', i);
+        const [reference] = spellings('Refer back', i);
+        const [question] = spellings('Ask for a value', i);
+        const [sum] = spellings('Sum example', i);
+        const [delimiter] = spellings('Start the condition', i);
+        const sumWords = sum.slice(0, -delimiter.length).trimEnd().split(' ');
+        const result = sumWords.slice(0, 2).join(' '), item = sumWords.at(-1);
+        for (const ifWord of spellings('If', i)) {
+          const source = `${opener}
 ${templates}
     input *${introduce}*.
     accepted *${introduce}*.
@@ -189,10 +195,11 @@ ${knowledge.replace('NAME', 'demo')}
     total ${result} ${ifWord} ${sum} points ${item}.
 ${query.replace('NAME', 'people')} accepted ${question}.
 ${query.replace('NAME', 'total')} total ${result}.`;
-        const loaded = compileLe([[source, `${codes[i]}.le`]]);
-        const output = writeLe(run(loaded.program), loaded);
-        assert.ok(output.includes('accepted Hypatie.\n'), output);
-        assert.ok(output.includes('total 5.\n'), output);
+          const loaded = compileLe([[source, `${code}.le`]]);
+          const output = writeLe(run(loaded.program), loaded);
+          assert.ok(output.includes('accepted Hypatie.\n'), `${code}: ${output}`);
+          assert.ok(output.includes('total 5.\n'), `${code}: ${output}`);
+        }
       }
     }
     const [program, expected] = blocks('LE-SPEC.md', '### 18.1 Sections and sentences', 'text');

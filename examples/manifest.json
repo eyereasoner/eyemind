@@ -1709,6 +1709,81 @@
     "description": "Het lidmaatschap van een klasse volgt de hiërarchie van deelklassen: Socrates is sterfelijk."
   },
   {
+    "name": "sokrates-ar-dodlig-le",
+    "files": ["sokrates-ar-dodlig-le.le"],
+    "description": "Medlemskap i en klass följer underklasshierarkin: Sokrates är dödlig."
+  },
+  {
+    "name": "fakturasumma-le",
+    "files": ["fakturasumma-le.le"],
+    "description": "Tre fakturarader, varav två med samma belopp, ger exakt 5,8 euro."
+  },
+  {
+    "name": "tagforbindelser-le",
+    "files": ["tagforbindelser-le.le"],
+    "description": "Direktförbindelser och en rekursiv regel visar att man från Nord når Mitt och Syd."
+  },
+  {
+    "name": "sokrates-er-dodelig-le",
+    "files": ["sokrates-er-dodelig-le.le"],
+    "description": "Medlemskab af en klasse følger underklassehierarkiet: Sokrates er dødelig."
+  },
+  {
+    "name": "fakturabelob-le",
+    "files": ["fakturabelob-le.le"],
+    "description": "Tre fakturalinjer, heraf to med samme beløb, giver præcis 5,8 euro."
+  },
+  {
+    "name": "togforbindelser-le",
+    "files": ["togforbindelser-le.le"],
+    "description": "Direkte forbindelser og en rekursiv regel viser, at man fra Nord kan nå Midt og Syd."
+  },
+  {
+    "name": "sokrates-er-dodelig-nb-le",
+    "files": ["sokrates-er-dodelig-nb-le.le"],
+    "description": "Medlemskap i en klasse følger underklassehierarkiet: Sokrates er dødelig."
+  },
+  {
+    "name": "fakturabelop-le",
+    "files": ["fakturabelop-le.le"],
+    "description": "Tre fakturalinjer, to av dem med samme beløp, gir til sammen nøyaktig 5,8 euro."
+  },
+  {
+    "name": "togruter-le",
+    "files": ["togruter-le.le"],
+    "description": "Direkteforbindelser og en rekursiv regel viser at man kommer fra Nord til Midt og Sør."
+  },
+  {
+    "name": "sokratis-einai-thnitos-le",
+    "files": ["sokratis-einai-thnitos-le.le"],
+    "description": "Η συμμετοχή σε μια κλάση ακολουθεί την ιεραρχία των υποκλάσεων: ο Σωκράτης είναι θνητός."
+  },
+  {
+    "name": "synolo-timologiou-le",
+    "files": ["synolo-timologiou-le.le"],
+    "description": "Τρεις γραμμές τιμολογίου, από τις οποίες οι δύο έχουν το ίδιο ποσό, δίνουν ακριβώς 5,8 ευρώ."
+  },
+  {
+    "name": "sidirodromikes-syndeseis-le",
+    "files": ["sidirodromikes-syndeseis-le.le"],
+    "description": "Απευθείας συνδέσεις και ένας αναδρομικός κανόνας δείχνουν ότι από το Βόρειο φτάνει κανείς στο Κέντρο και στο Νότιο."
+  },
+  {
+    "name": "sokrates-jest-smiertelny-le",
+    "files": ["sokrates-jest-smiertelny-le.le"],
+    "description": "Przynależność do klasy wynika z hierarchii podklas: Sokrates jest śmiertelny."
+  },
+  {
+    "name": "suma-faktury-le",
+    "files": ["suma-faktury-le.le"],
+    "description": "Trzy pozycje, w tym dwie o tej samej kwocie, dają łącznie dokładnie 5,8 euro."
+  },
+  {
+    "name": "polaczenia-kolejowe-le",
+    "files": ["polaczenia-kolejowe-le.le"],
+    "description": "Połączenia bezpośrednie i reguła rekurencyjna pokazują, że z Północy można dojechać do Centrum i na Południe."
+  },
+  {
     "name": "factuurbedrag-le",
     "files": ["factuurbedrag-le.le"],
     "description": "Drie posten, waarvan twee met hetzelfde bedrag, geven exact 5.8 euro."

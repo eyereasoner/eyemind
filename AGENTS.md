@@ -66,7 +66,9 @@ goals, and keep error messages specific and user-facing text direct.
     `the RDF properties are:` makes RDF triples, also of streamed messages, sentences of templates.
     `le-languages.js`: the vocabularies of the localized `.le` languages, selected by a document's
     first sentence (`de doeltaal is: prolog.`, `la langue cible est: prolog.`, ...): English, Dutch,
-    Portuguese, Spanish, French, Italian and German. `LE-SPEC.md` describes them.
+    Portuguese, Spanish, French, Italian, German, Swedish, Danish, Norwegian, Greek and Polish.
+    `LE-SPEC.md` describes them; `le.js` matches a Scandinavian definite suffix, and Greek and
+    Polish cases by stem, when a phrase refers back to a variable.
     `le-explain.js`: `--explain`, each LE answer explained in English from its checked proof.
   - `pl.js`: Prolog (`.pl`), a pure subset with set semantics, compiled to LS, and its answers as a
     Prolog document; `PL-SPEC.md` says what it reads. Range-restricted rules run forward, other
@@ -312,7 +314,7 @@ very large proofs; redirect them to a file and inspect focused parts.
 
 ## Other formats
 
-RDF data, N3, SPARQL 1.2 RL, SPARQL 1.2 queries, Logical English in its seven languages
+RDF data, N3, SPARQL 1.2 RL, SPARQL 1.2 queries, Logical English in its twelve languages
 and Prolog are inputs of the command line, compiled to ordinary LS programs.
 They are implementation extensions described in the guides,
 outside the language and proof specification. For Logical English, the upstream

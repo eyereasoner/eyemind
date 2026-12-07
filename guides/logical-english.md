@@ -1,4 +1,4 @@
-# Logical English in seven languages
+# Logical English in twelve languages
 
 *Updated 7 December 2026*
 
@@ -11,12 +11,13 @@ Logic Script and answers the questions, and Checker verifies every answer's
 proof against the compiled program.
 [Modeling consumer withdrawals in Logical English](consumer-withdrawal.md)
 
-## One extension, seven languages
+## One extension, twelve languages
 
 A `.le` document is written in English, Dutch, Portuguese, Spanish, French,
-Italian or German. Its first sentence says which; a document without one is
-English. The opening sentence comes from Logical English 2, whose programs
-name the language they compile to:
+Italian, German, Swedish, Danish, Norwegian, Greek or Polish. Its first
+sentence says which; a document without one is English. The opening sentence
+comes from Logical English 2, whose programs name the language they compile
+to:
 
 | Language | First sentence |
 | --- | --- |
@@ -27,6 +28,11 @@ name the language they compile to:
 | Français | `la langue cible est: prolog.` |
 | Italiano | `il linguaggio obiettivo è: prolog.` |
 | Deutsch | `die Zielsprache ist: prolog.` |
+| Svenska | `målspråket är: prolog.` |
+| Dansk | `målsproget er: prolog.` |
+| Norsk | `målspråket er: prolog.` |
+| Ελληνικά | `η γλώσσα-στόχος είναι: prolog.` |
+| Polski | `językiem docelowym jest: prolog.` |
 
 Here is Socrates in German. The templates name the sentences the program
 uses, the knowledge base gives a rule that follows the class hierarchy and

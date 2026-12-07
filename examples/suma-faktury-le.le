@@ -1,0 +1,25 @@
+% Trzy pozycje, w tym dwie o tej samej kwocie, dają łącznie dokładnie 5,8 euro.
+% Pokazuje sumę po pozycjach faktury i oczekiwane odpowiedzi scenariusza.
+% Peppol BIS Billing
+
+Językiem docelowym jest: prolog.
+
+Szablony są:
+    *pewna faktura* jest wystawiona.
+    *pewna faktura* zawiera pozycję *pewien numer* na *pewną kwotę* euro.
+    *pewna faktura* opiewa łącznie na *pewną wartość* euro.
+
+Baza wiedzy Przykład zawiera:
+    pewna faktura opiewa łącznie na pewną wartość euro
+        jeżeli ta faktura jest wystawiona
+        i ta wartość jest sumą każdej kwoty takiej że
+            ta faktura zawiera pozycję pewien numer na tę kwotę euro.
+
+Scenariusz Zakup jest:
+    Faktura-A jest wystawiona.
+    Faktura-A zawiera pozycję L1 na 2,35 euro.
+    Faktura-A zawiera pozycję L2 na 2,35 euro.
+    Faktura-A zawiera pozycję L3 na 1,1 euro.
+    Suma oczekuje odpowiedzi ["Faktura-A opiewa łącznie na 5,8 euro"].
+
+Zapytanie Suma jest: Faktura-A opiewa łącznie na jaką wartość euro.

@@ -1,6 +1,6 @@
 # Examples
 
-Browse examples in Logic Script (LS), Logical English in seven languages, Prolog, Notation3, SPARQL 1.2
+Browse examples in Logic Script (LS), Logical English in twelve languages, Prolog, Notation3, SPARQL 1.2
 queries, SPARQL 1.2 RL, SPARQL Update and RDF, or [run Socrates in the Playground](https://eyereasoner.github.io/eyemind/playground/#example=socrates-le).
 Each deck explains the result and links to the source and Playground.
 
@@ -345,17 +345,32 @@ Each deck explains the result and links to the source and Playground.
 - [Collegamenti ferroviari](https://eyereasoner.github.io/eyemind/examples/deck/collegamenti-ferroviari-le) (Italiano Logico) — I collegamenti diretti e una regola ricorsiva mostrano che dal Nord si raggiungono il Centro e il Sud.
 - [Enlaces ferroviarios](https://eyereasoner.github.io/eyemind/examples/deck/enlaces-ferroviarios-le) (Español Lógico) — Las conexiones directas y una regla recursiva permiten llegar del Norte al Centro y al Sur.
 - [Factuurbedrag](https://eyereasoner.github.io/eyemind/examples/deck/factuurbedrag-le) (Logisch Nederlands) — Drie posten, waarvan twee met hetzelfde bedrag, geven exact 5.8 euro.
+- [Fakturabeløb](https://eyereasoner.github.io/eyemind/examples/deck/fakturabelob-le) (Dansk Logisk) — Tre fakturalinjer, heraf to med samme beløb, giver præcis 5,8 euro.
+- [Fakturabeløp](https://eyereasoner.github.io/eyemind/examples/deck/fakturabelop-le) (Norsk Logisk) — Tre fakturalinjer, to av dem med samme beløp, gir til sammen nøyaktig 5,8 euro.
+- [Fakturasumma](https://eyereasoner.github.io/eyemind/examples/deck/fakturasumma-le) (Svenska Logiskt) — Tre fakturarader, varav två med samma belopp, ger exakt 5,8 euro.
 - [Invoice line total](https://eyereasoner.github.io/eyemind/examples/deck/invoice-line-total-le) (Logical English) — Three lines, two with the same amount, total exactly 5.8 euros.
 - [Liaisons ferroviaires](https://eyereasoner.github.io/eyemind/examples/deck/liaisons-ferroviaires-le) (Français Logique) — Les liaisons directes et une règle récursive montrent que le Centre et le Sud sont accessibles depuis le Nord.
 - [Ligações ferroviárias](https://eyereasoner.github.io/eyemind/examples/deck/ligacoes-ferroviarias-le) (Português Lógico) — As ligações diretas e uma regra recursiva mostram que do Norte se chega ao Centro e ao Sul.
+- [Połączenia kolejowe](https://eyereasoner.github.io/eyemind/examples/deck/polaczenia-kolejowe-le) (Logiczny Polski) — Połączenia bezpośrednie i reguła rekurencyjna pokazują, że z Północy można dojechać do Centrum i na Południe.
 - [Rechnungssumme](https://eyereasoner.github.io/eyemind/examples/deck/rechnungssumme-le) (Logisches Deutsch) — Drei Positionen, davon zwei mit gleichem Betrag, ergeben genau 5,8 Euro.
 - [Socrate est mortel](https://eyereasoner.github.io/eyemind/examples/deck/socrate-est-mortel-le) (Français Logique) — L'appartenance à une classe suit la hiérarchie des sous-classes : Socrate est mortel.
 - [Socrate è mortale](https://eyereasoner.github.io/eyemind/examples/deck/socrate-e-mortale-le) (Italiano Logico) — L'appartenenza a una classe segue la gerarchia delle sottoclassi: Socrate è mortale.
 - [Socrates is sterfelijk](https://eyereasoner.github.io/eyemind/examples/deck/socrates-is-sterfelijk-le) (Logisch Nederlands) — Het lidmaatschap van een klasse volgt de hiërarchie van deelklassen: Socrates is sterfelijk.
+- [Sokrates er dødelig](https://eyereasoner.github.io/eyemind/examples/deck/sokrates-er-dodelig-le) (Dansk Logisk) — Medlemskab af en klasse følger underklassehierarkiet: Sokrates er dødelig.
+- [Sokrates er dødelig (bokmål)](https://eyereasoner.github.io/eyemind/examples/deck/sokrates-er-dodelig-nb-le) (Norsk Logisk) — Medlemskap i en klasse følger underklassehierarkiet: Sokrates er dødelig.
 - [Sokrates ist sterblich](https://eyereasoner.github.io/eyemind/examples/deck/sokrates-ist-sterblich-le) (Logisches Deutsch) — Die Zugehörigkeit zu einer Klasse folgt der Unterklassenhierarchie: Sokrates ist sterblich.
+- [Sokrates jest śmiertelny](https://eyereasoner.github.io/eyemind/examples/deck/sokrates-jest-smiertelny-le) (Logiczny Polski) — Przynależność do klasy wynika z hierarchii podklas: Sokrates jest śmiertelny.
+- [Sokrates är dödlig](https://eyereasoner.github.io/eyemind/examples/deck/sokrates-ar-dodlig-le) (Svenska Logiskt) — Medlemskap i en klass följer underklasshierarkin: Sokrates är dödlig.
+- [Suma faktury](https://eyereasoner.github.io/eyemind/examples/deck/suma-faktury-le) (Logiczny Polski) — Trzy pozycje, w tym dwie o tej samej kwocie, dają łącznie dokładnie 5,8 euro.
 - [Sócrates es mortal](https://eyereasoner.github.io/eyemind/examples/deck/socrates-es-mortal-le) (Español Lógico) — La pertenencia a una clase sigue la jerarquía de subclases: Sócrates es mortal.
 - [Sócrates é mortal](https://eyereasoner.github.io/eyemind/examples/deck/socrates-e-mortal-le) (Português Lógico) — A pertença a uma classe segue a hierarquia de subclasses: Sócrates é mortal.
+- [Togforbindelser](https://eyereasoner.github.io/eyemind/examples/deck/togforbindelser-le) (Dansk Logisk) — Direkte forbindelser og en rekursiv regel viser, at man fra Nord kan nå Midt og Syd.
+- [Togruter](https://eyereasoner.github.io/eyemind/examples/deck/togruter-le) (Norsk Logisk) — Direkteforbindelser og en rekursiv regel viser at man kommer fra Nord til Midt og Sør.
 - [Total da fatura](https://eyereasoner.github.io/eyemind/examples/deck/total-da-fatura-le) (Português Lógico) — Três linhas, duas com o mesmo valor, dão um total exato de 5,8 euros.
 - [Total de la factura](https://eyereasoner.github.io/eyemind/examples/deck/total-de-la-factura-le) (Español Lógico) — Tres líneas, dos con el mismo importe, dan un total exacto de 5,8 euros.
 - [Total de la facture](https://eyereasoner.github.io/eyemind/examples/deck/total-de-la-facture-le) (Français Logique) — Trois lignes, dont deux du même montant, donnent un total exact de 5,8 euros.
 - [Totale della fattura](https://eyereasoner.github.io/eyemind/examples/deck/totale-della-fattura-le) (Italiano Logico) — Tre righe, due con lo stesso importo, danno un totale esatto di 5,8 euro.
+- [Tågförbindelser](https://eyereasoner.github.io/eyemind/examples/deck/tagforbindelser-le) (Svenska Logiskt) — Direktförbindelser och en rekursiv regel visar att man från Nord når Mitt och Syd.
+- [Ο Σωκράτης είναι θνητός](https://eyereasoner.github.io/eyemind/examples/deck/sokratis-einai-thnitos-le) (Λογικά Ελληνικά) — Η συμμετοχή σε μια κλάση ακολουθεί την ιεραρχία των υποκλάσεων: ο Σωκράτης είναι θνητός.
+- [Σιδηροδρομικές συνδέσεις](https://eyereasoner.github.io/eyemind/examples/deck/sidirodromikes-syndeseis-le) (Λογικά Ελληνικά) — Απευθείας συνδέσεις και ένας αναδρομικός κανόνας δείχνουν ότι από το Βόρειο φτάνει κανείς στο Κέντρο και στο Νότιο.
+- [Σύνολο τιμολογίου](https://eyereasoner.github.io/eyemind/examples/deck/synolo-timologiou-le) (Λογικά Ελληνικά) — Τρεις γραμμές τιμολογίου, από τις οποίες οι δύο έχουν το ίδιο ποσό, δίνουν ακριβώς 5,8 ευρώ.

@@ -6,7 +6,7 @@ Version:    eyemind 0.9.80
 ```
 
 This document specifies the Logical English (LE) that eyemind reads from
-`.le` files, in seven languages: its syntax, its meaning, its compilation to
+`.le` files, in twelve languages: its syntax, its meaning, its compilation to
 Logic Script (LS), and the sentences that report its answers. eyemind is an
 implementation of this specification.
 
@@ -46,6 +46,7 @@ Related specifications: [Logic Script](https://eyereasoner.github.io/eyemind/LS-
   - [18.7 Scenarios, assumptions and sources](#187-scenarios-assumptions-and-sources)
   - [18.8 Words in answers](#188-words-in-answers)
   - [18.9 German and Dutch clauses](#189-german-and-dutch-clauses)
+  - [18.10 Swedish, Danish, Norwegian, Greek and Polish](#1810-swedish-danish-norwegian-greek-and-polish)
 - [19. Conformance](#19-conformance)
 - [20. Security](#20-security)
 - [Appendix A. Logisch Nederlands](#appendix-a-logisch-nederlands)
@@ -75,7 +76,7 @@ rules as English that a computer runs. This specification covers the core
 that the original implementation, LE 1.0 with its
 [syntax document](https://github.com/LogicalContractsOrg/LogicalEnglish/blob/main/le_syntax.md),
 shares with [Logical English 2](https://github.com/LogicalContractsOrg/LogicalEnglish2).
-It also covers the seven languages of [Section 18](#18-languages), and four
+It also covers the twelve languages of [Section 18](#18-languages), and four
 additions of eyemind: witnesses for `some` in facts and conclusions
 ([Section 5](#5-facts-and-rules)), indefinite pronouns such as `someone`
 ([Section 4](#4-sentences)), inline negation such as `is not`
@@ -872,7 +873,7 @@ with decimals matches an answer rounded to as many decimals.
 
 ## 18. Languages
 
-A document is written in one of seven languages, which its declaration
+A document is written in one of twelve languages, which its declaration
 selects ([Section 2](#2-documents)). The declaration is the first sentence of
 a `.le` document. Comments can precede it, and its opening words are compared
 without case.
@@ -886,14 +887,23 @@ without case.
 | Français Logique | `la langue cible est: prolog.` |
 | Italiano Logico | `il linguaggio obiettivo è: prolog.` |
 | Logisches Deutsch | `die Zielsprache ist: prolog.` |
+| Svenska Logiskt | `målspråket är: prolog.` |
+| Dansk Logisk | `målsproget er: prolog.` |
+| Norsk Logisk | `målspråket er: prolog.` |
+| Λογικά Ελληνικά | `η γλώσσα-στόχος είναι: prolog.` |
+| Logiczny Polski | `językiem docelowym jest: prolog.` |
 
-Sections [2](#2-documents)–[17](#17-not-supported) apply to all seven
-languages, with the words of the tables below. In each table, commas between
+Sections [2](#2-documents)–[17](#17-not-supported) apply to all twelve
+languages, with the words of the tables below and of
+[Section 18.10](#1810-swedish-danish-norwegian-greek-and-polish). In each table, commas between
 code spans separate alternative forms, and a dash marks a feature without a
 spelling of its own in that language, which the English words then provide.
 Punctuation, operators, the `prolog` condition and Prolog syntax are the same
-in every language. The declarations and vocabulary follow the
-[Logical English 2 language guide](https://github.com/LogicalContractsOrg/LogicalEnglish2/blob/main/docs/user/guide/languages.md).
+in every language. The declarations and vocabulary of the first seven
+languages follow the
+[Logical English 2 language guide](https://github.com/LogicalContractsOrg/LogicalEnglish2/blob/main/docs/user/guide/languages.md);
+Swedish, Danish, Norwegian, Greek and Polish are additions of eyemind, in the
+same pattern.
 A run writes its answers in the language of its documents. The program, proof
 and check report are the same LS documents in every language, and
 explanations ([Section 16](#16-explanations)) use the document's language.
@@ -1001,8 +1011,8 @@ noun, and commits to no gender or number, as in `alguém gosta de gatos.`
 
 ### 18.4 Values and conditions
 
-English and Dutch write a decimal point. Portuguese, Spanish, French,
-Italian and German use a decimal comma and may group thousands with periods,
+English and Dutch write a decimal point. The other ten languages use a
+decimal comma and may group thousands with periods,
 as in `1.250,5`. Use a space after the comma between numbers in a list,
 as in `[1, 5]`. Answers omit thousands separators. Write dates as `2026-03-02`.
 German also reads `02.03.2026`. Answers use the year-first form. French and
@@ -1135,11 +1145,59 @@ id such as `P` makes a reference explicit. A genitive place such as
 `im` can match their expanded forms. Before a date, `am` can fill
 `an *einem Datum*`.
 
+### 18.10 Swedish, Danish, Norwegian, Greek and Polish
+
+These five languages use the sections, connectives and built-in conditions of
+Sections [18.1](#181-sections-and-sentences)–[18.8](#188-words-in-answers) in
+their own words, and refer back to a variable in their own way:
+
+- Swedish, Danish and Norwegian mark *the* with a suffix on the noun. `en
+  person` introduces a variable and `personen` refers back to it, as `ett
+  belopp` and `beloppet` do. The suffixes are `-en`, `-et`, `-n`, `-t`, `-a`
+  and the plural `-na`, `-ne`, `-ene`, `-arna`, `-erna` and `-orna`. Before a
+  qualifier the free article `den`, `det` or `de` also refers back, as in
+  `den andra personen` for `en annan person`.
+- Greek declines its articles and nouns. A definite phrase refers to the
+  variable whose words have the same stems, compared without accents, so
+  `τον άνθρωπο` and `του ανθρώπου` refer to `ένας άνθρωπος`.
+- Polish has no articles. A form of `pewien` (*a certain*) introduces a
+  variable and a form of `ten` (*this*) refers back to it, with the words
+  compared by stem: `pewna osoba`, then `ta osoba` or `tej osoby`.
+
+A reference resolves only when exactly one variable of the clause fits it;
+otherwise the phrase is a name. A variable id, such as `X`, refers without
+any of these rules and is written with Latin capitals in every language.
+
+| Use | Svenska | Dansk | Norsk | Ελληνικά | Polski |
+| --- | --- | --- | --- | --- | --- |
+| Templates | `mallarna är:`, `satsmönstren är:` | `skabelonerne er:`, `sætningsmønstrene er:` | `malene er:`, `setningsmalene er:` | `τα πρότυπα είναι:`, `τα υποδείγματα είναι:` | `szablony są:`, `wzorce są:` |
+| Knowledge base | `kunskapsbasen NAME innehåller:`, `kunskapsbasen NAME omfattar:` | `vidensbasen NAME indeholder:`, `vidensbasen NAME omfatter:` | `kunnskapsbasen NAME inneholder:`, `kunnskapsbasen NAME omfatter:` | `η βάση γνώσης NAME περιλαμβάνει:`, `η βάση γνώσης NAME περιέχει:` | `baza wiedzy NAME zawiera:`, `baza wiedzy NAME obejmuje:` |
+| Scenario | `scenario NAME är:` | `scenarie NAME er:` | `scenario NAME er:` | `σενάριο NAME είναι:` | `scenariusz NAME jest:` |
+| Query | `fråga NAME är:` | `forespørgsel NAME er:` | `spørring NAME er:`, `spørsmål NAME er:` | `ερώτημα NAME είναι:` | `zapytanie NAME jest:` |
+| If | `om` | `hvis` | `hvis`, `dersom` | `αν`, `εάν` | `jeżeli`, `jeśli` |
+| Only if | `endast om`, `bara om` | `kun hvis` | `bare hvis`, `kun hvis` | `μόνο αν`, `μόνο εάν` | `tylko jeżeli`, `tylko jeśli` |
+| And | `och` | `og` | `og` | `και` | `i`, `oraz` |
+| Or | `eller` | `eller` | `eller` | `ή` | `lub`, `albo` |
+| Negation | `det är inte så att` | `det er ikke tilfældet at` | `det er ikke slik at` | `δεν ισχύει ότι` | `nie jest prawdą że` |
+| Inline negation | `inte` | `ikke` | `ikke` | `δεν` | `nie` |
+| Introduce | `en person` | `en person` | `en person` | `ένα πρόσωπο` | `pewna osoba` |
+| Refer back | `personen` | `personen` | `personen` | `το πρόσωπο` | `ta osoba` |
+| Ask for a value | `vilken person` | `hvilken person` | `hvilken person` | `ποιο πρόσωπο` | `która osoba` |
+| Existential witness | `någon`, `något`, `några` | `nogen`, `noget`, `nogle` | `noen`, `noe` | `κάποιος`, `κάποια`, `κάποιο` | `jakiś`, `jakaś`, `jakieś` |
+| Indefinite pronoun | `någon`, `något` | `nogen`, `noget` | `noen`, `noe` | `κάποιος`, `κάτι` | `ktoś`, `coś` |
+| Sum example | `en total är summan av varje värde så att` | `en total er summen af hvert beløb således at` | `en total er summen av hver verdi slik at` | `ένα σύνολο είναι το άθροισμα κάθε τιμής τέτοιας ώστε` | `pewna suma jest sumą każdej wartości takiej że` |
+| Start the condition | `så att`, `sådant att` | `således at`, `sådan at` | `slik at`, `der` | `τέτοιας ώστε`, `τέτοιου ώστε` | `takiej że`, `takiego że` |
+| Expected answers | `NAME förväntar sig svaren` | `NAME forventer svarene` | `NAME forventer svarene` | `NAME αναμένει τις απαντήσεις` | `NAME oczekuje odpowiedzi` |
+| True, false | `sant`, `falskt` | `sand`, `falsk` | `sann`, `usann` | `αληθές`, `ψευδές` | `prawda`, `fałsz` |
+
+The other words of each language are in `src/le-languages.js`, in one column
+per language beside the columns of the tables above.
+
 ## 19. Conformance
 
 A conforming processor MUST accept the documents that Sections
 [2](#2-documents)–[13](#13-rdf-data) and [18](#18-languages) describe, in
-each of the seven languages. It MUST raise an error for the constructs that
+each of the twelve languages. It MUST raise an error for the constructs that
 those sections and [Section 17](#17-not-supported) reject. It MUST give the
 answers, unknowns and changes that Sections [5](#5-facts-and-rules)–[12](#12-flip-queries)
 define, written as [Section 15](#15-output) specifies. An implementation that
@@ -1199,7 +1257,7 @@ beschrijft de Nederlandse schrijfwijzen die eyemind ondersteunt. De
 betekenis van een gecompileerd programma ligt vast in de specificatie van
 Logic Script. Deze bijlage is informatief: waar ze afwijkt van de
 Engelstalige secties, gelden die secties. De Engelstalige gids
-[Logical English in seven languages](https://eyereasoner.github.io/eyemind/guides/logical-english)
+[Logical English in twelve languages](https://eyereasoner.github.io/eyemind/guides/logical-english)
 volgt ook een Nederlands voorbeeld, de mobiliteitsdossiers.
 
 ### A.1 Een eerste document

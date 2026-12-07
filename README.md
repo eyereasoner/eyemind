@@ -39,7 +39,7 @@ From a checkout, use `node bin/eyemind.js` in place of `eyemind`.
 ## Languages and data
 
 eyemind reads RDF 1.2, Notation3, SPARQL 1.2 queries, Update and RL,
-Logical English in seven languages, and a pure subset of Prolog with
+Logical English in twelve languages, and a pure subset of Prolog with
 set semantics. Its RDF profiles cover OWL 2 RL, SKOS, QUDT, SHACL and ODRL.
 
 [Logic Script specification](https://eyereasoner.github.io/eyemind/LS-SPEC) ·
