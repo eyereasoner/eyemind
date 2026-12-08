@@ -1,0 +1,36 @@
+# Besucherausweise
+
+[Programm](https://github.com/eyereasoner/eyemind/blob/main/examples/registration-badges-de.le) · [Antworten](https://github.com/eyereasoner/eyemind/blob/main/examples/output/registration-badges-de.le) · [Beweis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/registration-badges-de-le.js) · [Prüfbericht](https://github.com/eyereasoner/eyemind/blob/main/examples/check/registration-badges-de-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=registration-badges-de-le)
+
+[Alle Sprachfassungen](https://eyereasoner.github.io/eyemind/examples/deck/registration-badges-en-le)
+
+## Die Frage
+
+Welchen Ausweis erhält jede registrierte Person? Wer trägt Bobs Ausweis?
+
+## Historischer Hintergrund
+
+Bei der Skolemisierung hängt ein Existenzzeuge von zuvor festgelegten Werten ab. Hier bestimmt der Name der Person den Ausweis. [Historische Quelle](https://en.wikipedia.org/wiki/Skolem_normal_form)
+
+## Was wir eyemind mitteilen
+
+Alice und Bob sind registriert. Die Regel bildet ihre Ausweise aus dem Kennzeichen badge und dem jeweiligen Namen.
+
+## Was eyemind folgert
+
+```text
+Alice trägt den Ausweis [badge, Alice].
+Bob trägt den Ausweis [badge, Bob].
+Bob trägt den Ausweis [badge, Bob].
+```
+
+## Was der Beweis zeigt
+
+Das Urteil **checked** bestätigt beide Ausweise und ordnet Bob seinen Ausweis zu. Alice hat keinen blauen Ausweis.
+
+## Ausprobieren
+
+```sh
+node bin/eyemind.js examples/registration-badges-de.le
+node bin/eyemind.js --check-proof examples/proof/registration-badges-de-le.js examples/registration-badges-de.le
+```

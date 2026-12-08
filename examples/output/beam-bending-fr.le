@@ -1,0 +1,11 @@
+% requête contraintes dans le scénario charges
+étagère légère a une contrainte de flexion de 8333,333333333334 kPa.
+poutre du plancher a une contrainte de flexion de 11250 kPa.
+poutre surchargée a une contrainte de flexion de 22500 kPa.
+poutre plus haute a une contrainte de flexion de 5000 kPa.
+
+% requête verdicts dans le scénario charges
+étagère légère reçoit le verdict dans la limite.
+poutre du plancher reçoit le verdict dans la limite.
+poutre plus haute reçoit le verdict dans la limite.
+poutre surchargée reçoit le verdict au-dessus de la limite.

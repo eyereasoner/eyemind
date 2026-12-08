@@ -1,0 +1,18 @@
+% Noll är nåbart, liksom efterföljaren till varje nåbart tal. Är 3 nåbart?
+% Regeln söker först efter ett nåbart tal och lägger sedan till ett. Med --tabling avslutas sökningen när frågan om 3 har besvarats.
+% Tamaki & Sato (1986)
+
+målspråket är: prolog.
+
+mallarna är:
+    *ett tal* är nåbart.
+
+kunskapsbasen innehåller:
+    0 är nåbart.
+
+    ett tal A är nåbart
+        om ett tal B är nåbart
+        och A = B + 1.
+
+fråga tre är:
+    3 är nåbart.

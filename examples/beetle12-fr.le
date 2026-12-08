@@ -1,0 +1,51 @@
+% Verte se divise en sympathique et jolie, avec quatre cas terminaux chacun. Bleue et les huit cas terminaux impliquent la beauté.
+% Le verdict checked confirme que chaque branche, y compris bleue, conduit à la conclusion.
+% Gerhard Gentzen (1935)
+
+la langue cible est: prolog.
+
+les modèles sont:
+    *un objet* est une voiture.
+    *un objet* possède la propriété *une propriété* ou *une propriété*.
+    *une propriété* implique *une propriété* ou *une propriété*.
+    *une propriété* implique belle.
+    *une propriété* garantit la beauté.
+    *un objet* est belle.
+
+la base de connaissances comprend:
+    la Coccinelle est une voiture.
+    verte implique sympathique ou jolie.
+    jolie implique jolie1 ou jolie2.
+    jolie1 implique jolie11 ou jolie12.
+    jolie11 implique belle.
+    jolie12 implique belle.
+    jolie2 implique jolie21 ou jolie22.
+    jolie21 implique belle.
+    jolie22 implique belle.
+    sympathique implique sympathique1 ou sympathique2.
+    sympathique1 implique sympathique11 ou sympathique12.
+    sympathique11 implique belle.
+    sympathique12 implique belle.
+    sympathique2 implique sympathique21 ou sympathique22.
+    sympathique21 implique belle.
+    sympathique22 implique belle.
+    bleue implique belle.
+
+    un objet X possède la propriété verte ou bleue
+        si X est une voiture.
+
+    une propriété Y garantit la beauté
+        si Y implique belle.
+
+    une propriété Y garantit la beauté
+        si Y implique une propriété Z ou une propriété W
+        et Z garantit la beauté
+        et W garantit la beauté.
+
+    un objet X est belle
+        si X possède la propriété une propriété Y ou une propriété Z
+        et Y garantit la beauté
+        et Z garantit la beauté.
+
+requête belle est:
+    la Coccinelle est belle.

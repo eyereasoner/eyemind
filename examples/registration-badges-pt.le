@@ -1,0 +1,24 @@
+% Alice e Bob estão registados. A regra atribui a cada um um crachá formado pela etiqueta badge e pelo respetivo nome.
+% O veredicto checked confirma os dois crachás e associa Bob ao seu. Alice não tem um crachá azul.
+
+a linguagem alvo é: prolog.
+
+os modelos são:
+    *um visitante* tem registo.
+    *um visitante* tem o crachá *um crachá*.
+
+a base de conhecimento inclui:
+    Alice tem registo.
+    Bob tem registo.
+
+    um visitante V tem o crachá ["badge", V]
+        se V tem registo.
+
+consulta crachás é:
+    qual visitante tem o crachá qual crachá.
+
+consulta azul é:
+    Alice tem o crachá azul.
+
+consulta Bob é:
+    qual visitante tem o crachá ["badge", Bob].

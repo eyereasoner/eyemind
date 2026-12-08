@@ -1,0 +1,40 @@
+% Les trains circulent dans les deux sens entre Amsterdam et Bruxelles et entre Bruxelles et Paris. Un train va aussi de Paris à Lyon et un autre de Londres à Paris.
+% Le verdict checked vérifie la fermeture des liaisons, y compris le retour à Amsterdam. Londres est la seule ville inaccessible.
+
+la langue cible est: prolog.
+
+les modèles sont:
+    *une ville* fait partie du réseau ferroviaire.
+    *une ville* a un train vers *une ville*.
+    *une ville* permet de rejoindre *une ville*.
+    *une ville* est inaccessible depuis Amsterdam.
+
+la base de connaissances comprend:
+    Amsterdam fait partie du réseau ferroviaire.
+    Bruxelles fait partie du réseau ferroviaire.
+    Paris fait partie du réseau ferroviaire.
+    Lyon fait partie du réseau ferroviaire.
+    Londres fait partie du réseau ferroviaire.
+    Amsterdam a un train vers Bruxelles.
+    Bruxelles a un train vers Amsterdam.
+    Bruxelles a un train vers Paris.
+    Paris a un train vers Bruxelles.
+    Paris a un train vers Lyon.
+    Londres a un train vers Paris.
+
+    une ville A permet de rejoindre une ville B
+        si A a un train vers B.
+
+    une ville A permet de rejoindre une ville C
+        si A permet de rejoindre une ville B
+        et B a un train vers C.
+
+    une ville A est inaccessible depuis Amsterdam
+        si A fait partie du réseau ferroviaire
+        et il n'est pas vrai que Amsterdam permet de rejoindre A.
+
+requête accessibles est:
+    Amsterdam permet de rejoindre quelle ville.
+
+requête inaccessibles est:
+    quelle ville est inaccessible depuis Amsterdam.

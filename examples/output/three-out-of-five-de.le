@@ -1,0 +1,9 @@
+% Abfrage Punktzahlen im Szenario Prüfliste
+die Punktzahl von Beispiel ist 3.
+die Punktzahl von Knapp ist 2.
+die Punktzahl von Vollständig ist 5.
+die Punktzahl von Leer ist 0.
+
+% Abfrage Geeignet im Szenario Prüfliste
+Beispiel ist geeignet.
+Vollständig ist geeignet.

@@ -1,0 +1,51 @@
+% Verde implica agradable o bonito. Azul y bonito implican bello, propiedad que un coche no puede tener.
+% El veredicto checked confirma que se descartan primero azul y luego bonito. Quedan verde y agradable.
+% Gerhard Gentzen (1935)
+
+el lenguaje objetivo es: prolog.
+
+las plantillas son:
+    *un objeto* es un coche.
+    *un objeto* tiene la propiedad *una propiedad*.
+    *un objeto* tiene la propiedad *una propiedad* o *una propiedad*.
+    *una propiedad* implica *una propiedad*.
+    *una propiedad* implica *una propiedad* o *una propiedad*.
+    *un objeto* excluye la propiedad *una propiedad*.
+    *un objeto* es agradable.
+
+la base de conocimiento incluye:
+    el Escarabajo es un coche.
+    verde implica agradable o bonito.
+    bonito implica bello.
+    azul implica bello.
+
+    un objeto X tiene la propiedad verde o azul
+        si X es un coche.
+
+    un objeto X excluye la propiedad bello
+        si X es un coche.
+
+    un objeto X excluye la propiedad una propiedad Y
+        si Y implica una propiedad Z
+        y X excluye la propiedad Z.
+
+    un objeto X tiene la propiedad una propiedad Y
+        si X tiene la propiedad Y o una propiedad Z
+        y X excluye la propiedad Z.
+
+    un objeto X tiene la propiedad una propiedad Y
+        si X tiene la propiedad una propiedad Z o Y
+        y X excluye la propiedad Z.
+
+    un objeto X tiene la propiedad una propiedad Y o una propiedad Z
+        si X tiene la propiedad una propiedad W
+        y W implica Y o Z.
+
+    un objeto X es agradable
+        si X tiene la propiedad agradable.
+
+consulta agradable es:
+    el Escarabajo es agradable.
+
+consulta propiedad es:
+    el Escarabajo tiene la propiedad qué propiedad.

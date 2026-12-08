@@ -8,9 +8,11 @@ import { COMPILED_LIMITS } from '../src/engine.js';
 import { RDF_PROFILES, defaultFormat, loadInputs, writeConclusions } from '../src/formats.js';
 import { nodeIO } from '../src/node.js';
 import { main } from '../src/cli.js';
+import { leLanguages } from '../src/le-languages.js';
 
 export const ROOT = join(dirname(dirname(fileURLToPath(import.meta.url))), 'examples');
 export const KINDS = ['output', 'proof', 'check'];
+const LE_LANGUAGES = new Set(['en', 'nl', ...Object.keys(leLanguages)]);
 // Streams and SPARQL Update save their output datasets without proof artifacts.
 export const artifactKinds = (entry) => entry.stream_messages || nativeSource(entry)?.endsWith('.ru') ? ['output'] : KINDS;
 
@@ -24,14 +26,20 @@ export function readManifest() {
       throw new Error(`invalid example manifest entry: ${JSON.stringify(entry)}`);
     }
     names.add(entry.name);
+    const source = nativeSource(entry);
+    const le = source?.endsWith('.le');
+    const stem = le ? entry.name.slice(0, -3) : entry.name;
     for (const file of sourceFiles(entry)) {
-      const expected = `${entry.name}${extname(file)}`;
+      const expected = `${stem}${extname(file)}`;
       if (basename(file) !== expected && !(entry.stream_messages && shapeOption(entry, file))) {
         throw new Error(`example ${entry.name}: ${file} must be named ${expected}`);
       }
     }
-    const source = nativeSource(entry);
-    if (source && !entry.name.endsWith(`-${extname(source).slice(1)}`)) {
+    if (le) {
+      if (!entry.name.endsWith('-le') || !LE_LANGUAGES.has(stem.split('-').at(-1))) {
+        throw new Error(`example ${entry.name} must end in a language code followed by -le`);
+      }
+    } else if (source && !entry.name.endsWith(`-${extname(source).slice(1)}`)) {
       throw new Error(`example ${entry.name} must be named ${entry.name}-${extname(source).slice(1)}`);
     }
   }
@@ -62,7 +70,8 @@ const nativeSource = (entry) => sourceFiles(entry).find((file) => /\.(n3|srl|rq|
 // every example, so all examples keep them in one standard form.
 export function artifactPath(kind, entry) {
   const extension = kind === 'output' ? outputExtension(entry) : 'js';
-  return join(ROOT, kind, `${entry.name}.${extension}`);
+  const stem = kind === 'output' && extension === 'le' ? basename(nativeSource(entry), '.le') : entry.name;
+  return join(ROOT, kind, `${stem}.${extension}`);
 }
 
 export function loadExampleInputs(entry) {

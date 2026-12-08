@@ -77,8 +77,8 @@ export const tests = {
   'the manifest covers every source, artifact and deck'() {
     const examples = join(ROOT, 'examples');
     const sources = readdirSync(examples).filter((name) => /\.(js|n3|srl|rq|ru|le|ln|pl|ttl|trig)$/.test(name));
-    assert.ok(sources.every((file) => !/\.(n3|srl|rq|ru|le|ln|pl)$/.test(file) || /-(n3|srl|rq|ru|le|ln|pl)\.\1$/.test(file)),
-      'N3, SRL, SPARQL, LE, LN and Prolog source names repeat the extension, as in NAME-ru.ru');
+    assert.ok(sources.every((file) => !/\.(n3|srl|rq|ru|ln|pl)$/.test(file) || /-(n3|srl|rq|ru|ln|pl)\.\1$/.test(file)),
+      'N3, SRL, SPARQL and Prolog source names repeat the extension, as in NAME-ru.ru');
     assert.ok(sources.every((file) => !/^(n3-|rdf12-)/.test(file)));
     sources.push(...readdirSync(join(examples, 'data')).map((name) => `data/${name}`));
     assert.deepEqual(sources.sort(), MANIFEST.flatMap(sourceFiles).sort());
@@ -104,7 +104,7 @@ export const tests = {
     }
     // Exercise the combined command on representative compiler paths. Every
     // example still generates its proof and checks its saved proof below.
-    for (const name of ['integrity', 'annotation-n3', 'distances-srl', 'socrates-le',
+    for (const name of ['integrity', 'annotation-n3', 'distances-srl', 'socrates-en-le',
       'handicap-card', 'quantities-qudt', 'thesaurus-skos', 'people-shacl']) {
       const entry = MANIFEST.find((item) => item.name === name);
       const checked = cli(['--prove-and-check', ...inputs(entry)]);

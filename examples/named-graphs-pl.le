@@ -1,0 +1,15 @@
+% Pierwotny raport podaje 4, a korekta podaje 6. Szablon wymaga osoby, wyniku i nazwy grafu. Wynik 9 zapisano w grafie domyślnym, który nie ma nazwy.
+
+językiem docelowym jest: prolog.
+
+szablony są:
+    *pewna osoba* ma wynik chodu *pewien wynik* w grafie *pewien graf*.
+
+prefiksy są:
+    ex jest https://example.org/study/.
+
+właściwości RDF są:
+    *pewna osoba* ma wynik chodu *pewien wynik* w grafie *pewien graf* jest ex:walkingScore.
+
+zapytanie milan jest:
+    ex:milan ma wynik chodu jaki wynik w grafie który graf.

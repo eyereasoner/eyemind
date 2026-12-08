@@ -1,0 +1,15 @@
+% Le rapport initial indique 4 et la correction indique 6. Le modèle demande la personne, le score et le nom du graphe. Le graphe par défaut contient le score de 9 et ne porte aucun nom.
+
+la langue cible est: prolog.
+
+les modèles sont:
+    *une personne* obtient le score de marche *un score* dans le graphe *un graphe*.
+
+les préfixes sont:
+    ex est https://example.org/study/.
+
+les propriétés RDF sont:
+    *une personne* obtient le score de marche *un score* dans le graphe *un graphe* est ex:walkingScore.
+
+requête milan est:
+    ex:milan obtient le score de marche quel score dans le graphe quel graphe.

@@ -1,0 +1,40 @@
+% I treni viaggiano in entrambi i sensi tra Amsterdam e Bruxelles e tra Bruxelles e Parigi. C’è anche un treno da Parigi a Lione e uno da Londra a Parigi.
+% Il verdetto checked verifica la chiusura delle tratte, compreso il ritorno ad Amsterdam. Solo Londra resta irraggiungibile.
+
+il linguaggio obiettivo è: prolog.
+
+i modelli sono:
+    *una città* appartiene alla rete ferroviaria.
+    *una città* ha un treno per *una città*.
+    *una città* raggiunge *una città*.
+    *una città* è irraggiungibile da Amsterdam.
+
+la base di conoscenza include:
+    Amsterdam appartiene alla rete ferroviaria.
+    Bruxelles appartiene alla rete ferroviaria.
+    Parigi appartiene alla rete ferroviaria.
+    Lione appartiene alla rete ferroviaria.
+    Londra appartiene alla rete ferroviaria.
+    Amsterdam ha un treno per Bruxelles.
+    Bruxelles ha un treno per Amsterdam.
+    Bruxelles ha un treno per Parigi.
+    Parigi ha un treno per Bruxelles.
+    Parigi ha un treno per Lione.
+    Londra ha un treno per Parigi.
+
+    una città A raggiunge una città B
+        se A ha un treno per B.
+
+    una città A raggiunge una città C
+        se A raggiunge una città B
+        e B ha un treno per C.
+
+    una città A è irraggiungibile da Amsterdam
+        se A appartiene alla rete ferroviaria
+        e non è il caso che Amsterdam raggiunge A.
+
+interrogazione raggiungibili è:
+    Amsterdam raggiunge quale città.
+
+interrogazione irraggiungibili è:
+    quale città è irraggiungibile da Amsterdam.

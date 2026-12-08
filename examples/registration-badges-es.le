@@ -1,0 +1,24 @@
+% Alice y Bob figuran en el registro. La regla asigna a cada uno una credencial formada por la etiqueta badge y su nombre.
+% El veredicto checked confirma ambas credenciales y encuentra a Bob a partir de la suya. Alice no tiene credencial azul.
+
+el lenguaje objetivo es: prolog.
+
+las plantillas son:
+    *un visitante* consta en el registro.
+    *un visitante* tiene la credencial *una credencial*.
+
+la base de conocimiento incluye:
+    Alice consta en el registro.
+    Bob consta en el registro.
+
+    un visitante V tiene la credencial ["badge", V]
+        si V consta en el registro.
+
+consulta credenciales es:
+    qué visitante tiene la credencial qué credencial.
+
+consulta azul es:
+    Alice tiene la credencial azul.
+
+consulta Bob es:
+    qué visitante tiene la credencial ["badge", Bob].

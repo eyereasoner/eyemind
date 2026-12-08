@@ -1,0 +1,24 @@
+% Alice och Bob är registrerade. Regeln tilldelar var och en en bricka med etiketten badge och det egna namnet.
+% Utlåtandet checked bekräftar båda brickorna och hittar Bob med hjälp av hans bricka. Alice har ingen blå bricka.
+
+målspråket är: prolog.
+
+mallarna är:
+    *en besökare* är registrerad.
+    *en besökare* har brickan *en bricka*.
+
+kunskapsbasen innehåller:
+    Alice är registrerad.
+    Bob är registrerad.
+
+    en besökare V har brickan ["badge", V]
+        om V är registrerad.
+
+fråga brickor är:
+    vilken besökare har brickan vilken bricka.
+
+fråga blå är:
+    Alice har brickan blå.
+
+fråga Bob är:
+    vilken besökare har brickan ["badge", Bob].

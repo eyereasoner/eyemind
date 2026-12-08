@@ -7,8 +7,8 @@
 The web-shop example models withdrawal deadlines, exceptions and refunds
 under selected articles of the EU Consumer Rights Directive. Its `.le`
 file puts rules, test cases and questions in the same vocabulary.
-[Example and source notes](https://eyereasoner.github.io/eyemind/examples/deck/consumer-withdrawal-le) ·
-[Open in the playground](https://eyereasoner.github.io/eyemind/playground/#example=consumer-withdrawal-le)
+[Example and source notes](https://eyereasoner.github.io/eyemind/examples/deck/consumer-withdrawal-en-le) ·
+[Open in the playground](https://eyereasoner.github.io/eyemind/playground/#example=consumer-withdrawal-en-le)
 
 ## From a template to a rule
 
@@ -68,9 +68,9 @@ differs. The `valid` query still answers that the withdrawal is valid.
 Run these commands from a checkout.
 
 ```sh
-node bin/eyemind.js --explain examples/consumer-withdrawal-le.le
-node bin/eyemind.js --proof examples/consumer-withdrawal-le.le > proof.js
-node bin/eyemind.js --check-proof proof.js examples/consumer-withdrawal-le.le
+node bin/eyemind.js --explain examples/consumer-withdrawal-en.le
+node bin/eyemind.js --proof examples/consumer-withdrawal-en.le > proof.js
+node bin/eyemind.js --check-proof proof.js examples/consumer-withdrawal-en.le
 ```
 
 `--explain` shows the facts and rules behind each answer in the example's

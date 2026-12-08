@@ -1,0 +1,62 @@
+% Le signal 1 met à jour les trois bits selon les équations des portes. Le signal 0 conserve l’état. La règle parcourt les signaux dans l’ordre de la liste.
+% Le verdict checked confirme que le cycle visite huit états et change un bit à chaque étape. Avec l’horloge intermittente, chaque zéro répète l’état courant.
+% William F. Clocksin, Clause and Effect, 8. Frank Gray, US 2632058.
+
+la langue cible est: prolog.
+
+les modèles sont:
+    l’état suivant de *un état* avec le signal *un signal* est *un état*.
+    la suite depuis *un état* avec les signaux *une liste* est *une suite*.
+    *un essai* part de *un état* avec les signaux *une liste*.
+    *un essai* produit la suite *une suite*.
+    *une suite* change un bit par étape à partir de *un état*.
+    *un essai* change un bit par étape.
+
+la base de connaissances comprend:
+    l’état suivant de un état S avec le signal 0 est S.
+    la suite depuis un état S avec les signaux [] est [].
+    [] change un bit par étape à partir de un état S.
+
+    l’état suivant de [A, B, C] avec le signal 1 est [X, Y, Z]
+        si M = B * (1 - C)
+        et P = A * C
+        et Q = (1 - A) * C
+        et R = A * B
+        et S = (1 - A) * (1 - B)
+        et le maximum de P et M est X
+        et le maximum de M et Q est Y
+        et le maximum de R et S est Z.
+
+    la suite depuis un état S avec les signaux L est une suite T
+        si L a pour premier élément H et pour reste K
+        et l’état suivant de S avec le signal H est U
+        et la suite depuis U avec les signaux K est R
+        et T a pour premier élément U et pour reste R.
+
+    un essai V produit la suite une suite T
+        si V part de S avec les signaux L
+        et la suite depuis S avec les signaux L est T.
+
+    une suite T change un bit par étape à partir de [A, B, C]
+        si T a pour premier élément [X, Y, Z] et pour reste R
+        et abs(A - X) + abs(B - Y) + abs(C - Z) = 1
+        et R change un bit par étape à partir de [X, Y, Z].
+
+    un essai V change un bit par étape
+        si V part de S avec les signaux L
+        et V produit la suite T
+        et T change un bit par étape à partir de S.
+
+scénario essais est:
+    cycle complet part de [0, 0, 0] avec les signaux [1, 1, 1, 1, 1, 1, 1, 1, 1].
+    horloge intermittente part de [0, 0, 0] avec les signaux [1, 0, 1, 0, 1].
+
+    suites attend les réponses ["cycle complet produit la suite [[0, 0, 1], [0, 1, 1], [0, 1, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]]",
+        "horloge intermittente produit la suite [[0, 0, 1], [0, 0, 1], [0, 1, 1], [0, 1, 1], [0, 1, 0]]"].
+    changements attend les réponses ["cycle complet change un bit par étape"].
+
+requête suites est:
+    quel essai produit la suite quelle suite.
+
+requête changements est:
+    quel essai change un bit par étape.

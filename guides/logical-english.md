@@ -1,8 +1,8 @@
 # Logical English in twelve languages
 
-*Updated 7 December 2026*
+*Updated 8 December 2026*
 
-![Quill holds seven slips that say Socrates is mortal in English, Dutch, Portuguese, Spanish, French, Italian and German, and says: seven ways to say it. An arrow leads to Mind, who says: one program, one proof.](../assets/guides/logical-english/01-languages.svg)
+![Quill shows twelve slips that say Socrates is mortal. Mind checks the proofs.](../assets/guides/logical-english/01-languages.svg)
 
 Logical English (LE) is Kowalski's controlled natural language: facts, rules
 and questions written as ordinary sentences, with a small, fixed grammar
@@ -62,24 +62,23 @@ the templates. Every language reads its own numbers and
 dates too: `2,35` is two and thirty-five hundredths in the Romance
 languages and German, and `02.03.2026` is a German date.
 [Language reference](https://eyereasoner.github.io/eyemind/LE-SPEC#18-languages) ·
-[Run Socrates in German](https://eyereasoner.github.io/eyemind/playground/#example=sokrates-ist-sterblich-le)
+[Run Socrates in German](https://eyereasoner.github.io/eyemind/playground/#example=socrates-de-le)
 
-The same program is in the examples in every language, with an invoice
-total and a small train network beside it, so you can compare them line by
-line: [Socrate est mortel](https://eyereasoner.github.io/eyemind/examples/deck/socrate-est-mortel-le),
-[Sócrates é mortal](https://eyereasoner.github.io/eyemind/examples/deck/socrates-e-mortal-le),
-[Rechnungssumme](https://eyereasoner.github.io/eyemind/examples/deck/rechnungssumme-le),
-[Collegamenti ferroviari](https://eyereasoner.github.io/eyemind/examples/deck/collegamenti-ferroviari-le)
-and the others.
-[Logical English examples](https://eyereasoner.github.io/eyemind/examples/#logical-english-in-several-languages)
+Examples such as Socrates, the invoice total and the rail connections are
+available in all twelve languages. Their files share an English stem, with
+`socrates-fr.le` for French and `socrates-pt.le` for Portuguese. Each deck
+explains the result in that language and links to the other versions.
+[Socrates](https://eyereasoner.github.io/eyemind/examples/deck/socrates-en-le) ·
+[Invoice line total](https://eyereasoner.github.io/eyemind/examples/deck/invoice-line-total-en-le) ·
+[Rail connections](https://eyereasoner.github.io/eyemind/examples/deck/rail-connections-en-le)
 
 Dutch has the most examples of the localized languages, from
-[the objection period](https://eyereasoner.github.io/eyemind/examples/deck/bezwaartermijn-le)
-to [the 2025 healthcare allowance](https://eyereasoner.github.io/eyemind/examples/deck/zorgtoeslag-2025-le).
+[the objection period](https://eyereasoner.github.io/eyemind/examples/deck/objection-deadline-nl-le)
+to [the 2025 healthcare allowance](https://eyereasoner.github.io/eyemind/examples/deck/healthcare-allowance-2025-nl-le).
 
 ## A case in Dutch: mobiliteitsdossiers
 
-The [mobiliteitsdossiers](https://eyereasoner.github.io/eyemind/examples/deck/mobiliteitsdossiers-le)
+The [mobiliteitsdossiers](https://eyereasoner.github.io/eyemind/examples/deck/mobility-dossiers-nl-le)
 example assesses fictional dossiers for two provisions, a reserved parking
 space and an EU disability card, with one set of rules. Each provision states
 which parts of an assessment count and the minimum score of each, so another
@@ -114,7 +113,7 @@ dossier-Milan krijgt voor EU-handicaptenkaart het oordeel onvolledig
 Add a transport score of 2 to Milan's scenario, and the card's verdict
 becomes eligible too; the scenario's expected answers then report the
 difference. The thresholds are invented for the example.
-[Run it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=mobiliteitsdossiers-le)
+[Run it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=mobility-dossiers-nl-le)
 
 ## Answers that explain themselves
 
@@ -146,11 +145,11 @@ fails it; the language has its own conformance suite as well.
 
 A recursive rule, such as one place reaching another through a third, is
 written as it is said. When the facts it builds on are finite, as the
-[Dutch train network](https://eyereasoner.github.io/eyemind/examples/deck/trein-netwerk-le)'s
+[Dutch train network](https://eyereasoner.github.io/eyemind/examples/deck/train-network-nl-le)'s
 connections are, the compiler runs the recursion forward: Amsterdam
 reaches Brussels, Paris, Lyon and itself, and London cannot be reached from
 Amsterdam, since its only train runs the other way. A rule that could generate answers without end, such
-as [the reachable numbers](https://eyereasoner.github.io/eyemind/examples/deck/reachable-number-le),
+as [the reachable numbers](https://eyereasoner.github.io/eyemind/examples/deck/reachable-number-en-le),
 stays a backward rule, and `--tabling` tables its calls, so proving that 3
 is reachable takes just the steps from 0 to 3.
 [Facts and rules](https://eyereasoner.github.io/eyemind/LE-SPEC#5-facts-and-rules)
@@ -181,7 +180,7 @@ query mortal is:
     which thing is a type of which class.
 ```
 
-`eyemind examples/socrates-le.le` prints the answers as sentences:
+`eyemind examples/socrates-en.le` prints the answers as sentences:
 
 ```text
 % query mortal
@@ -206,7 +205,9 @@ indentation read from the top. `it is not the case that`,
 `list`) take the more deeply indented lines below them. Arithmetic uses
 `=`, `<`, `>=`, `+`, `*`, `/` and the like, and built-in templates compare
 dates (`is after`, `is before or equal to`), count days (`is N days after`) and
-take list members (`is in`). A condition can also carry its negation inline,
+take list members (`is in`), lengths (`the length of`), reversals, appends and
+heads (`has ... as head before ...`), each with its own phrase in every language,
+such as `o comprimento de L é 4`. A condition can also carry its negation inline,
 `the contrary is not shown for the person`, and `another person` is
 `an other person`. In Dutch and German, a condition can put its verb last, as
 a subordinate clause does: `als het dossier in het register polisstatus ACTIEF
@@ -285,11 +286,12 @@ the RDF properties are:
 
 Use a third place to read triples from named graphs and keep the graph name.
 An LE run can also read a quoted graph from a `.n3` data file and
-test which triples it contains.
-[Named graphs in LE](https://eyereasoner.github.io/eyemind/examples/deck/named-graphs-le) ·
-[Benoemde grafen, in Dutch](https://eyereasoner.github.io/eyemind/examples/deck/benoemde-grafen-le) ·
-[Quoted report in LE](https://eyereasoner.github.io/eyemind/examples/deck/quoted-report-le) ·
-[Geciteerd rapport, in Dutch](https://eyereasoner.github.io/eyemind/examples/deck/geciteerd-rapport-le)
+test which triples it contains, in each of the twelve languages
+(`G enthält das Tripel (S, P, O)`).
+[Named graphs in LE](https://eyereasoner.github.io/eyemind/examples/deck/named-graphs-en-le) ·
+[Benoemde grafen, in Dutch](https://eyereasoner.github.io/eyemind/examples/deck/named-graphs-nl-le) ·
+[Quoted report in LE](https://eyereasoner.github.io/eyemind/examples/deck/quoted-report-en-le) ·
+[Geciteerd rapport, in Dutch](https://eyereasoner.github.io/eyemind/examples/deck/quoted-report-nl-le)
 
 A prefixed name such as `lib:loan1` is an IRI, an `xsd:date` an LE date and a
 string its text. An RDF boolean matches `true` or `false` in LE and
@@ -297,8 +299,8 @@ string its text. An RDF boolean matches `true` or `false` in LE and
 `--stream-messages`, the rules run over each RDF Message of a log, such as a
 Jelly stream, with the other RDF inputs as background, and each message's
 answers follow `% message N`. See the
-[library loans](https://eyereasoner.github.io/eyemind/examples/deck/library-loans-le) and
-[badge requests](https://eyereasoner.github.io/eyemind/examples/deck/badge-requests-le)
+[library loans](https://eyereasoner.github.io/eyemind/examples/deck/library-loans-en-le) and
+[badge requests](https://eyereasoner.github.io/eyemind/examples/deck/badge-requests-en-le)
 decks, [RDF data](https://eyereasoner.github.io/eyemind/LE-SPEC#13-rdf-data) in the
 LE specification, and [RDF Messages and streaming](rdf-messages.md).
 
@@ -321,53 +323,53 @@ including `atan2(Y, X)`, `log(X, B)`, and `gcd(A, B, C)`.
 ## More examples
 
 For more examples, try
-[British citizenship](https://eyereasoner.github.io/eyemind/examples/deck/british-citizenship-le),
-[GDPR breach notification](https://eyereasoner.github.io/eyemind/examples/deck/breach-notification-le),
-[international data transfers](https://eyereasoner.github.io/eyemind/examples/deck/data-transfers-le),
-[temporal policy conflicts](https://eyereasoner.github.io/eyemind/examples/deck/temporal-policy-conflicts-le),
-[evolving research evidence](https://eyereasoner.github.io/eyemind/examples/deck/research-evidence-le),
-[sliding-window message repair](https://eyereasoner.github.io/eyemind/examples/deck/sliding-window-repair-le),
-[ontology competency questions](https://eyereasoner.github.io/eyemind/examples/deck/ontology-questions-le),
-[exoplanet validation](https://eyereasoner.github.io/eyemind/examples/deck/exoplanet-validation-le),
-the [right to erasure](https://eyereasoner.github.io/eyemind/examples/deck/right-to-erasure-le),
-[withdrawing from an online purchase](https://eyereasoner.github.io/eyemind/examples/deck/consumer-withdrawal-le),
-[inheritance without a will](https://eyereasoner.github.io/eyemind/examples/deck/intestate-succession-le),
-[library fines](https://eyereasoner.github.io/eyemind/examples/deck/library-fines-le),
-an [election tally](https://eyereasoner.github.io/eyemind/examples/deck/election-tally-le),
-a [three-out-of-five checklist](https://eyereasoner.github.io/eyemind/examples/deck/three-out-of-five-le),
-[ABO blood groups](https://eyereasoner.github.io/eyemind/examples/deck/blood-groups-le),
-[molar masses](https://eyereasoner.github.io/eyemind/examples/deck/molar-mass-le),
-[field nitrogen balance](https://eyereasoner.github.io/eyemind/examples/deck/field-nitrogen-balance-le),
-[beam bending](https://eyereasoner.github.io/eyemind/examples/deck/beam-bending-le),
-a [critical path](https://eyereasoner.github.io/eyemind/examples/deck/critical-path-le),
-a [Gray code counter](https://eyereasoner.github.io/eyemind/examples/deck/gray-code-counter-le),
-[Boolean minimization](https://eyereasoner.github.io/eyemind/examples/deck/boolean-minimization-le),
-[Markov-chain steps](https://eyereasoner.github.io/eyemind/examples/deck/markov-chain-le),
-[Euclid's algorithm](https://eyereasoner.github.io/eyemind/examples/deck/euclid-le),
-[Euclid's algorithm in the complex plane](https://eyereasoner.github.io/eyemind/examples/deck/gaussian-integers-le),
-[complex numbers](https://eyereasoner.github.io/eyemind/examples/deck/complex-le),
-the [Pythagorean theorem](https://eyereasoner.github.io/eyemind/examples/deck/pythagoras-le),
-[Heron's formula](https://eyereasoner.github.io/eyemind/examples/deck/heron-theorem-le),
-the [fundamental theorem of algebra](https://eyereasoner.github.io/eyemind/examples/deck/fundamental-theorem-of-algebra-le),
-the [fundamental theorem of arithmetic](https://eyereasoner.github.io/eyemind/examples/deck/fundamental-theorem-of-arithmetic-le),
-[shortest paths](https://eyereasoner.github.io/eyemind/examples/deck/shortest-path-le),
-an [Eulerian circuit](https://eyereasoner.github.io/eyemind/examples/deck/eulerian-circuit-le),
-the [diamond property](https://eyereasoner.github.io/eyemind/examples/deck/diamond-property-le),
-[dining philosophers](https://eyereasoner.github.io/eyemind/examples/deck/dining-philosophers-le) or
-[river-crossing plans](https://eyereasoner.github.io/eyemind/examples/deck/river-crossing-le).
+[British citizenship](https://eyereasoner.github.io/eyemind/examples/deck/british-citizenship-en-le),
+[GDPR breach notification](https://eyereasoner.github.io/eyemind/examples/deck/breach-notification-en-le),
+[international data transfers](https://eyereasoner.github.io/eyemind/examples/deck/data-transfers-en-le),
+[temporal policy conflicts](https://eyereasoner.github.io/eyemind/examples/deck/temporal-policy-conflicts-en-le),
+[evolving research evidence](https://eyereasoner.github.io/eyemind/examples/deck/research-evidence-en-le),
+[sliding-window message repair](https://eyereasoner.github.io/eyemind/examples/deck/sliding-window-repair-en-le),
+[ontology competency questions](https://eyereasoner.github.io/eyemind/examples/deck/ontology-questions-en-le),
+[exoplanet validation](https://eyereasoner.github.io/eyemind/examples/deck/exoplanet-validation-en-le),
+the [right to erasure](https://eyereasoner.github.io/eyemind/examples/deck/right-to-erasure-en-le),
+[withdrawing from an online purchase](https://eyereasoner.github.io/eyemind/examples/deck/consumer-withdrawal-en-le),
+[inheritance without a will](https://eyereasoner.github.io/eyemind/examples/deck/intestate-succession-en-le),
+[library fines](https://eyereasoner.github.io/eyemind/examples/deck/library-fines-en-le),
+an [election tally](https://eyereasoner.github.io/eyemind/examples/deck/election-tally-en-le),
+a [three-out-of-five checklist](https://eyereasoner.github.io/eyemind/examples/deck/three-out-of-five-en-le),
+[ABO blood groups](https://eyereasoner.github.io/eyemind/examples/deck/blood-groups-en-le),
+[molar masses](https://eyereasoner.github.io/eyemind/examples/deck/molar-mass-en-le),
+[field nitrogen balance](https://eyereasoner.github.io/eyemind/examples/deck/field-nitrogen-balance-en-le),
+[beam bending](https://eyereasoner.github.io/eyemind/examples/deck/beam-bending-en-le),
+a [critical path](https://eyereasoner.github.io/eyemind/examples/deck/critical-path-en-le),
+a [Gray code counter](https://eyereasoner.github.io/eyemind/examples/deck/gray-code-counter-en-le),
+[Boolean minimization](https://eyereasoner.github.io/eyemind/examples/deck/boolean-minimization-en-le),
+[Markov-chain steps](https://eyereasoner.github.io/eyemind/examples/deck/markov-chain-en-le),
+[Euclid's algorithm](https://eyereasoner.github.io/eyemind/examples/deck/euclid-en-le),
+[Euclid's algorithm in the complex plane](https://eyereasoner.github.io/eyemind/examples/deck/gaussian-integers-en-le),
+[complex numbers](https://eyereasoner.github.io/eyemind/examples/deck/complex-en-le),
+the [Pythagorean theorem](https://eyereasoner.github.io/eyemind/examples/deck/pythagoras-en-le),
+[Heron's formula](https://eyereasoner.github.io/eyemind/examples/deck/heron-theorem-en-le),
+the [fundamental theorem of algebra](https://eyereasoner.github.io/eyemind/examples/deck/fundamental-theorem-of-algebra-en-le),
+the [fundamental theorem of arithmetic](https://eyereasoner.github.io/eyemind/examples/deck/fundamental-theorem-of-arithmetic-en-le),
+[shortest paths](https://eyereasoner.github.io/eyemind/examples/deck/shortest-path-en-le),
+an [Eulerian circuit](https://eyereasoner.github.io/eyemind/examples/deck/eulerian-circuit-en-le),
+the [diamond property](https://eyereasoner.github.io/eyemind/examples/deck/diamond-property-en-le),
+[dining philosophers](https://eyereasoner.github.io/eyemind/examples/deck/dining-philosophers-en-le) or
+[river-crossing plans](https://eyereasoner.github.io/eyemind/examples/deck/river-crossing-en-le).
 
 The Dutch examples include
-[mobiliteitsdossiers](https://eyereasoner.github.io/eyemind/examples/deck/mobiliteitsdossiers-le),
+[mobiliteitsdossiers](https://eyereasoner.github.io/eyemind/examples/deck/mobility-dossiers-nl-le),
 which [the case above](#a-case-in-dutch-mobiliteitsdossiers) follows from score to checked proof, and legal cases:
-[the objection period](https://eyereasoner.github.io/eyemind/examples/deck/bezwaartermijn-le),
+[the objection period](https://eyereasoner.github.io/eyemind/examples/deck/objection-deadline-nl-le),
 which chooses the version of the rules for each reference date,
-[social assistance in Diemen](https://eyereasoner.github.io/eyemind/examples/deck/bijstand-diemen-le)
-and [a boundary rule in Amsterdam](https://eyereasoner.github.io/eyemind/examples/deck/erfgrens-amsterdam-le),
+[social assistance in Diemen](https://eyereasoner.github.io/eyemind/examples/deck/diemen-social-assistance-nl-le)
+and [a boundary rule in Amsterdam](https://eyereasoner.github.io/eyemind/examples/deck/amsterdam-property-boundary-nl-le),
 where a local rule supplements a national one,
-[unknown facts](https://eyereasoner.github.io/eyemind/examples/deck/onbekende-feiten-le),
-[a trial allowance](https://eyereasoner.github.io/eyemind/examples/deck/proeftegemoetkoming-le),
-the [2025 healthcare allowance](https://eyereasoner.github.io/eyemind/examples/deck/zorgtoeslag-2025-le)
-and [conditions with proof](https://eyereasoner.github.io/eyemind/examples/deck/deelvoorwaarden-bewijs-le),
+[unknown facts](https://eyereasoner.github.io/eyemind/examples/deck/unknown-facts-nl-le),
+[a trial allowance](https://eyereasoner.github.io/eyemind/examples/deck/pilot-allowance-nl-le),
+the [2025 healthcare allowance](https://eyereasoner.github.io/eyemind/examples/deck/healthcare-allowance-2025-nl-le)
+and [conditions with proof](https://eyereasoner.github.io/eyemind/examples/deck/partial-conditions-proof-nl-le),
 where a condition follows from data or from an external verifier's
 confirmation.
 [Dutch language reference](https://eyereasoner.github.io/eyemind/LE-SPEC#appendix-a-logisch-nederlands)

@@ -1,0 +1,54 @@
+% Contano soltanto i criteri da 1 a 5. Le quattro domande ne soddisfano rispettivamente tre, due, cinque e zero.
+% Il verdetto checked conferma i quattro punteggi e le due domande che raggiungono la soglia.
+% Warren McCulloch & Walter Pitts (1943)
+
+il linguaggio obiettivo è: prolog.
+
+i modelli sono:
+    *una domanda* è in esame.
+    *una domanda* soddisfa il criterio *un numero*.
+    il punteggio di *una domanda* è *un numero*.
+    *una domanda* è ammissibile.
+
+la base di conoscenza include:
+    il punteggio di una domanda X è N
+        se X è in esame
+        e N è il conteggio di ogni criterio K tale che
+            K è in [1, 2, 3, 4, 5]
+            e X soddisfa il criterio K.
+
+    una domanda X è ammissibile
+        se il punteggio di X è N
+        e N >= 3.
+
+scenario elenco è:
+    esempio è in esame.
+    quasi è in esame.
+    completa è in esame.
+    vuota è in esame.
+    esempio soddisfa il criterio 1.
+    esempio soddisfa il criterio 3.
+    esempio soddisfa il criterio 4.
+    esempio soddisfa il criterio 6.
+    esempio soddisfa il criterio 7.
+    quasi soddisfa il criterio 1.
+    quasi soddisfa il criterio 3.
+    quasi soddisfa il criterio 6.
+    completa soddisfa il criterio 1.
+    completa soddisfa il criterio 2.
+    completa soddisfa il criterio 3.
+    completa soddisfa il criterio 4.
+    completa soddisfa il criterio 5.
+
+    punteggi attende risposte ["il punteggio di esempio è 3",
+        "il punteggio di quasi è 2",
+        "il punteggio di completa è 5",
+        "il punteggio di vuota è 0"].
+    ammissibili attende risposte ["esempio è ammissibile",
+        "completa è ammissibile"].
+
+interrogazione punteggi è:
+    il punteggio di quale domanda è quale numero.
+
+interrogazione ammissibili è:
+    quale domanda è ammissibile.

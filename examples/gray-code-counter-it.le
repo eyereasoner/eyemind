@@ -1,0 +1,62 @@
+% Il segnale 1 aggiorna i tre bit tramite le equazioni delle porte. Il segnale 0 conserva lo stato. La regola percorre i segnali nell’ordine della lista.
+% Il verdetto checked conferma che il ciclo visita otto stati e cambia un bit a ogni passo. Con il clock intermittente, ogni zero ripete lo stato corrente.
+% William F. Clocksin, Clause and Effect, 8. Frank Gray, US 2632058.
+
+il linguaggio obiettivo è: prolog.
+
+i modelli sono:
+    lo stato successivo da *uno stato* con segnale *un segnale* è *uno stato*.
+    la sequenza da *uno stato* con segnali *una lista* è *una sequenza*.
+    *una prova* parte da *uno stato* con segnali *una lista*.
+    *una prova* produce la sequenza *una sequenza*.
+    *una sequenza* cambia un bit a ogni passo a partire da *uno stato*.
+    *una prova* cambia un bit a ogni passo.
+
+la base di conoscenza include:
+    lo stato successivo da uno stato S con segnale 0 è S.
+    la sequenza da uno stato S con segnali [] è [].
+    [] cambia un bit a ogni passo a partire da uno stato S.
+
+    lo stato successivo da [A, B, C] con segnale 1 è [X, Y, Z]
+        se M = B * (1 - C)
+        e P = A * C
+        e Q = (1 - A) * C
+        e R = A * B
+        e S = (1 - A) * (1 - B)
+        e il massimo di P e M è X
+        e il massimo di M e Q è Y
+        e il massimo di R e S è Z.
+
+    la sequenza da uno stato S con segnali L è una sequenza T
+        se L ha H come primo elemento e K come resto
+        e lo stato successivo da S con segnale H è U
+        e la sequenza da U con segnali K è R
+        e T ha U come primo elemento e R come resto.
+
+    una prova V produce la sequenza una sequenza T
+        se V parte da S con segnali L
+        e la sequenza da S con segnali L è T.
+
+    una sequenza T cambia un bit a ogni passo a partire da [A, B, C]
+        se T ha [X, Y, Z] come primo elemento e R come resto
+        e abs(A - X) + abs(B - Y) + abs(C - Z) = 1
+        e R cambia un bit a ogni passo a partire da [X, Y, Z].
+
+    una prova V cambia un bit a ogni passo
+        se V parte da S con segnali L
+        e V produce la sequenza T
+        e T cambia un bit a ogni passo a partire da S.
+
+scenario prove è:
+    ciclo completo parte da [0, 0, 0] con segnali [1, 1, 1, 1, 1, 1, 1, 1, 1].
+    clock intermittente parte da [0, 0, 0] con segnali [1, 0, 1, 0, 1].
+
+    sequenze attende risposte ["ciclo completo produce la sequenza [[0, 0, 1], [0, 1, 1], [0, 1, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]]",
+        "clock intermittente produce la sequenza [[0, 0, 1], [0, 0, 1], [0, 1, 1], [0, 1, 1], [0, 1, 0]]"].
+    cambiamenti attende risposte ["ciclo completo cambia un bit a ogni passo"].
+
+interrogazione sequenze è:
+    quale prova produce la sequenza quale sequenza.
+
+interrogazione cambiamenti è:
+    quale prova cambia un bit a ogni passo.

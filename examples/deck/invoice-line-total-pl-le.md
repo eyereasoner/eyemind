@@ -1,0 +1,38 @@
+# Suma faktury
+
+[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/invoice-line-total-pl.le) · [Odpowiedzi](https://github.com/eyereasoner/eyemind/blob/main/examples/output/invoice-line-total-pl.le) · [Dowód](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/invoice-line-total-pl-le.js) · [Raport kontroli](https://github.com/eyereasoner/eyemind/blob/main/examples/check/invoice-line-total-pl-le.js) · [Edytor](https://eyereasoner.github.io/eyemind/playground/#example=invoice-line-total-pl-le)
+
+[Wszystkie wersje językowe](https://eyereasoner.github.io/eyemind/examples/deck/invoice-line-total-en-le)
+
+## Pytanie
+
+Ile wynosi łączna kwota Faktury-A?
+
+## Tło historyczne
+
+Specyfikacja Peppol BIS Billing rozróżnia kwoty pozycji faktury i ich sumę. Przykład oblicza tę sumę dla małej faktury. [Peppol BIS Billing](https://docs.peppol.eu/poacc/billing/3.0/bis/)
+
+## Co mówimy eyemind
+
+Faktura ma dwie pozycje po 2,35 euro i jedną za 1,1 euro. Każda kwota pozycji wchodzi do sumy.
+
+## Co wnioskuje eyemind
+
+Trzy pozycje, w tym dwie o tej samej kwocie, dają łącznie dokładnie 5,8 euro.
+
+```text
+Faktura-A opiewa łącznie na 5,8 euro.
+```
+
+## Co ustala dowód
+
+Dowód zbiera wszystkie trzy kwoty. Dwie pozycje po 2,35 euro liczą się osobno. Kontrola potwierdza odpowiedzi względem programu z werdyktem **checked**.
+
+## Wypróbuj
+
+Uruchom program i sprawdź zapisany dowód.
+
+```sh
+node bin/eyemind.js examples/invoice-line-total-pl.le
+node bin/eyemind.js --check-proof examples/proof/invoice-line-total-pl-le.js examples/invoice-line-total-pl.le
+```

@@ -1,0 +1,38 @@
+# Factuurbedrag
+
+[bron](https://github.com/eyereasoner/eyemind/blob/main/examples/invoice-line-total-nl.le) · [antwoorden](https://github.com/eyereasoner/eyemind/blob/main/examples/output/invoice-line-total-nl.le) · [bewijs](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/invoice-line-total-nl-le.js) · [controlerapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/invoice-line-total-nl-le.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=invoice-line-total-nl-le)
+
+[Alle taalversies](https://eyereasoner.github.io/eyemind/examples/deck/invoice-line-total-en-le)
+
+## De vraag
+
+Wat is het totaal van Factuur-A?
+
+## Historische achtergrond
+
+De specificatie Peppol BIS Billing onderscheidt bedragen per factuurregel en hun totaal. Dit voorbeeld past die optelling toe op een kleine factuur. [Peppol BIS Billing](https://docs.peppol.eu/poacc/billing/3.0/bis/)
+
+## Wat we eyemind vertellen
+
+De factuur bevat twee posten van 2.35 euro en één van 1.1 euro. Elk bedrag telt mee.
+
+## Wat eyemind besluit
+
+Drie posten, waarvan twee met hetzelfde bedrag, geven exact 5.8 euro.
+
+```text
+Factuur-A bedraagt 5.8 euro.
+```
+
+## Wat het bewijs vaststelt
+
+Het bewijs verzamelt alle drie de bedragen. De twee posten van 2.35 euro tellen elk mee in de som. De controle bevestigt de antwoorden bij het programma met het verdict **checked**.
+
+## Probeer het
+
+Voer het programma uit en controleer het opgeslagen bewijs.
+
+```sh
+node bin/eyemind.js examples/invoice-line-total-nl.le
+node bin/eyemind.js --check-proof examples/proof/invoice-line-total-nl-le.js examples/invoice-line-total-nl.le
+```

@@ -1,0 +1,11 @@
+% forespørgsel spændinger i scenariet laster
+let hylde har bøjespændingen 8333,333333333334 kPa.
+gulvbjælke har bøjespændingen 11250 kPa.
+overbelastet bjælke har bøjespændingen 22500 kPa.
+højere bjælke har bøjespændingen 5000 kPa.
+
+% forespørgsel vurderinger i scenariet laster
+let hylde får vurderingen inden for grænsen.
+gulvbjælke får vurderingen inden for grænsen.
+højere bjælke får vurderingen inden for grænsen.
+overbelastet bjælke får vurderingen over grænsen.

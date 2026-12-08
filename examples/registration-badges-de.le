@@ -1,0 +1,24 @@
+% Alice und Bob sind registriert. Die Regel bildet ihre Ausweise aus dem Kennzeichen badge und dem jeweiligen Namen.
+% Das Urteil checked bestätigt beide Ausweise und ordnet Bob seinen Ausweis zu. Alice hat keinen blauen Ausweis.
+
+die Zielsprache ist: prolog.
+
+die Vorlagen sind:
+    *eine Person* ist registriert.
+    *eine Person* trägt den Ausweis *einen Ausweis*.
+
+die Wissensbasis enthält:
+    Alice ist registriert.
+    Bob ist registriert.
+
+    eine Person V trägt den Ausweis ["badge", V]
+        wenn V registriert ist.
+
+Abfrage Ausweise ist:
+    welche Person trägt den Ausweis welchen Ausweis.
+
+Abfrage blau ist:
+    Alice trägt den Ausweis blau.
+
+Abfrage Bob ist:
+    welche Person trägt den Ausweis ["badge", Bob].

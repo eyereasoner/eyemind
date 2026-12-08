@@ -1,0 +1,6 @@
+% forespørgsel følger i scenariet kørsler
+hel cyklus giver følgen [[0, 0, 1], [0, 1, 1], [0, 1, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]].
+skiftende ur giver følgen [[0, 0, 1], [0, 0, 1], [0, 1, 1], [0, 1, 1], [0, 1, 0]].
+
+% forespørgsel ændringer i scenariet kørsler
+hel cyklus ændrer én bit per trin.

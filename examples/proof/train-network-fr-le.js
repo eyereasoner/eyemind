@@ -1,0 +1,38 @@
+// Answers: each instance of a query() that holds.
+struct('le:answer', 'accessibles', 'Bruxelles')
+struct('le:answer', 'accessibles', 'Amsterdam')
+struct('le:answer', 'accessibles', 'Paris')
+struct('le:answer', 'accessibles', 'Lyon')
+struct('le:answer', 'inaccessibles', 'Londres')
+
+// Steps: each derived fact and what it rests on: the clause or control that
+// justifies it, the bindings and the goals it uses.
+step(permet_de_rejoindre('Amsterdam', 'Bruxelles'), clause(12), {A: 'Amsterdam', B: 'Bruxelles'}, [a_un_train_vers('Amsterdam', 'Bruxelles')])
+step(permet_de_rejoindre('Bruxelles', 'Amsterdam'), clause(12), {A: 'Bruxelles', B: 'Amsterdam'}, [a_un_train_vers('Bruxelles', 'Amsterdam')])
+step(permet_de_rejoindre('Bruxelles', 'Paris'), clause(12), {A: 'Bruxelles', B: 'Paris'}, [a_un_train_vers('Bruxelles', 'Paris')])
+step(permet_de_rejoindre('Paris', 'Bruxelles'), clause(12), {A: 'Paris', B: 'Bruxelles'}, [a_un_train_vers('Paris', 'Bruxelles')])
+step(permet_de_rejoindre('Paris', 'Lyon'), clause(12), {A: 'Paris', B: 'Lyon'}, [a_un_train_vers('Paris', 'Lyon')])
+step(permet_de_rejoindre('Londres', 'Paris'), clause(12), {A: 'Londres', B: 'Paris'}, [a_un_train_vers('Londres', 'Paris')])
+step(permet_de_rejoindre('Amsterdam', 'Amsterdam'), clause(13), {A: 'Amsterdam', B: 'Bruxelles', C: 'Amsterdam'}, [permet_de_rejoindre('Amsterdam', 'Bruxelles'), a_un_train_vers('Bruxelles', 'Amsterdam')])
+step(permet_de_rejoindre('Amsterdam', 'Paris'), clause(13), {A: 'Amsterdam', B: 'Bruxelles', C: 'Paris'}, [permet_de_rejoindre('Amsterdam', 'Bruxelles'), a_un_train_vers('Bruxelles', 'Paris')])
+step(permet_de_rejoindre('Bruxelles', 'Bruxelles'), clause(13), {A: 'Bruxelles', B: 'Amsterdam', C: 'Bruxelles'}, [permet_de_rejoindre('Bruxelles', 'Amsterdam'), a_un_train_vers('Amsterdam', 'Bruxelles')])
+step(permet_de_rejoindre('Bruxelles', 'Lyon'), clause(13), {A: 'Bruxelles', B: 'Paris', C: 'Lyon'}, [permet_de_rejoindre('Bruxelles', 'Paris'), a_un_train_vers('Paris', 'Lyon')])
+step(permet_de_rejoindre('Paris', 'Amsterdam'), clause(13), {A: 'Paris', B: 'Bruxelles', C: 'Amsterdam'}, [permet_de_rejoindre('Paris', 'Bruxelles'), a_un_train_vers('Bruxelles', 'Amsterdam')])
+step(permet_de_rejoindre('Paris', 'Paris'), clause(13), {A: 'Paris', B: 'Bruxelles', C: 'Paris'}, [permet_de_rejoindre('Paris', 'Bruxelles'), a_un_train_vers('Bruxelles', 'Paris')])
+step(permet_de_rejoindre('Londres', 'Bruxelles'), clause(13), {A: 'Londres', B: 'Paris', C: 'Bruxelles'}, [permet_de_rejoindre('Londres', 'Paris'), a_un_train_vers('Paris', 'Bruxelles')])
+step(permet_de_rejoindre('Londres', 'Lyon'), clause(13), {A: 'Londres', B: 'Paris', C: 'Lyon'}, [permet_de_rejoindre('Londres', 'Paris'), a_un_train_vers('Paris', 'Lyon')])
+step(permet_de_rejoindre('Amsterdam', 'Lyon'), clause(13), {A: 'Amsterdam', B: 'Paris', C: 'Lyon'}, [permet_de_rejoindre('Amsterdam', 'Paris'), a_un_train_vers('Paris', 'Lyon')])
+step(permet_de_rejoindre('Londres', 'Amsterdam'), clause(13), {A: 'Londres', B: 'Bruxelles', C: 'Amsterdam'}, [permet_de_rejoindre('Londres', 'Bruxelles'), a_un_train_vers('Bruxelles', 'Amsterdam')])
+
+// Certificate: the derived facts and every answer of each call the questions make.
+derived(permet_de_rejoindre(A, B), [permet_de_rejoindre('Amsterdam', 'Bruxelles'), permet_de_rejoindre('Bruxelles', 'Amsterdam'), permet_de_rejoindre('Bruxelles', 'Paris'), permet_de_rejoindre('Paris', 'Bruxelles'), permet_de_rejoindre('Paris', 'Lyon'), permet_de_rejoindre('Londres', 'Paris'), permet_de_rejoindre('Amsterdam', 'Amsterdam'), permet_de_rejoindre('Amsterdam', 'Paris'), permet_de_rejoindre('Bruxelles', 'Bruxelles'), permet_de_rejoindre('Bruxelles', 'Lyon'), permet_de_rejoindre('Paris', 'Amsterdam'), permet_de_rejoindre('Paris', 'Paris'), permet_de_rejoindre('Londres', 'Bruxelles'), permet_de_rejoindre('Londres', 'Lyon'), permet_de_rejoindre('Amsterdam', 'Lyon'), permet_de_rejoindre('Londres', 'Amsterdam')])
+called(struct('le:answer', 'accessibles', A), [struct('le:answer', 'accessibles', 'Bruxelles'), struct('le:answer', 'accessibles', 'Amsterdam'), struct('le:answer', 'accessibles', 'Paris'), struct('le:answer', 'accessibles', 'Lyon')])
+called(permet_de_rejoindre('Amsterdam', B), [permet_de_rejoindre('Amsterdam', 'Bruxelles'), permet_de_rejoindre('Amsterdam', 'Amsterdam'), permet_de_rejoindre('Amsterdam', 'Paris'), permet_de_rejoindre('Amsterdam', 'Lyon')])
+called(permet_de_rejoindre(C, D), [permet_de_rejoindre('Amsterdam', 'Bruxelles'), permet_de_rejoindre('Bruxelles', 'Amsterdam'), permet_de_rejoindre('Bruxelles', 'Paris'), permet_de_rejoindre('Paris', 'Bruxelles'), permet_de_rejoindre('Paris', 'Lyon'), permet_de_rejoindre('Londres', 'Paris'), permet_de_rejoindre('Amsterdam', 'Amsterdam'), permet_de_rejoindre('Amsterdam', 'Paris'), permet_de_rejoindre('Bruxelles', 'Bruxelles'), permet_de_rejoindre('Bruxelles', 'Lyon'), permet_de_rejoindre('Paris', 'Amsterdam'), permet_de_rejoindre('Paris', 'Paris'), permet_de_rejoindre('Londres', 'Bruxelles'), permet_de_rejoindre('Londres', 'Lyon'), permet_de_rejoindre('Amsterdam', 'Lyon'), permet_de_rejoindre('Londres', 'Amsterdam')])
+called(struct('le:answer', 'inaccessibles', E), [struct('le:answer', 'inaccessibles', 'Londres')])
+called(est_inaccessible_depuis_Amsterdam(F), [est_inaccessible_depuis_Amsterdam('Londres')])
+called(permet_de_rejoindre('Amsterdam', 'Amsterdam'), [permet_de_rejoindre('Amsterdam', 'Amsterdam')])
+called(permet_de_rejoindre('Amsterdam', 'Bruxelles'), [permet_de_rejoindre('Amsterdam', 'Bruxelles')])
+called(permet_de_rejoindre('Amsterdam', 'Paris'), [permet_de_rejoindre('Amsterdam', 'Paris')])
+called(permet_de_rejoindre('Amsterdam', 'Lyon'), [permet_de_rejoindre('Amsterdam', 'Lyon')])
+called(permet_de_rejoindre('Amsterdam', 'Londres'), [])

@@ -216,7 +216,8 @@ function tokenize(text, file, prefixed = false, dutch = false, locale = null) {
     if (contraction) {
       const [preposition, article] = contraction.split(' ');
       const followedByValue = locale.code === 'de' && /^\s+[+-]?\d/.test(tail.slice(token.text.length));
-      tokens.push({ text: preposition, kind: 'word', line, indent, bol, surface: followedByValue ? token.text : undefined });
+      tokens.push({ text: preposition, kind: 'word', line, indent, bol, surface: followedByValue ? token.text : undefined,
+        contraction: followedByValue ? undefined : token.text, omittedArticle: followedByValue ? article : undefined });
       if (!followedByValue) tokens.push({ text: article, kind: 'word', line, indent, bol: false });
     } else {
       const folded = locale && token.kind === 'word' ? token.text.toLowerCase().replaceAll('’', "'") : undefined;
@@ -358,14 +359,14 @@ const BUILTIN_FORMS = [
   ['*a* is in *b*', '*a* zit in *b*', (c, [a, b]) => [c.helper('le:member', a, b)], false, 'member'],
   ['*a graph* contains the triple (*a subject*, *a predicate*, *an object*)',
     '*een graaf* bevat de triple (*een onderwerp*, *een predicaat*, *een object*)',
-    (c, args) => [c.helper('le:graph_contains', ...args)]],
+    (c, args) => [c.helper('le:graph_contains', ...args)], false, 'graphContains'],
   ['*a* is known', '*a* is bekend', (c, [a]) => [st('is_nonvar', a)], false, 'known'],
   ['the minimum of *a* and *b* is *c*', 'het minimum van *a* en *b* is *c*', (c, [a, b, m]) => [st('is', m, st('min', a, b))], false, 'minimum'],
   ['the maximum of *a* and *b* is *c*', 'het maximum van *a* en *b* is *c*', (c, [a, b, m]) => [st('is', m, st('max', a, b))], false, 'maximum'],
-  ['the length of *a* is *b*', 'de lengte van *a* is *b*', (c, [a, n]) => [c.helper('le:count', a, n)]],
-  ['*a* is the reverse of *b*', '*a* is de omkering van *b*', (c, [a, b]) => [c.helper('le:reverse', b, a)]],
-  ['appending *a* then *b* gives *c*', '*a* gevolgd door *b* geeft *c*', (c, [a, b, d]) => [c.helper('le:append', a, b, d)]],
-  ['*a* has *b* as head before *c*', '*a* heeft *b* als eerste element en *c* als rest', (c, [a, b, d]) => [st('unify', a, st('.', b, d))]],
+  ['the length of *a* is *b*', 'de lengte van *a* is *b*', (c, [a, n]) => [c.helper('le:count', a, n)], false, 'length'],
+  ['*a* is the reverse of *b*', '*a* is de omkering van *b*', (c, [a, b]) => [c.helper('le:reverse', b, a)], false, 'reverse'],
+  ['appending *a* then *b* gives *c*', '*a* gevolgd door *b* geeft *c*', (c, [a, b, d]) => [c.helper('le:append', a, b, d)], false, 'append'],
+  ['*a* has *b* as head before *c*', '*a* heeft *b* als eerste element en *c* als rest', (c, [a, b, d]) => [st('unify', a, st('.', b, d))], false, 'headTail'],
   // LE1's "X is Y" equates, or evaluates a formula; it yields to any other
   // template. Between two names it would only fail, so it does not apply,
   // and a sentence no template matches is reported.
@@ -436,6 +437,9 @@ function* matches(parts, tokens, i = 0, j = 0, fills = []) {
   const part = parts[i];
   if (part.word) {
     if (j < tokens.length && sameWord(tokens[j], part)) yield* matches(parts, tokens, i + 1, j + 1, fills);
+    // A German date can follow either a preposition or its contracted form.
+    // For "am DATE", the tokenizer supplies "an" and retains the missing "dem".
+    if (parts[i - 1]?.word && tokens[j - 1]?.omittedArticle === part.word) yield* matches(parts, tokens, i + 1, j, fills);
     return;
   }
   const last = i === parts.length - 1;
@@ -501,8 +505,9 @@ const GREEK_ENDINGS = byLength(['ους', 'ων', 'ου', 'ος', 'ας', 'ες'
 const POLISH_ENDINGS = byLength(['ami', 'ach', 'owi', 'ego', 'emu', 'iej', 'ymi', 'imi', 'ów', 'om', 'ej', 'ie', 'ią', 'ię', 'ym', 'im', 'ą', 'ę', 'a', 'e', 'i', 'o', 'u', 'y']);
 const scandinavian = (suffixes, qualifiers) => ({
   suffixed: true,
-  same: (introduced, referred, last) => last
-    ? referred === introduced || suffixes.some((s) => referred === introduced + s || (introduced.endsWith('e') && referred === introduced + s.slice(1)))
+  same: (introduced, referred, last, definite) => last
+    ? Boolean(definite && referred === introduced) ||
+      suffixes.some((s) => referred === introduced + s || (s.startsWith('e') && introduced.endsWith('e') && referred === introduced + s.slice(1)))
     : referred === introduced || qualifiers[introduced]?.includes(referred),
 });
 const stemmed = (stem) => ({ same: (introduced, referred) => stem(introduced) === stem(referred) });
@@ -599,6 +604,7 @@ class Compiler {
     this.dutch = dutch;
     this.locale = locale;
     this.introducing = locale?.introducing ?? (dutch ? LN_INTRODUCING : INTRODUCING);
+    this.multiwordQuestions = locale?.words.which.filter((form) => form.length > 1) ?? [];
     this.definite = locale?.definite ?? (dutch ? LN_DEFINITE : DEFINITE);
     this.pronouns = locale?.words.pronouns.flat() ?? (dutch ? LN_PRONOUNS : PRONOUNS);
     this.language = locale?.code ?? (dutch ? 'nl' : 'en');
@@ -675,7 +681,8 @@ class Compiler {
     for (const [spelled, variable] of scope.names) {
       if (spelled.startsWith('=') || spelled.startsWith('#')) continue;
       const introduced = spelled.split(' ');
-      if (introduced.length === words.length && introduced.every((word, i) => same(word, lower(words[i]), i === words.length - 1))) candidates.add(variable);
+      if (introduced.length === words.length &&
+          introduced.every((word, i) => same(word, lower(words[i]), i === words.length - 1, definite))) candidates.add(variable);
     }
     if (candidates.size !== 1) return undefined;
     const [variable] = candidates;
@@ -774,17 +781,19 @@ class Compiler {
     if (tokens.length === 1 && isWord(first, ...this.questions)) {
       return this.mark(scope, scope.introduce([{ ...first, text: first.text[0].toUpperCase() + first.text.slice(1) }]), this.offset(tokens), 1);
     }
-    const head = lower(first), rest = tokens.slice(1);
+    const question = wordsAt(tokens, this.multiwordQuestions);
+    const head = lower(first), rest = tokens.slice(question?.length ?? 1);
+    const introducing = question || this.introducing.has(head);
     // A kind is a name, unless a phrase such as "which type" asks for it.
-    if (type && !(this.introducing.has(head) && rest.length && scope.find(rest) === undefined && rest.length <= 2)) return tokens.map((t) => t.text).join(' ');
+    if (type && !(introducing && rest.length && scope.find(rest) === undefined && rest.length <= 2)) return tokens.map((t) => t.text).join(' ');
     const at = this.offset(tokens);
     // English "another person" is "an other person": the other person refers to it.
     if (!this.dutch && !this.locale && head === 'another' && rest.length && rest.length <= 5 &&
         rest.every((t) => t.kind === 'word' && !isWord(t, ...this.stopInVariable))) {
       return this.mark(scope, scope.introduce([{ ...first, text: 'other' }, ...rest], 'an'), at, tokens.length);
     }
-    if (this.introducing.has(head) && rest.length && rest.length <= 6 && rest.every((t) => t.kind === 'word' && !isWord(t, ...this.stopInVariable))) {
-      return this.mark(scope, scope.introduce(this.qualified(rest), head), at, tokens.length);
+    if (introducing && rest.length && rest.length <= 6 && rest.every((t) => t.kind === 'word' && !isWord(t, ...this.stopInVariable))) {
+      return this.mark(scope, scope.introduce(this.qualified(rest), question?.join(' ') ?? head), at, tokens.length);
     }
     const constant = this.constants?.get(tokens.map((t) => t.text.toLowerCase()).join(' '));
     if (this.definite.includes(head) && rest.length) {
@@ -1580,7 +1589,7 @@ function sections(tokens, file, dutch, locale) {
     ['the ontology is', 'ontology'], ['the constants are', 'constants'],
   ];
   const headers = sections.map(([words, kind]) => [[...words.split(' '), ':'], kind]);
-  const kb = words?.kb[0] ?? (dutch ? ['de', 'kennisbank'] : ['the', 'knowledge', 'base']);
+  const knowledgeBases = words?.kb ?? (dutch ? [['de', 'kennisbank']] : [['the', 'knowledge', 'base']]);
   const includes = words?.includes ?? [[dutch ? 'bevat' : 'includes']];
   const includesThese = dutch ? 'bevat deze' : 'includes these';
   const resources = words?.resources ?? [[...includesThese.split(' '), dutch ? 'bronnen' : 'resources']];
@@ -1643,7 +1652,8 @@ function sections(tokens, file, dutch, locale) {
       i = colon(i) + 1;
       continue;
     }
-    if (startsWith(tokens, kb, i)) {
+    const kb = wordsAt(tokens, knowledgeBases, i);
+    if (kb) {
       const at = colon(i);
       // "includes these resources:" or "includes these scenarios:" names other
       // files, separated by commas, up to a full stop.
@@ -2059,6 +2069,7 @@ function compile(inputs, io, { data = [], source = 'RDF data', tabling = false }
       // A quoted name is written as the name, as LE writes its answers.
       queries.push({ name, tokens: body.map((t) => t.kind === 'string' ? quoteBooleanWord(t.value, booleanWords) : t.surface ?? t.text),
         attached: body.flatMap((t, i) => t.attached ? [i] : []),
+        contractions: new Map(body.flatMap((t, i) => t.contraction ? [[i, t.contraction]] : [])),
         marks: scope.marks.map(({ at, length, variable }) => ({ at, length, slot: answer.indexOf(variable) })) });
       for (const h of compiler.helpers) helpers.add(h);
       continue;
@@ -2199,9 +2210,12 @@ function compile(inputs, io, { data = [], source = 'RDF data', tabling = false }
       continue;
     }
     if (ifAt === tokens.length - 1) compiler.error(`a rule needs conditions after "${tokens[ifAt].text}"`, line);
-    // LE1 also writes "if" followed by a line that starts with "and".
-    const goals = tokens[ifAt + 1]?.text === ':' ? compiler.numbered(tokens.slice(ifAt + 2), scope)
-      : compiler.body(tokens.slice(ifAt + (compiler.connective(tokens[ifAt + 1]) === 'and' ? 2 : 1)), scope);
+    // LE1 also writes "if" followed by a leading "and". A single capital
+    // such as Spanish Y can start the condition as a variable.
+    const firstCondition = tokens[ifAt + 1];
+    const leadingAnd = !BARE_ID.test(firstCondition.text) && compiler.connective(firstCondition) === 'and';
+    const goals = firstCondition.text === ':' ? compiler.numbered(tokens.slice(ifAt + 2), scope)
+      : compiler.body(tokens.slice(ifAt + (leadingAnd ? 2 : 1)), scope);
     if (onlyIf) {
       const template = templates.find((t) => t.name === head.name && t.arity === head.args.length && t.opposite);
       const opposite = compiler.relation(template ? template.opposite.name : `${head.name}:not`, head.args);
@@ -2928,6 +2942,7 @@ export function sentence(query, values, templates) {
   for (let i = 0; i < query.tokens.length; i++) {
     const mark = query.marks.find((m) => m.at === i);
     const value = mark && mark.slot >= 0 ? values[mark.slot] : undefined;
+    const contraction = query.contractions?.get(i);
     // An answer that leaves a variable open writes _ there, as LE does.
     if (value !== undefined) {
       if (templates.locale?.code === 'de' && value instanceof Struct && value.name === 'date' && words.at(-1)?.toLowerCase() === 'an') {
@@ -2936,6 +2951,10 @@ export function sentence(query, values, templates) {
       words.push(value instanceof Var ? '_' : leValue(value, templates));
       i += mark.length - 1;
     } else if (words.length && query.attached?.includes(i)) words[words.length - 1] += query.tokens[i];
+    else if (contraction && !query.marks.some((m) => m.at === i + 1 && m.slot >= 0)) {
+      words.push(contraction);
+      i++;
+    }
     else words.push(query.tokens[i]);
   }
   return joined(words);
@@ -2991,8 +3010,11 @@ export function writeLe(result, loaded) {
   // An expected number with decimals matches an answer's number rounded to
   // as many decimals, as LE2 compares them.
   const same = (a) => a.replaceAll('_', ' ').replace(/\s*-\s*/g, '-').replace(/\s+/g, ' ').trim();
+  // Brackets and list separators can adjoin numbers. A comma inside a
+  // number, including a decimal comma, is part of that number.
+  const answerWords = (text) => text.split(/ |([[\]()]|,(?= |$))/).filter(Boolean);
   const matches = (want, got) => {
-    const w = want.split(' '), g = got.split(' ');
+    const w = answerWords(want), g = answerWords(got);
     return w.length === g.length && w.every((word, i) => {
       if (word === g[i]) return true;
       const localized = (n) => locale && /^-?(?:\d{1,3}(?:\.\d{3})+|\d+)(?:,\d+)?(?:e[+-]?\d+)?$/i.test(n)

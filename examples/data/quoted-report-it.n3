@@ -1,0 +1,8 @@
+# Two reports quote different walking scores for Milan. Separately, the
+# recorded score is 6. The quoted score of 4 stays inside its report.
+
+@prefix ex: <https://example.org/study/> .
+
+ex:original ex:quotes { ex:milan ex:walkingScore 4 . } .
+ex:corrected ex:quotes { ex:milan ex:walkingScore 6 . } .
+ex:milan ex:walkingScore 6 .

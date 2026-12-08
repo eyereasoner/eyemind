@@ -1,0 +1,18 @@
+% Zero jest osiągalne i następnik każdej osiągalnej liczby też jest osiągalny. Czy liczba 3 jest osiągalna?
+% Reguła najpierw znajduje osiągalną liczbę, a następnie dodaje jeden. Z opcją --tabling wyszukiwanie kończy się po uzyskaniu odpowiedzi na pytanie o 3.
+% Tamaki & Sato (1986)
+
+językiem docelowym jest: prolog.
+
+szablony są:
+    *pewna liczba* jest osiągalna.
+
+baza wiedzy zawiera:
+    0 jest osiągalna.
+
+    pewna liczba A jest osiągalna
+        jeżeli pewna liczba B jest osiągalna
+        i A = B + 1.
+
+zapytanie trzy jest:
+    3 jest osiągalna.

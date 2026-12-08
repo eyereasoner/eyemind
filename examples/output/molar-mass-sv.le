@@ -1,0 +1,19 @@
+% fråga massor i scenariot laboratorium
+molmassan för vatten är 18015 mg per mol.
+molmassan för koldioxid är 44009 mg per mol.
+molmassan för metan är 16043 mg per mol.
+molmassan för ammoniak är 17031 mg per mol.
+molmassan för natriumklorid är 58443 mg per mol.
+molmassan för glukos är 180156 mg per mol.
+
+% fråga syre i scenariot laboratorium
+syre utgör 888 promille av massan för vatten.
+syre utgör 727 promille av massan för koldioxid.
+syre utgör 532 promille av massan för glukos.
+
+% fråga tyngst i scenariot laboratorium
+glukos är den tyngsta föreningen.
+
+% fråga lättare i scenariot laboratorium
+metan har lägre molmassa än vatten.
+ammoniak har lägre molmassa än vatten.

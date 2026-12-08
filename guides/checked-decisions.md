@@ -8,8 +8,8 @@ In a fictional review of reflective roofs, one study reports cooling and a
 replication initially reports an unclear effect. A corrected replication
 reports cooling. The example asks for an assessment as of each review date
 and for the exact report used for each study.
-[Open the research example](https://eyereasoner.github.io/eyemind/playground/#example=research-evidence-le) ·
-[See the rules and saved answers](https://eyereasoner.github.io/eyemind/examples/deck/research-evidence-le)
+[Open the research example](https://eyereasoner.github.io/eyemind/playground/#example=research-evidence-en-le) ·
+[See the rules and saved answers](https://eyereasoner.github.io/eyemind/examples/deck/research-evidence-en-le)
 
 ## Review the rules and the evidence
 
@@ -27,8 +27,8 @@ with `--goal`, supply it again when checking. A colleague can check that
 the result follows and that the proof accounts for all required answers.
 
 ```sh
-node bin/eyemind.js --proof examples/research-evidence-le.le > proof.js
-node bin/eyemind.js --check-proof proof.js examples/research-evidence-le.le
+node bin/eyemind.js --proof examples/research-evidence-en.le > proof.js
+node bin/eyemind.js --check-proof proof.js examples/research-evidence-en.le
 ```
 
 Logical English, Prolog, Notation3 and SPARQL reasoning inputs compile to

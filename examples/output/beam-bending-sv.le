@@ -1,0 +1,11 @@
+% fråga spänningar i scenariot laster
+lätt hylla har böjspänningen 8333,333333333334 kPa.
+golvbalk har böjspänningen 11250 kPa.
+överlastad balk har böjspänningen 22500 kPa.
+högre balk har böjspänningen 5000 kPa.
+
+% fråga omdömen i scenariot laster
+lätt hylla får omdömet inom gränsen.
+golvbalk får omdömet inom gränsen.
+högre balk får omdömet inom gränsen.
+överlastad balk får omdömet över gränsen.

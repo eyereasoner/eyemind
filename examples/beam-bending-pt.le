@@ -1,0 +1,57 @@
+% O momento máximo é P×L/4 e o módulo de resistência da secção retangular é W×H²/6. A regra calcula a tensão em kPa e compara a fração com o limite.
+% O veredicto checked confirma que apenas a carga de 10 000 N excede o limite de 12 000 kPa. Os veredictos usam multiplicação cruzada exata.
+
+a linguagem alvo é: prolog.
+
+os modelos são:
+    *uma viga* cobre um vão de *um comprimento* mm sob *uma carga* N com largura *uma largura* mm e altura *uma altura* mm.
+    *uma viga* tem limite de tensão *um limite* kPa.
+    *uma viga* tem numerador *um número* e denominador *um número* para a tensão.
+    *uma viga* tem tensão de flexão *um número* kPa.
+    *uma viga* tem veredicto *um veredicto*.
+
+a base de conhecimento inclui:
+    B tem numerador N e denominador D para a tensão
+        se B cobre um vão de L mm sob P N com largura W mm e altura H mm
+        e N = 1500 * P * L
+        e D = W * H * H
+        e D > 0.
+
+    B tem tensão de flexão S kPa
+        se B tem numerador N e denominador D para a tensão
+        e S = N / D.
+
+    B tem veredicto "dentro do limite"
+        se B tem limite de tensão L kPa
+        e B tem numerador N e denominador D para a tensão
+        e N <= L * D.
+
+    B tem veredicto "acima do limite"
+        se B tem limite de tensão L kPa
+        e B tem numerador N e denominador D para a tensão
+        e N > L * D.
+
+cenário cargas é:
+    "prateleira leve" cobre um vão de 800 mm sob 1000 N com largura 40 mm e altura 60 mm.
+    "prateleira leve" tem limite de tensão 12000 kPa.
+    "viga do piso" cobre um vão de 3000 mm sob 5000 N com largura 50 mm e altura 200 mm.
+    "viga do piso" tem limite de tensão 12000 kPa.
+    "viga sobrecarregada" cobre um vão de 3000 mm sob 10000 N com largura 50 mm e altura 200 mm.
+    "viga sobrecarregada" tem limite de tensão 12000 kPa.
+    "viga mais alta" cobre um vão de 3000 mm sob 5000 N com largura 50 mm e altura 300 mm.
+    "viga mais alta" tem limite de tensão 12000 kPa.
+
+    tensões espera respostas ["prateleira leve tem tensão de flexão 8333,333 kPa",
+        "viga do piso tem tensão de flexão 11250 kPa",
+        "viga sobrecarregada tem tensão de flexão 22500 kPa",
+        "viga mais alta tem tensão de flexão 5000 kPa"].
+    veredictos espera respostas ["prateleira leve tem veredicto dentro do limite",
+        "viga do piso tem veredicto dentro do limite",
+        "viga sobrecarregada tem veredicto acima do limite",
+        "viga mais alta tem veredicto dentro do limite"].
+
+consulta tensões é:
+    qual viga tem tensão de flexão qual número kPa.
+
+consulta veredictos é:
+    qual viga tem veredicto qual veredicto.

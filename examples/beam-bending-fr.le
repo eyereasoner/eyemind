@@ -1,0 +1,57 @@
+% Le moment maximal vaut P×L/4 et le module de section rectangulaire vaut W×H²/6. La règle calcule la contrainte en kPa et compare la fraction à la limite.
+% Le verdict checked confirme que seule la charge de 10 000 N entraîne une contrainte supérieure à 12 000 kPa. Les comparaisons utilisent des produits en croix exacts.
+
+la langue cible est: prolog.
+
+les modèles sont:
+    *une poutre* a une portée de *une longueur* mm sous *une charge* N avec une largeur de *une largeur* mm et une hauteur de *une hauteur* mm.
+    *une poutre* a pour limite de contrainte *une limite* kPa.
+    *une poutre* a pour numérateur *un nombre* et pour dénominateur *un nombre* de la contrainte.
+    *une poutre* a une contrainte de flexion de *un nombre* kPa.
+    *une poutre* reçoit le verdict *un verdict*.
+
+la base de connaissances comprend:
+    B a pour numérateur N et pour dénominateur D de la contrainte
+        si B a une portée de L mm sous P N avec une largeur de W mm et une hauteur de H mm
+        et N = 1500 * P * L
+        et D = W * H * H
+        et D > 0.
+
+    B a une contrainte de flexion de S kPa
+        si B a pour numérateur N et pour dénominateur D de la contrainte
+        et S = N / D.
+
+    B reçoit le verdict "dans la limite"
+        si B a pour limite de contrainte L kPa
+        et B a pour numérateur N et pour dénominateur D de la contrainte
+        et N <= L * D.
+
+    B reçoit le verdict "au-dessus de la limite"
+        si B a pour limite de contrainte L kPa
+        et B a pour numérateur N et pour dénominateur D de la contrainte
+        et N > L * D.
+
+scénario charges est:
+    "étagère légère" a une portée de 800 mm sous 1000 N avec une largeur de 40 mm et une hauteur de 60 mm.
+    "étagère légère" a pour limite de contrainte 12000 kPa.
+    "poutre du plancher" a une portée de 3000 mm sous 5000 N avec une largeur de 50 mm et une hauteur de 200 mm.
+    "poutre du plancher" a pour limite de contrainte 12000 kPa.
+    "poutre surchargée" a une portée de 3000 mm sous 10000 N avec une largeur de 50 mm et une hauteur de 200 mm.
+    "poutre surchargée" a pour limite de contrainte 12000 kPa.
+    "poutre plus haute" a une portée de 3000 mm sous 5000 N avec une largeur de 50 mm et une hauteur de 300 mm.
+    "poutre plus haute" a pour limite de contrainte 12000 kPa.
+
+    contraintes attend les réponses ["étagère légère a une contrainte de flexion de 8333,333 kPa",
+        "poutre du plancher a une contrainte de flexion de 11250 kPa",
+        "poutre surchargée a une contrainte de flexion de 22500 kPa",
+        "poutre plus haute a une contrainte de flexion de 5000 kPa"].
+    verdicts attend les réponses ["étagère légère reçoit le verdict dans la limite",
+        "poutre du plancher reçoit le verdict dans la limite",
+        "poutre surchargée reçoit le verdict au-dessus de la limite",
+        "poutre plus haute reçoit le verdict dans la limite"].
+
+requête contraintes est:
+    quelle poutre a une contrainte de flexion de quel nombre kPa.
+
+requête verdicts est:
+    quelle poutre reçoit le verdict quel verdict.

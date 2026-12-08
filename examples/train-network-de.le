@@ -1,0 +1,40 @@
+% Zwischen Amsterdam und Brüssel und zwischen Brüssel und Paris verkehren Züge in beide Richtungen. Außerdem fährt ein Zug von Paris nach Lyon und einer von London nach Paris.
+% Das Urteil checked bestätigt die Hülle der Verbindungen einschließlich der Rückkehr nach Amsterdam. Nur London bleibt unerreichbar.
+
+die Zielsprache ist: prolog.
+
+die Vorlagen sind:
+    *eine Stadt* liegt im Bahnnetz.
+    *eine Stadt* hat einen Zug nach *eine Stadt*.
+    *eine Stadt* erreicht *eine Stadt*.
+    *eine Stadt* ist von Amsterdam aus unerreichbar.
+
+die Wissensbasis enthält:
+    Amsterdam liegt im Bahnnetz.
+    Brüssel liegt im Bahnnetz.
+    Paris liegt im Bahnnetz.
+    Lyon liegt im Bahnnetz.
+    London liegt im Bahnnetz.
+    Amsterdam hat einen Zug nach Brüssel.
+    Brüssel hat einen Zug nach Amsterdam.
+    Brüssel hat einen Zug nach Paris.
+    Paris hat einen Zug nach Brüssel.
+    Paris hat einen Zug nach Lyon.
+    London hat einen Zug nach Paris.
+
+    eine Stadt A erreicht eine Stadt B
+        wenn A einen Zug nach B hat.
+
+    eine Stadt A erreicht eine Stadt C
+        wenn A eine Stadt B erreicht
+        und B einen Zug nach C hat.
+
+    eine Stadt A ist von Amsterdam aus unerreichbar
+        wenn A im Bahnnetz liegt
+        und es ist nicht der Fall dass Amsterdam A erreicht.
+
+Abfrage Erreichbar ist:
+    Amsterdam erreicht welche Stadt.
+
+Abfrage Unerreichbar ist:
+    welche Stadt ist von Amsterdam aus unerreichbar.

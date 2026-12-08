@@ -1,0 +1,24 @@
+% Alice e Bob figurano nel registro. La regola assegna a ciascuno un tesserino composto dall’etichetta badge e dal suo nome.
+% Il verdetto checked conferma entrambi i tesserini e risale a Bob a partire dal suo. Alice non ha un tesserino blu.
+
+il linguaggio obiettivo è: prolog.
+
+i modelli sono:
+    *un visitatore* figura nel registro.
+    *un visitatore* ha il tesserino *un tesserino*.
+
+la base di conoscenza include:
+    Alice figura nel registro.
+    Bob figura nel registro.
+
+    un visitatore V ha il tesserino ["badge", V]
+        se V figura nel registro.
+
+interrogazione tesserini è:
+    quale visitatore ha il tesserino quale tesserino.
+
+interrogazione blu è:
+    Alice ha il tesserino blu.
+
+interrogazione Bob è:
+    quale visitatore ha il tesserino ["badge", Bob].

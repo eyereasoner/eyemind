@@ -1,0 +1,54 @@
+% Kun kriterium 1 til 5 tæller. De fire ansøgninger opfylder henholdsvis tre, to, fem og nul gyldige kriterier.
+% Resultatet checked bekræfter de fire scorer og de to ansøgninger, der når tærsklen.
+% Warren McCulloch & Walter Pitts (1943)
+
+målsproget er: prolog.
+
+skabelonerne er:
+    *en ansøgning* bliver vurderet.
+    *en ansøgning* opfylder kriterium *et tal*.
+    scoren for *en ansøgning* er *et tal*.
+    *en ansøgning* kvalificerer sig.
+
+vidensbasen indeholder:
+    scoren for en ansøgning X er N
+        hvis X bliver vurderet
+        og N er antallet af hvert kriterium K for hvilket det gælder at
+            K indgår i [1, 2, 3, 4, 5]
+            og X opfylder kriterium K.
+
+    en ansøgning X kvalificerer sig
+        hvis scoren for X er N
+        og N >= 3.
+
+scenarie tjekliste er:
+    eksempel bliver vurderet.
+    næsten bliver vurderet.
+    fuldstændig bliver vurderet.
+    tom bliver vurderet.
+    eksempel opfylder kriterium 1.
+    eksempel opfylder kriterium 3.
+    eksempel opfylder kriterium 4.
+    eksempel opfylder kriterium 6.
+    eksempel opfylder kriterium 7.
+    næsten opfylder kriterium 1.
+    næsten opfylder kriterium 3.
+    næsten opfylder kriterium 6.
+    fuldstændig opfylder kriterium 1.
+    fuldstændig opfylder kriterium 2.
+    fuldstændig opfylder kriterium 3.
+    fuldstændig opfylder kriterium 4.
+    fuldstændig opfylder kriterium 5.
+
+    scorer forventer svarene ["scoren for eksempel er 3",
+        "scoren for næsten er 2",
+        "scoren for fuldstændig er 5",
+        "scoren for tom er 0"].
+    kvalificerede forventer svarene ["eksempel kvalificerer sig",
+        "fuldstændig kvalificerer sig"].
+
+forespørgsel scorer er:
+    scoren for hvilken ansøgning er hvilket tal.
+
+forespørgsel kvalificerede er:
+    hvilken ansøgning kvalificerer sig.

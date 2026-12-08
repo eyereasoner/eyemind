@@ -1,0 +1,24 @@
+% Alice og Bob er registreret. Reglen giver hver af dem et kort med mærket badge og deres eget navn.
+% Resultatet checked bekræfter begge kort og finder Bob ud fra hans kort. Alice har ikke et blåt kort.
+
+målsproget er: prolog.
+
+skabelonerne er:
+    *en besøgende* er registreret.
+    *en besøgende* har kortet *et kort*.
+
+vidensbasen indeholder:
+    Alice er registreret.
+    Bob er registreret.
+
+    en besøgende V har kortet ["badge", V]
+        hvis V er registreret.
+
+forespørgsel kort er:
+    hvilken besøgende har kortet hvilket kort.
+
+forespørgsel blåt er:
+    Alice har kortet blåt.
+
+forespørgsel Bob er:
+    hvilken besøgende har kortet ["badge", Bob].

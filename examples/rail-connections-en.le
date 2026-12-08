@@ -1,0 +1,23 @@
+% Direct trains and a recursive rule find Central and South from North.
+% Leonhard Euler (1741)
+
+the target language is: prolog.
+
+the templates are:
+    *a station* has a direct train to *a station*.
+    *a station* can reach *a station*.
+
+the knowledge base includes:
+    North has a direct train to Central.
+    Central has a direct train to South.
+    West has a direct train to South.
+
+    a station A can reach a station B
+        if A has a direct train to B.
+
+    a station A can reach a station C
+        if A has a direct train to a station B
+        and B can reach C.
+
+query destinations is:
+    North can reach which station.

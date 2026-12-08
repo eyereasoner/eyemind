@@ -1,0 +1,8 @@
+% consulta alcanzables
+Ámsterdam alcanza Bruselas.
+Ámsterdam alcanza Ámsterdam.
+Ámsterdam alcanza París.
+Ámsterdam alcanza Lyon.
+
+% consulta inaccesibles
+Londres es inaccesible desde Ámsterdam.

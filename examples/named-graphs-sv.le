@@ -1,0 +1,15 @@
+% I den ursprungliga rapporten står det 4 och i rättelsen 6. Mallen frågar efter person, poäng och grafnamn. Poängen 9 finns i standardgrafen, som saknar namn.
+
+målspråket är: prolog.
+
+mallarna är:
+    *en person* har gångpoängen *en poäng* i grafen *en graf*.
+
+prefixen är:
+    ex är https://example.org/study/.
+
+RDF-egenskaperna är:
+    *en person* har gångpoängen *en poäng* i grafen *en graf* är ex:walkingScore.
+
+fråga milan är:
+    ex:milan har gångpoängen vilken poäng i grafen vilken graf.

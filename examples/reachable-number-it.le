@@ -1,0 +1,18 @@
+% Zero è raggiungibile, come il successore di ogni numero raggiungibile. Il numero 3 è raggiungibile?
+% La regola cerca prima un numero raggiungibile e poi aggiunge uno. Con --tabling la ricerca termina appena risponde all’interrogazione su 3.
+% Tamaki & Sato (1986)
+
+il linguaggio obiettivo è: prolog.
+
+i modelli sono:
+    *un numero* è raggiungibile.
+
+la base di conoscenza include:
+    0 è raggiungibile.
+
+    un numero A è raggiungibile
+        se un numero B è raggiungibile
+        e A = B + 1.
+
+interrogazione tre è:
+    3 è raggiungibile.

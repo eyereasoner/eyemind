@@ -1,0 +1,62 @@
+% La señal 1 actualiza los tres bits según las ecuaciones de las puertas. La señal 0 conserva el estado. La regla recorre la lista de señales en orden.
+% El veredicto checked confirma que el ciclo pasa por ocho estados y cambia un bit por paso. Con el reloj intermitente, cada cero repite el estado actual.
+% William F. Clocksin, Clause and Effect, 8. Frank Gray, US 2632058.
+
+el lenguaje objetivo es: prolog.
+
+las plantillas son:
+    el estado siguiente desde *un estado* con señal *una señal* es *un estado*.
+    la secuencia desde *un estado* con señales *una lista* es *una secuencia*.
+    *una ejecución* parte de *un estado* con señales *una lista*.
+    *una ejecución* produce la secuencia *una secuencia*.
+    *una secuencia* cambia un bit por paso desde *un estado*.
+    *una ejecución* cambia un bit por paso.
+
+la base de conocimiento incluye:
+    el estado siguiente desde un estado S con señal 0 es S.
+    la secuencia desde un estado S con señales [] es [].
+    [] cambia un bit por paso desde un estado S.
+
+    el estado siguiente desde [A, B, C] con señal 1 es [X, Y, Z]
+        si M = B * (1 - C)
+        y P = A * C
+        y Q = (1 - A) * C
+        y R = A * B
+        y S = (1 - A) * (1 - B)
+        y el máximo de P y M es X
+        y el máximo de M y Q es Y
+        y el máximo de R y S es Z.
+
+    la secuencia desde un estado S con señales L es una secuencia T
+        si L tiene H como primer elemento y K como resto
+        y el estado siguiente desde S con señal H es U
+        y la secuencia desde U con señales K es R
+        y T tiene U como primer elemento y R como resto.
+
+    una ejecución V produce la secuencia una secuencia T
+        si V parte de S con señales L
+        y la secuencia desde S con señales L es T.
+
+    una secuencia T cambia un bit por paso desde [A, B, C]
+        si T tiene [X, Y, Z] como primer elemento y R como resto
+        y abs(A - X) + abs(B - Y) + abs(C - Z) = 1
+        y R cambia un bit por paso desde [X, Y, Z].
+
+    una ejecución V cambia un bit por paso
+        si V parte de S con señales L
+        y V produce la secuencia T
+        y T cambia un bit por paso desde S.
+
+escenario ejecuciones es:
+    ciclo completo parte de [0, 0, 0] con señales [1, 1, 1, 1, 1, 1, 1, 1, 1].
+    reloj intermitente parte de [0, 0, 0] con señales [1, 0, 1, 0, 1].
+
+    secuencias espera respuestas ["ciclo completo produce la secuencia [[0, 0, 1], [0, 1, 1], [0, 1, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]]",
+        "reloj intermitente produce la secuencia [[0, 0, 1], [0, 0, 1], [0, 1, 1], [0, 1, 1], [0, 1, 0]]"].
+    cambios espera respuestas ["ciclo completo cambia un bit por paso"].
+
+consulta secuencias es:
+    qué ejecución produce la secuencia qué secuencia.
+
+consulta cambios es:
+    qué ejecución cambia un bit por paso.

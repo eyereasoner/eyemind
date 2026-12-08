@@ -1,0 +1,51 @@
+% Grön implicerar trevlig eller söt. Blå och söt implicerar vacker, en egenskap som en bil inte kan ha.
+% Utlåtandet checked bekräftar att blå utesluts först och sedan söt. Grön och trevlig återstår.
+% Gerhard Gentzen (1935)
+
+målspråket är: prolog.
+
+mallarna är:
+    *ett föremål* är en bil.
+    *ett föremål* har egenskapen *en egenskap*.
+    *ett föremål* har egenskapen *en egenskap* eller *en egenskap*.
+    *en egenskap* implicerar *en egenskap*.
+    *en egenskap* implicerar *en egenskap* eller *en egenskap*.
+    *ett föremål* utesluter egenskapen *en egenskap*.
+    *ett föremål* är trevlig.
+
+kunskapsbasen innehåller:
+    Bubblan är en bil.
+    grön implicerar trevlig eller söt.
+    söt implicerar vacker.
+    blå implicerar vacker.
+
+    ett föremål X har egenskapen grön eller blå
+        om X är en bil.
+
+    ett föremål X utesluter egenskapen vacker
+        om X är en bil.
+
+    ett föremål X utesluter egenskapen en egenskap Y
+        om Y implicerar en egenskap Z
+        och X utesluter egenskapen Z.
+
+    ett föremål X har egenskapen en egenskap Y
+        om X har egenskapen Y eller en egenskap Z
+        och X utesluter egenskapen Z.
+
+    ett föremål X har egenskapen en egenskap Y
+        om X har egenskapen en egenskap Z eller Y
+        och X utesluter egenskapen Z.
+
+    ett föremål X har egenskapen en egenskap Y eller en egenskap Z
+        om X har egenskapen en egenskap W
+        och W implicerar Y eller Z.
+
+    ett föremål X är trevlig
+        om X har egenskapen trevlig.
+
+fråga trevlig är:
+    Bubblan är trevlig.
+
+fråga egenskap är:
+    Bubblan har egenskapen vilken egenskap.

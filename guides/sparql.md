@@ -102,7 +102,7 @@ label it has elsewhere in the output. Where the proposal's text and its test
 suite differ, eyemind follows the suite: a list contains a blank node that
 is the same term, and in `<` two nulls, or two equal terms that `<` cannot
 order, compare as equal. Logical English reads these literals as lists, as
-the [nitrogen dioxide](https://eyereasoner.github.io/eyemind/examples/deck/stikstofdioxide-le)
+the [nitrogen dioxide](https://eyereasoner.github.io/eyemind/examples/deck/nitrogen-dioxide-nl-le)
 example shows.
 
 ## Update

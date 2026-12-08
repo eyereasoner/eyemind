@@ -1,0 +1,15 @@
+% O relatório original regista 4 e a correção regista 6. O modelo pede a pessoa, a pontuação e o nome do grafo. A pontuação 9 está no grafo predefinido, sem nome.
+
+a linguagem alvo é: prolog.
+
+os modelos são:
+    *uma pessoa* tem a pontuação de marcha *uma pontuação* no grafo *um grafo*.
+
+os prefixos são:
+    ex é https://example.org/study/.
+
+as propriedades RDF são:
+    *uma pessoa* tem a pontuação de marcha *uma pontuação* no grafo *um grafo* é ex:walkingScore.
+
+consulta milan é:
+    ex:milan tem a pontuação de marcha qual pontuação no grafo qual grafo.

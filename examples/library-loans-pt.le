@@ -1,0 +1,38 @@
+% Os dados RDF dão o leitor, o prazo e, se existir, a data de devolução. Um empréstimo está em atraso depois do prazo enquanto não houver devolução registada.
+% O veredicto checked confirma que só lib:loan1 está em atraso e que Ann recebe o aviso.
+
+a linguagem alvo é: prolog.
+
+os modelos são:
+    *um empréstimo* tem como leitor *um leitor*.
+    *um empréstimo* vence em *uma data*.
+    *um empréstimo* foi devolvido em *uma data*.
+    *um leitor* tem o nome *um nome*.
+    *um empréstimo* está em atraso em *uma data*.
+    *um nome* recebe um aviso em *uma data*.
+
+os prefixos são:
+    lib é https://example.org/library#.
+
+as propriedades RDF são:
+    *um empréstimo* tem como leitor *um leitor* é lib:borrower.
+    *um empréstimo* vence em *uma data* é lib:dueOn.
+    *um empréstimo* foi devolvido em *uma data* é lib:returnedOn.
+    *um leitor* tem o nome *um nome* é lib:name.
+
+a base de conhecimento inclui:
+    um empréstimo L está em atraso em uma data D
+        se L vence em uma data T
+        e D é posterior a T
+        e não é o caso que L foi devolvido em uma data R.
+
+    um nome N recebe um aviso em uma data D
+        se um empréstimo L está em atraso em D
+        e L tem como leitor um leitor M
+        e M tem o nome N.
+
+consulta atrasos é:
+    qual empréstimo está em atraso em 2026-11-28.
+
+consulta avisos é:
+    qual nome recebe um aviso em 2026-11-28.

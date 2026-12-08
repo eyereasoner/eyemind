@@ -82,7 +82,7 @@ conformance("Logisch Nederlands: a .le language declaration selects syntax and a
   stdout(["% vraag gewicht", "Kiwi weegt 1250.5."]),
 ])
 
-conformance("Svenska Logiskt: a .le language declaration selects syntax, references and answers", [
+conformance("Logisk svenska: a .le language declaration selects syntax, references and answers", [
   spec("LE-SPEC.2, LE-SPEC.15"),
   args("program.le"),
   file("program.le", [
@@ -98,7 +98,7 @@ conformance("Svenska Logiskt: a .le language declaration selects syntax, referen
   stdout(["% fråga tung", "Kiwi är tung."]),
 ])
 
-conformance("Dansk Logisk: a .le language declaration selects syntax, references and answers", [
+conformance("Logisk dansk: a .le language declaration selects syntax, references and answers", [
   spec("LE-SPEC.2, LE-SPEC.15"),
   args("program.le"),
   file("program.le", [
@@ -114,7 +114,7 @@ conformance("Dansk Logisk: a .le language declaration selects syntax, references
   stdout(["% forespørgsel tung", "Kiwi er tung."]),
 ])
 
-conformance("Norsk Logisk: a .le language declaration selects syntax, references and answers", [
+conformance("Logisk norsk: a .le language declaration selects syntax, references and answers", [
   spec("LE-SPEC.2, LE-SPEC.15"),
   args("program.le"),
   file("program.le", [

@@ -1,0 +1,15 @@
+% Il rapporto iniziale riporta 4 e la correzione riporta 6. Il modello richiede la persona, il punteggio e il nome del grafo. Il punteggio 9 è nel grafo predefinito, privo di nome.
+
+il linguaggio obiettivo è: prolog.
+
+i modelli sono:
+    *una persona* ha il punteggio di camminata *un punteggio* nel grafo *un grafo*.
+
+i prefissi sono:
+    ex è https://example.org/study/.
+
+le proprietà RDF sono:
+    *una persona* ha il punteggio di camminata *un punteggio* nel grafo *un grafo* è ex:walkingScore.
+
+interrogazione milan è:
+    ex:milan ha il punteggio di camminata quale punteggio nel grafo quale grafo.

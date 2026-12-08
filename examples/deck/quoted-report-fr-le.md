@@ -1,0 +1,35 @@
+# Rapports cités
+
+[Programme](https://github.com/eyereasoner/eyemind/blob/main/examples/quoted-report-fr.le) · [Données](https://github.com/eyereasoner/eyemind/blob/main/examples/data/quoted-report-fr.n3) · [Réponses](https://github.com/eyereasoner/eyemind/blob/main/examples/output/quoted-report-fr.le) · [Preuve](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/quoted-report-fr-le.js) · [Rapport de vérification](https://github.com/eyereasoner/eyemind/blob/main/examples/check/quoted-report-fr-le.js) · [Éditeur](https://eyereasoner.github.io/eyemind/playground/#example=quoted-report-fr-le)
+
+[Toutes les versions linguistiques](https://eyereasoner.github.io/eyemind/examples/deck/quoted-report-en-le)
+
+## La question
+
+Quel rapport attribue un score de marche de 4 à Milan ? Quel score a été enregistré ?
+
+## Contexte historique
+
+Dörthe Arndt et Pierre-Antoine Champin expliquent comment Notation3 utilise des graphes cités comme valeurs. Ici, chaque rapport cite un graphe qui contient son affirmation. [Arndt & Champin, Notation3: Graph Terms for RDF](https://arxiv.org/abs/2610.31266)
+
+## Ce que nous indiquons à eyemind
+
+La règle cherche le score dans le graphe cité. La mesure enregistrée figure hors de la citation.
+
+## Ce qu’eyemind conclut
+
+```text
+ex:original indique le score de marche 4 pour ex:milan.
+ex:milan a pour score de marche enregistré 6.
+```
+
+## Ce que la preuve établit
+
+Le verdict **checked** confirme le score de 4 dans le rapport initial et celui de 6 dans les données hors citation.
+
+## Essayez
+
+```sh
+node bin/eyemind.js examples/quoted-report-fr.le examples/data/quoted-report-fr.n3
+node bin/eyemind.js --check-proof examples/proof/quoted-report-fr-le.js examples/quoted-report-fr.le examples/data/quoted-report-fr.n3
+```

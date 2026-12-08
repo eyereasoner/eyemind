@@ -1,0 +1,51 @@
+% Verde implica simpatico o carino. Blu e carino implicano bello, proprietà impossibile per un’automobile.
+% Il verdetto checked conferma che si escludono prima blu e poi carino. Restano verde e simpatico.
+% Gerhard Gentzen (1935)
+
+il linguaggio obiettivo è: prolog.
+
+i modelli sono:
+    *un oggetto* è un’automobile.
+    *un oggetto* ha la proprietà *una proprietà*.
+    *un oggetto* ha la proprietà *una proprietà* o *una proprietà*.
+    *una proprietà* implica *una proprietà*.
+    *una proprietà* implica *una proprietà* o *una proprietà*.
+    *un oggetto* esclude la proprietà *una proprietà*.
+    *un oggetto* è simpatico.
+
+la base di conoscenza include:
+    il Maggiolino è un’automobile.
+    verde implica simpatico o carino.
+    carino implica bello.
+    blu implica bello.
+
+    un oggetto X ha la proprietà verde o blu
+        se X è un’automobile.
+
+    un oggetto X esclude la proprietà bello
+        se X è un’automobile.
+
+    un oggetto X esclude la proprietà una proprietà Y
+        se Y implica una proprietà Z
+        e X esclude la proprietà Z.
+
+    un oggetto X ha la proprietà una proprietà Y
+        se X ha la proprietà Y o una proprietà Z
+        e X esclude la proprietà Z.
+
+    un oggetto X ha la proprietà una proprietà Y
+        se X ha la proprietà una proprietà Z o Y
+        e X esclude la proprietà Z.
+
+    un oggetto X ha la proprietà una proprietà Y o una proprietà Z
+        se X ha la proprietà una proprietà W
+        e W implica Y o Z.
+
+    un oggetto X è simpatico
+        se X ha la proprietà simpatico.
+
+interrogazione simpatico è:
+    il Maggiolino è simpatico.
+
+interrogazione proprietà è:
+    il Maggiolino ha la proprietà quale proprietà.

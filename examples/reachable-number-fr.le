@@ -1,0 +1,18 @@
+% Zéro est accessible, ainsi que le successeur de chaque nombre accessible. Le nombre 3 est-il accessible ?
+% La règle cherche d’abord un nombre accessible et lui ajoute un. Avec --tabling, la recherche s’arrête dès que la requête sur 3 a reçu une réponse.
+% Tamaki & Sato (1986)
+
+la langue cible est: prolog.
+
+les modèles sont:
+    *un nombre* est accessible.
+
+la base de connaissances comprend:
+    0 est accessible.
+
+    un nombre A est accessible
+        si un nombre B est accessible
+        et A = B + 1.
+
+requête trois est:
+    3 est accessible.

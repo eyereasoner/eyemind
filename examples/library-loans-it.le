@@ -1,0 +1,38 @@
+% I dati RDF indicano il lettore, la scadenza e l’eventuale data di restituzione. Il prestito è in ritardo dopo la scadenza finché non risulta restituito.
+% Il verdetto checked conferma che soltanto lib:loan1 è in ritardo e che Ann riceve un promemoria.
+
+il linguaggio obiettivo è: prolog.
+
+i modelli sono:
+    *un prestito* ha come lettore *un lettore*.
+    *un prestito* scade il *una data*.
+    *un prestito* è stato restituito il *una data*.
+    *un lettore* si chiama *un nome*.
+    *un prestito* è in ritardo il *una data*.
+    *un nome* riceve un promemoria il *una data*.
+
+i prefissi sono:
+    lib è https://example.org/library#.
+
+le proprietà RDF sono:
+    *un prestito* ha come lettore *un lettore* è lib:borrower.
+    *un prestito* scade il *una data* è lib:dueOn.
+    *un prestito* è stato restituito il *una data* è lib:returnedOn.
+    *un lettore* si chiama *un nome* è lib:name.
+
+la base di conoscenza include:
+    un prestito L è in ritardo il una data D
+        se L scade il una data T
+        e D è posteriore a T
+        e non è il caso che L è stato restituito il una data R.
+
+    un nome N riceve un promemoria il una data D
+        se un prestito L è in ritardo il D
+        e L ha come lettore un lettore M
+        e M si chiama N.
+
+interrogazione ritardi è:
+    quale prestito è in ritardo il 2026-11-28.
+
+interrogazione promemoria è:
+    quale nome riceve un promemoria il 2026-11-28.

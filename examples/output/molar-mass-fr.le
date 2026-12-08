@@ -1,0 +1,19 @@
+% requête masses dans le scénario laboratoire
+la masse molaire de eau est 18015 mg par mole.
+la masse molaire de dioxyde de carbone est 44009 mg par mole.
+la masse molaire de méthane est 16043 mg par mole.
+la masse molaire de ammoniac est 17031 mg par mole.
+la masse molaire de chlorure de sodium est 58443 mg par mole.
+la masse molaire de glucose est 180156 mg par mole.
+
+% requête oxygène dans le scénario laboratoire
+oxygène représente 888 pour mille de la masse de eau.
+oxygène représente 727 pour mille de la masse de dioxyde de carbone.
+oxygène représente 532 pour mille de la masse de glucose.
+
+% requête plus-lourd dans le scénario laboratoire
+glucose est le composé le plus lourd.
+
+% requête plus-légers dans le scénario laboratoire
+méthane a une masse molaire inférieure à eau.
+ammoniac a une masse molaire inférieure à eau.

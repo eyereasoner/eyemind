@@ -1,0 +1,40 @@
+% Há comboios nos dois sentidos entre Amesterdão e Bruxelas e entre Bruxelas e Paris. Há ainda um comboio de Paris para Lyon e outro de Londres para Paris.
+% O veredicto checked confirma o fecho das ligações, incluindo o regresso a Amesterdão. Só Londres fica fora.
+
+a linguagem alvo é: prolog.
+
+os modelos são:
+    *uma cidade* faz parte da rede ferroviária.
+    *uma cidade* tem um comboio para *uma cidade*.
+    *uma cidade* alcança *uma cidade*.
+    *uma cidade* é inacessível a partir de Amesterdão.
+
+a base de conhecimento inclui:
+    Amesterdão faz parte da rede ferroviária.
+    Bruxelas faz parte da rede ferroviária.
+    Paris faz parte da rede ferroviária.
+    Lyon faz parte da rede ferroviária.
+    Londres faz parte da rede ferroviária.
+    Amesterdão tem um comboio para Bruxelas.
+    Bruxelas tem um comboio para Amesterdão.
+    Bruxelas tem um comboio para Paris.
+    Paris tem um comboio para Bruxelas.
+    Paris tem um comboio para Lyon.
+    Londres tem um comboio para Paris.
+
+    uma cidade A alcança uma cidade B
+        se A tem um comboio para B.
+
+    uma cidade A alcança uma cidade C
+        se A alcança uma cidade B
+        e B tem um comboio para C.
+
+    uma cidade A é inacessível a partir de Amesterdão
+        se A faz parte da rede ferroviária
+        e não é o caso que Amesterdão alcança A.
+
+consulta acessíveis é:
+    Amesterdão alcança qual cidade.
+
+consulta inacessíveis é:
+    qual cidade é inacessível a partir de Amesterdão.

@@ -1,0 +1,13 @@
+% zapytanie pary w scenariuszu liczby
+para 1071 i 462 ma największy wspólny dzielnik 21 oraz najmniejszą wspólną wielokrotność 23562.
+para 35 i 64 ma największy wspólny dzielnik 1 oraz najmniejszą wspólną wielokrotność 2240.
+para 48 i 180 ma największy wspólny dzielnik 12 oraz najmniejszą wspólną wielokrotność 720.
+
+% zapytanie względnie-pierwsze w scenariuszu liczby
+35 i 64 są względnie pierwsze.
+
+% zapytanie ułamki w scenariuszu liczby
+84 przez 126 skraca się do 2 przez 3.
+1071 przez 462 skraca się do 51 przez 22.
+17 przez 51 skraca się do 1 przez 3.
+10 przez 7 skraca się do 10 przez 7.

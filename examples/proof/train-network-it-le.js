@@ -1,0 +1,38 @@
+// Answers: each instance of a query() that holds.
+struct('le:answer', 'raggiungibili', 'Bruxelles')
+struct('le:answer', 'raggiungibili', 'Amsterdam')
+struct('le:answer', 'raggiungibili', 'Parigi')
+struct('le:answer', 'raggiungibili', 'Lione')
+struct('le:answer', 'irraggiungibili', 'Londra')
+
+// Steps: each derived fact and what it rests on: the clause or control that
+// justifies it, the bindings and the goals it uses.
+step(raggiunge('Amsterdam', 'Bruxelles'), clause(12), {A: 'Amsterdam', B: 'Bruxelles'}, [ha_un_treno_per('Amsterdam', 'Bruxelles')])
+step(raggiunge('Bruxelles', 'Amsterdam'), clause(12), {A: 'Bruxelles', B: 'Amsterdam'}, [ha_un_treno_per('Bruxelles', 'Amsterdam')])
+step(raggiunge('Bruxelles', 'Parigi'), clause(12), {A: 'Bruxelles', B: 'Parigi'}, [ha_un_treno_per('Bruxelles', 'Parigi')])
+step(raggiunge('Parigi', 'Bruxelles'), clause(12), {A: 'Parigi', B: 'Bruxelles'}, [ha_un_treno_per('Parigi', 'Bruxelles')])
+step(raggiunge('Parigi', 'Lione'), clause(12), {A: 'Parigi', B: 'Lione'}, [ha_un_treno_per('Parigi', 'Lione')])
+step(raggiunge('Londra', 'Parigi'), clause(12), {A: 'Londra', B: 'Parigi'}, [ha_un_treno_per('Londra', 'Parigi')])
+step(raggiunge('Amsterdam', 'Amsterdam'), clause(13), {A: 'Amsterdam', B: 'Bruxelles', C: 'Amsterdam'}, [raggiunge('Amsterdam', 'Bruxelles'), ha_un_treno_per('Bruxelles', 'Amsterdam')])
+step(raggiunge('Amsterdam', 'Parigi'), clause(13), {A: 'Amsterdam', B: 'Bruxelles', C: 'Parigi'}, [raggiunge('Amsterdam', 'Bruxelles'), ha_un_treno_per('Bruxelles', 'Parigi')])
+step(raggiunge('Bruxelles', 'Bruxelles'), clause(13), {A: 'Bruxelles', B: 'Amsterdam', C: 'Bruxelles'}, [raggiunge('Bruxelles', 'Amsterdam'), ha_un_treno_per('Amsterdam', 'Bruxelles')])
+step(raggiunge('Bruxelles', 'Lione'), clause(13), {A: 'Bruxelles', B: 'Parigi', C: 'Lione'}, [raggiunge('Bruxelles', 'Parigi'), ha_un_treno_per('Parigi', 'Lione')])
+step(raggiunge('Parigi', 'Amsterdam'), clause(13), {A: 'Parigi', B: 'Bruxelles', C: 'Amsterdam'}, [raggiunge('Parigi', 'Bruxelles'), ha_un_treno_per('Bruxelles', 'Amsterdam')])
+step(raggiunge('Parigi', 'Parigi'), clause(13), {A: 'Parigi', B: 'Bruxelles', C: 'Parigi'}, [raggiunge('Parigi', 'Bruxelles'), ha_un_treno_per('Bruxelles', 'Parigi')])
+step(raggiunge('Londra', 'Bruxelles'), clause(13), {A: 'Londra', B: 'Parigi', C: 'Bruxelles'}, [raggiunge('Londra', 'Parigi'), ha_un_treno_per('Parigi', 'Bruxelles')])
+step(raggiunge('Londra', 'Lione'), clause(13), {A: 'Londra', B: 'Parigi', C: 'Lione'}, [raggiunge('Londra', 'Parigi'), ha_un_treno_per('Parigi', 'Lione')])
+step(raggiunge('Amsterdam', 'Lione'), clause(13), {A: 'Amsterdam', B: 'Parigi', C: 'Lione'}, [raggiunge('Amsterdam', 'Parigi'), ha_un_treno_per('Parigi', 'Lione')])
+step(raggiunge('Londra', 'Amsterdam'), clause(13), {A: 'Londra', B: 'Bruxelles', C: 'Amsterdam'}, [raggiunge('Londra', 'Bruxelles'), ha_un_treno_per('Bruxelles', 'Amsterdam')])
+
+// Certificate: the derived facts and every answer of each call the questions make.
+derived(raggiunge(A, B), [raggiunge('Amsterdam', 'Bruxelles'), raggiunge('Bruxelles', 'Amsterdam'), raggiunge('Bruxelles', 'Parigi'), raggiunge('Parigi', 'Bruxelles'), raggiunge('Parigi', 'Lione'), raggiunge('Londra', 'Parigi'), raggiunge('Amsterdam', 'Amsterdam'), raggiunge('Amsterdam', 'Parigi'), raggiunge('Bruxelles', 'Bruxelles'), raggiunge('Bruxelles', 'Lione'), raggiunge('Parigi', 'Amsterdam'), raggiunge('Parigi', 'Parigi'), raggiunge('Londra', 'Bruxelles'), raggiunge('Londra', 'Lione'), raggiunge('Amsterdam', 'Lione'), raggiunge('Londra', 'Amsterdam')])
+called(struct('le:answer', 'raggiungibili', A), [struct('le:answer', 'raggiungibili', 'Bruxelles'), struct('le:answer', 'raggiungibili', 'Amsterdam'), struct('le:answer', 'raggiungibili', 'Parigi'), struct('le:answer', 'raggiungibili', 'Lione')])
+called(raggiunge('Amsterdam', B), [raggiunge('Amsterdam', 'Bruxelles'), raggiunge('Amsterdam', 'Amsterdam'), raggiunge('Amsterdam', 'Parigi'), raggiunge('Amsterdam', 'Lione')])
+called(raggiunge(C, D), [raggiunge('Amsterdam', 'Bruxelles'), raggiunge('Bruxelles', 'Amsterdam'), raggiunge('Bruxelles', 'Parigi'), raggiunge('Parigi', 'Bruxelles'), raggiunge('Parigi', 'Lione'), raggiunge('Londra', 'Parigi'), raggiunge('Amsterdam', 'Amsterdam'), raggiunge('Amsterdam', 'Parigi'), raggiunge('Bruxelles', 'Bruxelles'), raggiunge('Bruxelles', 'Lione'), raggiunge('Parigi', 'Amsterdam'), raggiunge('Parigi', 'Parigi'), raggiunge('Londra', 'Bruxelles'), raggiunge('Londra', 'Lione'), raggiunge('Amsterdam', 'Lione'), raggiunge('Londra', 'Amsterdam')])
+called(struct('le:answer', 'irraggiungibili', E), [struct('le:answer', 'irraggiungibili', 'Londra')])
+called(struct('è_irraggiungibile_da_Amsterdam', F), [struct('è_irraggiungibile_da_Amsterdam', 'Londra')])
+called(raggiunge('Amsterdam', 'Amsterdam'), [raggiunge('Amsterdam', 'Amsterdam')])
+called(raggiunge('Amsterdam', 'Bruxelles'), [raggiunge('Amsterdam', 'Bruxelles')])
+called(raggiunge('Amsterdam', 'Parigi'), [raggiunge('Amsterdam', 'Parigi')])
+called(raggiunge('Amsterdam', 'Lione'), [raggiunge('Amsterdam', 'Lione')])
+called(raggiunge('Amsterdam', 'Londra'), [])

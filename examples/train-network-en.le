@@ -1,0 +1,40 @@
+% Trains run both ways between Amsterdam and Brussels and between Brussels and Paris. Paris has a train to Lyon and London has a train to Paris.
+% The verdict checked verifies the reachability closure, including a round trip to Amsterdam. London is the only city outside that closure.
+
+the target language is: prolog.
+
+the templates are:
+    *a city* is on the railway network.
+    *a city* has a train to *a city*.
+    *a city* reaches *a city*.
+    *a city* is unreachable from Amsterdam.
+
+the knowledge base includes:
+    Amsterdam is on the railway network.
+    Brussels is on the railway network.
+    Paris is on the railway network.
+    Lyon is on the railway network.
+    London is on the railway network.
+    Amsterdam has a train to Brussels.
+    Brussels has a train to Amsterdam.
+    Brussels has a train to Paris.
+    Paris has a train to Brussels.
+    Paris has a train to Lyon.
+    London has a train to Paris.
+
+    a city A reaches a city B
+        if A has a train to B.
+
+    a city A reaches a city C
+        if A reaches a city B
+        and B has a train to C.
+
+    a city A is unreachable from Amsterdam
+        if A is on the railway network
+        and it is not the case that Amsterdam reaches A.
+
+query reachable is:
+    Amsterdam reaches which city.
+
+query unreachable is:
+    which city is unreachable from Amsterdam.

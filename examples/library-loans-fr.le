@@ -1,0 +1,38 @@
+% Les données RDF donnent l’emprunteur, l’échéance et la date de retour si elle existe. Le prêt est en retard après l’échéance tant qu’aucun retour n’est enregistré.
+% Le verdict checked confirme que seul lib:loan1 est en retard et qu’Ann reçoit un rappel.
+
+la langue cible est: prolog.
+
+les modèles sont:
+    *un prêt* a pour emprunteur *un lecteur*.
+    *un prêt* arrive à échéance le *une date*.
+    *un prêt* a été rendu le *une date*.
+    *un lecteur* porte le nom *un nom*.
+    *un prêt* est en retard le *une date*.
+    *un nom* reçoit un rappel le *une date*.
+
+les préfixes sont:
+    lib est https://example.org/library#.
+
+les propriétés RDF sont:
+    *un prêt* a pour emprunteur *un lecteur* est lib:borrower.
+    *un prêt* arrive à échéance le *une date* est lib:dueOn.
+    *un prêt* a été rendu le *une date* est lib:returnedOn.
+    *un lecteur* porte le nom *un nom* est lib:name.
+
+la base de connaissances comprend:
+    un prêt L est en retard le une date D
+        si L arrive à échéance le une date T
+        et D est postérieur à T
+        et il n'est pas vrai que L a été rendu le une date R.
+
+    un nom N reçoit un rappel le une date D
+        si un prêt L est en retard le D
+        et L a pour emprunteur un lecteur M
+        et M porte le nom N.
+
+requête retards est:
+    quel prêt est en retard le 2026-11-28.
+
+requête rappels est:
+    quel nom reçoit un rappel le 2026-11-28.

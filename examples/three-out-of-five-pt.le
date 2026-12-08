@@ -1,0 +1,54 @@
+% Contam apenas os critérios 1 a 5. As quatro candidaturas cumprem, respetivamente, três, dois, cinco e zero critérios válidos.
+% O veredicto checked confirma as quatro pontuações e as duas candidaturas elegíveis.
+% Warren McCulloch & Walter Pitts (1943)
+
+a linguagem alvo é: prolog.
+
+os modelos são:
+    *uma candidatura* está em avaliação.
+    *uma candidatura* cumpre o critério *um número*.
+    a pontuação de *uma candidatura* é *um número*.
+    *uma candidatura* é elegível.
+
+a base de conhecimento inclui:
+    a pontuação de uma candidatura X é N
+        se X está em avaliação
+        e N é a contagem de cada critério K tal que
+            K está em [1, 2, 3, 4, 5]
+            e X cumpre o critério K.
+
+    uma candidatura X é elegível
+        se a pontuação de X é N
+        e N >= 3.
+
+cenário lista é:
+    amostra está em avaliação.
+    quase está em avaliação.
+    completa está em avaliação.
+    vazia está em avaliação.
+    amostra cumpre o critério 1.
+    amostra cumpre o critério 3.
+    amostra cumpre o critério 4.
+    amostra cumpre o critério 6.
+    amostra cumpre o critério 7.
+    quase cumpre o critério 1.
+    quase cumpre o critério 3.
+    quase cumpre o critério 6.
+    completa cumpre o critério 1.
+    completa cumpre o critério 2.
+    completa cumpre o critério 3.
+    completa cumpre o critério 4.
+    completa cumpre o critério 5.
+
+    pontuações espera respostas ["a pontuação de amostra é 3",
+        "a pontuação de quase é 2",
+        "a pontuação de completa é 5",
+        "a pontuação de vazia é 0"].
+    elegíveis espera respostas ["amostra é elegível",
+        "completa é elegível"].
+
+consulta pontuações é:
+    a pontuação de qual candidatura é qual número.
+
+consulta elegíveis é:
+    qual candidatura é elegível.

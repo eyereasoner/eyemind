@@ -1,0 +1,87 @@
+% Antallet af atomer ganges med atommassen for hvert grundstof, og produkterne lægges sammen. Heltalsdivision giver grundstoffets andel i promille.
+% Resultatet checked bekræfter en molarmasse på 18 015 mg per mol for vand og 888 promille ilt. Glukose har den største molarmasse i udvalget.
+% IUPAC
+
+målsproget er: prolog.
+
+skabelonerne er:
+    *et grundstof* har atommassen *et tal* mg per mol.
+    *en forbindelse* indeholder *et tal* atomer af grundstoffet *et grundstof*.
+    molarmassen for *en forbindelse* er *et tal* mg per mol.
+    *et grundstof* udgør *et tal* promille af massen for *en forbindelse*.
+    *en forbindelse* har lavere molarmasse end *en forbindelse*.
+    den tungeste forbindelse har molarmassen *et tal* mg per mol.
+    *en forbindelse* er den tungeste forbindelse.
+
+vidensbasen indeholder:
+    molarmassen for en forbindelse X er et tal M mg per mol
+        hvis X indeholder et tal A atomer af grundstoffet et grundstof B
+        og M er summen af hvert bidrag C for hvilket det gælder at
+            X indeholder N atomer af grundstoffet E
+            og E har atommassen et tal W mg per mol
+            og C = N * W.
+
+    et grundstof E udgør et tal F promille af massen for en forbindelse X
+        hvis X indeholder et tal N atomer af grundstoffet E
+        og E har atommassen et tal W mg per mol
+        og molarmassen for X er et tal M mg per mol
+        og F = 1000 * N * W // M.
+
+    en forbindelse X har lavere molarmasse end en forbindelse Z
+        hvis molarmassen for X er et tal A mg per mol
+        og molarmassen for Z er et tal B mg per mol
+        og A < B.
+
+    den tungeste forbindelse har molarmassen et tal M mg per mol
+        hvis M er maksimum af hver masse N for hvilken det gælder at
+            molarmassen for en forbindelse X er N mg per mol.
+
+    en forbindelse X er den tungeste forbindelse
+        hvis den tungeste forbindelse har molarmassen et tal M mg per mol
+        og molarmassen for X er M mg per mol.
+
+scenarie laboratorium er:
+    "brint" har atommassen 1008 mg per mol.
+    "kulstof" har atommassen 12011 mg per mol.
+    "kvælstof" har atommassen 14007 mg per mol.
+    "ilt" har atommassen 15999 mg per mol.
+    "natrium" har atommassen 22990 mg per mol.
+    "klor" har atommassen 35453 mg per mol.
+    "vand" indeholder 2 atomer af grundstoffet "brint".
+    "vand" indeholder 1 atomer af grundstoffet "ilt".
+    "kuldioxid" indeholder 1 atomer af grundstoffet "kulstof".
+    "kuldioxid" indeholder 2 atomer af grundstoffet "ilt".
+    "metan" indeholder 1 atomer af grundstoffet "kulstof".
+    "metan" indeholder 4 atomer af grundstoffet "brint".
+    "ammoniak" indeholder 1 atomer af grundstoffet "kvælstof".
+    "ammoniak" indeholder 3 atomer af grundstoffet "brint".
+    "natriumklorid" indeholder 1 atomer af grundstoffet "natrium".
+    "natriumklorid" indeholder 1 atomer af grundstoffet "klor".
+    "glukose" indeholder 6 atomer af grundstoffet "kulstof".
+    "glukose" indeholder 12 atomer af grundstoffet "brint".
+    "glukose" indeholder 6 atomer af grundstoffet "ilt".
+
+    masser forventer svarene ["molarmassen for vand er 18015 mg per mol",
+        "molarmassen for kuldioxid er 44009 mg per mol",
+        "molarmassen for metan er 16043 mg per mol",
+        "molarmassen for ammoniak er 17031 mg per mol",
+        "molarmassen for natriumklorid er 58443 mg per mol",
+        "molarmassen for glukose er 180156 mg per mol"].
+    ilt forventer svarene ["ilt udgør 888 promille af massen for vand",
+        "ilt udgør 727 promille af massen for kuldioxid",
+        "ilt udgør 532 promille af massen for glukose"].
+    tungest forventer svarene ["glukose er den tungeste forbindelse"].
+    lettere forventer svarene ["metan har lavere molarmasse end vand",
+        "ammoniak har lavere molarmasse end vand"].
+
+forespørgsel masser er:
+    molarmassen for hvilken forbindelse er hvilket tal mg per mol.
+
+forespørgsel ilt er:
+    ilt udgør hvilket tal promille af massen for hvilken forbindelse.
+
+forespørgsel tungest er:
+    hvilken forbindelse er den tungeste forbindelse.
+
+forespørgsel lettere er:
+    hvilken forbindelse har lavere molarmasse end vand.

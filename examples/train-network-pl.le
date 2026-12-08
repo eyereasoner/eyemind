@@ -1,0 +1,40 @@
+% Pociągi kursują w obie strony między Amsterdamem a Brukselą oraz między Brukselą a Paryżem. Jest też pociąg z Paryża do Lyonu oraz z Londynu do Paryża.
+% Werdykt checked potwierdza domknięcie połączeń, w tym powrót do Amsterdamu. Tylko Londyn pozostaje niedostępny.
+
+językiem docelowym jest: prolog.
+
+szablony są:
+    *pewne miasto* należy do sieci kolejowej.
+    *pewne miasto* ma pociąg do *pewne miasto*.
+    *pewne miasto* ma połączenie z *pewne miasto*.
+    *pewne miasto* jest niedostępne z Amsterdamu.
+
+baza wiedzy zawiera:
+    Amsterdam należy do sieci kolejowej.
+    Bruksela należy do sieci kolejowej.
+    Paryż należy do sieci kolejowej.
+    Lyon należy do sieci kolejowej.
+    Londyn należy do sieci kolejowej.
+    Amsterdam ma pociąg do Bruksela.
+    Bruksela ma pociąg do Amsterdam.
+    Bruksela ma pociąg do Paryż.
+    Paryż ma pociąg do Bruksela.
+    Paryż ma pociąg do Lyon.
+    Londyn ma pociąg do Paryż.
+
+    pewne miasto A ma połączenie z pewne miasto B
+        jeżeli A ma pociąg do B.
+
+    pewne miasto A ma połączenie z pewne miasto C
+        jeżeli A ma połączenie z pewne miasto B
+        i B ma pociąg do C.
+
+    pewne miasto A jest niedostępne z Amsterdamu
+        jeżeli A należy do sieci kolejowej
+        i nie jest prawdą że Amsterdam ma połączenie z A.
+
+zapytanie dostępne jest:
+    Amsterdam ma połączenie z które miasto.
+
+zapytanie niedostępne jest:
+    które miasto jest niedostępne z Amsterdamu.

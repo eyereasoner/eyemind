@@ -2,7 +2,7 @@ import { assert, cli, errorOf } from './helpers.js';
 import { checkProof, compileLe, explainLe, loadText, run, writeLe } from '../src/index.js';
 import { loadInputs } from '../src/formats.js';
 
-const demo = 'examples/mobiliteitsdossiers-le.le';
+const demo = 'examples/mobility-dossiers-nl.le';
 
 export const tests = {
   'Logisch Nederlands compiles Dutch syntax to the same kind of checked Logic Script program'() {
@@ -303,7 +303,7 @@ ex:cy ex:toestemming "ja" .`;
     const explained = cli(['--explain', demo]);
     assert.equal(explained.code, 0, explained.stderr);
     assert.match(explained.stdout, /oordeel onvolledig\n    omdat dossier-Milan mist voor EU-handicaptenkaart de score voor gebruik van vervoer/);
-    const checked = cli(['--check-proof', 'examples/proof/mobiliteitsdossiers-le.js', demo]);
+    const checked = cli(['--check-proof', 'examples/proof/mobility-dossiers-nl-le.js', demo]);
     assert.equal(checked.code, 0, checked.stderr);
     assert.match(checked.stdout, /verdict\('checked'\)/);
     assert.match(cli(['--to', 'le', 'examples/socrates.js']).stderr, /--to le writes the answers of a Logical English run/);

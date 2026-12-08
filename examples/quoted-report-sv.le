@@ -1,0 +1,27 @@
+% Regeln söker efter poängen i den citerade grafen. Det registrerade mätvärdet finns utanför citatet.
+% Utlåtandet checked bekräftar poängen 4 i den ursprungliga rapporten och poängen 6 utanför citatet.
+
+målspråket är: prolog.
+
+mallarna är:
+    *en rapport* citerar grafen *en graf*.
+    *en person* har den registrerade gångpoängen *en poäng*.
+    *en rapport* anger gångpoängen *en poäng* för *en person*.
+
+prefixen är:
+    ex är https://example.org/study/.
+
+RDF-egenskaperna är:
+    *en rapport* citerar grafen *en graf* är ex:quotes.
+    *en person* har den registrerade gångpoängen *en poäng* är ex:walkingScore.
+
+kunskapsbasen innehåller:
+    en rapport R anger gångpoängen en poäng N för en person P
+        om R citerar grafen en graf G
+        och G innehåller trippeln (P, ex:walkingScore, N).
+
+fråga rapport är:
+    vilken rapport anger gångpoängen 4 för ex:milan.
+
+fråga mesure är:
+    ex:milan har den registrerade gångpoängen vilken poäng.

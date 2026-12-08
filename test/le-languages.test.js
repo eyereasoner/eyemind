@@ -340,6 +340,105 @@ vraag w is: welk dossier volgt anna.`;
     }
   },
 
+  'an unsuffixed Scandinavian name remains distinct from a variable phrase'() {
+    const source = `målspråket är: prolog.
+mallarna är:
+    *en person* gillar *en person*.
+    *en person* är vänlig.
+kunskapsbasen test innehåller:
+    en person är vänlig om personen gillar Person.
+    Ada gillar Person.
+    Bob gillar Bob.
+fråga test är: vilken person är vänlig.`;
+    const loaded = compileLe([[source, 'suffix.le']]);
+    assert.equal(writeLe(run(loaded.program), loaded), '% fråga test\nAda är vänlig.\n');
+  },
+
+  'Danish and Greek accept the alternative knowledge base openers'() {
+    const documents = [
+      [`målsproget er: prolog.
+skabelonerne er: *en farve* er lys.
+videnbasen farver indeholder: Gul er lys.
+forespørgsel test er: hvilken farve er lys.`, '% forespørgsel test\nGul er lys.\n'],
+      [`η γλώσσα-στόχος είναι: prolog.
+τα πρότυπα είναι: *ένα χρώμα* είναι φωτεινό.
+η βάση γνώσεων χρώματα περιλαμβάνει: Κίτρινο είναι φωτεινό.
+ερώτημα δοκιμή είναι: ποιο χρώμα είναι φωτεινό.`, '% ερώτημα δοκιμή\nΚίτρινο είναι φωτεινό.\n'],
+    ];
+    for (const [source, expected] of documents) {
+      const loaded = compileLe([[source, 'colours.le']]);
+      assert.equal(writeLe(run(loaded.program), loaded), expected);
+    }
+  },
+
+  'German multiword questions introduce a variable'() {
+    const source = `die Zielsprache ist: prolog.
+Die Vorlagen sind: *eine Farbe* ist hell.
+Die Wissensbasis Licht enthält: Gelb ist hell.
+Abfrage Farbe ist: was für eine Farbe ist hell.`;
+    const loaded = compileLe([[source, 'question.le']]);
+    assert.equal(writeLe(run(loaded.program), loaded), '% Abfrage Farbe\nGelb ist hell.\n');
+  },
+
+  'a German template with am matches both forms of a date'() {
+    const source = `die Zielsprache ist: prolog.
+Die Vorlagen sind: *ein Kind* spielt am *Tag*.
+Die Wissensbasis Spiel enthält: Ben spielt am 02.03.2026.
+Abfrage Spiel ist: welches Kind spielt am 2026-03-02.`;
+    const loaded = compileLe([[source, 'date.le']]);
+    assert.equal(writeLe(run(loaded.program), loaded), '% Abfrage Spiel\nBen spielt am 2026-03-02.\n');
+  },
+
+  'Spanish can start the first condition with a variable named Y'() {
+    const source = `el lenguaje objetivo es: prolog.
+las plantillas son:
+    *una persona* está inscrita.
+    *una persona* participa.
+la base de conocimiento ejemplo incluye:
+    una persona Y participa si Y está inscrita.
+    Ada está inscrita.
+consulta q es: qué persona participa.`;
+    const loaded = compileLe([[source, 'condition.le']]);
+    assert.equal(writeLe(run(loaded.program), loaded), '% consulta q\nAda participa.\n');
+  },
+
+  'Portuguese answers keep contractions before fixed words'() {
+    const source = `a linguagem alvo é: prolog.
+os modelos são: *uma pessoa* gosta de *uma coisa*.
+a base de conhecimento exemplo inclui: Ada gosta do livro.
+consulta q é: quem gosta do livro.`;
+    const loaded = compileLe([[source, 'contractions.le']]);
+    assert.equal(writeLe(run(loaded.program), loaded), '% consulta q\nAda gosta do livro.\n');
+  },
+
+  'localized expected answers compare numbers inside lists'() {
+    const source = `a linguagem alvo é: prolog.
+os modelos são: *uma lista* é a série.
+a base de conhecimento exemplo inclui:
+cenário teste é:
+    [1250,5, 2,345] é a série.
+    série espera respostas ["[1.250,50, 2,35] é a série"].
+consulta série é: qual lista é a série.`;
+    const loaded = compileLe([[source, 'expectations.le']]);
+    assert.equal(writeLe(run(loaded.program), loaded), '% consulta série no cenário teste\n[1250,5, 2,345] é a série.\n');
+  },
+
+  'Portuguese list conditions share the Logic Script operations'() {
+    const source = `a linguagem alvo é: prolog.
+os modelos são: *uma lista* é a série.
+a base de conhecimento exemplo inclui:
+    uma lista L é a série
+        se [1, 2] seguida de [3, 4] dá uma lista A
+        e L é a inversão de A
+        e o comprimento de L é 4
+        e L tem 4 como primeiro elemento e uma lista T como resto.
+consulta série é: qual lista é a série.`;
+    const loaded = compileLe([[source, 'lists.le']]);
+    const result = run(loaded.program, { proof: true });
+    assert.equal(writeLe(result, loaded), '% consulta série\n[4, 3, 2, 1] é a série.\n');
+    assert.equal(checkProof(loaded.program, result.proof).valid, true);
+  },
+
   'an indefinite pronoun in each language introduces a variable and in a fact one witness'() {
     // The pronoun stands without a noun and commits to no gender: alguém gosta de gatos.
     const documents = [

@@ -1,0 +1,38 @@
+// Answers: each instance of a query() that holds.
+struct('le:answer', 'dostępne', 'Bruksela')
+struct('le:answer', 'dostępne', 'Amsterdam')
+struct('le:answer', 'dostępne', 'Paryż')
+struct('le:answer', 'dostępne', 'Lyon')
+struct('le:answer', 'niedostępne', 'Londyn')
+
+// Steps: each derived fact and what it rests on: the clause or control that
+// justifies it, the bindings and the goals it uses.
+step(struct('ma_połączenie_z', 'Amsterdam', 'Bruksela'), clause(12), {A: 'Amsterdam', B: 'Bruksela'}, [struct('ma_pociąg_do', 'Amsterdam', 'Bruksela')])
+step(struct('ma_połączenie_z', 'Bruksela', 'Amsterdam'), clause(12), {A: 'Bruksela', B: 'Amsterdam'}, [struct('ma_pociąg_do', 'Bruksela', 'Amsterdam')])
+step(struct('ma_połączenie_z', 'Bruksela', 'Paryż'), clause(12), {A: 'Bruksela', B: 'Paryż'}, [struct('ma_pociąg_do', 'Bruksela', 'Paryż')])
+step(struct('ma_połączenie_z', 'Paryż', 'Bruksela'), clause(12), {A: 'Paryż', B: 'Bruksela'}, [struct('ma_pociąg_do', 'Paryż', 'Bruksela')])
+step(struct('ma_połączenie_z', 'Paryż', 'Lyon'), clause(12), {A: 'Paryż', B: 'Lyon'}, [struct('ma_pociąg_do', 'Paryż', 'Lyon')])
+step(struct('ma_połączenie_z', 'Londyn', 'Paryż'), clause(12), {A: 'Londyn', B: 'Paryż'}, [struct('ma_pociąg_do', 'Londyn', 'Paryż')])
+step(struct('ma_połączenie_z', 'Amsterdam', 'Amsterdam'), clause(13), {A: 'Amsterdam', B: 'Bruksela', C: 'Amsterdam'}, [struct('ma_połączenie_z', 'Amsterdam', 'Bruksela'), struct('ma_pociąg_do', 'Bruksela', 'Amsterdam')])
+step(struct('ma_połączenie_z', 'Amsterdam', 'Paryż'), clause(13), {A: 'Amsterdam', B: 'Bruksela', C: 'Paryż'}, [struct('ma_połączenie_z', 'Amsterdam', 'Bruksela'), struct('ma_pociąg_do', 'Bruksela', 'Paryż')])
+step(struct('ma_połączenie_z', 'Bruksela', 'Bruksela'), clause(13), {A: 'Bruksela', B: 'Amsterdam', C: 'Bruksela'}, [struct('ma_połączenie_z', 'Bruksela', 'Amsterdam'), struct('ma_pociąg_do', 'Amsterdam', 'Bruksela')])
+step(struct('ma_połączenie_z', 'Bruksela', 'Lyon'), clause(13), {A: 'Bruksela', B: 'Paryż', C: 'Lyon'}, [struct('ma_połączenie_z', 'Bruksela', 'Paryż'), struct('ma_pociąg_do', 'Paryż', 'Lyon')])
+step(struct('ma_połączenie_z', 'Paryż', 'Amsterdam'), clause(13), {A: 'Paryż', B: 'Bruksela', C: 'Amsterdam'}, [struct('ma_połączenie_z', 'Paryż', 'Bruksela'), struct('ma_pociąg_do', 'Bruksela', 'Amsterdam')])
+step(struct('ma_połączenie_z', 'Paryż', 'Paryż'), clause(13), {A: 'Paryż', B: 'Bruksela', C: 'Paryż'}, [struct('ma_połączenie_z', 'Paryż', 'Bruksela'), struct('ma_pociąg_do', 'Bruksela', 'Paryż')])
+step(struct('ma_połączenie_z', 'Londyn', 'Bruksela'), clause(13), {A: 'Londyn', B: 'Paryż', C: 'Bruksela'}, [struct('ma_połączenie_z', 'Londyn', 'Paryż'), struct('ma_pociąg_do', 'Paryż', 'Bruksela')])
+step(struct('ma_połączenie_z', 'Londyn', 'Lyon'), clause(13), {A: 'Londyn', B: 'Paryż', C: 'Lyon'}, [struct('ma_połączenie_z', 'Londyn', 'Paryż'), struct('ma_pociąg_do', 'Paryż', 'Lyon')])
+step(struct('ma_połączenie_z', 'Amsterdam', 'Lyon'), clause(13), {A: 'Amsterdam', B: 'Paryż', C: 'Lyon'}, [struct('ma_połączenie_z', 'Amsterdam', 'Paryż'), struct('ma_pociąg_do', 'Paryż', 'Lyon')])
+step(struct('ma_połączenie_z', 'Londyn', 'Amsterdam'), clause(13), {A: 'Londyn', B: 'Bruksela', C: 'Amsterdam'}, [struct('ma_połączenie_z', 'Londyn', 'Bruksela'), struct('ma_pociąg_do', 'Bruksela', 'Amsterdam')])
+
+// Certificate: the derived facts and every answer of each call the questions make.
+derived(struct('ma_połączenie_z', A, B), [struct('ma_połączenie_z', 'Amsterdam', 'Bruksela'), struct('ma_połączenie_z', 'Bruksela', 'Amsterdam'), struct('ma_połączenie_z', 'Bruksela', 'Paryż'), struct('ma_połączenie_z', 'Paryż', 'Bruksela'), struct('ma_połączenie_z', 'Paryż', 'Lyon'), struct('ma_połączenie_z', 'Londyn', 'Paryż'), struct('ma_połączenie_z', 'Amsterdam', 'Amsterdam'), struct('ma_połączenie_z', 'Amsterdam', 'Paryż'), struct('ma_połączenie_z', 'Bruksela', 'Bruksela'), struct('ma_połączenie_z', 'Bruksela', 'Lyon'), struct('ma_połączenie_z', 'Paryż', 'Amsterdam'), struct('ma_połączenie_z', 'Paryż', 'Paryż'), struct('ma_połączenie_z', 'Londyn', 'Bruksela'), struct('ma_połączenie_z', 'Londyn', 'Lyon'), struct('ma_połączenie_z', 'Amsterdam', 'Lyon'), struct('ma_połączenie_z', 'Londyn', 'Amsterdam')])
+called(struct('le:answer', 'dostępne', A), [struct('le:answer', 'dostępne', 'Bruksela'), struct('le:answer', 'dostępne', 'Amsterdam'), struct('le:answer', 'dostępne', 'Paryż'), struct('le:answer', 'dostępne', 'Lyon')])
+called(struct('ma_połączenie_z', 'Amsterdam', B), [struct('ma_połączenie_z', 'Amsterdam', 'Bruksela'), struct('ma_połączenie_z', 'Amsterdam', 'Amsterdam'), struct('ma_połączenie_z', 'Amsterdam', 'Paryż'), struct('ma_połączenie_z', 'Amsterdam', 'Lyon')])
+called(struct('ma_połączenie_z', C, D), [struct('ma_połączenie_z', 'Amsterdam', 'Bruksela'), struct('ma_połączenie_z', 'Bruksela', 'Amsterdam'), struct('ma_połączenie_z', 'Bruksela', 'Paryż'), struct('ma_połączenie_z', 'Paryż', 'Bruksela'), struct('ma_połączenie_z', 'Paryż', 'Lyon'), struct('ma_połączenie_z', 'Londyn', 'Paryż'), struct('ma_połączenie_z', 'Amsterdam', 'Amsterdam'), struct('ma_połączenie_z', 'Amsterdam', 'Paryż'), struct('ma_połączenie_z', 'Bruksela', 'Bruksela'), struct('ma_połączenie_z', 'Bruksela', 'Lyon'), struct('ma_połączenie_z', 'Paryż', 'Amsterdam'), struct('ma_połączenie_z', 'Paryż', 'Paryż'), struct('ma_połączenie_z', 'Londyn', 'Bruksela'), struct('ma_połączenie_z', 'Londyn', 'Lyon'), struct('ma_połączenie_z', 'Amsterdam', 'Lyon'), struct('ma_połączenie_z', 'Londyn', 'Amsterdam')])
+called(struct('le:answer', 'niedostępne', E), [struct('le:answer', 'niedostępne', 'Londyn')])
+called(struct('jest_niedostępne_z_Amsterdamu', F), [struct('jest_niedostępne_z_Amsterdamu', 'Londyn')])
+called(struct('ma_połączenie_z', 'Amsterdam', 'Amsterdam'), [struct('ma_połączenie_z', 'Amsterdam', 'Amsterdam')])
+called(struct('ma_połączenie_z', 'Amsterdam', 'Bruksela'), [struct('ma_połączenie_z', 'Amsterdam', 'Bruksela')])
+called(struct('ma_połączenie_z', 'Amsterdam', 'Paryż'), [struct('ma_połączenie_z', 'Amsterdam', 'Paryż')])
+called(struct('ma_połączenie_z', 'Amsterdam', 'Lyon'), [struct('ma_połączenie_z', 'Amsterdam', 'Lyon')])
+called(struct('ma_połączenie_z', 'Amsterdam', 'Londyn'), [])

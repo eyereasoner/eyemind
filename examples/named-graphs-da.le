@@ -1,0 +1,15 @@
+% Den oprindelige rapport angiver 4, og rettelsen angiver 6. Skabelonen spørger efter person, score og grafnavn. Scoren 9 står i standardgrafen, som ikke har noget navn.
+
+målsproget er: prolog.
+
+skabelonerne er:
+    *en person* har gangscoren *en score* i grafen *en graf*.
+
+præfikserne er:
+    ex er https://example.org/study/.
+
+RDF-egenskaberne er:
+    *en person* har gangscoren *en score* i grafen *en graf* er ex:walkingScore.
+
+forespørgsel milan er:
+    ex:milan har gangscoren hvilken score i grafen hvilken graf.

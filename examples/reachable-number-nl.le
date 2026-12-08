@@ -1,0 +1,18 @@
+% Nul is bereikbaar en na elk bereikbaar getal volgt weer een bereikbaar getal. Is 3 bereikbaar?
+% De regel zoekt eerst een bereikbaar getal en telt daarna één op. Met --tabling stopt het zoeken zodra de vraag over 3 is beantwoord.
+% Tamaki & Sato (1986)
+
+de doeltaal is: prolog.
+
+de sjablonen zijn:
+    *een getal* is bereikbaar.
+
+de kennisbank bevat:
+    0 is bereikbaar.
+
+    een getal A is bereikbaar
+        als een getal B bereikbaar is
+        en A = B + 1.
+
+vraag drie is:
+    3 is bereikbaar.

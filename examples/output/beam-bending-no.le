@@ -1,0 +1,11 @@
+% spørring spenninger i scenario laster
+lett hylle har bøyespenningen 8333,333333333334 kPa.
+gulvbjelke har bøyespenningen 11250 kPa.
+overbelastet bjelke har bøyespenningen 22500 kPa.
+høyere bjelke har bøyespenningen 5000 kPa.
+
+% spørring vurderinger i scenario laster
+lett hylle får vurderingen innenfor grensen.
+gulvbjelke får vurderingen innenfor grensen.
+høyere bjelke får vurderingen innenfor grensen.
+overbelastet bjelke får vurderingen over grensen.

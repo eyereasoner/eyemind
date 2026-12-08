@@ -1,0 +1,15 @@
+% El informe original registra un 4 y la corrección, un 6. La plantilla pide la persona, la puntuación y el nombre del grafo. El 9 figura en el grafo predeterminado, que carece de nombre.
+
+el lenguaje objetivo es: prolog.
+
+las plantillas son:
+    *una persona* tiene la puntuación de marcha *una puntuación* en el grafo *un grafo*.
+
+los prefijos son:
+    ex es https://example.org/study/.
+
+las propiedades RDF son:
+    *una persona* tiene la puntuación de marcha *una puntuación* en el grafo *un grafo* es ex:walkingScore.
+
+consulta milan es:
+    ex:milan tiene la puntuación de marcha qué puntuación en el grafo qué grafo.

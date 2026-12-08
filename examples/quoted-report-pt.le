@@ -1,0 +1,27 @@
+% A regra procura a pontuação dentro do grafo citado. A medição registada está fora do grafo citado.
+% O veredicto checked confirma o 4 no relatório original e o 6 nos dados externos à citação.
+
+a linguagem alvo é: prolog.
+
+os modelos são:
+    *um relatório* cita o grafo *um grafo*.
+    *uma pessoa* tem a pontuação de marcha registada *uma pontuação*.
+    *um relatório* afirma que a pontuação de marcha é *uma pontuação* para *uma pessoa*.
+
+os prefixos são:
+    ex é https://example.org/study/.
+
+as propriedades RDF são:
+    *um relatório* cita o grafo *um grafo* é ex:quotes.
+    *uma pessoa* tem a pontuação de marcha registada *uma pontuação* é ex:walkingScore.
+
+a base de conhecimento inclui:
+    um relatório R afirma que a pontuação de marcha é uma pontuação N para uma pessoa P
+        se R cita o grafo um grafo G
+        e G contém o triplo (P, ex:walkingScore, N).
+
+consulta rapport é:
+    qual relatório afirma que a pontuação de marcha é 4 para ex:milan.
+
+consulta mesure é:
+    ex:milan tem a pontuação de marcha registada qual pontuação.

@@ -1,0 +1,27 @@
+% Reglen søger efter scoren i den citerede graf. Den registrerede måling står uden for citatet.
+% Resultatet checked bekræfter scoren 4 i den oprindelige rapport og scoren 6 uden for citatet.
+
+målsproget er: prolog.
+
+skabelonerne er:
+    *en rapport* citerer grafen *en graf*.
+    *en person* har den registrerede gangscore *en score*.
+    *en rapport* angiver gangscoren *en score* for *en person*.
+
+præfikserne er:
+    ex er https://example.org/study/.
+
+RDF-egenskaberne er:
+    *en rapport* citerer grafen *en graf* er ex:quotes.
+    *en person* har den registrerede gangscore *en score* er ex:walkingScore.
+
+vidensbasen indeholder:
+    en rapport R angiver gangscoren en score N for en person P
+        hvis R citerer grafen en graf G
+        og G indeholder triplen (P, ex:walkingScore, N).
+
+forespørgsel rapport er:
+    hvilken rapport angiver gangscoren 4 for ex:milan.
+
+forespørgsel mesure er:
+    ex:milan har den registrerede gangscore hvilken score.

@@ -1,0 +1,6 @@
+% spørring følger i scenario kjøringer
+hel syklus gir følgen [[0, 0, 1], [0, 1, 1], [0, 1, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]].
+vekslende klokke gir følgen [[0, 0, 1], [0, 0, 1], [0, 1, 1], [0, 1, 1], [0, 1, 0]].
+
+% spørring endringer i scenario kjøringer
+hel syklus endrer én bit per trinn.

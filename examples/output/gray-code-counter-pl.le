@@ -1,0 +1,6 @@
+% zapytanie sekwencje w scenariuszu przebiegi
+pełny cykl daje sekwencję [[0, 0, 1], [0, 1, 1], [0, 1, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]].
+przerywany zegar daje sekwencję [[0, 0, 1], [0, 0, 1], [0, 1, 1], [0, 1, 1], [0, 1, 0]].
+
+% zapytanie zmiany w scenariuszu przebiegi
+pełny cykl zmienia jeden bit w każdym kroku.

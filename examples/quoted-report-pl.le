@@ -1,0 +1,27 @@
+% Reguła szuka wyniku w cytowanym grafie. Zarejestrowany pomiar znajduje się poza cytatem.
+% Werdykt checked potwierdza wynik 4 w pierwotnym raporcie i wynik 6 w danych poza cytatem.
+
+językiem docelowym jest: prolog.
+
+szablony są:
+    *pewien raport* cytuje graf *pewien graf*.
+    *pewna osoba* ma zarejestrowany wynik chodu *pewien wynik*.
+    *pewien raport* podaje wynik chodu *pewien wynik* dla *pewna osoba*.
+
+prefiksy są:
+    ex jest https://example.org/study/.
+
+właściwości RDF są:
+    *pewien raport* cytuje graf *pewien graf* jest ex:quotes.
+    *pewna osoba* ma zarejestrowany wynik chodu *pewien wynik* jest ex:walkingScore.
+
+baza wiedzy zawiera:
+    pewien raport R podaje wynik chodu pewien wynik N dla pewna osoba P
+        jeżeli R cytuje graf pewien graf G
+        i G zawiera trójkę (P, ex:walkingScore, N).
+
+zapytanie rapport jest:
+    który raport podaje wynik chodu 4 dla ex:milan.
+
+zapytanie mesure jest:
+    ex:milan ma zarejestrowany wynik chodu jaki wynik.

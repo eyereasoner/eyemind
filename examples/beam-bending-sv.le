@@ -1,0 +1,57 @@
+% Det största momentet är P×L/4 och böjmotståndet för det rektangulära tvärsnittet är W×H²/6. Regeln beräknar spänningen i kPa och jämför bråket med gränsvärdet.
+% Utlåtandet checked bekräftar att bara lasten 10 000 N ger en spänning över 12 000 kPa. Jämförelsen använder exakt korsmultiplikation.
+
+målspråket är: prolog.
+
+mallarna är:
+    *en balk* spänner över *en längd* mm under *en last* N med bredden *en bredd* mm och höjden *en höjd* mm.
+    *en balk* har spänningsgränsen *ett gränsvärde* kPa.
+    *en balk* har täljaren *ett tal* och nämnaren *ett tal* för spänningen.
+    *en balk* har böjspänningen *ett tal* kPa.
+    *en balk* får omdömet *ett omdöme*.
+
+kunskapsbasen innehåller:
+    B har täljaren N och nämnaren D för spänningen
+        om B spänner över L mm under P N med bredden W mm och höjden H mm
+        och N = 1500 * P * L
+        och D = W * H * H
+        och D > 0.
+
+    B har böjspänningen S kPa
+        om B har täljaren N och nämnaren D för spänningen
+        och S = N / D.
+
+    B får omdömet "inom gränsen"
+        om B har spänningsgränsen L kPa
+        och B har täljaren N och nämnaren D för spänningen
+        och N <= L * D.
+
+    B får omdömet "över gränsen"
+        om B har spänningsgränsen L kPa
+        och B har täljaren N och nämnaren D för spänningen
+        och N > L * D.
+
+scenario laster är:
+    "lätt hylla" spänner över 800 mm under 1000 N med bredden 40 mm och höjden 60 mm.
+    "lätt hylla" har spänningsgränsen 12000 kPa.
+    "golvbalk" spänner över 3000 mm under 5000 N med bredden 50 mm och höjden 200 mm.
+    "golvbalk" har spänningsgränsen 12000 kPa.
+    "överlastad balk" spänner över 3000 mm under 10000 N med bredden 50 mm och höjden 200 mm.
+    "överlastad balk" har spänningsgränsen 12000 kPa.
+    "högre balk" spänner över 3000 mm under 5000 N med bredden 50 mm och höjden 300 mm.
+    "högre balk" har spänningsgränsen 12000 kPa.
+
+    spänningar förväntar sig svaren ["lätt hylla har böjspänningen 8333,333 kPa",
+        "golvbalk har böjspänningen 11250 kPa",
+        "överlastad balk har böjspänningen 22500 kPa",
+        "högre balk har böjspänningen 5000 kPa"].
+    omdömen förväntar sig svaren ["lätt hylla får omdömet inom gränsen",
+        "golvbalk får omdömet inom gränsen",
+        "överlastad balk får omdömet över gränsen",
+        "högre balk får omdömet inom gränsen"].
+
+fråga spänningar är:
+    vilken balk har böjspänningen vilket tal kPa.
+
+fråga omdömen är:
+    vilken balk får omdömet vilket omdöme.

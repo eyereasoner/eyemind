@@ -1,0 +1,38 @@
+// Answers: each instance of a query() that holds.
+struct('le:answer', 'nåbara', 'Bryssel')
+struct('le:answer', 'nåbara', 'Amsterdam')
+struct('le:answer', 'nåbara', 'Paris')
+struct('le:answer', 'nåbara', 'Lyon')
+struct('le:answer', 'onåbara', 'London')
+
+// Steps: each derived fact and what it rests on: the clause or control that
+// justifies it, the bindings and the goals it uses.
+step(struct('når', 'Amsterdam', 'Bryssel'), clause(12), {A: 'Amsterdam', B: 'Bryssel'}, [struct('har_ett_tåg_till', 'Amsterdam', 'Bryssel')])
+step(struct('når', 'Bryssel', 'Amsterdam'), clause(12), {A: 'Bryssel', B: 'Amsterdam'}, [struct('har_ett_tåg_till', 'Bryssel', 'Amsterdam')])
+step(struct('når', 'Bryssel', 'Paris'), clause(12), {A: 'Bryssel', B: 'Paris'}, [struct('har_ett_tåg_till', 'Bryssel', 'Paris')])
+step(struct('når', 'Paris', 'Bryssel'), clause(12), {A: 'Paris', B: 'Bryssel'}, [struct('har_ett_tåg_till', 'Paris', 'Bryssel')])
+step(struct('når', 'Paris', 'Lyon'), clause(12), {A: 'Paris', B: 'Lyon'}, [struct('har_ett_tåg_till', 'Paris', 'Lyon')])
+step(struct('når', 'London', 'Paris'), clause(12), {A: 'London', B: 'Paris'}, [struct('har_ett_tåg_till', 'London', 'Paris')])
+step(struct('når', 'Amsterdam', 'Amsterdam'), clause(13), {A: 'Amsterdam', B: 'Bryssel', C: 'Amsterdam'}, [struct('når', 'Amsterdam', 'Bryssel'), struct('har_ett_tåg_till', 'Bryssel', 'Amsterdam')])
+step(struct('når', 'Amsterdam', 'Paris'), clause(13), {A: 'Amsterdam', B: 'Bryssel', C: 'Paris'}, [struct('når', 'Amsterdam', 'Bryssel'), struct('har_ett_tåg_till', 'Bryssel', 'Paris')])
+step(struct('når', 'Bryssel', 'Bryssel'), clause(13), {A: 'Bryssel', B: 'Amsterdam', C: 'Bryssel'}, [struct('når', 'Bryssel', 'Amsterdam'), struct('har_ett_tåg_till', 'Amsterdam', 'Bryssel')])
+step(struct('når', 'Bryssel', 'Lyon'), clause(13), {A: 'Bryssel', B: 'Paris', C: 'Lyon'}, [struct('når', 'Bryssel', 'Paris'), struct('har_ett_tåg_till', 'Paris', 'Lyon')])
+step(struct('når', 'Paris', 'Amsterdam'), clause(13), {A: 'Paris', B: 'Bryssel', C: 'Amsterdam'}, [struct('når', 'Paris', 'Bryssel'), struct('har_ett_tåg_till', 'Bryssel', 'Amsterdam')])
+step(struct('når', 'Paris', 'Paris'), clause(13), {A: 'Paris', B: 'Bryssel', C: 'Paris'}, [struct('når', 'Paris', 'Bryssel'), struct('har_ett_tåg_till', 'Bryssel', 'Paris')])
+step(struct('når', 'London', 'Bryssel'), clause(13), {A: 'London', B: 'Paris', C: 'Bryssel'}, [struct('når', 'London', 'Paris'), struct('har_ett_tåg_till', 'Paris', 'Bryssel')])
+step(struct('når', 'London', 'Lyon'), clause(13), {A: 'London', B: 'Paris', C: 'Lyon'}, [struct('når', 'London', 'Paris'), struct('har_ett_tåg_till', 'Paris', 'Lyon')])
+step(struct('når', 'Amsterdam', 'Lyon'), clause(13), {A: 'Amsterdam', B: 'Paris', C: 'Lyon'}, [struct('når', 'Amsterdam', 'Paris'), struct('har_ett_tåg_till', 'Paris', 'Lyon')])
+step(struct('når', 'London', 'Amsterdam'), clause(13), {A: 'London', B: 'Bryssel', C: 'Amsterdam'}, [struct('når', 'London', 'Bryssel'), struct('har_ett_tåg_till', 'Bryssel', 'Amsterdam')])
+
+// Certificate: the derived facts and every answer of each call the questions make.
+derived(struct('når', A, B), [struct('når', 'Amsterdam', 'Bryssel'), struct('når', 'Bryssel', 'Amsterdam'), struct('når', 'Bryssel', 'Paris'), struct('når', 'Paris', 'Bryssel'), struct('når', 'Paris', 'Lyon'), struct('når', 'London', 'Paris'), struct('når', 'Amsterdam', 'Amsterdam'), struct('når', 'Amsterdam', 'Paris'), struct('når', 'Bryssel', 'Bryssel'), struct('når', 'Bryssel', 'Lyon'), struct('når', 'Paris', 'Amsterdam'), struct('når', 'Paris', 'Paris'), struct('når', 'London', 'Bryssel'), struct('når', 'London', 'Lyon'), struct('når', 'Amsterdam', 'Lyon'), struct('når', 'London', 'Amsterdam')])
+called(struct('le:answer', 'nåbara', A), [struct('le:answer', 'nåbara', 'Bryssel'), struct('le:answer', 'nåbara', 'Amsterdam'), struct('le:answer', 'nåbara', 'Paris'), struct('le:answer', 'nåbara', 'Lyon')])
+called(struct('når', 'Amsterdam', B), [struct('når', 'Amsterdam', 'Bryssel'), struct('når', 'Amsterdam', 'Amsterdam'), struct('når', 'Amsterdam', 'Paris'), struct('når', 'Amsterdam', 'Lyon')])
+called(struct('når', C, D), [struct('når', 'Amsterdam', 'Bryssel'), struct('når', 'Bryssel', 'Amsterdam'), struct('når', 'Bryssel', 'Paris'), struct('når', 'Paris', 'Bryssel'), struct('når', 'Paris', 'Lyon'), struct('når', 'London', 'Paris'), struct('når', 'Amsterdam', 'Amsterdam'), struct('når', 'Amsterdam', 'Paris'), struct('når', 'Bryssel', 'Bryssel'), struct('når', 'Bryssel', 'Lyon'), struct('når', 'Paris', 'Amsterdam'), struct('når', 'Paris', 'Paris'), struct('når', 'London', 'Bryssel'), struct('når', 'London', 'Lyon'), struct('når', 'Amsterdam', 'Lyon'), struct('når', 'London', 'Amsterdam')])
+called(struct('le:answer', 'onåbara', E), [struct('le:answer', 'onåbara', 'London')])
+called(struct('går_inte_att_nå_från_Amsterdam', F), [struct('går_inte_att_nå_från_Amsterdam', 'London')])
+called(struct('når', 'Amsterdam', 'Amsterdam'), [struct('når', 'Amsterdam', 'Amsterdam')])
+called(struct('når', 'Amsterdam', 'Bryssel'), [struct('når', 'Amsterdam', 'Bryssel')])
+called(struct('når', 'Amsterdam', 'Paris'), [struct('når', 'Amsterdam', 'Paris')])
+called(struct('når', 'Amsterdam', 'Lyon'), [struct('når', 'Amsterdam', 'Lyon')])
+called(struct('når', 'Amsterdam', 'London'), [])

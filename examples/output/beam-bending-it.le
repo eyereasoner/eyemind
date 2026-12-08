@@ -1,0 +1,11 @@
+% interrogazione tensioni nello scenario carichi
+mensola leggera ha una tensione di flessione di 8333,333333333334 kPa.
+trave del solaio ha una tensione di flessione di 11250 kPa.
+trave sovraccarica ha una tensione di flessione di 22500 kPa.
+trave più alta ha una tensione di flessione di 5000 kPa.
+
+% interrogazione verdetti nello scenario carichi
+mensola leggera riceve il verdetto entro il limite.
+trave del solaio riceve il verdetto entro il limite.
+trave più alta riceve il verdetto entro il limite.
+trave sovraccarica riceve il verdetto oltre il limite.

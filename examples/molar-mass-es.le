@@ -1,0 +1,87 @@
+% Sumamos el producto de la masa atómica por la cantidad de átomos de cada elemento. La división entera da el aporte de un elemento en partes por mil.
+% El veredicto checked confirma que el agua tiene una masa molar de 18 015 mg por mol, con 888 partes por mil de oxígeno. La glucosa es el compuesto más pesado de la muestra.
+% IUPAC
+
+el lenguaje objetivo es: prolog.
+
+las plantillas son:
+    *un elemento* tiene una masa atómica de *un número* mg por mol.
+    *un compuesto* contiene *un número* átomos del elemento *un elemento*.
+    la masa molar de *un compuesto* es *un número* mg por mol.
+    *un elemento* representa *un número* por mil de la masa de *un compuesto*.
+    *un compuesto* tiene menor masa molar que *un compuesto*.
+    el compuesto más pesado tiene masa molar *un número* mg por mol.
+    *un compuesto* es el compuesto más pesado.
+
+la base de conocimiento incluye:
+    la masa molar de un compuesto X es un número M mg por mol
+        si X contiene un número A átomos del elemento un elemento B
+        y M es la suma de cada término C tal que
+            X contiene N átomos del elemento E
+            y E tiene una masa atómica de un número W mg por mol
+            y C = N * W.
+
+    un elemento E representa un número F por mil de la masa de un compuesto X
+        si X contiene un número N átomos del elemento E
+        y E tiene una masa atómica de un número W mg por mol
+        y la masa molar de X es un número M mg por mol
+        y F = 1000 * N * W // M.
+
+    un compuesto X tiene menor masa molar que un compuesto Z
+        si la masa molar de X es un número A mg por mol
+        y la masa molar de Z es un número B mg por mol
+        y A < B.
+
+    el compuesto más pesado tiene masa molar un número M mg por mol
+        si M es el máximo de cada masa N tal que
+            la masa molar de un compuesto X es N mg por mol.
+
+    un compuesto X es el compuesto más pesado
+        si el compuesto más pesado tiene masa molar un número M mg por mol
+        y la masa molar de X es M mg por mol.
+
+escenario laboratorio es:
+    "hidrógeno" tiene una masa atómica de 1008 mg por mol.
+    "carbono" tiene una masa atómica de 12011 mg por mol.
+    "nitrógeno" tiene una masa atómica de 14007 mg por mol.
+    "oxígeno" tiene una masa atómica de 15999 mg por mol.
+    "sodio" tiene una masa atómica de 22990 mg por mol.
+    "cloro" tiene una masa atómica de 35453 mg por mol.
+    "agua" contiene 2 átomos del elemento "hidrógeno".
+    "agua" contiene 1 átomos del elemento "oxígeno".
+    "dióxido de carbono" contiene 1 átomos del elemento "carbono".
+    "dióxido de carbono" contiene 2 átomos del elemento "oxígeno".
+    "metano" contiene 1 átomos del elemento "carbono".
+    "metano" contiene 4 átomos del elemento "hidrógeno".
+    "amoníaco" contiene 1 átomos del elemento "nitrógeno".
+    "amoníaco" contiene 3 átomos del elemento "hidrógeno".
+    "cloruro de sodio" contiene 1 átomos del elemento "sodio".
+    "cloruro de sodio" contiene 1 átomos del elemento "cloro".
+    "glucosa" contiene 6 átomos del elemento "carbono".
+    "glucosa" contiene 12 átomos del elemento "hidrógeno".
+    "glucosa" contiene 6 átomos del elemento "oxígeno".
+
+    masas espera respuestas ["la masa molar de agua es 18015 mg por mol",
+        "la masa molar de dióxido de carbono es 44009 mg por mol",
+        "la masa molar de metano es 16043 mg por mol",
+        "la masa molar de amoníaco es 17031 mg por mol",
+        "la masa molar de cloruro de sodio es 58443 mg por mol",
+        "la masa molar de glucosa es 180156 mg por mol"].
+    oxígeno espera respuestas ["oxígeno representa 888 por mil de la masa de agua",
+        "oxígeno representa 727 por mil de la masa de dióxido de carbono",
+        "oxígeno representa 532 por mil de la masa de glucosa"].
+    más-pesado espera respuestas ["glucosa es el compuesto más pesado"].
+    más-ligeros espera respuestas ["metano tiene menor masa molar que agua",
+        "amoníaco tiene menor masa molar que agua"].
+
+consulta masas es:
+    la masa molar de qué compuesto es qué número mg por mol.
+
+consulta oxígeno es:
+    oxígeno representa qué número por mil de la masa de qué compuesto.
+
+consulta más-pesado es:
+    qué compuesto es el compuesto más pesado.
+
+consulta más-ligeros es:
+    qué compuesto tiene menor masa molar que agua.

@@ -5,20 +5,24 @@ import { GROUND, bubble, character, writeFrame } from '../../tools/cartoon.js';
 
 const OUT = fileURLToPath(new URL('../../assets/guides/logical-english/', import.meta.url));
 
-// Quill writes one conclusion in the seven languages; Mind runs them all.
+// Quill writes the conclusion in all twelve languages.
 const slips = [['Socrates is mortal.', 'paperf'], ['Socrates is sterfelijk.', 'mintf'], ['Sócrates é mortal.', 'peachf'],
-  ['Sócrates es mortal.', 'skyf'], ['Socrate est mortel.', 'hif'], ['Socrate è mortale.', 'mintf'], ['Sokrates ist sterblich.', 'peachf']];
+  ['Sócrates es mortal.', 'skyf'], ['Socrate est mortel.', 'hif'], ['Socrate è mortale.', 'mintf'],
+  ['Sokrates ist sterblich.', 'peachf'], ['Sokrates är dödlig.', 'paperf'], ['Sokrates er dødelig.', 'skyf'],
+  ['Sokrates er dødelig.', 'hif'], ['Ο Σωκράτης είναι θνητός.', 'mintf'], ['Sokrates jest śmiertelny.', 'peachf']];
 writeFrame(OUT, '01-languages.svg', {
-  title: 'Quill holds seven slips that say Socrates is mortal in English, Dutch, Portuguese, Spanish, French, Italian and German, and says: seven ways to say it. An arrow leads to Mind, who says: one program, one proof.',
+  title: 'Quill shows twelve slips that say Socrates is mortal. Mind checks the proofs.',
   cast: ['quill', 'mind'],
   body: GROUND + character('quill', 10, 70) +
-    slips.map(([text, cls], i) =>
-      `        <rect class="${cls}" x="${150 + i * 4}" y="${78 + i * 21}" width="196" height="23" rx="3"/>` +
-      `<text class="mono" x="${160 + i * 4}" y="${94 + i * 21}" font-size="12">${text}</text>\n`).join('') +
-    '        <path class="ln" d="M366 160 L412 160 M400 150 L412 160 L400 170"/>\n' +
-    character('mind', 430, 70) +
-    bubble({ x: 20, y: 14, w: 230, h: 56, tx: 80, lines: ['Seven ways', 'to say it.'] }) +
-    bubble({ x: 380, y: 14, w: 250, h: 56, tx: 500, lines: ['One program,', 'one proof.'] }),
+    slips.map(([text, cls], i) => {
+      const x = 132 + Math.floor(i / 6) * 195;
+      const y = 78 + i % 6 * 24;
+      return `        <rect class="${cls}" x="${x}" y="${y}" width="184" height="21" rx="3"/>` +
+        `<text class="mono" x="${x + 8}" y="${y + 14}" font-size="11">${text}</text>\n`;
+    }).join('') +
+    character('mind', 520, 70) +
+    bubble({ x: 20, y: 14, w: 230, h: 56, tx: 80, lines: ['Twelve ways', 'to say it.'] }) +
+    bubble({ x: 380, y: 14, w: 250, h: 56, tx: 565, lines: ['Same reasoning,', 'checked proofs.'] }),
 });
 
 // Mind explains a French answer from its proof; Checker has checked it.

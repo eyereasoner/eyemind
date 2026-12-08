@@ -1,0 +1,36 @@
+# Badges de visiteurs
+
+[Programme](https://github.com/eyereasoner/eyemind/blob/main/examples/registration-badges-fr.le) · [Réponses](https://github.com/eyereasoner/eyemind/blob/main/examples/output/registration-badges-fr.le) · [Preuve](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/registration-badges-fr-le.js) · [Rapport de vérification](https://github.com/eyereasoner/eyemind/blob/main/examples/check/registration-badges-fr-le.js) · [Éditeur](https://eyereasoner.github.io/eyemind/playground/#example=registration-badges-fr-le)
+
+[Toutes les versions linguistiques](https://eyereasoner.github.io/eyemind/examples/deck/registration-badges-en-le)
+
+## La question
+
+Quel badge reçoit chaque visiteur inscrit ? Qui porte le badge de Bob ?
+
+## Contexte historique
+
+Dans la skolémisation, un témoin d’existence dépend de valeurs choisies auparavant. Ici, le nom du visiteur détermine son badge. [Source historique](https://en.wikipedia.org/wiki/Skolem_normal_form)
+
+## Ce que nous indiquons à eyemind
+
+Alice et Bob figurent au registre. La règle associe à chacun une liste qui contient l’étiquette badge et son nom.
+
+## Ce qu’eyemind conclut
+
+```text
+Alice porte le badge [badge, Alice].
+Bob porte le badge [badge, Bob].
+Bob porte le badge [badge, Bob].
+```
+
+## Ce que la preuve établit
+
+Le verdict **checked** confirme les deux badges et retrouve Bob à partir du sien. Alice ne porte aucun badge bleu.
+
+## Essayez
+
+```sh
+node bin/eyemind.js examples/registration-badges-fr.le
+node bin/eyemind.js --check-proof examples/proof/registration-badges-fr-le.js examples/registration-badges-fr.le
+```

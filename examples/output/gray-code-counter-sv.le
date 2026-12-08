@@ -1,0 +1,6 @@
+% fråga följder i scenariot körningar
+hel cykel ger följden [[0, 0, 1], [0, 1, 1], [0, 1, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]].
+växlande klocka ger följden [[0, 0, 1], [0, 0, 1], [0, 1, 1], [0, 1, 1], [0, 1, 0]].
+
+% fråga ändringar i scenariot körningar
+hel cykel ändrar en bit per steg.

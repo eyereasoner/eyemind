@@ -1,0 +1,51 @@
+% Grøn indebærer rar eller nydelig. Blå og nydelig indebærer smuk, en egenskab som en bil ikke kan have.
+% Resultatet checked bekræfter, at først blå og dernæst nydelig udelukkes. Grøn og rar er tilbage.
+% Gerhard Gentzen (1935)
+
+målsproget er: prolog.
+
+skabelonerne er:
+    *en ting* er en bil.
+    *en ting* har egenskaben *en egenskab*.
+    *en ting* har egenskaben *en egenskab* eller *en egenskab*.
+    *en egenskab* implicerer *en egenskab*.
+    *en egenskab* implicerer *en egenskab* eller *en egenskab*.
+    *en ting* udelukker egenskaben *en egenskab*.
+    *en ting* er rar.
+
+vidensbasen indeholder:
+    Boblen er en bil.
+    grøn implicerer rar eller nydelig.
+    nydelig implicerer smuk.
+    blå implicerer smuk.
+
+    en ting X har egenskaben grøn eller blå
+        hvis X er en bil.
+
+    en ting X udelukker egenskaben smuk
+        hvis X er en bil.
+
+    en ting X udelukker egenskaben en egenskab Y
+        hvis Y implicerer en egenskab Z
+        og X udelukker egenskaben Z.
+
+    en ting X har egenskaben en egenskab Y
+        hvis X har egenskaben Y eller en egenskab Z
+        og X udelukker egenskaben Z.
+
+    en ting X har egenskaben en egenskab Y
+        hvis X har egenskaben en egenskab Z eller Y
+        og X udelukker egenskaben Z.
+
+    en ting X har egenskaben en egenskab Y eller en egenskab Z
+        hvis X har egenskaben en egenskab W
+        og W implicerer Y eller Z.
+
+    en ting X er rar
+        hvis X har egenskaben rar.
+
+forespørgsel rar er:
+    Boblen er rar.
+
+forespørgsel egenskab er:
+    Boblen har egenskaben hvilken egenskab.

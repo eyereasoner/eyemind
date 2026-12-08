@@ -1,7 +1,7 @@
 // The declared languages of .le documents. The vocabulary follows Logical
 // English 2's program syntax, as documented in its language guide.
 const names = { pt: 'Português Lógico', es: 'Español Lógico', fr: 'Français Logique', it: 'Italiano Logico', de: 'Logisches Deutsch',
-  sv: 'Svenska Logiskt', da: 'Dansk Logisk', no: 'Norsk Logisk', el: 'Λογικά Ελληνικά', pl: 'Logiczny Polski' };
+  sv: 'Logisk svenska', da: 'Logisk dansk', no: 'Logisk norsk', el: 'Λογικά Ελληνικά', pl: 'Logiczny Polski' };
 
 // Each row is Portuguese, Spanish, French, Italian, German, Swedish, Danish,
 // Norwegian, Greek and Polish. A bar gives alternate phrases in the same language.
@@ -108,6 +108,21 @@ const templates = [
   ["minimum", "o mínimo de {1} e {2} é {3}", "el mínimo de {1} y {2} es {3}", "le minimum de {1} et {2} est {3}", "il minimo di {1} e {2} è {3}", "das Minimum von {1} und {2} ist {3}", "minimum av {1} och {2} är {3}|det minsta av {1} och {2} är {3}", "minimum af {1} og {2} er {3}|minimummet af {1} og {2} er {3}", "minimum av {1} og {2} er {3}|minimumet av {1} og {2} er {3}", "το ελάχιστο μεταξύ {1} και {2} είναι {3}", "minimum z {1} i {2} wynosi {3}|minimum z {1} i {2} jest {3}"],
   ["maximum", "o máximo de {1} e {2} é {3}", "el máximo de {1} y {2} es {3}", "le maximum de {1} et {2} est {3}", "il massimo di {1} e {2} è {3}", "das Maximum von {1} und {2} ist {3}", "maximum av {1} och {2} är {3}|det största av {1} och {2} är {3}", "maksimum af {1} og {2} er {3}|maksimummet af {1} og {2} er {3}", "maksimum av {1} og {2} er {3}|maksimumet av {1} og {2} er {3}", "το μέγιστο μεταξύ {1} και {2} είναι {3}", "maksimum z {1} i {2} wynosi {3}|maksimum z {1} i {2} jest {3}"],
   ["admissible", "{1} é admissível segundo {2}|{1} é admissível sob {2}", "{1} es admisible según {2}|{1} es admisible bajo {2}", "{1} est admissible selon {2}|{1} est recevable selon {2}", "{1} è ammissibile secondo {2}|{1} è ammissibile per {2}", "{1} ist zulässig nach {2}|{1} ist zulässig gemäß {2}", "{1} är tillåtlig enligt {2}|{1} är tillåtligt enligt {2}|{1} är tillåten enligt {2}", "{1} er tilladt i henhold til {2}|{1} er tilladt efter {2}", "{1} er tillatt etter {2}|{1} er tillatt i henhold til {2}|{1} er tillatt ifølge {2}", "{1} είναι παραδεκτό σύμφωνα με {2}|{1} είναι παραδεκτός σύμφωνα με {2}|{1} είναι παραδεκτή σύμφωνα με {2}", "{1} jest dopuszczalny według {2}|{1} jest dopuszczalna według {2}|{1} jest dopuszczalne według {2}|{1} jest dopuszczalny na podstawie {2}"],
+  ['length', 'o comprimento de {1} é {2}', 'la longitud de {1} es {2}', 'la longueur de {1} est {2}', 'la lunghezza di {1} è {2}', 'die Länge von {1} ist {2}',
+    'längden på {1} är {2}', 'længden af {1} er {2}', 'lengden på {1} er {2}', 'το μήκος της λίστας {1} είναι {2}', 'długość {1} wynosi {2}'],
+  ['reverse', '{1} é a inversão de {2}', '{1} es la lista inversa de {2}', '{1} est l’inverse de {2}', '{1} è la lista inversa di {2}', '{1} ist die Umkehrung von {2}',
+    '{1} är omvändningen av {2}', '{1} er den omvendte liste af {2}', '{1} er den omvendte listen av {2}', '{1} είναι η αντίστροφη λίστα της {2}', '{1} jest odwróceniem {2}'],
+  ['append', '{1} seguida de {2} dá {3}', '{1} seguida de {2} da {3}', '{1} suivie de {2} donne {3}', '{1} seguita da {2} dà {3}', '{1} gefolgt von {2} ergibt {3}',
+    '{1} följd av {2} ger {3}', '{1} efterfulgt af {2} giver {3}', '{1} etterfulgt av {2} gir {3}', '{1} ακολουθούμενη από {2} δίνει {3}', '{1} połączona z {2} daje {3}'],
+  ['headTail', '{1} tem {2} como primeiro elemento e {3} como resto', '{1} tiene {2} como primer elemento y {3} como resto',
+    '{1} a pour premier élément {2} et pour reste {3}', '{1} ha {2} come primo elemento e {3} come resto',
+    '{1} hat {2} als erstes Element und {3} als Rest', '{1} har {2} som första element och {3} som resten',
+    '{1} har {2} som første element og {3} som resten', '{1} har {2} som første element og {3} som resten',
+    '{1} έχει πρώτο στοιχείο {2} και υπόλοιπο {3}', '{1} ma pierwszy element {2} i resztę {3}'],
+  ['graphContains', '{1} contém o triplo ({2}, {3}, {4})', '{1} contiene la tripleta ({2}, {3}, {4})', '{1} contient le triplet ({2}, {3}, {4})',
+    '{1} contiene la tripla ({2}, {3}, {4})', '{1} enthält das Tripel ({2}, {3}, {4})',
+    '{1} innehåller trippeln ({2}, {3}, {4})', '{1} indeholder triplen ({2}, {3}, {4})', '{1} inneholder trippelen ({2}, {3}, {4})',
+    '{1} περιέχει την τριάδα ({2}, {3}, {4})', '{1} zawiera trójkę ({2}, {3}, {4})'],
 ];
 
 const elisions = { fr: /^(?:l|d|qu|n|s|j|c|m|t)['’](?=\p{L})/iu, it: /^(?:l|d|un|dell|all|dall|nell|sull)['’](?=\p{L})/iu };
@@ -132,7 +147,7 @@ export const leLanguages = Object.fromEntries(Object.entries(names).map(([code, 
   const articles = words.articles.flat().filter((word) => !definite.includes(word)).concat(code === 'it' ? ["un'"] : []);
   const introducing = new Set([...articles, ...words.each.flat(), ...words.which.filter((form) => form.length === 1).flat()]);
   const questions = ['which', 'who', 'what', 'when', 'where'].flatMap((key) => words[key].filter((form) => form.length === 1).flat());
-  const builtins = templates.flatMap(([op, ...forms]) => forms[i].split('|').map((form) => [op, form.replace(/\{[123]\}/g, '*x*')]));
+  const builtins = templates.flatMap(([op, ...forms]) => forms[i].split('|').map((form) => [op, form.replace(/\{[1-4]\}/g, '*x*')]));
   const groups = [['all', 'and'], ['atLeastOne', 'or'], ['any', 'or'], ['either', 'or']]
     .flatMap(([key, op]) => words[key].map((form) => [form, op]));
   return [code, { code, name, phrases, words, definite, articles, introducing, questions, builtins, groups, elision,

@@ -1,0 +1,57 @@
+% Det største moment er P×L/4, og modstandsmomentet for det rektangulære tværsnit er W×H²/6. Reglen beregner spændingen i kPa og sammenligner brøken med grænsen.
+% Resultatet checked bekræfter, at kun lasten 10 000 N giver en spænding over 12 000 kPa. Sammenligningen bruger eksakt krydsmultiplikation.
+
+målsproget er: prolog.
+
+skabelonerne er:
+    *en bjælke* spænder over *en længde* mm under *en last* N med bredden *en bredde* mm og højden *en højde* mm.
+    *en bjælke* har spændingsgrænsen *en grænse* kPa.
+    *en bjælke* har tælleren *et tal* og nævneren *et tal* for spændingen.
+    *en bjælke* har bøjespændingen *et tal* kPa.
+    *en bjælke* får vurderingen *en vurdering*.
+
+vidensbasen indeholder:
+    B har tælleren N og nævneren D for spændingen
+        hvis B spænder over L mm under P N med bredden W mm og højden H mm
+        og N = 1500 * P * L
+        og D = W * H * H
+        og D > 0.
+
+    B har bøjespændingen S kPa
+        hvis B har tælleren N og nævneren D for spændingen
+        og S = N / D.
+
+    B får vurderingen "inden for grænsen"
+        hvis B har spændingsgrænsen L kPa
+        og B har tælleren N og nævneren D for spændingen
+        og N <= L * D.
+
+    B får vurderingen "over grænsen"
+        hvis B har spændingsgrænsen L kPa
+        og B har tælleren N og nævneren D for spændingen
+        og N > L * D.
+
+scenarie laster er:
+    "let hylde" spænder over 800 mm under 1000 N med bredden 40 mm og højden 60 mm.
+    "let hylde" har spændingsgrænsen 12000 kPa.
+    "gulvbjælke" spænder over 3000 mm under 5000 N med bredden 50 mm og højden 200 mm.
+    "gulvbjælke" har spændingsgrænsen 12000 kPa.
+    "overbelastet bjælke" spænder over 3000 mm under 10000 N med bredden 50 mm og højden 200 mm.
+    "overbelastet bjælke" har spændingsgrænsen 12000 kPa.
+    "højere bjælke" spænder over 3000 mm under 5000 N med bredden 50 mm og højden 300 mm.
+    "højere bjælke" har spændingsgrænsen 12000 kPa.
+
+    spændinger forventer svarene ["let hylde har bøjespændingen 8333,333 kPa",
+        "gulvbjælke har bøjespændingen 11250 kPa",
+        "overbelastet bjælke har bøjespændingen 22500 kPa",
+        "højere bjælke har bøjespændingen 5000 kPa"].
+    vurderinger forventer svarene ["let hylde får vurderingen inden for grænsen",
+        "gulvbjælke får vurderingen inden for grænsen",
+        "overbelastet bjælke får vurderingen over grænsen",
+        "højere bjælke får vurderingen inden for grænsen"].
+
+forespørgsel spændinger er:
+    hvilken bjælke har bøjespændingen hvilket tal kPa.
+
+forespørgsel vurderinger er:
+    hvilken bjælke får vurderingen hvilken vurdering.

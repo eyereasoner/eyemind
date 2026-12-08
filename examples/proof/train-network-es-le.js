@@ -1,0 +1,38 @@
+// Answers: each instance of a query() that holds.
+struct('le:answer', 'alcanzables', 'Bruselas')
+struct('le:answer', 'alcanzables', 'Ámsterdam')
+struct('le:answer', 'alcanzables', 'París')
+struct('le:answer', 'alcanzables', 'Lyon')
+struct('le:answer', 'inaccesibles', 'Londres')
+
+// Steps: each derived fact and what it rests on: the clause or control that
+// justifies it, the bindings and the goals it uses.
+step(alcanza('Ámsterdam', 'Bruselas'), clause(12), {A: 'Ámsterdam', B: 'Bruselas'}, [tiene_un_tren_hacia('Ámsterdam', 'Bruselas')])
+step(alcanza('Bruselas', 'Ámsterdam'), clause(12), {A: 'Bruselas', B: 'Ámsterdam'}, [tiene_un_tren_hacia('Bruselas', 'Ámsterdam')])
+step(alcanza('Bruselas', 'París'), clause(12), {A: 'Bruselas', B: 'París'}, [tiene_un_tren_hacia('Bruselas', 'París')])
+step(alcanza('París', 'Bruselas'), clause(12), {A: 'París', B: 'Bruselas'}, [tiene_un_tren_hacia('París', 'Bruselas')])
+step(alcanza('París', 'Lyon'), clause(12), {A: 'París', B: 'Lyon'}, [tiene_un_tren_hacia('París', 'Lyon')])
+step(alcanza('Londres', 'París'), clause(12), {A: 'Londres', B: 'París'}, [tiene_un_tren_hacia('Londres', 'París')])
+step(alcanza('Ámsterdam', 'Ámsterdam'), clause(13), {A: 'Ámsterdam', B: 'Bruselas', C: 'Ámsterdam'}, [alcanza('Ámsterdam', 'Bruselas'), tiene_un_tren_hacia('Bruselas', 'Ámsterdam')])
+step(alcanza('Ámsterdam', 'París'), clause(13), {A: 'Ámsterdam', B: 'Bruselas', C: 'París'}, [alcanza('Ámsterdam', 'Bruselas'), tiene_un_tren_hacia('Bruselas', 'París')])
+step(alcanza('Bruselas', 'Bruselas'), clause(13), {A: 'Bruselas', B: 'Ámsterdam', C: 'Bruselas'}, [alcanza('Bruselas', 'Ámsterdam'), tiene_un_tren_hacia('Ámsterdam', 'Bruselas')])
+step(alcanza('Bruselas', 'Lyon'), clause(13), {A: 'Bruselas', B: 'París', C: 'Lyon'}, [alcanza('Bruselas', 'París'), tiene_un_tren_hacia('París', 'Lyon')])
+step(alcanza('París', 'Ámsterdam'), clause(13), {A: 'París', B: 'Bruselas', C: 'Ámsterdam'}, [alcanza('París', 'Bruselas'), tiene_un_tren_hacia('Bruselas', 'Ámsterdam')])
+step(alcanza('París', 'París'), clause(13), {A: 'París', B: 'Bruselas', C: 'París'}, [alcanza('París', 'Bruselas'), tiene_un_tren_hacia('Bruselas', 'París')])
+step(alcanza('Londres', 'Bruselas'), clause(13), {A: 'Londres', B: 'París', C: 'Bruselas'}, [alcanza('Londres', 'París'), tiene_un_tren_hacia('París', 'Bruselas')])
+step(alcanza('Londres', 'Lyon'), clause(13), {A: 'Londres', B: 'París', C: 'Lyon'}, [alcanza('Londres', 'París'), tiene_un_tren_hacia('París', 'Lyon')])
+step(alcanza('Ámsterdam', 'Lyon'), clause(13), {A: 'Ámsterdam', B: 'París', C: 'Lyon'}, [alcanza('Ámsterdam', 'París'), tiene_un_tren_hacia('París', 'Lyon')])
+step(alcanza('Londres', 'Ámsterdam'), clause(13), {A: 'Londres', B: 'Bruselas', C: 'Ámsterdam'}, [alcanza('Londres', 'Bruselas'), tiene_un_tren_hacia('Bruselas', 'Ámsterdam')])
+
+// Certificate: the derived facts and every answer of each call the questions make.
+derived(alcanza(A, B), [alcanza('Ámsterdam', 'Bruselas'), alcanza('Bruselas', 'Ámsterdam'), alcanza('Bruselas', 'París'), alcanza('París', 'Bruselas'), alcanza('París', 'Lyon'), alcanza('Londres', 'París'), alcanza('Ámsterdam', 'Ámsterdam'), alcanza('Ámsterdam', 'París'), alcanza('Bruselas', 'Bruselas'), alcanza('Bruselas', 'Lyon'), alcanza('París', 'Ámsterdam'), alcanza('París', 'París'), alcanza('Londres', 'Bruselas'), alcanza('Londres', 'Lyon'), alcanza('Ámsterdam', 'Lyon'), alcanza('Londres', 'Ámsterdam')])
+called(struct('le:answer', 'alcanzables', A), [struct('le:answer', 'alcanzables', 'Bruselas'), struct('le:answer', 'alcanzables', 'Ámsterdam'), struct('le:answer', 'alcanzables', 'París'), struct('le:answer', 'alcanzables', 'Lyon')])
+called(alcanza('Ámsterdam', B), [alcanza('Ámsterdam', 'Bruselas'), alcanza('Ámsterdam', 'Ámsterdam'), alcanza('Ámsterdam', 'París'), alcanza('Ámsterdam', 'Lyon')])
+called(alcanza(C, D), [alcanza('Ámsterdam', 'Bruselas'), alcanza('Bruselas', 'Ámsterdam'), alcanza('Bruselas', 'París'), alcanza('París', 'Bruselas'), alcanza('París', 'Lyon'), alcanza('Londres', 'París'), alcanza('Ámsterdam', 'Ámsterdam'), alcanza('Ámsterdam', 'París'), alcanza('Bruselas', 'Bruselas'), alcanza('Bruselas', 'Lyon'), alcanza('París', 'Ámsterdam'), alcanza('París', 'París'), alcanza('Londres', 'Bruselas'), alcanza('Londres', 'Lyon'), alcanza('Ámsterdam', 'Lyon'), alcanza('Londres', 'Ámsterdam')])
+called(struct('le:answer', 'inaccesibles', E), [struct('le:answer', 'inaccesibles', 'Londres')])
+called(struct('es_inaccesible_desde_Ámsterdam', F), [struct('es_inaccesible_desde_Ámsterdam', 'Londres')])
+called(alcanza('Ámsterdam', 'Ámsterdam'), [alcanza('Ámsterdam', 'Ámsterdam')])
+called(alcanza('Ámsterdam', 'Bruselas'), [alcanza('Ámsterdam', 'Bruselas')])
+called(alcanza('Ámsterdam', 'París'), [alcanza('Ámsterdam', 'París')])
+called(alcanza('Ámsterdam', 'Lyon'), [alcanza('Ámsterdam', 'Lyon')])
+called(alcanza('Ámsterdam', 'Londres'), [])

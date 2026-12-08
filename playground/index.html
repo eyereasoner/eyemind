@@ -501,10 +501,15 @@
         window.scrollTo({ top, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
       }
 
-      // Older example links omit the suffix for the input language.
+      // Older example links use a previous LE name or omit a format suffix.
       function exampleNamed(name) {
+        if (!name) return null;
+        if (name.endsWith('.le')) {
+          return examples.find((entry) => entry.files?.includes(name)) ?? exampleNamed(name.slice(0, -3));
+        }
         return [name, `${name}-n3`, `${name}-srl`, `${name}-le`].map((candidate) => examples.find((entry) => entry.name === candidate))
-          .find(Boolean) ?? null;
+          .find(Boolean) ?? examples.find((entry) => entry.legacy_name === name || entry.legacy_name === `${name}-le`)
+          ?? examples.find((entry) => entry.name === `${name}-en-le`) ?? null;
       }
 
       function showSource() {
@@ -969,7 +974,7 @@
               else if (stateUrl !== null) applyState(normalizeState(JSON.parse((await fetchSource(stateUrl, '', signal)).text)));
               else {
                 applyState(normalizeState({ source: { name: '-', text: defaultProgram } }));
-                await loadExample(example.replace(/\.(?:js|n3|srl|rq|le|ttl|trig)$/, ''), signal);
+                await loadExample(example.replace(/\.(?:js|n3|srl|rq|ttl|trig)$/, ''), signal);
               }
               sharedLoaded = true;
               setShareStatus('Opened shared playground. Changes save locally.');

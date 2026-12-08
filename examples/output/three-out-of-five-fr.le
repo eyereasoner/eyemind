@@ -1,0 +1,9 @@
+% requête scores dans le scénario grille
+le score de exemple est 3.
+le score de presque est 2.
+le score de complet est 5.
+le score de vide est 0.
+
+% requête admissibles dans le scénario grille
+exemple est admissible.
+complet est admissible.

@@ -1,0 +1,9 @@
+% fråga poäng i scenariot checklista
+poängen för exempel är 3.
+poängen för nästan är 2.
+poängen för komplett är 5.
+poängen för tom är 0.
+
+% fråga kvalificerade i scenariot checklista
+exempel kvalificerar sig.
+komplett kvalificerar sig.

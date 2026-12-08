@@ -1,0 +1,13 @@
+% consulta pares en el escenario números
+el par 1071 y 462 tiene máximo común divisor 21 y mínimo común múltiplo 23562.
+el par 35 y 64 tiene máximo común divisor 1 y mínimo común múltiplo 2240.
+el par 48 y 180 tiene máximo común divisor 12 y mínimo común múltiplo 720.
+
+% consulta coprimos en el escenario números
+35 y 64 son coprimos.
+
+% consulta fracciones en el escenario números
+84 sobre 126 se reduce a 2 sobre 3.
+1071 sobre 462 se reduce a 51 sobre 22.
+17 sobre 51 se reduce a 1 sobre 3.
+10 sobre 7 se reduce a 10 sobre 7.

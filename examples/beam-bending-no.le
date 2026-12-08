@@ -1,0 +1,57 @@
+% Det største momentet er P×L/4, og motstandsmomentet for det rektangulære tverrsnittet er W×H²/6. Regelen beregner spenningen i kPa og sammenligner brøken med grensen.
+% Resultatet checked bekrefter at bare lasten 10 000 N gir en spenning over 12 000 kPa. Sammenligningen bruker eksakt kryssmultiplikasjon.
+
+målspråket er: prolog.
+
+malene er:
+    *en bjelke* har et spenn på *en lengde* mm under *en last* N med bredden *en bredde* mm og høyden *en høyde* mm.
+    *en bjelke* har spenningsgrensen *en grense* kPa.
+    *en bjelke* har telleren *et tall* og nevneren *et tall* for spenningen.
+    *en bjelke* har bøyespenningen *et tall* kPa.
+    *en bjelke* får vurderingen *en vurdering*.
+
+kunnskapsbasen inneholder:
+    B har telleren N og nevneren D for spenningen
+        hvis B har et spenn på L mm under P N med bredden W mm og høyden H mm
+        og N = 1500 * P * L
+        og D = W * H * H
+        og D > 0.
+
+    B har bøyespenningen S kPa
+        hvis B har telleren N og nevneren D for spenningen
+        og S = N / D.
+
+    B får vurderingen "innenfor grensen"
+        hvis B har spenningsgrensen L kPa
+        og B har telleren N og nevneren D for spenningen
+        og N <= L * D.
+
+    B får vurderingen "over grensen"
+        hvis B har spenningsgrensen L kPa
+        og B har telleren N og nevneren D for spenningen
+        og N > L * D.
+
+scenario laster er:
+    "lett hylle" har et spenn på 800 mm under 1000 N med bredden 40 mm og høyden 60 mm.
+    "lett hylle" har spenningsgrensen 12000 kPa.
+    "gulvbjelke" har et spenn på 3000 mm under 5000 N med bredden 50 mm og høyden 200 mm.
+    "gulvbjelke" har spenningsgrensen 12000 kPa.
+    "overbelastet bjelke" har et spenn på 3000 mm under 10000 N med bredden 50 mm og høyden 200 mm.
+    "overbelastet bjelke" har spenningsgrensen 12000 kPa.
+    "høyere bjelke" har et spenn på 3000 mm under 5000 N med bredden 50 mm og høyden 300 mm.
+    "høyere bjelke" har spenningsgrensen 12000 kPa.
+
+    spenninger forventer svarene ["lett hylle har bøyespenningen 8333,333 kPa",
+        "gulvbjelke har bøyespenningen 11250 kPa",
+        "overbelastet bjelke har bøyespenningen 22500 kPa",
+        "høyere bjelke har bøyespenningen 5000 kPa"].
+    vurderinger forventer svarene ["lett hylle får vurderingen innenfor grensen",
+        "gulvbjelke får vurderingen innenfor grensen",
+        "overbelastet bjelke får vurderingen over grensen",
+        "høyere bjelke får vurderingen innenfor grensen"].
+
+spørring spenninger er:
+    hvilken bjelke har bøyespenningen hvilket tall kPa.
+
+spørring vurderinger er:
+    hvilken bjelke får vurderingen hvilken vurdering.

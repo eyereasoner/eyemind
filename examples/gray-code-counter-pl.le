@@ -1,0 +1,62 @@
+% Sygnał 1 aktualizuje trzy bity zgodnie z równaniami bramek. Sygnał 0 zachowuje stan. Reguła przetwarza sygnały w kolejności z listy.
+% Werdykt checked potwierdza osiem stanów w cyklu i zmianę jednego bitu na krok. Przy przerywanym zegarze każde zero powtarza bieżący stan.
+% William F. Clocksin, Clause and Effect, 8. Frank Gray, US 2632058.
+
+językiem docelowym jest: prolog.
+
+szablony są:
+    następny stan od *pewien stan* przy sygnale *pewien sygnał* to *pewien stan*.
+    sekwencja od *pewien stan* przy sygnałach *pewna lista* to *pewna sekwencja*.
+    *pewien przebieg* zaczyna się od *pewien stan* przy sygnałach *pewna lista*.
+    *pewien przebieg* daje sekwencję *pewna sekwencja*.
+    *pewna sekwencja* zmienia jeden bit w każdym kroku od *pewien stan*.
+    *pewien przebieg* zmienia jeden bit w każdym kroku.
+
+baza wiedzy zawiera:
+    następny stan od pewien stan S przy sygnale 0 to S.
+    sekwencja od pewien stan S przy sygnałach [] to [].
+    [] zmienia jeden bit w każdym kroku od pewien stan S.
+
+    następny stan od [A, B, C] przy sygnale 1 to [X, Y, Z]
+        jeżeli M = B * (1 - C)
+        i P = A * C
+        i Q = (1 - A) * C
+        i R = A * B
+        i S = (1 - A) * (1 - B)
+        i maksimum z P i M jest X
+        i maksimum z M i Q jest Y
+        i maksimum z R i S jest Z.
+
+    sekwencja od pewien stan S przy sygnałach L to pewna sekwencja T
+        jeżeli L ma pierwszy element H i resztę K
+        i następny stan od S przy sygnale H to U
+        i sekwencja od U przy sygnałach K to R
+        i T ma pierwszy element U i resztę R.
+
+    pewien przebieg V daje sekwencję pewna sekwencja T
+        jeżeli V zaczyna się od S przy sygnałach L
+        i sekwencja od S przy sygnałach L to T.
+
+    pewna sekwencja T zmienia jeden bit w każdym kroku od [A, B, C]
+        jeżeli T ma pierwszy element [X, Y, Z] i resztę R
+        i abs(A - X) + abs(B - Y) + abs(C - Z) = 1
+        i R zmienia jeden bit w każdym kroku od [X, Y, Z].
+
+    pewien przebieg V zmienia jeden bit w każdym kroku
+        jeżeli V zaczyna się od S przy sygnałach L
+        i V daje sekwencję T
+        i T zmienia jeden bit w każdym kroku od S.
+
+scenariusz przebiegi jest:
+    pełny cykl zaczyna się od [0, 0, 0] przy sygnałach [1, 1, 1, 1, 1, 1, 1, 1, 1].
+    przerywany zegar zaczyna się od [0, 0, 0] przy sygnałach [1, 0, 1, 0, 1].
+
+    sekwencje oczekuje odpowiedzi ["pełny cykl daje sekwencję [[0, 0, 1], [0, 1, 1], [0, 1, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]]",
+        "przerywany zegar daje sekwencję [[0, 0, 1], [0, 0, 1], [0, 1, 1], [0, 1, 1], [0, 1, 0]]"].
+    zmiany oczekuje odpowiedzi ["pełny cykl zmienia jeden bit w każdym kroku"].
+
+zapytanie sekwencje jest:
+    który przebieg daje sekwencję jaką sekwencję.
+
+zapytanie zmiany jest:
+    który przebieg zmienia jeden bit w każdym kroku.

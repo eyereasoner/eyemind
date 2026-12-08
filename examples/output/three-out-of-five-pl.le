@@ -1,0 +1,9 @@
+% zapytanie wyniki w scenariuszu lista
+wynik dla przykład wynosi 3.
+wynik dla niepełny wynosi 2.
+wynik dla pełny wynosi 5.
+wynik dla pusty wynosi 0.
+
+% zapytanie zakwalifikowane w scenariuszu lista
+przykład spełnia warunki.
+pełny spełnia warunki.

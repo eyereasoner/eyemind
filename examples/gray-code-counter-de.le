@@ -1,0 +1,62 @@
+% Das Signal 1 aktualisiert drei Bits gemäß den Gattergleichungen. Das Signal 0 hält den Zustand fest. Die Regel verarbeitet die Signale in Listenreihenfolge.
+% Das Urteil checked bestätigt acht Zustände im Zyklus und den Wechsel eines Bits je Schritt. Beim wechselnden Takt hält jedes Nullsignal den aktuellen Zustand.
+% William F. Clocksin, Clause and Effect, 8. Frank Gray, US 2632058.
+
+die Zielsprache ist: prolog.
+
+die Vorlagen sind:
+    der nächste Zustand von *ein Zustand* mit Signal *ein Signal* ist *ein Zustand*.
+    die Zustandsfolge von *ein Zustand* mit Signalen *eine Liste* ist *eine Folge*.
+    *ein Lauf* beginnt bei *ein Zustand* mit Signalen *eine Liste*.
+    *ein Lauf* ergibt die Folge *eine Folge*.
+    *eine Folge* ändert pro Schritt ein Bit ab *ein Zustand*.
+    *ein Lauf* ändert pro Schritt ein Bit.
+
+die Wissensbasis enthält:
+    der nächste Zustand von ein Zustand S mit Signal 0 ist S.
+    die Zustandsfolge von ein Zustand S mit Signalen [] ist [].
+    [] ändert pro Schritt ein Bit ab ein Zustand S.
+
+    der nächste Zustand von [A, B, C] mit Signal 1 ist [X, Y, Z]
+        wenn M = B * (1 - C)
+        und P = A * C
+        und Q = (1 - A) * C
+        und R = A * B
+        und S = (1 - A) * (1 - B)
+        und das Maximum von P und M ist X
+        und das Maximum von M und Q ist Y
+        und das Maximum von R und S ist Z.
+
+    die Zustandsfolge von ein Zustand S mit Signalen L ist eine Folge T
+        wenn L hat H als erstes Element und K als Rest
+        und der nächste Zustand von S mit Signal H ist U
+        und die Zustandsfolge von U mit Signalen K ist R
+        und T hat U als erstes Element und R als Rest.
+
+    ein Lauf V ergibt die Folge eine Folge T
+        wenn V beginnt bei S mit Signalen L
+        und die Zustandsfolge von S mit Signalen L ist T.
+
+    eine Folge T ändert pro Schritt ein Bit ab [A, B, C]
+        wenn T hat [X, Y, Z] als erstes Element und R als Rest
+        und abs(A - X) + abs(B - Y) + abs(C - Z) = 1
+        und R ändert pro Schritt ein Bit ab [X, Y, Z].
+
+    ein Lauf V ändert pro Schritt ein Bit
+        wenn V beginnt bei S mit Signalen L
+        und V ergibt die Folge T
+        und T ändert pro Schritt ein Bit ab S.
+
+Szenario Läufe ist:
+    voller Zyklus beginnt bei [0, 0, 0] mit Signalen [1, 1, 1, 1, 1, 1, 1, 1, 1].
+    wechselnder Takt beginnt bei [0, 0, 0] mit Signalen [1, 0, 1, 0, 1].
+
+    Folgen erwartet die Antworten ["voller Zyklus ergibt die Folge [[0, 0, 1], [0, 1, 1], [0, 1, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]]",
+        "wechselnder Takt ergibt die Folge [[0, 0, 1], [0, 0, 1], [0, 1, 1], [0, 1, 1], [0, 1, 0]]"].
+    Änderungen erwartet die Antworten ["voller Zyklus ändert pro Schritt ein Bit"].
+
+Abfrage Folgen ist:
+    welcher Lauf ergibt die Folge welche Folge.
+
+Abfrage Änderungen ist:
+    welcher Lauf ändert pro Schritt ein Bit.

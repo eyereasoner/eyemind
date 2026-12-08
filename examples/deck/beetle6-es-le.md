@@ -1,0 +1,36 @@
+# El Escarabajo con alternativas imposibles
+
+[Programa](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle6-es.le) · [Respuestas](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle6-es.le) · [Prueba](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle6-es-le.js) · [Informe de verificación](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle6-es-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=beetle6-es-le)
+
+[Todas las versiones en otros idiomas](https://eyereasoner.github.io/eyemind/examples/deck/beetle6-en-le)
+
+## La pregunta
+
+¿Qué propiedades tiene el Escarabajo si ningún coche puede ser bello?
+
+## Contexto histórico
+
+Gentzen describió cómo deducir una conclusión de una disyunción mediante una prueba en cada caso. [Gerhard Gentzen (1935)](https://geodesic.mathdoc.fr/item/MZ_1935__39_168546/)
+
+## Qué le decimos a eyemind
+
+Verde implica agradable o bonito. Azul y bonito implican bello, propiedad que un coche no puede tener.
+
+## Qué concluye eyemind
+
+```text
+el Escarabajo es agradable.
+el Escarabajo tiene la propiedad verde.
+el Escarabajo tiene la propiedad agradable.
+```
+
+## Qué establece la prueba
+
+El veredicto **checked** confirma que se descartan primero azul y luego bonito. Quedan verde y agradable.
+
+## Pruébalo
+
+```sh
+node bin/eyemind.js examples/beetle6-es.le
+node bin/eyemind.js --check-proof examples/proof/beetle6-es-le.js examples/beetle6-es.le
+```

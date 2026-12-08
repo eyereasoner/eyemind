@@ -1,0 +1,54 @@
+% Es zählen nur die Kriterien 1 bis 5. Die vier Anträge erfüllen der Reihe nach drei, zwei, fünf und null gültige Kriterien.
+% Das Urteil checked bestätigt die vier Punktzahlen und die beiden Anträge, die die Schwelle erreichen.
+% Warren McCulloch & Walter Pitts (1943)
+
+die Zielsprache ist: prolog.
+
+die Vorlagen sind:
+    *ein Antrag* wird geprüft.
+    *ein Antrag* erfüllt das Kriterium *eine Zahl*.
+    die Punktzahl von *ein Antrag* ist *eine Zahl*.
+    *ein Antrag* ist geeignet.
+
+die Wissensbasis enthält:
+    die Punktzahl von ein Antrag X ist N
+        wenn X geprüft wird
+        und N ist die Anzahl von jedem Kriterium K für das gilt dass
+            K in [1, 2, 3, 4, 5] ist
+            und X das Kriterium K erfüllt.
+
+    ein Antrag X ist geeignet
+        wenn die Punktzahl von X ist N
+        und N >= 3.
+
+Szenario Prüfliste ist:
+    Beispiel wird geprüft.
+    Knapp wird geprüft.
+    Vollständig wird geprüft.
+    Leer wird geprüft.
+    Beispiel erfüllt das Kriterium 1.
+    Beispiel erfüllt das Kriterium 3.
+    Beispiel erfüllt das Kriterium 4.
+    Beispiel erfüllt das Kriterium 6.
+    Beispiel erfüllt das Kriterium 7.
+    Knapp erfüllt das Kriterium 1.
+    Knapp erfüllt das Kriterium 3.
+    Knapp erfüllt das Kriterium 6.
+    Vollständig erfüllt das Kriterium 1.
+    Vollständig erfüllt das Kriterium 2.
+    Vollständig erfüllt das Kriterium 3.
+    Vollständig erfüllt das Kriterium 4.
+    Vollständig erfüllt das Kriterium 5.
+
+    Punktzahlen erwartet die Antworten ["die Punktzahl von Beispiel ist 3",
+        "die Punktzahl von Knapp ist 2",
+        "die Punktzahl von Vollständig ist 5",
+        "die Punktzahl von Leer ist 0"].
+    Geeignet erwartet die Antworten ["Beispiel ist geeignet",
+        "Vollständig ist geeignet"].
+
+Abfrage Punktzahlen ist:
+    die Punktzahl von welcher Antrag ist welche Zahl.
+
+Abfrage Geeignet ist:
+    welcher Antrag ist geeignet.

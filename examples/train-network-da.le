@@ -1,0 +1,40 @@
+% Togene kører begge veje mellem Amsterdam og Bruxelles og mellem Bruxelles og Paris. Et tog kører fra Paris til Lyon, og et andet fra London til Paris.
+% Resultatet checked bekræfter lukningen af forbindelserne, inklusive turen tilbage til Amsterdam. Kun London ligger udenfor.
+
+målsproget er: prolog.
+
+skabelonerne er:
+    *en by* ligger på jernbanenettet.
+    *en by* har et tog til *en by*.
+    *en by* når *en by*.
+    *en by* er utilgængelig fra Amsterdam.
+
+vidensbasen indeholder:
+    Amsterdam ligger på jernbanenettet.
+    Bruxelles ligger på jernbanenettet.
+    Paris ligger på jernbanenettet.
+    Lyon ligger på jernbanenettet.
+    London ligger på jernbanenettet.
+    Amsterdam har et tog til Bruxelles.
+    Bruxelles har et tog til Amsterdam.
+    Bruxelles har et tog til Paris.
+    Paris har et tog til Bruxelles.
+    Paris har et tog til Lyon.
+    London har et tog til Paris.
+
+    en by A når en by B
+        hvis A har et tog til B.
+
+    en by A når en by C
+        hvis A når en by B
+        og B har et tog til C.
+
+    en by A er utilgængelig fra Amsterdam
+        hvis A ligger på jernbanenettet
+        og det er ikke tilfældet at Amsterdam når A.
+
+forespørgsel tilgængelige er:
+    Amsterdam når hvilken by.
+
+forespørgsel utilgængelige er:
+    hvilken by er utilgængelig fra Amsterdam.

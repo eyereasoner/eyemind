@@ -1,0 +1,87 @@
+% Für jedes Element wird die Atomzahl mit der Atommasse multipliziert. Die Summe ergibt die molare Masse. Eine Ganzzahldivision liefert die Anteile in Promille.
+% Das Urteil checked bestätigt für Wasser 18 015 mg pro Mol und einen Sauerstoffanteil von 888 Promille. Glucose ist die schwerste Verbindung der Stichprobe.
+% IUPAC
+
+die Zielsprache ist: prolog.
+
+die Vorlagen sind:
+    *ein Element* hat die Atommasse *eine Zahl* mg pro Mol.
+    *eine Verbindung* enthält *eine Zahl* Atome des Elements *ein Element*.
+    die molare Masse von *eine Verbindung* beträgt *eine Zahl* mg pro Mol.
+    *ein Element* macht *eine Zahl* Promille der Masse von *eine Verbindung* aus.
+    *eine Verbindung* hat eine geringere molare Masse als *eine Verbindung*.
+    die schwerste Verbindung hat die molare Masse *eine Zahl* mg pro Mol.
+    *eine Verbindung* ist die schwerste Verbindung.
+
+die Wissensbasis enthält:
+    die molare Masse von eine Verbindung X beträgt eine Zahl M mg pro Mol
+        wenn X enthält eine Zahl A Atome des Elements ein Element B
+        und M ist die Summe von jedem Beitrag C für den gilt dass
+            X enthält N Atome des Elements E
+            und E hat die Atommasse eine Zahl W mg pro Mol
+            und C = N * W.
+
+    ein Element E macht eine Zahl F Promille der Masse von eine Verbindung X aus
+        wenn X enthält eine Zahl N Atome des Elements E
+        und E hat die Atommasse eine Zahl W mg pro Mol
+        und die molare Masse von X beträgt eine Zahl M mg pro Mol
+        und F = 1000 * N * W // M.
+
+    eine Verbindung X hat eine geringere molare Masse als eine Verbindung Z
+        wenn die molare Masse von X beträgt eine Zahl A mg pro Mol
+        und die molare Masse von Z beträgt eine Zahl B mg pro Mol
+        und A < B.
+
+    die schwerste Verbindung hat die molare Masse eine Zahl M mg pro Mol
+        wenn M ist das Maximum von jeder Masse N für die gilt dass
+            die molare Masse von eine Verbindung X beträgt N mg pro Mol.
+
+    eine Verbindung X ist die schwerste Verbindung
+        wenn die schwerste Verbindung hat die molare Masse eine Zahl M mg pro Mol
+        und die molare Masse von X beträgt M mg pro Mol.
+
+Szenario Labor ist:
+    "Wasserstoff" hat die Atommasse 1008 mg pro Mol.
+    "Kohlenstoff" hat die Atommasse 12011 mg pro Mol.
+    "Stickstoff" hat die Atommasse 14007 mg pro Mol.
+    "Sauerstoff" hat die Atommasse 15999 mg pro Mol.
+    "Natrium" hat die Atommasse 22990 mg pro Mol.
+    "Chlor" hat die Atommasse 35453 mg pro Mol.
+    "Wasser" enthält 2 Atome des Elements "Wasserstoff".
+    "Wasser" enthält 1 Atome des Elements "Sauerstoff".
+    "Kohlendioxid" enthält 1 Atome des Elements "Kohlenstoff".
+    "Kohlendioxid" enthält 2 Atome des Elements "Sauerstoff".
+    "Methan" enthält 1 Atome des Elements "Kohlenstoff".
+    "Methan" enthält 4 Atome des Elements "Wasserstoff".
+    "Ammoniak" enthält 1 Atome des Elements "Stickstoff".
+    "Ammoniak" enthält 3 Atome des Elements "Wasserstoff".
+    "Natriumchlorid" enthält 1 Atome des Elements "Natrium".
+    "Natriumchlorid" enthält 1 Atome des Elements "Chlor".
+    "Glucose" enthält 6 Atome des Elements "Kohlenstoff".
+    "Glucose" enthält 12 Atome des Elements "Wasserstoff".
+    "Glucose" enthält 6 Atome des Elements "Sauerstoff".
+
+    Massen erwartet die Antworten ["die molare Masse von Wasser beträgt 18015 mg pro Mol",
+        "die molare Masse von Kohlendioxid beträgt 44009 mg pro Mol",
+        "die molare Masse von Methan beträgt 16043 mg pro Mol",
+        "die molare Masse von Ammoniak beträgt 17031 mg pro Mol",
+        "die molare Masse von Natriumchlorid beträgt 58443 mg pro Mol",
+        "die molare Masse von Glucose beträgt 180156 mg pro Mol"].
+    Sauerstoffanteile erwartet die Antworten ["Sauerstoff macht 888 Promille der Masse von Wasser aus",
+        "Sauerstoff macht 727 Promille der Masse von Kohlendioxid aus",
+        "Sauerstoff macht 532 Promille der Masse von Glucose aus"].
+    Schwerste erwartet die Antworten ["Glucose ist die schwerste Verbindung"].
+    Leichtere erwartet die Antworten ["Methan hat eine geringere molare Masse als Wasser",
+        "Ammoniak hat eine geringere molare Masse als Wasser"].
+
+Abfrage Massen ist:
+    die molare Masse von welche Verbindung beträgt welche Zahl mg pro Mol.
+
+Abfrage Sauerstoffanteile ist:
+    Sauerstoff macht welche Zahl Promille der Masse von welche Verbindung aus.
+
+Abfrage Schwerste ist:
+    welche Verbindung ist die schwerste Verbindung.
+
+Abfrage Leichtere ist:
+    welche Verbindung hat eine geringere molare Masse als Wasser.

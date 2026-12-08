@@ -1,0 +1,51 @@
+% Verte implique sympathique ou jolie. Bleue et jolie impliquent belle, propriété qu’une voiture ne peut pas avoir.
+% Le verdict checked confirme l’élimination de bleue, puis de jolie. Restent verte et sympathique.
+% Gerhard Gentzen (1935)
+
+la langue cible est: prolog.
+
+les modèles sont:
+    *un objet* est une voiture.
+    *un objet* possède la propriété *une propriété*.
+    *un objet* possède la propriété *une propriété* ou *une propriété*.
+    *une propriété* implique *une propriété*.
+    *une propriété* implique *une propriété* ou *une propriété*.
+    *un objet* exclut la propriété *une propriété*.
+    *un objet* est sympathique.
+
+la base de connaissances comprend:
+    la Coccinelle est une voiture.
+    verte implique sympathique ou jolie.
+    jolie implique belle.
+    bleue implique belle.
+
+    un objet X possède la propriété verte ou bleue
+        si X est une voiture.
+
+    un objet X exclut la propriété belle
+        si X est une voiture.
+
+    un objet X exclut la propriété une propriété Y
+        si Y implique une propriété Z
+        et X exclut la propriété Z.
+
+    un objet X possède la propriété une propriété Y
+        si X possède la propriété Y ou une propriété Z
+        et X exclut la propriété Z.
+
+    un objet X possède la propriété une propriété Y
+        si X possède la propriété une propriété Z ou Y
+        et X exclut la propriété Z.
+
+    un objet X possède la propriété une propriété Y ou une propriété Z
+        si X possède la propriété une propriété W
+        et W implique Y ou Z.
+
+    un objet X est sympathique
+        si X possède la propriété sympathique.
+
+requête sympathique est:
+    la Coccinelle est sympathique.
+
+requête propriété est:
+    la Coccinelle possède la propriété quelle propriété.

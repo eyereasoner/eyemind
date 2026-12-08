@@ -1,0 +1,9 @@
+% consulta pontuações no cenário lista
+a pontuação de amostra é 3.
+a pontuação de quase é 2.
+a pontuação de completa é 5.
+a pontuação de vazia é 0.
+
+% consulta elegíveis no cenário lista
+amostra é elegível.
+completa é elegível.

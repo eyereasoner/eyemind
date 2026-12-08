@@ -210,16 +210,16 @@ ${query.replace('NAME', 'total')} total ${result}.`;
 
   'the consumer withdrawal guide changes the expected answer with its new fact'() {
     const [fact] = blocks('guides/consumer-withdrawal.md', '## Test a change in the scenario', 'text');
-    const example = document('examples/consumer-withdrawal-le.le');
+    const example = document('examples/consumer-withdrawal-en.le');
     const changed = example.replace('scenario web shop is:\n', `scenario web shop is:\n    ${fact}`);
-    const loaded = compileLe([[changed, 'consumer-withdrawal-le.le']]);
+    const loaded = compileLe([[changed, 'consumer-withdrawal-en.le']]);
     const output = writeLe(run(loaded.program), loaded);
     assert.match(output, /% query withheld with scenario web shop\n% no answers\n% not as expected:/);
     assert.match(output, /\nthe withdrawal from the coffee machine order is valid\./);
   },
 
   'the Dutch case of the Logical English guide quotes its rule and checked explanation'() {
-    const demo = 'examples/mobiliteitsdossiers-le.le';
+    const demo = 'examples/mobility-dossiers-nl.le';
     const [rule, explanation] = blocks('guides/logical-english.md', '## A case in Dutch: mobiliteitsdossiers', 'text');
     assert.ok(document(demo).includes(rule));
     const explained = cli(['--explain', demo]);

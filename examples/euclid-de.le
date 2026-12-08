@@ -1,0 +1,69 @@
+% Bei positivem B ersetzt die Regel A und B durch B und den Rest der Division von A durch B. Bei B gleich null ist A das Ergebnis.
+% Das Urteil checked bestätigt Teiler, Vielfache und gekürzte Brüche. Der größte gemeinsame Teiler von 1071 und 462 ist 21, und 84/126 kürzt sich zu 2/3.
+% Euclid, Elements VII.1–2
+
+die Zielsprache ist: prolog.
+
+die Vorlagen sind:
+    der größte gemeinsame Teiler von *eine Zahl* und *eine Zahl* ist *eine Zahl*; Synonym der größte gemeinsame Teiler von *eine Zahl* und *eine Zahl* *eine Zahl* ist.
+    das kleinste gemeinsame Vielfache von *eine Zahl* und *eine Zahl* ist *eine Zahl*; Synonym das kleinste gemeinsame Vielfache von *eine Zahl* und *eine Zahl* *eine Zahl* ist.
+    *eine Zahl* und *eine Zahl* bilden ein Paar; Synonym *eine Zahl* und *eine Zahl* ein Paar bilden.
+    *eine Zahl* und *eine Zahl* sind teilerfremd.
+    das Paar *eine Zahl* und *eine Zahl* hat den größten gemeinsamen Teiler *eine Zahl* und das kleinste gemeinsame Vielfache *eine Zahl*.
+    *eine Zahl* durch *eine Zahl* ist ein Bruch; Synonym *eine Zahl* durch *eine Zahl* ein Bruch ist.
+    *eine Zahl* durch *eine Zahl* kürzt sich zu *eine Zahl* durch *eine Zahl*.
+
+die Wissensbasis enthält:
+    der größte gemeinsame Teiler von eine Zahl A und 0 ist A
+        wenn A > 0.
+
+    der größte gemeinsame Teiler von eine Zahl A und eine Zahl B ist eine Zahl G
+        wenn B > 0
+        und R = A mod B
+        und der größte gemeinsame Teiler von B und R G ist.
+
+    das kleinste gemeinsame Vielfache von eine Zahl A und eine Zahl B ist eine Zahl M
+        wenn der größte gemeinsame Teiler von A und B eine Zahl G ist
+        und M = A * B // G.
+
+    das Paar eine Zahl A und eine Zahl B hat den größten gemeinsamen Teiler eine Zahl G und das kleinste gemeinsame Vielfache eine Zahl M
+        wenn A und B ein Paar bilden
+        und der größte gemeinsame Teiler von A und B G ist
+        und das kleinste gemeinsame Vielfache von A und B M ist.
+
+    eine Zahl A und eine Zahl B sind teilerfremd
+        wenn A und B ein Paar bilden
+        und der größte gemeinsame Teiler von A und B 1 ist.
+
+    eine Zahl A durch eine Zahl B kürzt sich zu eine Zahl D durch eine Zahl T
+        wenn A durch B ein Bruch ist
+        und der größte gemeinsame Teiler von A und B eine Zahl G ist
+        und D = A // G
+        und T = B // G.
+
+Szenario Zahlen ist:
+    1071 und 462 bilden ein Paar.
+    35 und 64 bilden ein Paar.
+    48 und 180 bilden ein Paar.
+    84 durch 126 ist ein Bruch.
+    1071 durch 462 ist ein Bruch.
+    17 durch 51 ist ein Bruch.
+    10 durch 7 ist ein Bruch.
+
+    Paare erwartet die Antworten ["das Paar 1071 und 462 hat den größten gemeinsamen Teiler 21 und das kleinste gemeinsame Vielfache 23562",
+        "das Paar 35 und 64 hat den größten gemeinsamen Teiler 1 und das kleinste gemeinsame Vielfache 2240",
+        "das Paar 48 und 180 hat den größten gemeinsamen Teiler 12 und das kleinste gemeinsame Vielfache 720"].
+    Teilerfremd erwartet die Antworten ["35 und 64 sind teilerfremd"].
+    Brüche erwartet die Antworten ["84 durch 126 kürzt sich zu 2 durch 3",
+        "1071 durch 462 kürzt sich zu 51 durch 22",
+        "17 durch 51 kürzt sich zu 1 durch 3",
+        "10 durch 7 kürzt sich zu 10 durch 7"].
+
+Abfrage Paare ist:
+    das Paar welche Zahl A und welche Zahl B hat den größten gemeinsamen Teiler welche Zahl G und das kleinste gemeinsame Vielfache welche Zahl M.
+
+Abfrage Teilerfremd ist:
+    welche Zahl A und welche Zahl B sind teilerfremd.
+
+Abfrage Brüche ist:
+    welche Zahl A durch welche Zahl B kürzt sich zu welche Zahl D durch welche Zahl T.

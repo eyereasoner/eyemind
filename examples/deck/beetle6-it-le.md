@@ -1,0 +1,36 @@
+# Il Maggiolino con alternative impossibili
+
+[Programma](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle6-it.le) · [Risposte](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle6-it.le) · [Prova](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle6-it-le.js) · [Rapporto di verifica](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle6-it-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=beetle6-it-le)
+
+[Tutte le versioni linguistiche](https://eyereasoner.github.io/eyemind/examples/deck/beetle6-en-le)
+
+## La domanda
+
+Quali proprietà ha il Maggiolino se un’automobile non può essere bella?
+
+## Contesto storico
+
+Gentzen descrisse come ricavare una conclusione da una disgiunzione provandola in ciascun caso. [Gerhard Gentzen (1935)](https://geodesic.mathdoc.fr/item/MZ_1935__39_168546/)
+
+## Che cosa diciamo a eyemind
+
+Verde implica simpatico o carino. Blu e carino implicano bello, proprietà impossibile per un’automobile.
+
+## Che cosa conclude eyemind
+
+```text
+il Maggiolino è simpatico.
+il Maggiolino ha la proprietà verde.
+il Maggiolino ha la proprietà simpatico.
+```
+
+## Che cosa stabilisce la prova
+
+Il verdetto **checked** conferma che si escludono prima blu e poi carino. Restano verde e simpatico.
+
+## Provalo
+
+```sh
+node bin/eyemind.js examples/beetle6-it.le
+node bin/eyemind.js --check-proof examples/proof/beetle6-it-le.js examples/beetle6-it.le
+```

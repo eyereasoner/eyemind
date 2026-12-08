@@ -1,0 +1,51 @@
+% Grønn innebærer trivelig eller pen. Blå og pen innebærer vakker, en egenskap en bil ikke kan ha.
+% Resultatet checked bekrefter at først blå og så pen utelukkes. Grønn og trivelig gjenstår.
+% Gerhard Gentzen (1935)
+
+målspråket er: prolog.
+
+malene er:
+    *en ting* er en bil.
+    *en ting* har egenskapen *en egenskap*.
+    *en ting* har egenskapen *en egenskap* eller *en egenskap*.
+    *en egenskap* impliserer *en egenskap*.
+    *en egenskap* impliserer *en egenskap* eller *en egenskap*.
+    *en ting* utelukker egenskapen *en egenskap*.
+    *en ting* er trivelig.
+
+kunnskapsbasen inneholder:
+    Bobla er en bil.
+    grønn impliserer trivelig eller pen.
+    pen impliserer vakker.
+    blå impliserer vakker.
+
+    en ting X har egenskapen grønn eller blå
+        hvis X er en bil.
+
+    en ting X utelukker egenskapen vakker
+        hvis X er en bil.
+
+    en ting X utelukker egenskapen en egenskap Y
+        hvis Y impliserer en egenskap Z
+        og X utelukker egenskapen Z.
+
+    en ting X har egenskapen en egenskap Y
+        hvis X har egenskapen Y eller en egenskap Z
+        og X utelukker egenskapen Z.
+
+    en ting X har egenskapen en egenskap Y
+        hvis X har egenskapen en egenskap Z eller Y
+        og X utelukker egenskapen Z.
+
+    en ting X har egenskapen en egenskap Y eller en egenskap Z
+        hvis X har egenskapen en egenskap W
+        og W impliserer Y eller Z.
+
+    en ting X er trivelig
+        hvis X har egenskapen trivelig.
+
+spørring trivelig er:
+    Bobla er trivelig.
+
+spørring egenskap er:
+    Bobla har egenskapen hvilken egenskap.

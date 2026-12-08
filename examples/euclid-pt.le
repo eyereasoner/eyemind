@@ -1,0 +1,69 @@
+% Quando B é positivo, a regra substitui A e B por B e pelo resto da divisão de A por B. Quando B é zero, o resultado é A.
+% O veredicto checked confirma os divisores, os múltiplos e as frações reduzidas. 1071 e 462 têm máximo divisor comum 21, e 84/126 reduz-se a 2/3.
+% Euclid, Elements VII.1–2
+
+a linguagem alvo é: prolog.
+
+os modelos são:
+    o máximo divisor comum de *um número* e *um número* é *um número*.
+    o mínimo múltiplo comum de *um número* e *um número* é *um número*.
+    *um número* e *um número* formam um par.
+    *um número* e *um número* são coprimos.
+    o par *um número* e *um número* tem máximo divisor comum *um número* e mínimo múltiplo comum *um número*.
+    *um número* sobre *um número* é uma fração.
+    *um número* sobre *um número* reduz-se a *um número* sobre *um número*.
+
+a base de conhecimento inclui:
+    o máximo divisor comum de um número A e 0 é A
+        se A > 0.
+
+    o máximo divisor comum de um número A e um número B é um número G
+        se B > 0
+        e R = A mod B
+        e o máximo divisor comum de B e R é G.
+
+    o mínimo múltiplo comum de um número A e um número B é um número M
+        se o máximo divisor comum de A e B é um número G
+        e M = A * B // G.
+
+    o par um número A e um número B tem máximo divisor comum um número G e mínimo múltiplo comum um número M
+        se A e B formam um par
+        e o máximo divisor comum de A e B é G
+        e o mínimo múltiplo comum de A e B é M.
+
+    um número A e um número B são coprimos
+        se A e B formam um par
+        e o máximo divisor comum de A e B é 1.
+
+    um número A sobre um número B reduz-se a um número D sobre um número T
+        se A sobre B é uma fração
+        e o máximo divisor comum de A e B é um número G
+        e D = A // G
+        e T = B // G.
+
+cenário números é:
+    1071 e 462 formam um par.
+    35 e 64 formam um par.
+    48 e 180 formam um par.
+    84 sobre 126 é uma fração.
+    1071 sobre 462 é uma fração.
+    17 sobre 51 é uma fração.
+    10 sobre 7 é uma fração.
+
+    pares espera respostas ["o par 1071 e 462 tem máximo divisor comum 21 e mínimo múltiplo comum 23562",
+        "o par 35 e 64 tem máximo divisor comum 1 e mínimo múltiplo comum 2240",
+        "o par 48 e 180 tem máximo divisor comum 12 e mínimo múltiplo comum 720"].
+    coprimos espera respostas ["35 e 64 são coprimos"].
+    frações espera respostas ["84 sobre 126 reduz-se a 2 sobre 3",
+        "1071 sobre 462 reduz-se a 51 sobre 22",
+        "17 sobre 51 reduz-se a 1 sobre 3",
+        "10 sobre 7 reduz-se a 10 sobre 7"].
+
+consulta pares é:
+    o par qual número A e qual número B tem máximo divisor comum qual número G e mínimo múltiplo comum qual número M.
+
+consulta coprimos é:
+    qual número A e qual número B são coprimos.
+
+consulta frações é:
+    qual número A sobre qual número B reduz-se a qual número D sobre qual número T.

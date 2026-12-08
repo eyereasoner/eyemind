@@ -1,0 +1,8 @@
+% query reachable
+Amsterdam reaches Brussels.
+Amsterdam reaches Amsterdam.
+Amsterdam reaches Paris.
+Amsterdam reaches Lyon.
+
+% query unreachable
+London is unreachable from Amsterdam.

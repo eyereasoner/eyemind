@@ -1,0 +1,54 @@
+% Liczą się wyłącznie kryteria od 1 do 5. Cztery wnioski spełniają odpowiednio trzy, dwa, pięć i zero ważnych kryteriów.
+% Werdykt checked potwierdza cztery wyniki i dwa wnioski, które osiągają próg.
+% Warren McCulloch & Walter Pitts (1943)
+
+językiem docelowym jest: prolog.
+
+szablony są:
+    *pewien wniosek* podlega ocenie.
+    *pewien wniosek* spełnia kryterium *pewna liczba*.
+    wynik dla *pewien wniosek* wynosi *pewna liczba*.
+    *pewien wniosek* spełnia warunki.
+
+baza wiedzy zawiera:
+    wynik dla pewien wniosek X wynosi N
+        jeżeli X podlega ocenie
+        i N jest liczbą każdego kryterium K takiego że
+            K należy do [1, 2, 3, 4, 5]
+            i X spełnia kryterium K.
+
+    pewien wniosek X spełnia warunki
+        jeżeli wynik dla X wynosi N
+        i N >= 3.
+
+scenariusz lista jest:
+    przykład podlega ocenie.
+    niepełny podlega ocenie.
+    pełny podlega ocenie.
+    pusty podlega ocenie.
+    przykład spełnia kryterium 1.
+    przykład spełnia kryterium 3.
+    przykład spełnia kryterium 4.
+    przykład spełnia kryterium 6.
+    przykład spełnia kryterium 7.
+    niepełny spełnia kryterium 1.
+    niepełny spełnia kryterium 3.
+    niepełny spełnia kryterium 6.
+    pełny spełnia kryterium 1.
+    pełny spełnia kryterium 2.
+    pełny spełnia kryterium 3.
+    pełny spełnia kryterium 4.
+    pełny spełnia kryterium 5.
+
+    wyniki oczekuje odpowiedzi ["wynik dla przykład wynosi 3",
+        "wynik dla niepełny wynosi 2",
+        "wynik dla pełny wynosi 5",
+        "wynik dla pusty wynosi 0"].
+    zakwalifikowane oczekuje odpowiedzi ["przykład spełnia warunki",
+        "pełny spełnia warunki"].
+
+zapytanie wyniki jest:
+    wynik dla który wniosek wynosi jaka liczba.
+
+zapytanie zakwalifikowane jest:
+    który wniosek spełnia warunki.

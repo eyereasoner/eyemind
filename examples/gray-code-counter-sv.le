@@ -1,0 +1,62 @@
+% Signalen 1 uppdaterar de tre bitarna enligt grindarnas ekvationer. Signalen 0 behåller tillståndet. Regeln går igenom signalerna i listans ordning.
+% Utlåtandet checked bekräftar åtta tillstånd i cykeln och en ändrad bit per steg. Med växlande klocka upprepar varje nolla det aktuella tillståndet.
+% William F. Clocksin, Clause and Effect, 8. Frank Gray, US 2632058.
+
+målspråket är: prolog.
+
+mallarna är:
+    nästa tillstånd från *ett tillstånd* med signalen *en signal* är *ett tillstånd*.
+    tillståndsföljden från *ett tillstånd* med signalerna *en lista* är *en följd*.
+    *en körning* startar vid *ett tillstånd* med signalerna *en lista*.
+    *en körning* ger följden *en följd*.
+    *en följd* ändrar en bit per steg från *ett tillstånd*.
+    *en körning* ändrar en bit per steg.
+
+kunskapsbasen innehåller:
+    nästa tillstånd från ett tillstånd S med signalen 0 är S.
+    tillståndsföljden från ett tillstånd S med signalerna [] är [].
+    [] ändrar en bit per steg från ett tillstånd S.
+
+    nästa tillstånd från [A, B, C] med signalen 1 är [X, Y, Z]
+        om M = B * (1 - C)
+        och P = A * C
+        och Q = (1 - A) * C
+        och R = A * B
+        och S = (1 - A) * (1 - B)
+        och det största av P och M är X
+        och det största av M och Q är Y
+        och det största av R och S är Z.
+
+    tillståndsföljden från ett tillstånd S med signalerna L är en följd T
+        om L har H som första element och K som resten
+        och nästa tillstånd från S med signalen H är U
+        och tillståndsföljden från U med signalerna K är R
+        och T har U som första element och R som resten.
+
+    en körning V ger följden en följd T
+        om V startar vid S med signalerna L
+        och tillståndsföljden från S med signalerna L är T.
+
+    en följd T ändrar en bit per steg från [A, B, C]
+        om T har [X, Y, Z] som första element och R som resten
+        och abs(A - X) + abs(B - Y) + abs(C - Z) = 1
+        och R ändrar en bit per steg från [X, Y, Z].
+
+    en körning V ändrar en bit per steg
+        om V startar vid S med signalerna L
+        och V ger följden T
+        och T ändrar en bit per steg från S.
+
+scenario körningar är:
+    hel cykel startar vid [0, 0, 0] med signalerna [1, 1, 1, 1, 1, 1, 1, 1, 1].
+    växlande klocka startar vid [0, 0, 0] med signalerna [1, 0, 1, 0, 1].
+
+    följder förväntar sig svaren ["hel cykel ger följden [[0, 0, 1], [0, 1, 1], [0, 1, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]]",
+        "växlande klocka ger följden [[0, 0, 1], [0, 0, 1], [0, 1, 1], [0, 1, 1], [0, 1, 0]]"].
+    ändringar förväntar sig svaren ["hel cykel ändrar en bit per steg"].
+
+fråga följder är:
+    vilken körning ger följden vilken följd.
+
+fråga ändringar är:
+    vilken körning ändrar en bit per steg.

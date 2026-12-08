@@ -1,0 +1,27 @@
+% La règle cherche le score dans le graphe cité. La mesure enregistrée figure hors de la citation.
+% Le verdict checked confirme le score de 4 dans le rapport initial et celui de 6 dans les données hors citation.
+
+la langue cible est: prolog.
+
+les modèles sont:
+    *un rapport* cite le graphe *un graphe*.
+    *une personne* a pour score de marche enregistré *un score*.
+    *un rapport* indique le score de marche *un score* pour *une personne*.
+
+les préfixes sont:
+    ex est https://example.org/study/.
+
+les propriétés RDF sont:
+    *un rapport* cite le graphe *un graphe* est ex:quotes.
+    *une personne* a pour score de marche enregistré *un score* est ex:walkingScore.
+
+la base de connaissances comprend:
+    un rapport R indique le score de marche un score N pour une personne P
+        si R cite le graphe un graphe G
+        et G contient le triplet (P, ex:walkingScore, N).
+
+requête rapport est:
+    quel rapport indique le score de marche 4 pour ex:milan.
+
+requête mesure est:
+    ex:milan a pour score de marche enregistré quel score.

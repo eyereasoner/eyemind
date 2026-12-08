@@ -1,0 +1,54 @@
+% We tellen uitsluitend criteria 1 tot en met 5. De vier inzendingen halen respectievelijk drie, twee, vijf en nul geldige criteria.
+% Het oordeel checked bevestigt de vier scores en de twee inzendingen die de drempel halen.
+% Warren McCulloch & Walter Pitts (1943)
+
+de doeltaal is: prolog.
+
+de sjablonen zijn:
+    *een inzending* wordt beoordeeld.
+    *een inzending* voldoet aan criterium *een getal*.
+    de score van *een inzending* is *een getal*.
+    *een inzending* komt in aanmerking.
+
+de kennisbank bevat:
+    de score van een inzending X is N
+        als X beoordeeld wordt
+        en N is het aantal van elk criterium K waarvoor
+            K zit in [1, 2, 3, 4, 5]
+            en X aan criterium K voldoet.
+
+    een inzending X komt in aanmerking
+        als de score van X is N
+        en N >= 3.
+
+scenario controlelijst is:
+    voorbeeld wordt beoordeeld.
+    bijna wordt beoordeeld.
+    volledig wordt beoordeeld.
+    leeg wordt beoordeeld.
+    voorbeeld voldoet aan criterium 1.
+    voorbeeld voldoet aan criterium 3.
+    voorbeeld voldoet aan criterium 4.
+    voorbeeld voldoet aan criterium 6.
+    voorbeeld voldoet aan criterium 7.
+    bijna voldoet aan criterium 1.
+    bijna voldoet aan criterium 3.
+    bijna voldoet aan criterium 6.
+    volledig voldoet aan criterium 1.
+    volledig voldoet aan criterium 2.
+    volledig voldoet aan criterium 3.
+    volledig voldoet aan criterium 4.
+    volledig voldoet aan criterium 5.
+
+    scores verwacht antwoorden ["de score van voorbeeld is 3",
+        "de score van bijna is 2",
+        "de score van volledig is 5",
+        "de score van leeg is 0"].
+    geslaagd verwacht antwoorden ["voorbeeld komt in aanmerking",
+        "volledig komt in aanmerking"].
+
+vraag scores is:
+    de score van welke inzending is welk getal.
+
+vraag geslaagd is:
+    welke inzending komt in aanmerking.

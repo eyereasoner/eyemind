@@ -681,7 +681,7 @@ the RDF properties are:
     *a person* has a walking score of *a score* in *a graph* is ex:walkingScore.
 ```
 
-The [named graphs example](https://eyereasoner.github.io/eyemind/examples/deck/named-graphs-le)
+The [named graphs example](https://eyereasoner.github.io/eyemind/examples/deck/named-graphs-en-le)
 uses this binding to retrieve scores with their graph names.
 
 In a document that declares prefixes, a word such as `ex:hr`, a declared
@@ -723,7 +723,7 @@ Bind the graph first. Any of the three positions in the triple can be a
 variable. Literal values in the condition use the same conversions as RDF
 data. Quoted triples stay inside their graphs, including when a graph
 contains another graph. Top-level N3 rules and queries are rejected in
-this data mode. The [quoted report example](https://eyereasoner.github.io/eyemind/examples/deck/quoted-report-le)
+this data mode. The [quoted report example](https://eyereasoner.github.io/eyemind/examples/deck/quoted-report-en-le)
 queries a report's claim and the recorded measurement separately.
 
 ## 14. Compilation to LS
@@ -887,9 +887,9 @@ without case.
 | Français Logique | `la langue cible est: prolog.` |
 | Italiano Logico | `il linguaggio obiettivo è: prolog.` |
 | Logisches Deutsch | `die Zielsprache ist: prolog.` |
-| Svenska Logiskt | `målspråket är: prolog.` |
-| Dansk Logisk | `målsproget er: prolog.` |
-| Norsk Logisk | `målspråket er: prolog.` |
+| Logisk svenska | `målspråket är: prolog.` |
+| Logisk dansk | `målsproget er: prolog.` |
+| Logisk norsk | `målspråket er: prolog.` |
 | Λογικά Ελληνικά | `η γλώσσα-στόχος είναι: prolog.` |
 | Logiczny Polski | `językiem docelowym jest: prolog.` |
 
@@ -1062,7 +1062,7 @@ noun, and commits to no gender or number, as in `alguém gosta de gatos.`
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Introduce | `a person` | `een persoon` | `uma pessoa` | `una persona` | `une personne` | `una persona` | `eine Person` |
 | Refer back | `the person` | `de persoon` | `a pessoa` | `la persona` | `la personne` | `la persona` | `die Person` |
-| Ask for a value | `which person` | `welke persoon` | `qual pessoa` | `qué persona` | `quelle personne` | `quale persona` | `welche Person` |
+| Ask for a value | `which person` | `welke persoon` | `qual pessoa` | `qué persona` | `quelle personne` | `quale persona` | `welche Person`, `was für eine Person` |
 
 | Variable phrase | Svenska | Dansk | Norsk | Ελληνικά | Polski |
 | --- | --- | --- | --- | --- | --- |
@@ -1137,11 +1137,11 @@ built-in template. Symbolic comparisons and arithmetic operators are shared.
 | Minimum of two values | `the minimum of A and B is C` | `het minimum van A en B is C` | `o mínimo de A e B é C` | `el mínimo de A y B es C` | `le minimum de A et B est C` | `il minimo di A e B è C` | `das Minimum von A und B ist C` |
 | Maximum of two values | `the maximum of A and B is C` | `het maximum van A en B is C` | `o máximo de A e B é C` | `el máximo de A y B es C` | `le maximum de A et B est C` | `il massimo di A e B è C` | `das Maximum von A und B ist C` |
 | Admissible source | `A is admissible under B` | `A is toelaatbaar onder B` | `A é admissível segundo B`, `A é admissível sob B` | `A es admisible según B`, `A es admisible bajo B` | `A est admissible selon B`, `A est recevable selon B` | `A è ammissibile secondo B`, `A è ammissibile per B` | `A ist zulässig nach B`, `A ist zulässig gemäß B` |
-| List length | `the length of A is B` | `de lengte van A is B` | — | — | — | — | — |
-| Reverse a list | `A is the reverse of B` | `A is de omkering van B` | — | — | — | — | — |
-| Append lists | `appending A then B gives C` | `A gevolgd door B geeft C` | — | — | — | — | — |
-| List head and tail | `A has B as head before C` | `A heeft B als eerste element en C als rest` | — | — | — | — | — |
-| Triple in a graph | `G contains the triple (S, P, O)` | `G bevat de triple (S, P, O)` | — | — | — | — | — |
+| List length | `the length of A is B` | `de lengte van A is B` | `o comprimento de A é B` | `la longitud de A es B` | `la longueur de A est B` | `la lunghezza di A è B` | `die Länge von A ist B` |
+| Reverse a list | `A is the reverse of B` | `A is de omkering van B` | `A é a inversão de B` | `A es la lista inversa de B` | `A est l’inverse de B` | `A è la lista inversa di B` | `A ist die Umkehrung von B` |
+| Append lists | `appending A then B gives C` | `A gevolgd door B geeft C` | `A seguida de B dá C` | `A seguida de B da C` | `A suivie de B donne C` | `A seguita da B dà C` | `A gefolgt von B ergibt C` |
+| List head and tail | `A has B as head before C` | `A heeft B als eerste element en C als rest` | `A tem B como primeiro elemento e C como resto` | `A tiene B como primer elemento y C como resto` | `A a pour premier élément B et pour reste C` | `A ha B come primo elemento e C come resto` | `A hat B als erstes Element und C als Rest` |
+| Triple in a graph | `G contains the triple (S, P, O)` | `G bevat de triple (S, P, O)` | `G contém o triplo (S, P, O)` | `G contiene la tripleta (S, P, O)` | `G contient le triplet (S, P, O)` | `G contiene la tripla (S, P, O)` | `G enthält das Tripel (S, P, O)` |
 
 | Use | Svenska | Dansk | Norsk | Ελληνικά | Polski |
 | --- | --- | --- | --- | --- | --- |
@@ -1163,11 +1163,11 @@ built-in template. Symbolic comparisons and arithmetic operators are shared.
 | Minimum of two values | `minimum av A och B är C`, `det minsta av A och B är C` | `minimum af A og B er C`, `minimummet af A og B er C` | `minimum av A og B er C`, `minimumet av A og B er C` | `το ελάχιστο μεταξύ A και B είναι C` | `minimum z A i B wynosi C`, `minimum z A i B jest C` |
 | Maximum of two values | `maximum av A och B är C`, `det största av A och B är C` | `maksimum af A og B er C`, `maksimummet af A og B er C` | `maksimum av A og B er C`, `maksimumet av A og B er C` | `το μέγιστο μεταξύ A και B είναι C` | `maksimum z A i B wynosi C`, `maksimum z A i B jest C` |
 | Admissible source | `A är tillåtlig enligt B`, `A är tillåtligt enligt B`, `A är tillåten enligt B` | `A er tilladt i henhold til B`, `A er tilladt efter B` | `A er tillatt etter B`, `A er tillatt i henhold til B`, `A er tillatt ifølge B` | `A είναι παραδεκτό σύμφωνα με B`, `A είναι παραδεκτός σύμφωνα με B`, `A είναι παραδεκτή σύμφωνα με B` | `A jest dopuszczalny według B`, `A jest dopuszczalna według B`, `A jest dopuszczalne według B`, `A jest dopuszczalny na podstawie B` |
-| List length | — | — | — | — | — |
-| Reverse a list | — | — | — | — | — |
-| Append lists | — | — | — | — | — |
-| List head and tail | — | — | — | — | — |
-| Triple in a graph | — | — | — | — | — |
+| List length | `längden på A är B` | `længden af A er B` | `lengden på A er B` | `το μήκος της λίστας A είναι B` | `długość A wynosi B` |
+| Reverse a list | `A är omvändningen av B` | `A er den omvendte liste af B` | `A er den omvendte listen av B` | `A είναι η αντίστροφη λίστα της B` | `A jest odwróceniem B` |
+| Append lists | `A följd av B ger C` | `A efterfulgt af B giver C` | `A etterfulgt av B gir C` | `A ακολουθούμενη από B δίνει C` | `A połączona z B daje C` |
+| List head and tail | `A har B som första element och C som resten` | `A har B som første element og C som resten` | `A har B som første element og C som resten` | `A έχει πρώτο στοιχείο B και υπόλοιπο C` | `A ma pierwszy element B i resztę C` |
+| Triple in a graph | `G innehåller trippeln (S, P, O)` | `G indeholder triplen (S, P, O)` | `G inneholder trippelen (S, P, O)` | `G περιέχει την τριάδα (S, P, O)` | `G zawiera trójkę (S, P, O)` |
 
 
 ### 18.7 Scenarios, assumptions and sources
@@ -1668,7 +1668,7 @@ tekst, getallen worden waarden en `xsd:date` wordt een datum. Een
 de lijst van de waarden van zijn elementen. Een `cdt:Map`-literal wordt de
 lijst van zijn `[sleutel, waarde]`-paren, en `null` de naam `null`. Een
 regel leest ze met de lijstvoorwaarden, zoals `[T, W] zit in de tabel` in
-het [voorbeeld met uurwaarden](https://eyereasoner.github.io/eyemind/examples/deck/stikstofdioxide-le).
+het [voorbeeld met uurwaarden](https://eyereasoner.github.io/eyemind/examples/deck/nitrogen-dioxide-nl-le).
 Dezelfde dataconversie geldt in LN en LE ([Sectie 13](#13-rdf-data)). Met `--stream-messages` wordt elk
 RDF-bericht afzonderlijk beoordeeld met de andere RDF-input als
 achtergrond. Zijn antwoorden beginnen met `% bericht N`. RDF-profielen
@@ -1677,7 +1677,7 @@ zoals `--owl2rl` draaien in een afzonderlijke run.
 ### A.8 Benoemde en geciteerde grafen
 
 Gebruik een derde plaats om een gegeven samen met zijn graafnaam op te
-vragen. [Voorbeeld met benoemde grafen](https://eyereasoner.github.io/eyemind/examples/deck/benoemde-grafen-le)
+vragen. [Voorbeeld met benoemde grafen](https://eyereasoner.github.io/eyemind/examples/deck/named-graphs-nl-le)
 
 ```text
 de RDF-eigenschappen zijn:
@@ -1696,7 +1696,7 @@ de graaf bevat de triple (ex:milan, ex:walkingScore, 4)
 Elke positie van de triple kan een variabele zijn. De inhoud blijft
 binnen de geciteerde graaf. LN weigert N3-regels en N3-vragen op het
 hoogste niveau van zo'n gegevensbestand. Het
-[voorbeeld met een geciteerd rapport](https://eyereasoner.github.io/eyemind/examples/deck/geciteerd-rapport-le)
+[voorbeeld met een geciteerd rapport](https://eyereasoner.github.io/eyemind/examples/deck/quoted-report-nl-le)
 gebruikt dit.
 
 ### A.9 Bronnen, aannames en wijzigingen
@@ -1843,6 +1843,6 @@ levert onder meer `program` en `text`, de gecompileerde LS-bron.
 schrijft de antwoorden in de taal van het geladen document. Voor
 insluitingen kan `io` de functies `readFile` en `readDocument` leveren.
 Het voorbeeld
-[mobiliteitsdossiers](https://eyereasoner.github.io/eyemind/examples/deck/mobiliteitsdossiers-le)
+[mobiliteitsdossiers](https://eyereasoner.github.io/eyemind/examples/deck/mobility-dossiers-nl-le)
 geeft een compleet programma met opgeslagen antwoorden, bewijs en
 controlerapport.

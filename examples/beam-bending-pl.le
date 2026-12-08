@@ -1,0 +1,57 @@
+% Maksymalny moment to P×L/4, a wskaźnik wytrzymałości prostokątnego przekroju to W×H²/6. Reguła oblicza naprężenie w kPa i porównuje ułamek z granicą.
+% Werdykt checked potwierdza, że tylko obciążenie 10 000 N daje naprężenie powyżej 12 000 kPa. Porównanie wykorzystuje dokładne mnożenie na krzyż.
+
+językiem docelowym jest: prolog.
+
+szablony są:
+    *pewna belka* ma rozpiętość *pewna długość* mm pod obciążeniem *pewne obciążenie* N przy szerokości *pewna szerokość* mm i wysokości *pewna wysokość* mm.
+    *pewna belka* ma granicę naprężenia *pewna granica* kPa.
+    *pewna belka* ma licznik *pewna liczba* i mianownik *pewna liczba* dla naprężenia.
+    *pewna belka* ma naprężenie zginające *pewna liczba* kPa.
+    *pewna belka* otrzymuje ocenę *pewna ocena*.
+
+baza wiedzy zawiera:
+    B ma licznik N i mianownik D dla naprężenia
+        jeżeli B ma rozpiętość L mm pod obciążeniem P N przy szerokości W mm i wysokości H mm
+        i N = 1500 * P * L
+        i D = W * H * H
+        i D > 0.
+
+    B ma naprężenie zginające S kPa
+        jeżeli B ma licznik N i mianownik D dla naprężenia
+        i S = N / D.
+
+    B otrzymuje ocenę "w granicach"
+        jeżeli B ma granicę naprężenia L kPa
+        i B ma licznik N i mianownik D dla naprężenia
+        i N <= L * D.
+
+    B otrzymuje ocenę "powyżej granicy"
+        jeżeli B ma granicę naprężenia L kPa
+        i B ma licznik N i mianownik D dla naprężenia
+        i N > L * D.
+
+scenariusz obciążenia jest:
+    "lekka półka" ma rozpiętość 800 mm pod obciążeniem 1000 N przy szerokości 40 mm i wysokości 60 mm.
+    "lekka półka" ma granicę naprężenia 12000 kPa.
+    "belka podłogowa" ma rozpiętość 3000 mm pod obciążeniem 5000 N przy szerokości 50 mm i wysokości 200 mm.
+    "belka podłogowa" ma granicę naprężenia 12000 kPa.
+    "belka przeciążona" ma rozpiętość 3000 mm pod obciążeniem 10000 N przy szerokości 50 mm i wysokości 200 mm.
+    "belka przeciążona" ma granicę naprężenia 12000 kPa.
+    "wyższa belka" ma rozpiętość 3000 mm pod obciążeniem 5000 N przy szerokości 50 mm i wysokości 300 mm.
+    "wyższa belka" ma granicę naprężenia 12000 kPa.
+
+    naprężenia oczekuje odpowiedzi ["lekka półka ma naprężenie zginające 8333,333 kPa",
+        "belka podłogowa ma naprężenie zginające 11250 kPa",
+        "belka przeciążona ma naprężenie zginające 22500 kPa",
+        "wyższa belka ma naprężenie zginające 5000 kPa"].
+    oceny oczekuje odpowiedzi ["lekka półka otrzymuje ocenę w granicach",
+        "belka podłogowa otrzymuje ocenę w granicach",
+        "belka przeciążona otrzymuje ocenę powyżej granicy",
+        "wyższa belka otrzymuje ocenę w granicach"].
+
+zapytanie naprężenia jest:
+    która belka ma naprężenie zginające jaka liczba kPa.
+
+zapytanie oceny jest:
+    która belka otrzymuje ocenę jaka ocena.

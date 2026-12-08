@@ -1,0 +1,54 @@
+% Seuls les critères 1 à 5 comptent. Les quatre dossiers remplissent respectivement trois, deux, cinq et zéro critères valides.
+% Le verdict checked confirme les quatre scores et les deux dossiers qui atteignent le seuil.
+% Warren McCulloch & Walter Pitts (1943)
+
+la langue cible est: prolog.
+
+les modèles sont:
+    *un dossier* est examiné.
+    *un dossier* remplit le critère *un nombre*.
+    le score de *un dossier* est *un nombre*.
+    *un dossier* est admissible.
+
+la base de connaissances comprend:
+    le score de un dossier X est N
+        si X est examiné
+        et N est le nombre de chaque critère K tel que
+            K figure dans [1, 2, 3, 4, 5]
+            et X remplit le critère K.
+
+    un dossier X est admissible
+        si le score de X est N
+        et N >= 3.
+
+scénario grille est:
+    exemple est examiné.
+    presque est examiné.
+    complet est examiné.
+    vide est examiné.
+    exemple remplit le critère 1.
+    exemple remplit le critère 3.
+    exemple remplit le critère 4.
+    exemple remplit le critère 6.
+    exemple remplit le critère 7.
+    presque remplit le critère 1.
+    presque remplit le critère 3.
+    presque remplit le critère 6.
+    complet remplit le critère 1.
+    complet remplit le critère 2.
+    complet remplit le critère 3.
+    complet remplit le critère 4.
+    complet remplit le critère 5.
+
+    scores attend les réponses ["le score de exemple est 3",
+        "le score de presque est 2",
+        "le score de complet est 5",
+        "le score de vide est 0"].
+    admissibles attend les réponses ["exemple est admissible",
+        "complet est admissible"].
+
+requête scores est:
+    le score de quel dossier est quel nombre.
+
+requête admissibles est:
+    quel dossier est admissible.

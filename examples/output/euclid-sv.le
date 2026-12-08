@@ -1,0 +1,13 @@
+% fråga par i scenariot tal
+paret 1071 och 462 har största gemensamma delaren 21 och minsta gemensamma multipeln 23562.
+paret 35 och 64 har största gemensamma delaren 1 och minsta gemensamma multipeln 2240.
+paret 48 och 180 har största gemensamma delaren 12 och minsta gemensamma multipeln 720.
+
+% fråga relativt-prima i scenariot tal
+35 och 64 är relativt prima.
+
+% fråga bråk i scenariot tal
+84 genom 126 förkortas till 2 genom 3.
+1071 genom 462 förkortas till 51 genom 22.
+17 genom 51 förkortas till 1 genom 3.
+10 genom 7 förkortas till 10 genom 7.

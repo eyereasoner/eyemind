@@ -1,0 +1,11 @@
+% Abfrage Spannungen im Szenario Lasten
+leichtes Regal hat die Biegespannung 8333,333333333334 kPa.
+Deckenbalken hat die Biegespannung 11250 kPa.
+überlasteter Balken hat die Biegespannung 22500 kPa.
+höherer Balken hat die Biegespannung 5000 kPa.
+
+% Abfrage Urteile im Szenario Lasten
+leichtes Regal erhält das Urteil zulässig.
+Deckenbalken erhält das Urteil zulässig.
+höherer Balken erhält das Urteil zulässig.
+überlasteter Balken erhält das Urteil überlastet.

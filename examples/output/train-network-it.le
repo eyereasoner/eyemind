@@ -1,0 +1,8 @@
+% interrogazione raggiungibili
+Amsterdam raggiunge Bruxelles.
+Amsterdam raggiunge Amsterdam.
+Amsterdam raggiunge Parigi.
+Amsterdam raggiunge Lione.
+
+% interrogazione irraggiungibili
+Londra è irraggiungibile da Amsterdam.

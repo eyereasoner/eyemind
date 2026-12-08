@@ -1,0 +1,8 @@
+% Abfrage Erreichbar
+Amsterdam erreicht Brüssel.
+Amsterdam erreicht Amsterdam.
+Amsterdam erreicht Paris.
+Amsterdam erreicht Lyon.
+
+% Abfrage Unerreichbar
+London ist von Amsterdam aus unerreichbar.

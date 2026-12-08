@@ -1,0 +1,36 @@
+# Garbus z wykluczonymi alternatywami
+
+[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle6-pl.le) · [Odpowiedzi](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle6-pl.le) · [Dowód](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle6-pl-le.js) · [Raport sprawdzenia](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle6-pl-le.js) · [Edytor](https://eyereasoner.github.io/eyemind/playground/#example=beetle6-pl-le)
+
+[Wszystkie wersje językowe](https://eyereasoner.github.io/eyemind/examples/deck/beetle6-en-le)
+
+## Pytanie
+
+Jakie cechy ma Garbus, jeśli samochód nie może być piękny?
+
+## Tło historyczne
+
+Gentzen opisał reguły wyprowadzania wniosku z alternatywy, gdy da się go dowieść dla każdego przypadku. [Gerhard Gentzen (1935)](https://geodesic.mathdoc.fr/item/MZ_1935__39_168546/)
+
+## Co mówimy eyemind
+
+Cecha zielony oznacza sympatyczny lub ładny. Niebieski i ładny implikują piękny, a samochód nie może mieć tej cechy.
+
+## Co wnioskuje eyemind
+
+```text
+Garbus jest sympatyczny.
+Garbus ma cechę zielony.
+Garbus ma cechę sympatyczny.
+```
+
+## Co ustala dowód
+
+Werdykt **checked** potwierdza odrzucenie najpierw niebieskiego, a następnie ładnego. Pozostają zielony i sympatyczny.
+
+## Wypróbuj
+
+```sh
+node bin/eyemind.js examples/beetle6-pl.le
+node bin/eyemind.js --check-proof examples/proof/beetle6-pl-le.js examples/beetle6-pl.le
+```

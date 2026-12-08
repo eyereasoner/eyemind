@@ -1,0 +1,24 @@
+% Alice en Bob zijn geregistreerd. De regel geeft ieder een badge met het label badge en de eigen naam.
+% Het oordeel checked bevestigt beide badges en vindt Bob bij zijn badge. Alice heeft geen blauwe badge.
+
+de doeltaal is: prolog.
+
+de sjablonen zijn:
+    *een bezoeker* is geregistreerd.
+    *een bezoeker* heeft badge *een badge*.
+
+de kennisbank bevat:
+    Alice is geregistreerd.
+    Bob is geregistreerd.
+
+    een bezoeker V heeft badge ["badge", V]
+        als V geregistreerd is.
+
+vraag badges is:
+    welke bezoeker heeft badge welke badge.
+
+vraag blauw is:
+    Alice heeft badge blauw.
+
+vraag Bob is:
+    welke bezoeker heeft badge ["badge", Bob].

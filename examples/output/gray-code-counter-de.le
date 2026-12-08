@@ -1,0 +1,6 @@
+% Abfrage Folgen im Szenario Läufe
+voller Zyklus ergibt die Folge [[0, 0, 1], [0, 1, 1], [0, 1, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]].
+wechselnder Takt ergibt die Folge [[0, 0, 1], [0, 0, 1], [0, 1, 1], [0, 1, 1], [0, 1, 0]].
+
+% Abfrage Änderungen im Szenario Läufe
+voller Zyklus ändert pro Schritt ein Bit.

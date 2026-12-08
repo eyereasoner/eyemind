@@ -1,0 +1,51 @@
+% Grün verzweigt sich in nett und hübsch mit je vier Endzweigen. Blau und alle acht Endzweige implizieren Schönheit.
+% Das Urteil checked bestätigt, dass jeder Zweig einschließlich blau zur Folgerung führt.
+% Gerhard Gentzen (1935)
+
+die Zielsprache ist: prolog.
+
+die Vorlagen sind:
+    *eine Sache* ist ein Auto.
+    *eine Sache* hat die Eigenschaft *eine Eigenschaft* oder *eine Eigenschaft*.
+    *eine Eigenschaft* impliziert *eine Eigenschaft* oder *eine Eigenschaft*.
+    *eine Eigenschaft* impliziert schön.
+    *eine Eigenschaft* garantiert Schönheit.
+    *eine Sache* ist schön.
+
+die Wissensbasis enthält:
+    der Käfer ist ein Auto.
+    grün impliziert nett oder hübsch.
+    hübsch impliziert hübsch1 oder hübsch2.
+    hübsch1 impliziert hübsch11 oder hübsch12.
+    hübsch11 impliziert schön.
+    hübsch12 impliziert schön.
+    hübsch2 impliziert hübsch21 oder hübsch22.
+    hübsch21 impliziert schön.
+    hübsch22 impliziert schön.
+    nett impliziert nett1 oder nett2.
+    nett1 impliziert nett11 oder nett12.
+    nett11 impliziert schön.
+    nett12 impliziert schön.
+    nett2 impliziert nett21 oder nett22.
+    nett21 impliziert schön.
+    nett22 impliziert schön.
+    blau impliziert schön.
+
+    eine Sache X hat die Eigenschaft grün oder blau
+        wenn X ein Auto ist.
+
+    eine Eigenschaft Y garantiert Schönheit
+        wenn Y schön impliziert.
+
+    eine Eigenschaft Y garantiert Schönheit
+        wenn Y eine Eigenschaft Z oder eine Eigenschaft W impliziert
+        und Z Schönheit garantiert
+        und W Schönheit garantiert.
+
+    eine Sache X ist schön
+        wenn X die Eigenschaft eine Eigenschaft Y oder eine Eigenschaft Z hat
+        und Y Schönheit garantiert
+        und Z Schönheit garantiert.
+
+Abfrage schön ist:
+    der Käfer ist schön.

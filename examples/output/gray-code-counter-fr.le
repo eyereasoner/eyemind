@@ -1,0 +1,6 @@
+% requête suites dans le scénario essais
+cycle complet produit la suite [[0, 0, 1], [0, 1, 1], [0, 1, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]].
+horloge intermittente produit la suite [[0, 0, 1], [0, 0, 1], [0, 1, 1], [0, 1, 1], [0, 1, 0]].
+
+% requête changements dans le scénario essais
+cycle complet change un bit par étape.

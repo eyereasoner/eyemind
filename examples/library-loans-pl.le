@@ -1,0 +1,38 @@
+% Dane RDF podają czytelnika, termin i ewentualną datę zwrotu. Wypożyczenie jest po terminie, jeśli termin minął i nie odnotowano zwrotu.
+% Werdykt checked potwierdza, że tylko lib:loan1 jest po terminie, a przypomnienie otrzymuje Ann.
+
+językiem docelowym jest: prolog.
+
+szablony są:
+    *pewne wypożyczenie* ma czytelnika *pewien czytelnik*.
+    *pewne wypożyczenie* ma termin zwrotu *pewna data*.
+    *pewne wypożyczenie* zostało zwrócone dnia *pewna data*.
+    *pewien czytelnik* ma imię *pewne imię*.
+    *pewne wypożyczenie* jest po terminie dnia *pewna data*.
+    *pewne imię* otrzymuje przypomnienie dnia *pewna data*.
+
+prefiksy są:
+    lib jest https://example.org/library#.
+
+właściwości RDF są:
+    *pewne wypożyczenie* ma czytelnika *pewien czytelnik* jest lib:borrower.
+    *pewne wypożyczenie* ma termin zwrotu *pewna data* jest lib:dueOn.
+    *pewne wypożyczenie* zostało zwrócone dnia *pewna data* jest lib:returnedOn.
+    *pewien czytelnik* ma imię *pewne imię* jest lib:name.
+
+baza wiedzy zawiera:
+    pewne wypożyczenie L jest po terminie dnia pewna data D
+        jeżeli L ma termin zwrotu pewna data T
+        i D przypada po T
+        i nie jest prawdą że L zostało zwrócone dnia pewna data R.
+
+    pewne imię N otrzymuje przypomnienie dnia pewna data D
+        jeżeli pewne wypożyczenie L jest po terminie dnia D
+        i L ma czytelnika pewien czytelnik M
+        i M ma imię N.
+
+zapytanie po-terminie jest:
+    które wypożyczenie jest po terminie dnia 2026-11-28.
+
+zapytanie przypomnienia jest:
+    jakie imię otrzymuje przypomnienie dnia 2026-11-28.

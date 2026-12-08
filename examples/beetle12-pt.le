@@ -1,0 +1,51 @@
+% Verde divide-se em agradável e bonito, cada um com quatro ramos terminais. Azul e os oito ramos terminais implicam a beleza.
+% O veredicto checked confirma que cada ramo, incluindo azul, sustenta a conclusão.
+% Gerhard Gentzen (1935)
+
+a linguagem alvo é: prolog.
+
+os modelos são:
+    *um objeto* é um automóvel.
+    *um objeto* tem a propriedade *uma propriedade* ou *uma propriedade*.
+    *uma propriedade* implica *uma propriedade* ou *uma propriedade*.
+    *uma propriedade* implica belo.
+    *uma propriedade* garante a beleza.
+    *um objeto* é belo.
+
+a base de conhecimento inclui:
+    o Carocha é um automóvel.
+    verde implica agradável ou bonito.
+    bonito implica bonito1 ou bonito2.
+    bonito1 implica bonito11 ou bonito12.
+    bonito11 implica belo.
+    bonito12 implica belo.
+    bonito2 implica bonito21 ou bonito22.
+    bonito21 implica belo.
+    bonito22 implica belo.
+    agradável implica agradável1 ou agradável2.
+    agradável1 implica agradável11 ou agradável12.
+    agradável11 implica belo.
+    agradável12 implica belo.
+    agradável2 implica agradável21 ou agradável22.
+    agradável21 implica belo.
+    agradável22 implica belo.
+    azul implica belo.
+
+    um objeto X tem a propriedade verde ou azul
+        se X é um automóvel.
+
+    uma propriedade Y garante a beleza
+        se Y implica belo.
+
+    uma propriedade Y garante a beleza
+        se Y implica uma propriedade Z ou uma propriedade W
+        e Z garante a beleza
+        e W garante a beleza.
+
+    um objeto X é belo
+        se X tem a propriedade uma propriedade Y ou uma propriedade Z
+        e Y garante a beleza
+        e Z garante a beleza.
+
+consulta belo é:
+    o Carocha é belo.

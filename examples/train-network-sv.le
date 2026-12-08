@@ -1,0 +1,40 @@
+% Tågen går i båda riktningarna mellan Amsterdam och Bryssel och mellan Bryssel och Paris. Det går också ett tåg från Paris till Lyon och ett från London till Paris.
+% Utlåtandet checked bekräftar alla härledda förbindelser, inklusive återresan till Amsterdam. Bara London går inte att nå.
+
+målspråket är: prolog.
+
+mallarna är:
+    *en stad* ingår i järnvägsnätet.
+    *en stad* har ett tåg till *en stad*.
+    *en stad* når *en stad*.
+    *en stad* går inte att nå från Amsterdam.
+
+kunskapsbasen innehåller:
+    Amsterdam ingår i järnvägsnätet.
+    Bryssel ingår i järnvägsnätet.
+    Paris ingår i järnvägsnätet.
+    Lyon ingår i järnvägsnätet.
+    London ingår i järnvägsnätet.
+    Amsterdam har ett tåg till Bryssel.
+    Bryssel har ett tåg till Amsterdam.
+    Bryssel har ett tåg till Paris.
+    Paris har ett tåg till Bryssel.
+    Paris har ett tåg till Lyon.
+    London har ett tåg till Paris.
+
+    en stad A når en stad B
+        om A har ett tåg till B.
+
+    en stad A når en stad C
+        om A når en stad B
+        och B har ett tåg till C.
+
+    en stad A går inte att nå från Amsterdam
+        om A ingår i järnvägsnätet
+        och det är inte så att Amsterdam når A.
+
+fråga nåbara är:
+    Amsterdam når vilken stad.
+
+fråga onåbara är:
+    vilken stad går inte att nå från Amsterdam.

@@ -1,0 +1,19 @@
+% zapytanie masy w scenariuszu laboratorium
+masa molowa dla woda wynosi 18015 mg na mol.
+masa molowa dla dwutlenek węgla wynosi 44009 mg na mol.
+masa molowa dla metan wynosi 16043 mg na mol.
+masa molowa dla amoniak wynosi 17031 mg na mol.
+masa molowa dla chlorek sodu wynosi 58443 mg na mol.
+masa molowa dla glukoza wynosi 180156 mg na mol.
+
+% zapytanie tlen w scenariuszu laboratorium
+tlen stanowi 888 promili masy dla woda.
+tlen stanowi 727 promili masy dla dwutlenek węgla.
+tlen stanowi 532 promili masy dla glukoza.
+
+% zapytanie najcięższy w scenariuszu laboratorium
+glukoza jest najcięższym związkiem.
+
+% zapytanie lżejsze w scenariuszu laboratorium
+metan ma mniejszą masę molową niż woda.
+amoniak ma mniejszą masę molową niż woda.

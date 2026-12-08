@@ -1,0 +1,18 @@
+% Nul kan nås, og hvis et tal kan nås, kan det næste også nås. Kan 3 nås?
+% Reglen søger først efter et tal, der kan nås, og lægger så én til. Med --tabling stopper søgningen, så snart forespørgslen om 3 er besvaret.
+% Tamaki & Sato (1986)
+
+målsproget er: prolog.
+
+skabelonerne er:
+    *et tal* kan nås.
+
+vidensbasen indeholder:
+    0 kan nås.
+
+    et tal A kan nås
+        hvis et tal B kan nås
+        og A = B + 1.
+
+forespørgsel tre er:
+    3 kan nås.

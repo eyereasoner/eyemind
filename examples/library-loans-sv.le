@@ -1,0 +1,38 @@
+% RDF-data anger låntagaren, förfallodatumet och eventuell återlämningsdag. Lånet är försenat efter förfallodatumet så länge ingen återlämning har registrerats.
+% Utlåtandet checked bekräftar att endast lib:loan1 är försenat och att Ann får en påminnelse.
+
+målspråket är: prolog.
+
+mallarna är:
+    *ett lån* har låntagaren *en låntagare*.
+    *ett lån* förfaller den *ett datum*.
+    *ett lån* återlämnades den *ett datum*.
+    *en låntagare* heter *ett namn*.
+    *ett lån* är försenat den *ett datum*.
+    *ett namn* får en påminnelse den *ett datum*.
+
+prefixen är:
+    lib är https://example.org/library#.
+
+RDF-egenskaperna är:
+    *ett lån* har låntagaren *en låntagare* är lib:borrower.
+    *ett lån* förfaller den *ett datum* är lib:dueOn.
+    *ett lån* återlämnades den *ett datum* är lib:returnedOn.
+    *en låntagare* heter *ett namn* är lib:name.
+
+kunskapsbasen innehåller:
+    ett lån L är försenat den ett datum D
+        om L förfaller den ett datum T
+        och D är efter T
+        och det är inte så att L återlämnades den ett datum R.
+
+    ett namn N får en påminnelse den ett datum D
+        om ett lån L är försenat den D
+        och L har låntagaren en låntagare M
+        och M heter N.
+
+fråga försenade är:
+    vilket lån är försenat den 2026-11-28.
+
+fråga påminnelser är:
+    vilket namn får en påminnelse den 2026-11-28.

@@ -1,0 +1,51 @@
+% Verde se divide en agradable y bonito, con cuatro ramas terminales cada uno. Azul y las ocho ramas terminales implican la belleza.
+% El veredicto checked confirma que cada rama, incluida la azul, justifica la conclusión.
+% Gerhard Gentzen (1935)
+
+el lenguaje objetivo es: prolog.
+
+las plantillas son:
+    *un objeto* es un coche.
+    *un objeto* tiene la propiedad *una propiedad* o *una propiedad*.
+    *una propiedad* implica *una propiedad* o *una propiedad*.
+    *una propiedad* implica bello.
+    *una propiedad* garantiza la belleza.
+    *un objeto* es bello.
+
+la base de conocimiento incluye:
+    el Escarabajo es un coche.
+    verde implica agradable o bonito.
+    bonito implica bonito1 o bonito2.
+    bonito1 implica bonito11 o bonito12.
+    bonito11 implica bello.
+    bonito12 implica bello.
+    bonito2 implica bonito21 o bonito22.
+    bonito21 implica bello.
+    bonito22 implica bello.
+    agradable implica agradable1 o agradable2.
+    agradable1 implica agradable11 o agradable12.
+    agradable11 implica bello.
+    agradable12 implica bello.
+    agradable2 implica agradable21 o agradable22.
+    agradable21 implica bello.
+    agradable22 implica bello.
+    azul implica bello.
+
+    un objeto X tiene la propiedad verde o azul
+        si X es un coche.
+
+    una propiedad Y garantiza la belleza
+        si Y implica bello.
+
+    una propiedad Y garantiza la belleza
+        si Y implica una propiedad Z o una propiedad W
+        y Z garantiza la belleza
+        y W garantiza la belleza.
+
+    un objeto X es bello
+        si X tiene la propiedad una propiedad Y o una propiedad Z
+        y Y garantiza la belleza
+        y Z garantiza la belleza.
+
+consulta bello es:
+    el Escarabajo es bello.

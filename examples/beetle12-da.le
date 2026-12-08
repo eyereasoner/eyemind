@@ -1,0 +1,51 @@
+% Grøn forgrener sig i rar og nydelig med fire slutgrene hver. Blå og de otte slutgrene indebærer skønhed.
+% Resultatet checked bekræfter, at hver gren, også blå, fører til konklusionen.
+% Gerhard Gentzen (1935)
+
+målsproget er: prolog.
+
+skabelonerne er:
+    *en ting* er en bil.
+    *en ting* har egenskaben *en egenskab* eller *en egenskab*.
+    *en egenskab* implicerer *en egenskab* eller *en egenskab*.
+    *en egenskab* implicerer smuk.
+    *en egenskab* garanterer skønhed.
+    *en ting* er smuk.
+
+vidensbasen indeholder:
+    Boblen er en bil.
+    grøn implicerer rar eller nydelig.
+    nydelig implicerer nydelig1 eller nydelig2.
+    nydelig1 implicerer nydelig11 eller nydelig12.
+    nydelig11 implicerer smuk.
+    nydelig12 implicerer smuk.
+    nydelig2 implicerer nydelig21 eller nydelig22.
+    nydelig21 implicerer smuk.
+    nydelig22 implicerer smuk.
+    rar implicerer rar1 eller rar2.
+    rar1 implicerer rar11 eller rar12.
+    rar11 implicerer smuk.
+    rar12 implicerer smuk.
+    rar2 implicerer rar21 eller rar22.
+    rar21 implicerer smuk.
+    rar22 implicerer smuk.
+    blå implicerer smuk.
+
+    en ting X har egenskaben grøn eller blå
+        hvis X er en bil.
+
+    en egenskab Y garanterer skønhed
+        hvis Y implicerer smuk.
+
+    en egenskab Y garanterer skønhed
+        hvis Y implicerer en egenskab Z eller en egenskab W
+        og Z garanterer skønhed
+        og W garanterer skønhed.
+
+    en ting X er smuk
+        hvis X har egenskaben en egenskab Y eller en egenskab Z
+        og Y garanterer skønhed
+        og Z garanterer skønhed.
+
+forespørgsel smuk er:
+    Boblen er smuk.

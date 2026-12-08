@@ -1,0 +1,69 @@
+% Pour B positif, la règle remplace A et B par B et le reste de la division de A par B. Si B vaut zéro, le résultat est A.
+% Le verdict checked confirme les diviseurs, les multiples et les fractions simplifiées. Le plus grand commun diviseur de 1071 et 462 est 21, et 84/126 se simplifie en 2/3.
+% Euclid, Elements VII.1–2
+
+la langue cible est: prolog.
+
+les modèles sont:
+    le plus grand commun diviseur de *un nombre* et *un nombre* est *un nombre*.
+    le plus petit commun multiple de *un nombre* et *un nombre* est *un nombre*.
+    *un nombre* et *un nombre* forment une paire.
+    *un nombre* et *un nombre* sont premiers entre eux.
+    la paire *un nombre* et *un nombre* a pour plus grand commun diviseur *un nombre* et pour plus petit commun multiple *un nombre*.
+    *un nombre* sur *un nombre* est une fraction.
+    *un nombre* sur *un nombre* se simplifie en *un nombre* sur *un nombre*.
+
+la base de connaissances comprend:
+    le plus grand commun diviseur de un nombre A et 0 est A
+        si A > 0.
+
+    le plus grand commun diviseur de un nombre A et un nombre B est un nombre G
+        si B > 0
+        et R = A mod B
+        et le plus grand commun diviseur de B et R est G.
+
+    le plus petit commun multiple de un nombre A et un nombre B est un nombre M
+        si le plus grand commun diviseur de A et B est un nombre G
+        et M = A * B // G.
+
+    la paire un nombre A et un nombre B a pour plus grand commun diviseur un nombre G et pour plus petit commun multiple un nombre M
+        si A et B forment une paire
+        et le plus grand commun diviseur de A et B est G
+        et le plus petit commun multiple de A et B est M.
+
+    un nombre A et un nombre B sont premiers entre eux
+        si A et B forment une paire
+        et le plus grand commun diviseur de A et B est 1.
+
+    un nombre A sur un nombre B se simplifie en un nombre D sur un nombre T
+        si A sur B est une fraction
+        et le plus grand commun diviseur de A et B est un nombre G
+        et D = A // G
+        et T = B // G.
+
+scénario nombres est:
+    1071 et 462 forment une paire.
+    35 et 64 forment une paire.
+    48 et 180 forment une paire.
+    84 sur 126 est une fraction.
+    1071 sur 462 est une fraction.
+    17 sur 51 est une fraction.
+    10 sur 7 est une fraction.
+
+    paires attend les réponses ["la paire 1071 et 462 a pour plus grand commun diviseur 21 et pour plus petit commun multiple 23562",
+        "la paire 35 et 64 a pour plus grand commun diviseur 1 et pour plus petit commun multiple 2240",
+        "la paire 48 et 180 a pour plus grand commun diviseur 12 et pour plus petit commun multiple 720"].
+    premiers attend les réponses ["35 et 64 sont premiers entre eux"].
+    fractions attend les réponses ["84 sur 126 se simplifie en 2 sur 3",
+        "1071 sur 462 se simplifie en 51 sur 22",
+        "17 sur 51 se simplifie en 1 sur 3",
+        "10 sur 7 se simplifie en 10 sur 7"].
+
+requête paires est:
+    la paire quel nombre A et quel nombre B a pour plus grand commun diviseur quel nombre G et pour plus petit commun multiple quel nombre M.
+
+requête premiers est:
+    quel nombre A et quel nombre B sont premiers entre eux.
+
+requête fractions est:
+    quel nombre A sur quel nombre B se simplifie en quel nombre D sur quel nombre T.

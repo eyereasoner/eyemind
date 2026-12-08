@@ -1,0 +1,13 @@
+% requête paires dans le scénario nombres
+la paire 1071 et 462 a pour plus grand commun diviseur 21 et pour plus petit commun multiple 23562.
+la paire 35 et 64 a pour plus grand commun diviseur 1 et pour plus petit commun multiple 2240.
+la paire 48 et 180 a pour plus grand commun diviseur 12 et pour plus petit commun multiple 720.
+
+% requête premiers dans le scénario nombres
+35 et 64 sont premiers entre eux.
+
+% requête fractions dans le scénario nombres
+84 sur 126 se simplifie en 2 sur 3.
+1071 sur 462 se simplifie en 51 sur 22.
+17 sur 51 se simplifie en 1 sur 3.
+10 sur 7 se simplifie en 10 sur 7.

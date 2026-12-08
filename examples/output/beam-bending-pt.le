@@ -1,0 +1,11 @@
+% consulta tensões no cenário cargas
+prateleira leve tem tensão de flexão 8333,333333333334 kPa.
+viga do piso tem tensão de flexão 11250 kPa.
+viga sobrecarregada tem tensão de flexão 22500 kPa.
+viga mais alta tem tensão de flexão 5000 kPa.
+
+% consulta veredictos no cenário cargas
+prateleira leve tem veredicto dentro do limite.
+viga do piso tem veredicto dentro do limite.
+viga mais alta tem veredicto dentro do limite.
+viga sobrecarregada tem veredicto acima do limite.

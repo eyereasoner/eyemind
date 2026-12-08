@@ -58,7 +58,7 @@ its message:
 
 Only the second message, at 29 degrees, gets an alert. Logical English reads
 messages too: in the
-[sliding-window repair](https://eyereasoner.github.io/eyemind/examples/deck/sliding-window-repair-le)
+[sliding-window repair](https://eyereasoner.github.io/eyemind/examples/deck/sliding-window-repair-en-le)
 example, windows of three messages track when facts arrive and expire.
 
 ## One message at a time

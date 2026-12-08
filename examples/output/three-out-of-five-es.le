@@ -1,0 +1,9 @@
+% consulta puntuaciones en el escenario lista
+la puntuación de muestra es 3.
+la puntuación de casi es 2.
+la puntuación de completa es 5.
+la puntuación de vacía es 0.
+
+% consulta aptas en el escenario lista
+muestra cumple el mínimo.
+completa cumple el mínimo.

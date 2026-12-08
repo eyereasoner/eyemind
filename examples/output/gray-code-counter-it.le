@@ -1,0 +1,6 @@
+% interrogazione sequenze nello scenario prove
+ciclo completo produce la sequenza [[0, 0, 1], [0, 1, 1], [0, 1, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]].
+clock intermittente produce la sequenza [[0, 0, 1], [0, 0, 1], [0, 1, 1], [0, 1, 1], [0, 1, 0]].
+
+% interrogazione cambiamenti nello scenario prove
+ciclo completo cambia un bit a ogni passo.

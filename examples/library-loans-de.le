@@ -1,0 +1,38 @@
+% In den RDF-Daten stehen Mitglied, Fälligkeitsdatum und gegebenenfalls das Rückgabedatum. Eine Ausleihe ist nach dem Fälligkeitstag überfällig, solange keine Rückgabe erfasst ist.
+% Das Urteil checked bestätigt, dass nur lib:loan1 überfällig ist und Ann eine Erinnerung erhält.
+
+die Zielsprache ist: prolog.
+
+die Vorlagen sind:
+    *eine Ausleihe* ist an *ein Mitglied* ausgeliehen.
+    *eine Ausleihe* ist am Tag *ein Datum* fällig.
+    *eine Ausleihe* wurde am Tag *ein Datum* zurückgegeben.
+    *ein Mitglied* trägt den Namen *ein Name*.
+    *eine Ausleihe* ist am Tag *ein Datum* überfällig.
+    *ein Name* erhält am Tag *ein Datum* eine Erinnerung.
+
+die Präfixe sind:
+    lib ist https://example.org/library#.
+
+die RDF-Eigenschaften sind:
+    *eine Ausleihe* ist an *ein Mitglied* ausgeliehen ist lib:borrower.
+    *eine Ausleihe* ist am Tag *ein Datum* fällig ist lib:dueOn.
+    *eine Ausleihe* wurde am Tag *ein Datum* zurückgegeben ist lib:returnedOn.
+    *ein Mitglied* trägt den Namen *ein Name* ist lib:name.
+
+die Wissensbasis enthält:
+    eine Ausleihe L ist am Tag D überfällig
+        wenn L ist am Tag T fällig
+        und D nach T liegt
+        und es ist nicht der Fall dass L wurde am Tag R zurückgegeben.
+
+    ein Name N erhält am Tag D eine Erinnerung
+        wenn eine Ausleihe L ist am Tag D überfällig
+        und L ist an ein Mitglied M ausgeliehen
+        und M trägt den Namen N.
+
+Abfrage Überfällig ist:
+    welche Ausleihe ist am Tag 2026-11-28 überfällig.
+
+Abfrage Erinnerungen ist:
+    welcher Name erhält am Tag 2026-11-28 eine Erinnerung.

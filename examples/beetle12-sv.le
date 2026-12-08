@@ -1,0 +1,51 @@
+% Grön delas upp i trevlig och söt, med fyra slutgrenar vardera. Blå och de åtta slutgrenarna medför skönhet.
+% Utlåtandet checked bekräftar att alla grenar, även blå, leder till slutsatsen.
+% Gerhard Gentzen (1935)
+
+målspråket är: prolog.
+
+mallarna är:
+    *ett föremål* är en bil.
+    *ett föremål* har egenskapen *en egenskap* eller *en egenskap*.
+    *en egenskap* implicerar *en egenskap* eller *en egenskap*.
+    *en egenskap* implicerar vacker.
+    *en egenskap* garanterar skönhet.
+    *ett föremål* är vacker.
+
+kunskapsbasen innehåller:
+    Bubblan är en bil.
+    grön implicerar trevlig eller söt.
+    söt implicerar söt1 eller söt2.
+    söt1 implicerar söt11 eller söt12.
+    söt11 implicerar vacker.
+    söt12 implicerar vacker.
+    söt2 implicerar söt21 eller söt22.
+    söt21 implicerar vacker.
+    söt22 implicerar vacker.
+    trevlig implicerar trevlig1 eller trevlig2.
+    trevlig1 implicerar trevlig11 eller trevlig12.
+    trevlig11 implicerar vacker.
+    trevlig12 implicerar vacker.
+    trevlig2 implicerar trevlig21 eller trevlig22.
+    trevlig21 implicerar vacker.
+    trevlig22 implicerar vacker.
+    blå implicerar vacker.
+
+    ett föremål X har egenskapen grön eller blå
+        om X är en bil.
+
+    en egenskap Y garanterar skönhet
+        om Y implicerar vacker.
+
+    en egenskap Y garanterar skönhet
+        om Y implicerar en egenskap Z eller en egenskap W
+        och Z garanterar skönhet
+        och W garanterar skönhet.
+
+    ett föremål X är vacker
+        om X har egenskapen en egenskap Y eller en egenskap Z
+        och Y garanterar skönhet
+        och Z garanterar skönhet.
+
+fråga vacker är:
+    Bubblan är vacker.

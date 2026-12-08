@@ -1,0 +1,18 @@
+% Cero es alcanzable y el sucesor de cada número alcanzable también lo es. ¿Es alcanzable el 3?
+% La regla busca primero un número alcanzable y después le suma uno. Con --tabling, la búsqueda termina en cuanto responde a la consulta sobre 3.
+% Tamaki & Sato (1986)
+
+el lenguaje objetivo es: prolog.
+
+las plantillas son:
+    *un número* es alcanzable.
+
+la base de conocimiento incluye:
+    0 es alcanzable.
+
+    un número A es alcanzable
+        si un número B es alcanzable
+        y A = B + 1.
+
+consulta tres es:
+    3 es alcanzable.

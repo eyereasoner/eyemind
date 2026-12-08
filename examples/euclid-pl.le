@@ -1,0 +1,69 @@
+% Dla dodatniego B reguła zastępuje A i B przez B oraz resztę z dzielenia A przez B. Dla B równego zero wynikiem jest A.
+% Werdykt checked potwierdza dzielniki, wielokrotności i skrócone ułamki. Największy wspólny dzielnik 1071 i 462 to 21, a 84/126 skraca się do 2/3.
+% Euclid, Elements VII.1–2
+
+językiem docelowym jest: prolog.
+
+szablony są:
+    największy wspólny dzielnik *pewna liczba* i *pewna liczba* wynosi *pewna liczba*.
+    najmniejsza wspólna wielokrotność *pewna liczba* i *pewna liczba* wynosi *pewna liczba*.
+    *pewna liczba* i *pewna liczba* tworzą parę.
+    *pewna liczba* i *pewna liczba* są względnie pierwsze.
+    para *pewna liczba* i *pewna liczba* ma największy wspólny dzielnik *pewna liczba* oraz najmniejszą wspólną wielokrotność *pewna liczba*.
+    *pewna liczba* przez *pewna liczba* jest ułamkiem.
+    *pewna liczba* przez *pewna liczba* skraca się do *pewna liczba* przez *pewna liczba*.
+
+baza wiedzy zawiera:
+    największy wspólny dzielnik pewna liczba A i 0 wynosi A
+        jeżeli A > 0.
+
+    największy wspólny dzielnik pewna liczba A i pewna liczba B wynosi pewna liczba G
+        jeżeli B > 0
+        i R = A mod B
+        i największy wspólny dzielnik B i R wynosi G.
+
+    najmniejsza wspólna wielokrotność pewna liczba A i pewna liczba B wynosi pewna liczba M
+        jeżeli największy wspólny dzielnik A i B wynosi pewna liczba G
+        i M = A * B // G.
+
+    para pewna liczba A i pewna liczba B ma największy wspólny dzielnik pewna liczba G oraz najmniejszą wspólną wielokrotność pewna liczba M
+        jeżeli A i B tworzą parę
+        i największy wspólny dzielnik A i B wynosi G
+        i najmniejsza wspólna wielokrotność A i B wynosi M.
+
+    pewna liczba A i pewna liczba B są względnie pierwsze
+        jeżeli A i B tworzą parę
+        i największy wspólny dzielnik A i B wynosi 1.
+
+    pewna liczba A przez pewna liczba B skraca się do pewna liczba D przez pewna liczba T
+        jeżeli A przez B jest ułamkiem
+        i największy wspólny dzielnik A i B wynosi pewna liczba G
+        i D = A // G
+        i T = B // G.
+
+scenariusz liczby jest:
+    1071 i 462 tworzą parę.
+    35 i 64 tworzą parę.
+    48 i 180 tworzą parę.
+    84 przez 126 jest ułamkiem.
+    1071 przez 462 jest ułamkiem.
+    17 przez 51 jest ułamkiem.
+    10 przez 7 jest ułamkiem.
+
+    pary oczekuje odpowiedzi ["para 1071 i 462 ma największy wspólny dzielnik 21 oraz najmniejszą wspólną wielokrotność 23562",
+        "para 35 i 64 ma największy wspólny dzielnik 1 oraz najmniejszą wspólną wielokrotność 2240",
+        "para 48 i 180 ma największy wspólny dzielnik 12 oraz najmniejszą wspólną wielokrotność 720"].
+    względnie-pierwsze oczekuje odpowiedzi ["35 i 64 są względnie pierwsze"].
+    ułamki oczekuje odpowiedzi ["84 przez 126 skraca się do 2 przez 3",
+        "1071 przez 462 skraca się do 51 przez 22",
+        "17 przez 51 skraca się do 1 przez 3",
+        "10 przez 7 skraca się do 10 przez 7"].
+
+zapytanie pary jest:
+    para która liczba A i która liczba B ma największy wspólny dzielnik która liczba G oraz najmniejszą wspólną wielokrotność która liczba M.
+
+zapytanie względnie-pierwsze jest:
+    która liczba A i która liczba B są względnie pierwsze.
+
+zapytanie ułamki jest:
+    która liczba A przez która liczba B skraca się do która liczba D przez która liczba T.

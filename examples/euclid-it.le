@@ -1,0 +1,69 @@
+% Quando B è positivo, la regola sostituisce A e B con B e il resto della divisione di A per B. Quando B è zero, il risultato è A.
+% Il verdetto checked conferma divisori, multipli e frazioni ridotte. Il massimo comune divisore di 1071 e 462 è 21, e 84/126 si riduce a 2/3.
+% Euclid, Elements VII.1–2
+
+il linguaggio obiettivo è: prolog.
+
+i modelli sono:
+    il massimo comune divisore di *un numero* e *un numero* è *un numero*.
+    il minimo comune multiplo di *un numero* e *un numero* è *un numero*.
+    *un numero* e *un numero* formano una coppia.
+    *un numero* e *un numero* sono coprimi.
+    la coppia *un numero* e *un numero* ha massimo comune divisore *un numero* e minimo comune multiplo *un numero*.
+    *un numero* su *un numero* è una frazione.
+    *un numero* su *un numero* si riduce a *un numero* su *un numero*.
+
+la base di conoscenza include:
+    il massimo comune divisore di un numero A e 0 è A
+        se A > 0.
+
+    il massimo comune divisore di un numero A e un numero B è un numero G
+        se B > 0
+        e R = A mod B
+        e il massimo comune divisore di B e R è G.
+
+    il minimo comune multiplo di un numero A e un numero B è un numero M
+        se il massimo comune divisore di A e B è un numero G
+        e M = A * B // G.
+
+    la coppia un numero A e un numero B ha massimo comune divisore un numero G e minimo comune multiplo un numero M
+        se A e B formano una coppia
+        e il massimo comune divisore di A e B è G
+        e il minimo comune multiplo di A e B è M.
+
+    un numero A e un numero B sono coprimi
+        se A e B formano una coppia
+        e il massimo comune divisore di A e B è 1.
+
+    un numero A su un numero B si riduce a un numero D su un numero T
+        se A su B è una frazione
+        e il massimo comune divisore di A e B è un numero G
+        e D = A // G
+        e T = B // G.
+
+scenario numeri è:
+    1071 e 462 formano una coppia.
+    35 e 64 formano una coppia.
+    48 e 180 formano una coppia.
+    84 su 126 è una frazione.
+    1071 su 462 è una frazione.
+    17 su 51 è una frazione.
+    10 su 7 è una frazione.
+
+    coppie attende risposte ["la coppia 1071 e 462 ha massimo comune divisore 21 e minimo comune multiplo 23562",
+        "la coppia 35 e 64 ha massimo comune divisore 1 e minimo comune multiplo 2240",
+        "la coppia 48 e 180 ha massimo comune divisore 12 e minimo comune multiplo 720"].
+    coprimi attende risposte ["35 e 64 sono coprimi"].
+    frazioni attende risposte ["84 su 126 si riduce a 2 su 3",
+        "1071 su 462 si riduce a 51 su 22",
+        "17 su 51 si riduce a 1 su 3",
+        "10 su 7 si riduce a 10 su 7"].
+
+interrogazione coppie è:
+    la coppia quale numero A e quale numero B ha massimo comune divisore quale numero G e minimo comune multiplo quale numero M.
+
+interrogazione coprimi è:
+    quale numero A e quale numero B sono coprimi.
+
+interrogazione frazioni è:
+    quale numero A su quale numero B si riduce a quale numero D su quale numero T.

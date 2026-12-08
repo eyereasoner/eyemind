@@ -560,17 +560,17 @@ Socrates owes 7 by 2024-03-16
     assert.notEqual(forged, proof);
     assert.match(errorOf(() => explainLe(loaded, forged)), /the proof does not check, so it explains nothing/);
     // A recursive relation, derived by forward rules, follows its steps; a fact explains nothing more.
-    const family = cli(['--explain', 'examples/british-citizenship-le.le']).stdout;
+    const family = cli(['--explain', 'examples/british-citizenship-en.le']).stdout;
     assert.match(family, /^Ben is a British citizen\n    because Ben is born in the UK on 2015-08-20\n    and 2015-08-20 is after commencement\n        because 2015-08-20 is after 1983-01-01\n    and Anna is a qualifying parent of Ben\n        because Anna is a parent of Ben\n        and Anna is a British citizen\n/m);
     assert.match(family, /^Gwen is a British citizen\.$/m);
     // Formulas take brackets only where precedence needs them, and a minimum
     // reads as its built-in template.
-    const triangles = cli(['--explain', 'examples/pythagoras-le.le']).stdout;
+    const triangles = cli(['--explain', 'examples/pythagoras-en.le']).stdout;
     assert.match(triangles, /^    and 2 \* 2 \+ 3 \* 3 < 4 \* 4\.$/m);
     assert.match(triangles, /^    and 1 = \(5 - 2\) mod 2$/m);
     assert.match(triangles, /^    and the minimum of 21 and 20 is 20$/m);
     // A formula inside a collection names the item it computes.
-    assert.match(cli(['--explain', 'examples/molar-mass-le.le']).stdout,
+    assert.match(cli(['--explain', 'examples/molar-mass-en.le']).stdout,
       /^    and 180156 is the sum of each part such that glucose has N atoms of E and E has an atomic weight of W mg per mole and the part = N \* W, namely 12096, 72066 and 95994\.$/m);
     // Answers resting on assumptions, and other inputs, are not explained.
     assert.match(errorOf(() => explainLe(compile(`the templates are: *a thing* is wet, *a thing* rained; assumable.
@@ -578,7 +578,7 @@ the knowledge base k includes:
 a thing is wet if the thing rained.
 query q is: which thing is wet.`), '')), /does not explain answers that rest on assumptions/);
     assert.match(cli(['--explain', 'examples/socrates.js']).stderr, /--explain explains the answers of Logical English \(\.le\) inputs/);
-    assert.match(cli(['--explain', '--proof', 'examples/socrates-le.le']).stderr, /cannot be combined with --proof/);
+    assert.match(cli(['--explain', '--proof', 'examples/socrates-en.le']).stderr, /cannot be combined with --proof/);
   },
 
   'explanations keep the wording of variables left open in a negation'() {
@@ -708,16 +708,16 @@ query two is: which thing is an employee.`;
 
   'the command line runs .le files and writes LE only for them'() {
     assert.equal(inputKind('Socrates.LE'), 'le');
-    const command = cli(['examples/socrates-le.le']);
+    const command = cli(['examples/socrates-en.le']);
     assert.equal(command.code, 0, command.stderr);
     assert.equal(command.stdout, '% query mortal\nSocrates is a type of Mortal.\nSocrates is a type of Human.\n');
-    assert.equal(cli(['--check-proof', 'examples/proof/socrates-le.js', 'examples/socrates-le.le']).code, 0);
-    assert.equal(cli(['--prove-and-check', 'examples/socrates-le.le']).code, 0);
-    assert.equal(cli(['--to', 'eyemind', 'examples/socrates-le.le']).stdout,
+    assert.equal(cli(['--check-proof', 'examples/proof/socrates-en-le.js', 'examples/socrates-en.le']).code, 0);
+    assert.equal(cli(['--prove-and-check', 'examples/socrates-en.le']).code, 0);
+    assert.equal(cli(['--to', 'eyemind', 'examples/socrates-en.le']).stdout,
       "// Answers: each instance of a query() that holds.\nstruct('le:answer', 'mortal', 'Socrates', 'Mortal')\nstruct('le:answer', 'mortal', 'Socrates', 'Human')\n");
     assert.match(cli(['--to', 'le', 'examples/socrates.js']).stderr, /answers of a Logical English run/);
     assert.match(errorOf(() => loadInputs([['the templates are: *a thing* is human.', 'x.le'], ['fact(p)', 'x.js']])), /takes .le files/);
-    assert.match(cli(['--owl2rl', 'examples/socrates-le.le']).stderr, /without RDF logic switches/);
+    assert.match(cli(['--owl2rl', 'examples/socrates-en.le']).stderr, /without RDF logic switches/);
   },
 
   'RDF data states the sentences of the templates its properties are bound to'() {

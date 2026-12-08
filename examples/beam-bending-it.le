@@ -1,0 +1,57 @@
+% Il momento massimo vale P×L/4 e il modulo resistente della sezione rettangolare vale W×H²/6. La regola calcola la tensione in kPa e confronta la frazione con il limite.
+% Il verdetto checked conferma che soltanto il carico di 10 000 N porta la tensione oltre 12 000 kPa. I confronti usano prodotti incrociati esatti.
+
+il linguaggio obiettivo è: prolog.
+
+i modelli sono:
+    *una trave* copre una luce di *una lunghezza* mm sotto *un carico* N con larghezza *una larghezza* mm e altezza *una altezza* mm.
+    *una trave* ha il limite di tensione *un limite* kPa.
+    *una trave* ha numeratore *un numero* e denominatore *un numero* per la tensione.
+    *una trave* ha una tensione di flessione di *un numero* kPa.
+    *una trave* riceve il verdetto *un verdetto*.
+
+la base di conoscenza include:
+    B ha numeratore N e denominatore D per la tensione
+        se B copre una luce di L mm sotto P N con larghezza W mm e altezza H mm
+        e N = 1500 * P * L
+        e D = W * H * H
+        e D > 0.
+
+    B ha una tensione di flessione di S kPa
+        se B ha numeratore N e denominatore D per la tensione
+        e S = N / D.
+
+    B riceve il verdetto "entro il limite"
+        se B ha il limite di tensione L kPa
+        e B ha numeratore N e denominatore D per la tensione
+        e N <= L * D.
+
+    B riceve il verdetto "oltre il limite"
+        se B ha il limite di tensione L kPa
+        e B ha numeratore N e denominatore D per la tensione
+        e N > L * D.
+
+scenario carichi è:
+    "mensola leggera" copre una luce di 800 mm sotto 1000 N con larghezza 40 mm e altezza 60 mm.
+    "mensola leggera" ha il limite di tensione 12000 kPa.
+    "trave del solaio" copre una luce di 3000 mm sotto 5000 N con larghezza 50 mm e altezza 200 mm.
+    "trave del solaio" ha il limite di tensione 12000 kPa.
+    "trave sovraccarica" copre una luce di 3000 mm sotto 10000 N con larghezza 50 mm e altezza 200 mm.
+    "trave sovraccarica" ha il limite di tensione 12000 kPa.
+    "trave più alta" copre una luce di 3000 mm sotto 5000 N con larghezza 50 mm e altezza 300 mm.
+    "trave più alta" ha il limite di tensione 12000 kPa.
+
+    tensioni attende risposte ["mensola leggera ha una tensione di flessione di 8333,333 kPa",
+        "trave del solaio ha una tensione di flessione di 11250 kPa",
+        "trave sovraccarica ha una tensione di flessione di 22500 kPa",
+        "trave più alta ha una tensione di flessione di 5000 kPa"].
+    verdetti attende risposte ["mensola leggera riceve il verdetto entro il limite",
+        "trave del solaio riceve il verdetto entro il limite",
+        "trave sovraccarica riceve il verdetto oltre il limite",
+        "trave più alta riceve il verdetto entro il limite"].
+
+interrogazione tensioni è:
+    quale trave ha una tensione di flessione di quale numero kPa.
+
+interrogazione verdetti è:
+    quale trave riceve il verdetto quale verdetto.

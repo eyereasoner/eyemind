@@ -1,0 +1,54 @@
+% Bara kriterierna 1 till 5 räknas. De fyra ansökningarna uppfyller tre, två, fem respektive noll giltiga kriterier.
+% Utlåtandet checked bekräftar de fyra poängen och vilka två ansökningar som når tröskeln.
+% Warren McCulloch & Walter Pitts (1943)
+
+målspråket är: prolog.
+
+mallarna är:
+    *en ansökan* granskas.
+    *en ansökan* uppfyller kriterium *ett tal*.
+    poängen för *en ansökan* är *ett tal*.
+    *en ansökan* kvalificerar sig.
+
+kunskapsbasen innehåller:
+    poängen för en ansökan X är N
+        om X granskas
+        och N är antalet av varje kriterium K sådant att
+            K finns i [1, 2, 3, 4, 5]
+            och X uppfyller kriterium K.
+
+    en ansökan X kvalificerar sig
+        om poängen för X är N
+        och N >= 3.
+
+scenario checklista är:
+    exempel granskas.
+    nästan granskas.
+    komplett granskas.
+    tom granskas.
+    exempel uppfyller kriterium 1.
+    exempel uppfyller kriterium 3.
+    exempel uppfyller kriterium 4.
+    exempel uppfyller kriterium 6.
+    exempel uppfyller kriterium 7.
+    nästan uppfyller kriterium 1.
+    nästan uppfyller kriterium 3.
+    nästan uppfyller kriterium 6.
+    komplett uppfyller kriterium 1.
+    komplett uppfyller kriterium 2.
+    komplett uppfyller kriterium 3.
+    komplett uppfyller kriterium 4.
+    komplett uppfyller kriterium 5.
+
+    poäng förväntar sig svaren ["poängen för exempel är 3",
+        "poängen för nästan är 2",
+        "poängen för komplett är 5",
+        "poängen för tom är 0"].
+    kvalificerade förväntar sig svaren ["exempel kvalificerar sig",
+        "komplett kvalificerar sig"].
+
+fråga poäng är:
+    poängen för vilken ansökan är vilket tal.
+
+fråga kvalificerade är:
+    vilken ansökan kvalificerar sig.

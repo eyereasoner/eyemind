@@ -1,0 +1,24 @@
+% Alice og Bob er registrert. Regelen gir hver av dem et kort med merket badge og deres eget navn.
+% Resultatet checked bekrefter begge kortene og finner Bob ut fra kortet hans. Alice har ikke et blått kort.
+
+målspråket er: prolog.
+
+malene er:
+    *en besøkende* er registrert.
+    *en besøkende* har kortet *et kort*.
+
+kunnskapsbasen inneholder:
+    Alice er registrert.
+    Bob er registrert.
+
+    en besøkende V har kortet ["badge", V]
+        hvis V er registrert.
+
+spørring kort er:
+    hvilken besøkende har kortet hvilket kort.
+
+spørring blått er:
+    Alice har kortet blått.
+
+spørring Bob er:
+    hvilken besøkende har kortet ["badge", Bob].

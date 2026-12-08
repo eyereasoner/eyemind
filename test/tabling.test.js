@@ -231,11 +231,11 @@ export const tests = {
   },
 
   'LE --tabling answers a ground question whose rule asks an open one, and explains it'() {
-    const outcome = cli(['--tabling', 'examples/reachable-number-le.le']);
+    const outcome = cli(['--tabling', 'examples/reachable-number-en.le']);
     assert.equal(outcome.code, 0, outcome.stderr);
     assert.equal(outcome.stdout, '% query three\n3 is reachable.\n');
-    assert.match(cli(['--max-inferences', '1000', 'examples/reachable-number-le.le']).stderr, /exceeded max_inferences/);
-    const explained = cli(['--tabling', '--explain', '--stats', 'examples/reachable-number-le.le']);
+    assert.match(cli(['--max-inferences', '1000', 'examples/reachable-number-en.le']).stderr, /exceeded max_inferences/);
+    const explained = cli(['--tabling', '--explain', '--stats', 'examples/reachable-number-en.le']);
     assert.equal(explained.code, 0, explained.stderr);
     assert.ok(JSON.parse(explained.stderr).inferences < 1000000, explained.stderr);
     assert.equal(explained.stdout, [

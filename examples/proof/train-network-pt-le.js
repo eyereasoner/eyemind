@@ -1,0 +1,38 @@
+// Answers: each instance of a query() that holds.
+struct('le:answer', 'acessíveis', 'Bruxelas')
+struct('le:answer', 'acessíveis', 'Amesterdão')
+struct('le:answer', 'acessíveis', 'Paris')
+struct('le:answer', 'acessíveis', 'Lyon')
+struct('le:answer', 'inacessíveis', 'Londres')
+
+// Steps: each derived fact and what it rests on: the clause or control that
+// justifies it, the bindings and the goals it uses.
+step(struct('alcança', 'Amesterdão', 'Bruxelas'), clause(12), {A: 'Amesterdão', B: 'Bruxelas'}, [tem_um_comboio_para('Amesterdão', 'Bruxelas')])
+step(struct('alcança', 'Bruxelas', 'Amesterdão'), clause(12), {A: 'Bruxelas', B: 'Amesterdão'}, [tem_um_comboio_para('Bruxelas', 'Amesterdão')])
+step(struct('alcança', 'Bruxelas', 'Paris'), clause(12), {A: 'Bruxelas', B: 'Paris'}, [tem_um_comboio_para('Bruxelas', 'Paris')])
+step(struct('alcança', 'Paris', 'Bruxelas'), clause(12), {A: 'Paris', B: 'Bruxelas'}, [tem_um_comboio_para('Paris', 'Bruxelas')])
+step(struct('alcança', 'Paris', 'Lyon'), clause(12), {A: 'Paris', B: 'Lyon'}, [tem_um_comboio_para('Paris', 'Lyon')])
+step(struct('alcança', 'Londres', 'Paris'), clause(12), {A: 'Londres', B: 'Paris'}, [tem_um_comboio_para('Londres', 'Paris')])
+step(struct('alcança', 'Amesterdão', 'Amesterdão'), clause(13), {A: 'Amesterdão', B: 'Bruxelas', C: 'Amesterdão'}, [struct('alcança', 'Amesterdão', 'Bruxelas'), tem_um_comboio_para('Bruxelas', 'Amesterdão')])
+step(struct('alcança', 'Amesterdão', 'Paris'), clause(13), {A: 'Amesterdão', B: 'Bruxelas', C: 'Paris'}, [struct('alcança', 'Amesterdão', 'Bruxelas'), tem_um_comboio_para('Bruxelas', 'Paris')])
+step(struct('alcança', 'Bruxelas', 'Bruxelas'), clause(13), {A: 'Bruxelas', B: 'Amesterdão', C: 'Bruxelas'}, [struct('alcança', 'Bruxelas', 'Amesterdão'), tem_um_comboio_para('Amesterdão', 'Bruxelas')])
+step(struct('alcança', 'Bruxelas', 'Lyon'), clause(13), {A: 'Bruxelas', B: 'Paris', C: 'Lyon'}, [struct('alcança', 'Bruxelas', 'Paris'), tem_um_comboio_para('Paris', 'Lyon')])
+step(struct('alcança', 'Paris', 'Amesterdão'), clause(13), {A: 'Paris', B: 'Bruxelas', C: 'Amesterdão'}, [struct('alcança', 'Paris', 'Bruxelas'), tem_um_comboio_para('Bruxelas', 'Amesterdão')])
+step(struct('alcança', 'Paris', 'Paris'), clause(13), {A: 'Paris', B: 'Bruxelas', C: 'Paris'}, [struct('alcança', 'Paris', 'Bruxelas'), tem_um_comboio_para('Bruxelas', 'Paris')])
+step(struct('alcança', 'Londres', 'Bruxelas'), clause(13), {A: 'Londres', B: 'Paris', C: 'Bruxelas'}, [struct('alcança', 'Londres', 'Paris'), tem_um_comboio_para('Paris', 'Bruxelas')])
+step(struct('alcança', 'Londres', 'Lyon'), clause(13), {A: 'Londres', B: 'Paris', C: 'Lyon'}, [struct('alcança', 'Londres', 'Paris'), tem_um_comboio_para('Paris', 'Lyon')])
+step(struct('alcança', 'Amesterdão', 'Lyon'), clause(13), {A: 'Amesterdão', B: 'Paris', C: 'Lyon'}, [struct('alcança', 'Amesterdão', 'Paris'), tem_um_comboio_para('Paris', 'Lyon')])
+step(struct('alcança', 'Londres', 'Amesterdão'), clause(13), {A: 'Londres', B: 'Bruxelas', C: 'Amesterdão'}, [struct('alcança', 'Londres', 'Bruxelas'), tem_um_comboio_para('Bruxelas', 'Amesterdão')])
+
+// Certificate: the derived facts and every answer of each call the questions make.
+derived(struct('alcança', A, B), [struct('alcança', 'Amesterdão', 'Bruxelas'), struct('alcança', 'Bruxelas', 'Amesterdão'), struct('alcança', 'Bruxelas', 'Paris'), struct('alcança', 'Paris', 'Bruxelas'), struct('alcança', 'Paris', 'Lyon'), struct('alcança', 'Londres', 'Paris'), struct('alcança', 'Amesterdão', 'Amesterdão'), struct('alcança', 'Amesterdão', 'Paris'), struct('alcança', 'Bruxelas', 'Bruxelas'), struct('alcança', 'Bruxelas', 'Lyon'), struct('alcança', 'Paris', 'Amesterdão'), struct('alcança', 'Paris', 'Paris'), struct('alcança', 'Londres', 'Bruxelas'), struct('alcança', 'Londres', 'Lyon'), struct('alcança', 'Amesterdão', 'Lyon'), struct('alcança', 'Londres', 'Amesterdão')])
+called(struct('le:answer', 'acessíveis', A), [struct('le:answer', 'acessíveis', 'Bruxelas'), struct('le:answer', 'acessíveis', 'Amesterdão'), struct('le:answer', 'acessíveis', 'Paris'), struct('le:answer', 'acessíveis', 'Lyon')])
+called(struct('alcança', 'Amesterdão', B), [struct('alcança', 'Amesterdão', 'Bruxelas'), struct('alcança', 'Amesterdão', 'Amesterdão'), struct('alcança', 'Amesterdão', 'Paris'), struct('alcança', 'Amesterdão', 'Lyon')])
+called(struct('alcança', C, D), [struct('alcança', 'Amesterdão', 'Bruxelas'), struct('alcança', 'Bruxelas', 'Amesterdão'), struct('alcança', 'Bruxelas', 'Paris'), struct('alcança', 'Paris', 'Bruxelas'), struct('alcança', 'Paris', 'Lyon'), struct('alcança', 'Londres', 'Paris'), struct('alcança', 'Amesterdão', 'Amesterdão'), struct('alcança', 'Amesterdão', 'Paris'), struct('alcança', 'Bruxelas', 'Bruxelas'), struct('alcança', 'Bruxelas', 'Lyon'), struct('alcança', 'Paris', 'Amesterdão'), struct('alcança', 'Paris', 'Paris'), struct('alcança', 'Londres', 'Bruxelas'), struct('alcança', 'Londres', 'Lyon'), struct('alcança', 'Amesterdão', 'Lyon'), struct('alcança', 'Londres', 'Amesterdão')])
+called(struct('le:answer', 'inacessíveis', E), [struct('le:answer', 'inacessíveis', 'Londres')])
+called(struct('é_inacessível_a_partir_de_Amesterdão', F), [struct('é_inacessível_a_partir_de_Amesterdão', 'Londres')])
+called(struct('alcança', 'Amesterdão', 'Amesterdão'), [struct('alcança', 'Amesterdão', 'Amesterdão')])
+called(struct('alcança', 'Amesterdão', 'Bruxelas'), [struct('alcança', 'Amesterdão', 'Bruxelas')])
+called(struct('alcança', 'Amesterdão', 'Paris'), [struct('alcança', 'Amesterdão', 'Paris')])
+called(struct('alcança', 'Amesterdão', 'Lyon'), [struct('alcança', 'Amesterdão', 'Lyon')])
+called(struct('alcança', 'Amesterdão', 'Londres'), [])

@@ -1,0 +1,69 @@
+% Når B er positiv, erstatter reglen A og B med B og resten ved division af A med B. Når B er nul, er resultatet A.
+% Resultatet checked bekræfter divisorer, multipla og forkortede brøker. Den største fælles divisor for 1071 og 462 er 21, og 84/126 forkortes til 2/3.
+% Euclid, Elements VII.1–2
+
+målsproget er: prolog.
+
+skabelonerne er:
+    største fælles divisor for *et tal* og *et tal* er *et tal*.
+    mindste fælles multiplum for *et tal* og *et tal* er *et tal*.
+    *et tal* og *et tal* danner et par.
+    *et tal* og *et tal* er indbyrdes primiske.
+    parret *et tal* og *et tal* har største fælles divisor *et tal* og mindste fælles multiplum *et tal*.
+    *et tal* over *et tal* er en brøk.
+    *et tal* over *et tal* forkortes til *et tal* over *et tal*.
+
+vidensbasen indeholder:
+    største fælles divisor for et tal A og 0 er A
+        hvis A > 0.
+
+    største fælles divisor for et tal A og et tal B er et tal G
+        hvis B > 0
+        og R = A mod B
+        og største fælles divisor for B og R er G.
+
+    mindste fælles multiplum for et tal A og et tal B er et tal M
+        hvis største fælles divisor for A og B er et tal G
+        og M = A * B // G.
+
+    parret et tal A og et tal B har største fælles divisor et tal G og mindste fælles multiplum et tal M
+        hvis A og B danner et par
+        og største fælles divisor for A og B er G
+        og mindste fælles multiplum for A og B er M.
+
+    et tal A og et tal B er indbyrdes primiske
+        hvis A og B danner et par
+        og største fælles divisor for A og B er 1.
+
+    et tal A over et tal B forkortes til et tal D over et tal T
+        hvis A over B er en brøk
+        og største fælles divisor for A og B er et tal G
+        og D = A // G
+        og T = B // G.
+
+scenarie tal er:
+    1071 og 462 danner et par.
+    35 og 64 danner et par.
+    48 og 180 danner et par.
+    84 over 126 er en brøk.
+    1071 over 462 er en brøk.
+    17 over 51 er en brøk.
+    10 over 7 er en brøk.
+
+    par forventer svarene ["parret 1071 og 462 har største fælles divisor 21 og mindste fælles multiplum 23562",
+        "parret 35 og 64 har største fælles divisor 1 og mindste fælles multiplum 2240",
+        "parret 48 og 180 har største fælles divisor 12 og mindste fælles multiplum 720"].
+    primiske forventer svarene ["35 og 64 er indbyrdes primiske"].
+    brøker forventer svarene ["84 over 126 forkortes til 2 over 3",
+        "1071 over 462 forkortes til 51 over 22",
+        "17 over 51 forkortes til 1 over 3",
+        "10 over 7 forkortes til 10 over 7"].
+
+forespørgsel par er:
+    parret hvilket tal A og hvilket tal B har største fælles divisor hvilket tal G og mindste fælles multiplum hvilket tal M.
+
+forespørgsel primiske er:
+    hvilket tal A og hvilket tal B er indbyrdes primiske.
+
+forespørgsel brøker er:
+    hvilket tal A over hvilket tal B forkortes til hvilket tal D over hvilket tal T.

@@ -1,0 +1,19 @@
+% Abfrage Massen im Szenario Labor
+die molare Masse von Wasser beträgt 18015 mg pro Mol.
+die molare Masse von Kohlendioxid beträgt 44009 mg pro Mol.
+die molare Masse von Methan beträgt 16043 mg pro Mol.
+die molare Masse von Ammoniak beträgt 17031 mg pro Mol.
+die molare Masse von Natriumchlorid beträgt 58443 mg pro Mol.
+die molare Masse von Glucose beträgt 180156 mg pro Mol.
+
+% Abfrage Sauerstoffanteile im Szenario Labor
+Sauerstoff macht 888 Promille der Masse von Wasser aus.
+Sauerstoff macht 727 Promille der Masse von Kohlendioxid aus.
+Sauerstoff macht 532 Promille der Masse von Glucose aus.
+
+% Abfrage Schwerste im Szenario Labor
+Glucose ist die schwerste Verbindung.
+
+% Abfrage Leichtere im Szenario Labor
+Methan hat eine geringere molare Masse als Wasser.
+Ammoniak hat eine geringere molare Masse als Wasser.

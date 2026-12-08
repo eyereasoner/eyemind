@@ -1,0 +1,87 @@
+% Atomantalet multipliceras med atommassan för varje grundämne och produkterna summeras. Heltalsdivision ger ett grundämnes andel i promille.
+% Utlåtandet checked bekräftar 18 015 mg per mol för vatten och en syreandel på 888 promille. Glukos har störst molmassa i urvalet.
+% IUPAC
+
+målspråket är: prolog.
+
+mallarna är:
+    *ett grundämne* har atommassan *ett tal* mg per mol.
+    *en förening* innehåller *ett tal* atomer av grundämnet *ett grundämne*.
+    molmassan för *en förening* är *ett tal* mg per mol.
+    *ett grundämne* utgör *ett tal* promille av massan för *en förening*.
+    *en förening* har lägre molmassa än *en förening*.
+    den tyngsta föreningen har molmassan *ett tal* mg per mol.
+    *en förening* är den tyngsta föreningen.
+
+kunskapsbasen innehåller:
+    molmassan för en förening X är ett tal M mg per mol
+        om X innehåller ett tal A atomer av grundämnet ett grundämne B
+        och M är summan av varje bidrag C sådant att
+            X innehåller N atomer av grundämnet E
+            och E har atommassan ett tal W mg per mol
+            och C = N * W.
+
+    ett grundämne E utgör ett tal F promille av massan för en förening X
+        om X innehåller ett tal N atomer av grundämnet E
+        och E har atommassan ett tal W mg per mol
+        och molmassan för X är ett tal M mg per mol
+        och F = 1000 * N * W // M.
+
+    en förening X har lägre molmassa än en förening Z
+        om molmassan för X är ett tal A mg per mol
+        och molmassan för Z är ett tal B mg per mol
+        och A < B.
+
+    den tyngsta föreningen har molmassan ett tal M mg per mol
+        om M är maximum av varje massa N sådan att
+            molmassan för en förening X är N mg per mol.
+
+    en förening X är den tyngsta föreningen
+        om den tyngsta föreningen har molmassan ett tal M mg per mol
+        och molmassan för X är M mg per mol.
+
+scenario laboratorium är:
+    "väte" har atommassan 1008 mg per mol.
+    "kol" har atommassan 12011 mg per mol.
+    "kväve" har atommassan 14007 mg per mol.
+    "syre" har atommassan 15999 mg per mol.
+    "natrium" har atommassan 22990 mg per mol.
+    "klor" har atommassan 35453 mg per mol.
+    "vatten" innehåller 2 atomer av grundämnet "väte".
+    "vatten" innehåller 1 atomer av grundämnet "syre".
+    "koldioxid" innehåller 1 atomer av grundämnet "kol".
+    "koldioxid" innehåller 2 atomer av grundämnet "syre".
+    "metan" innehåller 1 atomer av grundämnet "kol".
+    "metan" innehåller 4 atomer av grundämnet "väte".
+    "ammoniak" innehåller 1 atomer av grundämnet "kväve".
+    "ammoniak" innehåller 3 atomer av grundämnet "väte".
+    "natriumklorid" innehåller 1 atomer av grundämnet "natrium".
+    "natriumklorid" innehåller 1 atomer av grundämnet "klor".
+    "glukos" innehåller 6 atomer av grundämnet "kol".
+    "glukos" innehåller 12 atomer av grundämnet "väte".
+    "glukos" innehåller 6 atomer av grundämnet "syre".
+
+    massor förväntar sig svaren ["molmassan för vatten är 18015 mg per mol",
+        "molmassan för koldioxid är 44009 mg per mol",
+        "molmassan för metan är 16043 mg per mol",
+        "molmassan för ammoniak är 17031 mg per mol",
+        "molmassan för natriumklorid är 58443 mg per mol",
+        "molmassan för glukos är 180156 mg per mol"].
+    syre förväntar sig svaren ["syre utgör 888 promille av massan för vatten",
+        "syre utgör 727 promille av massan för koldioxid",
+        "syre utgör 532 promille av massan för glukos"].
+    tyngst förväntar sig svaren ["glukos är den tyngsta föreningen"].
+    lättare förväntar sig svaren ["metan har lägre molmassa än vatten",
+        "ammoniak har lägre molmassa än vatten"].
+
+fråga massor är:
+    molmassan för vilken förening är vilket tal mg per mol.
+
+fråga syre är:
+    syre utgör vilket tal promille av massan för vilken förening.
+
+fråga tyngst är:
+    vilken förening är den tyngsta föreningen.
+
+fråga lättare är:
+    vilken förening har lägre molmassa än vatten.

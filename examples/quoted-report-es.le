@@ -1,0 +1,27 @@
+% La regla busca la puntuación en el grafo citado. La medición registrada figura fuera de la cita.
+% El veredicto checked confirma el 4 en el informe original y el 6 en los datos externos a la cita.
+
+el lenguaje objetivo es: prolog.
+
+las plantillas son:
+    *un informe* cita el grafo *un grafo*.
+    *una persona* tiene la puntuación de marcha registrada *una puntuación*.
+    *un informe* indica la puntuación de marcha *una puntuación* para *una persona*.
+
+los prefijos son:
+    ex es https://example.org/study/.
+
+las propiedades RDF son:
+    *un informe* cita el grafo *un grafo* es ex:quotes.
+    *una persona* tiene la puntuación de marcha registrada *una puntuación* es ex:walkingScore.
+
+la base de conocimiento incluye:
+    un informe R indica la puntuación de marcha una puntuación N para una persona P
+        si R cita el grafo un grafo G
+        y G contiene la tripleta (P, ex:walkingScore, N).
+
+consulta rapport es:
+    qué informe indica la puntuación de marcha 4 para ex:milan.
+
+consulta mesure es:
+    ex:milan tiene la puntuación de marcha registrada qué puntuación.

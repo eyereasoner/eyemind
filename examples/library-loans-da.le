@@ -1,0 +1,38 @@
+% RDF-data angiver låneren, fristen og en eventuel afleveringsdato. Lånet er forsinket efter fristen, så længe ingen aflevering er registreret.
+% Resultatet checked bekræfter, at kun lib:loan1 er forsinket, og at Ann får en påmindelse.
+
+målsproget er: prolog.
+
+skabelonerne er:
+    *et lån* har låneren *en låner*.
+    *et lån* forfalder den *en dato*.
+    *et lån* blev afleveret den *en dato*.
+    *en låner* hedder *et navn*.
+    *et lån* er forsinket den *en dato*.
+    *et navn* får en påmindelse den *en dato*.
+
+præfikserne er:
+    lib er https://example.org/library#.
+
+RDF-egenskaberne er:
+    *et lån* har låneren *en låner* er lib:borrower.
+    *et lån* forfalder den *en dato* er lib:dueOn.
+    *et lån* blev afleveret den *en dato* er lib:returnedOn.
+    *en låner* hedder *et navn* er lib:name.
+
+vidensbasen indeholder:
+    et lån L er forsinket den en dato D
+        hvis L forfalder den en dato T
+        og D er efter T
+        og det er ikke tilfældet at L blev afleveret den en dato R.
+
+    et navn N får en påmindelse den en dato D
+        hvis et lån L er forsinket den D
+        og L har låneren en låner M
+        og M hedder N.
+
+forespørgsel forsinkede er:
+    hvilket lån er forsinket den 2026-11-28.
+
+forespørgsel påmindelser er:
+    hvilket navn får en påmindelse den 2026-11-28.

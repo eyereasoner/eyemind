@@ -1,0 +1,36 @@
+# Bubblan med omöjliga alternativ
+
+[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle6-sv.le) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle6-sv.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle6-sv-le.js) · [Kontrollrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle6-sv-le.js) · [Redigerare](https://eyereasoner.github.io/eyemind/playground/#example=beetle6-sv-le)
+
+[Alla språkversioner](https://eyereasoner.github.io/eyemind/examples/deck/beetle6-en-le)
+
+## Frågan
+
+Vilka egenskaper har Bubblan om en bil inte kan vara vacker?
+
+## Historisk bakgrund
+
+Gentzen beskrev hur man kan dra en slutsats ur en disjunktion genom att bevisa den i vart och ett av fallen. [Gerhard Gentzen (1935)](https://geodesic.mathdoc.fr/item/MZ_1935__39_168546/)
+
+## Vad vi berättar för eyemind
+
+Grön implicerar trevlig eller söt. Blå och söt implicerar vacker, en egenskap som en bil inte kan ha.
+
+## Vad eyemind drar för slutsats
+
+```text
+Bubblan är trevlig.
+Bubblan har egenskapen grön.
+Bubblan har egenskapen trevlig.
+```
+
+## Vad beviset visar
+
+Utlåtandet **checked** bekräftar att blå utesluts först och sedan söt. Grön och trevlig återstår.
+
+## Prova själv
+
+```sh
+node bin/eyemind.js examples/beetle6-sv.le
+node bin/eyemind.js --check-proof examples/proof/beetle6-sv-le.js examples/beetle6-sv.le
+```

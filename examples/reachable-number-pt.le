@@ -1,0 +1,18 @@
+% Zero é alcançável e o sucessor de qualquer número alcançável também o é. O número 3 é alcançável?
+% A regra procura primeiro um número alcançável e depois soma um. Com --tabling, a pesquisa termina assim que responde à consulta sobre 3.
+% Tamaki & Sato (1986)
+
+a linguagem alvo é: prolog.
+
+os modelos são:
+    *um número* é alcançável.
+
+a base de conhecimento inclui:
+    0 é alcançável.
+
+    um número A é alcançável
+        se um número B é alcançável
+        e A = B + 1.
+
+consulta três é:
+    3 é alcançável.

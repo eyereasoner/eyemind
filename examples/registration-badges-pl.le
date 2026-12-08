@@ -1,0 +1,24 @@
+% Alice i Bob figurują w rejestrze. Reguła przydziela każdemu identyfikator zawierający znacznik badge i jego imię.
+% Werdykt checked potwierdza oba identyfikatory i znajduje Boba na podstawie jego identyfikatora. Alice nie ma niebieskiego identyfikatora.
+
+językiem docelowym jest: prolog.
+
+szablony są:
+    *pewien gość* figuruje w rejestrze.
+    *pewien gość* ma identyfikator *pewien identyfikator*.
+
+baza wiedzy zawiera:
+    Alice figuruje w rejestrze.
+    Bob figuruje w rejestrze.
+
+    pewien gość V ma identyfikator ["badge", V]
+        jeżeli V figuruje w rejestrze.
+
+zapytanie identyfikatory jest:
+    który gość ma identyfikator jaki identyfikator.
+
+zapytanie niebieski jest:
+    Alice ma identyfikator niebieski.
+
+zapytanie Bob jest:
+    który gość ma identyfikator ["badge", Bob].

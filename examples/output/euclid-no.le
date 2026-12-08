@@ -1,0 +1,13 @@
+% spørring par i scenario tall
+paret 1071 og 462 har største felles divisor 21 og minste felles multiplum 23562.
+paret 35 og 64 har største felles divisor 1 og minste felles multiplum 2240.
+paret 48 og 180 har største felles divisor 12 og minste felles multiplum 720.
+
+% spørring primiske i scenario tall
+35 og 64 er relativt primiske.
+
+% spørring brøker i scenario tall
+84 over 126 forkortes til 2 over 3.
+1071 over 462 forkortes til 51 over 22.
+17 over 51 forkortes til 1 over 3.
+10 over 7 forkortes til 10 over 7.

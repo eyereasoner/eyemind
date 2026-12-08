@@ -1,0 +1,3 @@
+% requête milan
+ex:milan obtient le score de marche 4 dans le graphe ex:original.
+ex:milan obtient le score de marche 6 dans le graphe ex:corrected.

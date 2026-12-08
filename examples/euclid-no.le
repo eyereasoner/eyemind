@@ -1,0 +1,69 @@
+% Når B er positivt, erstatter regelen A og B med B og resten av A delt på B. Når B er null, blir resultatet A.
+% Resultatet checked bekrefter divisorer, multipler og forkortede brøker. Største felles divisor for 1071 og 462 er 21, og 84/126 forkortes til 2/3.
+% Euclid, Elements VII.1–2
+
+målspråket er: prolog.
+
+malene er:
+    største felles divisor for *et tall* og *et tall* er *et tall*.
+    minste felles multiplum for *et tall* og *et tall* er *et tall*.
+    *et tall* og *et tall* danner et par.
+    *et tall* og *et tall* er relativt primiske.
+    paret *et tall* og *et tall* har største felles divisor *et tall* og minste felles multiplum *et tall*.
+    *et tall* over *et tall* er en brøk.
+    *et tall* over *et tall* forkortes til *et tall* over *et tall*.
+
+kunnskapsbasen inneholder:
+    største felles divisor for et tall A og 0 er A
+        hvis A > 0.
+
+    største felles divisor for et tall A og et tall B er et tall G
+        hvis B > 0
+        og R = A mod B
+        og største felles divisor for B og R er G.
+
+    minste felles multiplum for et tall A og et tall B er et tall M
+        hvis største felles divisor for A og B er et tall G
+        og M = A * B // G.
+
+    paret et tall A og et tall B har største felles divisor et tall G og minste felles multiplum et tall M
+        hvis A og B danner et par
+        og største felles divisor for A og B er G
+        og minste felles multiplum for A og B er M.
+
+    et tall A og et tall B er relativt primiske
+        hvis A og B danner et par
+        og største felles divisor for A og B er 1.
+
+    et tall A over et tall B forkortes til et tall D over et tall T
+        hvis A over B er en brøk
+        og største felles divisor for A og B er et tall G
+        og D = A // G
+        og T = B // G.
+
+scenario tall er:
+    1071 og 462 danner et par.
+    35 og 64 danner et par.
+    48 og 180 danner et par.
+    84 over 126 er en brøk.
+    1071 over 462 er en brøk.
+    17 over 51 er en brøk.
+    10 over 7 er en brøk.
+
+    par forventer svarene ["paret 1071 og 462 har største felles divisor 21 og minste felles multiplum 23562",
+        "paret 35 og 64 har største felles divisor 1 og minste felles multiplum 2240",
+        "paret 48 og 180 har største felles divisor 12 og minste felles multiplum 720"].
+    primiske forventer svarene ["35 og 64 er relativt primiske"].
+    brøker forventer svarene ["84 over 126 forkortes til 2 over 3",
+        "1071 over 462 forkortes til 51 over 22",
+        "17 over 51 forkortes til 1 over 3",
+        "10 over 7 forkortes til 10 over 7"].
+
+spørring par er:
+    paret hvilket tall A og hvilket tall B har største felles divisor hvilket tall G og minste felles multiplum hvilket tall M.
+
+spørring primiske er:
+    hvilket tall A og hvilket tall B er relativt primiske.
+
+spørring brøker er:
+    hvilket tall A over hvilket tall B forkortes til hvilket tall D over hvilket tall T.

@@ -1,0 +1,87 @@
+% Pour chaque élément, on multiplie le nombre d’atomes par la masse atomique, puis on additionne les produits. Une division entière donne la part de chaque élément en millièmes.
+% Le verdict checked confirme la masse molaire de l’eau de 18 015 mg par mole et une part d’oxygène de 888 millièmes. Le glucose est le composé le plus lourd de l’échantillon.
+% IUPAC
+
+la langue cible est: prolog.
+
+les modèles sont:
+    *un élément* a une masse atomique de *un nombre* mg par mole.
+    *un composé* contient *un nombre* atomes de l’élément *un élément*.
+    la masse molaire de *un composé* est *un nombre* mg par mole.
+    *un élément* représente *un nombre* pour mille de la masse de *un composé*.
+    *un composé* a une masse molaire inférieure à *un composé*.
+    le composé le plus lourd a une masse molaire de *un nombre* mg par mole.
+    *un composé* est le composé le plus lourd.
+
+la base de connaissances comprend:
+    la masse molaire de un composé X est un nombre M mg par mole
+        si X contient un nombre A atomes de l’élément un élément B
+        et M est la somme de chaque contribution C telle que
+            X contient N atomes de l’élément E
+            et E a une masse atomique de un nombre W mg par mole
+            et C = N * W.
+
+    un élément E représente un nombre F pour mille de la masse de un composé X
+        si X contient un nombre N atomes de l’élément E
+        et E a une masse atomique de un nombre W mg par mole
+        et la masse molaire de X est un nombre M mg par mole
+        et F = 1000 * N * W // M.
+
+    un composé X a une masse molaire inférieure à un composé Z
+        si la masse molaire de X est un nombre A mg par mole
+        et la masse molaire de Z est un nombre B mg par mole
+        et A < B.
+
+    le composé le plus lourd a une masse molaire de un nombre M mg par mole
+        si M est le maximum de chaque masse N telle que
+            la masse molaire de un composé X est N mg par mole.
+
+    un composé X est le composé le plus lourd
+        si le composé le plus lourd a une masse molaire de un nombre M mg par mole
+        et la masse molaire de X est M mg par mole.
+
+scénario laboratoire est:
+    "hydrogène" a une masse atomique de 1008 mg par mole.
+    "carbone" a une masse atomique de 12011 mg par mole.
+    "azote" a une masse atomique de 14007 mg par mole.
+    "oxygène" a une masse atomique de 15999 mg par mole.
+    "sodium" a une masse atomique de 22990 mg par mole.
+    "chlore" a une masse atomique de 35453 mg par mole.
+    "eau" contient 2 atomes de l’élément "hydrogène".
+    "eau" contient 1 atomes de l’élément "oxygène".
+    "dioxyde de carbone" contient 1 atomes de l’élément "carbone".
+    "dioxyde de carbone" contient 2 atomes de l’élément "oxygène".
+    "méthane" contient 1 atomes de l’élément "carbone".
+    "méthane" contient 4 atomes de l’élément "hydrogène".
+    "ammoniac" contient 1 atomes de l’élément "azote".
+    "ammoniac" contient 3 atomes de l’élément "hydrogène".
+    "chlorure de sodium" contient 1 atomes de l’élément "sodium".
+    "chlorure de sodium" contient 1 atomes de l’élément "chlore".
+    "glucose" contient 6 atomes de l’élément "carbone".
+    "glucose" contient 12 atomes de l’élément "hydrogène".
+    "glucose" contient 6 atomes de l’élément "oxygène".
+
+    masses attend les réponses ["la masse molaire de eau est 18015 mg par mole",
+        "la masse molaire de dioxyde de carbone est 44009 mg par mole",
+        "la masse molaire de méthane est 16043 mg par mole",
+        "la masse molaire de ammoniac est 17031 mg par mole",
+        "la masse molaire de chlorure de sodium est 58443 mg par mole",
+        "la masse molaire de glucose est 180156 mg par mole"].
+    oxygène attend les réponses ["oxygène représente 888 pour mille de la masse de eau",
+        "oxygène représente 727 pour mille de la masse de dioxyde de carbone",
+        "oxygène représente 532 pour mille de la masse de glucose"].
+    plus-lourd attend les réponses ["glucose est le composé le plus lourd"].
+    plus-légers attend les réponses ["méthane a une masse molaire inférieure à eau",
+        "ammoniac a une masse molaire inférieure à eau"].
+
+requête masses est:
+    la masse molaire de quel composé est quel nombre mg par mole.
+
+requête oxygène est:
+    oxygène représente quel nombre pour mille de la masse de quel composé.
+
+requête plus-lourd est:
+    quel composé est le composé le plus lourd.
+
+requête plus-légers est:
+    quel composé a une masse molaire inférieure à eau.

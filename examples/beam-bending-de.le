@@ -1,0 +1,57 @@
+% Das maximale Moment beträgt P×L/4 und das Widerstandsmoment des rechteckigen Querschnitts W×H²/6. Die Regel berechnet die Spannung in kPa und vergleicht den Bruch mit dem Grenzwert.
+% Das Urteil checked bestätigt, dass nur bei 10 000 N Last die Spannung über 12 000 kPa liegt. Der Vergleich erfolgt durch exakte Kreuzmultiplikation.
+
+die Zielsprache ist: prolog.
+
+die Vorlagen sind:
+    *ein Balken* überspannt *eine Länge* mm unter *eine Last* N mit Breite *eine Breite* mm und Höhe *eine Höhe* mm.
+    *ein Balken* hat den Spannungsgrenzwert *ein Grenzwert* kPa.
+    *ein Balken* hat Zähler *eine Zahl* und Nenner *eine Zahl* für die Spannung.
+    *ein Balken* hat die Biegespannung *eine Zahl* kPa.
+    *ein Balken* erhält das Urteil *ein Urteil*.
+
+die Wissensbasis enthält:
+    B hat Zähler N und Nenner D für die Spannung
+        wenn B L mm unter P N mit Breite W mm und Höhe H mm überspannt
+        und N = 1500 * P * L
+        und D = W * H * H
+        und D > 0.
+
+    B hat die Biegespannung S kPa
+        wenn B Zähler N und Nenner D für die Spannung hat
+        und S = N / D.
+
+    B erhält das Urteil "zulässig"
+        wenn B den Spannungsgrenzwert L kPa hat
+        und B Zähler N und Nenner D für die Spannung hat
+        und N <= L * D.
+
+    B erhält das Urteil "überlastet"
+        wenn B den Spannungsgrenzwert L kPa hat
+        und B Zähler N und Nenner D für die Spannung hat
+        und N > L * D.
+
+Szenario Lasten ist:
+    "leichtes Regal" überspannt 800 mm unter 1000 N mit Breite 40 mm und Höhe 60 mm.
+    "leichtes Regal" hat den Spannungsgrenzwert 12000 kPa.
+    "Deckenbalken" überspannt 3000 mm unter 5000 N mit Breite 50 mm und Höhe 200 mm.
+    "Deckenbalken" hat den Spannungsgrenzwert 12000 kPa.
+    "überlasteter Balken" überspannt 3000 mm unter 10000 N mit Breite 50 mm und Höhe 200 mm.
+    "überlasteter Balken" hat den Spannungsgrenzwert 12000 kPa.
+    "höherer Balken" überspannt 3000 mm unter 5000 N mit Breite 50 mm und Höhe 300 mm.
+    "höherer Balken" hat den Spannungsgrenzwert 12000 kPa.
+
+    Spannungen erwartet die Antworten ["leichtes Regal hat die Biegespannung 8333,333 kPa",
+        "Deckenbalken hat die Biegespannung 11250 kPa",
+        "überlasteter Balken hat die Biegespannung 22500 kPa",
+        "höherer Balken hat die Biegespannung 5000 kPa"].
+    Urteile erwartet die Antworten ["leichtes Regal erhält das Urteil zulässig",
+        "Deckenbalken erhält das Urteil zulässig",
+        "überlasteter Balken erhält das Urteil überlastet",
+        "höherer Balken erhält das Urteil zulässig"].
+
+Abfrage Spannungen ist:
+    welcher Balken hat die Biegespannung welche Zahl kPa.
+
+Abfrage Urteile ist:
+    welcher Balken erhält das Urteil welches Urteil.

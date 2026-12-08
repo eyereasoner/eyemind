@@ -1,0 +1,38 @@
+# Sieć kolejowa z cyklami
+
+[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/train-network-pl.le) · [Odpowiedzi](https://github.com/eyereasoner/eyemind/blob/main/examples/output/train-network-pl.le) · [Dowód](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/train-network-pl-le.js) · [Raport sprawdzenia](https://github.com/eyereasoner/eyemind/blob/main/examples/check/train-network-pl-le.js) · [Edytor](https://eyereasoner.github.io/eyemind/playground/#example=train-network-pl-le)
+
+[Wszystkie wersje językowe](https://eyereasoner.github.io/eyemind/examples/deck/train-network-nl-le)
+
+## Pytanie
+
+Do których miast można dojechać pociągiem z Amsterdamu? Czy można wrócić do miasta początkowego?
+
+## Tło historyczne
+
+Roy i Warshall badali domknięcie przechodnie, które zbiera wszystkie połączenia złożone z kolejnych odcinków bezpośrednich. Przykład wyraża tę relację za pomocą reguł. [Floyd–Warshall](https://en.wikipedia.org/wiki/Floyd%E2%80%93Warshall_algorithm)
+
+## Co mówimy eyemind
+
+Pociągi kursują w obie strony między Amsterdamem a Brukselą oraz między Brukselą a Paryżem. Jest też pociąg z Paryża do Lyonu oraz z Londynu do Paryża.
+
+## Co wnioskuje eyemind
+
+```text
+Amsterdam ma połączenie z Bruksela.
+Amsterdam ma połączenie z Amsterdam.
+Amsterdam ma połączenie z Paryż.
+Amsterdam ma połączenie z Lyon.
+Londyn jest niedostępne z Amsterdamu.
+```
+
+## Co ustala dowód
+
+Werdykt **checked** potwierdza domknięcie połączeń, w tym powrót do Amsterdamu. Tylko Londyn pozostaje niedostępny.
+
+## Wypróbuj
+
+```sh
+node bin/eyemind.js examples/train-network-pl.le
+node bin/eyemind.js --check-proof examples/proof/train-network-pl-le.js examples/train-network-pl.le
+```

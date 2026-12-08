@@ -1,0 +1,19 @@
+% spørring masser i scenario laboratorium
+molmassen til vann er 18015 mg per mol.
+molmassen til karbondioksid er 44009 mg per mol.
+molmassen til metan er 16043 mg per mol.
+molmassen til ammoniakk er 17031 mg per mol.
+molmassen til natriumklorid er 58443 mg per mol.
+molmassen til glukose er 180156 mg per mol.
+
+% spørring oksygen i scenario laboratorium
+oksygen utgjør 888 promille av massen til vann.
+oksygen utgjør 727 promille av massen til karbondioksid.
+oksygen utgjør 532 promille av massen til glukose.
+
+% spørring tyngst i scenario laboratorium
+glukose er den tyngste forbindelsen.
+
+% spørring lettere i scenario laboratorium
+metan har lavere molmasse enn vann.
+ammoniakk har lavere molmasse enn vann.

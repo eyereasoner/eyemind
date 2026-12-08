@@ -1,0 +1,87 @@
+% Mnożymy liczbę atomów każdego pierwiastka przez jego masę atomową i dodajemy iloczyny. Dzielenie całkowite daje udział pierwiastka w promilach.
+% Werdykt checked potwierdza, że woda ma masę molową 18 015 mg na mol i udział tlenu 888 promili. Najcięższym związkiem w próbce jest glukoza.
+% IUPAC
+
+językiem docelowym jest: prolog.
+
+szablony są:
+    *pewien pierwiastek* ma masę atomową *pewna liczba* mg na mol.
+    *pewien związek* zawiera *pewna liczba* atomów pierwiastka *pewien pierwiastek*.
+    masa molowa dla *pewien związek* wynosi *pewna liczba* mg na mol.
+    *pewien pierwiastek* stanowi *pewna liczba* promili masy dla *pewien związek*.
+    *pewien związek* ma mniejszą masę molową niż *pewien związek*.
+    najcięższy związek ma masę molową *pewna liczba* mg na mol.
+    *pewien związek* jest najcięższym związkiem.
+
+baza wiedzy zawiera:
+    masa molowa dla pewien związek X wynosi pewna liczba M mg na mol
+        jeżeli X zawiera pewna liczba A atomów pierwiastka pewien pierwiastek B
+        i M jest sumą każdego składnika C takiego że
+            X zawiera N atomów pierwiastka E
+            i E ma masę atomową pewna liczba W mg na mol
+            i C = N * W.
+
+    pewien pierwiastek E stanowi pewna liczba F promili masy dla pewien związek X
+        jeżeli X zawiera pewna liczba N atomów pierwiastka E
+        i E ma masę atomową pewna liczba W mg na mol
+        i masa molowa dla X wynosi pewna liczba M mg na mol
+        i F = 1000 * N * W // M.
+
+    pewien związek X ma mniejszą masę molową niż pewien związek Z
+        jeżeli masa molowa dla X wynosi pewna liczba A mg na mol
+        i masa molowa dla Z wynosi pewna liczba B mg na mol
+        i A < B.
+
+    najcięższy związek ma masę molową pewna liczba M mg na mol
+        jeżeli M jest maksimum każdej masy N takiej że
+            masa molowa dla pewien związek X wynosi N mg na mol.
+
+    pewien związek X jest najcięższym związkiem
+        jeżeli najcięższy związek ma masę molową pewna liczba M mg na mol
+        i masa molowa dla X wynosi M mg na mol.
+
+scenariusz laboratorium jest:
+    "wodór" ma masę atomową 1008 mg na mol.
+    "węgiel" ma masę atomową 12011 mg na mol.
+    "azot" ma masę atomową 14007 mg na mol.
+    "tlen" ma masę atomową 15999 mg na mol.
+    "sód" ma masę atomową 22990 mg na mol.
+    "chlor" ma masę atomową 35453 mg na mol.
+    "woda" zawiera 2 atomów pierwiastka "wodór".
+    "woda" zawiera 1 atomów pierwiastka "tlen".
+    "dwutlenek węgla" zawiera 1 atomów pierwiastka "węgiel".
+    "dwutlenek węgla" zawiera 2 atomów pierwiastka "tlen".
+    "metan" zawiera 1 atomów pierwiastka "węgiel".
+    "metan" zawiera 4 atomów pierwiastka "wodór".
+    "amoniak" zawiera 1 atomów pierwiastka "azot".
+    "amoniak" zawiera 3 atomów pierwiastka "wodór".
+    "chlorek sodu" zawiera 1 atomów pierwiastka "sód".
+    "chlorek sodu" zawiera 1 atomów pierwiastka "chlor".
+    "glukoza" zawiera 6 atomów pierwiastka "węgiel".
+    "glukoza" zawiera 12 atomów pierwiastka "wodór".
+    "glukoza" zawiera 6 atomów pierwiastka "tlen".
+
+    masy oczekuje odpowiedzi ["masa molowa dla woda wynosi 18015 mg na mol",
+        "masa molowa dla dwutlenek węgla wynosi 44009 mg na mol",
+        "masa molowa dla metan wynosi 16043 mg na mol",
+        "masa molowa dla amoniak wynosi 17031 mg na mol",
+        "masa molowa dla chlorek sodu wynosi 58443 mg na mol",
+        "masa molowa dla glukoza wynosi 180156 mg na mol"].
+    tlen oczekuje odpowiedzi ["tlen stanowi 888 promili masy dla woda",
+        "tlen stanowi 727 promili masy dla dwutlenek węgla",
+        "tlen stanowi 532 promili masy dla glukoza"].
+    najcięższy oczekuje odpowiedzi ["glukoza jest najcięższym związkiem"].
+    lżejsze oczekuje odpowiedzi ["metan ma mniejszą masę molową niż woda",
+        "amoniak ma mniejszą masę molową niż woda"].
+
+zapytanie masy jest:
+    masa molowa dla który związek wynosi jaka liczba mg na mol.
+
+zapytanie tlen jest:
+    tlen stanowi jaka liczba promili masy dla który związek.
+
+zapytanie najcięższy jest:
+    który związek jest najcięższym związkiem.
+
+zapytanie lżejsze jest:
+    który związek ma mniejszą masę molową niż woda.

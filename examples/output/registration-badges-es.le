@@ -1,0 +1,9 @@
+% consulta credenciales
+Alice tiene la credencial [badge, Alice].
+Bob tiene la credencial [badge, Bob].
+
+% consulta azul
+% sin respuestas
+
+% consulta Bob
+Bob tiene la credencial [badge, Bob].

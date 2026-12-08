@@ -1,0 +1,19 @@
+% interrogazione masse nello scenario laboratorio
+la massa molare di acqua è 18015 mg per mole.
+la massa molare di anidride carbonica è 44009 mg per mole.
+la massa molare di metano è 16043 mg per mole.
+la massa molare di ammoniaca è 17031 mg per mole.
+la massa molare di cloruro di sodio è 58443 mg per mole.
+la massa molare di glucosio è 180156 mg per mole.
+
+% interrogazione ossigeno nello scenario laboratorio
+ossigeno rappresenta 888 per mille della massa di acqua.
+ossigeno rappresenta 727 per mille della massa di anidride carbonica.
+ossigeno rappresenta 532 per mille della massa di glucosio.
+
+% interrogazione più-pesante nello scenario laboratorio
+glucosio è il composto più pesante.
+
+% interrogazione più-leggeri nello scenario laboratorio
+metano ha massa molare inferiore a acqua.
+ammoniaca ha massa molare inferiore a acqua.

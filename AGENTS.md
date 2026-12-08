@@ -140,9 +140,11 @@ goals, and keep error messages specific and user-facing text direct.
   `data/annotation-n3.ttl`, `output/socrates-srl.ttl`,
   `proof/socrates-n3.js`, `check/socrates-n3.js` and
   `deck/socrates-n3.md`. TriG joins N3 as quoted `graph:content` formulas.
-  Logical English examples, in every one of its languages, use `name-le.le` for sources and conclusions,
-  and `name-le.js` for compiled programs, proofs and check reports; Prolog
-  examples use `name-pl.pl` and `name-pl.js` the same way.
+  Logical English examples use one English stem across translations, with
+  `name-en.le`, `name-nl.le`, `name-es.le` and so on for sources and conclusions.
+  The catalog, decks, proofs and check reports use `name-en-le`, `name-nl-le`
+  and `name-es-le` as stems. This gives Polish LE and Prolog distinct names
+  for their decks and proofs. Prolog uses `name-pl.pl` and `name-pl.js`.
   SPARQL query examples use `name-rq.rq` with data in
   `examples/data/name-rq.ttl`. SELECT and ASK save SPARQL JSON results in
   `output/name-rq.srj`. CONSTRUCT and DESCRIBE save Turtle in
@@ -248,7 +250,7 @@ node bin/eyemind.js examples/socrates.js
 node bin/eyemind.js --proof examples/socrates.js > /tmp/proof.js
 node bin/eyemind.js --check-proof /tmp/proof.js examples/socrates.js
 node bin/eyemind.js --unused examples/graphs.js
-node bin/eyemind.js --explain examples/british-citizenship-le.le
+node bin/eyemind.js --explain examples/british-citizenship-en.le
 npm test                                              # unit, examples, conformance, MobiBench, command line, playground
 npm test -- unit conformance                          # these sections, plus W3C EARL
 npm test -- -k skolem                                 # only tests whose line contains "skolem"

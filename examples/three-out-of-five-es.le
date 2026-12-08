@@ -1,0 +1,54 @@
+% Solo cuentan los criterios 1 a 5. Las cuatro solicitudes cumplen respectivamente tres, dos, cinco y cero criterios válidos.
+% El veredicto checked confirma las cuatro puntuaciones y las dos solicitudes que alcanzan el mínimo.
+% Warren McCulloch & Walter Pitts (1943)
+
+el lenguaje objetivo es: prolog.
+
+las plantillas son:
+    *una solicitud* está en revisión.
+    *una solicitud* cumple el criterio *un número*.
+    la puntuación de *una solicitud* es *un número*.
+    *una solicitud* cumple el mínimo.
+
+la base de conocimiento incluye:
+    la puntuación de una solicitud X es N
+        si X está en revisión
+        y N es el recuento de cada criterio K tal que
+            K está en [1, 2, 3, 4, 5]
+            y X cumple el criterio K.
+
+    una solicitud X cumple el mínimo
+        si la puntuación de X es N
+        y N >= 3.
+
+escenario lista es:
+    muestra está en revisión.
+    casi está en revisión.
+    completa está en revisión.
+    vacía está en revisión.
+    muestra cumple el criterio 1.
+    muestra cumple el criterio 3.
+    muestra cumple el criterio 4.
+    muestra cumple el criterio 6.
+    muestra cumple el criterio 7.
+    casi cumple el criterio 1.
+    casi cumple el criterio 3.
+    casi cumple el criterio 6.
+    completa cumple el criterio 1.
+    completa cumple el criterio 2.
+    completa cumple el criterio 3.
+    completa cumple el criterio 4.
+    completa cumple el criterio 5.
+
+    puntuaciones espera respuestas ["la puntuación de muestra es 3",
+        "la puntuación de casi es 2",
+        "la puntuación de completa es 5",
+        "la puntuación de vacía es 0"].
+    aptas espera respuestas ["muestra cumple el mínimo",
+        "completa cumple el mínimo"].
+
+consulta puntuaciones es:
+    la puntuación de qué solicitud es qué número.
+
+consulta aptas es:
+    qué solicitud cumple el mínimo.

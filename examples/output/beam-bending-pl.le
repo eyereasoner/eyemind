@@ -1,0 +1,11 @@
+% zapytanie naprężenia w scenariuszu obciążenia
+lekka półka ma naprężenie zginające 8333,333333333334 kPa.
+belka podłogowa ma naprężenie zginające 11250 kPa.
+belka przeciążona ma naprężenie zginające 22500 kPa.
+wyższa belka ma naprężenie zginające 5000 kPa.
+
+% zapytanie oceny w scenariuszu obciążenia
+lekka półka otrzymuje ocenę w granicach.
+belka podłogowa otrzymuje ocenę w granicach.
+wyższa belka otrzymuje ocenę w granicach.
+belka przeciążona otrzymuje ocenę powyżej granicy.

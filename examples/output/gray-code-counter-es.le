@@ -1,0 +1,6 @@
+% consulta secuencias en el escenario ejecuciones
+ciclo completo produce la secuencia [[0, 0, 1], [0, 1, 1], [0, 1, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]].
+reloj intermitente produce la secuencia [[0, 0, 1], [0, 0, 1], [0, 1, 1], [0, 1, 1], [0, 1, 0]].
+
+% consulta cambios en el escenario ejecuciones
+ciclo completo cambia un bit por paso.

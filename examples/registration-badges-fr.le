@@ -1,0 +1,24 @@
+% Alice et Bob figurent au registre. La règle associe à chacun une liste qui contient l’étiquette badge et son nom.
+% Le verdict checked confirme les deux badges et retrouve Bob à partir du sien. Alice ne porte aucun badge bleu.
+
+la langue cible est: prolog.
+
+les modèles sont:
+    *un visiteur* figure au registre.
+    *un visiteur* porte le badge *un badge*.
+
+la base de connaissances comprend:
+    Alice figure au registre.
+    Bob figure au registre.
+
+    un visiteur V porte le badge ["badge", V]
+        si V figure au registre.
+
+requête badges est:
+    quel visiteur porte le badge quel badge.
+
+requête bleu est:
+    Alice porte le badge bleu.
+
+requête Bob est:
+    quel visiteur porte le badge ["badge", Bob].

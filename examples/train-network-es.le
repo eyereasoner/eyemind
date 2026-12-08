@@ -1,0 +1,40 @@
+% Los trenes circulan en ambos sentidos entre Ámsterdam y Bruselas y entre Bruselas y París. También hay un tren de París a Lyon y otro de Londres a París.
+% El veredicto checked verifica el cierre de las conexiones, incluido el regreso a Ámsterdam. Solo Londres queda fuera.
+
+el lenguaje objetivo es: prolog.
+
+las plantillas son:
+    *una ciudad* pertenece a la red ferroviaria.
+    *una ciudad* tiene un tren hacia *una ciudad*.
+    *una ciudad* alcanza *una ciudad*.
+    *una ciudad* es inaccesible desde Ámsterdam.
+
+la base de conocimiento incluye:
+    Ámsterdam pertenece a la red ferroviaria.
+    Bruselas pertenece a la red ferroviaria.
+    París pertenece a la red ferroviaria.
+    Lyon pertenece a la red ferroviaria.
+    Londres pertenece a la red ferroviaria.
+    Ámsterdam tiene un tren hacia Bruselas.
+    Bruselas tiene un tren hacia Ámsterdam.
+    Bruselas tiene un tren hacia París.
+    París tiene un tren hacia Bruselas.
+    París tiene un tren hacia Lyon.
+    Londres tiene un tren hacia París.
+
+    una ciudad A alcanza una ciudad B
+        si A tiene un tren hacia B.
+
+    una ciudad A alcanza una ciudad C
+        si A alcanza una ciudad B
+        y B tiene un tren hacia C.
+
+    una ciudad A es inaccesible desde Ámsterdam
+        si A pertenece a la red ferroviaria
+        y no es el caso que Ámsterdam alcanza A.
+
+consulta alcanzables es:
+    Ámsterdam alcanza qué ciudad.
+
+consulta inaccesibles es:
+    qué ciudad es inaccesible desde Ámsterdam.

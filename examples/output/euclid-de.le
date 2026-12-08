@@ -1,0 +1,13 @@
+% Abfrage Paare im Szenario Zahlen
+das Paar 1071 und 462 hat den größten gemeinsamen Teiler 21 und das kleinste gemeinsame Vielfache 23562.
+das Paar 35 und 64 hat den größten gemeinsamen Teiler 1 und das kleinste gemeinsame Vielfache 2240.
+das Paar 48 und 180 hat den größten gemeinsamen Teiler 12 und das kleinste gemeinsame Vielfache 720.
+
+% Abfrage Teilerfremd im Szenario Zahlen
+35 und 64 sind teilerfremd.
+
+% Abfrage Brüche im Szenario Zahlen
+84 durch 126 kürzt sich zu 2 durch 3.
+1071 durch 462 kürzt sich zu 51 durch 22.
+17 durch 51 kürzt sich zu 1 durch 3.
+10 durch 7 kürzt sich zu 10 durch 7.

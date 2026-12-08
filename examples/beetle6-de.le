@@ -1,0 +1,51 @@
+% Grün impliziert nett oder hübsch. Blau und hübsch implizieren schön, doch ein Auto kann diese Eigenschaft nicht haben.
+% Das Urteil checked bestätigt, dass zuerst blau und danach hübsch entfällt. Grün und nett bleiben übrig.
+% Gerhard Gentzen (1935)
+
+die Zielsprache ist: prolog.
+
+die Vorlagen sind:
+    *eine Sache* ist ein Auto.
+    *eine Sache* hat die Eigenschaft *eine Eigenschaft*.
+    *eine Sache* hat die Eigenschaft *eine Eigenschaft* oder *eine Eigenschaft*.
+    *eine Eigenschaft* impliziert *eine Eigenschaft*.
+    *eine Eigenschaft* impliziert *eine Eigenschaft* oder *eine Eigenschaft*.
+    *eine Sache* schließt die Eigenschaft *eine Eigenschaft* aus.
+    *eine Sache* ist nett.
+
+die Wissensbasis enthält:
+    der Käfer ist ein Auto.
+    grün impliziert nett oder hübsch.
+    hübsch impliziert schön.
+    blau impliziert schön.
+
+    eine Sache X hat die Eigenschaft grün oder blau
+        wenn X ein Auto ist.
+
+    eine Sache X schließt die Eigenschaft schön aus
+        wenn X ein Auto ist.
+
+    eine Sache X schließt die Eigenschaft eine Eigenschaft Y aus
+        wenn Y eine Eigenschaft Z impliziert
+        und X die Eigenschaft Z ausschließt.
+
+    eine Sache X hat die Eigenschaft eine Eigenschaft Y
+        wenn X die Eigenschaft Y oder eine Eigenschaft Z hat
+        und X die Eigenschaft Z ausschließt.
+
+    eine Sache X hat die Eigenschaft eine Eigenschaft Y
+        wenn X die Eigenschaft eine Eigenschaft Z oder Y hat
+        und X die Eigenschaft Z ausschließt.
+
+    eine Sache X hat die Eigenschaft eine Eigenschaft Y oder eine Eigenschaft Z
+        wenn X die Eigenschaft eine Eigenschaft W hat
+        und W Y oder Z impliziert.
+
+    eine Sache X ist nett
+        wenn X die Eigenschaft nett hat.
+
+Abfrage nett ist:
+    der Käfer ist nett.
+
+Abfrage Eigenschaft ist:
+    der Käfer hat die Eigenschaft welche Eigenschaft.

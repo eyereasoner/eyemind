@@ -1,10 +1,13 @@
 import { readFileSync } from 'node:fs';
 import { assert } from './helpers.js';
-import { compileLe, run, writeLe } from '../src/index.js';
+import { compileLe, readTerms, run, write, writeLe } from '../src/index.js';
+import { leLanguage, leLanguages } from '../src/le-languages.js';
+import { Struct } from '../src/terms.js';
+import { artifactPath, readManifest } from '../tools/corpus.js';
 
 // The answers of an LE example, after an edit, as sentences.
 function answers(name, edit = (text) => text) {
-  const file = `${name}-le.le`, text = readFileSync(new URL(`../examples/${file}`, import.meta.url), 'utf8');
+  const file = `${name}-en.le`, text = readFileSync(new URL(`../examples/${file}`, import.meta.url), 'utf8');
   const loaded = compileLe([[edit(text), file]]);
   return writeLe(run(loaded.program), loaded);
 }
@@ -14,7 +17,50 @@ const replace = (from, to) => (text) => {
   return text.replace(from, to);
 };
 
+function reportAnswers(entry) {
+  const queries = new Map();
+  // Query names, scenario names and example labels may be translated.
+  // The number of answers, numeric values and RDF identifiers stay the same.
+  const shape = (term) => typeof term === 'string' ? 'text'
+    : term instanceof Struct && term.name !== 'iri' ? [term.name, ...term.args.map(shape)] : write(term);
+  for (const [term] of readTerms(readFileSync(artifactPath('check', entry), 'utf8'))) {
+    if (term.name !== 'le:answer') continue;
+    const [query, ...values] = term.args;
+    if (!queries.has(query)) queries.set(query, []);
+    queries.get(query).push(JSON.stringify(values.map(shape)));
+  }
+  return [...queries.values()].map((answers) => JSON.stringify(answers.sort())).sort();
+}
+
 export const tests = {
+  'LE example names end in the declared language code'() {
+    for (const { name, files } of readManifest()) {
+      const source = files?.find((file) => file.endsWith('.le'));
+      if (!source) continue;
+      const language = leLanguage(readFileSync(new URL(`../examples/${source}`, import.meta.url), 'utf8')) ?? 'en';
+      assert.equal(source.split('-').at(-1), `${language}.le`, name);
+    }
+  },
+
+  'each complete translation family has twelve languages and matching checked answers'() {
+    const manifest = readManifest();
+    const languages = ['en', 'nl', ...Object.keys(leLanguages)].sort();
+    const families = new Set(manifest.flatMap((entry) => entry.translation_of ? [entry.translation_of] : []));
+    for (const name of families) {
+      const base = manifest.find((entry) => entry.name === name);
+      assert.ok(base && !base.translation_of, name);
+      const members = [base, ...manifest.filter((entry) => entry.translation_of === name)];
+      const codes = members.map(({ files }) =>
+        leLanguage(readFileSync(new URL(`../examples/${files.find((file) => file.endsWith('.le'))}`, import.meta.url), 'utf8')) ?? 'en');
+      assert.deepEqual(codes.sort(), languages, name);
+      const expected = reportAnswers(base);
+      for (const entry of members.slice(1)) {
+        assert.equal(entry.name.slice(0, -6), base.name.slice(0, -6), entry.name);
+        assert.deepEqual(reportAnswers(entry), expected, entry.name);
+      }
+    }
+  },
+
   'the examples give their expected answers'() {
     for (const name of ['socrates', 'british-citizenship', 'library-fines', 'election-tally', 'shortest-path', 'river-crossing',
       'breach-notification', 'data-transfers', 'right-to-erasure']) {

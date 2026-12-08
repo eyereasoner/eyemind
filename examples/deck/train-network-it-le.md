@@ -1,0 +1,38 @@
+# Una rete ferroviaria con cicli
+
+[Programma](https://github.com/eyereasoner/eyemind/blob/main/examples/train-network-it.le) · [Risposte](https://github.com/eyereasoner/eyemind/blob/main/examples/output/train-network-it.le) · [Prova](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/train-network-it-le.js) · [Rapporto di verifica](https://github.com/eyereasoner/eyemind/blob/main/examples/check/train-network-it-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=train-network-it-le)
+
+[Tutte le versioni linguistiche](https://eyereasoner.github.io/eyemind/examples/deck/train-network-nl-le)
+
+## La domanda
+
+Quali città si raggiungono in treno da Amsterdam? Si può tornare al punto di partenza?
+
+## Contesto storico
+
+Roy e Warshall hanno studiato la chiusura transitiva, che raccoglie i collegamenti ottenuti concatenando tratte dirette. L’esempio esprime questa relazione con regole. [Floyd–Warshall](https://en.wikipedia.org/wiki/Floyd%E2%80%93Warshall_algorithm)
+
+## Che cosa diciamo a eyemind
+
+I treni viaggiano in entrambi i sensi tra Amsterdam e Bruxelles e tra Bruxelles e Parigi. C’è anche un treno da Parigi a Lione e uno da Londra a Parigi.
+
+## Che cosa conclude eyemind
+
+```text
+Amsterdam raggiunge Bruxelles.
+Amsterdam raggiunge Amsterdam.
+Amsterdam raggiunge Parigi.
+Amsterdam raggiunge Lione.
+Londra è irraggiungibile da Amsterdam.
+```
+
+## Che cosa stabilisce la prova
+
+Il verdetto **checked** verifica la chiusura delle tratte, compreso il ritorno ad Amsterdam. Solo Londra resta irraggiungibile.
+
+## Provalo
+
+```sh
+node bin/eyemind.js examples/train-network-it.le
+node bin/eyemind.js --check-proof examples/proof/train-network-it-le.js examples/train-network-it.le
+```

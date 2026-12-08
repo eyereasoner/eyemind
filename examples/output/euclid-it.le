@@ -1,0 +1,13 @@
+% interrogazione coppie nello scenario numeri
+la coppia 1071 e 462 ha massimo comune divisore 21 e minimo comune multiplo 23562.
+la coppia 35 e 64 ha massimo comune divisore 1 e minimo comune multiplo 2240.
+la coppia 48 e 180 ha massimo comune divisore 12 e minimo comune multiplo 720.
+
+% interrogazione coprimi nello scenario numeri
+35 e 64 sono coprimi.
+
+% interrogazione frazioni nello scenario numeri
+84 su 126 si riduce a 2 su 3.
+1071 su 462 si riduce a 51 su 22.
+17 su 51 si riduce a 1 su 3.
+10 su 7 si riduce a 10 su 7.

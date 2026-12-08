@@ -1,0 +1,87 @@
+% Per ogni elemento moltiplichiamo il numero di atomi per la massa atomica e sommiamo i prodotti. La divisione intera dà la quota di ciascun elemento in millesimi.
+% Il verdetto checked conferma che l’acqua ha una massa molare di 18 015 mg per mole, con 888 millesimi di ossigeno. Il glucosio è il composto più pesante del campione.
+% IUPAC
+
+il linguaggio obiettivo è: prolog.
+
+i modelli sono:
+    *un elemento* ha massa atomica *un numero* mg per mole.
+    *un composto* contiene *un numero* atomi dell’elemento *un elemento*.
+    la massa molare di *un composto* è *un numero* mg per mole.
+    *un elemento* rappresenta *un numero* per mille della massa di *un composto*.
+    *un composto* ha massa molare inferiore a *un composto*.
+    il composto più pesante ha massa molare *un numero* mg per mole.
+    *un composto* è il composto più pesante.
+
+la base di conoscenza include:
+    la massa molare di un composto X è un numero M mg per mole
+        se X contiene un numero A atomi dell’elemento un elemento B
+        e M è la somma di ogni contributo C tale che
+            X contiene N atomi dell’elemento E
+            e E ha massa atomica un numero W mg per mole
+            e C = N * W.
+
+    un elemento E rappresenta un numero F per mille della massa di un composto X
+        se X contiene un numero N atomi dell’elemento E
+        e E ha massa atomica un numero W mg per mole
+        e la massa molare di X è un numero M mg per mole
+        e F = 1000 * N * W // M.
+
+    un composto X ha massa molare inferiore a un composto Z
+        se la massa molare di X è un numero A mg per mole
+        e la massa molare di Z è un numero B mg per mole
+        e A < B.
+
+    il composto più pesante ha massa molare un numero M mg per mole
+        se M è il massimo di ogni massa N tale che
+            la massa molare di un composto X è N mg per mole.
+
+    un composto X è il composto più pesante
+        se il composto più pesante ha massa molare un numero M mg per mole
+        e la massa molare di X è M mg per mole.
+
+scenario laboratorio è:
+    "idrogeno" ha massa atomica 1008 mg per mole.
+    "carbonio" ha massa atomica 12011 mg per mole.
+    "azoto" ha massa atomica 14007 mg per mole.
+    "ossigeno" ha massa atomica 15999 mg per mole.
+    "sodio" ha massa atomica 22990 mg per mole.
+    "cloro" ha massa atomica 35453 mg per mole.
+    "acqua" contiene 2 atomi dell’elemento "idrogeno".
+    "acqua" contiene 1 atomi dell’elemento "ossigeno".
+    "anidride carbonica" contiene 1 atomi dell’elemento "carbonio".
+    "anidride carbonica" contiene 2 atomi dell’elemento "ossigeno".
+    "metano" contiene 1 atomi dell’elemento "carbonio".
+    "metano" contiene 4 atomi dell’elemento "idrogeno".
+    "ammoniaca" contiene 1 atomi dell’elemento "azoto".
+    "ammoniaca" contiene 3 atomi dell’elemento "idrogeno".
+    "cloruro di sodio" contiene 1 atomi dell’elemento "sodio".
+    "cloruro di sodio" contiene 1 atomi dell’elemento "cloro".
+    "glucosio" contiene 6 atomi dell’elemento "carbonio".
+    "glucosio" contiene 12 atomi dell’elemento "idrogeno".
+    "glucosio" contiene 6 atomi dell’elemento "ossigeno".
+
+    masse attende risposte ["la massa molare di acqua è 18015 mg per mole",
+        "la massa molare di anidride carbonica è 44009 mg per mole",
+        "la massa molare di metano è 16043 mg per mole",
+        "la massa molare di ammoniaca è 17031 mg per mole",
+        "la massa molare di cloruro di sodio è 58443 mg per mole",
+        "la massa molare di glucosio è 180156 mg per mole"].
+    ossigeno attende risposte ["ossigeno rappresenta 888 per mille della massa di acqua",
+        "ossigeno rappresenta 727 per mille della massa di anidride carbonica",
+        "ossigeno rappresenta 532 per mille della massa di glucosio"].
+    più-pesante attende risposte ["glucosio è il composto più pesante"].
+    più-leggeri attende risposte ["metano ha massa molare inferiore a acqua",
+        "ammoniaca ha massa molare inferiore a acqua"].
+
+interrogazione masse è:
+    la massa molare di quale composto è quale numero mg per mole.
+
+interrogazione ossigeno è:
+    ossigeno rappresenta quale numero per mille della massa di quale composto.
+
+interrogazione più-pesante è:
+    quale composto è il composto più pesante.
+
+interrogazione più-leggeri è:
+    quale composto ha massa molare inferiore a acqua.

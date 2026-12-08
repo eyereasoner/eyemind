@@ -1,0 +1,51 @@
+% Groen splitst in leuk en aardig, elk met vier eindtakken. Blauw en de acht eindtakken leiden tot mooi.
+% Het oordeel checked bevestigt dat elke tak, ook blauw, de conclusie draagt.
+% Gerhard Gentzen (1935)
+
+de doeltaal is: prolog.
+
+de sjablonen zijn:
+    *een voorwerp* is een auto.
+    *een voorwerp* heeft de eigenschap *een eigenschap* undefined *een eigenschap*.
+    *een eigenschap* impliceert *een eigenschap* undefined *een eigenschap*.
+    *een eigenschap* impliceert mooi.
+    *een eigenschap* garandeert dat iets mooi is.
+    *een voorwerp* is mooi.
+
+de kennisbank bevat:
+    de Kever is een auto.
+    groen impliceert leuk undefined aardig.
+    aardig impliceert aardig1 undefined aardig2.
+    aardig1 impliceert aardig11 undefined aardig12.
+    aardig11 impliceert mooi.
+    aardig12 impliceert mooi.
+    aardig2 impliceert aardig21 undefined aardig22.
+    aardig21 impliceert mooi.
+    aardig22 impliceert mooi.
+    leuk impliceert leuk1 undefined leuk2.
+    leuk1 impliceert leuk11 undefined leuk12.
+    leuk11 impliceert mooi.
+    leuk12 impliceert mooi.
+    leuk2 impliceert leuk21 undefined leuk22.
+    leuk21 impliceert mooi.
+    leuk22 impliceert mooi.
+    blauw impliceert mooi.
+
+    een voorwerp X heeft de eigenschap groen undefined blauw
+        als X een auto is.
+
+    een eigenschap Y garandeert dat iets mooi is
+        als Y mooi impliceert.
+
+    een eigenschap Y garandeert dat iets mooi is
+        als Y een eigenschap Z undefined een eigenschap W impliceert
+        en Z dat iets mooi is garandeert
+        en W dat iets mooi is garandeert.
+
+    een voorwerp X is mooi
+        als X de eigenschap een eigenschap Y undefined een eigenschap Z heeft
+        en Y dat iets mooi is garandeert
+        en Z dat iets mooi is garandeert.
+
+vraag mooi is:
+    de Kever is mooi.

@@ -1,0 +1,38 @@
+% Los datos RDF dan el lector, la fecha de vencimiento y, si existe, la fecha de devolución. Un préstamo se atrasa después de vencer si no consta la devolución.
+% El veredicto checked confirma que solo lib:loan1 está atrasado y que Ann recibe el aviso.
+
+el lenguaje objetivo es: prolog.
+
+las plantillas son:
+    *un préstamo* tiene como lector a *un lector*.
+    *un préstamo* vence el *una fecha*.
+    *un préstamo* fue devuelto el *una fecha*.
+    *un lector* tiene el nombre *un nombre*.
+    *un préstamo* está atrasado el *una fecha*.
+    *un nombre* recibe un aviso el *una fecha*.
+
+los prefijos son:
+    lib es https://example.org/library#.
+
+las propiedades RDF son:
+    *un préstamo* tiene como lector a *un lector* es lib:borrower.
+    *un préstamo* vence el *una fecha* es lib:dueOn.
+    *un préstamo* fue devuelto el *una fecha* es lib:returnedOn.
+    *un lector* tiene el nombre *un nombre* es lib:name.
+
+la base de conocimiento incluye:
+    un préstamo L está atrasado el una fecha D
+        si L vence el una fecha T
+        y D es posterior a T
+        y no es el caso que L fue devuelto el una fecha R.
+
+    un nombre N recibe un aviso el una fecha D
+        si un préstamo L está atrasado el D
+        y L tiene como lector a un lector M
+        y M tiene el nombre N.
+
+consulta atrasos es:
+    qué préstamo está atrasado el 2026-11-28.
+
+consulta avisos es:
+    qué nombre recibe un aviso el 2026-11-28.

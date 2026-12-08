@@ -1,0 +1,15 @@
+% Der ursprüngliche Bericht nennt den Wert 4, die Korrektur den Wert 6. Die Vorlage fragt nach Person, Wert und Graphname. Der Wert 9 steht im unbenannten Standardgraphen.
+
+die Zielsprache ist: prolog.
+
+die Vorlagen sind:
+    *eine Person* hat den Gehwert *einen Wert* im Graphen *einen Graphen*.
+
+die Präfixe sind:
+    ex ist https://example.org/study/.
+
+die RDF-Eigenschaften sind:
+    *eine Person* hat den Gehwert *einen Wert* im Graphen *einen Graphen* ist ex:walkingScore.
+
+Abfrage milan ist:
+    ex:milan hat den Gehwert welchen Wert im Graphen welchen Graphen.

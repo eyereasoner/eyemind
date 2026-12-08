@@ -1,0 +1,27 @@
+% Die Regel sucht den Gehwert im zitierten Graphen. Der aufgezeichnete Messwert steht außerhalb des Zitats.
+% Das Urteil checked bestätigt den Wert 4 im ursprünglichen Bericht und den Wert 6 außerhalb des Zitats.
+
+die Zielsprache ist: prolog.
+
+die Vorlagen sind:
+    *ein Bericht* zitiert den Graphen *ein Graph*.
+    *eine Person* hat den aufgezeichneten Gehwert *ein Wert*.
+    *ein Bericht* nennt den Gehwert *ein Wert* für *eine Person*.
+
+die Präfixe sind:
+    ex ist https://example.org/study/.
+
+die RDF-Eigenschaften sind:
+    *ein Bericht* zitiert den Graphen *ein Graph* ist ex:quotes.
+    *eine Person* hat den aufgezeichneten Gehwert *ein Wert* ist ex:walkingScore.
+
+die Wissensbasis enthält:
+    ein Bericht R nennt den Gehwert ein Wert N für eine Person P
+        wenn R den Graphen ein Graph G zitiert
+        und G das Tripel (P, ex:walkingScore, N) enthält.
+
+Abfrage rapport ist:
+    welcher Bericht nennt den Gehwert 4 für ex:milan.
+
+Abfrage mesure ist:
+    ex:milan hat den aufgezeichneten Gehwert welchen Wert.

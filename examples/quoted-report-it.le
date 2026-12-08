@@ -1,0 +1,27 @@
+% La regola cerca il punteggio nel grafo citato. La misurazione registrata è fuori dalla citazione.
+% Il verdetto checked conferma il 4 nel rapporto iniziale e il 6 nei dati esterni alla citazione.
+
+il linguaggio obiettivo è: prolog.
+
+i modelli sono:
+    *un rapporto* cita il grafo *un grafo*.
+    *una persona* ha come punteggio di camminata registrato *un punteggio*.
+    *un rapporto* indica il punteggio di camminata *un punteggio* per *una persona*.
+
+i prefissi sono:
+    ex è https://example.org/study/.
+
+le proprietà RDF sono:
+    *un rapporto* cita il grafo *un grafo* è ex:quotes.
+    *una persona* ha come punteggio di camminata registrato *un punteggio* è ex:walkingScore.
+
+la base di conoscenza include:
+    un rapporto R indica il punteggio di camminata un punteggio N per una persona P
+        se R cita il grafo un grafo G
+        e G contiene la tripla (P, ex:walkingScore, N).
+
+interrogazione rapport è:
+    quale rapporto indica il punteggio di camminata 4 per ex:milan.
+
+interrogazione mesure è:
+    ex:milan ha come punteggio di camminata registrato quale punteggio.

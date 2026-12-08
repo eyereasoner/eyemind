@@ -1,0 +1,27 @@
+% Garbus jest zielonym lub niebieskim samochodem. Każdy z tych kolorów implikuje piękno.
+% Werdykt checked potwierdza wniosek w obu przypadkach kolorystycznych.
+% Gerhard Gentzen (1935)
+
+językiem docelowym jest: prolog.
+
+szablony są:
+    *pewien przedmiot* jest samochodem.
+    *pewien przedmiot* ma cechę *pewna cecha* lub *pewna cecha*.
+    *pewna cecha* implikuje piękny.
+    *pewien przedmiot* jest piękny.
+
+baza wiedzy zawiera:
+    Garbus jest samochodem.
+    zielony implikuje piękny.
+    niebieski implikuje piękny.
+
+    pewien przedmiot X ma cechę zielony lub niebieski
+        jeżeli X jest samochodem.
+
+    pewien przedmiot X jest piękny
+        jeżeli X ma cechę pewna cecha Y lub pewna cecha Z
+        i Y implikuje piękny
+        i Z implikuje piękny.
+
+zapytanie piękny jest:
+    Garbus jest piękny.

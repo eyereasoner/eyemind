@@ -1,0 +1,69 @@
+% När B är positivt ersätter regeln A och B med B och resten när A delas med B. När B är noll blir svaret A.
+% Utlåtandet checked bekräftar delarna, multiplarna och de förkortade bråken. Största gemensamma delaren för 1071 och 462 är 21, och 84/126 förkortas till 2/3.
+% Euclid, Elements VII.1–2
+
+målspråket är: prolog.
+
+mallarna är:
+    största gemensamma delaren för *ett tal* och *ett tal* är *ett tal*.
+    minsta gemensamma multipeln för *ett tal* och *ett tal* är *ett tal*.
+    *ett tal* och *ett tal* bildar ett par.
+    *ett tal* och *ett tal* är relativt prima.
+    paret *ett tal* och *ett tal* har största gemensamma delaren *ett tal* och minsta gemensamma multipeln *ett tal*.
+    *ett tal* genom *ett tal* är ett bråk.
+    *ett tal* genom *ett tal* förkortas till *ett tal* genom *ett tal*.
+
+kunskapsbasen innehåller:
+    största gemensamma delaren för ett tal A och 0 är A
+        om A > 0.
+
+    största gemensamma delaren för ett tal A och ett tal B är ett tal G
+        om B > 0
+        och R = A mod B
+        och största gemensamma delaren för B och R är G.
+
+    minsta gemensamma multipeln för ett tal A och ett tal B är ett tal M
+        om största gemensamma delaren för A och B är ett tal G
+        och M = A * B // G.
+
+    paret ett tal A och ett tal B har största gemensamma delaren ett tal G och minsta gemensamma multipeln ett tal M
+        om A och B bildar ett par
+        och största gemensamma delaren för A och B är G
+        och minsta gemensamma multipeln för A och B är M.
+
+    ett tal A och ett tal B är relativt prima
+        om A och B bildar ett par
+        och största gemensamma delaren för A och B är 1.
+
+    ett tal A genom ett tal B förkortas till ett tal D genom ett tal T
+        om A genom B är ett bråk
+        och största gemensamma delaren för A och B är ett tal G
+        och D = A // G
+        och T = B // G.
+
+scenario tal är:
+    1071 och 462 bildar ett par.
+    35 och 64 bildar ett par.
+    48 och 180 bildar ett par.
+    84 genom 126 är ett bråk.
+    1071 genom 462 är ett bråk.
+    17 genom 51 är ett bråk.
+    10 genom 7 är ett bråk.
+
+    par förväntar sig svaren ["paret 1071 och 462 har största gemensamma delaren 21 och minsta gemensamma multipeln 23562",
+        "paret 35 och 64 har största gemensamma delaren 1 och minsta gemensamma multipeln 2240",
+        "paret 48 och 180 har största gemensamma delaren 12 och minsta gemensamma multipeln 720"].
+    relativt-prima förväntar sig svaren ["35 och 64 är relativt prima"].
+    bråk förväntar sig svaren ["84 genom 126 förkortas till 2 genom 3",
+        "1071 genom 462 förkortas till 51 genom 22",
+        "17 genom 51 förkortas till 1 genom 3",
+        "10 genom 7 förkortas till 10 genom 7"].
+
+fråga par är:
+    paret vilket tal A och vilket tal B har största gemensamma delaren vilket tal G och minsta gemensamma multipeln vilket tal M.
+
+fråga relativt-prima är:
+    vilket tal A och vilket tal B är relativt prima.
+
+fråga bråk är:
+    vilket tal A genom vilket tal B förkortas till vilket tal D genom vilket tal T.

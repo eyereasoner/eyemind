@@ -1,0 +1,62 @@
+% O sinal 1 atualiza os três bits pelas equações das portas. O sinal 0 mantém o estado. A regra percorre a lista de sinais na sua ordem.
+% O veredicto checked confirma que o ciclo visita oito estados e muda um bit por passo. No ensaio intermitente, o sinal 0 repete o estado atual.
+% William F. Clocksin, Clause and Effect, 8. Frank Gray, US 2632058.
+
+a linguagem alvo é: prolog.
+
+os modelos são:
+    o estado seguinte de *um estado* com sinal *um sinal* é *um estado*.
+    a sequência a partir de *um estado* com sinais *uma lista* é *uma sequência*.
+    *um ensaio* parte de *um estado* com sinais *uma lista*.
+    *um ensaio* produz a sequência *uma sequência*.
+    *uma sequência* muda um bit por passo a partir de *um estado*.
+    *um ensaio* muda um bit por passo.
+
+a base de conhecimento inclui:
+    o estado seguinte de um estado S com sinal 0 é S.
+    a sequência a partir de um estado S com sinais [] é [].
+    [] muda um bit por passo a partir de um estado S.
+
+    o estado seguinte de [A, B, C] com sinal 1 é [X, Y, Z]
+        se M = B * (1 - C)
+        e P = A * C
+        e Q = (1 - A) * C
+        e R = A * B
+        e S = (1 - A) * (1 - B)
+        e o máximo de P e M é X
+        e o máximo de M e Q é Y
+        e o máximo de R e S é Z.
+
+    a sequência a partir de um estado S com sinais L é uma sequência T
+        se L tem H como primeiro elemento e K como resto
+        e o estado seguinte de S com sinal H é U
+        e a sequência a partir de U com sinais K é R
+        e T tem U como primeiro elemento e R como resto.
+
+    um ensaio V produz a sequência uma sequência T
+        se V parte de S com sinais L
+        e a sequência a partir de S com sinais L é T.
+
+    uma sequência T muda um bit por passo a partir de [A, B, C]
+        se T tem [X, Y, Z] como primeiro elemento e R como resto
+        e abs(A - X) + abs(B - Y) + abs(C - Z) = 1
+        e R muda um bit por passo a partir de [X, Y, Z].
+
+    um ensaio V muda um bit por passo
+        se V parte de S com sinais L
+        e V produz a sequência T
+        e T muda um bit por passo a partir de S.
+
+cenário ensaios é:
+    ciclo completo parte de [0, 0, 0] com sinais [1, 1, 1, 1, 1, 1, 1, 1, 1].
+    relógio intermitente parte de [0, 0, 0] com sinais [1, 0, 1, 0, 1].
+
+    sequências espera respostas ["ciclo completo produz a sequência [[0, 0, 1], [0, 1, 1], [0, 1, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1], [1, 0, 0], [0, 0, 0], [0, 0, 1]]",
+        "relógio intermitente produz a sequência [[0, 0, 1], [0, 0, 1], [0, 1, 1], [0, 1, 1], [0, 1, 0]]"].
+    mudanças espera respostas ["ciclo completo muda um bit por passo"].
+
+consulta sequências é:
+    qual ensaio produz a sequência qual sequência.
+
+consulta mudanças é:
+    qual ensaio muda um bit por passo.

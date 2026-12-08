@@ -1,0 +1,18 @@
+% Null ist erreichbar, ebenso der Nachfolger jeder erreichbaren Zahl. Ist 3 erreichbar?
+% Die Regel sucht zuerst eine erreichbare Zahl und addiert danach eins. Mit --tabling endet die Suche, sobald die Abfrage nach 3 beantwortet ist.
+% Tamaki & Sato (1986)
+
+die Zielsprache ist: prolog.
+
+die Vorlagen sind:
+    *eine Zahl* ist erreichbar.
+
+die Wissensbasis enthält:
+    0 ist erreichbar.
+
+    eine Zahl A ist erreichbar
+        wenn eine Zahl B erreichbar ist
+        und A = B + 1.
+
+Abfrage Drei ist:
+    3 ist erreichbar.

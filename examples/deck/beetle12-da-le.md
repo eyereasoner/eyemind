@@ -1,0 +1,34 @@
+# Boblen med indlejrede alternativer
+
+[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/beetle12-da.le) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/beetle12-da.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/beetle12-da-le.js) · [Kontrolrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/beetle12-da-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=beetle12-da-le)
+
+[Alle sprogversioner](https://eyereasoner.github.io/eyemind/examples/deck/beetle12-en-le)
+
+## Spørgsmålet
+
+Er Boblen smuk, når den grønne gren forgrener sig flere gange?
+
+## Historisk baggrund
+
+Gentzen beskrev, hvordan man kan slutte fra en disjunktion ved at bevise konklusionen for hvert tilfælde. [Gerhard Gentzen (1935)](https://geodesic.mathdoc.fr/item/MZ_1935__39_168546/)
+
+## Hvad vi fortæller eyemind
+
+Grøn forgrener sig i rar og nydelig med fire slutgrene hver. Blå og de otte slutgrene indebærer skønhed.
+
+## Hvad eyemind konkluderer
+
+```text
+Boblen er smuk.
+```
+
+## Hvad beviset viser
+
+Resultatet **checked** bekræfter, at hver gren, også blå, fører til konklusionen.
+
+## Prøv selv
+
+```sh
+node bin/eyemind.js examples/beetle12-da.le
+node bin/eyemind.js --check-proof examples/proof/beetle12-da-le.js examples/beetle12-da.le
+```

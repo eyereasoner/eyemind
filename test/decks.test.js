@@ -368,7 +368,7 @@ export const tests = {
   },
 
   'the discount-pass deck requires a matching confirmation for Bo'() {
-    const name = 'deelvoorwaarden-bewijs-le.le';
+    const name = 'partial-conditions-proof-nl.le';
     const path = `examples/${name}`;
     const source = read(name);
     const confirmation = 'de controleur bevestigt dat Bo bij aanvraag-Bo over 2025 minder verdient dan 2000000 eurocent.';

@@ -385,7 +385,7 @@ query names is:
     which person is Jean-Luc.
 `;
     for (const [width, mobile] of [[1280, false], [390, true]]) {
-      await p.open(`${base}#example=socrates-le`, width, mobile);
+      await p.open(`${base}#example=socrates-en-le`, width, mobile);
       await p.type('input', source);
       const { text, tokens } = await page.evaluate(`(() => {
         const layer = document.querySelector('.input-card .highlight');
@@ -429,7 +429,7 @@ vraag scores is:
     welk dossier heeft welke score.
 `;
     for (const [width, mobile] of [[1280, false], [390, true]]) {
-      await p.open(`${base}#example=mobiliteitsdossiers-le`, width, mobile);
+      await p.open(`${base}#example=mobility-dossiers-nl-le`, width, mobile);
       await p.type('input', source);
       const { text, tokens } = await page.evaluate(`(() => {
         const layer = document.querySelector('.input-card .highlight');
@@ -458,7 +458,7 @@ vraag scores is:
       name: 'Logisch Nederlands', source: dutchLe, heading: 'de sjablonen zijn', expected: '% vraag goed\nNoor is goedgekeurd.\n',
     }];
     for (const [width, mobile] of [[1280, false], [390, true]]) {
-      await p.open(`${base}#example=socrates-le`, width, mobile);
+      await p.open(`${base}#example=socrates-en-le`, width, mobile);
       for (const { name, source, heading, number, expected } of cases) {
         await p.type('input', source);
         const colored = await page.evaluate(`(() => {
@@ -481,11 +481,12 @@ vraag scores is:
 
   ['Logical English examples download LE conclusions and keep JavaScript proofs', async (page, base) => {
     const p = driver(page);
-    for (const name of ['socrates-le', 'british-citizenship-le', 'breach-notification-le', 'shortest-path-le', 'river-crossing-le']) {
+    for (const name of ['socrates-en-le', 'british-citizenship-en-le', 'breach-notification-en-le', 'shortest-path-en-le', 'river-crossing-en-le']) {
       await p.open(`${base}#example=${name}`);
       await p.run();
       assert.match(await p.status(), /^Done · exit 0/);
-      assert.equal(await p.output(), readFileSync(new URL(`../examples/output/${name}.le`, import.meta.url), 'utf8'));
+      const entry = manifest.find((entry) => entry.name === name);
+      assert.equal(await p.output(), readFileSync(artifactPath('output', entry), 'utf8'));
     }
     await p.until("document.querySelector('.output-card .t-comment')?.textContent.startsWith('%')", 'LE answer coloring');
     // The river crossing's lists appear in its LE answers and JavaScript proof.
@@ -509,7 +510,7 @@ vraag scores is:
     await p.run();
     assert.match(await p.output(), /verdict\('checked'\)/);
     // Explanations of the LE answers, read from their checked proof.
-    await p.open(`${base}#example=british-citizenship-le`);
+    await p.open(`${base}#example=british-citizenship-en-le`);
     await p.select('mode', '--explain');
     await p.run();
     assert.match(await p.status(), /^Done · exit 0/);
@@ -520,7 +521,7 @@ vraag scores is:
       document.getElementById('save-output').click();
     })()`);
     assert.equal(await page.evaluate('window.savedFilename'), 'explanation.txt');
-    assert.match(await page.evaluate("document.getElementById('command').textContent"), /^eyemind --explain examples\/british-citizenship-le\.le$/);
+    assert.match(await page.evaluate("document.getElementById('command').textContent"), /^eyemind --explain examples\/british-citizenship-en\.le$/);
     await p.select('mode', '');
     await p.type('input', '% Header\n\nSocrates is human.');
     await p.run();
@@ -530,12 +531,12 @@ vraag scores is:
 
   ['the tabling switch runs a Logical English example, proves and explains it, and survives shared links', async (page, base) => {
     const p = driver(page);
-    await p.open(`${base}#example=reachable-number-le`);
+    await p.open(`${base}#example=reachable-number-en-le`);
     assert.equal(await page.evaluate("document.getElementById('tabling').checked"), true);
-    assert.match(await page.evaluate("document.getElementById('command').textContent"), /^eyemind --tabling examples\/reachable-number-le\.le$/);
+    assert.match(await page.evaluate("document.getElementById('command').textContent"), /^eyemind --tabling examples\/reachable-number-en\.le$/);
     await p.run();
     assert.match(await p.status(), /^Done · exit 0/);
-    assert.equal(await p.output(), readFileSync(new URL('../examples/output/reachable-number-le.le', import.meta.url), 'utf8'));
+    assert.equal(await p.output(), readFileSync(new URL('../examples/output/reachable-number-en.le', import.meta.url), 'utf8'));
     await p.select('mode', '--explain');
     await p.run();
     assert.match(await p.output(), /^3 is reachable\n    because 2 is reachable\n/m);
@@ -573,10 +574,10 @@ vraag scores is:
 
   ['Logisch Nederlands dossiers run, save Dutch answers and show Dutch explanations', async (page, base) => {
     const p = driver(page);
-    await p.open(`${base}#example=mobiliteitsdossiers-le`);
+    await p.open(`${base}#example=mobility-dossiers-nl-le`);
     await p.run();
     assert.match(await p.status(), /^Done · exit 0/);
-    const saved = readFileSync(new URL('../examples/output/mobiliteitsdossiers-le.le', import.meta.url), 'utf8');
+    const saved = readFileSync(new URL('../examples/output/mobility-dossiers-nl.le', import.meta.url), 'utf8');
     assert.equal(await p.output(), saved);
     await p.until("document.querySelector('.output-card .t-comment')?.textContent.startsWith('% vraag')", 'LN answer coloring');
     await page.evaluate(`(() => {
@@ -591,7 +592,7 @@ vraag scores is:
     await p.run();
     assert.match(await p.output(), /verdict\('checked'\)/);
     await p.select('mode', '');
-    const source = readFileSync(new URL('../examples/mobiliteitsdossiers-le.le', import.meta.url), 'utf8');
+    const source = readFileSync(new URL('../examples/mobility-dossiers-nl.le', import.meta.url), 'utf8');
     await p.type('input', source.replace('welk dossier heeft voor welk onderdeel', 'dossier-Milan heeft voor welk onderdeel'));
     await p.run();
     assert.match(await p.output(), /^% vraag scores bij scenario dossier-Zoë\n% geen antwoorden/m);
@@ -602,7 +603,7 @@ vraag scores is:
     const p = driver(page);
     // The corpus checks every example. Here exercise representative browser
     // loads for planning, exact arithmetic and list-valued answers.
-    for (const name of ['battery-dispatch', 'pell-equation', 'hamming-code', 'socrate-est-mortel-le', 'rechnungssumme-le']) {
+    for (const name of ['battery-dispatch', 'pell-equation', 'hamming-code', 'socrates-fr-le', 'invoice-line-total-de-le']) {
       await p.open(`${base}#example=${name}`);
       assert.equal(await page.evaluate("document.getElementById('examples').value"), name);
       await p.run();
@@ -612,9 +613,13 @@ vraag scores is:
     }
   }],
 
-  ['older links name examples without the input language suffix', async (page, base) => {
+  ['shared example links resolve old names and language-coded sources', async (page, base) => {
     const p = driver(page);
-    for (const [link, name] of [['family', 'family-n3'], ['orders', 'orders-srl'], ['socrates', 'socrates'], ['complex', 'complex-le']]) {
+    for (const [link, name] of [
+      ['family', 'family-n3'], ['orders', 'orders-srl'], ['socrates', 'socrates'],
+      ['socrate-est-mortel-le', 'socrates-fr-le'], ['socrates-pl.le', 'socrates-pl-le'],
+      ['socrates-pl', 'socrates-pl'], ['complex', 'complex-en-le'],
+    ]) {
       await p.open(`${base}#example=${link}`);
       assert.equal(await page.evaluate("document.getElementById('examples').value"), name, link);
     }
@@ -651,7 +656,7 @@ vraag scores is:
       'family-n3', 'triple-term-n3', 'trig-named-graph-n3', 'distances-srl',
       'staffing-rq', 'public-catalog-rq', 'reviewed-measurement-rq', 'complete-inspections-rq',
       'fuse-n3', 'message-boundaries-n3', 'library-n3',
-      'named-graphs-le', 'benoemde-grafen-le', 'quoted-report-le', 'geciteerd-rapport-le',
+      'named-graphs-en-le', 'named-graphs-nl-le', 'quoted-report-en-le', 'quoted-report-nl-le',
     ]) {
       const entry = manifest.find(({ name }) => name === example);
       assert.ok(entry, `missing browser example: ${example}`);

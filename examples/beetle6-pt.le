@@ -1,0 +1,51 @@
+% O verde implica agradável ou bonito. Azul e bonito implicam belo, propriedade que um automóvel não pode ter.
+% O veredicto checked confirma que se exclui primeiro azul e depois bonito. Restam verde e agradável.
+% Gerhard Gentzen (1935)
+
+a linguagem alvo é: prolog.
+
+os modelos são:
+    *um objeto* é um automóvel.
+    *um objeto* tem a propriedade *uma propriedade*.
+    *um objeto* tem a propriedade *uma propriedade* ou *uma propriedade*.
+    *uma propriedade* implica *uma propriedade*.
+    *uma propriedade* implica *uma propriedade* ou *uma propriedade*.
+    *um objeto* exclui a propriedade *uma propriedade*.
+    *um objeto* é agradável.
+
+a base de conhecimento inclui:
+    o Carocha é um automóvel.
+    verde implica agradável ou bonito.
+    bonito implica belo.
+    azul implica belo.
+
+    um objeto X tem a propriedade verde ou azul
+        se X é um automóvel.
+
+    um objeto X exclui a propriedade belo
+        se X é um automóvel.
+
+    um objeto X exclui a propriedade uma propriedade Y
+        se Y implica uma propriedade Z
+        e X exclui a propriedade Z.
+
+    um objeto X tem a propriedade uma propriedade Y
+        se X tem a propriedade Y ou uma propriedade Z
+        e X exclui a propriedade Z.
+
+    um objeto X tem a propriedade uma propriedade Y
+        se X tem a propriedade uma propriedade Z ou Y
+        e X exclui a propriedade Z.
+
+    um objeto X tem a propriedade uma propriedade Y ou uma propriedade Z
+        se X tem a propriedade uma propriedade W
+        e W implica Y ou Z.
+
+    um objeto X é agradável
+        se X tem a propriedade agradável.
+
+consulta agradável é:
+    o Carocha é agradável.
+
+consulta propriedade é:
+    o Carocha tem a propriedade qual propriedade.
