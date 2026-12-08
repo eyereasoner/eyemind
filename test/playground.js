@@ -151,6 +151,8 @@ export const tests = [
       const { frameTree } = await command('Page.getFrameTree');
       await command('Page.setDocumentContent', { frameId: frameTree.frame.id, html: exampleCatalog(base) });
       await p.until("document.styleSheets.length === 1 && !!document.querySelector('.catalog-filter input')", 'the examples controls');
+      assert.deepEqual(await evaluate("[...document.querySelector('.catalog-filter select').options].map(({ value }) => value)"),
+        ['en', 'nl', 'pt', 'es', 'fr', 'it', 'de', 'sv', 'da', 'pl']);
       const topic = 'policy-rights-and-privacy';
       await evaluate(`document.querySelector('article a[href="#${topic}"]').click()`);
       await p.until(`(() => {

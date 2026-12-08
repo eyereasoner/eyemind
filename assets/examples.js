@@ -1,7 +1,7 @@
 // Enhance the Markdown catalog after GitHub Pages renders its topic lists.
 (() => {
   const contents = document.querySelector('article > #contents');
-  const translations = document.getElementById('logical-english-in-twelve-languages');
+  const translations = document.getElementById('logical-english-in-ten-languages');
   if (!contents || !translations) return;
 
   const search = document.createElement('label');
