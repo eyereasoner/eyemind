@@ -1,0 +1,17 @@
+% consulta linhas no cenário matriz-válida
+alpha tem a linha válida [80, 15, 5].
+beta tem a linha válida [10, 70, 20].
+gamma tem a linha válida [25, 25, 50].
+
+% consulta passos no cenário matriz-válida
+no passo 0 os pesos são [60, 30, 10] em 100.
+no passo 1 os pesos são [5350, 3250, 1400] em 10000.
+no passo 2 os pesos são [495500, 342750, 161750] em 1000000.
+no passo 3 os pesos são [47111250, 35468750, 17420000] em 100000000.
+
+% consulta linhas no cenário linha-incompleta
+alpha tem a linha válida [80, 15, 5].
+gamma tem a linha válida [25, 25, 50].
+
+% consulta passos no cenário linha-incompleta
+no passo 0 os pesos são [60, 30, 10] em 100.

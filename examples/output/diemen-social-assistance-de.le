@@ -1,0 +1,35 @@
+% Abfrage Prüfung im Szenario Diemen
+dossier-Diemen erfüllt im Modell Artikel 21 der Participatiewet.
+
+% Abfrage Maßnahme im Szenario Diemen
+dossier-Diemen erhält nach Artikel 8 über Diemen art. 9 eine Kürzung von 30 Prozent für 1 Monat.
+
+% Abfrage Kürzung im Szenario Diemen
+dossier-Diemen erhält nach Artikel 43 eine Kürzung von 3275130 Hundertstel Eurocent.
+
+% Abfrage Leistung im Szenario Diemen
+dossier-Diemen erhält nach Artikel 43 eine Leistung von 7641970 Hundertstel Eurocent.
+
+% Abfrage Begründung im Szenario Diemen
+dossier-Diemen muss auf Grundlage von Awb 3:46 begründet werden.
+
+% Abfrage Widerspruch im Szenario Diemen
+dossier-Diemen erhält eine Widerspruchsfrist von 6 Wochen auf Grundlage von Awb 6:7.
+
+% Abfrage Prüfung im Szenario Kategorie-1
+dossier-lichter erfüllt im Modell Artikel 21 der Participatiewet.
+
+% Abfrage Maßnahme im Szenario Kategorie-1
+dossier-lichter erhält nach Artikel 8 über Diemen art. 9 eine Kürzung von 5 Prozent für 1 Monat.
+
+% Abfrage Kürzung im Szenario Kategorie-1
+dossier-lichter erhält nach Artikel 43 eine Kürzung von 545855 Hundertstel Eurocent.
+
+% Abfrage Leistung im Szenario Kategorie-1
+dossier-lichter erhält nach Artikel 43 eine Leistung von 10371245 Hundertstel Eurocent.
+
+% Abfrage Begründung im Szenario Kategorie-1
+dossier-lichter muss auf Grundlage von Awb 3:46 begründet werden.
+
+% Abfrage Widerspruch im Szenario Kategorie-1
+dossier-lichter erhält eine Widerspruchsfrist von 6 Wochen auf Grundlage von Awb 6:7.

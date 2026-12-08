@@ -1,0 +1,15 @@
+% zapytanie trasy w scenariuszu otwarte drzwi
+wejście prowadzi do dziedziniec lub do galeria.
+dziedziniec prowadzi do sala wschodnia lub do sala zachodnia.
+galeria prowadzi do sala zachodnia lub do atrium.
+
+% zapytanie dostęp w scenariuszu otwarte drzwi
+alex dociera do wystawy każdą trasą.
+
+% zapytanie trasy w scenariuszu zamknięte atrium
+wejście prowadzi do dziedziniec lub do galeria.
+dziedziniec prowadzi do sala wschodnia lub do sala zachodnia.
+galeria prowadzi do sala zachodnia lub do atrium.
+
+% zapytanie dostęp w scenariuszu zamknięte atrium
+% brak odpowiedzi

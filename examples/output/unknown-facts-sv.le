@@ -1,0 +1,45 @@
+% fråga registerstatus i scenariot öppna-fält
+öppet-ärende har för beslut registerstatusen frånvarande.
+öppet-ärende har för partnerkod registerstatusen känd.
+öppet-ärende har för hyra registerstatusen okänd.
+öppet-ärende har för partnerhyra registerstatusen okänd.
+
+% fråga värden i scenariot öppna-fält
+öppet-ärende får för hög-och-falskt värdet falskt.
+öppet-ärende får för hög-eller-sant värdet sant.
+
+% fråga saknade i scenariot öppna-fält
+öppet-ärende saknar för listor-lika uppgiften hyra.
+öppet-ärende saknar för lista-i-listor uppgiften hyra.
+öppet-ärende saknar för mängder-lika uppgiften hyra.
+öppet-ärende saknar för hyra-hög uppgiften hyra.
+öppet-ärende saknar för höjd-hyra uppgiften hyra.
+öppet-ärende saknar för inte-hög uppgiften hyra.
+öppet-ärende saknar för hyresklass uppgiften hyra.
+öppet-ärende saknar för hyra-lika-partner uppgiften hyra.
+öppet-ärende saknar för hyra-lika-partner uppgiften partnerhyra.
+öppet-ärende saknar för hög-och-känd uppgiften hyra.
+öppet-ärende saknar för hög-eller-okänd uppgiften hyra.
+
+% fråga registerstatus i scenariot ifyllda-fält
+ifyllt-ärende har för beslut registerstatusen frånvarande.
+ifyllt-ärende har för hyra registerstatusen känd.
+ifyllt-ärende har för partnerhyra registerstatusen känd.
+ifyllt-ärende har för partnerkod registerstatusen känd.
+
+% fråga värden i scenariot ifyllda-fält
+ifyllt-ärende får för hyra-hög värdet sant.
+ifyllt-ärende får för höjd-hyra värdet 750.
+ifyllt-ärende får för inte-hög värdet falskt.
+ifyllt-ärende får för hyresklass värdet hög.
+ifyllt-ärende får för hög-och-falskt värdet falskt.
+ifyllt-ärende får för hög-eller-sant värdet sant.
+ifyllt-ärende får för hög-och-känd värdet sant.
+ifyllt-ärende får för hög-eller-okänd värdet sant.
+ifyllt-ärende får för hyra-lika-partner värdet sant.
+ifyllt-ärende får för listor-lika värdet falskt.
+ifyllt-ärende får för lista-i-listor värdet falskt.
+ifyllt-ärende får för mängder-lika värdet falskt.
+
+% fråga saknade i scenariot ifyllda-fält
+% inga svar

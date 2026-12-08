@@ -1,0 +1,58 @@
+% Innenhof und Galerie führen beide zum Westsaal. Der Innenhof führt auch zum Ostsaal und die Galerie zum Atrium.
+% Das Urteil checked bestätigt den Zugang, solange alle drei Säle eine offene Tür haben. Bei verschlossener Atriumtür entfällt die Garantie.
+% Gerhard Gentzen (1935)
+
+die Zielsprache ist: prolog.
+
+die Vorlagen sind:
+    *eine Person* hat eine Tageskarte.
+    *ein Ort* ist offen.
+    *ein Ort* hat eine offene Tür zur Ausstellung.
+    *ein Ort* führt zu *ein Ort* oder zu *ein Ort*.
+    *ein Ort* ermöglicht den Zugang zur Ausstellung.
+    *eine Person* erreicht die Ausstellung auf jedem Weg.
+
+die Wissensbasis enthält:
+    alex hat eine Tageskarte.
+    Eingang ist offen.
+    Innenhof ist offen.
+    Galerie ist offen.
+    Ostsaal hat eine offene Tür zur Ausstellung.
+    Westsaal hat eine offene Tür zur Ausstellung.
+
+    Eingang führt zu Innenhof oder zu Galerie
+        wenn Eingang ist offen.
+
+    Innenhof führt zu Ostsaal oder zu Westsaal
+        wenn Innenhof ist offen.
+
+    Galerie führt zu Westsaal oder zu Atrium
+        wenn Galerie ist offen.
+
+    ein Ort X ermöglicht den Zugang zur Ausstellung
+        wenn X hat eine offene Tür zur Ausstellung.
+
+    ein Ort X ermöglicht den Zugang zur Ausstellung
+        wenn X führt zu ein Ort Y oder zu ein Ort Z
+        und Y ermöglicht den Zugang zur Ausstellung
+        und Z ermöglicht den Zugang zur Ausstellung.
+
+    eine Person V erreicht die Ausstellung auf jedem Weg
+        wenn V hat eine Tageskarte
+        und Eingang ermöglicht den Zugang zur Ausstellung.
+
+Szenario Türen offen ist:
+    Atrium hat eine offene Tür zur Ausstellung.
+
+    Zugang erwartet die Antworten ["alex erreicht die Ausstellung auf jedem Weg"].
+
+Szenario Atrium geschlossen ist:
+
+
+    Zugang erwartet die Antworten [].
+
+Abfrage Wege ist:
+    welcher Ort X führt zu welcher Ort Y oder zu welcher Ort Z.
+
+Abfrage Zugang ist:
+    alex erreicht die Ausstellung auf jedem Weg.

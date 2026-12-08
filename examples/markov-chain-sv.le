@@ -1,0 +1,70 @@
+% Vi börjar med vikterna 60, 30 och 10 av 100. I varje steg multipliceras vikterna med matrisen. En giltig rad har icke-negativa vikter med summan 100.
+% Utlåtandet checked bekräftar de tre uppdateringarna med den giltiga matrisen. Med en ofullständig rad återstår bara startfördelningen.
+% Andrei Markov (1913)
+
+målspråket är: prolog.
+
+mallarna är:
+    *ett tillstånd* har övergångsprocenten *en rad*.
+    *ett tillstånd* har den giltiga raden *en rad*.
+    *ett steg* är ett steg att visa.
+    fördelningen i steg *ett steg* är *en lista* av *en summa*.
+    i steg *ett steg* är vikterna *en lista* av *en summa*.
+
+kunskapsbasen innehåller:
+    fördelningen i steg 0 är [60, 30, 10] av 100.
+    0 är ett steg att visa.
+    1 är ett steg att visa.
+    2 är ett steg att visa.
+    3 är ett steg att visa.
+
+    Q har den giltiga raden [A, B, C]
+        om Q har övergångsprocenten [A, B, C]
+        och A >= 0
+        och B >= 0
+        och C >= 0
+        och A + B + C = 100.
+
+    fördelningen i steg N är [X, Y, Z] av D
+        om N > 0
+        och alpha har den giltiga raden [A, B, C]
+        och beta har den giltiga raden [E, F, G]
+        och gamma har den giltiga raden [H, I, J]
+        och M = N - 1
+        och fördelningen i steg M är [U, V, W] av T
+        och X = U * A + V * E + W * H
+        och Y = U * B + V * F + W * I
+        och Z = U * C + V * G + W * J
+        och D = T * 100.
+
+    i steg N är vikterna L av D
+        om N är ett steg att visa
+        och fördelningen i steg N är L av D.
+
+scenario giltig-matris är:
+    alpha har övergångsprocenten [80, 15, 5].
+    beta har övergångsprocenten [10, 70, 20].
+    gamma har övergångsprocenten [25, 25, 50].
+
+    rader förväntar sig svaren ["alpha har den giltiga raden [80, 15, 5]",
+        "beta har den giltiga raden [10, 70, 20]",
+        "gamma har den giltiga raden [25, 25, 50]"].
+    steg förväntar sig svaren ["i steg 0 är vikterna [60, 30, 10] av 100",
+        "i steg 1 är vikterna [5350, 3250, 1400] av 10000",
+        "i steg 2 är vikterna [495500, 342750, 161750] av 1000000",
+        "i steg 3 är vikterna [47111250, 35468750, 17420000] av 100000000"].
+
+scenario ofullständig-rad är:
+    alpha har övergångsprocenten [80, 15, 5].
+    beta har övergångsprocenten [10, 70, 19].
+    gamma har övergångsprocenten [25, 25, 50].
+
+    rader förväntar sig svaren ["alpha har den giltiga raden [80, 15, 5]",
+        "gamma har den giltiga raden [25, 25, 50]"].
+    steg förväntar sig svaren ["i steg 0 är vikterna [60, 30, 10] av 100"].
+
+fråga rader är:
+    vilket tillstånd har den giltiga raden vilken rad.
+
+fråga steg är:
+    i steg vilket steg är vikterna vilken lista av vilken summa.

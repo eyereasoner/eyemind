@@ -1,0 +1,15 @@
+% interrogazione percorsi nello scenario porte aperte
+ingresso conduce a cortile oppure a galleria.
+cortile conduce a sala est oppure a sala ovest.
+galleria conduce a sala ovest oppure a atrio.
+
+% interrogazione accesso nello scenario porte aperte
+alex ha accesso garantito alla mostra.
+
+% interrogazione percorsi nello scenario atrio chiuso
+ingresso conduce a cortile oppure a galleria.
+cortile conduce a sala est oppure a sala ovest.
+galleria conduce a sala ovest oppure a atrio.
+
+% interrogazione accesso nello scenario atrio chiuso
+% nessuna risposta

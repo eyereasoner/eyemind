@@ -1,0 +1,92 @@
+% In un regolamento fittizio di Amsterdam, un albero nella zona postale 1012
+% deve stare a un metro dal confine di proprietà. Fuori dalla zona del
+% modello vale la distanza di due metri del BW 5:42. La pratica indica anche
+% quali dati servono per valutare consenso, opposizione e danni.
+% Conclude 100 centimetri per l’albero in 1012, 200 centimetri per l’albero
+% in 1019 e, per ogni questione successiva, il primo dato mancante.
+% Mostra una regola locale che prevale su una regola nazionale tramite la
+% negazione, con confronti di date e numeri e aritmetica.
+% Fonte della regola nazionale e della delega: Codice civile olandese,
+% Libro 5 art. 42, https://wetten.overheid.nl/BWBR0005288/2024-01-01#Boek5_Titeldeel4_Artikel42.
+
+il linguaggio obiettivo è: prolog.
+
+i modelli sono:
+    *una pratica* riguarda *una piantagione* in *un comune* alla data *una data*,
+    *una pratica* ha il codice postale *un codice*,
+    *una piantagione* ha secondo *un articolo* una distanza nazionale di *una distanza* centimetri,
+    *un regolamento* vige in *un comune* a partire da *una data iniziale*,
+    *un regolamento* fissa in *un articolo* per alberi con codice postale da *un limite inferiore* a *un limite superiore* una distanza di *una distanza* centimetri,
+    *una pratica* riceve localmente una distanza di *una distanza* centimetri in base a *un articolo*,
+    *una pratica* riceve una distanza minima di *una distanza* centimetri in base a *un articolo*,
+    *una pratica* riceve una distanza minima in metri di *una distanza*,
+    *una valutazione* inizia con *un dato*,
+    *una pratica* ha per *un dato* il valore *un valore*,
+    *una pratica* manca per *una valutazione* del dato *un dato*.
+
+la base di conoscenza confine include:
+
+albero ha secondo "BW 5:42 lid 2" una distanza nazionale di 200 centimetri.
+
+% Questa pratica di esempio usa un’attuazione locale fittizia del BW 5:42.
+modello-Amsterdam vige in GM0363 a partire da 2024-01-01.
+modello-Amsterdam fissa in "fictieve APV 2.75" per alberi con codice postale da 1011 a 1018 una distanza di 100 centimetri.
+
+una pratica F riceve localmente una distanza di una distanza X centimetri in base a un articolo K
+    se F riguarda albero in un comune M alla data una data T
+    e un regolamento R vige in M a partire da una data iniziale S
+    e S è anteriore o uguale a T
+    e F ha il codice postale un codice C
+    e R fissa in K per alberi con codice postale da un limite inferiore L a un limite superiore W una distanza di X centimetri
+    e C >= L
+    e C <= W.
+
+una pratica F riceve una distanza minima di una distanza X centimetri in base a un articolo K
+    se F riceve localmente una distanza di X centimetri in base a K.
+
+una pratica F riceve una distanza minima di una distanza X centimetri in base a un articolo K
+    se F riguarda una piantagione P in un comune M alla data una data T
+    e P ha secondo K una distanza nazionale di X centimetri
+    e non è il caso che F riceve localmente una distanza di una distanza J centimetri in base a un articolo Z.
+
+una pratica F riceve una distanza minima in metri di un numero Q
+    se F riceve una distanza minima di un numero H centimetri in base a un articolo K
+    e Q = H / 100.
+
+% Questi sono i primi dati di cui hanno bisogno le tre questioni successive.
+liceità inizia con consenso-vicino.
+diritto-di-opposizione inizia con più-alto-del-muro-divisorio.
+risarcimento inizia con data-diffida.
+
+una pratica F manca per una valutazione B del dato un dato G
+    se F riguarda una piantagione P in un comune M alla data una data T
+    e B inizia con G
+    e non è il caso che F ha per G il valore un valore V.
+
+scenario alberi è:
+    albero-centro riguarda albero in GM0363 alla data 2024-06-01.
+    albero-centro ha il codice postale 1012.
+    albero-esterno riguarda albero in GM0363 alla data 2024-06-01.
+    albero-esterno ha il codice postale 1019.
+    centimetri attende risposte [
+        "albero-centro riceve una distanza minima di 100 centimetri in base a fictieve APV 2.75",
+        "albero-esterno riceve una distanza minima di 200 centimetri in base a BW 5:42 lid 2"].
+    metri attende risposte [
+        "albero-centro riceve una distanza minima in metri di 1",
+        "albero-esterno riceve una distanza minima in metri di 2"].
+    mancanti attende risposte [
+        "albero-centro manca per liceità del dato consenso-vicino",
+        "albero-centro manca per diritto-di-opposizione del dato più-alto-del-muro-divisorio",
+        "albero-centro manca per risarcimento del dato data-diffida",
+        "albero-esterno manca per liceità del dato consenso-vicino",
+        "albero-esterno manca per diritto-di-opposizione del dato più-alto-del-muro-divisorio",
+        "albero-esterno manca per risarcimento del dato data-diffida"].
+
+interrogazione centimetri è:
+    quale pratica riceve una distanza minima di quale distanza centimetri in base a quale articolo.
+
+interrogazione metri è:
+    quale pratica riceve una distanza minima in metri di quale distanza.
+
+interrogazione mancanti è:
+    quale pratica manca per quale valutazione del dato quale dato.

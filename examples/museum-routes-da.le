@@ -1,0 +1,58 @@
+% Gården og galleriet fører begge til vestlige sal. Gården fører også til østlige sal og galleriet til atrium.
+% Resultatet checked bekræfter adgangen med åbne døre i alle tre sale. Med en lukket dør i atrium bortfalder garantien.
+% Gerhard Gentzen (1935)
+
+målsproget er: prolog.
+
+skabelonerne er:
+    *en besøgende* har en dagsbillet.
+    *et sted* er åbent.
+    *et sted* har en åben dør til udstillingen.
+    *et sted* fører til *et sted* eller til *et sted*.
+    *et sted* giver adgang til udstillingen.
+    *en besøgende* når udstillingen ad alle ruter.
+
+vidensbasen indeholder:
+    alex har en dagsbillet.
+    indgangen er åbent.
+    gården er åbent.
+    galleriet er åbent.
+    østlige sal har en åben dør til udstillingen.
+    vestlige sal har en åben dør til udstillingen.
+
+    indgangen fører til gården eller til galleriet
+        hvis indgangen er åbent.
+
+    gården fører til østlige sal eller til vestlige sal
+        hvis gården er åbent.
+
+    galleriet fører til vestlige sal eller til atrium
+        hvis galleriet er åbent.
+
+    et sted X giver adgang til udstillingen
+        hvis X har en åben dør til udstillingen.
+
+    et sted X giver adgang til udstillingen
+        hvis X fører til et sted Y eller til et sted Z
+        og Y giver adgang til udstillingen
+        og Z giver adgang til udstillingen.
+
+    en besøgende V når udstillingen ad alle ruter
+        hvis V har en dagsbillet
+        og indgangen giver adgang til udstillingen.
+
+scenarie åbne døre er:
+    atrium har en åben dør til udstillingen.
+
+    adgang forventer svarene ["alex når udstillingen ad alle ruter"].
+
+scenarie lukket atrium er:
+
+
+    adgang forventer svarene [].
+
+forespørgsel ruter er:
+    hvilket sted X fører til hvilket sted Y eller til hvilket sted Z.
+
+forespørgsel adgang er:
+    alex når udstillingen ad alle ruter.

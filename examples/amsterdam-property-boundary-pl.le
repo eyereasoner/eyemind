@@ -1,0 +1,92 @@
+% W fikcyjnej regulacji Amsterdamu drzewo w strefie pocztowej 1012 musi
+% stać metr od granicy działki. Poza obszarem modelu obowiązuje odległość
+% dwóch metrów z BW 5:42. Sprawa wskazuje też, jakie informacje są
+% potrzebne do oceny zgody, sprzeciwu i odszkodowania.
+% Wnioskuje 100 centymetrów dla drzewa w 1012, 200 centymetrów dla drzewa
+% w 1019 oraz, dla każdego dalszego pytania, pierwszą brakującą informację.
+% Pokazuje regułę lokalną, która ma pierwszeństwo przed regułą krajową
+% dzięki negacji, z porównaniami dat i liczb oraz arytmetyką.
+% Źródło reguły krajowej i delegacji: niderlandzki Kodeks cywilny,
+% księga 5 art. 42, https://wetten.overheid.nl/BWBR0005288/2024-01-01#Boek5_Titeldeel4_Artikel42.
+
+językiem docelowym jest: prolog.
+
+szablony są:
+    *pewna sprawa* dotyczy *pewne nasadzenie* w gminie *pewna gmina* z datą *pewna data*,
+    *pewna sprawa* ma kod pocztowy *pewien kod*,
+    *pewne nasadzenie* ma według *pewien artykuł* krajową odległość *pewna odległość* centymetrów,
+    *pewna regulacja* obowiązuje w gminie *pewna gmina* od dnia *pewna data początkowa*,
+    *pewna regulacja* ustala w *pewien artykuł* dla drzew z kodem pocztowym od *pewna dolna granica* do *pewna górna granica* odległość *pewna odległość* centymetrów,
+    *pewna sprawa* otrzymuje lokalnie odległość *pewna odległość* centymetrów na podstawie *pewien artykuł*,
+    *pewna sprawa* otrzymuje minimalną odległość *pewna odległość* centymetrów na podstawie *pewien artykuł*,
+    *pewna sprawa* otrzymuje minimalną odległość w metrach *pewna odległość*,
+    *pewna ocena* zaczyna się od *pewna informacja*,
+    *pewna sprawa* ma dla *pewna informacja* wartość *pewna wartość*,
+    *pewna sprawa* wymaga dla *pewna ocena* jeszcze informacji *pewna informacja*.
+
+baza wiedzy granica zawiera:
+
+drzewo ma według "BW 5:42 lid 2" krajową odległość 200 centymetrów.
+
+% Ta przykładowa sprawa używa fikcyjnego lokalnego doprecyzowania BW 5:42.
+model-Amsterdam obowiązuje w gminie GM0363 od dnia 2024-01-01.
+model-Amsterdam ustala w "fictieve APV 2.75" dla drzew z kodem pocztowym od 1011 do 1018 odległość 100 centymetrów.
+
+pewna sprawa F otrzymuje lokalnie odległość pewna odległość X centymetrów na podstawie pewien artykuł K
+    jeżeli F dotyczy drzewo w gminie pewna gmina M z datą pewna data T
+    i pewna regulacja R obowiązuje w gminie M od dnia pewna data początkowa S
+    i S przypada nie później niż T
+    i F ma kod pocztowy pewien kod C
+    i R ustala w K dla drzew z kodem pocztowym od pewna dolna granica L do pewna górna granica W odległość X centymetrów
+    i C >= L
+    i C <= W.
+
+pewna sprawa F otrzymuje minimalną odległość pewna odległość X centymetrów na podstawie pewien artykuł K
+    jeżeli F otrzymuje lokalnie odległość X centymetrów na podstawie K.
+
+pewna sprawa F otrzymuje minimalną odległość pewna odległość X centymetrów na podstawie pewien artykuł K
+    jeżeli F dotyczy pewne nasadzenie P w gminie pewna gmina M z datą pewna data T
+    i P ma według K krajową odległość X centymetrów
+    i nie jest prawdą że F otrzymuje lokalnie odległość pewna odległość J centymetrów na podstawie pewien artykuł Z.
+
+pewna sprawa F otrzymuje minimalną odległość w metrach pewna liczba Q
+    jeżeli F otrzymuje minimalną odległość pewna liczba H centymetrów na podstawie pewien artykuł K
+    i Q = H / 100.
+
+% To są pierwsze informacje, których potrzebują trzy dalsze pytania.
+dopuszczalność zaczyna się od zgoda-sąsiada.
+prawo-sprzeciwu zaczyna się od wyższe-niż-mur-graniczny.
+odszkodowanie zaczyna się od data-wezwania.
+
+pewna sprawa F wymaga dla pewna ocena B jeszcze informacji pewna informacja G
+    jeżeli F dotyczy pewne nasadzenie P w gminie pewna gmina M z datą pewna data T
+    i B zaczyna się od G
+    i nie jest prawdą że F ma dla G wartość pewna wartość V.
+
+scenariusz drzewa jest:
+    drzewo-centrum dotyczy drzewo w gminie GM0363 z datą 2024-06-01.
+    drzewo-centrum ma kod pocztowy 1012.
+    drzewo-zewnętrzne dotyczy drzewo w gminie GM0363 z datą 2024-06-01.
+    drzewo-zewnętrzne ma kod pocztowy 1019.
+    centymetry oczekuje odpowiedzi [
+        "drzewo-centrum otrzymuje minimalną odległość 100 centymetrów na podstawie fictieve APV 2.75",
+        "drzewo-zewnętrzne otrzymuje minimalną odległość 200 centymetrów na podstawie BW 5:42 lid 2"].
+    metry oczekuje odpowiedzi [
+        "drzewo-centrum otrzymuje minimalną odległość w metrach 1",
+        "drzewo-zewnętrzne otrzymuje minimalną odległość w metrach 2"].
+    braki oczekuje odpowiedzi [
+        "drzewo-centrum wymaga dla dopuszczalność jeszcze informacji zgoda-sąsiada",
+        "drzewo-centrum wymaga dla prawo-sprzeciwu jeszcze informacji wyższe-niż-mur-graniczny",
+        "drzewo-centrum wymaga dla odszkodowanie jeszcze informacji data-wezwania",
+        "drzewo-zewnętrzne wymaga dla dopuszczalność jeszcze informacji zgoda-sąsiada",
+        "drzewo-zewnętrzne wymaga dla prawo-sprzeciwu jeszcze informacji wyższe-niż-mur-graniczny",
+        "drzewo-zewnętrzne wymaga dla odszkodowanie jeszcze informacji data-wezwania"].
+
+zapytanie centymetry jest:
+    która sprawa otrzymuje minimalną odległość jaka odległość centymetrów na podstawie jaki artykuł.
+
+zapytanie metry jest:
+    która sprawa otrzymuje minimalną odległość w metrach jaka odległość.
+
+zapytanie braki jest:
+    która sprawa wymaga dla jaka ocena jeszcze informacji jaka informacja.

@@ -1,0 +1,80 @@
+% Tre fiktive målestationer måler kvælstofdioxid (NO2) hver time.
+% Timeværdierne står i RDF som et SPARQL CDT-map fra time til værdi, med null
+% for en time uden måling, og vedligeholdelsestimerne som en SPARQL CDT-liste.
+% Programmet finder timerne over EU's timegrænseværdi på 200 µg/m³, tæller dem
+% pr. station, angiver den højeste timeværdi og skelner en manglende måling
+% under vedligeholdelse fra en uforklaret.
+% Viser SPARQL CDT-literaler som lister på logisk dansk: et map som en liste
+% af [nøgle, værdi]-par, null som navnet null, og medlemskab, antal og
+% maksimum over disse lister.
+
+målsproget er: prolog.
+
+skabelonerne er:
+    *en station* har timeværdierne *en tabel*.
+    *en station* har vedligeholdelsestimerne *en liste*.
+    timegrænseværdien er *en grænse* µg per m3.
+    *en station* måler klokken *et tidspunkt* en koncentration på *en værdi* µg per m3.
+    *en station* overskrider klokken *et tidspunkt* timegrænseværdien med *en værdi* µg per m3.
+    *en station* overskrider timegrænseværdien *et antal* gange.
+    *en station* måler højst *en værdi* µg per m3.
+    *en station* mangler måling klokken *et tidspunkt* med årsagen *en årsag*.
+
+præfikserne er:
+    ex er https://example.org/lucht/.
+
+RDF-egenskaberne er:
+    *en station* har timeværdierne *en tabel* er ex:uurwaarden.
+    *en station* har vedligeholdelsestimerne *en liste* er ex:onderhoudsuren.
+
+vidensbasen luftkvalitet indeholder:
+
+% Timegrænseværdien for NO2 i direktiv 2008/50/EF.
+timegrænseværdien er 200 µg per m3.
+
+% Hvert par i mappet er en time med sin værdi; null er ingen måling.
+en station S måler klokken et tidspunkt T en koncentration på en værdi W µg per m3
+    hvis S har timeværdierne en tabel M
+    og [T, W] er i M
+    og W er forskellig fra null.
+
+en station S overskrider klokken et tidspunkt T timegrænseværdien med et overskud E µg per m3
+    hvis S måler klokken T en koncentration på en værdi W µg per m3
+    og timegrænseværdien er en grænse G µg per m3
+    og W > G
+    og E = W - G.
+
+en station S overskrider timegrænseværdien et antal N gange
+    hvis S har timeværdierne en tabel M
+    og N er antallet af hvert tidspunkt T for hvilket det gælder at
+        S overskrider klokken T timegrænseværdien med et overskud E µg per m3.
+
+en station S måler højst en højeste værdi H µg per m3
+    hvis S har timeværdierne en tabel M
+    og H er maksimum af hver værdi W for hvilken det gælder at
+        S måler klokken et tidspunkt T en koncentration på W µg per m3.
+
+% En time uden måling under vedligeholdelse er forklaret.
+en station S mangler måling klokken et tidspunkt T med årsagen vedligeholdelse
+    hvis S har timeværdierne en tabel M
+    og [T, null] er i M
+    og S har vedligeholdelsestimerne en liste L
+    og T er i L.
+
+en station S mangler måling klokken et tidspunkt T med årsagen ukendt
+    hvis S har timeværdierne en tabel M
+    og [T, null] er i M
+    og S har vedligeholdelsestimerne en liste L
+    og det er ikke tilfældet at T er i L.
+
+forespørgsel overskridelser er:
+    hvilken station overskrider klokken hvilket tidspunkt timegrænseværdien med hvilket overskud µg per m3.
+
+forespørgsel antal er:
+    hvilken station overskrider timegrænseværdien hvilket antal gange.
+
+forespørgsel højeste er:
+    hvilken station måler højst hvilken værdi µg per m3.
+
+forespørgsel manglende er:
+    hvilken station mangler måling klokken hvilket tidspunkt med årsagen hvilken årsag.

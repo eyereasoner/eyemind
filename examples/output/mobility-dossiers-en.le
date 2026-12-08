@@ -1,0 +1,34 @@
+% query scores with scenario dossier-Zoë
+dossier-Zoë has for walking distance a score of 3.
+dossier-Zoë has for independent movement a score of 2.
+dossier-Zoë has for use of transport a score of 1.
+
+% query assessment with scenario dossier-Zoë
+dossier-Zoë receives for EU Disability Card the verdict not eligible.
+dossier-Zoë receives for reserved parking space the verdict eligible.
+
+% query missing-scores with scenario dossier-Zoë
+% no answers
+
+% query scores with scenario dossier-Milan
+dossier-Milan has for walking distance a score of 4.
+dossier-Milan has for independent movement a score of 3.
+
+% query assessment with scenario dossier-Milan
+dossier-Milan receives for EU Disability Card the verdict incomplete.
+dossier-Milan receives for reserved parking space the verdict eligible.
+
+% query missing-scores with scenario dossier-Milan
+dossier-Milan lacks for EU Disability Card the score for use of transport.
+
+% query scores with scenario dossier-Samira
+dossier-Samira has for walking distance a score of 1.
+dossier-Samira has for independent movement a score of 2.
+dossier-Samira has for use of transport a score of 3.
+
+% query assessment with scenario dossier-Samira
+dossier-Samira receives for reserved parking space the verdict not eligible.
+dossier-Samira receives for EU Disability Card the verdict eligible.
+
+% query missing-scores with scenario dossier-Samira
+% no answers

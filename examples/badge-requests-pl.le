@@ -1,0 +1,39 @@
+% Wniosek zostaje przyjęty, jeżeli poziom karty osiąga minimum wymagane przez dział. Wymagania działu obowiązują w każdym komunikacie.
+% Wnioski Alice i Dave’a zostają przyjęte. Wnioski Boba i Erin zostają odrzucone.
+
+językiem docelowym jest: prolog.
+
+szablony są:
+    *pewien wniosek* pochodzi od *pewna osoba*.
+    *pewien wniosek* dotyczy dostępu do *pewien dział*.
+    *pewna osoba* ma poziom uprawnień *pewien poziom*.
+    *pewien dział* wymaga poziomu uprawnień *pewien poziom*.
+    *pewien wniosek* zostaje przyjęty.
+    *pewien wniosek* zostaje odrzucony.
+
+prefiksy są:
+    ex jest https://example.org/badges#.
+
+właściwości RDF są:
+    *pewien wniosek* pochodzi od *pewna osoba* jest ex:requester.
+    *pewien wniosek* dotyczy dostępu do *pewien dział* jest ex:department.
+    *pewna osoba* ma poziom uprawnień *pewien poziom* jest ex:clearance.
+    *pewien dział* wymaga poziomu uprawnień *pewien poziom* jest ex:requiredClearance.
+
+baza wiedzy zawiera:
+    pewien wniosek R zostaje przyjęty
+        jeżeli R dotyczy dostępu do pewien dział D
+        i D wymaga poziomu uprawnień pewien poziom M
+        i R pochodzi od pewna osoba P
+        i P ma poziom uprawnień pewien poziom L
+        i L >= M.
+
+    pewien wniosek R zostaje odrzucony
+        jeżeli R dotyczy dostępu do pewien dział D
+        i nie jest prawdą że R zostaje przyjęty.
+
+zapytanie przyjęte jest:
+    który wniosek zostaje przyjęty.
+
+zapytanie odrzucone jest:
+    który wniosek zostaje odrzucony.

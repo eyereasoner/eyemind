@@ -1,0 +1,25 @@
+% forespørgsel statusser i scenariet sider
+retvinklet har status gyldig.
+ligesidet har status gyldig.
+ligebenet har status gyldig.
+uligesidet har status gyldig.
+brøksider har status gyldig.
+kollineær har status degenereret.
+for lang har status ugyldig.
+nulside har status ugyldig.
+
+% forespørgsel arealer i scenariet sider
+retvinklet har arealet 6,0 kvadratenheder.
+ligesidet har arealet 0,4330127018922193 kvadratenheder.
+ligebenet har arealet 12,0 kvadratenheder.
+uligesidet har arealet 26,832815729997478 kvadratenheder.
+kollineær har arealet 0,0 kvadratenheder.
+brøksider har arealet 5,84605155211618 kvadratenheder.
+
+% forespørgsel kontroller i scenariet sider
+retvinklet opfylder identiteten for arealets kvadrat.
+ligesidet opfylder identiteten for arealets kvadrat.
+ligebenet opfylder identiteten for arealets kvadrat.
+uligesidet opfylder identiteten for arealets kvadrat.
+kollineær opfylder identiteten for arealets kvadrat.
+brøksider opfylder identiteten for arealets kvadrat.

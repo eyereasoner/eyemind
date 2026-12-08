@@ -1,0 +1,43 @@
+% Gränsen är 200000 eurocent. Inkomst och tillägg anges i hundradelar av en cent för att subtraktionen ska bli exakt.
+% Utlåtandet checked bekräftar 12345,68 eurocent för testansökan och ett tillägg på noll vid gränsen.
+
+målspråket är: prolog.
+
+mallarna är:
+    inkomstgränsen är *ett tal* hundradelar av en eurocent.
+    *en ansökan* har en inkomst på *ett tal* hundradelar av en eurocent.
+    *en ansökan* får beslutet *ett beslut*.
+    *en ansökan* får ett tillägg på *ett tal* hundradelar av en eurocent.
+
+kunskapsbasen innehåller:
+    inkomstgränsen är 20000000 hundradelar av en eurocent.
+
+    en ansökan D får beslutet beviljad
+        om D har en inkomst på ett tal I hundradelar av en eurocent
+        och inkomstgränsen är ett tal G hundradelar av en eurocent
+        och I < G.
+
+    en ansökan D får beslutet avslagen
+        om D har en inkomst på ett tal I hundradelar av en eurocent
+        och inkomstgränsen är ett tal G hundradelar av en eurocent
+        och I >= G.
+
+    en ansökan D får ett tillägg på ett tal B hundradelar av en eurocent
+        om D har en inkomst på ett tal I hundradelar av en eurocent
+        och inkomstgränsen är ett tal G hundradelar av en eurocent
+        och B = max(0, G - I).
+
+scenario testfall är:
+    "testansökan" har en inkomst på 18765432 hundradelar av en eurocent.
+    "gränsfall" har en inkomst på 20000000 hundradelar av en eurocent.
+
+    beslut förväntar sig svaren ["testansökan får beslutet beviljad",
+        "gränsfall får beslutet avslagen"].
+    belopp förväntar sig svaren ["testansökan får ett tillägg på 1234568 hundradelar av en eurocent",
+        "gränsfall får ett tillägg på 0 hundradelar av en eurocent"].
+
+fråga beslut är:
+    vilken ansökan får beslutet vilket beslut.
+
+fråga belopp är:
+    vilken ansökan får ett tillägg på vilket tal hundradelar av en eurocent.

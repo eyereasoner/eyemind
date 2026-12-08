@@ -1,0 +1,43 @@
+% O limite é de 200000 cêntimos de euro. O rendimento e o complemento são expressos em centésimos de cêntimo para que a subtração seja exata.
+% O veredicto checked confirma 12345,68 cêntimos no pedido de teste e um complemento nulo no limite.
+
+a linguagem alvo é: prolog.
+
+os modelos são:
+    o limite de rendimento é *um número* centésimos de cêntimo de euro.
+    *um pedido* tem rendimento de *um número* centésimos de cêntimo de euro.
+    *um pedido* recebe o veredicto *um veredicto*.
+    *um pedido* recebe um complemento de *um número* centésimos de cêntimo de euro.
+
+a base de conhecimento inclui:
+    o limite de rendimento é 20000000 centésimos de cêntimo de euro.
+
+    um pedido D recebe o veredicto concedido
+        se D tem rendimento de um número I centésimos de cêntimo de euro
+        e o limite de rendimento é um número G centésimos de cêntimo de euro
+        e I < G.
+
+    um pedido D recebe o veredicto recusado
+        se D tem rendimento de um número I centésimos de cêntimo de euro
+        e o limite de rendimento é um número G centésimos de cêntimo de euro
+        e I >= G.
+
+    um pedido D recebe um complemento de um número B centésimos de cêntimo de euro
+        se D tem rendimento de um número I centésimos de cêntimo de euro
+        e o limite de rendimento é um número G centésimos de cêntimo de euro
+        e B = max(0, G - I).
+
+cenário casos de teste é:
+    "pedido de teste" tem rendimento de 18765432 centésimos de cêntimo de euro.
+    "caso no limite" tem rendimento de 20000000 centésimos de cêntimo de euro.
+
+    veredictos espera respostas ["pedido de teste recebe o veredicto concedido",
+        "caso no limite recebe o veredicto recusado"].
+    montantes espera respostas ["pedido de teste recebe um complemento de 1234568 centésimos de cêntimo de euro",
+        "caso no limite recebe um complemento de 0 centésimos de cêntimo de euro"].
+
+consulta veredictos é:
+    qual pedido recebe o veredicto qual veredicto.
+
+consulta montantes é:
+    qual pedido recebe um complemento de qual número centésimos de cêntimo de euro.

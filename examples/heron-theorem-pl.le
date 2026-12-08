@@ -1,0 +1,87 @@
+% Długości podano w dziesiątych częściach jednostki. Znak iloczynu czterech czynników całkowitych rozróżnia przypadki poprawne, zdegenerowane i niepoprawne.
+% Werdykt checked potwierdza sześć pól, w tym zero dla przypadku zdegenerowanego, oraz sprawdza iloczyn za pomocą drugiego wzoru.
+% Heron, Metrica I.8
+
+językiem docelowym jest: prolog.
+
+szablony są:
+    *pewien trójkąt* ma boki *pewna liczba* razy *pewna liczba* razy *pewna liczba* w dziesiątych.
+    *pewien trójkąt* ma iloczyn pola *pewna liczba*.
+    *pewien trójkąt* ma stan *pewien stan*.
+    *pewien trójkąt* ma pole *pewna liczba* jednostek kwadratowych.
+    *pewien trójkąt* spełnia tożsamość kwadratu pola.
+
+baza wiedzy zawiera:
+    T ma iloczyn pola K
+        jeżeli T ma boki A razy B razy C w dziesiątych
+        i A > 0
+        i B > 0
+        i C > 0
+        i K = (A + B + C) * (B + C - A) * (C + A - B) * (A + B - C).
+
+    T ma stan "poprawny"
+        jeżeli T ma iloczyn pola K
+        i K > 0.
+
+    T ma stan "zdegenerowany"
+        jeżeli T ma iloczyn pola 0.
+
+    T ma stan "niepoprawny"
+        jeżeli T ma boki A razy B razy C w dziesiątych
+        i nie jest prawdą że
+            T ma iloczyn pola K
+            i K >= 0.
+
+    T ma pole A jednostek kwadratowych
+        jeżeli T ma iloczyn pola K
+        i K >= 0
+        i A = sqrt(K) / 400.
+
+    T spełnia tożsamość kwadratu pola
+        jeżeli T ma boki A razy B razy C w dziesiątych
+        i T ma iloczyn pola K
+        i K >= 0
+        i X = A * A
+        i Y = B * B
+        i Z = C * C
+        i K = 2 * (X * Y + Y * Z + Z * X) - (X * X + Y * Y + Z * Z).
+
+scenariusz boki jest:
+    "prostokątny" ma boki 30 razy 40 razy 50 w dziesiątych.
+    "równoboczny" ma boki 10 razy 10 razy 10 w dziesiątych.
+    "równoramienny" ma boki 50 razy 50 razy 60 w dziesiątych.
+    "różnoboczny" ma boki 70 razy 80 razy 90 w dziesiątych.
+    "współliniowy" ma boki 10 razy 20 razy 30 w dziesiątych.
+    "boki ułamkowe" ma boki 25 razy 47 razy 51 w dziesiątych.
+    "za długi" ma boki 10 razy 20 razy 40 w dziesiątych.
+    "bok zerowy" ma boki 0 razy 20 razy 20 w dziesiątych.
+
+    stany oczekuje odpowiedzi ["prostokątny ma stan poprawny",
+        "równoboczny ma stan poprawny",
+        "równoramienny ma stan poprawny",
+        "różnoboczny ma stan poprawny",
+        "współliniowy ma stan zdegenerowany",
+        "boki ułamkowe ma stan poprawny",
+        "za długi ma stan niepoprawny",
+        "bok zerowy ma stan niepoprawny"].
+    pola oczekuje odpowiedzi ["prostokątny ma pole 6,0 jednostek kwadratowych",
+        "równoboczny ma pole 0,433013 jednostek kwadratowych",
+        "równoramienny ma pole 12,0 jednostek kwadratowych",
+        "różnoboczny ma pole 26,832816 jednostek kwadratowych",
+        "współliniowy ma pole 0,0 jednostek kwadratowych",
+        "boki ułamkowe ma pole 5,846052 jednostek kwadratowych"].
+    sprawdzenia oczekuje odpowiedzi ["prostokątny spełnia tożsamość kwadratu pola",
+        "równoboczny spełnia tożsamość kwadratu pola",
+        "równoramienny spełnia tożsamość kwadratu pola",
+        "różnoboczny spełnia tożsamość kwadratu pola",
+        "współliniowy spełnia tożsamość kwadratu pola",
+        "boki ułamkowe spełnia tożsamość kwadratu pola"].
+
+zapytanie stany jest:
+    który trójkąt ma stan jaki stan.
+
+zapytanie pola jest:
+    który trójkąt ma pole jaka liczba jednostek kwadratowych.
+
+zapytanie sprawdzenia jest:
+    który trójkąt spełnia tożsamość kwadratu pola.

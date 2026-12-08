@@ -1,9 +1,0 @@
-% query served with scenario dinner
-taking turns serves 5 diners.
-everyone takes first serves 0 diners.
-one pickup serves 0 diners.
-
-% query verdicts with scenario dinner
-taking turns ends with verdict everyone served.
-everyone takes first ends with verdict deadlock.
-one pickup ends with verdict can continue.

@@ -1,0 +1,40 @@
+# Tomtgräns i Amsterdam på logisk svenska
+
+[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/amsterdam-property-boundary-sv.le) · [Svar](https://github.com/eyereasoner/eyemind/blob/main/examples/output/amsterdam-property-boundary-sv.le) · [Bevis](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/amsterdam-property-boundary-sv-le.js) · [Kontrollrapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/amsterdam-property-boundary-sv-le.js) · [Redigerare](https://eyereasoner.github.io/eyemind/playground/#example=amsterdam-property-boundary-sv-le)
+
+[Alla språkversioner](https://eyereasoner.github.io/eyemind/examples/deck/amsterdam-property-boundary-nl-le)
+
+## Frågan
+
+Ett ärende gäller ett träd i postnummerområde 1012. Ett andra ärende ligger i 1019. Vilket minsta avstånd till tomtgränsen ger modellen, och vilka uppgifter behövs för följdfrågorna?
+
+## Historisk bakgrund
+
+Artikel 42 i bok 5 av Nederländernas civillag anger två meter för träd och lämnar utrymme för ett mindre lokalt avstånd. Postnummergränserna och Amsterdamregleringen i exemplet är fiktiva testdata. [Nederländernas civillag, bok 5, artikel 42](https://wetten.overheid.nl/BWBR0005288/2024-01-01#Boek5_Titeldeel4_Artikel42)
+
+## Vad vi berättar för eyemind
+
+Den fiktiva regeln tillämpas från den 1 januari 2024 på träd i Amsterdams kommun med postnummer 1011 till och med 1018. Där regeln tillämpas ger den avståndet; annars använder eyemind det nationella avståndet. Följdfrågorna efterfrågar samtycke, höjden i förhållande till skiljemuren och datum för kravet.
+
+## Vad eyemind drar för slutsats
+
+I 1012 ger den fiktiva regeln **100 centimeter**. I 1019 ger artikel 42 **200 centimeter**. För de övriga bedömningarna nämner eyemind för varje ärende den första uppgiften som saknas.
+
+```text
+centrumträd får ett minsta avstånd på 100 centimeter med stöd av fictieve APV 2.75.
+ytterträd får ett minsta avstånd på 200 centimeter med stöd av BW 5:42 lid 2.
+centrumträd saknar för tillåtlighet uppgiften grannens-samtycke.
+```
+
+## Vad beviset visar
+
+Utfallet **checked** bekräftar att den fiktiva regeln passar det första ärendets kommun, datum och postnummer, och att det andra ärendet ligger utanför regelns postnummerområde. De saknade uppgifterna följer av de fakta som angetts för varje ärende.
+
+## Prova själv
+
+```sh
+node bin/eyemind.js examples/amsterdam-property-boundary-sv.le
+node bin/eyemind.js --check-proof examples/proof/amsterdam-property-boundary-sv-le.js examples/amsterdam-property-boundary-sv.le
+```
+
+Ändra postnumret för `ytterträd` från 1019 till 1018. Det lokala avståndet på en meter gäller då i båda ärendena.

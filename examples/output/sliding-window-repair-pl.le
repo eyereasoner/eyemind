@@ -1,0 +1,14 @@
+% zapytanie zmiany w scenariuszu dziennik drzwi
+okno 5 oznacza komunikat 5 jako dodany.
+okno 6 oznacza komunikat 6 jako dodany.
+okno 5 oznacza komunikat 2 jako wygasł.
+okno 6 oznacza komunikat 3 jako wygasł.
+
+% zapytanie konflikty w scenariuszu dziennik drzwi
+okno 4 ma sprzeczne odczyty.
+okno 5 ma sprzeczne odczyty.
+
+% zapytanie werdykty w scenariuszu dziennik drzwi
+okno 5 ma werdykt zamknięte.
+okno 6 ma werdykt zamknięte.
+okno 4 ma werdykt nierozstrzygnięte.

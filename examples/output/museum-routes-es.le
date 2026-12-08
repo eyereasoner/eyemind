@@ -1,0 +1,15 @@
+% consulta recorridos en el escenario puertas abiertas
+entrada lleva a patio o a galería.
+patio lleva a sala este o a sala oeste.
+galería lleva a sala oeste o a atrio.
+
+% consulta acceso en el escenario puertas abiertas
+alex tiene acceso garantizado a la exposición.
+
+% consulta recorridos en el escenario atrio cerrado
+entrada lleva a patio o a galería.
+patio lleva a sala este o a sala oeste.
+galería lleva a sala oeste o a atrio.
+
+% consulta acceso en el escenario atrio cerrado
+% sin respuestas

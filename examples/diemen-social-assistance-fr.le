@@ -1,0 +1,109 @@
+% Un dossier fictif d’aide sociale à Diemen utilise une norme nationale
+% et une réduction communale. La catégorie de comportement 2 entraîne une
+% réduction de 30 pour cent pendant un mois. L’exemple compte en
+% centièmes de centime d’euro et dérive aussi les règles générales de
+% motivation et de recours.
+% Sources : Participatiewet art. 8, 21 et 43, Afstemmingsverordening Diemen
+% 2015 art. 9, et Awb art. 3:46 et 6:7.
+% https://wetten.overheid.nl/BWBR0015703/2022-04-01
+% https://lokaleregelgeving.overheid.nl/CVDR345917/1
+% https://puc.overheid.nl/mp-bundels/doc/PUC_33354_10/20240501/
+
+la langue cible est: prolog.
+
+les modèles sont:
+    *un dossier* est examiné à la date *une date* dans la commune *une commune*,
+    *un dossier* concerne une personne isolée de *un âge* ans,
+    *un dossier* a le statut de pension *un statut*,
+    *un dossier* a la catégorie de comportement *une catégorie*,
+    *un règlement* s’applique dans la commune *une commune* depuis *une date de début*,
+    *un règlement* prévoit dans *un article* pour la catégorie *une catégorie* une réduction de *un pourcentage* pour cent pendant *une durée* mois,
+    *un dossier* remplit dans le modèle les conditions de l’article 21 de la Participatiewet,
+    *un dossier* a au titre de l’article 21 une norme de *une norme* centimes d’euro,
+    *un dossier* reçoit au titre de l’article 8 via *un article* une réduction de *un pourcentage* pour cent pendant *une durée* mois,
+    *un dossier* reçoit au titre de l’article 43 une réduction de *un montant* centièmes de centime d’euro,
+    *un dossier* reçoit au titre de l’article 43 une prestation de *un montant* centièmes de centime d’euro,
+    *un dossier* doit être motivé sur la base de *un article*,
+    *un dossier* a un délai de recours de *un nombre* semaines sur la base de *un article*.
+
+la base de connaissances aide comprend:
+
+% L’exemple utilise la norme du régime national choisi.
+D remplit dans le modèle les conditions de l’article 21 de la Participatiewet
+    si D concerne une personne isolée de L ans
+    et L >= 21
+    et D a le statut de pension sous-l-âge-de-la-retraite.
+
+D a au titre de l’article 21 une norme de 109171 centimes d’euro
+    si D remplit dans le modèle les conditions de l’article 21 de la Participatiewet.
+
+% L’article 8 laisse le règlement communal fixer la réduction et sa durée.
+Diemen-2015 s’applique dans la commune GM0384 depuis 2015-01-01.
+Diemen-2015 prévoit dans "Diemen art. 9" pour la catégorie 1 une réduction de 5 pour cent pendant 1 mois.
+Diemen-2015 prévoit dans "Diemen art. 9" pour la catégorie 2 une réduction de 30 pour cent pendant 1 mois.
+
+D reçoit au titre de l’article 8 via K une réduction de P pour cent pendant N mois
+    si D est examiné à la date T dans la commune M
+    et R s’applique dans la commune M depuis S
+    et S est antérieure ou égale à T
+    et D a la catégorie de comportement C
+    et R prévoit dans K pour la catégorie C une réduction de P pour cent pendant N mois.
+
+% La norme multipliée par le pourcentage donne le montant en centièmes de centime d’euro.
+D reçoit au titre de l’article 43 une réduction de B centièmes de centime d’euro
+    si D a au titre de l’article 21 une norme de G centimes d’euro
+    et D reçoit au titre de l’article 8 via K une réduction de P pour cent pendant N mois
+    et B = G * P.
+
+D reçoit au titre de l’article 43 une prestation de B centièmes de centime d’euro
+    si D a au titre de l’article 21 une norme de G centimes d’euro
+    et D reçoit au titre de l’article 43 une réduction de V centièmes de centime d’euro
+    et B = G * 100 - V.
+
+D doit être motivé sur la base de "Awb 3:46"
+    si D reçoit au titre de l’article 43 une prestation de B centièmes de centime d’euro.
+
+D a un délai de recours de 6 semaines sur la base de "Awb 6:7"
+    si D reçoit au titre de l’article 43 une prestation de B centièmes de centime d’euro.
+
+scénario Diemen est:
+    dossier-Diemen est examiné à la date 2024-06-01 dans la commune GM0384.
+    dossier-Diemen concerne une personne isolée de 35 ans.
+    dossier-Diemen a le statut de pension sous-l-âge-de-la-retraite.
+    dossier-Diemen a la catégorie de comportement 2.
+    contrôle attend les réponses ["dossier-Diemen remplit dans le modèle les conditions de l’article 21 de la Participatiewet"].
+    mesure attend les réponses ["dossier-Diemen reçoit au titre de l’article 8 via Diemen art. 9 une réduction de 30 pour cent pendant 1 mois"].
+    réduction attend les réponses ["dossier-Diemen reçoit au titre de l’article 43 une réduction de 3275130 centièmes de centime d’euro"].
+    prestation attend les réponses ["dossier-Diemen reçoit au titre de l’article 43 une prestation de 7641970 centièmes de centime d’euro"].
+    motivation attend les réponses ["dossier-Diemen doit être motivé sur la base de Awb 3:46"].
+    recours attend les réponses ["dossier-Diemen a un délai de recours de 6 semaines sur la base de Awb 6:7"].
+
+scénario catégorie-1 est:
+    dossier-lichter est examiné à la date 2024-06-01 dans la commune GM0384.
+    dossier-lichter concerne une personne isolée de 35 ans.
+    dossier-lichter a le statut de pension sous-l-âge-de-la-retraite.
+    dossier-lichter a la catégorie de comportement 1.
+    contrôle attend les réponses ["dossier-lichter remplit dans le modèle les conditions de l’article 21 de la Participatiewet"].
+    mesure attend les réponses ["dossier-lichter reçoit au titre de l’article 8 via Diemen art. 9 une réduction de 5 pour cent pendant 1 mois"].
+    réduction attend les réponses ["dossier-lichter reçoit au titre de l’article 43 une réduction de 545855 centièmes de centime d’euro"].
+    prestation attend les réponses ["dossier-lichter reçoit au titre de l’article 43 une prestation de 10371245 centièmes de centime d’euro"].
+    motivation attend les réponses ["dossier-lichter doit être motivé sur la base de Awb 3:46"].
+    recours attend les réponses ["dossier-lichter a un délai de recours de 6 semaines sur la base de Awb 6:7"].
+
+requête contrôle est:
+    quel dossier remplit dans le modèle les conditions de l’article 21 de la Participatiewet.
+
+requête mesure est:
+    quel dossier reçoit au titre de l’article 8 via quel article une réduction de quel pourcentage pour cent pendant quelle durée mois.
+
+requête réduction est:
+    quel dossier reçoit au titre de l’article 43 une réduction de quel montant centièmes de centime d’euro.
+
+requête prestation est:
+    quel dossier reçoit au titre de l’article 43 une prestation de quel montant centièmes de centime d’euro.
+
+requête motivation est:
+    quel dossier doit être motivé sur la base de quel article.
+
+requête recours est:
+    quel dossier a un délai de recours de quel nombre semaines sur la base de quel article.

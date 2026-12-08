@@ -1,0 +1,56 @@
+% Un état indique la rive de chaque voyageur. La barque transporte au plus une charge avec le fermier. En son absence la chèvre doit rester à l’écart du loup et du chou.
+% Le verdict checked confirme deux plans de sept traversées. La chèvre accompagne le fermier au premier et au dernier trajet dans les deux plans.
+% Propositiones ad acuendos iuvenes, 18.
+
+la langue cible est: prolog.
+
+les modèles sont:
+    *une rive* est en face de *une rive*.
+    *un état* est sûr.
+    *un état* passe à *un état* avec la charge *une charge*.
+    *un plan* mène le groupe de *un état* à la rive gauche en au plus *un nombre* traversées.
+
+la base de connaissances comprend:
+    droite est en face de gauche.
+    gauche est en face de droite.
+
+    S est sûr
+        si S = [F, W, G, C]
+        et F = G
+            ou W != G
+                et G != C.
+
+    S passe à T avec la charge rien
+        si S = [F, W, G, C]
+        et F est en face de B
+        et T = [B, W, G, C].
+
+    S passe à T avec la charge loup
+        si S = [F, F, G, C]
+        et F est en face de B
+        et T = [B, B, G, C].
+
+    S passe à T avec la charge chèvre
+        si S = [F, W, F, C]
+        et F est en face de B
+        et T = [B, W, B, C].
+
+    S passe à T avec la charge chou
+        si S = [F, W, G, F]
+        et F est en face de B
+        et T = [B, W, G, B].
+
+    P mène le groupe de S à la rive gauche en au plus N traversées
+        si S = [gauche, gauche, gauche, gauche]
+        et P = [].
+
+    P mène le groupe de S à la rive gauche en au plus N traversées
+        si N > 0
+        et S passe à T avec la charge A
+        et T est sûr
+        et M = N - 1
+        et R mène le groupe de T à la rive gauche en au plus M traversées
+        et P a pour premier élément A et pour reste R.
+
+requête plans est:
+    quel plan mène le groupe de [droite, droite, droite, droite] à la rive gauche en au plus 7 traversées.

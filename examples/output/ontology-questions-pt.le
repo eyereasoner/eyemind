@@ -1,0 +1,7 @@
+% consulta perguntas no cenário catálogo de investigação
+a ontologia sugere a pergunta [instâncias de, ex:Study] com forma de resposta indivíduos.
+a ontologia sugere a pergunta [instâncias de, ex:Replication] com forma de resposta indivíduos.
+a ontologia sugere a pergunta [instâncias de, ex:Dataset] com forma de resposta indivíduos.
+a ontologia sugere a pergunta [distinguir, ex:Replication, ex:Study] com forma de resposta definição.
+a ontologia sugere a pergunta [pares ligados, ex:Study, ex:uses, ex:Dataset] com forma de resposta pares.
+a ontologia sugere a pergunta [ligações inversas, ex:uses, ex:usedBy] com forma de resposta pares correspondentes.

@@ -1,0 +1,45 @@
+% consulta estado-registro en el escenario campos-abiertos
+expediente-abierto tiene para resolución el estado de registro ausente.
+expediente-abierto tiene para código-pareja el estado de registro conocido.
+expediente-abierto tiene para alquiler el estado de registro desconocido.
+expediente-abierto tiene para alquiler-pareja el estado de registro desconocido.
+
+% consulta valores en el escenario campos-abiertos
+expediente-abierto obtiene para alto-y-falso el valor falso.
+expediente-abierto obtiene para alto-o-verdadero el valor verdadero.
+
+% consulta faltantes en el escenario campos-abiertos
+expediente-abierto carece para listas-iguales del dato alquiler.
+expediente-abierto carece para lista-en-listas del dato alquiler.
+expediente-abierto carece para conjuntos-iguales del dato alquiler.
+expediente-abierto carece para alquiler-alto del dato alquiler.
+expediente-abierto carece para alquiler-aumentado del dato alquiler.
+expediente-abierto carece para no-alto del dato alquiler.
+expediente-abierto carece para clase-alquiler del dato alquiler.
+expediente-abierto carece para alquiler-igual-pareja del dato alquiler.
+expediente-abierto carece para alquiler-igual-pareja del dato alquiler-pareja.
+expediente-abierto carece para alto-y-conocido del dato alquiler.
+expediente-abierto carece para alto-o-desconocido del dato alquiler.
+
+% consulta estado-registro en el escenario campos-completos
+expediente-completo tiene para resolución el estado de registro ausente.
+expediente-completo tiene para alquiler el estado de registro conocido.
+expediente-completo tiene para alquiler-pareja el estado de registro conocido.
+expediente-completo tiene para código-pareja el estado de registro conocido.
+
+% consulta valores en el escenario campos-completos
+expediente-completo obtiene para alquiler-alto el valor verdadero.
+expediente-completo obtiene para alquiler-aumentado el valor 750.
+expediente-completo obtiene para no-alto el valor falso.
+expediente-completo obtiene para clase-alquiler el valor alta.
+expediente-completo obtiene para alto-y-falso el valor falso.
+expediente-completo obtiene para alto-o-verdadero el valor verdadero.
+expediente-completo obtiene para alto-y-conocido el valor verdadero.
+expediente-completo obtiene para alto-o-desconocido el valor verdadero.
+expediente-completo obtiene para alquiler-igual-pareja el valor verdadero.
+expediente-completo obtiene para listas-iguales el valor falso.
+expediente-completo obtiene para lista-en-listas el valor falso.
+expediente-completo obtiene para conjuntos-iguales el valor falso.
+
+% consulta faltantes en el escenario campos-completos
+% sin respuestas

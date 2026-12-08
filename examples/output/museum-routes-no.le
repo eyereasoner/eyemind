@@ -1,0 +1,15 @@
+% spørring ruter i scenario åpne dører
+inngangen fører til gårdsrommet eller til galleriet.
+gårdsrommet fører til østlige sal eller til vestlige sal.
+galleriet fører til vestlige sal eller til atriet.
+
+% spørring tilgang i scenario åpne dører
+alex når utstillingen langs alle ruter.
+
+% spørring ruter i scenario stengt atrium
+inngangen fører til gårdsrommet eller til galleriet.
+gårdsrommet fører til østlige sal eller til vestlige sal.
+galleriet fører til vestlige sal eller til atriet.
+
+% spørring tilgang i scenario stengt atrium
+% ingen svar

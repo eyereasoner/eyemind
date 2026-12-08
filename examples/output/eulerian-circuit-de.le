@@ -1,0 +1,29 @@
+% Abfrage Grade im Szenario sechs Knoten
+v1 hat den Grad 4.
+v2 hat den Grad 4.
+v3 hat den Grad 4.
+v4 hat den Grad 4.
+v5 hat den Grad 2.
+v6 hat den Grad 4.
+
+% Abfrage Kreise im Szenario sechs Knoten
+der Graph erhält das Urteil Kreis vorhanden.
+
+% Abfrage Grade im Szenario offene Kette
+v1 hat den Grad 1.
+v2 hat den Grad 2.
+v3 hat den Grad 1.
+
+% Abfrage Kreise im Szenario offene Kette
+der Graph erhält das Urteil ungerader Grad.
+
+% Abfrage Grade im Szenario zwei Dreiecke
+v1 hat den Grad 2.
+v2 hat den Grad 2.
+v3 hat den Grad 2.
+v4 hat den Grad 2.
+v5 hat den Grad 2.
+v6 hat den Grad 2.
+
+% Abfrage Kreise im Szenario zwei Dreiecke
+der Graph erhält das Urteil nicht zusammenhängend.

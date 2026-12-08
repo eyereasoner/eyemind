@@ -1,0 +1,15 @@
+% vraag routes bij scenario deuren open
+ingang leidt naar binnenplaats of naar galerij.
+binnenplaats leidt naar oostzaal of naar westzaal.
+galerij leidt naar westzaal of naar atrium.
+
+% vraag toegang bij scenario deuren open
+alex bereikt gegarandeerd de tentoonstelling.
+
+% vraag routes bij scenario atrium gesloten
+ingang leidt naar binnenplaats of naar galerij.
+binnenplaats leidt naar oostzaal of naar westzaal.
+galerij leidt naar westzaal of naar atrium.
+
+% vraag toegang bij scenario atrium gesloten
+% geen antwoorden

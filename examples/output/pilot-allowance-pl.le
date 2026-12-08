@@ -1,0 +1,7 @@
+% zapytanie decyzje w scenariuszu przypadki próbne
+wniosek próbny otrzymuje decyzję przyznano.
+przypadek graniczny otrzymuje decyzję odmówiono.
+
+% zapytanie kwoty w scenariuszu przypadki próbne
+wniosek próbny otrzymuje dodatek 1234568 setnych eurocenta.
+przypadek graniczny otrzymuje dodatek 0 setnych eurocenta.

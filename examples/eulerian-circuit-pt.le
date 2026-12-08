@@ -1,0 +1,105 @@
+% Partimos do vértice inicial e contamos os vizinhos de cada vértice. Um circuito euleriano exige conexidade e graus pares.
+% O veredicto checked confirma o circuito no grafo de seis vértices. A cadeia aberta tem graus ímpares e os dois triângulos são desconexos.
+% Leonhard Euler (1741)
+
+a linguagem alvo é: prolog.
+
+os modelos são:
+    *um vértice* tem uma aresta não orientada com *um vértice*.
+    *um vértice* é adjacente a *um vértice*.
+    *um vértice* pertence ao grafo.
+    *um vértice* é o vértice inicial.
+    *um vértice* é alcançável.
+    *um vértice* tem grau *um número*.
+    o grafo tem veredicto *um veredicto*.
+
+a base de conhecimento inclui:
+    X é adjacente a Y
+        se X tem uma aresta não orientada com Y.
+
+    X é adjacente a Y
+        se Y tem uma aresta não orientada com X.
+
+    X pertence ao grafo
+        se X é adjacente a um vértice A.
+
+    X é alcançável
+        se X é o vértice inicial.
+
+    Y é alcançável
+        se X é alcançável
+        e X é adjacente a Y.
+
+    X tem grau D
+        se X pertence ao grafo
+        e D é a contagem de cada vizinho B tal que
+            X é adjacente a B.
+
+    o grafo tem veredicto "desconexo"
+        se X pertence ao grafo
+        e não é o caso que X é alcançável.
+
+    o grafo tem veredicto "grau ímpar"
+        se X tem grau D
+        e D mod 2 = 1.
+
+    o grafo tem veredicto "circuito existe"
+        se X é o vértice inicial
+        e X pertence ao grafo
+        e não é o caso que o grafo tem veredicto "desconexo"
+        e não é o caso que o grafo tem veredicto "grau ímpar".
+
+cenário seis vértices é:
+    v1 é o vértice inicial.
+    v1 tem uma aresta não orientada com v2.
+    v1 tem uma aresta não orientada com v3.
+    v1 tem uma aresta não orientada com v5.
+    v1 tem uma aresta não orientada com v6.
+    v2 tem uma aresta não orientada com v3.
+    v2 tem uma aresta não orientada com v4.
+    v2 tem uma aresta não orientada com v6.
+    v3 tem uma aresta não orientada com v4.
+    v3 tem uma aresta não orientada com v6.
+    v4 tem uma aresta não orientada com v5.
+    v4 tem uma aresta não orientada com v6.
+
+    graus espera respostas ["v1 tem grau 4",
+        "v2 tem grau 4",
+        "v3 tem grau 4",
+        "v4 tem grau 4",
+        "v5 tem grau 2",
+        "v6 tem grau 4"].
+    circuitos espera respostas ["o grafo tem veredicto circuito existe"].
+
+cenário cadeia aberta é:
+    v1 é o vértice inicial.
+    v1 tem uma aresta não orientada com v2.
+    v2 tem uma aresta não orientada com v3.
+
+    graus espera respostas ["v1 tem grau 1",
+        "v2 tem grau 2",
+        "v3 tem grau 1"].
+    circuitos espera respostas ["o grafo tem veredicto grau ímpar"].
+
+cenário dois triângulos é:
+    v1 é o vértice inicial.
+    v1 tem uma aresta não orientada com v2.
+    v2 tem uma aresta não orientada com v3.
+    v3 tem uma aresta não orientada com v1.
+    v4 tem uma aresta não orientada com v5.
+    v5 tem uma aresta não orientada com v6.
+    v6 tem uma aresta não orientada com v4.
+
+    graus espera respostas ["v1 tem grau 2",
+        "v2 tem grau 2",
+        "v3 tem grau 2",
+        "v4 tem grau 2",
+        "v5 tem grau 2",
+        "v6 tem grau 2"].
+    circuitos espera respostas ["o grafo tem veredicto desconexo"].
+
+consulta graus é:
+    qual vértice tem grau qual número.
+
+consulta circuitos é:
+    o grafo tem veredicto qual veredicto.

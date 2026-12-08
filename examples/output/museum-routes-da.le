@@ -1,0 +1,15 @@
+% forespørgsel ruter i scenariet åbne døre
+indgangen fører til gården eller til galleriet.
+gården fører til østlige sal eller til vestlige sal.
+galleriet fører til vestlige sal eller til atrium.
+
+% forespørgsel adgang i scenariet åbne døre
+alex når udstillingen ad alle ruter.
+
+% forespørgsel ruter i scenariet lukket atrium
+indgangen fører til gården eller til galleriet.
+gården fører til østlige sal eller til vestlige sal.
+galleriet fører til vestlige sal eller til atrium.
+
+% forespørgsel adgang i scenariet lukket atrium
+% ingen svar

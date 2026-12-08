@@ -1,0 +1,45 @@
+% zapytanie status-rejestru w scenariuszu pola-otwarte
+sprawa-otwarta ma dla decyzja status rejestru nieobecne.
+sprawa-otwarta ma dla kod-partnera status rejestru znane.
+sprawa-otwarta ma dla czynsz status rejestru nieznane.
+sprawa-otwarta ma dla czynsz-partnera status rejestru nieznane.
+
+% zapytanie wartości w scenariuszu pola-otwarte
+sprawa-otwarta otrzymuje dla wysoki-i-fałsz wartość fałsz.
+sprawa-otwarta otrzymuje dla wysoki-lub-prawda wartość prawda.
+
+% zapytanie braki w scenariuszu pola-otwarte
+sprawa-otwarta wykazuje dla listy-równe brak danej czynsz.
+sprawa-otwarta wykazuje dla lista-w-listach brak danej czynsz.
+sprawa-otwarta wykazuje dla zbiory-równe brak danej czynsz.
+sprawa-otwarta wykazuje dla czynsz-wysoki brak danej czynsz.
+sprawa-otwarta wykazuje dla czynsz-podwyższony brak danej czynsz.
+sprawa-otwarta wykazuje dla nie-wysoki brak danej czynsz.
+sprawa-otwarta wykazuje dla klasa-czynszu brak danej czynsz.
+sprawa-otwarta wykazuje dla czynsz-równy-partnerowi brak danej czynsz.
+sprawa-otwarta wykazuje dla czynsz-równy-partnerowi brak danej czynsz-partnera.
+sprawa-otwarta wykazuje dla wysoki-i-znany brak danej czynsz.
+sprawa-otwarta wykazuje dla wysoki-lub-nieznany brak danej czynsz.
+
+% zapytanie status-rejestru w scenariuszu pola-wypełnione
+sprawa-wypełniona ma dla decyzja status rejestru nieobecne.
+sprawa-wypełniona ma dla czynsz status rejestru znane.
+sprawa-wypełniona ma dla czynsz-partnera status rejestru znane.
+sprawa-wypełniona ma dla kod-partnera status rejestru znane.
+
+% zapytanie wartości w scenariuszu pola-wypełnione
+sprawa-wypełniona otrzymuje dla czynsz-wysoki wartość prawda.
+sprawa-wypełniona otrzymuje dla czynsz-podwyższony wartość 750.
+sprawa-wypełniona otrzymuje dla nie-wysoki wartość fałsz.
+sprawa-wypełniona otrzymuje dla klasa-czynszu wartość wysoka.
+sprawa-wypełniona otrzymuje dla wysoki-i-fałsz wartość fałsz.
+sprawa-wypełniona otrzymuje dla wysoki-lub-prawda wartość prawda.
+sprawa-wypełniona otrzymuje dla wysoki-i-znany wartość prawda.
+sprawa-wypełniona otrzymuje dla wysoki-lub-nieznany wartość prawda.
+sprawa-wypełniona otrzymuje dla czynsz-równy-partnerowi wartość prawda.
+sprawa-wypełniona otrzymuje dla listy-równe wartość fałsz.
+sprawa-wypełniona otrzymuje dla lista-w-listach wartość fałsz.
+sprawa-wypełniona otrzymuje dla zbiory-równe wartość fałsz.
+
+% zapytanie braki w scenariuszu pola-wypełnione
+% brak odpowiedzi

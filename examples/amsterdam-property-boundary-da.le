@@ -1,0 +1,92 @@
+% I en fiktiv Amsterdam-ordning skal et træ i postnummerområde 1012 stå en
+% meter fra skellet. Uden for modelområdet gælder afstanden på to meter i
+% BW 5:42. Sagen angiver også, hvilke oplysninger der skal til for at
+% vurdere samtykke, indsigelse og erstatning.
+% Den konkluderer 100 centimeter for træet i 1012, 200 centimeter for
+% træet i 1019 og, for hvert opfølgende spørgsmål, den første manglende oplysning.
+% Viser en lokal regel, der går forud for en national regel gennem
+% negation, med sammenligninger af datoer og tal og aritmetik.
+% Kilde til den nationale regel og delegationen: den nederlandske
+% borgerlige lovbog, bog 5 art. 42, https://wetten.overheid.nl/BWBR0005288/2024-01-01#Boek5_Titeldeel4_Artikel42.
+
+målsproget er: prolog.
+
+skabelonerne er:
+    *en sag* angår *en beplantning* i *en kommune* med skæringsdato *en dato*,
+    *en sag* har postnummer *et postnummer*,
+    *en beplantning* har ifølge *en artikel* en national afstand på *en afstand* centimeter,
+    *en ordning* gælder i *en kommune* fra *en startdato*,
+    *en ordning* fastsætter i *en artikel* for træer med postnummer fra *en nedre grænse* til *en øvre grænse* en afstand på *en afstand* centimeter,
+    *en sag* får lokalt en afstand på *en afstand* centimeter i medfør af *en artikel*,
+    *en sag* får en mindsteafstand på *en afstand* centimeter i medfør af *en artikel*,
+    *en sag* får en mindsteafstand på *en afstand* meter,
+    *en vurdering* begynder med *en oplysning*,
+    *en sag* har for *en oplysning* værdien *en værdi*,
+    *en sag* mangler for *en vurdering* oplysningen *en oplysning*.
+
+vidensbasen skel indeholder:
+
+træ har ifølge "BW 5:42 lid 2" en national afstand på 200 centimeter.
+
+% Denne eksempelsag bruger en fiktiv lokal udmøntning af BW 5:42.
+Amsterdam-model gælder i GM0363 fra 2024-01-01.
+Amsterdam-model fastsætter i "fictieve APV 2.75" for træer med postnummer fra 1011 til 1018 en afstand på 100 centimeter.
+
+en sag F får lokalt en afstand på en afstand X centimeter i medfør af en artikel K
+    hvis F angår træ i en kommune M med skæringsdato en dato T
+    og en ordning R gælder i M fra en startdato S
+    og S er før eller lig med T
+    og F har postnummer et postnummer C
+    og R fastsætter i K for træer med postnummer fra en nedre grænse L til en øvre grænse W en afstand på X centimeter
+    og C >= L
+    og C <= W.
+
+en sag F får en mindsteafstand på en afstand X centimeter i medfør af en artikel K
+    hvis F får lokalt en afstand på X centimeter i medfør af K.
+
+en sag F får en mindsteafstand på en afstand X centimeter i medfør af en artikel K
+    hvis F angår en beplantning P i en kommune M med skæringsdato en dato T
+    og P har ifølge K en national afstand på X centimeter
+    og det er ikke tilfældet at F får lokalt en afstand på en afstand J centimeter i medfør af en artikel Z.
+
+en sag F får en mindsteafstand på et tal Q meter
+    hvis F får en mindsteafstand på et tal H centimeter i medfør af en artikel K
+    og Q = H / 100.
+
+% Dette er de første oplysninger, som de tre opfølgende spørgsmål har brug for.
+lovlighed begynder med naboens-samtykke.
+indsigelsesret begynder med højere-end-skillemur.
+erstatning begynder med påkravsdato.
+
+en sag F mangler for en vurdering B oplysningen en oplysning G
+    hvis F angår en beplantning P i en kommune M med skæringsdato en dato T
+    og B begynder med G
+    og det er ikke tilfældet at F har for G værdien en værdi V.
+
+scenarie træer er:
+    centertræ angår træ i GM0363 med skæringsdato 2024-06-01.
+    centertræ har postnummer 1012.
+    ydertræ angår træ i GM0363 med skæringsdato 2024-06-01.
+    ydertræ har postnummer 1019.
+    centimeter forventer svarene [
+        "centertræ får en mindsteafstand på 100 centimeter i medfør af fictieve APV 2.75",
+        "ydertræ får en mindsteafstand på 200 centimeter i medfør af BW 5:42 lid 2"].
+    meter forventer svarene [
+        "centertræ får en mindsteafstand på 1 meter",
+        "ydertræ får en mindsteafstand på 2 meter"].
+    manglende forventer svarene [
+        "centertræ mangler for lovlighed oplysningen naboens-samtykke",
+        "centertræ mangler for indsigelsesret oplysningen højere-end-skillemur",
+        "centertræ mangler for erstatning oplysningen påkravsdato",
+        "ydertræ mangler for lovlighed oplysningen naboens-samtykke",
+        "ydertræ mangler for indsigelsesret oplysningen højere-end-skillemur",
+        "ydertræ mangler for erstatning oplysningen påkravsdato"].
+
+forespørgsel centimeter er:
+    hvilken sag får en mindsteafstand på hvilken afstand centimeter i medfør af hvilken artikel.
+
+forespørgsel meter er:
+    hvilken sag får en mindsteafstand på hvilken afstand meter.
+
+forespørgsel manglende er:
+    hvilken sag mangler for hvilken vurdering oplysningen hvilken oplysning.

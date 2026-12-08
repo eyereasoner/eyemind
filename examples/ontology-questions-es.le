@@ -1,0 +1,54 @@
+% Clases, subclases, dominios, rangos y propiedades inversas rellenan las partes de las preguntas.
+% El veredicto checked confirma seis preguntas con sus respectivas formas de respuesta.
+% Michael Grüninger & Mark S. Fox (1995)
+
+el lenguaje objetivo es: prolog.
+
+las plantillas son:
+    *un elemento* tiene tipo declarado *un tipo*.
+    *una clase* especializa a *una clase*.
+    *una propiedad* tiene dominio *una clase*.
+    *una propiedad* tiene rango *una clase*.
+    *una propiedad* es la inversa de *una propiedad*.
+    la ontología propone la pregunta *una pregunta* con forma de respuesta *una forma*.
+
+los prefijos son:
+    ex es https://example.org/research-catalog#.
+    owl es http://www.w3.org/2002/07/owl#.
+    rdf es http://www.w3.org/1999/02/22-rdf-syntax-ns#.
+    rdfs es http://www.w3.org/2000/01/rdf-schema#.
+
+las propiedades RDF son:
+    *un elemento* tiene tipo declarado *un tipo* es rdf:type.
+    *una clase* especializa a *una clase* es rdfs:subClassOf.
+    *una propiedad* tiene dominio *una clase* es rdfs:domain.
+    *una propiedad* tiene rango *una clase* es rdfs:range.
+    *una propiedad* es la inversa de *una propiedad* es owl:inverseOf.
+
+la base de conocimiento incluye:
+    la ontología propone la pregunta ["instancias de", C] con forma de respuesta "individuos"
+        si C tiene tipo declarado owl:Class.
+
+    la ontología propone la pregunta ["distinguir", C, D] con forma de respuesta "definición"
+        si C especializa a D.
+
+    la ontología propone la pregunta ["pares relacionados", C, P, D] con forma de respuesta "pares"
+        si P tiene tipo declarado owl:ObjectProperty
+        y P tiene dominio C
+        y P tiene rango D.
+
+    la ontología propone la pregunta ["enlaces inversos", P, Q] con forma de respuesta "pares correspondientes"
+        si P es la inversa de Q.
+
+escenario catálogo de investigación es:
+
+
+    preguntas espera respuestas ["la ontología propone la pregunta [instancias de, ex:Study] con forma de respuesta individuos",
+        "la ontología propone la pregunta [instancias de, ex:Replication] con forma de respuesta individuos",
+        "la ontología propone la pregunta [instancias de, ex:Dataset] con forma de respuesta individuos",
+        "la ontología propone la pregunta [distinguir, ex:Replication, ex:Study] con forma de respuesta definición",
+        "la ontología propone la pregunta [pares relacionados, ex:Study, ex:uses, ex:Dataset] con forma de respuesta pares",
+        "la ontología propone la pregunta [enlaces inversos, ex:uses, ex:usedBy] con forma de respuesta pares correspondientes"].
+
+consulta preguntas es:
+    la ontología propone la pregunta qué pregunta con forma de respuesta qué forma.

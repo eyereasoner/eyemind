@@ -1,0 +1,47 @@
+# Lindero de finca en Ámsterdam en Español Lógico
+
+[Programa](https://github.com/eyereasoner/eyemind/blob/main/examples/amsterdam-property-boundary-es.le) · [Respuestas](https://github.com/eyereasoner/eyemind/blob/main/examples/output/amsterdam-property-boundary-es.le) · [Prueba](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/amsterdam-property-boundary-es-le.js) · [Informe de verificación](https://github.com/eyereasoner/eyemind/blob/main/examples/check/amsterdam-property-boundary-es-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=amsterdam-property-boundary-es-le)
+
+[Todas las versiones en otros idiomas](https://eyereasoner.github.io/eyemind/examples/deck/amsterdam-property-boundary-nl-le)
+
+## La pregunta
+
+Un expediente trata de un árbol en la zona postal 1012. Un segundo expediente está en 1019. ¿Qué distancia mínima al lindero da el modelo, y qué datos hacen falta para las cuestiones posteriores?
+
+## Contexto histórico
+
+El artículo 42 del Libro 5 del Código Civil neerlandés fija dos metros para los árboles y deja margen para una distancia local menor. Los límites de código postal y la regulación de Ámsterdam del ejemplo son datos de prueba ficticios. [Código Civil neerlandés, Libro 5, artículo 42](https://wetten.overheid.nl/BWBR0005288/2024-01-01#Boek5_Titeldeel4_Artikel42)
+
+## Qué le decimos a eyemind
+
+La regla ficticia rige desde el 1 de enero de 2024 para árboles en el municipio de Ámsterdam con código postal de 1011 hasta 1018, ambos incluidos. Donde rige esa regla, ella da la distancia; si no, eyemind usa la distancia nacional. Las cuestiones posteriores piden el consentimiento, la altura respecto del muro medianero y la fecha del requerimiento.
+
+## Qué concluye eyemind
+
+En 1012 la regla ficticia da **100 centímetros**. En 1019 el artículo 42 da **200 centímetros**. Para las demás evaluaciones, eyemind indica en cada expediente el primer dato que falta.
+
+```text
+árbol-centro recibe una distancia mínima de 100 centímetros en virtud de fictieve APV 2.75.
+árbol-exterior recibe una distancia mínima de 200 centímetros en virtud de BW 5:42 lid 2.
+árbol-centro recibe una distancia mínima en metros de 1.
+árbol-exterior recibe una distancia mínima en metros de 2.
+árbol-centro carece para licitud del dato consentimiento-vecino.
+árbol-centro carece para derecho-de-oposición del dato más-alto-que-muro-medianero.
+árbol-centro carece para indemnización del dato fecha-requerimiento.
+árbol-exterior carece para licitud del dato consentimiento-vecino.
+árbol-exterior carece para derecho-de-oposición del dato más-alto-que-muro-medianero.
+árbol-exterior carece para indemnización del dato fecha-requerimiento.
+```
+
+## Qué establece la prueba
+
+El veredicto **checked** confirma que la regla ficticia corresponde al municipio, la fecha de referencia y el código postal del primer expediente, y que el segundo expediente queda fuera de su zona postal. Los datos que faltan se siguen de los hechos indicados para cada expediente.
+
+## Pruébalo
+
+```sh
+node bin/eyemind.js examples/amsterdam-property-boundary-es.le
+node bin/eyemind.js --check-proof examples/proof/amsterdam-property-boundary-es-le.js examples/amsterdam-property-boundary-es.le
+```
+
+Cambia el código postal de `árbol-exterior` de 1019 a 1018. La distancia local de un metro rige entonces en los dos expedientes.

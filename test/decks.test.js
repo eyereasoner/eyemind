@@ -227,7 +227,8 @@ export const tests = {
       const headings = [...text.matchAll(/^## (.+)$/gm)];
       const language = languageOf(entry);
       if (language !== 'en') {
-        for (const title of HEADINGS[language]) assert.ok(headings.some((m) => m[1] === title), `${name}: missing ${title}`);
+        const titles = HEADINGS[language].filter((_, index) => index !== 4 || artifactKinds(entry).includes('proof'));
+        for (const title of titles) assert.ok(headings.some((m) => m[1] === title), `${name}: missing ${title}`);
       }
       const at = headings.findIndex((match) => match[1] === HEADINGS[language][1]);
       if (at !== 1) {

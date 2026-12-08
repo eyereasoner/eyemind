@@ -1,0 +1,85 @@
+% Cada janela conserva três mensagens. Conservam-se todos os estados de prioridade máxima. Um empate deixa o resultado indeterminado.
+% O veredicto checked confirma o empate na janela 4, a porta fechada a partir da janela 5 e a expiração da leitura aberta na janela 6.
+
+a linguagem alvo é: prolog.
+
+os modelos são:
+    *um número* é um ponto de revisão.
+    a mensagem *um número* indica *um estado* com prioridade *um número*.
+    a janela *um número* inclui a mensagem *um número*.
+    a janela *um número* marca a mensagem *um número* como *uma alteração*.
+    a janela *um número* tem leituras em conflito.
+    a janela *um número* dá preferência a *um estado*.
+    a janela *um número* tem veredicto *um veredicto*.
+
+a base de conhecimento inclui:
+    a janela W inclui a mensagem M
+        se W é um ponto de revisão
+        e a mensagem M indica um estado S com prioridade um número K
+        e M <= W
+        e M > W - 3.
+
+    a janela W marca a mensagem M como "incluída"
+        se a janela W inclui a mensagem M
+        e V = W - 1
+        e V é um ponto de revisão
+        e não é o caso que a janela V inclui a mensagem M.
+
+    a janela W marca a mensagem M como "expirada"
+        se W é um ponto de revisão
+        e V = W - 1
+        e a janela V inclui a mensagem M
+        e não é o caso que a janela W inclui a mensagem M.
+
+    a janela W tem leituras em conflito
+        se a janela W inclui a mensagem M
+        e a mensagem M indica "aberta" com prioridade P
+        e a janela W inclui a mensagem N
+        e a mensagem N indica "fechada" com prioridade Q.
+
+    a janela W dá preferência a S
+        se W é um ponto de revisão
+        e P é o máximo de cada prioridade K tal que
+            a janela W inclui a mensagem um número B
+            e a mensagem B indica um estado T com prioridade K
+        e a janela W inclui a mensagem M
+        e a mensagem M indica S com prioridade P.
+
+    a janela W tem veredicto S
+        se a janela W dá preferência a S
+        e não é o caso que
+            a janela W dá preferência a um estado T
+            e T != S.
+
+    a janela W tem veredicto "indeterminado"
+        se a janela W dá preferência a "aberta"
+        e a janela W dá preferência a "fechada".
+
+cenário registo da porta é:
+    4 é um ponto de revisão.
+    5 é um ponto de revisão.
+    6 é um ponto de revisão.
+    a mensagem 2 indica "fechada" com prioridade 1.
+    a mensagem 3 indica "aberta" com prioridade 1.
+    a mensagem 4 indica "fechada" com prioridade 1.
+    a mensagem 5 indica "fechada" com prioridade 3.
+    a mensagem 6 indica "fechada" com prioridade 1.
+
+    alterações espera respostas ["a janela 5 marca a mensagem 5 como incluída",
+        "a janela 5 marca a mensagem 2 como expirada",
+        "a janela 6 marca a mensagem 6 como incluída",
+        "a janela 6 marca a mensagem 3 como expirada"].
+    conflitos espera respostas ["a janela 4 tem leituras em conflito",
+        "a janela 5 tem leituras em conflito"].
+    veredictos espera respostas ["a janela 4 tem veredicto indeterminado",
+        "a janela 5 tem veredicto fechada",
+        "a janela 6 tem veredicto fechada"].
+
+consulta alterações é:
+    a janela qual número W marca a mensagem qual número M como qual alteração.
+
+consulta conflitos é:
+    a janela qual número tem leituras em conflito.
+
+consulta veredictos é:
+    a janela qual número tem veredicto qual veredicto.

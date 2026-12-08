@@ -1,0 +1,45 @@
+% query register-status with scenario open-fields
+open-file has for decision the register status absent.
+open-file has for partner-code the register status known.
+open-file has for rent the register status unknown.
+open-file has for partner-rent the register status unknown.
+
+% query values with scenario open-fields
+open-file gets for high-and-false the value false.
+open-file gets for high-or-true the value true.
+
+% query missing with scenario open-fields
+open-file lacks for lists-equal the item rent.
+open-file lacks for list-in-lists the item rent.
+open-file lacks for sets-equal the item rent.
+open-file lacks for rent-high the item rent.
+open-file lacks for raised-rent the item rent.
+open-file lacks for not-high the item rent.
+open-file lacks for rent-class the item rent.
+open-file lacks for rent-equals-partner the item rent.
+open-file lacks for rent-equals-partner the item partner-rent.
+open-file lacks for high-and-known the item rent.
+open-file lacks for high-or-unknown the item rent.
+
+% query register-status with scenario completed-fields
+completed-file has for decision the register status absent.
+completed-file has for rent the register status known.
+completed-file has for partner-rent the register status known.
+completed-file has for partner-code the register status known.
+
+% query values with scenario completed-fields
+completed-file gets for rent-high the value true.
+completed-file gets for raised-rent the value 750.
+completed-file gets for not-high the value false.
+completed-file gets for rent-class the value high.
+completed-file gets for high-and-false the value false.
+completed-file gets for high-or-true the value true.
+completed-file gets for high-and-known the value true.
+completed-file gets for high-or-unknown the value true.
+completed-file gets for rent-equals-partner the value true.
+completed-file gets for lists-equal the value false.
+completed-file gets for list-in-lists the value false.
+completed-file gets for sets-equal the value false.
+
+% query missing with scenario completed-fields
+% no answers

@@ -1,0 +1,93 @@
+% Tre fiktiva mobilitetsärenden innehåller poäng per moment.
+% Demon bedömer varje ärende för en reserverad parkeringsplats och ett
+% EU-funktionshinderkort. Samma regler använder gränserna för varje förmån.
+
+målspråket är: prolog.
+
+mallarna är:
+    *ett ärende* bedöms,
+    *ett ärende* har för *ett moment* poängen *ett poängtal*,
+    *en förmån* har demokriterier,
+    *en förmån* kräver för *ett moment* minst *en gräns* poäng,
+    *ett ärende* saknar för *en förmån* poängen för *ett moment*,
+    *ett ärende* faller under ett poängkrav för *en förmån*,
+    *ett ärende* får för *en förmån* beslutet *ett beslut*.
+
+kunskapsbasen mobilitet innehåller:
+
+% Gränserna är fiktiva demodata. Varje förmån har egna krav.
+reserverad parkeringsplats kräver för gångavstånd minst 3 poäng.
+reserverad parkeringsplats kräver för självständig förflyttning minst 2 poäng.
+
+EU-funktionshinderkort kräver för självständig förflyttning minst 2 poäng.
+EU-funktionshinderkort kräver för användning av transportmedel minst 2 poäng.
+
+en förmån F har demokriterier
+    om F kräver för ett moment M minst en gräns G poäng.
+
+% Endast saknade poäng för krävda moment gör ett ärende ofullständigt.
+ett ärende D saknar för en förmån F poängen för ett moment M
+    om D bedöms
+    och F kräver för M minst en gräns G poäng
+    och det är inte så att
+        D har för M poängen ett poängtal P.
+
+ett ärende D faller under ett poängkrav för en förmån F
+    om D bedöms
+    och F kräver för ett moment M minst en gräns G poäng
+    och D har för M poängen ett poängtal P
+    och P < G.
+
+% Ett ofullständigt ärende får först statusen ofullständig.
+ett ärende D får för en förmån F beslutet ofullständig
+    om D saknar för F poängen för ett moment M.
+
+ett ärende D får för en förmån F beslutet "inte berättigad"
+    om D faller under ett poängkrav för F
+    och det är inte så att
+        D saknar för F poängen för ett moment M.
+
+ett ärende D får för en förmån F beslutet berättigad
+    om D bedöms
+    och F har demokriterier
+    och det är inte så att
+        D saknar för F poängen för ett moment M
+    och det är inte så att
+        D faller under ett poängkrav för F.
+
+scenario dossier-Zoë är:
+    dossier-Zoë bedöms.
+    dossier-Zoë har för gångavstånd poängen 3.
+    dossier-Zoë har för självständig förflyttning poängen 2.
+    dossier-Zoë har för användning av transportmedel poängen 1.
+    bedömning förväntar sig svaren [
+        "dossier-Zoë får för reserverad parkeringsplats beslutet berättigad",
+        "dossier-Zoë får för EU-funktionshinderkort beslutet inte berättigad"].
+
+scenario dossier-Milan är:
+    dossier-Milan bedöms.
+    dossier-Milan har för gångavstånd poängen 4.
+    dossier-Milan har för självständig förflyttning poängen 3.
+    bedömning förväntar sig svaren [
+        "dossier-Milan får för reserverad parkeringsplats beslutet berättigad",
+        "dossier-Milan får för EU-funktionshinderkort beslutet ofullständig"].
+    saknade-poäng förväntar sig svaren [
+        "dossier-Milan saknar för EU-funktionshinderkort poängen för användning av transportmedel"].
+
+scenario dossier-Samira är:
+    dossier-Samira bedöms.
+    dossier-Samira har för gångavstånd poängen 1.
+    dossier-Samira har för självständig förflyttning poängen 2.
+    dossier-Samira har för användning av transportmedel poängen 3.
+    bedömning förväntar sig svaren [
+        "dossier-Samira får för reserverad parkeringsplats beslutet inte berättigad",
+        "dossier-Samira får för EU-funktionshinderkort beslutet berättigad"].
+
+fråga poäng är:
+    vilket ärende har för vilket moment poängen vilket poängtal.
+
+fråga bedömning är:
+    vilket ärende får för vilken förmån beslutet vilket beslut.
+
+fråga saknade-poäng är:
+    vilket ärende saknar för vilken förmån poängen för vilket moment.

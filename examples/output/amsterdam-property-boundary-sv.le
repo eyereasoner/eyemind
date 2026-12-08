@@ -1,0 +1,15 @@
+% fråga centimeter i scenariot träd
+centrumträd får ett minsta avstånd på 100 centimeter med stöd av fictieve APV 2.75.
+ytterträd får ett minsta avstånd på 200 centimeter med stöd av BW 5:42 lid 2.
+
+% fråga meter i scenariot träd
+centrumträd får ett minsta avstånd på 1 meter.
+ytterträd får ett minsta avstånd på 2 meter.
+
+% fråga saknade i scenariot träd
+centrumträd saknar för tillåtlighet uppgiften grannens-samtycke.
+centrumträd saknar för invändningsrätt uppgiften högre-än-skiljemur.
+centrumträd saknar för skadestånd uppgiften kravdatum.
+ytterträd saknar för tillåtlighet uppgiften grannens-samtycke.
+ytterträd saknar för invändningsrätt uppgiften högre-än-skiljemur.
+ytterträd saknar för skadestånd uppgiften kravdatum.

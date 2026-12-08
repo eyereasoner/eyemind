@@ -1,0 +1,70 @@
+% Ada condivide i suoi dati. Bo usa due conferme di prova fittizie.
+% La stessa regola dà a entrambi una carta sconto, perché ciascuno
+% dimostra la condizione di età e la condizione di reddito.
+% Contesto: https://www.w3.org/TR/vc-imp-guide/#predicate-proofs
+
+il linguaggio obiettivo è: prolog.
+
+i modelli sono:
+    *una domanda* di *una persona* indica la data di nascita *una data*,
+    *una domanda* di *una persona* indica per l'anno *un anno* un reddito di *un importo* centesimi di euro,
+    per il giorno *un giorno di riferimento* il limite di nascita è *una data limite*,
+    per l'anno *un anno* il limite di reddito è *un limite* centesimi di euro,
+    il verificatore conferma che *una persona* con *una domanda* ha più di 65 anni il giorno *un giorno di riferimento*,
+    il verificatore conferma che *una persona* con *una domanda* guadagna per l'anno *un anno* meno di *un limite* centesimi di euro,
+    *una domanda* di *una persona* dimostra *una condizione* tramite *un fondamento*,
+    *una domanda* di *una persona* soddisfa le condizioni della carta sconto.
+
+la base di conoscenza carta sconto include:
+
+% Una sola regola per la carta. Il fondamento può cambiare da condizione a condizione.
+una domanda di una persona P soddisfa le condizioni della carta sconto
+    se la domanda di P dimostra più-di-65 tramite un fondamento di età
+    e la domanda di P dimostra reddito-sotto-limite tramite un fondamento di reddito.
+
+% Nel giorno di riferimento, chi è nato nella data limite ha esattamente 66 anni.
+per il giorno 2026-07-01 il limite di nascita è 1960-07-01.
+per l'anno 2025 il limite di reddito è 2000000 centesimi di euro.
+
+% Calcola le due condizioni dai dati della domanda.
+una domanda di una persona P dimostra più-di-65 tramite data-di-nascita
+    se la domanda di P indica la data di nascita una data N
+    e per il giorno un giorno di riferimento il limite di nascita è una data limite D
+    e N è anteriore o uguale a D.
+
+una domanda di una persona P dimostra reddito-sotto-limite tramite dato-di-reddito
+    se la domanda di P indica per l'anno un anno un reddito di un importo centesimi di euro
+    e per l'anno l'anno il limite di reddito è un limite centesimi di euro
+    e l'importo < il limite.
+
+% Le stesse condizioni possono derivare da una conferma adeguata.
+una domanda di una persona P dimostra più-di-65 tramite conferma-di-prova
+    se per il giorno un giorno di riferimento il limite di nascita è una data limite
+    e il verificatore conferma che P con la domanda ha più di 65 anni il giorno il giorno di riferimento.
+
+una domanda di una persona P dimostra reddito-sotto-limite tramite conferma-di-prova
+    se per l'anno un anno il limite di reddito è un limite L centesimi di euro
+    e il verificatore conferma che P con la domanda guadagna per l'anno l'anno meno di L centesimi di euro.
+
+% Questi fatti di prova rappresentano il risultato del verificatore esterno.
+il verificatore conferma che Bo con domanda-Bo ha più di 65 anni il giorno 2026-07-01.
+il verificatore conferma che Bo con domanda-Bo guadagna per l'anno 2025 meno di 2000000 centesimi di euro.
+
+scenario domande fittizie è:
+    domanda-Ada di Ada indica la data di nascita 1959-04-04.
+    domanda-Ada di Ada indica per l'anno 2025 un reddito di 1800000 centesimi di euro.
+
+    fondamenti attende risposte [
+        "domanda-Ada di Ada dimostra più-di-65 tramite data-di-nascita",
+        "domanda-Ada di Ada dimostra reddito-sotto-limite tramite dato-di-reddito",
+        "domanda-Bo di Bo dimostra più-di-65 tramite conferma-di-prova",
+        "domanda-Bo di Bo dimostra reddito-sotto-limite tramite conferma-di-prova"].
+    carta sconto attende risposte [
+        "domanda-Ada di Ada soddisfa le condizioni della carta sconto",
+        "domanda-Bo di Bo soddisfa le condizioni della carta sconto"].
+
+interrogazione fondamenti è:
+    quale domanda di quale persona dimostra quale condizione tramite quale fondamento.
+
+interrogazione carta sconto è:
+    quale domanda di quale persona soddisfa le condizioni della carta sconto.

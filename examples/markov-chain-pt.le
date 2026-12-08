@@ -1,0 +1,70 @@
+% Começamos com pesos 60, 30 e 10 em 100. A cada passo multiplicamos os pesos pela matriz. Uma linha válida tem pesos não negativos com soma 100.
+% O veredicto checked confirma as três atualizações da matriz válida. Com uma linha incompleta, só se obtém a distribuição inicial.
+% Andrei Markov (1913)
+
+a linguagem alvo é: prolog.
+
+os modelos são:
+    *um estado* tem percentagens de transição *uma linha*.
+    *um estado* tem a linha válida *uma linha*.
+    *um passo* é um passo a apresentar.
+    a distribuição no passo *um passo* é *uma lista* em *um total*.
+    no passo *um passo* os pesos são *uma lista* em *um total*.
+
+a base de conhecimento inclui:
+    a distribuição no passo 0 é [60, 30, 10] em 100.
+    0 é um passo a apresentar.
+    1 é um passo a apresentar.
+    2 é um passo a apresentar.
+    3 é um passo a apresentar.
+
+    Q tem a linha válida [A, B, C]
+        se Q tem percentagens de transição [A, B, C]
+        e A >= 0
+        e B >= 0
+        e C >= 0
+        e A + B + C = 100.
+
+    a distribuição no passo N é [X, Y, Z] em D
+        se N > 0
+        e alpha tem a linha válida [A, B, C]
+        e beta tem a linha válida [E, F, G]
+        e gamma tem a linha válida [H, I, J]
+        e M = N - 1
+        e a distribuição no passo M é [U, V, W] em T
+        e X = U * A + V * E + W * H
+        e Y = U * B + V * F + W * I
+        e Z = U * C + V * G + W * J
+        e D = T * 100.
+
+    no passo N os pesos são L em D
+        se N é um passo a apresentar
+        e a distribuição no passo N é L em D.
+
+cenário matriz-válida é:
+    alpha tem percentagens de transição [80, 15, 5].
+    beta tem percentagens de transição [10, 70, 20].
+    gamma tem percentagens de transição [25, 25, 50].
+
+    linhas espera respostas ["alpha tem a linha válida [80, 15, 5]",
+        "beta tem a linha válida [10, 70, 20]",
+        "gamma tem a linha válida [25, 25, 50]"].
+    passos espera respostas ["no passo 0 os pesos são [60, 30, 10] em 100",
+        "no passo 1 os pesos são [5350, 3250, 1400] em 10000",
+        "no passo 2 os pesos são [495500, 342750, 161750] em 1000000",
+        "no passo 3 os pesos são [47111250, 35468750, 17420000] em 100000000"].
+
+cenário linha-incompleta é:
+    alpha tem percentagens de transição [80, 15, 5].
+    beta tem percentagens de transição [10, 70, 19].
+    gamma tem percentagens de transição [25, 25, 50].
+
+    linhas espera respostas ["alpha tem a linha válida [80, 15, 5]",
+        "gamma tem a linha válida [25, 25, 50]"].
+    passos espera respostas ["no passo 0 os pesos são [60, 30, 10] em 100"].
+
+consulta linhas é:
+    qual estado tem a linha válida qual linha.
+
+consulta passos é:
+    no passo qual passo os pesos são qual lista em qual total.

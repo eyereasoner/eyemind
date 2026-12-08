@@ -1,0 +1,16 @@
+// Answers: each instance of a query() that holds.
+struct('le:answer', 'fundamentos', 'pedidos fictícios', 'pedido-Ada', 'Ada', 'mais-de-65', 'data-de-nascimento')
+struct('le:answer', 'fundamentos', 'pedidos fictícios', 'pedido-Ada', 'Ada', 'rendimento-abaixo-do-limite', 'dado-de-rendimento')
+struct('le:answer', 'fundamentos', 'pedidos fictícios', 'pedido-Bo', 'Bo', 'mais-de-65', 'confirmação-de-prova')
+struct('le:answer', 'fundamentos', 'pedidos fictícios', 'pedido-Bo', 'Bo', 'rendimento-abaixo-do-limite', 'confirmação-de-prova')
+struct('le:answer', 'cartão de desconto', 'pedidos fictícios', 'pedido-Ada', 'Ada')
+struct('le:answer', 'cartão de desconto', 'pedidos fictícios', 'pedido-Bo', 'Bo')
+
+// Certificate: the derived facts and every answer of each call the questions make.
+called(struct('le:answer', 'fundamentos', A, B, C, D, E), [struct('le:answer', 'fundamentos', 'pedidos fictícios', 'pedido-Ada', 'Ada', 'mais-de-65', 'data-de-nascimento'), struct('le:answer', 'fundamentos', 'pedidos fictícios', 'pedido-Ada', 'Ada', 'rendimento-abaixo-do-limite', 'dado-de-rendimento'), struct('le:answer', 'fundamentos', 'pedidos fictícios', 'pedido-Bo', 'Bo', 'mais-de-65', 'confirmação-de-prova'), struct('le:answer', 'fundamentos', 'pedidos fictícios', 'pedido-Bo', 'Bo', 'rendimento-abaixo-do-limite', 'confirmação-de-prova')])
+called(struct('de_demonstra_através_de', 'pedidos fictícios', F, G, H, I), [struct('de_demonstra_através_de', 'pedidos fictícios', 'pedido-Ada', 'Ada', 'mais-de-65', 'data-de-nascimento'), struct('de_demonstra_através_de', 'pedidos fictícios', 'pedido-Ada', 'Ada', 'rendimento-abaixo-do-limite', 'dado-de-rendimento'), struct('de_demonstra_através_de', 'pedidos fictícios', 'pedido-Bo', 'Bo', 'mais-de-65', 'confirmação-de-prova'), struct('de_demonstra_através_de', 'pedidos fictícios', 'pedido-Bo', 'Bo', 'rendimento-abaixo-do-limite', 'confirmação-de-prova')])
+called(struct('le:answer', 'cartão de desconto', J, K, L), [struct('le:answer', 'cartão de desconto', 'pedidos fictícios', 'pedido-Ada', 'Ada'), struct('le:answer', 'cartão de desconto', 'pedidos fictícios', 'pedido-Bo', 'Bo')])
+called(struct('de_cumpre_as_condições_de_o_cartão_de_desconto', 'pedidos fictícios', M, N), [struct('de_cumpre_as_condições_de_o_cartão_de_desconto', 'pedidos fictícios', 'pedido-Ada', 'Ada'), struct('de_cumpre_as_condições_de_o_cartão_de_desconto', 'pedidos fictícios', 'pedido-Bo', 'Bo')])
+called(struct('de_demonstra_através_de', 'pedidos fictícios', O, P, 'mais-de-65', Q), [struct('de_demonstra_através_de', 'pedidos fictícios', 'pedido-Ada', 'Ada', 'mais-de-65', 'data-de-nascimento'), struct('de_demonstra_através_de', 'pedidos fictícios', 'pedido-Bo', 'Bo', 'mais-de-65', 'confirmação-de-prova')])
+called(struct('de_demonstra_através_de', 'pedidos fictícios', 'pedido-Ada', 'Ada', 'rendimento-abaixo-do-limite', R), [struct('de_demonstra_através_de', 'pedidos fictícios', 'pedido-Ada', 'Ada', 'rendimento-abaixo-do-limite', 'dado-de-rendimento')])
+called(struct('de_demonstra_através_de', 'pedidos fictícios', 'pedido-Bo', 'Bo', 'rendimento-abaixo-do-limite', R), [struct('de_demonstra_através_de', 'pedidos fictícios', 'pedido-Bo', 'Bo', 'rendimento-abaixo-do-limite', 'confirmação-de-prova')])

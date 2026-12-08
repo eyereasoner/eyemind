@@ -1,0 +1,15 @@
+% Abfrage Zentimeter im Szenario Bäume
+Zentrumsbaum erhält einen Mindestabstand von 100 Zentimetern gemäß fictieve APV 2.75.
+Außenbaum erhält einen Mindestabstand von 200 Zentimetern gemäß BW 5:42 lid 2.
+
+% Abfrage Meter im Szenario Bäume
+Zentrumsbaum erhält einen Mindestabstand in Metern von 1.
+Außenbaum erhält einen Mindestabstand in Metern von 2.
+
+% Abfrage Fehlend im Szenario Bäume
+Zentrumsbaum braucht für Zulässigkeit noch die Angabe Zustimmung-Nachbar.
+Zentrumsbaum braucht für Einspruchsrecht noch die Angabe höher-als-Trennmauer.
+Zentrumsbaum braucht für Schadensersatz noch die Angabe Datum-Mahnung.
+Außenbaum braucht für Zulässigkeit noch die Angabe Zustimmung-Nachbar.
+Außenbaum braucht für Einspruchsrecht noch die Angabe höher-als-Trennmauer.
+Außenbaum braucht für Schadensersatz noch die Angabe Datum-Mahnung.

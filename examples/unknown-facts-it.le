@@ -1,0 +1,204 @@
+% Un registro pilota conferma che manca un provvedimento e lascia aperto
+% l’affitto del richiedente e del partner. I risultati indicano i dati
+% mancanti. Falso decide una congiunzione e vero decide una disgiunzione,
+% anche quando l’affitto è sconosciuto. Una pratica compilata mostra le
+% altre risposte.
+
+il linguaggio obiettivo è: prolog.
+
+i modelli sono:
+    *una pratica* figura nel registro pilota,
+    *un campo* fa parte dei campi del registro pilota,
+    *una pratica* ha registrato per *un campo* l’importo *un importo*,
+    *una pratica* ha registrato per *un campo* il codice *un codice*,
+    *una pratica* ha registrato *un campo* come assente,
+    *una pratica* ha per *un campo* lo stato di registro *uno stato*,
+    *un risultato* richiede *un campo*,
+    *un risultato* confronta l’affitto con il codice del partner,
+    *un risultato* combina affitto-alto tramite *un’operazione* con *un test*,
+    *una pratica* ha per il test *un test* la verità *un valore*,
+    *un’operazione* decide il risultato con il valore destro *un valore*,
+    *un’operazione* delega il test dell’affitto con il valore destro *un valore*,
+    *una pratica* lascia aperto per *un risultato* il dato *un campo*,
+    *una pratica* ottiene per *un risultato* il valore *un valore*.
+
+la base di conoscenza registro-pilota include:
+
+affitto fa parte dei campi del registro pilota.
+affitto-partner fa parte dei campi del registro pilota.
+codice-partner fa parte dei campi del registro pilota.
+provvedimento fa parte dei campi del registro pilota.
+
+% Assente è una dichiarazione del registro. Sconosciuto è un campo aperto.
+una pratica P ha per un campo C lo stato di registro assente
+    se P ha registrato C come assente.
+
+una pratica P ha per un campo C lo stato di registro noto
+    se P ha registrato per C l’importo un importo I.
+
+una pratica P ha per un campo C lo stato di registro noto
+    se P ha registrato per C il codice un codice K.
+
+una pratica P ha per un campo C lo stato di registro sconosciuto
+    se P figura nel registro pilota
+    e C fa parte dei campi del registro pilota
+    e non è il caso che P ha per C lo stato di registro noto
+    e non è il caso che P ha per C lo stato di registro assente.
+
+% I tre confronti usano una lista con un numero e un’altra con un codice.
+liste-uguali confronta l’affitto con il codice del partner.
+lista-in-liste confronta l’affitto con il codice del partner.
+insiemi-uguali confronta l’affitto con il codice del partner.
+
+un risultato R richiede affitto
+    se R confronta l’affitto con il codice del partner.
+
+un risultato R richiede codice-partner
+    se R confronta l’affitto con il codice del partner.
+
+affitto-alto richiede affitto.
+affitto-maggiorato richiede affitto.
+non-alto richiede affitto.
+classe-affitto richiede affitto.
+affitto-uguale-partner richiede affitto.
+affitto-uguale-partner richiede affitto-partner.
+
+una pratica P lascia aperto per un risultato R il dato un campo C
+    se R richiede C
+    e P ha per C lo stato di registro sconosciuto.
+
+una pratica P ottiene per affitto-alto il valore vero
+    se P ha registrato per affitto l’importo un numero A
+    e A > 500.
+
+una pratica P ottiene per affitto-alto il valore falso
+    se P ha registrato per affitto l’importo un numero A
+    e A <= 500.
+
+una pratica P ottiene per affitto-maggiorato il valore un numero M
+    se P ha registrato per affitto l’importo un numero A
+    e M = A + 100.
+
+una pratica P ottiene per non-alto il valore vero
+    se P ottiene per affitto-alto il valore falso.
+
+una pratica P ottiene per non-alto il valore falso
+    se P ottiene per affitto-alto il valore vero.
+
+una pratica P ottiene per classe-affitto il valore alta
+    se P ottiene per affitto-alto il valore vero.
+
+una pratica P ottiene per classe-affitto il valore bassa
+    se P ottiene per affitto-alto il valore falso.
+
+% Il test confronta il nome noto della pratica con sé stesso. Un valore destro
+% decisivo può dare la risposta senza consultare l’affitto.
+alto-e-noto combina affitto-alto tramite congiunzione con auto-uguale.
+alto-e-falso combina affitto-alto tramite congiunzione con auto-diverso.
+alto-o-sconosciuto combina affitto-alto tramite disgiunzione con auto-diverso.
+alto-o-vero combina affitto-alto tramite disgiunzione con auto-uguale.
+
+una pratica P ha per il test auto-uguale la verità vero
+    se P figura nel registro pilota
+    e P è uguale a P.
+
+una pratica P ha per il test auto-diverso la verità falso
+    se P figura nel registro pilota
+    e P è uguale a P.
+
+congiunzione decide il risultato con il valore destro falso.
+disgiunzione decide il risultato con il valore destro vero.
+congiunzione delega il test dell’affitto con il valore destro vero.
+disgiunzione delega il test dell’affitto con il valore destro falso.
+
+una pratica P ottiene per un risultato R il valore un valore V
+    se R combina affitto-alto tramite un’operazione O con un test T
+    e P ha per il test T la verità V
+    e O decide il risultato con il valore destro V.
+
+una pratica P ottiene per un risultato R il valore un valore V
+    se R combina affitto-alto tramite un’operazione O con un test T
+    e P ha per il test T la verità un valore D
+    e O delega il test dell’affitto con il valore destro D
+    e P ottiene per affitto-alto il valore V.
+
+una pratica P lascia aperto per un risultato R il dato affitto
+    se R combina affitto-alto tramite un’operazione O con un test T
+    e P ha per il test T la verità un valore D
+    e O delega il test dell’affitto con il valore destro D
+    e P ha per affitto lo stato di registro sconosciuto.
+
+una pratica P ottiene per affitto-uguale-partner il valore vero
+    se P ha registrato per affitto l’importo un numero A
+    e P ha registrato per affitto-partner l’importo A.
+
+una pratica P ottiene per affitto-uguale-partner il valore falso
+    se P ha registrato per affitto l’importo un numero A
+    e P ha registrato per affitto-partner l’importo un numero Q
+    e A è diverso da Q.
+
+una pratica P ottiene per un risultato R il valore falso
+    se R confronta l’affitto con il codice del partner
+    e P ha registrato per affitto l’importo un numero A
+    e P ha registrato per codice-partner il codice un codice K
+    e A è diverso da K.
+
+scenario campi-aperti è:
+    pratica-aperta figura nel registro pilota.
+    pratica-aperta ha registrato per codice-partner il codice partner-A.
+    pratica-aperta ha registrato provvedimento come assente.
+    stato-registro attende risposte [
+        "pratica-aperta ha per affitto lo stato di registro sconosciuto",
+        "pratica-aperta ha per affitto-partner lo stato di registro sconosciuto",
+        "pratica-aperta ha per codice-partner lo stato di registro noto",
+        "pratica-aperta ha per provvedimento lo stato di registro assente"].
+    valori attende risposte [
+        "pratica-aperta ottiene per alto-e-falso il valore falso",
+        "pratica-aperta ottiene per alto-o-vero il valore vero"].
+    mancanti attende risposte [
+        "pratica-aperta lascia aperto per affitto-alto il dato affitto",
+        "pratica-aperta lascia aperto per affitto-maggiorato il dato affitto",
+        "pratica-aperta lascia aperto per non-alto il dato affitto",
+        "pratica-aperta lascia aperto per classe-affitto il dato affitto",
+        "pratica-aperta lascia aperto per alto-e-noto il dato affitto",
+        "pratica-aperta lascia aperto per alto-o-sconosciuto il dato affitto",
+        "pratica-aperta lascia aperto per affitto-uguale-partner il dato affitto",
+        "pratica-aperta lascia aperto per affitto-uguale-partner il dato affitto-partner",
+        "pratica-aperta lascia aperto per liste-uguali il dato affitto",
+        "pratica-aperta lascia aperto per lista-in-liste il dato affitto",
+        "pratica-aperta lascia aperto per insiemi-uguali il dato affitto"].
+
+scenario campi-compilati è:
+    pratica-compilata figura nel registro pilota.
+    pratica-compilata ha registrato per affitto l’importo 650.
+    pratica-compilata ha registrato per affitto-partner l’importo 650.
+    pratica-compilata ha registrato per codice-partner il codice partner-A.
+    pratica-compilata ha registrato provvedimento come assente.
+    stato-registro attende risposte [
+        "pratica-compilata ha per affitto lo stato di registro noto",
+        "pratica-compilata ha per affitto-partner lo stato di registro noto",
+        "pratica-compilata ha per codice-partner lo stato di registro noto",
+        "pratica-compilata ha per provvedimento lo stato di registro assente"].
+    valori attende risposte [
+        "pratica-compilata ottiene per affitto-alto il valore vero",
+        "pratica-compilata ottiene per affitto-maggiorato il valore 750",
+        "pratica-compilata ottiene per non-alto il valore falso",
+        "pratica-compilata ottiene per classe-affitto il valore alta",
+        "pratica-compilata ottiene per alto-e-noto il valore vero",
+        "pratica-compilata ottiene per alto-e-falso il valore falso",
+        "pratica-compilata ottiene per alto-o-sconosciuto il valore vero",
+        "pratica-compilata ottiene per alto-o-vero il valore vero",
+        "pratica-compilata ottiene per affitto-uguale-partner il valore vero",
+        "pratica-compilata ottiene per liste-uguali il valore falso",
+        "pratica-compilata ottiene per lista-in-liste il valore falso",
+        "pratica-compilata ottiene per insiemi-uguali il valore falso"].
+    mancanti attende risposte [].
+
+interrogazione stato-registro è:
+    quale pratica ha per quale campo lo stato di registro quale stato.
+
+interrogazione valori è:
+    quale pratica ottiene per quale risultato il valore quale valore.
+
+interrogazione mancanti è:
+    quale pratica lascia aperto per quale risultato il dato quale campo.

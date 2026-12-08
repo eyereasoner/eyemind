@@ -1,0 +1,92 @@
+% In a fictional Amsterdam regulation, a tree in postcode area 1012 must
+% stand one metre from the property boundary. Outside the model area the
+% distance of two metres from BW 5:42 applies. The file also names which
+% data are needed to assess consent, objection and damages.
+% It concludes 100 centimetres for the tree in 1012 and 200 centimetres for
+% the tree in 1019, and the first missing item for each follow-up question.
+% Shows a local rule that takes precedence over a national rule through
+% negation, date and number comparisons, and arithmetic on the answer.
+% Source for the national rule and the delegation: Dutch Civil Code
+% Book 5 art. 42, https://wetten.overheid.nl/BWBR0005288/2024-01-01#Boek5_Titeldeel4_Artikel42.
+
+the target language is: prolog.
+
+the templates are:
+    *a file* concerns *a planting* in *a municipality* on *a date*,
+    *a file* has postcode *a postcode*,
+    *a planting* has under *an article* a national distance of *a distance* centimetres,
+    *a regulation* applies in *a municipality* from *a start date*,
+    *a regulation* sets in *an article* for trees with postcodes from *a lower bound* to *an upper bound* a distance of *a distance* centimetres,
+    *a file* gets locally a distance of *a distance* centimetres under *an article*,
+    *a file* gets a minimum distance of *a distance* centimetres under *an article*,
+    *a file* gets a minimum distance in metres of *a distance*,
+    *an assessment* starts with *an item*,
+    *a file* has for *an item* the value *a value*,
+    *a file* lacks for *an assessment* the item *an item*.
+
+the knowledge base boundary includes:
+
+tree has under "BW 5:42 lid 2" a national distance of 200 centimetres.
+
+% This sample file uses a fictional local implementation of BW 5:42.
+Amsterdam-model applies in GM0363 from 2024-01-01.
+Amsterdam-model sets in "fictieve APV 2.75" for trees with postcodes from 1011 to 1018 a distance of 100 centimetres.
+
+a file F gets locally a distance of a distance X centimetres under an article K
+    if F concerns tree in a municipality M on a date T
+    and a regulation R applies in M from a start date S
+    and S is before or equal to T
+    and F has postcode a postcode C
+    and R sets in K for trees with postcodes from a lower bound L to an upper bound U a distance of X centimetres
+    and C >= L
+    and C <= U.
+
+a file F gets a minimum distance of a distance X centimetres under an article K
+    if F gets locally a distance of X centimetres under K.
+
+a file F gets a minimum distance of a distance X centimetres under an article K
+    if F concerns a planting P in a municipality M on a date T
+    and P has under K a national distance of X centimetres
+    and it is not the case that F gets locally a distance of a distance Y centimetres under an article Z.
+
+a file F gets a minimum distance in metres of a number E
+    if F gets a minimum distance of a number H centimetres under an article K
+    and E = H / 100.
+
+% These are the first items that the three follow-up questions need.
+permissibility starts with neighbour-consent.
+right-to-object starts with higher-than-party-wall.
+damages starts with notice-date.
+
+a file F lacks for an assessment B the item an item G
+    if F concerns a planting P in a municipality M on a date T
+    and B starts with G
+    and it is not the case that F has for G the value a value V.
+
+scenario trees is:
+    centre-tree concerns tree in GM0363 on 2024-06-01.
+    centre-tree has postcode 1012.
+    outer-tree concerns tree in GM0363 on 2024-06-01.
+    outer-tree has postcode 1019.
+    centimetres expects answers [
+        "centre-tree gets a minimum distance of 100 centimetres under fictieve APV 2.75",
+        "outer-tree gets a minimum distance of 200 centimetres under BW 5:42 lid 2"].
+    metres expects answers [
+        "centre-tree gets a minimum distance in metres of 1",
+        "outer-tree gets a minimum distance in metres of 2"].
+    missing expects answers [
+        "centre-tree lacks for permissibility the item neighbour-consent",
+        "centre-tree lacks for right-to-object the item higher-than-party-wall",
+        "centre-tree lacks for damages the item notice-date",
+        "outer-tree lacks for permissibility the item neighbour-consent",
+        "outer-tree lacks for right-to-object the item higher-than-party-wall",
+        "outer-tree lacks for damages the item notice-date"].
+
+query centimetres is:
+    which file gets a minimum distance of which distance centimetres under which article.
+
+query metres is:
+    which file gets a minimum distance in metres of which distance.
+
+query missing is:
+    which file lacks for which assessment the item which item.

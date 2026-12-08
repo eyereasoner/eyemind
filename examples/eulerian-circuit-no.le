@@ -1,0 +1,105 @@
+% Vi finner noder som kan nås fra starten og teller naboene deres. En Eulerkrets krever sammenheng og partallsgrader.
+% Resultatet checked bekrefter kretsen i grafen med seks noder. Den åpne kjeden har oddetallsgrader, og trekantene ligger hver for seg.
+% Leonhard Euler (1741)
+
+målspråket er: prolog.
+
+malene er:
+    *en node* har en urettet kant til *en node*.
+    *en node* er nabo med *en node*.
+    *en node* tilhører grafen.
+    *en node* er startnoden.
+    *en node* kan nås.
+    *en node* har grad *et tall*.
+    grafen får vurderingen *en vurdering*.
+
+kunnskapsbasen inneholder:
+    X er nabo med Y
+        hvis X har en urettet kant til Y.
+
+    X er nabo med Y
+        hvis Y har en urettet kant til X.
+
+    X tilhører grafen
+        hvis X er nabo med en node A.
+
+    X kan nås
+        hvis X er startnoden.
+
+    Y kan nås
+        hvis X kan nås
+        og X er nabo med Y.
+
+    X har grad D
+        hvis X tilhører grafen
+        og D er antallet av hver nabo B slik at
+            X er nabo med B.
+
+    grafen får vurderingen "usammenhengende"
+        hvis X tilhører grafen
+        og det er ikke slik at X kan nås.
+
+    grafen får vurderingen "oddetallsgrad"
+        hvis X har grad D
+        og D mod 2 = 1.
+
+    grafen får vurderingen "krets finnes"
+        hvis X er startnoden
+        og X tilhører grafen
+        og det er ikke slik at grafen får vurderingen "usammenhengende"
+        og det er ikke slik at grafen får vurderingen "oddetallsgrad".
+
+scenario seks noder er:
+    v1 er startnoden.
+    v1 har en urettet kant til v2.
+    v1 har en urettet kant til v3.
+    v1 har en urettet kant til v5.
+    v1 har en urettet kant til v6.
+    v2 har en urettet kant til v3.
+    v2 har en urettet kant til v4.
+    v2 har en urettet kant til v6.
+    v3 har en urettet kant til v4.
+    v3 har en urettet kant til v6.
+    v4 har en urettet kant til v5.
+    v4 har en urettet kant til v6.
+
+    grader forventer svarene ["v1 har grad 4",
+        "v2 har grad 4",
+        "v3 har grad 4",
+        "v4 har grad 4",
+        "v5 har grad 2",
+        "v6 har grad 4"].
+    kretser forventer svarene ["grafen får vurderingen krets finnes"].
+
+scenario åpen kjede er:
+    v1 er startnoden.
+    v1 har en urettet kant til v2.
+    v2 har en urettet kant til v3.
+
+    grader forventer svarene ["v1 har grad 1",
+        "v2 har grad 2",
+        "v3 har grad 1"].
+    kretser forventer svarene ["grafen får vurderingen oddetallsgrad"].
+
+scenario to trekanter er:
+    v1 er startnoden.
+    v1 har en urettet kant til v2.
+    v2 har en urettet kant til v3.
+    v3 har en urettet kant til v1.
+    v4 har en urettet kant til v5.
+    v5 har en urettet kant til v6.
+    v6 har en urettet kant til v4.
+
+    grader forventer svarene ["v1 har grad 2",
+        "v2 har grad 2",
+        "v3 har grad 2",
+        "v4 har grad 2",
+        "v5 har grad 2",
+        "v6 har grad 2"].
+    kretser forventer svarene ["grafen får vurderingen usammenhengende"].
+
+spørring grader er:
+    hvilken node har grad hvilket tall.
+
+spørring kretser er:
+    grafen får vurderingen hvilken vurdering.

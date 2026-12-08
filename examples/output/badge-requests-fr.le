@@ -1,0 +1,20 @@
+% message 1
+% requête acceptées
+ex:request1 est acceptée.
+
+% requête refusées
+% aucune réponse
+
+% message 2
+% requête acceptées
+% aucune réponse
+
+% requête refusées
+ex:request2 est refusée.
+
+% message 3
+% requête acceptées
+ex:request3 est acceptée.
+
+% requête refusées
+ex:request4 est refusée.

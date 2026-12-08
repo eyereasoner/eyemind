@@ -1,0 +1,39 @@
+% Una richiesta è autorizzata se il livello del tesserino raggiunge il minimo del reparto. I requisiti del reparto si applicano a ogni messaggio.
+% Le richieste di Alice e Dave sono autorizzate. Quelle di Bob ed Erin sono respinte.
+
+il linguaggio obiettivo è: prolog.
+
+i modelli sono:
+    *una richiesta* è presentata da *una persona*.
+    *una richiesta* chiede accesso a *un reparto*.
+    *una persona* ha il livello di autorizzazione *un livello*.
+    *un reparto* richiede il livello di autorizzazione *un livello*.
+    *una richiesta* è autorizzata.
+    *una richiesta* è respinta.
+
+i prefissi sono:
+    ex è https://example.org/badges#.
+
+le proprietà RDF sono:
+    *una richiesta* è presentata da *una persona* è ex:requester.
+    *una richiesta* chiede accesso a *un reparto* è ex:department.
+    *una persona* ha il livello di autorizzazione *un livello* è ex:clearance.
+    *un reparto* richiede il livello di autorizzazione *un livello* è ex:requiredClearance.
+
+la base di conoscenza include:
+    una richiesta R è autorizzata
+        se R chiede accesso a un reparto D
+        e D richiede il livello di autorizzazione un livello M
+        e R è presentata da una persona P
+        e P ha il livello di autorizzazione un livello L
+        e L >= M.
+
+    una richiesta R è respinta
+        se R chiede accesso a un reparto D
+        e non è il caso che R è autorizzata.
+
+interrogazione autorizzate è:
+    quale richiesta è autorizzata.
+
+interrogazione respinte è:
+    quale richiesta è respinta.

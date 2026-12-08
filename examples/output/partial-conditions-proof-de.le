@@ -1,0 +1,9 @@
+% Abfrage Nachweise im Szenario Probeanträge
+Antrag-Ada von Ada belegt älter-als-65 durch Geburtsdatum.
+Antrag-Ada von Ada belegt Einkommen-unter-Grenze durch Einkommensangabe.
+Antrag-Bo von Bo belegt älter-als-65 durch Beweisbestätigung.
+Antrag-Bo von Bo belegt Einkommen-unter-Grenze durch Beweisbestätigung.
+
+% Abfrage Ermäßigungspass im Szenario Probeanträge
+Antrag-Ada von Ada erfüllt die Bedingungen für den Ermäßigungspass.
+Antrag-Bo von Bo erfüllt die Bedingungen für den Ermäßigungspass.

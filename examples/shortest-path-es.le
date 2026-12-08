@@ -1,0 +1,45 @@
+% Cada ruta usa hasta cuatro caminos y evita volver al origen. El camino directo tarda quince minutos.
+% El veredicto checked confirma dos rutas de diez minutos, una por la biblioteca y otra por el jardín.
+% Edsger W. Dijkstra (1959)
+
+el lenguaje objetivo es: prolog.
+
+las plantillas son:
+    *un lugar* tiene hacia *un lugar* un camino de *un número* minutos.
+    *una ruta* va de *un lugar* a *un lugar* en *un número* minutos con un máximo de *un número* caminos.
+    *una ruta* es una ruta óptima de *un lugar* a *un lugar* en *un número* minutos.
+
+la base de conocimiento incluye:
+    R va de X a Y en N minutos con un máximo de L caminos
+        si L > 0
+        y X tiene hacia Y un camino de N minutos
+        y R = [X, Y].
+
+    R va de X a Y en N minutos con un máximo de L caminos
+        si L > 1
+        y X tiene hacia Z un camino de A minutos
+        y K = L - 1
+        y U va de Z a Y en B minutos con un máximo de K caminos
+        y no es el caso que X está en U
+        y R tiene X como primer elemento y U como resto
+        y N = A + B.
+
+    R es una ruta óptima de X a Y en N minutos
+        si R va de X a Y en N minutos con un máximo de 4 caminos
+        y M es el mínimo de cada duración T tal que
+            una ruta S va de X a Y en T minutos con un máximo de 4 caminos
+        y N = M.
+
+escenario ciudad es:
+    atrio tiene hacia biblioteca un camino de 4 minutos.
+    biblioteca tiene hacia puerto un camino de 6 minutos.
+    atrio tiene hacia jardín un camino de 3 minutos.
+    jardín tiene hacia puerto un camino de 7 minutos.
+    atrio tiene hacia puerto un camino de 15 minutos.
+    biblioteca tiene hacia atrio un camino de 2 minutos.
+
+    óptimas espera respuestas ["[atrio, biblioteca, puerto] es una ruta óptima de atrio a puerto en 10 minutos",
+        "[atrio, jardín, puerto] es una ruta óptima de atrio a puerto en 10 minutos"].
+
+consulta óptimas es:
+    qué ruta es una ruta óptima de atrio a puerto en qué número minutos.

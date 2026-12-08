@@ -1,0 +1,109 @@
+% Un expediente ficticio de asistencia social en Diemen usa una norma
+% nacional y una reducción municipal. La categoría de conducta 2 conlleva
+% una reducción del 30 por ciento durante un mes. El ejemplo cuenta
+% centésimas de céntimo de euro y deriva también las reglas generales de
+% motivación y recurso.
+% Fuentes: Participatiewet art. 8, 21 y 43, Afstemmingsverordening Diemen
+% 2015 art. 9, y Awb art. 3:46 y 6:7.
+% https://wetten.overheid.nl/BWBR0015703/2022-04-01
+% https://lokaleregelgeving.overheid.nl/CVDR345917/1
+% https://puc.overheid.nl/mp-bundels/doc/PUC_33354_10/20240501/
+
+el lenguaje objetivo es: prolog.
+
+las plantillas son:
+    *un expediente* se evalúa en la fecha *una fecha* en el municipio *un municipio*,
+    *un expediente* corresponde a una persona sola de *una edad* años,
+    *un expediente* tiene la situación de pensión *una situación*,
+    *un expediente* tiene la categoría de conducta *una categoría*,
+    *un reglamento* rige en el municipio *un municipio* desde *una fecha de inicio*,
+    *un reglamento* fija en *un artículo* para la categoría *una categoría* una reducción del *un porcentaje* por ciento durante *una duración* mes,
+    *un expediente* cumple en el modelo el artículo 21 de la Participatiewet,
+    *un expediente* tiene por el artículo 21 una norma de *una norma* céntimos de euro,
+    *un expediente* recibe en virtud del artículo 8 mediante *un artículo* una reducción del *un porcentaje* por ciento durante *una duración* mes,
+    *un expediente* recibe en virtud del artículo 43 una reducción de *un importe* centésimas de céntimo de euro,
+    *un expediente* recibe en virtud del artículo 43 una prestación de *un importe* centésimas de céntimo de euro,
+    *un expediente* debe motivarse con base en *un artículo*,
+    *un expediente* tiene un plazo de recurso de *un número* semanas con base en *un artículo*.
+
+la base de conocimiento asistencia incluye:
+
+% El ejemplo usa la norma del régimen nacional elegido.
+D cumple en el modelo el artículo 21 de la Participatiewet
+    si D corresponde a una persona sola de L años
+    y L >= 21
+    y D tiene la situación de pensión por-debajo-de-la-edad-de-jubilación.
+
+D tiene por el artículo 21 una norma de 109171 céntimos de euro
+    si D cumple en el modelo el artículo 21 de la Participatiewet.
+
+% El artículo 8 deja al reglamento municipal la reducción y su duración.
+Diemen-2015 rige en el municipio GM0384 desde 2015-01-01.
+Diemen-2015 fija en "Diemen art. 9" para la categoría 1 una reducción del 5 por ciento durante 1 mes.
+Diemen-2015 fija en "Diemen art. 9" para la categoría 2 una reducción del 30 por ciento durante 1 mes.
+
+D recibe en virtud del artículo 8 mediante K una reducción del P por ciento durante N mes
+    si D se evalúa en la fecha T en el municipio M
+    y R rige en el municipio M desde S
+    y S es anterior o igual a T
+    y D tiene la categoría de conducta C
+    y R fija en K para la categoría C una reducción del P por ciento durante N mes.
+
+% La norma por el porcentaje da el importe en centésimas de céntimo de euro.
+D recibe en virtud del artículo 43 una reducción de B centésimas de céntimo de euro
+    si D tiene por el artículo 21 una norma de G céntimos de euro
+    y D recibe en virtud del artículo 8 mediante K una reducción del P por ciento durante N mes
+    y B = G * P.
+
+D recibe en virtud del artículo 43 una prestación de B centésimas de céntimo de euro
+    si D tiene por el artículo 21 una norma de G céntimos de euro
+    y D recibe en virtud del artículo 43 una reducción de V centésimas de céntimo de euro
+    y B = G * 100 - V.
+
+D debe motivarse con base en "Awb 3:46"
+    si D recibe en virtud del artículo 43 una prestación de B centésimas de céntimo de euro.
+
+D tiene un plazo de recurso de 6 semanas con base en "Awb 6:7"
+    si D recibe en virtud del artículo 43 una prestación de B centésimas de céntimo de euro.
+
+escenario Diemen es:
+    dossier-Diemen se evalúa en la fecha 2024-06-01 en el municipio GM0384.
+    dossier-Diemen corresponde a una persona sola de 35 años.
+    dossier-Diemen tiene la situación de pensión por-debajo-de-la-edad-de-jubilación.
+    dossier-Diemen tiene la categoría de conducta 2.
+    verificación espera respuestas ["dossier-Diemen cumple en el modelo el artículo 21 de la Participatiewet"].
+    medida espera respuestas ["dossier-Diemen recibe en virtud del artículo 8 mediante Diemen art. 9 una reducción del 30 por ciento durante 1 mes"].
+    reducción espera respuestas ["dossier-Diemen recibe en virtud del artículo 43 una reducción de 3275130 centésimas de céntimo de euro"].
+    prestación espera respuestas ["dossier-Diemen recibe en virtud del artículo 43 una prestación de 7641970 centésimas de céntimo de euro"].
+    motivación espera respuestas ["dossier-Diemen debe motivarse con base en Awb 3:46"].
+    recurso espera respuestas ["dossier-Diemen tiene un plazo de recurso de 6 semanas con base en Awb 6:7"].
+
+escenario categoría-1 es:
+    dossier-lichter se evalúa en la fecha 2024-06-01 en el municipio GM0384.
+    dossier-lichter corresponde a una persona sola de 35 años.
+    dossier-lichter tiene la situación de pensión por-debajo-de-la-edad-de-jubilación.
+    dossier-lichter tiene la categoría de conducta 1.
+    verificación espera respuestas ["dossier-lichter cumple en el modelo el artículo 21 de la Participatiewet"].
+    medida espera respuestas ["dossier-lichter recibe en virtud del artículo 8 mediante Diemen art. 9 una reducción del 5 por ciento durante 1 mes"].
+    reducción espera respuestas ["dossier-lichter recibe en virtud del artículo 43 una reducción de 545855 centésimas de céntimo de euro"].
+    prestación espera respuestas ["dossier-lichter recibe en virtud del artículo 43 una prestación de 10371245 centésimas de céntimo de euro"].
+    motivación espera respuestas ["dossier-lichter debe motivarse con base en Awb 3:46"].
+    recurso espera respuestas ["dossier-lichter tiene un plazo de recurso de 6 semanas con base en Awb 6:7"].
+
+consulta verificación es:
+    qué expediente cumple en el modelo el artículo 21 de la Participatiewet.
+
+consulta medida es:
+    qué expediente recibe en virtud del artículo 8 mediante qué artículo una reducción del qué porcentaje por ciento durante qué duración mes.
+
+consulta reducción es:
+    qué expediente recibe en virtud del artículo 43 una reducción de qué importe centésimas de céntimo de euro.
+
+consulta prestación es:
+    qué expediente recibe en virtud del artículo 43 una prestación de qué importe centésimas de céntimo de euro.
+
+consulta motivación es:
+    qué expediente debe motivarse con base en qué artículo.
+
+consulta recurso es:
+    qué expediente tiene un plazo de recurso de qué número semanas con base en qué artículo.

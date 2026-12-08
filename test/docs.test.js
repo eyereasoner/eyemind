@@ -374,14 +374,35 @@ ${query.replace('NAME', 'total')} total ${result}.`;
     assert.equal(new Set(topics.map(([title]) => slug(title))).size, topics.length);
     assert.deepEqual(contents.trim().split('\n'), ['Contents', '',
       ...topics.map(([title]) => `- [${title}](#${slug(title)})`)]);
+    // A translation family is listed once in its topic, by its original, and
+    // the last section links each family's twelve decks.
+    const families = topics.pop();
+    assert.equal(families[0], 'Logical English in twelve languages');
     const rows = topics.flatMap(([, ...lists]) => lists.flatMap((list) => list.split('\n')));
+    const versions = ['en', 'nl', ...Object.keys(leLanguages)];
+    const own = { en: 'English', nl: 'Nederlands', pt: 'Português', es: 'Español', fr: 'Français', it: 'Italiano',
+      de: 'Deutsch', sv: 'Svenska', da: 'Dansk', no: 'Norsk bokmål', el: 'Ελληνικά', pl: 'Polski' };
+    const deckUrl = (name) => `https://eyereasoner.github.io/eyemind/examples/deck/${name}`;
+    const stems = [...new Set(manifest.filter((entry) => entry.translation_of).map((entry) => entry.translation_of.slice(0, -6)))];
+    const familyRows = stems.map((stem) => {
+      const title = document(`examples/deck/${stem}-en-le.md`).match(/^# (.+)$/m)[1].replace(/ in Logical English$/, '');
+      return `- [${title}](${deckUrl(`${stem}-en-le`)}) — ${versions.slice(1).map((code) =>
+        `[${own[code]}](${deckUrl(`${stem}-${code}-le`)})`).join(' · ')}`;
+    });
     // Within a topic, the examples are sorted by title, ignoring case.
+    const byTitle = (a, b) => (a.toLowerCase() < b.toLowerCase() ? -1 : a.toLowerCase() > b.toLowerCase() ? 1 : 0);
+    const titleOf = (row) => row.match(/^- \[([^\]]+)\]/)?.[1];
+    assert.deepEqual(families.slice(1).join('\n').split('\n'), familyRows.sort((a, b) => byTitle(titleOf(a), titleOf(b))));
     for (const [title, ...lists] of topics) {
-      const titles = lists.flatMap((list) => list.split('\n')).map((row) => row.match(/^- \[([^\]]+)\]/)?.[1]).filter(Boolean);
-      const sorted = [...titles].sort((a, b) => (a.toLowerCase() < b.toLowerCase() ? -1 : a.toLowerCase() > b.toLowerCase() ? 1 : 0));
-      assert.deepEqual(titles, sorted, `examples under ${title} are not sorted by title`);
+      const titles = lists.flatMap((list) => list.split('\n')).map(titleOf).filter(Boolean);
+      assert.deepEqual(titles, [...titles].sort(byTitle), `examples under ${title} are not sorted by title`);
     }
-    const expected = manifest.map((entry) => {
+    for (const entry of manifest.filter((entry) => entry.translation_of)) {
+      const deck = document(`examples/deck/${entry.name}.md`);
+      for (const file of sourceFiles(entry)) assert.ok(deck.includes(`/examples/${file})`), file);
+      assert.ok(deck.includes(`/playground/#example=${entry.name})`), entry.name);
+    }
+    const expected = manifest.filter((entry) => !entry.translation_of).map((entry) => {
       const files = sourceFiles(entry);
       const deck = document(`examples/deck/${entry.name}.md`);
       const title = deck.match(/^# (.+)$/m)[1];

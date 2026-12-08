@@ -1,0 +1,43 @@
+% Die Grenze beträgt 200000 Eurocent. Einkommen und Zuschuss stehen in Hundertstel Eurocent im Programm, damit die Subtraktion exakt bleibt.
+% Das Urteil checked bestätigt 12345,68 Eurocent für den Testantrag und einen Zuschuss von null an der Grenze.
+
+die Zielsprache ist: prolog.
+
+die Vorlagen sind:
+    die Einkommensgrenze liegt bei *eine Zahl* Hundertstel Eurocent.
+    *ein Antrag* hat ein Einkommen von *eine Zahl* Hundertstel Eurocent.
+    *ein Antrag* erhält das Urteil *ein Urteil*.
+    *ein Antrag* erhält einen Zuschuss von *eine Zahl* Hundertstel Eurocent.
+
+die Wissensbasis enthält:
+    die Einkommensgrenze liegt bei 20000000 Hundertstel Eurocent.
+
+    ein Antrag D erhält das Urteil bewilligt
+        wenn D ein Einkommen von eine Zahl I Hundertstel Eurocent hat
+        und die Einkommensgrenze liegt bei eine Zahl G Hundertstel Eurocent
+        und I < G.
+
+    ein Antrag D erhält das Urteil abgelehnt
+        wenn D ein Einkommen von eine Zahl I Hundertstel Eurocent hat
+        und die Einkommensgrenze liegt bei eine Zahl G Hundertstel Eurocent
+        und I >= G.
+
+    ein Antrag D erhält einen Zuschuss von eine Zahl B Hundertstel Eurocent
+        wenn D ein Einkommen von eine Zahl I Hundertstel Eurocent hat
+        und die Einkommensgrenze liegt bei eine Zahl G Hundertstel Eurocent
+        und B = max(0, G - I).
+
+Szenario Testfälle ist:
+    "Testantrag" hat ein Einkommen von 18765432 Hundertstel Eurocent.
+    "Grenzfall" hat ein Einkommen von 20000000 Hundertstel Eurocent.
+
+    Urteile erwartet die Antworten ["Testantrag erhält das Urteil bewilligt",
+        "Grenzfall erhält das Urteil abgelehnt"].
+    Beträge erwartet die Antworten ["Testantrag erhält einen Zuschuss von 1234568 Hundertstel Eurocent",
+        "Grenzfall erhält einen Zuschuss von 0 Hundertstel Eurocent"].
+
+Abfrage Urteile ist:
+    welcher Antrag erhält das Urteil welches Urteil.
+
+Abfrage Beträge ist:
+    welcher Antrag erhält einen Zuschuss von welche Zahl Hundertstel Eurocent.

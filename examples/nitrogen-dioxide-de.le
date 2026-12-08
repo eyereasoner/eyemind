@@ -1,0 +1,82 @@
+% Drei fiktive Messstationen messen jede Stunde Stickstoffdioxid (NO2). Die
+% Stundenwerte stehen in RDF als SPARQL-CDT-Map von Stunde auf Wert, mit
+% null für eine Stunde ohne Messung, und die Wartungsstunden als
+% SPARQL-CDT-Liste.
+% Das Programm findet die Stunden über dem europäischen Stundengrenzwert von
+% 200 µg/m³, zählt sie je Station, gibt den höchsten Stundenwert an und
+% unterscheidet eine fehlende Messung während der Wartung von einer
+% unerklärten.
+% Zeigt SPARQL-CDT-Literale als Listen in Logischem Deutsch: eine Map als
+% Liste von [Schlüssel, Wert]-Paaren, null als den Namen null, und
+% Zugehörigkeit, Anzahl und Maximum über diese Listen.
+
+die Zielsprache ist: prolog.
+
+die Vorlagen sind:
+    *eine Station* hat die Stundenwerte *eine Tabelle*.
+    *eine Station* hat die Wartungsstunden *eine Liste*.
+    der Stundengrenzwert ist *ein Grenzwert* µg pro m3.
+    *eine Station* misst um *eine Uhrzeit* Uhr eine Konzentration von *ein Wert* µg pro m3.
+    *eine Station* überschreitet um *eine Uhrzeit* Uhr den Stundengrenzwert um *ein Wert* µg pro m3.
+    *eine Station* überschreitet den Stundengrenzwert *eine Anzahl* Mal.
+    *eine Station* misst höchstens *ein Wert* µg pro m3.
+    *eine Station* hat keine Messung um *eine Uhrzeit* Uhr wegen *ein Grund*.
+
+die Präfixe sind:
+    ex ist https://example.org/lucht/.
+
+die RDF-Eigenschaften sind:
+    *eine Station* hat die Stundenwerte *eine Tabelle* ist ex:uurwaarden.
+    *eine Station* hat die Wartungsstunden *eine Liste* ist ex:onderhoudsuren.
+
+die Wissensbasis Luftqualität enthält:
+
+% Der Stundengrenzwert für NO2 aus der Richtlinie 2008/50/EG.
+der Stundengrenzwert ist 200 µg pro m3.
+
+% Jedes Paar der Map ist eine Stunde mit ihrem Wert; null ist keine Messung.
+eine Station S misst um eine Uhrzeit T Uhr eine Konzentration von ein Wert W µg pro m3
+    wenn S hat die Stundenwerte eine Tabelle M
+    und [T, W] ist in M
+    und W ist verschieden von null.
+
+eine Station S überschreitet um eine Uhrzeit T Uhr den Stundengrenzwert um ein Überschuss E µg pro m3
+    wenn S misst um T Uhr eine Konzentration von ein Wert W µg pro m3
+    und der Stundengrenzwert ist ein Grenzwert G µg pro m3
+    und W > G
+    und E = W - G.
+
+eine Station S überschreitet den Stundengrenzwert eine Anzahl N Mal
+    wenn S hat die Stundenwerte eine Tabelle M
+    und N ist die Anzahl von jeder Uhrzeit T für die gilt dass
+        S überschreitet um T Uhr den Stundengrenzwert um ein Überschuss E µg pro m3.
+
+eine Station S misst höchstens ein Höchstwert H µg pro m3
+    wenn S hat die Stundenwerte eine Tabelle M
+    und H ist das Maximum von jedem Wert W für den gilt dass
+        S misst um eine Uhrzeit T Uhr eine Konzentration von W µg pro m3.
+
+% Eine Stunde ohne Messung während der Wartung ist erklärt.
+eine Station S hat keine Messung um eine Uhrzeit T Uhr wegen "Wartung"
+    wenn S hat die Stundenwerte eine Tabelle M
+    und [T, null] ist in M
+    und S hat die Wartungsstunden eine Liste L
+    und T ist in L.
+
+eine Station S hat keine Messung um eine Uhrzeit T Uhr wegen "unbekannt"
+    wenn S hat die Stundenwerte eine Tabelle M
+    und [T, null] ist in M
+    und S hat die Wartungsstunden eine Liste L
+    und es ist nicht der Fall dass T ist in L.
+
+Abfrage Überschreitungen ist:
+    welche Station überschreitet um welche Uhrzeit Uhr den Stundengrenzwert um welcher Überschuss µg pro m3.
+
+Abfrage Anzahlen ist:
+    welche Station überschreitet den Stundengrenzwert welche Anzahl Mal.
+
+Abfrage Höchstwerte ist:
+    welche Station misst höchstens welcher Wert µg pro m3.
+
+Abfrage fehlend ist:
+    welche Station hat keine Messung um welche Uhrzeit Uhr wegen welcher Grund.

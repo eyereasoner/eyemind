@@ -1,0 +1,16 @@
+// Answers: each instance of a query() that holds.
+struct('le:answer', 'fundamentos', 'solicitudes ficticias', 'solicitud-Ada', 'Ada', 'mayor-de-65', 'fecha-de-nacimiento')
+struct('le:answer', 'fundamentos', 'solicitudes ficticias', 'solicitud-Ada', 'Ada', 'ingresos-bajo-límite', 'dato-de-ingresos')
+struct('le:answer', 'fundamentos', 'solicitudes ficticias', 'solicitud-Bo', 'Bo', 'mayor-de-65', 'confirmación-de-prueba')
+struct('le:answer', 'fundamentos', 'solicitudes ficticias', 'solicitud-Bo', 'Bo', 'ingresos-bajo-límite', 'confirmación-de-prueba')
+struct('le:answer', 'tarjeta de descuento', 'solicitudes ficticias', 'solicitud-Ada', 'Ada')
+struct('le:answer', 'tarjeta de descuento', 'solicitudes ficticias', 'solicitud-Bo', 'Bo')
+
+// Certificate: the derived facts and every answer of each call the questions make.
+called(struct('le:answer', 'fundamentos', A, B, C, D, E), [struct('le:answer', 'fundamentos', 'solicitudes ficticias', 'solicitud-Ada', 'Ada', 'mayor-de-65', 'fecha-de-nacimiento'), struct('le:answer', 'fundamentos', 'solicitudes ficticias', 'solicitud-Ada', 'Ada', 'ingresos-bajo-límite', 'dato-de-ingresos'), struct('le:answer', 'fundamentos', 'solicitudes ficticias', 'solicitud-Bo', 'Bo', 'mayor-de-65', 'confirmación-de-prueba'), struct('le:answer', 'fundamentos', 'solicitudes ficticias', 'solicitud-Bo', 'Bo', 'ingresos-bajo-límite', 'confirmación-de-prueba')])
+called(de_demuestra_mediante('solicitudes ficticias', F, G, H, I), [de_demuestra_mediante('solicitudes ficticias', 'solicitud-Ada', 'Ada', 'mayor-de-65', 'fecha-de-nacimiento'), de_demuestra_mediante('solicitudes ficticias', 'solicitud-Ada', 'Ada', 'ingresos-bajo-límite', 'dato-de-ingresos'), de_demuestra_mediante('solicitudes ficticias', 'solicitud-Bo', 'Bo', 'mayor-de-65', 'confirmación-de-prueba'), de_demuestra_mediante('solicitudes ficticias', 'solicitud-Bo', 'Bo', 'ingresos-bajo-límite', 'confirmación-de-prueba')])
+called(struct('le:answer', 'tarjeta de descuento', J, K, L), [struct('le:answer', 'tarjeta de descuento', 'solicitudes ficticias', 'solicitud-Ada', 'Ada'), struct('le:answer', 'tarjeta de descuento', 'solicitudes ficticias', 'solicitud-Bo', 'Bo')])
+called(de_cumple_las_condiciones_de_la_tarjeta_de_descuento('solicitudes ficticias', M, N), [de_cumple_las_condiciones_de_la_tarjeta_de_descuento('solicitudes ficticias', 'solicitud-Ada', 'Ada'), de_cumple_las_condiciones_de_la_tarjeta_de_descuento('solicitudes ficticias', 'solicitud-Bo', 'Bo')])
+called(de_demuestra_mediante('solicitudes ficticias', O, P, 'mayor-de-65', Q), [de_demuestra_mediante('solicitudes ficticias', 'solicitud-Ada', 'Ada', 'mayor-de-65', 'fecha-de-nacimiento'), de_demuestra_mediante('solicitudes ficticias', 'solicitud-Bo', 'Bo', 'mayor-de-65', 'confirmación-de-prueba')])
+called(de_demuestra_mediante('solicitudes ficticias', 'solicitud-Ada', 'Ada', 'ingresos-bajo-límite', R), [de_demuestra_mediante('solicitudes ficticias', 'solicitud-Ada', 'Ada', 'ingresos-bajo-límite', 'dato-de-ingresos')])
+called(de_demuestra_mediante('solicitudes ficticias', 'solicitud-Bo', 'Bo', 'ingresos-bajo-límite', R), [de_demuestra_mediante('solicitudes ficticias', 'solicitud-Bo', 'Bo', 'ingresos-bajo-límite', 'confirmación-de-prueba')])

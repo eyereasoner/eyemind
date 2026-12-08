@@ -1,0 +1,45 @@
+% spørring registerstatus i scenario åpne-felter
+åpen-sak har for vedtak registerstatusen fraværende.
+åpen-sak har for partnerkode registerstatusen kjent.
+åpen-sak har for husleie registerstatusen ukjent.
+åpen-sak har for partnerhusleie registerstatusen ukjent.
+
+% spørring verdier i scenario åpne-felter
+åpen-sak får for høy-og-usann verdien usann.
+åpen-sak får for høy-eller-sann verdien sann.
+
+% spørring manglende i scenario åpne-felter
+åpen-sak mangler for lister-like opplysningen husleie.
+åpen-sak mangler for liste-i-lister opplysningen husleie.
+åpen-sak mangler for mengder-like opplysningen husleie.
+åpen-sak mangler for husleie-høy opplysningen husleie.
+åpen-sak mangler for forhøyet-husleie opplysningen husleie.
+åpen-sak mangler for ikke-høy opplysningen husleie.
+åpen-sak mangler for husleieklasse opplysningen husleie.
+åpen-sak mangler for husleie-lik-partner opplysningen husleie.
+åpen-sak mangler for husleie-lik-partner opplysningen partnerhusleie.
+åpen-sak mangler for høy-og-kjent opplysningen husleie.
+åpen-sak mangler for høy-eller-ukjent opplysningen husleie.
+
+% spørring registerstatus i scenario utfylte-felter
+utfylt-sak har for vedtak registerstatusen fraværende.
+utfylt-sak har for husleie registerstatusen kjent.
+utfylt-sak har for partnerhusleie registerstatusen kjent.
+utfylt-sak har for partnerkode registerstatusen kjent.
+
+% spørring verdier i scenario utfylte-felter
+utfylt-sak får for husleie-høy verdien sann.
+utfylt-sak får for forhøyet-husleie verdien 750.
+utfylt-sak får for ikke-høy verdien usann.
+utfylt-sak får for husleieklasse verdien høy.
+utfylt-sak får for høy-og-usann verdien usann.
+utfylt-sak får for høy-eller-sann verdien sann.
+utfylt-sak får for høy-og-kjent verdien sann.
+utfylt-sak får for høy-eller-ukjent verdien sann.
+utfylt-sak får for husleie-lik-partner verdien sann.
+utfylt-sak får for lister-like verdien usann.
+utfylt-sak får for liste-i-lister verdien usann.
+utfylt-sak får for mengder-like verdien usann.
+
+% spørring manglende i scenario utfylte-felter
+% ingen svar

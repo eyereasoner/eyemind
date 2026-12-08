@@ -1,0 +1,56 @@
+% Een toestand geeft de oever van de boer, de wolf, de geit en de kool. De boot neemt maximaal één lading mee. Zonder boer mag de geit bij geen van beide andere ladingen achterblijven.
+% Het oordeel checked bevestigt twee plannen met zeven overtochten. In beide gaat de geit als eerste en als laatste mee.
+% Propositiones ad acuendos iuvenes, 18.
+
+de doeltaal is: prolog.
+
+de sjablonen zijn:
+    *een oever* ligt tegenover *een oever*.
+    *een toestand* is veilig.
+    *een toestand* gaat over in *een toestand* met lading *een lading*.
+    *een plan* brengt iedereen van *een toestand* naar de linkeroever in hoogstens *een getal* overtochten.
+
+de kennisbank bevat:
+    rechts ligt tegenover links.
+    links ligt tegenover rechts.
+
+    S is veilig
+        als S = [F, W, G, C]
+        en F = G
+            of W != G
+                en G != C.
+
+    S gaat over in T met lading niets
+        als S = [F, W, G, C]
+        en F ligt tegenover B
+        en T = [B, W, G, C].
+
+    S gaat over in T met lading wolf
+        als S = [F, F, G, C]
+        en F ligt tegenover B
+        en T = [B, B, G, C].
+
+    S gaat over in T met lading geit
+        als S = [F, W, F, C]
+        en F ligt tegenover B
+        en T = [B, W, B, C].
+
+    S gaat over in T met lading kool
+        als S = [F, W, G, F]
+        en F ligt tegenover B
+        en T = [B, W, G, B].
+
+    P brengt iedereen van S naar de linkeroever in hoogstens N overtochten
+        als S = [links, links, links, links]
+        en P = [].
+
+    P brengt iedereen van S naar de linkeroever in hoogstens N overtochten
+        als N > 0
+        en S gaat over in T met lading A
+        en T is veilig
+        en M = N - 1
+        en R brengt iedereen van T naar de linkeroever in hoogstens M overtochten
+        en P heeft A als eerste element en R als rest.
+
+vraag plannen is:
+    welk plan brengt iedereen van [rechts, rechts, rechts, rechts] naar de linkeroever in hoogstens 7 overtochten.

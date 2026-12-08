@@ -1,0 +1,93 @@
+% Tre fascicoli di mobilità fittizi contengono punteggi per voce.
+% La dimostrazione valuta ogni fascicolo per un posto auto riservato e una
+% Carta europea della disabilità. Le stesse regole usano le soglie di ogni prestazione.
+
+il linguaggio obiettivo è: prolog.
+
+i modelli sono:
+    *un fascicolo* è valutato,
+    *un fascicolo* ha per *una voce* un punteggio di *un punteggio*,
+    *una prestazione* ha criteri dimostrativi,
+    *una prestazione* richiede per *una voce* almeno *una soglia* punti,
+    *un fascicolo* è privo per *una prestazione* del punteggio per *una voce*,
+    *un fascicolo* resta sotto un punteggio richiesto per *una prestazione*,
+    *un fascicolo* riceve per *una prestazione* il giudizio *un giudizio*.
+
+la base di conoscenza mobilità include:
+
+% Le soglie sono dati dimostrativi fittizi. Ogni prestazione ha i propri requisiti.
+posto auto riservato richiede per distanza di cammino almeno 3 punti.
+posto auto riservato richiede per spostamento autonomo almeno 2 punti.
+
+"Carta europea della disabilità" richiede per spostamento autonomo almeno 2 punti.
+"Carta europea della disabilità" richiede per uso dei trasporti almeno 2 punti.
+
+una prestazione ha criteri dimostrativi
+    se la prestazione richiede per una voce almeno una soglia punti.
+
+% Solo i punteggi mancanti per le voci richieste rendono incompleto un fascicolo.
+un fascicolo è privo per una prestazione del punteggio per una voce
+    se il fascicolo è valutato
+    e la prestazione richiede per la voce almeno una soglia punti
+    e non è il caso che
+        il fascicolo ha per la voce un punteggio di un punteggio.
+
+un fascicolo resta sotto un punteggio richiesto per una prestazione
+    se il fascicolo è valutato
+    e la prestazione richiede per una voce almeno una soglia punti
+    e il fascicolo ha per la voce un punteggio di un punteggio
+    e il punteggio < la soglia.
+
+% Un fascicolo incompleto riceve prima lo stato incompleto.
+un fascicolo riceve per una prestazione il giudizio incompleto
+    se il fascicolo è privo per la prestazione del punteggio per una voce.
+
+un fascicolo riceve per una prestazione il giudizio "non idoneo"
+    se il fascicolo resta sotto un punteggio richiesto per la prestazione
+    e non è il caso che
+        il fascicolo è privo per la prestazione del punteggio per una voce.
+
+un fascicolo riceve per una prestazione il giudizio idoneo
+    se il fascicolo è valutato
+    e la prestazione ha criteri dimostrativi
+    e non è il caso che
+        il fascicolo è privo per la prestazione del punteggio per una voce
+    e non è il caso che
+        il fascicolo resta sotto un punteggio richiesto per la prestazione.
+
+scenario dossier-Zoë è:
+    dossier-Zoë è valutato.
+    dossier-Zoë ha per distanza di cammino un punteggio di 3.
+    dossier-Zoë ha per spostamento autonomo un punteggio di 2.
+    dossier-Zoë ha per uso dei trasporti un punteggio di 1.
+    valutazione attende risposte [
+        "dossier-Zoë riceve per posto auto riservato il giudizio idoneo",
+        "dossier-Zoë riceve per Carta europea della disabilità il giudizio non idoneo"].
+
+scenario dossier-Milan è:
+    dossier-Milan è valutato.
+    dossier-Milan ha per distanza di cammino un punteggio di 4.
+    dossier-Milan ha per spostamento autonomo un punteggio di 3.
+    valutazione attende risposte [
+        "dossier-Milan riceve per posto auto riservato il giudizio idoneo",
+        "dossier-Milan riceve per Carta europea della disabilità il giudizio incompleto"].
+    punteggi-mancanti attende risposte [
+        "dossier-Milan è privo per Carta europea della disabilità del punteggio per uso dei trasporti"].
+
+scenario dossier-Samira è:
+    dossier-Samira è valutato.
+    dossier-Samira ha per distanza di cammino un punteggio di 1.
+    dossier-Samira ha per spostamento autonomo un punteggio di 2.
+    dossier-Samira ha per uso dei trasporti un punteggio di 3.
+    valutazione attende risposte [
+        "dossier-Samira riceve per posto auto riservato il giudizio non idoneo",
+        "dossier-Samira riceve per Carta europea della disabilità il giudizio idoneo"].
+
+interrogazione punteggi è:
+    quale fascicolo ha per quale voce un punteggio di quale punteggio.
+
+interrogazione valutazione è:
+    quale fascicolo riceve per quale prestazione il giudizio quale giudizio.
+
+interrogazione punteggi-mancanti è:
+    quale fascicolo è privo per quale prestazione del punteggio per quale voce.

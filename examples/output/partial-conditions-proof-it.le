@@ -1,0 +1,9 @@
+% interrogazione fondamenti nello scenario domande fittizie
+domanda-Ada di Ada dimostra più-di-65 tramite data-di-nascita.
+domanda-Ada di Ada dimostra reddito-sotto-limite tramite dato-di-reddito.
+domanda-Bo di Bo dimostra più-di-65 tramite conferma-di-prova.
+domanda-Bo di Bo dimostra reddito-sotto-limite tramite conferma-di-prova.
+
+% interrogazione carta sconto nello scenario domande fittizie
+domanda-Ada di Ada soddisfa le condizioni della carta sconto.
+domanda-Bo di Bo soddisfa le condizioni della carta sconto.

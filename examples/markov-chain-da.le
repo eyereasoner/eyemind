@@ -1,0 +1,70 @@
+% Startvægtene er 60, 30 og 10 af 100. Ved hvert trin ganges vægtene med matricen. En gyldig række indeholder ikke-negative værdier med summen 100.
+% Resultatet checked bekræfter de tre opdateringer for den gyldige matrix. Med en ufuldstændig række fås kun startfordelingen.
+% Andrei Markov (1913)
+
+målsproget er: prolog.
+
+skabelonerne er:
+    *en tilstand* har overgangsprocenterne *en række*.
+    *en tilstand* har den gyldige række *en række*.
+    *et trin* er et trin der vises.
+    fordelingen ved trin *et trin* er *en liste* af *en sum*.
+    ved trin *et trin* er vægtene *en liste* af *en sum*.
+
+vidensbasen indeholder:
+    fordelingen ved trin 0 er [60, 30, 10] af 100.
+    0 er et trin der vises.
+    1 er et trin der vises.
+    2 er et trin der vises.
+    3 er et trin der vises.
+
+    Q har den gyldige række [A, B, C]
+        hvis Q har overgangsprocenterne [A, B, C]
+        og A >= 0
+        og B >= 0
+        og C >= 0
+        og A + B + C = 100.
+
+    fordelingen ved trin N er [X, Y, Z] af D
+        hvis N > 0
+        og alpha har den gyldige række [A, B, C]
+        og beta har den gyldige række [E, F, G]
+        og gamma har den gyldige række [H, I, J]
+        og M = N - 1
+        og fordelingen ved trin M er [U, V, W] af T
+        og X = U * A + V * E + W * H
+        og Y = U * B + V * F + W * I
+        og Z = U * C + V * G + W * J
+        og D = T * 100.
+
+    ved trin N er vægtene L af D
+        hvis N er et trin der vises
+        og fordelingen ved trin N er L af D.
+
+scenarie gyldig-matrix er:
+    alpha har overgangsprocenterne [80, 15, 5].
+    beta har overgangsprocenterne [10, 70, 20].
+    gamma har overgangsprocenterne [25, 25, 50].
+
+    rækker forventer svarene ["alpha har den gyldige række [80, 15, 5]",
+        "beta har den gyldige række [10, 70, 20]",
+        "gamma har den gyldige række [25, 25, 50]"].
+    trin forventer svarene ["ved trin 0 er vægtene [60, 30, 10] af 100",
+        "ved trin 1 er vægtene [5350, 3250, 1400] af 10000",
+        "ved trin 2 er vægtene [495500, 342750, 161750] af 1000000",
+        "ved trin 3 er vægtene [47111250, 35468750, 17420000] af 100000000"].
+
+scenarie ufuldstændig-række er:
+    alpha har overgangsprocenterne [80, 15, 5].
+    beta har overgangsprocenterne [10, 70, 19].
+    gamma har overgangsprocenterne [25, 25, 50].
+
+    rækker forventer svarene ["alpha har den gyldige række [80, 15, 5]",
+        "gamma har den gyldige række [25, 25, 50]"].
+    trin forventer svarene ["ved trin 0 er vægtene [60, 30, 10] af 100"].
+
+forespørgsel rækker er:
+    hvilken tilstand har den gyldige række hvilken række.
+
+forespørgsel trin er:
+    ved trin hvilket trin er vægtene hvilken liste af hvilken sum.

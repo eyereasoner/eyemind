@@ -1,0 +1,56 @@
+% Ett tillstånd anger varje resenärs strand. Båten tar högst en last utöver bonden. Utan bonden måste geten hållas åtskild från vargen och kålen.
+% Utlåtandet checked bekräftar två planer med sju överfarter. Geten följer med först och sist i båda.
+% Propositiones ad acuendos iuvenes, 18.
+
+målspråket är: prolog.
+
+mallarna är:
+    *en strand* ligger mitt emot *en strand*.
+    *ett tillstånd* är säkert.
+    *ett tillstånd* övergår till *ett tillstånd* med lasten *en last*.
+    *en plan* tar alla från *ett tillstånd* till vänstra stranden på högst *ett tal* överfarter.
+
+kunskapsbasen innehåller:
+    höger ligger mitt emot vänster.
+    vänster ligger mitt emot höger.
+
+    S är säkert
+        om S = [F, W, G, C]
+        och F = G
+            eller W != G
+                och G != C.
+
+    S övergår till T med lasten inget
+        om S = [F, W, G, C]
+        och F ligger mitt emot B
+        och T = [B, W, G, C].
+
+    S övergår till T med lasten varg
+        om S = [F, F, G, C]
+        och F ligger mitt emot B
+        och T = [B, B, G, C].
+
+    S övergår till T med lasten get
+        om S = [F, W, F, C]
+        och F ligger mitt emot B
+        och T = [B, W, B, C].
+
+    S övergår till T med lasten kål
+        om S = [F, W, G, F]
+        och F ligger mitt emot B
+        och T = [B, W, G, B].
+
+    P tar alla från S till vänstra stranden på högst N överfarter
+        om S = [vänster, vänster, vänster, vänster]
+        och P = [].
+
+    P tar alla från S till vänstra stranden på högst N överfarter
+        om N > 0
+        och S övergår till T med lasten A
+        och T är säkert
+        och M = N - 1
+        och R tar alla från T till vänstra stranden på högst M överfarter
+        och P har A som första element och R som resten.
+
+fråga planer är:
+    vilken plan tar alla från [höger, höger, höger, höger] till vänstra stranden på högst 7 överfarter.

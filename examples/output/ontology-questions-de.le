@@ -1,0 +1,7 @@
+% Abfrage Fragen im Szenario Forschungskatalog
+die Ontologie schlägt die Frage [Instanzen von, ex:Study] mit der Antwortform Individuen vor.
+die Ontologie schlägt die Frage [Instanzen von, ex:Replication] mit der Antwortform Individuen vor.
+die Ontologie schlägt die Frage [Instanzen von, ex:Dataset] mit der Antwortform Individuen vor.
+die Ontologie schlägt die Frage [unterscheiden, ex:Replication, ex:Study] mit der Antwortform Definition vor.
+die Ontologie schlägt die Frage [verbundene Paare, ex:Study, ex:uses, ex:Dataset] mit der Antwortform Paare vor.
+die Ontologie schlägt die Frage [inverse Verbindungen, ex:uses, ex:usedBy] mit der Antwortform passende Paare vor.

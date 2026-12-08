@@ -1,0 +1,45 @@
+% forespørgsel registerstatus i scenariet åbne-felter
+åben-sag har for afgørelse registerstatussen fraværende.
+åben-sag har for partnerkode registerstatussen kendt.
+åben-sag har for husleje registerstatussen ukendt.
+åben-sag har for partnerhusleje registerstatussen ukendt.
+
+% forespørgsel værdier i scenariet åbne-felter
+åben-sag får for høj-og-falsk værdien falsk.
+åben-sag får for høj-eller-sand værdien sand.
+
+% forespørgsel manglende i scenariet åbne-felter
+åben-sag mangler for lister-ens oplysningen husleje.
+åben-sag mangler for liste-i-lister oplysningen husleje.
+åben-sag mangler for mængder-ens oplysningen husleje.
+åben-sag mangler for husleje-høj oplysningen husleje.
+åben-sag mangler for forhøjet-husleje oplysningen husleje.
+åben-sag mangler for ikke-høj oplysningen husleje.
+åben-sag mangler for huslejeklasse oplysningen husleje.
+åben-sag mangler for husleje-lig-partner oplysningen husleje.
+åben-sag mangler for husleje-lig-partner oplysningen partnerhusleje.
+åben-sag mangler for høj-og-kendt oplysningen husleje.
+åben-sag mangler for høj-eller-ukendt oplysningen husleje.
+
+% forespørgsel registerstatus i scenariet udfyldte-felter
+udfyldt-sag har for afgørelse registerstatussen fraværende.
+udfyldt-sag har for husleje registerstatussen kendt.
+udfyldt-sag har for partnerhusleje registerstatussen kendt.
+udfyldt-sag har for partnerkode registerstatussen kendt.
+
+% forespørgsel værdier i scenariet udfyldte-felter
+udfyldt-sag får for husleje-høj værdien sand.
+udfyldt-sag får for forhøjet-husleje værdien 750.
+udfyldt-sag får for ikke-høj værdien falsk.
+udfyldt-sag får for huslejeklasse værdien høj.
+udfyldt-sag får for høj-og-falsk værdien falsk.
+udfyldt-sag får for høj-eller-sand værdien sand.
+udfyldt-sag får for høj-og-kendt værdien sand.
+udfyldt-sag får for høj-eller-ukendt værdien sand.
+udfyldt-sag får for husleje-lig-partner værdien sand.
+udfyldt-sag får for lister-ens værdien falsk.
+udfyldt-sag får for liste-i-lister værdien falsk.
+udfyldt-sag får for mængder-ens værdien falsk.
+
+% forespørgsel manglende i scenariet udfyldte-felter
+% ingen svar

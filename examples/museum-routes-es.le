@@ -1,0 +1,58 @@
+% El patio y la galería llevan a la sala oeste. También se puede ir del patio a la sala este y de la galería al atrio.
+% El veredicto checked confirma el acceso si las tres salas tienen puertas abiertas. Con la puerta del atrio cerrada se pierde la garantía.
+% Gerhard Gentzen (1935)
+
+el lenguaje objetivo es: prolog.
+
+las plantillas son:
+    *un visitante* tiene pase de día.
+    *un lugar* está abierto.
+    *un lugar* tiene una puerta abierta a la exposición.
+    *un lugar* lleva a *un lugar* o a *un lugar*.
+    *un lugar* da acceso a la exposición.
+    *un visitante* tiene acceso garantizado a la exposición.
+
+la base de conocimiento incluye:
+    alex tiene pase de día.
+    entrada está abierto.
+    patio está abierto.
+    galería está abierto.
+    sala este tiene una puerta abierta a la exposición.
+    sala oeste tiene una puerta abierta a la exposición.
+
+    entrada lleva a patio o a galería
+        si entrada está abierto.
+
+    patio lleva a sala este o a sala oeste
+        si patio está abierto.
+
+    galería lleva a sala oeste o a atrio
+        si galería está abierto.
+
+    un lugar X da acceso a la exposición
+        si X tiene una puerta abierta a la exposición.
+
+    un lugar X da acceso a la exposición
+        si X lleva a un lugar Y o a un lugar Z
+        y Y da acceso a la exposición
+        y Z da acceso a la exposición.
+
+    un visitante V tiene acceso garantizado a la exposición
+        si V tiene pase de día
+        y entrada da acceso a la exposición.
+
+escenario puertas abiertas es:
+    atrio tiene una puerta abierta a la exposición.
+
+    acceso espera respuestas ["alex tiene acceso garantizado a la exposición"].
+
+escenario atrio cerrado es:
+
+
+    acceso espera respuestas [].
+
+consulta recorridos es:
+    qué lugar X lleva a qué lugar Y o a qué lugar Z.
+
+consulta acceso es:
+    alex tiene acceso garantizado a la exposición.

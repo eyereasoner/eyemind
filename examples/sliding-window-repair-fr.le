@@ -1,0 +1,85 @@
+% Une fenêtre conserve trois messages. Tous les états de priorité maximale restent candidats. Une égalité laisse le résultat indéterminé.
+% Le verdict checked confirme l’égalité dans la fenêtre 4, la porte fermée à partir de la fenêtre 5 et la sortie de la lecture ouverte dans la fenêtre 6.
+
+la langue cible est: prolog.
+
+les modèles sont:
+    *un nombre* est un point de contrôle.
+    le message *un nombre* indique *un état* avec priorité *un nombre*.
+    la fenêtre *un nombre* contient le message *un nombre*.
+    la fenêtre *un nombre* marque le message *un nombre* comme *un changement*.
+    la fenêtre *un nombre* a des lectures contradictoires.
+    la fenêtre *un nombre* favorise *un état*.
+    la fenêtre *un nombre* a pour verdict *un verdict*.
+
+la base de connaissances comprend:
+    la fenêtre W contient le message M
+        si W est un point de contrôle
+        et le message M indique un état S avec priorité un nombre K
+        et M <= W
+        et M > W - 3.
+
+    la fenêtre W marque le message M comme "entré"
+        si la fenêtre W contient le message M
+        et V = W - 1
+        et V est un point de contrôle
+        et il n'est pas vrai que la fenêtre V contient le message M.
+
+    la fenêtre W marque le message M comme "expiré"
+        si W est un point de contrôle
+        et V = W - 1
+        et la fenêtre V contient le message M
+        et il n'est pas vrai que la fenêtre W contient le message M.
+
+    la fenêtre W a des lectures contradictoires
+        si la fenêtre W contient le message M
+        et le message M indique "ouverte" avec priorité P
+        et la fenêtre W contient le message N
+        et le message N indique "fermée" avec priorité Q.
+
+    la fenêtre W favorise S
+        si W est un point de contrôle
+        et P est le maximum de chaque priorité K telle que
+            la fenêtre W contient le message un nombre B
+            et le message B indique un état T avec priorité K
+        et la fenêtre W contient le message M
+        et le message M indique S avec priorité P.
+
+    la fenêtre W a pour verdict S
+        si la fenêtre W favorise S
+        et il n'est pas vrai que
+            la fenêtre W favorise un état T
+            et T != S.
+
+    la fenêtre W a pour verdict "indéterminé"
+        si la fenêtre W favorise "ouverte"
+        et la fenêtre W favorise "fermée".
+
+scénario journal de porte est:
+    4 est un point de contrôle.
+    5 est un point de contrôle.
+    6 est un point de contrôle.
+    le message 2 indique "fermée" avec priorité 1.
+    le message 3 indique "ouverte" avec priorité 1.
+    le message 4 indique "fermée" avec priorité 1.
+    le message 5 indique "fermée" avec priorité 3.
+    le message 6 indique "fermée" avec priorité 1.
+
+    changements attend les réponses ["la fenêtre 5 marque le message 5 comme entré",
+        "la fenêtre 5 marque le message 2 comme expiré",
+        "la fenêtre 6 marque le message 6 comme entré",
+        "la fenêtre 6 marque le message 3 comme expiré"].
+    conflits attend les réponses ["la fenêtre 4 a des lectures contradictoires",
+        "la fenêtre 5 a des lectures contradictoires"].
+    verdicts attend les réponses ["la fenêtre 4 a pour verdict indéterminé",
+        "la fenêtre 5 a pour verdict fermée",
+        "la fenêtre 6 a pour verdict fermée"].
+
+requête changements est:
+    la fenêtre quel nombre W marque le message quel nombre M comme quel changement.
+
+requête conflits est:
+    la fenêtre quel nombre a des lectures contradictoires.
+
+requête verdicts est:
+    la fenêtre quel nombre a pour verdict quel verdict.

@@ -23,11 +23,13 @@ function exampleCatalog(base) {
       `<h2 id="${title.toLowerCase().replace(/[^a-z ]/g, '').replaceAll(' ', '-')}">${title}</h2>`)
     .replace(/(?:^- .+\n)+/gm, (list) => {
       const rows = list.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
-        .replace(/^- \[([^\]]+)\]\(([^)]+)\)(.*)$/gm, '<li><a href="$2">$1</a>$3</li>');
+        .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>')
+        .replace(/^- (.+)$/gm, '<li>$1</li>');
       return `<ul>${rows}</ul>`;
     });
   return `<!doctype html><meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="${new URL('../assets/docs.css', base)}">
+    <script defer src="${new URL('../assets/examples.js', base)}"></script>
     <main class="documentation"><article>${content}</article></main>`;
 }
 
@@ -148,15 +150,49 @@ export const tests = [
       await p.open(base, width, mobile);
       const { frameTree } = await command('Page.getFrameTree');
       await command('Page.setDocumentContent', { frameId: frameTree.frame.id, html: exampleCatalog(base) });
-      await p.until('document.styleSheets.length === 1', 'the examples stylesheet');
-      assert.equal(await evaluate("document.querySelectorAll('article a[href*=\"/examples/deck/\"]').length"), manifest.length);
+      await p.until("document.styleSheets.length === 1 && !!document.querySelector('.catalog-filter input')", 'the examples controls');
       const topic = 'policy-rights-and-privacy';
       await evaluate(`document.querySelector('article a[href="#${topic}"]').click()`);
       await p.until(`(() => {
         const heading = document.getElementById('${topic}').getBoundingClientRect();
         return location.hash === '#${topic}' && heading.top >= 0 && heading.bottom <= innerHeight;
       })()`, 'the topic from the contents');
+      await evaluate(`(() => {
+        const search = document.querySelector('.catalog-filter input');
+        search.value = 'unknown facts';
+        search.dispatchEvent(new Event('input'));
+        const language = document.querySelector('.catalog-filter select');
+        language.value = 'pl';
+        language.dispatchEvent(new Event('change'));
+      })()`);
+      assert.equal(await evaluate("document.querySelector('a[href$=\"/unknown-facts-pl-le\"]').closest('li').hidden"), false);
+      assert.equal(await evaluate("document.querySelector('a[href$=\"/socrates-pl-le\"]').closest('li').hidden"), true);
+      assert.equal(await evaluate("document.getElementById('mathematics-and-computing').hidden"), true);
+      await evaluate(`(() => {
+        const search = document.querySelector('.catalog-filter input');
+        search.value = 'no such example';
+        search.dispatchEvent(new Event('input'));
+      })()`);
+      assert.equal(await evaluate("document.querySelector('[role=status]').textContent"), 'No examples match your search.');
       assert.ok(await evaluate('document.documentElement.scrollWidth <= innerWidth'));
+    }
+  }],
+  ['the playground filters examples by topic and language without replacing loaded input', async (page, base) => {
+    const p = driver(page);
+    for (const [width, mobile] of [[1280, false], [390, true]]) {
+      await p.open(`${base}#example=socrates`, width, mobile);
+      await p.type('example-search', 'unknown facts');
+      await p.select('example-format', 'Logiczny Polski');
+      assert.deepEqual(await page.evaluate("[...document.getElementById('examples').options].map(option => option.value)"),
+        ['', 'unknown-facts-pl-le']);
+      assert.equal(await page.evaluate("document.getElementById('input-source').textContent"), 'examples/socrates.js');
+      await p.select('examples', 'unknown-facts-pl-le');
+      await p.until("document.getElementById('input-source').textContent === 'examples/unknown-facts-pl.le'", 'the chosen Polish example');
+      await p.type('example-search', 'no such example');
+      assert.equal(await page.evaluate("document.getElementById('example-matches').textContent"), 'No examples match.');
+      await p.type('example-search', '');
+      assert.equal(await page.evaluate("document.getElementById('examples').value"), 'unknown-facts-pl-le');
+      assert.ok(await page.evaluate('document.documentElement.scrollWidth <= innerWidth'));
     }
   }],
   ['the catalog loads and socrates runs, answers a goal and checks its proof', async (page, base) => {
@@ -170,6 +206,17 @@ export const tests = [
     assert.equal(await page.evaluate("document.getElementById('examples').value"), 'socrates');
     assert.deepEqual(await page.evaluate("[...document.getElementById('examples').options].map(option => option.value).filter(Boolean).sort()"),
       manifest.map((entry) => entry.name).sort());
+    // The examples are grouped by input language, Logic Script first, with
+    // each Logical English language in a group of its own.
+    const groups = await page.evaluate(`Object.fromEntries([...document.querySelectorAll('#examples optgroup')]
+      .map((group) => [group.label, [...group.children].map((option) => option.value)]))`);
+    assert.equal(Object.keys(groups)[0], 'Logic Script');
+    assert.ok(groups['Logic Script'].includes('socrates'));
+    assert.ok(groups['Logical English'].includes('socrates-en-le'));
+    assert.ok(groups['Logisch Nederlands'].includes('socrates-nl-le'));
+    assert.ok(groups['Λογικά Ελληνικά'].includes('socrates-el-le'));
+    assert.ok(groups.Prolog.includes('socrates-pl') && !groups.Prolog.includes('socrates-pl-le'));
+    assert.ok(groups['SPARQL 1.2 RL'].includes('socrates-srl'));
     await p.run();
     assert.match(await p.status(), /^Done · exit 0/);
     assert.equal(await p.output(), socrates);
@@ -481,7 +528,7 @@ vraag scores is:
 
   ['Logical English examples download LE conclusions and keep JavaScript proofs', async (page, base) => {
     const p = driver(page);
-    for (const name of ['socrates-en-le', 'british-citizenship-en-le', 'breach-notification-en-le', 'shortest-path-en-le', 'river-crossing-en-le']) {
+    for (const name of ['socrates-en-le', 'british-citizenship-en-le', 'unknown-facts-en-le', 'shortest-path-en-le', 'river-crossing-en-le']) {
       await p.open(`${base}#example=${name}`);
       await p.run();
       assert.match(await p.status(), /^Done · exit 0/);
@@ -613,19 +660,21 @@ vraag scores is:
     }
   }],
 
-  ['shared example links resolve old names and language-coded sources', async (page, base) => {
+  ['shared example links resolve catalog entries and language-coded sources', async (page, base) => {
     const p = driver(page);
     for (const [link, name] of [
       ['family', 'family-n3'], ['orders', 'orders-srl'], ['socrates', 'socrates'],
-      ['socrate-est-mortel-le', 'socrates-fr-le'], ['socrates-pl.le', 'socrates-pl-le'],
-      ['socrates-pl', 'socrates-pl'], ['complex', 'complex-en-le'],
+      ['socrates-fr-le', 'socrates-fr-le'], ['socrates-pl.le', 'socrates-pl-le'],
+      ['socrates-pl', 'socrates-pl'], ['molar-mass-en-le', 'molar-mass-en-le'],
     ]) {
       await p.open(`${base}#example=${link}`);
       assert.equal(await page.evaluate("document.getElementById('examples').value"), name, link);
     }
     await p.run();
     assert.match(await p.status(), /^Done · exit 0/);
-    assert.match(await p.output(), /^the computation of multiply\(\[0, 1\], \[0, 1\]\) gives \[-1, 0\]\.$/m);
+    assert.match(await p.output(), /^the molar mass of water is 18015 mg per mole\.$/m);
+    await p.open(`${base}#example=molar-mass-le`);
+    assert.match(await p.status(), /Unknown bundled example/);
   }],
 
   ['SRL decimal arithmetic and execution functions work with saved proofs', async (page, base) => {

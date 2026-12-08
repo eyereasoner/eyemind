@@ -1,0 +1,29 @@
+% zapytanie stopnie w scenariuszu sześć wierzchołków
+v1 ma stopień 4.
+v2 ma stopień 4.
+v3 ma stopień 4.
+v4 ma stopień 4.
+v5 ma stopień 2.
+v6 ma stopień 4.
+
+% zapytanie cykle w scenariuszu sześć wierzchołków
+graf otrzymuje werdykt istnieje cykl.
+
+% zapytanie stopnie w scenariuszu otwarty łańcuch
+v1 ma stopień 1.
+v2 ma stopień 2.
+v3 ma stopień 1.
+
+% zapytanie cykle w scenariuszu otwarty łańcuch
+graf otrzymuje werdykt nieparzysty stopień.
+
+% zapytanie stopnie w scenariuszu dwa trójkąty
+v1 ma stopień 2.
+v2 ma stopień 2.
+v3 ma stopień 2.
+v4 ma stopień 2.
+v5 ma stopień 2.
+v6 ma stopień 2.
+
+% zapytanie cykle w scenariuszu dwa trójkąty
+graf otrzymuje werdykt niespójny.

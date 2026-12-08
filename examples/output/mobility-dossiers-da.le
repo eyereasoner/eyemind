@@ -1,0 +1,34 @@
+% forespørgsel scorer i scenariet dossier-Zoë
+dossier-Zoë har for gangdistance scoren 3.
+dossier-Zoë har for selvstændig færden scoren 2.
+dossier-Zoë har for brug af transportmidler scoren 1.
+
+% forespørgsel vurdering i scenariet dossier-Zoë
+dossier-Zoë får for EU-handicapkort afgørelsen ikke berettiget.
+dossier-Zoë får for reserveret parkeringsplads afgørelsen berettiget.
+
+% forespørgsel manglende-scorer i scenariet dossier-Zoë
+% ingen svar
+
+% forespørgsel scorer i scenariet dossier-Milan
+dossier-Milan har for gangdistance scoren 4.
+dossier-Milan har for selvstændig færden scoren 3.
+
+% forespørgsel vurdering i scenariet dossier-Milan
+dossier-Milan får for EU-handicapkort afgørelsen ufuldstændig.
+dossier-Milan får for reserveret parkeringsplads afgørelsen berettiget.
+
+% forespørgsel manglende-scorer i scenariet dossier-Milan
+dossier-Milan mangler for EU-handicapkort scoren for brug af transportmidler.
+
+% forespørgsel scorer i scenariet dossier-Samira
+dossier-Samira har for gangdistance scoren 1.
+dossier-Samira har for selvstændig færden scoren 2.
+dossier-Samira har for brug af transportmidler scoren 3.
+
+% forespørgsel vurdering i scenariet dossier-Samira
+dossier-Samira får for reserveret parkeringsplads afgørelsen ikke berettiget.
+dossier-Samira får for EU-handicapkort afgørelsen berettiget.
+
+% forespørgsel manglende-scorer i scenariet dossier-Samira
+% ingen svar

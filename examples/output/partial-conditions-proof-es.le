@@ -1,0 +1,9 @@
+% consulta fundamentos en el escenario solicitudes ficticias
+solicitud-Ada de Ada demuestra mayor-de-65 mediante fecha-de-nacimiento.
+solicitud-Ada de Ada demuestra ingresos-bajo-límite mediante dato-de-ingresos.
+solicitud-Bo de Bo demuestra mayor-de-65 mediante confirmación-de-prueba.
+solicitud-Bo de Bo demuestra ingresos-bajo-límite mediante confirmación-de-prueba.
+
+% consulta tarjeta de descuento en el escenario solicitudes ficticias
+solicitud-Ada de Ada cumple las condiciones de la tarjeta de descuento.
+solicitud-Bo de Bo cumple las condiciones de la tarjeta de descuento.

@@ -1,0 +1,7 @@
+% forespørgsel afgørelser i scenariet testtilfælde
+testansøgning får afgørelsen bevilget.
+grænsetilfælde får afgørelsen afvist.
+
+% forespørgsel beløb i scenariet testtilfælde
+testansøgning får et tillæg på 1234568 hundrededele af en eurocent.
+grænsetilfælde får et tillæg på 0 hundrededele af en eurocent.

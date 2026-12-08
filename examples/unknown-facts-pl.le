@@ -1,0 +1,203 @@
+% Rejestr pilotażowy potwierdza brak decyzji i pozostawia otwarty czynsz
+% wnioskodawcy oraz partnera. Wyniki wskazują brakujące dane. Fałsz
+% rozstrzyga koniunkcję, a prawda rozstrzyga alternatywę, także gdy czynsz
+% jest nieznany. Wypełniona sprawa pokazuje pozostałe odpowiedzi.
+
+językiem docelowym jest: prolog.
+
+szablony są:
+    *pewna sprawa* figuruje w rejestrze pilotażowym,
+    *pewne pole* należy do pól rejestru pilotażowego,
+    *pewna sprawa* ma zarejestrowaną dla *pewne pole* kwotę *pewna kwota*,
+    *pewna sprawa* ma zarejestrowany dla *pewne pole* kod *pewien kod*,
+    *pewna sprawa* ma zarejestrowane *pewne pole* jako nieobecne,
+    *pewna sprawa* ma dla *pewne pole* status rejestru *pewien status*,
+    *pewien wynik* wymaga *pewne pole*,
+    *pewien wynik* porównuje czynsz z kodem partnera,
+    *pewien wynik* łączy czynsz-wysoki przez *pewna operacja* z *pewien test*,
+    *pewna sprawa* ma dla testu *pewien test* prawdziwość *pewna wartość*,
+    *pewna operacja* rozstrzyga wynik z prawą wartością *pewna wartość*,
+    *pewna operacja* przekazuje decyzję testowi czynszu z prawą wartością *pewna wartość*,
+    *pewna sprawa* wykazuje dla *pewien wynik* brak danej *pewne pole*,
+    *pewna sprawa* otrzymuje dla *pewien wynik* wartość *pewna wartość*.
+
+baza wiedzy rejestr-pilotażowy zawiera:
+
+czynsz należy do pól rejestru pilotażowego.
+czynsz-partnera należy do pól rejestru pilotażowego.
+kod-partnera należy do pól rejestru pilotażowego.
+decyzja należy do pól rejestru pilotażowego.
+
+% Nieobecne to oświadczenie rejestru. Nieznane to otwarte pole.
+pewna sprawa S ma dla pewne pole P status rejestru nieobecne
+    jeżeli S ma zarejestrowane P jako nieobecne.
+
+pewna sprawa S ma dla pewne pole P status rejestru znane
+    jeżeli S ma zarejestrowaną dla P kwotę pewna kwota K.
+
+pewna sprawa S ma dla pewne pole P status rejestru znane
+    jeżeli S ma zarejestrowany dla P kod pewien kod C.
+
+pewna sprawa S ma dla pewne pole P status rejestru nieznane
+    jeżeli S figuruje w rejestrze pilotażowym
+    i P należy do pól rejestru pilotażowego
+    i nie jest prawdą że S ma dla P status rejestru znane
+    i nie jest prawdą że S ma dla P status rejestru nieobecne.
+
+% Trzy porównania używają listy z jedną liczbą i listy z kodem.
+listy-równe porównuje czynsz z kodem partnera.
+lista-w-listach porównuje czynsz z kodem partnera.
+zbiory-równe porównuje czynsz z kodem partnera.
+
+pewien wynik W wymaga czynsz
+    jeżeli W porównuje czynsz z kodem partnera.
+
+pewien wynik W wymaga kod-partnera
+    jeżeli W porównuje czynsz z kodem partnera.
+
+czynsz-wysoki wymaga czynsz.
+czynsz-podwyższony wymaga czynsz.
+nie-wysoki wymaga czynsz.
+klasa-czynszu wymaga czynsz.
+czynsz-równy-partnerowi wymaga czynsz.
+czynsz-równy-partnerowi wymaga czynsz-partnera.
+
+pewna sprawa S wykazuje dla pewien wynik W brak danej pewne pole P
+    jeżeli W wymaga P
+    i S ma dla P status rejestru nieznane.
+
+pewna sprawa S otrzymuje dla czynsz-wysoki wartość prawda
+    jeżeli S ma zarejestrowaną dla czynsz kwotę pewna liczba C
+    i C > 500.
+
+pewna sprawa S otrzymuje dla czynsz-wysoki wartość fałsz
+    jeżeli S ma zarejestrowaną dla czynsz kwotę pewna liczba C
+    i C <= 500.
+
+pewna sprawa S otrzymuje dla czynsz-podwyższony wartość pewna liczba N
+    jeżeli S ma zarejestrowaną dla czynsz kwotę pewna liczba C
+    i N = C + 100.
+
+pewna sprawa S otrzymuje dla nie-wysoki wartość prawda
+    jeżeli S otrzymuje dla czynsz-wysoki wartość fałsz.
+
+pewna sprawa S otrzymuje dla nie-wysoki wartość fałsz
+    jeżeli S otrzymuje dla czynsz-wysoki wartość prawda.
+
+pewna sprawa S otrzymuje dla klasa-czynszu wartość wysoka
+    jeżeli S otrzymuje dla czynsz-wysoki wartość prawda.
+
+pewna sprawa S otrzymuje dla klasa-czynszu wartość niska
+    jeżeli S otrzymuje dla czynsz-wysoki wartość fałsz.
+
+% Test porównuje znaną nazwę sprawy z nią samą. Rozstrzygająca prawa wartość
+% może dać odpowiedź bez sprawdzania czynszu.
+wysoki-i-znany łączy czynsz-wysoki przez koniunkcja z samo-równe.
+wysoki-i-fałsz łączy czynsz-wysoki przez koniunkcja z samo-różne.
+wysoki-lub-nieznany łączy czynsz-wysoki przez alternatywa z samo-różne.
+wysoki-lub-prawda łączy czynsz-wysoki przez alternatywa z samo-równe.
+
+pewna sprawa S ma dla testu samo-równe prawdziwość prawda
+    jeżeli S figuruje w rejestrze pilotażowym
+    i S jest równa S.
+
+pewna sprawa S ma dla testu samo-różne prawdziwość fałsz
+    jeżeli S figuruje w rejestrze pilotażowym
+    i S jest równa S.
+
+koniunkcja rozstrzyga wynik z prawą wartością fałsz.
+alternatywa rozstrzyga wynik z prawą wartością prawda.
+koniunkcja przekazuje decyzję testowi czynszu z prawą wartością prawda.
+alternatywa przekazuje decyzję testowi czynszu z prawą wartością fałsz.
+
+pewna sprawa S otrzymuje dla pewien wynik W wartość pewna wartość V
+    jeżeli W łączy czynsz-wysoki przez pewna operacja O z pewien test T
+    i S ma dla testu T prawdziwość V
+    i O rozstrzyga wynik z prawą wartością V.
+
+pewna sprawa S otrzymuje dla pewien wynik W wartość pewna wartość V
+    jeżeli W łączy czynsz-wysoki przez pewna operacja O z pewien test T
+    i S ma dla testu T prawdziwość pewna wartość R
+    i O przekazuje decyzję testowi czynszu z prawą wartością R
+    i S otrzymuje dla czynsz-wysoki wartość V.
+
+pewna sprawa S wykazuje dla pewien wynik W brak danej czynsz
+    jeżeli W łączy czynsz-wysoki przez pewna operacja O z pewien test T
+    i S ma dla testu T prawdziwość pewna wartość R
+    i O przekazuje decyzję testowi czynszu z prawą wartością R
+    i S ma dla czynsz status rejestru nieznane.
+
+pewna sprawa S otrzymuje dla czynsz-równy-partnerowi wartość prawda
+    jeżeli S ma zarejestrowaną dla czynsz kwotę pewna liczba C
+    i S ma zarejestrowaną dla czynsz-partnera kwotę C.
+
+pewna sprawa S otrzymuje dla czynsz-równy-partnerowi wartość fałsz
+    jeżeli S ma zarejestrowaną dla czynsz kwotę pewna liczba C
+    i S ma zarejestrowaną dla czynsz-partnera kwotę pewna liczba Q
+    i C jest różny od Q.
+
+pewna sprawa S otrzymuje dla pewien wynik W wartość fałsz
+    jeżeli W porównuje czynsz z kodem partnera
+    i S ma zarejestrowaną dla czynsz kwotę pewna liczba C
+    i S ma zarejestrowany dla kod-partnera kod pewien kod K
+    i C jest różny od K.
+
+scenariusz pola-otwarte jest:
+    sprawa-otwarta figuruje w rejestrze pilotażowym.
+    sprawa-otwarta ma zarejestrowany dla kod-partnera kod partner-A.
+    sprawa-otwarta ma zarejestrowane decyzja jako nieobecne.
+    status-rejestru oczekuje odpowiedzi [
+        "sprawa-otwarta ma dla czynsz status rejestru nieznane",
+        "sprawa-otwarta ma dla czynsz-partnera status rejestru nieznane",
+        "sprawa-otwarta ma dla kod-partnera status rejestru znane",
+        "sprawa-otwarta ma dla decyzja status rejestru nieobecne"].
+    wartości oczekuje odpowiedzi [
+        "sprawa-otwarta otrzymuje dla wysoki-i-fałsz wartość fałsz",
+        "sprawa-otwarta otrzymuje dla wysoki-lub-prawda wartość prawda"].
+    braki oczekuje odpowiedzi [
+        "sprawa-otwarta wykazuje dla czynsz-wysoki brak danej czynsz",
+        "sprawa-otwarta wykazuje dla czynsz-podwyższony brak danej czynsz",
+        "sprawa-otwarta wykazuje dla nie-wysoki brak danej czynsz",
+        "sprawa-otwarta wykazuje dla klasa-czynszu brak danej czynsz",
+        "sprawa-otwarta wykazuje dla wysoki-i-znany brak danej czynsz",
+        "sprawa-otwarta wykazuje dla wysoki-lub-nieznany brak danej czynsz",
+        "sprawa-otwarta wykazuje dla czynsz-równy-partnerowi brak danej czynsz",
+        "sprawa-otwarta wykazuje dla czynsz-równy-partnerowi brak danej czynsz-partnera",
+        "sprawa-otwarta wykazuje dla listy-równe brak danej czynsz",
+        "sprawa-otwarta wykazuje dla lista-w-listach brak danej czynsz",
+        "sprawa-otwarta wykazuje dla zbiory-równe brak danej czynsz"].
+
+scenariusz pola-wypełnione jest:
+    sprawa-wypełniona figuruje w rejestrze pilotażowym.
+    sprawa-wypełniona ma zarejestrowaną dla czynsz kwotę 650.
+    sprawa-wypełniona ma zarejestrowaną dla czynsz-partnera kwotę 650.
+    sprawa-wypełniona ma zarejestrowany dla kod-partnera kod partner-A.
+    sprawa-wypełniona ma zarejestrowane decyzja jako nieobecne.
+    status-rejestru oczekuje odpowiedzi [
+        "sprawa-wypełniona ma dla czynsz status rejestru znane",
+        "sprawa-wypełniona ma dla czynsz-partnera status rejestru znane",
+        "sprawa-wypełniona ma dla kod-partnera status rejestru znane",
+        "sprawa-wypełniona ma dla decyzja status rejestru nieobecne"].
+    wartości oczekuje odpowiedzi [
+        "sprawa-wypełniona otrzymuje dla czynsz-wysoki wartość prawda",
+        "sprawa-wypełniona otrzymuje dla czynsz-podwyższony wartość 750",
+        "sprawa-wypełniona otrzymuje dla nie-wysoki wartość fałsz",
+        "sprawa-wypełniona otrzymuje dla klasa-czynszu wartość wysoka",
+        "sprawa-wypełniona otrzymuje dla wysoki-i-znany wartość prawda",
+        "sprawa-wypełniona otrzymuje dla wysoki-i-fałsz wartość fałsz",
+        "sprawa-wypełniona otrzymuje dla wysoki-lub-nieznany wartość prawda",
+        "sprawa-wypełniona otrzymuje dla wysoki-lub-prawda wartość prawda",
+        "sprawa-wypełniona otrzymuje dla czynsz-równy-partnerowi wartość prawda",
+        "sprawa-wypełniona otrzymuje dla listy-równe wartość fałsz",
+        "sprawa-wypełniona otrzymuje dla lista-w-listach wartość fałsz",
+        "sprawa-wypełniona otrzymuje dla zbiory-równe wartość fałsz"].
+    braki oczekuje odpowiedzi [].
+
+zapytanie status-rejestru jest:
+    która sprawa ma dla które pole status rejestru jaki status.
+
+zapytanie wartości jest:
+    która sprawa otrzymuje dla jaki wynik wartość jaka wartość.
+
+zapytanie braki jest:
+    która sprawa wykazuje dla jaki wynik brak danej które pole.

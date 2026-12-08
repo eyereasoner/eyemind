@@ -1,0 +1,85 @@
+% Hvert vindue gemmer tre beskeder. Alle tilstande med højeste prioritet er kandidater. Lige prioritet giver et uafgjort resultat.
+% Resultatet checked bekræfter uafgjort i vindue 4, lukket dør fra vindue 5 og at den åbne måling udløber i vindue 6.
+
+målsproget er: prolog.
+
+skabelonerne er:
+    *et tal* er et kontrolpunkt.
+    besked *et tal* melder *en tilstand* med prioritet *et tal*.
+    vindue *et tal* indeholder besked *et tal*.
+    vindue *et tal* markerer besked *et tal* som *en ændring*.
+    vindue *et tal* har modstridende målinger.
+    vindue *et tal* foretrækker *en tilstand*.
+    vindue *et tal* får vurderingen *en vurdering*.
+
+vidensbasen indeholder:
+    vindue W indeholder besked M
+        hvis W er et kontrolpunkt
+        og besked M melder en tilstand S med prioritet et tal K
+        og M <= W
+        og M > W - 3.
+
+    vindue W markerer besked M som "tilføjet"
+        hvis vindue W indeholder besked M
+        og V = W - 1
+        og V er et kontrolpunkt
+        og det er ikke tilfældet at vindue V indeholder besked M.
+
+    vindue W markerer besked M som "udløbet"
+        hvis W er et kontrolpunkt
+        og V = W - 1
+        og vindue V indeholder besked M
+        og det er ikke tilfældet at vindue W indeholder besked M.
+
+    vindue W har modstridende målinger
+        hvis vindue W indeholder besked M
+        og besked M melder "åben" med prioritet P
+        og vindue W indeholder besked N
+        og besked N melder "lukket" med prioritet Q.
+
+    vindue W foretrækker S
+        hvis W er et kontrolpunkt
+        og P er maksimum af hver prioritet K for hvilken det gælder at
+            vindue W indeholder besked et tal B
+            og besked B melder en tilstand T med prioritet K
+        og vindue W indeholder besked M
+        og besked M melder S med prioritet P.
+
+    vindue W får vurderingen S
+        hvis vindue W foretrækker S
+        og det er ikke tilfældet at
+            vindue W foretrækker en tilstand T
+            og T != S.
+
+    vindue W får vurderingen "uafgjort"
+        hvis vindue W foretrækker "åben"
+        og vindue W foretrækker "lukket".
+
+scenarie dørlog er:
+    4 er et kontrolpunkt.
+    5 er et kontrolpunkt.
+    6 er et kontrolpunkt.
+    besked 2 melder "lukket" med prioritet 1.
+    besked 3 melder "åben" med prioritet 1.
+    besked 4 melder "lukket" med prioritet 1.
+    besked 5 melder "lukket" med prioritet 3.
+    besked 6 melder "lukket" med prioritet 1.
+
+    ændringer forventer svarene ["vindue 5 markerer besked 5 som tilføjet",
+        "vindue 5 markerer besked 2 som udløbet",
+        "vindue 6 markerer besked 6 som tilføjet",
+        "vindue 6 markerer besked 3 som udløbet"].
+    konflikter forventer svarene ["vindue 4 har modstridende målinger",
+        "vindue 5 har modstridende målinger"].
+    vurderinger forventer svarene ["vindue 4 får vurderingen uafgjort",
+        "vindue 5 får vurderingen lukket",
+        "vindue 6 får vurderingen lukket"].
+
+forespørgsel ændringer er:
+    vindue hvilket tal W markerer besked hvilket tal M som hvilken ændring.
+
+forespørgsel konflikter er:
+    vindue hvilket tal har modstridende målinger.
+
+forespørgsel vurderinger er:
+    vindue hvilket tal får vurderingen hvilken vurdering.

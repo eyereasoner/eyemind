@@ -1,0 +1,85 @@
+% Ein Fenster enthält drei Nachrichten. Alle Zustände mit höchster Priorität bleiben möglich. Bei Gleichstand bleibt das Urteil offen.
+% Das Urteil checked bestätigt den Gleichstand in Fenster 4, die geschlossene Tür ab Fenster 5 und den Verfall der offenen Meldung in Fenster 6.
+
+die Zielsprache ist: prolog.
+
+die Vorlagen sind:
+    *eine Zahl* ist ein Prüfpunkt.
+    Nachricht *eine Zahl* meldet *ein Zustand* mit Priorität *eine Zahl*.
+    Fenster *eine Zahl* enthält Nachricht *eine Zahl*.
+    Fenster *eine Zahl* kennzeichnet Nachricht *eine Zahl* als *eine Änderung*.
+    Fenster *eine Zahl* hat widersprüchliche Meldungen.
+    Fenster *eine Zahl* bevorzugt *ein Zustand*.
+    Fenster *eine Zahl* hat das Urteil *ein Urteil*.
+
+die Wissensbasis enthält:
+    Fenster W enthält Nachricht M
+        wenn W ist ein Prüfpunkt
+        und Nachricht M meldet ein Zustand S mit Priorität eine Zahl K
+        und M <= W
+        und M > W - 3.
+
+    Fenster W kennzeichnet Nachricht M als "eingetreten"
+        wenn Fenster W enthält Nachricht M
+        und V = W - 1
+        und V ist ein Prüfpunkt
+        und es ist nicht der Fall dass Fenster V enthält Nachricht M.
+
+    Fenster W kennzeichnet Nachricht M als "verfallen"
+        wenn W ist ein Prüfpunkt
+        und V = W - 1
+        und Fenster V enthält Nachricht M
+        und es ist nicht der Fall dass Fenster W enthält Nachricht M.
+
+    Fenster W hat widersprüchliche Meldungen
+        wenn Fenster W enthält Nachricht M
+        und Nachricht M meldet "offen" mit Priorität P
+        und Fenster W enthält Nachricht N
+        und Nachricht N meldet "geschlossen" mit Priorität Q.
+
+    Fenster W bevorzugt S
+        wenn W ist ein Prüfpunkt
+        und P ist das Maximum von jeder Priorität K für die gilt dass
+            Fenster W enthält Nachricht eine Zahl B
+            und Nachricht B meldet ein Zustand T mit Priorität K
+        und Fenster W enthält Nachricht M
+        und Nachricht M meldet S mit Priorität P.
+
+    Fenster W hat das Urteil S
+        wenn Fenster W bevorzugt S
+        und es ist nicht der Fall dass
+            Fenster W bevorzugt ein Zustand T
+            und T != S.
+
+    Fenster W hat das Urteil "unentschieden"
+        wenn Fenster W bevorzugt "offen"
+        und Fenster W bevorzugt "geschlossen".
+
+Szenario Türprotokoll ist:
+    4 ist ein Prüfpunkt.
+    5 ist ein Prüfpunkt.
+    6 ist ein Prüfpunkt.
+    Nachricht 2 meldet "geschlossen" mit Priorität 1.
+    Nachricht 3 meldet "offen" mit Priorität 1.
+    Nachricht 4 meldet "geschlossen" mit Priorität 1.
+    Nachricht 5 meldet "geschlossen" mit Priorität 3.
+    Nachricht 6 meldet "geschlossen" mit Priorität 1.
+
+    Änderungen erwartet die Antworten ["Fenster 5 kennzeichnet Nachricht 5 als eingetreten",
+        "Fenster 5 kennzeichnet Nachricht 2 als verfallen",
+        "Fenster 6 kennzeichnet Nachricht 6 als eingetreten",
+        "Fenster 6 kennzeichnet Nachricht 3 als verfallen"].
+    Konflikte erwartet die Antworten ["Fenster 4 hat widersprüchliche Meldungen",
+        "Fenster 5 hat widersprüchliche Meldungen"].
+    Urteile erwartet die Antworten ["Fenster 4 hat das Urteil unentschieden",
+        "Fenster 5 hat das Urteil geschlossen",
+        "Fenster 6 hat das Urteil geschlossen"].
+
+Abfrage Änderungen ist:
+    Fenster welche Zahl W kennzeichnet Nachricht welche Zahl M als welche Änderung.
+
+Abfrage Konflikte ist:
+    Fenster welche Zahl hat widersprüchliche Meldungen.
+
+Abfrage Urteile ist:
+    Fenster welche Zahl hat das Urteil welches Urteil.

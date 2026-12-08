@@ -1,0 +1,3 @@
+% zapytanie plany
+[koza, nic, wilk, koza, kapusta, nic, koza] przewozi wszystkich ze stanu [prawy, prawy, prawy, prawy] na lewy brzeg w najwyżej 7 przeprawach.
+[koza, nic, kapusta, koza, wilk, nic, koza] przewozi wszystkich ze stanu [prawy, prawy, prawy, prawy] na lewy brzeg w najwyżej 7 przeprawach.

@@ -1,0 +1,43 @@
+% The threshold is 200000 euro cents. Income and supplement are stored as hundredths of a cent so the rule can subtract exactly.
+% The verdict checked confirms an award of 12345.68 euro cents for the sample application and a supplement of zero at the threshold.
+
+the target language is: prolog.
+
+the templates are:
+    the income threshold is *a number* hundredths of a euro cent.
+    *an application* has income *a number* hundredths of a euro cent.
+    *an application* receives the verdict *a verdict*.
+    *an application* receives a supplement of *a number* hundredths of a euro cent.
+
+the knowledge base includes:
+    the income threshold is 20000000 hundredths of a euro cent.
+
+    an application D receives the verdict granted
+        if D has income a number I hundredths of a euro cent
+        and the income threshold is a number G hundredths of a euro cent
+        and I < G.
+
+    an application D receives the verdict refused
+        if D has income a number I hundredths of a euro cent
+        and the income threshold is a number G hundredths of a euro cent
+        and I >= G.
+
+    an application D receives a supplement of a number B hundredths of a euro cent
+        if D has income a number I hundredths of a euro cent
+        and the income threshold is a number G hundredths of a euro cent
+        and B = max(0, G - I).
+
+scenario pilot cases is:
+    "sample application" has income 18765432 hundredths of a euro cent.
+    "threshold case" has income 20000000 hundredths of a euro cent.
+
+    verdicts expects answers ["sample application receives the verdict granted",
+        "threshold case receives the verdict refused"].
+    amounts expects answers ["sample application receives a supplement of 1234568 hundredths of a euro cent",
+        "threshold case receives a supplement of 0 hundredths of a euro cent"].
+
+query verdicts is:
+    which application receives the verdict which verdict.
+
+query amounts is:
+    which application receives a supplement of which number hundredths of a euro cent.

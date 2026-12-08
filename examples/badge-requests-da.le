@@ -1,0 +1,39 @@
+% En anmodning godkendes, hvis kortets niveau mindst svarer til afdelingens krav. Afdelingens krav bruges ved hver besked.
+% Alice og Dave får adgang. Bob og Erin får afslag.
+
+målsproget er: prolog.
+
+skabelonerne er:
+    *en anmodning* kommer fra *en person*.
+    *en anmodning* gælder adgang til *en afdeling*.
+    *en person* har adgangsniveau *et niveau*.
+    *en afdeling* kræver adgangsniveau *et niveau*.
+    *en anmodning* godkendes.
+    *en anmodning* afvises.
+
+præfikserne er:
+    ex er https://example.org/badges#.
+
+RDF-egenskaberne er:
+    *en anmodning* kommer fra *en person* er ex:requester.
+    *en anmodning* gælder adgang til *en afdeling* er ex:department.
+    *en person* har adgangsniveau *et niveau* er ex:clearance.
+    *en afdeling* kræver adgangsniveau *et niveau* er ex:requiredClearance.
+
+vidensbasen indeholder:
+    en anmodning R godkendes
+        hvis R gælder adgang til en afdeling D
+        og D kræver adgangsniveau et niveau M
+        og R kommer fra en person P
+        og P har adgangsniveau et niveau L
+        og L >= M.
+
+    en anmodning R afvises
+        hvis R gælder adgang til en afdeling D
+        og det er ikke tilfældet at R godkendes.
+
+forespørgsel godkendte er:
+    hvilken anmodning godkendes.
+
+forespørgsel afviste er:
+    hvilken anmodning afvises.

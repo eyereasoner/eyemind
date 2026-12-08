@@ -1,0 +1,14 @@
+% consulta alterações no cenário registo de a porta
+a janela 5 marca a mensagem 5 como incluída.
+a janela 6 marca a mensagem 6 como incluída.
+a janela 5 marca a mensagem 2 como expirada.
+a janela 6 marca a mensagem 3 como expirada.
+
+% consulta conflitos no cenário registo de a porta
+a janela 4 tem leituras em conflito.
+a janela 5 tem leituras em conflito.
+
+% consulta veredictos no cenário registo de a porta
+a janela 5 tem veredicto fechada.
+a janela 6 tem veredicto fechada.
+a janela 4 tem veredicto indeterminado.

@@ -1,0 +1,7 @@
+% vraag vragen bij scenario onderzoekscatalogus
+de ontologie stelt vraag [instanties van, ex:Study] voor met antwoordvorm individuen.
+de ontologie stelt vraag [instanties van, ex:Replication] voor met antwoordvorm individuen.
+de ontologie stelt vraag [instanties van, ex:Dataset] voor met antwoordvorm individuen.
+de ontologie stelt vraag [onderscheid, ex:Replication, ex:Study] voor met antwoordvorm definitie.
+de ontologie stelt vraag [verbonden paren, ex:Study, ex:uses, ex:Dataset] voor met antwoordvorm paren.
+de ontologie stelt vraag [omgekeerde verbanden, ex:uses, ex:usedBy] voor met antwoordvorm overeenkomende paren.

@@ -1,0 +1,54 @@
+% Klassen, deelklassen, domeinen, bereiken en omgekeerde eigenschappen vullen de vraagvelden.
+% Het oordeel checked bevestigt zes vragen met hun verwachte antwoordvormen.
+% Michael Grüninger & Mark S. Fox (1995)
+
+de doeltaal is: prolog.
+
+de sjablonen zijn:
+    *een item* heeft aangegeven type *een type*.
+    *een klasse* is een specialisatie van *een klasse*.
+    *een eigenschap* heeft domein *een klasse*.
+    *een eigenschap* heeft bereik *een klasse*.
+    *een eigenschap* is het omgekeerde van *een eigenschap*.
+    de ontologie stelt vraag *een vraag* voor met antwoordvorm *een vorm*.
+
+de prefixen zijn:
+    ex is https://example.org/research-catalog#.
+    owl is http://www.w3.org/2002/07/owl#.
+    rdf is http://www.w3.org/1999/02/22-rdf-syntax-ns#.
+    rdfs is http://www.w3.org/2000/01/rdf-schema#.
+
+de RDF-eigenschappen zijn:
+    *een item* heeft aangegeven type *een type* is rdf:type.
+    *een klasse* is een specialisatie van *een klasse* is rdfs:subClassOf.
+    *een eigenschap* heeft domein *een klasse* is rdfs:domain.
+    *een eigenschap* heeft bereik *een klasse* is rdfs:range.
+    *een eigenschap* is het omgekeerde van *een eigenschap* is owl:inverseOf.
+
+de kennisbank bevat:
+    de ontologie stelt vraag ["instanties van", C] voor met antwoordvorm "individuen"
+        als C heeft aangegeven type owl:Class.
+
+    de ontologie stelt vraag ["onderscheid", C, D] voor met antwoordvorm "definitie"
+        als C is een specialisatie van D.
+
+    de ontologie stelt vraag ["verbonden paren", C, P, D] voor met antwoordvorm "paren"
+        als P heeft aangegeven type owl:ObjectProperty
+        en P heeft domein C
+        en P heeft bereik D.
+
+    de ontologie stelt vraag ["omgekeerde verbanden", P, Q] voor met antwoordvorm "overeenkomende paren"
+        als P is het omgekeerde van Q.
+
+scenario onderzoekscatalogus is:
+
+
+    vragen verwacht antwoorden ["de ontologie stelt vraag [instanties van, ex:Study] voor met antwoordvorm individuen",
+        "de ontologie stelt vraag [instanties van, ex:Replication] voor met antwoordvorm individuen",
+        "de ontologie stelt vraag [instanties van, ex:Dataset] voor met antwoordvorm individuen",
+        "de ontologie stelt vraag [onderscheid, ex:Replication, ex:Study] voor met antwoordvorm definitie",
+        "de ontologie stelt vraag [verbonden paren, ex:Study, ex:uses, ex:Dataset] voor met antwoordvorm paren",
+        "de ontologie stelt vraag [omgekeerde verbanden, ex:uses, ex:usedBy] voor met antwoordvorm overeenkomende paren"].
+
+vraag vragen is:
+    de ontologie stelt vraag welke vraag voor met antwoordvorm welke vorm.

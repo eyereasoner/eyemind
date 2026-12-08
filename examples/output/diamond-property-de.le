@@ -1,0 +1,20 @@
+% Abfrage Diamanten im Szenario vereinte Verzweigung
+ursprünglich hat das Diamanturteil erfüllt.
+reflexive Hülle hat das Diamanturteil erfüllt.
+
+% Abfrage Treffen im Szenario vereinte Verzweigung
+links und rechts treffen sich bei Spitze in reflexive Hülle.
+
+% Abfrage Diamanten im Szenario einzelne Kante
+reflexive Hülle hat das Diamanturteil erfüllt.
+ursprünglich hat das Diamanturteil verletzt.
+
+% Abfrage Treffen im Szenario einzelne Kante
+% keine Antworten
+
+% Abfrage Diamanten im Szenario offene Verzweigung
+ursprünglich hat das Diamanturteil verletzt.
+reflexive Hülle hat das Diamanturteil verletzt.
+
+% Abfrage Treffen im Szenario offene Verzweigung
+% keine Antworten

@@ -1,0 +1,3 @@
+% Abfrage Pläne
+[Ziege, nichts, Wolf, Ziege, Kohl, nichts, Ziege] bringt alle aus [rechts, rechts, rechts, rechts] in höchstens 7 Überfahrten ans linke Ufer.
+[Ziege, nichts, Kohl, Ziege, Wolf, nichts, Ziege] bringt alle aus [rechts, rechts, rechts, rechts] in höchstens 7 Überfahrten ans linke Ufer.

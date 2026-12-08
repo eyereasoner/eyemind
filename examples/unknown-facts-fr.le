@@ -1,0 +1,204 @@
+% Un registre pilote confirme qu’une décision est absente et laisse ouvert le
+% loyer du demandeur et du partenaire. Les résultats nomment les données
+% manquantes. Faux tranche une conjonction et vrai tranche une disjonction,
+% même quand le loyer est inconnu. Un dossier complet montre les autres
+% réponses.
+
+la langue cible est: prolog.
+
+les modèles sont:
+    *un dossier* figure dans le registre pilote,
+    *un champ* fait partie des champs du registre pilote,
+    *un dossier* a enregistré pour *un champ* le montant *un montant*,
+    *un dossier* a enregistré pour *un champ* le code *un code*,
+    *un dossier* a enregistré *un champ* comme absent,
+    *un dossier* a pour *un champ* le statut de registre *un statut*,
+    *un résultat* requiert *un champ*,
+    *un résultat* compare le loyer avec le code du partenaire,
+    *un résultat* combine loyer-élevé via *une opération* avec *un test*,
+    *un dossier* a pour le test *un test* la vérité *une valeur*,
+    *une opération* tranche le résultat avec la valeur droite *une valeur*,
+    *une opération* renvoie vers le test du loyer avec la valeur droite *une valeur*,
+    *un dossier* laisse ouverte pour *un résultat* la donnée *un champ*,
+    *un dossier* obtient pour *un résultat* la valeur *une valeur*.
+
+la base de connaissances registre-pilote comprend:
+
+loyer fait partie des champs du registre pilote.
+loyer-partenaire fait partie des champs du registre pilote.
+code-partenaire fait partie des champs du registre pilote.
+décision fait partie des champs du registre pilote.
+
+% Absent est une déclaration du registre. Inconnu est un champ ouvert.
+un dossier D a pour un champ C le statut de registre absent
+    si D a enregistré C comme absent.
+
+un dossier D a pour un champ C le statut de registre connu
+    si D a enregistré pour C le montant un montant M.
+
+un dossier D a pour un champ C le statut de registre connu
+    si D a enregistré pour C le code un code K.
+
+un dossier D a pour un champ C le statut de registre inconnu
+    si D figure dans le registre pilote
+    et C fait partie des champs du registre pilote
+    et il n’est pas vrai que D a pour C le statut de registre connu
+    et il n’est pas vrai que D a pour C le statut de registre absent.
+
+% Les trois comparaisons utilisent une liste avec un nombre et une autre avec un code.
+listes-égales compare le loyer avec le code du partenaire.
+liste-dans-listes compare le loyer avec le code du partenaire.
+ensembles-égaux compare le loyer avec le code du partenaire.
+
+un résultat R requiert loyer
+    si R compare le loyer avec le code du partenaire.
+
+un résultat R requiert code-partenaire
+    si R compare le loyer avec le code du partenaire.
+
+loyer-élevé requiert loyer.
+loyer-majoré requiert loyer.
+non-élevé requiert loyer.
+classe-loyer requiert loyer.
+loyer-égal-partenaire requiert loyer.
+loyer-égal-partenaire requiert loyer-partenaire.
+
+un dossier D laisse ouverte pour un résultat R la donnée un champ C
+    si R requiert C
+    et D a pour C le statut de registre inconnu.
+
+un dossier D obtient pour loyer-élevé la valeur vrai
+    si D a enregistré pour loyer le montant un nombre L
+    et L > 500.
+
+un dossier D obtient pour loyer-élevé la valeur faux
+    si D a enregistré pour loyer le montant un nombre L
+    et L <= 500.
+
+un dossier D obtient pour loyer-majoré la valeur un nombre M
+    si D a enregistré pour loyer le montant un nombre L
+    et M = L + 100.
+
+un dossier D obtient pour non-élevé la valeur vrai
+    si D obtient pour loyer-élevé la valeur faux.
+
+un dossier D obtient pour non-élevé la valeur faux
+    si D obtient pour loyer-élevé la valeur vrai.
+
+un dossier D obtient pour classe-loyer la valeur élevée
+    si D obtient pour loyer-élevé la valeur vrai.
+
+un dossier D obtient pour classe-loyer la valeur basse
+    si D obtient pour loyer-élevé la valeur faux.
+
+% Le test compare le nom connu du dossier avec lui-même. Une valeur droite
+% décisive peut donner la réponse sans consulter le loyer.
+élevé-et-connu combine loyer-élevé via conjonction avec auto-égal.
+élevé-et-faux combine loyer-élevé via conjonction avec auto-différent.
+élevé-ou-inconnu combine loyer-élevé via disjonction avec auto-différent.
+élevé-ou-vrai combine loyer-élevé via disjonction avec auto-égal.
+
+un dossier D a pour le test auto-égal la vérité vrai
+    si D figure dans le registre pilote
+    et D est égal à D.
+
+un dossier D a pour le test auto-différent la vérité faux
+    si D figure dans le registre pilote
+    et D est égal à D.
+
+conjonction tranche le résultat avec la valeur droite faux.
+disjonction tranche le résultat avec la valeur droite vrai.
+conjonction renvoie vers le test du loyer avec la valeur droite vrai.
+disjonction renvoie vers le test du loyer avec la valeur droite faux.
+
+un dossier D obtient pour un résultat R la valeur une valeur V
+    si R combine loyer-élevé via une opération O avec un test T
+    et D a pour le test T la vérité V
+    et O tranche le résultat avec la valeur droite V.
+
+un dossier D obtient pour un résultat R la valeur une valeur V
+    si R combine loyer-élevé via une opération O avec un test T
+    et D a pour le test T la vérité une valeur W
+    et O renvoie vers le test du loyer avec la valeur droite W
+    et D obtient pour loyer-élevé la valeur V.
+
+un dossier D laisse ouverte pour un résultat R la donnée loyer
+    si R combine loyer-élevé via une opération O avec un test T
+    et D a pour le test T la vérité une valeur W
+    et O renvoie vers le test du loyer avec la valeur droite W
+    et D a pour loyer le statut de registre inconnu.
+
+un dossier D obtient pour loyer-égal-partenaire la valeur vrai
+    si D a enregistré pour loyer le montant un nombre L
+    et D a enregistré pour loyer-partenaire le montant L.
+
+un dossier D obtient pour loyer-égal-partenaire la valeur faux
+    si D a enregistré pour loyer le montant un nombre L
+    et D a enregistré pour loyer-partenaire le montant un nombre P
+    et L est différent de P.
+
+un dossier D obtient pour un résultat R la valeur faux
+    si R compare le loyer avec le code du partenaire
+    et D a enregistré pour loyer le montant un nombre L
+    et D a enregistré pour code-partenaire le code un code K
+    et L est différent de K.
+
+scénario champs-ouverts est:
+    dossier-ouvert figure dans le registre pilote.
+    dossier-ouvert a enregistré pour code-partenaire le code partenaire-A.
+    dossier-ouvert a enregistré décision comme absent.
+    statut-registre attend les réponses [
+        "dossier-ouvert a pour loyer le statut de registre inconnu",
+        "dossier-ouvert a pour loyer-partenaire le statut de registre inconnu",
+        "dossier-ouvert a pour code-partenaire le statut de registre connu",
+        "dossier-ouvert a pour décision le statut de registre absent"].
+    valeurs attend les réponses [
+        "dossier-ouvert obtient pour élevé-et-faux la valeur faux",
+        "dossier-ouvert obtient pour élevé-ou-vrai la valeur vrai"].
+    manquants attend les réponses [
+        "dossier-ouvert laisse ouverte pour loyer-élevé la donnée loyer",
+        "dossier-ouvert laisse ouverte pour loyer-majoré la donnée loyer",
+        "dossier-ouvert laisse ouverte pour non-élevé la donnée loyer",
+        "dossier-ouvert laisse ouverte pour classe-loyer la donnée loyer",
+        "dossier-ouvert laisse ouverte pour élevé-et-connu la donnée loyer",
+        "dossier-ouvert laisse ouverte pour élevé-ou-inconnu la donnée loyer",
+        "dossier-ouvert laisse ouverte pour loyer-égal-partenaire la donnée loyer",
+        "dossier-ouvert laisse ouverte pour loyer-égal-partenaire la donnée loyer-partenaire",
+        "dossier-ouvert laisse ouverte pour listes-égales la donnée loyer",
+        "dossier-ouvert laisse ouverte pour liste-dans-listes la donnée loyer",
+        "dossier-ouvert laisse ouverte pour ensembles-égaux la donnée loyer"].
+
+scénario champs-remplis est:
+    dossier-complet figure dans le registre pilote.
+    dossier-complet a enregistré pour loyer le montant 650.
+    dossier-complet a enregistré pour loyer-partenaire le montant 650.
+    dossier-complet a enregistré pour code-partenaire le code partenaire-A.
+    dossier-complet a enregistré décision comme absent.
+    statut-registre attend les réponses [
+        "dossier-complet a pour loyer le statut de registre connu",
+        "dossier-complet a pour loyer-partenaire le statut de registre connu",
+        "dossier-complet a pour code-partenaire le statut de registre connu",
+        "dossier-complet a pour décision le statut de registre absent"].
+    valeurs attend les réponses [
+        "dossier-complet obtient pour loyer-élevé la valeur vrai",
+        "dossier-complet obtient pour loyer-majoré la valeur 750",
+        "dossier-complet obtient pour non-élevé la valeur faux",
+        "dossier-complet obtient pour classe-loyer la valeur élevée",
+        "dossier-complet obtient pour élevé-et-connu la valeur vrai",
+        "dossier-complet obtient pour élevé-et-faux la valeur faux",
+        "dossier-complet obtient pour élevé-ou-inconnu la valeur vrai",
+        "dossier-complet obtient pour élevé-ou-vrai la valeur vrai",
+        "dossier-complet obtient pour loyer-égal-partenaire la valeur vrai",
+        "dossier-complet obtient pour listes-égales la valeur faux",
+        "dossier-complet obtient pour liste-dans-listes la valeur faux",
+        "dossier-complet obtient pour ensembles-égaux la valeur faux"].
+    manquants attend les réponses [].
+
+requête statut-registre est:
+    quel dossier a pour quel champ le statut de registre quel statut.
+
+requête valeurs est:
+    quel dossier obtient pour quel résultat la valeur quelle valeur.
+
+requête manquants est:
+    quel dossier laisse ouverte pour quel résultat la donnée quel champ.

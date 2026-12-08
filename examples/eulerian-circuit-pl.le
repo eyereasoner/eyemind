@@ -1,0 +1,105 @@
+% Wyznaczamy wierzchołki dostępne od początku i liczymy ich sąsiadów. Cykl Eulera wymaga spójności i parzystych stopni.
+% Werdykt checked potwierdza cykl w grafie sześciu wierzchołków. Otwarty łańcuch ma nieparzyste stopnie, a dwa trójkąty są rozłączne.
+% Leonhard Euler (1741)
+
+językiem docelowym jest: prolog.
+
+szablony są:
+    *pewien wierzchołek* ma nieskierowaną krawędź do *pewien wierzchołek*.
+    *pewien wierzchołek* sąsiaduje z *pewien wierzchołek*.
+    *pewien wierzchołek* należy do grafu.
+    *pewien wierzchołek* jest wierzchołkiem początkowym.
+    *pewien wierzchołek* jest osiągalny.
+    *pewien wierzchołek* ma stopień *pewna liczba*.
+    graf otrzymuje werdykt *pewien werdykt*.
+
+baza wiedzy zawiera:
+    X sąsiaduje z Y
+        jeżeli X ma nieskierowaną krawędź do Y.
+
+    X sąsiaduje z Y
+        jeżeli Y ma nieskierowaną krawędź do X.
+
+    X należy do grafu
+        jeżeli X sąsiaduje z pewien wierzchołek A.
+
+    X jest osiągalny
+        jeżeli X jest wierzchołkiem początkowym.
+
+    Y jest osiągalny
+        jeżeli X jest osiągalny
+        i X sąsiaduje z Y.
+
+    X ma stopień D
+        jeżeli X należy do grafu
+        i D jest liczbą każdego sąsiada B takiego że
+            X sąsiaduje z B.
+
+    graf otrzymuje werdykt "niespójny"
+        jeżeli X należy do grafu
+        i nie jest prawdą że X jest osiągalny.
+
+    graf otrzymuje werdykt "nieparzysty stopień"
+        jeżeli X ma stopień D
+        i D mod 2 = 1.
+
+    graf otrzymuje werdykt "istnieje cykl"
+        jeżeli X jest wierzchołkiem początkowym
+        i X należy do grafu
+        i nie jest prawdą że graf otrzymuje werdykt "niespójny"
+        i nie jest prawdą że graf otrzymuje werdykt "nieparzysty stopień".
+
+scenariusz sześć wierzchołków jest:
+    v1 jest wierzchołkiem początkowym.
+    v1 ma nieskierowaną krawędź do v2.
+    v1 ma nieskierowaną krawędź do v3.
+    v1 ma nieskierowaną krawędź do v5.
+    v1 ma nieskierowaną krawędź do v6.
+    v2 ma nieskierowaną krawędź do v3.
+    v2 ma nieskierowaną krawędź do v4.
+    v2 ma nieskierowaną krawędź do v6.
+    v3 ma nieskierowaną krawędź do v4.
+    v3 ma nieskierowaną krawędź do v6.
+    v4 ma nieskierowaną krawędź do v5.
+    v4 ma nieskierowaną krawędź do v6.
+
+    stopnie oczekuje odpowiedzi ["v1 ma stopień 4",
+        "v2 ma stopień 4",
+        "v3 ma stopień 4",
+        "v4 ma stopień 4",
+        "v5 ma stopień 2",
+        "v6 ma stopień 4"].
+    cykle oczekuje odpowiedzi ["graf otrzymuje werdykt istnieje cykl"].
+
+scenariusz otwarty łańcuch jest:
+    v1 jest wierzchołkiem początkowym.
+    v1 ma nieskierowaną krawędź do v2.
+    v2 ma nieskierowaną krawędź do v3.
+
+    stopnie oczekuje odpowiedzi ["v1 ma stopień 1",
+        "v2 ma stopień 2",
+        "v3 ma stopień 1"].
+    cykle oczekuje odpowiedzi ["graf otrzymuje werdykt nieparzysty stopień"].
+
+scenariusz dwa trójkąty jest:
+    v1 jest wierzchołkiem początkowym.
+    v1 ma nieskierowaną krawędź do v2.
+    v2 ma nieskierowaną krawędź do v3.
+    v3 ma nieskierowaną krawędź do v1.
+    v4 ma nieskierowaną krawędź do v5.
+    v5 ma nieskierowaną krawędź do v6.
+    v6 ma nieskierowaną krawędź do v4.
+
+    stopnie oczekuje odpowiedzi ["v1 ma stopień 2",
+        "v2 ma stopień 2",
+        "v3 ma stopień 2",
+        "v4 ma stopień 2",
+        "v5 ma stopień 2",
+        "v6 ma stopień 2"].
+    cykle oczekuje odpowiedzi ["graf otrzymuje werdykt niespójny"].
+
+zapytanie stopnie jest:
+    który wierzchołek ma stopień jaka liczba.
+
+zapytanie cykle jest:
+    graf otrzymuje werdykt jaki werdykt.

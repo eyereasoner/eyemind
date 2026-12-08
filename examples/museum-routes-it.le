@@ -1,0 +1,58 @@
+% Sia il cortile sia la galleria conducono alla sala ovest. Il cortile conduce anche alla sala est e la galleria all’atrio.
+% Il verdetto checked conferma la garanzia quando tutte e tre le sale hanno una porta aperta. La porta dell’atrio chiusa fa venir meno la garanzia.
+% Gerhard Gentzen (1935)
+
+il linguaggio obiettivo è: prolog.
+
+i modelli sono:
+    *un visitatore* ha un biglietto giornaliero.
+    *un luogo* è aperto.
+    *un luogo* ha una porta aperta verso la mostra.
+    *un luogo* conduce a *un luogo* oppure a *un luogo*.
+    *un luogo* dà accesso alla mostra.
+    *un visitatore* ha accesso garantito alla mostra.
+
+la base di conoscenza include:
+    alex ha un biglietto giornaliero.
+    ingresso è aperto.
+    cortile è aperto.
+    galleria è aperto.
+    sala est ha una porta aperta verso la mostra.
+    sala ovest ha una porta aperta verso la mostra.
+
+    ingresso conduce a cortile oppure a galleria
+        se ingresso è aperto.
+
+    cortile conduce a sala est oppure a sala ovest
+        se cortile è aperto.
+
+    galleria conduce a sala ovest oppure a atrio
+        se galleria è aperto.
+
+    un luogo X dà accesso alla mostra
+        se X ha una porta aperta verso la mostra.
+
+    un luogo X dà accesso alla mostra
+        se X conduce a un luogo Y oppure a un luogo Z
+        e Y dà accesso alla mostra
+        e Z dà accesso alla mostra.
+
+    un visitatore V ha accesso garantito alla mostra
+        se V ha un biglietto giornaliero
+        e ingresso dà accesso alla mostra.
+
+scenario porte aperte è:
+    atrio ha una porta aperta verso la mostra.
+
+    accesso attende risposte ["alex ha accesso garantito alla mostra"].
+
+scenario atrio chiuso è:
+
+
+    accesso attende risposte [].
+
+interrogazione percorsi è:
+    quale luogo X conduce a quale luogo Y oppure a quale luogo Z.
+
+interrogazione accesso è:
+    alex ha accesso garantito alla mostra.

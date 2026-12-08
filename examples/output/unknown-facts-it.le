@@ -1,0 +1,45 @@
+% interrogazione stato-registro nello scenario campi-aperti
+pratica-aperta ha per provvedimento lo stato di registro assente.
+pratica-aperta ha per codice-partner lo stato di registro noto.
+pratica-aperta ha per affitto lo stato di registro sconosciuto.
+pratica-aperta ha per affitto-partner lo stato di registro sconosciuto.
+
+% interrogazione valori nello scenario campi-aperti
+pratica-aperta ottiene per alto-e-falso il valore falso.
+pratica-aperta ottiene per alto-o-vero il valore vero.
+
+% interrogazione mancanti nello scenario campi-aperti
+pratica-aperta lascia aperto per liste-uguali il dato affitto.
+pratica-aperta lascia aperto per lista-in-liste il dato affitto.
+pratica-aperta lascia aperto per insiemi-uguali il dato affitto.
+pratica-aperta lascia aperto per affitto-alto il dato affitto.
+pratica-aperta lascia aperto per affitto-maggiorato il dato affitto.
+pratica-aperta lascia aperto per non-alto il dato affitto.
+pratica-aperta lascia aperto per classe-affitto il dato affitto.
+pratica-aperta lascia aperto per affitto-uguale-partner il dato affitto.
+pratica-aperta lascia aperto per affitto-uguale-partner il dato affitto-partner.
+pratica-aperta lascia aperto per alto-e-noto il dato affitto.
+pratica-aperta lascia aperto per alto-o-sconosciuto il dato affitto.
+
+% interrogazione stato-registro nello scenario campi-compilati
+pratica-compilata ha per provvedimento lo stato di registro assente.
+pratica-compilata ha per affitto lo stato di registro noto.
+pratica-compilata ha per affitto-partner lo stato di registro noto.
+pratica-compilata ha per codice-partner lo stato di registro noto.
+
+% interrogazione valori nello scenario campi-compilati
+pratica-compilata ottiene per affitto-alto il valore vero.
+pratica-compilata ottiene per affitto-maggiorato il valore 750.
+pratica-compilata ottiene per non-alto il valore falso.
+pratica-compilata ottiene per classe-affitto il valore alta.
+pratica-compilata ottiene per alto-e-falso il valore falso.
+pratica-compilata ottiene per alto-o-vero il valore vero.
+pratica-compilata ottiene per alto-e-noto il valore vero.
+pratica-compilata ottiene per alto-o-sconosciuto il valore vero.
+pratica-compilata ottiene per affitto-uguale-partner il valore vero.
+pratica-compilata ottiene per liste-uguali il valore falso.
+pratica-compilata ottiene per lista-in-liste il valore falso.
+pratica-compilata ottiene per insiemi-uguali il valore falso.
+
+% interrogazione mancanti nello scenario campi-compilati
+% nessuna risposta

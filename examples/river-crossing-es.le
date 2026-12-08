@@ -1,0 +1,56 @@
+% Un estado indica la orilla donde está cada viajero. El bote admite como máximo una carga además del granjero. Sin él, la cabra no puede quedar con el lobo ni con la col.
+% El veredicto checked confirma dos planes de siete cruces. En ambos la cabra viaja primero y al final.
+% Propositiones ad acuendos iuvenes, 18.
+
+el lenguaje objetivo es: prolog.
+
+las plantillas son:
+    *una orilla* está enfrente de *una orilla*.
+    *un estado* es seguro.
+    *un estado* pasa a *un estado* con carga *una carga*.
+    *un plan* lleva a todos desde *un estado* hasta la orilla izquierda en un máximo de *un número* cruces.
+
+la base de conocimiento incluye:
+    derecha está enfrente de izquierda.
+    izquierda está enfrente de derecha.
+
+    S es seguro
+        si S = [F, W, G, C]
+        y F = G
+            o W != G
+                y G != C.
+
+    S pasa a T con carga nada
+        si S = [F, W, G, C]
+        y F está enfrente de B
+        y T = [B, W, G, C].
+
+    S pasa a T con carga lobo
+        si S = [F, F, G, C]
+        y F está enfrente de B
+        y T = [B, B, G, C].
+
+    S pasa a T con carga cabra
+        si S = [F, W, F, C]
+        y F está enfrente de B
+        y T = [B, W, B, C].
+
+    S pasa a T con carga col
+        si S = [F, W, G, F]
+        y F está enfrente de B
+        y T = [B, W, G, B].
+
+    P lleva a todos desde S hasta la orilla izquierda en un máximo de N cruces
+        si S = [izquierda, izquierda, izquierda, izquierda]
+        y P = [].
+
+    P lleva a todos desde S hasta la orilla izquierda en un máximo de N cruces
+        si N > 0
+        y S pasa a T con carga A
+        y T es seguro
+        y M = N - 1
+        y R lleva a todos desde T hasta la orilla izquierda en un máximo de M cruces
+        y P tiene A como primer elemento y R como resto.
+
+consulta planes es:
+    qué plan lleva a todos desde [derecha, derecha, derecha, derecha] hasta la orilla izquierda en un máximo de 7 cruces.

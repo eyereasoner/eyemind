@@ -1,0 +1,93 @@
+% Drei fiktive Mobilitätsdossiers enthalten Punktzahlen je Bereich.
+% Die Demo beurteilt jedes Dossier für einen Behindertenparkplatz und einen
+% EU-Behindertenausweis. Dieselben Regeln verwenden die Schwellen jeder Leistung.
+
+die Zielsprache ist: prolog.
+
+die Vorlagen sind:
+    *ein Dossier* wird beurteilt,
+    *ein Dossier* hat für *einen Bereich* eine Punktzahl von *eine Punktzahl*,
+    *eine Leistung* hat Demokriterien,
+    *eine Leistung* verlangt für *einen Bereich* mindestens *eine Grenze* Punkte,
+    *ein Dossier* hat für *eine Leistung* keine Punktzahl für *einen Bereich*,
+    *ein Dossier* verfehlt für *eine Leistung* eine erforderliche Punktzahl,
+    *ein Dossier* erhält für *eine Leistung* das Urteil *ein Urteil*.
+
+die Wissensbasis Mobilität enthält:
+
+% Die Schwellen sind fiktive Demodaten. Jede Leistung hat eigene Anforderungen.
+Behindertenparkplatz verlangt für Gehstrecke mindestens 3 Punkte.
+Behindertenparkplatz verlangt für selbständige Fortbewegung mindestens 2 Punkte.
+
+EU-Behindertenausweis verlangt für selbständige Fortbewegung mindestens 2 Punkte.
+EU-Behindertenausweis verlangt für Nutzung von Verkehrsmitteln mindestens 2 Punkte.
+
+eine Leistung hat Demokriterien
+    wenn die Leistung für einen Bereich mindestens eine Grenze Punkte verlangt.
+
+% Nur fehlende Punktzahlen für verlangte Bereiche machen ein Dossier unvollständig.
+ein Dossier hat für eine Leistung keine Punktzahl für einen Bereich
+    wenn das Dossier beurteilt wird
+    und die Leistung für den Bereich mindestens eine Grenze Punkte verlangt
+    und es ist nicht der Fall, dass
+        das Dossier für den Bereich eine Punktzahl von einer Punktzahl hat.
+
+ein Dossier verfehlt für eine Leistung eine erforderliche Punktzahl
+    wenn das Dossier beurteilt wird
+    und die Leistung für einen Bereich mindestens eine Grenze Punkte verlangt
+    und das Dossier für den Bereich eine Punktzahl von einer Punktzahl hat
+    und die Punktzahl < die Grenze.
+
+% Ein unvollständiges Dossier erhält zuerst den Status unvollständig.
+ein Dossier erhält für eine Leistung das Urteil unvollständig
+    wenn das Dossier für die Leistung keine Punktzahl für einen Bereich hat.
+
+ein Dossier erhält für eine Leistung das Urteil "nicht berechtigt"
+    wenn das Dossier für die Leistung eine erforderliche Punktzahl verfehlt
+    und es ist nicht der Fall, dass
+        das Dossier für die Leistung keine Punktzahl für einen Bereich hat.
+
+ein Dossier erhält für eine Leistung das Urteil berechtigt
+    wenn das Dossier beurteilt wird
+    und die Leistung Demokriterien hat
+    und es ist nicht der Fall, dass
+        das Dossier für die Leistung keine Punktzahl für einen Bereich hat
+    und es ist nicht der Fall, dass
+        das Dossier für die Leistung eine erforderliche Punktzahl verfehlt.
+
+Szenario dossier-Zoë ist:
+    dossier-Zoë wird beurteilt.
+    dossier-Zoë hat für Gehstrecke eine Punktzahl von 3.
+    dossier-Zoë hat für selbständige Fortbewegung eine Punktzahl von 2.
+    dossier-Zoë hat für Nutzung von Verkehrsmitteln eine Punktzahl von 1.
+    Beurteilung erwartet die Antworten [
+        "dossier-Zoë erhält für Behindertenparkplatz das Urteil berechtigt",
+        "dossier-Zoë erhält für EU-Behindertenausweis das Urteil nicht berechtigt"].
+
+Szenario dossier-Milan ist:
+    dossier-Milan wird beurteilt.
+    dossier-Milan hat für Gehstrecke eine Punktzahl von 4.
+    dossier-Milan hat für selbständige Fortbewegung eine Punktzahl von 3.
+    Beurteilung erwartet die Antworten [
+        "dossier-Milan erhält für Behindertenparkplatz das Urteil berechtigt",
+        "dossier-Milan erhält für EU-Behindertenausweis das Urteil unvollständig"].
+    fehlende-Punktzahlen erwartet die Antworten [
+        "dossier-Milan hat für EU-Behindertenausweis keine Punktzahl für Nutzung von Verkehrsmitteln"].
+
+Szenario dossier-Samira ist:
+    dossier-Samira wird beurteilt.
+    dossier-Samira hat für Gehstrecke eine Punktzahl von 1.
+    dossier-Samira hat für selbständige Fortbewegung eine Punktzahl von 2.
+    dossier-Samira hat für Nutzung von Verkehrsmitteln eine Punktzahl von 3.
+    Beurteilung erwartet die Antworten [
+        "dossier-Samira erhält für Behindertenparkplatz das Urteil nicht berechtigt",
+        "dossier-Samira erhält für EU-Behindertenausweis das Urteil berechtigt"].
+
+Abfrage Punktzahlen ist:
+    welches Dossier hat für welchen Bereich eine Punktzahl von welcher Punktzahl.
+
+Abfrage Beurteilung ist:
+    welches Dossier erhält für welche Leistung das Urteil welches Urteil.
+
+Abfrage fehlende-Punktzahlen ist:
+    welches Dossier hat für welche Leistung keine Punktzahl für welchen Bereich.

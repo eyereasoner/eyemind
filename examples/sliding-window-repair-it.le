@@ -1,0 +1,85 @@
+% Ogni finestra contiene tre messaggi. Tutti gli stati di priorità massima restano candidati. La parità lascia il verdetto irrisolto.
+% Il verdetto checked conferma la parità nella finestra 4, la porta chiusa dalla finestra 5 e l’uscita della lettura aperta nella finestra 6.
+
+il linguaggio obiettivo è: prolog.
+
+i modelli sono:
+    *un numero* è un punto di controllo.
+    il messaggio *un numero* indica *uno stato* con priorità *un numero*.
+    la finestra *un numero* contiene il messaggio *un numero*.
+    la finestra *un numero* contrassegna il messaggio *un numero* come *un cambiamento*.
+    la finestra *un numero* contiene letture discordanti.
+    la finestra *un numero* preferisce *uno stato*.
+    la finestra *un numero* ha verdetto *un verdetto*.
+
+la base di conoscenza include:
+    la finestra W contiene il messaggio M
+        se W è un punto di controllo
+        e il messaggio M indica uno stato S con priorità un numero K
+        e M <= W
+        e M > W - 3.
+
+    la finestra W contrassegna il messaggio M come "entrato"
+        se la finestra W contiene il messaggio M
+        e V = W - 1
+        e V è un punto di controllo
+        e non è il caso che la finestra V contiene il messaggio M.
+
+    la finestra W contrassegna il messaggio M come "scaduto"
+        se W è un punto di controllo
+        e V = W - 1
+        e la finestra V contiene il messaggio M
+        e non è il caso che la finestra W contiene il messaggio M.
+
+    la finestra W contiene letture discordanti
+        se la finestra W contiene il messaggio M
+        e il messaggio M indica "aperta" con priorità P
+        e la finestra W contiene il messaggio N
+        e il messaggio N indica "chiusa" con priorità Q.
+
+    la finestra W preferisce S
+        se W è un punto di controllo
+        e P è il massimo di ogni priorità K tale che
+            la finestra W contiene il messaggio un numero B
+            e il messaggio B indica uno stato T con priorità K
+        e la finestra W contiene il messaggio M
+        e il messaggio M indica S con priorità P.
+
+    la finestra W ha verdetto S
+        se la finestra W preferisce S
+        e non è il caso che
+            la finestra W preferisce uno stato T
+            e T != S.
+
+    la finestra W ha verdetto "irrisolto"
+        se la finestra W preferisce "aperta"
+        e la finestra W preferisce "chiusa".
+
+scenario registro della porta è:
+    4 è un punto di controllo.
+    5 è un punto di controllo.
+    6 è un punto di controllo.
+    il messaggio 2 indica "chiusa" con priorità 1.
+    il messaggio 3 indica "aperta" con priorità 1.
+    il messaggio 4 indica "chiusa" con priorità 1.
+    il messaggio 5 indica "chiusa" con priorità 3.
+    il messaggio 6 indica "chiusa" con priorità 1.
+
+    cambiamenti attende risposte ["la finestra 5 contrassegna il messaggio 5 come entrato",
+        "la finestra 5 contrassegna il messaggio 2 come scaduto",
+        "la finestra 6 contrassegna il messaggio 6 come entrato",
+        "la finestra 6 contrassegna il messaggio 3 come scaduto"].
+    conflitti attende risposte ["la finestra 4 contiene letture discordanti",
+        "la finestra 5 contiene letture discordanti"].
+    verdetti attende risposte ["la finestra 4 ha verdetto irrisolto",
+        "la finestra 5 ha verdetto chiusa",
+        "la finestra 6 ha verdetto chiusa"].
+
+interrogazione cambiamenti è:
+    la finestra quale numero W contrassegna il messaggio quale numero M come quale cambiamento.
+
+interrogazione conflitti è:
+    la finestra quale numero contiene letture discordanti.
+
+interrogazione verdetti è:
+    la finestra quale numero ha verdetto quale verdetto.

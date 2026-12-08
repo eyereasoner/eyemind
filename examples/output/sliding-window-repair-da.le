@@ -1,0 +1,14 @@
+% forespørgsel ændringer i scenariet dørlog
+vindue 5 markerer besked 5 som tilføjet.
+vindue 6 markerer besked 6 som tilføjet.
+vindue 5 markerer besked 2 som udløbet.
+vindue 6 markerer besked 3 som udløbet.
+
+% forespørgsel konflikter i scenariet dørlog
+vindue 4 har modstridende målinger.
+vindue 5 har modstridende målinger.
+
+% forespørgsel vurderinger i scenariet dørlog
+vindue 5 får vurderingen lukket.
+vindue 6 får vurderingen lukket.
+vindue 4 får vurderingen uafgjort.

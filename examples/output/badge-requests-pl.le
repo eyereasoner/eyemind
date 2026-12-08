@@ -1,0 +1,20 @@
+% message 1
+% zapytanie przyjęte
+ex:request1 zostaje przyjęty.
+
+% zapytanie odrzucone
+% brak odpowiedzi
+
+% message 2
+% zapytanie przyjęte
+% brak odpowiedzi
+
+% zapytanie odrzucone
+ex:request2 zostaje odrzucony.
+
+% message 3
+% zapytanie przyjęte
+ex:request3 zostaje przyjęty.
+
+% zapytanie odrzucone
+ex:request4 zostaje odrzucony.

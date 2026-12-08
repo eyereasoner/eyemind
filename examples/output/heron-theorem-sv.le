@@ -1,0 +1,25 @@
+% fråga statusar i scenariot sidor
+rätvinklig har status giltig.
+liksidig har status giltig.
+likbent har status giltig.
+olikbent har status giltig.
+bråkdelssidor har status giltig.
+kolinjär har status degenererad.
+för lång har status ogiltig.
+nollsida har status ogiltig.
+
+% fråga areor i scenariot sidor
+rätvinklig har arean 6,0 kvadratenheter.
+liksidig har arean 0,4330127018922193 kvadratenheter.
+likbent har arean 12,0 kvadratenheter.
+olikbent har arean 26,832815729997478 kvadratenheter.
+kolinjär har arean 0,0 kvadratenheter.
+bråkdelssidor har arean 5,84605155211618 kvadratenheter.
+
+% fråga kontroller i scenariot sidor
+rätvinklig uppfyller identiteten för areans kvadrat.
+liksidig uppfyller identiteten för areans kvadrat.
+likbent uppfyller identiteten för areans kvadrat.
+olikbent uppfyller identiteten för areans kvadrat.
+kolinjär uppfyller identiteten för areans kvadrat.
+bråkdelssidor uppfyller identiteten för areans kvadrat.

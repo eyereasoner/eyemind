@@ -1,0 +1,39 @@
+% Una solicitud se autoriza si el nivel de la credencial alcanza el mínimo del departamento. Los requisitos del departamento se aplican a cada mensaje.
+% Se autorizan las solicitudes de Alice y Dave. Se deniegan las de Bob y Erin.
+
+el lenguaje objetivo es: prolog.
+
+las plantillas son:
+    *una solicitud* la presenta *una persona*.
+    *una solicitud* solicita acceso a *un departamento*.
+    *una persona* tiene nivel de autorización *un nivel*.
+    *un departamento* exige nivel de autorización *un nivel*.
+    *una solicitud* está autorizada.
+    *una solicitud* está denegada.
+
+los prefijos son:
+    ex es https://example.org/badges#.
+
+las propiedades RDF son:
+    *una solicitud* la presenta *una persona* es ex:requester.
+    *una solicitud* solicita acceso a *un departamento* es ex:department.
+    *una persona* tiene nivel de autorización *un nivel* es ex:clearance.
+    *un departamento* exige nivel de autorización *un nivel* es ex:requiredClearance.
+
+la base de conocimiento incluye:
+    una solicitud R está autorizada
+        si R solicita acceso a un departamento D
+        y D exige nivel de autorización un nivel M
+        y R la presenta una persona P
+        y P tiene nivel de autorización un nivel L
+        y L >= M.
+
+    una solicitud R está denegada
+        si R solicita acceso a un departamento D
+        y no es el caso que R está autorizada.
+
+consulta autorizadas es:
+    qué solicitud está autorizada.
+
+consulta denegadas es:
+    qué solicitud está denegada.

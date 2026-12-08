@@ -1,0 +1,47 @@
+# Confine di proprietà ad Amsterdam in Italiano Logico
+
+[Programma](https://github.com/eyereasoner/eyemind/blob/main/examples/amsterdam-property-boundary-it.le) · [Risposte](https://github.com/eyereasoner/eyemind/blob/main/examples/output/amsterdam-property-boundary-it.le) · [Prova](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/amsterdam-property-boundary-it-le.js) · [Rapporto di verifica](https://github.com/eyereasoner/eyemind/blob/main/examples/check/amsterdam-property-boundary-it-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=amsterdam-property-boundary-it-le)
+
+[Tutte le versioni linguistiche](https://eyereasoner.github.io/eyemind/examples/deck/amsterdam-property-boundary-nl-le)
+
+## La domanda
+
+Una pratica riguarda un albero nella zona postale 1012. Una seconda pratica si trova in 1019. Quale distanza minima dal confine dà il modello, e quali dati servono per le questioni successive?
+
+## Contesto storico
+
+L’articolo 42 del Libro 5 del Codice civile olandese fissa due metri per gli alberi e lascia spazio a una distanza locale minore. I limiti di codice postale e il regolamento di Amsterdam dell’esempio sono dati di prova fittizi. [Codice civile olandese, Libro 5, articolo 42](https://wetten.overheid.nl/BWBR0005288/2024-01-01#Boek5_Titeldeel4_Artikel42)
+
+## Che cosa diciamo a eyemind
+
+La regola fittizia vige dal 1º gennaio 2024 per gli alberi nel comune di Amsterdam con codice postale da 1011 a 1018 compreso. Dove vige quella regola, è lei a dare la distanza; altrimenti eyemind usa la distanza nazionale. Le questioni successive chiedono il consenso, l’altezza rispetto al muro divisorio e la data della diffida.
+
+## Che cosa conclude eyemind
+
+In 1012 la regola fittizia dà **100 centimetri**. In 1019 l’articolo 42 dà **200 centimetri**. Per le altre valutazioni eyemind indica per ogni pratica il primo dato mancante.
+
+```text
+albero-centro riceve una distanza minima di 100 centimetri in base a fictieve APV 2.75.
+albero-esterno riceve una distanza minima di 200 centimetri in base a BW 5:42 lid 2.
+albero-centro riceve una distanza minima in metri di 1.
+albero-esterno riceve una distanza minima in metri di 2.
+albero-centro manca per liceità del dato consenso-vicino.
+albero-centro manca per diritto-di-opposizione del dato più-alto-del-muro-divisorio.
+albero-centro manca per risarcimento del dato data-diffida.
+albero-esterno manca per liceità del dato consenso-vicino.
+albero-esterno manca per diritto-di-opposizione del dato più-alto-del-muro-divisorio.
+albero-esterno manca per risarcimento del dato data-diffida.
+```
+
+## Che cosa stabilisce la prova
+
+L’esito **checked** conferma che la regola fittizia corrisponde al comune, alla data di riferimento e al codice postale della prima pratica, e che la seconda pratica si trova fuori dalla sua zona postale. I dati mancanti seguono dai fatti indicati per ciascuna pratica.
+
+## Provalo
+
+```sh
+node bin/eyemind.js examples/amsterdam-property-boundary-it.le
+node bin/eyemind.js --check-proof examples/proof/amsterdam-property-boundary-it-le.js examples/amsterdam-property-boundary-it.le
+```
+
+Cambia il codice postale di `albero-esterno` da 1019 a 1018. La distanza locale di un metro vale allora per entrambe le pratiche.

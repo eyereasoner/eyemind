@@ -1,0 +1,45 @@
+% Elke route bevat maximaal vier wegen en keert niet terug naar het vertrekpunt. De route rechtstreeks duurt vijftien minuten.
+% Het oordeel checked bevestigt twee snelste routes van tien minuten, via de bibliotheek en via de tuin.
+% Edsger W. Dijkstra (1959)
+
+de doeltaal is: prolog.
+
+de sjablonen zijn:
+    *een plek* heeft naar *een plek* een weg van *een getal* minuten.
+    *een route* leidt van *een plek* naar *een plek* in *een getal* minuten langs hoogstens *een getal* wegen.
+    *een route* is een snelste route van *een plek* naar *een plek* in *een getal* minuten.
+
+de kennisbank bevat:
+    R leidt van X naar Y in N minuten langs hoogstens L wegen
+        als L > 0
+        en X naar Y een weg van N minuten heeft
+        en R = [X, Y].
+
+    R leidt van X naar Y in N minuten langs hoogstens L wegen
+        als L > 1
+        en X naar Z een weg van A minuten heeft
+        en K = L - 1
+        en U leidt van Z naar Y in B minuten langs hoogstens K wegen
+        en het is niet zo dat X zit in U
+        en R heeft X als eerste element en U als rest
+        en N = A + B.
+
+    R is een snelste route van X naar Y in N minuten
+        als R leidt van X naar Y in N minuten langs hoogstens 4 wegen
+        en M is het minimum van elke tijd T waarvoor
+            een route S leidt van X naar Y in T minuten langs hoogstens 4 wegen
+        en N = M.
+
+scenario stad is:
+    atrium heeft naar bibliotheek een weg van 4 minuten.
+    bibliotheek heeft naar haven een weg van 6 minuten.
+    atrium heeft naar tuin een weg van 3 minuten.
+    tuin heeft naar haven een weg van 7 minuten.
+    atrium heeft naar haven een weg van 15 minuten.
+    bibliotheek heeft naar atrium een weg van 2 minuten.
+
+    snelste verwacht antwoorden ["[atrium, bibliotheek, haven] is een snelste route van atrium naar haven in 10 minuten",
+        "[atrium, tuin, haven] is een snelste route van atrium naar haven in 10 minuten"].
+
+vraag snelste is:
+    welke route is een snelste route van atrium naar haven in welk getal minuten.

@@ -1,0 +1,45 @@
+% Abfrage Registerstatus im Szenario offene-Felder
+offenes-Dossier hat für Bescheid den Registerstatus abwesend.
+offenes-Dossier hat für Partnercode den Registerstatus bekannt.
+offenes-Dossier hat für Miete den Registerstatus unbekannt.
+offenes-Dossier hat für Partnermiete den Registerstatus unbekannt.
+
+% Abfrage Werte im Szenario offene-Felder
+offenes-Dossier erhält für hoch-und-falsch den Wert falsch.
+offenes-Dossier erhält für hoch-oder-wahr den Wert wahr.
+
+% Abfrage fehlend im Szenario offene-Felder
+offenes-Dossier vermisst für Listen-gleich die Angabe Miete.
+offenes-Dossier vermisst für Liste-in-Listen die Angabe Miete.
+offenes-Dossier vermisst für Mengen-gleich die Angabe Miete.
+offenes-Dossier vermisst für Miete-hoch die Angabe Miete.
+offenes-Dossier vermisst für erhöhte-Miete die Angabe Miete.
+offenes-Dossier vermisst für nicht-hoch die Angabe Miete.
+offenes-Dossier vermisst für Mietklasse die Angabe Miete.
+offenes-Dossier vermisst für Miete-gleich-Partner die Angabe Miete.
+offenes-Dossier vermisst für Miete-gleich-Partner die Angabe Partnermiete.
+offenes-Dossier vermisst für hoch-und-bekannt die Angabe Miete.
+offenes-Dossier vermisst für hoch-oder-unbekannt die Angabe Miete.
+
+% Abfrage Registerstatus im Szenario ausgefüllte-Felder
+ausgefülltes-Dossier hat für Bescheid den Registerstatus abwesend.
+ausgefülltes-Dossier hat für Miete den Registerstatus bekannt.
+ausgefülltes-Dossier hat für Partnermiete den Registerstatus bekannt.
+ausgefülltes-Dossier hat für Partnercode den Registerstatus bekannt.
+
+% Abfrage Werte im Szenario ausgefüllte-Felder
+ausgefülltes-Dossier erhält für Miete-hoch den Wert wahr.
+ausgefülltes-Dossier erhält für erhöhte-Miete den Wert 750.
+ausgefülltes-Dossier erhält für nicht-hoch den Wert falsch.
+ausgefülltes-Dossier erhält für Mietklasse den Wert hoch.
+ausgefülltes-Dossier erhält für hoch-und-falsch den Wert falsch.
+ausgefülltes-Dossier erhält für hoch-oder-wahr den Wert wahr.
+ausgefülltes-Dossier erhält für hoch-und-bekannt den Wert wahr.
+ausgefülltes-Dossier erhält für hoch-oder-unbekannt den Wert wahr.
+ausgefülltes-Dossier erhält für Miete-gleich-Partner den Wert wahr.
+ausgefülltes-Dossier erhält für Listen-gleich den Wert falsch.
+ausgefülltes-Dossier erhält für Liste-in-Listen den Wert falsch.
+ausgefülltes-Dossier erhält für Mengen-gleich den Wert falsch.
+
+% Abfrage fehlend im Szenario ausgefüllte-Felder
+% keine Antworten

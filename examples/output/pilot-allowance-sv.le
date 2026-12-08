@@ -1,0 +1,7 @@
+% fråga beslut i scenariot testfall
+testansökan får beslutet beviljad.
+gränsfall får beslutet avslagen.
+
+% fråga belopp i scenariot testfall
+testansökan får ett tillägg på 1234568 hundradelar av en eurocent.
+gränsfall får ett tillägg på 0 hundradelar av en eurocent.

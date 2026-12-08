@@ -1,0 +1,7 @@
+% spørring spørsmål i scenario forskningskatalog
+ontologien foreslår spørsmålet [instanser av, ex:Study] med svarformen individer.
+ontologien foreslår spørsmålet [instanser av, ex:Replication] med svarformen individer.
+ontologien foreslår spørsmålet [instanser av, ex:Dataset] med svarformen individer.
+ontologien foreslår spørsmålet [skill mellom, ex:Replication, ex:Study] med svarformen definisjon.
+ontologien foreslår spørsmålet [koblede par, ex:Study, ex:uses, ex:Dataset] med svarformen par.
+ontologien foreslår spørsmålet [omvendte koblinger, ex:uses, ex:usedBy] med svarformen tilsvarende par.

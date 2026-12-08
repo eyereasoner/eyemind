@@ -1,0 +1,77 @@
+% To trin fra en knude skal kunne mødes i en fælles knude med ét yderligere trin på hver gren. Lukningen tilføjer en løkke ved hver knude.
+% Resultatet checked bekræfter, at lukningen reparerer den enlige kant og bevarer den samlede forgrening. Den åbne forgrening forbliver åben.
+% Marc Bezem
+
+målsproget er: prolog.
+
+skabelonerne er:
+    *en knude* har en kant til *en knude*.
+    *en knude* tilhører relationen.
+    *en knude* går til *en knude* i *en relation*.
+    *en knude* og *en knude* mødes i *en knude* i relationen *en relation*.
+    *en relation* har en åben forgrening.
+    *en relation* har diamantvurderingen *en vurdering*.
+
+vidensbasen indeholder:
+    X tilhører relationen
+        hvis X har en kant til en knude A.
+
+    Y tilhører relationen
+        hvis en knude A har en kant til Y.
+
+    X går til Y i "oprindelig"
+        hvis X har en kant til Y.
+
+    X går til Y i "refleksiv lukning"
+        hvis X har en kant til Y.
+
+    X går til X i "refleksiv lukning"
+        hvis X tilhører relationen.
+
+    Y og Z mødes i W i relationen R
+        hvis Y går til W i R
+        og Z går til W i R.
+
+    R har en åben forgrening
+        hvis X går til Y i R
+        og X går til Z i R
+        og det er ikke tilfældet at Y og Z mødes i en knude A i relationen R.
+
+    R har diamantvurderingen "opfyldt"
+        hvis R er i ["oprindelig", "refleksiv lukning"]
+        og det er ikke tilfældet at R har en åben forgrening.
+
+    R har diamantvurderingen "brudt"
+        hvis R har en åben forgrening.
+
+scenarie samlet forgrening er:
+    rod har en kant til venstre.
+    rod har en kant til højre.
+    venstre har en kant til spids.
+    højre har en kant til spids.
+    spids har en kant til spids.
+
+    diamanter forventer svarene ["oprindelig har diamantvurderingen opfyldt",
+        "refleksiv lukning har diamantvurderingen opfyldt"].
+    møder forventer svarene ["venstre og højre mødes i spids i relationen refleksiv lukning"].
+
+scenarie enlig kant er:
+    rod har en kant til venstre.
+
+    diamanter forventer svarene ["oprindelig har diamantvurderingen brudt",
+        "refleksiv lukning har diamantvurderingen opfyldt"].
+    møder forventer svarene [].
+
+scenarie åben forgrening er:
+    rod har en kant til venstre.
+    rod har en kant til højre.
+
+    diamanter forventer svarene ["oprindelig har diamantvurderingen brudt",
+        "refleksiv lukning har diamantvurderingen brudt"].
+    møder forventer svarene [].
+
+forespørgsel diamanter er:
+    hvilken relation har diamantvurderingen hvilken vurdering.
+
+forespørgsel møder er:
+    venstre og højre mødes i hvilken knude i relationen "refleksiv lukning".

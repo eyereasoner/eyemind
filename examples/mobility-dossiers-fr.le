@@ -1,0 +1,93 @@
+% Trois dossiers de mobilité fictifs contiennent des scores par rubrique.
+% La démonstration évalue chaque dossier pour une place de stationnement réservée et
+% une carte européenne du handicap. Les mêmes règles utilisent les seuils de chaque prestation.
+
+la langue cible est: prolog.
+
+les modèles sont:
+    *un dossier* est évalué,
+    *un dossier* a pour *une rubrique* un score de *un score*,
+    *une prestation* a des critères de démonstration,
+    *une prestation* exige pour *une rubrique* au moins *un seuil* points,
+    *un dossier* est dépourvu pour *une prestation* du score pour *une rubrique*,
+    *un dossier* reste sous un score requis pour *une prestation*,
+    *un dossier* reçoit pour *une prestation* le verdict *un verdict*.
+
+la base de connaissances mobilité comprend:
+
+% Les seuils sont des données de démonstration fictives. Chaque prestation a ses propres exigences.
+place de stationnement réservée exige pour distance de marche au moins 3 points.
+place de stationnement réservée exige pour déplacement autonome au moins 2 points.
+
+"carte européenne du handicap" exige pour déplacement autonome au moins 2 points.
+"carte européenne du handicap" exige pour usage des transports au moins 2 points.
+
+une prestation a des critères de démonstration
+    si la prestation exige pour une rubrique au moins un seuil points.
+
+% Seuls les scores manquants des rubriques exigées rendent un dossier incomplet.
+un dossier est dépourvu pour une prestation du score pour une rubrique
+    si le dossier est évalué
+    et la prestation exige pour la rubrique au moins un seuil points
+    et il n'est pas vrai que
+        le dossier a pour la rubrique un score de un score.
+
+un dossier reste sous un score requis pour une prestation
+    si le dossier est évalué
+    et la prestation exige pour une rubrique au moins un seuil points
+    et le dossier a pour la rubrique un score de un score
+    et le score < le seuil.
+
+% Un dossier incomplet reçoit d’abord le statut incomplet.
+un dossier reçoit pour une prestation le verdict incomplet
+    si le dossier est dépourvu pour la prestation du score pour une rubrique.
+
+un dossier reçoit pour une prestation le verdict "non admissible"
+    si le dossier reste sous un score requis pour la prestation
+    et il n'est pas vrai que
+        le dossier est dépourvu pour la prestation du score pour une rubrique.
+
+un dossier reçoit pour une prestation le verdict admissible
+    si le dossier est évalué
+    et la prestation a des critères de démonstration
+    et il n'est pas vrai que
+        le dossier est dépourvu pour la prestation du score pour une rubrique
+    et il n'est pas vrai que
+        le dossier reste sous un score requis pour la prestation.
+
+scénario dossier-Zoë est:
+    dossier-Zoë est évalué.
+    dossier-Zoë a pour distance de marche un score de 3.
+    dossier-Zoë a pour déplacement autonome un score de 2.
+    dossier-Zoë a pour usage des transports un score de 1.
+    évaluation attend les réponses [
+        "dossier-Zoë reçoit pour place de stationnement réservée le verdict admissible",
+        "dossier-Zoë reçoit pour carte européenne du handicap le verdict non admissible"].
+
+scénario dossier-Milan est:
+    dossier-Milan est évalué.
+    dossier-Milan a pour distance de marche un score de 4.
+    dossier-Milan a pour déplacement autonome un score de 3.
+    évaluation attend les réponses [
+        "dossier-Milan reçoit pour place de stationnement réservée le verdict admissible",
+        "dossier-Milan reçoit pour carte européenne du handicap le verdict incomplet"].
+    scores-manquants attend les réponses [
+        "dossier-Milan est dépourvu pour carte européenne du handicap du score pour usage des transports"].
+
+scénario dossier-Samira est:
+    dossier-Samira est évalué.
+    dossier-Samira a pour distance de marche un score de 1.
+    dossier-Samira a pour déplacement autonome un score de 2.
+    dossier-Samira a pour usage des transports un score de 3.
+    évaluation attend les réponses [
+        "dossier-Samira reçoit pour place de stationnement réservée le verdict non admissible",
+        "dossier-Samira reçoit pour carte européenne du handicap le verdict admissible"].
+
+requête scores est:
+    quel dossier a pour quelle rubrique un score de quel score.
+
+requête évaluation est:
+    quel dossier reçoit pour quelle prestation le verdict quel verdict.
+
+requête scores-manquants est:
+    quel dossier est dépourvu pour quelle prestation du score pour quelle rubrique.

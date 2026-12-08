@@ -1,0 +1,105 @@
+% We bereiken knopen vanaf de startknoop en tellen hun buren. Een eulercircuit vereist samenhang en even graden.
+% Het oordeel checked bevestigt het circuit voor de graaf met zes knopen. De open keten heeft oneven graden en de twee driehoeken zijn niet samenhangend.
+% Leonhard Euler (1741)
+
+de doeltaal is: prolog.
+
+de sjablonen zijn:
+    *een knoop* heeft een ongerichte kant met *een knoop*.
+    *een knoop* grenst aan *een knoop*.
+    *een knoop* behoort tot de graaf.
+    *een knoop* is de startknoop.
+    *een knoop* is bereikbaar.
+    *een knoop* heeft graad *een getal*.
+    de graaf krijgt oordeel *een oordeel*.
+
+de kennisbank bevat:
+    X grenst aan Y
+        als X heeft een ongerichte kant met Y.
+
+    X grenst aan Y
+        als Y heeft een ongerichte kant met X.
+
+    X behoort tot de graaf
+        als X grenst aan een knoop A.
+
+    X is bereikbaar
+        als X is de startknoop.
+
+    Y is bereikbaar
+        als X is bereikbaar
+        en X grenst aan Y.
+
+    X heeft graad D
+        als X behoort tot de graaf
+        en D is het aantal van elke buur B waarvoor
+            X grenst aan B.
+
+    de graaf krijgt oordeel "niet samenhangend"
+        als X behoort tot de graaf
+        en het is niet zo dat X is bereikbaar.
+
+    de graaf krijgt oordeel "oneven graad"
+        als X heeft graad D
+        en D mod 2 = 1.
+
+    de graaf krijgt oordeel "circuit bestaat"
+        als X is de startknoop
+        en X behoort tot de graaf
+        en het is niet zo dat de graaf krijgt oordeel "niet samenhangend"
+        en het is niet zo dat de graaf krijgt oordeel "oneven graad".
+
+scenario zes knopen is:
+    v1 is de startknoop.
+    v1 heeft een ongerichte kant met v2.
+    v1 heeft een ongerichte kant met v3.
+    v1 heeft een ongerichte kant met v5.
+    v1 heeft een ongerichte kant met v6.
+    v2 heeft een ongerichte kant met v3.
+    v2 heeft een ongerichte kant met v4.
+    v2 heeft een ongerichte kant met v6.
+    v3 heeft een ongerichte kant met v4.
+    v3 heeft een ongerichte kant met v6.
+    v4 heeft een ongerichte kant met v5.
+    v4 heeft een ongerichte kant met v6.
+
+    graden verwacht antwoorden ["v1 heeft graad 4",
+        "v2 heeft graad 4",
+        "v3 heeft graad 4",
+        "v4 heeft graad 4",
+        "v5 heeft graad 2",
+        "v6 heeft graad 4"].
+    circuits verwacht antwoorden ["de graaf krijgt oordeel circuit bestaat"].
+
+scenario open keten is:
+    v1 is de startknoop.
+    v1 heeft een ongerichte kant met v2.
+    v2 heeft een ongerichte kant met v3.
+
+    graden verwacht antwoorden ["v1 heeft graad 1",
+        "v2 heeft graad 2",
+        "v3 heeft graad 1"].
+    circuits verwacht antwoorden ["de graaf krijgt oordeel oneven graad"].
+
+scenario twee driehoeken is:
+    v1 is de startknoop.
+    v1 heeft een ongerichte kant met v2.
+    v2 heeft een ongerichte kant met v3.
+    v3 heeft een ongerichte kant met v1.
+    v4 heeft een ongerichte kant met v5.
+    v5 heeft een ongerichte kant met v6.
+    v6 heeft een ongerichte kant met v4.
+
+    graden verwacht antwoorden ["v1 heeft graad 2",
+        "v2 heeft graad 2",
+        "v3 heeft graad 2",
+        "v4 heeft graad 2",
+        "v5 heeft graad 2",
+        "v6 heeft graad 2"].
+    circuits verwacht antwoorden ["de graaf krijgt oordeel niet samenhangend"].
+
+vraag graden is:
+    welke knoop heeft graad welk getal.
+
+vraag circuits is:
+    de graaf krijgt oordeel welk oordeel.

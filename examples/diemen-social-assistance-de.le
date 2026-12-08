@@ -1,0 +1,109 @@
+% Ein fiktiver Sozialhilfefall in Diemen verwendet eine landesweite Norm
+% und eine kommunale Kürzung. Verhaltenskategorie 2 führt zu einer
+% Kürzung von 30 Prozent für einen Monat. Das Beispiel rechnet in
+% Hundertstel Eurocent und leitet auch die allgemeinen Regeln für
+% Begründung und Widerspruch ab.
+% Quellen: Participatiewet Art. 8, 21 und 43, Afstemmingsverordening Diemen
+% 2015 Art. 9, und Awb Art. 3:46 und 6:7.
+% https://wetten.overheid.nl/BWBR0015703/2022-04-01
+% https://lokaleregelgeving.overheid.nl/CVDR345917/1
+% https://puc.overheid.nl/mp-bundels/doc/PUC_33354_10/20240501/
+
+die Zielsprache ist: prolog.
+
+die Vorlagen sind:
+    *ein Fall* wird am *ein Datum* in der Gemeinde *eine Gemeinde* geprüft,
+    *ein Fall* betrifft eine alleinstehende Person von *ein Alter* Jahren,
+    *ein Fall* hat den Rentenstatus *ein Status*,
+    *ein Fall* hat die Verhaltenskategorie *eine Kategorie*,
+    *eine Regelung* gilt in der Gemeinde *eine Gemeinde* seit *ein Anfangsdatum*,
+    *eine Regelung* sieht in *ein Artikel* für Kategorie *eine Kategorie* eine Kürzung von *ein Prozentsatz* Prozent für *eine Dauer* Monat vor,
+    *ein Fall* erfüllt im Modell Artikel 21 der Participatiewet,
+    *ein Fall* hat nach Artikel 21 eine Norm von *eine Norm* Eurocent,
+    *ein Fall* erhält nach Artikel 8 über *ein Artikel* eine Kürzung von *ein Prozentsatz* Prozent für *eine Dauer* Monat,
+    *ein Fall* erhält nach Artikel 43 eine Kürzung von *ein Betrag* Hundertstel Eurocent,
+    *ein Fall* erhält nach Artikel 43 eine Leistung von *ein Betrag* Hundertstel Eurocent,
+    *ein Fall* muss auf Grundlage von *ein Artikel* begründet werden,
+    *ein Fall* erhält eine Widerspruchsfrist von *eine Zahl* Wochen auf Grundlage von *ein Artikel*.
+
+die Wissensbasis Sozialhilfe enthält:
+
+% Das Beispiel verwendet die Norm des gewählten landesweiten Regelwerks.
+D erfüllt im Modell Artikel 21 der Participatiewet
+    wenn D eine alleinstehende Person von L Jahren betrifft
+    und L >= 21
+    und D den Rentenstatus unter-Rentenalter hat.
+
+D hat nach Artikel 21 eine Norm von 109171 Eurocent
+    wenn D im Modell Artikel 21 der Participatiewet erfüllt.
+
+% Artikel 8 überlässt der kommunalen Regelung die Kürzung und ihre Dauer.
+Diemen-2015 gilt in der Gemeinde GM0384 seit 2015-01-01.
+Diemen-2015 sieht in "Diemen art. 9" für Kategorie 1 eine Kürzung von 5 Prozent für 1 Monat vor.
+Diemen-2015 sieht in "Diemen art. 9" für Kategorie 2 eine Kürzung von 30 Prozent für 1 Monat vor.
+
+D erhält nach Artikel 8 über K eine Kürzung von P Prozent für N Monat
+    wenn D am T in der Gemeinde M geprüft wird
+    und R in der Gemeinde M seit S gilt
+    und S liegt vor oder auf T
+    und D die Verhaltenskategorie C hat
+    und R in K für Kategorie C eine Kürzung von P Prozent für N Monat vorsieht.
+
+% Norm mal Prozentsatz ergibt den Betrag in Hundertstel Eurocent.
+D erhält nach Artikel 43 eine Kürzung von B Hundertstel Eurocent
+    wenn D nach Artikel 21 eine Norm von G Eurocent hat
+    und D nach Artikel 8 über K eine Kürzung von P Prozent für N Monat erhält
+    und B = G * P.
+
+D erhält nach Artikel 43 eine Leistung von B Hundertstel Eurocent
+    wenn D nach Artikel 21 eine Norm von G Eurocent hat
+    und D nach Artikel 43 eine Kürzung von V Hundertstel Eurocent erhält
+    und B = G * 100 - V.
+
+D muss auf Grundlage von "Awb 3:46" begründet werden
+    wenn D nach Artikel 43 eine Leistung von B Hundertstel Eurocent erhält.
+
+D erhält eine Widerspruchsfrist von 6 Wochen auf Grundlage von "Awb 6:7"
+    wenn D nach Artikel 43 eine Leistung von B Hundertstel Eurocent erhält.
+
+Szenario Diemen ist:
+    dossier-Diemen wird am 2024-06-01 in der Gemeinde GM0384 geprüft.
+    dossier-Diemen betrifft eine alleinstehende Person von 35 Jahren.
+    dossier-Diemen hat den Rentenstatus unter-Rentenalter.
+    dossier-Diemen hat die Verhaltenskategorie 2.
+    Prüfung erwartet die Antworten ["dossier-Diemen erfüllt im Modell Artikel 21 der Participatiewet"].
+    Maßnahme erwartet die Antworten ["dossier-Diemen erhält nach Artikel 8 über Diemen art. 9 eine Kürzung von 30 Prozent für 1 Monat"].
+    Kürzung erwartet die Antworten ["dossier-Diemen erhält nach Artikel 43 eine Kürzung von 3275130 Hundertstel Eurocent"].
+    Leistung erwartet die Antworten ["dossier-Diemen erhält nach Artikel 43 eine Leistung von 7641970 Hundertstel Eurocent"].
+    Begründung erwartet die Antworten ["dossier-Diemen muss auf Grundlage von Awb 3:46 begründet werden"].
+    Widerspruch erwartet die Antworten ["dossier-Diemen erhält eine Widerspruchsfrist von 6 Wochen auf Grundlage von Awb 6:7"].
+
+Szenario Kategorie-1 ist:
+    dossier-lichter wird am 2024-06-01 in der Gemeinde GM0384 geprüft.
+    dossier-lichter betrifft eine alleinstehende Person von 35 Jahren.
+    dossier-lichter hat den Rentenstatus unter-Rentenalter.
+    dossier-lichter hat die Verhaltenskategorie 1.
+    Prüfung erwartet die Antworten ["dossier-lichter erfüllt im Modell Artikel 21 der Participatiewet"].
+    Maßnahme erwartet die Antworten ["dossier-lichter erhält nach Artikel 8 über Diemen art. 9 eine Kürzung von 5 Prozent für 1 Monat"].
+    Kürzung erwartet die Antworten ["dossier-lichter erhält nach Artikel 43 eine Kürzung von 545855 Hundertstel Eurocent"].
+    Leistung erwartet die Antworten ["dossier-lichter erhält nach Artikel 43 eine Leistung von 10371245 Hundertstel Eurocent"].
+    Begründung erwartet die Antworten ["dossier-lichter muss auf Grundlage von Awb 3:46 begründet werden"].
+    Widerspruch erwartet die Antworten ["dossier-lichter erhält eine Widerspruchsfrist von 6 Wochen auf Grundlage von Awb 6:7"].
+
+Abfrage Prüfung ist:
+    welcher Fall erfüllt im Modell Artikel 21 der Participatiewet.
+
+Abfrage Maßnahme ist:
+    welcher Fall erhält nach Artikel 8 über welchen Artikel eine Kürzung von welchem Prozentsatz Prozent für welche Dauer Monat.
+
+Abfrage Kürzung ist:
+    welcher Fall erhält nach Artikel 43 eine Kürzung von welchem Betrag Hundertstel Eurocent.
+
+Abfrage Leistung ist:
+    welcher Fall erhält nach Artikel 43 eine Leistung von welchem Betrag Hundertstel Eurocent.
+
+Abfrage Begründung ist:
+    welcher Fall muss auf Grundlage von welchem Artikel begründet werden.
+
+Abfrage Widerspruch ist:
+    welcher Fall erhält eine Widerspruchsfrist von welcher Zahl Wochen auf Grundlage von welchem Artikel.

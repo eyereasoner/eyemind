@@ -1,0 +1,70 @@
+% Die Anfangsgewichte sind 60, 30 und 10 von 100. In jedem Schritt werden die Gewichte mit der Matrix multipliziert. Eine gültige Zeile enthält nichtnegative Werte mit Summe 100.
+% Das Urteil checked bestätigt die drei Aktualisierungen für die gültige Matrix. Bei einer unvollständigen Zeile bleibt nur die Anfangsverteilung.
+% Andrei Markov (1913)
+
+die Zielsprache ist: prolog.
+
+die Vorlagen sind:
+    *ein Zustand* hat die Übergangsprozente *eine Zeile*.
+    *ein Zustand* hat die gültige Zeile *eine Zeile*.
+    *ein Schritt* ist ein anzuzeigender Schritt.
+    die Verteilung in Schritt *ein Schritt* ist *eine Liste* von *eine Summe*.
+    in Schritt *ein Schritt* sind die Gewichte *eine Liste* von *eine Summe*.
+
+die Wissensbasis enthält:
+    die Verteilung in Schritt 0 ist [60, 30, 10] von 100.
+    0 ist ein anzuzeigender Schritt.
+    1 ist ein anzuzeigender Schritt.
+    2 ist ein anzuzeigender Schritt.
+    3 ist ein anzuzeigender Schritt.
+
+    Q hat die gültige Zeile [A, B, C]
+        wenn Q hat die Übergangsprozente [A, B, C]
+        und A >= 0
+        und B >= 0
+        und C >= 0
+        und A + B + C = 100.
+
+    die Verteilung in Schritt N ist [X, Y, Z] von D
+        wenn N > 0
+        und alpha hat die gültige Zeile [A, B, C]
+        und beta hat die gültige Zeile [E, F, G]
+        und gamma hat die gültige Zeile [H, I, J]
+        und M = N - 1
+        und die Verteilung in Schritt M ist [U, V, W] von T
+        und X = U * A + V * E + W * H
+        und Y = U * B + V * F + W * I
+        und Z = U * C + V * G + W * J
+        und D = T * 100.
+
+    in Schritt N sind die Gewichte L von D
+        wenn N ist ein anzuzeigender Schritt
+        und die Verteilung in Schritt N ist L von D.
+
+Szenario gültige-Matrix ist:
+    alpha hat die Übergangsprozente [80, 15, 5].
+    beta hat die Übergangsprozente [10, 70, 20].
+    gamma hat die Übergangsprozente [25, 25, 50].
+
+    Zeilen erwartet die Antworten ["alpha hat die gültige Zeile [80, 15, 5]",
+        "beta hat die gültige Zeile [10, 70, 20]",
+        "gamma hat die gültige Zeile [25, 25, 50]"].
+    Schritte erwartet die Antworten ["in Schritt 0 sind die Gewichte [60, 30, 10] von 100",
+        "in Schritt 1 sind die Gewichte [5350, 3250, 1400] von 10000",
+        "in Schritt 2 sind die Gewichte [495500, 342750, 161750] von 1000000",
+        "in Schritt 3 sind die Gewichte [47111250, 35468750, 17420000] von 100000000"].
+
+Szenario unvollständige-Zeile ist:
+    alpha hat die Übergangsprozente [80, 15, 5].
+    beta hat die Übergangsprozente [10, 70, 19].
+    gamma hat die Übergangsprozente [25, 25, 50].
+
+    Zeilen erwartet die Antworten ["alpha hat die gültige Zeile [80, 15, 5]",
+        "gamma hat die gültige Zeile [25, 25, 50]"].
+    Schritte erwartet die Antworten ["in Schritt 0 sind die Gewichte [60, 30, 10] von 100"].
+
+Abfrage Zeilen ist:
+    welcher Zustand hat die gültige Zeile welche Zeile.
+
+Abfrage Schritte ist:
+    in Schritt welcher Schritt sind die Gewichte welche Liste von welche Summe.

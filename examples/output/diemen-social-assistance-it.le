@@ -1,0 +1,35 @@
+% interrogazione verifica nello scenario Diemen
+dossier-Diemen soddisfa nel modello l’articolo 21 della Participatiewet.
+
+% interrogazione misura nello scenario Diemen
+dossier-Diemen riceve ai sensi dell’articolo 8 tramite Diemen art. 9 una riduzione del 30 per cento per 1 mese.
+
+% interrogazione riduzione nello scenario Diemen
+dossier-Diemen riceve ai sensi dell’articolo 43 una riduzione di 3275130 centesimi di un centesimo di euro.
+
+% interrogazione prestazione nello scenario Diemen
+dossier-Diemen riceve ai sensi dell’articolo 43 una prestazione di 7641970 centesimi di un centesimo di euro.
+
+% interrogazione motivazione nello scenario Diemen
+dossier-Diemen deve essere motivata sulla base di Awb 3:46.
+
+% interrogazione opposizione nello scenario Diemen
+dossier-Diemen ha un termine di opposizione di 6 settimane sulla base di Awb 6:7.
+
+% interrogazione verifica nello scenario categoria-1
+dossier-lichter soddisfa nel modello l’articolo 21 della Participatiewet.
+
+% interrogazione misura nello scenario categoria-1
+dossier-lichter riceve ai sensi dell’articolo 8 tramite Diemen art. 9 una riduzione del 5 per cento per 1 mese.
+
+% interrogazione riduzione nello scenario categoria-1
+dossier-lichter riceve ai sensi dell’articolo 43 una riduzione di 545855 centesimi di un centesimo di euro.
+
+% interrogazione prestazione nello scenario categoria-1
+dossier-lichter riceve ai sensi dell’articolo 43 una prestazione di 10371245 centesimi di un centesimo di euro.
+
+% interrogazione motivazione nello scenario categoria-1
+dossier-lichter deve essere motivata sulla base di Awb 3:46.
+
+% interrogazione opposizione nello scenario categoria-1
+dossier-lichter ha un termine di opposizione di 6 settimane sulla base di Awb 6:7.

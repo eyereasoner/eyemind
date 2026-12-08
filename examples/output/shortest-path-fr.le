@@ -1,0 +1,3 @@
+% requête optimaux dans le scénario ville
+[atrium, bibliothèque, port] est un itinéraire optimal de atrium à port en 10 minutes.
+[atrium, jardin, port] est un itinéraire optimal de atrium à port en 10 minutes.

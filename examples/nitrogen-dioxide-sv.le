@@ -1,0 +1,80 @@
+% Tre fiktiva mätstationer mäter kvävedioxid (NO2) varje timme. Timvärdena
+% finns i RDF som en SPARQL CDT-map från timme till värde, med null för en
+% timme utan mätning, och underhållstimmarna som en SPARQL CDT-lista.
+% Programmet hittar timmarna över det europeiska timgränsvärdet på
+% 200 µg/m³, räknar dem per station, anger det högsta timvärdet och skiljer
+% en saknad mätning under underhåll från en oförklarad.
+% Visar SPARQL CDT-literaler som listor i logisk svenska: en map som en lista
+% av [nyckel, värde]-par, null som namnet null, och medlemskap, antal och
+% maximum över dessa listor.
+
+målspråket är: prolog.
+
+mallarna är:
+    *en station* har timvärdena *en tabell*.
+    *en station* har underhållstimmarna *en lista*.
+    timgränsvärdet är *ett gränsvärde* µg per m3.
+    *en station* mäter klockan *en tidpunkt* en koncentration på *ett värde* µg per m3.
+    *en station* överskrider klockan *en tidpunkt* timgränsvärdet med *ett värde* µg per m3.
+    *en station* överskrider timgränsvärdet *ett antal* gånger.
+    *en station* mäter högst *ett värde* µg per m3.
+    *en station* saknar mätning klockan *en tidpunkt* med orsaken *en orsak*.
+
+prefixen är:
+    ex är https://example.org/lucht/.
+
+RDF-egenskaperna är:
+    *en station* har timvärdena *en tabell* är ex:uurwaarden.
+    *en station* har underhållstimmarna *en lista* är ex:onderhoudsuren.
+
+kunskapsbasen luftkvalitet innehåller:
+
+% Timgränsvärdet för NO2 enligt direktiv 2008/50/EG.
+timgränsvärdet är 200 µg per m3.
+
+% Varje par i mapen är en timme med sitt värde; null är ingen mätning.
+en station S mäter klockan en tidpunkt T en koncentration på ett värde W µg per m3
+    om S har timvärdena en tabell M
+    och [T, W] finns i M
+    och W skiljer sig från null.
+
+en station S överskrider klockan en tidpunkt T timgränsvärdet med ett överskott E µg per m3
+    om S mäter klockan T en koncentration på ett värde W µg per m3
+    och timgränsvärdet är ett gränsvärde G µg per m3
+    och W > G
+    och E = W - G.
+
+en station S överskrider timgränsvärdet ett antal N gånger
+    om S har timvärdena en tabell M
+    och N är antalet av varje tidpunkt T sådan att
+        S överskrider klockan T timgränsvärdet med ett överskott E µg per m3.
+
+en station S mäter högst ett högstavärde H µg per m3
+    om S har timvärdena en tabell M
+    och H är maximum av varje värde W sådant att
+        S mäter klockan en tidpunkt T en koncentration på W µg per m3.
+
+% En timme utan mätning under underhåll är förklarad.
+en station S saknar mätning klockan en tidpunkt T med orsaken underhåll
+    om S har timvärdena en tabell M
+    och [T, null] finns i M
+    och S har underhållstimmarna en lista L
+    och T finns i L.
+
+en station S saknar mätning klockan en tidpunkt T med orsaken okänd
+    om S har timvärdena en tabell M
+    och [T, null] finns i M
+    och S har underhållstimmarna en lista L
+    och det är inte så att T finns i L.
+
+fråga överskridanden är:
+    vilken station överskrider klockan vilken tidpunkt timgränsvärdet med vilket överskott µg per m3.
+
+fråga antal är:
+    vilken station överskrider timgränsvärdet vilket antal gånger.
+
+fråga högsta är:
+    vilken station mäter högst vilket värde µg per m3.
+
+fråga saknade är:
+    vilken station saknar mätning klockan vilken tidpunkt med orsaken vilken orsak.

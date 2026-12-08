@@ -1,0 +1,87 @@
+% Die Seitenlängen sind in Zehnteln angegeben. Das Vorzeichen eines Produkts aus vier ganzzahligen Faktoren unterscheidet gültige, entartete und ungültige Dreiecke.
+% Das Urteil checked bestätigt sechs Flächeninhalte, darunter null im entarteten Fall, und bestätigt das Produkt mit einer zweiten Formel.
+% Heron, Metrica I.8
+
+die Zielsprache ist: prolog.
+
+die Vorlagen sind:
+    *ein Dreieck* hat die Seiten *eine Zahl* mal *eine Zahl* mal *eine Zahl* in Zehnteln.
+    *ein Dreieck* hat das Flächenprodukt *eine Zahl*.
+    *ein Dreieck* hat den Status *ein Status*.
+    *ein Dreieck* hat den Flächeninhalt *eine Zahl* Quadrateinheiten.
+    *ein Dreieck* erfüllt die Identität für das Flächenquadrat.
+
+die Wissensbasis enthält:
+    T hat das Flächenprodukt K
+        wenn T die Seiten A mal B mal C in Zehnteln hat
+        und A > 0
+        und B > 0
+        und C > 0
+        und K = (A + B + C) * (B + C - A) * (C + A - B) * (A + B - C).
+
+    T hat den Status "gültig"
+        wenn T das Flächenprodukt K hat
+        und K > 0.
+
+    T hat den Status "entartet"
+        wenn T das Flächenprodukt 0 hat.
+
+    T hat den Status "ungültig"
+        wenn T die Seiten A mal B mal C in Zehnteln hat
+        und es ist nicht der Fall dass
+            T das Flächenprodukt K hat
+            und K >= 0.
+
+    T hat den Flächeninhalt A Quadrateinheiten
+        wenn T das Flächenprodukt K hat
+        und K >= 0
+        und A = sqrt(K) / 400.
+
+    T erfüllt die Identität für das Flächenquadrat
+        wenn T die Seiten A mal B mal C in Zehnteln hat
+        und T das Flächenprodukt K hat
+        und K >= 0
+        und X = A * A
+        und Y = B * B
+        und Z = C * C
+        und K = 2 * (X * Y + Y * Z + Z * X) - (X * X + Y * Y + Z * Z).
+
+Szenario Seiten ist:
+    "rechtwinklig" hat die Seiten 30 mal 40 mal 50 in Zehnteln.
+    "gleichseitig" hat die Seiten 10 mal 10 mal 10 in Zehnteln.
+    "gleichschenklig" hat die Seiten 50 mal 50 mal 60 in Zehnteln.
+    "ungleichseitig" hat die Seiten 70 mal 80 mal 90 in Zehnteln.
+    "kollinear" hat die Seiten 10 mal 20 mal 30 in Zehnteln.
+    "gebrochene Seiten" hat die Seiten 25 mal 47 mal 51 in Zehnteln.
+    "zu lang" hat die Seiten 10 mal 20 mal 40 in Zehnteln.
+    "Nullseite" hat die Seiten 0 mal 20 mal 20 in Zehnteln.
+
+    Status erwartet die Antworten ["rechtwinklig hat den Status gültig",
+        "gleichseitig hat den Status gültig",
+        "gleichschenklig hat den Status gültig",
+        "ungleichseitig hat den Status gültig",
+        "kollinear hat den Status entartet",
+        "gebrochene Seiten hat den Status gültig",
+        "zu lang hat den Status ungültig",
+        "Nullseite hat den Status ungültig"].
+    Flächen erwartet die Antworten ["rechtwinklig hat den Flächeninhalt 6,0 Quadrateinheiten",
+        "gleichseitig hat den Flächeninhalt 0,433013 Quadrateinheiten",
+        "gleichschenklig hat den Flächeninhalt 12,0 Quadrateinheiten",
+        "ungleichseitig hat den Flächeninhalt 26,832816 Quadrateinheiten",
+        "kollinear hat den Flächeninhalt 0,0 Quadrateinheiten",
+        "gebrochene Seiten hat den Flächeninhalt 5,846052 Quadrateinheiten"].
+    Prüfungen erwartet die Antworten ["rechtwinklig erfüllt die Identität für das Flächenquadrat",
+        "gleichseitig erfüllt die Identität für das Flächenquadrat",
+        "gleichschenklig erfüllt die Identität für das Flächenquadrat",
+        "ungleichseitig erfüllt die Identität für das Flächenquadrat",
+        "kollinear erfüllt die Identität für das Flächenquadrat",
+        "gebrochene Seiten erfüllt die Identität für das Flächenquadrat"].
+
+Abfrage Status ist:
+    welches Dreieck hat den Status welchen Status.
+
+Abfrage Flächen ist:
+    welches Dreieck hat den Flächeninhalt welche Zahl Quadrateinheiten.
+
+Abfrage Prüfungen ist:
+    welches Dreieck erfüllt die Identität für das Flächenquadrat.

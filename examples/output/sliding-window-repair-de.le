@@ -1,0 +1,14 @@
+% Abfrage Änderungen im Szenario Türprotokoll
+Fenster 5 kennzeichnet Nachricht 5 als eingetreten.
+Fenster 6 kennzeichnet Nachricht 6 als eingetreten.
+Fenster 5 kennzeichnet Nachricht 2 als verfallen.
+Fenster 6 kennzeichnet Nachricht 3 als verfallen.
+
+% Abfrage Konflikte im Szenario Türprotokoll
+Fenster 4 hat widersprüchliche Meldungen.
+Fenster 5 hat widersprüchliche Meldungen.
+
+% Abfrage Urteile im Szenario Türprotokoll
+Fenster 5 hat das Urteil geschlossen.
+Fenster 6 hat das Urteil geschlossen.
+Fenster 4 hat das Urteil unentschieden.

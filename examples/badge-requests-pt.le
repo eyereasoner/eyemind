@@ -1,0 +1,39 @@
+% Um pedido é autorizado quando o nível do cartão atinge o mínimo do departamento. Os requisitos dos departamentos aplicam-se a cada mensagem.
+% Os pedidos de Alice e Dave são autorizados. Os de Bob e Erin são recusados.
+
+a linguagem alvo é: prolog.
+
+os modelos são:
+    *um pedido* é apresentado por *uma pessoa*.
+    *um pedido* pede acesso a *um departamento*.
+    *uma pessoa* tem nível de autorização *um nível*.
+    *um departamento* exige nível de autorização *um nível*.
+    *um pedido* é autorizado.
+    *um pedido* é recusado.
+
+os prefixos são:
+    ex é https://example.org/badges#.
+
+as propriedades RDF são:
+    *um pedido* é apresentado por *uma pessoa* é ex:requester.
+    *um pedido* pede acesso a *um departamento* é ex:department.
+    *uma pessoa* tem nível de autorização *um nível* é ex:clearance.
+    *um departamento* exige nível de autorização *um nível* é ex:requiredClearance.
+
+a base de conhecimento inclui:
+    um pedido R é autorizado
+        se R pede acesso a um departamento D
+        e D exige nível de autorização um nível M
+        e R é apresentado por uma pessoa P
+        e P tem nível de autorização um nível L
+        e L >= M.
+
+    um pedido R é recusado
+        se R pede acesso a um departamento D
+        e não é o caso que R é autorizado.
+
+consulta autorizados é:
+    qual pedido é autorizado.
+
+consulta recusados é:
+    qual pedido é recusado.

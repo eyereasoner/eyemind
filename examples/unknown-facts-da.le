@@ -1,0 +1,203 @@
+% Et forsøgsregister bekræfter, at en afgørelse mangler, og lader huslejen
+% for ansøgeren og partneren stå åben. Udfaldene nævner de manglende
+% oplysninger. Falsk afgør en konjunktion og sand afgør en disjunktion, også
+% når huslejen er ukendt. En udfyldt sag viser de øvrige svar.
+
+målsproget er: prolog.
+
+skabelonerne er:
+    *en sag* står i forsøgsregistret,
+    *et felt* hører til forsøgsregistrets felter,
+    *en sag* har i forsøgsregistret for *et felt* beløbet *et beløb*,
+    *en sag* har i forsøgsregistret for *et felt* koden *en kode*,
+    *en sag* har i forsøgsregistret *et felt* som fraværende,
+    *en sag* har for *et felt* registerstatussen *en status*,
+    *et udfald* kræver *et felt*,
+    *et udfald* sammenligner huslejen med partnerkoden,
+    *et udfald* kombinerer husleje-høj via *en operation* med *en test*,
+    *en sag* har for testen *en test* sandheden *en værdi*,
+    *en operation* afgør udfaldet med højreværdien *en værdi*,
+    *en operation* overlader til huslejetesten med højreværdien *en værdi*,
+    *en sag* mangler for *et udfald* oplysningen *et felt*,
+    *en sag* får for *et udfald* værdien *en værdi*.
+
+vidensbasen forsøgsregister indeholder:
+
+husleje hører til forsøgsregistrets felter.
+partnerhusleje hører til forsøgsregistrets felter.
+partnerkode hører til forsøgsregistrets felter.
+afgørelse hører til forsøgsregistrets felter.
+
+% Fraværende er en erklæring fra registret. Ukendt er et åbent felt.
+en sag S har for et felt F registerstatussen fraværende
+    hvis S har i forsøgsregistret F som fraværende.
+
+en sag S har for et felt F registerstatussen kendt
+    hvis S har i forsøgsregistret for F beløbet et beløb B.
+
+en sag S har for et felt F registerstatussen kendt
+    hvis S har i forsøgsregistret for F koden en kode K.
+
+en sag S har for et felt F registerstatussen ukendt
+    hvis S står i forsøgsregistret
+    og F hører til forsøgsregistrets felter
+    og det er ikke tilfældet at S har for F registerstatussen kendt
+    og det er ikke tilfældet at S har for F registerstatussen fraværende.
+
+% De tre sammenligninger bruger en liste med et tal og en med en kode.
+lister-ens sammenligner huslejen med partnerkoden.
+liste-i-lister sammenligner huslejen med partnerkoden.
+mængder-ens sammenligner huslejen med partnerkoden.
+
+et udfald U kræver husleje
+    hvis U sammenligner huslejen med partnerkoden.
+
+et udfald U kræver partnerkode
+    hvis U sammenligner huslejen med partnerkoden.
+
+husleje-høj kræver husleje.
+forhøjet-husleje kræver husleje.
+ikke-høj kræver husleje.
+huslejeklasse kræver husleje.
+husleje-lig-partner kræver husleje.
+husleje-lig-partner kræver partnerhusleje.
+
+en sag S mangler for et udfald U oplysningen et felt F
+    hvis U kræver F
+    og S har for F registerstatussen ukendt.
+
+en sag S får for husleje-høj værdien sand
+    hvis S har i forsøgsregistret for husleje beløbet et tal H
+    og H > 500.
+
+en sag S får for husleje-høj værdien falsk
+    hvis S har i forsøgsregistret for husleje beløbet et tal H
+    og H <= 500.
+
+en sag S får for forhøjet-husleje værdien et tal N
+    hvis S har i forsøgsregistret for husleje beløbet et tal H
+    og N = H + 100.
+
+en sag S får for ikke-høj værdien sand
+    hvis S får for husleje-høj værdien falsk.
+
+en sag S får for ikke-høj værdien falsk
+    hvis S får for husleje-høj værdien sand.
+
+en sag S får for huslejeklasse værdien høj
+    hvis S får for husleje-høj værdien sand.
+
+en sag S får for huslejeklasse værdien lav
+    hvis S får for husleje-høj værdien falsk.
+
+% Testen sammenligner det kendte sagsnavn med sig selv. En afgørende
+% højreværdi kan give svaret uden at slå huslejen op.
+høj-og-kendt kombinerer husleje-høj via konjunktion med selv-lig.
+høj-og-falsk kombinerer husleje-høj via konjunktion med selv-ulig.
+høj-eller-ukendt kombinerer husleje-høj via disjunktion med selv-ulig.
+høj-eller-sand kombinerer husleje-høj via disjunktion med selv-lig.
+
+en sag S har for testen selv-lig sandheden sand
+    hvis S står i forsøgsregistret
+    og S er lig med S.
+
+en sag S har for testen selv-ulig sandheden falsk
+    hvis S står i forsøgsregistret
+    og S er lig med S.
+
+konjunktion afgør udfaldet med højreværdien falsk.
+disjunktion afgør udfaldet med højreværdien sand.
+konjunktion overlader til huslejetesten med højreværdien sand.
+disjunktion overlader til huslejetesten med højreværdien falsk.
+
+en sag S får for et udfald U værdien en værdi V
+    hvis U kombinerer husleje-høj via en operation O med en test T
+    og S har for testen T sandheden V
+    og O afgør udfaldet med højreværdien V.
+
+en sag S får for et udfald U værdien en værdi V
+    hvis U kombinerer husleje-høj via en operation O med en test T
+    og S har for testen T sandheden en værdi R
+    og O overlader til huslejetesten med højreværdien R
+    og S får for husleje-høj værdien V.
+
+en sag S mangler for et udfald U oplysningen husleje
+    hvis U kombinerer husleje-høj via en operation O med en test T
+    og S har for testen T sandheden en værdi R
+    og O overlader til huslejetesten med højreværdien R
+    og S har for husleje registerstatussen ukendt.
+
+en sag S får for husleje-lig-partner værdien sand
+    hvis S har i forsøgsregistret for husleje beløbet et tal H
+    og S har i forsøgsregistret for partnerhusleje beløbet H.
+
+en sag S får for husleje-lig-partner værdien falsk
+    hvis S har i forsøgsregistret for husleje beløbet et tal H
+    og S har i forsøgsregistret for partnerhusleje beløbet et tal P
+    og H er forskellig fra P.
+
+en sag S får for et udfald U værdien falsk
+    hvis U sammenligner huslejen med partnerkoden
+    og S har i forsøgsregistret for husleje beløbet et tal H
+    og S har i forsøgsregistret for partnerkode koden en kode K
+    og H er forskellig fra K.
+
+scenarie åbne-felter er:
+    åben-sag står i forsøgsregistret.
+    åben-sag har i forsøgsregistret for partnerkode koden partner-A.
+    åben-sag har i forsøgsregistret afgørelse som fraværende.
+    registerstatus forventer svarene [
+        "åben-sag har for husleje registerstatussen ukendt",
+        "åben-sag har for partnerhusleje registerstatussen ukendt",
+        "åben-sag har for partnerkode registerstatussen kendt",
+        "åben-sag har for afgørelse registerstatussen fraværende"].
+    værdier forventer svarene [
+        "åben-sag får for høj-og-falsk værdien falsk",
+        "åben-sag får for høj-eller-sand værdien sand"].
+    manglende forventer svarene [
+        "åben-sag mangler for husleje-høj oplysningen husleje",
+        "åben-sag mangler for forhøjet-husleje oplysningen husleje",
+        "åben-sag mangler for ikke-høj oplysningen husleje",
+        "åben-sag mangler for huslejeklasse oplysningen husleje",
+        "åben-sag mangler for høj-og-kendt oplysningen husleje",
+        "åben-sag mangler for høj-eller-ukendt oplysningen husleje",
+        "åben-sag mangler for husleje-lig-partner oplysningen husleje",
+        "åben-sag mangler for husleje-lig-partner oplysningen partnerhusleje",
+        "åben-sag mangler for lister-ens oplysningen husleje",
+        "åben-sag mangler for liste-i-lister oplysningen husleje",
+        "åben-sag mangler for mængder-ens oplysningen husleje"].
+
+scenarie udfyldte-felter er:
+    udfyldt-sag står i forsøgsregistret.
+    udfyldt-sag har i forsøgsregistret for husleje beløbet 650.
+    udfyldt-sag har i forsøgsregistret for partnerhusleje beløbet 650.
+    udfyldt-sag har i forsøgsregistret for partnerkode koden partner-A.
+    udfyldt-sag har i forsøgsregistret afgørelse som fraværende.
+    registerstatus forventer svarene [
+        "udfyldt-sag har for husleje registerstatussen kendt",
+        "udfyldt-sag har for partnerhusleje registerstatussen kendt",
+        "udfyldt-sag har for partnerkode registerstatussen kendt",
+        "udfyldt-sag har for afgørelse registerstatussen fraværende"].
+    værdier forventer svarene [
+        "udfyldt-sag får for husleje-høj værdien sand",
+        "udfyldt-sag får for forhøjet-husleje værdien 750",
+        "udfyldt-sag får for ikke-høj værdien falsk",
+        "udfyldt-sag får for huslejeklasse værdien høj",
+        "udfyldt-sag får for høj-og-kendt værdien sand",
+        "udfyldt-sag får for høj-og-falsk værdien falsk",
+        "udfyldt-sag får for høj-eller-ukendt værdien sand",
+        "udfyldt-sag får for høj-eller-sand værdien sand",
+        "udfyldt-sag får for husleje-lig-partner værdien sand",
+        "udfyldt-sag får for lister-ens værdien falsk",
+        "udfyldt-sag får for liste-i-lister værdien falsk",
+        "udfyldt-sag får for mængder-ens værdien falsk"].
+    manglende forventer svarene [].
+
+forespørgsel registerstatus er:
+    hvilken sag har for hvilket felt registerstatussen hvilken status.
+
+forespørgsel værdier er:
+    hvilken sag får for hvilket udfald værdien hvilken værdi.
+
+forespørgsel manglende er:
+    hvilken sag mangler for hvilket udfald oplysningen hvilket felt.

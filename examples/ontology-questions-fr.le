@@ -1,0 +1,54 @@
+% Les classes, sous-classes, domaines, portées et propriétés inverses remplissent les paramètres des questions.
+% Le verdict checked confirme six questions et leurs formes de réponse.
+% Michael Grüninger & Mark S. Fox (1995)
+
+la langue cible est: prolog.
+
+les modèles sont:
+    *un élément* a pour type déclaré *un type*.
+    *une classe* spécialise *une classe*.
+    *une propriété* a pour domaine *une classe*.
+    *une propriété* a pour portée *une classe*.
+    *une propriété* est la propriété inverse de *une propriété*.
+    l’ontologie propose la question *une question* avec la forme de réponse *une forme*.
+
+les préfixes sont:
+    ex est https://example.org/research-catalog#.
+    owl est http://www.w3.org/2002/07/owl#.
+    rdf est http://www.w3.org/1999/02/22-rdf-syntax-ns#.
+    rdfs est http://www.w3.org/2000/01/rdf-schema#.
+
+les propriétés RDF sont:
+    *un élément* a pour type déclaré *un type* est rdf:type.
+    *une classe* spécialise *une classe* est rdfs:subClassOf.
+    *une propriété* a pour domaine *une classe* est rdfs:domain.
+    *une propriété* a pour portée *une classe* est rdfs:range.
+    *une propriété* est la propriété inverse de *une propriété* est owl:inverseOf.
+
+la base de connaissances comprend:
+    l’ontologie propose la question ["instances de", C] avec la forme de réponse "individus"
+        si C a pour type déclaré owl:Class.
+
+    l’ontologie propose la question ["distinguer", C, D] avec la forme de réponse "définition"
+        si C spécialise D.
+
+    l’ontologie propose la question ["couples liés", C, P, D] avec la forme de réponse "couples"
+        si P a pour type déclaré owl:ObjectProperty
+        et P a pour domaine C
+        et P a pour portée D.
+
+    l’ontologie propose la question ["liens inverses", P, Q] avec la forme de réponse "couples correspondants"
+        si P est la propriété inverse de Q.
+
+scénario catalogue de recherche est:
+
+
+    questions attend les réponses ["l’ontologie propose la question [instances de, ex:Study] avec la forme de réponse individus",
+        "l’ontologie propose la question [instances de, ex:Replication] avec la forme de réponse individus",
+        "l’ontologie propose la question [instances de, ex:Dataset] avec la forme de réponse individus",
+        "l’ontologie propose la question [distinguer, ex:Replication, ex:Study] avec la forme de réponse définition",
+        "l’ontologie propose la question [couples liés, ex:Study, ex:uses, ex:Dataset] avec la forme de réponse couples",
+        "l’ontologie propose la question [liens inverses, ex:uses, ex:usedBy] avec la forme de réponse couples correspondants"].
+
+requête questions est:
+    l’ontologie propose la question quelle question avec la forme de réponse quelle forme.

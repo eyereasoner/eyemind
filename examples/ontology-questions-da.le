@@ -1,0 +1,54 @@
+% Klasser, underklasser, domæner, værdimængder og inverse egenskaber udfylder spørgsmålene.
+% Resultatet checked bekræfter seks spørgsmål og deres forventede svarformer.
+% Michael Grüninger & Mark S. Fox (1995)
+
+målsproget er: prolog.
+
+skabelonerne er:
+    *et element* har den erklærede type *en type*.
+    *en klasse* specialiserer *en klasse*.
+    *en egenskab* har domænet *en klasse*.
+    *en egenskab* har værdimængden *en klasse*.
+    *en egenskab* er den inverse egenskab til *en egenskab*.
+    ontologien foreslår spørgsmålet *et spørgsmål* med svarformen *en form*.
+
+præfikserne er:
+    ex er https://example.org/research-catalog#.
+    owl er http://www.w3.org/2002/07/owl#.
+    rdf er http://www.w3.org/1999/02/22-rdf-syntax-ns#.
+    rdfs er http://www.w3.org/2000/01/rdf-schema#.
+
+RDF-egenskaberne er:
+    *et element* har den erklærede type *en type* er rdf:type.
+    *en klasse* specialiserer *en klasse* er rdfs:subClassOf.
+    *en egenskab* har domænet *en klasse* er rdfs:domain.
+    *en egenskab* har værdimængden *en klasse* er rdfs:range.
+    *en egenskab* er den inverse egenskab til *en egenskab* er owl:inverseOf.
+
+vidensbasen indeholder:
+    ontologien foreslår spørgsmålet ["instanser af", C] med svarformen "individer"
+        hvis C har den erklærede type owl:Class.
+
+    ontologien foreslår spørgsmålet ["adskil", C, D] med svarformen "definition"
+        hvis C specialiserer D.
+
+    ontologien foreslår spørgsmålet ["forbundne par", C, P, D] med svarformen "par"
+        hvis P har den erklærede type owl:ObjectProperty
+        og P har domænet C
+        og P har værdimængden D.
+
+    ontologien foreslår spørgsmålet ["omvendte forbindelser", P, Q] med svarformen "tilsvarende par"
+        hvis P er den inverse egenskab til Q.
+
+scenarie forskningskatalog er:
+
+
+    spørgsmål forventer svarene ["ontologien foreslår spørgsmålet [instanser af, ex:Study] med svarformen individer",
+        "ontologien foreslår spørgsmålet [instanser af, ex:Replication] med svarformen individer",
+        "ontologien foreslår spørgsmålet [instanser af, ex:Dataset] med svarformen individer",
+        "ontologien foreslår spørgsmålet [adskil, ex:Replication, ex:Study] med svarformen definition",
+        "ontologien foreslår spørgsmålet [forbundne par, ex:Study, ex:uses, ex:Dataset] med svarformen par",
+        "ontologien foreslår spørgsmålet [omvendte forbindelser, ex:uses, ex:usedBy] med svarformen tilsvarende par"].
+
+forespørgsel spørgsmål er:
+    ontologien foreslår spørgsmålet hvilket spørgsmål med svarformen hvilken form.

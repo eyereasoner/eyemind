@@ -1,0 +1,59 @@
+# Condiciones parciales con prueba en Español Lógico
+
+[Programa](https://github.com/eyereasoner/eyemind/blob/main/examples/partial-conditions-proof-es.le) · [Respuestas](https://github.com/eyereasoner/eyemind/blob/main/examples/output/partial-conditions-proof-es.le) · [Prueba](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/partial-conditions-proof-es-le.js) · [Informe de verificación](https://github.com/eyereasoner/eyemind/blob/main/examples/check/partial-conditions-proof-es-le.js) · [Editor](https://eyereasoner.github.io/eyemind/playground/#example=partial-conditions-proof-es-le)
+
+[Todas las versiones en otros idiomas](https://eyereasoner.github.io/eyemind/examples/deck/partial-conditions-proof-nl-le)
+
+## La pregunta
+
+Para una tarjeta de descuento ficticia hay que tener más de 65 años el
+1 de julio de 2026 y haber ganado menos de 20.000 € en 2025. ¿Se puede
+demostrar sin renunciar a la privacidad?
+
+## Contexto histórico
+
+Con una prueba de conocimiento cero, Bo puede mostrar al verificador que una
+condición se cumple sin revelar su fecha de nacimiento ni sus ingresos. La
+comprobación de edad también es un ejemplo de la guía del W3C.
+[El W3C sobre pruebas de predicados](https://www.w3.org/TR/vc-imp-guide/#predicate-proofs)
+
+## Qué le decimos a eyemind
+
+Ada da a eyemind su fecha de nacimiento y sus ingresos. Bo entrega dos
+pruebas a un verificador. De Bo, eyemind solo recibe las dos confirmaciones.
+La demostración usa para ello hechos de prueba ficticios.
+
+Cada condición tiene un nombre. La misma regla de la tarjeta pregunta, para
+Ada y para Bo, si ambas condiciones están demostradas. Para cada condición, el
+fundamento puede ser un cálculo o una confirmación.
+
+## Qué concluye eyemind
+
+Ada y Bo cumplen ambos las condiciones. Las respuestas nombran los datos
+usados para Ada y las dos confirmaciones para Bo.
+
+```text
+solicitud-Ada de Ada demuestra mayor-de-65 mediante fecha-de-nacimiento.
+solicitud-Ada de Ada demuestra ingresos-bajo-límite mediante dato-de-ingresos.
+solicitud-Bo de Bo demuestra mayor-de-65 mediante confirmación-de-prueba.
+solicitud-Bo de Bo demuestra ingresos-bajo-límite mediante confirmación-de-prueba.
+solicitud-Ada de Ada cumple las condiciones de la tarjeta de descuento.
+solicitud-Bo de Bo cumple las condiciones de la tarjeta de descuento.
+```
+
+## Qué establece la prueba
+
+El informe da `verdict('checked')`. eyemind comprueba los cálculos para Ada,
+y que las confirmaciones para Bo corresponden a su solicitud y a las dos
+comprobaciones. La verificación criptográfica corresponde al verificador
+externo.
+
+## Pruébalo
+
+```sh
+node bin/eyemind.js examples/partial-conditions-proof-es.le
+node bin/eyemind.js --check-proof examples/proof/partial-conditions-proof-es-le.js examples/partial-conditions-proof-es.le
+```
+
+Elimina la confirmación de ingresos de Bo. Entonces solo Ada sigue cumpliendo
+las condiciones.

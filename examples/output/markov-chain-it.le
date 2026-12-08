@@ -1,0 +1,17 @@
+% interrogazione righe nello scenario matrice-valida
+alpha ha la riga valida [80, 15, 5].
+beta ha la riga valida [10, 70, 20].
+gamma ha la riga valida [25, 25, 50].
+
+% interrogazione passi nello scenario matrice-valida
+al passo 0 i pesi sono [60, 30, 10] su 100.
+al passo 1 i pesi sono [5350, 3250, 1400] su 10000.
+al passo 2 i pesi sono [495500, 342750, 161750] su 1000000.
+al passo 3 i pesi sono [47111250, 35468750, 17420000] su 100000000.
+
+% interrogazione righe nello scenario riga-incompleta
+alpha ha la riga valida [80, 15, 5].
+gamma ha la riga valida [25, 25, 50].
+
+% interrogazione passi nello scenario riga-incompleta
+al passo 0 i pesi sono [60, 30, 10] su 100.

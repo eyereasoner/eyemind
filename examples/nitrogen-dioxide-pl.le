@@ -1,0 +1,81 @@
+% Trzy fikcyjne stacje pomiarowe co godzinę mierzą dwutlenek azotu (NO2).
+% Wartości godzinowe są w RDF jako mapa SPARQL CDT z godziny na wartość, z
+% null dla godziny bez pomiaru, a godziny konserwacji jako lista SPARQL CDT.
+% Program znajduje godziny powyżej europejskiej godzinowej wartości
+% dopuszczalnej 200 µg/m³, liczy je dla każdej stacji, podaje najwyższą
+% wartość godzinową i odróżnia brakujący pomiar podczas konserwacji od
+% niewyjaśnionego.
+% Pokazuje literały SPARQL CDT jako listy w Logicznym Polskim: mapę jako
+% listę par [klucz, wartość], null jako nazwę null, oraz przynależność,
+% liczbę i maksimum na tych listach.
+
+językiem docelowym jest: prolog.
+
+szablony są:
+    *pewna stacja* ma wartości godzinowe *pewna tabela*.
+    *pewna stacja* ma godziny konserwacji *pewna lista*.
+    godzinowa wartość dopuszczalna wynosi *pewien próg* µg na m3.
+    *pewna stacja* mierzy o godzinie *pewna pora* stężenie *pewien poziom* µg na m3.
+    *pewna stacja* przekracza o godzinie *pewna pora* godzinową wartość dopuszczalną o *pewien poziom* µg na m3.
+    *pewna stacja* przekracza godzinową wartość dopuszczalną *pewna liczba* razy.
+    *pewna stacja* mierzy najwyżej *pewien poziom* µg na m3.
+    *pewna stacja* nie ma pomiaru o godzinie *pewna pora* z przyczyny *pewna przyczyna*.
+
+prefiksy są:
+    ex jest https://example.org/lucht/.
+
+właściwości RDF są:
+    *pewna stacja* ma wartości godzinowe *pewna tabela* jest ex:uurwaarden.
+    *pewna stacja* ma godziny konserwacji *pewna lista* jest ex:onderhoudsuren.
+
+baza wiedzy jakość powietrza zawiera:
+
+% Godzinowa wartość dopuszczalna NO2 według dyrektywy 2008/50/WE.
+godzinowa wartość dopuszczalna wynosi 200 µg na m3.
+
+% Każda para mapy to godzina z jej wartością; null nie jest pomiarem.
+pewna stacja S mierzy o godzinie pewna pora T stężenie pewien poziom W µg na m3
+    jeżeli S ma wartości godzinowe pewna tabela M
+    i [T, W] jest w M
+    i W jest różny od null.
+
+pewna stacja S przekracza o godzinie pewna pora T godzinową wartość dopuszczalną o pewna nadwyżka E µg na m3
+    jeżeli S mierzy o godzinie T stężenie pewien poziom W µg na m3
+    i godzinowa wartość dopuszczalna wynosi pewien próg G µg na m3
+    i W > G
+    i E = W - G.
+
+pewna stacja S przekracza godzinową wartość dopuszczalną pewna liczba N razy
+    jeżeli S ma wartości godzinowe pewna tabela M
+    i N jest liczbą każdej pory T takiej że
+        S przekracza o godzinie T godzinową wartość dopuszczalną o pewna nadwyżka E µg na m3.
+
+pewna stacja S mierzy najwyżej pewien szczyt H µg na m3
+    jeżeli S ma wartości godzinowe pewna tabela M
+    i H jest maksimum każdego poziomu W takiego że
+        S mierzy o godzinie pewna pora T stężenie W µg na m3.
+
+% Godzina bez pomiaru podczas konserwacji jest wyjaśniona.
+pewna stacja S nie ma pomiaru o godzinie pewna pora T z przyczyny "konserwacji"
+    jeżeli S ma wartości godzinowe pewna tabela M
+    i [T, null] jest w M
+    i S ma godziny konserwacji pewna lista L
+    i T jest w L.
+
+pewna stacja S nie ma pomiaru o godzinie pewna pora T z przyczyny "nieznanej"
+    jeżeli S ma wartości godzinowe pewna tabela M
+    i [T, null] jest w M
+    i S ma godziny konserwacji pewna lista L
+    i nie jest prawdą że T jest w L.
+
+zapytanie przekroczenia jest:
+    która stacja przekracza o godzinie jaka pora godzinową wartość dopuszczalną o jaka nadwyżka µg na m3.
+
+zapytanie liczby jest:
+    która stacja przekracza godzinową wartość dopuszczalną jaka liczba razy.
+
+zapytanie maksima jest:
+    która stacja mierzy najwyżej jaki poziom µg na m3.
+
+zapytanie braki jest:
+    która stacja nie ma pomiaru o godzinie jaka pora z przyczyny jaka przyczyna.

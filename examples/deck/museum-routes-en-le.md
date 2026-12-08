@@ -4,6 +4,8 @@
 
 [museum-routes-en.le](https://github.com/eyereasoner/eyemind/blob/main/examples/museum-routes-en.le) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/museum-routes-en.le) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/museum-routes-en-le.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/museum-routes-en-le.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=museum-routes-en-le)
 
+[Nederlands](https://eyereasoner.github.io/eyemind/examples/deck/museum-routes-nl-le) · [Português](https://eyereasoner.github.io/eyemind/examples/deck/museum-routes-pt-le) · [Español](https://eyereasoner.github.io/eyemind/examples/deck/museum-routes-es-le) · [Français](https://eyereasoner.github.io/eyemind/examples/deck/museum-routes-fr-le) · [Italiano](https://eyereasoner.github.io/eyemind/examples/deck/museum-routes-it-le) · [Deutsch](https://eyereasoner.github.io/eyemind/examples/deck/museum-routes-de-le) · [Svenska](https://eyereasoner.github.io/eyemind/examples/deck/museum-routes-sv-le) · [Dansk](https://eyereasoner.github.io/eyemind/examples/deck/museum-routes-da-le) · [Norsk bokmål](https://eyereasoner.github.io/eyemind/examples/deck/museum-routes-no-le) · [Ελληνικά](https://eyereasoner.github.io/eyemind/examples/deck/museum-routes-el-le) · [Polski](https://eyereasoner.github.io/eyemind/examples/deck/museum-routes-pl-le)
+
 ## The question
 
 Alex holds a day pass. From the entrance, the route can lead through the

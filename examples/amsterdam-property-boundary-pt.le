@@ -1,0 +1,92 @@
+% Num regulamento fictício de Amesterdão, uma árvore na zona postal 1012
+% fica a um metro da estrema do terreno. Fora da zona do modelo aplica-se
+% a distância de dois metros do BW 5:42. O processo indica também que
+% dados são necessários para avaliar consentimento, oposição e danos.
+% Conclui 100 centímetros para a árvore em 1012, 200 centímetros para a
+% árvore em 1019 e, para cada questão seguinte, o primeiro dado em falta.
+% Mostra uma regra local que prevalece sobre uma regra nacional por
+% negação, com comparações de datas e números e aritmética.
+% Fonte da regra nacional e da delegação: Código Civil neerlandês,
+% Livro 5 art. 42, https://wetten.overheid.nl/BWBR0005288/2024-01-01#Boek5_Titeldeel4_Artikel42.
+
+a linguagem alvo é: prolog.
+
+os modelos são:
+    *um processo* trata de *uma plantação* em *um município* com data *uma data*,
+    *um processo* tem código postal *um código*,
+    *uma plantação* tem segundo *um artigo* uma distância nacional de *uma distância* centímetros,
+    *um regulamento* vigora em *um município* desde *uma data inicial*,
+    *um regulamento* fixa em *um artigo* para árvores com código postal de *um limite inferior* até *um limite superior* uma distância de *uma distância* centímetros,
+    *um processo* recebe localmente uma distância de *uma distância* centímetros com base em *um artigo*,
+    *um processo* recebe uma distância mínima de *uma distância* centímetros com base em *um artigo*,
+    *um processo* recebe uma distância mínima em metros de *uma distância*,
+    *uma avaliação* começa com *um dado*,
+    *um processo* tem para *um dado* o valor *um valor*,
+    *um processo* tem em falta para *uma avaliação* o dado *um dado*.
+
+a base de conhecimento estrema inclui:
+
+árvore tem segundo "BW 5:42 lid 2" uma distância nacional de 200 centímetros.
+
+% Este processo de exemplo usa uma concretização local fictícia do BW 5:42.
+modelo-Amesterdão vigora em GM0363 desde 2024-01-01.
+modelo-Amesterdão fixa em "fictieve APV 2.75" para árvores com código postal de 1011 até 1018 uma distância de 100 centímetros.
+
+um processo F recebe localmente uma distância de uma distância X centímetros com base em um artigo K
+    se F trata de árvore em um município M com data uma data T
+    e um regulamento R vigora em M desde uma data inicial S
+    e S é anterior ou igual a T
+    e F tem código postal um código C
+    e R fixa em K para árvores com código postal de um limite inferior L até um limite superior W uma distância de X centímetros
+    e C >= L
+    e C <= W.
+
+um processo F recebe uma distância mínima de uma distância X centímetros com base em um artigo K
+    se F recebe localmente uma distância de X centímetros com base em K.
+
+um processo F recebe uma distância mínima de uma distância X centímetros com base em um artigo K
+    se F trata de uma plantação P em um município M com data uma data T
+    e P tem segundo K uma distância nacional de X centímetros
+    e não é o caso que F recebe localmente uma distância de uma distância J centímetros com base em um artigo Z.
+
+um processo F recebe uma distância mínima em metros de um número Q
+    se F recebe uma distância mínima de um número H centímetros com base em um artigo K
+    e Q = H / 100.
+
+% Estes são os primeiros dados de que as três questões seguintes precisam.
+licitude começa com consentimento-vizinho.
+direito-de-oposição começa com mais-alta-que-muro-divisório.
+indemnização começa com data-interpelação.
+
+um processo F tem em falta para uma avaliação B o dado um dado G
+    se F trata de uma plantação P em um município M com data uma data T
+    e B começa com G
+    e não é o caso que F tem para G o valor um valor V.
+
+cenário árvores é:
+    árvore-centro trata de árvore em GM0363 com data 2024-06-01.
+    árvore-centro tem código postal 1012.
+    árvore-exterior trata de árvore em GM0363 com data 2024-06-01.
+    árvore-exterior tem código postal 1019.
+    centímetros espera respostas [
+        "árvore-centro recebe uma distância mínima de 100 centímetros com base em fictieve APV 2.75",
+        "árvore-exterior recebe uma distância mínima de 200 centímetros com base em BW 5:42 lid 2"].
+    metros espera respostas [
+        "árvore-centro recebe uma distância mínima em metros de 1",
+        "árvore-exterior recebe uma distância mínima em metros de 2"].
+    em-falta espera respostas [
+        "árvore-centro tem em falta para licitude o dado consentimento-vizinho",
+        "árvore-centro tem em falta para direito-de-oposição o dado mais-alta-que-muro-divisório",
+        "árvore-centro tem em falta para indemnização o dado data-interpelação",
+        "árvore-exterior tem em falta para licitude o dado consentimento-vizinho",
+        "árvore-exterior tem em falta para direito-de-oposição o dado mais-alta-que-muro-divisório",
+        "árvore-exterior tem em falta para indemnização o dado data-interpelação"].
+
+consulta centímetros é:
+    qual processo recebe uma distância mínima de qual distância centímetros com base em qual artigo.
+
+consulta metros é:
+    qual processo recebe uma distância mínima em metros de qual distância.
+
+consulta em-falta é:
+    qual processo tem em falta para qual avaliação o dado qual dado.

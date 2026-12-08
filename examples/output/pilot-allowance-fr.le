@@ -1,0 +1,7 @@
+% requête verdicts dans le scénario cas de test
+dossier de test reçoit le verdict accordé.
+dossier au seuil reçoit le verdict refusé.
+
+% requête montants dans le scénario cas de test
+dossier de test reçoit un complément de 1234568 centièmes de centime d’euro.
+dossier au seuil reçoit un complément de 0 centièmes de centime d’euro.

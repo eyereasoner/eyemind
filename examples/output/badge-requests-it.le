@@ -1,0 +1,20 @@
+% message 1
+% interrogazione autorizzate
+ex:request1 è autorizzata.
+
+% interrogazione respinte
+% nessuna risposta
+
+% message 2
+% interrogazione autorizzate
+% nessuna risposta
+
+% interrogazione respinte
+ex:request2 è respinta.
+
+% message 3
+% interrogazione autorizzate
+ex:request3 è autorizzata.
+
+% interrogazione respinte
+ex:request4 è respinta.

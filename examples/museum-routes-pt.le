@@ -1,0 +1,58 @@
+% O pátio e a galeria levam ambos à sala oeste. O pátio também leva à sala leste e a galeria ao átrio.
+% O veredicto checked confirma o acesso quando as três salas têm portas abertas. Com a porta do átrio fechada, a garantia desaparece.
+% Gerhard Gentzen (1935)
+
+a linguagem alvo é: prolog.
+
+os modelos são:
+    *um visitante* tem passe diário.
+    *um lugar* está aberto.
+    *um lugar* tem uma porta aberta para a exposição.
+    *um lugar* leva a *um lugar* ou a *um lugar*.
+    *um lugar* dá acesso à exposição.
+    *um visitante* tem acesso garantido à exposição.
+
+a base de conhecimento inclui:
+    alex tem passe diário.
+    entrada está aberto.
+    pátio está aberto.
+    galeria está aberto.
+    sala leste tem uma porta aberta para a exposição.
+    sala oeste tem uma porta aberta para a exposição.
+
+    entrada leva a pátio ou a galeria
+        se entrada está aberto.
+
+    pátio leva a sala leste ou a sala oeste
+        se pátio está aberto.
+
+    galeria leva a sala oeste ou a átrio
+        se galeria está aberto.
+
+    um lugar X dá acesso à exposição
+        se X tem uma porta aberta para a exposição.
+
+    um lugar X dá acesso à exposição
+        se X leva a um lugar Y ou a um lugar Z
+        e Y dá acesso à exposição
+        e Z dá acesso à exposição.
+
+    um visitante V tem acesso garantido à exposição
+        se V tem passe diário
+        e entrada dá acesso à exposição.
+
+cenário portas abertas é:
+    átrio tem uma porta aberta para a exposição.
+
+    acesso espera respostas ["alex tem acesso garantido à exposição"].
+
+cenário átrio fechado é:
+
+
+    acesso espera respostas [].
+
+consulta percursos é:
+    qual lugar X leva a qual lugar Y ou a qual lugar Z.
+
+consulta acesso é:
+    alex tem acesso garantido à exposição.

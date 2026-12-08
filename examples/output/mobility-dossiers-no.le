@@ -1,0 +1,34 @@
+% spørring poeng i scenario dossier-Zoë
+dossier-Zoë har for gangavstand poengsummen 3.
+dossier-Zoë har for selvstendig forflytning poengsummen 2.
+dossier-Zoë har for bruk av transportmidler poengsummen 1.
+
+% spørring vurdering i scenario dossier-Zoë
+dossier-Zoë får for EU-funksjonshemmingskort vedtaket ikke berettiget.
+dossier-Zoë får for reservert parkeringsplass vedtaket berettiget.
+
+% spørring manglende-poeng i scenario dossier-Zoë
+% ingen svar
+
+% spørring poeng i scenario dossier-Milan
+dossier-Milan har for gangavstand poengsummen 4.
+dossier-Milan har for selvstendig forflytning poengsummen 3.
+
+% spørring vurdering i scenario dossier-Milan
+dossier-Milan får for EU-funksjonshemmingskort vedtaket ufullstendig.
+dossier-Milan får for reservert parkeringsplass vedtaket berettiget.
+
+% spørring manglende-poeng i scenario dossier-Milan
+dossier-Milan mangler for EU-funksjonshemmingskort poengsummen for bruk av transportmidler.
+
+% spørring poeng i scenario dossier-Samira
+dossier-Samira har for gangavstand poengsummen 1.
+dossier-Samira har for selvstendig forflytning poengsummen 2.
+dossier-Samira har for bruk av transportmidler poengsummen 3.
+
+% spørring vurdering i scenario dossier-Samira
+dossier-Samira får for reservert parkeringsplass vedtaket ikke berettiget.
+dossier-Samira får for EU-funksjonshemmingskort vedtaket berettiget.
+
+% spørring manglende-poeng i scenario dossier-Samira
+% ingen svar

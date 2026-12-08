@@ -1,0 +1,87 @@
+% Os comprimentos estão em décimos. O sinal de um produto de quatro fatores inteiros distingue triângulos válidos, degenerados e inválidos.
+% O veredicto checked confirma seis áreas, incluindo zero no caso degenerado, e verifica o produto com uma segunda fórmula.
+% Heron, Metrica I.8
+
+a linguagem alvo é: prolog.
+
+os modelos são:
+    *um triângulo* tem lados *um número* por *um número* por *um número* em décimos.
+    *um triângulo* tem produto da área *um número*.
+    *um triângulo* tem estado *um estado*.
+    *um triângulo* tem área *um número* unidades quadradas.
+    *um triângulo* satisfaz a verificação do quadrado da área.
+
+a base de conhecimento inclui:
+    T tem produto da área K
+        se T tem lados A por B por C em décimos
+        e A > 0
+        e B > 0
+        e C > 0
+        e K = (A + B + C) * (B + C - A) * (C + A - B) * (A + B - C).
+
+    T tem estado "válido"
+        se T tem produto da área K
+        e K > 0.
+
+    T tem estado "degenerado"
+        se T tem produto da área 0.
+
+    T tem estado "inválido"
+        se T tem lados A por B por C em décimos
+        e não é o caso que
+            T tem produto da área K
+            e K >= 0.
+
+    T tem área A unidades quadradas
+        se T tem produto da área K
+        e K >= 0
+        e A = sqrt(K) / 400.
+
+    T satisfaz a verificação do quadrado da área
+        se T tem lados A por B por C em décimos
+        e T tem produto da área K
+        e K >= 0
+        e X = A * A
+        e Y = B * B
+        e Z = C * C
+        e K = 2 * (X * Y + Y * Z + Z * X) - (X * X + Y * Y + Z * Z).
+
+cenário lados é:
+    "retângulo" tem lados 30 por 40 por 50 em décimos.
+    "equilátero" tem lados 10 por 10 por 10 em décimos.
+    "isósceles" tem lados 50 por 50 por 60 em décimos.
+    "escaleno" tem lados 70 por 80 por 90 em décimos.
+    "colinear" tem lados 10 por 20 por 30 em décimos.
+    "lados fracionários" tem lados 25 por 47 por 51 em décimos.
+    "lado demasiado longo" tem lados 10 por 20 por 40 em décimos.
+    "lado nulo" tem lados 0 por 20 por 20 em décimos.
+
+    estados espera respostas ["retângulo tem estado válido",
+        "equilátero tem estado válido",
+        "isósceles tem estado válido",
+        "escaleno tem estado válido",
+        "colinear tem estado degenerado",
+        "lados fracionários tem estado válido",
+        "lado demasiado longo tem estado inválido",
+        "lado nulo tem estado inválido"].
+    áreas espera respostas ["retângulo tem área 6,0 unidades quadradas",
+        "equilátero tem área 0,433013 unidades quadradas",
+        "isósceles tem área 12,0 unidades quadradas",
+        "escaleno tem área 26,832816 unidades quadradas",
+        "colinear tem área 0,0 unidades quadradas",
+        "lados fracionários tem área 5,846052 unidades quadradas"].
+    verificações espera respostas ["retângulo satisfaz a verificação do quadrado da área",
+        "equilátero satisfaz a verificação do quadrado da área",
+        "isósceles satisfaz a verificação do quadrado da área",
+        "escaleno satisfaz a verificação do quadrado da área",
+        "colinear satisfaz a verificação do quadrado da área",
+        "lados fracionários satisfaz a verificação do quadrado da área"].
+
+consulta estados é:
+    qual triângulo tem estado qual estado.
+
+consulta áreas é:
+    qual triângulo tem área qual número unidades quadradas.
+
+consulta verificações é:
+    qual triângulo satisfaz a verificação do quadrado da área.

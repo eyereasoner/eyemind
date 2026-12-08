@@ -1,0 +1,7 @@
+% fråga frågor i scenariot forskningskatalog
+ontologin föreslår frågan [instanser av, ex:Study] med svarsformen individer.
+ontologin föreslår frågan [instanser av, ex:Replication] med svarsformen individer.
+ontologin föreslår frågan [instanser av, ex:Dataset] med svarsformen individer.
+ontologin föreslår frågan [skilj åt, ex:Replication, ex:Study] med svarsformen definition.
+ontologin föreslår frågan [länkade par, ex:Study, ex:uses, ex:Dataset] med svarsformen par.
+ontologin föreslår frågan [omvända länkar, ex:uses, ex:usedBy] med svarsformen matchande par.

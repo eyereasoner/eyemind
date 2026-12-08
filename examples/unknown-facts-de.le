@@ -1,0 +1,204 @@
+% Ein Testregister bestätigt, dass ein Bescheid fehlt, und lässt die Miete
+% des Antragstellers und des Partners offen. Die Ergebnisse nennen die
+% fehlenden Angaben. Falsch entscheidet eine Konjunktion und wahr eine
+% Disjunktion, auch wenn die Miete unbekannt ist. Ein ausgefülltes Dossier
+% zeigt die übrigen Antworten.
+
+die Zielsprache ist: prolog.
+
+die Vorlagen sind:
+    *ein Dossier* steht im Testregister,
+    *ein Feld* gehört zu den Feldern des Testregisters,
+    *ein Dossier* hat im Testregister für *ein Feld* den Betrag *ein Betrag*,
+    *ein Dossier* hat im Testregister für *ein Feld* den Code *ein Code*,
+    *ein Dossier* hat im Testregister *ein Feld* als abwesend,
+    *ein Dossier* hat für *ein Feld* den Registerstatus *ein Status*,
+    *ein Ergebnis* erfordert *ein Feld*,
+    *ein Ergebnis* vergleicht die Miete mit dem Partnercode,
+    *ein Ergebnis* verknüpft Miete-hoch über *eine Operation* mit *ein Test*,
+    *ein Dossier* hat für den Test *ein Test* den Wahrheitswert *ein Wert*,
+    in *eine Operation* entscheidet der rechte Wert *ein Wert* das Ergebnis,
+    in *eine Operation* lässt der rechte Wert *ein Wert* die Mietprüfung entscheiden,
+    *ein Dossier* vermisst für *ein Ergebnis* die Angabe *ein Feld*,
+    *ein Dossier* erhält für *ein Ergebnis* den Wert *ein Wert*.
+
+die Wissensbasis Testregister enthält:
+
+Miete gehört zu den Feldern des Testregisters.
+Partnermiete gehört zu den Feldern des Testregisters.
+Partnercode gehört zu den Feldern des Testregisters.
+Bescheid gehört zu den Feldern des Testregisters.
+
+% Abwesend ist eine Erklärung des Registers. Unbekannt ist ein offenes Feld.
+ein Dossier D hat für ein Feld F den Registerstatus abwesend
+    wenn D hat im Testregister F als abwesend.
+
+ein Dossier D hat für ein Feld F den Registerstatus bekannt
+    wenn D hat im Testregister für F den Betrag ein Betrag B.
+
+ein Dossier D hat für ein Feld F den Registerstatus bekannt
+    wenn D hat im Testregister für F den Code ein Code C.
+
+ein Dossier D hat für ein Feld F den Registerstatus unbekannt
+    wenn D steht im Testregister
+    und F gehört zu den Feldern des Testregisters
+    und es ist nicht der Fall dass D hat für F den Registerstatus bekannt
+    und es ist nicht der Fall dass D hat für F den Registerstatus abwesend.
+
+% Die drei Vergleiche verwenden eine Liste mit einer Zahl und eine mit einem Code.
+Listen-gleich vergleicht die Miete mit dem Partnercode.
+Liste-in-Listen vergleicht die Miete mit dem Partnercode.
+Mengen-gleich vergleicht die Miete mit dem Partnercode.
+
+ein Ergebnis E erfordert Miete
+    wenn E vergleicht die Miete mit dem Partnercode.
+
+ein Ergebnis E erfordert Partnercode
+    wenn E vergleicht die Miete mit dem Partnercode.
+
+Miete-hoch erfordert Miete.
+erhöhte-Miete erfordert Miete.
+nicht-hoch erfordert Miete.
+Mietklasse erfordert Miete.
+Miete-gleich-Partner erfordert Miete.
+Miete-gleich-Partner erfordert Partnermiete.
+
+ein Dossier D vermisst für ein Ergebnis E die Angabe ein Feld F
+    wenn E erfordert F
+    und D hat für F den Registerstatus unbekannt.
+
+ein Dossier D erhält für Miete-hoch den Wert wahr
+    wenn D hat im Testregister für Miete den Betrag eine Zahl M
+    und M > 500.
+
+ein Dossier D erhält für Miete-hoch den Wert falsch
+    wenn D hat im Testregister für Miete den Betrag eine Zahl M
+    und M <= 500.
+
+ein Dossier D erhält für erhöhte-Miete den Wert eine Zahl H
+    wenn D hat im Testregister für Miete den Betrag eine Zahl M
+    und H = M + 100.
+
+ein Dossier D erhält für nicht-hoch den Wert wahr
+    wenn D erhält für Miete-hoch den Wert falsch.
+
+ein Dossier D erhält für nicht-hoch den Wert falsch
+    wenn D erhält für Miete-hoch den Wert wahr.
+
+ein Dossier D erhält für Mietklasse den Wert hoch
+    wenn D erhält für Miete-hoch den Wert wahr.
+
+ein Dossier D erhält für Mietklasse den Wert niedrig
+    wenn D erhält für Miete-hoch den Wert falsch.
+
+% Der Test vergleicht den bekannten Dossiernamen mit sich selbst. Ein
+% entscheidender rechter Wert kann die Antwort geben, ohne die Miete abzufragen.
+hoch-und-bekannt verknüpft Miete-hoch über Konjunktion mit selbstgleich.
+hoch-und-falsch verknüpft Miete-hoch über Konjunktion mit selbstungleich.
+hoch-oder-unbekannt verknüpft Miete-hoch über Disjunktion mit selbstungleich.
+hoch-oder-wahr verknüpft Miete-hoch über Disjunktion mit selbstgleich.
+
+ein Dossier D hat für den Test selbstgleich den Wahrheitswert wahr
+    wenn D steht im Testregister
+    und D ist gleich D.
+
+ein Dossier D hat für den Test selbstungleich den Wahrheitswert falsch
+    wenn D steht im Testregister
+    und D ist gleich D.
+
+in Konjunktion entscheidet der rechte Wert falsch das Ergebnis.
+in Disjunktion entscheidet der rechte Wert wahr das Ergebnis.
+in Konjunktion lässt der rechte Wert wahr die Mietprüfung entscheiden.
+in Disjunktion lässt der rechte Wert falsch die Mietprüfung entscheiden.
+
+ein Dossier D erhält für ein Ergebnis E den Wert ein Wert W
+    wenn E verknüpft Miete-hoch über eine Operation O mit ein Test T
+    und D hat für den Test T den Wahrheitswert W
+    und in O entscheidet der rechte Wert W das Ergebnis.
+
+ein Dossier D erhält für ein Ergebnis E den Wert ein Wert W
+    wenn E verknüpft Miete-hoch über eine Operation O mit ein Test T
+    und D hat für den Test T den Wahrheitswert ein Wert R
+    und in O lässt der rechte Wert R die Mietprüfung entscheiden
+    und D erhält für Miete-hoch den Wert W.
+
+ein Dossier D vermisst für ein Ergebnis E die Angabe Miete
+    wenn E verknüpft Miete-hoch über eine Operation O mit ein Test T
+    und D hat für den Test T den Wahrheitswert ein Wert R
+    und in O lässt der rechte Wert R die Mietprüfung entscheiden
+    und D hat für Miete den Registerstatus unbekannt.
+
+ein Dossier D erhält für Miete-gleich-Partner den Wert wahr
+    wenn D hat im Testregister für Miete den Betrag eine Zahl M
+    und D hat im Testregister für Partnermiete den Betrag M.
+
+ein Dossier D erhält für Miete-gleich-Partner den Wert falsch
+    wenn D hat im Testregister für Miete den Betrag eine Zahl M
+    und D hat im Testregister für Partnermiete den Betrag eine Zahl P
+    und M ist verschieden von P.
+
+ein Dossier D erhält für ein Ergebnis E den Wert falsch
+    wenn E vergleicht die Miete mit dem Partnercode
+    und D hat im Testregister für Miete den Betrag eine Zahl M
+    und D hat im Testregister für Partnercode den Code ein Code C
+    und M ist verschieden von C.
+
+Szenario offene-Felder ist:
+    offenes-Dossier steht im Testregister.
+    offenes-Dossier hat im Testregister für Partnercode den Code Partner-A.
+    offenes-Dossier hat im Testregister Bescheid als abwesend.
+    Registerstatus erwartet die Antworten [
+        "offenes-Dossier hat für Miete den Registerstatus unbekannt",
+        "offenes-Dossier hat für Partnermiete den Registerstatus unbekannt",
+        "offenes-Dossier hat für Partnercode den Registerstatus bekannt",
+        "offenes-Dossier hat für Bescheid den Registerstatus abwesend"].
+    Werte erwartet die Antworten [
+        "offenes-Dossier erhält für hoch-und-falsch den Wert falsch",
+        "offenes-Dossier erhält für hoch-oder-wahr den Wert wahr"].
+    fehlend erwartet die Antworten [
+        "offenes-Dossier vermisst für Miete-hoch die Angabe Miete",
+        "offenes-Dossier vermisst für erhöhte-Miete die Angabe Miete",
+        "offenes-Dossier vermisst für nicht-hoch die Angabe Miete",
+        "offenes-Dossier vermisst für Mietklasse die Angabe Miete",
+        "offenes-Dossier vermisst für hoch-und-bekannt die Angabe Miete",
+        "offenes-Dossier vermisst für hoch-oder-unbekannt die Angabe Miete",
+        "offenes-Dossier vermisst für Miete-gleich-Partner die Angabe Miete",
+        "offenes-Dossier vermisst für Miete-gleich-Partner die Angabe Partnermiete",
+        "offenes-Dossier vermisst für Listen-gleich die Angabe Miete",
+        "offenes-Dossier vermisst für Liste-in-Listen die Angabe Miete",
+        "offenes-Dossier vermisst für Mengen-gleich die Angabe Miete"].
+
+Szenario ausgefüllte-Felder ist:
+    ausgefülltes-Dossier steht im Testregister.
+    ausgefülltes-Dossier hat im Testregister für Miete den Betrag 650.
+    ausgefülltes-Dossier hat im Testregister für Partnermiete den Betrag 650.
+    ausgefülltes-Dossier hat im Testregister für Partnercode den Code Partner-A.
+    ausgefülltes-Dossier hat im Testregister Bescheid als abwesend.
+    Registerstatus erwartet die Antworten [
+        "ausgefülltes-Dossier hat für Miete den Registerstatus bekannt",
+        "ausgefülltes-Dossier hat für Partnermiete den Registerstatus bekannt",
+        "ausgefülltes-Dossier hat für Partnercode den Registerstatus bekannt",
+        "ausgefülltes-Dossier hat für Bescheid den Registerstatus abwesend"].
+    Werte erwartet die Antworten [
+        "ausgefülltes-Dossier erhält für Miete-hoch den Wert wahr",
+        "ausgefülltes-Dossier erhält für erhöhte-Miete den Wert 750",
+        "ausgefülltes-Dossier erhält für nicht-hoch den Wert falsch",
+        "ausgefülltes-Dossier erhält für Mietklasse den Wert hoch",
+        "ausgefülltes-Dossier erhält für hoch-und-bekannt den Wert wahr",
+        "ausgefülltes-Dossier erhält für hoch-und-falsch den Wert falsch",
+        "ausgefülltes-Dossier erhält für hoch-oder-unbekannt den Wert wahr",
+        "ausgefülltes-Dossier erhält für hoch-oder-wahr den Wert wahr",
+        "ausgefülltes-Dossier erhält für Miete-gleich-Partner den Wert wahr",
+        "ausgefülltes-Dossier erhält für Listen-gleich den Wert falsch",
+        "ausgefülltes-Dossier erhält für Liste-in-Listen den Wert falsch",
+        "ausgefülltes-Dossier erhält für Mengen-gleich den Wert falsch"].
+    fehlend erwartet die Antworten [].
+
+Abfrage Registerstatus ist:
+    welches Dossier hat für welches Feld den Registerstatus welcher Status.
+
+Abfrage Werte ist:
+    welches Dossier erhält für welches Ergebnis den Wert welcher Wert.
+
+Abfrage fehlend ist:
+    welches Dossier vermisst für welches Ergebnis die Angabe welches Feld.

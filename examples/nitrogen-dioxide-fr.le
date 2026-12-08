@@ -1,0 +1,82 @@
+% Trois stations de mesure fictives mesurent le dioxyde d'azote (NO2) toutes
+% les heures. Les valeurs horaires sont en RDF sous forme de map SPARQL CDT
+% de l'heure vers la valeur, avec null pour une heure sans mesure, et les
+% heures de maintenance sous forme de liste SPARQL CDT.
+% Le programme trouve les heures au-dessus de la valeur limite horaire
+% européenne de 200 µg/m³, les compte par station, donne la valeur horaire
+% la plus élevée et distingue une mesure manquante pendant la maintenance
+% d'une mesure manquante inexpliquée.
+% Montre des littéraux SPARQL CDT comme listes en français logique : une map
+% comme liste de paires [clé, valeur], null comme le nom null, et
+% l'appartenance, le nombre et le maximum sur ces listes.
+
+la langue cible est: prolog.
+
+les modèles sont:
+    *une station* a pour valeurs horaires *un tableau*.
+    *une station* a pour heures de maintenance *une liste*.
+    la valeur limite horaire est *une limite* µg par m3.
+    *une station* mesure à *une heure* heures une concentration de *une valeur* µg par m3.
+    *une station* dépasse à *une heure* heures la valeur limite horaire de *une valeur* µg par m3.
+    *une station* dépasse la valeur limite horaire *un nombre* fois.
+    *une station* mesure au plus *une valeur* µg par m3.
+    *une station* n'a pas de mesure à *une heure* heures pour la raison *une raison*.
+
+les préfixes sont:
+    ex est https://example.org/lucht/.
+
+les propriétés RDF sont:
+    *une station* a pour valeurs horaires *un tableau* est ex:uurwaarden.
+    *une station* a pour heures de maintenance *une liste* est ex:onderhoudsuren.
+
+la base de connaissances qualité de l'air comprend:
+
+% La valeur limite horaire du NO2 fixée par la directive 2008/50/CE.
+la valeur limite horaire est 200 µg par m3.
+
+% Chaque paire de la map est une heure avec sa valeur ; null n'est pas une mesure.
+une station S mesure à une heure T heures une concentration d’une valeur W µg par m3
+    si S a pour valeurs horaires un tableau M
+    et [T, W] est dans M
+    et W est différent de null.
+
+une station S dépasse à une heure T heures la valeur limite horaire d’un excédent E µg par m3
+    si S mesure à T heures une concentration d’une valeur W µg par m3
+    et la valeur limite horaire est une limite G µg par m3
+    et W > G
+    et E = W - G.
+
+une station S dépasse la valeur limite horaire un nombre N fois
+    si S a pour valeurs horaires un tableau M
+    et N est le nombre de chaque heure T telle que
+        S dépasse à T heures la valeur limite horaire d’un excédent E µg par m3.
+
+une station S mesure au plus un maximum H µg par m3
+    si S a pour valeurs horaires un tableau M
+    et H est le maximum de chaque valeur W telle que
+        S mesure à une heure T heures une concentration de W µg par m3.
+
+% Une heure sans mesure pendant la maintenance est expliquée.
+une station S n'a pas de mesure à une heure T heures pour la raison maintenance
+    si S a pour valeurs horaires un tableau M
+    et [T, null] est dans M
+    et S a pour heures de maintenance une liste L
+    et T est dans L.
+
+une station S n'a pas de mesure à une heure T heures pour la raison inconnue
+    si S a pour valeurs horaires un tableau M
+    et [T, null] est dans M
+    et S a pour heures de maintenance une liste L
+    et il n'est pas vrai que T est dans L.
+
+requête dépassements est:
+    quelle station dépasse à quelle heure heures la valeur limite horaire de quel excédent µg par m3.
+
+requête nombres est:
+    quelle station dépasse la valeur limite horaire quel nombre fois.
+
+requête maximums est:
+    quelle station mesure au plus quelle valeur µg par m3.
+
+requête manquantes est:
+    quelle station n'a pas de mesure à quelle heure heures pour la raison quelle raison.

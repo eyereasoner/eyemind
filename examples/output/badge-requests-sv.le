@@ -1,0 +1,20 @@
+% message 1
+% fråga godkända
+ex:request1 godkänns.
+
+% fråga avslagna
+% inga svar
+
+% message 2
+% fråga godkända
+% inga svar
+
+% fråga avslagna
+ex:request2 avslås.
+
+% message 3
+% fråga godkända
+ex:request3 godkänns.
+
+% fråga avslagna
+ex:request4 avslås.

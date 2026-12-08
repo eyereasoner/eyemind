@@ -1,0 +1,85 @@
+% Ett fönster behåller tre meddelanden. Alla tillstånd med högsta prioritet räknas vid jämförelsen. Lika prioritet lämnar konflikten olöst.
+% Utlåtandet checked bekräftar oavgjort i fönster 4, en stängd dörr från fönster 5 och att öppen-avläsningen försvinner i fönster 6.
+
+målspråket är: prolog.
+
+mallarna är:
+    *ett tal* är en kontrollpunkt.
+    meddelande *ett tal* rapporterar *ett tillstånd* med prioritet *ett tal*.
+    fönster *ett tal* innehåller meddelande *ett tal*.
+    fönster *ett tal* markerar meddelande *ett tal* som *en ändring*.
+    fönster *ett tal* har motstridiga avläsningar.
+    fönster *ett tal* föredrar *ett tillstånd*.
+    fönster *ett tal* har omdömet *ett omdöme*.
+
+kunskapsbasen innehåller:
+    fönster W innehåller meddelande M
+        om W är en kontrollpunkt
+        och meddelande M rapporterar ett tillstånd S med prioritet ett tal K
+        och M <= W
+        och M > W - 3.
+
+    fönster W markerar meddelande M som "nytillkommen"
+        om fönster W innehåller meddelande M
+        och V = W - 1
+        och V är en kontrollpunkt
+        och det är inte så att fönster V innehåller meddelande M.
+
+    fönster W markerar meddelande M som "utgången"
+        om W är en kontrollpunkt
+        och V = W - 1
+        och fönster V innehåller meddelande M
+        och det är inte så att fönster W innehåller meddelande M.
+
+    fönster W har motstridiga avläsningar
+        om fönster W innehåller meddelande M
+        och meddelande M rapporterar "öppen" med prioritet P
+        och fönster W innehåller meddelande N
+        och meddelande N rapporterar "stängd" med prioritet Q.
+
+    fönster W föredrar S
+        om W är en kontrollpunkt
+        och P är maximum av varje prioritet K sådan att
+            fönster W innehåller meddelande ett tal B
+            och meddelande B rapporterar ett tillstånd T med prioritet K
+        och fönster W innehåller meddelande M
+        och meddelande M rapporterar S med prioritet P.
+
+    fönster W har omdömet S
+        om fönster W föredrar S
+        och det är inte så att
+            fönster W föredrar ett tillstånd T
+            och T != S.
+
+    fönster W har omdömet "olöst"
+        om fönster W föredrar "öppen"
+        och fönster W föredrar "stängd".
+
+scenario dörrlogg är:
+    4 är en kontrollpunkt.
+    5 är en kontrollpunkt.
+    6 är en kontrollpunkt.
+    meddelande 2 rapporterar "stängd" med prioritet 1.
+    meddelande 3 rapporterar "öppen" med prioritet 1.
+    meddelande 4 rapporterar "stängd" med prioritet 1.
+    meddelande 5 rapporterar "stängd" med prioritet 3.
+    meddelande 6 rapporterar "stängd" med prioritet 1.
+
+    ändringar förväntar sig svaren ["fönster 5 markerar meddelande 5 som nytillkommen",
+        "fönster 5 markerar meddelande 2 som utgången",
+        "fönster 6 markerar meddelande 6 som nytillkommen",
+        "fönster 6 markerar meddelande 3 som utgången"].
+    konflikter förväntar sig svaren ["fönster 4 har motstridiga avläsningar",
+        "fönster 5 har motstridiga avläsningar"].
+    omdömen förväntar sig svaren ["fönster 4 har omdömet olöst",
+        "fönster 5 har omdömet stängd",
+        "fönster 6 har omdömet stängd"].
+
+fråga ändringar är:
+    fönster vilket tal W markerar meddelande vilket tal M som vilken ändring.
+
+fråga konflikter är:
+    fönster vilket tal har motstridiga avläsningar.
+
+fråga omdömen är:
+    fönster vilket tal har omdömet vilket omdöme.

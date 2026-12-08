@@ -1,0 +1,39 @@
+% Une demande est acceptée si le niveau du badge atteint le minimum du service. Les exigences des services s’appliquent à chaque message.
+% Les demandes d’Alice et de Dave sont acceptées. Celles de Bob et d’Erin sont refusées.
+
+la langue cible est: prolog.
+
+les modèles sont:
+    *une demande* est déposée par *une personne*.
+    *une demande* demande l’accès à *un service*.
+    *une personne* a le niveau d’habilitation *un niveau*.
+    *un service* exige le niveau d’habilitation *un niveau*.
+    *une demande* est acceptée.
+    *une demande* est refusée.
+
+les préfixes sont:
+    ex est https://example.org/badges#.
+
+les propriétés RDF sont:
+    *une demande* est déposée par *une personne* est ex:requester.
+    *une demande* demande l’accès à *un service* est ex:department.
+    *une personne* a le niveau d’habilitation *un niveau* est ex:clearance.
+    *un service* exige le niveau d’habilitation *un niveau* est ex:requiredClearance.
+
+la base de connaissances comprend:
+    une demande R est acceptée
+        si R demande l’accès à un service D
+        et D exige le niveau d’habilitation un niveau M
+        et R est déposée par une personne P
+        et P a le niveau d’habilitation un niveau L
+        et L >= M.
+
+    une demande R est refusée
+        si R demande l’accès à un service D
+        et il n'est pas vrai que R est acceptée.
+
+requête acceptées est:
+    quelle demande est acceptée.
+
+requête refusées est:
+    quelle demande est refusée.

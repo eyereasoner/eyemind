@@ -1,0 +1,70 @@
+% Ada udostępnia swoje dane. Bo korzysta z dwóch fikcyjnych potwierdzeń dowodu.
+% Ta sama reguła przyznaje obojgu kartę zniżkową, ponieważ każde z nich
+% wykazuje warunek wieku oraz warunek dochodu.
+% Tło: https://www.w3.org/TR/vc-imp-guide/#predicate-proofs
+
+językiem docelowym jest: prolog.
+
+szablony są:
+    *pewien wniosek* od *pewnej osoby* podaje datę urodzenia *pewna data*,
+    *pewien wniosek* od *pewnej osoby* podaje za *pewien rok* dochód *pewna kwota* eurocentów,
+    na dzień *pewien dzień odniesienia* graniczna data urodzenia to *pewna data graniczna*,
+    za *pewien rok* granica dochodu wynosi *pewna granica* eurocentów,
+    weryfikator potwierdza że *pewna osoba* z *pewnym wnioskiem* ma ponad 65 lat na dzień *pewien dzień odniesienia*,
+    weryfikator potwierdza że *pewna osoba* z *pewnym wnioskiem* za *pewien rok* zarabia mniej niż *pewna granica* eurocentów,
+    *pewien wniosek* od *pewnej osoby* wykazuje *pewien warunek* poprzez *pewną podstawę*,
+    *pewien wniosek* od *pewnej osoby* spełnia warunki karty zniżkowej.
+
+baza wiedzy karta zniżkowa zawiera:
+
+% Jedna reguła karty. Podstawa może być inna dla każdego warunku.
+pewien wniosek A od pewnej osoby P spełnia warunki karty zniżkowej
+    jeżeli A od P wykazuje ponad-65 poprzez pewną podstawę wieku
+    oraz A od P wykazuje dochód-poniżej-granicy poprzez pewną podstawę dochodu.
+
+% W dniu odniesienia osoba urodzona w dacie granicznej ma dokładnie 66 lat.
+na dzień 2026-07-01 graniczna data urodzenia to 1960-07-01.
+za 2025 granica dochodu wynosi 2000000 eurocentów.
+
+% Oblicz oba warunki z danych wniosku.
+pewien wniosek A od pewnej osoby P wykazuje ponad-65 poprzez data-urodzenia
+    jeżeli A od P podaje datę urodzenia pewna data D
+    oraz na dzień pewien dzień odniesienia R graniczna data urodzenia to pewna data graniczna G
+    oraz D przypada nie później niż G.
+
+pewien wniosek A od pewnej osoby P wykazuje dochód-poniżej-granicy poprzez dane-o-dochodzie
+    jeżeli A od P podaje za pewien rok J dochód pewna kwota B eurocentów
+    oraz za J granica dochodu wynosi pewna granica G eurocentów
+    oraz B < G.
+
+% Te same warunki mogą wynikać z pasującego potwierdzenia.
+pewien wniosek A od pewnej osoby P wykazuje ponad-65 poprzez potwierdzenie-dowodu
+    jeżeli na dzień pewien dzień odniesienia R graniczna data urodzenia to pewna data graniczna G
+    oraz weryfikator potwierdza że P z A ma ponad 65 lat na dzień R.
+
+pewien wniosek A od pewnej osoby P wykazuje dochód-poniżej-granicy poprzez potwierdzenie-dowodu
+    jeżeli za pewien rok J granica dochodu wynosi pewna granica G eurocentów
+    oraz weryfikator potwierdza że P z A za J zarabia mniej niż G eurocentów.
+
+% Te fakty testowe zastępują wynik zewnętrznego weryfikatora.
+weryfikator potwierdza że Bo z wniosek-Bo ma ponad 65 lat na dzień 2026-07-01.
+weryfikator potwierdza że Bo z wniosek-Bo za 2025 zarabia mniej niż 2000000 eurocentów.
+
+scenariusz wnioski próbne jest:
+    wniosek-Ada od Ada podaje datę urodzenia 1959-04-04.
+    wniosek-Ada od Ada podaje za 2025 dochód 1800000 eurocentów.
+
+    podstawy oczekuje odpowiedzi [
+        "wniosek-Ada od Ada wykazuje ponad-65 poprzez data-urodzenia",
+        "wniosek-Ada od Ada wykazuje dochód-poniżej-granicy poprzez dane-o-dochodzie",
+        "wniosek-Bo od Bo wykazuje ponad-65 poprzez potwierdzenie-dowodu",
+        "wniosek-Bo od Bo wykazuje dochód-poniżej-granicy poprzez potwierdzenie-dowodu"].
+    karta zniżkowa oczekuje odpowiedzi [
+        "wniosek-Ada od Ada spełnia warunki karty zniżkowej",
+        "wniosek-Bo od Bo spełnia warunki karty zniżkowej"].
+
+zapytanie podstawy jest:
+    który wniosek od której osoby wykazuje jaki warunek poprzez jaką podstawę.
+
+zapytanie karta zniżkowa jest:
+    który wniosek od której osoby spełnia warunki karty zniżkowej.

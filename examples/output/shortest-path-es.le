@@ -1,0 +1,3 @@
+% consulta óptimas en el escenario ciudad
+[atrio, biblioteca, puerto] es una ruta óptima de atrio a puerto en 10 minutos.
+[atrio, jardín, puerto] es una ruta óptima de atrio a puerto en 10 minutos.

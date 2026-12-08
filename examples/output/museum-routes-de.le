@@ -1,0 +1,15 @@
+% Abfrage Wege im Szenario Türen offen
+Eingang führt zu Innenhof oder zu Galerie.
+Innenhof führt zu Ostsaal oder zu Westsaal.
+Galerie führt zu Westsaal oder zu Atrium.
+
+% Abfrage Zugang im Szenario Türen offen
+alex erreicht die Ausstellung auf jedem Weg.
+
+% Abfrage Wege im Szenario Atrium geschlossen
+Eingang führt zu Innenhof oder zu Galerie.
+Innenhof führt zu Ostsaal oder zu Westsaal.
+Galerie führt zu Westsaal oder zu Atrium.
+
+% Abfrage Zugang im Szenario Atrium geschlossen
+% keine Antworten

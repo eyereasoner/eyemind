@@ -1,0 +1,82 @@
+% Três estações de medição fictícias medem o dióxido de azoto (NO2) a cada
+% hora. Os valores horários estão em RDF como um mapa SPARQL CDT de hora para
+% valor, com null para uma hora sem medição, e as horas de manutenção como
+% uma lista SPARQL CDT.
+% O programa encontra as horas acima do valor-limite horário europeu de
+% 200 µg/m³, conta-as por estação, dá o valor horário mais alto e distingue
+% uma medição em falta durante a manutenção de uma medição em falta sem
+% explicação.
+% Mostra literais SPARQL CDT como listas em Português Lógico: um mapa como
+% lista de pares [chave, valor], null como o nome null, e pertença,
+% contagem e máximo sobre essas listas.
+
+a linguagem alvo é: prolog.
+
+os modelos são:
+    *uma estação* tem os valores horários *uma tabela*.
+    *uma estação* tem as horas de manutenção *uma lista*.
+    o valor limite horário é *um limite* µg por m3.
+    *uma estação* mede na hora *um horário* uma concentração de *um valor* µg por m3.
+    *uma estação* excede na hora *um horário* o valor limite horário em *um valor* µg por m3.
+    *uma estação* excede o valor limite horário *um número* vezes.
+    *uma estação* mede no máximo *um valor* µg por m3.
+    *uma estação* não tem medição na hora *um horário* com o motivo *um motivo*.
+
+os prefixos são:
+    ex é https://example.org/lucht/.
+
+as propriedades RDF são:
+    *uma estação* tem os valores horários *uma tabela* é ex:uurwaarden.
+    *uma estação* tem as horas de manutenção *uma lista* é ex:onderhoudsuren.
+
+a base de conhecimento qualidade do ar inclui:
+
+% O valor-limite horário do NO2 da Diretiva 2008/50/CE.
+o valor limite horário é 200 µg por m3.
+
+% Cada par do mapa é uma hora com o seu valor; null não é uma medição.
+uma estação S mede na hora um horário T uma concentração de um valor W µg por m3
+    se S tem os valores horários uma tabela M
+    e [T, W] está em M
+    e W é diferente de null.
+
+uma estação S excede na hora um horário T o valor limite horário em um excesso E µg por m3
+    se S mede na hora T uma concentração de um valor W µg por m3
+    e o valor limite horário é um limite G µg por m3
+    e W > G
+    e E = W - G.
+
+uma estação S excede o valor limite horário um número N vezes
+    se S tem os valores horários uma tabela M
+    e N é a contagem de cada horário T tal que
+        S excede na hora T o valor limite horário em um excesso E µg por m3.
+
+uma estação S mede no máximo um máximo H µg por m3
+    se S tem os valores horários uma tabela M
+    e H é o máximo de cada valor W tal que
+        S mede na hora um horário T uma concentração de W µg por m3.
+
+% Uma hora sem medição durante a manutenção está explicada.
+uma estação S não tem medição na hora um horário T com o motivo manutenção
+    se S tem os valores horários uma tabela M
+    e [T, null] está em M
+    e S tem as horas de manutenção uma lista L
+    e T está em L.
+
+uma estação S não tem medição na hora um horário T com o motivo desconhecido
+    se S tem os valores horários uma tabela M
+    e [T, null] está em M
+    e S tem as horas de manutenção uma lista L
+    e não é o caso que T está em L.
+
+consulta excedências é:
+    qual estação excede na hora qual horário o valor limite horário em qual excesso µg por m3.
+
+consulta contagens é:
+    qual estação excede o valor limite horário qual número vezes.
+
+consulta máximos é:
+    qual estação mede no máximo qual valor µg por m3.
+
+consulta faltas é:
+    qual estação não tem medição na hora qual horário com o motivo qual motivo.

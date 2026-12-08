@@ -563,12 +563,6 @@ Socrates owes 7 by 2024-03-16
     const family = cli(['--explain', 'examples/british-citizenship-en.le']).stdout;
     assert.match(family, /^Ben is a British citizen\n    because Ben is born in the UK on 2015-08-20\n    and 2015-08-20 is after commencement\n        because 2015-08-20 is after 1983-01-01\n    and Anna is a qualifying parent of Ben\n        because Anna is a parent of Ben\n        and Anna is a British citizen\n/m);
     assert.match(family, /^Gwen is a British citizen\.$/m);
-    // Formulas take brackets only where precedence needs them, and a minimum
-    // reads as its built-in template.
-    const triangles = cli(['--explain', 'examples/pythagoras-en.le']).stdout;
-    assert.match(triangles, /^    and 2 \* 2 \+ 3 \* 3 < 4 \* 4\.$/m);
-    assert.match(triangles, /^    and 1 = \(5 - 2\) mod 2$/m);
-    assert.match(triangles, /^    and the minimum of 21 and 20 is 20$/m);
     // A formula inside a collection names the item it computes.
     assert.match(cli(['--explain', 'examples/molar-mass-en.le']).stdout,
       /^    and 180156 is the sum of each part such that glucose has N atoms of E and E has an atomic weight of W mg per mole and the part = N \* W, namely 12096, 72066 and 95994\.$/m);
@@ -632,6 +626,10 @@ a regulation is in force on a reference date
   'explanations preserve the grouping of arithmetic and division'() {
     const loaded = compile(document('*a number* is the result for *a case*.', `
 a number N is the result for remainder if N = 5 * (5 mod 3).
+a number N is the result for difference if N = (5 - 2) mod 2.
+a number N is the result for minimum
+    if 2 * 2 + 3 * 3 < 4 * 4
+    and the minimum of 21 and 20 is N.
 a number N is the result for divisor if N = 12 / (2 + 4).
 a number N is the result for nested if N = 12 * (8 / 3).
 a number N is the result for quotient if N = 24 / (6 / 3).
@@ -641,6 +639,13 @@ a number N is the result for rounding if N = 9007199254740992.0 + (1.0 + 1.0).
     assert.equal(explainLe(loaded, proof), `% query q
 10 is the result for remainder
     because 10 = 5 * (5 mod 3).
+
+1 is the result for difference
+    because 1 = (5 - 2) mod 2.
+
+20 is the result for minimum
+    because 2 * 2 + 3 * 3 < 4 * 4
+    and the minimum of 21 and 20 is 20.
 
 2 is the result for divisor
     because 2 = 12 / (2 + 4).

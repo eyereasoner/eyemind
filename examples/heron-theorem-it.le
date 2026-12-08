@@ -1,0 +1,87 @@
+% Le lunghezze sono espresse in decimi. Il segno di un prodotto di quattro fattori interi distingue triangoli validi, degeneri e non validi.
+% Il verdetto checked conferma sei aree, compreso zero per il caso degenere, e verifica il prodotto con una seconda formula.
+% Heron, Metrica I.8
+
+il linguaggio obiettivo è: prolog.
+
+i modelli sono:
+    *un triangolo* ha lati *un numero* per *un numero* per *un numero* in decimi.
+    *un triangolo* ha prodotto di area *un numero*.
+    *un triangolo* ha stato *uno stato*.
+    *un triangolo* ha un’area di *un numero* unità quadrate.
+    *un triangolo* soddisfa l’identità del quadrato dell’area.
+
+la base di conoscenza include:
+    T ha prodotto di area K
+        se T ha lati A per B per C in decimi
+        e A > 0
+        e B > 0
+        e C > 0
+        e K = (A + B + C) * (B + C - A) * (C + A - B) * (A + B - C).
+
+    T ha stato "valido"
+        se T ha prodotto di area K
+        e K > 0.
+
+    T ha stato "degenere"
+        se T ha prodotto di area 0.
+
+    T ha stato "non valido"
+        se T ha lati A per B per C in decimi
+        e non è il caso che
+            T ha prodotto di area K
+            e K >= 0.
+
+    T ha un’area di A unità quadrate
+        se T ha prodotto di area K
+        e K >= 0
+        e A = sqrt(K) / 400.
+
+    T soddisfa l’identità del quadrato dell’area
+        se T ha lati A per B per C in decimi
+        e T ha prodotto di area K
+        e K >= 0
+        e X = A * A
+        e Y = B * B
+        e Z = C * C
+        e K = 2 * (X * Y + Y * Z + Z * X) - (X * X + Y * Y + Z * Z).
+
+scenario lati è:
+    "rettangolo" ha lati 30 per 40 per 50 in decimi.
+    "equilatero" ha lati 10 per 10 per 10 in decimi.
+    "isoscele" ha lati 50 per 50 per 60 in decimi.
+    "scaleno" ha lati 70 per 80 per 90 in decimi.
+    "allineato" ha lati 10 per 20 per 30 in decimi.
+    "lati frazionari" ha lati 25 per 47 per 51 in decimi.
+    "lato troppo lungo" ha lati 10 per 20 per 40 in decimi.
+    "lato nullo" ha lati 0 per 20 per 20 in decimi.
+
+    stati attende risposte ["rettangolo ha stato valido",
+        "equilatero ha stato valido",
+        "isoscele ha stato valido",
+        "scaleno ha stato valido",
+        "allineato ha stato degenere",
+        "lati frazionari ha stato valido",
+        "lato troppo lungo ha stato non valido",
+        "lato nullo ha stato non valido"].
+    aree attende risposte ["rettangolo ha un’area di 6,0 unità quadrate",
+        "equilatero ha un’area di 0,433013 unità quadrate",
+        "isoscele ha un’area di 12,0 unità quadrate",
+        "scaleno ha un’area di 26,832816 unità quadrate",
+        "allineato ha un’area di 0,0 unità quadrate",
+        "lati frazionari ha un’area di 5,846052 unità quadrate"].
+    verifiche attende risposte ["rettangolo soddisfa l’identità del quadrato dell’area",
+        "equilatero soddisfa l’identità del quadrato dell’area",
+        "isoscele soddisfa l’identità del quadrato dell’area",
+        "scaleno soddisfa l’identità del quadrato dell’area",
+        "allineato soddisfa l’identità del quadrato dell’area",
+        "lati frazionari soddisfa l’identità del quadrato dell’area"].
+
+interrogazione stati è:
+    quale triangolo ha stato quale stato.
+
+interrogazione aree è:
+    quale triangolo ha un’area di quale numero unità quadrate.
+
+interrogazione verifiche è:
+    quale triangolo soddisfa l’identità del quadrato dell’area.

@@ -1,0 +1,14 @@
+% spørring endringer i scenario dørlogg
+vindu 5 merker melding 5 som lagt til.
+vindu 6 merker melding 6 som lagt til.
+vindu 5 merker melding 2 som utløpt.
+vindu 6 merker melding 3 som utløpt.
+
+% spørring konflikter i scenario dørlogg
+vindu 4 har motstridende avlesninger.
+vindu 5 har motstridende avlesninger.
+
+% spørring vurderinger i scenario dørlogg
+vindu 5 får vurderingen lukket.
+vindu 6 får vurderingen lukket.
+vindu 4 får vurderingen uavklart.

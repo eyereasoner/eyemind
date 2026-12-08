@@ -1,0 +1,70 @@
+% Ada deler sine oplysninger. Bo bruger to fiktive bevisbekræftelser.
+% Den samme regel giver dem begge et rabatkort, fordi hver af dem
+% påviser alders- og indkomstbetingelsen.
+% Baggrund: https://www.w3.org/TR/vc-imp-guide/#predicate-proofs
+
+målsproget er: prolog.
+
+skabelonerne er:
+    *en ansøgning* fra *en person* angiver fødselsdato *en dato*,
+    *en ansøgning* fra *en person* angiver for *et år* en indkomst på *et beløb* eurocent,
+    per *en referencedag* er fødselsdatogrænsen *en grænsedato*,
+    for *et år* er indkomstgrænsen *en grænse* eurocent,
+    kontrollanten bekræfter at *en person* med *en ansøgning* er ældre end 65 per *en referencedag*,
+    kontrollanten bekræfter at *en person* med *en ansøgning* for *et år* tjener mindre end *en grænse* eurocent,
+    *en ansøgning* fra *en person* påviser *en betingelse* gennem *et grundlag*,
+    *en ansøgning* fra *en person* opfylder betingelserne for rabatkortet.
+
+vidensbasen rabatkort indeholder:
+
+% Én kortregel. Grundlaget må være forskelligt for hver betingelse.
+en ansøgning A fra en person P opfylder betingelserne for rabatkortet
+    hvis A fra P påviser ældre-end-65 gennem et aldersgrundlag
+    og A fra P påviser indkomst-under-grænse gennem et indkomstgrundlag.
+
+% På referencedagen er den, der er født på grænsedatoen, præcis 66 år.
+per 2026-07-01 er fødselsdatogrænsen 1960-07-01.
+for 2025 er indkomstgrænsen 2000000 eurocent.
+
+% Beregn de to betingelser ud fra ansøgningens oplysninger.
+en ansøgning A fra en person P påviser ældre-end-65 gennem fødselsdato
+    hvis A fra P angiver fødselsdato en dato D
+    og per en referencedag R er fødselsdatogrænsen en grænsedato G
+    og D er ikke efter G.
+
+en ansøgning A fra en person P påviser indkomst-under-grænse gennem indkomstoplysning
+    hvis A fra P angiver for et år J en indkomst på et beløb B eurocent
+    og for J er indkomstgrænsen en grænse G eurocent
+    og B < G.
+
+% De samme betingelser kan følge af en passende bekræftelse.
+en ansøgning A fra en person P påviser ældre-end-65 gennem bevisbekræftelse
+    hvis per en referencedag R er fødselsdatogrænsen en grænsedato G
+    og kontrollanten bekræfter at P med A er ældre end 65 per R.
+
+en ansøgning A fra en person P påviser indkomst-under-grænse gennem bevisbekræftelse
+    hvis for et år J er indkomstgrænsen en grænse G eurocent
+    og kontrollanten bekræfter at P med A for J tjener mindre end G eurocent.
+
+% Disse testfakta står for resultatet fra den eksterne kontrollant.
+kontrollanten bekræfter at Bo med ansøgning-Bo er ældre end 65 per 2026-07-01.
+kontrollanten bekræfter at Bo med ansøgning-Bo for 2025 tjener mindre end 2000000 eurocent.
+
+scenarie prøveansøgninger er:
+    ansøgning-Ada fra Ada angiver fødselsdato 1959-04-04.
+    ansøgning-Ada fra Ada angiver for 2025 en indkomst på 1800000 eurocent.
+
+    grundlag forventer svarene [
+        "ansøgning-Ada fra Ada påviser ældre-end-65 gennem fødselsdato",
+        "ansøgning-Ada fra Ada påviser indkomst-under-grænse gennem indkomstoplysning",
+        "ansøgning-Bo fra Bo påviser ældre-end-65 gennem bevisbekræftelse",
+        "ansøgning-Bo fra Bo påviser indkomst-under-grænse gennem bevisbekræftelse"].
+    rabatkort forventer svarene [
+        "ansøgning-Ada fra Ada opfylder betingelserne for rabatkortet",
+        "ansøgning-Bo fra Bo opfylder betingelserne for rabatkortet"].
+
+forespørgsel grundlag er:
+    hvilken ansøgning fra hvilken person påviser hvilken betingelse gennem hvilket grundlag.
+
+forespørgsel rabatkort er:
+    hvilken ansøgning fra hvilken person opfylder betingelserne for rabatkortet.

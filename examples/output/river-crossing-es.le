@@ -1,0 +1,3 @@
+% consulta planes
+[cabra, nada, lobo, cabra, col, nada, cabra] lleva a todos desde [derecha, derecha, derecha, derecha] hasta la orilla izquierda en un máximo de 7 cruces.
+[cabra, nada, col, cabra, lobo, nada, cabra] lleva a todos desde [derecha, derecha, derecha, derecha] hasta la orilla izquierda en un máximo de 7 cruces.

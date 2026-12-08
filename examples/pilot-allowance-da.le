@@ -1,0 +1,43 @@
+% Grænsen er 200000 eurocent. Indkomst og tillæg måles i hundrededele af en cent, så subtraktionen er eksakt.
+% Resultatet checked bekræfter 12345,68 eurocent til testansøgningen og nul i tillæg ved grænsen.
+
+målsproget er: prolog.
+
+skabelonerne er:
+    indkomstgrænsen er *et tal* hundrededele af en eurocent.
+    *en ansøgning* har en indkomst på *et tal* hundrededele af en eurocent.
+    *en ansøgning* får afgørelsen *en afgørelse*.
+    *en ansøgning* får et tillæg på *et tal* hundrededele af en eurocent.
+
+vidensbasen indeholder:
+    indkomstgrænsen er 20000000 hundrededele af en eurocent.
+
+    en ansøgning D får afgørelsen bevilget
+        hvis D har en indkomst på et tal I hundrededele af en eurocent
+        og indkomstgrænsen er et tal G hundrededele af en eurocent
+        og I < G.
+
+    en ansøgning D får afgørelsen afvist
+        hvis D har en indkomst på et tal I hundrededele af en eurocent
+        og indkomstgrænsen er et tal G hundrededele af en eurocent
+        og I >= G.
+
+    en ansøgning D får et tillæg på et tal B hundrededele af en eurocent
+        hvis D har en indkomst på et tal I hundrededele af en eurocent
+        og indkomstgrænsen er et tal G hundrededele af en eurocent
+        og B = max(0, G - I).
+
+scenarie testtilfælde er:
+    "testansøgning" har en indkomst på 18765432 hundrededele af en eurocent.
+    "grænsetilfælde" har en indkomst på 20000000 hundrededele af en eurocent.
+
+    afgørelser forventer svarene ["testansøgning får afgørelsen bevilget",
+        "grænsetilfælde får afgørelsen afvist"].
+    beløb forventer svarene ["testansøgning får et tillæg på 1234568 hundrededele af en eurocent",
+        "grænsetilfælde får et tillæg på 0 hundrededele af en eurocent"].
+
+forespørgsel afgørelser er:
+    hvilken ansøgning får afgørelsen hvilken afgørelse.
+
+forespørgsel beløb er:
+    hvilken ansøgning får et tillæg på hvilket tal hundrededele af en eurocent.

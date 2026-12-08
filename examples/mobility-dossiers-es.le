@@ -1,0 +1,93 @@
+% Tres expedientes de movilidad ficticios contienen puntuaciones por componente.
+% La demostración evalúa cada expediente para una plaza de aparcamiento reservada y
+% una Tarjeta Europea de Discapacidad. Las mismas reglas usan los umbrales de cada prestación.
+
+el lenguaje objetivo es: prolog.
+
+las plantillas son:
+    *un expediente* es evaluado,
+    *un expediente* tiene para *un componente* una puntuación de *una puntuación*,
+    *una prestación* tiene criterios de demostración,
+    *una prestación* exige para *un componente* al menos *un umbral* puntos,
+    *un expediente* carece para *una prestación* de la puntuación para *un componente*,
+    *un expediente* queda por debajo de una puntuación exigida para *una prestación*,
+    *un expediente* recibe para *una prestación* el dictamen *un dictamen*.
+
+la base de conocimiento movilidad incluye:
+
+% Los umbrales son datos ficticios de demostración. Cada prestación tiene sus propios requisitos.
+plaza de aparcamiento reservada exige para distancia de marcha al menos 3 puntos.
+plaza de aparcamiento reservada exige para desplazamiento autónomo al menos 2 puntos.
+
+Tarjeta Europea de Discapacidad exige para desplazamiento autónomo al menos 2 puntos.
+Tarjeta Europea de Discapacidad exige para uso del transporte al menos 2 puntos.
+
+una prestación tiene criterios de demostración
+    si la prestación exige para un componente al menos un umbral puntos.
+
+% Solo la falta de puntuaciones de componentes exigidos hace que un expediente esté incompleto.
+un expediente carece para una prestación de la puntuación para un componente
+    si el expediente es evaluado
+    y la prestación exige para el componente al menos un umbral puntos
+    y no es el caso que
+        el expediente tiene para el componente una puntuación de una puntuación.
+
+un expediente queda por debajo de una puntuación exigida para una prestación
+    si el expediente es evaluado
+    y la prestación exige para un componente al menos un umbral puntos
+    y el expediente tiene para el componente una puntuación de una puntuación
+    y la puntuación < el umbral.
+
+% Un expediente incompleto recibe primero el estado incompleto.
+un expediente recibe para una prestación el dictamen incompleto
+    si el expediente carece para la prestación de la puntuación para un componente.
+
+un expediente recibe para una prestación el dictamen "no apto"
+    si el expediente queda por debajo de una puntuación exigida para la prestación
+    y no es el caso que
+        el expediente carece para la prestación de la puntuación para un componente.
+
+un expediente recibe para una prestación el dictamen apto
+    si el expediente es evaluado
+    y la prestación tiene criterios de demostración
+    y no es el caso que
+        el expediente carece para la prestación de la puntuación para un componente
+    y no es el caso que
+        el expediente queda por debajo de una puntuación exigida para la prestación.
+
+escenario dossier-Zoë es:
+    dossier-Zoë es evaluado.
+    dossier-Zoë tiene para distancia de marcha una puntuación de 3.
+    dossier-Zoë tiene para desplazamiento autónomo una puntuación de 2.
+    dossier-Zoë tiene para uso del transporte una puntuación de 1.
+    evaluación espera respuestas [
+        "dossier-Zoë recibe para plaza de aparcamiento reservada el dictamen apto",
+        "dossier-Zoë recibe para Tarjeta Europea de Discapacidad el dictamen no apto"].
+
+escenario dossier-Milan es:
+    dossier-Milan es evaluado.
+    dossier-Milan tiene para distancia de marcha una puntuación de 4.
+    dossier-Milan tiene para desplazamiento autónomo una puntuación de 3.
+    evaluación espera respuestas [
+        "dossier-Milan recibe para plaza de aparcamiento reservada el dictamen apto",
+        "dossier-Milan recibe para Tarjeta Europea de Discapacidad el dictamen incompleto"].
+    puntuaciones-que-faltan espera respuestas [
+        "dossier-Milan carece para Tarjeta Europea de Discapacidad de la puntuación para uso del transporte"].
+
+escenario dossier-Samira es:
+    dossier-Samira es evaluado.
+    dossier-Samira tiene para distancia de marcha una puntuación de 1.
+    dossier-Samira tiene para desplazamiento autónomo una puntuación de 2.
+    dossier-Samira tiene para uso del transporte una puntuación de 3.
+    evaluación espera respuestas [
+        "dossier-Samira recibe para plaza de aparcamiento reservada el dictamen no apto",
+        "dossier-Samira recibe para Tarjeta Europea de Discapacidad el dictamen apto"].
+
+consulta puntuaciones es:
+    qué expediente tiene para qué componente una puntuación de qué puntuación.
+
+consulta evaluación es:
+    qué expediente recibe para qué prestación el dictamen qué dictamen.
+
+consulta puntuaciones-que-faltan es:
+    qué expediente carece para qué prestación de la puntuación para qué componente.

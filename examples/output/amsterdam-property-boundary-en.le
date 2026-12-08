@@ -1,0 +1,15 @@
+% query centimetres with scenario trees
+centre-tree gets a minimum distance of 100 centimetres under fictieve APV 2.75.
+outer-tree gets a minimum distance of 200 centimetres under BW 5:42 lid 2.
+
+% query metres with scenario trees
+centre-tree gets a minimum distance in metres of 1.
+outer-tree gets a minimum distance in metres of 2.
+
+% query missing with scenario trees
+centre-tree lacks for permissibility the item neighbour-consent.
+centre-tree lacks for right-to-object the item higher-than-party-wall.
+centre-tree lacks for damages the item notice-date.
+outer-tree lacks for permissibility the item neighbour-consent.
+outer-tree lacks for right-to-object the item higher-than-party-wall.
+outer-tree lacks for damages the item notice-date.

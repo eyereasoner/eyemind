@@ -1,0 +1,77 @@
+% Två steg från en nod ska kunna mötas i en gemensam nod med ett steg till per gren. Det reflexiva höljet lägger till en ögla vid varje nod.
+% Utlåtandet checked bekräftar att höljet reparerar en ensam kant och bevarar den förenade förgreningen. Den öppna förgreningen förblir öppen.
+% Marc Bezem
+
+målspråket är: prolog.
+
+mallarna är:
+    *en nod* har en kant till *en nod*.
+    *en nod* tillhör relationen.
+    *en nod* går till *en nod* i *en relation*.
+    *en nod* och *en nod* möts i *en nod* i relationen *en relation*.
+    *en relation* har en öppen förgrening.
+    *en relation* har diamantomdömet *ett omdöme*.
+
+kunskapsbasen innehåller:
+    X tillhör relationen
+        om X har en kant till en nod A.
+
+    Y tillhör relationen
+        om en nod A har en kant till Y.
+
+    X går till Y i "ursprunglig"
+        om X har en kant till Y.
+
+    X går till Y i "reflexivt hölje"
+        om X har en kant till Y.
+
+    X går till X i "reflexivt hölje"
+        om X tillhör relationen.
+
+    Y och Z möts i W i relationen R
+        om Y går till W i R
+        och Z går till W i R.
+
+    R har en öppen förgrening
+        om X går till Y i R
+        och X går till Z i R
+        och det är inte så att Y och Z möts i en nod A i relationen R.
+
+    R har diamantomdömet "uppfylls"
+        om R finns i ["ursprunglig", "reflexivt hölje"]
+        och det är inte så att R har en öppen förgrening.
+
+    R har diamantomdömet "brister"
+        om R har en öppen förgrening.
+
+scenario förenad förgrening är:
+    rot har en kant till vänster.
+    rot har en kant till höger.
+    vänster har en kant till topp.
+    höger har en kant till topp.
+    topp har en kant till topp.
+
+    diamanter förväntar sig svaren ["ursprunglig har diamantomdömet uppfylls",
+        "reflexivt hölje har diamantomdömet uppfylls"].
+    möten förväntar sig svaren ["vänster och höger möts i topp i relationen reflexivt hölje"].
+
+scenario ensam kant är:
+    rot har en kant till vänster.
+
+    diamanter förväntar sig svaren ["ursprunglig har diamantomdömet brister",
+        "reflexivt hölje har diamantomdömet uppfylls"].
+    möten förväntar sig svaren [].
+
+scenario öppen förgrening är:
+    rot har en kant till vänster.
+    rot har en kant till höger.
+
+    diamanter förväntar sig svaren ["ursprunglig har diamantomdömet brister",
+        "reflexivt hölje har diamantomdömet brister"].
+    möten förväntar sig svaren [].
+
+fråga diamanter är:
+    vilken relation har diamantomdömet vilket omdöme.
+
+fråga möten är:
+    vänster och höger möts i vilken nod i relationen "reflexivt hölje".

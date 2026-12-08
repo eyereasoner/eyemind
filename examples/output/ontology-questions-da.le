@@ -1,0 +1,7 @@
+% forespørgsel spørgsmål i scenariet forskningskatalog
+ontologien foreslår spørgsmålet [instanser af, ex:Study] med svarformen individer.
+ontologien foreslår spørgsmålet [instanser af, ex:Replication] med svarformen individer.
+ontologien foreslår spørgsmålet [instanser af, ex:Dataset] med svarformen individer.
+ontologien foreslår spørgsmålet [adskil, ex:Replication, ex:Study] med svarformen definition.
+ontologien foreslår spørgsmålet [forbundne par, ex:Study, ex:uses, ex:Dataset] med svarformen par.
+ontologien foreslår spørgsmålet [omvendte forbindelser, ex:uses, ex:usedBy] med svarformen tilsvarende par.

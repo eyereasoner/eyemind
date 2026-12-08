@@ -1,0 +1,9 @@
+% forespørgsel grundlag i scenariet prøveansøgninger
+ansøgning-Ada fra Ada påviser ældre-end-65 gennem fødselsdato.
+ansøgning-Ada fra Ada påviser indkomst-under-grænse gennem indkomstoplysning.
+ansøgning-Bo fra Bo påviser ældre-end-65 gennem bevisbekræftelse.
+ansøgning-Bo fra Bo påviser indkomst-under-grænse gennem bevisbekræftelse.
+
+% forespørgsel rabatkort i scenariet prøveansøgninger
+ansøgning-Ada fra Ada opfylder betingelserne for rabatkortet.
+ansøgning-Bo fra Bo opfylder betingelserne for rabatkortet.

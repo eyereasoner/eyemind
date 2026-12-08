@@ -1,0 +1,15 @@
+% fråga vägar i scenariot öppna dörrar
+entrén leder till gården eller till galleriet.
+gården leder till östra salen eller till västra salen.
+galleriet leder till västra salen eller till atriet.
+
+% fråga tillgång i scenariot öppna dörrar
+alex når utställningen på alla vägar.
+
+% fråga vägar i scenariot stängt atrium
+entrén leder till gården eller till galleriet.
+gården leder till östra salen eller till västra salen.
+galleriet leder till västra salen eller till atriet.
+
+% fråga tillgång i scenariot stängt atrium
+% inga svar

@@ -1,0 +1,45 @@
+% Ogni percorso usa al massimo quattro strade ed evita di tornare al punto di partenza. La strada diretta richiede quindici minuti.
+% Il verdetto checked conferma due percorsi di dieci minuti, uno per la biblioteca e uno per il giardino.
+% Edsger W. Dijkstra (1959)
+
+il linguaggio obiettivo è: prolog.
+
+i modelli sono:
+    *un luogo* ha verso *un luogo* una strada di *un numero* minuti.
+    *un percorso* va da *un luogo* a *un luogo* in *un numero* minuti con al massimo *un numero* strade.
+    *un percorso* è un percorso ottimale da *un luogo* a *un luogo* in *un numero* minuti.
+
+la base di conoscenza include:
+    R va da X a Y in N minuti con al massimo L strade
+        se L > 0
+        e X ha verso Y una strada di N minuti
+        e R = [X, Y].
+
+    R va da X a Y in N minuti con al massimo L strade
+        se L > 1
+        e X ha verso Z una strada di A minuti
+        e K = L - 1
+        e U va da Z a Y in B minuti con al massimo K strade
+        e non è il caso che X è in U
+        e R ha X come primo elemento e U come resto
+        e N = A + B.
+
+    R è un percorso ottimale da X a Y in N minuti
+        se R va da X a Y in N minuti con al massimo 4 strade
+        e M è il minimo di ogni durata T tale che
+            un percorso S va da X a Y in T minuti con al massimo 4 strade
+        e N = M.
+
+scenario città è:
+    atrio ha verso biblioteca una strada di 4 minuti.
+    biblioteca ha verso porto una strada di 6 minuti.
+    atrio ha verso giardino una strada di 3 minuti.
+    giardino ha verso porto una strada di 7 minuti.
+    atrio ha verso porto una strada di 15 minuti.
+    biblioteca ha verso atrio una strada di 2 minuti.
+
+    ottimali attende risposte ["[atrio, biblioteca, porto] è un percorso ottimale da atrio a porto in 10 minuti",
+        "[atrio, giardino, porto] è un percorso ottimale da atrio a porto in 10 minuti"].
+
+interrogazione ottimali è:
+    quale percorso è un percorso ottimale da atrio a porto in quale numero minuti.

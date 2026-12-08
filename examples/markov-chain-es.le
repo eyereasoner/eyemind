@@ -1,0 +1,70 @@
+% Empezamos con pesos 60, 30 y 10 sobre 100. En cada paso multiplicamos los pesos por la matriz. Una fila válida tiene pesos no negativos que suman 100.
+% El veredicto checked confirma las tres actualizaciones con la matriz válida. Con una fila incompleta solo se obtiene la distribución inicial.
+% Andrei Markov (1913)
+
+el lenguaje objetivo es: prolog.
+
+las plantillas son:
+    *un estado* tiene porcentajes de transición *una fila*.
+    *un estado* tiene la fila válida *una fila*.
+    *un paso* es un paso que se muestra.
+    la distribución en el paso *un paso* es *una lista* sobre *un total*.
+    en el paso *un paso* los pesos son *una lista* sobre *un total*.
+
+la base de conocimiento incluye:
+    la distribución en el paso 0 es [60, 30, 10] sobre 100.
+    0 es un paso que se muestra.
+    1 es un paso que se muestra.
+    2 es un paso que se muestra.
+    3 es un paso que se muestra.
+
+    Q tiene la fila válida [A, B, C]
+        si Q tiene porcentajes de transición [A, B, C]
+        y A >= 0
+        y B >= 0
+        y C >= 0
+        y A + B + C = 100.
+
+    la distribución en el paso N es [X, Y, Z] sobre D
+        si N > 0
+        y alpha tiene la fila válida [A, B, C]
+        y beta tiene la fila válida [E, F, G]
+        y gamma tiene la fila válida [H, I, J]
+        y M = N - 1
+        y la distribución en el paso M es [U, V, W] sobre T
+        y X = U * A + V * E + W * H
+        y Y = U * B + V * F + W * I
+        y Z = U * C + V * G + W * J
+        y D = T * 100.
+
+    en el paso N los pesos son L sobre D
+        si N es un paso que se muestra
+        y la distribución en el paso N es L sobre D.
+
+escenario matriz-válida es:
+    alpha tiene porcentajes de transición [80, 15, 5].
+    beta tiene porcentajes de transición [10, 70, 20].
+    gamma tiene porcentajes de transición [25, 25, 50].
+
+    filas espera respuestas ["alpha tiene la fila válida [80, 15, 5]",
+        "beta tiene la fila válida [10, 70, 20]",
+        "gamma tiene la fila válida [25, 25, 50]"].
+    pasos espera respuestas ["en el paso 0 los pesos son [60, 30, 10] sobre 100",
+        "en el paso 1 los pesos son [5350, 3250, 1400] sobre 10000",
+        "en el paso 2 los pesos son [495500, 342750, 161750] sobre 1000000",
+        "en el paso 3 los pesos son [47111250, 35468750, 17420000] sobre 100000000"].
+
+escenario fila-incompleta es:
+    alpha tiene porcentajes de transición [80, 15, 5].
+    beta tiene porcentajes de transición [10, 70, 19].
+    gamma tiene porcentajes de transición [25, 25, 50].
+
+    filas espera respuestas ["alpha tiene la fila válida [80, 15, 5]",
+        "gamma tiene la fila válida [25, 25, 50]"].
+    pasos espera respuestas ["en el paso 0 los pesos son [60, 30, 10] sobre 100"].
+
+consulta filas es:
+    qué estado tiene la fila válida qué fila.
+
+consulta pasos es:
+    en el paso qué paso los pesos son qué lista sobre qué total.

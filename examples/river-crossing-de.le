@@ -1,0 +1,56 @@
+% Der Zustand nennt das Ufer jedes Reisenden. Das Boot nimmt neben dem Bauern höchstens eine Fracht auf. Die Ziege bleibt ohne den Bauern getrennt von Wolf und Kohl.
+% Das Urteil checked bestätigt zwei Pläne mit je sieben Überfahrten. Die Ziege fährt jeweils zuerst und zuletzt mit.
+% Propositiones ad acuendos iuvenes, 18.
+
+die Zielsprache ist: prolog.
+
+die Vorlagen sind:
+    *ein Ufer* liegt gegenüber von *ein Ufer*.
+    *ein Zustand* ist sicher.
+    *ein Zustand* wechselt mit der Fracht *eine Fracht* zu *ein Zustand*.
+    *ein Plan* bringt alle aus *ein Zustand* in höchstens *eine Zahl* Überfahrten ans linke Ufer.
+
+die Wissensbasis enthält:
+    rechts liegt gegenüber von links.
+    links liegt gegenüber von rechts.
+
+    S ist sicher
+        wenn S = [F, W, G, C]
+        und F = G
+            oder W != G
+                und G != C.
+
+    S wechselt mit der Fracht nichts zu T
+        wenn S = [F, W, G, C]
+        und F liegt gegenüber von B
+        und T = [B, W, G, C].
+
+    S wechselt mit der Fracht Wolf zu T
+        wenn S = [F, F, G, C]
+        und F liegt gegenüber von B
+        und T = [B, B, G, C].
+
+    S wechselt mit der Fracht Ziege zu T
+        wenn S = [F, W, F, C]
+        und F liegt gegenüber von B
+        und T = [B, W, B, C].
+
+    S wechselt mit der Fracht Kohl zu T
+        wenn S = [F, W, G, F]
+        und F liegt gegenüber von B
+        und T = [B, W, G, B].
+
+    P bringt alle aus S in höchstens N Überfahrten ans linke Ufer
+        wenn S = [links, links, links, links]
+        und P = [].
+
+    P bringt alle aus S in höchstens N Überfahrten ans linke Ufer
+        wenn N > 0
+        und S wechselt mit der Fracht A zu T
+        und T ist sicher
+        und M = N - 1
+        und R bringt alle aus T in höchstens M Überfahrten ans linke Ufer
+        und P hat A als erstes Element und R als Rest.
+
+Abfrage Pläne ist:
+    welcher Plan bringt alle aus [rechts, rechts, rechts, rechts] in höchstens 7 Überfahrten ans linke Ufer.

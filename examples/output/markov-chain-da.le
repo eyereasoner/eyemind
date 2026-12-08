@@ -1,0 +1,17 @@
+% forespørgsel rækker i scenariet gyldig-matrix
+alpha har den gyldige række [80, 15, 5].
+beta har den gyldige række [10, 70, 20].
+gamma har den gyldige række [25, 25, 50].
+
+% forespørgsel trin i scenariet gyldig-matrix
+ved trin 0 er vægtene [60, 30, 10] af 100.
+ved trin 1 er vægtene [5350, 3250, 1400] af 10000.
+ved trin 2 er vægtene [495500, 342750, 161750] af 1000000.
+ved trin 3 er vægtene [47111250, 35468750, 17420000] af 100000000.
+
+% forespørgsel rækker i scenariet ufuldstændig-række
+alpha har den gyldige række [80, 15, 5].
+gamma har den gyldige række [25, 25, 50].
+
+% forespørgsel trin i scenariet ufuldstændig-række
+ved trin 0 er vægtene [60, 30, 10] af 100.

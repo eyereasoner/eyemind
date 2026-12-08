@@ -1,0 +1,7 @@
+% consulta veredictos no cenário casos de teste
+pedido de teste recebe o veredicto concedido.
+caso no limite recebe o veredicto recusado.
+
+% consulta montantes no cenário casos de teste
+pedido de teste recebe um complemento de 1234568 centésimos de cêntimo de euro.
+caso no limite recebe um complemento de 0 centésimos de cêntimo de euro.

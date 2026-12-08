@@ -1,0 +1,58 @@
+% Gården och galleriet leder båda till västra salen. Gården leder också till östra salen och galleriet till atriet.
+% Utlåtandet checked bekräftar tillgång när alla tre salar har öppen dörr. Med stängd dörr i atriet försvinner garantin.
+% Gerhard Gentzen (1935)
+
+målspråket är: prolog.
+
+mallarna är:
+    *en besökare* har en dagsbiljett.
+    *en plats* är öppen.
+    *en plats* har en öppen dörr till utställningen.
+    *en plats* leder till *en plats* eller till *en plats*.
+    *en plats* ger tillgång till utställningen.
+    *en besökare* når utställningen på alla vägar.
+
+kunskapsbasen innehåller:
+    alex har en dagsbiljett.
+    entrén är öppen.
+    gården är öppen.
+    galleriet är öppen.
+    östra salen har en öppen dörr till utställningen.
+    västra salen har en öppen dörr till utställningen.
+
+    entrén leder till gården eller till galleriet
+        om entrén är öppen.
+
+    gården leder till östra salen eller till västra salen
+        om gården är öppen.
+
+    galleriet leder till västra salen eller till atriet
+        om galleriet är öppen.
+
+    en plats X ger tillgång till utställningen
+        om X har en öppen dörr till utställningen.
+
+    en plats X ger tillgång till utställningen
+        om X leder till en plats Y eller till en plats Z
+        och Y ger tillgång till utställningen
+        och Z ger tillgång till utställningen.
+
+    en besökare V når utställningen på alla vägar
+        om V har en dagsbiljett
+        och entrén ger tillgång till utställningen.
+
+scenario öppna dörrar är:
+    atriet har en öppen dörr till utställningen.
+
+    tillgång förväntar sig svaren ["alex når utställningen på alla vägar"].
+
+scenario stängt atrium är:
+
+
+    tillgång förväntar sig svaren [].
+
+fråga vägar är:
+    vilken plats X leder till vilken plats Y eller till vilken plats Z.
+
+fråga tillgång är:
+    alex når utställningen på alla vägar.

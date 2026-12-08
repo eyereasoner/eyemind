@@ -1,0 +1,7 @@
+% consulta preguntas en el escenario catálogo de investigación
+la ontología propone la pregunta [instancias de, ex:Study] con forma de respuesta individuos.
+la ontología propone la pregunta [instancias de, ex:Replication] con forma de respuesta individuos.
+la ontología propone la pregunta [instancias de, ex:Dataset] con forma de respuesta individuos.
+la ontología propone la pregunta [distinguir, ex:Replication, ex:Study] con forma de respuesta definición.
+la ontología propone la pregunta [pares relacionados, ex:Study, ex:uses, ex:Dataset] con forma de respuesta pares.
+la ontología propone la pregunta [enlaces inversos, ex:uses, ex:usedBy] con forma de respuesta pares correspondientes.

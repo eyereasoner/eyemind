@@ -1,0 +1,203 @@
+% Et prøveregister bekrefter at et vedtak mangler, og lar husleien for
+% søkeren og partneren stå åpen. Utfallene nevner opplysningene som mangler.
+% Usann avgjør en konjunksjon og sann avgjør en disjunksjon, også når
+% husleien er ukjent. En utfylt sak viser de øvrige svarene.
+
+målspråket er: prolog.
+
+malene er:
+    *en sak* står i prøveregisteret,
+    *et felt* hører til prøveregisterets felter,
+    *en sak* har i prøveregisteret for *et felt* beløpet *et beløp*,
+    *en sak* har i prøveregisteret for *et felt* koden *en kode*,
+    *en sak* har i prøveregisteret *et felt* som fraværende,
+    *en sak* har for *et felt* registerstatusen *en status*,
+    *et utfall* krever *et felt*,
+    *et utfall* sammenligner husleien med partnerkoden,
+    *et utfall* kombinerer husleie-høy via *en operasjon* med *en test*,
+    *en sak* har for testen *en test* sannheten *en verdi*,
+    *en operasjon* avgjør utfallet med høyreverdien *en verdi*,
+    *en operasjon* overlater til husleietesten med høyreverdien *en verdi*,
+    *en sak* mangler for *et utfall* opplysningen *et felt*,
+    *en sak* får for *et utfall* verdien *en verdi*.
+
+kunnskapsbasen prøveregister inneholder:
+
+husleie hører til prøveregisterets felter.
+partnerhusleie hører til prøveregisterets felter.
+partnerkode hører til prøveregisterets felter.
+vedtak hører til prøveregisterets felter.
+
+% Fraværende er en erklæring fra registeret. Ukjent er et åpent felt.
+en sak S har for et felt F registerstatusen fraværende
+    hvis S har i prøveregisteret F som fraværende.
+
+en sak S har for et felt F registerstatusen kjent
+    hvis S har i prøveregisteret for F beløpet et beløp B.
+
+en sak S har for et felt F registerstatusen kjent
+    hvis S har i prøveregisteret for F koden en kode K.
+
+en sak S har for et felt F registerstatusen ukjent
+    hvis S står i prøveregisteret
+    og F hører til prøveregisterets felter
+    og det er ikke slik at S har for F registerstatusen kjent
+    og det er ikke slik at S har for F registerstatusen fraværende.
+
+% De tre sammenligningene bruker en liste med et tall og en med en kode.
+lister-like sammenligner husleien med partnerkoden.
+liste-i-lister sammenligner husleien med partnerkoden.
+mengder-like sammenligner husleien med partnerkoden.
+
+et utfall U krever husleie
+    hvis U sammenligner husleien med partnerkoden.
+
+et utfall U krever partnerkode
+    hvis U sammenligner husleien med partnerkoden.
+
+husleie-høy krever husleie.
+forhøyet-husleie krever husleie.
+ikke-høy krever husleie.
+husleieklasse krever husleie.
+husleie-lik-partner krever husleie.
+husleie-lik-partner krever partnerhusleie.
+
+en sak S mangler for et utfall U opplysningen et felt F
+    hvis U krever F
+    og S har for F registerstatusen ukjent.
+
+en sak S får for husleie-høy verdien sann
+    hvis S har i prøveregisteret for husleie beløpet et tall H
+    og H > 500.
+
+en sak S får for husleie-høy verdien usann
+    hvis S har i prøveregisteret for husleie beløpet et tall H
+    og H <= 500.
+
+en sak S får for forhøyet-husleie verdien et tall N
+    hvis S har i prøveregisteret for husleie beløpet et tall H
+    og N = H + 100.
+
+en sak S får for ikke-høy verdien sann
+    hvis S får for husleie-høy verdien usann.
+
+en sak S får for ikke-høy verdien usann
+    hvis S får for husleie-høy verdien sann.
+
+en sak S får for husleieklasse verdien høy
+    hvis S får for husleie-høy verdien sann.
+
+en sak S får for husleieklasse verdien lav
+    hvis S får for husleie-høy verdien usann.
+
+% Testen sammenligner det kjente saksnavnet med seg selv. En avgjørende
+% høyreverdi kan gi svaret uten å slå opp husleien.
+høy-og-kjent kombinerer husleie-høy via konjunksjon med selv-lik.
+høy-og-usann kombinerer husleie-høy via konjunksjon med selv-ulik.
+høy-eller-ukjent kombinerer husleie-høy via disjunksjon med selv-ulik.
+høy-eller-sann kombinerer husleie-høy via disjunksjon med selv-lik.
+
+en sak S har for testen selv-lik sannheten sann
+    hvis S står i prøveregisteret
+    og S er lik S.
+
+en sak S har for testen selv-ulik sannheten usann
+    hvis S står i prøveregisteret
+    og S er lik S.
+
+konjunksjon avgjør utfallet med høyreverdien usann.
+disjunksjon avgjør utfallet med høyreverdien sann.
+konjunksjon overlater til husleietesten med høyreverdien sann.
+disjunksjon overlater til husleietesten med høyreverdien usann.
+
+en sak S får for et utfall U verdien en verdi V
+    hvis U kombinerer husleie-høy via en operasjon O med en test T
+    og S har for testen T sannheten V
+    og O avgjør utfallet med høyreverdien V.
+
+en sak S får for et utfall U verdien en verdi V
+    hvis U kombinerer husleie-høy via en operasjon O med en test T
+    og S har for testen T sannheten en verdi R
+    og O overlater til husleietesten med høyreverdien R
+    og S får for husleie-høy verdien V.
+
+en sak S mangler for et utfall U opplysningen husleie
+    hvis U kombinerer husleie-høy via en operasjon O med en test T
+    og S har for testen T sannheten en verdi R
+    og O overlater til husleietesten med høyreverdien R
+    og S har for husleie registerstatusen ukjent.
+
+en sak S får for husleie-lik-partner verdien sann
+    hvis S har i prøveregisteret for husleie beløpet et tall H
+    og S har i prøveregisteret for partnerhusleie beløpet H.
+
+en sak S får for husleie-lik-partner verdien usann
+    hvis S har i prøveregisteret for husleie beløpet et tall H
+    og S har i prøveregisteret for partnerhusleie beløpet et tall P
+    og H er forskjellig fra P.
+
+en sak S får for et utfall U verdien usann
+    hvis U sammenligner husleien med partnerkoden
+    og S har i prøveregisteret for husleie beløpet et tall H
+    og S har i prøveregisteret for partnerkode koden en kode K
+    og H er forskjellig fra K.
+
+scenario åpne-felter er:
+    åpen-sak står i prøveregisteret.
+    åpen-sak har i prøveregisteret for partnerkode koden partner-A.
+    åpen-sak har i prøveregisteret vedtak som fraværende.
+    registerstatus forventer svarene [
+        "åpen-sak har for husleie registerstatusen ukjent",
+        "åpen-sak har for partnerhusleie registerstatusen ukjent",
+        "åpen-sak har for partnerkode registerstatusen kjent",
+        "åpen-sak har for vedtak registerstatusen fraværende"].
+    verdier forventer svarene [
+        "åpen-sak får for høy-og-usann verdien usann",
+        "åpen-sak får for høy-eller-sann verdien sann"].
+    manglende forventer svarene [
+        "åpen-sak mangler for husleie-høy opplysningen husleie",
+        "åpen-sak mangler for forhøyet-husleie opplysningen husleie",
+        "åpen-sak mangler for ikke-høy opplysningen husleie",
+        "åpen-sak mangler for husleieklasse opplysningen husleie",
+        "åpen-sak mangler for høy-og-kjent opplysningen husleie",
+        "åpen-sak mangler for høy-eller-ukjent opplysningen husleie",
+        "åpen-sak mangler for husleie-lik-partner opplysningen husleie",
+        "åpen-sak mangler for husleie-lik-partner opplysningen partnerhusleie",
+        "åpen-sak mangler for lister-like opplysningen husleie",
+        "åpen-sak mangler for liste-i-lister opplysningen husleie",
+        "åpen-sak mangler for mengder-like opplysningen husleie"].
+
+scenario utfylte-felter er:
+    utfylt-sak står i prøveregisteret.
+    utfylt-sak har i prøveregisteret for husleie beløpet 650.
+    utfylt-sak har i prøveregisteret for partnerhusleie beløpet 650.
+    utfylt-sak har i prøveregisteret for partnerkode koden partner-A.
+    utfylt-sak har i prøveregisteret vedtak som fraværende.
+    registerstatus forventer svarene [
+        "utfylt-sak har for husleie registerstatusen kjent",
+        "utfylt-sak har for partnerhusleie registerstatusen kjent",
+        "utfylt-sak har for partnerkode registerstatusen kjent",
+        "utfylt-sak har for vedtak registerstatusen fraværende"].
+    verdier forventer svarene [
+        "utfylt-sak får for husleie-høy verdien sann",
+        "utfylt-sak får for forhøyet-husleie verdien 750",
+        "utfylt-sak får for ikke-høy verdien usann",
+        "utfylt-sak får for husleieklasse verdien høy",
+        "utfylt-sak får for høy-og-kjent verdien sann",
+        "utfylt-sak får for høy-og-usann verdien usann",
+        "utfylt-sak får for høy-eller-ukjent verdien sann",
+        "utfylt-sak får for høy-eller-sann verdien sann",
+        "utfylt-sak får for husleie-lik-partner verdien sann",
+        "utfylt-sak får for lister-like verdien usann",
+        "utfylt-sak får for liste-i-lister verdien usann",
+        "utfylt-sak får for mengder-like verdien usann"].
+    manglende forventer svarene [].
+
+spørring registerstatus er:
+    hvilken sak har for hvilket felt registerstatusen hvilken status.
+
+spørring verdier er:
+    hvilken sak får for hvilket utfall verdien hvilken verdi.
+
+spørring manglende er:
+    hvilken sak mangler for hvilket utfall opplysningen hvilket felt.

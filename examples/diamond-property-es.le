@@ -1,0 +1,77 @@
+% Dos pasos que parten del mismo nodo deben poder confluir en un nodo común con otro paso por rama. El cierre añade un bucle a cada nodo.
+% El veredicto checked confirma que el cierre repara una arista aislada, conserva la bifurcación unida y deja abierta la bifurcación sin unión.
+% Marc Bezem
+
+el lenguaje objetivo es: prolog.
+
+las plantillas son:
+    *un nodo* tiene una arista hacia *un nodo*.
+    *un nodo* pertenece a la relación.
+    *un nodo* da un paso a *un nodo* en *una relación*.
+    *un nodo* y *un nodo* confluyen en *un nodo* en la relación *una relación*.
+    *una relación* tiene una bifurcación abierta.
+    *una relación* tiene veredicto de diamante *un veredicto*.
+
+la base de conocimiento incluye:
+    X pertenece a la relación
+        si X tiene una arista hacia un nodo A.
+
+    Y pertenece a la relación
+        si un nodo A tiene una arista hacia Y.
+
+    X da un paso a Y en "original"
+        si X tiene una arista hacia Y.
+
+    X da un paso a Y en "cierre reflexivo"
+        si X tiene una arista hacia Y.
+
+    X da un paso a X en "cierre reflexivo"
+        si X pertenece a la relación.
+
+    Y y Z confluyen en W en la relación R
+        si Y da un paso a W en R
+        y Z da un paso a W en R.
+
+    R tiene una bifurcación abierta
+        si X da un paso a Y en R
+        y X da un paso a Z en R
+        y no es el caso que Y y Z confluyen en un nodo A en la relación R.
+
+    R tiene veredicto de diamante "se cumple"
+        si R está en ["original", "cierre reflexivo"]
+        y no es el caso que R tiene una bifurcación abierta.
+
+    R tiene veredicto de diamante "falla"
+        si R tiene una bifurcación abierta.
+
+escenario bifurcación unida es:
+    raíz tiene una arista hacia izquierda.
+    raíz tiene una arista hacia derecha.
+    izquierda tiene una arista hacia punta.
+    derecha tiene una arista hacia punta.
+    punta tiene una arista hacia punta.
+
+    diamantes espera respuestas ["original tiene veredicto de diamante se cumple",
+        "cierre reflexivo tiene veredicto de diamante se cumple"].
+    uniones espera respuestas ["izquierda y derecha confluyen en punta en la relación cierre reflexivo"].
+
+escenario arista aislada es:
+    raíz tiene una arista hacia izquierda.
+
+    diamantes espera respuestas ["original tiene veredicto de diamante falla",
+        "cierre reflexivo tiene veredicto de diamante se cumple"].
+    uniones espera respuestas [].
+
+escenario bifurcación abierta es:
+    raíz tiene una arista hacia izquierda.
+    raíz tiene una arista hacia derecha.
+
+    diamantes espera respuestas ["original tiene veredicto de diamante falla",
+        "cierre reflexivo tiene veredicto de diamante falla"].
+    uniones espera respuestas [].
+
+consulta diamantes es:
+    qué relación tiene veredicto de diamante qué veredicto.
+
+consulta uniones es:
+    izquierda y derecha confluyen en qué nodo en la relación "cierre reflexivo".

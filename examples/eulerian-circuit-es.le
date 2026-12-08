@@ -1,0 +1,105 @@
+% Buscamos los vértices alcanzables desde el inicial y contamos sus vecinos. Un circuito euleriano exige conexión y grados pares.
+% El veredicto checked confirma el circuito del grafo de seis vértices. La cadena abierta tiene grados impares y los dos triángulos están desconectados.
+% Leonhard Euler (1741)
+
+el lenguaje objetivo es: prolog.
+
+las plantillas son:
+    *un vértice* tiene una arista no dirigida con *un vértice*.
+    *un vértice* es adyacente a *un vértice*.
+    *un vértice* pertenece al grafo.
+    *un vértice* es el vértice inicial.
+    *un vértice* es alcanzable.
+    *un vértice* tiene grado *un número*.
+    el grafo tiene veredicto *un veredicto*.
+
+la base de conocimiento incluye:
+    X es adyacente a Y
+        si X tiene una arista no dirigida con Y.
+
+    X es adyacente a Y
+        si Y tiene una arista no dirigida con X.
+
+    X pertenece al grafo
+        si X es adyacente a un vértice A.
+
+    X es alcanzable
+        si X es el vértice inicial.
+
+    Y es alcanzable
+        si X es alcanzable
+        y X es adyacente a Y.
+
+    X tiene grado D
+        si X pertenece al grafo
+        y D es el recuento de cada vecino B tal que
+            X es adyacente a B.
+
+    el grafo tiene veredicto "inconexo"
+        si X pertenece al grafo
+        y no es el caso que X es alcanzable.
+
+    el grafo tiene veredicto "grado impar"
+        si X tiene grado D
+        y D mod 2 = 1.
+
+    el grafo tiene veredicto "existe circuito"
+        si X es el vértice inicial
+        y X pertenece al grafo
+        y no es el caso que el grafo tiene veredicto "inconexo"
+        y no es el caso que el grafo tiene veredicto "grado impar".
+
+escenario seis vértices es:
+    v1 es el vértice inicial.
+    v1 tiene una arista no dirigida con v2.
+    v1 tiene una arista no dirigida con v3.
+    v1 tiene una arista no dirigida con v5.
+    v1 tiene una arista no dirigida con v6.
+    v2 tiene una arista no dirigida con v3.
+    v2 tiene una arista no dirigida con v4.
+    v2 tiene una arista no dirigida con v6.
+    v3 tiene una arista no dirigida con v4.
+    v3 tiene una arista no dirigida con v6.
+    v4 tiene una arista no dirigida con v5.
+    v4 tiene una arista no dirigida con v6.
+
+    grados espera respuestas ["v1 tiene grado 4",
+        "v2 tiene grado 4",
+        "v3 tiene grado 4",
+        "v4 tiene grado 4",
+        "v5 tiene grado 2",
+        "v6 tiene grado 4"].
+    circuitos espera respuestas ["el grafo tiene veredicto existe circuito"].
+
+escenario cadena abierta es:
+    v1 es el vértice inicial.
+    v1 tiene una arista no dirigida con v2.
+    v2 tiene una arista no dirigida con v3.
+
+    grados espera respuestas ["v1 tiene grado 1",
+        "v2 tiene grado 2",
+        "v3 tiene grado 1"].
+    circuitos espera respuestas ["el grafo tiene veredicto grado impar"].
+
+escenario dos triángulos es:
+    v1 es el vértice inicial.
+    v1 tiene una arista no dirigida con v2.
+    v2 tiene una arista no dirigida con v3.
+    v3 tiene una arista no dirigida con v1.
+    v4 tiene una arista no dirigida con v5.
+    v5 tiene una arista no dirigida con v6.
+    v6 tiene una arista no dirigida con v4.
+
+    grados espera respuestas ["v1 tiene grado 2",
+        "v2 tiene grado 2",
+        "v3 tiene grado 2",
+        "v4 tiene grado 2",
+        "v5 tiene grado 2",
+        "v6 tiene grado 2"].
+    circuitos espera respuestas ["el grafo tiene veredicto inconexo"].
+
+consulta grados es:
+    qué vértice tiene grado qué número.
+
+consulta circuitos es:
+    el grafo tiene veredicto qué veredicto.

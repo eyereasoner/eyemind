@@ -1,0 +1,20 @@
+% consulta diamantes en el escenario bifurcación unida
+original tiene veredicto de diamante se cumple.
+cierre reflexivo tiene veredicto de diamante se cumple.
+
+% consulta uniones en el escenario bifurcación unida
+izquierda y derecha confluyen en punta en la relación cierre reflexivo.
+
+% consulta diamantes en el escenario arista aislada
+cierre reflexivo tiene veredicto de diamante se cumple.
+original tiene veredicto de diamante falla.
+
+% consulta uniones en el escenario arista aislada
+% sin respuestas
+
+% consulta diamantes en el escenario bifurcación abierta
+original tiene veredicto de diamante falla.
+cierre reflexivo tiene veredicto de diamante falla.
+
+% consulta uniones en el escenario bifurcación abierta
+% sin respuestas

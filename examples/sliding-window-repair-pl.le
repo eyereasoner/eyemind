@@ -1,0 +1,85 @@
+% Okno przechowuje trzy komunikaty. Wszystkie stany o najwyższym priorytecie pozostają kandydatami. Remis pozostawia werdykt nierozstrzygnięty.
+% Werdykt checked potwierdza remis w oknie 4, stan zamknięty od okna 5 i wygaśnięcie otwartego odczytu w oknie 6.
+
+językiem docelowym jest: prolog.
+
+szablony są:
+    *pewna liczba* jest punktem kontroli.
+    komunikat *pewna liczba* zgłasza *pewien stan* z priorytetem *pewna liczba*.
+    okno *pewna liczba* zawiera komunikat *pewna liczba*.
+    okno *pewna liczba* oznacza komunikat *pewna liczba* jako *pewna zmiana*.
+    okno *pewna liczba* ma sprzeczne odczyty.
+    okno *pewna liczba* preferuje *pewien stan*.
+    okno *pewna liczba* ma werdykt *pewien werdykt*.
+
+baza wiedzy zawiera:
+    okno W zawiera komunikat M
+        jeżeli W jest punktem kontroli
+        i komunikat M zgłasza pewien stan S z priorytetem pewna liczba K
+        i M <= W
+        i M > W - 3.
+
+    okno W oznacza komunikat M jako "dodany"
+        jeżeli okno W zawiera komunikat M
+        i V = W - 1
+        i V jest punktem kontroli
+        i nie jest prawdą że okno V zawiera komunikat M.
+
+    okno W oznacza komunikat M jako "wygasł"
+        jeżeli W jest punktem kontroli
+        i V = W - 1
+        i okno V zawiera komunikat M
+        i nie jest prawdą że okno W zawiera komunikat M.
+
+    okno W ma sprzeczne odczyty
+        jeżeli okno W zawiera komunikat M
+        i komunikat M zgłasza "otwarte" z priorytetem P
+        i okno W zawiera komunikat N
+        i komunikat N zgłasza "zamknięte" z priorytetem Q.
+
+    okno W preferuje S
+        jeżeli W jest punktem kontroli
+        i P jest maksimum każdego priorytetu K takiego że
+            okno W zawiera komunikat pewna liczba B
+            i komunikat B zgłasza pewien stan T z priorytetem K
+        i okno W zawiera komunikat M
+        i komunikat M zgłasza S z priorytetem P.
+
+    okno W ma werdykt S
+        jeżeli okno W preferuje S
+        i nie jest prawdą że
+            okno W preferuje pewien stan T
+            i T != S.
+
+    okno W ma werdykt "nierozstrzygnięte"
+        jeżeli okno W preferuje "otwarte"
+        i okno W preferuje "zamknięte".
+
+scenariusz dziennik drzwi jest:
+    4 jest punktem kontroli.
+    5 jest punktem kontroli.
+    6 jest punktem kontroli.
+    komunikat 2 zgłasza "zamknięte" z priorytetem 1.
+    komunikat 3 zgłasza "otwarte" z priorytetem 1.
+    komunikat 4 zgłasza "zamknięte" z priorytetem 1.
+    komunikat 5 zgłasza "zamknięte" z priorytetem 3.
+    komunikat 6 zgłasza "zamknięte" z priorytetem 1.
+
+    zmiany oczekuje odpowiedzi ["okno 5 oznacza komunikat 5 jako dodany",
+        "okno 5 oznacza komunikat 2 jako wygasł",
+        "okno 6 oznacza komunikat 6 jako dodany",
+        "okno 6 oznacza komunikat 3 jako wygasł"].
+    konflikty oczekuje odpowiedzi ["okno 4 ma sprzeczne odczyty",
+        "okno 5 ma sprzeczne odczyty"].
+    werdykty oczekuje odpowiedzi ["okno 4 ma werdykt nierozstrzygnięte",
+        "okno 5 ma werdykt zamknięte",
+        "okno 6 ma werdykt zamknięte"].
+
+zapytanie zmiany jest:
+    okno jaka liczba W oznacza komunikat jaka liczba M jako jaka zmiana.
+
+zapytanie konflikty jest:
+    okno jaka liczba ma sprzeczne odczyty.
+
+zapytanie werdykty jest:
+    okno jaka liczba ma werdykt jaki werdykt.

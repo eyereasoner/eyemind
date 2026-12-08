@@ -1,0 +1,85 @@
+% Cada ventana conserva tres mensajes. Todos los estados de prioridad máxima continúan como candidatos. Un empate deja el resultado indeterminado.
+% El veredicto checked confirma el empate en la ventana 4, la puerta cerrada desde la 5 y la salida de la lectura abierta en la 6.
+
+el lenguaje objetivo es: prolog.
+
+las plantillas son:
+    *un número* es un punto de revisión.
+    el mensaje *un número* indica *un estado* con prioridad *un número*.
+    la ventana *un número* contiene el mensaje *un número*.
+    la ventana *un número* marca el mensaje *un número* como *un cambio*.
+    la ventana *un número* contiene lecturas en conflicto.
+    la ventana *un número* da preferencia a *un estado*.
+    la ventana *un número* tiene el veredicto *un veredicto*.
+
+la base de conocimiento incluye:
+    la ventana W contiene el mensaje M
+        si W es un punto de revisión
+        y el mensaje M indica un estado S con prioridad un número K
+        y M <= W
+        y M > W - 3.
+
+    la ventana W marca el mensaje M como "incluido"
+        si la ventana W contiene el mensaje M
+        y V = W - 1
+        y V es un punto de revisión
+        y no es el caso que la ventana V contiene el mensaje M.
+
+    la ventana W marca el mensaje M como "vencido"
+        si W es un punto de revisión
+        y V = W - 1
+        y la ventana V contiene el mensaje M
+        y no es el caso que la ventana W contiene el mensaje M.
+
+    la ventana W contiene lecturas en conflicto
+        si la ventana W contiene el mensaje M
+        y el mensaje M indica "abierta" con prioridad P
+        y la ventana W contiene el mensaje N
+        y el mensaje N indica "cerrada" con prioridad Q.
+
+    la ventana W da preferencia a S
+        si W es un punto de revisión
+        y P es el máximo de cada prioridad K tal que
+            la ventana W contiene el mensaje un número B
+            y el mensaje B indica un estado T con prioridad K
+        y la ventana W contiene el mensaje M
+        y el mensaje M indica S con prioridad P.
+
+    la ventana W tiene el veredicto S
+        si la ventana W da preferencia a S
+        y no es el caso que
+            la ventana W da preferencia a un estado T
+            y T != S.
+
+    la ventana W tiene el veredicto "indeterminado"
+        si la ventana W da preferencia a "abierta"
+        y la ventana W da preferencia a "cerrada".
+
+escenario registro de la puerta es:
+    4 es un punto de revisión.
+    5 es un punto de revisión.
+    6 es un punto de revisión.
+    el mensaje 2 indica "cerrada" con prioridad 1.
+    el mensaje 3 indica "abierta" con prioridad 1.
+    el mensaje 4 indica "cerrada" con prioridad 1.
+    el mensaje 5 indica "cerrada" con prioridad 3.
+    el mensaje 6 indica "cerrada" con prioridad 1.
+
+    cambios espera respuestas ["la ventana 5 marca el mensaje 5 como incluido",
+        "la ventana 5 marca el mensaje 2 como vencido",
+        "la ventana 6 marca el mensaje 6 como incluido",
+        "la ventana 6 marca el mensaje 3 como vencido"].
+    conflictos espera respuestas ["la ventana 4 contiene lecturas en conflicto",
+        "la ventana 5 contiene lecturas en conflicto"].
+    veredictos espera respuestas ["la ventana 4 tiene el veredicto indeterminado",
+        "la ventana 5 tiene el veredicto cerrada",
+        "la ventana 6 tiene el veredicto cerrada"].
+
+consulta cambios es:
+    la ventana qué número W marca el mensaje qué número M como qué cambio.
+
+consulta conflictos es:
+    la ventana qué número contiene lecturas en conflicto.
+
+consulta veredictos es:
+    la ventana qué número tiene el veredicto qué veredicto.

@@ -1,0 +1,42 @@
+# Herstel in een schuivend venster
+
+[Bron](https://github.com/eyereasoner/eyemind/blob/main/examples/sliding-window-repair-nl.le) · [Antwoorden](https://github.com/eyereasoner/eyemind/blob/main/examples/output/sliding-window-repair-nl.le) · [Bewijs](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/sliding-window-repair-nl-le.js) · [Controlerapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/sliding-window-repair-nl-le.js) · [Speelomgeving](https://eyereasoner.github.io/eyemind/playground/#example=sliding-window-repair-nl-le)
+
+[Alle taalversies](https://eyereasoner.github.io/eyemind/examples/deck/sliding-window-repair-en-le)
+
+## De vraag
+
+Welke meldingen komen bij de schuivende grens binnen of vallen weg, en wanneer beslist het systeem over de deur?
+
+## Historische achtergrond
+
+Verwerking van gegevensstromen gebruikt vensters om recente gegevens te bewaren. Dit voorbeeld gebruikt aantallen berichten als venstergrens. [Historische bron](https://en.wikipedia.org/wiki/Data_stream_management_system)
+
+## Wat we eyemind vertellen
+
+Een venster bewaart drie berichten. Alle toestanden met de hoogste prioriteit blijven kandidaat. Bij een gelijke hoogste prioriteit blijft het oordeel onbeslist.
+
+## Wat eyemind besluit
+
+```text
+venster 5 markeert bericht 5 als binnengekomen.
+venster 6 markeert bericht 6 als binnengekomen.
+venster 5 markeert bericht 2 als vervallen.
+venster 6 markeert bericht 3 als vervallen.
+venster 4 heeft strijdige meldingen.
+venster 5 heeft strijdige meldingen.
+venster 5 heeft oordeel gesloten.
+venster 6 heeft oordeel gesloten.
+venster 4 heeft oordeel onbeslist.
+```
+
+## Wat het bewijs vaststelt
+
+Het oordeel **checked** bevestigt het onbesliste venster 4, een gesloten deur vanaf venster 5 en het verval van de open melding in venster 6.
+
+## Probeer het
+
+```sh
+node bin/eyemind.js examples/sliding-window-repair-nl.le
+node bin/eyemind.js --check-proof examples/proof/sliding-window-repair-nl-le.js examples/sliding-window-repair-nl.le
+```

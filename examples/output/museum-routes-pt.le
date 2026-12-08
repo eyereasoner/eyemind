@@ -1,0 +1,15 @@
+% consulta percursos no cenário portas abertas
+entrada leva a pátio ou a galeria.
+pátio leva a sala leste ou a sala oeste.
+galeria leva a sala oeste ou a átrio.
+
+% consulta acesso no cenário portas abertas
+alex tem acesso garantido à exposição.
+
+% consulta percursos no cenário átrio fechado
+entrada leva a pátio ou a galeria.
+pátio leva a sala leste ou a sala oeste.
+galeria leva a sala oeste ou a átrio.
+
+% consulta acesso no cenário átrio fechado
+% sem respostas

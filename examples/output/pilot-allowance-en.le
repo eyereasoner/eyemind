@@ -1,0 +1,7 @@
+% query verdicts with scenario pilot cases
+sample application receives the verdict granted.
+threshold case receives the verdict refused.
+
+% query amounts with scenario pilot cases
+sample application receives a supplement of 1234568 hundredths of a euro cent.
+threshold case receives a supplement of 0 hundredths of a euro cent.

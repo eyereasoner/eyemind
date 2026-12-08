@@ -1,0 +1,19 @@
+% requête dépassements
+ex:stationsplein dépasse à 8 heures la valeur limite horaire de 5 µg par m3.
+ex:stationsplein dépasse à 9 heures la valeur limite horaire de 31 µg par m3.
+ex:havenkade dépasse à 9 heures la valeur limite horaire de 14 µg par m3.
+ex:havenkade dépasse à 10 heures la valeur limite horaire de 2 µg par m3.
+
+% requête nombres
+ex:stationsplein dépasse la valeur limite horaire 2 fois.
+ex:parkweg dépasse la valeur limite horaire 0 fois.
+ex:havenkade dépasse la valeur limite horaire 2 fois.
+
+% requête maximums
+ex:stationsplein mesure au plus 231 µg par m3.
+ex:parkweg mesure au plus 81 µg par m3.
+ex:havenkade mesure au plus 214 µg par m3.
+
+% requête manquantes
+ex:stationsplein n'a pas de mesure à 10 heures pour la raison maintenance.
+ex:parkweg n'a pas de mesure à 9 heures pour la raison inconnue.

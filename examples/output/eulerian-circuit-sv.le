@@ -1,0 +1,29 @@
+% fråga grader i scenariot sex noder
+v1 har grad 4.
+v2 har grad 4.
+v3 har grad 4.
+v4 har grad 4.
+v5 har grad 2.
+v6 har grad 4.
+
+% fråga kretsar i scenariot sex noder
+grafen får omdömet krets finns.
+
+% fråga grader i scenariot öppen kedja
+v1 har grad 1.
+v2 har grad 2.
+v3 har grad 1.
+
+% fråga kretsar i scenariot öppen kedja
+grafen får omdömet udda grad.
+
+% fråga grader i scenariot två trianglar
+v1 har grad 2.
+v2 har grad 2.
+v3 har grad 2.
+v4 har grad 2.
+v5 har grad 2.
+v6 har grad 2.
+
+% fråga kretsar i scenariot två trianglar
+grafen får omdömet osammanhängande.

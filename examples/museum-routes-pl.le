@@ -1,0 +1,58 @@
+% Dziedziniec i galeria prowadzą do sali zachodniej. Dziedziniec prowadzi też do sali wschodniej, a galeria do atrium.
+% Werdykt checked potwierdza gwarancję, gdy wszystkie trzy sale mają otwarte drzwi. Zamknięcie drzwi atrium usuwa gwarancję.
+% Gerhard Gentzen (1935)
+
+językiem docelowym jest: prolog.
+
+szablony są:
+    *pewien zwiedzający* ma bilet całodzienny.
+    *pewne miejsce* jest otwarte.
+    *pewne miejsce* ma otwarte drzwi do wystawy.
+    *pewne miejsce* prowadzi do *pewne miejsce* lub do *pewne miejsce*.
+    *pewne miejsce* daje dostęp do wystawy.
+    *pewien zwiedzający* dociera do wystawy każdą trasą.
+
+baza wiedzy zawiera:
+    alex ma bilet całodzienny.
+    wejście jest otwarte.
+    dziedziniec jest otwarte.
+    galeria jest otwarte.
+    sala wschodnia ma otwarte drzwi do wystawy.
+    sala zachodnia ma otwarte drzwi do wystawy.
+
+    wejście prowadzi do dziedziniec lub do galeria
+        jeżeli wejście jest otwarte.
+
+    dziedziniec prowadzi do sala wschodnia lub do sala zachodnia
+        jeżeli dziedziniec jest otwarte.
+
+    galeria prowadzi do sala zachodnia lub do atrium
+        jeżeli galeria jest otwarte.
+
+    pewne miejsce X daje dostęp do wystawy
+        jeżeli X ma otwarte drzwi do wystawy.
+
+    pewne miejsce X daje dostęp do wystawy
+        jeżeli X prowadzi do pewne miejsce Y lub do pewne miejsce Z
+        i Y daje dostęp do wystawy
+        i Z daje dostęp do wystawy.
+
+    pewien zwiedzający V dociera do wystawy każdą trasą
+        jeżeli V ma bilet całodzienny
+        i wejście daje dostęp do wystawy.
+
+scenariusz otwarte drzwi jest:
+    atrium ma otwarte drzwi do wystawy.
+
+    dostęp oczekuje odpowiedzi ["alex dociera do wystawy każdą trasą"].
+
+scenariusz zamknięte atrium jest:
+
+
+    dostęp oczekuje odpowiedzi [].
+
+zapytanie trasy jest:
+    które miejsce X prowadzi do które miejsce Y lub do które miejsce Z.
+
+zapytanie dostęp jest:
+    alex dociera do wystawy każdą trasą.

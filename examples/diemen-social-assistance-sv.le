@@ -1,0 +1,109 @@
+% Ett fiktivt ärende om försörjningsstöd i Diemen använder en nationell
+% norm och en kommunal sänkning. Beteendekategori 2 ger en sänkning med
+% 30 procent under en månad. Exemplet räknar i hundradelar av en eurocent
+% och härleder också de allmänna reglerna för motivering och
+% överklagande.
+% Källor: Participatiewet art. 8, 21 och 43, Afstemmingsverordening Diemen
+% 2015 art. 9, samt Awb art. 3:46 och 6:7.
+% https://wetten.overheid.nl/BWBR0015703/2022-04-01
+% https://lokaleregelgeving.overheid.nl/CVDR345917/1
+% https://puc.overheid.nl/mp-bundels/doc/PUC_33354_10/20240501/
+
+målspråket är: prolog.
+
+mallarna är:
+    *ett ärende* prövas per *ett datum* i kommunen *en kommun*,
+    *ett ärende* avser en ensamstående i åldern *en ålder* år,
+    *ett ärende* har pensionsstatusen *en status*,
+    *ett ärende* har beteendekategorin *en kategori*,
+    *en förordning* tillämpas i kommunen *en kommun* från *ett startdatum*,
+    *en förordning* fastställer i *en artikel* för kategori *en kategori* en sänkning med *en procentsats* procent under *en varaktighet* månad,
+    *ett ärende* uppfyller i modellen artikel 21 i Participatiewet,
+    *ett ärende* har med stöd av artikel 21 en norm på *en norm* eurocent,
+    *ett ärende* får med stöd av artikel 8 via *en artikel* en sänkning med *en procentsats* procent under *en varaktighet* månad,
+    *ett ärende* får med stöd av artikel 43 en sänkning med *ett belopp* hundradelar av en eurocent,
+    *ett ärende* får med stöd av artikel 43 ett bidrag på *ett belopp* hundradelar av en eurocent,
+    *ett ärende* ska motiveras med stöd av *en artikel*,
+    *ett ärende* har en överklagandefrist på *ett tal* veckor med stöd av *en artikel*.
+
+kunskapsbasen försörjningsstöd innehåller:
+
+% Exemplet använder normen i det valda nationella regelverket.
+D uppfyller i modellen artikel 21 i Participatiewet
+    om D avser en ensamstående i åldern L år
+    och L >= 21
+    och D har pensionsstatusen under-pensionsåldern.
+
+D har med stöd av artikel 21 en norm på 109171 eurocent
+    om D uppfyller i modellen artikel 21 i Participatiewet.
+
+% Artikel 8 låter den kommunala förordningen fastställa sänkningen och dess varaktighet.
+Diemen-2015 tillämpas i kommunen GM0384 från 2015-01-01.
+Diemen-2015 fastställer i "Diemen art. 9" för kategori 1 en sänkning med 5 procent under 1 månad.
+Diemen-2015 fastställer i "Diemen art. 9" för kategori 2 en sänkning med 30 procent under 1 månad.
+
+D får med stöd av artikel 8 via K en sänkning med P procent under N månad
+    om D prövas per T i kommunen M
+    och R tillämpas i kommunen M från S
+    och S infaller på eller före T
+    och D har beteendekategorin C
+    och R fastställer i K för kategori C en sänkning med P procent under N månad.
+
+% Normen gånger procentsatsen ger beloppet i hundradelar av en eurocent.
+D får med stöd av artikel 43 en sänkning med B hundradelar av en eurocent
+    om D har med stöd av artikel 21 en norm på G eurocent
+    och D får med stöd av artikel 8 via K en sänkning med P procent under N månad
+    och B = G * P.
+
+D får med stöd av artikel 43 ett bidrag på B hundradelar av en eurocent
+    om D har med stöd av artikel 21 en norm på G eurocent
+    och D får med stöd av artikel 43 en sänkning med V hundradelar av en eurocent
+    och B = G * 100 - V.
+
+D ska motiveras med stöd av "Awb 3:46"
+    om D får med stöd av artikel 43 ett bidrag på B hundradelar av en eurocent.
+
+D har en överklagandefrist på 6 veckor med stöd av "Awb 6:7"
+    om D får med stöd av artikel 43 ett bidrag på B hundradelar av en eurocent.
+
+scenario Diemen är:
+    dossier-Diemen prövas per 2024-06-01 i kommunen GM0384.
+    dossier-Diemen avser en ensamstående i åldern 35 år.
+    dossier-Diemen har pensionsstatusen under-pensionsåldern.
+    dossier-Diemen har beteendekategorin 2.
+    prövning förväntar sig svaren ["dossier-Diemen uppfyller i modellen artikel 21 i Participatiewet"].
+    åtgärd förväntar sig svaren ["dossier-Diemen får med stöd av artikel 8 via Diemen art. 9 en sänkning med 30 procent under 1 månad"].
+    sänkning förväntar sig svaren ["dossier-Diemen får med stöd av artikel 43 en sänkning med 3275130 hundradelar av en eurocent"].
+    bidrag förväntar sig svaren ["dossier-Diemen får med stöd av artikel 43 ett bidrag på 7641970 hundradelar av en eurocent"].
+    motivering förväntar sig svaren ["dossier-Diemen ska motiveras med stöd av Awb 3:46"].
+    överklagande förväntar sig svaren ["dossier-Diemen har en överklagandefrist på 6 veckor med stöd av Awb 6:7"].
+
+scenario kategori-1 är:
+    dossier-lichter prövas per 2024-06-01 i kommunen GM0384.
+    dossier-lichter avser en ensamstående i åldern 35 år.
+    dossier-lichter har pensionsstatusen under-pensionsåldern.
+    dossier-lichter har beteendekategorin 1.
+    prövning förväntar sig svaren ["dossier-lichter uppfyller i modellen artikel 21 i Participatiewet"].
+    åtgärd förväntar sig svaren ["dossier-lichter får med stöd av artikel 8 via Diemen art. 9 en sänkning med 5 procent under 1 månad"].
+    sänkning förväntar sig svaren ["dossier-lichter får med stöd av artikel 43 en sänkning med 545855 hundradelar av en eurocent"].
+    bidrag förväntar sig svaren ["dossier-lichter får med stöd av artikel 43 ett bidrag på 10371245 hundradelar av en eurocent"].
+    motivering förväntar sig svaren ["dossier-lichter ska motiveras med stöd av Awb 3:46"].
+    överklagande förväntar sig svaren ["dossier-lichter har en överklagandefrist på 6 veckor med stöd av Awb 6:7"].
+
+fråga prövning är:
+    vilket ärende uppfyller i modellen artikel 21 i Participatiewet.
+
+fråga åtgärd är:
+    vilket ärende får med stöd av artikel 8 via vilken artikel en sänkning med vilken procentsats procent under vilken varaktighet månad.
+
+fråga sänkning är:
+    vilket ärende får med stöd av artikel 43 en sänkning med vilket belopp hundradelar av en eurocent.
+
+fråga bidrag är:
+    vilket ärende får med stöd av artikel 43 ett bidrag på vilket belopp hundradelar av en eurocent.
+
+fråga motivering är:
+    vilket ärende ska motiveras med stöd av vilken artikel.
+
+fråga överklagande är:
+    vilket ärende har en överklagandefrist på vilket tal veckor med stöd av vilken artikel.

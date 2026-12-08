@@ -1,0 +1,70 @@
+% Si parte da pesi 60, 30 e 10 su 100. A ogni passo si moltiplicano i pesi per la matrice. Una riga valida ha pesi non negativi che sommano a 100.
+% Il verdetto checked conferma i tre aggiornamenti con la matrice valida. Con una riga incompleta si ottiene solo la distribuzione iniziale.
+% Andrei Markov (1913)
+
+il linguaggio obiettivo è: prolog.
+
+i modelli sono:
+    *uno stato* ha percentuali di transizione *una riga*.
+    *uno stato* ha la riga valida *una riga*.
+    *un passo* è un passo da riportare.
+    la distribuzione al passo *un passo* è *una lista* su *un totale*.
+    al passo *un passo* i pesi sono *una lista* su *un totale*.
+
+la base di conoscenza include:
+    la distribuzione al passo 0 è [60, 30, 10] su 100.
+    0 è un passo da riportare.
+    1 è un passo da riportare.
+    2 è un passo da riportare.
+    3 è un passo da riportare.
+
+    Q ha la riga valida [A, B, C]
+        se Q ha percentuali di transizione [A, B, C]
+        e A >= 0
+        e B >= 0
+        e C >= 0
+        e A + B + C = 100.
+
+    la distribuzione al passo N è [X, Y, Z] su D
+        se N > 0
+        e alpha ha la riga valida [A, B, C]
+        e beta ha la riga valida [E, F, G]
+        e gamma ha la riga valida [H, I, J]
+        e M = N - 1
+        e la distribuzione al passo M è [U, V, W] su T
+        e X = U * A + V * E + W * H
+        e Y = U * B + V * F + W * I
+        e Z = U * C + V * G + W * J
+        e D = T * 100.
+
+    al passo N i pesi sono L su D
+        se N è un passo da riportare
+        e la distribuzione al passo N è L su D.
+
+scenario matrice-valida è:
+    alpha ha percentuali di transizione [80, 15, 5].
+    beta ha percentuali di transizione [10, 70, 20].
+    gamma ha percentuali di transizione [25, 25, 50].
+
+    righe attende risposte ["alpha ha la riga valida [80, 15, 5]",
+        "beta ha la riga valida [10, 70, 20]",
+        "gamma ha la riga valida [25, 25, 50]"].
+    passi attende risposte ["al passo 0 i pesi sono [60, 30, 10] su 100",
+        "al passo 1 i pesi sono [5350, 3250, 1400] su 10000",
+        "al passo 2 i pesi sono [495500, 342750, 161750] su 1000000",
+        "al passo 3 i pesi sono [47111250, 35468750, 17420000] su 100000000"].
+
+scenario riga-incompleta è:
+    alpha ha percentuali di transizione [80, 15, 5].
+    beta ha percentuali di transizione [10, 70, 19].
+    gamma ha percentuali di transizione [25, 25, 50].
+
+    righe attende risposte ["alpha ha la riga valida [80, 15, 5]",
+        "gamma ha la riga valida [25, 25, 50]"].
+    passi attende risposte ["al passo 0 i pesi sono [60, 30, 10] su 100"].
+
+interrogazione righe è:
+    quale stato ha la riga valida quale riga.
+
+interrogazione passi è:
+    al passo quale passo i pesi sono quale lista su quale totale.

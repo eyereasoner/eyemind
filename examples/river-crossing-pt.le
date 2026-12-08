@@ -1,0 +1,56 @@
+% Um estado indica a margem de cada viajante. O barco leva até uma carga além do agricultor. Sem ele, a cabra não pode ficar com o lobo nem com a couve.
+% O veredicto checked confirma dois planos de sete travessias. A cabra faz a primeira e a última travessia em ambos.
+% Propositiones ad acuendos iuvenes, 18.
+
+a linguagem alvo é: prolog.
+
+os modelos são:
+    *uma margem* fica em frente de *uma margem*.
+    *um estado* é seguro.
+    *um estado* passa a *um estado* com carga *uma carga*.
+    *um plano* leva todos de *um estado* à margem esquerda em até *um número* travessias.
+
+a base de conhecimento inclui:
+    direita fica em frente de esquerda.
+    esquerda fica em frente de direita.
+
+    S é seguro
+        se S = [F, W, G, C]
+        e F = G
+            ou W != G
+                e G != C.
+
+    S passa a T com carga nada
+        se S = [F, W, G, C]
+        e F fica em frente de B
+        e T = [B, W, G, C].
+
+    S passa a T com carga lobo
+        se S = [F, F, G, C]
+        e F fica em frente de B
+        e T = [B, B, G, C].
+
+    S passa a T com carga cabra
+        se S = [F, W, F, C]
+        e F fica em frente de B
+        e T = [B, W, B, C].
+
+    S passa a T com carga couve
+        se S = [F, W, G, F]
+        e F fica em frente de B
+        e T = [B, W, G, B].
+
+    P leva todos de S à margem esquerda em até N travessias
+        se S = [esquerda, esquerda, esquerda, esquerda]
+        e P = [].
+
+    P leva todos de S à margem esquerda em até N travessias
+        se N > 0
+        e S passa a T com carga A
+        e T é seguro
+        e M = N - 1
+        e R leva todos de T à margem esquerda em até M travessias
+        e P tem A como primeiro elemento e R como resto.
+
+consulta planos é:
+    qual plano leva todos de [direita, direita, direita, direita] à margem esquerda em até 7 travessias.

@@ -1,0 +1,82 @@
+% Tre stazioni di misura fittizie misurano ogni ora il biossido di azoto
+% (NO2). I valori orari sono in RDF come mappa SPARQL CDT dall'ora al valore,
+% con null per un'ora senza misurazione, e le ore di manutenzione come lista
+% SPARQL CDT.
+% Il programma trova le ore al di sopra del valore limite orario europeo di
+% 200 µg/m³, le conta per stazione, dà il valore orario più alto e distingue
+% una misurazione mancante durante la manutenzione da una mancante senza
+% spiegazione.
+% Mostra letterali SPARQL CDT come liste in Italiano Logico: una mappa come
+% lista di coppie [chiave, valore], null come il nome null, e appartenenza,
+% conteggio e massimo su queste liste.
+
+il linguaggio obiettivo è: prolog.
+
+i modelli sono:
+    *una stazione* ha i valori orari *una tabella*.
+    *una stazione* ha le ore di manutenzione *una lista*.
+    il valore limite orario è *un limite* µg per m3.
+    *una stazione* misura alle ore *un orario* una concentrazione di *un valore* µg per m3.
+    *una stazione* supera alle ore *un orario* il valore limite orario di *un valore* µg per m3.
+    *una stazione* supera il valore limite orario *un numero* volte.
+    *una stazione* misura al massimo *un valore* µg per m3.
+    *una stazione* non ha misurazione alle ore *un orario* con il motivo *un motivo*.
+
+i prefissi sono:
+    ex è https://example.org/lucht/.
+
+le proprietà RDF sono:
+    *una stazione* ha i valori orari *una tabella* è ex:uurwaarden.
+    *una stazione* ha le ore di manutenzione *una lista* è ex:onderhoudsuren.
+
+la base di conoscenza qualità dell'aria include:
+
+% Il valore limite orario dell'NO2 della direttiva 2008/50/CE.
+il valore limite orario è 200 µg per m3.
+
+% Ogni coppia della mappa è un'ora con il suo valore; null non è una misurazione.
+una stazione S misura alle ore un orario T una concentrazione di un valore W µg per m3
+    se S ha i valori orari una tabella M
+    e [T, W] è in M
+    e W è diverso da null.
+
+una stazione S supera alle ore un orario T il valore limite orario di un eccesso E µg per m3
+    se S misura alle ore T una concentrazione di un valore W µg per m3
+    e il valore limite orario è un limite G µg per m3
+    e W > G
+    e E = W - G.
+
+una stazione S supera il valore limite orario un numero N volte
+    se S ha i valori orari una tabella M
+    e N è il conteggio di ogni orario T tale che
+        S supera alle ore T il valore limite orario di un eccesso E µg per m3.
+
+una stazione S misura al massimo un massimo H µg per m3
+    se S ha i valori orari una tabella M
+    e H è il massimo di ogni valore W tale che
+        S misura alle ore un orario T una concentrazione di W µg per m3.
+
+% Un'ora senza misurazione durante la manutenzione è spiegata.
+una stazione S non ha misurazione alle ore un orario T con il motivo manutenzione
+    se S ha i valori orari una tabella M
+    e [T, null] è in M
+    e S ha le ore di manutenzione una lista L
+    e T è in L.
+
+una stazione S non ha misurazione alle ore un orario T con il motivo sconosciuto
+    se S ha i valori orari una tabella M
+    e [T, null] è in M
+    e S ha le ore di manutenzione una lista L
+    e non è il caso che T è in L.
+
+interrogazione superamenti è:
+    quale stazione supera alle ore quale orario il valore limite orario di quale eccesso µg per m3.
+
+interrogazione conteggi è:
+    quale stazione supera il valore limite orario quale numero volte.
+
+interrogazione massimi è:
+    quale stazione misura al massimo quale valore µg per m3.
+
+interrogazione mancanti è:
+    quale stazione non ha misurazione alle ore quale orario con il motivo quale motivo.

@@ -1,0 +1,45 @@
+% Każda trasa używa najwyżej czterech dróg i nie wraca do punktu początkowego. Droga bezpośrednia zajmuje piętnaście minut.
+% Werdykt checked potwierdza dwie dziesięciominutowe trasy, przez bibliotekę i przez ogród.
+% Edsger W. Dijkstra (1959)
+
+językiem docelowym jest: prolog.
+
+szablony są:
+    *pewne miejsce* ma do *pewne miejsce* drogę o czasie *pewna liczba* minut.
+    *pewna trasa* prowadzi od *pewne miejsce* do *pewne miejsce* w *pewna liczba* minut przez najwyżej *pewna liczba* dróg.
+    *pewna trasa* jest najszybszą trasą od *pewne miejsce* do *pewne miejsce* w *pewna liczba* minut.
+
+baza wiedzy zawiera:
+    R prowadzi od X do Y w N minut przez najwyżej L dróg
+        jeżeli L > 0
+        i X ma do Y drogę o czasie N minut
+        i R = [X, Y].
+
+    R prowadzi od X do Y w N minut przez najwyżej L dróg
+        jeżeli L > 1
+        i X ma do Z drogę o czasie A minut
+        i K = L - 1
+        i U prowadzi od Z do Y w B minut przez najwyżej K dróg
+        i nie jest prawdą że X należy do U
+        i R ma pierwszy element X i resztę U
+        i N = A + B.
+
+    R jest najszybszą trasą od X do Y w N minut
+        jeżeli R prowadzi od X do Y w N minut przez najwyżej 4 dróg
+        i M jest minimum każdej długości T takiej że
+            pewna trasa S prowadzi od X do Y w T minut przez najwyżej 4 dróg
+        i N = M.
+
+scenariusz miasto jest:
+    atrium ma do biblioteka drogę o czasie 4 minut.
+    biblioteka ma do port drogę o czasie 6 minut.
+    atrium ma do ogród drogę o czasie 3 minut.
+    ogród ma do port drogę o czasie 7 minut.
+    atrium ma do port drogę o czasie 15 minut.
+    biblioteka ma do atrium drogę o czasie 2 minut.
+
+    najszybsze oczekuje odpowiedzi ["[atrium, biblioteka, port] jest najszybszą trasą od atrium do port w 10 minut",
+        "[atrium, ogród, port] jest najszybszą trasą od atrium do port w 10 minut"].
+
+zapytanie najszybsze jest:
+    która trasa jest najszybszą trasą od atrium do port w jaka liczba minut.

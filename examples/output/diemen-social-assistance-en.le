@@ -1,0 +1,35 @@
+% query test with scenario Diemen
+dossier-Diemen meets article 21 of the Participation Act in the model.
+
+% query measure with scenario Diemen
+dossier-Diemen gets under article 8 via Diemen art. 9 a reduction of 30 percent for 1 month.
+
+% query reduction with scenario Diemen
+dossier-Diemen gets under article 43 a reduction of 3275130 hundredths of a euro cent.
+
+% query benefit with scenario Diemen
+dossier-Diemen gets under article 43 a benefit of 7641970 hundredths of a euro cent.
+
+% query reasons with scenario Diemen
+dossier-Diemen must be reasoned on the basis of Awb 3:46.
+
+% query objection with scenario Diemen
+dossier-Diemen gets an objection period of 6 weeks on the basis of Awb 6:7.
+
+% query test with scenario category-1
+dossier-lichter meets article 21 of the Participation Act in the model.
+
+% query measure with scenario category-1
+dossier-lichter gets under article 8 via Diemen art. 9 a reduction of 5 percent for 1 month.
+
+% query reduction with scenario category-1
+dossier-lichter gets under article 43 a reduction of 545855 hundredths of a euro cent.
+
+% query benefit with scenario category-1
+dossier-lichter gets under article 43 a benefit of 10371245 hundredths of a euro cent.
+
+% query reasons with scenario category-1
+dossier-lichter must be reasoned on the basis of Awb 3:46.
+
+% query objection with scenario category-1
+dossier-lichter gets an objection period of 6 weeks on the basis of Awb 6:7.

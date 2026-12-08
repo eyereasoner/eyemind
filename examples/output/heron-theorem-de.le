@@ -1,0 +1,25 @@
+% Abfrage Status im Szenario Seiten
+rechtwinklig hat den Status gültig.
+gleichseitig hat den Status gültig.
+gleichschenklig hat den Status gültig.
+ungleichseitig hat den Status gültig.
+gebrochene Seiten hat den Status gültig.
+kollinear hat den Status entartet.
+zu lang hat den Status ungültig.
+Nullseite hat den Status ungültig.
+
+% Abfrage Flächen im Szenario Seiten
+rechtwinklig hat den Flächeninhalt 6,0 Quadrateinheiten.
+gleichseitig hat den Flächeninhalt 0,4330127018922193 Quadrateinheiten.
+gleichschenklig hat den Flächeninhalt 12,0 Quadrateinheiten.
+ungleichseitig hat den Flächeninhalt 26,832815729997478 Quadrateinheiten.
+kollinear hat den Flächeninhalt 0,0 Quadrateinheiten.
+gebrochene Seiten hat den Flächeninhalt 5,84605155211618 Quadrateinheiten.
+
+% Abfrage Prüfungen im Szenario Seiten
+rechtwinklig erfüllt die Identität für das Flächenquadrat.
+gleichseitig erfüllt die Identität für das Flächenquadrat.
+gleichschenklig erfüllt die Identität für das Flächenquadrat.
+ungleichseitig erfüllt die Identität für das Flächenquadrat.
+kollinear erfüllt die Identität für das Flächenquadrat.
+gebrochene Seiten erfüllt die Identität für das Flächenquadrat.

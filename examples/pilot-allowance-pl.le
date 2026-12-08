@@ -1,0 +1,43 @@
+% Próg wynosi 200000 eurocentów. Dochód i dodatek podano w setnych częściach eurocenta, aby odejmowanie dawało dokładny wynik.
+% Werdykt checked potwierdza 12345,68 eurocenta dla wniosku próbnego i zerowy dodatek przy progu.
+
+językiem docelowym jest: prolog.
+
+szablony są:
+    próg dochodu wynosi *pewna liczba* setnych eurocenta.
+    *pewien wniosek* wykazuje dochód *pewna liczba* setnych eurocenta.
+    *pewien wniosek* otrzymuje decyzję *pewna decyzja*.
+    *pewien wniosek* otrzymuje dodatek *pewna liczba* setnych eurocenta.
+
+baza wiedzy zawiera:
+    próg dochodu wynosi 20000000 setnych eurocenta.
+
+    pewien wniosek D otrzymuje decyzję przyznano
+        jeżeli D wykazuje dochód pewna liczba I setnych eurocenta
+        i próg dochodu wynosi pewna liczba G setnych eurocenta
+        i I < G.
+
+    pewien wniosek D otrzymuje decyzję odmówiono
+        jeżeli D wykazuje dochód pewna liczba I setnych eurocenta
+        i próg dochodu wynosi pewna liczba G setnych eurocenta
+        i I >= G.
+
+    pewien wniosek D otrzymuje dodatek pewna liczba B setnych eurocenta
+        jeżeli D wykazuje dochód pewna liczba I setnych eurocenta
+        i próg dochodu wynosi pewna liczba G setnych eurocenta
+        i B = max(0, G - I).
+
+scenariusz przypadki próbne jest:
+    "wniosek próbny" wykazuje dochód 18765432 setnych eurocenta.
+    "przypadek graniczny" wykazuje dochód 20000000 setnych eurocenta.
+
+    decyzje oczekuje odpowiedzi ["wniosek próbny otrzymuje decyzję przyznano",
+        "przypadek graniczny otrzymuje decyzję odmówiono"].
+    kwoty oczekuje odpowiedzi ["wniosek próbny otrzymuje dodatek 1234568 setnych eurocenta",
+        "przypadek graniczny otrzymuje dodatek 0 setnych eurocenta"].
+
+zapytanie decyzje jest:
+    który wniosek otrzymuje decyzję jaka decyzja.
+
+zapytanie kwoty jest:
+    który wniosek otrzymuje dodatek jaka liczba setnych eurocenta.

@@ -1,0 +1,14 @@
+% vraag wijzigingen bij scenario deurlogboek
+venster 5 markeert bericht 5 als binnengekomen.
+venster 6 markeert bericht 6 als binnengekomen.
+venster 5 markeert bericht 2 als vervallen.
+venster 6 markeert bericht 3 als vervallen.
+
+% vraag conflicten bij scenario deurlogboek
+venster 4 heeft strijdige meldingen.
+venster 5 heeft strijdige meldingen.
+
+% vraag oordelen bij scenario deurlogboek
+venster 5 heeft oordeel gesloten.
+venster 6 heeft oordeel gesloten.
+venster 4 heeft oordeel onbeslist.

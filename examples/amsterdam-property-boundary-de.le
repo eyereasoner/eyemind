@@ -1,0 +1,93 @@
+% In einer fiktiven Amsterdamer Regelung muss ein Baum im Postleitzahlgebiet
+% 1012 einen Meter Abstand zur Grundstücksgrenze halten. Außerhalb des
+% Modellgebiets gilt der Abstand von zwei Metern aus BW 5:42. Das Dossier
+% nennt auch, welche Angaben nötig sind, um Zustimmung, Einspruch und
+% Schadensersatz zu beurteilen.
+% Es folgert 100 Zentimeter für den Baum in 1012, 200 Zentimeter für den
+% Baum in 1019 und für jede Folgefrage die erste fehlende Angabe.
+% Zeigt eine örtliche Regel, die durch Negation Vorrang vor einer
+% landesweiten Regel hat, mit Datums- und Zahlenvergleichen und Arithmetik.
+% Quelle für die landesweite Regel und die Delegation: niederländisches
+% Bürgerliches Gesetzbuch, Buch 5 Art. 42, https://wetten.overheid.nl/BWBR0005288/2024-01-01#Boek5_Titeldeel4_Artikel42.
+
+die Zielsprache ist: prolog.
+
+die Vorlagen sind:
+    *ein Dossier* betrifft *eine Bepflanzung* in *eine Gemeinde* mit Stichtag *ein Datum*,
+    *ein Dossier* hat die Postleitzahl *eine Postleitzahl*,
+    *eine Bepflanzung* hat gemäß *ein Artikel* einen landesweiten Abstand von *ein Abstand* Zentimetern,
+    *eine Regelung* gilt in *eine Gemeinde* ab Datum *ein Anfangsdatum*,
+    *eine Regelung* setzt in *ein Artikel* für Bäume mit Postleitzahl von *eine Untergrenze* bis *eine Obergrenze* einen Abstand von *ein Abstand* Zentimetern,
+    *ein Dossier* erhält örtlich einen Abstand von *ein Abstand* Zentimetern gemäß *ein Artikel*,
+    *ein Dossier* erhält einen Mindestabstand von *ein Abstand* Zentimetern gemäß *ein Artikel*,
+    *ein Dossier* erhält einen Mindestabstand in Metern von *ein Abstand*,
+    *eine Beurteilung* beginnt mit *eine Angabe*,
+    *ein Dossier* hat für *eine Angabe* den Wert *ein Wert*,
+    *ein Dossier* braucht für *eine Beurteilung* noch die Angabe *eine Angabe*.
+
+die Wissensbasis Grundstücksgrenze enthält:
+
+Baum hat gemäß "BW 5:42 lid 2" einen landesweiten Abstand von 200 Zentimetern.
+
+% Dieses Beispieldossier verwendet eine fiktive örtliche Ausgestaltung von BW 5:42.
+Amsterdam-Modell gilt in GM0363 ab Datum 2024-01-01.
+Amsterdam-Modell setzt in "fictieve APV 2.75" für Bäume mit Postleitzahl von 1011 bis 1018 einen Abstand von 100 Zentimetern.
+
+ein Dossier F erhält örtlich einen Abstand von einem Abstand X Zentimetern gemäß einem Artikel K
+    wenn F Baum in einer Gemeinde M mit Stichtag einem Datum T betrifft
+    und eine Regelung R in M ab Datum einem Anfangsdatum S gilt
+    und S vor oder auf T liegt
+    und F die Postleitzahl eine Postleitzahl C hat
+    und R in K für Bäume mit Postleitzahl von einer Untergrenze L bis einer Obergrenze W einen Abstand von X Zentimetern setzt
+    und C >= L
+    und C <= W.
+
+ein Dossier F erhält einen Mindestabstand von einem Abstand X Zentimetern gemäß einem Artikel K
+    wenn F örtlich einen Abstand von X Zentimetern gemäß K erhält.
+
+ein Dossier F erhält einen Mindestabstand von einem Abstand X Zentimetern gemäß einem Artikel K
+    wenn F eine Bepflanzung P in einer Gemeinde M mit Stichtag einem Datum T betrifft
+    und P gemäß K einen landesweiten Abstand von X Zentimetern hat
+    und es ist nicht der Fall dass F örtlich einen Abstand von einem Abstand J Zentimetern gemäß einem Artikel Z erhält.
+
+ein Dossier F erhält einen Mindestabstand in Metern von einer Zahl Q
+    wenn F einen Mindestabstand von einer Zahl H Zentimetern gemäß einem Artikel K erhält
+    und Q = H / 100.
+
+% Dies sind die ersten Angaben, die die drei Folgefragen brauchen.
+Zulässigkeit beginnt mit Zustimmung-Nachbar.
+Einspruchsrecht beginnt mit höher-als-Trennmauer.
+Schadensersatz beginnt mit Datum-Mahnung.
+
+ein Dossier F braucht für eine Beurteilung B noch die Angabe eine Angabe G
+    wenn F eine Bepflanzung P in einer Gemeinde M mit Stichtag einem Datum T betrifft
+    und B mit G beginnt
+    und es ist nicht der Fall dass F für G den Wert einen Wert V hat.
+
+Szenario Bäume ist:
+    Zentrumsbaum betrifft Baum in GM0363 mit Stichtag 2024-06-01.
+    Zentrumsbaum hat die Postleitzahl 1012.
+    Außenbaum betrifft Baum in GM0363 mit Stichtag 2024-06-01.
+    Außenbaum hat die Postleitzahl 1019.
+    Zentimeter erwartet die Antworten [
+        "Zentrumsbaum erhält einen Mindestabstand von 100 Zentimetern gemäß fictieve APV 2.75",
+        "Außenbaum erhält einen Mindestabstand von 200 Zentimetern gemäß BW 5:42 lid 2"].
+    Meter erwartet die Antworten [
+        "Zentrumsbaum erhält einen Mindestabstand in Metern von 1",
+        "Außenbaum erhält einen Mindestabstand in Metern von 2"].
+    Fehlend erwartet die Antworten [
+        "Zentrumsbaum braucht für Zulässigkeit noch die Angabe Zustimmung-Nachbar",
+        "Zentrumsbaum braucht für Einspruchsrecht noch die Angabe höher-als-Trennmauer",
+        "Zentrumsbaum braucht für Schadensersatz noch die Angabe Datum-Mahnung",
+        "Außenbaum braucht für Zulässigkeit noch die Angabe Zustimmung-Nachbar",
+        "Außenbaum braucht für Einspruchsrecht noch die Angabe höher-als-Trennmauer",
+        "Außenbaum braucht für Schadensersatz noch die Angabe Datum-Mahnung"].
+
+Abfrage Zentimeter ist:
+    welches Dossier erhält einen Mindestabstand von welchem Abstand Zentimetern gemäß welchem Artikel.
+
+Abfrage Meter ist:
+    welches Dossier erhält einen Mindestabstand in Metern von welchem Abstand.
+
+Abfrage Fehlend ist:
+    welches Dossier braucht für welche Beurteilung noch die Angabe welche Angabe.

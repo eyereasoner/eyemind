@@ -1,0 +1,70 @@
+% On part de poids de 60, 30 et 10 sur 100. À chaque étape on multiplie les poids par la matrice. Une ligne valide contient des poids positifs ou nuls de somme 100.
+% Le verdict checked confirme les trois mises à jour avec la matrice valide. Avec une ligne incomplète, seule la distribution initiale est obtenue.
+% Andrei Markov (1913)
+
+la langue cible est: prolog.
+
+les modèles sont:
+    *un état* a les pourcentages de transition *une ligne*.
+    *un état* a pour ligne valide *une ligne*.
+    *une étape* est une étape à afficher.
+    la distribution à l’étape *une étape* est *une liste* sur *un total*.
+    à l’étape *une étape* les poids sont *une liste* sur *un total*.
+
+la base de connaissances comprend:
+    la distribution à l’étape 0 est [60, 30, 10] sur 100.
+    0 est une étape à afficher.
+    1 est une étape à afficher.
+    2 est une étape à afficher.
+    3 est une étape à afficher.
+
+    Q a pour ligne valide [A, B, C]
+        si Q a les pourcentages de transition [A, B, C]
+        et A >= 0
+        et B >= 0
+        et C >= 0
+        et A + B + C = 100.
+
+    la distribution à l’étape N est [X, Y, Z] sur D
+        si N > 0
+        et alpha a pour ligne valide [A, B, C]
+        et beta a pour ligne valide [E, F, G]
+        et gamma a pour ligne valide [H, I, J]
+        et M = N - 1
+        et la distribution à l’étape M est [U, V, W] sur T
+        et X = U * A + V * E + W * H
+        et Y = U * B + V * F + W * I
+        et Z = U * C + V * G + W * J
+        et D = T * 100.
+
+    à l’étape N les poids sont L sur D
+        si N est une étape à afficher
+        et la distribution à l’étape N est L sur D.
+
+scénario matrice-valide est:
+    alpha a les pourcentages de transition [80, 15, 5].
+    beta a les pourcentages de transition [10, 70, 20].
+    gamma a les pourcentages de transition [25, 25, 50].
+
+    lignes attend les réponses ["alpha a pour ligne valide [80, 15, 5]",
+        "beta a pour ligne valide [10, 70, 20]",
+        "gamma a pour ligne valide [25, 25, 50]"].
+    étapes attend les réponses ["à l’étape 0 les poids sont [60, 30, 10] sur 100",
+        "à l’étape 1 les poids sont [5350, 3250, 1400] sur 10000",
+        "à l’étape 2 les poids sont [495500, 342750, 161750] sur 1000000",
+        "à l’étape 3 les poids sont [47111250, 35468750, 17420000] sur 100000000"].
+
+scénario ligne-incomplète est:
+    alpha a les pourcentages de transition [80, 15, 5].
+    beta a les pourcentages de transition [10, 70, 19].
+    gamma a les pourcentages de transition [25, 25, 50].
+
+    lignes attend les réponses ["alpha a pour ligne valide [80, 15, 5]",
+        "gamma a pour ligne valide [25, 25, 50]"].
+    étapes attend les réponses ["à l’étape 0 les poids sont [60, 30, 10] sur 100"].
+
+requête lignes est:
+    quel état a pour ligne valide quelle ligne.
+
+requête étapes est:
+    à l’étape quelle étape les poids sont quelle liste sur quel total.

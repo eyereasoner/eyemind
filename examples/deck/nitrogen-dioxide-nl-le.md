@@ -4,6 +4,8 @@
 
 [bron](https://github.com/eyereasoner/eyemind/blob/main/examples/nitrogen-dioxide-nl.le) · [Turtle-gegevens](https://github.com/eyereasoner/eyemind/blob/main/examples/data/nitrogen-dioxide-nl.ttl) · [antwoorden](https://github.com/eyereasoner/eyemind/blob/main/examples/output/nitrogen-dioxide-nl.le) · [bewijs](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/nitrogen-dioxide-nl-le.js) · [controlerapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/nitrogen-dioxide-nl-le.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=nitrogen-dioxide-nl-le)
 
+[English](https://eyereasoner.github.io/eyemind/examples/deck/nitrogen-dioxide-en-le) · [Português](https://eyereasoner.github.io/eyemind/examples/deck/nitrogen-dioxide-pt-le) · [Español](https://eyereasoner.github.io/eyemind/examples/deck/nitrogen-dioxide-es-le) · [Français](https://eyereasoner.github.io/eyemind/examples/deck/nitrogen-dioxide-fr-le) · [Italiano](https://eyereasoner.github.io/eyemind/examples/deck/nitrogen-dioxide-it-le) · [Deutsch](https://eyereasoner.github.io/eyemind/examples/deck/nitrogen-dioxide-de-le) · [Svenska](https://eyereasoner.github.io/eyemind/examples/deck/nitrogen-dioxide-sv-le) · [Dansk](https://eyereasoner.github.io/eyemind/examples/deck/nitrogen-dioxide-da-le) · [Norsk bokmål](https://eyereasoner.github.io/eyemind/examples/deck/nitrogen-dioxide-no-le) · [Ελληνικά](https://eyereasoner.github.io/eyemind/examples/deck/nitrogen-dioxide-el-le) · [Polski](https://eyereasoner.github.io/eyemind/examples/deck/nitrogen-dioxide-pl-le)
+
 ## De vraag
 
 Drie fictieve meetstations meten van 7 tot 11 uur elk uur stikstofdioxide.

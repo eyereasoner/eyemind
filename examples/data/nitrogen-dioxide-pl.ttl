@@ -1,0 +1,15 @@
+# Fikcyjne wartości godzinowe dwutlenku azotu (NO2, w µg/m³) z trzech stacji
+# pomiarowych, dla każdej godziny jako mapa SPARQL CDT z godziny na wartość, z
+# null dla godziny bez pomiaru, a godziny konserwacji jako lista SPARQL CDT.
+
+@prefix cdt: <http://w3id.org/awslabs/neptune/SPARQL-CDTs/> .
+@prefix ex: <https://example.org/lucht/> .
+
+ex:stationsplein ex:uurwaarden "{7: 148, 8: 205, 9: 231, 10: null, 11: 187}"^^cdt:Map ;
+    ex:onderhoudsuren "[10]"^^cdt:List .
+
+ex:parkweg ex:uurwaarden "{7: 64, 8: 81, 9: null, 10: 77, 11: 70}"^^cdt:Map ;
+    ex:onderhoudsuren "[]"^^cdt:List .
+
+ex:havenkade ex:uurwaarden "{7: 176, 8: 199, 9: 214, 10: 202, 11: 168}"^^cdt:Map ;
+    ex:onderhoudsuren "[]"^^cdt:List .

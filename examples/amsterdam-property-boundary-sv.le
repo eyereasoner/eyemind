@@ -1,0 +1,92 @@
+% I en fiktiv Amsterdamreglering ska ett träd i postnummerområde 1012 stå
+% en meter från tomtgränsen. Utanför modellområdet gäller avståndet på två
+% meter i BW 5:42. Ärendet anger också vilka uppgifter som behövs för att
+% bedöma samtycke, invändning och skadestånd.
+% Det drar slutsatsen 100 centimeter för trädet i 1012, 200 centimeter för
+% trädet i 1019 och, för varje följdfråga, den första uppgiften som saknas.
+% Visar en lokal regel som går före en nationell regel genom negation,
+% med jämförelser av datum och tal och aritmetik.
+% Källa för den nationella regeln och delegeringen: Nederländernas
+% civillag, bok 5 art. 42, https://wetten.overheid.nl/BWBR0005288/2024-01-01#Boek5_Titeldeel4_Artikel42.
+
+målspråket är: prolog.
+
+mallarna är:
+    *ett ärende* avser *en plantering* i *en kommun* per *ett datum*,
+    *ett ärende* har postnummer *ett postnummer*,
+    *en plantering* har enligt *en artikel* ett nationellt avstånd på *ett avstånd* centimeter,
+    *en reglering* tillämpas i *en kommun* från *ett startdatum*,
+    *en reglering* anger i *en artikel* för träd med postnummer från *en undre gräns* till *en övre gräns* ett avstånd på *ett avstånd* centimeter,
+    *ett ärende* får lokalt ett avstånd på *ett avstånd* centimeter med stöd av *en artikel*,
+    *ett ärende* får ett minsta avstånd på *ett avstånd* centimeter med stöd av *en artikel*,
+    *ett ärende* får ett minsta avstånd på *ett avstånd* meter,
+    *en bedömning* börjar med *en uppgift*,
+    *ett ärende* har för *en uppgift* värdet *ett värde*,
+    *ett ärende* saknar för *en bedömning* uppgiften *en uppgift*.
+
+kunskapsbasen tomtgräns innehåller:
+
+träd har enligt "BW 5:42 lid 2" ett nationellt avstånd på 200 centimeter.
+
+% Detta exempelärende använder en fiktiv lokal tillämpning av BW 5:42.
+Amsterdammodellen tillämpas i GM0363 från 2024-01-01.
+Amsterdammodellen anger i "fictieve APV 2.75" för träd med postnummer från 1011 till 1018 ett avstånd på 100 centimeter.
+
+ett ärende F får lokalt ett avstånd på ett avstånd X centimeter med stöd av en artikel K
+    om F avser träd i en kommun M per ett datum T
+    och en reglering R tillämpas i M från ett startdatum S
+    och S infaller på eller före T
+    och F har postnummer ett postnummer C
+    och R anger i K för träd med postnummer från en undre gräns L till en övre gräns W ett avstånd på X centimeter
+    och C >= L
+    och C <= W.
+
+ett ärende F får ett minsta avstånd på ett avstånd X centimeter med stöd av en artikel K
+    om F får lokalt ett avstånd på X centimeter med stöd av K.
+
+ett ärende F får ett minsta avstånd på ett avstånd X centimeter med stöd av en artikel K
+    om F avser en plantering P i en kommun M per ett datum T
+    och P har enligt K ett nationellt avstånd på X centimeter
+    och det är inte så att F får lokalt ett avstånd på ett avstånd J centimeter med stöd av en artikel Z.
+
+ett ärende F får ett minsta avstånd på ett tal Q meter
+    om F får ett minsta avstånd på ett tal H centimeter med stöd av en artikel K
+    och Q = H / 100.
+
+% Det här är de första uppgifterna som de tre följdfrågorna behöver.
+tillåtlighet börjar med grannens-samtycke.
+invändningsrätt börjar med högre-än-skiljemur.
+skadestånd börjar med kravdatum.
+
+ett ärende F saknar för en bedömning B uppgiften en uppgift G
+    om F avser en plantering P i en kommun M per ett datum T
+    och B börjar med G
+    och det är inte så att F har för G värdet ett värde V.
+
+scenario träd är:
+    centrumträd avser träd i GM0363 per 2024-06-01.
+    centrumträd har postnummer 1012.
+    ytterträd avser träd i GM0363 per 2024-06-01.
+    ytterträd har postnummer 1019.
+    centimeter förväntar sig svaren [
+        "centrumträd får ett minsta avstånd på 100 centimeter med stöd av fictieve APV 2.75",
+        "ytterträd får ett minsta avstånd på 200 centimeter med stöd av BW 5:42 lid 2"].
+    meter förväntar sig svaren [
+        "centrumträd får ett minsta avstånd på 1 meter",
+        "ytterträd får ett minsta avstånd på 2 meter"].
+    saknade förväntar sig svaren [
+        "centrumträd saknar för tillåtlighet uppgiften grannens-samtycke",
+        "centrumträd saknar för invändningsrätt uppgiften högre-än-skiljemur",
+        "centrumträd saknar för skadestånd uppgiften kravdatum",
+        "ytterträd saknar för tillåtlighet uppgiften grannens-samtycke",
+        "ytterträd saknar för invändningsrätt uppgiften högre-än-skiljemur",
+        "ytterträd saknar för skadestånd uppgiften kravdatum"].
+
+fråga centimeter är:
+    vilket ärende får ett minsta avstånd på vilket avstånd centimeter med stöd av vilken artikel.
+
+fråga meter är:
+    vilket ärende får ett minsta avstånd på vilket avstånd meter.
+
+fråga saknade är:
+    vilket ärende saknar för vilken bedömning uppgiften vilken uppgift.

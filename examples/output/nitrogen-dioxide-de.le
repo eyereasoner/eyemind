@@ -1,0 +1,19 @@
+% Abfrage Überschreitungen
+ex:stationsplein überschreitet um 8 Uhr den Stundengrenzwert um 5 µg pro m3.
+ex:stationsplein überschreitet um 9 Uhr den Stundengrenzwert um 31 µg pro m3.
+ex:havenkade überschreitet um 9 Uhr den Stundengrenzwert um 14 µg pro m3.
+ex:havenkade überschreitet um 10 Uhr den Stundengrenzwert um 2 µg pro m3.
+
+% Abfrage Anzahlen
+ex:stationsplein überschreitet den Stundengrenzwert 2 Mal.
+ex:parkweg überschreitet den Stundengrenzwert 0 Mal.
+ex:havenkade überschreitet den Stundengrenzwert 2 Mal.
+
+% Abfrage Höchstwerte
+ex:stationsplein misst höchstens 231 µg pro m3.
+ex:parkweg misst höchstens 81 µg pro m3.
+ex:havenkade misst höchstens 214 µg pro m3.
+
+% Abfrage fehlend
+ex:stationsplein hat keine Messung um 10 Uhr wegen Wartung.
+ex:parkweg hat keine Messung um 9 Uhr wegen unbekannt.

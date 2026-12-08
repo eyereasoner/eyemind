@@ -1,0 +1,29 @@
+% forespørgsel grader i scenariet seks knuder
+v1 har grad 4.
+v2 har grad 4.
+v3 har grad 4.
+v4 har grad 4.
+v5 har grad 2.
+v6 har grad 4.
+
+% forespørgsel kredse i scenariet seks knuder
+grafen får vurderingen kreds findes.
+
+% forespørgsel grader i scenariet åben kæde
+v1 har grad 1.
+v2 har grad 2.
+v3 har grad 1.
+
+% forespørgsel kredse i scenariet åben kæde
+grafen får vurderingen ulige grad.
+
+% forespørgsel grader i scenariet to trekanter
+v1 har grad 2.
+v2 har grad 2.
+v3 har grad 2.
+v4 har grad 2.
+v5 har grad 2.
+v6 har grad 2.
+
+% forespørgsel kredse i scenariet to trekanter
+grafen får vurderingen ikke sammenhængende.

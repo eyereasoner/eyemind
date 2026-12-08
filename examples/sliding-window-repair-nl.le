@@ -1,0 +1,85 @@
+% Een venster bewaart drie berichten. Alle toestanden met de hoogste prioriteit blijven kandidaat. Bij een gelijke hoogste prioriteit blijft het oordeel onbeslist.
+% Het oordeel checked bevestigt het onbesliste venster 4, een gesloten deur vanaf venster 5 en het verval van de open melding in venster 6.
+
+de doeltaal is: prolog.
+
+de sjablonen zijn:
+    *een getal* is een beoordelingspunt.
+    bericht *een getal* meldt *een toestand* met prioriteit *een getal*.
+    venster *een getal* bevat bericht *een getal*.
+    venster *een getal* markeert bericht *een getal* als *een wijziging*.
+    venster *een getal* heeft strijdige meldingen.
+    venster *een getal* geeft voorrang aan *een toestand*.
+    venster *een getal* heeft oordeel *een oordeel*.
+
+de kennisbank bevat:
+    venster W bevat bericht M
+        als W is een beoordelingspunt
+        en bericht M meldt een toestand S met prioriteit een getal K
+        en M <= W
+        en M > W - 3.
+
+    venster W markeert bericht M als "binnengekomen"
+        als venster W bevat bericht M
+        en V = W - 1
+        en V is een beoordelingspunt
+        en het is niet zo dat venster V bevat bericht M.
+
+    venster W markeert bericht M als "vervallen"
+        als W is een beoordelingspunt
+        en V = W - 1
+        en venster V bevat bericht M
+        en het is niet zo dat venster W bevat bericht M.
+
+    venster W heeft strijdige meldingen
+        als venster W bevat bericht M
+        en bericht M meldt "open" met prioriteit P
+        en venster W bevat bericht N
+        en bericht N meldt "gesloten" met prioriteit Q.
+
+    venster W geeft voorrang aan S
+        als W is een beoordelingspunt
+        en P is het maximum van elke prioriteit K waarvoor
+            venster W bevat bericht een getal B
+            en bericht B meldt een toestand T met prioriteit K
+        en venster W bevat bericht M
+        en bericht M meldt S met prioriteit P.
+
+    venster W heeft oordeel S
+        als venster W geeft voorrang aan S
+        en het is niet zo dat
+            venster W geeft voorrang aan een toestand T
+            en T != S.
+
+    venster W heeft oordeel "onbeslist"
+        als venster W geeft voorrang aan "open"
+        en venster W geeft voorrang aan "gesloten".
+
+scenario deurlogboek is:
+    4 is een beoordelingspunt.
+    5 is een beoordelingspunt.
+    6 is een beoordelingspunt.
+    bericht 2 meldt "gesloten" met prioriteit 1.
+    bericht 3 meldt "open" met prioriteit 1.
+    bericht 4 meldt "gesloten" met prioriteit 1.
+    bericht 5 meldt "gesloten" met prioriteit 3.
+    bericht 6 meldt "gesloten" met prioriteit 1.
+
+    wijzigingen verwacht antwoorden ["venster 5 markeert bericht 5 als binnengekomen",
+        "venster 5 markeert bericht 2 als vervallen",
+        "venster 6 markeert bericht 6 als binnengekomen",
+        "venster 6 markeert bericht 3 als vervallen"].
+    conflicten verwacht antwoorden ["venster 4 heeft strijdige meldingen",
+        "venster 5 heeft strijdige meldingen"].
+    oordelen verwacht antwoorden ["venster 4 heeft oordeel onbeslist",
+        "venster 5 heeft oordeel gesloten",
+        "venster 6 heeft oordeel gesloten"].
+
+vraag wijzigingen is:
+    venster welk getal W markeert bericht welk getal M als welke wijziging.
+
+vraag conflicten is:
+    venster welk getal heeft strijdige meldingen.
+
+vraag oordelen is:
+    venster welk getal heeft oordeel welk oordeel.

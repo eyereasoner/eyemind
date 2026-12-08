@@ -153,12 +153,6 @@
     "description": "Recursive expression graphs used in forward inference"
   },
   {
-    "name": "complex-en-le",
-    "files": ["complex-en.le"],
-    "description": "Complex pairs give exact integer powers, polar powers and logarithms, and inverse-trigonometric round trips",
-    "legacy_name": "complex-le"
-  },
-  {
     "name": "polynomial",
     "description": "Complex roots of polynomials up to degree 4 by Cardan and Lagrange"
   },
@@ -296,7 +290,11 @@
   },
   {
     "name": "library-n3",
-    "files": ["data/library-n3.rdf", "data/library-n3.jsonld", "library-n3.n3"],
+    "files": [
+      "data/library-n3.rdf",
+      "data/library-n3.jsonld",
+      "library-n3.n3"
+    ],
     "description": "A catalog in RDF/XML and loans in JSON-LD joined by N3 rules into who borrowed which title and which loans are overdue"
   },
   {
@@ -837,69 +835,509 @@
   },
   {
     "name": "handicap-card",
-    "files": ["handicap-card.ttl"],
+    "files": [
+      "handicap-card.ttl"
+    ],
     "output": "ttl",
     "odrl": true,
     "description": "One ODRL and SOTW snapshot allows Alice's handicap card and reports the conflict that blocks Bob's"
   },
   {
     "name": "mobility-dossiers-nl-le",
-    "files": ["mobility-dossiers-nl.le"],
-    "description": "Drie fictieve mobiliteitsdossiers met scores en één beoordelingsmodel voor een parkeerplaats en een EU-handicaptenkaart",
-    "legacy_name": "mobiliteitsdossiers-le"
+    "files": [
+      "mobility-dossiers-nl.le"
+    ],
+    "description": "Drie fictieve mobiliteitsdossiers met scores en één beoordelingsmodel voor een parkeerplaats en een EU-handicaptenkaart"
   },
   {
-    "name": "objection-deadline-nl-le",
-    "files": ["objection-deadline-nl.le"],
-    "description": "Een bezwaartermijn van vier of zes weken met een controleerbare afleiding van de regelwerkversie en de voorrang van het bijzondere artikel",
-    "legacy_name": "bezwaartermijn-le"
+    "name": "mobility-dossiers-en-le",
+    "files": [
+      "mobility-dossiers-en.le"
+    ],
+    "description": "Three fictional mobility dossiers with scores and one assessment model for a reserved parking space and an EU Disability Card",
+    "translation_of": "mobility-dossiers-nl-le"
+  },
+  {
+    "name": "mobility-dossiers-pt-le",
+    "files": [
+      "mobility-dossiers-pt.le"
+    ],
+    "description": "Três dossiês de mobilidade fictícios com pontuações e um único modelo de avaliação para um lugar de estacionamento reservado e um Cartão Europeu de Deficiência",
+    "translation_of": "mobility-dossiers-nl-le"
+  },
+  {
+    "name": "mobility-dossiers-es-le",
+    "files": [
+      "mobility-dossiers-es.le"
+    ],
+    "description": "Tres expedientes de movilidad ficticios con puntuaciones y un único modelo de evaluación para una plaza de aparcamiento reservada y una Tarjeta Europea de Discapacidad",
+    "translation_of": "mobility-dossiers-nl-le"
+  },
+  {
+    "name": "mobility-dossiers-fr-le",
+    "files": [
+      "mobility-dossiers-fr.le"
+    ],
+    "description": "Trois dossiers de mobilité fictifs avec des scores et un seul modèle d’évaluation pour une place de stationnement réservée et une carte européenne du handicap",
+    "translation_of": "mobility-dossiers-nl-le"
+  },
+  {
+    "name": "mobility-dossiers-it-le",
+    "files": [
+      "mobility-dossiers-it.le"
+    ],
+    "description": "Tre fascicoli di mobilità fittizi con punteggi e un solo modello di valutazione per un posto auto riservato e una Carta europea della disabilità",
+    "translation_of": "mobility-dossiers-nl-le"
+  },
+  {
+    "name": "mobility-dossiers-de-le",
+    "files": [
+      "mobility-dossiers-de.le"
+    ],
+    "description": "Drei fiktive Mobilitätsdossiers mit Punktzahlen und einem Beurteilungsmodell für einen Behindertenparkplatz und einen EU-Behindertenausweis",
+    "translation_of": "mobility-dossiers-nl-le"
+  },
+  {
+    "name": "mobility-dossiers-sv-le",
+    "files": [
+      "mobility-dossiers-sv.le"
+    ],
+    "description": "Tre fiktiva mobilitetsärenden med poäng och en enda bedömningsmodell för en reserverad parkeringsplats och ett EU-funktionshinderkort",
+    "translation_of": "mobility-dossiers-nl-le"
+  },
+  {
+    "name": "mobility-dossiers-da-le",
+    "files": [
+      "mobility-dossiers-da.le"
+    ],
+    "description": "Tre fiktive mobilitetssager med scorer og én vurderingsmodel for en reserveret parkeringsplads og et EU-handicapkort",
+    "translation_of": "mobility-dossiers-nl-le"
+  },
+  {
+    "name": "mobility-dossiers-no-le",
+    "files": [
+      "mobility-dossiers-no.le"
+    ],
+    "description": "Tre fiktive mobilitetssaker med poengsummer og én vurderingsmodell for en reservert parkeringsplass og et EU-funksjonshemmingskort",
+    "translation_of": "mobility-dossiers-nl-le"
+  },
+  {
+    "name": "mobility-dossiers-el-le",
+    "files": [
+      "mobility-dossiers-el.le"
+    ],
+    "description": "Τρεις φανταστικοί φάκελοι κινητικότητας με βαθμολογίες και ένα μοντέλο αξιολόγησης για δεσμευμένη θέση στάθμευσης και Ευρωπαϊκή Κάρτα Αναπηρίας",
+    "translation_of": "mobility-dossiers-nl-le"
+  },
+  {
+    "name": "mobility-dossiers-pl-le",
+    "files": [
+      "mobility-dossiers-pl.le"
+    ],
+    "description": "Trzy fikcyjne teczki mobilności z wynikami i jednym modelem oceny dla zastrzeżonego miejsca parkingowego i Europejskiej Karty Niepełnosprawności",
+    "translation_of": "mobility-dossiers-nl-le"
   },
   {
     "name": "diemen-social-assistance-nl-le",
-    "files": ["diemen-social-assistance-nl.le"],
-    "description": "Diemen vult een verlaging van 30 procent voor één maand in en het model berekent de uitkering zonder tussentijdse afronding",
-    "legacy_name": "bijstand-diemen-le"
+    "files": [
+      "diemen-social-assistance-nl.le"
+    ],
+    "description": "Diemen vult een verlaging van 30 procent voor één maand in en het model berekent de uitkering zonder tussentijdse afronding"
+  },
+  {
+    "name": "diemen-social-assistance-en-le",
+    "files": [
+      "diemen-social-assistance-en.le"
+    ],
+    "description": "Diemen fills in a reduction of 30 percent for one month, and the model computes the benefit without intermediate rounding",
+    "translation_of": "diemen-social-assistance-nl-le"
+  },
+  {
+    "name": "diemen-social-assistance-pt-le",
+    "files": [
+      "diemen-social-assistance-pt.le"
+    ],
+    "description": "Diemen fixa uma redução de 30 por cento durante um mês e o modelo calcula a prestação sem arredondamentos intermédios",
+    "translation_of": "diemen-social-assistance-nl-le"
+  },
+  {
+    "name": "diemen-social-assistance-es-le",
+    "files": [
+      "diemen-social-assistance-es.le"
+    ],
+    "description": "Diemen fija una reducción del 30 por ciento durante un mes y el modelo calcula la prestación sin redondeos intermedios",
+    "translation_of": "diemen-social-assistance-nl-le"
+  },
+  {
+    "name": "diemen-social-assistance-fr-le",
+    "files": [
+      "diemen-social-assistance-fr.le"
+    ],
+    "description": "Diemen fixe une réduction de 30 pour cent pendant un mois et le modèle calcule la prestation sans arrondi intermédiaire",
+    "translation_of": "diemen-social-assistance-nl-le"
+  },
+  {
+    "name": "diemen-social-assistance-it-le",
+    "files": [
+      "diemen-social-assistance-it.le"
+    ],
+    "description": "Diemen fissa una riduzione del 30 per cento per un mese e il modello calcola la prestazione senza arrotondamenti intermedi",
+    "translation_of": "diemen-social-assistance-nl-le"
+  },
+  {
+    "name": "diemen-social-assistance-de-le",
+    "files": [
+      "diemen-social-assistance-de.le"
+    ],
+    "description": "Diemen legt eine Kürzung von 30 Prozent für einen Monat fest, und das Modell berechnet die Leistung ohne Zwischenrundung",
+    "translation_of": "diemen-social-assistance-nl-le"
+  },
+  {
+    "name": "diemen-social-assistance-sv-le",
+    "files": [
+      "diemen-social-assistance-sv.le"
+    ],
+    "description": "Diemen fastställer en sänkning med 30 procent under en månad och modellen beräknar bidraget utan avrundning på vägen",
+    "translation_of": "diemen-social-assistance-nl-le"
+  },
+  {
+    "name": "diemen-social-assistance-da-le",
+    "files": [
+      "diemen-social-assistance-da.le"
+    ],
+    "description": "Diemen fastsætter en nedsættelse på 30 procent i en måned, og modellen beregner ydelsen uden mellemliggende afrunding",
+    "translation_of": "diemen-social-assistance-nl-le"
+  },
+  {
+    "name": "diemen-social-assistance-no-le",
+    "files": [
+      "diemen-social-assistance-no.le"
+    ],
+    "description": "Diemen fastsetter en reduksjon på 30 prosent i én måned, og modellen beregner ytelsen uten avrunding underveis",
+    "translation_of": "diemen-social-assistance-nl-le"
+  },
+  {
+    "name": "diemen-social-assistance-el-le",
+    "files": [
+      "diemen-social-assistance-el.le"
+    ],
+    "description": "Το Diemen ορίζει μείωση 30 τοις εκατό για έναν μήνα και το μοντέλο υπολογίζει την παροχή χωρίς ενδιάμεση στρογγυλοποίηση",
+    "translation_of": "diemen-social-assistance-nl-le"
+  },
+  {
+    "name": "diemen-social-assistance-pl-le",
+    "files": [
+      "diemen-social-assistance-pl.le"
+    ],
+    "description": "Diemen ustala obniżenie o 30 procent na jeden miesiąc, a model oblicza świadczenie bez zaokrągleń pośrednich",
+    "translation_of": "diemen-social-assistance-nl-le"
   },
   {
     "name": "amsterdam-property-boundary-nl-le",
-    "files": ["amsterdam-property-boundary-nl.le"],
-    "description": "Een fictieve Amsterdamse regel geeft één meter binnen het postcodegebied en de landelijke modelregel geeft twee meter erbuiten",
-    "legacy_name": "erfgrens-amsterdam-le"
+    "files": [
+      "amsterdam-property-boundary-nl.le"
+    ],
+    "description": "Een fictieve Amsterdamse regel geeft één meter binnen het postcodegebied en de landelijke modelregel geeft twee meter erbuiten"
+  },
+  {
+    "name": "amsterdam-property-boundary-en-le",
+    "files": [
+      "amsterdam-property-boundary-en.le"
+    ],
+    "description": "A fictional Amsterdam regulation gives a tree in postcode area 1012 one metre to the property boundary, while outside it the two metres of BW 5:42 apply, and each file names the first item missing for its follow-up assessments.",
+    "translation_of": "amsterdam-property-boundary-nl-le"
+  },
+  {
+    "name": "amsterdam-property-boundary-pt-le",
+    "files": [
+      "amsterdam-property-boundary-pt.le"
+    ],
+    "description": "Um regulamento fictício de Amesterdão dá a uma árvore na zona postal 1012 um metro até à estrema, enquanto fora dela valem os dois metros do BW 5:42, e cada processo indica o primeiro dado em falta para as avaliações seguintes.",
+    "translation_of": "amsterdam-property-boundary-nl-le"
+  },
+  {
+    "name": "amsterdam-property-boundary-es-le",
+    "files": [
+      "amsterdam-property-boundary-es.le"
+    ],
+    "description": "Una regulación ficticia de Ámsterdam da a un árbol en la zona postal 1012 un metro hasta el lindero, mientras que fuera de ella rigen los dos metros del BW 5:42, y cada expediente indica el primer dato que falta para las evaluaciones posteriores.",
+    "translation_of": "amsterdam-property-boundary-nl-le"
+  },
+  {
+    "name": "amsterdam-property-boundary-fr-le",
+    "files": [
+      "amsterdam-property-boundary-fr.le"
+    ],
+    "description": "Un règlement fictif d’Amsterdam accorde à un arbre de la zone postale 1012 un mètre jusqu’à la limite de propriété, tandis qu’ailleurs s’appliquent les deux mètres du BW 5:42, et chaque dossier nomme la première donnée manquante pour les évaluations suivantes.",
+    "translation_of": "amsterdam-property-boundary-nl-le"
+  },
+  {
+    "name": "amsterdam-property-boundary-it-le",
+    "files": [
+      "amsterdam-property-boundary-it.le"
+    ],
+    "description": "Un regolamento fittizio di Amsterdam dà a un albero nella zona postale 1012 un metro dal confine, mentre fuori da essa valgono i due metri del BW 5:42, e ogni pratica indica il primo dato mancante per le valutazioni successive.",
+    "translation_of": "amsterdam-property-boundary-nl-le"
+  },
+  {
+    "name": "amsterdam-property-boundary-de-le",
+    "files": [
+      "amsterdam-property-boundary-de.le"
+    ],
+    "description": "Eine fiktive Amsterdamer Regelung gibt einem Baum im Postleitzahlgebiet 1012 einen Meter Abstand zur Grundstücksgrenze, außerhalb gelten die zwei Meter aus BW 5:42, und jedes Dossier nennt die erste fehlende Angabe für die Folgebeurteilungen.",
+    "translation_of": "amsterdam-property-boundary-nl-le"
+  },
+  {
+    "name": "amsterdam-property-boundary-sv-le",
+    "files": [
+      "amsterdam-property-boundary-sv.le"
+    ],
+    "description": "En fiktiv Amsterdamreglering ger ett träd i postnummerområde 1012 en meter till tomtgränsen, medan två meter enligt BW 5:42 gäller utanför, och varje ärende nämner den första uppgiften som saknas för följdbedömningarna.",
+    "translation_of": "amsterdam-property-boundary-nl-le"
+  },
+  {
+    "name": "amsterdam-property-boundary-da-le",
+    "files": [
+      "amsterdam-property-boundary-da.le"
+    ],
+    "description": "En fiktiv Amsterdam-ordning giver et træ i postnummerområde 1012 en meter til skellet, mens de to meter i BW 5:42 gælder udenfor, og hver sag nævner den første manglende oplysning til de opfølgende vurderinger.",
+    "translation_of": "amsterdam-property-boundary-nl-le"
+  },
+  {
+    "name": "amsterdam-property-boundary-no-le",
+    "files": [
+      "amsterdam-property-boundary-no.le"
+    ],
+    "description": "En fiktiv Amsterdam-ordning gir et tre i postnummerområde 1012 én meter til eiendomsgrensen, mens de to meterne i BW 5:42 gjelder utenfor, og hver sak nevner den første manglende opplysningen for oppfølgingsvurderingene.",
+    "translation_of": "amsterdam-property-boundary-nl-le"
+  },
+  {
+    "name": "amsterdam-property-boundary-el-le",
+    "files": [
+      "amsterdam-property-boundary-el.le"
+    ],
+    "description": "Μια φανταστική ρύθμιση του Άμστερνταμ δίνει σε ένα δέντρο της ταχυδρομικής περιοχής 1012 ένα μέτρο από το όριο του οικοπέδου, ενώ εκτός αυτής ισχύουν τα δύο μέτρα του BW 5:42, και κάθε φάκελος αναφέρει το πρώτο στοιχείο που λείπει για τις επόμενες αξιολογήσεις.",
+    "translation_of": "amsterdam-property-boundary-nl-le"
+  },
+  {
+    "name": "amsterdam-property-boundary-pl-le",
+    "files": [
+      "amsterdam-property-boundary-pl.le"
+    ],
+    "description": "Fikcyjna regulacja Amsterdamu daje drzewu w strefie pocztowej 1012 metr odległości od granicy działki, poza nią obowiązują dwa metry z BW 5:42, a każda sprawa wskazuje pierwszą brakującą informację dla dalszych ocen.",
+    "translation_of": "amsterdam-property-boundary-nl-le"
   },
   {
     "name": "unknown-facts-nl-le",
-    "files": ["unknown-facts-nl.le"],
-    "description": "Een proefregister onderscheidt bevestigde afwezigheid van onbekende huur en toont wanneer een bekende waarde de uitkomst al bepaalt",
-    "legacy_name": "onbekende-feiten-le"
+    "files": [
+      "unknown-facts-nl.le"
+    ],
+    "description": "Een proefregister onderscheidt bevestigde afwezigheid van onbekende huur en toont wanneer een bekende waarde de uitkomst al bepaalt"
+  },
+  {
+    "name": "unknown-facts-en-le",
+    "files": [
+      "unknown-facts-en.le"
+    ],
+    "description": "A register distinguishes confirmed absence from unknown rent and shows which results can already be decided.",
+    "translation_of": "unknown-facts-nl-le"
+  },
+  {
+    "name": "unknown-facts-pt-le",
+    "files": [
+      "unknown-facts-pt.le"
+    ],
+    "description": "Um registo distingue a ausência confirmada de uma renda desconhecida e mostra os resultados que já podem ser decididos.",
+    "translation_of": "unknown-facts-nl-le"
+  },
+  {
+    "name": "unknown-facts-es-le",
+    "files": [
+      "unknown-facts-es.le"
+    ],
+    "description": "Un registro distingue la ausencia confirmada de un alquiler desconocido y muestra qué resultados ya pueden decidirse.",
+    "translation_of": "unknown-facts-nl-le"
+  },
+  {
+    "name": "unknown-facts-fr-le",
+    "files": [
+      "unknown-facts-fr.le"
+    ],
+    "description": "Un registre distingue une absence confirmée d’un loyer inconnu et montre quels résultats peuvent déjà être établis.",
+    "translation_of": "unknown-facts-nl-le"
+  },
+  {
+    "name": "unknown-facts-it-le",
+    "files": [
+      "unknown-facts-it.le"
+    ],
+    "description": "Un registro distingue l’assenza confermata da un affitto sconosciuto e mostra quali risultati si possono già decidere.",
+    "translation_of": "unknown-facts-nl-le"
+  },
+  {
+    "name": "unknown-facts-de-le",
+    "files": [
+      "unknown-facts-de.le"
+    ],
+    "description": "Ein Register unterscheidet bestätigtes Fehlen von unbekannter Miete und zeigt, welche Ergebnisse sich bereits bestimmen lassen.",
+    "translation_of": "unknown-facts-nl-le"
+  },
+  {
+    "name": "unknown-facts-sv-le",
+    "files": [
+      "unknown-facts-sv.le"
+    ],
+    "description": "Ett register skiljer bekräftad frånvaro från okänd hyra och visar vilka resultat som redan kan avgöras.",
+    "translation_of": "unknown-facts-nl-le"
+  },
+  {
+    "name": "unknown-facts-da-le",
+    "files": [
+      "unknown-facts-da.le"
+    ],
+    "description": "Et register skelner mellem bekræftet fravær og ukendt husleje og viser, hvilke resultater der allerede kan afgøres.",
+    "translation_of": "unknown-facts-nl-le"
+  },
+  {
+    "name": "unknown-facts-no-le",
+    "files": [
+      "unknown-facts-no.le"
+    ],
+    "description": "Et register skiller bekreftet fravær fra ukjent husleie og viser hvilke resultater som allerede kan avgjøres.",
+    "translation_of": "unknown-facts-nl-le"
+  },
+  {
+    "name": "unknown-facts-el-le",
+    "files": [
+      "unknown-facts-el.le"
+    ],
+    "description": "Ένα μητρώο διακρίνει την επιβεβαιωμένη απουσία από το άγνωστο ενοίκιο και δείχνει ποια αποτελέσματα μπορούν ήδη να προσδιοριστούν.",
+    "translation_of": "unknown-facts-nl-le"
+  },
+  {
+    "name": "unknown-facts-pl-le",
+    "files": [
+      "unknown-facts-pl.le"
+    ],
+    "description": "Rejestr odróżnia potwierdzony brak od nieznanego czynszu i pokazuje, które wyniki można już ustalić.",
+    "translation_of": "unknown-facts-nl-le"
   },
   {
     "name": "pilot-allowance-nl-le",
-    "files": ["pilot-allowance-nl.le"],
-    "description": "Een fictieve tegemoetkoming vult het inkomen aan tot een vaste grens en rekent exact in honderdsten van een eurocent",
-    "legacy_name": "proeftegemoetkoming-le"
-  },
-  {
-    "name": "healthcare-allowance-2025-nl-le",
-    "files": ["healthcare-allowance-2025-nl.le"],
-    "description": "Een fictief dossier voor 2025 leidt toetsingsinkomen en zorgtoeslag af uit verzekerings-, relatie- en belastinggegevens",
-    "legacy_name": "zorgtoeslag-2025-le"
+    "files": [
+      "pilot-allowance-nl.le"
+    ],
+    "description": "Een fictieve tegemoetkoming vult het inkomen aan tot een vaste grens en rekent exact in honderdsten van een eurocent"
   },
   {
     "name": "partial-conditions-proof-nl-le",
-    "files": ["partial-conditions-proof-nl.le"],
-    "description": "Een kortingspas accepteert voor elke deelvoorwaarde berekende gegevens of een passende externe bewijsbevestiging",
-    "legacy_name": "deelvoorwaarden-bewijs-le"
+    "files": [
+      "partial-conditions-proof-nl.le"
+    ],
+    "description": "Een kortingspas accepteert voor elke deelvoorwaarde berekende gegevens of een passende externe bewijsbevestiging"
+  },
+  {
+    "name": "partial-conditions-proof-en-le",
+    "files": [
+      "partial-conditions-proof-en.le"
+    ],
+    "description": "A discount pass accepts, for each partial condition, calculated data or a matching external proof confirmation",
+    "translation_of": "partial-conditions-proof-nl-le"
+  },
+  {
+    "name": "partial-conditions-proof-pt-le",
+    "files": [
+      "partial-conditions-proof-pt.le"
+    ],
+    "description": "Um cartão de desconto aceita, para cada condição parcial, dados calculados ou uma confirmação de prova externa adequada",
+    "translation_of": "partial-conditions-proof-nl-le"
+  },
+  {
+    "name": "partial-conditions-proof-es-le",
+    "files": [
+      "partial-conditions-proof-es.le"
+    ],
+    "description": "Una tarjeta de descuento acepta, para cada condición parcial, datos calculados o una confirmación de prueba externa adecuada",
+    "translation_of": "partial-conditions-proof-nl-le"
+  },
+  {
+    "name": "partial-conditions-proof-fr-le",
+    "files": [
+      "partial-conditions-proof-fr.le"
+    ],
+    "description": "Une carte de réduction accepte, pour chaque condition partielle, des données calculées ou une confirmation de preuve externe correspondante",
+    "translation_of": "partial-conditions-proof-nl-le"
+  },
+  {
+    "name": "partial-conditions-proof-it-le",
+    "files": [
+      "partial-conditions-proof-it.le"
+    ],
+    "description": "Una carta sconto accetta, per ogni condizione parziale, dati calcolati o una conferma di prova esterna adeguata",
+    "translation_of": "partial-conditions-proof-nl-le"
+  },
+  {
+    "name": "partial-conditions-proof-de-le",
+    "files": [
+      "partial-conditions-proof-de.le"
+    ],
+    "description": "Ein Ermäßigungspass akzeptiert für jede Teilbedingung berechnete Angaben oder eine passende externe Beweisbestätigung",
+    "translation_of": "partial-conditions-proof-nl-le"
+  },
+  {
+    "name": "partial-conditions-proof-sv-le",
+    "files": [
+      "partial-conditions-proof-sv.le"
+    ],
+    "description": "Ett rabattkort godtar för varje delvillkor beräknade uppgifter eller en passande extern bevisbekräftelse",
+    "translation_of": "partial-conditions-proof-nl-le"
+  },
+  {
+    "name": "partial-conditions-proof-da-le",
+    "files": [
+      "partial-conditions-proof-da.le"
+    ],
+    "description": "Et rabatkort accepterer for hver delbetingelse beregnede oplysninger eller en passende ekstern bevisbekræftelse",
+    "translation_of": "partial-conditions-proof-nl-le"
+  },
+  {
+    "name": "partial-conditions-proof-no-le",
+    "files": [
+      "partial-conditions-proof-no.le"
+    ],
+    "description": "Et rabattkort godtar for hvert delvilkår beregnede opplysninger eller en passende ekstern bevisbekreftelse",
+    "translation_of": "partial-conditions-proof-nl-le"
+  },
+  {
+    "name": "partial-conditions-proof-el-le",
+    "files": [
+      "partial-conditions-proof-el.le"
+    ],
+    "description": "Μια κάρτα έκπτωσης δέχεται για κάθε μερική προϋπόθεση υπολογισμένα στοιχεία ή μια κατάλληλη εξωτερική επιβεβαίωση απόδειξης",
+    "translation_of": "partial-conditions-proof-nl-le"
+  },
+  {
+    "name": "partial-conditions-proof-pl-le",
+    "files": [
+      "partial-conditions-proof-pl.le"
+    ],
+    "description": "Karta zniżkowa przyjmuje dla każdego warunku częściowego obliczone dane lub pasujące zewnętrzne potwierdzenie dowodu",
+    "translation_of": "partial-conditions-proof-nl-le"
   },
   {
     "name": "research-snapshot-odrl",
-    "files": ["research-snapshot-odrl.ttl"],
+    "files": [
+      "research-snapshot-odrl.ttl"
+    ],
     "output": "ttl",
     "odrl": true,
     "description": "An ODRL snapshot in Turtle checks a compound constraint over DPV purpose and data categories and looks for request-local duty evidence"
   },
   {
     "name": "research-access-odrl",
-    "files": ["research-access-odrl.ttl"],
+    "files": [
+      "research-access-odrl.ttl"
+    ],
     "output": "ttl",
     "odrl": true,
     "owl2rl": true,
@@ -908,7 +1346,9 @@
   },
   {
     "name": "research-portal-odrl",
-    "files": ["research-portal-odrl.ttl"],
+    "files": [
+      "research-portal-odrl.ttl"
+    ],
     "output": "ttl",
     "odrl": true,
     "owl2rl": true,
@@ -916,7 +1356,9 @@
   },
   {
     "name": "package-holiday-odrl",
-    "files": ["package-holiday-odrl.ttl"],
+    "files": [
+      "package-holiday-odrl.ttl"
+    ],
     "output": "ttl",
     "odrl": true,
     "shacl": true,
@@ -924,7 +1366,10 @@
   },
   {
     "name": "research-requests-odrl",
-    "files": ["research-requests-odrl.ttl", "data/research-requests-odrl.jelly"],
+    "files": [
+      "research-requests-odrl.ttl",
+      "data/research-requests-odrl.jelly"
+    ],
     "output": "ttl",
     "odrl": true,
     "stream_messages": true,
@@ -932,14 +1377,18 @@
   },
   {
     "name": "people-owl2rl",
-    "files": ["people-owl2rl.ttl"],
+    "files": [
+      "people-owl2rl.ttl"
+    ],
     "output": "ttl",
     "owl2rl": true,
     "description": "OWL 2 RL includes RDFS class and property rules to infer people's types and a broader contact relation"
   },
   {
     "name": "family-owl2rl",
-    "files": ["family-owl2rl.ttl"],
+    "files": [
+      "family-owl2rl.ttl"
+    ],
     "output": "ttl",
     "owl2rl": true,
     "description": "OWL 2 RL chains infer grandparents and functional properties expose a sameAs/differentFrom conflict"
@@ -973,7 +1422,9 @@
   },
   {
     "name": "local-units-qudt",
-    "files": ["local-units-qudt.ttl"],
+    "files": [
+      "local-units-qudt.ttl"
+    ],
     "output": "ttl",
     "qudt": true,
     "description": "Units added in the input: a local alias of a QUDT unit by owl:sameAs and a Réaumur scale QUDT lacks"
@@ -1008,938 +1459,1048 @@
   },
   {
     "name": "socrates-en-le",
-    "files": ["socrates-en.le"],
-    "description": "Class membership follows the subclass hierarchy in Logical English",
-    "legacy_name": "socrates-le"
+    "files": [
+      "socrates-en.le"
+    ],
+    "description": "Class membership follows the subclass hierarchy in Logical English"
   },
   {
     "name": "socrates-pl",
-    "files": ["socrates-pl.pl"],
+    "files": [
+      "socrates-pl.pl"
+    ],
     "description": "Class membership follows the subclass hierarchy in Prolog, with a goal check"
   },
   {
     "name": "fibonacci-pl",
-    "files": ["fibonacci-pl.pl"],
+    "files": [
+      "fibonacci-pl.pl"
+    ],
     "description": "A tabled Prolog predicate answers each Fibonacci call once and confirms Cassini's identity at 300"
   },
   {
     "name": "customer-vouchers-pl",
-    "files": ["customer-vouchers-pl.pl"],
+    "files": [
+      "customer-vouchers-pl.pl"
+    ],
     "description": "An aggregate, a negation and a fresh witness give each eligible customer a voucher of their own"
   },
   {
     "name": "critical-path-pl",
-    "files": ["critical-path-pl.pl"],
+    "files": [
+      "critical-path-pl.pl"
+    ],
     "description": "Tabled recursion over task dependencies finds a 23-day release schedule and its seven critical tasks"
   },
   {
     "name": "river-crossing-pl",
-    "files": ["river-crossing-pl.pl"],
+    "files": [
+      "river-crossing-pl.pl"
+    ],
     "description": "A search with a negation as its loop check finds both seven-crossing wolf, goat and cabbage plans"
   },
   {
     "name": "abstract-interpretation-pl",
-    "files": ["abstract-interpretation-pl.pl"],
+    "files": [
+      "abstract-interpretation-pl.pl"
+    ],
     "description": "A sign analysis, grown to a fixpoint by recursion, finds that a countdown program may divide by zero and a guarded one never does"
   },
   {
     "name": "access-control-policy-pl",
-    "files": ["access-control-policy-pl.pl"],
+    "files": [
+      "access-control-policy-pl.pl"
+    ],
     "description": "A request satisfies a policy whose all-of, any-of and none-of tests are decided by negation over helper predicates"
   },
   {
     "name": "aggregation-pl",
-    "files": ["aggregation-pl.pl"],
+    "files": [
+      "aggregation-pl.pl"
+    ],
     "description": "aggregate_all counts, sums and takes the minimum and maximum of player scores, where a repeated fact counts once and equal scores of different players count apart"
   },
   {
     "name": "agri-drought-relief-pl",
-    "files": ["agri-drought-relief-pl.pl"],
+    "files": [
+      "agri-drought-relief-pl.pl"
+    ],
     "description": "Three policy tests approve a farm's drought-relief application, which gets a fresh payment record and keeps its submitted status"
   },
   {
     "name": "animals-pl",
-    "files": ["animals-pl.pl"],
+    "files": [
+      "animals-pl.pl"
+    ],
     "description": "Two cats are inferred to be animals, and a call with no supporting fact fails, with a count and negation as failure"
   },
   {
     "name": "arithmetic-pl",
-    "files": ["arithmetic-pl.pl"],
+    "files": [
+      "arithmetic-pl.pl"
+    ],
     "description": "Exact integers and floats side by side give integer divisions, roundings, bit operations, extrema of a large integer and a float, and a trigonometric round trip"
   },
   {
     "name": "beam-deflection-pl",
-    "files": ["beam-deflection-pl.pl"],
+    "files": [
+      "beam-deflection-pl.pl"
+    ],
     "description": "A cantilever under an end load bends 3.90625 mm, within its 5 mm limit, by the formula F L^3 / (3 E I) in float arithmetic"
   },
   {
     "name": "braking-distance-pl",
-    "files": ["braking-distance-pl.pl"],
+    "files": [
+      "braking-distance-pl.pl"
+    ],
     "description": "Reaction plus braking distance compared with the available gap in four road scenarios, with float arithmetic"
   },
   {
     "name": "buck-converter-design-pl",
-    "files": ["buck-converter-design-pl.pl"],
+    "files": [
+      "buck-converter-design-pl.pl"
+    ],
     "description": "Duty cycle, current ripple and voltage ripple of an ideal buck converter computed with floats and checked against design limits"
   },
   {
     "name": "canary-release-pl",
-    "files": ["canary-release-pl.pl"],
+    "files": [
+      "canary-release-pl.pl"
+    ],
     "description": "A canary release whose 1.5 percent error rate exceeds its budget is rolled back while its latency passes, with float arithmetic and comparisons"
   },
   {
     "name": "catalan-convolution-pl",
-    "files": ["catalan-convolution-pl.pl"],
+    "files": [
+      "catalan-convolution-pl.pl"
+    ],
     "description": "A tabled convolution computes Catalan numbers exactly, counting the triangulations of a 14-gon and the parenthesizations of 13 factors"
   },
   {
     "name": "competitive-enzyme-kinetics-pl",
-    "files": ["competitive-enzyme-kinetics-pl.pl"],
+    "files": [
+      "competitive-enzyme-kinetics-pl.pl"
+    ],
     "description": "Michaelis-Menten rates with and without a competitive inhibitor show a significant decrease of 3/7, with float arithmetic"
   },
   {
     "name": "continued-fraction-sqrt2-pl",
-    "files": ["continued-fraction-sqrt2-pl.pl"],
+    "files": [
+      "continued-fraction-sqrt2-pl.pl"
+    ],
     "description": "Tabled recursion computes the convergents of the square root of two as exact fractions and checks Pell's equation at every index up to 15"
   },
   {
     "name": "dairy-energy-balance-pl",
-    "files": ["dairy-energy-balance-pl.pl"],
+    "files": [
+      "dairy-energy-balance-pl.pl"
+    ],
     "description": "Chained float rules compare four cows' feed energy with their needs and classify each balance as negative, near or positive"
   },
   {
     "name": "data-quality-audit-pl",
-    "files": ["data-quality-audit-pl.pl"],
+    "files": [
+      "data-quality-audit-pl.pl"
+    ],
     "description": "Seven problems in a batch of customer and order records, found with =.., negation over the completed batch, the standard order and a count"
   },
   {
     "name": "declarative-fault-localization-pl",
-    "files": ["declarative-fault-localization-pl.pl"],
+    "files": [
+      "declarative-fault-localization-pl.pl"
+    ],
     "description": "Calling a faulty list-maximum rule on shorter lists localizes its fault to one recursive clause, and the corrected rule agrees with an aggregate maximum"
   },
   {
     "name": "drone-corridor-planner-pl",
-    "files": ["drone-corridor-planner-pl.pl"],
+    "files": [
+      "drone-corridor-planner-pl.pl"
+    ],
     "description": "Tabled recursion over battery and permit states lists the 17 drone routes from Gent to Oostende, within seven actions, that meet a belief and cost threshold"
   },
   {
     "name": "electrical-rc-filter-pl",
-    "files": ["electrical-rc-filter-pl.pl"],
+    "files": [
+      "electrical-rc-filter-pl.pl"
+    ],
     "description": "The time constant and cutoff frequency of a resistor-capacitor low-pass filter, computed with floats and pi and rounded to eight decimals"
   },
   {
     "name": "examiners-pl",
-    "files": ["examiners-pl.pl"],
+    "files": [
+      "examiners-pl.pl"
+    ],
     "description": "Negation finds a course's one examiner and a count confirms it, with a fresh examiner introduced only when no known one satisfies the rule"
   },
   {
     "name": "explainable-ev-depot-configuration-pl",
-    "files": ["explainable-ev-depot-configuration-pl.pl"],
+    "files": [
+      "explainable-ev-depot-configuration-pl.pl"
+    ],
     "description": "Blockers explain why three electric-vehicle chargers do not fit a depot, and the cheapest compatible one is recommended with an aggregate minimum"
   },
   {
     "name": "fft8-numeric-pl",
-    "files": ["fft8-numeric-pl.pl"],
+    "files": [
+      "fft8-numeric-pl.pl"
+    ],
     "description": "A radix-2 fast Fourier transform, as tabled rules over complex terms, turns eight samples into eight frequency components"
   },
   {
     "name": "flute-puzzle-pl",
-    "files": ["flute-puzzle-pl.pl"],
+    "files": [
+      "flute-puzzle-pl.pl"
+    ],
     "description": "Generating distinct assignments of occupations and instruments and testing them against the clues shows that Sandy plays the flute"
   },
   {
     "name": "friends-pl",
-    "files": ["friends-pl.pl"],
+    "files": [
+      "friends-pl.pl"
+    ],
     "description": "Milo is a friend because he likes Luna, a cat, and the relation is not mutual"
   },
   {
     "name": "grammar-pl",
-    "files": ["grammar-pl.pl"],
+    "files": [
+      "grammar-pl.pl"
+    ],
     "description": "List patterns that consume one word each parse open and close commands, return the words left over and reject incomplete commands"
   },
   {
     "name": "hamiltonian-path-pl",
-    "files": ["hamiltonian-path-pl.pl"],
+    "files": [
+      "hamiltonian-path-pl.pl"
+    ],
     "description": "A finite rule, a tabled list helper and aggregate_all count the 120 directed Hamiltonian paths of a six-vertex graph"
   },
   {
     "name": "heat-loss-pl",
-    "files": ["heat-loss-pl.pl"],
+    "files": [
+      "heat-loss-pl.pl"
+    ],
     "description": "A wall's thermal resistance and its 1200 W conductive heat loss, above a 1000 W limit, with float arithmetic"
   },
   {
     "name": "ideal-gas-law-pl",
-    "files": ["ideal-gas-law-pl.pl"],
+    "files": [
+      "ideal-gas-law-pl.pl"
+    ],
     "description": "Float arithmetic gives a gas cell's pressure from the ideal gas law and finds it inside a tolerance band around one atmosphere"
   },
   {
     "name": "integer-partitions-pl",
-    "files": ["integer-partitions-pl.pl"],
+    "files": [
+      "integer-partitions-pl.pl"
+    ],
     "description": "A tabled recurrence on the largest part counts partitions exactly, p(12) = 77 and p(15) = 176, and an aggregate sums p(1) to p(8)"
   },
   {
     "name": "intuitionistic-logic-kripke-pl",
-    "files": ["intuitionistic-logic-kripke-pl.pl"],
+    "files": [
+      "intuitionistic-logic-kripke-pl.pl"
+    ],
     "description": "The formulas a Kripke model forces at its root, decided by folding Boolean values over every later world instead of recursive negation"
   },
   {
     "name": "job-shop-scheduling-pl",
-    "files": ["job-shop-scheduling-pl.pl"],
+    "files": [
+      "job-shop-scheduling-pl.pl"
+    ],
     "description": "Three jobs on a mill and a lathe have a minimum makespan of 9, reached by 11 of their 35 feasible schedules with start times up to 6"
   },
   {
     "name": "lagrange-cosets-pl",
-    "files": ["lagrange-cosets-pl.pl"],
+    "files": [
+      "lagrange-cosets-pl.pl"
+    ],
     "description": "The three left cosets of a two-element subgroup of S3 confirm Lagrange's identity 6 = 2 × 3 with counts and show the subgroup is not normal"
   },
   {
     "name": "law-of-cosines-pl",
-    "files": ["law-of-cosines-pl.pl"],
+    "files": [
+      "law-of-cosines-pl.pl"
+    ],
     "description": "The law of cosines gives the third side of six triangles from two sides and the included angle, with floats, cos and sqrt"
   },
   {
     "name": "linear-logic-resources-pl",
-    "files": ["linear-logic-resources-pl.pl"],
+    "files": [
+      "linear-logic-resources-pl.pl"
+    ],
     "description": "A bread-making plan consumes tokens from a state list, and spending one coin twice is rejected, with tabled list predicates and negation"
   },
   {
     "name": "list-collection-pl",
-    "files": ["list-collection-pl.pl"],
+    "files": [
+      "list-collection-pl.pl"
+    ],
     "description": "aggregate_all(list(...)) collects each order's items into a pick list, keeping distinct lines apart and giving an order without lines the empty list"
   },
   {
     "name": "manufacturing-quality-control-pl",
-    "files": ["manufacturing-quality-control-pl.pl"],
+    "files": [
+      "manufacturing-quality-control-pl.pl"
+    ],
     "description": "Process capability indexes from summary statistics show that line 7 needs adjustment and line 8 is capable"
   },
   {
     "name": "matrix-multiplication-pl",
-    "files": ["matrix-multiplication-pl.pl"],
+    "files": [
+      "matrix-multiplication-pl.pl"
+    ],
     "description": "Two 2-by-2 matrices multiplied in both orders with exact integers give the commutator m(6, 0, 0, -6)"
   },
   {
     "name": "modal-logic-kripke-pl",
-    "files": ["modal-logic-kripke-pl.pl"],
+    "files": [
+      "modal-logic-kripke-pl.pl"
+    ],
     "description": "Box and diamond formulas are evaluated over a four-world Kripke model by folding the values at the accessible worlds"
   },
   {
     "name": "modular-exponentiation-pl",
-    "files": ["modular-exponentiation-pl.pl"],
+    "files": [
+      "modular-exponentiation-pl.pl"
+    ],
     "description": "Repeated squaring with exact integers computes large powers modulo an integer, and the composite 561 passes Fermat's test for base 7"
   },
   {
     "name": "negation-pl",
-    "files": ["negation-pl.pl"],
+    "files": [
+      "negation-pl.pl"
+    ],
     "description": "Negation as failure selects the players with no recorded need for rest, decided after the rule it negates whatever the order in the file"
   },
   {
     "name": "network-sla-pl",
-    "files": ["network-sla-pl.pl"],
+    "files": [
+      "network-sla-pl.pl"
+    ],
     "description": "A tabled list recursion totals a path's link delays and finds its 47 ms latency below a strict 50 ms limit"
   },
   {
     "name": "newton-raphson-pl",
-    "files": ["newton-raphson-pl.pl"],
+    "files": [
+      "newton-raphson-pl.pl"
+    ],
     "description": "Tabled recursion over floats approximates the square root of two, e and pi by Newton-Raphson iteration"
   },
   {
     "name": "nilakantha-pi-pl",
-    "files": ["nilakantha-pi-pl.pl"],
+    "files": [
+      "nilakantha-pi-pl.pl"
+    ],
     "description": "A tabled recursion with an accumulator and a sign sums the Nilakantha series for pi, each approximation within the next correction"
   },
   {
     "name": "observability-log-correlation-pl",
-    "files": ["observability-log-correlation-pl.pl"],
+    "files": [
+      "observability-log-correlation-pl.pl"
+    ],
     "description": "Service-log lines parsed over character codes raise one alert where a failed login and a denied payment share user, IP address and trace"
   },
   {
     "name": "orbital-transfer-design-pl",
-    "files": ["orbital-transfer-design-pl.pl"],
+    "files": [
+      "orbital-transfer-design-pl.pl"
+    ],
     "description": "A Hohmann transfer from Earth to Mars needs about 5.59 km/s and takes about 259 days, computed with floats"
   },
   {
     "name": "padovan-pl",
-    "files": ["padovan-pl.pl"],
+    "files": [
+      "padovan-pl.pl"
+    ],
     "description": "A tabled accumulator computes Padovan numbers exactly up to the 35-digit P(283), and their ratios approach the plastic constant"
   },
   {
     "name": "paths-pl",
-    "files": ["paths-pl.pl"],
+    "files": [
+      "paths-pl.pl"
+    ],
     "description": "A recursive rule restricted to a final link to Ada finds who reaches her in a three-person cycle, without concluding that Ada reaches herself"
   },
   {
     "name": "pendulum-period-pl",
-    "files": ["pendulum-period-pl.pl"],
+    "files": [
+      "pendulum-period-pl.pl"
+    ],
     "description": "The small-angle period of a one-meter pendulum, within tolerance of two seconds, computed with a real power"
   },
   {
     "name": "pointer-analysis-pl",
-    "files": ["pointer-analysis-pl.pl"],
+    "files": [
+      "pointer-analysis-pl.pl"
+    ],
     "description": "Inclusion rules run to a fixpoint find which objects each pointer may reach through copies, a store and a load"
   },
   {
     "name": "quadratic-formula-pl",
-    "files": ["quadratic-formula-pl.pl"],
+    "files": [
+      "quadratic-formula-pl.pl"
+    ],
     "description": "The quadratic formula finds the real roots of two equations, and a goal check substitutes each root back into its equation"
   },
   {
     "name": "radioactive-decay-pl",
-    "files": ["radioactive-decay-pl.pl"],
+    "files": [
+      "radioactive-decay-pl.pl"
+    ],
     "description": "A sample at 80 becquerels keeps 20.0 after two half-lives, with float arithmetic and a power"
   },
   {
     "name": "rdf-pl",
-    "files": ["rdf-pl.pl"],
+    "files": [
+      "rdf-pl.pl"
+    ],
     "description": "Socrates is of type Mortal by a subclass rule over RDF-shaped triples with full IRIs"
   },
   {
     "name": "sbom-vulnerability-response-pl",
-    "files": ["sbom-vulnerability-response-pl.pl"],
+    "files": [
+      "sbom-vulnerability-response-pl.pl"
+    ],
     "description": "Unwaived vulnerabilities on its dependency paths block a deployment, and the cheapest upgrade plan that fixes them is a platform rollup at cost 4"
   },
   {
     "name": "shoelace-polygon-area-pl",
-    "files": ["shoelace-polygon-area-pl.pl"],
+    "files": [
+      "shoelace-polygon-area-pl.pl"
+    ],
     "description": "The shoelace formula, with tabled recursion over a list of points, gives a six-sided polygon's oriented area of 7.5"
   },
   {
     "name": "spacecraft-battery-diagnosis-pl",
-    "files": ["spacecraft-battery-diagnosis-pl.pl"],
+    "files": [
+      "spacecraft-battery-diagnosis-pl.pl"
+    ],
     "description": "Battery telemetry over its limits combines into a thermal runaway precursor and, with a redundant sensor, an isolate-and-cool recommendation"
   },
   {
     "name": "statistics-summary-pl",
-    "files": ["statistics-summary-pl.pl"],
+    "files": [
+      "statistics-summary-pl.pl"
+    ],
     "description": "Tabled folds over a list of eight observations give their count, mean, population variance and standard deviation"
   },
   {
     "name": "stirling-bell-numbers-pl",
-    "files": ["stirling-bell-numbers-pl.pl"],
+    "files": [
+      "stirling-bell-numbers-pl.pl"
+    ],
     "description": "Tabled recurrences with exact integers give Stirling numbers by inclusion-exclusion and Bell numbers by the binomial recurrence"
   },
   {
     "name": "term-structure-pl",
-    "files": ["term-structure-pl.pl"],
+    "files": [
+      "term-structure-pl.pl"
+    ],
     "description": "Records are checked against a schema by taking them apart with =.., and each accepted one gets a receipt"
   },
   {
     "name": "text-processing-pl",
-    "files": ["text-processing-pl.pl"],
+    "files": [
+      "text-processing-pl.pl"
+    ],
     "description": "Code lists build the name sensor_0042, read 42 and a 21-digit number exactly, and count an emoji as one code point"
   },
   {
     "name": "totient-summatory-pl",
-    "files": ["totient-summatory-pl.pl"],
+    "files": [
+      "totient-summatory-pl.pl"
+    ],
     "description": "Euler's totient by Euclid's algorithm and a count, and the sum of the totients through 30, 278, with exact integers"
   },
   {
     "name": "values-pl",
-    "files": ["values-pl.pl"],
+    "files": [
+      "values-pl.pl"
+    ],
     "description": "The record that holds the string \"42\" is selected rather than the atom or the integer, alongside every record and a label with an IRI"
   },
   {
     "name": "vector-similarity-pl",
-    "files": ["vector-similarity-pl.pl"],
+    "files": [
+      "vector-similarity-pl.pl"
+    ],
     "description": "The dot product, lengths and cosine similarity of two vectors, computed with tabled list folds"
   },
   {
     "name": "weighted-interval-scheduling-pl",
-    "files": ["weighted-interval-scheduling-pl.pl"],
+    "files": [
+      "weighted-interval-scheduling-pl.pl"
+    ],
     "description": "Tabled dynamic programming chooses intervals 1, 4 and 8, the nonoverlapping schedule of greatest total value 13"
   },
   {
     "name": "wind-turbine-pl",
-    "files": ["wind-turbine-pl.pl"],
+    "files": [
+      "wind-turbine-pl.pl"
+    ],
     "description": "Four rules give each wind turbine its reasons for maintenance, all four for t456 and none for t123"
   },
   {
     "name": "family-tree-pl",
-    "files": ["family-tree-pl.pl"],
+    "files": [
+      "family-tree-pl.pl"
+    ],
     "description": "Disjunction, a negated conjunction, forall, findall, bagof and setof ask a family tree about relatives, daughters, grandchildren and children"
   },
   {
     "name": "expression-grammar-pl",
-    "files": ["expression-grammar-pl.pl"],
+    "files": [
+      "expression-grammar-pl.pl"
+    ],
     "description": "Grammar rules read arithmetic written as text and compute its value, with phrase and the atom library"
   },
   {
     "name": "five-queens-pl",
-    "files": ["five-queens-pl.pl"],
+    "files": [
+      "five-queens-pl.pl"
+    ],
     "description": "The library's numlist, permutation and nth1 with forall place five queens in all ten ways"
   },
   {
     "name": "anagram-groups-pl",
-    "files": ["anagram-groups-pl.pl"],
+    "files": [
+      "anagram-groups-pl.pl"
+    ],
     "description": "Sorted letters as a key and setof group the words that are anagrams of one another"
   },
   {
     "name": "registration-badges-en-le",
-    "files": ["registration-badges-en.le"],
-    "description": "A rule gives each registered visitor an explicit badge witness built from their name",
-    "legacy_name": "registration-badges-le"
-  },
-  {
-    "name": "beetle-en-le",
-    "files": ["beetle-en.le"],
-    "description": "A car is green or blue, and proof by cases shows that the beetle is beautiful",
-    "legacy_name": "beetle-le"
+    "files": [
+      "registration-badges-en.le"
+    ],
+    "description": "A rule gives each registered visitor an explicit badge witness built from their name"
   },
   {
     "name": "beetle6-en-le",
-    "files": ["beetle6-en.le"],
-    "description": "Ruling out beautiful cars eliminates blue and pretty in succession, so the beetle must be green and nice",
-    "legacy_name": "beetle6-le"
+    "files": [
+      "beetle6-en.le"
+    ],
+    "description": "Ruling out beautiful cars eliminates blue and pretty in succession, so the beetle must be green and nice"
   },
   {
     "name": "beetle12-en-le",
-    "files": ["beetle12-en.le"],
-    "description": "Recursive proof by cases covers blue and all eight leaves of the green branch to show that the beetle is beautiful",
-    "legacy_name": "beetle12-le"
+    "files": [
+      "beetle12-en.le"
+    ],
+    "description": "Recursive proof by cases covers blue and all eight leaves of the green branch to show that the beetle is beautiful"
   },
   {
     "name": "museum-routes-en-le",
-    "files": ["museum-routes-en.le"],
-    "description": "Nested route alternatives in rule conclusions guarantee that a day-pass holder can reach the exhibit when every branch ends at an open door",
-    "legacy_name": "museum-routes-le"
+    "files": [
+      "museum-routes-en.le"
+    ],
+    "description": "Nested route alternatives in rule conclusions guarantee that a day-pass holder can reach the exhibit when every branch ends at an open door"
   },
   {
     "name": "squares",
     "description": "A forward rule computes exact squares of three supplied integers"
   },
   {
-    "name": "breach-notification-en-le",
-    "files": ["breach-notification-en.le"],
-    "description": "GDPR Articles 33 and 34 decide which of four breaches need notices, and who breaches which article",
-    "legacy_name": "breach-notification-le"
-  },
-  {
-    "name": "data-transfers-en-le",
-    "files": ["data-transfers-en.le"],
-    "description": "GDPR Chapter V allows transfers on adequacy, assessed clauses or explicit consent, and finds a prohibited, a pending and an unfounded one",
-    "legacy_name": "data-transfers-le"
-  },
-  {
-    "name": "right-to-erasure-en-le",
-    "files": ["right-to-erasure-en.le"],
-    "description": "GDPR Article 17 erases on request unless a retention period or a litigation hold applies, and Article 19 tells the recipients",
-    "legacy_name": "right-to-erasure-le"
-  },
-  {
-    "name": "evolvable-trust-en-le",
-    "files": ["evolvable-trust-en.le"],
-    "description": "Each data request of a growing music-streaming relationship is justified just in time under its own GDPR legal basis, while the same requests on the first visit are refused",
-    "legacy_name": "evolvable-trust-le"
-  },
-  {
     "name": "shortest-path-en-le",
-    "files": ["shortest-path-en.le"],
-    "description": "Recursive routes over lists, bounded in length, keep both cheapest routes through a graph containing a cycle",
-    "legacy_name": "shortest-path-le"
+    "files": [
+      "shortest-path-en.le"
+    ],
+    "description": "Recursive routes over lists, bounded in length, keep both cheapest routes through a graph containing a cycle"
   },
   {
     "name": "river-crossing-en-le",
-    "files": ["river-crossing-en.le"],
-    "description": "States as lists and a safety rule find both seven-crossing wolf, goat and cabbage plans",
-    "legacy_name": "river-crossing-le"
-  },
-  {
-    "name": "dining-philosophers-en-le",
-    "files": ["dining-philosophers-en.le"],
-    "description": "Three chopstick schedules replay to completion, circular deadlock or a state that can continue",
-    "legacy_name": "dining-philosophers-le"
+    "files": [
+      "river-crossing-en.le"
+    ],
+    "description": "States as lists and a safety rule find both seven-crossing wolf, goat and cabbage plans"
   },
   {
     "name": "british-citizenship-en-le",
-    "files": ["british-citizenship-en.le"],
-    "description": "Section 1 of the British Nationality Act 1981 grants citizenship by birth to a citizen or settled parent, or to a foundling unless the contrary is shown",
-    "legacy_name": "british-citizenship-le"
-  },
-  {
-    "name": "library-fines-en-le",
-    "files": ["library-fines-en.le"],
-    "description": "Late fees and replacement costs are summed, counted and maximized per member, charging a damaged and lost loan once",
-    "legacy_name": "library-fines-le"
-  },
-  {
-    "name": "election-tally-en-le",
-    "files": ["election-tally-en.le"],
-    "description": "Each eligible voter's first ballot counts, spoiled votes are excluded and a tie gives two winners",
-    "legacy_name": "election-tally-le"
+    "files": [
+      "british-citizenship-en.le"
+    ],
+    "description": "Section 1 of the British Nationality Act 1981 grants citizenship by birth to a citizen or settled parent, or to a foundling unless the contrary is shown"
   },
   {
     "name": "three-out-of-five-en-le",
-    "files": ["three-out-of-five-en.le"],
-    "description": "A checklist qualifies submissions that meet at least three of its five criteria and ignores extra criteria in the record",
-    "legacy_name": "three-out-of-five-le"
+    "files": [
+      "three-out-of-five-en.le"
+    ],
+    "description": "A checklist qualifies submissions that meet at least three of its five criteria and ignores extra criteria in the record"
   },
   {
     "name": "consumer-withdrawal-en-le",
-    "files": ["consumer-withdrawal-en.le"],
-    "description": "The EU Consumer Rights Directive dates seven withdrawal periods, excludes personalised, unsealed and performed orders, and sets refunds and their deadlines",
-    "legacy_name": "consumer-withdrawal-le"
-  },
-  {
-    "name": "intestate-succession-en-le",
-    "files": ["intestate-succession-en.le"],
-    "description": "French intestate succession divides two estates by branch through represented, renouncing and unworthy heirs, gives the spouse a usufruct or a quarter, and checks that every share adds up",
-    "legacy_name": "intestate-succession-le"
-  },
-  {
-    "name": "blood-groups-en-le",
-    "files": ["blood-groups-en.le"],
-    "description": "ABO blood groups give each person's possible genotypes and a child's possible types, and exclude the men who cannot be a child's father",
-    "legacy_name": "blood-groups-le"
+    "files": [
+      "consumer-withdrawal-en.le"
+    ],
+    "description": "The EU Consumer Rights Directive dates seven withdrawal periods, excludes personalised, unsealed and performed orders, and sets refunds and their deadlines"
   },
   {
     "name": "molar-mass-en-le",
-    "files": ["molar-mass-en.le"],
-    "description": "Molar masses summed exactly from atomic weights, each element's share per mille, and the heaviest and lighter compounds",
-    "legacy_name": "molar-mass-le"
+    "files": [
+      "molar-mass-en.le"
+    ],
+    "description": "Molar masses summed exactly from atomic weights, each element's share per mille, and the heaviest and lighter compounds"
   },
   {
     "name": "molar-mass-nl-le",
-    "files": ["molar-mass-nl.le"],
+    "files": [
+      "molar-mass-nl.le"
+    ],
     "description": "Molaire massa’s exact opgeteld uit atoommassa’s, het aandeel van elk element in promille, en de zwaarste en lichtere verbindingen",
-    "legacy_name": "molaire-massa-le",
     "translation_of": "molar-mass-en-le"
   },
   {
-    "name": "field-nitrogen-balance-en-le",
-    "files": ["field-nitrogen-balance-en.le"],
-    "description": "Four fields get nitrogen budgets and tolerance-band verdicts, with a higher loss fraction giving the sandy field the largest modeled leaching index",
-    "legacy_name": "field-nitrogen-balance-le"
-  },
-  {
-    "name": "critical-path-en-le",
-    "files": ["critical-path-en.le"],
-    "description": "The critical path of a house build: earliest and latest starts through a maximum and a minimum, slack and critical tasks",
-    "legacy_name": "critical-path-le"
-  },
-  {
     "name": "euclid-en-le",
-    "files": ["euclid-en.le"],
-    "description": "Euclid's algorithm gives greatest common divisors and least common multiples, finds coprime pairs and reduces fractions",
-    "legacy_name": "euclid-le"
+    "files": [
+      "euclid-en.le"
+    ],
+    "description": "Euclid's algorithm gives greatest common divisors and least common multiples, finds coprime pairs and reduces fractions"
   },
   {
     "name": "euclid-nl-le",
-    "files": ["euclid-nl.le"],
+    "files": [
+      "euclid-nl.le"
+    ],
     "description": "Het algoritme van Euclides geeft grootste gemene delers en kleinste gemene veelvouden, vindt relatief priemparen en vereenvoudigt breuken",
-    "legacy_name": "euclides-le",
     "translation_of": "euclid-en-le"
   },
   {
     "name": "train-network-nl-le",
-    "files": ["train-network-nl.le"],
-    "description": "Steden die treinen rond cycli bereiken, met een recursieve regel die zichzelf eerst aanroept",
-    "legacy_name": "trein-netwerk-le"
-  },
-  {
-    "name": "gaussian-integers-en-le",
-    "files": ["gaussian-integers-en.le"],
-    "description": "Euclid's algorithm in the complex plane finds Gaussian greatest common divisors with Bézout coefficients and splits 1009 and 2029 into sums of two squares",
-    "legacy_name": "gaussian-integers-le"
-  },
-  {
-    "name": "fundamental-theorem-of-algebra-en-le",
-    "files": ["fundamental-theorem-of-algebra-en.le"],
-    "description": "Exact synthetic division counts roots with multiplicity, and Newton's method finds four floating-point approximations for x⁴ + 0.5",
-    "legacy_name": "fundamental-theorem-of-algebra-le"
-  },
-  {
-    "name": "fundamental-theorem-of-arithmetic-en-le",
-    "files": ["fundamental-theorem-of-arithmetic-en.le"],
-    "description": "Trial division finds prime powers, reconstructs the original integer and counts its positive divisors, including for 3⁴⁰",
-    "legacy_name": "fundamental-theorem-of-arithmetic-le"
-  },
-  {
-    "name": "temporal-policy-conflicts-en-le",
-    "files": ["temporal-policy-conflicts-en.le"],
-    "description": "Date windows, recurring access and coupled duration bounds give conflict, unknown and compatible verdicts for a manuscript negotiation",
-    "legacy_name": "temporal-policy-conflicts-le"
+    "files": [
+      "train-network-nl.le"
+    ],
+    "description": "Steden die treinen rond cycli bereiken, met een recursieve regel die zichzelf eerst aanroept"
   },
   {
     "name": "research-evidence-en-le",
-    "files": ["research-evidence-en.le"],
-    "description": "Dated study reports and a correction change the assessment of a cool-roof hypothesis while preserving what each earlier review could conclude",
-    "legacy_name": "research-evidence-le"
-  },
-  {
-    "name": "exoplanet-validation-en-le",
-    "files": ["exoplanet-validation-en.le"],
-    "description": "Four screening models compare fictional transit candidates and show how occurrence rates, false positives and stricter thresholds change verdicts",
-    "legacy_name": "exoplanet-validation-le"
+    "files": [
+      "research-evidence-en.le"
+    ],
+    "description": "Dated study reports and a correction change the assessment of a cool-roof hypothesis while preserving what each earlier review could conclude"
   },
   {
     "name": "gray-code-counter-en-le",
-    "files": ["gray-code-counter-en.le"],
-    "description": "A three-bit circuit traces a Gray code cycle, checks one-bit transitions and holds its state on low clock signals",
-    "legacy_name": "gray-code-counter-le"
+    "files": [
+      "gray-code-counter-en.le"
+    ],
+    "description": "A three-bit circuit traces a Gray code cycle, checks one-bit transitions and holds its state on low clock signals"
   },
   {
     "name": "gray-code-counter-nl-le",
-    "files": ["gray-code-counter-nl.le"],
+    "files": [
+      "gray-code-counter-nl.le"
+    ],
     "description": "Een drie-bits schakeling doorloopt een Gray-codecyclus, controleert overgangen van één bit en houdt haar toestand vast bij een laag kloksignaal",
-    "legacy_name": "gray-code-teller-le",
     "translation_of": "gray-code-counter-en-le"
   },
   {
-    "name": "pythagoras-en-le",
-    "files": ["pythagoras-en.le"],
-    "description": "The Pythagorean theorem sorts triangles into right-angled, acute and obtuse, finds whole hypotenuses, and generates and counts primitive triples with Euclid's formula",
-    "legacy_name": "pythagoras-le"
-  },
-  {
     "name": "heron-theorem-en-le",
-    "files": ["heron-theorem-en.le"],
-    "description": "Heron's formula computes areas from side lengths, distinguishes flat and invalid triples and checks a squared-area identity exactly",
-    "legacy_name": "heron-theorem-le"
+    "files": [
+      "heron-theorem-en.le"
+    ],
+    "description": "Heron's formula computes areas from side lengths, distinguishes flat and invalid triples and checks a squared-area identity exactly"
   },
   {
     "name": "eulerian-circuit-en-le",
-    "files": ["eulerian-circuit-en.le"],
-    "description": "Reachability and even degrees decide which of three graphs has an Eulerian circuit",
-    "legacy_name": "eulerian-circuit-le"
+    "files": [
+      "eulerian-circuit-en.le"
+    ],
+    "description": "Reachability and even degrees decide which of three graphs has an Eulerian circuit"
   },
   {
     "name": "reachable-number-en-le",
-    "files": ["reachable-number-en.le"],
+    "files": [
+      "reachable-number-en.le"
+    ],
     "tabling": true,
-    "description": "A rule that asks for any reachable number before adding one ends with --tabling, once the ground question is answered",
-    "legacy_name": "reachable-number-le"
+    "description": "A rule that asks for any reachable number before adding one ends with --tabling, once the ground question is answered"
   },
   {
     "name": "sliding-window-repair-en-le",
-    "files": ["sliding-window-repair-en.le"],
-    "description": "Three-message windows track entry and expiry, retain a priority tie as unresolved and resolve a later conflict",
-    "legacy_name": "sliding-window-repair-le"
+    "files": [
+      "sliding-window-repair-en.le"
+    ],
+    "description": "Three-message windows track entry and expiry, retain a priority tie as unresolved and resolve a later conflict"
   },
   {
     "name": "ontology-questions-en-le",
-    "files": ["ontology-questions-en.le", "data/ontology-questions-en.ttl"],
-    "description": "Class and property declarations in RDF generate structured competency questions and expected answer shapes",
-    "legacy_name": "ontology-questions-le"
+    "files": [
+      "ontology-questions-en.le",
+      "data/ontology-questions-en.ttl"
+    ],
+    "description": "Class and property declarations in RDF generate structured competency questions and expected answer shapes"
   },
   {
     "name": "markov-chain-en-le",
-    "files": ["markov-chain-en.le"],
-    "description": "Three-state probability weights evolve exactly over three steps after the transition rows pass validation",
-    "legacy_name": "markov-chain-le"
+    "files": [
+      "markov-chain-en.le"
+    ],
+    "description": "Three-state probability weights evolve exactly over three steps after the transition rows pass validation"
   },
   {
     "name": "beam-bending-en-le",
-    "files": ["beam-bending-en.le"],
-    "description": "Four illustrative beams compare bending stresses with a limit using exact cross-multiplication",
-    "legacy_name": "beam-bending-le"
+    "files": [
+      "beam-bending-en.le"
+    ],
+    "description": "Four illustrative beams compare bending stresses with a limit using exact cross-multiplication"
   },
   {
     "name": "beam-bending-nl-le",
-    "files": ["beam-bending-nl.le"],
+    "files": [
+      "beam-bending-nl.le"
+    ],
     "description": "Vier illustratieve balken vergelijken hun buigspanning exact met een grens door kruiselings te vermenigvuldigen",
-    "translation_of": "beam-bending-en-le",
-    "legacy_name": "balkbuiging-le"
-  },
-  {
-    "name": "boolean-minimization-en-le",
-    "files": ["boolean-minimization-en.le"],
-    "description": "Prime implicants cover a four-input truth table with two minimum covers and a canonical first answer",
-    "legacy_name": "boolean-minimization-le"
+    "translation_of": "beam-bending-en-le"
   },
   {
     "name": "diamond-property-en-le",
-    "files": ["diamond-property-en.le"],
-    "description": "Three finite relations check one-step joins before and after reflexive closure",
-    "legacy_name": "diamond-property-le"
+    "files": [
+      "diamond-property-en.le"
+    ],
+    "description": "Three finite relations check one-step joins before and after reflexive closure"
   },
   {
     "name": "library-loans-en-le",
-    "files": ["library-loans-en.le", "data/library-loans-en.ttl"],
-    "description": "Logical English rules over a library's loans in RDF find the overdue loan and the member to remind, with RDF dates and names",
-    "legacy_name": "library-loans-le"
+    "files": [
+      "library-loans-en.le",
+      "data/library-loans-en.ttl"
+    ],
+    "description": "Logical English rules over a library's loans in RDF find the overdue loan and the member to remind, with RDF dates and names"
   },
   {
     "name": "named-graphs-en-le",
-    "files": ["named-graphs-en.le", "data/named-graphs-en.trig"],
-    "description": "Logical English reads the original and corrected walking scores with their TriG graph names attached",
-    "legacy_name": "named-graphs-le"
+    "files": [
+      "named-graphs-en.le",
+      "data/named-graphs-en.trig"
+    ],
+    "description": "Logical English reads the original and corrected walking scores with their TriG graph names attached"
   },
   {
     "name": "named-graphs-nl-le",
-    "files": ["named-graphs-nl.le", "data/named-graphs-nl.trig"],
+    "files": [
+      "named-graphs-nl.le",
+      "data/named-graphs-nl.trig"
+    ],
     "description": "Logisch Nederlands leest de oorspronkelijke en gecorrigeerde loopscore met hun graafnamen uit TriG",
-    "translation_of": "named-graphs-en-le",
-    "legacy_name": "benoemde-grafen-le"
+    "translation_of": "named-graphs-en-le"
   },
   {
     "name": "quoted-report-en-le",
-    "files": ["quoted-report-en.le", "data/quoted-report-en.n3"],
-    "description": "Logical English finds a claim inside a quoted report and reads the recorded score from the outer data",
-    "legacy_name": "quoted-report-le"
+    "files": [
+      "quoted-report-en.le",
+      "data/quoted-report-en.n3"
+    ],
+    "description": "Logical English finds a claim inside a quoted report and reads the recorded score from the outer data"
   },
   {
     "name": "quoted-report-nl-le",
-    "files": ["quoted-report-nl.le", "data/quoted-report-nl.n3"],
+    "files": [
+      "quoted-report-nl.le",
+      "data/quoted-report-nl.n3"
+    ],
     "description": "Logisch Nederlands zoekt een bewering binnen een geciteerd rapport en leest de geregistreerde loopscore uit de gegevens buiten het citaat",
-    "translation_of": "quoted-report-en-le",
-    "legacy_name": "geciteerd-rapport-le"
+    "translation_of": "quoted-report-en-le"
   },
   {
     "name": "nitrogen-dioxide-nl-le",
-    "files": ["nitrogen-dioxide-nl.le", "data/nitrogen-dioxide-nl.ttl"],
-    "description": "Uurwaarden van stikstofdioxide als SPARQL CDT-map met null voor een ontbrekend uur geven overschrijdingen van de uurgrenswaarde, de hoogste waarde en verklaarde en onverklaarde gaten",
-    "legacy_name": "stikstofdioxide-le"
+    "files": [
+      "nitrogen-dioxide-nl.le",
+      "data/nitrogen-dioxide-nl.ttl"
+    ],
+    "description": "Uurwaarden van stikstofdioxide als SPARQL CDT-map met null voor een ontbrekend uur geven overschrijdingen van de uurgrenswaarde, de hoogste waarde en verklaarde en onverklaarde gaten"
+  },
+  {
+    "name": "nitrogen-dioxide-en-le",
+    "files": [
+      "nitrogen-dioxide-en.le",
+      "data/nitrogen-dioxide-en.ttl"
+    ],
+    "description": "Hourly nitrogen dioxide values as a SPARQL CDT map with null for a missing hour give exceedances of the hourly limit value, the highest value and explained and unexplained gaps",
+    "translation_of": "nitrogen-dioxide-nl-le"
+  },
+  {
+    "name": "nitrogen-dioxide-pt-le",
+    "files": [
+      "nitrogen-dioxide-pt.le",
+      "data/nitrogen-dioxide-pt.ttl"
+    ],
+    "description": "Valores horários de dióxido de azoto como mapa SPARQL CDT com null para uma hora em falta dão as excedências do valor-limite horário, o valor mais alto e as falhas explicadas e não explicadas",
+    "translation_of": "nitrogen-dioxide-nl-le"
+  },
+  {
+    "name": "nitrogen-dioxide-es-le",
+    "files": [
+      "nitrogen-dioxide-es.le",
+      "data/nitrogen-dioxide-es.ttl"
+    ],
+    "description": "Valores horarios de dióxido de nitrógeno como mapa SPARQL CDT con null para una hora que falta dan las superaciones del valor límite horario, el valor más alto y los huecos explicados y sin explicar",
+    "translation_of": "nitrogen-dioxide-nl-le"
+  },
+  {
+    "name": "nitrogen-dioxide-fr-le",
+    "files": [
+      "nitrogen-dioxide-fr.le",
+      "data/nitrogen-dioxide-fr.ttl"
+    ],
+    "description": "Des valeurs horaires de dioxyde d’azote en map SPARQL CDT avec null pour une heure manquante donnent les dépassements de la valeur limite horaire, la valeur la plus élevée et les lacunes expliquées et inexpliquées",
+    "translation_of": "nitrogen-dioxide-nl-le"
+  },
+  {
+    "name": "nitrogen-dioxide-it-le",
+    "files": [
+      "nitrogen-dioxide-it.le",
+      "data/nitrogen-dioxide-it.ttl"
+    ],
+    "description": "Valori orari di biossido di azoto come mappa SPARQL CDT con null per un’ora mancante danno i superamenti del valore limite orario, il valore più alto e le lacune spiegate e non spiegate",
+    "translation_of": "nitrogen-dioxide-nl-le"
+  },
+  {
+    "name": "nitrogen-dioxide-de-le",
+    "files": [
+      "nitrogen-dioxide-de.le",
+      "data/nitrogen-dioxide-de.ttl"
+    ],
+    "description": "Stundenwerte von Stickstoffdioxid als SPARQL-CDT-Map mit null für eine fehlende Stunde ergeben Überschreitungen des Stundengrenzwerts, den höchsten Wert sowie erklärte und unerklärte Lücken",
+    "translation_of": "nitrogen-dioxide-nl-le"
+  },
+  {
+    "name": "nitrogen-dioxide-sv-le",
+    "files": [
+      "nitrogen-dioxide-sv.le",
+      "data/nitrogen-dioxide-sv.ttl"
+    ],
+    "description": "Timvärden för kvävedioxid som SPARQL CDT-map med null för en saknad timme ger överskridanden av timgränsvärdet, det högsta värdet samt förklarade och oförklarade luckor",
+    "translation_of": "nitrogen-dioxide-nl-le"
+  },
+  {
+    "name": "nitrogen-dioxide-da-le",
+    "files": [
+      "nitrogen-dioxide-da.le",
+      "data/nitrogen-dioxide-da.ttl"
+    ],
+    "description": "Timeværdier for kvælstofdioxid som SPARQL CDT-map med null for en manglende time giver overskridelser af timegrænseværdien, den højeste værdi og forklarede og uforklarede huller",
+    "translation_of": "nitrogen-dioxide-nl-le"
+  },
+  {
+    "name": "nitrogen-dioxide-no-le",
+    "files": [
+      "nitrogen-dioxide-no.le",
+      "data/nitrogen-dioxide-no.ttl"
+    ],
+    "description": "Timeverdier for nitrogendioksid som SPARQL CDT-map med null for en manglende time gir overskridelser av timegrenseverdien, den høyeste verdien og forklarte og uforklarte hull",
+    "translation_of": "nitrogen-dioxide-nl-le"
+  },
+  {
+    "name": "nitrogen-dioxide-el-le",
+    "files": [
+      "nitrogen-dioxide-el.le",
+      "data/nitrogen-dioxide-el.ttl"
+    ],
+    "description": "Ωριαίες τιμές διοξειδίου του αζώτου ως χάρτης SPARQL CDT με null για ώρα που λείπει δίνουν τις υπερβάσεις της ωριαίας οριακής τιμής, την υψηλότερη τιμή και τα εξηγημένα και ανεξήγητα κενά",
+    "translation_of": "nitrogen-dioxide-nl-le"
+  },
+  {
+    "name": "nitrogen-dioxide-pl-le",
+    "files": [
+      "nitrogen-dioxide-pl.le",
+      "data/nitrogen-dioxide-pl.ttl"
+    ],
+    "description": "Godzinowe wartości dwutlenku azotu jako mapa SPARQL CDT z null dla brakującej godziny dają przekroczenia godzinowej wartości dopuszczalnej, najwyższą wartość oraz wyjaśnione i niewyjaśnione luki",
+    "translation_of": "nitrogen-dioxide-nl-le"
   },
   {
     "name": "badge-requests-en-le",
-    "files": ["badge-requests-en.le", "data/badge-requests-en.ttl", "data/badge-requests-en.jelly"],
+    "files": [
+      "badge-requests-en.le",
+      "data/badge-requests-en.ttl",
+      "data/badge-requests-en.jelly"
+    ],
     "stream_messages": true,
-    "description": "Badge requests streamed as Jelly are granted or refused, message by message, by Logical English rules that compare clearances with department requirements",
-    "legacy_name": "badge-requests-le"
+    "description": "Badge requests streamed as Jelly are granted or refused, message by message, by Logical English rules that compare clearances with department requirements"
   },
   {
     "name": "socrates-pt-le",
-    "files": ["socrates-pt.le"],
+    "files": [
+      "socrates-pt.le"
+    ],
     "description": "A pertença a uma classe segue a hierarquia de subclasses: Sócrates é mortal.",
-    "translation_of": "socrates-en-le",
-    "legacy_name": "socrates-e-mortal-le"
-  },
-  {
-    "name": "rail-connections-pt-le",
-    "files": ["rail-connections-pt.le"],
-    "description": "As ligações diretas e uma regra recursiva mostram que do Norte se chega ao Centro e ao Sul.",
-    "legacy_name": "ligacoes-ferroviarias-le"
+    "translation_of": "socrates-en-le"
   },
   {
     "name": "invoice-line-total-pt-le",
-    "files": ["invoice-line-total-pt.le"],
+    "files": [
+      "invoice-line-total-pt.le"
+    ],
     "description": "Três linhas, duas com o mesmo valor, dão um total exato de 5,8 euros.",
-    "translation_of": "invoice-line-total-en-le",
-    "legacy_name": "total-da-fatura-le"
+    "translation_of": "invoice-line-total-en-le"
   },
   {
     "name": "socrates-es-le",
-    "files": ["socrates-es.le"],
+    "files": [
+      "socrates-es.le"
+    ],
     "description": "La pertenencia a una clase sigue la jerarquía de subclases: Sócrates es mortal.",
-    "translation_of": "socrates-en-le",
-    "legacy_name": "socrates-es-mortal-le"
-  },
-  {
-    "name": "rail-connections-es-le",
-    "files": ["rail-connections-es.le"],
-    "description": "Las conexiones directas y una regla recursiva permiten llegar del Norte al Centro y al Sur.",
-    "translation_of": "rail-connections-pt-le",
-    "legacy_name": "enlaces-ferroviarios-le"
+    "translation_of": "socrates-en-le"
   },
   {
     "name": "invoice-line-total-es-le",
-    "files": ["invoice-line-total-es.le"],
+    "files": [
+      "invoice-line-total-es.le"
+    ],
     "description": "Tres líneas, dos con el mismo importe, dan un total exacto de 5,8 euros.",
-    "translation_of": "invoice-line-total-en-le",
-    "legacy_name": "total-de-la-factura-le"
+    "translation_of": "invoice-line-total-en-le"
   },
   {
     "name": "socrates-fr-le",
-    "files": ["socrates-fr.le"],
+    "files": [
+      "socrates-fr.le"
+    ],
     "description": "L'appartenance à une classe suit la hiérarchie des sous-classes : Socrate est mortel.",
-    "translation_of": "socrates-en-le",
-    "legacy_name": "socrate-est-mortel-le"
-  },
-  {
-    "name": "rail-connections-fr-le",
-    "files": ["rail-connections-fr.le"],
-    "description": "Les liaisons directes et une règle récursive montrent que le Centre et le Sud sont accessibles depuis le Nord.",
-    "translation_of": "rail-connections-pt-le",
-    "legacy_name": "liaisons-ferroviaires-le"
+    "translation_of": "socrates-en-le"
   },
   {
     "name": "invoice-line-total-fr-le",
-    "files": ["invoice-line-total-fr.le"],
+    "files": [
+      "invoice-line-total-fr.le"
+    ],
     "description": "Trois lignes, dont deux du même montant, donnent un total exact de 5,8 euros.",
-    "translation_of": "invoice-line-total-en-le",
-    "legacy_name": "total-de-la-facture-le"
+    "translation_of": "invoice-line-total-en-le"
   },
   {
     "name": "socrates-it-le",
-    "files": ["socrates-it.le"],
+    "files": [
+      "socrates-it.le"
+    ],
     "description": "L'appartenenza a una classe segue la gerarchia delle sottoclassi: Socrate è mortale.",
-    "translation_of": "socrates-en-le",
-    "legacy_name": "socrate-e-mortale-le"
-  },
-  {
-    "name": "rail-connections-it-le",
-    "files": ["rail-connections-it.le"],
-    "description": "I collegamenti diretti e una regola ricorsiva mostrano che dal Nord si raggiungono il Centro e il Sud.",
-    "translation_of": "rail-connections-pt-le",
-    "legacy_name": "collegamenti-ferroviari-le"
+    "translation_of": "socrates-en-le"
   },
   {
     "name": "invoice-line-total-it-le",
-    "files": ["invoice-line-total-it.le"],
+    "files": [
+      "invoice-line-total-it.le"
+    ],
     "description": "Tre righe, due con lo stesso importo, danno un totale esatto di 5,8 euro.",
-    "translation_of": "invoice-line-total-en-le",
-    "legacy_name": "totale-della-fattura-le"
+    "translation_of": "invoice-line-total-en-le"
   },
   {
     "name": "socrates-de-le",
-    "files": ["socrates-de.le"],
+    "files": [
+      "socrates-de.le"
+    ],
     "description": "Die Zugehörigkeit zu einer Klasse folgt der Unterklassenhierarchie: Sokrates ist sterblich.",
-    "translation_of": "socrates-en-le",
-    "legacy_name": "sokrates-ist-sterblich-le"
-  },
-  {
-    "name": "rail-connections-de-le",
-    "files": ["rail-connections-de.le"],
-    "description": "Direktverbindungen und eine rekursive Regel zeigen, dass man aus Nord nach Mitte und Süd gelangt.",
-    "translation_of": "rail-connections-pt-le",
-    "legacy_name": "bahnverbindungen-le"
+    "translation_of": "socrates-en-le"
   },
   {
     "name": "invoice-line-total-de-le",
-    "files": ["invoice-line-total-de.le"],
+    "files": [
+      "invoice-line-total-de.le"
+    ],
     "description": "Drei Positionen, davon zwei mit gleichem Betrag, ergeben genau 5,8 Euro.",
-    "translation_of": "invoice-line-total-en-le",
-    "legacy_name": "rechnungssumme-le"
+    "translation_of": "invoice-line-total-en-le"
   },
   {
     "name": "socrates-nl-le",
-    "files": ["socrates-nl.le"],
+    "files": [
+      "socrates-nl.le"
+    ],
     "description": "Het lidmaatschap van een klasse volgt de hiërarchie van deelklassen: Socrates is sterfelijk.",
-    "translation_of": "socrates-en-le",
-    "legacy_name": "socrates-is-sterfelijk-le"
+    "translation_of": "socrates-en-le"
   },
   {
     "name": "socrates-sv-le",
-    "files": ["socrates-sv.le"],
+    "files": [
+      "socrates-sv.le"
+    ],
     "description": "Medlemskap i en klass följer underklasshierarkin: Sokrates är dödlig.",
-    "translation_of": "socrates-en-le",
-    "legacy_name": "sokrates-ar-dodlig-le"
+    "translation_of": "socrates-en-le"
   },
   {
     "name": "invoice-line-total-sv-le",
-    "files": ["invoice-line-total-sv.le"],
+    "files": [
+      "invoice-line-total-sv.le"
+    ],
     "description": "Tre fakturarader, varav två med samma belopp, ger exakt 5,8 euro.",
-    "translation_of": "invoice-line-total-en-le",
-    "legacy_name": "fakturasumma-le"
-  },
-  {
-    "name": "rail-connections-sv-le",
-    "files": ["rail-connections-sv.le"],
-    "description": "Direktförbindelser och en rekursiv regel visar att man från Nord når Mitt och Syd.",
-    "translation_of": "rail-connections-pt-le",
-    "legacy_name": "tagforbindelser-le"
+    "translation_of": "invoice-line-total-en-le"
   },
   {
     "name": "socrates-da-le",
-    "files": ["socrates-da.le"],
+    "files": [
+      "socrates-da.le"
+    ],
     "description": "Medlemskab af en klasse følger underklassehierarkiet: Sokrates er dødelig.",
-    "translation_of": "socrates-en-le",
-    "legacy_name": "sokrates-er-dodelig-le"
+    "translation_of": "socrates-en-le"
   },
   {
     "name": "invoice-line-total-da-le",
-    "files": ["invoice-line-total-da.le"],
+    "files": [
+      "invoice-line-total-da.le"
+    ],
     "description": "Tre fakturalinjer, heraf to med samme beløb, giver præcis 5,8 euro.",
-    "translation_of": "invoice-line-total-en-le",
-    "legacy_name": "fakturabelob-le"
-  },
-  {
-    "name": "rail-connections-da-le",
-    "files": ["rail-connections-da.le"],
-    "description": "Direkte forbindelser og en rekursiv regel viser, at man fra Nord kan nå Midt og Syd.",
-    "translation_of": "rail-connections-pt-le",
-    "legacy_name": "togforbindelser-le"
+    "translation_of": "invoice-line-total-en-le"
   },
   {
     "name": "socrates-no-le",
-    "files": ["socrates-no.le"],
+    "files": [
+      "socrates-no.le"
+    ],
     "description": "Medlemskap i en klasse følger underklassehierarkiet: Sokrates er dødelig.",
-    "translation_of": "socrates-en-le",
-    "legacy_name": "sokrates-er-dodelig-nb-le"
+    "translation_of": "socrates-en-le"
   },
   {
     "name": "invoice-line-total-no-le",
-    "files": ["invoice-line-total-no.le"],
+    "files": [
+      "invoice-line-total-no.le"
+    ],
     "description": "Tre fakturalinjer, to av dem med samme beløp, gir til sammen nøyaktig 5,8 euro.",
-    "translation_of": "invoice-line-total-en-le",
-    "legacy_name": "fakturabelop-le"
-  },
-  {
-    "name": "rail-connections-no-le",
-    "files": ["rail-connections-no.le"],
-    "description": "Direkteforbindelser og en rekursiv regel viser at man kommer fra Nord til Midt og Sør.",
-    "translation_of": "rail-connections-pt-le",
-    "legacy_name": "togruter-le"
+    "translation_of": "invoice-line-total-en-le"
   },
   {
     "name": "socrates-el-le",
-    "files": ["socrates-el.le"],
+    "files": [
+      "socrates-el.le"
+    ],
     "description": "Η συμμετοχή σε μια κλάση ακολουθεί την ιεραρχία των υποκλάσεων: ο Σωκράτης είναι θνητός.",
-    "translation_of": "socrates-en-le",
-    "legacy_name": "sokratis-einai-thnitos-le"
+    "translation_of": "socrates-en-le"
   },
   {
     "name": "invoice-line-total-el-le",
-    "files": ["invoice-line-total-el.le"],
+    "files": [
+      "invoice-line-total-el.le"
+    ],
     "description": "Τρεις γραμμές τιμολογίου, από τις οποίες οι δύο έχουν το ίδιο ποσό, δίνουν ακριβώς 5,8 ευρώ.",
-    "translation_of": "invoice-line-total-en-le",
-    "legacy_name": "synolo-timologiou-le"
-  },
-  {
-    "name": "rail-connections-el-le",
-    "files": ["rail-connections-el.le"],
-    "description": "Απευθείας συνδέσεις και ένας αναδρομικός κανόνας δείχνουν ότι από το Βόρειο φτάνει κανείς στο Κέντρο και στο Νότιο.",
-    "translation_of": "rail-connections-pt-le",
-    "legacy_name": "sidirodromikes-syndeseis-le"
+    "translation_of": "invoice-line-total-en-le"
   },
   {
     "name": "socrates-pl-le",
-    "files": ["socrates-pl.le"],
+    "files": [
+      "socrates-pl.le"
+    ],
     "description": "Przynależność do klasy wynika z hierarchii podklas: Sokrates jest śmiertelny.",
-    "translation_of": "socrates-en-le",
-    "legacy_name": "sokrates-jest-smiertelny-le"
+    "translation_of": "socrates-en-le"
   },
   {
     "name": "invoice-line-total-pl-le",
-    "files": ["invoice-line-total-pl.le"],
+    "files": [
+      "invoice-line-total-pl.le"
+    ],
     "description": "Trzy pozycje, w tym dwie o tej samej kwocie, dają łącznie dokładnie 5,8 euro.",
-    "translation_of": "invoice-line-total-en-le",
-    "legacy_name": "suma-faktury-le"
-  },
-  {
-    "name": "rail-connections-pl-le",
-    "files": ["rail-connections-pl.le"],
-    "description": "Połączenia bezpośrednie i reguła rekurencyjna pokazują, że z Północy można dojechać do Centrum i na Południe.",
-    "translation_of": "rail-connections-pt-le",
-    "legacy_name": "polaczenia-kolejowe-le"
+    "translation_of": "invoice-line-total-en-le"
   },
   {
     "name": "invoice-line-total-nl-le",
-    "files": ["invoice-line-total-nl.le"],
+    "files": [
+      "invoice-line-total-nl.le"
+    ],
     "description": "Drie posten, waarvan twee met hetzelfde bedrag, geven exact 5.8 euro.",
-    "translation_of": "invoice-line-total-en-le",
-    "legacy_name": "factuurbedrag-le"
+    "translation_of": "invoice-line-total-en-le"
   },
   {
     "name": "invoice-line-total-en-le",
-    "files": ["invoice-line-total-en.le"],
-    "description": "Three lines, two with the same amount, total exactly 5.8 euros.",
-    "legacy_name": "invoice-line-total-le"
-  },
-  {
-    "name": "rail-connections-en-le",
     "files": [
-      "rail-connections-en.le"
+      "invoice-line-total-en.le"
     ],
-    "description": "Direct trains and a recursive rule find Central and South from North.",
-    "translation_of": "rail-connections-pt-le"
-  },
-  {
-    "name": "rail-connections-nl-le",
-    "files": [
-      "rail-connections-nl.le"
-    ],
-    "description": "Met rechtstreekse treinen en een recursieve regel bereikt men Centrum en Zuid vanuit Noord.",
-    "translation_of": "rail-connections-pt-le"
+    "description": "Three lines, two with the same amount, total exactly 5.8 euros."
   },
   {
     "name": "named-graphs-pt-le",
@@ -2221,14 +2782,6 @@
     "translation_of": "reachable-number-en-le"
   },
   {
-    "name": "beetle-nl-le",
-    "files": [
-      "beetle-nl.le"
-    ],
-    "description": "De Kever is een auto. Auto’s zijn groen of blauw, en beide kleuren maken iets mooi.",
-    "translation_of": "beetle-en-le"
-  },
-  {
     "name": "beetle6-nl-le",
     "files": [
       "beetle6-nl.le"
@@ -2243,14 +2796,6 @@
     ],
     "description": "Groen splitst in leuk en aardig, elk met vier eindtakken. Blauw en de acht eindtakken leiden tot mooi.",
     "translation_of": "beetle12-en-le"
-  },
-  {
-    "name": "beetle-pt-le",
-    "files": [
-      "beetle-pt.le"
-    ],
-    "description": "O Carocha é um automóvel verde ou azul. Cada uma dessas cores implica a beleza.",
-    "translation_of": "beetle-en-le"
   },
   {
     "name": "beetle6-pt-le",
@@ -2269,14 +2814,6 @@
     "translation_of": "beetle12-en-le"
   },
   {
-    "name": "beetle-es-le",
-    "files": [
-      "beetle-es.le"
-    ],
-    "description": "El Escarabajo es un coche verde o azul. Cada uno de esos colores implica la belleza.",
-    "translation_of": "beetle-en-le"
-  },
-  {
     "name": "beetle6-es-le",
     "files": [
       "beetle6-es.le"
@@ -2291,14 +2828,6 @@
     ],
     "description": "Verde se divide en agradable y bonito, con cuatro ramas terminales cada uno. Azul y las ocho ramas terminales implican la belleza.",
     "translation_of": "beetle12-en-le"
-  },
-  {
-    "name": "beetle-fr-le",
-    "files": [
-      "beetle-fr.le"
-    ],
-    "description": "La Coccinelle est une voiture verte ou bleue. Chacune des couleurs implique la beauté.",
-    "translation_of": "beetle-en-le"
   },
   {
     "name": "beetle6-fr-le",
@@ -2317,14 +2846,6 @@
     "translation_of": "beetle12-en-le"
   },
   {
-    "name": "beetle-it-le",
-    "files": [
-      "beetle-it.le"
-    ],
-    "description": "Il Maggiolino è un’automobile verde o blu. Entrambi i colori implicano la bellezza.",
-    "translation_of": "beetle-en-le"
-  },
-  {
     "name": "beetle6-it-le",
     "files": [
       "beetle6-it.le"
@@ -2339,14 +2860,6 @@
     ],
     "description": "Verde si divide in simpatico e carino, ciascuno con quattro rami terminali. Blu e gli otto rami terminali implicano la bellezza.",
     "translation_of": "beetle12-en-le"
-  },
-  {
-    "name": "beetle-de-le",
-    "files": [
-      "beetle-de.le"
-    ],
-    "description": "Der Käfer ist ein grünes oder blaues Auto. Beide Farben implizieren Schönheit.",
-    "translation_of": "beetle-en-le"
   },
   {
     "name": "beetle6-de-le",
@@ -2365,14 +2878,6 @@
     "translation_of": "beetle12-en-le"
   },
   {
-    "name": "beetle-sv-le",
-    "files": [
-      "beetle-sv.le"
-    ],
-    "description": "Bubblan är en grön eller blå bil. Båda färgerna medför skönhet.",
-    "translation_of": "beetle-en-le"
-  },
-  {
     "name": "beetle6-sv-le",
     "files": [
       "beetle6-sv.le"
@@ -2387,14 +2892,6 @@
     ],
     "description": "Grön delas upp i trevlig och söt, med fyra slutgrenar vardera. Blå och de åtta slutgrenarna medför skönhet.",
     "translation_of": "beetle12-en-le"
-  },
-  {
-    "name": "beetle-da-le",
-    "files": [
-      "beetle-da.le"
-    ],
-    "description": "Boblen er en grøn eller blå bil. Begge farver indebærer skønhed.",
-    "translation_of": "beetle-en-le"
   },
   {
     "name": "beetle6-da-le",
@@ -2413,14 +2910,6 @@
     "translation_of": "beetle12-en-le"
   },
   {
-    "name": "beetle-no-le",
-    "files": [
-      "beetle-no.le"
-    ],
-    "description": "Bobla er en grønn eller blå bil. Begge fargene innebærer skjønnhet.",
-    "translation_of": "beetle-en-le"
-  },
-  {
     "name": "beetle6-no-le",
     "files": [
       "beetle6-no.le"
@@ -2437,14 +2926,6 @@
     "translation_of": "beetle12-en-le"
   },
   {
-    "name": "beetle-el-le",
-    "files": [
-      "beetle-el.le"
-    ],
-    "description": "Ο Σκαραβαίος είναι πράσινο ή μπλε αυτοκίνητο. Και τα δύο χρώματα συνεπάγονται ομορφιά.",
-    "translation_of": "beetle-en-le"
-  },
-  {
     "name": "beetle6-el-le",
     "files": [
       "beetle6-el.le"
@@ -2459,14 +2940,6 @@
     ],
     "description": "Η ιδιότητα πράσινος διακλαδίζεται σε συμπαθητικός και χαριτωμένος, με τέσσερα φύλλα το καθένα. Η ιδιότητα μπλε και τα οκτώ φύλλα συνεπάγονται ομορφιά.",
     "translation_of": "beetle12-en-le"
-  },
-  {
-    "name": "beetle-pl-le",
-    "files": [
-      "beetle-pl.le"
-    ],
-    "description": "Garbus jest zielonym lub niebieskim samochodem. Każdy z tych kolorów implikuje piękno.",
-    "translation_of": "beetle-en-le"
   },
   {
     "name": "beetle6-pl-le",
@@ -3166,5 +3639,1017 @@
     ],
     "description": "Dane RDF podają czytelnika, termin i ewentualną datę zwrotu. Wypożyczenie jest po terminie, jeśli termin minął i nie odnotowano zwrotu.",
     "translation_of": "library-loans-en-le"
+  },
+  {
+    "name": "markov-chain-nl-le",
+    "files": [
+      "markov-chain-nl.le"
+    ],
+    "description": "We beginnen met gewichten 60, 30 en 10 op 100. Elke volgende verdeling vermenigvuldigt de gewichten met de matrix. Een geldige rij bevat uitsluitend niet-negatieve waarden die samen 100 zijn.",
+    "translation_of": "markov-chain-en-le"
+  },
+  {
+    "name": "markov-chain-pt-le",
+    "files": [
+      "markov-chain-pt.le"
+    ],
+    "description": "Começamos com pesos 60, 30 e 10 em 100. A cada passo multiplicamos os pesos pela matriz. Uma linha válida tem pesos não negativos com soma 100.",
+    "translation_of": "markov-chain-en-le"
+  },
+  {
+    "name": "markov-chain-es-le",
+    "files": [
+      "markov-chain-es.le"
+    ],
+    "description": "Empezamos con pesos 60, 30 y 10 sobre 100. En cada paso multiplicamos los pesos por la matriz. Una fila válida tiene pesos no negativos que suman 100.",
+    "translation_of": "markov-chain-en-le"
+  },
+  {
+    "name": "markov-chain-fr-le",
+    "files": [
+      "markov-chain-fr.le"
+    ],
+    "description": "On part de poids de 60, 30 et 10 sur 100. À chaque étape on multiplie les poids par la matrice. Une ligne valide contient des poids positifs ou nuls de somme 100.",
+    "translation_of": "markov-chain-en-le"
+  },
+  {
+    "name": "markov-chain-it-le",
+    "files": [
+      "markov-chain-it.le"
+    ],
+    "description": "Si parte da pesi 60, 30 e 10 su 100. A ogni passo si moltiplicano i pesi per la matrice. Una riga valida ha pesi non negativi che sommano a 100.",
+    "translation_of": "markov-chain-en-le"
+  },
+  {
+    "name": "markov-chain-de-le",
+    "files": [
+      "markov-chain-de.le"
+    ],
+    "description": "Die Anfangsgewichte sind 60, 30 und 10 von 100. In jedem Schritt werden die Gewichte mit der Matrix multipliziert. Eine gültige Zeile enthält nichtnegative Werte mit Summe 100.",
+    "translation_of": "markov-chain-en-le"
+  },
+  {
+    "name": "markov-chain-sv-le",
+    "files": [
+      "markov-chain-sv.le"
+    ],
+    "description": "Vi börjar med vikterna 60, 30 och 10 av 100. I varje steg multipliceras vikterna med matrisen. En giltig rad har icke-negativa vikter med summan 100.",
+    "translation_of": "markov-chain-en-le"
+  },
+  {
+    "name": "markov-chain-da-le",
+    "files": [
+      "markov-chain-da.le"
+    ],
+    "description": "Startvægtene er 60, 30 og 10 af 100. Ved hvert trin ganges vægtene med matricen. En gyldig række indeholder ikke-negative værdier med summen 100.",
+    "translation_of": "markov-chain-en-le"
+  },
+  {
+    "name": "markov-chain-no-le",
+    "files": [
+      "markov-chain-no.le"
+    ],
+    "description": "Startvektene er 60, 30 og 10 av 100. På hvert trinn multipliseres vektene med matrisen. En gyldig rad har ikke-negative vekter med sum 100.",
+    "translation_of": "markov-chain-en-le"
+  },
+  {
+    "name": "markov-chain-el-le",
+    "files": [
+      "markov-chain-el.le"
+    ],
+    "description": "Αρχίζουμε με βάρη 60, 30 και 10 στα 100. Σε κάθε βήμα πολλαπλασιάζουμε τα βάρη με τον πίνακα. Μια έγκυρη γραμμή έχει μη αρνητικά βάρη που αθροίζονται σε 100.",
+    "translation_of": "markov-chain-en-le"
+  },
+  {
+    "name": "markov-chain-pl-le",
+    "files": [
+      "markov-chain-pl.le"
+    ],
+    "description": "Początkowe wagi to 60, 30 i 10 na 100. W każdym kroku mnożymy wagi przez macierz. Poprawny wiersz zawiera nieujemne wagi o sumie 100.",
+    "translation_of": "markov-chain-en-le"
+  },
+  {
+    "name": "pilot-allowance-en-le",
+    "files": [
+      "pilot-allowance-en.le"
+    ],
+    "description": "The threshold is 200000 euro cents. Income and supplement are stored as hundredths of a cent so the rule can subtract exactly.",
+    "translation_of": "pilot-allowance-nl-le"
+  },
+  {
+    "name": "pilot-allowance-pt-le",
+    "files": [
+      "pilot-allowance-pt.le"
+    ],
+    "description": "O limite é de 200000 cêntimos de euro. O rendimento e o complemento são expressos em centésimos de cêntimo para que a subtração seja exata.",
+    "translation_of": "pilot-allowance-nl-le"
+  },
+  {
+    "name": "pilot-allowance-es-le",
+    "files": [
+      "pilot-allowance-es.le"
+    ],
+    "description": "El límite es de 200000 céntimos de euro. Registramos ingresos y complemento en centésimas de céntimo para restar con exactitud.",
+    "translation_of": "pilot-allowance-nl-le"
+  },
+  {
+    "name": "pilot-allowance-fr-le",
+    "files": [
+      "pilot-allowance-fr.le"
+    ],
+    "description": "Le seuil vaut 200000 centimes d’euro. Le revenu et le complément sont exprimés en centièmes de centime pour que la soustraction soit exacte.",
+    "translation_of": "pilot-allowance-nl-le"
+  },
+  {
+    "name": "pilot-allowance-it-le",
+    "files": [
+      "pilot-allowance-it.le"
+    ],
+    "description": "La soglia è di 200000 centesimi di euro. Reddito e integrazione sono espressi in centesimi di centesimo per permettere una sottrazione esatta.",
+    "translation_of": "pilot-allowance-nl-le"
+  },
+  {
+    "name": "pilot-allowance-de-le",
+    "files": [
+      "pilot-allowance-de.le"
+    ],
+    "description": "Die Grenze beträgt 200000 Eurocent. Einkommen und Zuschuss stehen in Hundertstel Eurocent im Programm, damit die Subtraktion exakt bleibt.",
+    "translation_of": "pilot-allowance-nl-le"
+  },
+  {
+    "name": "pilot-allowance-sv-le",
+    "files": [
+      "pilot-allowance-sv.le"
+    ],
+    "description": "Gränsen är 200000 eurocent. Inkomst och tillägg anges i hundradelar av en cent för att subtraktionen ska bli exakt.",
+    "translation_of": "pilot-allowance-nl-le"
+  },
+  {
+    "name": "pilot-allowance-da-le",
+    "files": [
+      "pilot-allowance-da.le"
+    ],
+    "description": "Grænsen er 200000 eurocent. Indkomst og tillæg måles i hundrededele af en cent, så subtraktionen er eksakt.",
+    "translation_of": "pilot-allowance-nl-le"
+  },
+  {
+    "name": "pilot-allowance-no-le",
+    "files": [
+      "pilot-allowance-no.le"
+    ],
+    "description": "Grensen er 200000 eurocent. Inntekt og tillegg oppgis i hundredeler av en cent slik at subtraksjonen blir eksakt.",
+    "translation_of": "pilot-allowance-nl-le"
+  },
+  {
+    "name": "pilot-allowance-el-le",
+    "files": [
+      "pilot-allowance-el.le"
+    ],
+    "description": "Το όριο είναι 200000 λεπτά του ευρώ. Το εισόδημα και το συμπλήρωμα μετρώνται σε εκατοστά του λεπτού ώστε η αφαίρεση να είναι ακριβής.",
+    "translation_of": "pilot-allowance-nl-le"
+  },
+  {
+    "name": "pilot-allowance-pl-le",
+    "files": [
+      "pilot-allowance-pl.le"
+    ],
+    "description": "Próg wynosi 200000 eurocentów. Dochód i dodatek podano w setnych częściach eurocenta, aby odejmowanie dawało dokładny wynik.",
+    "translation_of": "pilot-allowance-nl-le"
+  },
+  {
+    "name": "museum-routes-nl-le",
+    "files": [
+      "museum-routes-nl.le"
+    ],
+    "description": "De binnenplaats en de galerij leiden allebei naar de westzaal. Daarnaast leidt de binnenplaats naar de oostzaal en de galerij naar het atrium.",
+    "translation_of": "museum-routes-en-le"
+  },
+  {
+    "name": "museum-routes-pt-le",
+    "files": [
+      "museum-routes-pt.le"
+    ],
+    "description": "O pátio e a galeria levam ambos à sala oeste. O pátio também leva à sala leste e a galeria ao átrio.",
+    "translation_of": "museum-routes-en-le"
+  },
+  {
+    "name": "museum-routes-es-le",
+    "files": [
+      "museum-routes-es.le"
+    ],
+    "description": "El patio y la galería llevan a la sala oeste. También se puede ir del patio a la sala este y de la galería al atrio.",
+    "translation_of": "museum-routes-en-le"
+  },
+  {
+    "name": "museum-routes-fr-le",
+    "files": [
+      "museum-routes-fr.le"
+    ],
+    "description": "La cour et la galerie mènent toutes les deux à la salle ouest. La cour mène aussi à la salle est, et la galerie à l’atrium.",
+    "translation_of": "museum-routes-en-le"
+  },
+  {
+    "name": "museum-routes-it-le",
+    "files": [
+      "museum-routes-it.le"
+    ],
+    "description": "Sia il cortile sia la galleria conducono alla sala ovest. Il cortile conduce anche alla sala est e la galleria all’atrio.",
+    "translation_of": "museum-routes-en-le"
+  },
+  {
+    "name": "museum-routes-de-le",
+    "files": [
+      "museum-routes-de.le"
+    ],
+    "description": "Innenhof und Galerie führen beide zum Westsaal. Der Innenhof führt auch zum Ostsaal und die Galerie zum Atrium.",
+    "translation_of": "museum-routes-en-le"
+  },
+  {
+    "name": "museum-routes-sv-le",
+    "files": [
+      "museum-routes-sv.le"
+    ],
+    "description": "Gården och galleriet leder båda till västra salen. Gården leder också till östra salen och galleriet till atriet.",
+    "translation_of": "museum-routes-en-le"
+  },
+  {
+    "name": "museum-routes-da-le",
+    "files": [
+      "museum-routes-da.le"
+    ],
+    "description": "Gården og galleriet fører begge til vestlige sal. Gården fører også til østlige sal og galleriet til atrium.",
+    "translation_of": "museum-routes-en-le"
+  },
+  {
+    "name": "museum-routes-no-le",
+    "files": [
+      "museum-routes-no.le"
+    ],
+    "description": "Gårdsrommet og galleriet fører begge til vestlige sal. Gårdsrommet fører også til østlige sal og galleriet til atriet.",
+    "translation_of": "museum-routes-en-le"
+  },
+  {
+    "name": "museum-routes-el-le",
+    "files": [
+      "museum-routes-el.le"
+    ],
+    "description": "Η αυλή και η πινακοθήκη οδηγούν στη δυτική αίθουσα. Η αυλή οδηγεί επίσης στην ανατολική αίθουσα και η πινακοθήκη στο αίθριο.",
+    "translation_of": "museum-routes-en-le"
+  },
+  {
+    "name": "museum-routes-pl-le",
+    "files": [
+      "museum-routes-pl.le"
+    ],
+    "description": "Dziedziniec i galeria prowadzą do sali zachodniej. Dziedziniec prowadzi też do sali wschodniej, a galeria do atrium.",
+    "translation_of": "museum-routes-en-le"
+  },
+  {
+    "name": "badge-requests-nl-le",
+    "files": [
+      "badge-requests-nl.le",
+      "data/badge-requests-nl.ttl",
+      "data/badge-requests-nl.jelly"
+    ],
+    "stream_messages": true,
+    "description": "Een aanvraag slaagt als het badgeniveau minstens het vereiste afdelingsniveau is. De afdelingseisen gelden als achtergrond bij elk bericht.",
+    "translation_of": "badge-requests-en-le"
+  },
+  {
+    "name": "badge-requests-pt-le",
+    "files": [
+      "badge-requests-pt.le",
+      "data/badge-requests-pt.ttl",
+      "data/badge-requests-pt.jelly"
+    ],
+    "stream_messages": true,
+    "description": "Um pedido é autorizado quando o nível do cartão atinge o mínimo do departamento. Os requisitos dos departamentos aplicam-se a cada mensagem.",
+    "translation_of": "badge-requests-en-le"
+  },
+  {
+    "name": "badge-requests-es-le",
+    "files": [
+      "badge-requests-es.le",
+      "data/badge-requests-es.ttl",
+      "data/badge-requests-es.jelly"
+    ],
+    "stream_messages": true,
+    "description": "Una solicitud se autoriza si el nivel de la credencial alcanza el mínimo del departamento. Los requisitos del departamento se aplican a cada mensaje.",
+    "translation_of": "badge-requests-en-le"
+  },
+  {
+    "name": "badge-requests-fr-le",
+    "files": [
+      "badge-requests-fr.le",
+      "data/badge-requests-fr.ttl",
+      "data/badge-requests-fr.jelly"
+    ],
+    "stream_messages": true,
+    "description": "Une demande est acceptée si le niveau du badge atteint le minimum du service. Les exigences des services s’appliquent à chaque message.",
+    "translation_of": "badge-requests-en-le"
+  },
+  {
+    "name": "badge-requests-it-le",
+    "files": [
+      "badge-requests-it.le",
+      "data/badge-requests-it.ttl",
+      "data/badge-requests-it.jelly"
+    ],
+    "stream_messages": true,
+    "description": "Una richiesta è autorizzata se il livello del tesserino raggiunge il minimo del reparto. I requisiti del reparto si applicano a ogni messaggio.",
+    "translation_of": "badge-requests-en-le"
+  },
+  {
+    "name": "badge-requests-de-le",
+    "files": [
+      "badge-requests-de.le",
+      "data/badge-requests-de.ttl",
+      "data/badge-requests-de.jelly"
+    ],
+    "stream_messages": true,
+    "description": "Eine Anfrage wird bewilligt, wenn die Stufe des Ausweises mindestens die geforderte Stufe erreicht. Die Anforderungen gelten bei jeder Nachricht.",
+    "translation_of": "badge-requests-en-le"
+  },
+  {
+    "name": "badge-requests-sv-le",
+    "files": [
+      "badge-requests-sv.le",
+      "data/badge-requests-sv.ttl",
+      "data/badge-requests-sv.jelly"
+    ],
+    "stream_messages": true,
+    "description": "En begäran godkänns om passerkortets nivå når avdelningens miniminivå. Kraven gäller för varje meddelande.",
+    "translation_of": "badge-requests-en-le"
+  },
+  {
+    "name": "badge-requests-da-le",
+    "files": [
+      "badge-requests-da.le",
+      "data/badge-requests-da.ttl",
+      "data/badge-requests-da.jelly"
+    ],
+    "stream_messages": true,
+    "description": "En anmodning godkendes, hvis kortets niveau mindst svarer til afdelingens krav. Afdelingens krav bruges ved hver besked.",
+    "translation_of": "badge-requests-en-le"
+  },
+  {
+    "name": "badge-requests-no-le",
+    "files": [
+      "badge-requests-no.le",
+      "data/badge-requests-no.ttl",
+      "data/badge-requests-no.jelly"
+    ],
+    "stream_messages": true,
+    "description": "En forespørsel godkjennes hvis kortets nivå når avdelingens minstekrav. Kravene brukes for hver melding.",
+    "translation_of": "badge-requests-en-le"
+  },
+  {
+    "name": "badge-requests-el-le",
+    "files": [
+      "badge-requests-el.le",
+      "data/badge-requests-el.ttl",
+      "data/badge-requests-el.jelly"
+    ],
+    "stream_messages": true,
+    "description": "Ένα αίτημα εγκρίνεται όταν το επίπεδο της κάρτας φτάνει το ελάχιστο επίπεδο του τμήματος. Οι απαιτήσεις ισχύουν για κάθε μήνυμα.",
+    "translation_of": "badge-requests-en-le"
+  },
+  {
+    "name": "badge-requests-pl-le",
+    "files": [
+      "badge-requests-pl.le",
+      "data/badge-requests-pl.ttl",
+      "data/badge-requests-pl.jelly"
+    ],
+    "stream_messages": true,
+    "description": "Wniosek zostaje przyjęty, jeżeli poziom karty osiąga minimum wymagane przez dział. Wymagania działu obowiązują w każdym komunikacie.",
+    "translation_of": "badge-requests-en-le"
+  },
+  {
+    "name": "heron-theorem-nl-le",
+    "files": [
+      "heron-theorem-nl.le"
+    ],
+    "description": "De lengtes staan in tienden. Het teken van een product van vier gehele factoren bepaalt of een driehoek geldig, ontaard of ongeldig is.",
+    "translation_of": "heron-theorem-en-le"
+  },
+  {
+    "name": "heron-theorem-pt-le",
+    "files": [
+      "heron-theorem-pt.le"
+    ],
+    "description": "Os comprimentos estão em décimos. O sinal de um produto de quatro fatores inteiros distingue triângulos válidos, degenerados e inválidos.",
+    "translation_of": "heron-theorem-en-le"
+  },
+  {
+    "name": "heron-theorem-es-le",
+    "files": [
+      "heron-theorem-es.le"
+    ],
+    "description": "Las longitudes se expresan en décimas. El signo de un producto de cuatro factores enteros distingue triángulos válidos, degenerados e inválidos.",
+    "translation_of": "heron-theorem-en-le"
+  },
+  {
+    "name": "heron-theorem-fr-le",
+    "files": [
+      "heron-theorem-fr.le"
+    ],
+    "description": "Les longueurs sont en dixièmes. Le signe du produit de quatre facteurs entiers distingue les triangles valides, dégénérés et invalides.",
+    "translation_of": "heron-theorem-en-le"
+  },
+  {
+    "name": "heron-theorem-it-le",
+    "files": [
+      "heron-theorem-it.le"
+    ],
+    "description": "Le lunghezze sono espresse in decimi. Il segno di un prodotto di quattro fattori interi distingue triangoli validi, degeneri e non validi.",
+    "translation_of": "heron-theorem-en-le"
+  },
+  {
+    "name": "heron-theorem-de-le",
+    "files": [
+      "heron-theorem-de.le"
+    ],
+    "description": "Die Seitenlängen sind in Zehnteln angegeben. Das Vorzeichen eines Produkts aus vier ganzzahligen Faktoren unterscheidet gültige, entartete und ungültige Dreiecke.",
+    "translation_of": "heron-theorem-en-le"
+  },
+  {
+    "name": "heron-theorem-sv-le",
+    "files": [
+      "heron-theorem-sv.le"
+    ],
+    "description": "Sidlängderna skrivs i tiondelar. Tecknet på en produkt av fyra heltalsfaktorer skiljer giltiga, degenererade och ogiltiga trianglar åt.",
+    "translation_of": "heron-theorem-en-le"
+  },
+  {
+    "name": "heron-theorem-da-le",
+    "files": [
+      "heron-theorem-da.le"
+    ],
+    "description": "Sidelængderne er i tiendedele. Fortegnet på et produkt af fire heltalsfaktorer skelner gyldige, degenererede og ugyldige trekanter.",
+    "translation_of": "heron-theorem-en-le"
+  },
+  {
+    "name": "heron-theorem-no-le",
+    "files": [
+      "heron-theorem-no.le"
+    ],
+    "description": "Sidelengdene er i tideler. Fortegnet til et produkt av fire heltallsfaktorer skiller gyldige, degenererte og ugyldige trekanter.",
+    "translation_of": "heron-theorem-en-le"
+  },
+  {
+    "name": "heron-theorem-el-le",
+    "files": [
+      "heron-theorem-el.le"
+    ],
+    "description": "Τα μήκη δίνονται σε δέκατα. Το πρόσημο ενός γινομένου τεσσάρων ακέραιων παραγόντων διακρίνει τα έγκυρα, εκφυλισμένα και άκυρα τρίγωνα.",
+    "translation_of": "heron-theorem-en-le"
+  },
+  {
+    "name": "heron-theorem-pl-le",
+    "files": [
+      "heron-theorem-pl.le"
+    ],
+    "description": "Długości podano w dziesiątych częściach jednostki. Znak iloczynu czterech czynników całkowitych rozróżnia przypadki poprawne, zdegenerowane i niepoprawne.",
+    "translation_of": "heron-theorem-en-le"
+  },
+  {
+    "name": "shortest-path-nl-le",
+    "files": [
+      "shortest-path-nl.le"
+    ],
+    "description": "Elke route bevat maximaal vier wegen en keert niet terug naar het vertrekpunt. De route rechtstreeks duurt vijftien minuten.",
+    "translation_of": "shortest-path-en-le"
+  },
+  {
+    "name": "shortest-path-pt-le",
+    "files": [
+      "shortest-path-pt.le"
+    ],
+    "description": "Cada percurso usa até quatro caminhos e evita regressar ao ponto de partida. O caminho direto demora quinze minutos.",
+    "translation_of": "shortest-path-en-le"
+  },
+  {
+    "name": "shortest-path-es-le",
+    "files": [
+      "shortest-path-es.le"
+    ],
+    "description": "Cada ruta usa hasta cuatro caminos y evita volver al origen. El camino directo tarda quince minutos.",
+    "translation_of": "shortest-path-en-le"
+  },
+  {
+    "name": "shortest-path-fr-le",
+    "files": [
+      "shortest-path-fr.le"
+    ],
+    "description": "Chaque itinéraire emprunte au plus quatre chemins et évite de revenir au départ. Le chemin direct prend quinze minutes.",
+    "translation_of": "shortest-path-en-le"
+  },
+  {
+    "name": "shortest-path-it-le",
+    "files": [
+      "shortest-path-it.le"
+    ],
+    "description": "Ogni percorso usa al massimo quattro strade ed evita di tornare al punto di partenza. La strada diretta richiede quindici minuti.",
+    "translation_of": "shortest-path-en-le"
+  },
+  {
+    "name": "shortest-path-de-le",
+    "files": [
+      "shortest-path-de.le"
+    ],
+    "description": "Jeder Weg hat höchstens vier Straßen und kehrt nicht zum Start zurück. Die direkte Straße dauert fünfzehn Minuten.",
+    "translation_of": "shortest-path-en-le"
+  },
+  {
+    "name": "shortest-path-sv-le",
+    "files": [
+      "shortest-path-sv.le"
+    ],
+    "description": "Varje rutt består av högst fyra vägar och återvänder inte till starten. Direktvägen tar femton minuter.",
+    "translation_of": "shortest-path-en-le"
+  },
+  {
+    "name": "shortest-path-da-le",
+    "files": [
+      "shortest-path-da.le"
+    ],
+    "description": "Hver rute bruger højst fire veje og vender ikke tilbage til starten. Den direkte vej tager femten minutter.",
+    "translation_of": "shortest-path-en-le"
+  },
+  {
+    "name": "shortest-path-no-le",
+    "files": [
+      "shortest-path-no.le"
+    ],
+    "description": "Hver rute bruker høyst fire veier og vender ikke tilbake til starten. Den direkte veien tar femten minutter.",
+    "translation_of": "shortest-path-en-le"
+  },
+  {
+    "name": "shortest-path-el-le",
+    "files": [
+      "shortest-path-el.le"
+    ],
+    "description": "Κάθε διαδρομή περιλαμβάνει το πολύ τέσσερις δρόμους και δεν επιστρέφει στην αφετηρία. Ο απευθείας δρόμος απαιτεί δεκαπέντε λεπτά.",
+    "translation_of": "shortest-path-en-le"
+  },
+  {
+    "name": "shortest-path-pl-le",
+    "files": [
+      "shortest-path-pl.le"
+    ],
+    "description": "Każda trasa używa najwyżej czterech dróg i nie wraca do punktu początkowego. Droga bezpośrednia zajmuje piętnaście minut.",
+    "translation_of": "shortest-path-en-le"
+  },
+  {
+    "name": "river-crossing-nl-le",
+    "files": [
+      "river-crossing-nl.le"
+    ],
+    "description": "Een toestand geeft de oever van de boer, de wolf, de geit en de kool. De boot neemt maximaal één lading mee. Zonder boer mag de geit bij geen van beide andere ladingen achterblijven.",
+    "translation_of": "river-crossing-en-le"
+  },
+  {
+    "name": "river-crossing-pt-le",
+    "files": [
+      "river-crossing-pt.le"
+    ],
+    "description": "Um estado indica a margem de cada viajante. O barco leva até uma carga além do agricultor. Sem ele, a cabra não pode ficar com o lobo nem com a couve.",
+    "translation_of": "river-crossing-en-le"
+  },
+  {
+    "name": "river-crossing-es-le",
+    "files": [
+      "river-crossing-es.le"
+    ],
+    "description": "Un estado indica la orilla donde está cada viajero. El bote admite como máximo una carga además del granjero. Sin él, la cabra no puede quedar con el lobo ni con la col.",
+    "translation_of": "river-crossing-en-le"
+  },
+  {
+    "name": "river-crossing-fr-le",
+    "files": [
+      "river-crossing-fr.le"
+    ],
+    "description": "Un état indique la rive de chaque voyageur. La barque transporte au plus une charge avec le fermier. En son absence la chèvre doit rester à l’écart du loup et du chou.",
+    "translation_of": "river-crossing-en-le"
+  },
+  {
+    "name": "river-crossing-it-le",
+    "files": [
+      "river-crossing-it.le"
+    ],
+    "description": "Uno stato indica la riva di ciascun viaggiatore. La barca porta al massimo un carico oltre al contadino. Senza di lui la capra resta separata dal lupo e dal cavolo.",
+    "translation_of": "river-crossing-en-le"
+  },
+  {
+    "name": "river-crossing-de-le",
+    "files": [
+      "river-crossing-de.le"
+    ],
+    "description": "Der Zustand nennt das Ufer jedes Reisenden. Das Boot nimmt neben dem Bauern höchstens eine Fracht auf. Die Ziege bleibt ohne den Bauern getrennt von Wolf und Kohl.",
+    "translation_of": "river-crossing-en-le"
+  },
+  {
+    "name": "river-crossing-sv-le",
+    "files": [
+      "river-crossing-sv.le"
+    ],
+    "description": "Ett tillstånd anger varje resenärs strand. Båten tar högst en last utöver bonden. Utan bonden måste geten hållas åtskild från vargen och kålen.",
+    "translation_of": "river-crossing-en-le"
+  },
+  {
+    "name": "river-crossing-da-le",
+    "files": [
+      "river-crossing-da.le"
+    ],
+    "description": "En tilstand angiver hver rejsendes bred. Båden tager højst én last ud over bonden. Uden bonden skal geden være adskilt fra ulven og kålen.",
+    "translation_of": "river-crossing-en-le"
+  },
+  {
+    "name": "river-crossing-no-le",
+    "files": [
+      "river-crossing-no.le"
+    ],
+    "description": "En tilstand angir bredden til hver reisende. Båten tar høyst én last i tillegg til bonden. Uten bonden må geita holdes borte fra ulven og kålen.",
+    "translation_of": "river-crossing-en-le"
+  },
+  {
+    "name": "river-crossing-el-le",
+    "files": [
+      "river-crossing-el.le"
+    ],
+    "description": "Μια κατάσταση δείχνει την όχθη κάθε ταξιδιώτη. Η βάρκα χωρά το πολύ ένα φορτίο μαζί με τον γεωργό. Χωρίς αυτόν η κατσίκα μένει μακριά από τον λύκο και το λάχανο.",
+    "translation_of": "river-crossing-en-le"
+  },
+  {
+    "name": "river-crossing-pl-le",
+    "files": [
+      "river-crossing-pl.le"
+    ],
+    "description": "Stan określa brzeg każdego podróżnego. Łódź mieści rolnika i najwyżej jeden ładunek. Pod nieobecność rolnika koza musi być oddzielona od wilka i kapusty.",
+    "translation_of": "river-crossing-en-le"
+  },
+  {
+    "name": "ontology-questions-nl-le",
+    "files": [
+      "ontology-questions-nl.le",
+      "data/ontology-questions-nl.ttl"
+    ],
+    "description": "Klassen, deelklassen, domeinen, bereiken en omgekeerde eigenschappen vullen de vraagvelden.",
+    "translation_of": "ontology-questions-en-le"
+  },
+  {
+    "name": "ontology-questions-pt-le",
+    "files": [
+      "ontology-questions-pt.le",
+      "data/ontology-questions-pt.ttl"
+    ],
+    "description": "Classes, subclasses, domínios, alcances e propriedades inversas preenchem os campos das perguntas.",
+    "translation_of": "ontology-questions-en-le"
+  },
+  {
+    "name": "ontology-questions-es-le",
+    "files": [
+      "ontology-questions-es.le",
+      "data/ontology-questions-es.ttl"
+    ],
+    "description": "Clases, subclases, dominios, rangos y propiedades inversas rellenan las partes de las preguntas.",
+    "translation_of": "ontology-questions-en-le"
+  },
+  {
+    "name": "ontology-questions-fr-le",
+    "files": [
+      "ontology-questions-fr.le",
+      "data/ontology-questions-fr.ttl"
+    ],
+    "description": "Les classes, sous-classes, domaines, portées et propriétés inverses remplissent les paramètres des questions.",
+    "translation_of": "ontology-questions-en-le"
+  },
+  {
+    "name": "ontology-questions-it-le",
+    "files": [
+      "ontology-questions-it.le",
+      "data/ontology-questions-it.ttl"
+    ],
+    "description": "Classi, sottoclassi, domini, codomini e proprietà inverse riempiono i campi delle domande.",
+    "translation_of": "ontology-questions-en-le"
+  },
+  {
+    "name": "ontology-questions-de-le",
+    "files": [
+      "ontology-questions-de.le",
+      "data/ontology-questions-de.ttl"
+    ],
+    "description": "Klassen, Unterklassen, Definitionsbereiche, Wertebereiche und inverse Eigenschaften liefern die Parameter der Fragen.",
+    "translation_of": "ontology-questions-en-le"
+  },
+  {
+    "name": "ontology-questions-sv-le",
+    "files": [
+      "ontology-questions-sv.le",
+      "data/ontology-questions-sv.ttl"
+    ],
+    "description": "Klasser, underklasser, domäner, värdemängder och inversa egenskaper fyller frågornas fält.",
+    "translation_of": "ontology-questions-en-le"
+  },
+  {
+    "name": "ontology-questions-da-le",
+    "files": [
+      "ontology-questions-da.le",
+      "data/ontology-questions-da.ttl"
+    ],
+    "description": "Klasser, underklasser, domæner, værdimængder og inverse egenskaber udfylder spørgsmålene.",
+    "translation_of": "ontology-questions-en-le"
+  },
+  {
+    "name": "ontology-questions-no-le",
+    "files": [
+      "ontology-questions-no.le",
+      "data/ontology-questions-no.ttl"
+    ],
+    "description": "Klasser, underklasser, domener, verdimengder og inverse egenskaper fyller spørsmålsfeltene.",
+    "translation_of": "ontology-questions-en-le"
+  },
+  {
+    "name": "ontology-questions-el-le",
+    "files": [
+      "ontology-questions-el.le",
+      "data/ontology-questions-el.ttl"
+    ],
+    "description": "Οι κλάσεις, οι υποκλάσεις, τα πεδία ορισμού και τιμών και οι αντίστροφες ιδιότητες συμπληρώνουν τα πεδία των ερωτημάτων.",
+    "translation_of": "ontology-questions-en-le"
+  },
+  {
+    "name": "ontology-questions-pl-le",
+    "files": [
+      "ontology-questions-pl.le",
+      "data/ontology-questions-pl.ttl"
+    ],
+    "description": "Klasy, podklasy, dziedziny, zakresy i właściwości odwrotne wypełniają pola pytań.",
+    "translation_of": "ontology-questions-en-le"
+  },
+  {
+    "name": "diamond-property-nl-le",
+    "files": [
+      "diamond-property-nl.le"
+    ],
+    "description": "Twee uitgaande stappen moeten in één volgende stap per tak bij dezelfde knoop komen. De afsluiting voegt voor elke knoop een stap naar zichzelf toe.",
+    "translation_of": "diamond-property-en-le"
+  },
+  {
+    "name": "diamond-property-pt-le",
+    "files": [
+      "diamond-property-pt.le"
+    ],
+    "description": "Dois passos a partir do mesmo nó devem poder chegar a um nó comum com um passo adicional por ramo. O fecho acrescenta um laço a cada nó.",
+    "translation_of": "diamond-property-en-le"
+  },
+  {
+    "name": "diamond-property-es-le",
+    "files": [
+      "diamond-property-es.le"
+    ],
+    "description": "Dos pasos que parten del mismo nodo deben poder confluir en un nodo común con otro paso por rama. El cierre añade un bucle a cada nodo.",
+    "translation_of": "diamond-property-en-le"
+  },
+  {
+    "name": "diamond-property-fr-le",
+    "files": [
+      "diamond-property-fr.le"
+    ],
+    "description": "Deux pas issus du même nœud doivent pouvoir rejoindre un nœud commun en un pas supplémentaire par branche. La fermeture ajoute une boucle à chaque nœud.",
+    "translation_of": "diamond-property-en-le"
+  },
+  {
+    "name": "diamond-property-it-le",
+    "files": [
+      "diamond-property-it.le"
+    ],
+    "description": "Due passi dallo stesso nodo devono poter confluire in un nodo comune con un altro passo su ogni ramo. La chiusura aggiunge un cappio a ogni nodo.",
+    "translation_of": "diamond-property-en-le"
+  },
+  {
+    "name": "diamond-property-de-le",
+    "files": [
+      "diamond-property-de.le"
+    ],
+    "description": "Zwei Schritte ab einem Knoten müssen mit je einem weiteren Schritt zu einem gemeinsamen Knoten führen können. Die Hülle ergänzt für jeden Knoten eine Schleife.",
+    "translation_of": "diamond-property-en-le"
+  },
+  {
+    "name": "diamond-property-sv-le",
+    "files": [
+      "diamond-property-sv.le"
+    ],
+    "description": "Två steg från en nod ska kunna mötas i en gemensam nod med ett steg till per gren. Det reflexiva höljet lägger till en ögla vid varje nod.",
+    "translation_of": "diamond-property-en-le"
+  },
+  {
+    "name": "diamond-property-da-le",
+    "files": [
+      "diamond-property-da.le"
+    ],
+    "description": "To trin fra en knude skal kunne mødes i en fælles knude med ét yderligere trin på hver gren. Lukningen tilføjer en løkke ved hver knude.",
+    "translation_of": "diamond-property-en-le"
+  },
+  {
+    "name": "diamond-property-no-le",
+    "files": [
+      "diamond-property-no.le"
+    ],
+    "description": "To trinn fra én node må kunne møtes i en felles node med ett trinn til på hver gren. Tillukningen legger en løkke til hver node.",
+    "translation_of": "diamond-property-en-le"
+  },
+  {
+    "name": "diamond-property-el-le",
+    "files": [
+      "diamond-property-el.le"
+    ],
+    "description": "Δύο βήματα από έναν κόμβο πρέπει να οδηγούν σε κοινό κόμβο με ένα ακόμη βήμα σε κάθε κλάδο. Η κλειστότητα προσθέτει βρόχο σε κάθε κόμβο.",
+    "translation_of": "diamond-property-en-le"
+  },
+  {
+    "name": "diamond-property-pl-le",
+    "files": [
+      "diamond-property-pl.le"
+    ],
+    "description": "Dwa kroki z jednego węzła mają móc spotkać się we wspólnym węźle po jeszcze jednym kroku na każdej gałęzi. Domknięcie dodaje pętlę w każdym węźle.",
+    "translation_of": "diamond-property-en-le"
+  },
+  {
+    "name": "eulerian-circuit-nl-le",
+    "files": [
+      "eulerian-circuit-nl.le"
+    ],
+    "description": "We bereiken knopen vanaf de startknoop en tellen hun buren. Een eulercircuit vereist samenhang en even graden.",
+    "translation_of": "eulerian-circuit-en-le"
+  },
+  {
+    "name": "eulerian-circuit-pt-le",
+    "files": [
+      "eulerian-circuit-pt.le"
+    ],
+    "description": "Partimos do vértice inicial e contamos os vizinhos de cada vértice. Um circuito euleriano exige conexidade e graus pares.",
+    "translation_of": "eulerian-circuit-en-le"
+  },
+  {
+    "name": "eulerian-circuit-es-le",
+    "files": [
+      "eulerian-circuit-es.le"
+    ],
+    "description": "Buscamos los vértices alcanzables desde el inicial y contamos sus vecinos. Un circuito euleriano exige conexión y grados pares.",
+    "translation_of": "eulerian-circuit-en-le"
+  },
+  {
+    "name": "eulerian-circuit-fr-le",
+    "files": [
+      "eulerian-circuit-fr.le"
+    ],
+    "description": "On cherche les sommets accessibles depuis le départ et on compte leurs voisins. Un circuit eulérien exige un graphe connexe et des degrés pairs.",
+    "translation_of": "eulerian-circuit-en-le"
+  },
+  {
+    "name": "eulerian-circuit-it-le",
+    "files": [
+      "eulerian-circuit-it.le"
+    ],
+    "description": "Si cercano i vertici raggiungibili dal vertice iniziale e si contano i vicini. Un circuito euleriano richiede connessione e gradi pari.",
+    "translation_of": "eulerian-circuit-en-le"
+  },
+  {
+    "name": "eulerian-circuit-de-le",
+    "files": [
+      "eulerian-circuit-de.le"
+    ],
+    "description": "Wir suchen die vom Start aus erreichbaren Knoten und zählen ihre Nachbarn. Ein Eulerkreis erfordert Zusammenhang und gerade Grade.",
+    "translation_of": "eulerian-circuit-en-le"
+  },
+  {
+    "name": "eulerian-circuit-sv-le",
+    "files": [
+      "eulerian-circuit-sv.le"
+    ],
+    "description": "Vi hittar nåbara noder från starten och räknar deras grannar. En Eulerkrets kräver sammanhang och jämna grader.",
+    "translation_of": "eulerian-circuit-en-le"
+  },
+  {
+    "name": "eulerian-circuit-da-le",
+    "files": [
+      "eulerian-circuit-da.le"
+    ],
+    "description": "Vi finder knuder, som kan nås fra starten, og tæller deres naboer. En Eulerkreds kræver sammenhæng og lige grader.",
+    "translation_of": "eulerian-circuit-en-le"
+  },
+  {
+    "name": "eulerian-circuit-no-le",
+    "files": [
+      "eulerian-circuit-no.le"
+    ],
+    "description": "Vi finner noder som kan nås fra starten og teller naboene deres. En Eulerkrets krever sammenheng og partallsgrader.",
+    "translation_of": "eulerian-circuit-en-le"
+  },
+  {
+    "name": "eulerian-circuit-el-le",
+    "files": [
+      "eulerian-circuit-el.le"
+    ],
+    "description": "Βρίσκουμε τους κόμβους που είναι προσβάσιμοι από την αρχή και μετράμε τους γείτονές τους. Το κύκλωμα απαιτεί συνεκτικότητα και άρτιους βαθμούς.",
+    "translation_of": "eulerian-circuit-en-le"
+  },
+  {
+    "name": "eulerian-circuit-pl-le",
+    "files": [
+      "eulerian-circuit-pl.le"
+    ],
+    "description": "Wyznaczamy wierzchołki dostępne od początku i liczymy ich sąsiadów. Cykl Eulera wymaga spójności i parzystych stopni.",
+    "translation_of": "eulerian-circuit-en-le"
+  },
+  {
+    "name": "sliding-window-repair-nl-le",
+    "files": [
+      "sliding-window-repair-nl.le"
+    ],
+    "description": "Een venster bewaart drie berichten. Alle toestanden met de hoogste prioriteit blijven kandidaat. Bij een gelijke hoogste prioriteit blijft het oordeel onbeslist.",
+    "translation_of": "sliding-window-repair-en-le"
+  },
+  {
+    "name": "sliding-window-repair-pt-le",
+    "files": [
+      "sliding-window-repair-pt.le"
+    ],
+    "description": "Cada janela conserva três mensagens. Conservam-se todos os estados de prioridade máxima. Um empate deixa o resultado indeterminado.",
+    "translation_of": "sliding-window-repair-en-le"
+  },
+  {
+    "name": "sliding-window-repair-es-le",
+    "files": [
+      "sliding-window-repair-es.le"
+    ],
+    "description": "Cada ventana conserva tres mensajes. Todos los estados de prioridad máxima continúan como candidatos. Un empate deja el resultado indeterminado.",
+    "translation_of": "sliding-window-repair-en-le"
+  },
+  {
+    "name": "sliding-window-repair-fr-le",
+    "files": [
+      "sliding-window-repair-fr.le"
+    ],
+    "description": "Une fenêtre conserve trois messages. Tous les états de priorité maximale restent candidats. Une égalité laisse le résultat indéterminé.",
+    "translation_of": "sliding-window-repair-en-le"
+  },
+  {
+    "name": "sliding-window-repair-it-le",
+    "files": [
+      "sliding-window-repair-it.le"
+    ],
+    "description": "Ogni finestra contiene tre messaggi. Tutti gli stati di priorità massima restano candidati. La parità lascia il verdetto irrisolto.",
+    "translation_of": "sliding-window-repair-en-le"
+  },
+  {
+    "name": "sliding-window-repair-de-le",
+    "files": [
+      "sliding-window-repair-de.le"
+    ],
+    "description": "Ein Fenster enthält drei Nachrichten. Alle Zustände mit höchster Priorität bleiben möglich. Bei Gleichstand bleibt das Urteil offen.",
+    "translation_of": "sliding-window-repair-en-le"
+  },
+  {
+    "name": "sliding-window-repair-sv-le",
+    "files": [
+      "sliding-window-repair-sv.le"
+    ],
+    "description": "Ett fönster behåller tre meddelanden. Alla tillstånd med högsta prioritet räknas vid jämförelsen. Lika prioritet lämnar konflikten olöst.",
+    "translation_of": "sliding-window-repair-en-le"
+  },
+  {
+    "name": "sliding-window-repair-da-le",
+    "files": [
+      "sliding-window-repair-da.le"
+    ],
+    "description": "Hvert vindue gemmer tre beskeder. Alle tilstande med højeste prioritet er kandidater. Lige prioritet giver et uafgjort resultat.",
+    "translation_of": "sliding-window-repair-en-le"
+  },
+  {
+    "name": "sliding-window-repair-no-le",
+    "files": [
+      "sliding-window-repair-no.le"
+    ],
+    "description": "Et vindu beholder tre meldinger. Alle tilstander med høyeste prioritet er kandidater. Lik prioritet gir en uavklart vurdering.",
+    "translation_of": "sliding-window-repair-en-le"
+  },
+  {
+    "name": "sliding-window-repair-el-le",
+    "files": [
+      "sliding-window-repair-el.le"
+    ],
+    "description": "Ένα παράθυρο κρατά τρία μηνύματα. Όλες οι καταστάσεις με μέγιστη προτεραιότητα παραμένουν υποψήφιες. Με ίση προτεραιότητα η κρίση μένει αδιευκρίνιστη.",
+    "translation_of": "sliding-window-repair-en-le"
+  },
+  {
+    "name": "sliding-window-repair-pl-le",
+    "files": [
+      "sliding-window-repair-pl.le"
+    ],
+    "description": "Okno przechowuje trzy komunikaty. Wszystkie stany o najwyższym priorytecie pozostają kandydatami. Remis pozostawia werdykt nierozstrzygnięty.",
+    "translation_of": "sliding-window-repair-en-le"
   }
 ]

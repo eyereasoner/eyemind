@@ -1,0 +1,58 @@
+% La cour et la galerie mènent toutes les deux à la salle ouest. La cour mène aussi à la salle est, et la galerie à l’atrium.
+% Le verdict checked confirme la garantie lorsque les trois salles ont une porte ouverte. L’accès cesse d’être garanti quand la porte de l’atrium est fermée.
+% Gerhard Gentzen (1935)
+
+la langue cible est: prolog.
+
+les modèles sont:
+    *un visiteur* détient un billet journalier.
+    *un lieu* est ouvert.
+    *un lieu* a une porte ouverte vers l’exposition.
+    *un lieu* mène à *un lieu* ou à *un lieu*.
+    *un lieu* donne accès à l’exposition.
+    *un visiteur* bénéficie d’un accès garanti à l’exposition.
+
+la base de connaissances comprend:
+    alex détient un billet journalier.
+    entrée est ouvert.
+    cour est ouvert.
+    galerie est ouvert.
+    salle est a une porte ouverte vers l’exposition.
+    salle ouest a une porte ouverte vers l’exposition.
+
+    entrée mène à cour ou à galerie
+        si entrée est ouvert.
+
+    cour mène à salle est ou à salle ouest
+        si cour est ouvert.
+
+    galerie mène à salle ouest ou à atrium
+        si galerie est ouvert.
+
+    un lieu X donne accès à l’exposition
+        si X a une porte ouverte vers l’exposition.
+
+    un lieu X donne accès à l’exposition
+        si X mène à un lieu Y ou à un lieu Z
+        et Y donne accès à l’exposition
+        et Z donne accès à l’exposition.
+
+    un visiteur V bénéficie d’un accès garanti à l’exposition
+        si V détient un billet journalier
+        et entrée donne accès à l’exposition.
+
+scénario portes ouvertes est:
+    atrium a une porte ouverte vers l’exposition.
+
+    accès attend les réponses ["alex bénéficie d’un accès garanti à l’exposition"].
+
+scénario atrium fermé est:
+
+
+    accès attend les réponses [].
+
+requête parcours est:
+    quel lieu X mène à quel lieu Y ou à quel lieu Z.
+
+requête accès est:
+    alex bénéficie d’un accès garanti à l’exposition.

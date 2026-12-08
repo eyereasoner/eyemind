@@ -1,0 +1,14 @@
+% fråga ändringar i scenariot dörrlogg
+fönster 5 markerar meddelande 5 som nytillkommen.
+fönster 6 markerar meddelande 6 som nytillkommen.
+fönster 5 markerar meddelande 2 som utgången.
+fönster 6 markerar meddelande 3 som utgången.
+
+% fråga konflikter i scenariot dörrlogg
+fönster 4 har motstridiga avläsningar.
+fönster 5 har motstridiga avläsningar.
+
+% fråga omdömen i scenariot dörrlogg
+fönster 5 har omdömet stängd.
+fönster 6 har omdömet stängd.
+fönster 4 har omdömet olöst.

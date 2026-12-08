@@ -1,0 +1,3 @@
+% Abfrage Schnellste im Szenario Stadt
+[Atrium, Bibliothek, Hafen] ist ein schnellster Weg von Atrium nach Hafen in 10 Minuten.
+[Atrium, Garten, Hafen] ist ein schnellster Weg von Atrium nach Hafen in 10 Minuten.

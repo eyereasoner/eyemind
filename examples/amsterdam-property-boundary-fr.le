@@ -1,0 +1,93 @@
+% Dans un règlement fictif d’Amsterdam, un arbre de la zone postale 1012
+% doit se trouver à un mètre de la limite de propriété. Hors de la zone du
+% modèle s’applique la distance de deux mètres du BW 5:42. Le dossier
+% indique aussi quelles données sont nécessaires pour apprécier l’accord,
+% l’opposition et le préjudice.
+% Il conclut à 100 centimètres pour l’arbre en 1012, à 200 centimètres pour
+% l’arbre en 1019 et, pour chaque question suivante, à la première donnée manquante.
+% Montre une règle locale qui l’emporte sur une règle nationale par
+% négation, avec des comparaisons de dates et de nombres et de l’arithmétique.
+% Source de la règle nationale et de la délégation : Code civil néerlandais,
+% livre 5 art. 42, https://wetten.overheid.nl/BWBR0005288/2024-01-01#Boek5_Titeldeel4_Artikel42.
+
+la langue cible est: prolog.
+
+les modèles sont:
+    *un dossier* concerne *une plantation* dans *une commune* à la date *une date*,
+    *un dossier* a le code postal *un code postal*,
+    *une plantation* a selon *un article* une distance nationale de *une distance* centimètres,
+    *un règlement* est en vigueur dans *une commune* depuis *une date de début*,
+    *un règlement* fixe dans *un article* pour les arbres de code postal *une borne inférieure* à *une borne supérieure* une distance de *une distance* centimètres,
+    *un dossier* reçoit localement une distance de *une distance* centimètres en vertu de *un article*,
+    *un dossier* reçoit une distance minimale de *une distance* centimètres en vertu de *un article*,
+    *un dossier* reçoit une distance minimale en mètres de *une distance*,
+    *une évaluation* commence par *une donnée*,
+    *un dossier* a pour *une donnée* la valeur *une valeur*,
+    *un dossier* requiert encore pour *une évaluation* la donnée *une donnée*.
+
+la base de connaissances limite comprend:
+
+arbre a selon "BW 5:42 lid 2" une distance nationale de 200 centimètres.
+
+% Ce dossier d’exemple utilise une mise en œuvre locale fictive du BW 5:42.
+modèle-Amsterdam est en vigueur dans GM0363 depuis 2024-01-01.
+modèle-Amsterdam fixe dans "fictieve APV 2.75" pour les arbres de code postal 1011 à 1018 une distance de 100 centimètres.
+
+un dossier F reçoit localement une distance de une distance X centimètres en vertu de un article K
+    si F concerne arbre dans une commune M à la date une date T
+    et un règlement R est en vigueur dans M depuis une date de début S
+    et S est antérieure ou égale à T
+    et F a le code postal un code postal C
+    et R fixe dans K pour les arbres de code postal une borne inférieure L à une borne supérieure W une distance de X centimètres
+    et C >= L
+    et C <= W.
+
+un dossier F reçoit une distance minimale de une distance X centimètres en vertu de un article K
+    si F reçoit localement une distance de X centimètres en vertu de K.
+
+un dossier F reçoit une distance minimale de une distance X centimètres en vertu de un article K
+    si F concerne une plantation P dans une commune M à la date une date T
+    et P a selon K une distance nationale de X centimètres
+    et il n'est pas vrai que F reçoit localement une distance de une distance J centimètres en vertu de un article Z.
+
+un dossier F reçoit une distance minimale en mètres de un nombre Q
+    si F reçoit une distance minimale de un nombre H centimètres en vertu de un article K
+    et Q = H / 100.
+
+% Voici les premières données dont les trois questions suivantes ont besoin.
+licéité commence par accord-voisin.
+droit-opposition commence par plus-haut-que-mur-mitoyen.
+indemnisation commence par date-mise-en-demeure.
+
+un dossier F requiert encore pour une évaluation B la donnée une donnée G
+    si F concerne une plantation P dans une commune M à la date une date T
+    et B commence par G
+    et il n'est pas vrai que F a pour G la valeur une valeur V.
+
+scénario arbres est:
+    arbre-centre concerne arbre dans GM0363 à la date 2024-06-01.
+    arbre-centre a le code postal 1012.
+    arbre-extérieur concerne arbre dans GM0363 à la date 2024-06-01.
+    arbre-extérieur a le code postal 1019.
+    centimètres attend les réponses [
+        "arbre-centre reçoit une distance minimale de 100 centimètres en vertu de fictieve APV 2.75",
+        "arbre-extérieur reçoit une distance minimale de 200 centimètres en vertu de BW 5:42 lid 2"].
+    mètres attend les réponses [
+        "arbre-centre reçoit une distance minimale en mètres de 1",
+        "arbre-extérieur reçoit une distance minimale en mètres de 2"].
+    manquantes attend les réponses [
+        "arbre-centre requiert encore pour licéité la donnée accord-voisin",
+        "arbre-centre requiert encore pour droit-opposition la donnée plus-haut-que-mur-mitoyen",
+        "arbre-centre requiert encore pour indemnisation la donnée date-mise-en-demeure",
+        "arbre-extérieur requiert encore pour licéité la donnée accord-voisin",
+        "arbre-extérieur requiert encore pour droit-opposition la donnée plus-haut-que-mur-mitoyen",
+        "arbre-extérieur requiert encore pour indemnisation la donnée date-mise-en-demeure"].
+
+requête centimètres est:
+    quel dossier reçoit une distance minimale de quelle distance centimètres en vertu de quel article.
+
+requête mètres est:
+    quel dossier reçoit une distance minimale en mètres de quelle distance.
+
+requête manquantes est:
+    quel dossier requiert encore pour quelle évaluation la donnée quelle donnée.

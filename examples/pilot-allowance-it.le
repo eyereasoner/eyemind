@@ -1,0 +1,43 @@
+% La soglia è di 200000 centesimi di euro. Reddito e integrazione sono espressi in centesimi di centesimo per permettere una sottrazione esatta.
+% Il verdetto checked conferma 12345,68 centesimi per la domanda di prova e un’integrazione nulla alla soglia.
+
+il linguaggio obiettivo è: prolog.
+
+i modelli sono:
+    la soglia di reddito è *un numero* centesimi di un centesimo di euro.
+    *una domanda* ha un reddito di *un numero* centesimi di un centesimo di euro.
+    *una domanda* riceve l’esito *un esito*.
+    *una domanda* riceve un’integrazione di *un numero* centesimi di un centesimo di euro.
+
+la base di conoscenza include:
+    la soglia di reddito è 20000000 centesimi di un centesimo di euro.
+
+    una domanda D riceve l’esito accolta
+        se D ha un reddito di un numero I centesimi di un centesimo di euro
+        e la soglia di reddito è un numero G centesimi di un centesimo di euro
+        e I < G.
+
+    una domanda D riceve l’esito respinta
+        se D ha un reddito di un numero I centesimi di un centesimo di euro
+        e la soglia di reddito è un numero G centesimi di un centesimo di euro
+        e I >= G.
+
+    una domanda D riceve un’integrazione di un numero B centesimi di un centesimo di euro
+        se D ha un reddito di un numero I centesimi di un centesimo di euro
+        e la soglia di reddito è un numero G centesimi di un centesimo di euro
+        e B = max(0, G - I).
+
+scenario casi di prova è:
+    "domanda di prova" ha un reddito di 18765432 centesimi di un centesimo di euro.
+    "caso alla soglia" ha un reddito di 20000000 centesimi di un centesimo di euro.
+
+    esiti attende risposte ["domanda di prova riceve l’esito accolta",
+        "caso alla soglia riceve l’esito respinta"].
+    importi attende risposte ["domanda di prova riceve un’integrazione di 1234568 centesimi di un centesimo di euro",
+        "caso alla soglia riceve un’integrazione di 0 centesimi di un centesimo di euro"].
+
+interrogazione esiti è:
+    quale domanda riceve l’esito quale esito.
+
+interrogazione importi è:
+    quale domanda riceve un’integrazione di quale numero centesimi di un centesimo di euro.

@@ -1,0 +1,77 @@
+% Zwei Schritte ab einem Knoten müssen mit je einem weiteren Schritt zu einem gemeinsamen Knoten führen können. Die Hülle ergänzt für jeden Knoten eine Schleife.
+% Das Urteil checked bestätigt, dass die Hülle eine einzelne Kante repariert und die vereinte Verzweigung erhält. Die offene Verzweigung bleibt offen.
+% Marc Bezem
+
+die Zielsprache ist: prolog.
+
+die Vorlagen sind:
+    *ein Knoten* hat eine Kante zu *ein Knoten*.
+    *ein Knoten* gehört zur Relation.
+    *ein Knoten* führt in *eine Relation* zu *ein Knoten*.
+    *ein Knoten* und *ein Knoten* treffen sich bei *ein Knoten* in *eine Relation*.
+    *eine Relation* hat eine offene Verzweigung.
+    *eine Relation* hat das Diamanturteil *ein Urteil*.
+
+die Wissensbasis enthält:
+    X gehört zur Relation
+        wenn X hat eine Kante zu ein Knoten A.
+
+    Y gehört zur Relation
+        wenn ein Knoten A hat eine Kante zu Y.
+
+    X führt in "ursprünglich" zu Y
+        wenn X hat eine Kante zu Y.
+
+    X führt in "reflexive Hülle" zu Y
+        wenn X hat eine Kante zu Y.
+
+    X führt in "reflexive Hülle" zu X
+        wenn X gehört zur Relation.
+
+    Y und Z treffen sich bei W in R
+        wenn Y führt in R zu W
+        und Z führt in R zu W.
+
+    R hat eine offene Verzweigung
+        wenn X führt in R zu Y
+        und X führt in R zu Z
+        und es ist nicht der Fall dass Y und Z treffen sich bei ein Knoten A in R.
+
+    R hat das Diamanturteil "erfüllt"
+        wenn R ist in ["ursprünglich", "reflexive Hülle"]
+        und es ist nicht der Fall dass R hat eine offene Verzweigung.
+
+    R hat das Diamanturteil "verletzt"
+        wenn R hat eine offene Verzweigung.
+
+Szenario vereinte Verzweigung ist:
+    Wurzel hat eine Kante zu links.
+    Wurzel hat eine Kante zu rechts.
+    links hat eine Kante zu Spitze.
+    rechts hat eine Kante zu Spitze.
+    Spitze hat eine Kante zu Spitze.
+
+    Diamanten erwartet die Antworten ["ursprünglich hat das Diamanturteil erfüllt",
+        "reflexive Hülle hat das Diamanturteil erfüllt"].
+    Treffen erwartet die Antworten ["links und rechts treffen sich bei Spitze in reflexive Hülle"].
+
+Szenario einzelne Kante ist:
+    Wurzel hat eine Kante zu links.
+
+    Diamanten erwartet die Antworten ["ursprünglich hat das Diamanturteil verletzt",
+        "reflexive Hülle hat das Diamanturteil erfüllt"].
+    Treffen erwartet die Antworten [].
+
+Szenario offene Verzweigung ist:
+    Wurzel hat eine Kante zu links.
+    Wurzel hat eine Kante zu rechts.
+
+    Diamanten erwartet die Antworten ["ursprünglich hat das Diamanturteil verletzt",
+        "reflexive Hülle hat das Diamanturteil verletzt"].
+    Treffen erwartet die Antworten [].
+
+Abfrage Diamanten ist:
+    welche Relation hat das Diamanturteil welches Urteil.
+
+Abfrage Treffen ist:
+    links und rechts treffen sich bei welcher Knoten in "reflexive Hülle".

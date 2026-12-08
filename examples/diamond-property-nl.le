@@ -1,0 +1,77 @@
+% Twee uitgaande stappen moeten in één volgende stap per tak bij dezelfde knoop komen. De afsluiting voegt voor elke knoop een stap naar zichzelf toe.
+% Het oordeel checked bevestigt dat de afsluiting een losse pijl herstelt, de gesloten vork behoudt en de open vork niet herstelt.
+% Marc Bezem
+
+de doeltaal is: prolog.
+
+de sjablonen zijn:
+    *een knoop* heeft een pijl naar *een knoop*.
+    *een knoop* behoort tot de relatie.
+    *een knoop* stapt naar *een knoop* in *een relatie*.
+    *een knoop* en *een knoop* komen samen bij *een knoop* in *een relatie*.
+    *een relatie* heeft een open vertakking.
+    *een relatie* krijgt diamantoordeel *een oordeel*.
+
+de kennisbank bevat:
+    X behoort tot de relatie
+        als X heeft een pijl naar een knoop A.
+
+    Y behoort tot de relatie
+        als een knoop A heeft een pijl naar Y.
+
+    X stapt naar Y in "oorspronkelijk"
+        als X heeft een pijl naar Y.
+
+    X stapt naar Y in "reflexieve afsluiting"
+        als X heeft een pijl naar Y.
+
+    X stapt naar X in "reflexieve afsluiting"
+        als X behoort tot de relatie.
+
+    Y en Z komen samen bij W in R
+        als Y stapt naar W in R
+        en Z stapt naar W in R.
+
+    R heeft een open vertakking
+        als X stapt naar Y in R
+        en X stapt naar Z in R
+        en het is niet zo dat Y en Z komen samen bij een knoop A in R.
+
+    R krijgt diamantoordeel "geldt"
+        als R zit in ["oorspronkelijk", "reflexieve afsluiting"]
+        en het is niet zo dat R heeft een open vertakking.
+
+    R krijgt diamantoordeel "geldt niet"
+        als R heeft een open vertakking.
+
+scenario gesloten vork is:
+    wortel heeft een pijl naar links.
+    wortel heeft een pijl naar rechts.
+    links heeft een pijl naar top.
+    rechts heeft een pijl naar top.
+    top heeft een pijl naar top.
+
+    diamanten verwacht antwoorden ["oorspronkelijk krijgt diamantoordeel geldt",
+        "reflexieve afsluiting krijgt diamantoordeel geldt"].
+    samenkomsten verwacht antwoorden ["links en rechts komen samen bij top in reflexieve afsluiting"].
+
+scenario losse pijl is:
+    wortel heeft een pijl naar links.
+
+    diamanten verwacht antwoorden ["oorspronkelijk krijgt diamantoordeel geldt niet",
+        "reflexieve afsluiting krijgt diamantoordeel geldt"].
+    samenkomsten verwacht antwoorden [].
+
+scenario open vork is:
+    wortel heeft een pijl naar links.
+    wortel heeft een pijl naar rechts.
+
+    diamanten verwacht antwoorden ["oorspronkelijk krijgt diamantoordeel geldt niet",
+        "reflexieve afsluiting krijgt diamantoordeel geldt niet"].
+    samenkomsten verwacht antwoorden [].
+
+vraag diamanten is:
+    welke relatie krijgt diamantoordeel welk oordeel.
+
+vraag samenkomsten is:
+    links en rechts komen samen bij welke knoop in "reflexieve afsluiting".

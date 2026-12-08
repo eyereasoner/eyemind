@@ -1,0 +1,3 @@
+% requête plans
+[chèvre, rien, loup, chèvre, chou, rien, chèvre] mène le groupe de [droite, droite, droite, droite] à la rive gauche en au plus 7 traversées.
+[chèvre, rien, chou, chèvre, loup, rien, chèvre] mène le groupe de [droite, droite, droite, droite] à la rive gauche en au plus 7 traversées.

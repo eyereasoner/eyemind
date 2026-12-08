@@ -1,0 +1,45 @@
+% Hver rute bruker høyst fire veier og vender ikke tilbake til starten. Den direkte veien tar femten minutter.
+% Resultatet checked bekrefter to ruter på ti minutter, via biblioteket og via hagen.
+% Edsger W. Dijkstra (1959)
+
+målspråket er: prolog.
+
+malene er:
+    *et sted* har til *et sted* en vei på *et tall* minutter.
+    *en rute* går fra *et sted* til *et sted* på *et tall* minutter langs høyst *et tall* veier.
+    *en rute* er en av de raskeste rutene fra *et sted* til *et sted* på *et tall* minutter.
+
+kunnskapsbasen inneholder:
+    R går fra X til Y på N minutter langs høyst L veier
+        hvis L > 0
+        og X har til Y en vei på N minutter
+        og R = [X, Y].
+
+    R går fra X til Y på N minutter langs høyst L veier
+        hvis L > 1
+        og X har til Z en vei på A minutter
+        og K = L - 1
+        og U går fra Z til Y på B minutter langs høyst K veier
+        og det er ikke slik at X inngår i U
+        og R har X som første element og U som resten
+        og N = A + B.
+
+    R er en av de raskeste rutene fra X til Y på N minutter
+        hvis R går fra X til Y på N minutter langs høyst 4 veier
+        og M er minimum av hver tid T slik at
+            en rute S går fra X til Y på T minutter langs høyst 4 veier
+        og N = M.
+
+scenario by er:
+    atriet har til biblioteket en vei på 4 minutter.
+    biblioteket har til havna en vei på 6 minutter.
+    atriet har til hagen en vei på 3 minutter.
+    hagen har til havna en vei på 7 minutter.
+    atriet har til havna en vei på 15 minutter.
+    biblioteket har til atriet en vei på 2 minutter.
+
+    raskeste forventer svarene ["[atriet, biblioteket, havna] er en av de raskeste rutene fra atriet til havna på 10 minutter",
+        "[atriet, hagen, havna] er en av de raskeste rutene fra atriet til havna på 10 minutter"].
+
+spørring raskeste er:
+    hvilken rute er en av de raskeste rutene fra atriet til havna på hvilket tall minutter.

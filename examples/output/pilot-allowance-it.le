@@ -1,0 +1,7 @@
+% interrogazione esiti nello scenario casi di prova
+domanda di prova riceve l’esito accolta.
+caso alla soglia riceve l’esito respinta.
+
+% interrogazione importi nello scenario casi di prova
+domanda di prova riceve un’integrazione di 1234568 centesimi di un centesimo di euro.
+caso alla soglia riceve un’integrazione di 0 centesimi di un centesimo di euro.

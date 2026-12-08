@@ -12,12 +12,12 @@
       :root { color-scheme: light; --bg: #f5f5f7; --panel: #fff; --border: #d1d5db; --text: #111827; --muted: #6b7280; --accent: #2563eb; }
       body { margin: 0; background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
       input, select, button { font: inherit; }
-      button, select, input[type="text"], input[type="url"], input[type="number"] { min-height: 40px; border-radius: 0.5rem; }
+      button, select, input[type="search"], input[type="text"], input[type="url"], input[type="number"] { min-height: 40px; border-radius: 0.5rem; }
       button { cursor: pointer; border: 0; padding: 0.5rem 0.85rem; background: var(--accent); color: #fff; font-weight: 600; }
       button.secondary { background: #e5e7eb; color: var(--text); }
       button:disabled { cursor: default; opacity: 0.5; }
       button:hover:not(:disabled) { filter: brightness(0.95); }
-      input[type="text"], input[type="url"], input[type="number"], select { min-width: 0; border: 1px solid var(--border); padding: 0.45rem 0.6rem; background: var(--panel); color: var(--text); }
+      input[type="search"], input[type="text"], input[type="url"], input[type="number"], select { min-width: 0; border: 1px solid var(--border); padding: 0.45rem 0.6rem; background: var(--panel); color: var(--text); }
       :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
       [hidden] { display: none !important; }
       .page { max-width: 1500px; margin: 0 auto; padding: calc(1.5rem + env(safe-area-inset-top)) calc(1rem + env(safe-area-inset-right)) calc(2rem + env(safe-area-inset-bottom)) calc(1rem + env(safe-area-inset-left)); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "nav nav" "intro options" "input output"; align-items: start; gap: 1rem; }
@@ -65,7 +65,7 @@
       .output-card { grid-area: output; }
       .panel-heading { display: flex; align-items: center; justify-content: space-between; gap: 0.65rem; margin-bottom: 0.75rem; }
       .panel-heading h2 { margin: 0; }
-      .example-select { flex: 0 1 20rem; }
+      .example-picker { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; margin-bottom: 0.75rem; }
       .input-source { margin: 0 0 0.5rem; color: var(--muted); font-size: 0.82rem; overflow-wrap: anywhere; }
       .additional-input { margin-top: 1rem; }
       .additional-input h3 { margin: 0 0 0.5rem; font-size: 0.9rem; }
@@ -128,9 +128,8 @@
         .options-fields { gap: 0.75rem; }
         .options-fields .field > span { overflow-wrap: anywhere; }
         .panel-heading { flex-wrap: wrap; }
-        .example-select { flex: 1 1 100%; }
         .url-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
-        button, select, input[type="text"], input[type="url"], input[type="number"] { min-height: 44px; font-size: 16px; }
+        button, select, input[type="search"], input[type="text"], input[type="url"], input[type="number"] { min-height: 44px; font-size: 16px; }
         .options-card input[type="text"], .options-card input[type="number"], .options-card select { min-height: 44px; font-size: 16px; }
         .options-card .toggle { min-height: 44px; }
         .toggle { min-height: 44px; }
@@ -187,7 +186,12 @@
         <div class="card input-card">
           <div class="panel-heading">
             <h2>Input</h2>
-            <select id="examples" class="example-select" aria-label="Load a bundled example"><option value="">Load an example…</option></select>
+          </div>
+          <div class="example-picker">
+            <label class="field"><span>Find an example</span><input id="example-search" type="search" placeholder="Name or topic" autocomplete="off" /></label>
+            <label class="field"><span>Format or language</span><select id="example-format"><option value="">All formats</option></select></label>
+            <select id="examples" class="wide" aria-label="Load a bundled example"><option value="">Load an example…</option></select>
+            <span id="example-matches" class="wide status" role="status" hidden></span>
           </div>
           <form id="input-url-form" class="row url-row">
             <input id="input-url" type="url" placeholder="https://example.org/program.js" aria-label="Input URL" autocomplete="url" autocapitalize="off" spellcheck="false" required />
@@ -473,6 +477,7 @@
       const gistTokenKey = 'eyemind.playground.github.gistToken.v1';
       const modes = ['', '--proof', '--prove-and-check', '--check-proof', '--unused', '--explain', '--stream-messages'];
       let examples = [];
+      let activeExample = '';
       let source = { name: '-', text: defaultProgram };
       let originalExample = null;
       let proofName = 'proof.js';
@@ -501,15 +506,11 @@
         window.scrollTo({ top, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
       }
 
-      // Older example links use a previous LE name or omit a format suffix.
       function exampleNamed(name) {
         if (!name) return null;
-        if (name.endsWith('.le')) {
-          return examples.find((entry) => entry.files?.includes(name)) ?? exampleNamed(name.slice(0, -3));
-        }
-        return [name, `${name}-n3`, `${name}-srl`, `${name}-le`].map((candidate) => examples.find((entry) => entry.name === candidate))
-          .find(Boolean) ?? examples.find((entry) => entry.legacy_name === name || entry.legacy_name === `${name}-le`)
-          ?? examples.find((entry) => entry.name === `${name}-en-le`) ?? null;
+        if (name.endsWith('.le')) return examples.find((entry) => entry.files?.includes(name)) ?? null;
+        return [name, `${name}-n3`, `${name}-srl`].map((candidate) => examples.find((entry) => entry.name === candidate))
+          .find(Boolean) ?? null;
       }
 
       function showSource() {
@@ -518,7 +519,7 @@
         input.setValue(source.text, (text) => tokensForFile(source.name, text));
         byId('input-source').textContent = [source.name, ...(source.companions ?? []).map((file) => file.name)].join(' + ');
         byId('input-source').hidden = source.name === '-';
-        const entry = exampleNamed(byId('examples').value);
+        const entry = exampleNamed(activeExample);
         byId('example-description').textContent = entry ? entry.description : '';
         byId('example-description').hidden = !entry;
         restoring = wasRestoring;
@@ -575,7 +576,7 @@
           json: byId('json').checked, stats: byId('stats').checked,
           ...Object.fromEntries(logicFlags.map((id) => [id, byId(id).checked])),
           maxDepth: byId('max-depth').value, maxInferences: byId('max-inferences').value,
-          proof: { name: proofName, text: proof.getValue() }, example: byId('examples').value };
+          proof: { name: proofName, text: proof.getValue() }, example: activeExample };
       }
 
       function scheduleSave() {
@@ -647,7 +648,8 @@
         byId('max-inferences').value = saved.maxInferences;
         proofName = saved.proof.name;
         proof.setValue(saved.proof.text);
-        byId('examples').value = saved.example;
+        activeExample = saved.example;
+        filterExamples();
       }
 
       function bytesToBase64Url(bytes) {
@@ -945,7 +947,8 @@
         const loaded = await readExampleSource(name, signal);
         originalExample = { name, source: { ...loaded } };
         source = loaded;
-        byId('examples').value = name;
+        activeExample = name;
+        filterExamples();
         for (const id of logicFlags) byId(id).checked = Boolean(exampleNamed(name)?.[id]);
         // A streamed example runs each message on its own; leaving one
         // returns to an ordinary run.
@@ -1000,9 +1003,49 @@
         const response = await fetch('../examples/manifest.json');
         if (response.ok) examples = await response.json();
       } catch { /* The editor still works without the bundled examples. */ }
-      for (const entry of [...examples].sort((a, b) => a.name.localeCompare(b.name))) {
-        byId('examples').add(new Option(entry.name, entry.name));
+      // The examples are grouped by input language, each Logical English
+      // language apart, so that a translation family does not crowd the list.
+      const leGroups = { en: 'Logical English', nl: 'Logisch Nederlands',
+        ...Object.fromEntries(Object.entries(leLanguages).map(([code, { name }]) => [code, name])) };
+      const formatGroups = { js: 'Logic Script', pl: 'Prolog', n3: 'Notation3', srl: 'SPARQL 1.2 RL', rq: 'SPARQL 1.2',
+        ru: 'SPARQL Update' };
+      const groupOf = (entry) => {
+        const code = entry.name.match(/-([a-z]{2})-le$/)?.[1];
+        if (code) return leGroups[code] ?? 'Logical English';
+        const native = entry.files?.find((file) => /\.(?:js|pl|n3|srl|rq|ru)$/.test(file));
+        return entry.files ? formatGroups[native?.split('.').at(-1)] ?? 'RDF' : formatGroups.js;
+      };
+      const order = ['Logic Script', ...Object.values(leGroups), ...Object.values(formatGroups).slice(1), 'RDF'];
+      const normalizeExample = (text) => text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/-/g, ' ');
+      const groupedExamples = new Map(order.map((label) => [label, []]));
+      for (const entry of examples.sort((a, b) => a.name.localeCompare(b.name))) {
+        const label = groupOf(entry);
+        groupedExamples.get(label).push({ name: entry.name, text: normalizeExample(`${entry.name} ${entry.description} ${label}`) });
       }
+      for (const [label, entries] of groupedExamples) if (entries.length) byId('example-format').add(new Option(label));
+
+      function filterExamples() {
+        const select = byId('examples');
+        const words = normalizeExample(byId('example-search').value).trim().split(/\s+/).filter(Boolean);
+        const format = byId('example-format').value;
+        const groups = [];
+        for (const [label, entries] of groupedExamples) {
+          if (format && label !== format) continue;
+          const matches = entries.filter(({ text }) => words.every((word) => text.includes(word)));
+          if (!matches.length) continue;
+          const group = Object.assign(document.createElement('optgroup'), { label });
+          for (const { name } of matches) group.append(new Option(name, name));
+          groups.push(group);
+        }
+        select.replaceChildren(new Option('Load an example…', ''), ...groups);
+        if ([...select.options].some((option) => option.value === activeExample)) select.value = activeExample;
+        byId('example-matches').hidden = groups.length !== 0;
+        byId('example-matches').textContent = groups.length ? '' : 'No examples match.';
+      }
+
+      byId('example-search').addEventListener('input', filterExamples);
+      byId('example-format').addEventListener('change', filterExamples);
+      filterExamples();
       input.on('change', () => { if (!restoring) { source.text = input.getValue(); scheduleSave(); } });
       proof.on('change', scheduleSave);
       for (const id of ['mode', 'goal', 'json', 'stats', ...logicFlags, 'max-depth', 'max-inferences']) {
@@ -1023,6 +1066,7 @@
         loadInputs(async (signal) => {
           source = await fetchSource(byId('input-url').value, '', signal);
           originalExample = null;
+          activeExample = '';
           byId('examples').value = '';
           showSource();
           byId('input-url').value = '';

@@ -1,0 +1,25 @@
+% vraag statussen bij scenario zijden
+rechthoekig heeft status geldig.
+gelijkzijdig heeft status geldig.
+gelijkbenig heeft status geldig.
+ongelijkzijdig heeft status geldig.
+gebroken lengtes heeft status geldig.
+op één lijn heeft status ontaard.
+te lang heeft status ongeldig.
+nulzijde heeft status ongeldig.
+
+% vraag oppervlakten bij scenario zijden
+rechthoekig heeft oppervlakte 6.0 vierkante eenheden.
+gelijkzijdig heeft oppervlakte 0.4330127018922193 vierkante eenheden.
+gelijkbenig heeft oppervlakte 12.0 vierkante eenheden.
+ongelijkzijdig heeft oppervlakte 26.832815729997478 vierkante eenheden.
+op één lijn heeft oppervlakte 0.0 vierkante eenheden.
+gebroken lengtes heeft oppervlakte 5.84605155211618 vierkante eenheden.
+
+% vraag controles bij scenario zijden
+rechthoekig voldoet aan de controle van de gekwadrateerde oppervlakte.
+gelijkzijdig voldoet aan de controle van de gekwadrateerde oppervlakte.
+gelijkbenig voldoet aan de controle van de gekwadrateerde oppervlakte.
+ongelijkzijdig voldoet aan de controle van de gekwadrateerde oppervlakte.
+op één lijn voldoet aan de controle van de gekwadrateerde oppervlakte.
+gebroken lengtes voldoet aan de controle van de gekwadrateerde oppervlakte.

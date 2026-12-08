@@ -1,0 +1,7 @@
+% Abfrage Urteile im Szenario Testfälle
+Testantrag erhält das Urteil bewilligt.
+Grenzfall erhält das Urteil abgelehnt.
+
+% Abfrage Beträge im Szenario Testfälle
+Testantrag erhält einen Zuschuss von 1234568 Hundertstel Eurocent.
+Grenzfall erhält einen Zuschuss von 0 Hundertstel Eurocent.

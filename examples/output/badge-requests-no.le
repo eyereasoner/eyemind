@@ -1,0 +1,20 @@
+% message 1
+% spørring godkjente
+ex:request1 godkjennes.
+
+% spørring avslåtte
+% ingen svar
+
+% message 2
+% spørring godkjente
+% ingen svar
+
+% spørring avslåtte
+ex:request2 avslås.
+
+% message 3
+% spørring godkjente
+ex:request3 godkjennes.
+
+% spørring avslåtte
+ex:request4 avslås.

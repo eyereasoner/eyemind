@@ -1,0 +1,77 @@
+% Dwa kroki z jednego węzła mają móc spotkać się we wspólnym węźle po jeszcze jednym kroku na każdej gałęzi. Domknięcie dodaje pętlę w każdym węźle.
+% Werdykt checked potwierdza, że domknięcie naprawia pojedynczą krawędź i zachowuje połączone rozgałęzienie. Otwarte rozgałęzienie pozostaje otwarte.
+% Marc Bezem
+
+językiem docelowym jest: prolog.
+
+szablony są:
+    *pewien węzeł* ma krawędź do *pewien węzeł*.
+    *pewien węzeł* należy do relacji.
+    *pewien węzeł* przechodzi do *pewien węzeł* w relacji *pewna relacja*.
+    *pewien węzeł* oraz *pewien węzeł* spotykają się w *pewien węzeł* w relacji *pewna relacja*.
+    *pewna relacja* ma otwarte rozgałęzienie.
+    *pewna relacja* ma werdykt diamentu *pewien werdykt*.
+
+baza wiedzy zawiera:
+    X należy do relacji
+        jeżeli X ma krawędź do pewien węzeł A.
+
+    Y należy do relacji
+        jeżeli pewien węzeł A ma krawędź do Y.
+
+    X przechodzi do Y w relacji "pierwotna"
+        jeżeli X ma krawędź do Y.
+
+    X przechodzi do Y w relacji "domknięcie zwrotne"
+        jeżeli X ma krawędź do Y.
+
+    X przechodzi do X w relacji "domknięcie zwrotne"
+        jeżeli X należy do relacji.
+
+    Y oraz Z spotykają się w W w relacji R
+        jeżeli Y przechodzi do W w relacji R
+        i Z przechodzi do W w relacji R.
+
+    R ma otwarte rozgałęzienie
+        jeżeli X przechodzi do Y w relacji R
+        i X przechodzi do Z w relacji R
+        i nie jest prawdą że Y oraz Z spotykają się w pewien węzeł A w relacji R.
+
+    R ma werdykt diamentu "zachodzi"
+        jeżeli R jest w ["pierwotna", "domknięcie zwrotne"]
+        i nie jest prawdą że R ma otwarte rozgałęzienie.
+
+    R ma werdykt diamentu "nie zachodzi"
+        jeżeli R ma otwarte rozgałęzienie.
+
+scenariusz połączone rozgałęzienie jest:
+    korzeń ma krawędź do lewy.
+    korzeń ma krawędź do prawy.
+    lewy ma krawędź do szczyt.
+    prawy ma krawędź do szczyt.
+    szczyt ma krawędź do szczyt.
+
+    diamenty oczekuje odpowiedzi ["pierwotna ma werdykt diamentu zachodzi",
+        "domknięcie zwrotne ma werdykt diamentu zachodzi"].
+    połączenia oczekuje odpowiedzi ["lewy oraz prawy spotykają się w szczyt w relacji domknięcie zwrotne"].
+
+scenariusz pojedyncza krawędź jest:
+    korzeń ma krawędź do lewy.
+
+    diamenty oczekuje odpowiedzi ["pierwotna ma werdykt diamentu nie zachodzi",
+        "domknięcie zwrotne ma werdykt diamentu zachodzi"].
+    połączenia oczekuje odpowiedzi [].
+
+scenariusz otwarte rozgałęzienie jest:
+    korzeń ma krawędź do lewy.
+    korzeń ma krawędź do prawy.
+
+    diamenty oczekuje odpowiedzi ["pierwotna ma werdykt diamentu nie zachodzi",
+        "domknięcie zwrotne ma werdykt diamentu nie zachodzi"].
+    połączenia oczekuje odpowiedzi [].
+
+zapytanie diamenty jest:
+    która relacja ma werdykt diamentu jaki werdykt.
+
+zapytanie połączenia jest:
+    lewy oraz prawy spotykają się w który węzeł w relacji "domknięcie zwrotne".

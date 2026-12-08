@@ -1,0 +1,35 @@
+% requête contrôle dans le scénario Diemen
+dossier-Diemen remplit dans le modèle les conditions de l’article 21 de la Participatiewet.
+
+% requête mesure dans le scénario Diemen
+dossier-Diemen reçoit au titre de l’article 8 via Diemen art. 9 une réduction de 30 pour cent pendant 1 mois.
+
+% requête réduction dans le scénario Diemen
+dossier-Diemen reçoit au titre de l’article 43 une réduction de 3275130 centièmes de centime d’euro.
+
+% requête prestation dans le scénario Diemen
+dossier-Diemen reçoit au titre de l’article 43 une prestation de 7641970 centièmes de centime d’euro.
+
+% requête motivation dans le scénario Diemen
+dossier-Diemen doit être motivé sur la base de Awb 3:46.
+
+% requête recours dans le scénario Diemen
+dossier-Diemen a un délai de recours de 6 semaines sur la base de Awb 6:7.
+
+% requête contrôle dans le scénario catégorie-1
+dossier-lichter remplit dans le modèle les conditions de l’article 21 de la Participatiewet.
+
+% requête mesure dans le scénario catégorie-1
+dossier-lichter reçoit au titre de l’article 8 via Diemen art. 9 une réduction de 5 pour cent pendant 1 mois.
+
+% requête réduction dans le scénario catégorie-1
+dossier-lichter reçoit au titre de l’article 43 une réduction de 545855 centièmes de centime d’euro.
+
+% requête prestation dans le scénario catégorie-1
+dossier-lichter reçoit au titre de l’article 43 une prestation de 10371245 centièmes de centime d’euro.
+
+% requête motivation dans le scénario catégorie-1
+dossier-lichter doit être motivé sur la base de Awb 3:46.
+
+% requête recours dans le scénario catégorie-1
+dossier-lichter a un délai de recours de 6 semaines sur la base de Awb 6:7.

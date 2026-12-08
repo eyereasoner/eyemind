@@ -1,0 +1,93 @@
+% Trzy fikcyjne teczki mobilności zawierają wyniki dla poszczególnych obszarów.
+% Demonstracja ocenia każdą teczkę pod kątem zastrzeżonego miejsca parkingowego oraz
+% Europejskiej Karty Niepełnosprawności. Te same reguły używają progów każdego świadczenia.
+
+językiem docelowym jest: prolog.
+
+szablony są:
+    *pewna teczka* jest oceniana,
+    *pewna teczka* ma w zakresie *pewien obszar* wynik *pewna wartość*,
+    *pewne świadczenie* ma kryteria demonstracyjne,
+    *pewne świadczenie* wymaga w zakresie *pewien obszar* co najmniej *pewien próg* punktów,
+    *pewna teczka* jest niekompletna dla *pewne świadczenie* w zakresie *pewien obszar*,
+    *pewna teczka* wypada poniżej wymaganego wyniku dla *pewne świadczenie*,
+    *pewna teczka* otrzymuje dla *pewne świadczenie* ocenę *pewna ocena*.
+
+baza wiedzy mobilność zawiera:
+
+% Progi są fikcyjnymi danymi demonstracyjnymi. Każde świadczenie ma własne wymagania.
+zastrzeżone miejsce parkingowe wymaga w zakresie dystans marszu co najmniej 3 punktów.
+zastrzeżone miejsce parkingowe wymaga w zakresie samodzielne przemieszczanie się co najmniej 2 punktów.
+
+Europejska Karta Niepełnosprawności wymaga w zakresie samodzielne przemieszczanie się co najmniej 2 punktów.
+Europejska Karta Niepełnosprawności wymaga w zakresie korzystanie z transportu co najmniej 2 punktów.
+
+pewne świadczenie V ma kryteria demonstracyjne
+    jeżeli V wymaga w zakresie pewien obszar M co najmniej pewien próg G punktów.
+
+% Tylko brakujące wyniki w wymaganych obszarach czynią teczkę niekompletną.
+pewna teczka D jest niekompletna dla pewne świadczenie V w zakresie pewien obszar M
+    jeżeli D jest oceniana
+    i V wymaga w zakresie M co najmniej pewien próg G punktów
+    i nie jest prawdą że
+        D ma w zakresie M wynik pewna wartość S.
+
+pewna teczka D wypada poniżej wymaganego wyniku dla pewne świadczenie V
+    jeżeli D jest oceniana
+    i V wymaga w zakresie pewien obszar M co najmniej pewien próg G punktów
+    i D ma w zakresie M wynik pewna wartość S
+    i S < G.
+
+% Niekompletna teczka otrzymuje najpierw status niekompletna.
+pewna teczka D otrzymuje dla pewne świadczenie V ocenę niekompletna
+    jeżeli D jest niekompletna dla V w zakresie pewien obszar M.
+
+pewna teczka D otrzymuje dla pewne świadczenie V ocenę nieuprawniona
+    jeżeli D wypada poniżej wymaganego wyniku dla V
+    i nie jest prawdą że
+        D jest niekompletna dla V w zakresie pewien obszar M.
+
+pewna teczka D otrzymuje dla pewne świadczenie V ocenę uprawniona
+    jeżeli D jest oceniana
+    i V ma kryteria demonstracyjne
+    i nie jest prawdą że
+        D jest niekompletna dla V w zakresie pewien obszar M
+    i nie jest prawdą że
+        D wypada poniżej wymaganego wyniku dla V.
+
+scenariusz dossier-Zoë jest:
+    dossier-Zoë jest oceniana.
+    dossier-Zoë ma w zakresie dystans marszu wynik 3.
+    dossier-Zoë ma w zakresie samodzielne przemieszczanie się wynik 2.
+    dossier-Zoë ma w zakresie korzystanie z transportu wynik 1.
+    ocena oczekuje odpowiedzi [
+        "dossier-Zoë otrzymuje dla zastrzeżone miejsce parkingowe ocenę uprawniona",
+        "dossier-Zoë otrzymuje dla Europejska Karta Niepełnosprawności ocenę nieuprawniona"].
+
+scenariusz dossier-Milan jest:
+    dossier-Milan jest oceniana.
+    dossier-Milan ma w zakresie dystans marszu wynik 4.
+    dossier-Milan ma w zakresie samodzielne przemieszczanie się wynik 3.
+    ocena oczekuje odpowiedzi [
+        "dossier-Milan otrzymuje dla zastrzeżone miejsce parkingowe ocenę uprawniona",
+        "dossier-Milan otrzymuje dla Europejska Karta Niepełnosprawności ocenę niekompletna"].
+    brakujące-wyniki oczekuje odpowiedzi [
+        "dossier-Milan jest niekompletna dla Europejska Karta Niepełnosprawności w zakresie korzystanie z transportu"].
+
+scenariusz dossier-Samira jest:
+    dossier-Samira jest oceniana.
+    dossier-Samira ma w zakresie dystans marszu wynik 1.
+    dossier-Samira ma w zakresie samodzielne przemieszczanie się wynik 2.
+    dossier-Samira ma w zakresie korzystanie z transportu wynik 3.
+    ocena oczekuje odpowiedzi [
+        "dossier-Samira otrzymuje dla zastrzeżone miejsce parkingowe ocenę nieuprawniona",
+        "dossier-Samira otrzymuje dla Europejska Karta Niepełnosprawności ocenę uprawniona"].
+
+zapytanie wyniki jest:
+    która teczka ma w zakresie który obszar wynik która wartość.
+
+zapytanie ocena jest:
+    która teczka otrzymuje dla którego świadczenia ocenę która ocena.
+
+zapytanie brakujące-wyniki jest:
+    która teczka jest niekompletna dla którego świadczenia w zakresie który obszar.

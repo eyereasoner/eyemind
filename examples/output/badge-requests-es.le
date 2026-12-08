@@ -1,0 +1,20 @@
+% message 1
+% consulta autorizadas
+ex:request1 está autorizada.
+
+% consulta denegadas
+% sin respuestas
+
+% message 2
+% consulta autorizadas
+% sin respuestas
+
+% consulta denegadas
+ex:request2 está denegada.
+
+% message 3
+% consulta autorizadas
+ex:request3 está autorizada.
+
+% consulta denegadas
+ex:request4 está denegada.

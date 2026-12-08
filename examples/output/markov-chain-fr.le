@@ -1,0 +1,17 @@
+% requête lignes dans le scénario matrice-valide
+alpha a pour ligne valide [80, 15, 5].
+beta a pour ligne valide [10, 70, 20].
+gamma a pour ligne valide [25, 25, 50].
+
+% requête étapes dans le scénario matrice-valide
+à l’étape 0 les poids sont [60, 30, 10] sur 100.
+à l’étape 1 les poids sont [5350, 3250, 1400] sur 10000.
+à l’étape 2 les poids sont [495500, 342750, 161750] sur 1000000.
+à l’étape 3 les poids sont [47111250, 35468750, 17420000] sur 100000000.
+
+% requête lignes dans le scénario ligne-incomplète
+alpha a pour ligne valide [80, 15, 5].
+gamma a pour ligne valide [25, 25, 50].
+
+% requête étapes dans le scénario ligne-incomplète
+à l’étape 0 les poids sont [60, 30, 10] sur 100.

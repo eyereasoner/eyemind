@@ -1,0 +1,20 @@
+% bericht 1
+% vraag toegestaan
+ex:request1 wordt toegestaan.
+
+% vraag geweigerd
+% geen antwoorden
+
+% bericht 2
+% vraag toegestaan
+% geen antwoorden
+
+% vraag geweigerd
+ex:request2 wordt geweigerd.
+
+% bericht 3
+% vraag toegestaan
+ex:request3 wordt toegestaan.
+
+% vraag geweigerd
+ex:request4 wordt geweigerd.

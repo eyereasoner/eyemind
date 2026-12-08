@@ -1,0 +1,54 @@
+% Klasy, podklasy, dziedziny, zakresy i właściwości odwrotne wypełniają pola pytań.
+% Werdykt checked potwierdza sześć pytań wraz z oczekiwanymi formami odpowiedzi.
+% Michael Grüninger & Mark S. Fox (1995)
+
+językiem docelowym jest: prolog.
+
+szablony są:
+    *pewien element* ma zadeklarowany typ *pewien typ*.
+    *pewna klasa* uszczegóławia klasę *pewna klasa*.
+    *pewna właściwość* ma dziedzinę *pewna klasa*.
+    *pewna właściwość* ma zakres *pewna klasa*.
+    *pewna właściwość* jest właściwością odwrotną do *pewna właściwość*.
+    ontologia proponuje pytanie *pewne pytanie* z formą odpowiedzi *pewna forma*.
+
+prefiksy są:
+    ex jest https://example.org/research-catalog#.
+    owl jest http://www.w3.org/2002/07/owl#.
+    rdf jest http://www.w3.org/1999/02/22-rdf-syntax-ns#.
+    rdfs jest http://www.w3.org/2000/01/rdf-schema#.
+
+właściwości RDF są:
+    *pewien element* ma zadeklarowany typ *pewien typ* jest rdf:type.
+    *pewna klasa* uszczegóławia klasę *pewna klasa* jest rdfs:subClassOf.
+    *pewna właściwość* ma dziedzinę *pewna klasa* jest rdfs:domain.
+    *pewna właściwość* ma zakres *pewna klasa* jest rdfs:range.
+    *pewna właściwość* jest właściwością odwrotną do *pewna właściwość* jest owl:inverseOf.
+
+baza wiedzy zawiera:
+    ontologia proponuje pytanie ["instancje klasy", C] z formą odpowiedzi "indywidua"
+        jeżeli C ma zadeklarowany typ owl:Class.
+
+    ontologia proponuje pytanie ["rozróżnij", C, D] z formą odpowiedzi "definicja"
+        jeżeli C uszczegóławia klasę D.
+
+    ontologia proponuje pytanie ["powiązane pary", C, P, D] z formą odpowiedzi "pary"
+        jeżeli P ma zadeklarowany typ owl:ObjectProperty
+        i P ma dziedzinę C
+        i P ma zakres D.
+
+    ontologia proponuje pytanie ["odwrotne powiązania", P, Q] z formą odpowiedzi "odpowiadające pary"
+        jeżeli P jest właściwością odwrotną do Q.
+
+scenariusz katalog badań jest:
+
+
+    pytania oczekuje odpowiedzi ["ontologia proponuje pytanie [instancje klasy, ex:Study] z formą odpowiedzi indywidua",
+        "ontologia proponuje pytanie [instancje klasy, ex:Replication] z formą odpowiedzi indywidua",
+        "ontologia proponuje pytanie [instancje klasy, ex:Dataset] z formą odpowiedzi indywidua",
+        "ontologia proponuje pytanie [rozróżnij, ex:Replication, ex:Study] z formą odpowiedzi definicja",
+        "ontologia proponuje pytanie [powiązane pary, ex:Study, ex:uses, ex:Dataset] z formą odpowiedzi pary",
+        "ontologia proponuje pytanie [odwrotne powiązania, ex:uses, ex:usedBy] z formą odpowiedzi odpowiadające pary"].
+
+zapytanie pytania jest:
+    ontologia proponuje pytanie które pytanie z formą odpowiedzi jaka forma.

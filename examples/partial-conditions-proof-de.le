@@ -1,0 +1,70 @@
+% Ada teilt ihre Daten. Bo nutzt zwei fiktive Beweisbestätigungen.
+% Dieselbe Regel gibt beiden einen Ermäßigungspass, weil jeder von ihnen
+% die Alters- und die Einkommensbedingung nachweist.
+% Hintergrund: https://www.w3.org/TR/vc-imp-guide/#predicate-proofs
+
+die Zielsprache ist: prolog.
+
+die Vorlagen sind:
+    *ein Antrag* von *einer Person* nennt das Geburtsdatum *ein Datum*,
+    *ein Antrag* von *einer Person* nennt für *ein Jahr* ein Einkommen von *einem Betrag* Eurocent,
+    an *einem Stichtag* liegt die Geburtsdatumsgrenze bei *einem Grenzdatum*,
+    für *ein Jahr* liegt die Einkommensgrenze bei *einer Grenze* Eurocent,
+    der Prüfer bestätigt dass *eine Person* bei *einem Antrag* an *einem Stichtag* älter als 65 ist,
+    der Prüfer bestätigt dass *eine Person* bei *einem Antrag* für *ein Jahr* weniger als *eine Grenze* Eurocent verdient,
+    *ein Antrag* von *einer Person* belegt *eine Bedingung* durch *einen Nachweis*,
+    *ein Antrag* von *einer Person* erfüllt die Bedingungen für den Ermäßigungspass.
+
+die Wissensbasis Ermäßigungspass enthält:
+
+% Eine Passregel. Der Nachweis darf je Bedingung verschieden sein.
+ein Antrag von einer Person erfüllt die Bedingungen für den Ermäßigungspass
+    wenn der Antrag von der Person belegt älter-als-65 durch einen Altersnachweis
+    und der Antrag von der Person belegt Einkommen-unter-Grenze durch einen Einkommensnachweis.
+
+% Am Stichtag ist jemand, der am Grenzdatum geboren ist, genau 66 Jahre alt.
+am 2026-07-01 liegt die Geburtsdatumsgrenze bei 1960-07-01.
+für 2025 liegt die Einkommensgrenze bei 2000000 Eurocent.
+
+% Berechne die zwei Bedingungen aus den Angaben des Antrags.
+ein Antrag von einer Person belegt älter-als-65 durch Geburtsdatum
+    wenn der Antrag von der Person nennt das Geburtsdatum ein Datum
+    und an einem Stichtag liegt die Geburtsdatumsgrenze bei einem Grenzdatum
+    und das Datum liegt nicht nach dem Grenzdatum.
+
+ein Antrag von einer Person belegt Einkommen-unter-Grenze durch Einkommensangabe
+    wenn der Antrag von der Person nennt für ein Jahr ein Einkommen von einem Betrag Eurocent
+    und für das Jahr liegt die Einkommensgrenze bei einer Grenze Eurocent
+    und der Betrag < die Grenze.
+
+% Dieselben Bedingungen können aus einer passenden Bestätigung folgen.
+ein Antrag von einer Person belegt älter-als-65 durch Beweisbestätigung
+    wenn an einem Stichtag liegt die Geburtsdatumsgrenze bei einem Grenzdatum
+    und der Prüfer bestätigt dass die Person bei dem Antrag an dem Stichtag älter als 65 ist.
+
+ein Antrag von einer Person belegt Einkommen-unter-Grenze durch Beweisbestätigung
+    wenn für ein Jahr liegt die Einkommensgrenze bei einer Grenze Eurocent
+    und der Prüfer bestätigt dass die Person bei dem Antrag für das Jahr weniger als die Grenze Eurocent verdient.
+
+% Diese Testfakten stehen für die Ausgabe des externen Prüfers.
+der Prüfer bestätigt dass Bo bei Antrag-Bo am 2026-07-01 älter als 65 ist.
+der Prüfer bestätigt dass Bo bei Antrag-Bo für 2025 weniger als 2000000 Eurocent verdient.
+
+szenario Probeanträge ist:
+    Antrag-Ada von Ada nennt das Geburtsdatum 1959-04-04.
+    Antrag-Ada von Ada nennt für 2025 ein Einkommen von 1800000 Eurocent.
+
+    Nachweise erwartet die Antworten [
+        "Antrag-Ada von Ada belegt älter-als-65 durch Geburtsdatum",
+        "Antrag-Ada von Ada belegt Einkommen-unter-Grenze durch Einkommensangabe",
+        "Antrag-Bo von Bo belegt älter-als-65 durch Beweisbestätigung",
+        "Antrag-Bo von Bo belegt Einkommen-unter-Grenze durch Beweisbestätigung"].
+    Ermäßigungspass erwartet die Antworten [
+        "Antrag-Ada von Ada erfüllt die Bedingungen für den Ermäßigungspass",
+        "Antrag-Bo von Bo erfüllt die Bedingungen für den Ermäßigungspass"].
+
+abfrage Nachweise ist:
+    welcher Antrag von welcher Person belegt welche Bedingung durch welchen Nachweis.
+
+abfrage Ermäßigungspass ist:
+    welcher Antrag von welcher Person erfüllt die Bedingungen für den Ermäßigungspass.

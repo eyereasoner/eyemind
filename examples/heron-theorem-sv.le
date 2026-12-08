@@ -1,0 +1,87 @@
+% Sidlängderna skrivs i tiondelar. Tecknet på en produkt av fyra heltalsfaktorer skiljer giltiga, degenererade och ogiltiga trianglar åt.
+% Utlåtandet checked bekräftar sex areor, inklusive noll i det degenererade fallet, och kontrollerar produkten med en andra formel.
+% Heron, Metrica I.8
+
+målspråket är: prolog.
+
+mallarna är:
+    *en triangel* har sidorna *ett tal* gånger *ett tal* gånger *ett tal* i tiondelar.
+    *en triangel* har areaprodukten *ett tal*.
+    *en triangel* har status *en status*.
+    *en triangel* har arean *ett tal* kvadratenheter.
+    *en triangel* uppfyller identiteten för areans kvadrat.
+
+kunskapsbasen innehåller:
+    T har areaprodukten K
+        om T har sidorna A gånger B gånger C i tiondelar
+        och A > 0
+        och B > 0
+        och C > 0
+        och K = (A + B + C) * (B + C - A) * (C + A - B) * (A + B - C).
+
+    T har status "giltig"
+        om T har areaprodukten K
+        och K > 0.
+
+    T har status "degenererad"
+        om T har areaprodukten 0.
+
+    T har status "ogiltig"
+        om T har sidorna A gånger B gånger C i tiondelar
+        och det är inte så att
+            T har areaprodukten K
+            och K >= 0.
+
+    T har arean A kvadratenheter
+        om T har areaprodukten K
+        och K >= 0
+        och A = sqrt(K) / 400.
+
+    T uppfyller identiteten för areans kvadrat
+        om T har sidorna A gånger B gånger C i tiondelar
+        och T har areaprodukten K
+        och K >= 0
+        och X = A * A
+        och Y = B * B
+        och Z = C * C
+        och K = 2 * (X * Y + Y * Z + Z * X) - (X * X + Y * Y + Z * Z).
+
+scenario sidor är:
+    "rätvinklig" har sidorna 30 gånger 40 gånger 50 i tiondelar.
+    "liksidig" har sidorna 10 gånger 10 gånger 10 i tiondelar.
+    "likbent" har sidorna 50 gånger 50 gånger 60 i tiondelar.
+    "olikbent" har sidorna 70 gånger 80 gånger 90 i tiondelar.
+    "kolinjär" har sidorna 10 gånger 20 gånger 30 i tiondelar.
+    "bråkdelssidor" har sidorna 25 gånger 47 gånger 51 i tiondelar.
+    "för lång" har sidorna 10 gånger 20 gånger 40 i tiondelar.
+    "nollsida" har sidorna 0 gånger 20 gånger 20 i tiondelar.
+
+    statusar förväntar sig svaren ["rätvinklig har status giltig",
+        "liksidig har status giltig",
+        "likbent har status giltig",
+        "olikbent har status giltig",
+        "kolinjär har status degenererad",
+        "bråkdelssidor har status giltig",
+        "för lång har status ogiltig",
+        "nollsida har status ogiltig"].
+    areor förväntar sig svaren ["rätvinklig har arean 6,0 kvadratenheter",
+        "liksidig har arean 0,433013 kvadratenheter",
+        "likbent har arean 12,0 kvadratenheter",
+        "olikbent har arean 26,832816 kvadratenheter",
+        "kolinjär har arean 0,0 kvadratenheter",
+        "bråkdelssidor har arean 5,846052 kvadratenheter"].
+    kontroller förväntar sig svaren ["rätvinklig uppfyller identiteten för areans kvadrat",
+        "liksidig uppfyller identiteten för areans kvadrat",
+        "likbent uppfyller identiteten för areans kvadrat",
+        "olikbent uppfyller identiteten för areans kvadrat",
+        "kolinjär uppfyller identiteten för areans kvadrat",
+        "bråkdelssidor uppfyller identiteten för areans kvadrat"].
+
+fråga statusar är:
+    vilken triangel har status vilken status.
+
+fråga areor är:
+    vilken triangel har arean vilket tal kvadratenheter.
+
+fråga kontroller är:
+    vilken triangel uppfyller identiteten för areans kvadrat.

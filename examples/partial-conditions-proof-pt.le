@@ -1,0 +1,70 @@
+% A Ada partilha os seus dados. O Bo usa duas confirmações de prova fictícias.
+% A mesma regra dá a ambos um cartão de desconto, porque cada um deles
+% demonstra a condição de idade e a condição de rendimento.
+% Contexto: https://www.w3.org/TR/vc-imp-guide/#predicate-proofs
+
+a linguagem alvo é: prolog.
+
+os modelos são:
+    *um pedido* de *uma pessoa* indica a data de nascimento *uma data*,
+    *um pedido* de *uma pessoa* indica para o ano *um ano* um rendimento de *um montante* cêntimos de euro,
+    para o dia *um dia de referência* o limite de nascimento é *uma data limite*,
+    para o ano *um ano* o limite de rendimento é *um limite* cêntimos de euro,
+    o verificador confirma que *uma pessoa* com *um pedido* tem mais de 65 anos no dia *um dia de referência*,
+    o verificador confirma que *uma pessoa* com *um pedido* ganha para o ano *um ano* menos de *um limite* cêntimos de euro,
+    *um pedido* de *uma pessoa* demonstra *uma condição* através de *um fundamento*,
+    *um pedido* de *uma pessoa* cumpre as condições do cartão de desconto.
+
+a base de conhecimento cartão de desconto inclui:
+
+% Uma única regra de cartão. O fundamento pode variar de condição para condição.
+um pedido de uma pessoa cumpre as condições do cartão de desconto
+    se o pedido da pessoa demonstra mais-de-65 através de um fundamento de idade
+    e o pedido da pessoa demonstra rendimento-abaixo-do-limite através de um fundamento de rendimento.
+
+% No dia de referência, quem nasceu na data limite tem exatamente 66 anos.
+para o dia 2026-07-01 o limite de nascimento é 1960-07-01.
+para o ano 2025 o limite de rendimento é 2000000 cêntimos de euro.
+
+% Calcula as duas condições a partir dos dados do pedido.
+um pedido de uma pessoa demonstra mais-de-65 através de data-de-nascimento
+    se o pedido da pessoa indica a data de nascimento uma data
+    e para o dia um dia de referência o limite de nascimento é uma data limite
+    e a data é anterior ou igual à data limite.
+
+um pedido de uma pessoa demonstra rendimento-abaixo-do-limite através de dado-de-rendimento
+    se o pedido da pessoa indica para o ano um ano um rendimento de um montante cêntimos de euro
+    e para o ano o ano o limite de rendimento é um limite cêntimos de euro
+    e o montante < o limite.
+
+% As mesmas condições podem resultar de uma confirmação adequada.
+um pedido de uma pessoa demonstra mais-de-65 através de confirmação-de-prova
+    se para o dia um dia de referência o limite de nascimento é uma data limite
+    e o verificador confirma que a pessoa com o pedido tem mais de 65 anos no dia o dia de referência.
+
+um pedido de uma pessoa demonstra rendimento-abaixo-do-limite através de confirmação-de-prova
+    se para o ano um ano o limite de rendimento é um limite cêntimos de euro
+    e o verificador confirma que a pessoa com o pedido ganha para o ano o ano menos de o limite cêntimos de euro.
+
+% Estes factos de teste representam o resultado do verificador externo.
+o verificador confirma que Bo com pedido-Bo tem mais de 65 anos no dia 2026-07-01.
+o verificador confirma que Bo com pedido-Bo ganha para o ano 2025 menos de 2000000 cêntimos de euro.
+
+cenário pedidos fictícios é:
+    pedido-Ada de Ada indica a data de nascimento 1959-04-04.
+    pedido-Ada de Ada indica para o ano 2025 um rendimento de 1800000 cêntimos de euro.
+
+    fundamentos espera respostas [
+        "pedido-Ada de Ada demonstra mais-de-65 através de data-de-nascimento",
+        "pedido-Ada de Ada demonstra rendimento-abaixo-do-limite através de dado-de-rendimento",
+        "pedido-Bo de Bo demonstra mais-de-65 através de confirmação-de-prova",
+        "pedido-Bo de Bo demonstra rendimento-abaixo-do-limite através de confirmação-de-prova"].
+    cartão de desconto espera respostas [
+        "pedido-Ada de Ada cumpre as condições do cartão de desconto",
+        "pedido-Bo de Bo cumpre as condições do cartão de desconto"].
+
+consulta fundamentos é:
+    qual pedido de qual pessoa demonstra qual condição através de qual fundamento.
+
+consulta cartão de desconto é:
+    qual pedido de qual pessoa cumpre as condições do cartão de desconto.

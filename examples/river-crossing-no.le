@@ -1,0 +1,56 @@
+% En tilstand angir bredden til hver reisende. Båten tar høyst én last i tillegg til bonden. Uten bonden må geita holdes borte fra ulven og kålen.
+% Resultatet checked bekrefter to planer med sju kryssinger. Geita er med først og sist i begge.
+% Propositiones ad acuendos iuvenes, 18.
+
+målspråket er: prolog.
+
+malene er:
+    *en bredd* ligger overfor *en bredd*.
+    *en tilstand* er trygg.
+    *en tilstand* går over til *en tilstand* med lasten *en last*.
+    *en plan* bringer alle fra *en tilstand* til venstre bredd på høyst *et tall* kryssinger.
+
+kunnskapsbasen inneholder:
+    høyre ligger overfor venstre.
+    venstre ligger overfor høyre.
+
+    S er trygg
+        hvis S = [F, W, G, C]
+        og F = G
+            eller W != G
+                og G != C.
+
+    S går over til T med lasten ingenting
+        hvis S = [F, W, G, C]
+        og F ligger overfor B
+        og T = [B, W, G, C].
+
+    S går over til T med lasten ulv
+        hvis S = [F, F, G, C]
+        og F ligger overfor B
+        og T = [B, B, G, C].
+
+    S går over til T med lasten geit
+        hvis S = [F, W, F, C]
+        og F ligger overfor B
+        og T = [B, W, B, C].
+
+    S går over til T med lasten kål
+        hvis S = [F, W, G, F]
+        og F ligger overfor B
+        og T = [B, W, G, B].
+
+    P bringer alle fra S til venstre bredd på høyst N kryssinger
+        hvis S = [venstre, venstre, venstre, venstre]
+        og P = [].
+
+    P bringer alle fra S til venstre bredd på høyst N kryssinger
+        hvis N > 0
+        og S går over til T med lasten A
+        og T er trygg
+        og M = N - 1
+        og R bringer alle fra T til venstre bredd på høyst M kryssinger
+        og P har A som første element og R som resten.
+
+spørring planer er:
+    hvilken plan bringer alle fra [høyre, høyre, høyre, høyre] til venstre bredd på høyst 7 kryssinger.

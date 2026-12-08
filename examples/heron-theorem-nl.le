@@ -1,0 +1,87 @@
+% De lengtes staan in tienden. Het teken van een product van vier gehele factoren bepaalt of een driehoek geldig, ontaard of ongeldig is.
+% Het oordeel checked bevestigt zes oppervlakten, waaronder nul voor het ontaarde geval, en verifieert het product met een tweede formule.
+% Heron, Metrica I.8
+
+de doeltaal is: prolog.
+
+de sjablonen zijn:
+    *een driehoek* heeft zijden *een getal* bij *een getal* bij *een getal* in tienden.
+    *een driehoek* heeft oppervlakteproduct *een getal*.
+    *een driehoek* heeft status *een status*.
+    *een driehoek* heeft oppervlakte *een getal* vierkante eenheden.
+    *een driehoek* voldoet aan de controle van de gekwadrateerde oppervlakte.
+
+de kennisbank bevat:
+    T heeft oppervlakteproduct K
+        als T zijden A bij B bij C in tienden heeft
+        en A > 0
+        en B > 0
+        en C > 0
+        en K = (A + B + C) * (B + C - A) * (C + A - B) * (A + B - C).
+
+    T heeft status "geldig"
+        als T oppervlakteproduct K heeft
+        en K > 0.
+
+    T heeft status "ontaard"
+        als T oppervlakteproduct 0 heeft.
+
+    T heeft status "ongeldig"
+        als T zijden A bij B bij C in tienden heeft
+        en het is niet zo dat
+            T oppervlakteproduct K heeft
+            en K >= 0.
+
+    T heeft oppervlakte A vierkante eenheden
+        als T oppervlakteproduct K heeft
+        en K >= 0
+        en A = sqrt(K) / 400.
+
+    T voldoet aan de controle van de gekwadrateerde oppervlakte
+        als T zijden A bij B bij C in tienden heeft
+        en T oppervlakteproduct K heeft
+        en K >= 0
+        en X = A * A
+        en Y = B * B
+        en Z = C * C
+        en K = 2 * (X * Y + Y * Z + Z * X) - (X * X + Y * Y + Z * Z).
+
+scenario zijden is:
+    "rechthoekig" heeft zijden 30 bij 40 bij 50 in tienden.
+    "gelijkzijdig" heeft zijden 10 bij 10 bij 10 in tienden.
+    "gelijkbenig" heeft zijden 50 bij 50 bij 60 in tienden.
+    "ongelijkzijdig" heeft zijden 70 bij 80 bij 90 in tienden.
+    "op één lijn" heeft zijden 10 bij 20 bij 30 in tienden.
+    "gebroken lengtes" heeft zijden 25 bij 47 bij 51 in tienden.
+    "te lang" heeft zijden 10 bij 20 bij 40 in tienden.
+    "nulzijde" heeft zijden 0 bij 20 bij 20 in tienden.
+
+    statussen verwacht antwoorden ["rechthoekig heeft status geldig",
+        "gelijkzijdig heeft status geldig",
+        "gelijkbenig heeft status geldig",
+        "ongelijkzijdig heeft status geldig",
+        "op één lijn heeft status ontaard",
+        "gebroken lengtes heeft status geldig",
+        "te lang heeft status ongeldig",
+        "nulzijde heeft status ongeldig"].
+    oppervlakten verwacht antwoorden ["rechthoekig heeft oppervlakte 6.0 vierkante eenheden",
+        "gelijkzijdig heeft oppervlakte 0.433013 vierkante eenheden",
+        "gelijkbenig heeft oppervlakte 12.0 vierkante eenheden",
+        "ongelijkzijdig heeft oppervlakte 26.832816 vierkante eenheden",
+        "op één lijn heeft oppervlakte 0.0 vierkante eenheden",
+        "gebroken lengtes heeft oppervlakte 5.846052 vierkante eenheden"].
+    controles verwacht antwoorden ["rechthoekig voldoet aan de controle van de gekwadrateerde oppervlakte",
+        "gelijkzijdig voldoet aan de controle van de gekwadrateerde oppervlakte",
+        "gelijkbenig voldoet aan de controle van de gekwadrateerde oppervlakte",
+        "ongelijkzijdig voldoet aan de controle van de gekwadrateerde oppervlakte",
+        "op één lijn voldoet aan de controle van de gekwadrateerde oppervlakte",
+        "gebroken lengtes voldoet aan de controle van de gekwadrateerde oppervlakte"].
+
+vraag statussen is:
+    welke driehoek heeft status welke status.
+
+vraag oppervlakten is:
+    welke driehoek heeft oppervlakte welk getal vierkante eenheden.
+
+vraag controles is:
+    welke driehoek voldoet aan de controle van de gekwadrateerde oppervlakte.

@@ -1,0 +1,17 @@
+% fråga rader i scenariot giltig-matris
+alpha har den giltiga raden [80, 15, 5].
+beta har den giltiga raden [10, 70, 20].
+gamma har den giltiga raden [25, 25, 50].
+
+% fråga steg i scenariot giltig-matris
+i steg 0 är vikterna [60, 30, 10] av 100.
+i steg 1 är vikterna [5350, 3250, 1400] av 10000.
+i steg 2 är vikterna [495500, 342750, 161750] av 1000000.
+i steg 3 är vikterna [47111250, 35468750, 17420000] av 100000000.
+
+% fråga rader i scenariot ofullständig-rad
+alpha har den giltiga raden [80, 15, 5].
+gamma har den giltiga raden [25, 25, 50].
+
+% fråga steg i scenariot ofullständig-rad
+i steg 0 är vikterna [60, 30, 10] av 100.

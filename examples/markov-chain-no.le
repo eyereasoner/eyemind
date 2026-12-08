@@ -1,0 +1,70 @@
+% Startvektene er 60, 30 og 10 av 100. På hvert trinn multipliseres vektene med matrisen. En gyldig rad har ikke-negative vekter med sum 100.
+% Resultatet checked bekrefter tre oppdateringer med den gyldige matrisen. Med en ufullstendig rad får vi bare startfordelingen.
+% Andrei Markov (1913)
+
+målspråket er: prolog.
+
+malene er:
+    *en tilstand* har overgangsprosentene *en rad*.
+    *en tilstand* har den gyldige raden *en rad*.
+    *et trinn* er et trinn som vises.
+    fordelingen ved trinn *et trinn* er *en liste* av *en sum*.
+    ved trinn *et trinn* er vektene *en liste* av *en sum*.
+
+kunnskapsbasen inneholder:
+    fordelingen ved trinn 0 er [60, 30, 10] av 100.
+    0 er et trinn som vises.
+    1 er et trinn som vises.
+    2 er et trinn som vises.
+    3 er et trinn som vises.
+
+    Q har den gyldige raden [A, B, C]
+        hvis Q har overgangsprosentene [A, B, C]
+        og A >= 0
+        og B >= 0
+        og C >= 0
+        og A + B + C = 100.
+
+    fordelingen ved trinn N er [X, Y, Z] av D
+        hvis N > 0
+        og alpha har den gyldige raden [A, B, C]
+        og beta har den gyldige raden [E, F, G]
+        og gamma har den gyldige raden [H, I, J]
+        og M = N - 1
+        og fordelingen ved trinn M er [U, V, W] av T
+        og X = U * A + V * E + W * H
+        og Y = U * B + V * F + W * I
+        og Z = U * C + V * G + W * J
+        og D = T * 100.
+
+    ved trinn N er vektene L av D
+        hvis N er et trinn som vises
+        og fordelingen ved trinn N er L av D.
+
+scenario gyldig-matrise er:
+    alpha har overgangsprosentene [80, 15, 5].
+    beta har overgangsprosentene [10, 70, 20].
+    gamma har overgangsprosentene [25, 25, 50].
+
+    rader forventer svarene ["alpha har den gyldige raden [80, 15, 5]",
+        "beta har den gyldige raden [10, 70, 20]",
+        "gamma har den gyldige raden [25, 25, 50]"].
+    trinn forventer svarene ["ved trinn 0 er vektene [60, 30, 10] av 100",
+        "ved trinn 1 er vektene [5350, 3250, 1400] av 10000",
+        "ved trinn 2 er vektene [495500, 342750, 161750] av 1000000",
+        "ved trinn 3 er vektene [47111250, 35468750, 17420000] av 100000000"].
+
+scenario ufullstendig-rad er:
+    alpha har overgangsprosentene [80, 15, 5].
+    beta har overgangsprosentene [10, 70, 19].
+    gamma har overgangsprosentene [25, 25, 50].
+
+    rader forventer svarene ["alpha har den gyldige raden [80, 15, 5]",
+        "gamma har den gyldige raden [25, 25, 50]"].
+    trinn forventer svarene ["ved trinn 0 er vektene [60, 30, 10] av 100"].
+
+spørring rader er:
+    hvilken tilstand har den gyldige raden hvilken rad.
+
+spørring trinn er:
+    ved trinn hvilket trinn er vektene hvilken liste av hvilken sum.

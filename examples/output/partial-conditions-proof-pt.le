@@ -1,0 +1,9 @@
+% consulta fundamentos no cenário pedidos fictícios
+pedido-Ada de Ada demonstra mais-de-65 através de data-de-nascimento.
+pedido-Ada de Ada demonstra rendimento-abaixo-do-limite através de dado-de-rendimento.
+pedido-Bo de Bo demonstra mais-de-65 através de confirmação-de-prova.
+pedido-Bo de Bo demonstra rendimento-abaixo-do-limite através de confirmação-de-prova.
+
+% consulta cartão de desconto no cenário pedidos fictícios
+pedido-Ada de Ada cumpre as condições do cartão de desconto.
+pedido-Bo de Bo cumpre as condições do cartão de desconto.

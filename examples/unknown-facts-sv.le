@@ -1,0 +1,203 @@
+% Ett provregister bekräftar att ett beslut saknas och lämnar hyran för
+% sökanden och partnern öppen. Utfallen nämner de uppgifter som saknas.
+% Falskt avgör en konjunktion och sant avgör en disjunktion, även när hyran
+% är okänd. Ett ifyllt ärende visar de övriga svaren.
+
+målspråket är: prolog.
+
+mallarna är:
+    *ett ärende* står i provregistret,
+    *ett fält* hör till provregistrets fält,
+    *ett ärende* har i provregistret för *ett fält* beloppet *ett belopp*,
+    *ett ärende* har i provregistret för *ett fält* koden *en kod*,
+    *ett ärende* har i provregistret *ett fält* som frånvarande,
+    *ett ärende* har för *ett fält* registerstatusen *en status*,
+    *ett utfall* kräver *ett fält*,
+    *ett utfall* jämför hyran med partnerkoden,
+    *ett utfall* kombinerar hyra-hög via *en operation* med *ett test*,
+    *ett ärende* har för testet *ett test* sanningen *ett värde*,
+    *en operation* avgör utfallet med högervärdet *ett värde*,
+    *en operation* överlåter åt hyrestestet med högervärdet *ett värde*,
+    *ett ärende* saknar för *ett utfall* uppgiften *ett fält*,
+    *ett ärende* får för *ett utfall* värdet *ett värde*.
+
+kunskapsbasen provregister innehåller:
+
+hyra hör till provregistrets fält.
+partnerhyra hör till provregistrets fält.
+partnerkod hör till provregistrets fält.
+beslut hör till provregistrets fält.
+
+% Frånvarande är en uppgift från registret. Okänd är ett öppet fält.
+ett ärende A har för ett fält F registerstatusen frånvarande
+    om A har i provregistret F som frånvarande.
+
+ett ärende A har för ett fält F registerstatusen känd
+    om A har i provregistret för F beloppet ett belopp B.
+
+ett ärende A har för ett fält F registerstatusen känd
+    om A har i provregistret för F koden en kod K.
+
+ett ärende A har för ett fält F registerstatusen okänd
+    om A står i provregistret
+    och F hör till provregistrets fält
+    och det är inte så att A har för F registerstatusen känd
+    och det är inte så att A har för F registerstatusen frånvarande.
+
+% De tre jämförelserna använder en lista med ett tal och en med en kod.
+listor-lika jämför hyran med partnerkoden.
+lista-i-listor jämför hyran med partnerkoden.
+mängder-lika jämför hyran med partnerkoden.
+
+ett utfall U kräver hyra
+    om U jämför hyran med partnerkoden.
+
+ett utfall U kräver partnerkod
+    om U jämför hyran med partnerkoden.
+
+hyra-hög kräver hyra.
+höjd-hyra kräver hyra.
+inte-hög kräver hyra.
+hyresklass kräver hyra.
+hyra-lika-partner kräver hyra.
+hyra-lika-partner kräver partnerhyra.
+
+ett ärende A saknar för ett utfall U uppgiften ett fält F
+    om U kräver F
+    och A har för F registerstatusen okänd.
+
+ett ärende A får för hyra-hög värdet sant
+    om A har i provregistret för hyra beloppet ett tal H
+    och H > 500.
+
+ett ärende A får för hyra-hög värdet falskt
+    om A har i provregistret för hyra beloppet ett tal H
+    och H <= 500.
+
+ett ärende A får för höjd-hyra värdet ett tal N
+    om A har i provregistret för hyra beloppet ett tal H
+    och N = H + 100.
+
+ett ärende A får för inte-hög värdet sant
+    om A får för hyra-hög värdet falskt.
+
+ett ärende A får för inte-hög värdet falskt
+    om A får för hyra-hög värdet sant.
+
+ett ärende A får för hyresklass värdet hög
+    om A får för hyra-hög värdet sant.
+
+ett ärende A får för hyresklass värdet låg
+    om A får för hyra-hög värdet falskt.
+
+% Testet jämför det kända ärendenamnet med sig självt. Ett avgörande
+% högervärde kan ge svaret utan att hyran behöver konsulteras.
+hög-och-känd kombinerar hyra-hög via konjunktion med själv-lika.
+hög-och-falskt kombinerar hyra-hög via konjunktion med själv-olika.
+hög-eller-okänd kombinerar hyra-hög via disjunktion med själv-olika.
+hög-eller-sant kombinerar hyra-hög via disjunktion med själv-lika.
+
+ett ärende A har för testet själv-lika sanningen sant
+    om A står i provregistret
+    och A är lika med A.
+
+ett ärende A har för testet själv-olika sanningen falskt
+    om A står i provregistret
+    och A är lika med A.
+
+konjunktion avgör utfallet med högervärdet falskt.
+disjunktion avgör utfallet med högervärdet sant.
+konjunktion överlåter åt hyrestestet med högervärdet sant.
+disjunktion överlåter åt hyrestestet med högervärdet falskt.
+
+ett ärende A får för ett utfall U värdet ett värde V
+    om U kombinerar hyra-hög via en operation O med ett test T
+    och A har för testet T sanningen V
+    och O avgör utfallet med högervärdet V.
+
+ett ärende A får för ett utfall U värdet ett värde V
+    om U kombinerar hyra-hög via en operation O med ett test T
+    och A har för testet T sanningen ett värde R
+    och O överlåter åt hyrestestet med högervärdet R
+    och A får för hyra-hög värdet V.
+
+ett ärende A saknar för ett utfall U uppgiften hyra
+    om U kombinerar hyra-hög via en operation O med ett test T
+    och A har för testet T sanningen ett värde R
+    och O överlåter åt hyrestestet med högervärdet R
+    och A har för hyra registerstatusen okänd.
+
+ett ärende A får för hyra-lika-partner värdet sant
+    om A har i provregistret för hyra beloppet ett tal H
+    och A har i provregistret för partnerhyra beloppet H.
+
+ett ärende A får för hyra-lika-partner värdet falskt
+    om A har i provregistret för hyra beloppet ett tal H
+    och A har i provregistret för partnerhyra beloppet ett tal P
+    och H skiljer sig från P.
+
+ett ärende A får för ett utfall U värdet falskt
+    om U jämför hyran med partnerkoden
+    och A har i provregistret för hyra beloppet ett tal H
+    och A har i provregistret för partnerkod koden en kod K
+    och H skiljer sig från K.
+
+scenario öppna-fält är:
+    öppet-ärende står i provregistret.
+    öppet-ärende har i provregistret för partnerkod koden partner-A.
+    öppet-ärende har i provregistret beslut som frånvarande.
+    registerstatus förväntar sig svaren [
+        "öppet-ärende har för hyra registerstatusen okänd",
+        "öppet-ärende har för partnerhyra registerstatusen okänd",
+        "öppet-ärende har för partnerkod registerstatusen känd",
+        "öppet-ärende har för beslut registerstatusen frånvarande"].
+    värden förväntar sig svaren [
+        "öppet-ärende får för hög-och-falskt värdet falskt",
+        "öppet-ärende får för hög-eller-sant värdet sant"].
+    saknade förväntar sig svaren [
+        "öppet-ärende saknar för hyra-hög uppgiften hyra",
+        "öppet-ärende saknar för höjd-hyra uppgiften hyra",
+        "öppet-ärende saknar för inte-hög uppgiften hyra",
+        "öppet-ärende saknar för hyresklass uppgiften hyra",
+        "öppet-ärende saknar för hög-och-känd uppgiften hyra",
+        "öppet-ärende saknar för hög-eller-okänd uppgiften hyra",
+        "öppet-ärende saknar för hyra-lika-partner uppgiften hyra",
+        "öppet-ärende saknar för hyra-lika-partner uppgiften partnerhyra",
+        "öppet-ärende saknar för listor-lika uppgiften hyra",
+        "öppet-ärende saknar för lista-i-listor uppgiften hyra",
+        "öppet-ärende saknar för mängder-lika uppgiften hyra"].
+
+scenario ifyllda-fält är:
+    ifyllt-ärende står i provregistret.
+    ifyllt-ärende har i provregistret för hyra beloppet 650.
+    ifyllt-ärende har i provregistret för partnerhyra beloppet 650.
+    ifyllt-ärende har i provregistret för partnerkod koden partner-A.
+    ifyllt-ärende har i provregistret beslut som frånvarande.
+    registerstatus förväntar sig svaren [
+        "ifyllt-ärende har för hyra registerstatusen känd",
+        "ifyllt-ärende har för partnerhyra registerstatusen känd",
+        "ifyllt-ärende har för partnerkod registerstatusen känd",
+        "ifyllt-ärende har för beslut registerstatusen frånvarande"].
+    värden förväntar sig svaren [
+        "ifyllt-ärende får för hyra-hög värdet sant",
+        "ifyllt-ärende får för höjd-hyra värdet 750",
+        "ifyllt-ärende får för inte-hög värdet falskt",
+        "ifyllt-ärende får för hyresklass värdet hög",
+        "ifyllt-ärende får för hög-och-känd värdet sant",
+        "ifyllt-ärende får för hög-och-falskt värdet falskt",
+        "ifyllt-ärende får för hög-eller-okänd värdet sant",
+        "ifyllt-ärende får för hög-eller-sant värdet sant",
+        "ifyllt-ärende får för hyra-lika-partner värdet sant",
+        "ifyllt-ärende får för listor-lika värdet falskt",
+        "ifyllt-ärende får för lista-i-listor värdet falskt",
+        "ifyllt-ärende får för mängder-lika värdet falskt"].
+    saknade förväntar sig svaren [].
+
+fråga registerstatus är:
+    vilket ärende har för vilket fält registerstatusen vilken status.
+
+fråga värden är:
+    vilket ärende får för vilket utfall värdet vilket värde.
+
+fråga saknade är:
+    vilket ärende saknar för vilket utfall uppgiften vilket fält.

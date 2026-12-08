@@ -1,0 +1,45 @@
+% Hver rute bruger højst fire veje og vender ikke tilbage til starten. Den direkte vej tager femten minutter.
+% Resultatet checked bekræfter to ruter på ti minutter, via biblioteket og via haven.
+% Edsger W. Dijkstra (1959)
+
+målsproget er: prolog.
+
+skabelonerne er:
+    *et sted* har til *et sted* en vej på *et tal* minutter.
+    *en rute* går fra *et sted* til *et sted* på *et tal* minutter ad højst *et tal* veje.
+    *en rute* er en af de hurtigste ruter fra *et sted* til *et sted* på *et tal* minutter.
+
+vidensbasen indeholder:
+    R går fra X til Y på N minutter ad højst L veje
+        hvis L > 0
+        og X har til Y en vej på N minutter
+        og R = [X, Y].
+
+    R går fra X til Y på N minutter ad højst L veje
+        hvis L > 1
+        og X har til Z en vej på A minutter
+        og K = L - 1
+        og U går fra Z til Y på B minutter ad højst K veje
+        og det er ikke tilfældet at X indgår i U
+        og R har X som første element og U som resten
+        og N = A + B.
+
+    R er en af de hurtigste ruter fra X til Y på N minutter
+        hvis R går fra X til Y på N minutter ad højst 4 veje
+        og M er minimum af hver tid T for hvilken det gælder at
+            en rute S går fra X til Y på T minutter ad højst 4 veje
+        og N = M.
+
+scenarie by er:
+    atrium har til biblioteket en vej på 4 minutter.
+    biblioteket har til havnen en vej på 6 minutter.
+    atrium har til haven en vej på 3 minutter.
+    haven har til havnen en vej på 7 minutter.
+    atrium har til havnen en vej på 15 minutter.
+    biblioteket har til atrium en vej på 2 minutter.
+
+    hurtigste forventer svarene ["[atrium, biblioteket, havnen] er en af de hurtigste ruter fra atrium til havnen på 10 minutter",
+        "[atrium, haven, havnen] er en af de hurtigste ruter fra atrium til havnen på 10 minutter"].
+
+forespørgsel hurtigste er:
+    hvilken rute er en af de hurtigste ruter fra atrium til havnen på hvilket tal minutter.

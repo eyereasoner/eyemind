@@ -1,0 +1,43 @@
+% El límite es de 200000 céntimos de euro. Registramos ingresos y complemento en centésimas de céntimo para restar con exactitud.
+% El veredicto checked confirma 12345,68 céntimos para la solicitud de prueba y un complemento de cero en el límite.
+
+el lenguaje objetivo es: prolog.
+
+las plantillas son:
+    el límite de ingresos es *un número* centésimas de céntimo de euro.
+    *una solicitud* tiene ingresos de *un número* centésimas de céntimo de euro.
+    *una solicitud* recibe el veredicto *un veredicto*.
+    *una solicitud* recibe un complemento de *un número* centésimas de céntimo de euro.
+
+la base de conocimiento incluye:
+    el límite de ingresos es 20000000 centésimas de céntimo de euro.
+
+    una solicitud D recibe el veredicto concedido
+        si D tiene ingresos de un número I centésimas de céntimo de euro
+        y el límite de ingresos es un número G centésimas de céntimo de euro
+        y I < G.
+
+    una solicitud D recibe el veredicto denegado
+        si D tiene ingresos de un número I centésimas de céntimo de euro
+        y el límite de ingresos es un número G centésimas de céntimo de euro
+        y I >= G.
+
+    una solicitud D recibe un complemento de un número B centésimas de céntimo de euro
+        si D tiene ingresos de un número I centésimas de céntimo de euro
+        y el límite de ingresos es un número G centésimas de céntimo de euro
+        y B = max(0, G - I).
+
+escenario casos de prueba es:
+    "solicitud de prueba" tiene ingresos de 18765432 centésimas de céntimo de euro.
+    "caso en el límite" tiene ingresos de 20000000 centésimas de céntimo de euro.
+
+    veredictos espera respuestas ["solicitud de prueba recibe el veredicto concedido",
+        "caso en el límite recibe el veredicto denegado"].
+    importes espera respuestas ["solicitud de prueba recibe un complemento de 1234568 centésimas de céntimo de euro",
+        "caso en el límite recibe un complemento de 0 centésimas de céntimo de euro"].
+
+consulta veredictos es:
+    qué solicitud recibe el veredicto qué veredicto.
+
+consulta importes es:
+    qué solicitud recibe un complemento de qué número centésimas de céntimo de euro.

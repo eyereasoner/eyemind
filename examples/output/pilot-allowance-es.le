@@ -1,0 +1,7 @@
+% consulta veredictos en el escenario casos de prueba
+solicitud de prueba recibe el veredicto concedido.
+caso en el límite recibe el veredicto denegado.
+
+% consulta importes en el escenario casos de prueba
+solicitud de prueba recibe un complemento de 1234568 centésimas de céntimo de euro.
+caso en el límite recibe un complemento de 0 centésimas de céntimo de euro.

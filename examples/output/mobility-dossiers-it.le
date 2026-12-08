@@ -1,0 +1,34 @@
+% interrogazione punteggi nello scenario dossier-Zoë
+dossier-Zoë ha per distanza di cammino un punteggio di 3.
+dossier-Zoë ha per spostamento autonomo un punteggio di 2.
+dossier-Zoë ha per uso dei trasporti un punteggio di 1.
+
+% interrogazione valutazione nello scenario dossier-Zoë
+dossier-Zoë riceve per Carta europea della disabilità il giudizio non idoneo.
+dossier-Zoë riceve per posto auto riservato il giudizio idoneo.
+
+% interrogazione punteggi-mancanti nello scenario dossier-Zoë
+% nessuna risposta
+
+% interrogazione punteggi nello scenario dossier-Milan
+dossier-Milan ha per distanza di cammino un punteggio di 4.
+dossier-Milan ha per spostamento autonomo un punteggio di 3.
+
+% interrogazione valutazione nello scenario dossier-Milan
+dossier-Milan riceve per Carta europea della disabilità il giudizio incompleto.
+dossier-Milan riceve per posto auto riservato il giudizio idoneo.
+
+% interrogazione punteggi-mancanti nello scenario dossier-Milan
+dossier-Milan è privo per Carta europea della disabilità del punteggio per uso dei trasporti.
+
+% interrogazione punteggi nello scenario dossier-Samira
+dossier-Samira ha per distanza di cammino un punteggio di 1.
+dossier-Samira ha per spostamento autonomo un punteggio di 2.
+dossier-Samira ha per uso dei trasporti un punteggio di 3.
+
+% interrogazione valutazione nello scenario dossier-Samira
+dossier-Samira riceve per posto auto riservato il giudizio non idoneo.
+dossier-Samira riceve per Carta europea della disabilità il giudizio idoneo.
+
+% interrogazione punteggi-mancanti nello scenario dossier-Samira
+% nessuna risposta

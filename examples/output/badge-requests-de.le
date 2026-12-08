@@ -1,0 +1,20 @@
+% message 1
+% Abfrage Bewilligt
+ex:request1 wird bewilligt.
+
+% Abfrage Abgelehnt
+% keine Antworten
+
+% message 2
+% Abfrage Bewilligt
+% keine Antworten
+
+% Abfrage Abgelehnt
+ex:request2 wird abgelehnt.
+
+% message 3
+% Abfrage Bewilligt
+ex:request3 wird bewilligt.
+
+% Abfrage Abgelehnt
+ex:request4 wird abgelehnt.

@@ -1,0 +1,9 @@
+% query grounds with scenario trial applications
+application-Ada of Ada demonstrates older-than-65 through birth-date.
+application-Ada of Ada demonstrates income-below-limit through income-data.
+application-Bo of Bo demonstrates older-than-65 through proof-confirmation.
+application-Bo of Bo demonstrates income-below-limit through proof-confirmation.
+
+% query discount pass with scenario trial applications
+application-Ada of Ada meets the conditions for the discount pass.
+application-Bo of Bo meets the conditions for the discount pass.

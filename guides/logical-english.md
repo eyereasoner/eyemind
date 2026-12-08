@@ -64,17 +64,13 @@ languages and German, and `02.03.2026` is a German date.
 [Language reference](https://eyereasoner.github.io/eyemind/LE-SPEC#18-languages) ·
 [Run Socrates in German](https://eyereasoner.github.io/eyemind/playground/#example=socrates-de-le)
 
-Examples such as Socrates, the invoice total and the rail connections are
+Examples such as Socrates, the invoice total and the cyclic train network are
 available in all twelve languages. Their files share an English stem, with
 `socrates-fr.le` for French and `socrates-pt.le` for Portuguese. Each deck
 explains the result in that language and links to the other versions.
 [Socrates](https://eyereasoner.github.io/eyemind/examples/deck/socrates-en-le) ·
 [Invoice line total](https://eyereasoner.github.io/eyemind/examples/deck/invoice-line-total-en-le) ·
-[Rail connections](https://eyereasoner.github.io/eyemind/examples/deck/rail-connections-en-le)
-
-Dutch has the most examples of the localized languages, from
-[the objection period](https://eyereasoner.github.io/eyemind/examples/deck/objection-deadline-nl-le)
-to [the 2025 healthcare allowance](https://eyereasoner.github.io/eyemind/examples/deck/healthcare-allowance-2025-nl-le).
+[Cyclic train network](https://eyereasoner.github.io/eyemind/examples/deck/train-network-en-le)
 
 ## A case in Dutch: mobiliteitsdossiers
 
@@ -322,54 +318,24 @@ including `atan2(Y, X)`, `log(X, B)`, and `gcd(A, B, C)`.
 
 ## More examples
 
-For more examples, try
-[British citizenship](https://eyereasoner.github.io/eyemind/examples/deck/british-citizenship-en-le),
-[GDPR breach notification](https://eyereasoner.github.io/eyemind/examples/deck/breach-notification-en-le),
-[international data transfers](https://eyereasoner.github.io/eyemind/examples/deck/data-transfers-en-le),
-[temporal policy conflicts](https://eyereasoner.github.io/eyemind/examples/deck/temporal-policy-conflicts-en-le),
-[evolving research evidence](https://eyereasoner.github.io/eyemind/examples/deck/research-evidence-en-le),
-[sliding-window message repair](https://eyereasoner.github.io/eyemind/examples/deck/sliding-window-repair-en-le),
-[ontology competency questions](https://eyereasoner.github.io/eyemind/examples/deck/ontology-questions-en-le),
-[exoplanet validation](https://eyereasoner.github.io/eyemind/examples/deck/exoplanet-validation-en-le),
-the [right to erasure](https://eyereasoner.github.io/eyemind/examples/deck/right-to-erasure-en-le),
-[withdrawing from an online purchase](https://eyereasoner.github.io/eyemind/examples/deck/consumer-withdrawal-en-le),
-[inheritance without a will](https://eyereasoner.github.io/eyemind/examples/deck/intestate-succession-en-le),
-[library fines](https://eyereasoner.github.io/eyemind/examples/deck/library-fines-en-le),
-an [election tally](https://eyereasoner.github.io/eyemind/examples/deck/election-tally-en-le),
-a [three-out-of-five checklist](https://eyereasoner.github.io/eyemind/examples/deck/three-out-of-five-en-le),
-[ABO blood groups](https://eyereasoner.github.io/eyemind/examples/deck/blood-groups-en-le),
-[molar masses](https://eyereasoner.github.io/eyemind/examples/deck/molar-mass-en-le),
-[field nitrogen balance](https://eyereasoner.github.io/eyemind/examples/deck/field-nitrogen-balance-en-le),
-[beam bending](https://eyereasoner.github.io/eyemind/examples/deck/beam-bending-en-le),
-a [critical path](https://eyereasoner.github.io/eyemind/examples/deck/critical-path-en-le),
-a [Gray code counter](https://eyereasoner.github.io/eyemind/examples/deck/gray-code-counter-en-le),
-[Boolean minimization](https://eyereasoner.github.io/eyemind/examples/deck/boolean-minimization-en-le),
-[Markov-chain steps](https://eyereasoner.github.io/eyemind/examples/deck/markov-chain-en-le),
-[Euclid's algorithm](https://eyereasoner.github.io/eyemind/examples/deck/euclid-en-le),
-[Euclid's algorithm in the complex plane](https://eyereasoner.github.io/eyemind/examples/deck/gaussian-integers-en-le),
-[complex numbers](https://eyereasoner.github.io/eyemind/examples/deck/complex-en-le),
-the [Pythagorean theorem](https://eyereasoner.github.io/eyemind/examples/deck/pythagoras-en-le),
-[Heron's formula](https://eyereasoner.github.io/eyemind/examples/deck/heron-theorem-en-le),
-the [fundamental theorem of algebra](https://eyereasoner.github.io/eyemind/examples/deck/fundamental-theorem-of-algebra-en-le),
-the [fundamental theorem of arithmetic](https://eyereasoner.github.io/eyemind/examples/deck/fundamental-theorem-of-arithmetic-en-le),
-[shortest paths](https://eyereasoner.github.io/eyemind/examples/deck/shortest-path-en-le),
-an [Eulerian circuit](https://eyereasoner.github.io/eyemind/examples/deck/eulerian-circuit-en-le),
-the [diamond property](https://eyereasoner.github.io/eyemind/examples/deck/diamond-property-en-le),
-[dining philosophers](https://eyereasoner.github.io/eyemind/examples/deck/dining-philosophers-en-le) or
-[river-crossing plans](https://eyereasoner.github.io/eyemind/examples/deck/river-crossing-en-le).
+[British citizenship](https://eyereasoner.github.io/eyemind/examples/deck/british-citizenship-en-le)
+follows family relationships and settlement dates. Other examples work
+through [evolving research evidence](https://eyereasoner.github.io/eyemind/examples/deck/research-evidence-en-le)
+or [withdrawing from an online purchase](https://eyereasoner.github.io/eyemind/examples/deck/consumer-withdrawal-en-le).
 
-The Dutch examples include
-[mobiliteitsdossiers](https://eyereasoner.github.io/eyemind/examples/deck/mobility-dossiers-nl-le),
-which [the case above](#a-case-in-dutch-mobiliteitsdossiers) follows from score to checked proof, and legal cases:
-[the objection period](https://eyereasoner.github.io/eyemind/examples/deck/objection-deadline-nl-le),
-which chooses the version of the rules for each reference date,
-[social assistance in Diemen](https://eyereasoner.github.io/eyemind/examples/deck/diemen-social-assistance-nl-le)
-and [a boundary rule in Amsterdam](https://eyereasoner.github.io/eyemind/examples/deck/amsterdam-property-boundary-nl-le),
+The examples available in all twelve languages include
+[ontology competency questions](https://eyereasoner.github.io/eyemind/examples/deck/ontology-questions-en-le),
+[sliding-window message repair](https://eyereasoner.github.io/eyemind/examples/deck/sliding-window-repair-en-le),
+[molar masses](https://eyereasoner.github.io/eyemind/examples/deck/molar-mass-en-le),
+[Heron's formula](https://eyereasoner.github.io/eyemind/examples/deck/heron-theorem-en-le)
+and [river-crossing plans](https://eyereasoner.github.io/eyemind/examples/deck/river-crossing-en-le).
+[Browse the translated examples](https://eyereasoner.github.io/eyemind/examples/#logical-english-in-twelve-languages)
+
+Examples originally written in Dutch include the
+[mobiliteitsdossiers](https://eyereasoner.github.io/eyemind/examples/deck/mobility-dossiers-nl-le)
+followed from score to checked proof above, a [boundary rule in Amsterdam](https://eyereasoner.github.io/eyemind/examples/deck/amsterdam-property-boundary-nl-le)
 where a local rule supplements a national one,
 [unknown facts](https://eyereasoner.github.io/eyemind/examples/deck/unknown-facts-nl-le),
-[a trial allowance](https://eyereasoner.github.io/eyemind/examples/deck/pilot-allowance-nl-le),
-the [2025 healthcare allowance](https://eyereasoner.github.io/eyemind/examples/deck/healthcare-allowance-2025-nl-le)
-and [conditions with proof](https://eyereasoner.github.io/eyemind/examples/deck/partial-conditions-proof-nl-le),
-where a condition follows from data or from an external verifier's
-confirmation.
+and [conditions with proof](https://eyereasoner.github.io/eyemind/examples/deck/partial-conditions-proof-nl-le)
+where a condition follows from data or from an external verifier's confirmation.
 [Dutch language reference](https://eyereasoner.github.io/eyemind/LE-SPEC#appendix-a-logisch-nederlands)

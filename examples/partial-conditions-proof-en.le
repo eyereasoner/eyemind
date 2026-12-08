@@ -1,0 +1,70 @@
+% Ada shares her data. Bo uses two fictional proof confirmations.
+% The same rule gives both of them a discount pass, because each
+% demonstrates the age condition and the income condition.
+% Background: https://www.w3.org/TR/vc-imp-guide/#predicate-proofs
+
+the target language is: prolog.
+
+the templates are:
+    *an application* of *a person* states birth date *a date*,
+    *an application* of *a person* states for *a year* income of *an amount* euro cents,
+    on *a reference date* the birth date limit is *a limit date*,
+    for *a year* the income limit is *a limit* euro cents,
+    the verifier confirms that *a person* with *an application* on *a reference date* is older than 65,
+    the verifier confirms that *a person* with *an application* for *a year* earns less than *a limit* euro cents,
+    *an application* of *a person* demonstrates *a condition* through *a ground*,
+    *an application* of *a person* meets the conditions for the discount pass.
+
+the knowledge base discount pass includes:
+
+% One pass rule. The ground may differ per condition.
+an application of a person meets the conditions for the discount pass
+    if the application of the person demonstrates older-than-65 through an age ground
+    and the application of the person demonstrates income-below-limit through an income ground.
+
+% On the reference date, someone born on the limit date is exactly 66 years old.
+on 2026-07-01 the birth date limit is 1960-07-01.
+for 2025 the income limit is 2000000 euro cents.
+
+% Compute the two conditions from the data of the application.
+an application of a person demonstrates older-than-65 through birth-date
+    if the application of the person states birth date a date
+    and on a reference date the birth date limit is a limit date
+    and the date is before or equal to the limit date.
+
+an application of a person demonstrates income-below-limit through income-data
+    if the application of the person states for a year income of an amount euro cents
+    and for the year the income limit is a limit euro cents
+    and the amount < the limit.
+
+% The same conditions can follow from a matching confirmation.
+an application of a person demonstrates older-than-65 through proof-confirmation
+    if on a reference date the birth date limit is a limit date
+    and the verifier confirms that the person with the application on the reference date is older than 65.
+
+an application of a person demonstrates income-below-limit through proof-confirmation
+    if for a year the income limit is a limit euro cents
+    and the verifier confirms that the person with the application for the year earns less than the limit euro cents.
+
+% These test facts stand for the output of the external verifier.
+the verifier confirms that Bo with application-Bo on 2026-07-01 is older than 65.
+the verifier confirms that Bo with application-Bo for 2025 earns less than 2000000 euro cents.
+
+scenario trial applications is:
+    application-Ada of Ada states birth date 1959-04-04.
+    application-Ada of Ada states for 2025 income of 1800000 euro cents.
+
+    grounds expects answers [
+        "application-Ada of Ada demonstrates older-than-65 through birth-date",
+        "application-Ada of Ada demonstrates income-below-limit through income-data",
+        "application-Bo of Bo demonstrates older-than-65 through proof-confirmation",
+        "application-Bo of Bo demonstrates income-below-limit through proof-confirmation"].
+    discount pass expects answers [
+        "application-Ada of Ada meets the conditions for the discount pass",
+        "application-Bo of Bo meets the conditions for the discount pass"].
+
+query grounds is:
+    which application of which person demonstrates which condition through which ground.
+
+query discount pass is:
+    which application of which person meets the conditions for the discount pass.

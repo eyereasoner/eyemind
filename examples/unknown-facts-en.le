@@ -1,0 +1,203 @@
+% A pilot register confirms that a decision is absent and leaves the rent of
+% the applicant and partner open. The outcomes name the missing data.
+% False decides a conjunction and true decides a disjunction, even when the
+% rent is unknown. A completed file shows the other answers.
+
+the target language is: prolog.
+
+the templates are:
+    *a file* is in the pilot register,
+    *a field* is a field of the pilot register,
+    *a file* has in the pilot register for *a field* the amount *an amount*,
+    *a file* has in the pilot register for *a field* the code *a code*,
+    *a file* has in the pilot register *a field* as absent,
+    *a file* has for *a field* the register status *a status*,
+    *an outcome* requires *a field*,
+    *an outcome* compares the rent with the partner code,
+    *an outcome* combines rent-high via *an operation* with *a test*,
+    *a file* has for the test *a test* the truth *a value*,
+    under *an operation* the right value *a value* decides the outcome,
+    under *an operation* the right value *a value* lets the rent test decide,
+    *a file* lacks for *an outcome* the item *a field*,
+    *a file* gets for *an outcome* the value *a value*.
+
+the knowledge base pilot-register includes:
+
+rent is a field of the pilot register.
+partner-rent is a field of the pilot register.
+partner-code is a field of the pilot register.
+decision is a field of the pilot register.
+
+% Absent is a statement of the register. Unknown is an open field.
+a file has for a field the register status absent
+    if the file has in the pilot register the field as absent.
+
+a file has for a field the register status known
+    if the file has in the pilot register for the field the amount an amount.
+
+a file has for a field the register status known
+    if the file has in the pilot register for the field the code a code.
+
+a file has for a field the register status unknown
+    if the file is in the pilot register
+    and the field is a field of the pilot register
+    and it is not the case that the file has for the field the register status known
+    and it is not the case that the file has for the field the register status absent.
+
+% The three comparisons use a list with one number and one with a code.
+lists-equal compares the rent with the partner code.
+list-in-lists compares the rent with the partner code.
+sets-equal compares the rent with the partner code.
+
+an outcome requires rent
+    if the outcome compares the rent with the partner code.
+
+an outcome requires partner-code
+    if the outcome compares the rent with the partner code.
+
+rent-high requires rent.
+raised-rent requires rent.
+not-high requires rent.
+rent-class requires rent.
+rent-equals-partner requires rent.
+rent-equals-partner requires partner-rent.
+
+a file lacks for an outcome the item a field
+    if the outcome requires the field
+    and the file has for the field the register status unknown.
+
+a file gets for rent-high the value true
+    if the file has in the pilot register for rent the amount a rent
+    and the rent > 500.
+
+a file gets for rent-high the value false
+    if the file has in the pilot register for rent the amount a rent
+    and the rent <= 500.
+
+a file gets for raised-rent the value a raised-amount
+    if the file has in the pilot register for rent the amount a rent
+    and the raised-amount = the rent + 100.
+
+a file gets for not-high the value true
+    if the file gets for rent-high the value false.
+
+a file gets for not-high the value false
+    if the file gets for rent-high the value true.
+
+a file gets for rent-class the value high
+    if the file gets for rent-high the value true.
+
+a file gets for rent-class the value low
+    if the file gets for rent-high the value false.
+
+% The test compares the known file name with itself. A deciding right value
+% can give the answer without consulting the rent.
+high-and-known combines rent-high via conjunction with self-equal.
+high-and-false combines rent-high via conjunction with self-unequal.
+high-or-unknown combines rent-high via disjunction with self-unequal.
+high-or-true combines rent-high via disjunction with self-equal.
+
+a file has for the test self-equal the truth true
+    if the file is in the pilot register
+    and the file is equal to the file.
+
+a file has for the test self-unequal the truth false
+    if the file is in the pilot register
+    and the file is equal to the file.
+
+under conjunction the right value false decides the outcome.
+under disjunction the right value true decides the outcome.
+under conjunction the right value true lets the rent test decide.
+under disjunction the right value false lets the rent test decide.
+
+a file gets for an outcome the value a value
+    if the outcome combines rent-high via an operation with a test
+    and the file has for the test the test the truth the value
+    and under the operation the right value the value decides the outcome.
+
+a file gets for an outcome the value a value
+    if the outcome combines rent-high via an operation with a test
+    and the file has for the test the test the truth a right-value
+    and under the operation the right value the right-value lets the rent test decide
+    and the file gets for rent-high the value the value.
+
+a file lacks for an outcome the item rent
+    if the outcome combines rent-high via an operation with a test
+    and the file has for the test the test the truth a right-value
+    and under the operation the right value the right-value lets the rent test decide
+    and the file has for rent the register status unknown.
+
+a file gets for rent-equals-partner the value true
+    if the file has in the pilot register for rent the amount a rent
+    and the file has in the pilot register for partner-rent the amount the rent.
+
+a file gets for rent-equals-partner the value false
+    if the file has in the pilot register for rent the amount a rent
+    and the file has in the pilot register for partner-rent the amount a partner-rent
+    and the rent is different from the partner-rent.
+
+a file gets for an outcome the value false
+    if the outcome compares the rent with the partner code
+    and the file has in the pilot register for rent the amount a rent
+    and the file has in the pilot register for partner-code the code a code
+    and the rent is different from the code.
+
+scenario open-fields is:
+    open-file is in the pilot register.
+    open-file has in the pilot register for partner-code the code partner-A.
+    open-file has in the pilot register decision as absent.
+    register-status expects answers [
+        "open-file has for rent the register status unknown",
+        "open-file has for partner-rent the register status unknown",
+        "open-file has for partner-code the register status known",
+        "open-file has for decision the register status absent"].
+    values expects answers [
+        "open-file gets for high-and-false the value false",
+        "open-file gets for high-or-true the value true"].
+    missing expects answers [
+        "open-file lacks for rent-high the item rent",
+        "open-file lacks for raised-rent the item rent",
+        "open-file lacks for not-high the item rent",
+        "open-file lacks for rent-class the item rent",
+        "open-file lacks for high-and-known the item rent",
+        "open-file lacks for high-or-unknown the item rent",
+        "open-file lacks for rent-equals-partner the item rent",
+        "open-file lacks for rent-equals-partner the item partner-rent",
+        "open-file lacks for lists-equal the item rent",
+        "open-file lacks for list-in-lists the item rent",
+        "open-file lacks for sets-equal the item rent"].
+
+scenario completed-fields is:
+    completed-file is in the pilot register.
+    completed-file has in the pilot register for rent the amount 650.
+    completed-file has in the pilot register for partner-rent the amount 650.
+    completed-file has in the pilot register for partner-code the code partner-A.
+    completed-file has in the pilot register decision as absent.
+    register-status expects answers [
+        "completed-file has for rent the register status known",
+        "completed-file has for partner-rent the register status known",
+        "completed-file has for partner-code the register status known",
+        "completed-file has for decision the register status absent"].
+    values expects answers [
+        "completed-file gets for rent-high the value true",
+        "completed-file gets for raised-rent the value 750",
+        "completed-file gets for not-high the value false",
+        "completed-file gets for rent-class the value high",
+        "completed-file gets for high-and-known the value true",
+        "completed-file gets for high-and-false the value false",
+        "completed-file gets for high-or-unknown the value true",
+        "completed-file gets for high-or-true the value true",
+        "completed-file gets for rent-equals-partner the value true",
+        "completed-file gets for lists-equal the value false",
+        "completed-file gets for list-in-lists the value false",
+        "completed-file gets for sets-equal the value false"].
+    missing expects answers [].
+
+query register-status is:
+    which file has for which field the register status which status.
+
+query values is:
+    which file gets for which outcome the value which value.
+
+query missing is:
+    which file lacks for which outcome the item which field.

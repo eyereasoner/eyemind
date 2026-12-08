@@ -1,0 +1,29 @@
+% vraag graden bij scenario zes knopen
+v1 heeft graad 4.
+v2 heeft graad 4.
+v3 heeft graad 4.
+v4 heeft graad 4.
+v5 heeft graad 2.
+v6 heeft graad 4.
+
+% vraag circuits bij scenario zes knopen
+de graaf krijgt oordeel circuit bestaat.
+
+% vraag graden bij scenario open keten
+v1 heeft graad 1.
+v2 heeft graad 2.
+v3 heeft graad 1.
+
+% vraag circuits bij scenario open keten
+de graaf krijgt oordeel oneven graad.
+
+% vraag graden bij scenario twee driehoeken
+v1 heeft graad 2.
+v2 heeft graad 2.
+v3 heeft graad 2.
+v4 heeft graad 2.
+v5 heeft graad 2.
+v6 heeft graad 2.
+
+% vraag circuits bij scenario twee driehoeken
+de graaf krijgt oordeel niet samenhangend.

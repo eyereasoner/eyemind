@@ -1,0 +1,45 @@
+% Chaque itinéraire emprunte au plus quatre chemins et évite de revenir au départ. Le chemin direct prend quinze minutes.
+% Le verdict checked confirme deux itinéraires de dix minutes, par la bibliothèque et par le jardin.
+% Edsger W. Dijkstra (1959)
+
+la langue cible est: prolog.
+
+les modèles sont:
+    *un lieu* a vers *un lieu* un chemin de *un nombre* minutes.
+    *un itinéraire* mène de *un lieu* à *un lieu* en *un nombre* minutes par au plus *un nombre* chemins.
+    *un itinéraire* est un itinéraire optimal de *un lieu* à *un lieu* en *un nombre* minutes.
+
+la base de connaissances comprend:
+    R mène de X à Y en N minutes par au plus L chemins
+        si L > 0
+        et X a vers Y un chemin de N minutes
+        et R = [X, Y].
+
+    R mène de X à Y en N minutes par au plus L chemins
+        si L > 1
+        et X a vers Z un chemin de A minutes
+        et K = L - 1
+        et U mène de Z à Y en B minutes par au plus K chemins
+        et il n'est pas vrai que X figure dans U
+        et R a pour premier élément X et pour reste U
+        et N = A + B.
+
+    R est un itinéraire optimal de X à Y en N minutes
+        si R mène de X à Y en N minutes par au plus 4 chemins
+        et M est le minimum de chaque durée T telle que
+            un itinéraire S mène de X à Y en T minutes par au plus 4 chemins
+        et N = M.
+
+scénario ville est:
+    atrium a vers bibliothèque un chemin de 4 minutes.
+    bibliothèque a vers port un chemin de 6 minutes.
+    atrium a vers jardin un chemin de 3 minutes.
+    jardin a vers port un chemin de 7 minutes.
+    atrium a vers port un chemin de 15 minutes.
+    bibliothèque a vers atrium un chemin de 2 minutes.
+
+    optimaux attend les réponses ["[atrium, bibliothèque, port] est un itinéraire optimal de atrium à port en 10 minutes",
+        "[atrium, jardin, port] est un itinéraire optimal de atrium à port en 10 minutes"].
+
+requête optimaux est:
+    quel itinéraire est un itinéraire optimal de atrium à port en quel nombre minutes.

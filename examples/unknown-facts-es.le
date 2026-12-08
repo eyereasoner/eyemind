@@ -1,0 +1,204 @@
+% Un registro piloto confirma que falta una resolución y deja abierto el
+% alquiler del solicitante y de la pareja. Los resultados nombran los datos
+% que faltan. Falso decide una conjunción y verdadero decide una disyunción,
+% aunque el alquiler sea desconocido. Un expediente completo muestra las
+% demás respuestas.
+
+el lenguaje objetivo es: prolog.
+
+las plantillas son:
+    *un expediente* pertenece al registro piloto,
+    *un campo* figura entre los campos del registro piloto,
+    *un expediente* tiene registrado para *un campo* el importe *un importe*,
+    *un expediente* tiene registrado para *un campo* el código *un código*,
+    *un expediente* tiene registrado *un campo* como ausente,
+    *un expediente* tiene para *un campo* el estado de registro *un estado*,
+    *un resultado* requiere *un campo*,
+    *un resultado* compara el alquiler con el código de la pareja,
+    *un resultado* combina alquiler-alto mediante *una operación* con *una prueba*,
+    *un expediente* tiene para la prueba *una prueba* la verdad *un valor*,
+    *una operación* resuelve el resultado con el valor derecho *un valor*,
+    *una operación* remite a la prueba del alquiler con el valor derecho *un valor*,
+    *un expediente* carece para *un resultado* del dato *un campo*,
+    *un expediente* obtiene para *un resultado* el valor *un valor*.
+
+la base de conocimiento registro-piloto incluye:
+
+alquiler figura entre los campos del registro piloto.
+alquiler-pareja figura entre los campos del registro piloto.
+código-pareja figura entre los campos del registro piloto.
+resolución figura entre los campos del registro piloto.
+
+% Ausente es una declaración del registro. Desconocido es un campo abierto.
+un expediente E tiene para un campo C el estado de registro ausente
+    si E tiene registrado C como ausente.
+
+un expediente E tiene para un campo C el estado de registro conocido
+    si E tiene registrado para C el importe un importe I.
+
+un expediente E tiene para un campo C el estado de registro conocido
+    si E tiene registrado para C el código un código K.
+
+un expediente E tiene para un campo C el estado de registro desconocido
+    si E pertenece al registro piloto
+    y C figura entre los campos del registro piloto
+    y no es el caso que E tiene para C el estado de registro conocido
+    y no es el caso que E tiene para C el estado de registro ausente.
+
+% Las tres comparaciones usan una lista con un número y otra con un código.
+listas-iguales compara el alquiler con el código de la pareja.
+lista-en-listas compara el alquiler con el código de la pareja.
+conjuntos-iguales compara el alquiler con el código de la pareja.
+
+un resultado R requiere alquiler
+    si R compara el alquiler con el código de la pareja.
+
+un resultado R requiere código-pareja
+    si R compara el alquiler con el código de la pareja.
+
+alquiler-alto requiere alquiler.
+alquiler-aumentado requiere alquiler.
+no-alto requiere alquiler.
+clase-alquiler requiere alquiler.
+alquiler-igual-pareja requiere alquiler.
+alquiler-igual-pareja requiere alquiler-pareja.
+
+un expediente E carece para un resultado R del dato un campo C
+    si R requiere C
+    y E tiene para C el estado de registro desconocido.
+
+un expediente E obtiene para alquiler-alto el valor verdadero
+    si E tiene registrado para alquiler el importe un número A
+    y A > 500.
+
+un expediente E obtiene para alquiler-alto el valor falso
+    si E tiene registrado para alquiler el importe un número A
+    y A <= 500.
+
+un expediente E obtiene para alquiler-aumentado el valor un número M
+    si E tiene registrado para alquiler el importe un número A
+    y M = A + 100.
+
+un expediente E obtiene para no-alto el valor verdadero
+    si E obtiene para alquiler-alto el valor falso.
+
+un expediente E obtiene para no-alto el valor falso
+    si E obtiene para alquiler-alto el valor verdadero.
+
+un expediente E obtiene para clase-alquiler el valor alta
+    si E obtiene para alquiler-alto el valor verdadero.
+
+un expediente E obtiene para clase-alquiler el valor baja
+    si E obtiene para alquiler-alto el valor falso.
+
+% La prueba compara el nombre conocido del expediente consigo mismo. Un valor
+% derecho decisivo puede dar la respuesta sin consultar el alquiler.
+alto-y-conocido combina alquiler-alto mediante conjunción con auto-igual.
+alto-y-falso combina alquiler-alto mediante conjunción con auto-distinto.
+alto-o-desconocido combina alquiler-alto mediante disyunción con auto-distinto.
+alto-o-verdadero combina alquiler-alto mediante disyunción con auto-igual.
+
+un expediente E tiene para la prueba auto-igual la verdad verdadero
+    si E pertenece al registro piloto
+    y E es igual a E.
+
+un expediente E tiene para la prueba auto-distinto la verdad falso
+    si E pertenece al registro piloto
+    y E es igual a E.
+
+conjunción resuelve el resultado con el valor derecho falso.
+disyunción resuelve el resultado con el valor derecho verdadero.
+conjunción remite a la prueba del alquiler con el valor derecho verdadero.
+disyunción remite a la prueba del alquiler con el valor derecho falso.
+
+un expediente E obtiene para un resultado R el valor un valor V
+    si R combina alquiler-alto mediante una operación O con una prueba P
+    y E tiene para la prueba P la verdad V
+    y O resuelve el resultado con el valor derecho V.
+
+un expediente E obtiene para un resultado R el valor un valor V
+    si R combina alquiler-alto mediante una operación O con una prueba P
+    y E tiene para la prueba P la verdad un valor D
+    y O remite a la prueba del alquiler con el valor derecho D
+    y E obtiene para alquiler-alto el valor V.
+
+un expediente E carece para un resultado R del dato alquiler
+    si R combina alquiler-alto mediante una operación O con una prueba P
+    y E tiene para la prueba P la verdad un valor D
+    y O remite a la prueba del alquiler con el valor derecho D
+    y E tiene para alquiler el estado de registro desconocido.
+
+un expediente E obtiene para alquiler-igual-pareja el valor verdadero
+    si E tiene registrado para alquiler el importe un número A
+    y E tiene registrado para alquiler-pareja el importe A.
+
+un expediente E obtiene para alquiler-igual-pareja el valor falso
+    si E tiene registrado para alquiler el importe un número A
+    y E tiene registrado para alquiler-pareja el importe un número Q
+    y A es diferente de Q.
+
+un expediente E obtiene para un resultado R el valor falso
+    si R compara el alquiler con el código de la pareja
+    y E tiene registrado para alquiler el importe un número A
+    y E tiene registrado para código-pareja el código un código K
+    y A es diferente de K.
+
+escenario campos-abiertos es:
+    expediente-abierto pertenece al registro piloto.
+    expediente-abierto tiene registrado para código-pareja el código pareja-A.
+    expediente-abierto tiene registrado resolución como ausente.
+    estado-registro espera respuestas [
+        "expediente-abierto tiene para alquiler el estado de registro desconocido",
+        "expediente-abierto tiene para alquiler-pareja el estado de registro desconocido",
+        "expediente-abierto tiene para código-pareja el estado de registro conocido",
+        "expediente-abierto tiene para resolución el estado de registro ausente"].
+    valores espera respuestas [
+        "expediente-abierto obtiene para alto-y-falso el valor falso",
+        "expediente-abierto obtiene para alto-o-verdadero el valor verdadero"].
+    faltantes espera respuestas [
+        "expediente-abierto carece para alquiler-alto del dato alquiler",
+        "expediente-abierto carece para alquiler-aumentado del dato alquiler",
+        "expediente-abierto carece para no-alto del dato alquiler",
+        "expediente-abierto carece para clase-alquiler del dato alquiler",
+        "expediente-abierto carece para alto-y-conocido del dato alquiler",
+        "expediente-abierto carece para alto-o-desconocido del dato alquiler",
+        "expediente-abierto carece para alquiler-igual-pareja del dato alquiler",
+        "expediente-abierto carece para alquiler-igual-pareja del dato alquiler-pareja",
+        "expediente-abierto carece para listas-iguales del dato alquiler",
+        "expediente-abierto carece para lista-en-listas del dato alquiler",
+        "expediente-abierto carece para conjuntos-iguales del dato alquiler"].
+
+escenario campos-completos es:
+    expediente-completo pertenece al registro piloto.
+    expediente-completo tiene registrado para alquiler el importe 650.
+    expediente-completo tiene registrado para alquiler-pareja el importe 650.
+    expediente-completo tiene registrado para código-pareja el código pareja-A.
+    expediente-completo tiene registrado resolución como ausente.
+    estado-registro espera respuestas [
+        "expediente-completo tiene para alquiler el estado de registro conocido",
+        "expediente-completo tiene para alquiler-pareja el estado de registro conocido",
+        "expediente-completo tiene para código-pareja el estado de registro conocido",
+        "expediente-completo tiene para resolución el estado de registro ausente"].
+    valores espera respuestas [
+        "expediente-completo obtiene para alquiler-alto el valor verdadero",
+        "expediente-completo obtiene para alquiler-aumentado el valor 750",
+        "expediente-completo obtiene para no-alto el valor falso",
+        "expediente-completo obtiene para clase-alquiler el valor alta",
+        "expediente-completo obtiene para alto-y-conocido el valor verdadero",
+        "expediente-completo obtiene para alto-y-falso el valor falso",
+        "expediente-completo obtiene para alto-o-desconocido el valor verdadero",
+        "expediente-completo obtiene para alto-o-verdadero el valor verdadero",
+        "expediente-completo obtiene para alquiler-igual-pareja el valor verdadero",
+        "expediente-completo obtiene para listas-iguales el valor falso",
+        "expediente-completo obtiene para lista-en-listas el valor falso",
+        "expediente-completo obtiene para conjuntos-iguales el valor falso"].
+    faltantes espera respuestas [].
+
+consulta estado-registro es:
+    qué expediente tiene para qué campo el estado de registro qué estado.
+
+consulta valores es:
+    qué expediente obtiene para qué resultado el valor qué valor.
+
+consulta faltantes es:
+    qué expediente carece para qué resultado del dato qué campo.

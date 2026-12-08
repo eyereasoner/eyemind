@@ -1,0 +1,105 @@
+% Vi hittar nåbara noder från starten och räknar deras grannar. En Eulerkrets kräver sammanhang och jämna grader.
+% Utlåtandet checked bekräftar kretsen i grafen med sex noder. Den öppna kedjan har udda grader och trianglarna är åtskilda.
+% Leonhard Euler (1741)
+
+målspråket är: prolog.
+
+mallarna är:
+    *en nod* har en oriktad kant till *en nod*.
+    *en nod* är granne med *en nod*.
+    *en nod* tillhör grafen.
+    *en nod* är startnoden.
+    *en nod* kan nås.
+    *en nod* har grad *ett tal*.
+    grafen får omdömet *ett omdöme*.
+
+kunskapsbasen innehåller:
+    X är granne med Y
+        om X har en oriktad kant till Y.
+
+    X är granne med Y
+        om Y har en oriktad kant till X.
+
+    X tillhör grafen
+        om X är granne med en nod A.
+
+    X kan nås
+        om X är startnoden.
+
+    Y kan nås
+        om X kan nås
+        och X är granne med Y.
+
+    X har grad D
+        om X tillhör grafen
+        och D är antalet av varje granne B sådan att
+            X är granne med B.
+
+    grafen får omdömet "osammanhängande"
+        om X tillhör grafen
+        och det är inte så att X kan nås.
+
+    grafen får omdömet "udda grad"
+        om X har grad D
+        och D mod 2 = 1.
+
+    grafen får omdömet "krets finns"
+        om X är startnoden
+        och X tillhör grafen
+        och det är inte så att grafen får omdömet "osammanhängande"
+        och det är inte så att grafen får omdömet "udda grad".
+
+scenario sex noder är:
+    v1 är startnoden.
+    v1 har en oriktad kant till v2.
+    v1 har en oriktad kant till v3.
+    v1 har en oriktad kant till v5.
+    v1 har en oriktad kant till v6.
+    v2 har en oriktad kant till v3.
+    v2 har en oriktad kant till v4.
+    v2 har en oriktad kant till v6.
+    v3 har en oriktad kant till v4.
+    v3 har en oriktad kant till v6.
+    v4 har en oriktad kant till v5.
+    v4 har en oriktad kant till v6.
+
+    grader förväntar sig svaren ["v1 har grad 4",
+        "v2 har grad 4",
+        "v3 har grad 4",
+        "v4 har grad 4",
+        "v5 har grad 2",
+        "v6 har grad 4"].
+    kretsar förväntar sig svaren ["grafen får omdömet krets finns"].
+
+scenario öppen kedja är:
+    v1 är startnoden.
+    v1 har en oriktad kant till v2.
+    v2 har en oriktad kant till v3.
+
+    grader förväntar sig svaren ["v1 har grad 1",
+        "v2 har grad 2",
+        "v3 har grad 1"].
+    kretsar förväntar sig svaren ["grafen får omdömet udda grad"].
+
+scenario två trianglar är:
+    v1 är startnoden.
+    v1 har en oriktad kant till v2.
+    v2 har en oriktad kant till v3.
+    v3 har en oriktad kant till v1.
+    v4 har en oriktad kant till v5.
+    v5 har en oriktad kant till v6.
+    v6 har en oriktad kant till v4.
+
+    grader förväntar sig svaren ["v1 har grad 2",
+        "v2 har grad 2",
+        "v3 har grad 2",
+        "v4 har grad 2",
+        "v5 har grad 2",
+        "v6 har grad 2"].
+    kretsar förväntar sig svaren ["grafen får omdömet osammanhängande"].
+
+fråga grader är:
+    vilken nod har grad vilket tal.
+
+fråga kretsar är:
+    grafen får omdömet vilket omdöme.

@@ -1,0 +1,14 @@
+% requête changements dans le scénario journal de porte
+la fenêtre 5 marque le message 5 comme entré.
+la fenêtre 6 marque le message 6 comme entré.
+la fenêtre 5 marque le message 2 comme expiré.
+la fenêtre 6 marque le message 3 comme expiré.
+
+% requête conflits dans le scénario journal de porte
+la fenêtre 4 a des lectures contradictoires.
+la fenêtre 5 a des lectures contradictoires.
+
+% requête verdicts dans le scénario journal de porte
+la fenêtre 5 a pour verdict fermée.
+la fenêtre 6 a pour verdict fermée.
+la fenêtre 4 a pour verdict indéterminé.

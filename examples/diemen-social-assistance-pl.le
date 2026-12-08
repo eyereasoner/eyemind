@@ -1,0 +1,108 @@
+% Fikcyjna sprawa pomocy społecznej w Diemen korzysta z normy krajowej
+% i z obniżenia gminnego. Kategoria zachowania 2 daje obniżenie o 30
+% procent na jeden miesiąc. Przykład liczy w setnych eurocenta i wyprowadza
+% też ogólne reguły uzasadnienia i sprzeciwu.
+% Źródła: Participatiewet art. 8, 21 i 43, Afstemmingsverordening Diemen
+% 2015 art. 9 oraz Awb art. 3:46 i 6:7.
+% https://wetten.overheid.nl/BWBR0015703/2022-04-01
+% https://lokaleregelgeving.overheid.nl/CVDR345917/1
+% https://puc.overheid.nl/mp-bundels/doc/PUC_33354_10/20240501/
+
+językiem docelowym jest: prolog.
+
+szablony są:
+    *pewna sprawa* jest rozpatrywana z datą *pewna data* w gminie *pewna gmina*,
+    *pewna sprawa* dotyczy osoby samotnej w wieku *pewien wiek* lat,
+    *pewna sprawa* ma status emerytalny *pewien status*,
+    *pewna sprawa* ma kategorię zachowania *pewna kategoria*,
+    *pewien regulamin* obowiązuje w gminie *pewna gmina* od *pewna data początkowa*,
+    *pewien regulamin* przewiduje w *pewien artykuł* dla kategorii *pewna kategoria* obniżenie o *pewien odsetek* procent na *pewien okres* miesiąc,
+    *pewna sprawa* spełnia w modelu artykuł 21 ustawy Participatiewet,
+    *pewna sprawa* ma na mocy artykułu 21 normę *pewna norma* eurocentów,
+    *pewna sprawa* otrzymuje na mocy artykułu 8 poprzez *pewien artykuł* obniżenie o *pewien odsetek* procent na *pewien okres* miesiąc,
+    *pewna sprawa* otrzymuje na mocy artykułu 43 obniżenie o *pewna kwota* setnych eurocenta,
+    *pewna sprawa* otrzymuje na mocy artykułu 43 świadczenie *pewna kwota* setnych eurocenta,
+    *pewna sprawa* musi zostać uzasadniona na podstawie *pewien artykuł*,
+    *pewna sprawa* ma termin sprzeciwu *pewna liczba* tygodni na podstawie *pewien artykuł*.
+
+baza wiedzy pomoc-społeczna zawiera:
+
+% Przykład używa normy z wybranych przepisów krajowych.
+D spełnia w modelu artykuł 21 ustawy Participatiewet
+    jeżeli D dotyczy osoby samotnej w wieku L lat
+    i L >= 21
+    i D ma status emerytalny poniżej-wieku-emerytalnego.
+
+D ma na mocy artykułu 21 normę 109171 eurocentów
+    jeżeli D spełnia w modelu artykuł 21 ustawy Participatiewet.
+
+% Artykuł 8 pozostawia gminnemu regulaminowi obniżenie i czas jego trwania.
+Diemen-2015 obowiązuje w gminie GM0384 od 2015-01-01.
+Diemen-2015 przewiduje w "Diemen art. 9" dla kategorii 1 obniżenie o 5 procent na 1 miesiąc.
+Diemen-2015 przewiduje w "Diemen art. 9" dla kategorii 2 obniżenie o 30 procent na 1 miesiąc.
+
+D otrzymuje na mocy artykułu 8 poprzez K obniżenie o P procent na N miesiąc
+    jeżeli D jest rozpatrywana z datą T w gminie M
+    i R obowiązuje w gminie M od S
+    i S przypada nie później niż T
+    i D ma kategorię zachowania C
+    i R przewiduje w K dla kategorii C obniżenie o P procent na N miesiąc.
+
+% Norma razy odsetek daje kwotę w setnych eurocenta.
+D otrzymuje na mocy artykułu 43 obniżenie o B setnych eurocenta
+    jeżeli D ma na mocy artykułu 21 normę G eurocentów
+    i D otrzymuje na mocy artykułu 8 poprzez K obniżenie o P procent na N miesiąc
+    i B = G * P.
+
+D otrzymuje na mocy artykułu 43 świadczenie B setnych eurocenta
+    jeżeli D ma na mocy artykułu 21 normę G eurocentów
+    i D otrzymuje na mocy artykułu 43 obniżenie o V setnych eurocenta
+    i B = G * 100 - V.
+
+D musi zostać uzasadniona na podstawie "Awb 3:46"
+    jeżeli D otrzymuje na mocy artykułu 43 świadczenie B setnych eurocenta.
+
+D ma termin sprzeciwu 6 tygodni na podstawie "Awb 6:7"
+    jeżeli D otrzymuje na mocy artykułu 43 świadczenie B setnych eurocenta.
+
+scenariusz Diemen jest:
+    dossier-Diemen jest rozpatrywana z datą 2024-06-01 w gminie GM0384.
+    dossier-Diemen dotyczy osoby samotnej w wieku 35 lat.
+    dossier-Diemen ma status emerytalny poniżej-wieku-emerytalnego.
+    dossier-Diemen ma kategorię zachowania 2.
+    kontrola oczekuje odpowiedzi ["dossier-Diemen spełnia w modelu artykuł 21 ustawy Participatiewet"].
+    środek oczekuje odpowiedzi ["dossier-Diemen otrzymuje na mocy artykułu 8 poprzez Diemen art. 9 obniżenie o 30 procent na 1 miesiąc"].
+    obniżenie oczekuje odpowiedzi ["dossier-Diemen otrzymuje na mocy artykułu 43 obniżenie o 3275130 setnych eurocenta"].
+    świadczenie oczekuje odpowiedzi ["dossier-Diemen otrzymuje na mocy artykułu 43 świadczenie 7641970 setnych eurocenta"].
+    uzasadnienie oczekuje odpowiedzi ["dossier-Diemen musi zostać uzasadniona na podstawie Awb 3:46"].
+    sprzeciw oczekuje odpowiedzi ["dossier-Diemen ma termin sprzeciwu 6 tygodni na podstawie Awb 6:7"].
+
+scenariusz kategoria-1 jest:
+    dossier-lichter jest rozpatrywana z datą 2024-06-01 w gminie GM0384.
+    dossier-lichter dotyczy osoby samotnej w wieku 35 lat.
+    dossier-lichter ma status emerytalny poniżej-wieku-emerytalnego.
+    dossier-lichter ma kategorię zachowania 1.
+    kontrola oczekuje odpowiedzi ["dossier-lichter spełnia w modelu artykuł 21 ustawy Participatiewet"].
+    środek oczekuje odpowiedzi ["dossier-lichter otrzymuje na mocy artykułu 8 poprzez Diemen art. 9 obniżenie o 5 procent na 1 miesiąc"].
+    obniżenie oczekuje odpowiedzi ["dossier-lichter otrzymuje na mocy artykułu 43 obniżenie o 545855 setnych eurocenta"].
+    świadczenie oczekuje odpowiedzi ["dossier-lichter otrzymuje na mocy artykułu 43 świadczenie 10371245 setnych eurocenta"].
+    uzasadnienie oczekuje odpowiedzi ["dossier-lichter musi zostać uzasadniona na podstawie Awb 3:46"].
+    sprzeciw oczekuje odpowiedzi ["dossier-lichter ma termin sprzeciwu 6 tygodni na podstawie Awb 6:7"].
+
+zapytanie kontrola jest:
+    która sprawa spełnia w modelu artykuł 21 ustawy Participatiewet.
+
+zapytanie środek jest:
+    która sprawa otrzymuje na mocy artykułu 8 poprzez jaki artykuł obniżenie o jaki odsetek procent na jaki okres miesiąc.
+
+zapytanie obniżenie jest:
+    która sprawa otrzymuje na mocy artykułu 43 obniżenie o jaka kwota setnych eurocenta.
+
+zapytanie świadczenie jest:
+    która sprawa otrzymuje na mocy artykułu 43 świadczenie jaka kwota setnych eurocenta.
+
+zapytanie uzasadnienie jest:
+    która sprawa musi zostać uzasadniona na podstawie jaki artykuł.
+
+zapytanie sprzeciw jest:
+    która sprawa ma termin sprzeciwu jaka liczba tygodni na podstawie jaki artykuł.

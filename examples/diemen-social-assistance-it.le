@@ -1,0 +1,109 @@
+% Una pratica fittizia di assistenza sociale a Diemen usa una norma
+% nazionale e una riduzione comunale. La categoria di condotta 2 comporta
+% una riduzione del 30 per cento per un mese. L’esempio conta in
+% centesimi di un centesimo di euro e deriva anche le regole generali di
+% motivazione e di opposizione.
+% Fonti: Participatiewet art. 8, 21 e 43, Afstemmingsverordening Diemen
+% 2015 art. 9, e Awb art. 3:46 e 6:7.
+% https://wetten.overheid.nl/BWBR0015703/2022-04-01
+% https://lokaleregelgeving.overheid.nl/CVDR345917/1
+% https://puc.overheid.nl/mp-bundels/doc/PUC_33354_10/20240501/
+
+il linguaggio obiettivo è: prolog.
+
+i modelli sono:
+    *una pratica* viene esaminata in data *una data* nel comune *un comune*,
+    *una pratica* riguarda una persona sola di *un numero di anni* anni,
+    *una pratica* ha lo stato pensionistico *uno stato*,
+    *una pratica* ha la categoria di condotta *una categoria*,
+    *un regolamento* vige nel comune *un comune* dal *una data di inizio*,
+    *un regolamento* prevede in *un articolo* per la categoria *una categoria* una riduzione del *una percentuale* per cento per *una durata* mese,
+    *una pratica* soddisfa nel modello l’articolo 21 della Participatiewet,
+    *una pratica* ha ai sensi dell’articolo 21 una norma di *una norma* centesimi di euro,
+    *una pratica* riceve ai sensi dell’articolo 8 tramite *un articolo* una riduzione del *una percentuale* per cento per *una durata* mese,
+    *una pratica* riceve ai sensi dell’articolo 43 una riduzione di *un importo* centesimi di un centesimo di euro,
+    *una pratica* riceve ai sensi dell’articolo 43 una prestazione di *un importo* centesimi di un centesimo di euro,
+    *una pratica* deve essere motivata sulla base di *un articolo*,
+    *una pratica* ha un termine di opposizione di *un numero* settimane sulla base di *un articolo*.
+
+la base di conoscenza assistenza include:
+
+% L’esempio usa la norma del regime nazionale scelto.
+D soddisfa nel modello l’articolo 21 della Participatiewet
+    se D riguarda una persona sola di L anni
+    e L >= 21
+    e D ha lo stato pensionistico sotto-l-età-pensionabile.
+
+D ha ai sensi dell’articolo 21 una norma di 109171 centesimi di euro
+    se D soddisfa nel modello l’articolo 21 della Participatiewet.
+
+% L’articolo 8 lascia al regolamento comunale la riduzione e la sua durata.
+Diemen-2015 vige nel comune GM0384 dal 2015-01-01.
+Diemen-2015 prevede in "Diemen art. 9" per la categoria 1 una riduzione del 5 per cento per 1 mese.
+Diemen-2015 prevede in "Diemen art. 9" per la categoria 2 una riduzione del 30 per cento per 1 mese.
+
+D riceve ai sensi dell’articolo 8 tramite K una riduzione del P per cento per N mese
+    se D viene esaminata in data T nel comune M
+    e R vige nel comune M dal S
+    e S è anteriore o uguale a T
+    e D ha la categoria di condotta C
+    e R prevede in K per la categoria C una riduzione del P per cento per N mese.
+
+% La norma per la percentuale dà l’importo in centesimi di un centesimo di euro.
+D riceve ai sensi dell’articolo 43 una riduzione di B centesimi di un centesimo di euro
+    se D ha ai sensi dell’articolo 21 una norma di G centesimi di euro
+    e D riceve ai sensi dell’articolo 8 tramite K una riduzione del P per cento per N mese
+    e B = G * P.
+
+D riceve ai sensi dell’articolo 43 una prestazione di B centesimi di un centesimo di euro
+    se D ha ai sensi dell’articolo 21 una norma di G centesimi di euro
+    e D riceve ai sensi dell’articolo 43 una riduzione di V centesimi di un centesimo di euro
+    e B = G * 100 - V.
+
+D deve essere motivata sulla base di "Awb 3:46"
+    se D riceve ai sensi dell’articolo 43 una prestazione di B centesimi di un centesimo di euro.
+
+D ha un termine di opposizione di 6 settimane sulla base di "Awb 6:7"
+    se D riceve ai sensi dell’articolo 43 una prestazione di B centesimi di un centesimo di euro.
+
+scenario Diemen è:
+    dossier-Diemen viene esaminata in data 2024-06-01 nel comune GM0384.
+    dossier-Diemen riguarda una persona sola di 35 anni.
+    dossier-Diemen ha lo stato pensionistico sotto-l-età-pensionabile.
+    dossier-Diemen ha la categoria di condotta 2.
+    verifica attende risposte ["dossier-Diemen soddisfa nel modello l’articolo 21 della Participatiewet"].
+    misura attende risposte ["dossier-Diemen riceve ai sensi dell’articolo 8 tramite Diemen art. 9 una riduzione del 30 per cento per 1 mese"].
+    riduzione attende risposte ["dossier-Diemen riceve ai sensi dell’articolo 43 una riduzione di 3275130 centesimi di un centesimo di euro"].
+    prestazione attende risposte ["dossier-Diemen riceve ai sensi dell’articolo 43 una prestazione di 7641970 centesimi di un centesimo di euro"].
+    motivazione attende risposte ["dossier-Diemen deve essere motivata sulla base di Awb 3:46"].
+    opposizione attende risposte ["dossier-Diemen ha un termine di opposizione di 6 settimane sulla base di Awb 6:7"].
+
+scenario categoria-1 è:
+    dossier-lichter viene esaminata in data 2024-06-01 nel comune GM0384.
+    dossier-lichter riguarda una persona sola di 35 anni.
+    dossier-lichter ha lo stato pensionistico sotto-l-età-pensionabile.
+    dossier-lichter ha la categoria di condotta 1.
+    verifica attende risposte ["dossier-lichter soddisfa nel modello l’articolo 21 della Participatiewet"].
+    misura attende risposte ["dossier-lichter riceve ai sensi dell’articolo 8 tramite Diemen art. 9 una riduzione del 5 per cento per 1 mese"].
+    riduzione attende risposte ["dossier-lichter riceve ai sensi dell’articolo 43 una riduzione di 545855 centesimi di un centesimo di euro"].
+    prestazione attende risposte ["dossier-lichter riceve ai sensi dell’articolo 43 una prestazione di 10371245 centesimi di un centesimo di euro"].
+    motivazione attende risposte ["dossier-lichter deve essere motivata sulla base di Awb 3:46"].
+    opposizione attende risposte ["dossier-lichter ha un termine di opposizione di 6 settimane sulla base di Awb 6:7"].
+
+interrogazione verifica è:
+    quale pratica soddisfa nel modello l’articolo 21 della Participatiewet.
+
+interrogazione misura è:
+    quale pratica riceve ai sensi dell’articolo 8 tramite quale articolo una riduzione del quale percentuale per cento per quale durata mese.
+
+interrogazione riduzione è:
+    quale pratica riceve ai sensi dell’articolo 43 una riduzione di quale importo centesimi di un centesimo di euro.
+
+interrogazione prestazione è:
+    quale pratica riceve ai sensi dell’articolo 43 una prestazione di quale importo centesimi di un centesimo di euro.
+
+interrogazione motivazione è:
+    quale pratica deve essere motivata sulla base di quale articolo.
+
+interrogazione opposizione è:
+    quale pratica ha un termine di opposizione di quale numero settimane sulla base di quale articolo.

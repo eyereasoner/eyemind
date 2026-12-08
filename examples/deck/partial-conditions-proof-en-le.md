@@ -1,0 +1,57 @@
+# Partial conditions with proof in Logical English
+
+[Program](https://github.com/eyereasoner/eyemind/blob/main/examples/partial-conditions-proof-en.le) · [Answers](https://github.com/eyereasoner/eyemind/blob/main/examples/output/partial-conditions-proof-en.le) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/partial-conditions-proof-en-le.js) · [Check report](https://github.com/eyereasoner/eyemind/blob/main/examples/check/partial-conditions-proof-en-le.js) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=partial-conditions-proof-en-le)
+
+[All language versions](https://eyereasoner.github.io/eyemind/examples/deck/partial-conditions-proof-nl-le)
+
+## The question
+
+A fictional discount pass requires that you are older than 65 on 1 July 2026
+and earned less than € 20,000 in 2025. Can you show that while keeping your
+privacy?
+
+## Historical background
+
+With a zero-knowledge proof, Bo can show the verifier that a condition holds
+without revealing his birth date or income. The age test is also an example
+in the W3C implementation guide.
+[W3C on predicate proofs](https://www.w3.org/TR/vc-imp-guide/#predicate-proofs)
+
+## What we tell eyemind
+
+Ada gives her birth date and income to eyemind. Bo gives two proofs to a
+verifier. For Bo, eyemind receives only the two confirmations. The demo uses
+fictional test facts for them.
+
+Each condition has a name. The same pass rule asks, for Ada and for Bo,
+whether both conditions are demonstrated. Per condition, the ground may be a
+calculation or a confirmation.
+
+## What eyemind concludes
+
+Ada and Bo both qualify. The answers name the data used for Ada and the two
+confirmations for Bo.
+
+```text
+application-Ada of Ada demonstrates older-than-65 through birth-date.
+application-Ada of Ada demonstrates income-below-limit through income-data.
+application-Bo of Bo demonstrates older-than-65 through proof-confirmation.
+application-Bo of Bo demonstrates income-below-limit through proof-confirmation.
+application-Ada of Ada meets the conditions for the discount pass.
+application-Bo of Bo meets the conditions for the discount pass.
+```
+
+## What the proof establishes
+
+The report gives `verdict('checked')`. eyemind checks the calculations for
+Ada, and that the confirmations for Bo fit his application and the two tests.
+The cryptographic check belongs to the external verifier.
+
+## Try it
+
+```sh
+node bin/eyemind.js examples/partial-conditions-proof-en.le
+node bin/eyemind.js --check-proof examples/proof/partial-conditions-proof-en-le.js examples/partial-conditions-proof-en.le
+```
+
+Remove the income confirmation for Bo. Then only Ada still qualifies.

@@ -1,0 +1,93 @@
+% Três dossiês de mobilidade fictícios contêm pontuações por componente.
+% A demonstração avalia cada dossiê para um lugar de estacionamento reservado e
+% um Cartão Europeu de Deficiência. As mesmas regras usam os limiares de cada prestação.
+
+a linguagem alvo é: prolog.
+
+os modelos são:
+    *um dossiê* é avaliado,
+    *um dossiê* tem para *um componente* uma pontuação de *uma pontuação*,
+    *uma prestação* tem critérios de demonstração,
+    *uma prestação* exige para *um componente* pelo menos *um limiar* pontos,
+    *um dossiê* carece para *uma prestação* da pontuação para *um componente*,
+    *um dossiê* fica abaixo de uma pontuação exigida para *uma prestação*,
+    *um dossiê* recebe para *uma prestação* o parecer *um parecer*.
+
+a base de conhecimento mobilidade inclui:
+
+% Os limiares são dados fictícios de demonstração. Cada prestação tem as suas próprias exigências.
+lugar de estacionamento reservado exige para distância de marcha pelo menos 3 pontos.
+lugar de estacionamento reservado exige para deslocação autónoma pelo menos 2 pontos.
+
+Cartão Europeu de Deficiência exige para deslocação autónoma pelo menos 2 pontos.
+Cartão Europeu de Deficiência exige para uso de transportes pelo menos 2 pontos.
+
+uma prestação tem critérios de demonstração
+    se a prestação exige para um componente pelo menos um limiar pontos.
+
+% Só a falta de pontuações para componentes exigidos torna um dossiê incompleto.
+um dossiê carece para uma prestação da pontuação para um componente
+    se o dossiê é avaliado
+    e a prestação exige para o componente pelo menos um limiar pontos
+    e não é o caso que
+        o dossiê tem para o componente uma pontuação de uma pontuação.
+
+um dossiê fica abaixo de uma pontuação exigida para uma prestação
+    se o dossiê é avaliado
+    e a prestação exige para um componente pelo menos um limiar pontos
+    e o dossiê tem para o componente uma pontuação de uma pontuação
+    e a pontuação < o limiar.
+
+% Um dossiê incompleto recebe primeiro o estado incompleto.
+um dossiê recebe para uma prestação o parecer incompleto
+    se o dossiê carece para a prestação da pontuação para um componente.
+
+um dossiê recebe para uma prestação o parecer "não elegível"
+    se o dossiê fica abaixo de uma pontuação exigida para a prestação
+    e não é o caso que
+        o dossiê carece para a prestação da pontuação para um componente.
+
+um dossiê recebe para uma prestação o parecer elegível
+    se o dossiê é avaliado
+    e a prestação tem critérios de demonstração
+    e não é o caso que
+        o dossiê carece para a prestação da pontuação para um componente
+    e não é o caso que
+        o dossiê fica abaixo de uma pontuação exigida para a prestação.
+
+cenário dossier-Zoë é:
+    dossier-Zoë é avaliado.
+    dossier-Zoë tem para distância de marcha uma pontuação de 3.
+    dossier-Zoë tem para deslocação autónoma uma pontuação de 2.
+    dossier-Zoë tem para uso de transportes uma pontuação de 1.
+    avaliação espera respostas [
+        "dossier-Zoë recebe para lugar de estacionamento reservado o parecer elegível",
+        "dossier-Zoë recebe para Cartão Europeu de Deficiência o parecer não elegível"].
+
+cenário dossier-Milan é:
+    dossier-Milan é avaliado.
+    dossier-Milan tem para distância de marcha uma pontuação de 4.
+    dossier-Milan tem para deslocação autónoma uma pontuação de 3.
+    avaliação espera respostas [
+        "dossier-Milan recebe para lugar de estacionamento reservado o parecer elegível",
+        "dossier-Milan recebe para Cartão Europeu de Deficiência o parecer incompleto"].
+    pontuações-em-falta espera respostas [
+        "dossier-Milan carece para Cartão Europeu de Deficiência da pontuação para uso de transportes"].
+
+cenário dossier-Samira é:
+    dossier-Samira é avaliado.
+    dossier-Samira tem para distância de marcha uma pontuação de 1.
+    dossier-Samira tem para deslocação autónoma uma pontuação de 2.
+    dossier-Samira tem para uso de transportes uma pontuação de 3.
+    avaliação espera respostas [
+        "dossier-Samira recebe para lugar de estacionamento reservado o parecer não elegível",
+        "dossier-Samira recebe para Cartão Europeu de Deficiência o parecer elegível"].
+
+consulta pontuações é:
+    qual dossiê tem para qual componente uma pontuação de qual pontuação.
+
+consulta avaliação é:
+    qual dossiê recebe para qual prestação o parecer qual parecer.
+
+consulta pontuações-em-falta é:
+    qual dossiê carece para qual prestação da pontuação para qual componente.

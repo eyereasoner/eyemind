@@ -1,0 +1,9 @@
+% fråga grunder i scenariot testansökningar
+ansökan-Ada från Ada visar äldre-än-65 genom födelsedatum.
+ansökan-Ada från Ada visar inkomst-under-gräns genom inkomstuppgift.
+ansökan-Bo från Bo visar äldre-än-65 genom bevisbekräftelse.
+ansökan-Bo från Bo visar inkomst-under-gräns genom bevisbekräftelse.
+
+% fråga rabattkort i scenariot testansökningar
+ansökan-Ada från Ada uppfyller villkoren för rabattkortet.
+ansökan-Bo från Bo uppfyller villkoren för rabattkortet.

@@ -1,0 +1,3 @@
+% consulta planos
+[cabra, nada, lobo, cabra, couve, nada, cabra] leva todos de [direita, direita, direita, direita] à margem esquerda em até 7 travessias.
+[cabra, nada, couve, cabra, lobo, nada, cabra] leva todos de [direita, direita, direita, direita] à margem esquerda em até 7 travessias.

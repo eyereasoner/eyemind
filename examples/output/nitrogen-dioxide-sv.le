@@ -1,0 +1,19 @@
+% fråga överskridanden
+ex:stationsplein överskrider klockan 8 timgränsvärdet med 5 µg per m3.
+ex:stationsplein överskrider klockan 9 timgränsvärdet med 31 µg per m3.
+ex:havenkade överskrider klockan 9 timgränsvärdet med 14 µg per m3.
+ex:havenkade överskrider klockan 10 timgränsvärdet med 2 µg per m3.
+
+% fråga antal
+ex:stationsplein överskrider timgränsvärdet 2 gånger.
+ex:parkweg överskrider timgränsvärdet 0 gånger.
+ex:havenkade överskrider timgränsvärdet 2 gånger.
+
+% fråga högsta
+ex:stationsplein mäter högst 231 µg per m3.
+ex:parkweg mäter högst 81 µg per m3.
+ex:havenkade mäter högst 214 µg per m3.
+
+% fråga saknade
+ex:stationsplein saknar mätning klockan 10 med orsaken underhåll.
+ex:parkweg saknar mätning klockan 9 med orsaken okänd.

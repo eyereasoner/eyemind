@@ -1,0 +1,105 @@
+% Wir suchen die vom Start aus erreichbaren Knoten und zählen ihre Nachbarn. Ein Eulerkreis erfordert Zusammenhang und gerade Grade.
+% Das Urteil checked bestätigt den Kreis im Graphen mit sechs Knoten. Die offene Kette hat ungerade Grade, die beiden Dreiecke sind getrennt.
+% Leonhard Euler (1741)
+
+die Zielsprache ist: prolog.
+
+die Vorlagen sind:
+    *ein Knoten* hat eine ungerichtete Kante zu *ein Knoten*.
+    *ein Knoten* ist benachbart zu *ein Knoten*.
+    *ein Knoten* gehört zum Graphen.
+    *ein Knoten* ist der Startknoten.
+    *ein Knoten* ist erreichbar.
+    *ein Knoten* hat den Grad *eine Zahl*.
+    der Graph erhält das Urteil *ein Urteil*.
+
+die Wissensbasis enthält:
+    X ist benachbart zu Y
+        wenn X hat eine ungerichtete Kante zu Y.
+
+    X ist benachbart zu Y
+        wenn Y hat eine ungerichtete Kante zu X.
+
+    X gehört zum Graphen
+        wenn X ist benachbart zu ein Knoten A.
+
+    X ist erreichbar
+        wenn X ist der Startknoten.
+
+    Y ist erreichbar
+        wenn X ist erreichbar
+        und X ist benachbart zu Y.
+
+    X hat den Grad D
+        wenn X gehört zum Graphen
+        und D ist die Anzahl von jedem Nachbarn B für den gilt dass
+            X ist benachbart zu B.
+
+    der Graph erhält das Urteil "nicht zusammenhängend"
+        wenn X gehört zum Graphen
+        und es ist nicht der Fall dass X ist erreichbar.
+
+    der Graph erhält das Urteil "ungerader Grad"
+        wenn X hat den Grad D
+        und D mod 2 = 1.
+
+    der Graph erhält das Urteil "Kreis vorhanden"
+        wenn X ist der Startknoten
+        und X gehört zum Graphen
+        und es ist nicht der Fall dass der Graph erhält das Urteil "nicht zusammenhängend"
+        und es ist nicht der Fall dass der Graph erhält das Urteil "ungerader Grad".
+
+Szenario sechs Knoten ist:
+    v1 ist der Startknoten.
+    v1 hat eine ungerichtete Kante zu v2.
+    v1 hat eine ungerichtete Kante zu v3.
+    v1 hat eine ungerichtete Kante zu v5.
+    v1 hat eine ungerichtete Kante zu v6.
+    v2 hat eine ungerichtete Kante zu v3.
+    v2 hat eine ungerichtete Kante zu v4.
+    v2 hat eine ungerichtete Kante zu v6.
+    v3 hat eine ungerichtete Kante zu v4.
+    v3 hat eine ungerichtete Kante zu v6.
+    v4 hat eine ungerichtete Kante zu v5.
+    v4 hat eine ungerichtete Kante zu v6.
+
+    Grade erwartet die Antworten ["v1 hat den Grad 4",
+        "v2 hat den Grad 4",
+        "v3 hat den Grad 4",
+        "v4 hat den Grad 4",
+        "v5 hat den Grad 2",
+        "v6 hat den Grad 4"].
+    Kreise erwartet die Antworten ["der Graph erhält das Urteil Kreis vorhanden"].
+
+Szenario offene Kette ist:
+    v1 ist der Startknoten.
+    v1 hat eine ungerichtete Kante zu v2.
+    v2 hat eine ungerichtete Kante zu v3.
+
+    Grade erwartet die Antworten ["v1 hat den Grad 1",
+        "v2 hat den Grad 2",
+        "v3 hat den Grad 1"].
+    Kreise erwartet die Antworten ["der Graph erhält das Urteil ungerader Grad"].
+
+Szenario zwei Dreiecke ist:
+    v1 ist der Startknoten.
+    v1 hat eine ungerichtete Kante zu v2.
+    v2 hat eine ungerichtete Kante zu v3.
+    v3 hat eine ungerichtete Kante zu v1.
+    v4 hat eine ungerichtete Kante zu v5.
+    v5 hat eine ungerichtete Kante zu v6.
+    v6 hat eine ungerichtete Kante zu v4.
+
+    Grade erwartet die Antworten ["v1 hat den Grad 2",
+        "v2 hat den Grad 2",
+        "v3 hat den Grad 2",
+        "v4 hat den Grad 2",
+        "v5 hat den Grad 2",
+        "v6 hat den Grad 2"].
+    Kreise erwartet die Antworten ["der Graph erhält das Urteil nicht zusammenhängend"].
+
+Abfrage Grade ist:
+    welcher Knoten hat den Grad welche Zahl.
+
+Abfrage Kreise ist:
+    der Graph erhält das Urteil welches Urteil.

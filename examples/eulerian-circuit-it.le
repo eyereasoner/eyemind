@@ -1,0 +1,105 @@
+% Si cercano i vertici raggiungibili dal vertice iniziale e si contano i vicini. Un circuito euleriano richiede connessione e gradi pari.
+% Il verdetto checked conferma il circuito del grafo a sei vertici. La catena aperta ha gradi dispari e i due triangoli sono disgiunti.
+% Leonhard Euler (1741)
+
+il linguaggio obiettivo è: prolog.
+
+i modelli sono:
+    *un vertice* ha un arco non orientato verso *un vertice*.
+    *un vertice* è adiacente a *un vertice*.
+    *un vertice* appartiene al grafo.
+    *un vertice* è il vertice iniziale.
+    *un vertice* è raggiungibile.
+    *un vertice* ha grado *un numero*.
+    il grafo riceve il verdetto *un verdetto*.
+
+la base di conoscenza include:
+    X è adiacente a Y
+        se X ha un arco non orientato verso Y.
+
+    X è adiacente a Y
+        se Y ha un arco non orientato verso X.
+
+    X appartiene al grafo
+        se X è adiacente a un vertice A.
+
+    X è raggiungibile
+        se X è il vertice iniziale.
+
+    Y è raggiungibile
+        se X è raggiungibile
+        e X è adiacente a Y.
+
+    X ha grado D
+        se X appartiene al grafo
+        e D è il conteggio di ogni vicino B tale che
+            X è adiacente a B.
+
+    il grafo riceve il verdetto "non connesso"
+        se X appartiene al grafo
+        e non è il caso che X è raggiungibile.
+
+    il grafo riceve il verdetto "grado dispari"
+        se X ha grado D
+        e D mod 2 = 1.
+
+    il grafo riceve il verdetto "circuito presente"
+        se X è il vertice iniziale
+        e X appartiene al grafo
+        e non è il caso che il grafo riceve il verdetto "non connesso"
+        e non è il caso che il grafo riceve il verdetto "grado dispari".
+
+scenario sei vertici è:
+    v1 è il vertice iniziale.
+    v1 ha un arco non orientato verso v2.
+    v1 ha un arco non orientato verso v3.
+    v1 ha un arco non orientato verso v5.
+    v1 ha un arco non orientato verso v6.
+    v2 ha un arco non orientato verso v3.
+    v2 ha un arco non orientato verso v4.
+    v2 ha un arco non orientato verso v6.
+    v3 ha un arco non orientato verso v4.
+    v3 ha un arco non orientato verso v6.
+    v4 ha un arco non orientato verso v5.
+    v4 ha un arco non orientato verso v6.
+
+    gradi attende risposte ["v1 ha grado 4",
+        "v2 ha grado 4",
+        "v3 ha grado 4",
+        "v4 ha grado 4",
+        "v5 ha grado 2",
+        "v6 ha grado 4"].
+    circuiti attende risposte ["il grafo riceve il verdetto circuito presente"].
+
+scenario catena aperta è:
+    v1 è il vertice iniziale.
+    v1 ha un arco non orientato verso v2.
+    v2 ha un arco non orientato verso v3.
+
+    gradi attende risposte ["v1 ha grado 1",
+        "v2 ha grado 2",
+        "v3 ha grado 1"].
+    circuiti attende risposte ["il grafo riceve il verdetto grado dispari"].
+
+scenario due triangoli è:
+    v1 è il vertice iniziale.
+    v1 ha un arco non orientato verso v2.
+    v2 ha un arco non orientato verso v3.
+    v3 ha un arco non orientato verso v1.
+    v4 ha un arco non orientato verso v5.
+    v5 ha un arco non orientato verso v6.
+    v6 ha un arco non orientato verso v4.
+
+    gradi attende risposte ["v1 ha grado 2",
+        "v2 ha grado 2",
+        "v3 ha grado 2",
+        "v4 ha grado 2",
+        "v5 ha grado 2",
+        "v6 ha grado 2"].
+    circuiti attende risposte ["il grafo riceve il verdetto non connesso"].
+
+interrogazione gradi è:
+    quale vertice ha grado quale numero.
+
+interrogazione circuiti è:
+    il grafo riceve il verdetto quale verdetto.

@@ -1,0 +1,17 @@
+% Abfrage Zeilen im Szenario gültige-Matrix
+alpha hat die gültige Zeile [80, 15, 5].
+beta hat die gültige Zeile [10, 70, 20].
+gamma hat die gültige Zeile [25, 25, 50].
+
+% Abfrage Schritte im Szenario gültige-Matrix
+in Schritt 0 sind die Gewichte [60, 30, 10] von 100.
+in Schritt 1 sind die Gewichte [5350, 3250, 1400] von 10000.
+in Schritt 2 sind die Gewichte [495500, 342750, 161750] von 1000000.
+in Schritt 3 sind die Gewichte [47111250, 35468750, 17420000] von 100000000.
+
+% Abfrage Zeilen im Szenario unvollständige-Zeile
+alpha hat die gültige Zeile [80, 15, 5].
+gamma hat die gültige Zeile [25, 25, 50].
+
+% Abfrage Schritte im Szenario unvollständige-Zeile
+in Schritt 0 sind die Gewichte [60, 30, 10] von 100.

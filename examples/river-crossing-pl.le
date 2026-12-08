@@ -1,0 +1,56 @@
+% Stan określa brzeg każdego podróżnego. Łódź mieści rolnika i najwyżej jeden ładunek. Pod nieobecność rolnika koza musi być oddzielona od wilka i kapusty.
+% Werdykt checked potwierdza dwa plany siedmiu przepraw. W obu koza płynie pierwsza i ostatnia.
+% Propositiones ad acuendos iuvenes, 18.
+
+językiem docelowym jest: prolog.
+
+szablony są:
+    *pewien brzeg* leży naprzeciw *pewien brzeg*.
+    *pewien stan* jest bezpieczny.
+    *pewien stan* przechodzi w *pewien stan* z ładunkiem *pewien ładunek*.
+    *pewien plan* przewozi wszystkich ze stanu *pewien stan* na lewy brzeg w najwyżej *pewna liczba* przeprawach.
+
+baza wiedzy zawiera:
+    prawy leży naprzeciw lewy.
+    lewy leży naprzeciw prawy.
+
+    S jest bezpieczny
+        jeżeli S = [F, W, G, C]
+        i F = G
+            lub W != G
+                i G != C.
+
+    S przechodzi w T z ładunkiem nic
+        jeżeli S = [F, W, G, C]
+        i F leży naprzeciw B
+        i T = [B, W, G, C].
+
+    S przechodzi w T z ładunkiem wilk
+        jeżeli S = [F, F, G, C]
+        i F leży naprzeciw B
+        i T = [B, B, G, C].
+
+    S przechodzi w T z ładunkiem koza
+        jeżeli S = [F, W, F, C]
+        i F leży naprzeciw B
+        i T = [B, W, B, C].
+
+    S przechodzi w T z ładunkiem kapusta
+        jeżeli S = [F, W, G, F]
+        i F leży naprzeciw B
+        i T = [B, W, G, B].
+
+    P przewozi wszystkich ze stanu S na lewy brzeg w najwyżej N przeprawach
+        jeżeli S = [lewy, lewy, lewy, lewy]
+        i P = [].
+
+    P przewozi wszystkich ze stanu S na lewy brzeg w najwyżej N przeprawach
+        jeżeli N > 0
+        i S przechodzi w T z ładunkiem A
+        i T jest bezpieczny
+        i M = N - 1
+        i R przewozi wszystkich ze stanu T na lewy brzeg w najwyżej M przeprawach
+        i P ma pierwszy element A i resztę R.
+
+zapytanie plany jest:
+    który plan przewozi wszystkich ze stanu [prawy, prawy, prawy, prawy] na lewy brzeg w najwyżej 7 przeprawach.

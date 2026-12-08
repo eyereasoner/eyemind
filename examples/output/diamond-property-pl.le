@@ -1,0 +1,20 @@
+% zapytanie diamenty w scenariuszu połączone rozgałęzienie
+pierwotna ma werdykt diamentu zachodzi.
+domknięcie zwrotne ma werdykt diamentu zachodzi.
+
+% zapytanie połączenia w scenariuszu połączone rozgałęzienie
+lewy oraz prawy spotykają się w szczyt w relacji domknięcie zwrotne.
+
+% zapytanie diamenty w scenariuszu pojedyncza krawędź
+domknięcie zwrotne ma werdykt diamentu zachodzi.
+pierwotna ma werdykt diamentu nie zachodzi.
+
+% zapytanie połączenia w scenariuszu pojedyncza krawędź
+% brak odpowiedzi
+
+% zapytanie diamenty w scenariuszu otwarte rozgałęzienie
+pierwotna ma werdykt diamentu nie zachodzi.
+domknięcie zwrotne ma werdykt diamentu nie zachodzi.
+
+% zapytanie połączenia w scenariuszu otwarte rozgałęzienie
+% brak odpowiedzi

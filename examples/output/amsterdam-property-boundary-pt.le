@@ -1,0 +1,15 @@
+% consulta centímetros no cenário árvores
+árvore-centro recebe uma distância mínima de 100 centímetros com base em fictieve APV 2.75.
+árvore-exterior recebe uma distância mínima de 200 centímetros com base em BW 5:42 lid 2.
+
+% consulta metros no cenário árvores
+árvore-centro recebe uma distância mínima em metros de 1.
+árvore-exterior recebe uma distância mínima em metros de 2.
+
+% consulta em-falta no cenário árvores
+árvore-centro tem em falta para licitude o dado consentimento-vizinho.
+árvore-centro tem em falta para direito-de-oposição o dado mais-alta-que-muro-divisório.
+árvore-centro tem em falta para indemnização o dado data-interpelação.
+árvore-exterior tem em falta para licitude o dado consentimento-vizinho.
+árvore-exterior tem em falta para direito-de-oposição o dado mais-alta-que-muro-divisório.
+árvore-exterior tem em falta para indemnização o dado data-interpelação.

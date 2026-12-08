@@ -1,0 +1,109 @@
+% Um processo fictício de assistência social em Diemen usa uma norma
+% nacional e uma redução municipal. A categoria de conduta 2 dá uma
+% redução de 30 por cento durante um mês. O exemplo conta centésimos de
+% cêntimo de euro e deriva também as regras gerais de fundamentação e
+% reclamação.
+% Fontes: Participatiewet art. 8, 21 e 43, Afstemmingsverordening Diemen
+% 2015 art. 9, e Awb art. 3:46 e 6:7.
+% https://wetten.overheid.nl/BWBR0015703/2022-04-01
+% https://lokaleregelgeving.overheid.nl/CVDR345917/1
+% https://puc.overheid.nl/mp-bundels/doc/PUC_33354_10/20240501/
+
+a linguagem alvo é: prolog.
+
+os modelos são:
+    *um processo* é avaliado na data *uma data* no município *um município*,
+    *um processo* diz respeito a uma pessoa isolada de *uma idade* anos,
+    *um processo* tem o estatuto de pensão *um estatuto*,
+    *um processo* tem a categoria de conduta *uma categoria*,
+    *um regulamento* vigora no município *um município* desde *uma data de início*,
+    *um regulamento* prevê em *um artigo* para a categoria *uma categoria* uma redução de *uma percentagem* por cento durante *uma duração* mês,
+    *um processo* cumpre no modelo o artigo 21 da Participatiewet,
+    *um processo* tem pelo artigo 21 uma norma de *uma norma* cêntimos de euro,
+    *um processo* recebe ao abrigo do artigo 8 via *um artigo* uma redução de *uma percentagem* por cento durante *uma duração* mês,
+    *um processo* recebe ao abrigo do artigo 43 uma redução de *um montante* centésimos de cêntimo de euro,
+    *um processo* recebe ao abrigo do artigo 43 uma prestação de *um montante* centésimos de cêntimo de euro,
+    *um processo* deve ser fundamentado com base em *um artigo*,
+    *um processo* tem um prazo de reclamação de *um número* semanas com base em *um artigo*.
+
+a base de conhecimento assistência inclui:
+
+% O exemplo usa a norma do regime nacional escolhido.
+D cumpre no modelo o artigo 21 da Participatiewet
+    se D diz respeito a uma pessoa isolada de L anos
+    e L >= 21
+    e D tem o estatuto de pensão abaixo-da-idade-de-reforma.
+
+D tem pelo artigo 21 uma norma de 109171 cêntimos de euro
+    se D cumpre no modelo o artigo 21 da Participatiewet.
+
+% O artigo 8 deixa ao regulamento municipal a redução e a sua duração.
+Diemen-2015 vigora no município GM0384 desde 2015-01-01.
+Diemen-2015 prevê em "Diemen art. 9" para a categoria 1 uma redução de 5 por cento durante 1 mês.
+Diemen-2015 prevê em "Diemen art. 9" para a categoria 2 uma redução de 30 por cento durante 1 mês.
+
+D recebe ao abrigo do artigo 8 via K uma redução de P por cento durante N mês
+    se D é avaliado na data T no município M
+    e R vigora no município M desde S
+    e S é anterior ou igual a T
+    e D tem a categoria de conduta C
+    e R prevê em K para a categoria C uma redução de P por cento durante N mês.
+
+% A norma vezes a percentagem dá o montante em centésimos de cêntimo de euro.
+D recebe ao abrigo do artigo 43 uma redução de B centésimos de cêntimo de euro
+    se D tem pelo artigo 21 uma norma de G cêntimos de euro
+    e D recebe ao abrigo do artigo 8 via K uma redução de P por cento durante N mês
+    e B = G * P.
+
+D recebe ao abrigo do artigo 43 uma prestação de B centésimos de cêntimo de euro
+    se D tem pelo artigo 21 uma norma de G cêntimos de euro
+    e D recebe ao abrigo do artigo 43 uma redução de V centésimos de cêntimo de euro
+    e B = G * 100 - V.
+
+D deve ser fundamentado com base em "Awb 3:46"
+    se D recebe ao abrigo do artigo 43 uma prestação de B centésimos de cêntimo de euro.
+
+D tem um prazo de reclamação de 6 semanas com base em "Awb 6:7"
+    se D recebe ao abrigo do artigo 43 uma prestação de B centésimos de cêntimo de euro.
+
+cenário Diemen é:
+    dossier-Diemen é avaliado na data 2024-06-01 no município GM0384.
+    dossier-Diemen diz respeito a uma pessoa isolada de 35 anos.
+    dossier-Diemen tem o estatuto de pensão abaixo-da-idade-de-reforma.
+    dossier-Diemen tem a categoria de conduta 2.
+    verificação espera respostas ["dossier-Diemen cumpre no modelo o artigo 21 da Participatiewet"].
+    medida espera respostas ["dossier-Diemen recebe ao abrigo do artigo 8 via Diemen art. 9 uma redução de 30 por cento durante 1 mês"].
+    redução espera respostas ["dossier-Diemen recebe ao abrigo do artigo 43 uma redução de 3275130 centésimos de cêntimo de euro"].
+    prestação espera respostas ["dossier-Diemen recebe ao abrigo do artigo 43 uma prestação de 7641970 centésimos de cêntimo de euro"].
+    fundamentação espera respostas ["dossier-Diemen deve ser fundamentado com base em Awb 3:46"].
+    reclamação espera respostas ["dossier-Diemen tem um prazo de reclamação de 6 semanas com base em Awb 6:7"].
+
+cenário categoria-1 é:
+    dossier-lichter é avaliado na data 2024-06-01 no município GM0384.
+    dossier-lichter diz respeito a uma pessoa isolada de 35 anos.
+    dossier-lichter tem o estatuto de pensão abaixo-da-idade-de-reforma.
+    dossier-lichter tem a categoria de conduta 1.
+    verificação espera respostas ["dossier-lichter cumpre no modelo o artigo 21 da Participatiewet"].
+    medida espera respostas ["dossier-lichter recebe ao abrigo do artigo 8 via Diemen art. 9 uma redução de 5 por cento durante 1 mês"].
+    redução espera respostas ["dossier-lichter recebe ao abrigo do artigo 43 uma redução de 545855 centésimos de cêntimo de euro"].
+    prestação espera respostas ["dossier-lichter recebe ao abrigo do artigo 43 uma prestação de 10371245 centésimos de cêntimo de euro"].
+    fundamentação espera respostas ["dossier-lichter deve ser fundamentado com base em Awb 3:46"].
+    reclamação espera respostas ["dossier-lichter tem um prazo de reclamação de 6 semanas com base em Awb 6:7"].
+
+consulta verificação é:
+    qual processo cumpre no modelo o artigo 21 da Participatiewet.
+
+consulta medida é:
+    qual processo recebe ao abrigo do artigo 8 via qual artigo uma redução de qual percentagem por cento durante qual duração mês.
+
+consulta redução é:
+    qual processo recebe ao abrigo do artigo 43 uma redução de qual montante centésimos de cêntimo de euro.
+
+consulta prestação é:
+    qual processo recebe ao abrigo do artigo 43 uma prestação de qual montante centésimos de cêntimo de euro.
+
+consulta fundamentação é:
+    qual processo deve ser fundamentado com base em qual artigo.
+
+consulta reclamação é:
+    qual processo tem um prazo de reclamação de qual número semanas com base em qual artigo.

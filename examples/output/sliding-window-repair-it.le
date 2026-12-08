@@ -1,0 +1,14 @@
+% interrogazione cambiamenti nello scenario registro della porta
+la finestra 5 contrassegna il messaggio 5 come entrato.
+la finestra 6 contrassegna il messaggio 6 come entrato.
+la finestra 5 contrassegna il messaggio 2 come scaduto.
+la finestra 6 contrassegna il messaggio 3 come scaduto.
+
+% interrogazione conflitti nello scenario registro della porta
+la finestra 4 contiene letture discordanti.
+la finestra 5 contiene letture discordanti.
+
+% interrogazione verdetti nello scenario registro della porta
+la finestra 5 ha verdetto chiusa.
+la finestra 6 ha verdetto chiusa.
+la finestra 4 ha verdetto irrisolto.

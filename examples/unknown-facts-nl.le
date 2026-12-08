@@ -66,11 +66,11 @@ een dossier mist voor een uitkomst het gegeven een veld
     als de uitkomst het veld vereist
     en het dossier voor het veld de registerstatus onbekend heeft.
 
-een dossier krijgt voor huur-hoog de waarde "waar"
+een dossier krijgt voor huur-hoog de waarde ja
     als het dossier in het proefregister voor huur het bedrag een huur heeft
     en de huur > 500.
 
-een dossier krijgt voor huur-hoog de waarde onwaar
+een dossier krijgt voor huur-hoog de waarde nee
     als het dossier in het proefregister voor huur het bedrag een huur heeft
     en de huur <= 500.
 
@@ -78,17 +78,17 @@ een dossier krijgt voor verhoogde-huur de waarde een verhoogd-bedrag
     als het dossier in het proefregister voor huur het bedrag een huur heeft
     en het verhoogd-bedrag = de huur + 100.
 
-een dossier krijgt voor niet-hoog de waarde "waar"
-    als het dossier voor huur-hoog de waarde onwaar krijgt.
+een dossier krijgt voor niet-hoog de waarde ja
+    als het dossier voor huur-hoog de waarde nee krijgt.
 
-een dossier krijgt voor niet-hoog de waarde onwaar
-    als het dossier voor huur-hoog de waarde "waar" krijgt.
+een dossier krijgt voor niet-hoog de waarde nee
+    als het dossier voor huur-hoog de waarde ja krijgt.
 
 een dossier krijgt voor huurklasse de waarde hoog
-    als het dossier voor huur-hoog de waarde "waar" krijgt.
+    als het dossier voor huur-hoog de waarde ja krijgt.
 
 een dossier krijgt voor huurklasse de waarde laag
-    als het dossier voor huur-hoog de waarde onwaar krijgt.
+    als het dossier voor huur-hoog de waarde nee krijgt.
 
 % De proef vergelijkt de bekende dossiernaam met zichzelf. Een beslissende
 % rechterwaarde kan het antwoord geven zonder de huur te raadplegen.
@@ -97,18 +97,18 @@ hoog-en-onwaar combineert huur-hoog via conjunctie met zelfongelijk.
 hoog-of-onbekend combineert huur-hoog via disjunctie met zelfongelijk.
 hoog-of-waar combineert huur-hoog via disjunctie met zelfgelijk.
 
-een dossier heeft voor de toets zelfgelijk de waarheid "waar"
+een dossier heeft voor de toets zelfgelijk de waarheid ja
     als het dossier in het proefregister staat
     en het dossier gelijk aan het dossier is.
 
-een dossier heeft voor de toets zelfongelijk de waarheid onwaar
+een dossier heeft voor de toets zelfongelijk de waarheid nee
     als het dossier in het proefregister staat
     en het dossier gelijk aan het dossier is.
 
-bij conjunctie beslist de rechterwaarde onwaar de uitkomst.
-bij disjunctie beslist de rechterwaarde "waar" de uitkomst.
-bij conjunctie laat de rechterwaarde "waar" de huurtoets beslissen.
-bij disjunctie laat de rechterwaarde onwaar de huurtoets beslissen.
+bij conjunctie beslist de rechterwaarde nee de uitkomst.
+bij disjunctie beslist de rechterwaarde ja de uitkomst.
+bij conjunctie laat de rechterwaarde ja de huurtoets beslissen.
+bij disjunctie laat de rechterwaarde nee de huurtoets beslissen.
 
 een dossier krijgt voor een uitkomst de waarde een waarde
     als de uitkomst huur-hoog via een bewerking met een toets combineert
@@ -127,16 +127,16 @@ een dossier mist voor een uitkomst het gegeven huur
     en bij de bewerking laat de rechterwaarde de rechterwaarde de huurtoets beslissen
     en het dossier voor huur de registerstatus onbekend heeft.
 
-een dossier krijgt voor huur-gelijk-aan-partner de waarde "waar"
+een dossier krijgt voor huur-gelijk-aan-partner de waarde ja
     als het dossier in het proefregister voor huur het bedrag een huur heeft
     en het dossier in het proefregister voor partnerhuur het bedrag de huur heeft.
 
-een dossier krijgt voor huur-gelijk-aan-partner de waarde onwaar
+een dossier krijgt voor huur-gelijk-aan-partner de waarde nee
     als het dossier in het proefregister voor huur het bedrag een huur heeft
     en het dossier in het proefregister voor partnerhuur het bedrag een partnerhuur heeft
     en de huur van de partnerhuur verschilt.
 
-een dossier krijgt voor een uitkomst de waarde onwaar
+een dossier krijgt voor een uitkomst de waarde nee
     als de uitkomst de huur met de partnercode vergelijkt
     en het dossier in het proefregister voor huur het bedrag een huur heeft
     en het dossier in het proefregister voor partnercode de code een code heeft
@@ -152,8 +152,8 @@ scenario open-velden is:
         "open-dossier heeft voor partnercode de registerstatus bekend",
         "open-dossier heeft voor beschikking de registerstatus afwezig"].
     waarden verwacht antwoorden [
-        "open-dossier krijgt voor hoog-en-onwaar de waarde onwaar",
-        "open-dossier krijgt voor hoog-of-waar de waarde waar"].
+        "open-dossier krijgt voor hoog-en-onwaar de waarde nee",
+        "open-dossier krijgt voor hoog-of-waar de waarde ja"].
     ontbrekend verwacht antwoorden [
         "open-dossier mist voor huur-hoog het gegeven huur",
         "open-dossier mist voor verhoogde-huur het gegeven huur",
@@ -179,18 +179,18 @@ scenario ingevulde-velden is:
         "ingevuld-dossier heeft voor partnercode de registerstatus bekend",
         "ingevuld-dossier heeft voor beschikking de registerstatus afwezig"].
     waarden verwacht antwoorden [
-        "ingevuld-dossier krijgt voor huur-hoog de waarde waar",
+        "ingevuld-dossier krijgt voor huur-hoog de waarde ja",
         "ingevuld-dossier krijgt voor verhoogde-huur de waarde 750",
-        "ingevuld-dossier krijgt voor niet-hoog de waarde onwaar",
+        "ingevuld-dossier krijgt voor niet-hoog de waarde nee",
         "ingevuld-dossier krijgt voor huurklasse de waarde hoog",
-        "ingevuld-dossier krijgt voor hoog-en-bekend de waarde waar",
-        "ingevuld-dossier krijgt voor hoog-en-onwaar de waarde onwaar",
-        "ingevuld-dossier krijgt voor hoog-of-onbekend de waarde waar",
-        "ingevuld-dossier krijgt voor hoog-of-waar de waarde waar",
-        "ingevuld-dossier krijgt voor huur-gelijk-aan-partner de waarde waar",
-        "ingevuld-dossier krijgt voor lijsten-gelijk de waarde onwaar",
-        "ingevuld-dossier krijgt voor lijst-in-lijsten de waarde onwaar",
-        "ingevuld-dossier krijgt voor verzamelingen-gelijk de waarde onwaar"].
+        "ingevuld-dossier krijgt voor hoog-en-bekend de waarde ja",
+        "ingevuld-dossier krijgt voor hoog-en-onwaar de waarde nee",
+        "ingevuld-dossier krijgt voor hoog-of-onbekend de waarde ja",
+        "ingevuld-dossier krijgt voor hoog-of-waar de waarde ja",
+        "ingevuld-dossier krijgt voor huur-gelijk-aan-partner de waarde ja",
+        "ingevuld-dossier krijgt voor lijsten-gelijk de waarde nee",
+        "ingevuld-dossier krijgt voor lijst-in-lijsten de waarde nee",
+        "ingevuld-dossier krijgt voor verzamelingen-gelijk de waarde nee"].
     ontbrekend verwacht antwoorden [].
 
 vraag registerstatus is:

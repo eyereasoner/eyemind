@@ -1,0 +1,19 @@
+% zapytanie przekroczenia
+ex:stationsplein przekracza o godzinie 8 godzinową wartość dopuszczalną o 5 µg na m3.
+ex:stationsplein przekracza o godzinie 9 godzinową wartość dopuszczalną o 31 µg na m3.
+ex:havenkade przekracza o godzinie 9 godzinową wartość dopuszczalną o 14 µg na m3.
+ex:havenkade przekracza o godzinie 10 godzinową wartość dopuszczalną o 2 µg na m3.
+
+% zapytanie liczby
+ex:stationsplein przekracza godzinową wartość dopuszczalną 2 razy.
+ex:parkweg przekracza godzinową wartość dopuszczalną 0 razy.
+ex:havenkade przekracza godzinową wartość dopuszczalną 2 razy.
+
+% zapytanie maksima
+ex:stationsplein mierzy najwyżej 231 µg na m3.
+ex:parkweg mierzy najwyżej 81 µg na m3.
+ex:havenkade mierzy najwyżej 214 µg na m3.
+
+% zapytanie braki
+ex:stationsplein nie ma pomiaru o godzinie 10 z przyczyny konserwacji.
+ex:parkweg nie ma pomiaru o godzinie 9 z przyczyny nieznanej.

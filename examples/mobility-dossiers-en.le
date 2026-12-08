@@ -1,0 +1,93 @@
+% Three fictional mobility dossiers hold scores per component.
+% The demo assesses each dossier for a reserved parking space and an
+% EU Disability Card. The same rules use the thresholds of each provision.
+
+the target language is: prolog.
+
+the templates are:
+    *a dossier* is assessed,
+    *a dossier* has for *a component* a score of *a score*,
+    *a provision* has demo criteria,
+    *a provision* requires for *a component* at least *a threshold* points,
+    *a dossier* lacks for *a provision* the score for *a component*,
+    *a dossier* falls short of a required score for *a provision*,
+    *a dossier* receives for *a provision* the verdict *a verdict*.
+
+the knowledge base mobility includes:
+
+% The thresholds are fictional demo data. Each provision has its own requirements.
+reserved parking space requires for walking distance at least 3 points.
+reserved parking space requires for independent movement at least 2 points.
+
+EU Disability Card requires for independent movement at least 2 points.
+EU Disability Card requires for use of transport at least 2 points.
+
+a provision has demo criteria
+    if the provision requires for a component at least a threshold points.
+
+% Only missing scores for required components make a dossier incomplete.
+a dossier lacks for a provision the score for a component
+    if the dossier is assessed
+    and the provision requires for the component at least a threshold points
+    and it is not the case that
+        the dossier has for the component a score of a score.
+
+a dossier falls short of a required score for a provision
+    if the dossier is assessed
+    and the provision requires for a component at least a threshold points
+    and the dossier has for the component a score of a score
+    and the score is less than the threshold.
+
+% An incomplete dossier first gets the status incomplete.
+a dossier receives for a provision the verdict incomplete
+    if the dossier lacks for the provision the score for a component.
+
+a dossier receives for a provision the verdict "not eligible"
+    if the dossier falls short of a required score for the provision
+    and it is not the case that
+        the dossier lacks for the provision the score for a component.
+
+a dossier receives for a provision the verdict eligible
+    if the dossier is assessed
+    and the provision has demo criteria
+    and it is not the case that
+        the dossier lacks for the provision the score for a component
+    and it is not the case that
+        the dossier falls short of a required score for the provision.
+
+scenario dossier-Zoë is:
+    dossier-Zoë is assessed.
+    dossier-Zoë has for walking distance a score of 3.
+    dossier-Zoë has for independent movement a score of 2.
+    dossier-Zoë has for use of transport a score of 1.
+    assessment expects answers [
+        "dossier-Zoë receives for reserved parking space the verdict eligible",
+        "dossier-Zoë receives for EU Disability Card the verdict not eligible"].
+
+scenario dossier-Milan is:
+    dossier-Milan is assessed.
+    dossier-Milan has for walking distance a score of 4.
+    dossier-Milan has for independent movement a score of 3.
+    assessment expects answers [
+        "dossier-Milan receives for reserved parking space the verdict eligible",
+        "dossier-Milan receives for EU Disability Card the verdict incomplete"].
+    missing-scores expects answers [
+        "dossier-Milan lacks for EU Disability Card the score for use of transport"].
+
+scenario dossier-Samira is:
+    dossier-Samira is assessed.
+    dossier-Samira has for walking distance a score of 1.
+    dossier-Samira has for independent movement a score of 2.
+    dossier-Samira has for use of transport a score of 3.
+    assessment expects answers [
+        "dossier-Samira receives for reserved parking space the verdict not eligible",
+        "dossier-Samira receives for EU Disability Card the verdict eligible"].
+
+query scores is:
+    which dossier has for which component a score of which score.
+
+query assessment is:
+    which dossier receives for which provision the verdict which verdict.
+
+query missing-scores is:
+    which dossier lacks for which provision the score for which component.

@@ -1,0 +1,15 @@
+% requête parcours dans le scénario portes ouvertes
+entrée mène à cour ou à galerie.
+cour mène à salle est ou à salle ouest.
+galerie mène à salle ouest ou à atrium.
+
+% requête accès dans le scénario portes ouvertes
+alex bénéficie d’un accès garanti à l’exposition.
+
+% requête parcours dans le scénario atrium fermé
+entrée mène à cour ou à galerie.
+cour mène à salle est ou à salle ouest.
+galerie mène à salle ouest ou à atrium.
+
+% requête accès dans le scénario atrium fermé
+% aucune réponse

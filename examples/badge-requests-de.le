@@ -1,0 +1,39 @@
+% Eine Anfrage wird bewilligt, wenn die Stufe des Ausweises mindestens die geforderte Stufe erreicht. Die Anforderungen gelten bei jeder Nachricht.
+% Die Anfragen von Alice und Dave werden bewilligt. Die von Bob und Erin werden abgelehnt.
+
+die Zielsprache ist: prolog.
+
+die Vorlagen sind:
+    *eine Anfrage* stammt von *eine Person*.
+    *eine Anfrage* betrifft den Zutritt zu *eine Abteilung*.
+    *eine Person* hat die Berechtigungsstufe *eine Stufe*.
+    *eine Abteilung* benötigt die Berechtigungsstufe *eine Stufe*.
+    *eine Anfrage* wird bewilligt.
+    *eine Anfrage* wird abgelehnt.
+
+die Präfixe sind:
+    ex ist https://example.org/badges#.
+
+die RDF-Eigenschaften sind:
+    *eine Anfrage* stammt von *eine Person* ist ex:requester.
+    *eine Anfrage* betrifft den Zutritt zu *eine Abteilung* ist ex:department.
+    *eine Person* hat die Berechtigungsstufe *eine Stufe* ist ex:clearance.
+    *eine Abteilung* benötigt die Berechtigungsstufe *eine Stufe* ist ex:requiredClearance.
+
+die Wissensbasis enthält:
+    eine Anfrage R wird bewilligt
+        wenn R den Zutritt zu eine Abteilung D betrifft
+        und D die Berechtigungsstufe eine Stufe M benötigt
+        und R von eine Person P stammt
+        und P die Berechtigungsstufe eine Stufe L hat
+        und L >= M.
+
+    eine Anfrage R wird abgelehnt
+        wenn R den Zutritt zu eine Abteilung D betrifft
+        und es ist nicht der Fall dass R bewilligt wird.
+
+Abfrage Bewilligt ist:
+    welche Anfrage wird bewilligt.
+
+Abfrage Abgelehnt ist:
+    welche Anfrage wird abgelehnt.

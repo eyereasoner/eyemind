@@ -1,0 +1,19 @@
+% consulta excedências
+ex:stationsplein excede na hora 8 o valor limite horário em 5 µg por m3.
+ex:stationsplein excede na hora 9 o valor limite horário em 31 µg por m3.
+ex:havenkade excede na hora 9 o valor limite horário em 14 µg por m3.
+ex:havenkade excede na hora 10 o valor limite horário em 2 µg por m3.
+
+% consulta contagens
+ex:stationsplein excede o valor limite horário 2 vezes.
+ex:parkweg excede o valor limite horário 0 vezes.
+ex:havenkade excede o valor limite horário 2 vezes.
+
+% consulta máximos
+ex:stationsplein mede no máximo 231 µg por m3.
+ex:parkweg mede no máximo 81 µg por m3.
+ex:havenkade mede no máximo 214 µg por m3.
+
+% consulta faltas
+ex:stationsplein não tem medição na hora 10 com o motivo manutenção.
+ex:parkweg não tem medição na hora 9 com o motivo desconhecido.

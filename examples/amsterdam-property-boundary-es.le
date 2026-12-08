@@ -1,0 +1,92 @@
+% En una regulación ficticia de Ámsterdam, un árbol en la zona postal 1012
+% debe estar a un metro del lindero de la finca. Fuera de la zona del
+% modelo rige la distancia de dos metros del BW 5:42. El expediente indica
+% además qué datos hacen falta para evaluar consentimiento, oposición y daños.
+% Concluye 100 centímetros para el árbol en 1012, 200 centímetros para el
+% árbol en 1019 y, para cada cuestión posterior, el primer dato que falta.
+% Muestra una regla local que prevalece sobre una regla nacional mediante
+% negación, con comparaciones de fechas y números y aritmética.
+% Fuente de la regla nacional y de la delegación: Código Civil neerlandés,
+% Libro 5 art. 42, https://wetten.overheid.nl/BWBR0005288/2024-01-01#Boek5_Titeldeel4_Artikel42.
+
+el lenguaje objetivo es: prolog.
+
+las plantillas son:
+    *un expediente* trata de *una plantación* en *un municipio* con fecha *una fecha*,
+    *un expediente* tiene código postal *un código*,
+    *una plantación* tiene según *un artículo* una distancia nacional de *una distancia* centímetros,
+    *una regulación* rige en *un municipio* desde *una fecha inicial*,
+    *una regulación* fija en *un artículo* para árboles con código postal de *un límite inferior* hasta *un límite superior* una distancia de *una distancia* centímetros,
+    *un expediente* recibe localmente una distancia de *una distancia* centímetros en virtud de *un artículo*,
+    *un expediente* recibe una distancia mínima de *una distancia* centímetros en virtud de *un artículo*,
+    *un expediente* recibe una distancia mínima en metros de *una distancia*,
+    *una evaluación* empieza con *un dato*,
+    *un expediente* tiene para *un dato* el valor *un valor*,
+    *un expediente* carece para *una evaluación* del dato *un dato*.
+
+la base de conocimiento lindero incluye:
+
+árbol tiene según "BW 5:42 lid 2" una distancia nacional de 200 centímetros.
+
+% Este expediente de ejemplo usa una concreción local ficticia del BW 5:42.
+modelo-Ámsterdam rige en GM0363 desde 2024-01-01.
+modelo-Ámsterdam fija en "fictieve APV 2.75" para árboles con código postal de 1011 hasta 1018 una distancia de 100 centímetros.
+
+un expediente F recibe localmente una distancia de una distancia X centímetros en virtud de un artículo K
+    si F trata de árbol en un municipio M con fecha una fecha T
+    y una regulación R rige en M desde una fecha inicial S
+    y S es anterior o igual a T
+    y F tiene código postal un código C
+    y R fija en K para árboles con código postal de un límite inferior L hasta un límite superior W una distancia de X centímetros
+    y C >= L
+    y C <= W.
+
+un expediente F recibe una distancia mínima de una distancia X centímetros en virtud de un artículo K
+    si F recibe localmente una distancia de X centímetros en virtud de K.
+
+un expediente F recibe una distancia mínima de una distancia X centímetros en virtud de un artículo K
+    si F trata de una plantación P en un municipio M con fecha una fecha T
+    y P tiene según K una distancia nacional de X centímetros
+    y no es el caso que F recibe localmente una distancia de una distancia J centímetros en virtud de un artículo Z.
+
+un expediente F recibe una distancia mínima en metros de un número Q
+    si F recibe una distancia mínima de un número H centímetros en virtud de un artículo K
+    y Q = H / 100.
+
+% Estos son los primeros datos que necesitan las tres cuestiones posteriores.
+licitud empieza con consentimiento-vecino.
+derecho-de-oposición empieza con más-alto-que-muro-medianero.
+indemnización empieza con fecha-requerimiento.
+
+un expediente F carece para una evaluación B del dato un dato G
+    si F trata de una plantación P en un municipio M con fecha una fecha T
+    y B empieza con G
+    y no es el caso que F tiene para G el valor un valor V.
+
+escenario árboles es:
+    árbol-centro trata de árbol en GM0363 con fecha 2024-06-01.
+    árbol-centro tiene código postal 1012.
+    árbol-exterior trata de árbol en GM0363 con fecha 2024-06-01.
+    árbol-exterior tiene código postal 1019.
+    centímetros espera respuestas [
+        "árbol-centro recibe una distancia mínima de 100 centímetros en virtud de fictieve APV 2.75",
+        "árbol-exterior recibe una distancia mínima de 200 centímetros en virtud de BW 5:42 lid 2"].
+    metros espera respuestas [
+        "árbol-centro recibe una distancia mínima en metros de 1",
+        "árbol-exterior recibe una distancia mínima en metros de 2"].
+    faltantes espera respuestas [
+        "árbol-centro carece para licitud del dato consentimiento-vecino",
+        "árbol-centro carece para derecho-de-oposición del dato más-alto-que-muro-medianero",
+        "árbol-centro carece para indemnización del dato fecha-requerimiento",
+        "árbol-exterior carece para licitud del dato consentimiento-vecino",
+        "árbol-exterior carece para derecho-de-oposición del dato más-alto-que-muro-medianero",
+        "árbol-exterior carece para indemnización del dato fecha-requerimiento"].
+
+consulta centímetros es:
+    qué expediente recibe una distancia mínima de qué distancia centímetros en virtud de qué artículo.
+
+consulta metros es:
+    qué expediente recibe una distancia mínima en metros de qué distancia.
+
+consulta faltantes es:
+    qué expediente carece para qué evaluación del dato qué dato.

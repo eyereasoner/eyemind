@@ -1,0 +1,77 @@
+% Dois passos a partir do mesmo nó devem poder chegar a um nó comum com um passo adicional por ramo. O fecho acrescenta um laço a cada nó.
+% O veredicto checked confirma que o fecho repara uma aresta isolada, conserva a bifurcação unida e deixa aberta a bifurcação sem junção.
+% Marc Bezem
+
+a linguagem alvo é: prolog.
+
+os modelos são:
+    *um nó* tem uma aresta para *um nó*.
+    *um nó* pertence à relação.
+    *um nó* avança para *um nó* em *uma relação*.
+    *um nó* e *um nó* unem-se em *um nó* na relação *uma relação*.
+    *uma relação* tem uma bifurcação aberta.
+    *uma relação* tem veredicto de diamante *um veredicto*.
+
+a base de conhecimento inclui:
+    X pertence à relação
+        se X tem uma aresta para um nó A.
+
+    Y pertence à relação
+        se um nó A tem uma aresta para Y.
+
+    X avança para Y em "original"
+        se X tem uma aresta para Y.
+
+    X avança para Y em "fecho reflexivo"
+        se X tem uma aresta para Y.
+
+    X avança para X em "fecho reflexivo"
+        se X pertence à relação.
+
+    Y e Z unem-se em W na relação R
+        se Y avança para W em R
+        e Z avança para W em R.
+
+    R tem uma bifurcação aberta
+        se X avança para Y em R
+        e X avança para Z em R
+        e não é o caso que Y e Z unem-se em um nó A na relação R.
+
+    R tem veredicto de diamante "verifica"
+        se R está em ["original", "fecho reflexivo"]
+        e não é o caso que R tem uma bifurcação aberta.
+
+    R tem veredicto de diamante "falha"
+        se R tem uma bifurcação aberta.
+
+cenário bifurcação unida é:
+    raiz tem uma aresta para esquerda.
+    raiz tem uma aresta para direita.
+    esquerda tem uma aresta para ponta.
+    direita tem uma aresta para ponta.
+    ponta tem uma aresta para ponta.
+
+    diamantes espera respostas ["original tem veredicto de diamante verifica",
+        "fecho reflexivo tem veredicto de diamante verifica"].
+    junções espera respostas ["esquerda e direita unem-se em ponta na relação fecho reflexivo"].
+
+cenário aresta isolada é:
+    raiz tem uma aresta para esquerda.
+
+    diamantes espera respostas ["original tem veredicto de diamante falha",
+        "fecho reflexivo tem veredicto de diamante verifica"].
+    junções espera respostas [].
+
+cenário bifurcação aberta é:
+    raiz tem uma aresta para esquerda.
+    raiz tem uma aresta para direita.
+
+    diamantes espera respostas ["original tem veredicto de diamante falha",
+        "fecho reflexivo tem veredicto de diamante falha"].
+    junções espera respostas [].
+
+consulta diamantes é:
+    qual relação tem veredicto de diamante qual veredicto.
+
+consulta junções é:
+    esquerda e direita unem-se em qual nó na relação "fecho reflexivo".

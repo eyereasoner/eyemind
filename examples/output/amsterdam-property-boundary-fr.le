@@ -1,0 +1,15 @@
+% requête centimètres dans le scénario arbres
+arbre-centre reçoit une distance minimale de 100 centimètres en vertu de fictieve APV 2.75.
+arbre-extérieur reçoit une distance minimale de 200 centimètres en vertu de BW 5:42 lid 2.
+
+% requête mètres dans le scénario arbres
+arbre-centre reçoit une distance minimale en mètres de 1.
+arbre-extérieur reçoit une distance minimale en mètres de 2.
+
+% requête manquantes dans le scénario arbres
+arbre-centre requiert encore pour licéité la donnée accord-voisin.
+arbre-centre requiert encore pour droit-opposition la donnée plus-haut-que-mur-mitoyen.
+arbre-centre requiert encore pour indemnisation la donnée date-mise-en-demeure.
+arbre-extérieur requiert encore pour licéité la donnée accord-voisin.
+arbre-extérieur requiert encore pour droit-opposition la donnée plus-haut-que-mur-mitoyen.
+arbre-extérieur requiert encore pour indemnisation la donnée date-mise-en-demeure.

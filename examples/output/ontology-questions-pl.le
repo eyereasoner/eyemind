@@ -1,0 +1,7 @@
+% zapytanie pytania w scenariuszu katalog badań
+ontologia proponuje pytanie [instancje klasy, ex:Study] z formą odpowiedzi indywidua.
+ontologia proponuje pytanie [instancje klasy, ex:Replication] z formą odpowiedzi indywidua.
+ontologia proponuje pytanie [instancje klasy, ex:Dataset] z formą odpowiedzi indywidua.
+ontologia proponuje pytanie [rozróżnij, ex:Replication, ex:Study] z formą odpowiedzi definicja.
+ontologia proponuje pytanie [powiązane pary, ex:Study, ex:uses, ex:Dataset] z formą odpowiedzi pary.
+ontologia proponuje pytanie [odwrotne powiązania, ex:uses, ex:usedBy] z formą odpowiedzi odpowiadające pary.

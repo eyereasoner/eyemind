@@ -1,0 +1,34 @@
+% requête scores dans le scénario dossier-Zoë
+dossier-Zoë a pour distance de marche un score de 3.
+dossier-Zoë a pour déplacement autonome un score de 2.
+dossier-Zoë a pour usage des transports un score de 1.
+
+% requête évaluation dans le scénario dossier-Zoë
+dossier-Zoë reçoit pour carte européenne du handicap le verdict non admissible.
+dossier-Zoë reçoit pour place de stationnement réservée le verdict admissible.
+
+% requête scores-manquants dans le scénario dossier-Zoë
+% aucune réponse
+
+% requête scores dans le scénario dossier-Milan
+dossier-Milan a pour distance de marche un score de 4.
+dossier-Milan a pour déplacement autonome un score de 3.
+
+% requête évaluation dans le scénario dossier-Milan
+dossier-Milan reçoit pour carte européenne du handicap le verdict incomplet.
+dossier-Milan reçoit pour place de stationnement réservée le verdict admissible.
+
+% requête scores-manquants dans le scénario dossier-Milan
+dossier-Milan est dépourvu pour carte européenne du handicap du score pour usage des transports.
+
+% requête scores dans le scénario dossier-Samira
+dossier-Samira a pour distance de marche un score de 1.
+dossier-Samira a pour déplacement autonome un score de 2.
+dossier-Samira a pour usage des transports un score de 3.
+
+% requête évaluation dans le scénario dossier-Samira
+dossier-Samira reçoit pour place de stationnement réservée le verdict non admissible.
+dossier-Samira reçoit pour carte européenne du handicap le verdict admissible.
+
+% requête scores-manquants dans le scénario dossier-Samira
+% aucune réponse

@@ -1,0 +1,34 @@
+% zapytanie wyniki w scenariuszu dossier-Zoë
+dossier-Zoë ma w zakresie dystans marszu wynik 3.
+dossier-Zoë ma w zakresie samodzielne przemieszczanie się wynik 2.
+dossier-Zoë ma w zakresie korzystanie z transportu wynik 1.
+
+% zapytanie ocena w scenariuszu dossier-Zoë
+dossier-Zoë otrzymuje dla Europejska Karta Niepełnosprawności ocenę nieuprawniona.
+dossier-Zoë otrzymuje dla zastrzeżone miejsce parkingowe ocenę uprawniona.
+
+% zapytanie brakujące-wyniki w scenariuszu dossier-Zoë
+% brak odpowiedzi
+
+% zapytanie wyniki w scenariuszu dossier-Milan
+dossier-Milan ma w zakresie dystans marszu wynik 4.
+dossier-Milan ma w zakresie samodzielne przemieszczanie się wynik 3.
+
+% zapytanie ocena w scenariuszu dossier-Milan
+dossier-Milan otrzymuje dla Europejska Karta Niepełnosprawności ocenę niekompletna.
+dossier-Milan otrzymuje dla zastrzeżone miejsce parkingowe ocenę uprawniona.
+
+% zapytanie brakujące-wyniki w scenariuszu dossier-Milan
+dossier-Milan jest niekompletna dla Europejska Karta Niepełnosprawności w zakresie korzystanie z transportu.
+
+% zapytanie wyniki w scenariuszu dossier-Samira
+dossier-Samira ma w zakresie dystans marszu wynik 1.
+dossier-Samira ma w zakresie samodzielne przemieszczanie się wynik 2.
+dossier-Samira ma w zakresie korzystanie z transportu wynik 3.
+
+% zapytanie ocena w scenariuszu dossier-Samira
+dossier-Samira otrzymuje dla zastrzeżone miejsce parkingowe ocenę nieuprawniona.
+dossier-Samira otrzymuje dla Europejska Karta Niepełnosprawności ocenę uprawniona.
+
+% zapytanie brakujące-wyniki w scenariuszu dossier-Samira
+% brak odpowiedzi

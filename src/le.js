@@ -1828,7 +1828,7 @@ function compile(inputs, io, { data = [], source = 'RDF data', tabling = false }
   const ifWords = words?.if.flat() ?? [dutch ? 'als' : 'if'];
   const onlyIfForms = words?.onlyIf ?? [[dutch ? 'alleen' : 'only', ifWords[0]]];
   const copula = words?.is.flat() ?? ['is'];
-  const expectsWords = words?.expects.flat() ?? [dutch ? 'verwacht' : 'expects'];
+  const expectsForms = words?.expects ?? [[dutch ? 'verwacht' : 'expects']];  // a phrase, as Swedish förväntar sig
   const answerForms = words?.answers ?? [[dutch ? 'antwoorden' : 'answers']];
   const changesForms = words?.changes ?? [[dutch ? 'wijzigingen' : 'changes']];
   const unknownsForms = words?.unknowns ?? [dutch ? ['en', 'onbekenden'] : ['and', 'unknowns']];
@@ -2076,15 +2076,17 @@ function compile(inputs, io, { data = [], source = 'RDF data', tabling = false }
     }
     const inScenario = kind === 'scenario clause';
     // An expected answer: "one expects answers [...] and unknowns [...]."
-    const listStart = (k) => k + 1 + (wordsAt(tokens, answerForms, k + 1)?.length ?? 0);
-    const expects = tokens.findIndex((t, k) => isWord(t, ...expectsWords) && tokens[listStart(k)]?.text === '[');
+    const expectsAt = (k) => wordsAt(tokens, expectsForms, k)?.length ?? 0;
+    const listStart = (k) => k + expectsAt(k) + (wordsAt(tokens, answerForms, k + expectsAt(k))?.length ?? 0);
+    const expects = tokens.findIndex((t, k) => expectsAt(k) && tokens[listStart(k)]?.text === '[');
     // "NAME expects changes [[...], ...]": the minimal change sets of a flip.
-    const changesAt = tokens.findIndex((t, k) => isWord(t, ...expectsWords) && wordsAt(tokens, changesForms, k + 1));
+    const changesAt = tokens.findIndex((t, k) => expectsAt(k) && wordsAt(tokens, changesForms, k + expectsAt(k)));
     if (changesAt > 0) {
       if (!inScenario) compiler.error('an expectation belongs to a scenario', line);
       const sets = [];
       let current = null;
-      for (const t of tokens.slice(changesAt + 1 + wordsAt(tokens, changesForms, changesAt + 1).length)) {
+      const after = changesAt + expectsAt(changesAt);
+      for (const t of tokens.slice(after + wordsAt(tokens, changesForms, after).length)) {
         if (t.text === '[' && current === null && sets.started) current = [];
         else if (t.text === '[') sets.started = true;
         else if (t.text === ']' && current !== null) { sets.push(current); current = null; }

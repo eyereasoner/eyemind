@@ -1,0 +1,20 @@
+% interrogazione diamanti nello scenario biforcazione unita
+originale riceve il verdetto di diamante verificata.
+chiusura riflessiva riceve il verdetto di diamante verificata.
+
+% interrogazione confluenze nello scenario biforcazione unita
+sinistra e destra confluiscono in punta nella relazione chiusura riflessiva.
+
+% interrogazione diamanti nello scenario arco isolato
+chiusura riflessiva riceve il verdetto di diamante verificata.
+originale riceve il verdetto di diamante violata.
+
+% interrogazione confluenze nello scenario arco isolato
+% nessuna risposta
+
+% interrogazione diamanti nello scenario biforcazione aperta
+originale riceve il verdetto di diamante violata.
+chiusura riflessiva riceve il verdetto di diamante violata.
+
+% interrogazione confluenze nello scenario biforcazione aperta
+% nessuna risposta

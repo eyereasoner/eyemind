@@ -1,0 +1,15 @@
+% zapytanie centymetry w scenariuszu drzewa
+drzewo-centrum otrzymuje minimalną odległość 100 centymetrów na podstawie fictieve APV 2.75.
+drzewo-zewnętrzne otrzymuje minimalną odległość 200 centymetrów na podstawie BW 5:42 lid 2.
+
+% zapytanie metry w scenariuszu drzewa
+drzewo-centrum otrzymuje minimalną odległość w metrach 1.
+drzewo-zewnętrzne otrzymuje minimalną odległość w metrach 2.
+
+% zapytanie braki w scenariuszu drzewa
+drzewo-centrum wymaga dla dopuszczalność jeszcze informacji zgoda-sąsiada.
+drzewo-centrum wymaga dla prawo-sprzeciwu jeszcze informacji wyższe-niż-mur-graniczny.
+drzewo-centrum wymaga dla odszkodowanie jeszcze informacji data-wezwania.
+drzewo-zewnętrzne wymaga dla dopuszczalność jeszcze informacji zgoda-sąsiada.
+drzewo-zewnętrzne wymaga dla prawo-sprzeciwu jeszcze informacji wyższe-niż-mur-graniczny.
+drzewo-zewnętrzne wymaga dla odszkodowanie jeszcze informacji data-wezwania.

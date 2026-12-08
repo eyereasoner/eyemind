@@ -1,0 +1,17 @@
+% zapytanie wiersze w scenariuszu poprawna-macierz
+alpha ma poprawny wiersz [80, 15, 5].
+beta ma poprawny wiersz [10, 70, 20].
+gamma ma poprawny wiersz [25, 25, 50].
+
+% zapytanie kroki w scenariuszu poprawna-macierz
+w kroku 0 wagi wynoszą [60, 30, 10] na 100.
+w kroku 1 wagi wynoszą [5350, 3250, 1400] na 10000.
+w kroku 2 wagi wynoszą [495500, 342750, 161750] na 1000000.
+w kroku 3 wagi wynoszą [47111250, 35468750, 17420000] na 100000000.
+
+% zapytanie wiersze w scenariuszu niepełny-wiersz
+alpha ma poprawny wiersz [80, 15, 5].
+gamma ma poprawny wiersz [25, 25, 50].
+
+% zapytanie kroki w scenariuszu niepełny-wiersz
+w kroku 0 wagi wynoszą [60, 30, 10] na 100.

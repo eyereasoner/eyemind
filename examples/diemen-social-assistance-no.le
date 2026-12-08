@@ -1,0 +1,108 @@
+% En fiktiv sak om sosialhjelp i Diemen bruker en nasjonal norm og en
+% kommunal reduksjon. Atferdskategori 2 gir en reduksjon på 30 prosent i
+% én måned. Eksempelet regner i hundredeler av en eurocent og utleder
+% også de generelle reglene om begrunnelse og klage.
+% Kilder: Participatiewet art. 8, 21 og 43, Afstemmingsverordening Diemen
+% 2015 art. 9, samt Awb art. 3:46 og 6:7.
+% https://wetten.overheid.nl/BWBR0015703/2022-04-01
+% https://lokaleregelgeving.overheid.nl/CVDR345917/1
+% https://puc.overheid.nl/mp-bundels/doc/PUC_33354_10/20240501/
+
+målspråket er: prolog.
+
+malene er:
+    *en sak* behandles på datoen *en dato* i kommunen *en kommune*,
+    *en sak* angår en enslig på *en alder* år,
+    *en sak* har pensjonsstatus *en status*,
+    *en sak* har atferdskategori *en kategori*,
+    *en forskrift* gjelder i kommunen *en kommune* fra *en startdato*,
+    *en forskrift* fastsetter i *en artikkel* for kategori *en kategori* en reduksjon på *en prosentsats* prosent i *en varighet* måned,
+    *en sak* oppfyller i modellen artikkel 21 i Participatiewet,
+    *en sak* har etter artikkel 21 en norm på *en norm* eurocent,
+    *en sak* får etter artikkel 8 via *en artikkel* en reduksjon på *en prosentsats* prosent i *en varighet* måned,
+    *en sak* får etter artikkel 43 en reduksjon på *et beløp* hundredeler av en eurocent,
+    *en sak* får etter artikkel 43 en ytelse på *et beløp* hundredeler av en eurocent,
+    *en sak* skal begrunnes på grunnlag av *en artikkel*,
+    *en sak* har en klagefrist på *et tall* uker på grunnlag av *en artikkel*.
+
+kunnskapsbasen sosialhjelp inneholder:
+
+% Eksempelet bruker normen fra det valgte nasjonale regelverket.
+D oppfyller i modellen artikkel 21 i Participatiewet
+    hvis D angår en enslig på L år
+    og L >= 21
+    og D har pensjonsstatus under-pensjonsalderen.
+
+D har etter artikkel 21 en norm på 109171 eurocent
+    hvis D oppfyller i modellen artikkel 21 i Participatiewet.
+
+% Artikkel 8 lar den kommunale forskriften fastsette reduksjonen og varigheten.
+Diemen-2015 gjelder i kommunen GM0384 fra 2015-01-01.
+Diemen-2015 fastsetter i "Diemen art. 9" for kategori 1 en reduksjon på 5 prosent i 1 måned.
+Diemen-2015 fastsetter i "Diemen art. 9" for kategori 2 en reduksjon på 30 prosent i 1 måned.
+
+D får etter artikkel 8 via K en reduksjon på P prosent i N måned
+    hvis D behandles på datoen T i kommunen M
+    og R gjelder i kommunen M fra S
+    og S faller på eller før T
+    og D har atferdskategori C
+    og R fastsetter i K for kategori C en reduksjon på P prosent i N måned.
+
+% Normen ganger prosentsatsen gir beløpet i hundredeler av en eurocent.
+D får etter artikkel 43 en reduksjon på B hundredeler av en eurocent
+    hvis D har etter artikkel 21 en norm på G eurocent
+    og D får etter artikkel 8 via K en reduksjon på P prosent i N måned
+    og B = G * P.
+
+D får etter artikkel 43 en ytelse på B hundredeler av en eurocent
+    hvis D har etter artikkel 21 en norm på G eurocent
+    og D får etter artikkel 43 en reduksjon på V hundredeler av en eurocent
+    og B = G * 100 - V.
+
+D skal begrunnes på grunnlag av "Awb 3:46"
+    hvis D får etter artikkel 43 en ytelse på B hundredeler av en eurocent.
+
+D har en klagefrist på 6 uker på grunnlag av "Awb 6:7"
+    hvis D får etter artikkel 43 en ytelse på B hundredeler av en eurocent.
+
+scenario Diemen er:
+    dossier-Diemen behandles på datoen 2024-06-01 i kommunen GM0384.
+    dossier-Diemen angår en enslig på 35 år.
+    dossier-Diemen har pensjonsstatus under-pensjonsalderen.
+    dossier-Diemen har atferdskategori 2.
+    prøving forventer svarene ["dossier-Diemen oppfyller i modellen artikkel 21 i Participatiewet"].
+    tiltak forventer svarene ["dossier-Diemen får etter artikkel 8 via Diemen art. 9 en reduksjon på 30 prosent i 1 måned"].
+    reduksjon forventer svarene ["dossier-Diemen får etter artikkel 43 en reduksjon på 3275130 hundredeler av en eurocent"].
+    ytelse forventer svarene ["dossier-Diemen får etter artikkel 43 en ytelse på 7641970 hundredeler av en eurocent"].
+    begrunnelse forventer svarene ["dossier-Diemen skal begrunnes på grunnlag av Awb 3:46"].
+    klage forventer svarene ["dossier-Diemen har en klagefrist på 6 uker på grunnlag av Awb 6:7"].
+
+scenario kategori-1 er:
+    dossier-lichter behandles på datoen 2024-06-01 i kommunen GM0384.
+    dossier-lichter angår en enslig på 35 år.
+    dossier-lichter har pensjonsstatus under-pensjonsalderen.
+    dossier-lichter har atferdskategori 1.
+    prøving forventer svarene ["dossier-lichter oppfyller i modellen artikkel 21 i Participatiewet"].
+    tiltak forventer svarene ["dossier-lichter får etter artikkel 8 via Diemen art. 9 en reduksjon på 5 prosent i 1 måned"].
+    reduksjon forventer svarene ["dossier-lichter får etter artikkel 43 en reduksjon på 545855 hundredeler av en eurocent"].
+    ytelse forventer svarene ["dossier-lichter får etter artikkel 43 en ytelse på 10371245 hundredeler av en eurocent"].
+    begrunnelse forventer svarene ["dossier-lichter skal begrunnes på grunnlag av Awb 3:46"].
+    klage forventer svarene ["dossier-lichter har en klagefrist på 6 uker på grunnlag av Awb 6:7"].
+
+spørring prøving er:
+    hvilken sak oppfyller i modellen artikkel 21 i Participatiewet.
+
+spørring tiltak er:
+    hvilken sak får etter artikkel 8 via hvilken artikkel en reduksjon på hvilken prosentsats prosent i hvilken varighet måned.
+
+spørring reduksjon er:
+    hvilken sak får etter artikkel 43 en reduksjon på hvilket beløp hundredeler av en eurocent.
+
+spørring ytelse er:
+    hvilken sak får etter artikkel 43 en ytelse på hvilket beløp hundredeler av en eurocent.
+
+spørring begrunnelse er:
+    hvilken sak skal begrunnes på grunnlag av hvilken artikkel.
+
+spørring klage er:
+    hvilken sak har en klagefrist på hvilket tall uker på grunnlag av hvilken artikkel.

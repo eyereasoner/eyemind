@@ -1,0 +1,56 @@
+% Uno stato indica la riva di ciascun viaggiatore. La barca porta al massimo un carico oltre al contadino. Senza di lui la capra resta separata dal lupo e dal cavolo.
+% Il verdetto checked conferma due piani di sette traversate. In entrambi la capra viaggia per prima e per ultima.
+% Propositiones ad acuendos iuvenes, 18.
+
+il linguaggio obiettivo è: prolog.
+
+i modelli sono:
+    *una riva* è di fronte a *una riva*.
+    *uno stato* è sicuro.
+    *uno stato* passa a *uno stato* con il carico *un carico*.
+    *un piano* porta tutti da *uno stato* alla riva sinistra in al massimo *un numero* traversate.
+
+la base di conoscenza include:
+    destra è di fronte a sinistra.
+    sinistra è di fronte a destra.
+
+    S è sicuro
+        se S = [F, W, G, C]
+        e F = G
+            o W != G
+                e G != C.
+
+    S passa a T con il carico niente
+        se S = [F, W, G, C]
+        e F è di fronte a B
+        e T = [B, W, G, C].
+
+    S passa a T con il carico lupo
+        se S = [F, F, G, C]
+        e F è di fronte a B
+        e T = [B, B, G, C].
+
+    S passa a T con il carico capra
+        se S = [F, W, F, C]
+        e F è di fronte a B
+        e T = [B, W, B, C].
+
+    S passa a T con il carico cavolo
+        se S = [F, W, G, F]
+        e F è di fronte a B
+        e T = [B, W, G, B].
+
+    P porta tutti da S alla riva sinistra in al massimo N traversate
+        se S = [sinistra, sinistra, sinistra, sinistra]
+        e P = [].
+
+    P porta tutti da S alla riva sinistra in al massimo N traversate
+        se N > 0
+        e S passa a T con il carico A
+        e T è sicuro
+        e M = N - 1
+        e R porta tutti da T alla riva sinistra in al massimo M traversate
+        e P ha A come primo elemento e R come resto.
+
+interrogazione piani è:
+    quale piano porta tutti da [destra, destra, destra, destra] alla riva sinistra in al massimo 7 traversate.

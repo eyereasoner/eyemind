@@ -1,0 +1,77 @@
+% Due passi dallo stesso nodo devono poter confluire in un nodo comune con un altro passo su ogni ramo. La chiusura aggiunge un cappio a ogni nodo.
+% Il verdetto checked conferma che la chiusura ripara un arco isolato, conserva la biforcazione unita e lascia aperta quella senza confluenza.
+% Marc Bezem
+
+il linguaggio obiettivo è: prolog.
+
+i modelli sono:
+    *un nodo* ha un arco verso *un nodo*.
+    *un nodo* appartiene alla relazione.
+    *un nodo* passa a *un nodo* in *una relazione*.
+    *un nodo* e *un nodo* confluiscono in *un nodo* nella relazione *una relazione*.
+    *una relazione* ha una biforcazione aperta.
+    *una relazione* riceve il verdetto di diamante *un verdetto*.
+
+la base di conoscenza include:
+    X appartiene alla relazione
+        se X ha un arco verso un nodo A.
+
+    Y appartiene alla relazione
+        se un nodo A ha un arco verso Y.
+
+    X passa a Y in "originale"
+        se X ha un arco verso Y.
+
+    X passa a Y in "chiusura riflessiva"
+        se X ha un arco verso Y.
+
+    X passa a X in "chiusura riflessiva"
+        se X appartiene alla relazione.
+
+    Y e Z confluiscono in W nella relazione R
+        se Y passa a W in R
+        e Z passa a W in R.
+
+    R ha una biforcazione aperta
+        se X passa a Y in R
+        e X passa a Z in R
+        e non è il caso che Y e Z confluiscono in un nodo A nella relazione R.
+
+    R riceve il verdetto di diamante "verificata"
+        se R è in ["originale", "chiusura riflessiva"]
+        e non è il caso che R ha una biforcazione aperta.
+
+    R riceve il verdetto di diamante "violata"
+        se R ha una biforcazione aperta.
+
+scenario biforcazione unita è:
+    radice ha un arco verso sinistra.
+    radice ha un arco verso destra.
+    sinistra ha un arco verso punta.
+    destra ha un arco verso punta.
+    punta ha un arco verso punta.
+
+    diamanti attende risposte ["originale riceve il verdetto di diamante verificata",
+        "chiusura riflessiva riceve il verdetto di diamante verificata"].
+    confluenze attende risposte ["sinistra e destra confluiscono in punta nella relazione chiusura riflessiva"].
+
+scenario arco isolato è:
+    radice ha un arco verso sinistra.
+
+    diamanti attende risposte ["originale riceve il verdetto di diamante violata",
+        "chiusura riflessiva riceve il verdetto di diamante verificata"].
+    confluenze attende risposte [].
+
+scenario biforcazione aperta è:
+    radice ha un arco verso sinistra.
+    radice ha un arco verso destra.
+
+    diamanti attende risposte ["originale riceve il verdetto di diamante violata",
+        "chiusura riflessiva riceve il verdetto di diamante violata"].
+    confluenze attende risposte [].
+
+interrogazione diamanti è:
+    quale relazione riceve il verdetto di diamante quale verdetto.
+
+interrogazione confluenze è:
+    sinistra e destra confluiscono in quale nodo nella relazione "chiusura riflessiva".

@@ -1,0 +1,29 @@
+% requête degrés dans le scénario six sommets
+v1 a pour degré 4.
+v2 a pour degré 4.
+v3 a pour degré 4.
+v4 a pour degré 4.
+v5 a pour degré 2.
+v6 a pour degré 4.
+
+% requête circuits dans le scénario six sommets
+le graphe reçoit le verdict circuit présent.
+
+% requête degrés dans le scénario chaîne ouverte
+v1 a pour degré 1.
+v2 a pour degré 2.
+v3 a pour degré 1.
+
+% requête circuits dans le scénario chaîne ouverte
+le graphe reçoit le verdict degré impair.
+
+% requête degrés dans le scénario deux triangles
+v1 a pour degré 2.
+v2 a pour degré 2.
+v3 a pour degré 2.
+v4 a pour degré 2.
+v5 a pour degré 2.
+v6 a pour degré 2.
+
+% requête circuits dans le scénario deux triangles
+le graphe reçoit le verdict non connexe.

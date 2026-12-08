@@ -1,0 +1,17 @@
+% consulta filas en el escenario matriz-válida
+alpha tiene la fila válida [80, 15, 5].
+beta tiene la fila válida [10, 70, 20].
+gamma tiene la fila válida [25, 25, 50].
+
+% consulta pasos en el escenario matriz-válida
+en el paso 0 los pesos son [60, 30, 10] sobre 100.
+en el paso 1 los pesos son [5350, 3250, 1400] sobre 10000.
+en el paso 2 los pesos son [495500, 342750, 161750] sobre 1000000.
+en el paso 3 los pesos son [47111250, 35468750, 17420000] sobre 100000000.
+
+% consulta filas en el escenario fila-incompleta
+alpha tiene la fila válida [80, 15, 5].
+gamma tiene la fila válida [25, 25, 50].
+
+% consulta pasos en el escenario fila-incompleta
+en el paso 0 los pesos son [60, 30, 10] sobre 100.

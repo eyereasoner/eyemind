@@ -1,0 +1,105 @@
+% On cherche les sommets accessibles depuis le départ et on compte leurs voisins. Un circuit eulérien exige un graphe connexe et des degrés pairs.
+% Le verdict checked confirme le circuit du graphe à six sommets. La chaîne ouverte a des degrés impairs et les deux triangles sont disjoints.
+% Leonhard Euler (1741)
+
+la langue cible est: prolog.
+
+les modèles sont:
+    *un sommet* a une arête non orientée vers *un sommet*.
+    *un sommet* est adjacent à *un sommet*.
+    *un sommet* appartient au graphe.
+    *un sommet* est le sommet initial.
+    *un sommet* est accessible.
+    *un sommet* a pour degré *un nombre*.
+    le graphe reçoit le verdict *un verdict*.
+
+la base de connaissances comprend:
+    X est adjacent à Y
+        si X a une arête non orientée vers Y.
+
+    X est adjacent à Y
+        si Y a une arête non orientée vers X.
+
+    X appartient au graphe
+        si X est adjacent à un sommet A.
+
+    X est accessible
+        si X est le sommet initial.
+
+    Y est accessible
+        si X est accessible
+        et X est adjacent à Y.
+
+    X a pour degré D
+        si X appartient au graphe
+        et D est le nombre de chaque voisin B tel que
+            X est adjacent à B.
+
+    le graphe reçoit le verdict "non connexe"
+        si X appartient au graphe
+        et il n'est pas vrai que X est accessible.
+
+    le graphe reçoit le verdict "degré impair"
+        si X a pour degré D
+        et D mod 2 = 1.
+
+    le graphe reçoit le verdict "circuit présent"
+        si X est le sommet initial
+        et X appartient au graphe
+        et il n'est pas vrai que le graphe reçoit le verdict "non connexe"
+        et il n'est pas vrai que le graphe reçoit le verdict "degré impair".
+
+scénario six sommets est:
+    v1 est le sommet initial.
+    v1 a une arête non orientée vers v2.
+    v1 a une arête non orientée vers v3.
+    v1 a une arête non orientée vers v5.
+    v1 a une arête non orientée vers v6.
+    v2 a une arête non orientée vers v3.
+    v2 a une arête non orientée vers v4.
+    v2 a une arête non orientée vers v6.
+    v3 a une arête non orientée vers v4.
+    v3 a une arête non orientée vers v6.
+    v4 a une arête non orientée vers v5.
+    v4 a une arête non orientée vers v6.
+
+    degrés attend les réponses ["v1 a pour degré 4",
+        "v2 a pour degré 4",
+        "v3 a pour degré 4",
+        "v4 a pour degré 4",
+        "v5 a pour degré 2",
+        "v6 a pour degré 4"].
+    circuits attend les réponses ["le graphe reçoit le verdict circuit présent"].
+
+scénario chaîne ouverte est:
+    v1 est le sommet initial.
+    v1 a une arête non orientée vers v2.
+    v2 a une arête non orientée vers v3.
+
+    degrés attend les réponses ["v1 a pour degré 1",
+        "v2 a pour degré 2",
+        "v3 a pour degré 1"].
+    circuits attend les réponses ["le graphe reçoit le verdict degré impair"].
+
+scénario deux triangles est:
+    v1 est le sommet initial.
+    v1 a une arête non orientée vers v2.
+    v2 a une arête non orientée vers v3.
+    v3 a une arête non orientée vers v1.
+    v4 a une arête non orientée vers v5.
+    v5 a une arête non orientée vers v6.
+    v6 a une arête non orientée vers v4.
+
+    degrés attend les réponses ["v1 a pour degré 2",
+        "v2 a pour degré 2",
+        "v3 a pour degré 2",
+        "v4 a pour degré 2",
+        "v5 a pour degré 2",
+        "v6 a pour degré 2"].
+    circuits attend les réponses ["le graphe reçoit le verdict non connexe"].
+
+requête degrés est:
+    quel sommet a pour degré quel nombre.
+
+requête circuits est:
+    le graphe reçoit le verdict quel verdict.

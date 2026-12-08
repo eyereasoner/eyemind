@@ -1,0 +1,45 @@
+% consulta estado-registo no cenário campos-abertos
+processo-aberto tem para decisão o estado de registo ausente.
+processo-aberto tem para código-parceiro o estado de registo conhecido.
+processo-aberto tem para renda o estado de registo desconhecido.
+processo-aberto tem para renda-parceiro o estado de registo desconhecido.
+
+% consulta valores no cenário campos-abertos
+processo-aberto obtém para alta-e-falsa o valor falso.
+processo-aberto obtém para alta-ou-verdadeira o valor verdadeiro.
+
+% consulta em-falta no cenário campos-abertos
+processo-aberto carece para listas-iguais do dado renda.
+processo-aberto carece para lista-em-listas do dado renda.
+processo-aberto carece para conjuntos-iguais do dado renda.
+processo-aberto carece para renda-alta do dado renda.
+processo-aberto carece para renda-aumentada do dado renda.
+processo-aberto carece para não-alta do dado renda.
+processo-aberto carece para classe-renda do dado renda.
+processo-aberto carece para renda-igual-parceiro do dado renda.
+processo-aberto carece para renda-igual-parceiro do dado renda-parceiro.
+processo-aberto carece para alta-e-conhecida do dado renda.
+processo-aberto carece para alta-ou-desconhecida do dado renda.
+
+% consulta estado-registo no cenário campos-preenchidos
+processo-preenchido tem para decisão o estado de registo ausente.
+processo-preenchido tem para renda o estado de registo conhecido.
+processo-preenchido tem para renda-parceiro o estado de registo conhecido.
+processo-preenchido tem para código-parceiro o estado de registo conhecido.
+
+% consulta valores no cenário campos-preenchidos
+processo-preenchido obtém para renda-alta o valor verdadeiro.
+processo-preenchido obtém para renda-aumentada o valor 750.
+processo-preenchido obtém para não-alta o valor falso.
+processo-preenchido obtém para classe-renda o valor alta.
+processo-preenchido obtém para alta-e-falsa o valor falso.
+processo-preenchido obtém para alta-ou-verdadeira o valor verdadeiro.
+processo-preenchido obtém para alta-e-conhecida o valor verdadeiro.
+processo-preenchido obtém para alta-ou-desconhecida o valor verdadeiro.
+processo-preenchido obtém para renda-igual-parceiro o valor verdadeiro.
+processo-preenchido obtém para listas-iguais o valor falso.
+processo-preenchido obtém para lista-em-listas o valor falso.
+processo-preenchido obtém para conjuntos-iguais o valor falso.
+
+% consulta em-falta no cenário campos-preenchidos
+% sem respostas

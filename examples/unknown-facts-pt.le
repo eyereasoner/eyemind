@@ -1,0 +1,203 @@
+% Um registo piloto confirma que falta uma decisão e deixa em aberto a renda
+% do requerente e do parceiro. Os resultados indicam os dados em falta.
+% Falso decide uma conjunção e verdadeiro decide uma disjunção, mesmo quando
+% a renda é desconhecida. Um processo preenchido mostra as restantes respostas.
+
+a linguagem alvo é: prolog.
+
+os modelos são:
+    *um processo* consta do registo piloto,
+    *um campo* pertence aos campos do registo piloto,
+    *um processo* tem registado para *um campo* o montante *um montante*,
+    *um processo* tem registado para *um campo* o código *um código*,
+    *um processo* tem registado *um campo* como ausente,
+    *um processo* tem para *um campo* o estado de registo *um estado*,
+    *um resultado* requer *um campo*,
+    *um resultado* compara a renda com o código do parceiro,
+    *um resultado* combina renda-alta via *uma operação* com *um teste*,
+    *um processo* tem para o teste *um teste* a verdade *um valor*,
+    *uma operação* deixa o valor direito *um valor* decidir o resultado,
+    *uma operação* deixa o valor direito *um valor* passar a decisão ao teste da renda,
+    *um processo* carece para *um resultado* do dado *um campo*,
+    *um processo* obtém para *um resultado* o valor *um valor*.
+
+a base de conhecimento registo-piloto inclui:
+
+renda pertence aos campos do registo piloto.
+renda-parceiro pertence aos campos do registo piloto.
+código-parceiro pertence aos campos do registo piloto.
+decisão pertence aos campos do registo piloto.
+
+% Ausente é uma declaração do registo. Desconhecido é um campo em aberto.
+um processo P tem para um campo C o estado de registo ausente
+    se P tem registado C como ausente.
+
+um processo P tem para um campo C o estado de registo conhecido
+    se P tem registado para C o montante um montante M.
+
+um processo P tem para um campo C o estado de registo conhecido
+    se P tem registado para C o código um código K.
+
+um processo P tem para um campo C o estado de registo desconhecido
+    se P consta do registo piloto
+    e C pertence aos campos do registo piloto
+    e não é o caso que P tem para C o estado de registo conhecido
+    e não é o caso que P tem para C o estado de registo ausente.
+
+% As três comparações usam uma lista com um número e outra com um código.
+listas-iguais compara a renda com o código do parceiro.
+lista-em-listas compara a renda com o código do parceiro.
+conjuntos-iguais compara a renda com o código do parceiro.
+
+um resultado R requer renda
+    se R compara a renda com o código do parceiro.
+
+um resultado R requer código-parceiro
+    se R compara a renda com o código do parceiro.
+
+renda-alta requer renda.
+renda-aumentada requer renda.
+não-alta requer renda.
+classe-renda requer renda.
+renda-igual-parceiro requer renda.
+renda-igual-parceiro requer renda-parceiro.
+
+um processo P carece para um resultado R do dado um campo C
+    se R requer C
+    e P tem para C o estado de registo desconhecido.
+
+um processo P obtém para renda-alta o valor verdadeiro
+    se P tem registado para renda o montante um número N
+    e N > 500.
+
+um processo P obtém para renda-alta o valor falso
+    se P tem registado para renda o montante um número N
+    e N <= 500.
+
+um processo P obtém para renda-aumentada o valor um número A
+    se P tem registado para renda o montante um número N
+    e A = N + 100.
+
+um processo P obtém para não-alta o valor verdadeiro
+    se P obtém para renda-alta o valor falso.
+
+um processo P obtém para não-alta o valor falso
+    se P obtém para renda-alta o valor verdadeiro.
+
+um processo P obtém para classe-renda o valor alta
+    se P obtém para renda-alta o valor verdadeiro.
+
+um processo P obtém para classe-renda o valor baixa
+    se P obtém para renda-alta o valor falso.
+
+% O teste compara o nome conhecido do processo consigo mesmo. Um valor direito
+% decisivo pode dar a resposta sem consultar a renda.
+alta-e-conhecida combina renda-alta via conjunção com auto-igual.
+alta-e-falsa combina renda-alta via conjunção com auto-diferente.
+alta-ou-desconhecida combina renda-alta via disjunção com auto-diferente.
+alta-ou-verdadeira combina renda-alta via disjunção com auto-igual.
+
+um processo P tem para o teste auto-igual a verdade verdadeiro
+    se P consta do registo piloto
+    e P é igual a P.
+
+um processo P tem para o teste auto-diferente a verdade falso
+    se P consta do registo piloto
+    e P é igual a P.
+
+conjunção deixa o valor direito falso decidir o resultado.
+disjunção deixa o valor direito verdadeiro decidir o resultado.
+conjunção deixa o valor direito verdadeiro passar a decisão ao teste da renda.
+disjunção deixa o valor direito falso passar a decisão ao teste da renda.
+
+um processo P obtém para um resultado R o valor um valor V
+    se R combina renda-alta via uma operação O com um teste T
+    e P tem para o teste T a verdade V
+    e O deixa o valor direito V decidir o resultado.
+
+um processo P obtém para um resultado R o valor um valor V
+    se R combina renda-alta via uma operação O com um teste T
+    e P tem para o teste T a verdade um valor D
+    e O deixa o valor direito D passar a decisão ao teste da renda
+    e P obtém para renda-alta o valor V.
+
+um processo P carece para um resultado R do dado renda
+    se R combina renda-alta via uma operação O com um teste T
+    e P tem para o teste T a verdade um valor D
+    e O deixa o valor direito D passar a decisão ao teste da renda
+    e P tem para renda o estado de registo desconhecido.
+
+um processo P obtém para renda-igual-parceiro o valor verdadeiro
+    se P tem registado para renda o montante um número N
+    e P tem registado para renda-parceiro o montante N.
+
+um processo P obtém para renda-igual-parceiro o valor falso
+    se P tem registado para renda o montante um número N
+    e P tem registado para renda-parceiro o montante um número Q
+    e N é diferente de Q.
+
+um processo P obtém para um resultado R o valor falso
+    se R compara a renda com o código do parceiro
+    e P tem registado para renda o montante um número N
+    e P tem registado para código-parceiro o código um código K
+    e N é diferente de K.
+
+cenário campos-abertos é:
+    processo-aberto consta do registo piloto.
+    processo-aberto tem registado para código-parceiro o código parceiro-A.
+    processo-aberto tem registado decisão como ausente.
+    estado-registo espera respostas [
+        "processo-aberto tem para renda o estado de registo desconhecido",
+        "processo-aberto tem para renda-parceiro o estado de registo desconhecido",
+        "processo-aberto tem para código-parceiro o estado de registo conhecido",
+        "processo-aberto tem para decisão o estado de registo ausente"].
+    valores espera respostas [
+        "processo-aberto obtém para alta-e-falsa o valor falso",
+        "processo-aberto obtém para alta-ou-verdadeira o valor verdadeiro"].
+    em-falta espera respostas [
+        "processo-aberto carece para renda-alta do dado renda",
+        "processo-aberto carece para renda-aumentada do dado renda",
+        "processo-aberto carece para não-alta do dado renda",
+        "processo-aberto carece para classe-renda do dado renda",
+        "processo-aberto carece para alta-e-conhecida do dado renda",
+        "processo-aberto carece para alta-ou-desconhecida do dado renda",
+        "processo-aberto carece para renda-igual-parceiro do dado renda",
+        "processo-aberto carece para renda-igual-parceiro do dado renda-parceiro",
+        "processo-aberto carece para listas-iguais do dado renda",
+        "processo-aberto carece para lista-em-listas do dado renda",
+        "processo-aberto carece para conjuntos-iguais do dado renda"].
+
+cenário campos-preenchidos é:
+    processo-preenchido consta do registo piloto.
+    processo-preenchido tem registado para renda o montante 650.
+    processo-preenchido tem registado para renda-parceiro o montante 650.
+    processo-preenchido tem registado para código-parceiro o código parceiro-A.
+    processo-preenchido tem registado decisão como ausente.
+    estado-registo espera respostas [
+        "processo-preenchido tem para renda o estado de registo conhecido",
+        "processo-preenchido tem para renda-parceiro o estado de registo conhecido",
+        "processo-preenchido tem para código-parceiro o estado de registo conhecido",
+        "processo-preenchido tem para decisão o estado de registo ausente"].
+    valores espera respostas [
+        "processo-preenchido obtém para renda-alta o valor verdadeiro",
+        "processo-preenchido obtém para renda-aumentada o valor 750",
+        "processo-preenchido obtém para não-alta o valor falso",
+        "processo-preenchido obtém para classe-renda o valor alta",
+        "processo-preenchido obtém para alta-e-conhecida o valor verdadeiro",
+        "processo-preenchido obtém para alta-e-falsa o valor falso",
+        "processo-preenchido obtém para alta-ou-desconhecida o valor verdadeiro",
+        "processo-preenchido obtém para alta-ou-verdadeira o valor verdadeiro",
+        "processo-preenchido obtém para renda-igual-parceiro o valor verdadeiro",
+        "processo-preenchido obtém para listas-iguais o valor falso",
+        "processo-preenchido obtém para lista-em-listas o valor falso",
+        "processo-preenchido obtém para conjuntos-iguais o valor falso"].
+    em-falta espera respostas [].
+
+consulta estado-registo é:
+    qual processo tem para qual campo o estado de registo qual estado.
+
+consulta valores é:
+    qual processo obtém para qual resultado o valor qual valor.
+
+consulta em-falta é:
+    qual processo carece para qual resultado do dado qual campo.

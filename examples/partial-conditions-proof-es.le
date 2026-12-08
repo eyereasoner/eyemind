@@ -1,0 +1,70 @@
+% Ada comparte sus datos. Bo usa dos confirmaciones de prueba ficticias.
+% La misma regla les da a ambos una tarjeta de descuento, porque cada uno
+% demuestra la condición de edad y la condición de ingresos.
+% Contexto: https://www.w3.org/TR/vc-imp-guide/#predicate-proofs
+
+el lenguaje objetivo es: prolog.
+
+las plantillas son:
+    *una solicitud* de *una persona* indica la fecha de nacimiento *una fecha*,
+    *una solicitud* de *una persona* indica para el año *un año* un ingreso de *un importe* céntimos de euro,
+    para el día *un día de referencia* el límite de nacimiento es *una fecha límite*,
+    para el año *un año* el límite de ingresos es *un límite* céntimos de euro,
+    el verificador confirma que *una persona* con *una solicitud* tiene más de 65 años el día *un día de referencia*,
+    el verificador confirma que *una persona* con *una solicitud* gana para el año *un año* menos de *un límite* céntimos de euro,
+    *una solicitud* de *una persona* demuestra *una condición* mediante *un fundamento*,
+    *una solicitud* de *una persona* cumple las condiciones de la tarjeta de descuento.
+
+la base de conocimiento tarjeta de descuento incluye:
+
+% Una sola regla de tarjeta. El fundamento puede variar según la condición.
+una solicitud de una persona cumple las condiciones de la tarjeta de descuento
+    si la solicitud de la persona demuestra mayor-de-65 mediante un fundamento de edad
+    y la solicitud de la persona demuestra ingresos-bajo-límite mediante un fundamento de ingresos.
+
+% En el día de referencia, quien nació en la fecha límite tiene exactamente 66 años.
+para el día 2026-07-01 el límite de nacimiento es 1960-07-01.
+para el año 2025 el límite de ingresos es 2000000 céntimos de euro.
+
+% Calcula las dos condiciones a partir de los datos de la solicitud.
+una solicitud de una persona demuestra mayor-de-65 mediante fecha-de-nacimiento
+    si la solicitud de la persona indica la fecha de nacimiento una fecha
+    y para el día un día de referencia el límite de nacimiento es una fecha límite
+    y la fecha es anterior o igual a la fecha límite.
+
+una solicitud de una persona demuestra ingresos-bajo-límite mediante dato-de-ingresos
+    si la solicitud de la persona indica para el año un año un ingreso de un importe céntimos de euro
+    y para el año el año el límite de ingresos es un límite céntimos de euro
+    y el importe < el límite.
+
+% Las mismas condiciones pueden derivarse de una confirmación adecuada.
+una solicitud de una persona demuestra mayor-de-65 mediante confirmación-de-prueba
+    si para el día un día de referencia el límite de nacimiento es una fecha límite
+    y el verificador confirma que la persona con la solicitud tiene más de 65 años el día el día de referencia.
+
+una solicitud de una persona demuestra ingresos-bajo-límite mediante confirmación-de-prueba
+    si para el año un año el límite de ingresos es un límite céntimos de euro
+    y el verificador confirma que la persona con la solicitud gana para el año el año menos de el límite céntimos de euro.
+
+% Estos hechos de prueba representan el resultado del verificador externo.
+el verificador confirma que Bo con solicitud-Bo tiene más de 65 años el día 2026-07-01.
+el verificador confirma que Bo con solicitud-Bo gana para el año 2025 menos de 2000000 céntimos de euro.
+
+escenario solicitudes ficticias es:
+    solicitud-Ada de Ada indica la fecha de nacimiento 1959-04-04.
+    solicitud-Ada de Ada indica para el año 2025 un ingreso de 1800000 céntimos de euro.
+
+    fundamentos espera respuestas [
+        "solicitud-Ada de Ada demuestra mayor-de-65 mediante fecha-de-nacimiento",
+        "solicitud-Ada de Ada demuestra ingresos-bajo-límite mediante dato-de-ingresos",
+        "solicitud-Bo de Bo demuestra mayor-de-65 mediante confirmación-de-prueba",
+        "solicitud-Bo de Bo demuestra ingresos-bajo-límite mediante confirmación-de-prueba"].
+    tarjeta de descuento espera respuestas [
+        "solicitud-Ada de Ada cumple las condiciones de la tarjeta de descuento",
+        "solicitud-Bo de Bo cumple las condiciones de la tarjeta de descuento"].
+
+consulta fundamentos es:
+    qué solicitud de qué persona demuestra qué condición mediante qué fundamento.
+
+consulta tarjeta de descuento es:
+    qué solicitud de qué persona cumple las condiciones de la tarjeta de descuento.

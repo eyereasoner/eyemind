@@ -1,0 +1,3 @@
+% vraag snelste bij scenario stad
+[atrium, bibliotheek, haven] is een snelste route van atrium naar haven in 10 minuten.
+[atrium, tuin, haven] is een snelste route van atrium naar haven in 10 minuten.

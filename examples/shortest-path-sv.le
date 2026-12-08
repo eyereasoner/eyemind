@@ -1,0 +1,45 @@
+% Varje rutt består av högst fyra vägar och återvänder inte till starten. Direktvägen tar femton minuter.
+% Utlåtandet checked bekräftar två vägar på tio minuter, via biblioteket och via trädgården.
+% Edsger W. Dijkstra (1959)
+
+målspråket är: prolog.
+
+mallarna är:
+    *en plats* har till *en plats* en väg på *ett tal* minuter.
+    *en väg* går från *en plats* till *en plats* på *ett tal* minuter längs högst *ett tal* vägar.
+    *en väg* är en snabbaste väg från *en plats* till *en plats* på *ett tal* minuter.
+
+kunskapsbasen innehåller:
+    R går från X till Y på N minuter längs högst L vägar
+        om L > 0
+        och X har till Y en väg på N minuter
+        och R = [X, Y].
+
+    R går från X till Y på N minuter längs högst L vägar
+        om L > 1
+        och X har till Z en väg på A minuter
+        och K = L - 1
+        och U går från Z till Y på B minuter längs högst K vägar
+        och det är inte så att X finns i U
+        och R har X som första element och U som resten
+        och N = A + B.
+
+    R är en snabbaste väg från X till Y på N minuter
+        om R går från X till Y på N minuter längs högst 4 vägar
+        och M är minimum av varje tid T sådan att
+            en väg S går från X till Y på T minuter längs högst 4 vägar
+        och N = M.
+
+scenario stad är:
+    atriet har till biblioteket en väg på 4 minuter.
+    biblioteket har till hamnen en väg på 6 minuter.
+    atriet har till trädgården en väg på 3 minuter.
+    trädgården har till hamnen en väg på 7 minuter.
+    atriet har till hamnen en väg på 15 minuter.
+    biblioteket har till atriet en väg på 2 minuter.
+
+    snabbaste förväntar sig svaren ["[atriet, biblioteket, hamnen] är en snabbaste väg från atriet till hamnen på 10 minuter",
+        "[atriet, trädgården, hamnen] är en snabbaste väg från atriet till hamnen på 10 minuter"].
+
+fråga snabbaste är:
+    vilken väg är en snabbaste väg från atriet till hamnen på vilket tal minuter.

@@ -1,0 +1,15 @@
+% consulta centímetros en el escenario árboles
+árbol-centro recibe una distancia mínima de 100 centímetros en virtud de fictieve APV 2.75.
+árbol-exterior recibe una distancia mínima de 200 centímetros en virtud de BW 5:42 lid 2.
+
+% consulta metros en el escenario árboles
+árbol-centro recibe una distancia mínima en metros de 1.
+árbol-exterior recibe una distancia mínima en metros de 2.
+
+% consulta faltantes en el escenario árboles
+árbol-centro carece para licitud del dato consentimiento-vecino.
+árbol-centro carece para derecho-de-oposición del dato más-alto-que-muro-medianero.
+árbol-centro carece para indemnización del dato fecha-requerimiento.
+árbol-exterior carece para licitud del dato consentimiento-vecino.
+árbol-exterior carece para derecho-de-oposición del dato más-alto-que-muro-medianero.
+árbol-exterior carece para indemnización del dato fecha-requerimiento.

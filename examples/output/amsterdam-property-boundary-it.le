@@ -1,0 +1,15 @@
+% interrogazione centimetri nello scenario alberi
+albero-centro riceve una distanza minima di 100 centimetri in base a fictieve APV 2.75.
+albero-esterno riceve una distanza minima di 200 centimetri in base a BW 5:42 lid 2.
+
+% interrogazione metri nello scenario alberi
+albero-centro riceve una distanza minima in metri di 1.
+albero-esterno riceve una distanza minima in metri di 2.
+
+% interrogazione mancanti nello scenario alberi
+albero-centro manca per liceità del dato consenso-vicino.
+albero-centro manca per diritto-di-opposizione del dato più-alto-del-muro-divisorio.
+albero-centro manca per risarcimento del dato data-diffida.
+albero-esterno manca per liceità del dato consenso-vicino.
+albero-esterno manca per diritto-di-opposizione del dato più-alto-del-muro-divisorio.
+albero-esterno manca per risarcimento del dato data-diffida.

@@ -1,0 +1,54 @@
+% Klassen, Unterklassen, Definitionsbereiche, Wertebereiche und inverse Eigenschaften liefern die Parameter der Fragen.
+% Das Urteil checked bestätigt sechs Fragen mit ihren erwarteten Antwortformen.
+% Michael Grüninger & Mark S. Fox (1995)
+
+die Zielsprache ist: prolog.
+
+die Vorlagen sind:
+    *ein Element* hat den deklarierten Typ *ein Typ*.
+    *eine Klasse* spezialisiert *eine Klasse*.
+    *eine Eigenschaft* hat den Definitionsbereich *eine Klasse*.
+    *eine Eigenschaft* hat den Wertebereich *eine Klasse*.
+    *eine Eigenschaft* ist die inverse Eigenschaft zu *eine Eigenschaft*.
+    die Ontologie schlägt die Frage *eine Frage* mit der Antwortform *eine Form* vor.
+
+die Präfixe sind:
+    ex ist https://example.org/research-catalog#.
+    owl ist http://www.w3.org/2002/07/owl#.
+    rdf ist http://www.w3.org/1999/02/22-rdf-syntax-ns#.
+    rdfs ist http://www.w3.org/2000/01/rdf-schema#.
+
+die RDF-Eigenschaften sind:
+    *ein Element* hat den deklarierten Typ *ein Typ* ist rdf:type.
+    *eine Klasse* spezialisiert *eine Klasse* ist rdfs:subClassOf.
+    *eine Eigenschaft* hat den Definitionsbereich *eine Klasse* ist rdfs:domain.
+    *eine Eigenschaft* hat den Wertebereich *eine Klasse* ist rdfs:range.
+    *eine Eigenschaft* ist die inverse Eigenschaft zu *eine Eigenschaft* ist owl:inverseOf.
+
+die Wissensbasis enthält:
+    die Ontologie schlägt die Frage ["Instanzen von", C] mit der Antwortform "Individuen" vor
+        wenn C hat den deklarierten Typ owl:Class.
+
+    die Ontologie schlägt die Frage ["unterscheiden", C, D] mit der Antwortform "Definition" vor
+        wenn C spezialisiert D.
+
+    die Ontologie schlägt die Frage ["verbundene Paare", C, P, D] mit der Antwortform "Paare" vor
+        wenn P hat den deklarierten Typ owl:ObjectProperty
+        und P hat den Definitionsbereich C
+        und P hat den Wertebereich D.
+
+    die Ontologie schlägt die Frage ["inverse Verbindungen", P, Q] mit der Antwortform "passende Paare" vor
+        wenn P ist die inverse Eigenschaft zu Q.
+
+Szenario Forschungskatalog ist:
+
+
+    Fragen erwartet die Antworten ["die Ontologie schlägt die Frage [Instanzen von, ex:Study] mit der Antwortform Individuen vor",
+        "die Ontologie schlägt die Frage [Instanzen von, ex:Replication] mit der Antwortform Individuen vor",
+        "die Ontologie schlägt die Frage [Instanzen von, ex:Dataset] mit der Antwortform Individuen vor",
+        "die Ontologie schlägt die Frage [unterscheiden, ex:Replication, ex:Study] mit der Antwortform Definition vor",
+        "die Ontologie schlägt die Frage [verbundene Paare, ex:Study, ex:uses, ex:Dataset] mit der Antwortform Paare vor",
+        "die Ontologie schlägt die Frage [inverse Verbindungen, ex:uses, ex:usedBy] mit der Antwortform passende Paare vor"].
+
+Abfrage Fragen ist:
+    die Ontologie schlägt die Frage welche Frage mit der Antwortform welche Form vor.

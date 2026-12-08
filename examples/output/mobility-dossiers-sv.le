@@ -1,0 +1,34 @@
+% fråga poäng i scenariot dossier-Zoë
+dossier-Zoë har för gångavstånd poängen 3.
+dossier-Zoë har för självständig förflyttning poängen 2.
+dossier-Zoë har för användning av transportmedel poängen 1.
+
+% fråga bedömning i scenariot dossier-Zoë
+dossier-Zoë får för EU-funktionshinderkort beslutet inte berättigad.
+dossier-Zoë får för reserverad parkeringsplats beslutet berättigad.
+
+% fråga saknade-poäng i scenariot dossier-Zoë
+% inga svar
+
+% fråga poäng i scenariot dossier-Milan
+dossier-Milan har för gångavstånd poängen 4.
+dossier-Milan har för självständig förflyttning poängen 3.
+
+% fråga bedömning i scenariot dossier-Milan
+dossier-Milan får för EU-funktionshinderkort beslutet ofullständig.
+dossier-Milan får för reserverad parkeringsplats beslutet berättigad.
+
+% fråga saknade-poäng i scenariot dossier-Milan
+dossier-Milan saknar för EU-funktionshinderkort poängen för användning av transportmedel.
+
+% fråga poäng i scenariot dossier-Samira
+dossier-Samira har för gångavstånd poängen 1.
+dossier-Samira har för självständig förflyttning poängen 2.
+dossier-Samira har för användning av transportmedel poängen 3.
+
+% fråga bedömning i scenariot dossier-Samira
+dossier-Samira får för reserverad parkeringsplats beslutet inte berättigad.
+dossier-Samira får för EU-funktionshinderkort beslutet berättigad.
+
+% fråga saknade-poäng i scenariot dossier-Samira
+% inga svar

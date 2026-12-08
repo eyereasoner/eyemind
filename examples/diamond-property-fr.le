@@ -1,0 +1,77 @@
+% Deux pas issus du même nœud doivent pouvoir rejoindre un nœud commun en un pas supplémentaire par branche. La fermeture ajoute une boucle à chaque nœud.
+% Le verdict checked confirme que la fermeture répare un arc isolé, conserve la bifurcation jointe et laisse ouverte la bifurcation sans jonction.
+% Marc Bezem
+
+la langue cible est: prolog.
+
+les modèles sont:
+    *un nœud* a un arc vers *un nœud*.
+    *un nœud* appartient à la relation.
+    *un nœud* avance vers *un nœud* dans *une relation*.
+    *un nœud* et *un nœud* se rejoignent en *un nœud* dans la relation *une relation*.
+    *une relation* a une bifurcation ouverte.
+    *une relation* reçoit le verdict du diamant *un verdict*.
+
+la base de connaissances comprend:
+    X appartient à la relation
+        si X a un arc vers un nœud A.
+
+    Y appartient à la relation
+        si un nœud A a un arc vers Y.
+
+    X avance vers Y dans "originale"
+        si X a un arc vers Y.
+
+    X avance vers Y dans "fermeture réflexive"
+        si X a un arc vers Y.
+
+    X avance vers X dans "fermeture réflexive"
+        si X appartient à la relation.
+
+    Y et Z se rejoignent en W dans la relation R
+        si Y avance vers W dans R
+        et Z avance vers W dans R.
+
+    R a une bifurcation ouverte
+        si X avance vers Y dans R
+        et X avance vers Z dans R
+        et il n'est pas vrai que Y et Z se rejoignent en un nœud A dans la relation R.
+
+    R reçoit le verdict du diamant "vérifiée"
+        si R est dans ["originale", "fermeture réflexive"]
+        et il n'est pas vrai que R a une bifurcation ouverte.
+
+    R reçoit le verdict du diamant "échoue"
+        si R a une bifurcation ouverte.
+
+scénario bifurcation jointe est:
+    racine a un arc vers gauche.
+    racine a un arc vers droite.
+    gauche a un arc vers pointe.
+    droite a un arc vers pointe.
+    pointe a un arc vers pointe.
+
+    diamants attend les réponses ["originale reçoit le verdict du diamant vérifiée",
+        "fermeture réflexive reçoit le verdict du diamant vérifiée"].
+    jonctions attend les réponses ["gauche et droite se rejoignent en pointe dans la relation fermeture réflexive"].
+
+scénario arc isolé est:
+    racine a un arc vers gauche.
+
+    diamants attend les réponses ["originale reçoit le verdict du diamant échoue",
+        "fermeture réflexive reçoit le verdict du diamant vérifiée"].
+    jonctions attend les réponses [].
+
+scénario bifurcation ouverte est:
+    racine a un arc vers gauche.
+    racine a un arc vers droite.
+
+    diamants attend les réponses ["originale reçoit le verdict du diamant échoue",
+        "fermeture réflexive reçoit le verdict du diamant échoue"].
+    jonctions attend les réponses [].
+
+requête diamants est:
+    quelle relation reçoit le verdict du diamant quel verdict.
+
+requête jonctions est:
+    gauche et droite se rejoignent en quel nœud dans la relation "fermeture réflexive".

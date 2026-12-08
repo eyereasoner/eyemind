@@ -85,6 +85,24 @@ a {
 .documentation article > :first-child {
   margin-top: 0;
 }
+.catalog-filter {
+  display: grid;
+  gap: 4px;
+  max-width: 24rem;
+  margin-bottom: 16px;
+  font-weight: 600;
+}
+.catalog-filter :is(input, select) {
+  width: 100%;
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-weight: normal;
+}
 .documentation article :where(p, ul, ol, pre, table, blockquote, .highlighter-rouge) {
   margin: 0 0 16px;
 }

@@ -1,0 +1,39 @@
+% Een aanvraag slaagt als het badgeniveau minstens het vereiste afdelingsniveau is. De afdelingseisen gelden als achtergrond bij elk bericht.
+% De aanvragen van Alice en Dave worden toegestaan. Die van Bob en Erin worden geweigerd.
+
+de doeltaal is: prolog.
+
+de sjablonen zijn:
+    *een aanvraag* komt van *een persoon*.
+    *een aanvraag* vraagt toegang tot *een afdeling*.
+    *een persoon* heeft toegangsniveau *een niveau*.
+    *een afdeling* vereist toegangsniveau *een niveau*.
+    *een aanvraag* wordt toegestaan.
+    *een aanvraag* wordt geweigerd.
+
+de prefixen zijn:
+    ex is https://example.org/badges#.
+
+de RDF-eigenschappen zijn:
+    *een aanvraag* komt van *een persoon* is ex:requester.
+    *een aanvraag* vraagt toegang tot *een afdeling* is ex:department.
+    *een persoon* heeft toegangsniveau *een niveau* is ex:clearance.
+    *een afdeling* vereist toegangsniveau *een niveau* is ex:requiredClearance.
+
+de kennisbank bevat:
+    een aanvraag R wordt toegestaan
+        als R toegang tot een afdeling D vraagt
+        en D vereist toegangsniveau een niveau M
+        en R van een persoon P komt
+        en P toegangsniveau een niveau L heeft
+        en L >= M.
+
+    een aanvraag R wordt geweigerd
+        als R toegang tot een afdeling D vraagt
+        en het is niet zo dat R wordt toegestaan.
+
+vraag toegestaan is:
+    welke aanvraag wordt toegestaan.
+
+vraag geweigerd is:
+    welke aanvraag wordt geweigerd.

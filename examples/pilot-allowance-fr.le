@@ -1,0 +1,43 @@
+% Le seuil vaut 200000 centimes d’euro. Le revenu et le complément sont exprimés en centièmes de centime pour que la soustraction soit exacte.
+% Le verdict checked confirme 12345,68 centimes pour le dossier de test et un complément nul au seuil.
+
+la langue cible est: prolog.
+
+les modèles sont:
+    le seuil de revenu est *un nombre* centièmes de centime d’euro.
+    *un dossier* a un revenu de *un nombre* centièmes de centime d’euro.
+    *un dossier* reçoit le verdict *un verdict*.
+    *un dossier* reçoit un complément de *un nombre* centièmes de centime d’euro.
+
+la base de connaissances comprend:
+    le seuil de revenu est 20000000 centièmes de centime d’euro.
+
+    un dossier D reçoit le verdict accordé
+        si D a un revenu de un nombre I centièmes de centime d’euro
+        et le seuil de revenu est un nombre G centièmes de centime d’euro
+        et I < G.
+
+    un dossier D reçoit le verdict refusé
+        si D a un revenu de un nombre I centièmes de centime d’euro
+        et le seuil de revenu est un nombre G centièmes de centime d’euro
+        et I >= G.
+
+    un dossier D reçoit un complément de un nombre B centièmes de centime d’euro
+        si D a un revenu de un nombre I centièmes de centime d’euro
+        et le seuil de revenu est un nombre G centièmes de centime d’euro
+        et B = max(0, G - I).
+
+scénario cas de test est:
+    "dossier de test" a un revenu de 18765432 centièmes de centime d’euro.
+    "dossier au seuil" a un revenu de 20000000 centièmes de centime d’euro.
+
+    verdicts attend les réponses ["dossier de test reçoit le verdict accordé",
+        "dossier au seuil reçoit le verdict refusé"].
+    montants attend les réponses ["dossier de test reçoit un complément de 1234568 centièmes de centime d’euro",
+        "dossier au seuil reçoit un complément de 0 centièmes de centime d’euro"].
+
+requête verdicts est:
+    quel dossier reçoit le verdict quel verdict.
+
+requête montants est:
+    quel dossier reçoit un complément de quel nombre centièmes de centime d’euro.

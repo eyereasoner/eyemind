@@ -1,0 +1,20 @@
+% message 1
+% forespørgsel godkendte
+ex:request1 godkendes.
+
+% forespørgsel afviste
+% ingen svar
+
+% message 2
+% forespørgsel godkendte
+% ingen svar
+
+% forespørgsel afviste
+ex:request2 afvises.
+
+% message 3
+% forespørgsel godkendte
+ex:request3 godkendes.
+
+% forespørgsel afviste
+ex:request4 afvises.

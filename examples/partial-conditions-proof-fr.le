@@ -1,0 +1,70 @@
+% Ada partage ses données. Bo utilise deux confirmations de preuve fictives.
+% La même règle leur accorde à tous deux une carte de réduction, car chacun
+% démontre la condition d'âge et la condition de revenu.
+% Contexte: https://www.w3.org/TR/vc-imp-guide/#predicate-proofs
+
+la langue cible est: prolog.
+
+les modèles sont:
+    *une demande* de *une personne* indique la date de naissance *une date*,
+    *une demande* de *une personne* indique pour l'année *une année* un revenu de *un montant* centimes d'euro,
+    pour le jour *un jour de référence* le seuil de naissance est *une date limite*,
+    pour l'année *une année* le plafond de revenu est *un plafond* centimes d'euro,
+    le vérificateur confirme que *une personne* avec *une demande* a plus de 65 ans le jour *un jour de référence*,
+    le vérificateur confirme que *une personne* avec *une demande* gagne pour l'année *une année* moins de *un plafond* centimes d'euro,
+    *une demande* de *une personne* démontre *une condition* par *un fondement*,
+    *une demande* de *une personne* remplit les conditions de la carte de réduction.
+
+la base de connaissances carte de réduction comprend:
+
+% Une seule règle de carte. Le fondement peut différer d'une condition à l'autre.
+une demande d'une personne remplit les conditions de la carte de réduction
+    si la demande de la personne démontre plus-de-65-ans par un fondement d'âge
+    et la demande de la personne démontre revenu-sous-plafond par un fondement de revenu.
+
+% Au jour de référence, une personne née à la date limite a exactement 66 ans.
+pour le jour 2026-07-01 le seuil de naissance est 1960-07-01.
+pour l'année 2025 le plafond de revenu est 2000000 centimes d'euro.
+
+% Calculer les deux conditions à partir des données de la demande.
+une demande d'une personne démontre plus-de-65-ans par date-de-naissance
+    si la demande de la personne indique la date de naissance une date
+    et pour le jour un jour de référence le seuil de naissance est une date limite
+    et la date est antérieure ou égale à la date limite.
+
+une demande d'une personne démontre revenu-sous-plafond par donnée-de-revenu
+    si la demande de la personne indique pour l'année une année un revenu d'un montant centimes d'euro
+    et pour l'année l'année le plafond de revenu est un plafond centimes d'euro
+    et le montant < le plafond.
+
+% Les mêmes conditions peuvent découler d'une confirmation correspondante.
+une demande d'une personne démontre plus-de-65-ans par confirmation-de-preuve
+    si pour le jour un jour de référence le seuil de naissance est une date limite
+    et le vérificateur confirme que la personne avec la demande a plus de 65 ans le jour le jour de référence.
+
+une demande d'une personne démontre revenu-sous-plafond par confirmation-de-preuve
+    si pour l'année une année le plafond de revenu est un plafond centimes d'euro
+    et le vérificateur confirme que la personne avec la demande gagne pour l'année l'année moins du plafond centimes d'euro.
+
+% Ces faits de test représentent le résultat du vérificateur externe.
+le vérificateur confirme que Bo avec demande-Bo a plus de 65 ans le jour 2026-07-01.
+le vérificateur confirme que Bo avec demande-Bo gagne pour l'année 2025 moins de 2000000 centimes d'euro.
+
+scénario demandes fictives est:
+    demande-Ada de Ada indique la date de naissance 1959-04-04.
+    demande-Ada de Ada indique pour l'année 2025 un revenu de 1800000 centimes d'euro.
+
+    fondements attend les réponses [
+        "demande-Ada de Ada démontre plus-de-65-ans par date-de-naissance",
+        "demande-Ada de Ada démontre revenu-sous-plafond par donnée-de-revenu",
+        "demande-Bo de Bo démontre plus-de-65-ans par confirmation-de-preuve",
+        "demande-Bo de Bo démontre revenu-sous-plafond par confirmation-de-preuve"].
+    carte de réduction attend les réponses [
+        "demande-Ada de Ada remplit les conditions de la carte de réduction",
+        "demande-Bo de Bo remplit les conditions de la carte de réduction"].
+
+requête fondements est:
+    quelle demande de quelle personne démontre quelle condition par quel fondement.
+
+requête carte de réduction est:
+    quelle demande de quelle personne remplit les conditions de la carte de réduction.

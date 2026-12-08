@@ -1,0 +1,20 @@
+% requête diamants dans le scénario bifurcation jointe
+originale reçoit le verdict du diamant vérifiée.
+fermeture réflexive reçoit le verdict du diamant vérifiée.
+
+% requête jonctions dans le scénario bifurcation jointe
+gauche et droite se rejoignent en pointe dans la relation fermeture réflexive.
+
+% requête diamants dans le scénario arc isolé
+fermeture réflexive reçoit le verdict du diamant vérifiée.
+originale reçoit le verdict du diamant échoue.
+
+% requête jonctions dans le scénario arc isolé
+% aucune réponse
+
+% requête diamants dans le scénario bifurcation ouverte
+originale reçoit le verdict du diamant échoue.
+fermeture réflexive reçoit le verdict du diamant échoue.
+
+% requête jonctions dans le scénario bifurcation ouverte
+% aucune réponse

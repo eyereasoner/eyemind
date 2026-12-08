@@ -1,0 +1,54 @@
+% Klasser, underklasser, domäner, värdemängder och inversa egenskaper fyller frågornas fält.
+% Utlåtandet checked bekräftar sex frågor med förväntade svarsformer.
+% Michael Grüninger & Mark S. Fox (1995)
+
+målspråket är: prolog.
+
+mallarna är:
+    *ett objekt* har den deklarerade typen *en typ*.
+    *en klass* specialiserar *en klass*.
+    *en egenskap* har domänen *en klass*.
+    *en egenskap* har värdemängden *en klass*.
+    *en egenskap* är den inversa egenskapen till *en egenskap*.
+    ontologin föreslår frågan *en fråga* med svarsformen *en form*.
+
+prefixen är:
+    ex är https://example.org/research-catalog#.
+    owl är http://www.w3.org/2002/07/owl#.
+    rdf är http://www.w3.org/1999/02/22-rdf-syntax-ns#.
+    rdfs är http://www.w3.org/2000/01/rdf-schema#.
+
+RDF-egenskaperna är:
+    *ett objekt* har den deklarerade typen *en typ* är rdf:type.
+    *en klass* specialiserar *en klass* är rdfs:subClassOf.
+    *en egenskap* har domänen *en klass* är rdfs:domain.
+    *en egenskap* har värdemängden *en klass* är rdfs:range.
+    *en egenskap* är den inversa egenskapen till *en egenskap* är owl:inverseOf.
+
+kunskapsbasen innehåller:
+    ontologin föreslår frågan ["instanser av", C] med svarsformen "individer"
+        om C har den deklarerade typen owl:Class.
+
+    ontologin föreslår frågan ["skilj åt", C, D] med svarsformen "definition"
+        om C specialiserar D.
+
+    ontologin föreslår frågan ["länkade par", C, P, D] med svarsformen "par"
+        om P har den deklarerade typen owl:ObjectProperty
+        och P har domänen C
+        och P har värdemängden D.
+
+    ontologin föreslår frågan ["omvända länkar", P, Q] med svarsformen "matchande par"
+        om P är den inversa egenskapen till Q.
+
+scenario forskningskatalog är:
+
+
+    frågor förväntar sig svaren ["ontologin föreslår frågan [instanser av, ex:Study] med svarsformen individer",
+        "ontologin föreslår frågan [instanser av, ex:Replication] med svarsformen individer",
+        "ontologin föreslår frågan [instanser av, ex:Dataset] med svarsformen individer",
+        "ontologin föreslår frågan [skilj åt, ex:Replication, ex:Study] med svarsformen definition",
+        "ontologin föreslår frågan [länkade par, ex:Study, ex:uses, ex:Dataset] med svarsformen par",
+        "ontologin föreslår frågan [omvända länkar, ex:uses, ex:usedBy] med svarsformen matchande par"].
+
+fråga frågor är:
+    ontologin föreslår frågan vilken fråga med svarsformen vilken form.

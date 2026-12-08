@@ -1,0 +1,70 @@
+% Ada delar sina uppgifter. Bo använder två fiktiva bevisbekräftelser.
+% Samma regel ger dem båda ett rabattkort, eftersom var och en av dem
+% visar ålders- och inkomstvillkoret.
+% Bakgrund: https://www.w3.org/TR/vc-imp-guide/#predicate-proofs
+
+målspråket är: prolog.
+
+mallarna är:
+    *en ansökan* från *en person* anger födelsedatum *ett datum*,
+    *en ansökan* från *en person* anger för *ett år* en inkomst på *ett belopp* eurocent,
+    per *en referensdag* är födelsedatumgränsen *ett gränsdatum*,
+    för *ett år* är inkomstgränsen *en gräns* eurocent,
+    kontrollanten bekräftar att *en person* med *en ansökan* är äldre än 65 per *en referensdag*,
+    kontrollanten bekräftar att *en person* med *en ansökan* för *ett år* tjänar mindre än *en gräns* eurocent,
+    *en ansökan* från *en person* visar *ett villkor* genom *en grund*,
+    *en ansökan* från *en person* uppfyller villkoren för rabattkortet.
+
+kunskapsbasen rabattkort innehåller:
+
+% En enda kortregel. Grunden får skilja sig åt mellan villkoren.
+en ansökan A från en person P uppfyller villkoren för rabattkortet
+    om A från P visar äldre-än-65 genom en åldersgrund
+    och A från P visar inkomst-under-gräns genom en inkomstgrund.
+
+% På referensdagen är den som är född på gränsdatumet exakt 66 år.
+per 2026-07-01 är födelsedatumgränsen 1960-07-01.
+för 2025 är inkomstgränsen 2000000 eurocent.
+
+% Beräkna de två villkoren ur ansökans uppgifter.
+en ansökan A från en person P visar äldre-än-65 genom födelsedatum
+    om A från P anger födelsedatum ett datum D
+    och per en referensdag R är födelsedatumgränsen ett gränsdatum G
+    och D är inte efter G.
+
+en ansökan A från en person P visar inkomst-under-gräns genom inkomstuppgift
+    om A från P anger för ett år J en inkomst på ett belopp B eurocent
+    och för J är inkomstgränsen en gräns G eurocent
+    och B < G.
+
+% Samma villkor kan följa av en passande bekräftelse.
+en ansökan A från en person P visar äldre-än-65 genom bevisbekräftelse
+    om per en referensdag R är födelsedatumgränsen ett gränsdatum G
+    och kontrollanten bekräftar att P med A är äldre än 65 per R.
+
+en ansökan A från en person P visar inkomst-under-gräns genom bevisbekräftelse
+    om för ett år J är inkomstgränsen en gräns G eurocent
+    och kontrollanten bekräftar att P med A för J tjänar mindre än G eurocent.
+
+% Dessa testfakta står för utdata från den externa kontrollanten.
+kontrollanten bekräftar att Bo med ansökan-Bo är äldre än 65 per 2026-07-01.
+kontrollanten bekräftar att Bo med ansökan-Bo för 2025 tjänar mindre än 2000000 eurocent.
+
+scenario testansökningar är:
+    ansökan-Ada från Ada anger födelsedatum 1959-04-04.
+    ansökan-Ada från Ada anger för 2025 en inkomst på 1800000 eurocent.
+
+    grunder förväntar sig svaren [
+        "ansökan-Ada från Ada visar äldre-än-65 genom födelsedatum",
+        "ansökan-Ada från Ada visar inkomst-under-gräns genom inkomstuppgift",
+        "ansökan-Bo från Bo visar äldre-än-65 genom bevisbekräftelse",
+        "ansökan-Bo från Bo visar inkomst-under-gräns genom bevisbekräftelse"].
+    rabattkort förväntar sig svaren [
+        "ansökan-Ada från Ada uppfyller villkoren för rabattkortet",
+        "ansökan-Bo från Bo uppfyller villkoren för rabattkortet"].
+
+fråga grunder är:
+    vilken ansökan från vilken person visar vilket villkor genom vilken grund.
+
+fråga rabattkort är:
+    vilken ansökan från vilken person uppfyller villkoren för rabattkortet.

@@ -1,0 +1,93 @@
+% Tre fiktive mobilitetssager indeholder point pr. punkt.
+% Demoen vurderer hver sag til en reserveret parkeringsplads og et
+% EU-handicapkort. De samme regler bruger grænserne for hver ydelse.
+
+målsproget er: prolog.
+
+skabelonerne er:
+    *en sag* vurderes,
+    *en sag* har for *et punkt* scoren *en værdi*,
+    *en ydelse* har demokriterier,
+    *en ydelse* kræver for *et punkt* mindst *en grænse* point,
+    *en sag* mangler for *en ydelse* scoren for *et punkt*,
+    *en sag* falder under et pointkrav for *en ydelse*,
+    *en sag* får for *en ydelse* afgørelsen *en afgørelse*.
+
+vidensbasen mobilitet indeholder:
+
+% Grænserne er fiktive demodata. Hver ydelse har sine egne krav.
+reserveret parkeringsplads kræver for gangdistance mindst 3 point.
+reserveret parkeringsplads kræver for selvstændig færden mindst 2 point.
+
+EU-handicapkort kræver for selvstændig færden mindst 2 point.
+EU-handicapkort kræver for brug af transportmidler mindst 2 point.
+
+en ydelse Y har demokriterier
+    hvis Y kræver for et punkt P mindst en grænse G point.
+
+% Kun manglende scorer for krævede punkter gør en sag ufuldstændig.
+en sag D mangler for en ydelse Y scoren for et punkt P
+    hvis D vurderes
+    og Y kræver for P mindst en grænse G point
+    og det er ikke tilfældet at
+        D har for P scoren en værdi S.
+
+en sag D falder under et pointkrav for en ydelse Y
+    hvis D vurderes
+    og Y kræver for et punkt P mindst en grænse G point
+    og D har for P scoren en værdi S
+    og S < G.
+
+% En ufuldstændig sag får først status ufuldstændig.
+en sag D får for en ydelse Y afgørelsen ufuldstændig
+    hvis D mangler for Y scoren for et punkt P.
+
+en sag D får for en ydelse Y afgørelsen "ikke berettiget"
+    hvis D falder under et pointkrav for Y
+    og det er ikke tilfældet at
+        D mangler for Y scoren for et punkt P.
+
+en sag D får for en ydelse Y afgørelsen berettiget
+    hvis D vurderes
+    og Y har demokriterier
+    og det er ikke tilfældet at
+        D mangler for Y scoren for et punkt P
+    og det er ikke tilfældet at
+        D falder under et pointkrav for Y.
+
+scenarie dossier-Zoë er:
+    dossier-Zoë vurderes.
+    dossier-Zoë har for gangdistance scoren 3.
+    dossier-Zoë har for selvstændig færden scoren 2.
+    dossier-Zoë har for brug af transportmidler scoren 1.
+    vurdering forventer svarene [
+        "dossier-Zoë får for reserveret parkeringsplads afgørelsen berettiget",
+        "dossier-Zoë får for EU-handicapkort afgørelsen ikke berettiget"].
+
+scenarie dossier-Milan er:
+    dossier-Milan vurderes.
+    dossier-Milan har for gangdistance scoren 4.
+    dossier-Milan har for selvstændig færden scoren 3.
+    vurdering forventer svarene [
+        "dossier-Milan får for reserveret parkeringsplads afgørelsen berettiget",
+        "dossier-Milan får for EU-handicapkort afgørelsen ufuldstændig"].
+    manglende-scorer forventer svarene [
+        "dossier-Milan mangler for EU-handicapkort scoren for brug af transportmidler"].
+
+scenarie dossier-Samira er:
+    dossier-Samira vurderes.
+    dossier-Samira har for gangdistance scoren 1.
+    dossier-Samira har for selvstændig færden scoren 2.
+    dossier-Samira har for brug af transportmidler scoren 3.
+    vurdering forventer svarene [
+        "dossier-Samira får for reserveret parkeringsplads afgørelsen ikke berettiget",
+        "dossier-Samira får for EU-handicapkort afgørelsen berettiget"].
+
+forespørgsel scorer er:
+    hvilken sag har for hvilket punkt scoren hvilken værdi.
+
+forespørgsel vurdering er:
+    hvilken sag får for hvilken ydelse afgørelsen hvilken afgørelse.
+
+forespørgsel manglende-scorer er:
+    hvilken sag mangler for hvilken ydelse scoren for hvilket punkt.

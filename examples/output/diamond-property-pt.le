@@ -1,0 +1,20 @@
+% consulta diamantes no cenário bifurcação unida
+original tem veredicto de diamante verifica.
+fecho reflexivo tem veredicto de diamante verifica.
+
+% consulta junções no cenário bifurcação unida
+esquerda e direita unem-se em ponta na relação fecho reflexivo.
+
+% consulta diamantes no cenário aresta isolada
+fecho reflexivo tem veredicto de diamante verifica.
+original tem veredicto de diamante falha.
+
+% consulta junções no cenário aresta isolada
+% sem respostas
+
+% consulta diamantes no cenário bifurcação aberta
+original tem veredicto de diamante falha.
+fecho reflexivo tem veredicto de diamante falha.
+
+% consulta junções no cenário bifurcação aberta
+% sem respostas

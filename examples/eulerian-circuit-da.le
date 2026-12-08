@@ -1,0 +1,105 @@
+% Vi finder knuder, som kan nås fra starten, og tæller deres naboer. En Eulerkreds kræver sammenhæng og lige grader.
+% Resultatet checked bekræfter kredsen i grafen med seks knuder. Den åbne kæde har ulige grader, og trekanterne er adskilt.
+% Leonhard Euler (1741)
+
+målsproget er: prolog.
+
+skabelonerne er:
+    *en knude* har en uorienteret kant til *en knude*.
+    *en knude* er nabo til *en knude*.
+    *en knude* tilhører grafen.
+    *en knude* er startknuden.
+    *en knude* kan nås.
+    *en knude* har grad *et tal*.
+    grafen får vurderingen *en vurdering*.
+
+vidensbasen indeholder:
+    X er nabo til Y
+        hvis X har en uorienteret kant til Y.
+
+    X er nabo til Y
+        hvis Y har en uorienteret kant til X.
+
+    X tilhører grafen
+        hvis X er nabo til en knude A.
+
+    X kan nås
+        hvis X er startknuden.
+
+    Y kan nås
+        hvis X kan nås
+        og X er nabo til Y.
+
+    X har grad D
+        hvis X tilhører grafen
+        og D er antallet af hver nabo B for hvilken det gælder at
+            X er nabo til B.
+
+    grafen får vurderingen "ikke sammenhængende"
+        hvis X tilhører grafen
+        og det er ikke tilfældet at X kan nås.
+
+    grafen får vurderingen "ulige grad"
+        hvis X har grad D
+        og D mod 2 = 1.
+
+    grafen får vurderingen "kreds findes"
+        hvis X er startknuden
+        og X tilhører grafen
+        og det er ikke tilfældet at grafen får vurderingen "ikke sammenhængende"
+        og det er ikke tilfældet at grafen får vurderingen "ulige grad".
+
+scenarie seks knuder er:
+    v1 er startknuden.
+    v1 har en uorienteret kant til v2.
+    v1 har en uorienteret kant til v3.
+    v1 har en uorienteret kant til v5.
+    v1 har en uorienteret kant til v6.
+    v2 har en uorienteret kant til v3.
+    v2 har en uorienteret kant til v4.
+    v2 har en uorienteret kant til v6.
+    v3 har en uorienteret kant til v4.
+    v3 har en uorienteret kant til v6.
+    v4 har en uorienteret kant til v5.
+    v4 har en uorienteret kant til v6.
+
+    grader forventer svarene ["v1 har grad 4",
+        "v2 har grad 4",
+        "v3 har grad 4",
+        "v4 har grad 4",
+        "v5 har grad 2",
+        "v6 har grad 4"].
+    kredse forventer svarene ["grafen får vurderingen kreds findes"].
+
+scenarie åben kæde er:
+    v1 er startknuden.
+    v1 har en uorienteret kant til v2.
+    v2 har en uorienteret kant til v3.
+
+    grader forventer svarene ["v1 har grad 1",
+        "v2 har grad 2",
+        "v3 har grad 1"].
+    kredse forventer svarene ["grafen får vurderingen ulige grad"].
+
+scenarie to trekanter er:
+    v1 er startknuden.
+    v1 har en uorienteret kant til v2.
+    v2 har en uorienteret kant til v3.
+    v3 har en uorienteret kant til v1.
+    v4 har en uorienteret kant til v5.
+    v5 har en uorienteret kant til v6.
+    v6 har en uorienteret kant til v4.
+
+    grader forventer svarene ["v1 har grad 2",
+        "v2 har grad 2",
+        "v3 har grad 2",
+        "v4 har grad 2",
+        "v5 har grad 2",
+        "v6 har grad 2"].
+    kredse forventer svarene ["grafen får vurderingen ikke sammenhængende"].
+
+forespørgsel grader er:
+    hvilken knude har grad hvilket tal.
+
+forespørgsel kredse er:
+    grafen får vurderingen hvilken vurdering.

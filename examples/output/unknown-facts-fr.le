@@ -1,0 +1,45 @@
+% requête statut-registre dans le scénario champs-ouverts
+dossier-ouvert a pour décision le statut de registre absent.
+dossier-ouvert a pour code-partenaire le statut de registre connu.
+dossier-ouvert a pour loyer le statut de registre inconnu.
+dossier-ouvert a pour loyer-partenaire le statut de registre inconnu.
+
+% requête valeurs dans le scénario champs-ouverts
+dossier-ouvert obtient pour élevé-et-faux la valeur faux.
+dossier-ouvert obtient pour élevé-ou-vrai la valeur vrai.
+
+% requête manquants dans le scénario champs-ouverts
+dossier-ouvert laisse ouverte pour listes-égales la donnée loyer.
+dossier-ouvert laisse ouverte pour liste-dans-listes la donnée loyer.
+dossier-ouvert laisse ouverte pour ensembles-égaux la donnée loyer.
+dossier-ouvert laisse ouverte pour loyer-élevé la donnée loyer.
+dossier-ouvert laisse ouverte pour loyer-majoré la donnée loyer.
+dossier-ouvert laisse ouverte pour non-élevé la donnée loyer.
+dossier-ouvert laisse ouverte pour classe-loyer la donnée loyer.
+dossier-ouvert laisse ouverte pour loyer-égal-partenaire la donnée loyer.
+dossier-ouvert laisse ouverte pour loyer-égal-partenaire la donnée loyer-partenaire.
+dossier-ouvert laisse ouverte pour élevé-et-connu la donnée loyer.
+dossier-ouvert laisse ouverte pour élevé-ou-inconnu la donnée loyer.
+
+% requête statut-registre dans le scénario champs-remplis
+dossier-complet a pour décision le statut de registre absent.
+dossier-complet a pour loyer le statut de registre connu.
+dossier-complet a pour loyer-partenaire le statut de registre connu.
+dossier-complet a pour code-partenaire le statut de registre connu.
+
+% requête valeurs dans le scénario champs-remplis
+dossier-complet obtient pour loyer-élevé la valeur vrai.
+dossier-complet obtient pour loyer-majoré la valeur 750.
+dossier-complet obtient pour non-élevé la valeur faux.
+dossier-complet obtient pour classe-loyer la valeur élevée.
+dossier-complet obtient pour élevé-et-faux la valeur faux.
+dossier-complet obtient pour élevé-ou-vrai la valeur vrai.
+dossier-complet obtient pour élevé-et-connu la valeur vrai.
+dossier-complet obtient pour élevé-ou-inconnu la valeur vrai.
+dossier-complet obtient pour loyer-égal-partenaire la valeur vrai.
+dossier-complet obtient pour listes-égales la valeur faux.
+dossier-complet obtient pour liste-dans-listes la valeur faux.
+dossier-complet obtient pour ensembles-égaux la valeur faux.
+
+% requête manquants dans le scénario champs-remplis
+% aucune réponse

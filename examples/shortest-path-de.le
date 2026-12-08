@@ -1,0 +1,45 @@
+% Jeder Weg hat höchstens vier Straßen und kehrt nicht zum Start zurück. Die direkte Straße dauert fünfzehn Minuten.
+% Das Urteil checked bestätigt zwei schnellste Wege von zehn Minuten, über die Bibliothek und über den Garten.
+% Edsger W. Dijkstra (1959)
+
+die Zielsprache ist: prolog.
+
+die Vorlagen sind:
+    *ein Ort* hat nach *ein Ort* eine Straße von *eine Zahl* Minuten.
+    *ein Weg* führt von *ein Ort* nach *ein Ort* in *eine Zahl* Minuten über höchstens *eine Zahl* Straßen.
+    *ein Weg* ist ein schnellster Weg von *ein Ort* nach *ein Ort* in *eine Zahl* Minuten.
+
+die Wissensbasis enthält:
+    R führt von X nach Y in N Minuten über höchstens L Straßen
+        wenn L > 0
+        und X nach Y eine Straße von N Minuten hat
+        und R = [X, Y].
+
+    R führt von X nach Y in N Minuten über höchstens L Straßen
+        wenn L > 1
+        und X nach Z eine Straße von A Minuten hat
+        und K = L - 1
+        und U führt von Z nach Y in B Minuten über höchstens K Straßen
+        und es ist nicht der Fall dass X ist in U
+        und R hat X als erstes Element und U als Rest
+        und N = A + B.
+
+    R ist ein schnellster Weg von X nach Y in N Minuten
+        wenn R führt von X nach Y in N Minuten über höchstens 4 Straßen
+        und M ist das Minimum von jeder Dauer T für die gilt dass
+            ein Weg S führt von X nach Y in T Minuten über höchstens 4 Straßen
+        und N = M.
+
+Szenario Stadt ist:
+    Atrium hat nach Bibliothek eine Straße von 4 Minuten.
+    Bibliothek hat nach Hafen eine Straße von 6 Minuten.
+    Atrium hat nach Garten eine Straße von 3 Minuten.
+    Garten hat nach Hafen eine Straße von 7 Minuten.
+    Atrium hat nach Hafen eine Straße von 15 Minuten.
+    Bibliothek hat nach Atrium eine Straße von 2 Minuten.
+
+    Schnellste erwartet die Antworten ["[Atrium, Bibliothek, Hafen] ist ein schnellster Weg von Atrium nach Hafen in 10 Minuten",
+        "[Atrium, Garten, Hafen] ist ein schnellster Weg von Atrium nach Hafen in 10 Minuten"].
+
+Abfrage Schnellste ist:
+    welcher Weg ist ein schnellster Weg von Atrium nach Hafen in welche Zahl Minuten.

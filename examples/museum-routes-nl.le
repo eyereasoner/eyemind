@@ -1,0 +1,58 @@
+% De binnenplaats en de galerij leiden allebei naar de westzaal. Daarnaast leidt de binnenplaats naar de oostzaal en de galerij naar het atrium.
+% Het oordeel checked bevestigt de toegangsgarantie als alle drie de zalen een open deur hebben. Als het atrium dicht is, vervalt de garantie.
+% Gerhard Gentzen (1935)
+
+de doeltaal is: prolog.
+
+de sjablonen zijn:
+    *een bezoeker* heeft een dagpas.
+    *een plek* is open.
+    *een plek* heeft een open deur naar de tentoonstelling.
+    *een plek* leidt naar *een plek* of naar *een plek*.
+    *een plek* geeft toegang tot de tentoonstelling.
+    *een bezoeker* bereikt gegarandeerd de tentoonstelling.
+
+de kennisbank bevat:
+    alex heeft een dagpas.
+    ingang is open.
+    binnenplaats is open.
+    galerij is open.
+    oostzaal heeft een open deur naar de tentoonstelling.
+    westzaal heeft een open deur naar de tentoonstelling.
+
+    ingang leidt naar binnenplaats of naar galerij
+        als ingang is open.
+
+    binnenplaats leidt naar oostzaal of naar westzaal
+        als binnenplaats is open.
+
+    galerij leidt naar westzaal of naar atrium
+        als galerij is open.
+
+    een plek X geeft toegang tot de tentoonstelling
+        als X heeft een open deur naar de tentoonstelling.
+
+    een plek X geeft toegang tot de tentoonstelling
+        als X leidt naar een plek Y of naar een plek Z
+        en Y geeft toegang tot de tentoonstelling
+        en Z geeft toegang tot de tentoonstelling.
+
+    een bezoeker V bereikt gegarandeerd de tentoonstelling
+        als V heeft een dagpas
+        en ingang geeft toegang tot de tentoonstelling.
+
+scenario deuren open is:
+    atrium heeft een open deur naar de tentoonstelling.
+
+    toegang verwacht antwoorden ["alex bereikt gegarandeerd de tentoonstelling"].
+
+scenario atrium gesloten is:
+
+
+    toegang verwacht antwoorden [].
+
+vraag routes is:
+    welke plek X leidt naar welke plek Y of naar welke plek Z.
+
+vraag toegang is:
+    alex bereikt gegarandeerd de tentoonstelling.

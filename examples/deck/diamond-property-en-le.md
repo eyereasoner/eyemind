@@ -2,6 +2,8 @@
 
 [diamond-property-en.le](https://github.com/eyereasoner/eyemind/blob/main/examples/diamond-property-en.le) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/diamond-property-en.le) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/diamond-property-en-le.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/diamond-property-en-le.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=diamond-property-en-le)
 
+[Nederlands](https://eyereasoner.github.io/eyemind/examples/deck/diamond-property-nl-le) · [Português](https://eyereasoner.github.io/eyemind/examples/deck/diamond-property-pt-le) · [Español](https://eyereasoner.github.io/eyemind/examples/deck/diamond-property-es-le) · [Français](https://eyereasoner.github.io/eyemind/examples/deck/diamond-property-fr-le) · [Italiano](https://eyereasoner.github.io/eyemind/examples/deck/diamond-property-it-le) · [Deutsch](https://eyereasoner.github.io/eyemind/examples/deck/diamond-property-de-le) · [Svenska](https://eyereasoner.github.io/eyemind/examples/deck/diamond-property-sv-le) · [Dansk](https://eyereasoner.github.io/eyemind/examples/deck/diamond-property-da-le) · [Norsk bokmål](https://eyereasoner.github.io/eyemind/examples/deck/diamond-property-no-le) · [Ελληνικά](https://eyereasoner.github.io/eyemind/examples/deck/diamond-property-el-le) · [Polski](https://eyereasoner.github.io/eyemind/examples/deck/diamond-property-pl-le)
+
 ---
 
 ## The question

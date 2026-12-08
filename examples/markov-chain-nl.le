@@ -1,0 +1,70 @@
+% We beginnen met gewichten 60, 30 en 10 op 100. Elke volgende verdeling vermenigvuldigt de gewichten met de matrix. Een geldige rij bevat uitsluitend niet-negatieve waarden die samen 100 zijn.
+% Het oordeel checked bevestigt de drie updates voor de geldige matrix. Met de onvolledige rij blijft alleen de beginverdeling over.
+% Andrei Markov (1913)
+
+de doeltaal is: prolog.
+
+de sjablonen zijn:
+    *een toestand* heeft overgangspercentages *een rij*.
+    *een toestand* heeft geldige rij *een rij*.
+    *een stap* is een te melden stap.
+    de verdeling bij stap *een stap* is *een lijst* op *een totaal*.
+    bij stap *een stap* zijn de gewichten *een lijst* op *een totaal*.
+
+de kennisbank bevat:
+    de verdeling bij stap 0 is [60, 30, 10] op 100.
+    0 is een te melden stap.
+    1 is een te melden stap.
+    2 is een te melden stap.
+    3 is een te melden stap.
+
+    Q heeft geldige rij [A, B, C]
+        als Q heeft overgangspercentages [A, B, C]
+        en A >= 0
+        en B >= 0
+        en C >= 0
+        en A + B + C = 100.
+
+    de verdeling bij stap N is [X, Y, Z] op D
+        als N > 0
+        en alpha heeft geldige rij [A, B, C]
+        en beta heeft geldige rij [E, F, G]
+        en gamma heeft geldige rij [H, I, J]
+        en M = N - 1
+        en de verdeling bij stap M is [U, V, W] op T
+        en X = U * A + V * E + W * H
+        en Y = U * B + V * F + W * I
+        en Z = U * C + V * G + W * J
+        en D = T * 100.
+
+    bij stap N zijn de gewichten L op D
+        als N is een te melden stap
+        en de verdeling bij stap N is L op D.
+
+scenario geldige-overgangen is:
+    alpha heeft overgangspercentages [80, 15, 5].
+    beta heeft overgangspercentages [10, 70, 20].
+    gamma heeft overgangspercentages [25, 25, 50].
+
+    rijen verwacht antwoorden ["alpha heeft geldige rij [80, 15, 5]",
+        "beta heeft geldige rij [10, 70, 20]",
+        "gamma heeft geldige rij [25, 25, 50]"].
+    stappen verwacht antwoorden ["bij stap 0 zijn de gewichten [60, 30, 10] op 100",
+        "bij stap 1 zijn de gewichten [5350, 3250, 1400] op 10000",
+        "bij stap 2 zijn de gewichten [495500, 342750, 161750] op 1000000",
+        "bij stap 3 zijn de gewichten [47111250, 35468750, 17420000] op 100000000"].
+
+scenario onvolledige-rij is:
+    alpha heeft overgangspercentages [80, 15, 5].
+    beta heeft overgangspercentages [10, 70, 19].
+    gamma heeft overgangspercentages [25, 25, 50].
+
+    rijen verwacht antwoorden ["alpha heeft geldige rij [80, 15, 5]",
+        "gamma heeft geldige rij [25, 25, 50]"].
+    stappen verwacht antwoorden ["bij stap 0 zijn de gewichten [60, 30, 10] op 100"].
+
+vraag rijen is:
+    welke toestand heeft geldige rij welke rij.
+
+vraag stappen is:
+    bij stap welke stap zijn de gewichten welke lijst op welk totaal.

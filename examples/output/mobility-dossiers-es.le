@@ -1,0 +1,34 @@
+% consulta puntuaciones en el escenario dossier-Zoë
+dossier-Zoë tiene para distancia de marcha una puntuación de 3.
+dossier-Zoë tiene para desplazamiento autónomo una puntuación de 2.
+dossier-Zoë tiene para uso del transporte una puntuación de 1.
+
+% consulta evaluación en el escenario dossier-Zoë
+dossier-Zoë recibe para Tarjeta Europea de Discapacidad el dictamen no apto.
+dossier-Zoë recibe para plaza de aparcamiento reservada el dictamen apto.
+
+% consulta puntuaciones-que-faltan en el escenario dossier-Zoë
+% sin respuestas
+
+% consulta puntuaciones en el escenario dossier-Milan
+dossier-Milan tiene para distancia de marcha una puntuación de 4.
+dossier-Milan tiene para desplazamiento autónomo una puntuación de 3.
+
+% consulta evaluación en el escenario dossier-Milan
+dossier-Milan recibe para Tarjeta Europea de Discapacidad el dictamen incompleto.
+dossier-Milan recibe para plaza de aparcamiento reservada el dictamen apto.
+
+% consulta puntuaciones-que-faltan en el escenario dossier-Milan
+dossier-Milan carece para Tarjeta Europea de Discapacidad de la puntuación para uso del transporte.
+
+% consulta puntuaciones en el escenario dossier-Samira
+dossier-Samira tiene para distancia de marcha una puntuación de 1.
+dossier-Samira tiene para desplazamiento autónomo una puntuación de 2.
+dossier-Samira tiene para uso del transporte una puntuación de 3.
+
+% consulta evaluación en el escenario dossier-Samira
+dossier-Samira recibe para plaza de aparcamiento reservada el dictamen no apto.
+dossier-Samira recibe para Tarjeta Europea de Discapacidad el dictamen apto.
+
+% consulta puntuaciones-que-faltan en el escenario dossier-Samira
+% sin respuestas

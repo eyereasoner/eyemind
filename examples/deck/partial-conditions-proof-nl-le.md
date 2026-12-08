@@ -4,6 +4,8 @@
 
 [bron](https://github.com/eyereasoner/eyemind/blob/main/examples/partial-conditions-proof-nl.le) · [antwoorden](https://github.com/eyereasoner/eyemind/blob/main/examples/output/partial-conditions-proof-nl.le) · [bewijs](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/partial-conditions-proof-nl-le.js) · [controlerapport](https://github.com/eyereasoner/eyemind/blob/main/examples/check/partial-conditions-proof-nl-le.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=partial-conditions-proof-nl-le)
 
+[English](https://eyereasoner.github.io/eyemind/examples/deck/partial-conditions-proof-en-le) · [Português](https://eyereasoner.github.io/eyemind/examples/deck/partial-conditions-proof-pt-le) · [Español](https://eyereasoner.github.io/eyemind/examples/deck/partial-conditions-proof-es-le) · [Français](https://eyereasoner.github.io/eyemind/examples/deck/partial-conditions-proof-fr-le) · [Italiano](https://eyereasoner.github.io/eyemind/examples/deck/partial-conditions-proof-it-le) · [Deutsch](https://eyereasoner.github.io/eyemind/examples/deck/partial-conditions-proof-de-le) · [Svenska](https://eyereasoner.github.io/eyemind/examples/deck/partial-conditions-proof-sv-le) · [Dansk](https://eyereasoner.github.io/eyemind/examples/deck/partial-conditions-proof-da-le) · [Norsk bokmål](https://eyereasoner.github.io/eyemind/examples/deck/partial-conditions-proof-no-le) · [Ελληνικά](https://eyereasoner.github.io/eyemind/examples/deck/partial-conditions-proof-el-le) · [Polski](https://eyereasoner.github.io/eyemind/examples/deck/partial-conditions-proof-pl-le)
+
 ## De vraag
 
 Voor een fictieve kortingspas moet je op 1 juli 2026 ouder zijn dan 65 en

@@ -1,0 +1,29 @@
+% consulta graus no cenário seis vértices
+v1 tem grau 4.
+v2 tem grau 4.
+v3 tem grau 4.
+v4 tem grau 4.
+v5 tem grau 2.
+v6 tem grau 4.
+
+% consulta circuitos no cenário seis vértices
+o grafo tem veredicto circuito existe.
+
+% consulta graus no cenário cadeia aberta
+v1 tem grau 1.
+v2 tem grau 2.
+v3 tem grau 1.
+
+% consulta circuitos no cenário cadeia aberta
+o grafo tem veredicto grau ímpar.
+
+% consulta graus no cenário dois triângulos
+v1 tem grau 2.
+v2 tem grau 2.
+v3 tem grau 2.
+v4 tem grau 2.
+v5 tem grau 2.
+v6 tem grau 2.
+
+% consulta circuitos no cenário dois triângulos
+o grafo tem veredicto desconexo.

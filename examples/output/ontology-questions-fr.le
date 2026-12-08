@@ -1,0 +1,7 @@
+% requête questions dans le scénario catalogue de recherche
+l’ontologie propose la question [instances de, ex:Study] avec la forme de réponse individus.
+l’ontologie propose la question [instances de, ex:Replication] avec la forme de réponse individus.
+l’ontologie propose la question [instances de, ex:Dataset] avec la forme de réponse individus.
+l’ontologie propose la question [distinguer, ex:Replication, ex:Study] avec la forme de réponse définition.
+l’ontologie propose la question [couples liés, ex:Study, ex:uses, ex:Dataset] avec la forme de réponse couples.
+l’ontologie propose la question [liens inverses, ex:uses, ex:usedBy] avec la forme de réponse couples correspondants.

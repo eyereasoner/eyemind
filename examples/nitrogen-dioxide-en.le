@@ -1,0 +1,81 @@
+% Three fictional monitoring stations measure nitrogen dioxide (NO2) every
+% hour. The hourly values are in RDF as a SPARQL CDT map from hour to value,
+% with null for an hour without a measurement, and the maintenance hours as
+% a SPARQL CDT list.
+% The program finds the hours above the European hourly limit value of
+% 200 µg/m³, counts them per station, gives the highest hourly value and
+% tells a missing measurement during maintenance from an unexplained one.
+% Shows SPARQL CDT literals as lists in Logical English: a map as a list of
+% [key, value] pairs, null as the name null, and membership, count and
+% maximum over those lists.
+
+the target language is: prolog.
+
+the templates are:
+    *a station* has the hourly values *a table*,
+    *a station* has the maintenance hours *a list*,
+    the hourly limit value is *a limit* µg per m3,
+    *a station* measures at hour *a time* a concentration of *a value* µg per m3,
+    *a station* exceeds the hourly limit value at hour *a time* by *a value* µg per m3,
+    *a station* exceeds the hourly limit value *a number* times,
+    *a station* measures at most *a value* µg per m3,
+    *a station* misses the measurement of hour *a time* because of *a reason*.
+
+the prefixes are:
+    ex is https://example.org/lucht/.
+
+the RDF properties are:
+    *a station* has the hourly values *a table* is ex:uurwaarden.
+    *a station* has the maintenance hours *a list* is ex:onderhoudsuren.
+
+the knowledge base air quality includes:
+
+% The NO2 hourly limit value of Directive 2008/50/EC.
+the hourly limit value is 200 µg per m3.
+
+% Each pair of the map is an hour with its value; null is no measurement.
+a station S measures at hour a time T a concentration of a value W µg per m3
+    if S has the hourly values a table M
+    and [T, W] is in M
+    and W is different from null.
+
+a station S exceeds the hourly limit value at hour a time T by a surplus E µg per m3
+    if S measures at hour T a concentration of a value W µg per m3
+    and the hourly limit value is a limit G µg per m3
+    and W > G
+    and E = W - G.
+
+a station S exceeds the hourly limit value a number N times
+    if S has the hourly values a table M
+    and N is the count of each time T such that
+        S exceeds the hourly limit value at hour T by a surplus E µg per m3.
+
+a station S measures at most a highest H µg per m3
+    if S has the hourly values a table M
+    and H is the maximum of each value W such that
+        S measures at hour a time T a concentration of W µg per m3.
+
+% An hour without a measurement during maintenance is explained.
+a station S misses the measurement of hour a time T because of maintenance
+    if S has the hourly values a table M
+    and [T, null] is in M
+    and S has the maintenance hours a list L
+    and T is in L.
+
+a station S misses the measurement of hour a time T because of unknown
+    if S has the hourly values a table M
+    and [T, null] is in M
+    and S has the maintenance hours a list L
+    and it is not the case that T is in L.
+
+query exceedances is:
+    which station exceeds the hourly limit value at hour which time by which surplus µg per m3.
+
+query counts is:
+    which station exceeds the hourly limit value which number times.
+
+query highest is:
+    which station measures at most which value µg per m3.
+
+query missing is:
+    which station misses the measurement of hour which time because of which reason.

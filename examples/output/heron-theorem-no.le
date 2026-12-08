@@ -1,0 +1,25 @@
+% spørring statuser i scenario sider
+rettvinklet har status gyldig.
+likesidet har status gyldig.
+likebeint har status gyldig.
+ulikbeint har status gyldig.
+brøksider har status gyldig.
+kollineær har status degenerert.
+for lang har status ugyldig.
+nullside har status ugyldig.
+
+% spørring arealer i scenario sider
+rettvinklet har arealet 6,0 kvadratenheter.
+likesidet har arealet 0,4330127018922193 kvadratenheter.
+likebeint har arealet 12,0 kvadratenheter.
+ulikbeint har arealet 26,832815729997478 kvadratenheter.
+kollineær har arealet 0,0 kvadratenheter.
+brøksider har arealet 5,84605155211618 kvadratenheter.
+
+% spørring kontroller i scenario sider
+rettvinklet oppfyller identiteten for arealets kvadrat.
+likesidet oppfyller identiteten for arealets kvadrat.
+likebeint oppfyller identiteten for arealets kvadrat.
+ulikbeint oppfyller identiteten for arealets kvadrat.
+kollineær oppfyller identiteten for arealets kvadrat.
+brøksider oppfyller identiteten for arealets kvadrat.

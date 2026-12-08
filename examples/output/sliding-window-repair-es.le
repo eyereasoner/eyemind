@@ -1,0 +1,14 @@
+% consulta cambios en el escenario registro de la puerta
+la ventana 5 marca el mensaje 5 como incluido.
+la ventana 6 marca el mensaje 6 como incluido.
+la ventana 5 marca el mensaje 2 como vencido.
+la ventana 6 marca el mensaje 3 como vencido.
+
+% consulta conflictos en el escenario registro de la puerta
+la ventana 4 contiene lecturas en conflicto.
+la ventana 5 contiene lecturas en conflicto.
+
+% consulta veredictos en el escenario registro de la puerta
+la ventana 5 tiene el veredicto cerrada.
+la ventana 6 tiene el veredicto cerrada.
+la ventana 4 tiene el veredicto indeterminado.

@@ -1,0 +1,9 @@
+% requête fondements dans le scénario demandes fictives
+demande-Ada de Ada démontre plus-de-65-ans par date-de-naissance.
+demande-Ada de Ada démontre revenu-sous-plafond par donnée-de-revenu.
+demande-Bo de Bo démontre plus-de-65-ans par confirmation-de-preuve.
+demande-Bo de Bo démontre revenu-sous-plafond par confirmation-de-preuve.
+
+% requête carte de réduction dans le scénario demandes fictives
+demande-Ada de Ada remplit les conditions de la carte de réduction.
+demande-Bo de Bo remplit les conditions de la carte de réduction.

@@ -1,0 +1,25 @@
+% zapytanie stany w scenariuszu boki
+prostokątny ma stan poprawny.
+równoboczny ma stan poprawny.
+równoramienny ma stan poprawny.
+różnoboczny ma stan poprawny.
+boki ułamkowe ma stan poprawny.
+współliniowy ma stan zdegenerowany.
+za długi ma stan niepoprawny.
+bok zerowy ma stan niepoprawny.
+
+% zapytanie pola w scenariuszu boki
+prostokątny ma pole 6,0 jednostek kwadratowych.
+równoboczny ma pole 0,4330127018922193 jednostek kwadratowych.
+równoramienny ma pole 12,0 jednostek kwadratowych.
+różnoboczny ma pole 26,832815729997478 jednostek kwadratowych.
+współliniowy ma pole 0,0 jednostek kwadratowych.
+boki ułamkowe ma pole 5,84605155211618 jednostek kwadratowych.
+
+% zapytanie sprawdzenia w scenariuszu boki
+prostokątny spełnia tożsamość kwadratu pola.
+równoboczny spełnia tożsamość kwadratu pola.
+równoramienny spełnia tożsamość kwadratu pola.
+różnoboczny spełnia tożsamość kwadratu pola.
+współliniowy spełnia tożsamość kwadratu pola.
+boki ułamkowe spełnia tożsamość kwadratu pola.

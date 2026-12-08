@@ -1,0 +1,45 @@
+% Cada percurso usa até quatro caminhos e evita regressar ao ponto de partida. O caminho direto demora quinze minutos.
+% O veredicto checked confirma dois percursos de dez minutos, um pela biblioteca e outro pelo jardim.
+% Edsger W. Dijkstra (1959)
+
+a linguagem alvo é: prolog.
+
+os modelos são:
+    *um lugar* tem para *um lugar* um caminho de *um número* minutos.
+    *um percurso* leva de *um lugar* a *um lugar* em *um número* minutos com até *um número* caminhos.
+    *um percurso* é um dos percursos mais rápidos de *um lugar* a *um lugar* em *um número* minutos.
+
+a base de conhecimento inclui:
+    R leva de X a Y em N minutos com até L caminhos
+        se L > 0
+        e X tem para Y um caminho de N minutos
+        e R = [X, Y].
+
+    R leva de X a Y em N minutos com até L caminhos
+        se L > 1
+        e X tem para Z um caminho de A minutos
+        e K = L - 1
+        e U leva de Z a Y em B minutos com até K caminhos
+        e não é o caso que X está em U
+        e R tem X como primeiro elemento e U como resto
+        e N = A + B.
+
+    R é um dos percursos mais rápidos de X a Y em N minutos
+        se R leva de X a Y em N minutos com até 4 caminhos
+        e M é o mínimo de cada tempo T tal que
+            um percurso S leva de X a Y em T minutos com até 4 caminhos
+        e N = M.
+
+cenário cidade é:
+    átrio tem para biblioteca um caminho de 4 minutos.
+    biblioteca tem para porto um caminho de 6 minutos.
+    átrio tem para jardim um caminho de 3 minutos.
+    jardim tem para porto um caminho de 7 minutos.
+    átrio tem para porto um caminho de 15 minutos.
+    biblioteca tem para átrio um caminho de 2 minutos.
+
+    mais-rápidos espera respostas ["[átrio, biblioteca, porto] é um dos percursos mais rápidos de átrio a porto em 10 minutos",
+        "[átrio, jardim, porto] é um dos percursos mais rápidos de átrio a porto em 10 minutos"].
+
+consulta mais-rápidos é:
+    qual percurso é um dos percursos mais rápidos de átrio a porto em qual número minutos.

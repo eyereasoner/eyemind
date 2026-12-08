@@ -1,0 +1,17 @@
+% vraag rijen bij scenario geldige-overgangen
+alpha heeft geldige rij [80, 15, 5].
+beta heeft geldige rij [10, 70, 20].
+gamma heeft geldige rij [25, 25, 50].
+
+% vraag stappen bij scenario geldige-overgangen
+bij stap 0 zijn de gewichten [60, 30, 10] op 100.
+bij stap 1 zijn de gewichten [5350, 3250, 1400] op 10000.
+bij stap 2 zijn de gewichten [495500, 342750, 161750] op 1000000.
+bij stap 3 zijn de gewichten [47111250, 35468750, 17420000] op 100000000.
+
+% vraag rijen bij scenario onvolledige-rij
+alpha heeft geldige rij [80, 15, 5].
+gamma heeft geldige rij [25, 25, 50].
+
+% vraag stappen bij scenario onvolledige-rij
+bij stap 0 zijn de gewichten [60, 30, 10] op 100.

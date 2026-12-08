@@ -1,0 +1,34 @@
+% Abfrage Punktzahlen im Szenario dossier-Zoë
+dossier-Zoë hat für Gehstrecke eine Punktzahl von 3.
+dossier-Zoë hat für selbständige Fortbewegung eine Punktzahl von 2.
+dossier-Zoë hat für Nutzung von Verkehrsmitteln eine Punktzahl von 1.
+
+% Abfrage Beurteilung im Szenario dossier-Zoë
+dossier-Zoë erhält für EU-Behindertenausweis das Urteil nicht berechtigt.
+dossier-Zoë erhält für Behindertenparkplatz das Urteil berechtigt.
+
+% Abfrage fehlende-Punktzahlen im Szenario dossier-Zoë
+% keine Antworten
+
+% Abfrage Punktzahlen im Szenario dossier-Milan
+dossier-Milan hat für Gehstrecke eine Punktzahl von 4.
+dossier-Milan hat für selbständige Fortbewegung eine Punktzahl von 3.
+
+% Abfrage Beurteilung im Szenario dossier-Milan
+dossier-Milan erhält für EU-Behindertenausweis das Urteil unvollständig.
+dossier-Milan erhält für Behindertenparkplatz das Urteil berechtigt.
+
+% Abfrage fehlende-Punktzahlen im Szenario dossier-Milan
+dossier-Milan hat für EU-Behindertenausweis keine Punktzahl für Nutzung von Verkehrsmitteln.
+
+% Abfrage Punktzahlen im Szenario dossier-Samira
+dossier-Samira hat für Gehstrecke eine Punktzahl von 1.
+dossier-Samira hat für selbständige Fortbewegung eine Punktzahl von 2.
+dossier-Samira hat für Nutzung von Verkehrsmitteln eine Punktzahl von 3.
+
+% Abfrage Beurteilung im Szenario dossier-Samira
+dossier-Samira erhält für Behindertenparkplatz das Urteil nicht berechtigt.
+dossier-Samira erhält für EU-Behindertenausweis das Urteil berechtigt.
+
+% Abfrage fehlende-Punktzahlen im Szenario dossier-Samira
+% keine Antworten

@@ -1,0 +1,39 @@
+% En begäran godkänns om passerkortets nivå når avdelningens miniminivå. Kraven gäller för varje meddelande.
+% Alice och Dave får tillträde. Bob och Erin får avslag.
+
+målspråket är: prolog.
+
+mallarna är:
+    *en begäran* kommer från *en person*.
+    *en begäran* gäller tillträde till *en avdelning*.
+    *en person* har behörighetsnivå *en nivå*.
+    *en avdelning* kräver behörighetsnivå *en nivå*.
+    *en begäran* godkänns.
+    *en begäran* avslås.
+
+prefixen är:
+    ex är https://example.org/badges#.
+
+RDF-egenskaperna är:
+    *en begäran* kommer från *en person* är ex:requester.
+    *en begäran* gäller tillträde till *en avdelning* är ex:department.
+    *en person* har behörighetsnivå *en nivå* är ex:clearance.
+    *en avdelning* kräver behörighetsnivå *en nivå* är ex:requiredClearance.
+
+kunskapsbasen innehåller:
+    en begäran R godkänns
+        om R gäller tillträde till en avdelning D
+        och D kräver behörighetsnivå en nivå M
+        och R kommer från en person P
+        och P har behörighetsnivå en nivå L
+        och L >= M.
+
+    en begäran R avslås
+        om R gäller tillträde till en avdelning D
+        och det är inte så att R godkänns.
+
+fråga godkända är:
+    vilken begäran godkänns.
+
+fråga avslagna är:
+    vilken begäran avslås.
