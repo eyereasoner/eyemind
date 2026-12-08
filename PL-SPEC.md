@@ -2,7 +2,7 @@
 
 ```text
 Title:      Prolog Input with Set Semantics
-Version:    eyemind 0.9.86
+Version:    eyemind 0.9.87
 ```
 
 This document specifies the pure subset of Prolog that eyemind reads from
