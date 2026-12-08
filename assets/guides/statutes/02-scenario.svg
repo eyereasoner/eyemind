@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -12 664 284" width="664" height="284" role="img">
+<style>
+  .ln { fill: none; stroke: #1d2a44; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .thin { stroke-width: 2; }
+  .inkf { fill: #1d2a44; }
+  .paperf { fill: #ffffff; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .skyf { fill: #c7dbff; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .hif { fill: #ffd43b; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .peachf { fill: #f7c5a9; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .mintf { fill: #b8e3c9; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .okl { fill: none; stroke: #16a34a; stroke-width: 4; stroke-linejoin: round; }
+  .nol { fill: none; stroke: #dc2626; stroke-width: 4; stroke-linejoin: round; }
+  .hand { font-family: "Patrick Hand", "Comic Neue", "Comic Sans MS", "Chalkboard SE", cursive; fill: #1d2a44; }
+  .handok { font-family: "Patrick Hand", "Comic Neue", "Comic Sans MS", "Chalkboard SE", cursive; fill: #16a34a; }
+  .handno { font-family: "Patrick Hand", "Comic Neue", "Comic Sans MS", "Chalkboard SE", cursive; fill: #dc2626; }
+  .mono { font-family: "JetBrains Mono", Menlo, Consolas, monospace; fill: #1d2a44; }
+</style>
+<defs>
+    <symbol id="checker" viewBox="0 0 120 140">
+      <rect fill="#f3d697" stroke="#1d2a44" stroke-width="3" stroke-linejoin="round" x="28" y="30" width="64" height="82" rx="6"/>
+      <path class="ln thin" d="M38 48 L82 48 M38 60 L82 60 M38 72 L70 72"/>
+      <path class="ln" d="M44 112 L40 132 M76 112 L80 132 M32 132 L48 132 M72 132 L88 132"/>
+      <circle class="inkf" cx="48" cy="88" r="4"/><circle class="inkf" cx="72" cy="88" r="4"/>
+      <path class="ln thin" d="M50 102 L70 102"/>
+      <path class="ln" d="M44 80 L54 78 M66 78 L76 80"/>
+    </symbol>
+  </defs>
+<rect x="-10" y="-10" width="660" height="280" rx="6" fill="#ffffff" stroke="#1d2a44" stroke-width="2.5"/>
+        <title>Checker holds a clipboard of expected answers. Each person in a row of families gets a tick or a cross, and one cross is marked contrary shown.</title>
+        <path class="ln thin" d="M20 230 L620 230" stroke-dasharray="2 9"/>
+        <use href="#checker" x="513" y="86" width="123.2" height="143.44"/>
+        <path class="paperf" d="M372 12 L613 12 Q625 12 625 24 L625 58 Q625 70 613 70 L584 70 L574 88 L568 70 L372 70 Q360 70 360 58 L360 24 Q360 12 372 12 Z"/>
+        <text class="hand" x="492.5" y="36" font-size="17" text-anchor="middle">Expected answers</text>
+        <text class="hand" x="492.5" y="57" font-size="17" text-anchor="middle">make it a test.</text>
+        <rect class="mintf" x="30" y="92" width="100" height="52" rx="8"/>
+        <text class="hand" x="64" y="124" text-anchor="middle" font-size="17">Anna</text>
+        <path class="okl" d="M100 119 L107 126 L120 110"/>
+        <rect class="mintf" x="140" y="92" width="100" height="52" rx="8"/>
+        <text class="hand" x="174" y="124" text-anchor="middle" font-size="17">Ben</text>
+        <path class="okl" d="M210 119 L217 126 L230 110"/>
+        <rect class="mintf" x="250" y="92" width="100" height="52" rx="8"/>
+        <text class="hand" x="284" y="124" text-anchor="middle" font-size="17">Eve</text>
+        <path class="okl" d="M320 119 L327 126 L340 110"/>
+        <rect class="mintf" x="360" y="92" width="100" height="52" rx="8"/>
+        <text class="hand" x="394" y="124" text-anchor="middle" font-size="17">Gwen</text>
+        <path class="okl" d="M430 119 L437 126 L450 110"/>
+        <rect class="paperf" x="30" y="165" width="100" height="52" rx="8"/>
+        <text class="hand" x="64" y="197" text-anchor="middle" font-size="17">Hugo</text>
+        <path class="nol" d="M102 183 L118 199 M118 183 L102 199"/>
+        <rect class="paperf" x="140" y="165" width="100" height="52" rx="8"/>
+        <text class="hand" x="174" y="197" text-anchor="middle" font-size="17">Dara</text>
+        <path class="nol" d="M212 183 L228 199 M228 183 L212 199"/>
+        <rect class="paperf" x="250" y="165" width="100" height="52" rx="8"/>
+        <text class="hand" x="284" y="197" text-anchor="middle" font-size="17">Jo</text>
+        <path class="nol" d="M322 183 L338 199 M338 183 L322 199"/>
+        <rect class="paperf" x="360" y="165" width="100" height="52" rx="8"/>
+        <text class="hand" x="394" y="197" text-anchor="middle" font-size="17">Finn</text>
+        <path class="nol" d="M432 183 L448 199 M448 183 L432 199"/>
+        <text class="handno" x="410" y="252" text-anchor="middle" font-size="15">contrary shown</text>
+      </svg>

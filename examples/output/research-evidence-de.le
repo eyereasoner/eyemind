@@ -1,0 +1,12 @@
+% Abfrage Bewertungen im Szenario Publikationsverlauf
+mit Stand 2026-01-31 hat die Hypothese die Bewertung keine-Befunde.
+mit Stand 2026-02-10 hat die Hypothese die Bewertung vorläufige-Stützung.
+mit Stand 2026-03-10 hat die Hypothese die Bewertung gemischte-Befunde.
+mit Stand 2026-04-10 hat die Hypothese die Bewertung replizierte-Stützung.
+
+% Abfrage Berichte im Szenario Publikationsverlauf
+Pilotbericht liefert Abkühlung für Dachpilot mit Stand 2026-02-10.
+Pilotbericht liefert Abkühlung für Dachpilot mit Stand 2026-03-10.
+Replikationsbericht liefert unklarer-Effekt für Dachreplikation mit Stand 2026-03-10.
+Pilotbericht liefert Abkühlung für Dachpilot mit Stand 2026-04-10.
+Korrekturbericht liefert Abkühlung für Dachreplikation mit Stand 2026-04-10.

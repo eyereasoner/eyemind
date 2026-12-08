@@ -1,0 +1,12 @@
+% requête évaluations dans le scénario registre des publications
+à la date du 2026-01-31 l'hypothèse reçoit l'évaluation aucun-résultat.
+à la date du 2026-02-10 l'hypothèse reçoit l'évaluation soutien-préliminaire.
+à la date du 2026-03-10 l'hypothèse reçoit l'évaluation résultats-mitigés.
+à la date du 2026-04-10 l'hypothèse reçoit l'évaluation soutien-répliqué.
+
+% requête rapports dans le scénario registre des publications
+rapport-pilote fournit refroidissement pour pilote-toiture à la date du 2026-02-10.
+rapport-pilote fournit refroidissement pour pilote-toiture à la date du 2026-03-10.
+rapport-de-réplication fournit effet-incertain pour réplication-toiture à la date du 2026-03-10.
+rapport-pilote fournit refroidissement pour pilote-toiture à la date du 2026-04-10.
+rapport-corrigé fournit refroidissement pour réplication-toiture à la date du 2026-04-10.

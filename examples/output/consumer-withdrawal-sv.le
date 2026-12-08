@@ -1,0 +1,26 @@
+% fråga frister i scenariot webbutik
+ångerfristen för hörlursbeställning slutar den 2026-03-18.
+ångerfristen för jackbeställning slutar den 2026-03-18.
+ångerfristen för språkkursbeställning slutar den 2026-03-16.
+ångerfristen för kaffebryggarbeställning slutar den 2026-04-24.
+
+% fråga undantagna i scenariot webbutik
+ångerrätten för pannreparation är undantagen genom artikel 16(a).
+ångerrätten för gravyrringsbeställning är undantagen genom artikel 16(c).
+ångerrätten för ansiktskrämsbeställning är undantagen genom artikel 16(e).
+
+% fråga giltiga i scenariot webbutik
+frånträdet av hörlursbeställning är giltigt.
+frånträdet av kaffebryggarbeställning är giltigt.
+frånträdet av språkkursbeställning är giltigt.
+
+% fråga sena i scenariot webbutik
+frånträdet av jackbeställning är för sent.
+
+% fråga återbetalningar i scenariot webbutik
+näringsidkaren ska återbetala 125 för hörlursbeställning senast den 2026-03-29.
+näringsidkaren ska återbetala 210 för kaffebryggarbeställning senast den 2026-05-04.
+näringsidkaren ska återbetala 300 för språkkursbeställning senast den 2026-03-24.
+
+% fråga innehållna i scenariot webbutik
+näringsidkaren får hålla inne återbetalningen för kaffebryggarbeställning.

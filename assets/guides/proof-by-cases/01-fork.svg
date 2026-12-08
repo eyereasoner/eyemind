@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -12 664 284" width="664" height="284" role="img">
+<style>
+  .ln { fill: none; stroke: #1d2a44; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .thin { stroke-width: 2; }
+  .inkf { fill: #1d2a44; }
+  .paperf { fill: #ffffff; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .skyf { fill: #c7dbff; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .hif { fill: #ffd43b; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .peachf { fill: #f7c5a9; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .mintf { fill: #b8e3c9; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .okl { fill: none; stroke: #16a34a; stroke-width: 4; stroke-linejoin: round; }
+  .nol { fill: none; stroke: #dc2626; stroke-width: 4; stroke-linejoin: round; }
+  .hand { font-family: "Patrick Hand", "Comic Neue", "Comic Sans MS", "Chalkboard SE", cursive; fill: #1d2a44; }
+  .handok { font-family: "Patrick Hand", "Comic Neue", "Comic Sans MS", "Chalkboard SE", cursive; fill: #16a34a; }
+  .handno { font-family: "Patrick Hand", "Comic Neue", "Comic Sans MS", "Chalkboard SE", cursive; fill: #dc2626; }
+  .mono { font-family: "JetBrains Mono", Menlo, Consolas, monospace; fill: #1d2a44; }
+</style>
+<defs>
+    <symbol id="mind" viewBox="0 0 120 140">
+      <path class="skyf" d="M18 70 C14 34 40 12 62 12 C88 12 106 34 102 70 C100 98 86 112 60 112 C34 112 20 98 18 70 Z"/>
+      <ellipse class="paperf" cx="60" cy="58" rx="24" ry="20"/>
+      <g class="blink"><circle class="inkf" cx="64" cy="58" r="9"/><circle fill="#ffffff" cx="67" cy="55" r="3"/></g>
+      <path class="ln thin" d="M50 90 Q60 97 72 90"/>
+      <path class="ln" d="M40 112 L36 132 M80 112 L84 132 M28 132 L44 132 M76 132 L92 132"/>
+      <path class="ln" d="M60 12 L60 2"/><circle class="hif" cx="60" cy="2" r="4"/>
+    </symbol>
+  </defs>
+<rect x="-10" y="-10" width="660" height="280" rx="6" fill="#ffffff" stroke="#1d2a44" stroke-width="2.5"/>
+        <title>Mind stands at a fork with a green road and a blue road. Both roads end at the same sign: beautiful.</title>
+        <path class="ln thin" d="M20 230 L620 230" stroke-dasharray="2 9"/>
+        <use href="#mind" x="8" y="91" width="123.2" height="143.44"/>
+        <path class="paperf" d="M26 12 L245 12 Q257 12 257 24 L257 58 Q257 70 245 70 L79 70 L69 88 L63 70 L26 70 Q14 70 14 58 L14 24 Q14 12 26 12 Z"/>
+        <text class="hand" x="135.5" y="36" font-size="17" text-anchor="middle">Green or blue,</text>
+        <text class="hand" x="135.5" y="57" font-size="17" text-anchor="middle">it is beautiful.</text>
+        <g>
+          <rect class="paperf" x="150" y="123" width="130" height="55" rx="8"/>
+          <text class="hand" x="215" y="146" text-anchor="middle" font-size="17">Beetle</text>
+          <text class="hand" x="215" y="165" text-anchor="middle" font-size="14">green or blue</text>
+        </g>
+        <g>
+          <rect class="mintf" x="330" y="86" width="130" height="55" rx="8"/>
+          <text class="hand" x="395" y="109" text-anchor="middle" font-size="17">Green</text>
+          <text class="hand" x="395" y="128" text-anchor="middle" font-size="14">entails beauty</text>
+        </g>
+        <g>
+          <rect class="skyf" x="330" y="160" width="130" height="55" rx="8"/>
+          <text class="hand" x="395" y="183" text-anchor="middle" font-size="17">Blue</text>
+          <text class="hand" x="395" y="202" text-anchor="middle" font-size="14">entails beauty</text>
+        </g>
+        <g>
+          <rect class="hif" x="500" y="123" width="125" height="55" rx="8"/>
+          <text class="hand" x="562.5" y="146" text-anchor="middle" font-size="17">Beautiful</text>
+          <text class="hand" x="562.5" y="165" text-anchor="middle" font-size="14">either way</text>
+        </g>
+        <path class="ln" d="M280 150 H300 V113 H323 M316 107 L323 113 L316 119 M300 150 V187 H323 M316 181 L323 187 L316 193
+          M460 113 H478 V150 H493 M486 144 L493 150 L486 156 M460 187 H478 V150"/>
+      </svg>

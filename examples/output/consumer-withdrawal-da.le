@@ -1,0 +1,26 @@
+% forespørgsel frister i scenariet webbutik
+fortrydelsesfristen for hovedtelefonordre slutter den 2026-03-18.
+fortrydelsesfristen for jakkeordre slutter den 2026-03-18.
+fortrydelsesfristen for sprogkursusordre slutter den 2026-03-16.
+fortrydelsesfristen for kaffemaskineordre slutter den 2026-04-24.
+
+% forespørgsel udelukkede i scenariet webbutik
+fortrydelsesretten for kedelreparation er udelukket ved artikel 16(a).
+fortrydelsesretten for gravureret-ring-ordre er udelukket ved artikel 16(c).
+fortrydelsesretten for ansigtscremeordre er udelukket ved artikel 16(e).
+
+% forespørgsel gyldige i scenariet webbutik
+fortrydelsen af hovedtelefonordre er gyldig.
+fortrydelsen af kaffemaskineordre er gyldig.
+fortrydelsen af sprogkursusordre er gyldig.
+
+% forespørgsel for-sene i scenariet webbutik
+fortrydelsen af jakkeordre er for sen.
+
+% forespørgsel tilbagebetalinger i scenariet webbutik
+sælgeren skal tilbagebetale 125 for hovedtelefonordre senest den 2026-03-29.
+sælgeren skal tilbagebetale 210 for kaffemaskineordre senest den 2026-05-04.
+sælgeren skal tilbagebetale 300 for sprogkursusordre senest den 2026-03-24.
+
+% forespørgsel tilbageholdte i scenariet webbutik
+sælgeren må tilbageholde tilbagebetalingen for kaffemaskineordre.

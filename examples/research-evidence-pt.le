@@ -1,0 +1,98 @@
+% Uma equipa de investigação fictícia avalia se os telhados refletores
+% baixam as temperaturas interiores máximas. Um piloto regista
+% arrefecimento, uma replicação independente regista um efeito incerto, e
+% uma correção regista arrefecimento depois de corrigido um erro de
+% calibração de um termómetro. As avaliações passam de sem resultados a
+% apoio preliminar, resultados mistos e apoio replicado.
+% Mostra evidência datada, negação para escolher o relatório mais recente
+% de cada estudo, e contagens que atualizam uma avaliação sem alterar o que
+% cada revisão anterior podia concluir.
+
+a linguagem alvo é: prolog.
+
+os modelos são:
+    *uma data* é marcada para revisão.
+    *um relatório* regista *um resultado* para *um estudo* na data *uma data*.
+    *um estudo* tem relatório mais recente do que *uma data* à data de *uma data*.
+    *um relatório* fornece *um resultado* para *um estudo* à data de *uma data*.
+    o total de estudos com resultado *um resultado* à data de *uma data* é *um número*.
+    à data de *uma data* a hipótese tem a avaliação *uma avaliação*.
+
+a base de conhecimento investigação sobre telhados frescos inclui:
+
+% Cada estudo tem no máximo um relatório por data de publicação. Uma
+% correção é outro relatório do mesmo estudo, disponível a partir da sua
+% própria data.
+um estudo S tem relatório mais recente do que uma data de publicação P à data de uma data de revisão R
+    se um relatório X regista um resultado F para S na data uma data posterior L
+    e L é posterior a P
+    e L é anterior ou igual a R.
+
+um relatório X fornece um resultado F para um estudo S à data de uma data de revisão R
+    se R é marcada para revisão
+    e X regista F para S na data uma data de publicação P
+    e P é anterior ou igual a R
+    e não é o caso que
+        S tem relatório mais recente do que P à data de R.
+
+% Contar os estudos pelo relatório escolhido. O relatório original e o
+% corrigido da replicação contribuem com um único resultado em cada revisão.
+o total de estudos com resultado um resultado F à data de uma data D é um número N
+    se D é marcada para revisão
+    e F está em [arrefecimento, efeito-incerto]
+    e N é a contagem de cada estudo S tal que
+        um relatório X fornece F para S à data de D.
+
+% Estes rótulos resumem os relatórios segundo a política de revisão deste
+% exemplo. Os dois estudos são independentes e contam com o mesmo peso.
+à data de D a hipótese tem a avaliação sem-resultados
+    se o total de estudos com resultado arrefecimento à data de D é 0
+    e o total de estudos com resultado efeito-incerto à data de D é 0.
+
+à data de D a hipótese tem a avaliação resultados-inconclusivos
+    se o total de estudos com resultado arrefecimento à data de D é 0
+    e o total de estudos com resultado efeito-incerto à data de D é U
+    e U > 0.
+
+à data de D a hipótese tem a avaliação apoio-preliminar
+    se o total de estudos com resultado arrefecimento à data de D é 1
+    e o total de estudos com resultado efeito-incerto à data de D é 0.
+
+à data de D a hipótese tem a avaliação resultados-mistos
+    se o total de estudos com resultado arrefecimento à data de D é C
+    e o total de estudos com resultado efeito-incerto à data de D é U
+    e C > 0
+    e U > 0.
+
+à data de D a hipótese tem a avaliação apoio-replicado
+    se o total de estudos com resultado arrefecimento à data de D é C
+    e o total de estudos com resultado efeito-incerto à data de D é 0
+    e C >= 2.
+
+cenário registo de publicações é:
+    2026-01-31 é marcada para revisão.
+    2026-02-10 é marcada para revisão.
+    2026-03-10 é marcada para revisão.
+    2026-04-10 é marcada para revisão.
+
+    relatório-piloto regista arrefecimento para piloto-telhado na data 2026-02-10.
+    relatório-de-replicação regista efeito-incerto para replicação-telhado na data 2026-03-10.
+    relatório-corrigido regista arrefecimento para replicação-telhado na data 2026-04-10.
+
+    avaliações espera respostas [
+        "à data de 2026-01-31 a hipótese tem a avaliação sem-resultados",
+        "à data de 2026-02-10 a hipótese tem a avaliação apoio-preliminar",
+        "à data de 2026-03-10 a hipótese tem a avaliação resultados-mistos",
+        "à data de 2026-04-10 a hipótese tem a avaliação apoio-replicado"].
+    relatórios espera respostas [
+        "relatório-piloto fornece arrefecimento para piloto-telhado à data de 2026-02-10",
+        "relatório-piloto fornece arrefecimento para piloto-telhado à data de 2026-03-10",
+        "relatório-de-replicação fornece efeito-incerto para replicação-telhado à data de 2026-03-10",
+        "relatório-piloto fornece arrefecimento para piloto-telhado à data de 2026-04-10",
+        "relatório-corrigido fornece arrefecimento para replicação-telhado à data de 2026-04-10"].
+
+consulta avaliações é:
+    à data de qual data a hipótese tem a avaliação qual avaliação.
+
+consulta relatórios é:
+    qual relatório fornece qual resultado para qual estudo à data de qual data.

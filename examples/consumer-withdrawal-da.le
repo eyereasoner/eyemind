@@ -1,0 +1,209 @@
+% En webbutik træffer afgørelse om syv fortrydelser af fjernsalgsaftaler
+% efter EU's direktiv om forbrugerrettigheder. Fortrydelsesfristen på 14
+% dage begynder ved levering for varer og ved aftalens indgåelse for en
+% tjenesteydelse (artikel 9). Oplyste butikken forbrugeren for sent om
+% retten, slutter fristen 14 dage efter den oplysning (artikel 10, stk. 2).
+% Varer fremstillet efter forbrugerens specifikationer, åbnede hygiejnevarer
+% og en fuldt udført tjenesteydelse er udelukket (artikel 16). En gyldig
+% fortrydelse tilbagebetales fuldt ud inden 14 dage, og butikken må
+% tilbageholde tilbagebetalingen for varer, der endnu ikke er sendt tilbage
+% (artikel 13).
+% Tre fortrydelser er gyldige, én er for sen og tre er udelukket;
+% tilbagebetalingen for kaffemaskinen må tilbageholdes.
+% Viser datoregning med "er 14 dage efter", alternative regler for hvornår en
+% frist begynder og slutter, udelukkelser som artikler, en sum af beløb og
+% en negation over en åben dato.
+% Hver sen oplysning i scenariet kommer inden for de tolv måneder i artikel
+% 10, stk. 2; programmet modellerer ikke tolvmånedersgrænsen i artikel 10,
+% stk. 1.
+% Kilde https://eur-lex.europa.eu/eli/dir/2011/83/oj (artikel 9, 10, 13 og 16)
+
+målsproget er: prolog.
+
+skabelonerne er:
+    *en forbruger* indgik *en aftale* den *en dato*.
+    *en aftale* regnes som købsaftale.
+    *en aftale* regnes som tjenesteydelsesaftale.
+    varerne i *en aftale* blev leveret den *en dato*.
+    sælgeren oplyste om fortrydelsesretten for *en aftale* den *en dato*.
+    *en aftale* opkrævede *et beløb* for *en post*.
+    varerne i *en aftale* var fremstillet efter forbrugerens specifikationer.
+    varerne i *en aftale* var forseglet af hensyn til sundhedsbeskyttelse.
+    forseglingen af varerne i *en aftale* blev brudt efter leveringen.
+    tjenesteydelsen i *en aftale* var fuldt udført.
+    forbrugeren anerkendte tab af fortrydelsesretten for *en aftale*.
+    forbrugeren fortrød *en aftale* den *en dato*.
+    forbrugeren sendte varerne i *en aftale* tilbage den *en dato*.
+    fortrydelsesfristen for *en aftale* begynder den *en dato*.
+    fortrydelsesfristen for *en aftale* slutter den *en dato*.
+    fortrydelsesretten for *en aftale* er udelukket ved *en artikel*.
+    fortrydelsen af *en aftale* er gyldig.
+    fortrydelsen af *en aftale* er for sen.
+    sælgeren skal tilbagebetale *et beløb* for *en aftale* senest den *en dato*.
+    sælgeren må tilbageholde tilbagebetalingen for *en aftale*.
+
+vidensbasen forbrugerrettigheder indeholder:
+
+% Artikel 9, stk. 2, litra b: for varer begynder fristen, når forbrugeren
+% får varerne i fysisk besiddelse.
+fortrydelsesfristen for en aftale C begynder den en dato D
+    hvis C regnes som købsaftale
+    og varerne i C blev leveret den D.
+
+% Artikel 9, stk. 2, litra a: for en tjenesteydelse begynder den ved
+% aftalens indgåelse.
+fortrydelsesfristen for en aftale C begynder den en dato D
+    hvis C regnes som tjenesteydelsesaftale
+    og en person K indgik C den D.
+
+% Artikel 9, stk. 1: fristen løber 14 dage efter sin første dag, når
+% forbrugeren kendte retten fra begyndelsen.
+fortrydelsesfristen for en aftale C slutter den en dato E
+    hvis fortrydelsesfristen for C begynder den en første dato B
+    og sælgeren oplyste om fortrydelsesretten for C den en anden dato I
+    og I er før eller lig med B
+    og E er 14 dage efter B
+    og det er ikke tilfældet at fortrydelsesretten for C er udelukket ved en artikel A.
+
+% Artikel 10, stk. 2: en sen oplysning lader de 14 dage løbe på ny fra sin
+% egen dato.
+fortrydelsesfristen for en aftale C slutter den en dato E
+    hvis fortrydelsesfristen for C begynder den en første dato B
+    og sælgeren oplyste om fortrydelsesretten for C den en anden dato I
+    og I er efter B
+    og E er 14 dage efter I
+    og det er ikke tilfældet at fortrydelsesretten for C er udelukket ved en artikel A.
+
+% Artikel 16, litra a, som ændret ved direktiv (EU) 2019/2161: en
+% tjenesteydelse, der er fuldt udført, efter at forbrugeren har anerkendt at
+% miste retten.
+fortrydelsesretten for en aftale C er udelukket ved "artikel 16(a)"
+    hvis tjenesteydelsen i C var fuldt udført
+    og forbrugeren anerkendte tab af fortrydelsesretten for C.
+
+% Artikel 16, litra c: varer fremstillet efter forbrugerens specifikationer.
+fortrydelsesretten for en aftale C er udelukket ved "artikel 16(c)"
+    hvis varerne i C var fremstillet efter forbrugerens specifikationer.
+
+% Artikel 16, litra e: forseglede varer, som af hensyn til
+% sundhedsbeskyttelse ikke egner sig til returnering, åbnet efter levering.
+fortrydelsesretten for en aftale C er udelukket ved "artikel 16(e)"
+    hvis varerne i C var forseglet af hensyn til sundhedsbeskyttelse
+    og forseglingen af varerne i C blev brudt efter leveringen.
+
+% Artikel 11, stk. 2: det er nok at sende fortrydelsen, før fristen udløber.
+fortrydelsen af en aftale C er gyldig
+    hvis forbrugeren fortrød C den en dato D
+    og fortrydelsesfristen for C slutter den en anden dato E
+    og D er før eller lig med E.
+
+fortrydelsen af en aftale C er for sen
+    hvis forbrugeren fortrød C den en dato D
+    og fortrydelsesfristen for C slutter den en anden dato E
+    og D er efter E.
+
+% Artikel 13, stk. 1: alle betalinger, levering medregnet, inden 14 dage.
+sælgeren skal tilbagebetale et beløb S for en aftale C senest den en dato T
+    hvis fortrydelsen af C er gyldig
+    og forbrugeren fortrød C den en første dato D
+    og T er 14 dage efter D
+    og S er summen af hvert beløb X således at
+        C opkrævede X for en post P.
+
+% Artikel 13, stk. 3: for varer må tilbagebetalingen vente, til de er sendt
+% tilbage.
+sælgeren må tilbageholde tilbagebetalingen for en aftale C
+    hvis fortrydelsen af C er gyldig
+    og C regnes som købsaftale
+    og det er ikke tilfældet at
+        forbrugeren sendte varerne i C tilbage den en dato T.
+
+scenarie webbutik er:
+    Ana indgik hovedtelefonordre den 2026-03-01.
+    hovedtelefonordre regnes som købsaftale.
+    sælgeren oplyste om fortrydelsesretten for hovedtelefonordre den 2026-03-01.
+    varerne i hovedtelefonordre blev leveret den 2026-03-04.
+    hovedtelefonordre opkrævede 120 for varer.
+    hovedtelefonordre opkrævede 5 for levering.
+    forbrugeren fortrød hovedtelefonordre den 2026-03-15.
+    forbrugeren sendte varerne i hovedtelefonordre tilbage den 2026-03-16.
+
+    Ben indgik jakkeordre den 2026-03-01.
+    jakkeordre regnes som købsaftale.
+    sælgeren oplyste om fortrydelsesretten for jakkeordre den 2026-03-01.
+    varerne i jakkeordre blev leveret den 2026-03-04.
+    jakkeordre opkrævede 80 for varer.
+    forbrugeren fortrød jakkeordre den 2026-03-20.
+
+    Cleo indgik gravureret-ring-ordre den 2026-03-02.
+    gravureret-ring-ordre regnes som købsaftale.
+    sælgeren oplyste om fortrydelsesretten for gravureret-ring-ordre den 2026-03-02.
+    varerne i gravureret-ring-ordre blev leveret den 2026-03-05.
+    varerne i gravureret-ring-ordre var fremstillet efter forbrugerens specifikationer.
+    gravureret-ring-ordre opkrævede 150 for varer.
+    forbrugeren fortrød gravureret-ring-ordre den 2026-03-06.
+
+    Dirk indgik ansigtscremeordre den 2026-03-02.
+    ansigtscremeordre regnes som købsaftale.
+    sælgeren oplyste om fortrydelsesretten for ansigtscremeordre den 2026-03-02.
+    varerne i ansigtscremeordre blev leveret den 2026-03-05.
+    varerne i ansigtscremeordre var forseglet af hensyn til sundhedsbeskyttelse.
+    forseglingen af varerne i ansigtscremeordre blev brudt efter leveringen.
+    ansigtscremeordre opkrævede 30 for varer.
+    forbrugeren fortrød ansigtscremeordre den 2026-03-09.
+
+    Eva indgik kaffemaskineordre den 2026-03-01.
+    kaffemaskineordre regnes som købsaftale.
+    varerne i kaffemaskineordre blev leveret den 2026-03-04.
+    sælgeren oplyste om fortrydelsesretten for kaffemaskineordre den 2026-04-10.
+    kaffemaskineordre opkrævede 200 for varer.
+    kaffemaskineordre opkrævede 10 for levering.
+    forbrugeren fortrød kaffemaskineordre den 2026-04-20.
+
+    Finn indgik sprogkursusordre den 2026-03-02.
+    sprogkursusordre regnes som tjenesteydelsesaftale.
+    sælgeren oplyste om fortrydelsesretten for sprogkursusordre den 2026-03-02.
+    sprogkursusordre opkrævede 300 for kursusgebyr.
+    forbrugeren fortrød sprogkursusordre den 2026-03-10.
+
+    Gert indgik kedelreparation den 2026-03-02.
+    kedelreparation regnes som tjenesteydelsesaftale.
+    sælgeren oplyste om fortrydelsesretten for kedelreparation den 2026-03-02.
+    tjenesteydelsen i kedelreparation var fuldt udført.
+    forbrugeren anerkendte tab af fortrydelsesretten for kedelreparation.
+    kedelreparation opkrævede 90 for arbejdsløn.
+    forbrugeren fortrød kedelreparation den 2026-03-05.
+
+    frister forventer svarene ["fortrydelsesfristen for hovedtelefonordre slutter den 2026-03-18",
+        "fortrydelsesfristen for jakkeordre slutter den 2026-03-18",
+        "fortrydelsesfristen for kaffemaskineordre slutter den 2026-04-24",
+        "fortrydelsesfristen for sprogkursusordre slutter den 2026-03-16"].
+    udelukkede forventer svarene ["fortrydelsesretten for gravureret-ring-ordre er udelukket ved artikel 16(c)",
+        "fortrydelsesretten for ansigtscremeordre er udelukket ved artikel 16(e)",
+        "fortrydelsesretten for kedelreparation er udelukket ved artikel 16(a)"].
+    gyldige forventer svarene ["fortrydelsen af hovedtelefonordre er gyldig",
+        "fortrydelsen af kaffemaskineordre er gyldig",
+        "fortrydelsen af sprogkursusordre er gyldig"].
+    for-sene forventer svarene ["fortrydelsen af jakkeordre er for sen"].
+    tilbagebetalinger forventer svarene ["sælgeren skal tilbagebetale 125 for hovedtelefonordre senest den 2026-03-29",
+        "sælgeren skal tilbagebetale 210 for kaffemaskineordre senest den 2026-05-04",
+        "sælgeren skal tilbagebetale 300 for sprogkursusordre senest den 2026-03-24"].
+    tilbageholdte forventer svarene ["sælgeren må tilbageholde tilbagebetalingen for kaffemaskineordre"].
+
+forespørgsel frister er:
+    fortrydelsesfristen for hvilken aftale slutter den hvilken dato.
+
+forespørgsel udelukkede er:
+    fortrydelsesretten for hvilken aftale er udelukket ved hvilken artikel.
+
+forespørgsel gyldige er:
+    fortrydelsen af hvilken aftale er gyldig.
+
+forespørgsel for-sene er:
+    fortrydelsen af hvilken aftale er for sen.
+
+forespørgsel tilbagebetalinger er:
+    sælgeren skal tilbagebetale hvilket beløb for hvilken aftale senest den hvilken dato.
+
+forespørgsel tilbageholdte er:
+    sælgeren må tilbageholde tilbagebetalingen for hvilken aftale.

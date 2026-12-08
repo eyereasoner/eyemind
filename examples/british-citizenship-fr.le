@@ -1,0 +1,81 @@
+% Section 1 du British Nationality Act 1981, d'après le programme logique de
+% Sergot, Sadri, Kowalski, Kriwaczek, Hammond et Cory (1986). Anna, née au
+% Royaume-Uni après l'entrée en vigueur d'un père établi, a la citoyenneté
+% britannique, et son fils Ben aussi, par elle. Hugo est né avant l'entrée en
+% vigueur, Dara avant l'établissement de son père et Jo à l'étranger ; aucun
+% d'eux ne l'a au titre de la section 1.
+% L'enfant trouvée Eve a la citoyenneté ; pour Finn, la preuve contraire est
+% rapportée.
+% Montre des modèles, des alternatives groupées par l'indentation, « il
+% n'est pas vrai que », des comparaisons de dates, un scénario et les
+% réponses attendues.
+
+la langue cible est: prolog.
+
+les modèles sont:
+    *une personne* a la citoyenneté britannique.
+    *une personne* est parent qualifiant pour *une personne*.
+    *une personne* a pour enfant *une personne*.
+    *une personne* a pour lieu de naissance *un lieu* et pour date de naissance *une date*.
+    *une personne* figure comme enfant trouvé nouveau-né à *un lieu* en date du *une date*.
+    *une personne* réside légalement au Royaume-Uni depuis *une date*.
+    *une date* tombe dans la période de validité de la loi.
+    la preuve contraire est rapportée pour *une personne*.
+
+la base de connaissances loi sur la nationalité britannique comprend:
+
+% Section 1(1) : né au Royaume-Uni après l'entrée en vigueur d'un parent qui
+% était alors citoyen britannique ou établi au Royaume-Uni.
+une personne P a la citoyenneté britannique
+    si P a pour lieu de naissance Royaume-Uni et pour date de naissance une date D
+    et D tombe dans la période de validité de la loi
+    et une personne O est parent qualifiant pour P.
+
+% Section 1(2) : trouvé abandonné au Royaume-Uni comme nouveau-né après
+% l'entrée en vigueur, sauf preuve contraire.
+une personne P a la citoyenneté britannique
+    si P figure comme enfant trouvé nouveau-né à Royaume-Uni en date du une date D
+    et D tombe dans la période de validité de la loi
+    et il n'est pas vrai que la preuve contraire est rapportée pour P.
+
+% Les lignes plus profondes lient plus fort : un parent est qualifiant comme
+% citoyen, ou comme établi au plus tard à la naissance.
+une personne O est parent qualifiant pour une personne K
+    si O a pour enfant K
+    et O a la citoyenneté britannique
+        ou K a pour lieu de naissance un lieu L et pour date de naissance une date D
+            et O réside légalement au Royaume-Uni depuis une date S
+            et S est antérieure ou égale à D.
+
+% La loi est entrée en vigueur le 1er janvier 1983.
+une date D tombe dans la période de validité de la loi
+    si D est postérieure ou égale à 1983-01-01.
+
+% Gwen est citoyenne en vertu du droit antérieur, que ce programme ne modélise pas.
+scénario familles est:
+    Farid a pour enfant Anna.
+    Farid réside légalement au Royaume-Uni depuis 1975-03-01.
+    Anna a pour lieu de naissance Royaume-Uni et pour date de naissance 1990-05-12.
+    Anna a pour enfant Ben.
+    Ben a pour lieu de naissance Royaume-Uni et pour date de naissance 2015-08-20.
+    Anna a pour enfant Jo.
+    Jo a pour lieu de naissance France et pour date de naissance 2017-02-03.
+    Gwen a la citoyenneté britannique.
+    Gwen a pour enfant Hugo.
+    Hugo a pour lieu de naissance Royaume-Uni et pour date de naissance 1980-01-01.
+    Ivan a pour enfant Dara.
+    Ivan réside légalement au Royaume-Uni depuis 2005-01-01.
+    Dara a pour lieu de naissance Royaume-Uni et pour date de naissance 2001-03-04.
+    Eve figure comme enfant trouvé nouveau-né à Royaume-Uni en date du 2020-06-01.
+    Finn figure comme enfant trouvé nouveau-né à Royaume-Uni en date du 2018-01-01.
+    la preuve contraire est rapportée pour Finn.
+    citoyens attend les réponses ["Anna a la citoyenneté britannique", "Ben a la citoyenneté britannique",
+        "Eve a la citoyenneté britannique", "Gwen a la citoyenneté britannique"].
+    parents attend les réponses ["Farid est parent qualifiant pour Anna", "Anna est parent qualifiant pour Ben",
+        "Anna est parent qualifiant pour Jo", "Gwen est parent qualifiant pour Hugo"].
+
+requête citoyens est:
+    quelle personne a la citoyenneté britannique.
+
+requête parents est:
+    quelle personne est parent qualifiant pour quelle autre personne.

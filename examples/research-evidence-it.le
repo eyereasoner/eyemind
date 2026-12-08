@@ -1,0 +1,99 @@
+% Un gruppo di ricerca fittizio valuta se i tetti riflettenti abbassano le
+% temperature interne massime. Un pilota registra un raffreddamento, una
+% replica indipendente un effetto incerto, e una correzione un
+% raffreddamento dopo la correzione di un errore di taratura di un
+% termometro. Le valutazioni passano da nessun risultato a sostegno
+% preliminare, risultati misti e sostegno replicato.
+% Mostra prove datate, la negazione per scegliere il rapporto più recente di
+% ogni studio, e conteggi che aggiornano una valutazione preservando ciò che
+% ogni revisione precedente poteva concludere.
+
+il linguaggio obiettivo è: prolog.
+
+i modelli sono:
+    *una data* vale come data di revisione.
+    *un rapporto* registra *un risultato* per *uno studio* in data *una data*.
+    *uno studio* ha rapporti successivi a *una data* alla data del *una data*.
+    *un rapporto* fornisce *un risultato* per *uno studio* alla data del *una data*.
+    il totale degli studi con risultato *un risultato* alla data del *una data* è *un numero*.
+    alla data del *una data* l'ipotesi ha la valutazione *una valutazione*.
+
+la base di conoscenza ricerca sui tetti freschi include:
+
+% Ogni studio ha al più un rapporto per data di pubblicazione. Una
+% correzione è un altro rapporto dello stesso studio, disponibile dalla
+% propria data.
+uno studio S ha rapporti successivi a una data di pubblicazione P alla data del una data di revisione R
+    se un rapporto X registra un risultato F per S in data una data successiva L
+    e L è posteriore a P
+    e L è anteriore o uguale a R.
+
+un rapporto X fornisce un risultato F per uno studio S alla data del una data di revisione R
+    se R vale come data di revisione
+    e X registra F per S in data una data di pubblicazione P
+    e P è anteriore o uguale a R
+    e non è il caso che
+        S ha rapporti successivi a P alla data del R.
+
+% Contare gli studi in base al rapporto scelto. Il rapporto originale e
+% quello corretto della replica forniscono un solo risultato a ogni
+% revisione.
+il totale degli studi con risultato un risultato F alla data del una data D è un numero N
+    se D vale come data di revisione
+    e F è in [raffreddamento, effetto-incerto]
+    e N è il conteggio di ogni studio S tale che
+        un rapporto X fornisce F per S alla data del D.
+
+% Queste etichette riassumono i rapporti secondo la politica di revisione di
+% questo esempio. I due studi sono indipendenti e pesano allo stesso modo.
+alla data del D l'ipotesi ha la valutazione nessun-risultato
+    se il totale degli studi con risultato raffreddamento alla data del D è 0
+    e il totale degli studi con risultato effetto-incerto alla data del D è 0.
+
+alla data del D l'ipotesi ha la valutazione risultati-inconcludenti
+    se il totale degli studi con risultato raffreddamento alla data del D è 0
+    e il totale degli studi con risultato effetto-incerto alla data del D è U
+    e U > 0.
+
+alla data del D l'ipotesi ha la valutazione sostegno-preliminare
+    se il totale degli studi con risultato raffreddamento alla data del D è 1
+    e il totale degli studi con risultato effetto-incerto alla data del D è 0.
+
+alla data del D l'ipotesi ha la valutazione risultati-misti
+    se il totale degli studi con risultato raffreddamento alla data del D è C
+    e il totale degli studi con risultato effetto-incerto alla data del D è U
+    e C > 0
+    e U > 0.
+
+alla data del D l'ipotesi ha la valutazione sostegno-replicato
+    se il totale degli studi con risultato raffreddamento alla data del D è C
+    e il totale degli studi con risultato effetto-incerto alla data del D è 0
+    e C >= 2.
+
+scenario registro delle pubblicazioni è:
+    2026-01-31 vale come data di revisione.
+    2026-02-10 vale come data di revisione.
+    2026-03-10 vale come data di revisione.
+    2026-04-10 vale come data di revisione.
+
+    rapporto-pilota registra raffreddamento per pilota-tetto in data 2026-02-10.
+    rapporto-di-replica registra effetto-incerto per replica-tetto in data 2026-03-10.
+    rapporto-corretto registra raffreddamento per replica-tetto in data 2026-04-10.
+
+    valutazioni attende risposte [
+        "alla data del 2026-01-31 l'ipotesi ha la valutazione nessun-risultato",
+        "alla data del 2026-02-10 l'ipotesi ha la valutazione sostegno-preliminare",
+        "alla data del 2026-03-10 l'ipotesi ha la valutazione risultati-misti",
+        "alla data del 2026-04-10 l'ipotesi ha la valutazione sostegno-replicato"].
+    rapporti attende risposte [
+        "rapporto-pilota fornisce raffreddamento per pilota-tetto alla data del 2026-02-10",
+        "rapporto-pilota fornisce raffreddamento per pilota-tetto alla data del 2026-03-10",
+        "rapporto-di-replica fornisce effetto-incerto per replica-tetto alla data del 2026-03-10",
+        "rapporto-pilota fornisce raffreddamento per pilota-tetto alla data del 2026-04-10",
+        "rapporto-corretto fornisce raffreddamento per replica-tetto alla data del 2026-04-10"].
+
+interrogazione valutazioni è:
+    alla data del quale data l'ipotesi ha la valutazione quale valutazione.
+
+interrogazione rapporti è:
+    quale rapporto fornisce quale risultato per quale studio alla data del quale data.

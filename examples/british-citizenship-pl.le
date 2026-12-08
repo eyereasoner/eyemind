@@ -1,0 +1,81 @@
+% Sekcja 1 British Nationality Act 1981, według programu logicznego Sergota,
+% Sadri, Kowalskiego, Kriwaczka, Hammonda i Cory (1986). Anna, urodzona w
+% Zjednoczonym Królestwie po wejściu ustawy w życie jako córka osiadłego ojca,
+% ma obywatelstwo brytyjskie, a przez nią także jej syn Ben. Hugo urodził się
+% przed wejściem ustawy w życie, Dara zanim jej ojciec się osiedlił, a Jo za
+% granicą; żadne z nich nie nabywa obywatelstwa na podstawie sekcji 1.
+% Podrzutek Ewa ma obywatelstwo; dla Finna przeprowadzono przeciwdowód.
+% Pokazuje szablony, alternatywy grupowane wcięciem, "nie jest prawdą że",
+% porównania dat, scenariusz i oczekiwane odpowiedzi.
+
+językiem docelowym jest: prolog.
+
+szablony są:
+    *pewna osoba* ma obywatelstwo brytyjskie.
+    *pewna osoba* jest kwalifikującym się rodzicem dla *pewna osoba*.
+    *pewna osoba* ma dziecko *pewna osoba*.
+    *pewna osoba* ma miejsce urodzenia *pewne miejsce* z datą urodzenia *pewna data*.
+    *pewna osoba* jest podrzutkiem znalezionym w *pewne miejsce* z datą *pewna data*.
+    *pewna osoba* ma stały pobyt w Zjednoczonym Królestwie od *pewna data*.
+    *pewna data* mieści się w okresie obowiązywania ustawy.
+    przeprowadzono przeciwdowód dla *pewna osoba*.
+
+baza wiedzy brytyjska ustawa o obywatelstwie zawiera:
+
+% Sekcja 1(1): urodzony w Zjednoczonym Królestwie po wejściu ustawy w życie
+% z rodzica, który był wtedy obywatelem brytyjskim lub miał tam stały pobyt.
+pewna osoba P ma obywatelstwo brytyjskie
+    jeżeli P ma miejsce urodzenia Zjednoczone-Królestwo z datą urodzenia pewna data D
+    i D mieści się w okresie obowiązywania ustawy
+    i pewna osoba O jest kwalifikującym się rodzicem dla P.
+
+% Sekcja 1(2): znaleziony porzucony w Zjednoczonym Królestwie jako noworodek
+% po wejściu ustawy w życie, chyba że wykazano inaczej.
+pewna osoba P ma obywatelstwo brytyjskie
+    jeżeli P jest podrzutkiem znalezionym w Zjednoczone-Królestwo z datą pewna data D
+    i D mieści się w okresie obowiązywania ustawy
+    i nie jest prawdą że przeprowadzono przeciwdowód dla P.
+
+% Głębsze wiersze wiążą silniej: rodzic kwalifikuje się jako obywatel albo
+% jako osoba ze stałym pobytem najpóźniej w dniu urodzenia.
+pewna osoba O jest kwalifikującym się rodzicem dla pewna osoba K
+    jeżeli O ma dziecko K
+    i O ma obywatelstwo brytyjskie
+        lub K ma miejsce urodzenia pewne miejsce L z datą urodzenia pewna data D
+            i O ma stały pobyt w Zjednoczonym Królestwie od pewna data S
+            i S przypada nie później niż D.
+
+% Ustawa weszła w życie 1 stycznia 1983 roku.
+pewna data D mieści się w okresie obowiązywania ustawy
+    jeżeli D przypada nie wcześniej niż 1983-01-01.
+
+% Gwen jest obywatelką na podstawie wcześniejszego prawa, którego program nie modeluje.
+scenariusz rodziny jest:
+    Farid ma dziecko Anna.
+    Farid ma stały pobyt w Zjednoczonym Królestwie od 1975-03-01.
+    Anna ma miejsce urodzenia Zjednoczone-Królestwo z datą urodzenia 1990-05-12.
+    Anna ma dziecko Ben.
+    Ben ma miejsce urodzenia Zjednoczone-Królestwo z datą urodzenia 2015-08-20.
+    Anna ma dziecko Jo.
+    Jo ma miejsce urodzenia Francja z datą urodzenia 2017-02-03.
+    Gwen ma obywatelstwo brytyjskie.
+    Gwen ma dziecko Hugo.
+    Hugo ma miejsce urodzenia Zjednoczone-Królestwo z datą urodzenia 1980-01-01.
+    Iwan ma dziecko Dara.
+    Iwan ma stały pobyt w Zjednoczonym Królestwie od 2005-01-01.
+    Dara ma miejsce urodzenia Zjednoczone-Królestwo z datą urodzenia 2001-03-04.
+    Ewa jest podrzutkiem znalezionym w Zjednoczone-Królestwo z datą 2020-06-01.
+    Finn jest podrzutkiem znalezionym w Zjednoczone-Królestwo z datą 2018-01-01.
+    przeprowadzono przeciwdowód dla Finn.
+    obywatele oczekuje odpowiedzi ["Anna ma obywatelstwo brytyjskie", "Ben ma obywatelstwo brytyjskie",
+        "Ewa ma obywatelstwo brytyjskie", "Gwen ma obywatelstwo brytyjskie"].
+    rodzice oczekuje odpowiedzi ["Farid jest kwalifikującym się rodzicem dla Anna",
+        "Anna jest kwalifikującym się rodzicem dla Ben",
+        "Anna jest kwalifikującym się rodzicem dla Jo",
+        "Gwen jest kwalifikującym się rodzicem dla Hugo"].
+
+zapytanie obywatele jest:
+    która osoba ma obywatelstwo brytyjskie.
+
+zapytanie rodzice jest:
+    która osoba jest kwalifikującym się rodzicem dla jaka inna osoba.

@@ -1,0 +1,12 @@
+% fråga bedömningar i scenariot publiceringsförlopp
+per 2026-01-31 får hypotesen omdömet inga-fynd.
+per 2026-02-10 får hypotesen omdömet preliminärt-stöd.
+per 2026-03-10 får hypotesen omdömet blandade-fynd.
+per 2026-04-10 får hypotesen omdömet replikerat-stöd.
+
+% fråga rapporter i scenariot publiceringsförlopp
+pilotrapport ger avkylning för takpilot per 2026-02-10.
+pilotrapport ger avkylning för takpilot per 2026-03-10.
+replikeringsrapport ger oklar-effekt för takreplikering per 2026-03-10.
+pilotrapport ger avkylning för takpilot per 2026-04-10.
+rättelserapport ger avkylning för takreplikering per 2026-04-10.

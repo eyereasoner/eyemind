@@ -1,0 +1,12 @@
+% consulta valoraciones en el escenario registro de publicaciones
+a fecha de 2026-01-31 la hipótesis tiene la valoración sin-hallazgos.
+a fecha de 2026-02-10 la hipótesis tiene la valoración apoyo-preliminar.
+a fecha de 2026-03-10 la hipótesis tiene la valoración hallazgos-mixtos.
+a fecha de 2026-04-10 la hipótesis tiene la valoración apoyo-replicado.
+
+% consulta informes en el escenario registro de publicaciones
+informe-piloto aporta enfriamiento para piloto-tejado a fecha de 2026-02-10.
+informe-piloto aporta enfriamiento para piloto-tejado a fecha de 2026-03-10.
+informe-de-replicación aporta efecto-incierto para replicación-tejado a fecha de 2026-03-10.
+informe-piloto aporta enfriamiento para piloto-tejado a fecha de 2026-04-10.
+informe-corregido aporta enfriamiento para replicación-tejado a fecha de 2026-04-10.

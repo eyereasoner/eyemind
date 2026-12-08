@@ -1,0 +1,96 @@
+% Et fiktivt forskerteam undersøker om reflekterende tak senker de høyeste
+% innetemperaturene. En pilotstudie oppgir avkjøling, en uavhengig
+% replikasjon en uklar effekt, og en rettelse oppgir avkjøling etter at en
+% kalibreringsfeil i et termometer er rettet. Konklusjonen går fra ingen funn
+% til foreløpig støtte, blandede funn og replikert støtte.
+% Viser daterte belegg, negasjon som velger den siste rapporten per studie,
+% og opptellinger som oppdaterer en konklusjon og bevarer det hver tidligere
+% vurdering kunne konkludere.
+
+målspråket er: prolog.
+
+malene er:
+    *en dato* regnes som vurderingsdato.
+    *en rapport* oppgir *et funn* for *en studie* den *en dato*.
+    *en studie* har nyere rapportering etter *en dato* per *en dato*.
+    *en rapport* gir *et funn* for *en studie* per *en dato*.
+    opptellingen av studier med *et funn* per *en dato* er *et tall*.
+    per *en dato* lyder konklusjonen om hypotesen *en vurdering*.
+
+kunnskapsbasen forskning på kjølige tak inneholder:
+
+% Hver studie har høyst én rapport per publiseringsdato. En rettelse er en
+% annen rapport for samme studie, tilgjengelig fra sin egen dato.
+en studie S har nyere rapportering etter en publiseringsdato P per en vurderingsdato R
+    hvis en rapport X oppgir et funn F for S den en senere dato L
+    og L er etter P
+    og L er på eller før R.
+
+en rapport X gir et funn F for en studie S per en vurderingsdato R
+    hvis R regnes som vurderingsdato
+    og X oppgir F for S den en publiseringsdato P
+    og P er på eller før R
+    og det er ikke slik at
+        S har nyere rapportering etter P per R.
+
+% Tell studiene etter den valgte rapporten. Replikasjonens opprinnelige og
+% rettede rapport bidrar med ett funn ved hver vurdering.
+opptellingen av studier med et funn F per en dato D er et tall N
+    hvis D regnes som vurderingsdato
+    og F er i [avkjøling, uklar-effekt]
+    og N er antallet av hver studie S slik at
+        en rapport X gir F for S per D.
+
+% Disse betegnelsene oppsummerer rapportene etter eksempelets
+% vurderingspraksis. De to studiene er uavhengige og veier like mye.
+per D lyder konklusjonen om hypotesen ingen-funn
+    hvis opptellingen av studier med avkjøling per D er 0
+    og opptellingen av studier med uklar-effekt per D er 0.
+
+per D lyder konklusjonen om hypotesen uavklarte-funn
+    hvis opptellingen av studier med avkjøling per D er 0
+    og opptellingen av studier med uklar-effekt per D er U
+    og U > 0.
+
+per D lyder konklusjonen om hypotesen foreløpig-støtte
+    hvis opptellingen av studier med avkjøling per D er 1
+    og opptellingen av studier med uklar-effekt per D er 0.
+
+per D lyder konklusjonen om hypotesen blandede-funn
+    hvis opptellingen av studier med avkjøling per D er C
+    og opptellingen av studier med uklar-effekt per D er U
+    og C > 0
+    og U > 0.
+
+per D lyder konklusjonen om hypotesen replikert-støtte
+    hvis opptellingen av studier med avkjøling per D er C
+    og opptellingen av studier med uklar-effekt per D er 0
+    og C >= 2.
+
+scenario publiseringsforløp er:
+    2026-01-31 regnes som vurderingsdato.
+    2026-02-10 regnes som vurderingsdato.
+    2026-03-10 regnes som vurderingsdato.
+    2026-04-10 regnes som vurderingsdato.
+
+    pilotrapport oppgir avkjøling for takpilot den 2026-02-10.
+    replikasjonsrapport oppgir uklar-effekt for takreplikasjon den 2026-03-10.
+    rettelsesrapport oppgir avkjøling for takreplikasjon den 2026-04-10.
+
+    vurderinger forventer svarene [
+        "per 2026-01-31 lyder konklusjonen om hypotesen ingen-funn",
+        "per 2026-02-10 lyder konklusjonen om hypotesen foreløpig-støtte",
+        "per 2026-03-10 lyder konklusjonen om hypotesen blandede-funn",
+        "per 2026-04-10 lyder konklusjonen om hypotesen replikert-støtte"].
+    rapporter forventer svarene [
+        "pilotrapport gir avkjøling for takpilot per 2026-02-10",
+        "pilotrapport gir avkjøling for takpilot per 2026-03-10",
+        "replikasjonsrapport gir uklar-effekt for takreplikasjon per 2026-03-10",
+        "pilotrapport gir avkjøling for takpilot per 2026-04-10",
+        "rettelsesrapport gir avkjøling for takreplikasjon per 2026-04-10"].
+
+spørring vurderinger er:
+    per hvilken dato lyder konklusjonen om hypotesen hvilken vurdering.
+
+spørring rapporter er:
+    hvilken rapport gir hvilket funn for hvilken studie per hvilken dato.

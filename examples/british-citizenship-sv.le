@@ -1,0 +1,79 @@
+% Avsnitt 1 i British Nationality Act 1981, efter logikprogrammet av Sergot,
+% Sadri, Kowalski, Kriwaczek, Hammond och Cory (1986). Anna, född i
+% Storbritannien efter ikraftträdandet till en bosatt far, är brittisk
+% medborgare, och genom henne även hennes son Ben. Hugo föddes före
+% ikraftträdandet, Dara innan hennes far bosatte sig och Jo utomlands; ingen
+% av dem är medborgare enligt avsnitt 1.
+% Hittebarnet Eve är medborgare; för Finn är motsatsen visad.
+% Visar mallar, alternativ grupperade genom indrag, "det är inte så att",
+% datumjämförelser, ett scenario och de förväntade svaren.
+
+målspråket är: prolog.
+
+mallarna är:
+    *en person* är brittisk medborgare.
+    *en person* är kvalificerande förälder till *en person*.
+    *en person* är förälder till *en person*.
+    *en person* är född i *en plats* den *ett datum*.
+    *en person* hittades som nyfött hittebarn i *en plats* den *ett datum*.
+    *en person* är bosatt i Storbritannien sedan *ett datum*.
+    *ett datum* faller inom lagens giltighetstid.
+    motsatsen är visad för *en person*.
+
+kunskapsbasen brittisk medborgarskapslag innehåller:
+
+% Avsnitt 1(1): född i Storbritannien efter ikraftträdandet till en förälder
+% som då var brittisk medborgare eller bosatt i Storbritannien.
+en person P är brittisk medborgare
+    om P är född i Storbritannien den ett datum D
+    och D faller inom lagens giltighetstid
+    och en person O är kvalificerande förälder till P.
+
+% Avsnitt 1(2): hittad övergiven i Storbritannien som nyfödd efter
+% ikraftträdandet, om inte motsatsen visas.
+en person P är brittisk medborgare
+    om P hittades som nyfött hittebarn i Storbritannien den ett datum D
+    och D faller inom lagens giltighetstid
+    och det är inte så att motsatsen är visad för P.
+
+% De djupare raderna binder starkare: en förälder kvalificerar som medborgare,
+% eller som bosatt senast vid födelsen.
+en person O är kvalificerande förälder till en person K
+    om O är förälder till K
+    och O är brittisk medborgare
+        eller K är född i en plats L den ett datum D
+            och O är bosatt i Storbritannien sedan ett datum S
+            och S infaller på eller före D.
+
+% Lagen trädde i kraft den 1 januari 1983.
+ett datum D faller inom lagens giltighetstid
+    om D infaller på eller efter 1983-01-01.
+
+% Gwen är medborgare enligt äldre lag, som detta program inte modellerar.
+scenario familjer är:
+    Farid är förälder till Anna.
+    Farid är bosatt i Storbritannien sedan 1975-03-01.
+    Anna är född i Storbritannien den 1990-05-12.
+    Anna är förälder till Ben.
+    Ben är född i Storbritannien den 2015-08-20.
+    Anna är förälder till Jo.
+    Jo är född i Frankrike den 2017-02-03.
+    Gwen är brittisk medborgare.
+    Gwen är förälder till Hugo.
+    Hugo är född i Storbritannien den 1980-01-01.
+    Ivan är förälder till Dara.
+    Ivan är bosatt i Storbritannien sedan 2005-01-01.
+    Dara är född i Storbritannien den 2001-03-04.
+    Eve hittades som nyfött hittebarn i Storbritannien den 2020-06-01.
+    Finn hittades som nyfött hittebarn i Storbritannien den 2018-01-01.
+    motsatsen är visad för Finn.
+    medborgare förväntar sig svaren ["Anna är brittisk medborgare", "Ben är brittisk medborgare",
+        "Eve är brittisk medborgare", "Gwen är brittisk medborgare"].
+    föräldrar förväntar sig svaren ["Farid är kvalificerande förälder till Anna", "Anna är kvalificerande förälder till Ben",
+        "Anna är kvalificerande förälder till Jo", "Gwen är kvalificerande förälder till Hugo"].
+
+fråga medborgare är:
+    vilken person är brittisk medborgare.
+
+fråga föräldrar är:
+    vilken person är kvalificerande förälder till vilken annan person.

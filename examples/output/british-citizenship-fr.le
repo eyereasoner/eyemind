@@ -1,0 +1,11 @@
+% requête citoyens dans le scénario familles
+Eve a la citoyenneté britannique.
+Gwen a la citoyenneté britannique.
+Anna a la citoyenneté britannique.
+Ben a la citoyenneté britannique.
+
+% requête parents dans le scénario familles
+Farid est parent qualifiant pour Anna.
+Gwen est parent qualifiant pour Hugo.
+Anna est parent qualifiant pour Ben.
+Anna est parent qualifiant pour Jo.

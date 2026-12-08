@@ -1,0 +1,207 @@
+% Uma loja online decide sobre sete retratações de contratos à distância ao
+% abrigo da Diretiva da UE relativa aos direitos dos consumidores. O prazo de
+% retratação de 14 dias começa na entrega, para bens, e na celebração do
+% contrato, para um serviço (artigo 9.º). Quando a loja informou tarde o
+% consumidor sobre o direito, o prazo termina 14 dias depois dessa informação
+% (artigo 10.º, n.º 2). Bens personalizados, bens de higiene abertos e um
+% serviço integralmente prestado estão excluídos (artigo 16.º). Uma
+% retratação válida é reembolsada na totalidade no prazo de 14 dias, e a loja
+% pode reter o reembolso de bens ainda não devolvidos (artigo 13.º).
+% Três retratações são válidas, uma é tardia e três estão excluídas; o
+% reembolso da máquina de café pode ser retido.
+% Mostra aritmética de datas com "é 14 dias depois de", regras alternativas
+% para o início e o fim de um prazo, exclusões como artigos, uma soma de
+% montantes e uma negação sobre uma data em aberto.
+% Cada informação tardia do cenário chega dentro dos doze meses do artigo
+% 10.º, n.º 2; o programa não modela o limite de doze meses do artigo 10.º,
+% n.º 1.
+% Fonte https://eur-lex.europa.eu/eli/dir/2011/83/oj (artigos 9.º, 10.º, 13.º e 16.º)
+
+a linguagem alvo é: prolog.
+
+os modelos são:
+    *um consumidor* celebrou *um contrato* na data *uma data*.
+    *um contrato* constitui contrato de compra e venda.
+    *um contrato* constitui contrato de prestação de serviços.
+    os bens de *um contrato* foram entregues na data *uma data*.
+    o profissional informou do direito de retratação de *um contrato* na data *uma data*.
+    *um contrato* cobrou *um montante* por *uma rubrica*.
+    os bens de *um contrato* foram personalizados para o consumidor.
+    os bens de *um contrato* estavam selados por motivos de proteção da saúde.
+    os bens de *um contrato* foram abertos após a entrega.
+    o serviço de *um contrato* foi integralmente prestado.
+    o consumidor reconheceu a perda do direito de retratação de *um contrato*.
+    o consumidor exerceu a retratação de *um contrato* na data *uma data*.
+    o consumidor devolveu os bens de *um contrato* na data *uma data*.
+    o prazo de retratação de *um contrato* começa na data *uma data*.
+    o prazo de retratação de *um contrato* termina na data *uma data*.
+    o direito de retratação de *um contrato* está excluído por *um artigo*.
+    a retratação de *um contrato* é válida.
+    a retratação de *um contrato* é tardia.
+    o profissional deve reembolsar *um montante* por *um contrato* até *uma data*.
+    o profissional pode reter o reembolso de *um contrato*.
+
+a base de conhecimento direitos do consumidor inclui:
+
+% Artigo 9.º, n.º 2, alínea b): para bens, o prazo começa quando o
+% consumidor adquire a posse física dos bens.
+o prazo de retratação de um contrato C começa na data uma data D
+    se C constitui contrato de compra e venda
+    e os bens de C foram entregues na data D.
+
+% Artigo 9.º, n.º 2, alínea a): para um serviço, começa na celebração do
+% contrato.
+o prazo de retratação de um contrato C começa na data uma data D
+    se C constitui contrato de prestação de serviços
+    e uma pessoa K celebrou C na data D.
+
+% Artigo 9.º, n.º 1: o prazo corre 14 dias depois do primeiro dia, quando o
+% consumidor conhecia o direito desde o início.
+o prazo de retratação de um contrato C termina na data uma data E
+    se o prazo de retratação de C começa na data uma primeira data B
+    e o profissional informou do direito de retratação de C na data uma segunda data I
+    e I é anterior ou igual a B
+    e E é 14 dias depois de B
+    e não é o caso que o direito de retratação de C está excluído por um artigo A.
+
+% Artigo 10.º, n.º 2: uma informação tardia faz correr de novo os 14 dias a
+% partir da sua própria data.
+o prazo de retratação de um contrato C termina na data uma data E
+    se o prazo de retratação de C começa na data uma primeira data B
+    e o profissional informou do direito de retratação de C na data uma segunda data I
+    e I é posterior a B
+    e E é 14 dias depois de I
+    e não é o caso que o direito de retratação de C está excluído por um artigo A.
+
+% Artigo 16.º, alínea a), na redação da Diretiva (UE) 2019/2161: um serviço
+% integralmente prestado depois de o consumidor reconhecer a perda do direito.
+o direito de retratação de um contrato C está excluído por "artigo 16(a)"
+    se o serviço de C foi integralmente prestado
+    e o consumidor reconheceu a perda do direito de retratação de C.
+
+% Artigo 16.º, alínea c): bens feitos segundo as especificações do consumidor.
+o direito de retratação de um contrato C está excluído por "artigo 16(c)"
+    se os bens de C foram personalizados para o consumidor.
+
+% Artigo 16.º, alínea e): bens selados, não suscetíveis de devolução por
+% motivos de proteção da saúde, abertos após a entrega.
+o direito de retratação de um contrato C está excluído por "artigo 16(e)"
+    se os bens de C estavam selados por motivos de proteção da saúde
+    e os bens de C foram abertos após a entrega.
+
+% Artigo 11.º, n.º 2: basta enviar a retratação antes de o prazo terminar.
+a retratação de um contrato C é válida
+    se o consumidor exerceu a retratação de C na data uma data D
+    e o prazo de retratação de C termina na data uma segunda data E
+    e D é anterior ou igual a E.
+
+a retratação de um contrato C é tardia
+    se o consumidor exerceu a retratação de C na data uma data D
+    e o prazo de retratação de C termina na data uma segunda data E
+    e D é posterior a E.
+
+% Artigo 13.º, n.º 1: todos os pagamentos, incluindo a entrega, no prazo de
+% 14 dias.
+o profissional deve reembolsar um montante S por um contrato C até uma data T
+    se a retratação de C é válida
+    e o consumidor exerceu a retratação de C na data uma primeira data D
+    e T é 14 dias depois de D
+    e S é a soma de cada montante X tal que
+        C cobrou X por uma rubrica P.
+
+% Artigo 13.º, n.º 3: para bens, o reembolso pode esperar até à sua devolução.
+o profissional pode reter o reembolso de um contrato C
+    se a retratação de C é válida
+    e C constitui contrato de compra e venda
+    e não é o caso que
+        o consumidor devolveu os bens de C na data uma data T.
+
+cenário loja online é:
+    Ana celebrou encomenda-auscultadores na data 2026-03-01.
+    encomenda-auscultadores constitui contrato de compra e venda.
+    o profissional informou do direito de retratação de encomenda-auscultadores na data 2026-03-01.
+    os bens de encomenda-auscultadores foram entregues na data 2026-03-04.
+    encomenda-auscultadores cobrou 120 por bens.
+    encomenda-auscultadores cobrou 5 por entrega.
+    o consumidor exerceu a retratação de encomenda-auscultadores na data 2026-03-15.
+    o consumidor devolveu os bens de encomenda-auscultadores na data 2026-03-16.
+
+    Ben celebrou encomenda-casaco na data 2026-03-01.
+    encomenda-casaco constitui contrato de compra e venda.
+    o profissional informou do direito de retratação de encomenda-casaco na data 2026-03-01.
+    os bens de encomenda-casaco foram entregues na data 2026-03-04.
+    encomenda-casaco cobrou 80 por bens.
+    o consumidor exerceu a retratação de encomenda-casaco na data 2026-03-20.
+
+    Cleo celebrou encomenda-anel-gravado na data 2026-03-02.
+    encomenda-anel-gravado constitui contrato de compra e venda.
+    o profissional informou do direito de retratação de encomenda-anel-gravado na data 2026-03-02.
+    os bens de encomenda-anel-gravado foram entregues na data 2026-03-05.
+    os bens de encomenda-anel-gravado foram personalizados para o consumidor.
+    encomenda-anel-gravado cobrou 150 por bens.
+    o consumidor exerceu a retratação de encomenda-anel-gravado na data 2026-03-06.
+
+    Dirk celebrou encomenda-creme-facial na data 2026-03-02.
+    encomenda-creme-facial constitui contrato de compra e venda.
+    o profissional informou do direito de retratação de encomenda-creme-facial na data 2026-03-02.
+    os bens de encomenda-creme-facial foram entregues na data 2026-03-05.
+    os bens de encomenda-creme-facial estavam selados por motivos de proteção da saúde.
+    os bens de encomenda-creme-facial foram abertos após a entrega.
+    encomenda-creme-facial cobrou 30 por bens.
+    o consumidor exerceu a retratação de encomenda-creme-facial na data 2026-03-09.
+
+    Eva celebrou encomenda-máquina-de-café na data 2026-03-01.
+    encomenda-máquina-de-café constitui contrato de compra e venda.
+    os bens de encomenda-máquina-de-café foram entregues na data 2026-03-04.
+    o profissional informou do direito de retratação de encomenda-máquina-de-café na data 2026-04-10.
+    encomenda-máquina-de-café cobrou 200 por bens.
+    encomenda-máquina-de-café cobrou 10 por entrega.
+    o consumidor exerceu a retratação de encomenda-máquina-de-café na data 2026-04-20.
+
+    Finn celebrou encomenda-curso-de-línguas na data 2026-03-02.
+    encomenda-curso-de-línguas constitui contrato de prestação de serviços.
+    o profissional informou do direito de retratação de encomenda-curso-de-línguas na data 2026-03-02.
+    encomenda-curso-de-línguas cobrou 300 por propinas.
+    o consumidor exerceu a retratação de encomenda-curso-de-línguas na data 2026-03-10.
+
+    Gert celebrou reparação-caldeira na data 2026-03-02.
+    reparação-caldeira constitui contrato de prestação de serviços.
+    o profissional informou do direito de retratação de reparação-caldeira na data 2026-03-02.
+    o serviço de reparação-caldeira foi integralmente prestado.
+    o consumidor reconheceu a perda do direito de retratação de reparação-caldeira.
+    reparação-caldeira cobrou 90 por mão-de-obra.
+    o consumidor exerceu a retratação de reparação-caldeira na data 2026-03-05.
+
+    prazos espera respostas ["o prazo de retratação de encomenda-auscultadores termina na data 2026-03-18",
+        "o prazo de retratação de encomenda-casaco termina na data 2026-03-18",
+        "o prazo de retratação de encomenda-máquina-de-café termina na data 2026-04-24",
+        "o prazo de retratação de encomenda-curso-de-línguas termina na data 2026-03-16"].
+    excluídos espera respostas ["o direito de retratação de encomenda-anel-gravado está excluído por artigo 16(c)",
+        "o direito de retratação de encomenda-creme-facial está excluído por artigo 16(e)",
+        "o direito de retratação de reparação-caldeira está excluído por artigo 16(a)"].
+    válidas espera respostas ["a retratação de encomenda-auscultadores é válida",
+        "a retratação de encomenda-máquina-de-café é válida",
+        "a retratação de encomenda-curso-de-línguas é válida"].
+    tardias espera respostas ["a retratação de encomenda-casaco é tardia"].
+    reembolsos espera respostas ["o profissional deve reembolsar 125 por encomenda-auscultadores até 2026-03-29",
+        "o profissional deve reembolsar 210 por encomenda-máquina-de-café até 2026-05-04",
+        "o profissional deve reembolsar 300 por encomenda-curso-de-línguas até 2026-03-24"].
+    retidos espera respostas ["o profissional pode reter o reembolso de encomenda-máquina-de-café"].
+
+consulta prazos é:
+    o prazo de retratação de qual contrato termina na data qual data.
+
+consulta excluídos é:
+    o direito de retratação de qual contrato está excluído por qual artigo.
+
+consulta válidas é:
+    a retratação de qual contrato é válida.
+
+consulta tardias é:
+    a retratação de qual contrato é tardia.
+
+consulta reembolsos é:
+    o profissional deve reembolsar qual montante por qual contrato até qual data.
+
+consulta retidos é:
+    o profissional pode reter o reembolso de qual contrato.

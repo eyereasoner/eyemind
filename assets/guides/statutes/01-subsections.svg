@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -12 664 284" width="664" height="284" role="img">
+<style>
+  .ln { fill: none; stroke: #1d2a44; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .thin { stroke-width: 2; }
+  .inkf { fill: #1d2a44; }
+  .paperf { fill: #ffffff; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .skyf { fill: #c7dbff; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .hif { fill: #ffd43b; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .peachf { fill: #f7c5a9; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .mintf { fill: #b8e3c9; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .okl { fill: none; stroke: #16a34a; stroke-width: 4; stroke-linejoin: round; }
+  .nol { fill: none; stroke: #dc2626; stroke-width: 4; stroke-linejoin: round; }
+  .hand { font-family: "Patrick Hand", "Comic Neue", "Comic Sans MS", "Chalkboard SE", cursive; fill: #1d2a44; }
+  .handok { font-family: "Patrick Hand", "Comic Neue", "Comic Sans MS", "Chalkboard SE", cursive; fill: #16a34a; }
+  .handno { font-family: "Patrick Hand", "Comic Neue", "Comic Sans MS", "Chalkboard SE", cursive; fill: #dc2626; }
+  .mono { font-family: "JetBrains Mono", Menlo, Consolas, monospace; fill: #1d2a44; }
+</style>
+<defs>
+    <symbol id="quill" viewBox="0 0 120 140">
+      <g transform="translate(0 14)">
+        <rect fill="#b8e3c9" stroke="#1d2a44" stroke-width="3" stroke-linejoin="round" x="40" y="8" width="40" height="80" rx="16"/>
+        <path class="ln thin" d="M40 32 L80 32 M74 12 L74 44"/>
+        <circle class="inkf" cx="52" cy="54" r="4"/><circle class="inkf" cx="68" cy="54" r="4"/>
+        <path class="ln thin" d="M52 68 Q60 75 68 68"/>
+        <path class="paperf" d="M44 88 L76 88 L60 118 Z"/>
+        <path class="ln thin" d="M60 96 L60 110"/><circle class="inkf" cx="60" cy="96" r="2.5"/>
+      </g>
+    </symbol>
+    <symbol id="mind" viewBox="0 0 120 140">
+      <path class="skyf" d="M18 70 C14 34 40 12 62 12 C88 12 106 34 102 70 C100 98 86 112 60 112 C34 112 20 98 18 70 Z"/>
+      <ellipse class="paperf" cx="60" cy="58" rx="24" ry="20"/>
+      <g class="blink"><circle class="inkf" cx="64" cy="58" r="9"/><circle fill="#ffffff" cx="67" cy="55" r="3"/></g>
+      <path class="ln thin" d="M50 90 Q60 97 72 90"/>
+      <path class="ln" d="M40 112 L36 132 M80 112 L84 132 M28 132 L44 132 M76 132 L92 132"/>
+      <path class="ln" d="M60 12 L60 2"/><circle class="hif" cx="60" cy="2" r="4"/>
+    </symbol>
+  </defs>
+<rect x="-10" y="-10" width="660" height="280" rx="6" fill="#ffffff" stroke="#1d2a44" stroke-width="2.5"/>
+        <title>Quill reads a page of the British Nationality Act. Mind turns each subsection into a rule card, and one card has a grey corner marked unless shown otherwise.</title>
+        <path class="ln thin" d="M20 230 L620 230" stroke-dasharray="2 9"/>
+        <use href="#quill" x="8" y="86" width="123.2" height="143.44"/>
+        <use href="#mind" x="513" y="91" width="123.2" height="143.44"/>
+        <path class="paperf" d="M26 12 L229 12 Q241 12 241 24 L241 58 Q241 70 229 70 L79 70 L69 88 L63 70 L26 70 Q14 70 14 58 L14 24 Q14 12 26 12 Z"/>
+        <text class="hand" x="127.5" y="36" font-size="17" text-anchor="middle">Section 1,</text>
+        <text class="hand" x="127.5" y="57" font-size="17" text-anchor="middle">two subsections.</text>
+        <path class="paperf" d="M402 12 L613 12 Q625 12 625 24 L625 58 Q625 70 613 70 L584 70 L574 88 L568 70 L402 70 Q390 70 390 58 L390 24 Q390 12 402 12 Z"/>
+        <text class="hand" x="507.5" y="36" font-size="17" text-anchor="middle">One rule</text>
+        <text class="hand" x="507.5" y="57" font-size="17" text-anchor="middle">for each.</text>
+        <path class="paperf" d="M140 90 H215 L232 107 V215 H140 Z"/>
+        <path class="ln thin" d="M215 90 V107 H232 M154 125 H218 M154 145 H218 M154 165 H218 M154 185 H200"/>
+        <g>
+          <rect class="mintf" x="290" y="90" width="200" height="55" rx="8"/>
+          <text class="hand" x="390" y="113" text-anchor="middle" font-size="17">1(1) Born to a parent</text>
+          <text class="hand" x="390" y="132" text-anchor="middle" font-size="14">citizen or settled</text>
+        </g>
+        <g>
+          <rect class="skyf" x="290" y="160" width="200" height="55" rx="8"/>
+          <text class="hand" x="390" y="183" text-anchor="middle" font-size="17">1(2) A foundling</text>
+          <text class="hand" x="390" y="202" text-anchor="middle" font-size="14">unless shown otherwise</text>
+        </g>
+        <path class="ln" d="M240 150 H260 V117 H283 M276 111 L283 117 L276 123 M260 150 V187 H283 M276 181 L283 187 L276 193"/>
+        <path fill="#d9d9d9" stroke="#1d2a44" stroke-width="2" d="M468 160 H490 V182 Z"/>
+      </svg>

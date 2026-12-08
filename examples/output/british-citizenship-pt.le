@@ -1,0 +1,11 @@
+% consulta cidadãos no cenário famílias
+Eve tem a cidadania britânica.
+Gwen tem a cidadania britânica.
+Anna tem a cidadania britânica.
+Ben tem a cidadania britânica.
+
+% consulta progenitores no cenário famílias
+Farid é progenitor qualificado de Anna.
+Gwen é progenitor qualificado de Hugo.
+Anna é progenitor qualificado de Ben.
+Anna é progenitor qualificado de Jo.

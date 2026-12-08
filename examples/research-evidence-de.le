@@ -1,0 +1,99 @@
+% Ein fiktives Forschungsteam prüft, ob reflektierende Dächer die höchsten
+% Innentemperaturen senken. Ein Pilot meldet Abkühlung, eine unabhängige
+% Replikation einen unklaren Effekt, und eine Korrektur meldet Abkühlung,
+% nachdem ein Kalibrierfehler eines Thermometers behoben wurde. Die
+% Bewertungen gehen von keinen Befunden über vorläufige Stützung und
+% gemischte Befunde zu replizierter Stützung.
+% Zeigt datierte Belege, Negation zur Wahl des letzten Berichts je Studie,
+% und Zählungen, die eine Bewertung fortschreiben und dabei erhalten, was
+% jede frühere Prüfung folgern konnte.
+
+die Zielsprache ist: prolog.
+
+die Vorlagen sind:
+    *ein Datum* gilt als Prüfdatum.
+    *ein Bericht* meldet *einen Befund* für *eine Studie* am *einem Datum*.
+    *eine Studie* hat neuere Berichte nach *einem Datum* mit Stand *einem Datum*.
+    *ein Bericht* liefert *einen Befund* für *eine Studie* mit Stand *einem Datum*.
+    die Studienzahl mit Befund *einem Befund* mit Stand *einem Datum* ist *eine Zahl*.
+    mit Stand *einem Datum* hat die Hypothese die Bewertung *eine Bewertung*.
+
+die Wissensbasis Forschung zu kühlen Dächern enthält:
+
+% Jede Studie hat höchstens einen Bericht je Veröffentlichungsdatum. Eine
+% Korrektur ist ein weiterer Bericht derselben Studie, verfügbar ab ihrem
+% eigenen Datum.
+eine Studie S hat neuere Berichte nach einem Veröffentlichungsdatum P mit Stand einem Prüfdatum R
+    wenn ein Bericht X meldet einen Befund F für S am einem späteren Datum L
+    und L nach P liegt
+    und L vor oder auf R liegt.
+
+ein Bericht X liefert einen Befund F für eine Studie S mit Stand einem Prüfdatum R
+    wenn R als Prüfdatum gilt
+    und X meldet F für S am einem Veröffentlichungsdatum P
+    und P vor oder auf R liegt
+    und es ist nicht der Fall, dass
+        S hat neuere Berichte nach P mit Stand R.
+
+% Gezählt werden die Studien mit ihrem gewählten Bericht. Der ursprüngliche
+% und der korrigierte Bericht der Replikation tragen bei jeder Prüfung einen
+% einzigen Befund bei.
+die Studienzahl mit Befund einem Befund F mit Stand einem Datum D ist eine Zahl N
+    wenn D als Prüfdatum gilt
+    und F ist in [Abkühlung, unklarer-Effekt]
+    und N ist die Anzahl von jeder Studie S so dass
+        ein Bericht X liefert F für S mit Stand D.
+
+% Diese Bezeichnungen fassen die Berichte nach der Prüfpraxis dieses
+% Beispiels zusammen. Die beiden Studien sind unabhängig und zählen gleich.
+mit Stand D hat die Hypothese die Bewertung keine-Befunde
+    wenn die Studienzahl mit Befund Abkühlung mit Stand D ist 0
+    und die Studienzahl mit Befund unklarer-Effekt mit Stand D ist 0.
+
+mit Stand D hat die Hypothese die Bewertung unschlüssige-Befunde
+    wenn die Studienzahl mit Befund Abkühlung mit Stand D ist 0
+    und die Studienzahl mit Befund unklarer-Effekt mit Stand D ist U
+    und U > 0.
+
+mit Stand D hat die Hypothese die Bewertung vorläufige-Stützung
+    wenn die Studienzahl mit Befund Abkühlung mit Stand D ist 1
+    und die Studienzahl mit Befund unklarer-Effekt mit Stand D ist 0.
+
+mit Stand D hat die Hypothese die Bewertung gemischte-Befunde
+    wenn die Studienzahl mit Befund Abkühlung mit Stand D ist C
+    und die Studienzahl mit Befund unklarer-Effekt mit Stand D ist U
+    und C > 0
+    und U > 0.
+
+mit Stand D hat die Hypothese die Bewertung replizierte-Stützung
+    wenn die Studienzahl mit Befund Abkühlung mit Stand D ist C
+    und die Studienzahl mit Befund unklarer-Effekt mit Stand D ist 0
+    und C >= 2.
+
+szenario Publikationsverlauf ist:
+    2026-01-31 gilt als Prüfdatum.
+    2026-02-10 gilt als Prüfdatum.
+    2026-03-10 gilt als Prüfdatum.
+    2026-04-10 gilt als Prüfdatum.
+
+    Pilotbericht meldet Abkühlung für Dachpilot am 2026-02-10.
+    Replikationsbericht meldet unklarer-Effekt für Dachreplikation am 2026-03-10.
+    Korrekturbericht meldet Abkühlung für Dachreplikation am 2026-04-10.
+
+    Bewertungen erwartet die Antworten [
+        "mit Stand 2026-01-31 hat die Hypothese die Bewertung keine-Befunde",
+        "mit Stand 2026-02-10 hat die Hypothese die Bewertung vorläufige-Stützung",
+        "mit Stand 2026-03-10 hat die Hypothese die Bewertung gemischte-Befunde",
+        "mit Stand 2026-04-10 hat die Hypothese die Bewertung replizierte-Stützung"].
+    Berichte erwartet die Antworten [
+        "Pilotbericht liefert Abkühlung für Dachpilot mit Stand 2026-02-10",
+        "Pilotbericht liefert Abkühlung für Dachpilot mit Stand 2026-03-10",
+        "Replikationsbericht liefert unklarer-Effekt für Dachreplikation mit Stand 2026-03-10",
+        "Pilotbericht liefert Abkühlung für Dachpilot mit Stand 2026-04-10",
+        "Korrekturbericht liefert Abkühlung für Dachreplikation mit Stand 2026-04-10"].
+
+abfrage Bewertungen ist:
+    mit Stand welchem Datum hat die Hypothese die Bewertung welche Bewertung.
+
+abfrage Berichte ist:
+    welcher Bericht liefert welchen Befund für welche Studie mit Stand welchem Datum.

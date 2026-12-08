@@ -1,0 +1,208 @@
+% En nettbutikk avgjør sju angringer av fjernsalgsavtaler etter EUs
+% forbrukerrettighetsdirektiv. Angrefristen på 14 dager begynner ved
+% levering for varer og når avtalen inngås for en tjeneste (artikkel 9).
+% Opplyste butikken forbrukeren for sent om retten, slutter fristen 14 dager
+% etter den opplysningen (artikkel 10 nr. 2). Varer laget etter
+% forbrukerens spesifikasjoner, åpnede hygienevarer og en fullt utført
+% tjeneste er utelukket (artikkel 16). En gyldig angring tilbakebetales fullt
+% ut innen 14 dager, og butikken kan holde tilbake tilbakebetalingen for
+% varer som ennå ikke er sendt tilbake (artikkel 13).
+% Tre angringer er gyldige, én er for sen og tre er utelukket;
+% tilbakebetalingen for kaffemaskinen kan holdes tilbake.
+% Viser datoregning med "er 14 dager etter", alternative regler for når en
+% frist begynner og slutter, utelukkelser som artikler, en sum av beløp og
+% en negasjon over en åpen dato.
+% Hver sen opplysning i scenarioet kommer innenfor de tolv månedene i
+% artikkel 10 nr. 2; programmet modellerer ikke tolvmånedersgrensen i
+% artikkel 10 nr. 1.
+% Kilde https://eur-lex.europa.eu/eli/dir/2011/83/oj (artikkel 9, 10, 13 og 16)
+
+målspråket er: prolog.
+
+malene er:
+    *en forbruker* inngikk *en avtale* den *en dato*.
+    *en avtale* regnes som kjøpsavtale.
+    *en avtale* regnes som tjenesteavtale.
+    varene i *en avtale* ble levert den *en dato*.
+    selgeren opplyste om angreretten for *en avtale* den *en dato*.
+    *en avtale* krevde *et beløp* for *en post*.
+    varene i *en avtale* var laget etter forbrukerens spesifikasjoner.
+    varene i *en avtale* var forseglet av hensyn til helsevern.
+    forseglingen av varene i *en avtale* ble brutt etter leveringen.
+    tjenesten i *en avtale* var fullt utført.
+    forbrukeren erkjente tap av angreretten for *en avtale*.
+    forbrukeren angret *en avtale* den *en dato*.
+    forbrukeren sendte varene i *en avtale* tilbake den *en dato*.
+    angrefristen for *en avtale* begynner den *en dato*.
+    angrefristen for *en avtale* slutter den *en dato*.
+    angreretten for *en avtale* er utelukket ved *en artikkel*.
+    angringen av *en avtale* er gyldig.
+    angringen av *en avtale* er for sen.
+    selgeren skal tilbakebetale *et beløp* for *en avtale* senest den *en dato*.
+    selgeren kan holde tilbake tilbakebetalingen for *en avtale*.
+
+kunnskapsbasen forbrukerrettigheter inneholder:
+
+% Artikkel 9 nr. 2 bokstav b: for varer begynner fristen når forbrukeren får
+% varene i fysisk besittelse.
+angrefristen for en avtale C begynner den en dato D
+    hvis C regnes som kjøpsavtale
+    og varene i C ble levert den D.
+
+% Artikkel 9 nr. 2 bokstav a: for en tjeneste begynner den når avtalen
+% inngås.
+angrefristen for en avtale C begynner den en dato D
+    hvis C regnes som tjenesteavtale
+    og en person K inngikk C den D.
+
+% Artikkel 9 nr. 1: fristen løper 14 dager etter sin første dag, når
+% forbrukeren kjente retten fra starten.
+angrefristen for en avtale C slutter den en dato E
+    hvis angrefristen for C begynner den en første dato B
+    og selgeren opplyste om angreretten for C den en annen dato I
+    og I er på eller før B
+    og E er 14 dager etter B
+    og det er ikke slik at angreretten for C er utelukket ved en artikkel A.
+
+% Artikkel 10 nr. 2: en sen opplysning lar de 14 dagene løpe på nytt fra sin
+% egen dato.
+angrefristen for en avtale C slutter den en dato E
+    hvis angrefristen for C begynner den en første dato B
+    og selgeren opplyste om angreretten for C den en annen dato I
+    og I er etter B
+    og E er 14 dager etter I
+    og det er ikke slik at angreretten for C er utelukket ved en artikkel A.
+
+% Artikkel 16 bokstav a, slik den er endret ved direktiv (EU) 2019/2161: en
+% tjeneste som er fullt utført etter at forbrukeren har erkjent å miste
+% retten.
+angreretten for en avtale C er utelukket ved "artikkel 16(a)"
+    hvis tjenesten i C var fullt utført
+    og forbrukeren erkjente tap av angreretten for C.
+
+% Artikkel 16 bokstav c: varer laget etter forbrukerens spesifikasjoner.
+angreretten for en avtale C er utelukket ved "artikkel 16(c)"
+    hvis varene i C var laget etter forbrukerens spesifikasjoner.
+
+% Artikkel 16 bokstav e: forseglede varer som av hensyn til helsevern ikke
+% egner seg for retur, åpnet etter levering.
+angreretten for en avtale C er utelukket ved "artikkel 16(e)"
+    hvis varene i C var forseglet av hensyn til helsevern
+    og forseglingen av varene i C ble brutt etter leveringen.
+
+% Artikkel 11 nr. 2: det er nok å sende angringen før fristen går ut.
+angringen av en avtale C er gyldig
+    hvis forbrukeren angret C den en dato D
+    og angrefristen for C slutter den en annen dato E
+    og D er på eller før E.
+
+angringen av en avtale C er for sen
+    hvis forbrukeren angret C den en dato D
+    og angrefristen for C slutter den en annen dato E
+    og D er etter E.
+
+% Artikkel 13 nr. 1: alle betalinger, levering medregnet, innen 14 dager.
+selgeren skal tilbakebetale et beløp S for en avtale C senest den en dato T
+    hvis angringen av C er gyldig
+    og forbrukeren angret C den en første dato D
+    og T er 14 dager etter D
+    og S er summen av hvert beløp X slik at
+        C krevde X for en post P.
+
+% Artikkel 13 nr. 3: for varer kan tilbakebetalingen vente til de er sendt
+% tilbake.
+selgeren kan holde tilbake tilbakebetalingen for en avtale C
+    hvis angringen av C er gyldig
+    og C regnes som kjøpsavtale
+    og det er ikke slik at
+        forbrukeren sendte varene i C tilbake den en dato T.
+
+scenario nettbutikk er:
+    Ana inngikk hodetelefonordre den 2026-03-01.
+    hodetelefonordre regnes som kjøpsavtale.
+    selgeren opplyste om angreretten for hodetelefonordre den 2026-03-01.
+    varene i hodetelefonordre ble levert den 2026-03-04.
+    hodetelefonordre krevde 120 for varer.
+    hodetelefonordre krevde 5 for levering.
+    forbrukeren angret hodetelefonordre den 2026-03-15.
+    forbrukeren sendte varene i hodetelefonordre tilbake den 2026-03-16.
+
+    Ben inngikk jakkeordre den 2026-03-01.
+    jakkeordre regnes som kjøpsavtale.
+    selgeren opplyste om angreretten for jakkeordre den 2026-03-01.
+    varene i jakkeordre ble levert den 2026-03-04.
+    jakkeordre krevde 80 for varer.
+    forbrukeren angret jakkeordre den 2026-03-20.
+
+    Cleo inngikk gravert-ring-ordre den 2026-03-02.
+    gravert-ring-ordre regnes som kjøpsavtale.
+    selgeren opplyste om angreretten for gravert-ring-ordre den 2026-03-02.
+    varene i gravert-ring-ordre ble levert den 2026-03-05.
+    varene i gravert-ring-ordre var laget etter forbrukerens spesifikasjoner.
+    gravert-ring-ordre krevde 150 for varer.
+    forbrukeren angret gravert-ring-ordre den 2026-03-06.
+
+    Dirk inngikk ansiktskremordre den 2026-03-02.
+    ansiktskremordre regnes som kjøpsavtale.
+    selgeren opplyste om angreretten for ansiktskremordre den 2026-03-02.
+    varene i ansiktskremordre ble levert den 2026-03-05.
+    varene i ansiktskremordre var forseglet av hensyn til helsevern.
+    forseglingen av varene i ansiktskremordre ble brutt etter leveringen.
+    ansiktskremordre krevde 30 for varer.
+    forbrukeren angret ansiktskremordre den 2026-03-09.
+
+    Eva inngikk kaffemaskinordre den 2026-03-01.
+    kaffemaskinordre regnes som kjøpsavtale.
+    varene i kaffemaskinordre ble levert den 2026-03-04.
+    selgeren opplyste om angreretten for kaffemaskinordre den 2026-04-10.
+    kaffemaskinordre krevde 200 for varer.
+    kaffemaskinordre krevde 10 for levering.
+    forbrukeren angret kaffemaskinordre den 2026-04-20.
+
+    Finn inngikk språkkursordre den 2026-03-02.
+    språkkursordre regnes som tjenesteavtale.
+    selgeren opplyste om angreretten for språkkursordre den 2026-03-02.
+    språkkursordre krevde 300 for kursavgift.
+    forbrukeren angret språkkursordre den 2026-03-10.
+
+    Gert inngikk kjelereparasjon den 2026-03-02.
+    kjelereparasjon regnes som tjenesteavtale.
+    selgeren opplyste om angreretten for kjelereparasjon den 2026-03-02.
+    tjenesten i kjelereparasjon var fullt utført.
+    forbrukeren erkjente tap av angreretten for kjelereparasjon.
+    kjelereparasjon krevde 90 for arbeid.
+    forbrukeren angret kjelereparasjon den 2026-03-05.
+
+    frister forventer svarene ["angrefristen for hodetelefonordre slutter den 2026-03-18",
+        "angrefristen for jakkeordre slutter den 2026-03-18",
+        "angrefristen for kaffemaskinordre slutter den 2026-04-24",
+        "angrefristen for språkkursordre slutter den 2026-03-16"].
+    utelukkede forventer svarene ["angreretten for gravert-ring-ordre er utelukket ved artikkel 16(c)",
+        "angreretten for ansiktskremordre er utelukket ved artikkel 16(e)",
+        "angreretten for kjelereparasjon er utelukket ved artikkel 16(a)"].
+    gyldige forventer svarene ["angringen av hodetelefonordre er gyldig",
+        "angringen av kaffemaskinordre er gyldig",
+        "angringen av språkkursordre er gyldig"].
+    for-sene forventer svarene ["angringen av jakkeordre er for sen"].
+    tilbakebetalinger forventer svarene ["selgeren skal tilbakebetale 125 for hodetelefonordre senest den 2026-03-29",
+        "selgeren skal tilbakebetale 210 for kaffemaskinordre senest den 2026-05-04",
+        "selgeren skal tilbakebetale 300 for språkkursordre senest den 2026-03-24"].
+    tilbakeholdte forventer svarene ["selgeren kan holde tilbake tilbakebetalingen for kaffemaskinordre"].
+
+spørring frister er:
+    angrefristen for hvilken avtale slutter den hvilken dato.
+
+spørring utelukkede er:
+    angreretten for hvilken avtale er utelukket ved hvilken artikkel.
+
+spørring gyldige er:
+    angringen av hvilken avtale er gyldig.
+
+spørring for-sene er:
+    angringen av hvilken avtale er for sen.
+
+spørring tilbakebetalinger er:
+    selgeren skal tilbakebetale hvilket beløp for hvilken avtale senest den hvilken dato.
+
+spørring tilbakeholdte er:
+    selgeren kan holde tilbake tilbakebetalingen for hvilken avtale.

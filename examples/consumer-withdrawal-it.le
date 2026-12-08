@@ -1,0 +1,211 @@
+% Un negozio online decide su sette recessi da contratti a distanza secondo
+% la direttiva UE sui diritti dei consumatori. Il periodo di recesso di 14
+% giorni inizia alla consegna per i beni e alla conclusione del contratto
+% per un servizio (articolo 9). Se il negozio ha informato tardi il
+% consumatore del diritto, il periodo termina 14 giorni dopo tale
+% informazione (articolo 10, paragrafo 2). I beni personalizzati, i beni
+% igienici aperti e un servizio interamente prestato sono esclusi (articolo
+% 16). Un recesso valido è rimborsato per intero entro 14 giorni, e il
+% negozio può trattenere il rimborso per beni non ancora restituiti
+% (articolo 13).
+% Tre recessi sono validi, uno è tardivo e tre sono esclusi; il rimborso
+% della macchina da caffè può essere trattenuto.
+% Mostra il calcolo delle date con "è 14 giorni dopo", regole alternative
+% per l'inizio e la fine di un periodo, esclusioni come articoli, una somma
+% di importi e una negazione su una data aperta.
+% Ogni informazione tardiva dello scenario arriva entro i dodici mesi
+% dell'articolo 10, paragrafo 2; il programma non modella il limite di
+% dodici mesi dell'articolo 10, paragrafo 1.
+% Fonte https://eur-lex.europa.eu/eli/dir/2011/83/oj (articoli 9, 10, 13 e 16)
+
+il linguaggio obiettivo è: prolog.
+
+i modelli sono:
+    *un consumatore* ha concluso *un contratto* in data *una data*.
+    *un contratto* rientra tra i contratti di vendita.
+    *un contratto* rientra tra i contratti di servizi.
+    i beni di *un contratto* sono stati consegnati in data *una data*.
+    il professionista ha informato del diritto di recesso da *un contratto* in data *una data*.
+    *un contratto* ha addebitato *un importo* per *una voce*.
+    i beni di *un contratto* sono stati personalizzati per il consumatore.
+    i beni di *un contratto* erano sigillati per motivi di protezione della salute.
+    i beni di *un contratto* sono stati aperti dopo la consegna.
+    il servizio di *un contratto* è stato interamente prestato.
+    il consumatore ha riconosciuto la perdita del diritto di recesso da *un contratto*.
+    il consumatore ha receduto da *un contratto* in data *una data*.
+    il consumatore ha restituito i beni di *un contratto* in data *una data*.
+    il periodo di recesso di *un contratto* inizia in data *una data*.
+    il periodo di recesso di *un contratto* termina in data *una data*.
+    il diritto di recesso da *un contratto* è escluso da *un articolo*.
+    il recesso da *un contratto* è valido.
+    il recesso da *un contratto* è tardivo.
+    il professionista deve rimborsare *un importo* per *un contratto* entro *una data*.
+    il professionista può trattenere il rimborso per *un contratto*.
+
+la base di conoscenza diritti dei consumatori include:
+
+% Articolo 9, paragrafo 2, lettera b): per i beni, il periodo inizia quando
+% il consumatore acquisisce il possesso fisico dei beni.
+il periodo di recesso di un contratto C inizia in data una data D
+    se C rientra tra i contratti di vendita
+    e i beni di C sono stati consegnati in data D.
+
+% Articolo 9, paragrafo 2, lettera a): per un servizio, inizia alla
+% conclusione del contratto.
+il periodo di recesso di un contratto C inizia in data una data D
+    se C rientra tra i contratti di servizi
+    e una persona K ha concluso C in data D.
+
+% Articolo 9, paragrafo 1: il periodo scade 14 giorni dopo il primo giorno,
+% quando il consumatore conosceva il diritto fin dall'inizio.
+il periodo di recesso di un contratto C termina in data una data E
+    se il periodo di recesso di C inizia in data una prima data B
+    e il professionista ha informato del diritto di recesso da C in data una seconda data I
+    e I è anteriore o uguale a B
+    e E è 14 giorni dopo B
+    e non è il caso che il diritto di recesso da C è escluso da un articolo A.
+
+% Articolo 10, paragrafo 2: un'informazione tardiva fa decorrere di nuovo i
+% 14 giorni dalla propria data.
+il periodo di recesso di un contratto C termina in data una data E
+    se il periodo di recesso di C inizia in data una prima data B
+    e il professionista ha informato del diritto di recesso da C in data una seconda data I
+    e I è posteriore a B
+    e E è 14 giorni dopo I
+    e non è il caso che il diritto di recesso da C è escluso da un articolo A.
+
+% Articolo 16, lettera a), come modificato dalla direttiva (UE) 2019/2161: un
+% servizio interamente prestato dopo che il consumatore ha riconosciuto di
+% perdere il diritto.
+il diritto di recesso da un contratto C è escluso da "articolo 16(a)"
+    se il servizio di C è stato interamente prestato
+    e il consumatore ha riconosciuto la perdita del diritto di recesso da C.
+
+% Articolo 16, lettera c): beni confezionati su misura del consumatore.
+il diritto di recesso da un contratto C è escluso da "articolo 16(c)"
+    se i beni di C sono stati personalizzati per il consumatore.
+
+% Articolo 16, lettera e): beni sigillati che non si prestano a essere
+% restituiti per motivi igienici, aperti dopo la consegna.
+il diritto di recesso da un contratto C è escluso da "articolo 16(e)"
+    se i beni di C erano sigillati per motivi di protezione della salute
+    e i beni di C sono stati aperti dopo la consegna.
+
+% Articolo 11, paragrafo 2: basta inviare il recesso prima della scadenza
+% del periodo.
+il recesso da un contratto C è valido
+    se il consumatore ha receduto da C in data una data D
+    e il periodo di recesso di C termina in data una seconda data E
+    e D è anteriore o uguale a E.
+
+il recesso da un contratto C è tardivo
+    se il consumatore ha receduto da C in data una data D
+    e il periodo di recesso di C termina in data una seconda data E
+    e D è posteriore a E.
+
+% Articolo 13, paragrafo 1: tutti i pagamenti, consegna compresa, entro 14
+% giorni.
+il professionista deve rimborsare un importo S per un contratto C entro una data T
+    se il recesso da C è valido
+    e il consumatore ha receduto da C in data una prima data D
+    e T è 14 giorni dopo D
+    e S è la somma di ogni importo X tale che
+        C ha addebitato X per una voce P.
+
+% Articolo 13, paragrafo 3: per i beni, il rimborso può attendere la loro
+% restituzione.
+il professionista può trattenere il rimborso per un contratto C
+    se il recesso da C è valido
+    e C rientra tra i contratti di vendita
+    e non è il caso che
+        il consumatore ha restituito i beni di C in data una data T.
+
+scenario negozio online è:
+    Ana ha concluso ordine-cuffie in data 2026-03-01.
+    ordine-cuffie rientra tra i contratti di vendita.
+    il professionista ha informato del diritto di recesso da ordine-cuffie in data 2026-03-01.
+    i beni di ordine-cuffie sono stati consegnati in data 2026-03-04.
+    ordine-cuffie ha addebitato 120 per beni.
+    ordine-cuffie ha addebitato 5 per consegna.
+    il consumatore ha receduto da ordine-cuffie in data 2026-03-15.
+    il consumatore ha restituito i beni di ordine-cuffie in data 2026-03-16.
+
+    Ben ha concluso ordine-giacca in data 2026-03-01.
+    ordine-giacca rientra tra i contratti di vendita.
+    il professionista ha informato del diritto di recesso da ordine-giacca in data 2026-03-01.
+    i beni di ordine-giacca sono stati consegnati in data 2026-03-04.
+    ordine-giacca ha addebitato 80 per beni.
+    il consumatore ha receduto da ordine-giacca in data 2026-03-20.
+
+    Cleo ha concluso ordine-anello-inciso in data 2026-03-02.
+    ordine-anello-inciso rientra tra i contratti di vendita.
+    il professionista ha informato del diritto di recesso da ordine-anello-inciso in data 2026-03-02.
+    i beni di ordine-anello-inciso sono stati consegnati in data 2026-03-05.
+    i beni di ordine-anello-inciso sono stati personalizzati per il consumatore.
+    ordine-anello-inciso ha addebitato 150 per beni.
+    il consumatore ha receduto da ordine-anello-inciso in data 2026-03-06.
+
+    Dirk ha concluso ordine-crema-viso in data 2026-03-02.
+    ordine-crema-viso rientra tra i contratti di vendita.
+    il professionista ha informato del diritto di recesso da ordine-crema-viso in data 2026-03-02.
+    i beni di ordine-crema-viso sono stati consegnati in data 2026-03-05.
+    i beni di ordine-crema-viso erano sigillati per motivi di protezione della salute.
+    i beni di ordine-crema-viso sono stati aperti dopo la consegna.
+    ordine-crema-viso ha addebitato 30 per beni.
+    il consumatore ha receduto da ordine-crema-viso in data 2026-03-09.
+
+    Eva ha concluso ordine-macchina-caffè in data 2026-03-01.
+    ordine-macchina-caffè rientra tra i contratti di vendita.
+    i beni di ordine-macchina-caffè sono stati consegnati in data 2026-03-04.
+    il professionista ha informato del diritto di recesso da ordine-macchina-caffè in data 2026-04-10.
+    ordine-macchina-caffè ha addebitato 200 per beni.
+    ordine-macchina-caffè ha addebitato 10 per consegna.
+    il consumatore ha receduto da ordine-macchina-caffè in data 2026-04-20.
+
+    Finn ha concluso ordine-corso-di-lingua in data 2026-03-02.
+    ordine-corso-di-lingua rientra tra i contratti di servizi.
+    il professionista ha informato del diritto di recesso da ordine-corso-di-lingua in data 2026-03-02.
+    ordine-corso-di-lingua ha addebitato 300 per retta.
+    il consumatore ha receduto da ordine-corso-di-lingua in data 2026-03-10.
+
+    Gert ha concluso riparazione-caldaia in data 2026-03-02.
+    riparazione-caldaia rientra tra i contratti di servizi.
+    il professionista ha informato del diritto di recesso da riparazione-caldaia in data 2026-03-02.
+    il servizio di riparazione-caldaia è stato interamente prestato.
+    il consumatore ha riconosciuto la perdita del diritto di recesso da riparazione-caldaia.
+    riparazione-caldaia ha addebitato 90 per manodopera.
+    il consumatore ha receduto da riparazione-caldaia in data 2026-03-05.
+
+    periodi attende risposte ["il periodo di recesso di ordine-cuffie termina in data 2026-03-18",
+        "il periodo di recesso di ordine-giacca termina in data 2026-03-18",
+        "il periodo di recesso di ordine-macchina-caffè termina in data 2026-04-24",
+        "il periodo di recesso di ordine-corso-di-lingua termina in data 2026-03-16"].
+    esclusi attende risposte ["il diritto di recesso da ordine-anello-inciso è escluso da articolo 16(c)",
+        "il diritto di recesso da ordine-crema-viso è escluso da articolo 16(e)",
+        "il diritto di recesso da riparazione-caldaia è escluso da articolo 16(a)"].
+    validi attende risposte ["il recesso da ordine-cuffie è valido",
+        "il recesso da ordine-macchina-caffè è valido",
+        "il recesso da ordine-corso-di-lingua è valido"].
+    tardivi attende risposte ["il recesso da ordine-giacca è tardivo"].
+    rimborsi attende risposte ["il professionista deve rimborsare 125 per ordine-cuffie entro 2026-03-29",
+        "il professionista deve rimborsare 210 per ordine-macchina-caffè entro 2026-05-04",
+        "il professionista deve rimborsare 300 per ordine-corso-di-lingua entro 2026-03-24"].
+    trattenuti attende risposte ["il professionista può trattenere il rimborso per ordine-macchina-caffè"].
+
+interrogazione periodi è:
+    il periodo di recesso di quale contratto termina in data quale data.
+
+interrogazione esclusi è:
+    il diritto di recesso da quale contratto è escluso da quale articolo.
+
+interrogazione validi è:
+    il recesso da quale contratto è valido.
+
+interrogazione tardivi è:
+    il recesso da quale contratto è tardivo.
+
+interrogazione rimborsi è:
+    il professionista deve rimborsare quale importo per quale contratto entro quale data.
+
+interrogazione trattenuti è:
+    il professionista può trattenere il rimborso per quale contratto.

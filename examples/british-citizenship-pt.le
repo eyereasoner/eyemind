@@ -1,0 +1,79 @@
+% Secção 1 da British Nationality Act 1981, segundo o programa lógico de
+% Sergot, Sadri, Kowalski, Kriwaczek, Hammond e Cory (1986). Anna, nascida no
+% Reino Unido depois da entrada em vigor, filha de um pai residente, tem a
+% cidadania britânica, e o filho Ben também, através dela. Hugo nasceu antes
+% da entrada em vigor, Dara antes de o pai se fixar e Jo no estrangeiro;
+% nenhum deles tem a cidadania pela secção 1.
+% A criança exposta Eve tem a cidadania; para Finn foi provado o contrário.
+% Mostra modelos, alternativas agrupadas por indentação, "não é o caso que",
+% comparações de datas, um cenário e as respostas esperadas.
+
+a linguagem alvo é: prolog.
+
+os modelos são:
+    *uma pessoa* tem a cidadania britânica.
+    *uma pessoa* é progenitor qualificado de *uma pessoa*.
+    *uma pessoa* é progenitor de *uma pessoa*.
+    *uma pessoa* nasceu em *um lugar* na data *uma data*.
+    *uma pessoa* consta como exposto encontrado em *um lugar* na data *uma data*.
+    *uma pessoa* reside legalmente no Reino Unido desde *uma data*.
+    *uma data* cai no período de vigência da lei.
+    foi provado o contrário para *uma pessoa*.
+
+a base de conhecimento lei da nacionalidade britânica inclui:
+
+% Secção 1(1): nascido no Reino Unido depois da entrada em vigor, de um
+% progenitor que era então cidadão britânico ou residente no Reino Unido.
+uma pessoa P tem a cidadania britânica
+    se P nasceu em Reino-Unido na data uma data D
+    e D cai no período de vigência da lei
+    e uma pessoa O é progenitor qualificado de P.
+
+% Secção 1(2): encontrado abandonado no Reino Unido como recém-nascido depois
+% da entrada em vigor, salvo prova em contrário.
+uma pessoa P tem a cidadania britânica
+    se P consta como exposto encontrado em Reino-Unido na data uma data D
+    e D cai no período de vigência da lei
+    e não é o caso que foi provado o contrário para P.
+
+% As linhas mais profundas ligam mais fortemente: um progenitor qualifica-se
+% como cidadão, ou como residente na data do nascimento ou antes dela.
+uma pessoa O é progenitor qualificado de uma pessoa K
+    se O é progenitor de K
+    e O tem a cidadania britânica
+        ou K nasceu em um lugar L na data uma data D
+            e O reside legalmente no Reino Unido desde uma data S
+            e S é anterior ou igual a D.
+
+% A lei entrou em vigor em 1 de janeiro de 1983.
+uma data D cai no período de vigência da lei
+    se D é posterior ou igual a 1983-01-01.
+
+% Gwen é cidadã ao abrigo de legislação anterior, que este programa não modela.
+cenário famílias é:
+    Farid é progenitor de Anna.
+    Farid reside legalmente no Reino Unido desde 1975-03-01.
+    Anna nasceu em Reino-Unido na data 1990-05-12.
+    Anna é progenitor de Ben.
+    Ben nasceu em Reino-Unido na data 2015-08-20.
+    Anna é progenitor de Jo.
+    Jo nasceu em França na data 2017-02-03.
+    Gwen tem a cidadania britânica.
+    Gwen é progenitor de Hugo.
+    Hugo nasceu em Reino-Unido na data 1980-01-01.
+    Ivan é progenitor de Dara.
+    Ivan reside legalmente no Reino Unido desde 2005-01-01.
+    Dara nasceu em Reino-Unido na data 2001-03-04.
+    Eve consta como exposto encontrado em Reino-Unido na data 2020-06-01.
+    Finn consta como exposto encontrado em Reino-Unido na data 2018-01-01.
+    foi provado o contrário para Finn.
+    cidadãos espera respostas ["Anna tem a cidadania britânica", "Ben tem a cidadania britânica",
+        "Eve tem a cidadania britânica", "Gwen tem a cidadania britânica"].
+    progenitores espera respostas ["Farid é progenitor qualificado de Anna", "Anna é progenitor qualificado de Ben",
+        "Anna é progenitor qualificado de Jo", "Gwen é progenitor qualificado de Hugo"].
+
+consulta cidadãos é:
+    qual pessoa tem a cidadania britânica.
+
+consulta progenitores é:
+    qual pessoa é progenitor qualificado de qual outra pessoa.

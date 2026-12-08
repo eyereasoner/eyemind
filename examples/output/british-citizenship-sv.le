@@ -1,0 +1,11 @@
+% fråga medborgare i scenariot familjer
+Eve är brittisk medborgare.
+Gwen är brittisk medborgare.
+Anna är brittisk medborgare.
+Ben är brittisk medborgare.
+
+% fråga föräldrar i scenariot familjer
+Farid är kvalificerande förälder till Anna.
+Gwen är kvalificerande förälder till Hugo.
+Anna är kvalificerande förälder till Ben.
+Anna är kvalificerande förälder till Jo.

@@ -1,0 +1,205 @@
+% Sklep internetowy rozstrzyga o siedmiu odstąpieniach od umów zawartych na
+% odległość zgodnie z unijną dyrektywą w sprawie praw konsumentów. Termin
+% odstąpienia wynoszący 14 dni zaczyna się od dostarczenia towarów albo od
+% zawarcia umowy o usługę (art. 9). Jeżeli sklep poinformował konsumenta o
+% prawie z opóźnieniem, termin kończy się 14 dni po tej informacji (art. 10
+% ust. 2). Towary wykonane według specyfikacji konsumenta, rozpieczętowane
+% towary higieniczne i w pełni wykonana usługa są wyłączone (art. 16).
+% Skuteczne odstąpienie jest w całości zwracane w ciągu 14 dni, a sklep może
+% wstrzymać zwrot za towary, których jeszcze nie odesłano (art. 13).
+% Trzy odstąpienia są skuteczne, jedno jest spóźnione, a trzy są wyłączone;
+% zwrot za ekspres do kawy może zostać wstrzymany.
+% Pokazuje rachunek dat z "przypada 14 dni po", alternatywne reguły
+% początku i końca terminu, wyłączenia jako artykuły, sumę kwot i negację
+% nad otwartą datą.
+% Każda spóźniona informacja w scenariuszu mieści się w dwunastu miesiącach
+% z art. 10 ust. 2; program nie modeluje dwunastomiesięcznego limitu z art.
+% 10 ust. 1.
+% Źródło https://eur-lex.europa.eu/eli/dir/2011/83/oj (art. 9, 10, 13 i 16)
+
+językiem docelowym jest: prolog.
+
+szablony są:
+    *pewien konsument* zawiera *pewna umowa* w dniu *pewna data*.
+    *pewna umowa* kwalifikuje się jako sprzedaż.
+    *pewna umowa* kwalifikuje się jako usługa.
+    towary z *pewna umowa* dostarczono w dniu *pewna data*.
+    przedsiębiorca poinformował o prawie odstąpienia od *pewna umowa* w dniu *pewna data*.
+    *pewna umowa* nalicza *pewna kwota* za *pewna pozycja*.
+    towary z *pewna umowa* wykonano według specyfikacji nabywcy.
+    towary z *pewna umowa* zapieczętowano ze względu na ochronę zdrowia.
+    towary z *pewna umowa* rozpieczętowano po dostarczeniu.
+    usługę z *pewna umowa* w pełni wykonano.
+    nabywca potwierdził utratę prawa odstąpienia od *pewna umowa*.
+    nabywca odstąpił od *pewna umowa* w dniu *pewna data*.
+    nabywca odesłał towary z *pewna umowa* w dniu *pewna data*.
+    termin odstąpienia od *pewna umowa* zaczyna się w dniu *pewna data*.
+    termin odstąpienia od *pewna umowa* kończy się w dniu *pewna data*.
+    prawo odstąpienia od *pewna umowa* jest wyłączone przez *pewien artykuł*.
+    odstąpienie od *pewna umowa* jest skuteczne.
+    odstąpienie od *pewna umowa* jest spóźnione.
+    przedsiębiorca musi zwrócić *pewna kwota* za *pewna umowa* najpóźniej w dniu *pewna data*.
+    przedsiębiorca może wstrzymać zwrot za *pewna umowa*.
+
+baza wiedzy prawa konsumenta zawiera:
+
+% Art. 9 ust. 2 lit. b: dla towarów termin zaczyna się, gdy konsument wchodzi
+% w ich fizyczne posiadanie.
+termin odstąpienia od pewna umowa C zaczyna się w dniu pewna data D
+    jeżeli C kwalifikuje się jako sprzedaż
+    i towary z C dostarczono w dniu D.
+
+% Art. 9 ust. 2 lit. a: dla usługi zaczyna się od zawarcia umowy.
+termin odstąpienia od pewna umowa C zaczyna się w dniu pewna data D
+    jeżeli C kwalifikuje się jako usługa
+    i pewna osoba K zawiera C w dniu D.
+
+% Art. 9 ust. 1: termin biegnie 14 dni po pierwszym dniu, gdy konsument
+% znał prawo od początku.
+termin odstąpienia od pewna umowa C kończy się w dniu pewna data E
+    jeżeli termin odstąpienia od C zaczyna się w dniu pewna pierwsza data B
+    i przedsiębiorca poinformował o prawie odstąpienia od C w dniu pewna druga data I
+    i I przypada nie później niż B
+    i E przypada 14 dni po B
+    i nie jest prawdą że prawo odstąpienia od C jest wyłączone przez pewien artykuł A.
+
+% Art. 10 ust. 2: spóźniona informacja uruchamia 14 dni na nowo od swojej
+% daty.
+termin odstąpienia od pewna umowa C kończy się w dniu pewna data E
+    jeżeli termin odstąpienia od C zaczyna się w dniu pewna pierwsza data B
+    i przedsiębiorca poinformował o prawie odstąpienia od C w dniu pewna druga data I
+    i I przypada po B
+    i E przypada 14 dni po I
+    i nie jest prawdą że prawo odstąpienia od C jest wyłączone przez pewien artykuł A.
+
+% Art. 16 lit. a w brzmieniu nadanym dyrektywą (UE) 2019/2161: usługa w pełni
+% wykonana po tym, jak konsument potwierdził utratę prawa.
+prawo odstąpienia od pewna umowa C jest wyłączone przez "artykuł 16(a)"
+    jeżeli usługę z C w pełni wykonano
+    i nabywca potwierdził utratę prawa odstąpienia od C.
+
+% Art. 16 lit. c: towary wykonane według specyfikacji konsumenta.
+prawo odstąpienia od pewna umowa C jest wyłączone przez "artykuł 16(c)"
+    jeżeli towary z C wykonano według specyfikacji nabywcy.
+
+% Art. 16 lit. e: zapieczętowane towary, których ze względu na ochronę
+% zdrowia nie można zwrócić, rozpieczętowane po dostarczeniu.
+prawo odstąpienia od pewna umowa C jest wyłączone przez "artykuł 16(e)"
+    jeżeli towary z C zapieczętowano ze względu na ochronę zdrowia
+    i towary z C rozpieczętowano po dostarczeniu.
+
+% Art. 11 ust. 2: wystarczy wysłać odstąpienie przed upływem terminu.
+odstąpienie od pewna umowa C jest skuteczne
+    jeżeli nabywca odstąpił od C w dniu pewna data D
+    i termin odstąpienia od C kończy się w dniu pewna druga data E
+    i D przypada nie później niż E.
+
+odstąpienie od pewna umowa C jest spóźnione
+    jeżeli nabywca odstąpił od C w dniu pewna data D
+    i termin odstąpienia od C kończy się w dniu pewna druga data E
+    i D przypada po E.
+
+% Art. 13 ust. 1: wszystkie płatności, łącznie z dostawą, w ciągu 14 dni.
+przedsiębiorca musi zwrócić pewna kwota S za pewna umowa C najpóźniej w dniu pewna data T
+    jeżeli odstąpienie od C jest skuteczne
+    i nabywca odstąpił od C w dniu pewna pierwsza data D
+    i T przypada 14 dni po D
+    i S jest sumą każdej kwoty X takiej że
+        C nalicza X za pewna pozycja P.
+
+% Art. 13 ust. 3: dla towarów zwrot może poczekać, aż zostaną odesłane.
+przedsiębiorca może wstrzymać zwrot za pewna umowa C
+    jeżeli odstąpienie od C jest skuteczne
+    i C kwalifikuje się jako sprzedaż
+    i nie jest prawdą że
+        nabywca odesłał towary z C w dniu pewna data T.
+
+scenariusz sklep-internetowy jest:
+    Ana zawiera zamówienie-słuchawek w dniu 2026-03-01.
+    zamówienie-słuchawek kwalifikuje się jako sprzedaż.
+    przedsiębiorca poinformował o prawie odstąpienia od zamówienie-słuchawek w dniu 2026-03-01.
+    towary z zamówienie-słuchawek dostarczono w dniu 2026-03-04.
+    zamówienie-słuchawek nalicza 120 za towary.
+    zamówienie-słuchawek nalicza 5 za dostawa.
+    nabywca odstąpił od zamówienie-słuchawek w dniu 2026-03-15.
+    nabywca odesłał towary z zamówienie-słuchawek w dniu 2026-03-16.
+
+    Ben zawiera zamówienie-kurtki w dniu 2026-03-01.
+    zamówienie-kurtki kwalifikuje się jako sprzedaż.
+    przedsiębiorca poinformował o prawie odstąpienia od zamówienie-kurtki w dniu 2026-03-01.
+    towary z zamówienie-kurtki dostarczono w dniu 2026-03-04.
+    zamówienie-kurtki nalicza 80 za towary.
+    nabywca odstąpił od zamówienie-kurtki w dniu 2026-03-20.
+
+    Cleo zawiera zamówienie-grawerowanego-pierścionka w dniu 2026-03-02.
+    zamówienie-grawerowanego-pierścionka kwalifikuje się jako sprzedaż.
+    przedsiębiorca poinformował o prawie odstąpienia od zamówienie-grawerowanego-pierścionka w dniu 2026-03-02.
+    towary z zamówienie-grawerowanego-pierścionka dostarczono w dniu 2026-03-05.
+    towary z zamówienie-grawerowanego-pierścionka wykonano według specyfikacji nabywcy.
+    zamówienie-grawerowanego-pierścionka nalicza 150 za towary.
+    nabywca odstąpił od zamówienie-grawerowanego-pierścionka w dniu 2026-03-06.
+
+    Dirk zawiera zamówienie-kremu-do-twarzy w dniu 2026-03-02.
+    zamówienie-kremu-do-twarzy kwalifikuje się jako sprzedaż.
+    przedsiębiorca poinformował o prawie odstąpienia od zamówienie-kremu-do-twarzy w dniu 2026-03-02.
+    towary z zamówienie-kremu-do-twarzy dostarczono w dniu 2026-03-05.
+    towary z zamówienie-kremu-do-twarzy zapieczętowano ze względu na ochronę zdrowia.
+    towary z zamówienie-kremu-do-twarzy rozpieczętowano po dostarczeniu.
+    zamówienie-kremu-do-twarzy nalicza 30 za towary.
+    nabywca odstąpił od zamówienie-kremu-do-twarzy w dniu 2026-03-09.
+
+    Ewa zawiera zamówienie-ekspresu-do-kawy w dniu 2026-03-01.
+    zamówienie-ekspresu-do-kawy kwalifikuje się jako sprzedaż.
+    towary z zamówienie-ekspresu-do-kawy dostarczono w dniu 2026-03-04.
+    przedsiębiorca poinformował o prawie odstąpienia od zamówienie-ekspresu-do-kawy w dniu 2026-04-10.
+    zamówienie-ekspresu-do-kawy nalicza 200 za towary.
+    zamówienie-ekspresu-do-kawy nalicza 10 za dostawa.
+    nabywca odstąpił od zamówienie-ekspresu-do-kawy w dniu 2026-04-20.
+
+    Finn zawiera zamówienie-kursu-językowego w dniu 2026-03-02.
+    zamówienie-kursu-językowego kwalifikuje się jako usługa.
+    przedsiębiorca poinformował o prawie odstąpienia od zamówienie-kursu-językowego w dniu 2026-03-02.
+    zamówienie-kursu-językowego nalicza 300 za czesne.
+    nabywca odstąpił od zamówienie-kursu-językowego w dniu 2026-03-10.
+
+    Gert zawiera naprawa-kotła w dniu 2026-03-02.
+    naprawa-kotła kwalifikuje się jako usługa.
+    przedsiębiorca poinformował o prawie odstąpienia od naprawa-kotła w dniu 2026-03-02.
+    usługę z naprawa-kotła w pełni wykonano.
+    nabywca potwierdził utratę prawa odstąpienia od naprawa-kotła.
+    naprawa-kotła nalicza 90 za robocizna.
+    nabywca odstąpił od naprawa-kotła w dniu 2026-03-05.
+
+    terminy oczekuje odpowiedzi ["termin odstąpienia od zamówienie-słuchawek kończy się w dniu 2026-03-18",
+        "termin odstąpienia od zamówienie-kurtki kończy się w dniu 2026-03-18",
+        "termin odstąpienia od zamówienie-ekspresu-do-kawy kończy się w dniu 2026-04-24",
+        "termin odstąpienia od zamówienie-kursu-językowego kończy się w dniu 2026-03-16"].
+    wyłączone oczekuje odpowiedzi ["prawo odstąpienia od zamówienie-grawerowanego-pierścionka jest wyłączone przez artykuł 16(c)",
+        "prawo odstąpienia od zamówienie-kremu-do-twarzy jest wyłączone przez artykuł 16(e)",
+        "prawo odstąpienia od naprawa-kotła jest wyłączone przez artykuł 16(a)"].
+    skuteczne oczekuje odpowiedzi ["odstąpienie od zamówienie-słuchawek jest skuteczne",
+        "odstąpienie od zamówienie-ekspresu-do-kawy jest skuteczne",
+        "odstąpienie od zamówienie-kursu-językowego jest skuteczne"].
+    spóźnione oczekuje odpowiedzi ["odstąpienie od zamówienie-kurtki jest spóźnione"].
+    zwroty oczekuje odpowiedzi ["przedsiębiorca musi zwrócić 125 za zamówienie-słuchawek najpóźniej w dniu 2026-03-29",
+        "przedsiębiorca musi zwrócić 210 za zamówienie-ekspresu-do-kawy najpóźniej w dniu 2026-05-04",
+        "przedsiębiorca musi zwrócić 300 za zamówienie-kursu-językowego najpóźniej w dniu 2026-03-24"].
+    wstrzymane oczekuje odpowiedzi ["przedsiębiorca może wstrzymać zwrot za zamówienie-ekspresu-do-kawy"].
+
+zapytanie terminy jest:
+    termin odstąpienia od która umowa kończy się w dniu jaka data.
+
+zapytanie wyłączone jest:
+    prawo odstąpienia od która umowa jest wyłączone przez jaki artykuł.
+
+zapytanie skuteczne jest:
+    odstąpienie od która umowa jest skuteczne.
+
+zapytanie spóźnione jest:
+    odstąpienie od która umowa jest spóźnione.
+
+zapytanie zwroty jest:
+    przedsiębiorca musi zwrócić jaka kwota za która umowa najpóźniej w dniu jaka data.
+
+zapytanie wstrzymane jest:
+    przedsiębiorca może wstrzymać zwrot za która umowa.

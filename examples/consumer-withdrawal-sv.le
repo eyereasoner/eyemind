@@ -1,0 +1,205 @@
+% En webbutik beslutar om sju frånträden från distansavtal enligt EU:s
+% konsumenträttsdirektiv. Ångerfristen på 14 dagar börjar vid leveransen för
+% varor och när avtalet ingås för en tjänst (artikel 9). Informerade butiken
+% konsumenten sent om rätten, slutar fristen 14 dagar efter den
+% informationen (artikel 10.2). Varor tillverkade enligt konsumentens
+% anvisningar, öppnade hygienvaror och en helt utförd tjänst är undantagna
+% (artikel 16). Ett giltigt frånträde återbetalas helt inom 14 dagar, och
+% butiken får hålla inne återbetalningen för varor som ännu inte skickats
+% tillbaka (artikel 13).
+% Tre frånträden är giltiga, ett är för sent och tre är undantagna;
+% återbetalningen för kaffebryggaren får hållas inne.
+% Visar datumräkning med "är 14 dagar efter", alternativa regler för när en
+% frist börjar och slutar, undantag som artiklar, en summa av belopp och en
+% negation över ett öppet datum.
+% Varje sen information i scenariot kommer inom de tolv månaderna i artikel
+% 10.2; programmet modellerar inte tolvmånadersgränsen i artikel 10.1.
+% Källa https://eur-lex.europa.eu/eli/dir/2011/83/oj (artiklarna 9, 10, 13 och 16)
+
+målspråket är: prolog.
+
+mallarna är:
+    *en konsument* ingick *ett avtal* den *ett datum*.
+    *ett avtal* räknas som köpeavtal.
+    *ett avtal* räknas som tjänsteavtal.
+    varorna i *ett avtal* levererades den *ett datum*.
+    näringsidkaren informerade om ångerrätten för *ett avtal* den *ett datum*.
+    *ett avtal* debiterade *ett belopp* för *en post*.
+    varorna i *ett avtal* var tillverkade enligt konsumentens anvisningar.
+    varorna i *ett avtal* var förseglade av hälsoskyddsskäl.
+    förseglingen av varorna i *ett avtal* bröts efter leveransen.
+    tjänsten i *ett avtal* var helt utförd.
+    konsumenten bekräftade förlust av ångerrätten för *ett avtal*.
+    konsumenten frånträdde *ett avtal* den *ett datum*.
+    konsumenten skickade tillbaka varorna i *ett avtal* den *ett datum*.
+    ångerfristen för *ett avtal* börjar den *ett datum*.
+    ångerfristen för *ett avtal* slutar den *ett datum*.
+    ångerrätten för *ett avtal* är undantagen genom *en artikel*.
+    frånträdet av *ett avtal* är giltigt.
+    frånträdet av *ett avtal* är för sent.
+    näringsidkaren ska återbetala *ett belopp* för *ett avtal* senast den *ett datum*.
+    näringsidkaren får hålla inne återbetalningen för *ett avtal*.
+
+kunskapsbasen konsumenträtt innehåller:
+
+% Artikel 9.2 b: för varor börjar fristen när konsumenten får varorna i sin
+% fysiska besittning.
+ångerfristen för ett avtal C börjar den ett datum D
+    om C räknas som köpeavtal
+    och varorna i C levererades den D.
+
+% Artikel 9.2 a: för en tjänst börjar den när avtalet ingås.
+ångerfristen för ett avtal C börjar den ett datum D
+    om C räknas som tjänsteavtal
+    och en person K ingick C den D.
+
+% Artikel 9.1: fristen löper 14 dagar efter sin första dag, när konsumenten
+% kände till rätten från början.
+ångerfristen för ett avtal C slutar den ett datum E
+    om ångerfristen för C börjar den ett första datum B
+    och näringsidkaren informerade om ångerrätten för C den ett andra datum I
+    och I infaller på eller före B
+    och E är 14 dagar efter B
+    och det är inte så att ångerrätten för C är undantagen genom en artikel A.
+
+% Artikel 10.2: en sen information låter de 14 dagarna löpa på nytt från
+% sitt eget datum.
+ångerfristen för ett avtal C slutar den ett datum E
+    om ångerfristen för C börjar den ett första datum B
+    och näringsidkaren informerade om ångerrätten för C den ett andra datum I
+    och I infaller efter B
+    och E är 14 dagar efter I
+    och det är inte så att ångerrätten för C är undantagen genom en artikel A.
+
+% Artikel 16 a, i lydelsen enligt direktiv (EU) 2019/2161: en tjänst som
+% utförts helt efter att konsumenten bekräftat att rätten går förlorad.
+ångerrätten för ett avtal C är undantagen genom "artikel 16(a)"
+    om tjänsten i C var helt utförd
+    och konsumenten bekräftade förlust av ångerrätten för C.
+
+% Artikel 16 c: varor tillverkade enligt konsumentens anvisningar.
+ångerrätten för ett avtal C är undantagen genom "artikel 16(c)"
+    om varorna i C var tillverkade enligt konsumentens anvisningar.
+
+% Artikel 16 e: förseglade varor som av hälsoskyddsskäl inte lämpar sig för
+% återlämnande, öppnade efter leveransen.
+ångerrätten för ett avtal C är undantagen genom "artikel 16(e)"
+    om varorna i C var förseglade av hälsoskyddsskäl
+    och förseglingen av varorna i C bröts efter leveransen.
+
+% Artikel 11.2: det räcker att skicka frånträdet innan fristen löper ut.
+frånträdet av ett avtal C är giltigt
+    om konsumenten frånträdde C den ett datum D
+    och ångerfristen för C slutar den ett andra datum E
+    och D infaller på eller före E.
+
+frånträdet av ett avtal C är för sent
+    om konsumenten frånträdde C den ett datum D
+    och ångerfristen för C slutar den ett andra datum E
+    och D infaller efter E.
+
+% Artikel 13.1: alla betalningar, leveransen inräknad, inom 14 dagar.
+näringsidkaren ska återbetala ett belopp S för ett avtal C senast den ett datum T
+    om frånträdet av C är giltigt
+    och konsumenten frånträdde C den ett första datum D
+    och T är 14 dagar efter D
+    och S är summan av varje belopp X så att
+        C debiterade X för en post P.
+
+% Artikel 13.3: för varor får återbetalningen vänta tills de skickats
+% tillbaka.
+näringsidkaren får hålla inne återbetalningen för ett avtal C
+    om frånträdet av C är giltigt
+    och C räknas som köpeavtal
+    och det är inte så att
+        konsumenten skickade tillbaka varorna i C den ett datum T.
+
+scenario webbutik är:
+    Ana ingick hörlursbeställning den 2026-03-01.
+    hörlursbeställning räknas som köpeavtal.
+    näringsidkaren informerade om ångerrätten för hörlursbeställning den 2026-03-01.
+    varorna i hörlursbeställning levererades den 2026-03-04.
+    hörlursbeställning debiterade 120 för varor.
+    hörlursbeställning debiterade 5 för leverans.
+    konsumenten frånträdde hörlursbeställning den 2026-03-15.
+    konsumenten skickade tillbaka varorna i hörlursbeställning den 2026-03-16.
+
+    Ben ingick jackbeställning den 2026-03-01.
+    jackbeställning räknas som köpeavtal.
+    näringsidkaren informerade om ångerrätten för jackbeställning den 2026-03-01.
+    varorna i jackbeställning levererades den 2026-03-04.
+    jackbeställning debiterade 80 för varor.
+    konsumenten frånträdde jackbeställning den 2026-03-20.
+
+    Cleo ingick gravyrringsbeställning den 2026-03-02.
+    gravyrringsbeställning räknas som köpeavtal.
+    näringsidkaren informerade om ångerrätten för gravyrringsbeställning den 2026-03-02.
+    varorna i gravyrringsbeställning levererades den 2026-03-05.
+    varorna i gravyrringsbeställning var tillverkade enligt konsumentens anvisningar.
+    gravyrringsbeställning debiterade 150 för varor.
+    konsumenten frånträdde gravyrringsbeställning den 2026-03-06.
+
+    Dirk ingick ansiktskrämsbeställning den 2026-03-02.
+    ansiktskrämsbeställning räknas som köpeavtal.
+    näringsidkaren informerade om ångerrätten för ansiktskrämsbeställning den 2026-03-02.
+    varorna i ansiktskrämsbeställning levererades den 2026-03-05.
+    varorna i ansiktskrämsbeställning var förseglade av hälsoskyddsskäl.
+    förseglingen av varorna i ansiktskrämsbeställning bröts efter leveransen.
+    ansiktskrämsbeställning debiterade 30 för varor.
+    konsumenten frånträdde ansiktskrämsbeställning den 2026-03-09.
+
+    Eva ingick kaffebryggarbeställning den 2026-03-01.
+    kaffebryggarbeställning räknas som köpeavtal.
+    varorna i kaffebryggarbeställning levererades den 2026-03-04.
+    näringsidkaren informerade om ångerrätten för kaffebryggarbeställning den 2026-04-10.
+    kaffebryggarbeställning debiterade 200 för varor.
+    kaffebryggarbeställning debiterade 10 för leverans.
+    konsumenten frånträdde kaffebryggarbeställning den 2026-04-20.
+
+    Finn ingick språkkursbeställning den 2026-03-02.
+    språkkursbeställning räknas som tjänsteavtal.
+    näringsidkaren informerade om ångerrätten för språkkursbeställning den 2026-03-02.
+    språkkursbeställning debiterade 300 för kursavgift.
+    konsumenten frånträdde språkkursbeställning den 2026-03-10.
+
+    Gert ingick pannreparation den 2026-03-02.
+    pannreparation räknas som tjänsteavtal.
+    näringsidkaren informerade om ångerrätten för pannreparation den 2026-03-02.
+    tjänsten i pannreparation var helt utförd.
+    konsumenten bekräftade förlust av ångerrätten för pannreparation.
+    pannreparation debiterade 90 för arbete.
+    konsumenten frånträdde pannreparation den 2026-03-05.
+
+    frister förväntar sig svaren ["ångerfristen för hörlursbeställning slutar den 2026-03-18",
+        "ångerfristen för jackbeställning slutar den 2026-03-18",
+        "ångerfristen för kaffebryggarbeställning slutar den 2026-04-24",
+        "ångerfristen för språkkursbeställning slutar den 2026-03-16"].
+    undantagna förväntar sig svaren ["ångerrätten för gravyrringsbeställning är undantagen genom artikel 16(c)",
+        "ångerrätten för ansiktskrämsbeställning är undantagen genom artikel 16(e)",
+        "ångerrätten för pannreparation är undantagen genom artikel 16(a)"].
+    giltiga förväntar sig svaren ["frånträdet av hörlursbeställning är giltigt",
+        "frånträdet av kaffebryggarbeställning är giltigt",
+        "frånträdet av språkkursbeställning är giltigt"].
+    sena förväntar sig svaren ["frånträdet av jackbeställning är för sent"].
+    återbetalningar förväntar sig svaren ["näringsidkaren ska återbetala 125 för hörlursbeställning senast den 2026-03-29",
+        "näringsidkaren ska återbetala 210 för kaffebryggarbeställning senast den 2026-05-04",
+        "näringsidkaren ska återbetala 300 för språkkursbeställning senast den 2026-03-24"].
+    innehållna förväntar sig svaren ["näringsidkaren får hålla inne återbetalningen för kaffebryggarbeställning"].
+
+fråga frister är:
+    ångerfristen för vilket avtal slutar den vilket datum.
+
+fråga undantagna är:
+    ångerrätten för vilket avtal är undantagen genom vilken artikel.
+
+fråga giltiga är:
+    frånträdet av vilket avtal är giltigt.
+
+fråga sena är:
+    frånträdet av vilket avtal är för sent.
+
+fråga återbetalningar är:
+    näringsidkaren ska återbetala vilket belopp för vilket avtal senast den vilket datum.
+
+fråga innehållna är:
+    näringsidkaren får hålla inne återbetalningen för vilket avtal.

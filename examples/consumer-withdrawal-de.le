@@ -1,0 +1,214 @@
+% Ein Onlineshop entscheidet über sieben Widerrufe von Fernabsatzverträgen
+% nach der EU-Verbraucherrechterichtlinie. Die Widerrufsfrist von 14 Tagen
+% beginnt bei Waren mit der Lieferung und bei einer Dienstleistung mit dem
+% Vertragsschluss (Artikel 9). Hat der Shop den Verbraucher verspätet über
+% das Recht belehrt, endet die Frist 14 Tage nach dieser Belehrung (Artikel
+% 10 Absatz 2). Personalisierte Waren, entsiegelte Hygieneartikel und eine
+% vollständig erbrachte Dienstleistung sind ausgeschlossen (Artikel 16). Ein
+% wirksamer Widerruf wird binnen 14 Tagen vollständig erstattet, und der
+% Shop darf die Erstattung für noch nicht zurückgeschickte Waren
+% zurückhalten (Artikel 13).
+% Drei Widerrufe sind wirksam, einer ist verspätet und drei sind
+% ausgeschlossen; die Erstattung für die Kaffeemaschine darf zurückbehalten
+% werden.
+% Zeigt Datumsrechnung mit "liegt 14 Tage nach", alternative Regeln für
+% Beginn und Ende einer Frist, Ausschlüsse als Artikel, eine Summe von
+% Beträgen und eine Negation über ein offenes Datum.
+% Jede verspätete Belehrung im Szenario liegt innerhalb der zwölf Monate von
+% Artikel 10 Absatz 2; die Höchstfrist von zwölf Monaten aus Artikel 10
+% Absatz 1 modelliert das Programm nicht.
+% Quelle https://eur-lex.europa.eu/eli/dir/2011/83/oj (Artikel 9, 10, 13 und 16)
+
+die Zielsprache ist: prolog.
+
+die Vorlagen sind:
+    *ein Verbraucher* schloss *einen Vertrag* am *einem Datum*.
+    *ein Vertrag* gilt als Kaufvertrag.
+    *ein Vertrag* gilt als Dienstleistungsvertrag.
+    *ein Vertrag* wurde am *einem Datum* geliefert.
+    die Widerrufsbelehrung zu *einem Vertrag* erfolgte am *einem Datum*.
+    *ein Vertrag* berechnete *einen Betrag* für *einen Posten*.
+    *ein Vertrag* wurde nach Vorgaben des Verbrauchers angefertigt.
+    *ein Vertrag* war aus Gründen des Gesundheitsschutzes versiegelt.
+    *ein Vertrag* wurde nach der Lieferung entsiegelt.
+    *ein Vertrag* wurde als Dienstleistung vollständig erbracht.
+    der Verbraucher bestätigte den Verlust des Widerrufsrechts zu *einem Vertrag*.
+    *ein Vertrag* wurde am *einem Datum* widerrufen.
+    *ein Vertrag* wurde am *einem Datum* zurückgeschickt.
+    die Widerrufsfrist von *einem Vertrag* beginnt am *einem Datum*.
+    die Widerrufsfrist von *einem Vertrag* endet am *einem Datum*.
+    das Widerrufsrecht zu *einem Vertrag* ist nach *einem Artikel* ausgeschlossen.
+    der Widerruf von *einem Vertrag* ist wirksam.
+    der Widerruf von *einem Vertrag* ist verspätet.
+    der Unternehmer muss *einen Betrag* für *einen Vertrag* bis *einem Datum* erstatten.
+    der Unternehmer darf die Erstattung für *einen Vertrag* zurückhalten.
+
+die Wissensbasis Verbraucherrechte enthält:
+
+% Artikel 9 Absatz 2 Buchstabe b: bei Waren beginnt die Frist, wenn der
+% Verbraucher sie in Besitz nimmt.
+die Widerrufsfrist von einem Vertrag C beginnt am einem Datum D
+    wenn C als Kaufvertrag gilt
+    und C am D geliefert wurde.
+
+% Artikel 9 Absatz 2 Buchstabe a: bei einer Dienstleistung beginnt sie mit
+% dem Vertragsschluss.
+die Widerrufsfrist von einem Vertrag C beginnt am einem Datum D
+    wenn C als Dienstleistungsvertrag gilt
+    und eine Person K schloss C am D.
+
+% Artikel 9 Absatz 1: die Frist läuft 14 Tage nach ihrem ersten Tag, wenn
+% der Verbraucher von Anfang an über das Recht belehrt war.
+die Widerrufsfrist von einem Vertrag C endet am einem Datum E
+    wenn die Widerrufsfrist von C beginnt am einem ersten Datum B
+    und die Widerrufsbelehrung zu C erfolgte am einem zweiten Datum I
+    und I vor oder auf B liegt
+    und E 14 Tage nach B liegt
+    und es ist nicht der Fall, dass das Widerrufsrecht zu C ist nach einem Artikel A ausgeschlossen.
+
+% Artikel 10 Absatz 2: eine verspätete Belehrung setzt die 14 Tage ab ihrem
+% eigenen Datum neu in Gang.
+die Widerrufsfrist von einem Vertrag C endet am einem Datum E
+    wenn die Widerrufsfrist von C beginnt am einem ersten Datum B
+    und die Widerrufsbelehrung zu C erfolgte am einem zweiten Datum I
+    und I nach B liegt
+    und E 14 Tage nach I liegt
+    und es ist nicht der Fall, dass das Widerrufsrecht zu C ist nach einem Artikel A ausgeschlossen.
+
+% Artikel 16 Buchstabe a in der Fassung der Richtlinie (EU) 2019/2161: eine
+% vollständig erbrachte Dienstleistung, nachdem der Verbraucher den Verlust
+% des Rechts bestätigt hat.
+das Widerrufsrecht zu einem Vertrag C ist nach "Artikel 16(a)" ausgeschlossen
+    wenn C als Dienstleistung vollständig erbracht wurde
+    und der Verbraucher bestätigte den Verlust des Widerrufsrechts zu C.
+
+% Artikel 16 Buchstabe c: Waren, die nach Vorgaben des Verbrauchers
+% angefertigt wurden.
+das Widerrufsrecht zu einem Vertrag C ist nach "Artikel 16(c)" ausgeschlossen
+    wenn C nach Vorgaben des Verbrauchers angefertigt wurde.
+
+% Artikel 16 Buchstabe e: versiegelte Waren, die aus Gründen des
+% Gesundheitsschutzes nicht zur Rückgabe geeignet sind, nach der Lieferung
+% entsiegelt.
+das Widerrufsrecht zu einem Vertrag C ist nach "Artikel 16(e)" ausgeschlossen
+    wenn C aus Gründen des Gesundheitsschutzes versiegelt war
+    und C nach der Lieferung entsiegelt wurde.
+
+% Artikel 11 Absatz 2: es genügt, den Widerruf vor Ablauf der Frist
+% abzusenden.
+der Widerruf von einem Vertrag C ist wirksam
+    wenn C am einem Datum D widerrufen wurde
+    und die Widerrufsfrist von C endet am einem zweiten Datum E
+    und D vor oder auf E liegt.
+
+der Widerruf von einem Vertrag C ist verspätet
+    wenn C am einem Datum D widerrufen wurde
+    und die Widerrufsfrist von C endet am einem zweiten Datum E
+    und D nach E liegt.
+
+% Artikel 13 Absatz 1: alle Zahlungen, einschließlich der Lieferkosten,
+% binnen 14 Tagen.
+der Unternehmer muss einen Betrag S für einen Vertrag C bis einem Datum T erstatten
+    wenn der Widerruf von C ist wirksam
+    und C am einem ersten Datum D widerrufen wurde
+    und T 14 Tage nach D liegt
+    und S ist die Summe von jedem Betrag X so dass
+        C X für einen Posten P berechnete.
+
+% Artikel 13 Absatz 3: bei Waren darf die Erstattung warten, bis sie
+% zurückgeschickt sind.
+der Unternehmer darf die Erstattung für einen Vertrag C zurückhalten
+    wenn der Widerruf von C ist wirksam
+    und C als Kaufvertrag gilt
+    und es ist nicht der Fall, dass
+        C am einem Datum T zurückgeschickt wurde.
+
+szenario Onlineshop ist:
+    Ana schloss Kopfhörerbestellung am 2026-03-01.
+    Kopfhörerbestellung gilt als Kaufvertrag.
+    die Widerrufsbelehrung zu Kopfhörerbestellung erfolgte am 2026-03-01.
+    Kopfhörerbestellung wurde am 2026-03-04 geliefert.
+    Kopfhörerbestellung berechnete 120 für Ware.
+    Kopfhörerbestellung berechnete 5 für Lieferung.
+    Kopfhörerbestellung wurde am 2026-03-15 widerrufen.
+    Kopfhörerbestellung wurde am 2026-03-16 zurückgeschickt.
+
+    Ben schloss Jackenbestellung am 2026-03-01.
+    Jackenbestellung gilt als Kaufvertrag.
+    die Widerrufsbelehrung zu Jackenbestellung erfolgte am 2026-03-01.
+    Jackenbestellung wurde am 2026-03-04 geliefert.
+    Jackenbestellung berechnete 80 für Ware.
+    Jackenbestellung wurde am 2026-03-20 widerrufen.
+
+    Cleo schloss Gravurringbestellung am 2026-03-02.
+    Gravurringbestellung gilt als Kaufvertrag.
+    die Widerrufsbelehrung zu Gravurringbestellung erfolgte am 2026-03-02.
+    Gravurringbestellung wurde am 2026-03-05 geliefert.
+    Gravurringbestellung wurde nach Vorgaben des Verbrauchers angefertigt.
+    Gravurringbestellung berechnete 150 für Ware.
+    Gravurringbestellung wurde am 2026-03-06 widerrufen.
+
+    Dirk schloss Gesichtscremebestellung am 2026-03-02.
+    Gesichtscremebestellung gilt als Kaufvertrag.
+    die Widerrufsbelehrung zu Gesichtscremebestellung erfolgte am 2026-03-02.
+    Gesichtscremebestellung wurde am 2026-03-05 geliefert.
+    Gesichtscremebestellung war aus Gründen des Gesundheitsschutzes versiegelt.
+    Gesichtscremebestellung wurde nach der Lieferung entsiegelt.
+    Gesichtscremebestellung berechnete 30 für Ware.
+    Gesichtscremebestellung wurde am 2026-03-09 widerrufen.
+
+    Eva schloss Kaffeemaschinenbestellung am 2026-03-01.
+    Kaffeemaschinenbestellung gilt als Kaufvertrag.
+    Kaffeemaschinenbestellung wurde am 2026-03-04 geliefert.
+    die Widerrufsbelehrung zu Kaffeemaschinenbestellung erfolgte am 2026-04-10.
+    Kaffeemaschinenbestellung berechnete 200 für Ware.
+    Kaffeemaschinenbestellung berechnete 10 für Lieferung.
+    Kaffeemaschinenbestellung wurde am 2026-04-20 widerrufen.
+
+    Finn schloss Sprachkursbuchung am 2026-03-02.
+    Sprachkursbuchung gilt als Dienstleistungsvertrag.
+    die Widerrufsbelehrung zu Sprachkursbuchung erfolgte am 2026-03-02.
+    Sprachkursbuchung berechnete 300 für Kursgebühr.
+    Sprachkursbuchung wurde am 2026-03-10 widerrufen.
+
+    Gert schloss Heizkesselreparatur am 2026-03-02.
+    Heizkesselreparatur gilt als Dienstleistungsvertrag.
+    die Widerrufsbelehrung zu Heizkesselreparatur erfolgte am 2026-03-02.
+    Heizkesselreparatur wurde als Dienstleistung vollständig erbracht.
+    der Verbraucher bestätigte den Verlust des Widerrufsrechts zu Heizkesselreparatur.
+    Heizkesselreparatur berechnete 90 für Arbeitsleistung.
+    Heizkesselreparatur wurde am 2026-03-05 widerrufen.
+
+    Fristen erwartet die Antworten ["die Widerrufsfrist von Kopfhörerbestellung endet am 2026-03-18",
+        "die Widerrufsfrist von Jackenbestellung endet am 2026-03-18",
+        "die Widerrufsfrist von Kaffeemaschinenbestellung endet am 2026-04-24",
+        "die Widerrufsfrist von Sprachkursbuchung endet am 2026-03-16"].
+    Ausgeschlossen erwartet die Antworten ["das Widerrufsrecht zu Gravurringbestellung ist nach Artikel 16(c) ausgeschlossen",
+        "das Widerrufsrecht zu Gesichtscremebestellung ist nach Artikel 16(e) ausgeschlossen",
+        "das Widerrufsrecht zu Heizkesselreparatur ist nach Artikel 16(a) ausgeschlossen"].
+    Wirksam erwartet die Antworten ["der Widerruf von Kopfhörerbestellung ist wirksam",
+        "der Widerruf von Kaffeemaschinenbestellung ist wirksam",
+        "der Widerruf von Sprachkursbuchung ist wirksam"].
+    Verspätet erwartet die Antworten ["der Widerruf von Jackenbestellung ist verspätet"].
+    Erstattungen erwartet die Antworten ["der Unternehmer muss 125 für Kopfhörerbestellung bis 2026-03-29 erstatten",
+        "der Unternehmer muss 210 für Kaffeemaschinenbestellung bis 2026-05-04 erstatten",
+        "der Unternehmer muss 300 für Sprachkursbuchung bis 2026-03-24 erstatten"].
+    Zurückbehalten erwartet die Antworten ["der Unternehmer darf die Erstattung für Kaffeemaschinenbestellung zurückhalten"].
+
+abfrage Fristen ist:
+    die Widerrufsfrist von welchem Vertrag endet am welchem Datum.
+
+abfrage Ausgeschlossen ist:
+    das Widerrufsrecht zu welchem Vertrag ist nach welchem Artikel ausgeschlossen.
+
+abfrage Wirksam ist:
+    der Widerruf von welchem Vertrag ist wirksam.
+
+abfrage Verspätet ist:
+    der Widerruf von welchem Vertrag ist verspätet.
+
+abfrage Erstattungen ist:
+    der Unternehmer muss welchen Betrag für welchen Vertrag bis welchem Datum erstatten.
+
+abfrage Zurückbehalten ist:
+    der Unternehmer darf die Erstattung für welchen Vertrag zurückhalten.

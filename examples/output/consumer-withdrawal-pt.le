@@ -1,0 +1,26 @@
+% consulta prazos no cenário loja online
+o prazo de retratação de encomenda-auscultadores termina na data 2026-03-18.
+o prazo de retratação de encomenda-casaco termina na data 2026-03-18.
+o prazo de retratação de encomenda-curso-de-línguas termina na data 2026-03-16.
+o prazo de retratação de encomenda-máquina-de-café termina na data 2026-04-24.
+
+% consulta excluídos no cenário loja online
+o direito de retratação de reparação-caldeira está excluído por artigo 16(a).
+o direito de retratação de encomenda-anel-gravado está excluído por artigo 16(c).
+o direito de retratação de encomenda-creme-facial está excluído por artigo 16(e).
+
+% consulta válidas no cenário loja online
+a retratação de encomenda-auscultadores é válida.
+a retratação de encomenda-máquina-de-café é válida.
+a retratação de encomenda-curso-de-línguas é válida.
+
+% consulta tardias no cenário loja online
+a retratação de encomenda-casaco é tardia.
+
+% consulta reembolsos no cenário loja online
+o profissional deve reembolsar 125 por encomenda-auscultadores até 2026-03-29.
+o profissional deve reembolsar 210 por encomenda-máquina-de-café até 2026-05-04.
+o profissional deve reembolsar 300 por encomenda-curso-de-línguas até 2026-03-24.
+
+% consulta retidos no cenário loja online
+o profissional pode reter o reembolso de encomenda-máquina-de-café.

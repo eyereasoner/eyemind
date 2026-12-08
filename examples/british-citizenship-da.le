@@ -1,0 +1,79 @@
+% Afsnit 1 i British Nationality Act 1981, efter logikprogrammet af Sergot,
+% Sadri, Kowalski, Kriwaczek, Hammond og Cory (1986). Anna, født i
+% Storbritannien efter ikrafttrædelsen af en bosat far, er britisk
+% statsborger, og gennem hende også hendes søn Ben. Hugo blev født før
+% ikrafttrædelsen, Dara før hendes far bosatte sig og Jo i udlandet; ingen af
+% dem er statsborger efter afsnit 1.
+% Hittebarnet Eve er statsborger; for Finn er det modsatte godtgjort.
+% Viser skabeloner, alternativer grupperet ved indrykning, "det er ikke
+% tilfældet at", datosammenligninger, et scenarie og de forventede svar.
+
+målsproget er: prolog.
+
+skabelonerne er:
+    *en person* er britisk statsborger.
+    *en person* er kvalificerende forælder til *en person*.
+    *en person* er forælder til *en person*.
+    *en person* er født i *et sted* den *en dato*.
+    *en person* blev fundet som nyfødt hittebarn i *et sted* den *en dato*.
+    *en person* er bosat i Storbritannien siden *en dato*.
+    *en dato* falder inden for lovens gyldighedsperiode.
+    det modsatte er godtgjort for *en person*.
+
+vidensbasen britisk statsborgerskabslov indeholder:
+
+% Afsnit 1(1): født i Storbritannien efter ikrafttrædelsen af en forælder, som
+% dengang var britisk statsborger eller bosat i Storbritannien.
+en person P er britisk statsborger
+    hvis P er født i Storbritannien den en dato D
+    og D falder inden for lovens gyldighedsperiode
+    og en person O er kvalificerende forælder til P.
+
+% Afsnit 1(2): fundet efterladt i Storbritannien som nyfødt efter
+% ikrafttrædelsen, medmindre det modsatte godtgøres.
+en person P er britisk statsborger
+    hvis P blev fundet som nyfødt hittebarn i Storbritannien den en dato D
+    og D falder inden for lovens gyldighedsperiode
+    og det er ikke tilfældet at det modsatte er godtgjort for P.
+
+% De dybere linjer binder stærkere: en forælder kvalificerer som statsborger
+% eller som bosat senest ved fødslen.
+en person O er kvalificerende forælder til en person K
+    hvis O er forælder til K
+    og O er britisk statsborger
+        eller K er født i et sted L den en dato D
+            og O er bosat i Storbritannien siden en dato S
+            og S er før eller lig med D.
+
+% Loven trådte i kraft den 1. januar 1983.
+en dato D falder inden for lovens gyldighedsperiode
+    hvis D er efter eller lig med 1983-01-01.
+
+% Gwen er statsborger efter tidligere lov, som dette program ikke modellerer.
+scenarie familier er:
+    Farid er forælder til Anna.
+    Farid er bosat i Storbritannien siden 1975-03-01.
+    Anna er født i Storbritannien den 1990-05-12.
+    Anna er forælder til Ben.
+    Ben er født i Storbritannien den 2015-08-20.
+    Anna er forælder til Jo.
+    Jo er født i Frankrig den 2017-02-03.
+    Gwen er britisk statsborger.
+    Gwen er forælder til Hugo.
+    Hugo er født i Storbritannien den 1980-01-01.
+    Ivan er forælder til Dara.
+    Ivan er bosat i Storbritannien siden 2005-01-01.
+    Dara er født i Storbritannien den 2001-03-04.
+    Eve blev fundet som nyfødt hittebarn i Storbritannien den 2020-06-01.
+    Finn blev fundet som nyfødt hittebarn i Storbritannien den 2018-01-01.
+    det modsatte er godtgjort for Finn.
+    statsborgere forventer svarene ["Anna er britisk statsborger", "Ben er britisk statsborger",
+        "Eve er britisk statsborger", "Gwen er britisk statsborger"].
+    forældre forventer svarene ["Farid er kvalificerende forælder til Anna", "Anna er kvalificerende forælder til Ben",
+        "Anna er kvalificerende forælder til Jo", "Gwen er kvalificerende forælder til Hugo"].
+
+forespørgsel statsborgere er:
+    hvilken person er britisk statsborger.
+
+forespørgsel forældre er:
+    hvilken person er kvalificerende forælder til hvilken anden person.

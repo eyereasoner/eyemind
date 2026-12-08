@@ -1,0 +1,12 @@
+% interrogazione valutazioni nello scenario registro delle pubblicazioni
+alla data del 2026-01-31 l'ipotesi ha la valutazione nessun-risultato.
+alla data del 2026-02-10 l'ipotesi ha la valutazione sostegno-preliminare.
+alla data del 2026-03-10 l'ipotesi ha la valutazione risultati-misti.
+alla data del 2026-04-10 l'ipotesi ha la valutazione sostegno-replicato.
+
+% interrogazione rapporti nello scenario registro delle pubblicazioni
+rapporto-pilota fornisce raffreddamento per pilota-tetto alla data del 2026-02-10.
+rapporto-pilota fornisce raffreddamento per pilota-tetto alla data del 2026-03-10.
+rapporto-di-replica fornisce effetto-incerto per replica-tetto alla data del 2026-03-10.
+rapporto-pilota fornisce raffreddamento per pilota-tetto alla data del 2026-04-10.
+rapporto-corretto fornisce raffreddamento per replica-tetto alla data del 2026-04-10.

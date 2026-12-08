@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -12 664 284" width="664" height="284" role="img">
+<style>
+  .ln { fill: none; stroke: #1d2a44; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .thin { stroke-width: 2; }
+  .inkf { fill: #1d2a44; }
+  .paperf { fill: #ffffff; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .skyf { fill: #c7dbff; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .hif { fill: #ffd43b; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .peachf { fill: #f7c5a9; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .mintf { fill: #b8e3c9; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .okl { fill: none; stroke: #16a34a; stroke-width: 4; stroke-linejoin: round; }
+  .nol { fill: none; stroke: #dc2626; stroke-width: 4; stroke-linejoin: round; }
+  .hand { font-family: "Patrick Hand", "Comic Neue", "Comic Sans MS", "Chalkboard SE", cursive; fill: #1d2a44; }
+  .handok { font-family: "Patrick Hand", "Comic Neue", "Comic Sans MS", "Chalkboard SE", cursive; fill: #16a34a; }
+  .handno { font-family: "Patrick Hand", "Comic Neue", "Comic Sans MS", "Chalkboard SE", cursive; fill: #dc2626; }
+  .mono { font-family: "JetBrains Mono", Menlo, Consolas, monospace; fill: #1d2a44; }
+</style>
+<defs>
+    <symbol id="mind" viewBox="0 0 120 140">
+      <path class="skyf" d="M18 70 C14 34 40 12 62 12 C88 12 106 34 102 70 C100 98 86 112 60 112 C34 112 20 98 18 70 Z"/>
+      <ellipse class="paperf" cx="60" cy="58" rx="24" ry="20"/>
+      <g class="blink"><circle class="inkf" cx="64" cy="58" r="9"/><circle fill="#ffffff" cx="67" cy="55" r="3"/></g>
+      <path class="ln thin" d="M50 90 Q60 97 72 90"/>
+      <path class="ln" d="M40 112 L36 132 M80 112 L84 132 M28 132 L44 132 M76 132 L92 132"/>
+      <path class="ln" d="M60 12 L60 2"/><circle class="hif" cx="60" cy="2" r="4"/>
+    </symbol>
+  </defs>
+<rect x="-10" y="-10" width="660" height="280" rx="6" fill="#ffffff" stroke="#1d2a44" stroke-width="2.5"/>
+        <title>Mind climbs a branching tree: green splits into nice and pretty, each splits twice more, and a tick at every leaf passes upward to the root.</title>
+        <path class="ln thin" d="M20 230 L620 230" stroke-dasharray="2 9"/>
+        <use href="#mind" x="8" y="91" width="123.2" height="143.44"/>
+        <path class="paperf" d="M26 12 L202 12 Q214 12 214 24 L214 46 Q214 58 202 58 L79 58 L69 76 L63 58 L26 58 Q14 58 14 46 L14 24 Q14 12 26 12 Z"/>
+        <text class="hand" x="114" y="41" font-size="17" text-anchor="middle">Every leaf counts.</text>
+        <g>
+          <rect class="mintf" x="330" y="20" width="110" height="55" rx="8"/>
+          <text class="hand" x="385" y="43" text-anchor="middle" font-size="17">Green</text>
+          <text class="hand" x="385" y="62" text-anchor="middle" font-size="14">guaranteed</text>
+        </g>
+        <g>
+          <rect class="skyf" x="230" y="90" width="110" height="55" rx="8"/>
+          <text class="hand" x="285" y="113" text-anchor="middle" font-size="17">Nice</text>
+          <text class="hand" x="285" y="132" text-anchor="middle" font-size="14">2 × 2 leaves</text>
+        </g>
+        <g>
+          <rect class="skyf" x="430" y="90" width="110" height="55" rx="8"/>
+          <text class="hand" x="485" y="113" text-anchor="middle" font-size="17">Pretty</text>
+          <text class="hand" x="485" y="132" text-anchor="middle" font-size="14">2 × 2 leaves</text>
+        </g>
+        <path class="ln" d="M385 75 L285 90 M385 75 L485 90 M285 145 L245 172 M285 145 L325 172 M485 145 L445 172 M485 145 L525 172"/>
+        <circle class="paperf" cx="225" cy="190" r="14"/>
+        <path class="okl" d="M218 190 L223 196 L233 183"/>
+        <circle class="paperf" cx="265" cy="190" r="14"/>
+        <path class="okl" d="M258 190 L263 196 L273 183"/>
+        <circle class="paperf" cx="305" cy="190" r="14"/>
+        <path class="okl" d="M298 190 L303 196 L313 183"/>
+        <circle class="paperf" cx="345" cy="190" r="14"/>
+        <path class="okl" d="M338 190 L343 196 L353 183"/>
+        <circle class="paperf" cx="425" cy="190" r="14"/>
+        <path class="okl" d="M418 190 L423 196 L433 183"/>
+        <circle class="paperf" cx="465" cy="190" r="14"/>
+        <path class="okl" d="M458 190 L463 196 L473 183"/>
+        <circle class="paperf" cx="505" cy="190" r="14"/>
+        <path class="okl" d="M498 190 L503 196 L513 183"/>
+        <circle class="paperf" cx="545" cy="190" r="14"/>
+        <path class="okl" d="M538 190 L543 196 L553 183"/>
+      </svg>

@@ -1,0 +1,12 @@
+% zapytanie oceny w scenariuszu historia-publikacji
+na dzień 2026-01-31 hipoteza otrzymuje ocenę brak-wyników.
+na dzień 2026-02-10 hipoteza otrzymuje ocenę wstępne-poparcie.
+na dzień 2026-03-10 hipoteza otrzymuje ocenę mieszane-wyniki.
+na dzień 2026-04-10 hipoteza otrzymuje ocenę powtórzone-poparcie.
+
+% zapytanie raporty w scenariuszu historia-publikacji
+raport-pilotażowy dostarcza chłodzenie dla pilotaż-dachu na dzień 2026-02-10.
+raport-pilotażowy dostarcza chłodzenie dla pilotaż-dachu na dzień 2026-03-10.
+raport-replikacji dostarcza niejasny-efekt dla replikacja-dachu na dzień 2026-03-10.
+raport-pilotażowy dostarcza chłodzenie dla pilotaż-dachu na dzień 2026-04-10.
+raport-skorygowany dostarcza chłodzenie dla replikacja-dachu na dzień 2026-04-10.

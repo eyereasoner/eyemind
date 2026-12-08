@@ -1,0 +1,27 @@
+% Der Käfer ist ein grünes oder blaues Auto. Beide Farben implizieren Schönheit.
+% Das Urteil checked bestätigt die Folgerung für beide Farben.
+% Gerhard Gentzen (1935)
+
+die Zielsprache ist: prolog.
+
+die Vorlagen sind:
+    *eine Sache* ist ein Auto.
+    *eine Sache* hat die Eigenschaft *eine Eigenschaft* oder *eine Eigenschaft*.
+    *eine Eigenschaft* impliziert schön.
+    *eine Sache* ist schön.
+
+die Wissensbasis enthält:
+    der Käfer ist ein Auto.
+    grün impliziert schön.
+    blau impliziert schön.
+
+    eine Sache X hat die Eigenschaft grün oder blau
+        wenn X ein Auto ist.
+
+    eine Sache X ist schön
+        wenn X die Eigenschaft eine Eigenschaft Y oder eine Eigenschaft Z hat
+        und Y schön impliziert
+        und Z schön impliziert.
+
+Abfrage schön ist:
+    der Käfer ist schön.

@@ -1,0 +1,98 @@
+% Un equipo de investigación ficticio evalúa si los tejados reflectantes
+% bajan las temperaturas interiores máximas. Un piloto registra
+% enfriamiento, una replicación independiente registra un efecto incierto, y
+% una corrección registra enfriamiento tras corregir un error de calibración
+% de un termómetro. Las valoraciones pasan de sin hallazgos a apoyo
+% preliminar, hallazgos mixtos y apoyo replicado.
+% Muestra evidencia fechada, negación para elegir el informe más reciente de
+% cada estudio, y recuentos que actualizan una valoración sin alterar lo que
+% cada revisión anterior podía concluir.
+
+el lenguaje objetivo es: prolog.
+
+las plantillas son:
+    *una fecha* figura como fecha de revisión.
+    *un informe* registra *un hallazgo* para *un estudio* con fecha *una fecha*.
+    *un estudio* tiene informe más reciente que *una fecha* a fecha de *una fecha*.
+    *un informe* aporta *un hallazgo* para *un estudio* a fecha de *una fecha*.
+    el total de estudios con hallazgo *un hallazgo* a fecha de *una fecha* es *un número*.
+    a fecha de *una fecha* la hipótesis tiene la valoración *una valoración*.
+
+la base de conocimiento investigación sobre tejados frescos incluye:
+
+% Cada estudio tiene como máximo un informe por fecha de publicación. Una
+% corrección es otro informe del mismo estudio, disponible desde su propia
+% fecha.
+un estudio S tiene informe más reciente que una fecha de publicación P a fecha de una fecha de revisión R
+    si un informe X registra un hallazgo F para S con fecha una fecha posterior L
+    y L es posterior a P
+    y L es anterior o igual a R.
+
+un informe X aporta un hallazgo F para un estudio S a fecha de una fecha de revisión R
+    si R figura como fecha de revisión
+    y X registra F para S con fecha una fecha de publicación P
+    y P es anterior o igual a R
+    y no es el caso que
+        S tiene informe más reciente que P a fecha de R.
+
+% Contar los estudios según el informe elegido. El informe original y el
+% corregido de la replicación aportan un único hallazgo en cada revisión.
+el total de estudios con hallazgo un hallazgo F a fecha de una fecha D es un número N
+    si D figura como fecha de revisión
+    y F está en [enfriamiento, efecto-incierto]
+    y N es el recuento de cada estudio S tal que
+        un informe X aporta F para S a fecha de D.
+
+% Estas etiquetas resumen los informes según la política de revisión de este
+% ejemplo. Los dos estudios son independientes y cuentan con el mismo peso.
+a fecha de D la hipótesis tiene la valoración sin-hallazgos
+    si el total de estudios con hallazgo enfriamiento a fecha de D es 0
+    y el total de estudios con hallazgo efecto-incierto a fecha de D es 0.
+
+a fecha de D la hipótesis tiene la valoración hallazgos-inconcluyentes
+    si el total de estudios con hallazgo enfriamiento a fecha de D es 0
+    y el total de estudios con hallazgo efecto-incierto a fecha de D es U
+    y U > 0.
+
+a fecha de D la hipótesis tiene la valoración apoyo-preliminar
+    si el total de estudios con hallazgo enfriamiento a fecha de D es 1
+    y el total de estudios con hallazgo efecto-incierto a fecha de D es 0.
+
+a fecha de D la hipótesis tiene la valoración hallazgos-mixtos
+    si el total de estudios con hallazgo enfriamiento a fecha de D es C
+    y el total de estudios con hallazgo efecto-incierto a fecha de D es U
+    y C > 0
+    y U > 0.
+
+a fecha de D la hipótesis tiene la valoración apoyo-replicado
+    si el total de estudios con hallazgo enfriamiento a fecha de D es C
+    y el total de estudios con hallazgo efecto-incierto a fecha de D es 0
+    y C >= 2.
+
+escenario registro de publicaciones es:
+    2026-01-31 figura como fecha de revisión.
+    2026-02-10 figura como fecha de revisión.
+    2026-03-10 figura como fecha de revisión.
+    2026-04-10 figura como fecha de revisión.
+
+    informe-piloto registra enfriamiento para piloto-tejado con fecha 2026-02-10.
+    informe-de-replicación registra efecto-incierto para replicación-tejado con fecha 2026-03-10.
+    informe-corregido registra enfriamiento para replicación-tejado con fecha 2026-04-10.
+
+    valoraciones espera respuestas [
+        "a fecha de 2026-01-31 la hipótesis tiene la valoración sin-hallazgos",
+        "a fecha de 2026-02-10 la hipótesis tiene la valoración apoyo-preliminar",
+        "a fecha de 2026-03-10 la hipótesis tiene la valoración hallazgos-mixtos",
+        "a fecha de 2026-04-10 la hipótesis tiene la valoración apoyo-replicado"].
+    informes espera respuestas [
+        "informe-piloto aporta enfriamiento para piloto-tejado a fecha de 2026-02-10",
+        "informe-piloto aporta enfriamiento para piloto-tejado a fecha de 2026-03-10",
+        "informe-de-replicación aporta efecto-incierto para replicación-tejado a fecha de 2026-03-10",
+        "informe-piloto aporta enfriamiento para piloto-tejado a fecha de 2026-04-10",
+        "informe-corregido aporta enfriamiento para replicación-tejado a fecha de 2026-04-10"].
+
+consulta valoraciones es:
+    a fecha de qué fecha la hipótesis tiene la valoración qué valoración.
+
+consulta informes es:
+    qué informe aporta qué hallazgo para qué estudio a fecha de qué fecha.

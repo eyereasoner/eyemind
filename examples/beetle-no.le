@@ -1,0 +1,27 @@
+% Bobla er en grønn eller blå bil. Begge fargene innebærer skjønnhet.
+% Resultatet checked bekrefter konklusjonen for begge fargene.
+% Gerhard Gentzen (1935)
+
+målspråket er: prolog.
+
+malene er:
+    *en ting* er en bil.
+    *en ting* har egenskapen *en egenskap* eller *en egenskap*.
+    *en egenskap* impliserer vakker.
+    *en ting* er vakker.
+
+kunnskapsbasen inneholder:
+    Bobla er en bil.
+    grønn impliserer vakker.
+    blå impliserer vakker.
+
+    en ting X har egenskapen grønn eller blå
+        hvis X er en bil.
+
+    en ting X er vakker
+        hvis X har egenskapen en egenskap Y eller en egenskap Z
+        og Y impliserer vakker
+        og Z impliserer vakker.
+
+spørring vakker er:
+    Bobla er vakker.

@@ -1,0 +1,209 @@
+% Een webwinkel beslist over zeven herroepingen van overeenkomsten op afstand
+% volgens de EU-richtlijn consumentenrechten. De herroepingstermijn van 14
+% dagen begint bij levering voor goederen en bij het sluiten van de
+% overeenkomst voor een dienst (artikel 9). Informeerde de winkel de
+% consument te laat over het recht, dan eindigt de termijn 14 dagen daarna
+% (artikel 10, lid 2). Goederen op maat, ontzegelde hygiënische goederen en
+% een volledig verrichte dienst zijn uitgesloten (artikel 16). Een geldige
+% herroeping wordt binnen 14 dagen volledig terugbetaald, en de winkel mag de
+% terugbetaling inhouden voor goederen die nog niet terug zijn (artikel 13).
+% Drie herroepingen zijn geldig, één is te laat en drie zijn uitgesloten;
+% de terugbetaling voor de koffiemachine mag worden ingehouden.
+% Toont datumrekenen met "valt 14 dagen na", alternatieve regels voor begin
+% en einde van een termijn, uitsluitingen als artikelen, een som van
+% bedragen en een negatie over een open datum.
+% Elke late kennisgeving in het scenario valt binnen de twaalf maanden van
+% artikel 10, lid 2; het programma modelleert de grens van twaalf maanden
+% uit artikel 10, lid 1, niet.
+% Bron https://eur-lex.europa.eu/eli/dir/2011/83/oj (artikelen 9, 10, 13 en 16)
+
+de doeltaal is: prolog.
+
+de sjablonen zijn:
+    *een consument* heeft *een overeenkomst* gesloten op *een datum*.
+    *een overeenkomst* geldt als koopovereenkomst.
+    *een overeenkomst* geldt als dienstenovereenkomst.
+    de goederen van *een overeenkomst* zijn geleverd op *een datum*.
+    de handelaar informeerde de consument over het herroepingsrecht bij *een overeenkomst* op *een datum*.
+    *een overeenkomst* rekent *een bedrag* voor *een post*.
+    de goederen van *een overeenkomst* zijn voor de consument op maat gemaakt.
+    de goederen van *een overeenkomst* waren verzegeld ter bescherming van de gezondheid.
+    de goederen van *een overeenkomst* zijn na levering ontzegeld.
+    de dienst van *een overeenkomst* is volledig verricht.
+    de consument erkende het herroepingsrecht bij *een overeenkomst* te verliezen.
+    de consument herriep *een overeenkomst* op *een datum*.
+    de consument zond de goederen van *een overeenkomst* terug op *een datum*.
+    de herroepingstermijn van *een overeenkomst* begint op *een datum*.
+    de herroepingstermijn van *een overeenkomst* eindigt op *een datum*.
+    het herroepingsrecht bij *een overeenkomst* is uitgesloten door *een artikel*.
+    de herroeping van *een overeenkomst* is geldig.
+    de herroeping van *een overeenkomst* is te laat.
+    de handelaar moet *een bedrag* terugbetalen voor *een overeenkomst* uiterlijk op *een datum*.
+    de handelaar mag de terugbetaling voor *een overeenkomst* inhouden.
+
+de kennisbank consumentenrechten bevat:
+
+% Artikel 9, lid 2, onder b: voor goederen begint de termijn wanneer de
+% consument ze fysiek in bezit krijgt.
+de herroepingstermijn van een overeenkomst C begint op een datum D
+    als C geldt als koopovereenkomst
+    en de goederen van C zijn geleverd op D.
+
+% Artikel 9, lid 2, onder a: voor een dienst begint de termijn bij het
+% sluiten van de overeenkomst.
+de herroepingstermijn van een overeenkomst C begint op een datum D
+    als C geldt als dienstenovereenkomst
+    en een consument K heeft C gesloten op D.
+
+% Artikel 9, lid 1: de termijn loopt 14 dagen na de eerste dag, als de
+% consument vanaf het begin van het recht wist.
+de herroepingstermijn van een overeenkomst C eindigt op een datum E
+    als de herroepingstermijn van C begint op een eerste datum B
+    en de handelaar informeerde de consument over het herroepingsrecht bij C op een tweede datum I
+    en I valt op of voor B
+    en E valt 14 dagen na B
+    en het is niet zo dat het herroepingsrecht bij C is uitgesloten door een artikel A.
+
+% Artikel 10, lid 2: een late kennisgeving laat de 14 dagen opnieuw lopen
+% vanaf haar eigen datum.
+de herroepingstermijn van een overeenkomst C eindigt op een datum E
+    als de herroepingstermijn van C begint op een eerste datum B
+    en de handelaar informeerde de consument over het herroepingsrecht bij C op een tweede datum I
+    en I valt na B
+    en E valt 14 dagen na I
+    en het is niet zo dat het herroepingsrecht bij C is uitgesloten door een artikel A.
+
+% Artikel 16, onder a, zoals gewijzigd door Richtlijn (EU) 2019/2161: een
+% dienst die volledig is verricht nadat de consument erkende het recht te
+% verliezen.
+het herroepingsrecht bij een overeenkomst C is uitgesloten door "artikel 16(a)"
+    als de dienst van C is volledig verricht
+    en de consument erkende het herroepingsrecht bij C te verliezen.
+
+% Artikel 16, onder c: goederen volgens de specificaties van de consument.
+het herroepingsrecht bij een overeenkomst C is uitgesloten door "artikel 16(c)"
+    als de goederen van C zijn voor de consument op maat gemaakt.
+
+% Artikel 16, onder e: verzegelde goederen die om gezondheidsredenen niet
+% geschikt zijn om te worden teruggezonden, na levering ontzegeld.
+het herroepingsrecht bij een overeenkomst C is uitgesloten door "artikel 16(e)"
+    als de goederen van C waren verzegeld ter bescherming van de gezondheid
+    en de goederen van C zijn na levering ontzegeld.
+
+% Artikel 11, lid 2: de herroeping verzenden voor het einde van de termijn
+% is voldoende.
+de herroeping van een overeenkomst C is geldig
+    als de consument herriep C op een datum D
+    en de herroepingstermijn van C eindigt op een tweede datum E
+    en D valt op of voor E.
+
+de herroeping van een overeenkomst C is te laat
+    als de consument herriep C op een datum D
+    en de herroepingstermijn van C eindigt op een tweede datum E
+    en D valt na E.
+
+% Artikel 13, lid 1: elke betaling, levering inbegrepen, binnen 14 dagen.
+de handelaar moet een bedrag S terugbetalen voor een overeenkomst C uiterlijk op een datum T
+    als de herroeping van C is geldig
+    en de consument herriep C op een eerste datum D
+    en T valt 14 dagen na D
+    en S is de som van elk bedrag X waarvoor
+        C rekent X voor een post P.
+
+% Artikel 13, lid 3: voor goederen mag de terugbetaling wachten tot ze
+% zijn teruggezonden.
+de handelaar mag de terugbetaling voor een overeenkomst C inhouden
+    als de herroeping van C is geldig
+    en C geldt als koopovereenkomst
+    en het is niet zo dat
+        de consument zond de goederen van C terug op een datum T.
+
+scenario webwinkel is:
+    Ana heeft koptelefoonbestelling gesloten op 2026-03-01.
+    koptelefoonbestelling geldt als koopovereenkomst.
+    de handelaar informeerde de consument over het herroepingsrecht bij koptelefoonbestelling op 2026-03-01.
+    de goederen van koptelefoonbestelling zijn geleverd op 2026-03-04.
+    koptelefoonbestelling rekent 120 voor goederen.
+    koptelefoonbestelling rekent 5 voor levering.
+    de consument herriep koptelefoonbestelling op 2026-03-15.
+    de consument zond de goederen van koptelefoonbestelling terug op 2026-03-16.
+
+    Ben heeft jasbestelling gesloten op 2026-03-01.
+    jasbestelling geldt als koopovereenkomst.
+    de handelaar informeerde de consument over het herroepingsrecht bij jasbestelling op 2026-03-01.
+    de goederen van jasbestelling zijn geleverd op 2026-03-04.
+    jasbestelling rekent 80 voor goederen.
+    de consument herriep jasbestelling op 2026-03-20.
+
+    Cleo heeft gegraveerde-ringbestelling gesloten op 2026-03-02.
+    gegraveerde-ringbestelling geldt als koopovereenkomst.
+    de handelaar informeerde de consument over het herroepingsrecht bij gegraveerde-ringbestelling op 2026-03-02.
+    de goederen van gegraveerde-ringbestelling zijn geleverd op 2026-03-05.
+    de goederen van gegraveerde-ringbestelling zijn voor de consument op maat gemaakt.
+    gegraveerde-ringbestelling rekent 150 voor goederen.
+    de consument herriep gegraveerde-ringbestelling op 2026-03-06.
+
+    Dirk heeft gezichtscrèmebestelling gesloten op 2026-03-02.
+    gezichtscrèmebestelling geldt als koopovereenkomst.
+    de handelaar informeerde de consument over het herroepingsrecht bij gezichtscrèmebestelling op 2026-03-02.
+    de goederen van gezichtscrèmebestelling zijn geleverd op 2026-03-05.
+    de goederen van gezichtscrèmebestelling waren verzegeld ter bescherming van de gezondheid.
+    de goederen van gezichtscrèmebestelling zijn na levering ontzegeld.
+    gezichtscrèmebestelling rekent 30 voor goederen.
+    de consument herriep gezichtscrèmebestelling op 2026-03-09.
+
+    Eva heeft koffiemachinebestelling gesloten op 2026-03-01.
+    koffiemachinebestelling geldt als koopovereenkomst.
+    de goederen van koffiemachinebestelling zijn geleverd op 2026-03-04.
+    de handelaar informeerde de consument over het herroepingsrecht bij koffiemachinebestelling op 2026-04-10.
+    koffiemachinebestelling rekent 200 voor goederen.
+    koffiemachinebestelling rekent 10 voor levering.
+    de consument herriep koffiemachinebestelling op 2026-04-20.
+
+    Finn heeft taalcursusbestelling gesloten op 2026-03-02.
+    taalcursusbestelling geldt als dienstenovereenkomst.
+    de handelaar informeerde de consument over het herroepingsrecht bij taalcursusbestelling op 2026-03-02.
+    taalcursusbestelling rekent 300 voor lesgeld.
+    de consument herriep taalcursusbestelling op 2026-03-10.
+
+    Gert heeft ketelreparatie gesloten op 2026-03-02.
+    ketelreparatie geldt als dienstenovereenkomst.
+    de handelaar informeerde de consument over het herroepingsrecht bij ketelreparatie op 2026-03-02.
+    de dienst van ketelreparatie is volledig verricht.
+    de consument erkende het herroepingsrecht bij ketelreparatie te verliezen.
+    ketelreparatie rekent 90 voor arbeid.
+    de consument herriep ketelreparatie op 2026-03-05.
+
+    termijnen verwacht antwoorden ["de herroepingstermijn van koptelefoonbestelling eindigt op 2026-03-18",
+        "de herroepingstermijn van jasbestelling eindigt op 2026-03-18",
+        "de herroepingstermijn van koffiemachinebestelling eindigt op 2026-04-24",
+        "de herroepingstermijn van taalcursusbestelling eindigt op 2026-03-16"].
+    uitgesloten verwacht antwoorden ["het herroepingsrecht bij gegraveerde-ringbestelling is uitgesloten door artikel 16(c)",
+        "het herroepingsrecht bij gezichtscrèmebestelling is uitgesloten door artikel 16(e)",
+        "het herroepingsrecht bij ketelreparatie is uitgesloten door artikel 16(a)"].
+    geldig verwacht antwoorden ["de herroeping van koptelefoonbestelling is geldig",
+        "de herroeping van koffiemachinebestelling is geldig",
+        "de herroeping van taalcursusbestelling is geldig"].
+    laat verwacht antwoorden ["de herroeping van jasbestelling is te laat"].
+    terugbetalingen verwacht antwoorden ["de handelaar moet 125 terugbetalen voor koptelefoonbestelling uiterlijk op 2026-03-29",
+        "de handelaar moet 210 terugbetalen voor koffiemachinebestelling uiterlijk op 2026-05-04",
+        "de handelaar moet 300 terugbetalen voor taalcursusbestelling uiterlijk op 2026-03-24"].
+    ingehouden verwacht antwoorden ["de handelaar mag de terugbetaling voor koffiemachinebestelling inhouden"].
+
+vraag termijnen is:
+    de herroepingstermijn van welke overeenkomst eindigt op welke datum.
+
+vraag uitgesloten is:
+    het herroepingsrecht bij welke overeenkomst is uitgesloten door welk artikel.
+
+vraag geldig is:
+    de herroeping van welke overeenkomst is geldig.
+
+vraag laat is:
+    de herroeping van welke overeenkomst is te laat.
+
+vraag terugbetalingen is:
+    de handelaar moet welk bedrag terugbetalen voor welke overeenkomst uiterlijk op welke datum.
+
+vraag ingehouden is:
+    de handelaar mag de terugbetaling voor welke overeenkomst inhouden.

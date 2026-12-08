@@ -1,0 +1,212 @@
+% Una tienda online decide sobre siete desistimientos de contratos a
+% distancia según la Directiva de la UE sobre los derechos de los
+% consumidores. El plazo de desistimiento de 14 días empieza con la entrega,
+% para bienes, y con la celebración del contrato, para un servicio
+% (artículo 9). Si la tienda informó tarde al consumidor del derecho, el
+% plazo termina 14 días después de esa información (artículo 10, apartado
+% 2). Los bienes personalizados, los bienes de higiene desprecintados y un
+% servicio ejecutado por completo quedan excluidos (artículo 16). Un
+% desistimiento válido se reembolsa íntegramente en 14 días, y la tienda
+% puede retener el reembolso de bienes aún no devueltos (artículo 13).
+% Tres desistimientos son válidos, uno es tardío y tres quedan excluidos; el
+% reembolso de la cafetera puede retenerse.
+% Muestra aritmética de fechas con "es 14 días después de", reglas
+% alternativas para el inicio y el fin de un plazo, exclusiones como
+% artículos, una suma de importes y una negación sobre una fecha abierta.
+% Cada información tardía del escenario llega dentro de los doce meses del
+% artículo 10, apartado 2; el programa no modela el límite de doce meses del
+% artículo 10, apartado 1.
+% Fuente https://eur-lex.europa.eu/eli/dir/2011/83/oj (artículos 9, 10, 13 y 16)
+
+el lenguaje objetivo es: prolog.
+
+las plantillas son:
+    *un consumidor* celebró *un contrato* con fecha *una fecha*.
+    *un contrato* constituye contrato de compraventa.
+    *un contrato* constituye contrato de servicios.
+    los bienes de *un contrato* se entregaron con fecha *una fecha*.
+    el comerciante informó del derecho de desistimiento de *un contrato* con fecha *una fecha*.
+    *un contrato* cobró *un importe* por *un concepto*.
+    los bienes de *un contrato* se personalizaron para el consumidor.
+    los bienes de *un contrato* estaban precintados por razones de protección de la salud.
+    los bienes de *un contrato* se desprecintaron tras la entrega.
+    el servicio de *un contrato* se ejecutó completamente.
+    el consumidor reconoció la pérdida del derecho de desistimiento de *un contrato*.
+    el consumidor desistió de *un contrato* con fecha *una fecha*.
+    el consumidor devolvió los bienes de *un contrato* con fecha *una fecha*.
+    el plazo de desistimiento de *un contrato* empieza con fecha *una fecha*.
+    el plazo de desistimiento de *un contrato* termina con fecha *una fecha*.
+    el derecho de desistimiento de *un contrato* queda excluido por *un artículo*.
+    el desistimiento de *un contrato* es válido.
+    el desistimiento de *un contrato* es tardío.
+    el comerciante debe reembolsar *un importe* por *un contrato* a más tardar con fecha *una fecha*.
+    el comerciante puede retener el reembolso de *un contrato*.
+
+la base de conocimiento derechos del consumidor incluye:
+
+% Artículo 9, apartado 2, letra b): para bienes, el plazo empieza cuando el
+% consumidor adquiere la posesión material de ellos.
+el plazo de desistimiento de un contrato C empieza con fecha una fecha D
+    si C constituye contrato de compraventa
+    y los bienes de C se entregaron con fecha D.
+
+% Artículo 9, apartado 2, letra a): para un servicio, empieza con la
+% celebración del contrato.
+el plazo de desistimiento de un contrato C empieza con fecha una fecha D
+    si C constituye contrato de servicios
+    y una persona K celebró C con fecha D.
+
+% Artículo 9, apartado 1: el plazo corre 14 días después del primer día,
+% cuando el consumidor conocía el derecho desde el principio.
+el plazo de desistimiento de un contrato C termina con fecha una fecha E
+    si el plazo de desistimiento de C empieza con fecha una primera fecha B
+    y el comerciante informó del derecho de desistimiento de C con fecha una segunda fecha I
+    y I es anterior o igual a B
+    y E es 14 días después de B
+    y no es el caso que el derecho de desistimiento de C queda excluido por un artículo A.
+
+% Artículo 10, apartado 2: una información tardía hace correr de nuevo los
+% 14 días desde su propia fecha.
+el plazo de desistimiento de un contrato C termina con fecha una fecha E
+    si el plazo de desistimiento de C empieza con fecha una primera fecha B
+    y el comerciante informó del derecho de desistimiento de C con fecha una segunda fecha I
+    y I es posterior a B
+    y E es 14 días después de I
+    y no es el caso que el derecho de desistimiento de C queda excluido por un artículo A.
+
+% Artículo 16, letra a), en la redacción de la Directiva (UE) 2019/2161: un
+% servicio ejecutado por completo después de que el consumidor reconociera
+% la pérdida del derecho.
+el derecho de desistimiento de un contrato C queda excluido por "artículo 16(a)"
+    si el servicio de C se ejecutó completamente
+    y el consumidor reconoció la pérdida del derecho de desistimiento de C.
+
+% Artículo 16, letra c): bienes confeccionados conforme a las
+% especificaciones del consumidor.
+el derecho de desistimiento de un contrato C queda excluido por "artículo 16(c)"
+    si los bienes de C se personalizaron para el consumidor.
+
+% Artículo 16, letra e): bienes precintados que no son aptos para ser
+% devueltos por razones de protección de la salud, desprecintados tras la
+% entrega.
+el derecho de desistimiento de un contrato C queda excluido por "artículo 16(e)"
+    si los bienes de C estaban precintados por razones de protección de la salud
+    y los bienes de C se desprecintaron tras la entrega.
+
+% Artículo 11, apartado 2: basta con enviar el desistimiento antes de que
+% venza el plazo.
+el desistimiento de un contrato C es válido
+    si el consumidor desistió de C con fecha una fecha D
+    y el plazo de desistimiento de C termina con fecha una segunda fecha E
+    y D es anterior o igual a E.
+
+el desistimiento de un contrato C es tardío
+    si el consumidor desistió de C con fecha una fecha D
+    y el plazo de desistimiento de C termina con fecha una segunda fecha E
+    y D es posterior a E.
+
+% Artículo 13, apartado 1: todos los pagos, incluido el envío, en 14 días.
+el comerciante debe reembolsar un importe S por un contrato C a más tardar con fecha una fecha T
+    si el desistimiento de C es válido
+    y el consumidor desistió de C con fecha una primera fecha D
+    y T es 14 días después de D
+    y S es la suma de cada importe X tal que
+        C cobró X por un concepto P.
+
+% Artículo 13, apartado 3: para bienes, el reembolso puede esperar hasta su
+% devolución.
+el comerciante puede retener el reembolso de un contrato C
+    si el desistimiento de C es válido
+    y C constituye contrato de compraventa
+    y no es el caso que
+        el consumidor devolvió los bienes de C con fecha una fecha T.
+
+escenario tienda online es:
+    Ana celebró pedido-auriculares con fecha 2026-03-01.
+    pedido-auriculares constituye contrato de compraventa.
+    el comerciante informó del derecho de desistimiento de pedido-auriculares con fecha 2026-03-01.
+    los bienes de pedido-auriculares se entregaron con fecha 2026-03-04.
+    pedido-auriculares cobró 120 por bienes.
+    pedido-auriculares cobró 5 por envío.
+    el consumidor desistió de pedido-auriculares con fecha 2026-03-15.
+    el consumidor devolvió los bienes de pedido-auriculares con fecha 2026-03-16.
+
+    Ben celebró pedido-chaqueta con fecha 2026-03-01.
+    pedido-chaqueta constituye contrato de compraventa.
+    el comerciante informó del derecho de desistimiento de pedido-chaqueta con fecha 2026-03-01.
+    los bienes de pedido-chaqueta se entregaron con fecha 2026-03-04.
+    pedido-chaqueta cobró 80 por bienes.
+    el consumidor desistió de pedido-chaqueta con fecha 2026-03-20.
+
+    Cleo celebró pedido-anillo-grabado con fecha 2026-03-02.
+    pedido-anillo-grabado constituye contrato de compraventa.
+    el comerciante informó del derecho de desistimiento de pedido-anillo-grabado con fecha 2026-03-02.
+    los bienes de pedido-anillo-grabado se entregaron con fecha 2026-03-05.
+    los bienes de pedido-anillo-grabado se personalizaron para el consumidor.
+    pedido-anillo-grabado cobró 150 por bienes.
+    el consumidor desistió de pedido-anillo-grabado con fecha 2026-03-06.
+
+    Dirk celebró pedido-crema-facial con fecha 2026-03-02.
+    pedido-crema-facial constituye contrato de compraventa.
+    el comerciante informó del derecho de desistimiento de pedido-crema-facial con fecha 2026-03-02.
+    los bienes de pedido-crema-facial se entregaron con fecha 2026-03-05.
+    los bienes de pedido-crema-facial estaban precintados por razones de protección de la salud.
+    los bienes de pedido-crema-facial se desprecintaron tras la entrega.
+    pedido-crema-facial cobró 30 por bienes.
+    el consumidor desistió de pedido-crema-facial con fecha 2026-03-09.
+
+    Eva celebró pedido-cafetera con fecha 2026-03-01.
+    pedido-cafetera constituye contrato de compraventa.
+    los bienes de pedido-cafetera se entregaron con fecha 2026-03-04.
+    el comerciante informó del derecho de desistimiento de pedido-cafetera con fecha 2026-04-10.
+    pedido-cafetera cobró 200 por bienes.
+    pedido-cafetera cobró 10 por envío.
+    el consumidor desistió de pedido-cafetera con fecha 2026-04-20.
+
+    Finn celebró pedido-curso-de-idiomas con fecha 2026-03-02.
+    pedido-curso-de-idiomas constituye contrato de servicios.
+    el comerciante informó del derecho de desistimiento de pedido-curso-de-idiomas con fecha 2026-03-02.
+    pedido-curso-de-idiomas cobró 300 por matrícula.
+    el consumidor desistió de pedido-curso-de-idiomas con fecha 2026-03-10.
+
+    Gert celebró reparación-caldera con fecha 2026-03-02.
+    reparación-caldera constituye contrato de servicios.
+    el comerciante informó del derecho de desistimiento de reparación-caldera con fecha 2026-03-02.
+    el servicio de reparación-caldera se ejecutó completamente.
+    el consumidor reconoció la pérdida del derecho de desistimiento de reparación-caldera.
+    reparación-caldera cobró 90 por mano-de-obra.
+    el consumidor desistió de reparación-caldera con fecha 2026-03-05.
+
+    plazos espera respuestas ["el plazo de desistimiento de pedido-auriculares termina con fecha 2026-03-18",
+        "el plazo de desistimiento de pedido-chaqueta termina con fecha 2026-03-18",
+        "el plazo de desistimiento de pedido-cafetera termina con fecha 2026-04-24",
+        "el plazo de desistimiento de pedido-curso-de-idiomas termina con fecha 2026-03-16"].
+    excluidos espera respuestas ["el derecho de desistimiento de pedido-anillo-grabado queda excluido por artículo 16(c)",
+        "el derecho de desistimiento de pedido-crema-facial queda excluido por artículo 16(e)",
+        "el derecho de desistimiento de reparación-caldera queda excluido por artículo 16(a)"].
+    válidos espera respuestas ["el desistimiento de pedido-auriculares es válido",
+        "el desistimiento de pedido-cafetera es válido",
+        "el desistimiento de pedido-curso-de-idiomas es válido"].
+    tardíos espera respuestas ["el desistimiento de pedido-chaqueta es tardío"].
+    reembolsos espera respuestas ["el comerciante debe reembolsar 125 por pedido-auriculares a más tardar con fecha 2026-03-29",
+        "el comerciante debe reembolsar 210 por pedido-cafetera a más tardar con fecha 2026-05-04",
+        "el comerciante debe reembolsar 300 por pedido-curso-de-idiomas a más tardar con fecha 2026-03-24"].
+    retenidos espera respuestas ["el comerciante puede retener el reembolso de pedido-cafetera"].
+
+consulta plazos es:
+    el plazo de desistimiento de qué contrato termina con fecha qué fecha.
+
+consulta excluidos es:
+    el derecho de desistimiento de qué contrato queda excluido por qué artículo.
+
+consulta válidos es:
+    el desistimiento de qué contrato es válido.
+
+consulta tardíos es:
+    el desistimiento de qué contrato es tardío.
+
+consulta reembolsos es:
+    el comerciante debe reembolsar qué importe por qué contrato a más tardar con fecha qué fecha.
+
+consulta retenidos es:
+    el comerciante puede retener el reembolso de qué contrato.

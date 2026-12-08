@@ -1,0 +1,27 @@
+% Boblen er en grøn eller blå bil. Begge farver indebærer skønhed.
+% Resultatet checked bekræfter konklusionen for begge farver.
+% Gerhard Gentzen (1935)
+
+målsproget er: prolog.
+
+skabelonerne er:
+    *en ting* er en bil.
+    *en ting* har egenskaben *en egenskab* eller *en egenskab*.
+    *en egenskab* implicerer smuk.
+    *en ting* er smuk.
+
+vidensbasen indeholder:
+    Boblen er en bil.
+    grøn implicerer smuk.
+    blå implicerer smuk.
+
+    en ting X har egenskaben grøn eller blå
+        hvis X er en bil.
+
+    en ting X er smuk
+        hvis X har egenskaben en egenskab Y eller en egenskab Z
+        og Y implicerer smuk
+        og Z implicerer smuk.
+
+forespørgsel smuk er:
+    Boblen er smuk.

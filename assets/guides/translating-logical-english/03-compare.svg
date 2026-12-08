@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -12 664 284" width="664" height="284" role="img">
+<style>
+  .ln { fill: none; stroke: #1d2a44; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .thin { stroke-width: 2; }
+  .inkf { fill: #1d2a44; }
+  .paperf { fill: #ffffff; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .skyf { fill: #c7dbff; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .hif { fill: #ffd43b; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .peachf { fill: #f7c5a9; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .mintf { fill: #b8e3c9; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .okl { fill: none; stroke: #16a34a; stroke-width: 4; stroke-linejoin: round; }
+  .nol { fill: none; stroke: #dc2626; stroke-width: 4; stroke-linejoin: round; }
+  .hand { font-family: "Patrick Hand", "Comic Neue", "Comic Sans MS", "Chalkboard SE", cursive; fill: #1d2a44; }
+  .handok { font-family: "Patrick Hand", "Comic Neue", "Comic Sans MS", "Chalkboard SE", cursive; fill: #16a34a; }
+  .handno { font-family: "Patrick Hand", "Comic Neue", "Comic Sans MS", "Chalkboard SE", cursive; fill: #dc2626; }
+  .mono { font-family: "JetBrains Mono", Menlo, Consolas, monospace; fill: #1d2a44; }
+</style>
+<defs>
+    <symbol id="checker" viewBox="0 0 120 140">
+      <rect fill="#f3d697" stroke="#1d2a44" stroke-width="3" stroke-linejoin="round" x="28" y="30" width="64" height="82" rx="6"/>
+      <path class="ln thin" d="M38 48 L82 48 M38 60 L82 60 M38 72 L70 72"/>
+      <path class="ln" d="M44 112 L40 132 M76 112 L80 132 M32 132 L48 132 M72 132 L88 132"/>
+      <circle class="inkf" cx="48" cy="88" r="4"/><circle class="inkf" cx="72" cy="88" r="4"/>
+      <path class="ln thin" d="M50 102 L70 102"/>
+      <path class="ln" d="M44 80 L54 78 M66 78 L76 80"/>
+    </symbol>
+  </defs>
+<rect x="-10" y="-10" width="660" height="280" rx="6" fill="#ffffff" stroke="#1d2a44" stroke-width="2.5"/>
+        <title>Checker compares two compiled programs line by line and finds one place where a name stands where a variable should be.</title>
+        <path class="ln thin" d="M20 230 L620 230" stroke-dasharray="2 9"/>
+        <use href="#checker" x="513" y="86" width="123.2" height="143.44"/>
+        <path class="paperf" d="M372 12 L613 12 Q625 12 625 24 L625 58 Q625 70 613 70 L584 70 L574 88 L568 70 L372 70 Q360 70 360 58 L360 24 Q360 12 372 12 Z"/>
+        <text class="hand" x="492.5" y="36" font-size="17" text-anchor="middle">A name where the</text>
+        <text class="hand" x="492.5" y="57" font-size="17" text-anchor="middle">original has a variable.</text>
+        <g>
+          <rect class="skyf" x="20" y="86" width="210" height="55" rx="8"/>
+          <text class="hand" x="125" y="109" text-anchor="middle" font-size="17">English program</text>
+          <text class="hand" x="125" y="128" text-anchor="middle" font-size="14">schloss(Person, C, D)</text>
+        </g>
+        <g>
+          <rect class="peachf" x="20" y="160" width="210" height="55" rx="8"/>
+          <text class="hand" x="125" y="183" text-anchor="middle" font-size="17">Translation</text>
+          <text class="hand" x="125" y="202" text-anchor="middle" font-size="14">schloss(Person, "K C", D)</text>
+        </g>
+        <g>
+          <rect class="paperf" x="270" y="123" width="200" height="55" rx="8"/>
+          <text class="hand" x="370" y="146" text-anchor="middle" font-size="17">Compare rules</text>
+          <text class="hand" x="370" y="165" text-anchor="middle" font-size="14">one place differs</text>
+        </g>
+        <path class="ln" d="M230 113 H250 V150 H263 M256 144 L263 150 L256 156 M230 187 H250 V150"/>
+        <path class="nol" d="M412 176 L430 194 M430 176 L412 194"/>
+      </svg>

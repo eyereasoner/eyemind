@@ -1,0 +1,12 @@
+% consulta avaliações no cenário registo de publicações
+à data de 2026-01-31 a hipótese tem a avaliação sem-resultados.
+à data de 2026-02-10 a hipótese tem a avaliação apoio-preliminar.
+à data de 2026-03-10 a hipótese tem a avaliação resultados-mistos.
+à data de 2026-04-10 a hipótese tem a avaliação apoio-replicado.
+
+% consulta relatórios no cenário registo de publicações
+relatório-piloto fornece arrefecimento para piloto-telhado à data de 2026-02-10.
+relatório-piloto fornece arrefecimento para piloto-telhado à data de 2026-03-10.
+relatório-de-replicação fornece efeito-incerto para replicação-telhado à data de 2026-03-10.
+relatório-piloto fornece arrefecimento para piloto-telhado à data de 2026-04-10.
+relatório-corrigido fornece arrefecimento para replicação-telhado à data de 2026-04-10.

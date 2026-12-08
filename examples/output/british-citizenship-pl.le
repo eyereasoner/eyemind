@@ -1,0 +1,11 @@
+% zapytanie obywatele w scenariuszu rodziny
+Ewa ma obywatelstwo brytyjskie.
+Gwen ma obywatelstwo brytyjskie.
+Anna ma obywatelstwo brytyjskie.
+Ben ma obywatelstwo brytyjskie.
+
+% zapytanie rodzice w scenariuszu rodziny
+Farid jest kwalifikującym się rodzicem dla Anna.
+Gwen jest kwalifikującym się rodzicem dla Hugo.
+Anna jest kwalifikującym się rodzicem dla Ben.
+Anna jest kwalifikującym się rodzicem dla Jo.

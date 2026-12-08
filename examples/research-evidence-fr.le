@@ -1,0 +1,100 @@
+% Une équipe de recherche fictive examine si les toits réfléchissants
+% abaissent les températures intérieures maximales. Un pilote rapporte un
+% refroidissement, une réplication indépendante un effet incertain, et une
+% correction un refroidissement après la correction d'une erreur
+% d'étalonnage d'un thermomètre. Les évaluations passent d'aucun résultat à
+% un soutien préliminaire, des résultats mitigés et un soutien répliqué.
+% Montre des preuves datées, la négation pour choisir le dernier rapport de
+% chaque étude, et des comptages qui mettent à jour une évaluation tout en
+% préservant ce que chaque examen antérieur pouvait conclure.
+
+la langue cible est: prolog.
+
+les modèles sont:
+    *une date* sert de date d'examen.
+    *un rapport* consigne *un résultat* pour *une étude* en date du *une date*.
+    *une étude* a reçu des rapports après *une date* à la date du *une date*.
+    *un rapport* fournit *un résultat* pour *une étude* à la date du *une date*.
+    le total des études avec résultat *un résultat* à la date du *une date* est *un entier*.
+    à la date du *une date* l'hypothèse reçoit l'évaluation *une évaluation*.
+
+la base de connaissances recherche sur les toits frais comprend:
+
+% Chaque étude a au plus un rapport par date de publication. Une correction
+% est un autre rapport pour la même étude, disponible à partir de sa propre
+% date.
+une étude S a reçu des rapports après une date de publication P à la date du une date d'examen R
+    si un rapport X consigne un résultat F pour S en date du une date ultérieure L
+    et L est postérieure à P
+    et L est antérieure ou égale à R.
+
+un rapport X fournit un résultat F pour une étude S à la date du une date d'examen R
+    si R sert de date d'examen
+    et X consigne F pour S en date du une date de publication P
+    et P est antérieure ou égale à R
+    et il n'est pas vrai que
+        S a reçu des rapports après P à la date du R.
+
+% Compter les études d'après le rapport retenu. Le rapport original et le
+% rapport corrigé de la réplication apportent un seul résultat à chaque
+% examen.
+le total des études avec résultat un résultat F à la date du une date D est un entier N
+    si D sert de date d'examen
+    et F est dans [refroidissement, effet-incertain]
+    et N est le nombre de chaque étude S telle que
+        un rapport X fournit F pour S à la date du D.
+
+% Ces libellés résument les rapports selon la politique d'examen de cet
+% exemple. Les deux études sont indépendantes et pèsent autant l'une que
+% l'autre.
+à la date du D l'hypothèse reçoit l'évaluation aucun-résultat
+    si le total des études avec résultat refroidissement à la date du D est 0
+    et le total des études avec résultat effet-incertain à la date du D est 0.
+
+à la date du D l'hypothèse reçoit l'évaluation résultats-non-concluants
+    si le total des études avec résultat refroidissement à la date du D est 0
+    et le total des études avec résultat effet-incertain à la date du D est U
+    et U > 0.
+
+à la date du D l'hypothèse reçoit l'évaluation soutien-préliminaire
+    si le total des études avec résultat refroidissement à la date du D est 1
+    et le total des études avec résultat effet-incertain à la date du D est 0.
+
+à la date du D l'hypothèse reçoit l'évaluation résultats-mitigés
+    si le total des études avec résultat refroidissement à la date du D est C
+    et le total des études avec résultat effet-incertain à la date du D est U
+    et C > 0
+    et U > 0.
+
+à la date du D l'hypothèse reçoit l'évaluation soutien-répliqué
+    si le total des études avec résultat refroidissement à la date du D est C
+    et le total des études avec résultat effet-incertain à la date du D est 0
+    et C >= 2.
+
+scénario registre des publications est:
+    2026-01-31 sert de date d'examen.
+    2026-02-10 sert de date d'examen.
+    2026-03-10 sert de date d'examen.
+    2026-04-10 sert de date d'examen.
+
+    rapport-pilote consigne refroidissement pour pilote-toiture en date du 2026-02-10.
+    rapport-de-réplication consigne effet-incertain pour réplication-toiture en date du 2026-03-10.
+    rapport-corrigé consigne refroidissement pour réplication-toiture en date du 2026-04-10.
+
+    évaluations attend les réponses [
+        "à la date du 2026-01-31 l'hypothèse reçoit l'évaluation aucun-résultat",
+        "à la date du 2026-02-10 l'hypothèse reçoit l'évaluation soutien-préliminaire",
+        "à la date du 2026-03-10 l'hypothèse reçoit l'évaluation résultats-mitigés",
+        "à la date du 2026-04-10 l'hypothèse reçoit l'évaluation soutien-répliqué"].
+    rapports attend les réponses [
+        "rapport-pilote fournit refroidissement pour pilote-toiture à la date du 2026-02-10",
+        "rapport-pilote fournit refroidissement pour pilote-toiture à la date du 2026-03-10",
+        "rapport-de-réplication fournit effet-incertain pour réplication-toiture à la date du 2026-03-10",
+        "rapport-pilote fournit refroidissement pour pilote-toiture à la date du 2026-04-10",
+        "rapport-corrigé fournit refroidissement pour réplication-toiture à la date du 2026-04-10"].
+
+requête évaluations est:
+    à la date du quelle date l'hypothèse reçoit l'évaluation quelle évaluation.
+
+requête rapports est:
+    quel rapport fournit quel résultat pour quelle étude à la date du quelle date.

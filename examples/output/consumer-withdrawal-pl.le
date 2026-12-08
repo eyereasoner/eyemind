@@ -1,0 +1,26 @@
+% zapytanie terminy w scenariuszu sklep-internetowy
+termin odstąpienia od zamówienie-słuchawek kończy się w dniu 2026-03-18.
+termin odstąpienia od zamówienie-kurtki kończy się w dniu 2026-03-18.
+termin odstąpienia od zamówienie-kursu-językowego kończy się w dniu 2026-03-16.
+termin odstąpienia od zamówienie-ekspresu-do-kawy kończy się w dniu 2026-04-24.
+
+% zapytanie wyłączone w scenariuszu sklep-internetowy
+prawo odstąpienia od naprawa-kotła jest wyłączone przez artykuł 16(a).
+prawo odstąpienia od zamówienie-grawerowanego-pierścionka jest wyłączone przez artykuł 16(c).
+prawo odstąpienia od zamówienie-kremu-do-twarzy jest wyłączone przez artykuł 16(e).
+
+% zapytanie skuteczne w scenariuszu sklep-internetowy
+odstąpienie od zamówienie-słuchawek jest skuteczne.
+odstąpienie od zamówienie-ekspresu-do-kawy jest skuteczne.
+odstąpienie od zamówienie-kursu-językowego jest skuteczne.
+
+% zapytanie spóźnione w scenariuszu sklep-internetowy
+odstąpienie od zamówienie-kurtki jest spóźnione.
+
+% zapytanie zwroty w scenariuszu sklep-internetowy
+przedsiębiorca musi zwrócić 125 za zamówienie-słuchawek najpóźniej w dniu 2026-03-29.
+przedsiębiorca musi zwrócić 210 za zamówienie-ekspresu-do-kawy najpóźniej w dniu 2026-05-04.
+przedsiębiorca musi zwrócić 300 za zamówienie-kursu-językowego najpóźniej w dniu 2026-03-24.
+
+% zapytanie wstrzymane w scenariuszu sklep-internetowy
+przedsiębiorca może wstrzymać zwrot za zamówienie-ekspresu-do-kawy.

@@ -1976,6 +1976,13 @@
     "description": "A rule gives each registered visitor an explicit badge witness built from their name"
   },
   {
+    "name": "beetle-en-le",
+    "files": [
+      "beetle-en.le"
+    ],
+    "description": "A car is green or blue, and proof by cases shows that the beetle is beautiful"
+  },
+  {
     "name": "beetle6-en-le",
     "files": [
       "beetle6-en.le"
@@ -4651,5 +4658,357 @@
     ],
     "description": "Okno przechowuje trzy komunikaty. Wszystkie stany o najwyższym priorytecie pozostają kandydatami. Remis pozostawia werdykt nierozstrzygnięty.",
     "translation_of": "sliding-window-repair-en-le"
+  },
+  {
+    "name": "british-citizenship-nl-le",
+    "files": [
+      "british-citizenship-nl.le"
+    ],
+    "description": "Artikel 1 van de British Nationality Act 1981 maakt een kind Brits staatsburger via een ouder die staatsburger is of gevestigd, of als vondeling tenzij het tegendeel is aangetoond",
+    "translation_of": "british-citizenship-en-le"
+  },
+  {
+    "name": "british-citizenship-pt-le",
+    "files": [
+      "british-citizenship-pt.le"
+    ],
+    "description": "A secção 1 da British Nationality Act 1981 dá a cidadania britânica por nascimento de um progenitor cidadão ou residente, ou a uma criança exposta salvo prova em contrário",
+    "translation_of": "british-citizenship-en-le"
+  },
+  {
+    "name": "british-citizenship-es-le",
+    "files": [
+      "british-citizenship-es.le"
+    ],
+    "description": "La sección 1 de la British Nationality Act 1981 otorga la ciudadanía británica por nacimiento de un progenitor ciudadano o establecido, o a un expósito salvo prueba en contrario",
+    "translation_of": "british-citizenship-en-le"
+  },
+  {
+    "name": "british-citizenship-fr-le",
+    "files": [
+      "british-citizenship-fr.le"
+    ],
+    "description": "La section 1 du British Nationality Act 1981 accorde la citoyenneté britannique par naissance d'un parent citoyen ou établi, ou à un enfant trouvé sauf preuve contraire",
+    "translation_of": "british-citizenship-en-le"
+  },
+  {
+    "name": "british-citizenship-it-le",
+    "files": [
+      "british-citizenship-it.le"
+    ],
+    "description": "La sezione 1 del British Nationality Act 1981 attribuisce la cittadinanza britannica per nascita da un genitore cittadino o stabilito, o a un trovatello salvo prova contraria",
+    "translation_of": "british-citizenship-en-le"
+  },
+  {
+    "name": "british-citizenship-de-le",
+    "files": [
+      "british-citizenship-de.le"
+    ],
+    "description": "Abschnitt 1 des British Nationality Act 1981 verleiht die britische Staatsbürgerschaft durch Geburt von einem Elternteil mit Staatsbürgerschaft oder Wohnsitz, oder einem Findelkind ohne Gegenbeweis",
+    "translation_of": "british-citizenship-en-le"
+  },
+  {
+    "name": "british-citizenship-sv-le",
+    "files": [
+      "british-citizenship-sv.le"
+    ],
+    "description": "Avsnitt 1 i British Nationality Act 1981 ger brittiskt medborgarskap genom födsel till en förälder som är medborgare eller bosatt, eller till ett hittebarn om inte motsatsen visas",
+    "translation_of": "british-citizenship-en-le"
+  },
+  {
+    "name": "british-citizenship-da-le",
+    "files": [
+      "british-citizenship-da.le"
+    ],
+    "description": "Afsnit 1 i British Nationality Act 1981 giver britisk statsborgerskab ved fødsel af en forælder, der er statsborger eller bosat, eller til et hittebarn, medmindre det modsatte godtgøres",
+    "translation_of": "british-citizenship-en-le"
+  },
+  {
+    "name": "british-citizenship-no-le",
+    "files": [
+      "british-citizenship-no.le"
+    ],
+    "description": "Avsnitt 1 i British Nationality Act 1981 gir britisk statsborgerskap ved fødsel av en forelder som er statsborger eller bosatt, eller til et hittebarn med mindre det motsatte godtgjøres",
+    "translation_of": "british-citizenship-en-le"
+  },
+  {
+    "name": "british-citizenship-el-le",
+    "files": [
+      "british-citizenship-el.le"
+    ],
+    "description": "Η ενότητα 1 του British Nationality Act 1981 δίνει βρετανική ιθαγένεια με γέννηση από γονέα πολίτη ή εγκατεστημένο, ή σε έκθετο νεογνό εκτός αν υπάρχει ανταπόδειξη",
+    "translation_of": "british-citizenship-en-le"
+  },
+  {
+    "name": "british-citizenship-pl-le",
+    "files": [
+      "british-citizenship-pl.le"
+    ],
+    "description": "Sekcja 1 British Nationality Act 1981 nadaje obywatelstwo brytyjskie przez urodzenie z rodzica obywatela lub ze stałym pobytem albo podrzutkowi, chyba że przeprowadzono przeciwdowód",
+    "translation_of": "british-citizenship-en-le"
+  },
+  {
+    "name": "consumer-withdrawal-nl-le",
+    "files": [
+      "consumer-withdrawal-nl.le"
+    ],
+    "description": "De EU-richtlijn consumentenrechten dateert zeven herroepingstermijnen, sluit maatwerk, ontzegelde en verrichte bestellingen uit, en bepaalt terugbetalingen en hun uiterste datum",
+    "translation_of": "consumer-withdrawal-en-le"
+  },
+  {
+    "name": "consumer-withdrawal-pt-le",
+    "files": [
+      "consumer-withdrawal-pt.le"
+    ],
+    "description": "A Diretiva da UE relativa aos direitos dos consumidores data sete prazos de retratação, exclui encomendas personalizadas, abertas e prestadas, e fixa reembolsos e os seus prazos",
+    "translation_of": "consumer-withdrawal-en-le"
+  },
+  {
+    "name": "consumer-withdrawal-es-le",
+    "files": [
+      "consumer-withdrawal-es.le"
+    ],
+    "description": "La Directiva de la UE sobre los derechos de los consumidores fecha siete plazos de desistimiento, excluye pedidos personalizados, desprecintados y ejecutados, y fija reembolsos y sus plazos",
+    "translation_of": "consumer-withdrawal-en-le"
+  },
+  {
+    "name": "consumer-withdrawal-fr-le",
+    "files": [
+      "consumer-withdrawal-fr.le"
+    ],
+    "description": "La directive de l'UE relative aux droits des consommateurs date sept délais de rétractation, exclut les commandes personnalisées, descellées et exécutées, et fixe les remboursements et leurs échéances",
+    "translation_of": "consumer-withdrawal-en-le"
+  },
+  {
+    "name": "consumer-withdrawal-it-le",
+    "files": [
+      "consumer-withdrawal-it.le"
+    ],
+    "description": "La direttiva UE sui diritti dei consumatori data sette periodi di recesso, esclude ordini personalizzati, aperti e prestati, e fissa i rimborsi e le loro scadenze",
+    "translation_of": "consumer-withdrawal-en-le"
+  },
+  {
+    "name": "consumer-withdrawal-de-le",
+    "files": [
+      "consumer-withdrawal-de.le"
+    ],
+    "description": "Die EU-Verbraucherrechterichtlinie datiert sieben Widerrufsfristen, schließt personalisierte, entsiegelte und erbrachte Bestellungen aus und legt Erstattungen und ihre Fristen fest",
+    "translation_of": "consumer-withdrawal-en-le"
+  },
+  {
+    "name": "consumer-withdrawal-sv-le",
+    "files": [
+      "consumer-withdrawal-sv.le"
+    ],
+    "description": "EU:s konsumenträttsdirektiv daterar sju ångerfrister, undantar anpassade, öppnade och utförda beställningar, och fastställer återbetalningar och deras sista dag",
+    "translation_of": "consumer-withdrawal-en-le"
+  },
+  {
+    "name": "consumer-withdrawal-da-le",
+    "files": [
+      "consumer-withdrawal-da.le"
+    ],
+    "description": "EU's direktiv om forbrugerrettigheder daterer syv fortrydelsesfrister, udelukker tilpassede, åbnede og udførte ordrer og fastsætter tilbagebetalinger og deres frister",
+    "translation_of": "consumer-withdrawal-en-le"
+  },
+  {
+    "name": "consumer-withdrawal-no-le",
+    "files": [
+      "consumer-withdrawal-no.le"
+    ],
+    "description": "EUs forbrukerrettighetsdirektiv daterer sju angrefrister, utelukker tilpassede, åpnede og utførte ordrer, og fastsetter tilbakebetalinger og fristene for dem",
+    "translation_of": "consumer-withdrawal-en-le"
+  },
+  {
+    "name": "consumer-withdrawal-el-le",
+    "files": [
+      "consumer-withdrawal-el.le"
+    ],
+    "description": "Η οδηγία της ΕΕ για τα δικαιώματα των καταναλωτών χρονολογεί επτά προθεσμίες υπαναχώρησης, αποκλείει εξατομικευμένες, αποσφραγισμένες και εκτελεσμένες παραγγελίες και ορίζει επιστροφές και προθεσμίες",
+    "translation_of": "consumer-withdrawal-en-le"
+  },
+  {
+    "name": "consumer-withdrawal-pl-le",
+    "files": [
+      "consumer-withdrawal-pl.le"
+    ],
+    "description": "Unijna dyrektywa w sprawie praw konsumentów wyznacza siedem terminów odstąpienia, wyłącza zamówienia spersonalizowane, rozpieczętowane i wykonane oraz ustala zwroty i ich terminy",
+    "translation_of": "consumer-withdrawal-en-le"
+  },
+  {
+    "name": "research-evidence-nl-le",
+    "files": [
+      "research-evidence-nl.le"
+    ],
+    "description": "Gedateerde studierapporten en een correctie veranderen de beoordeling van een hypothese over koele daken, terwijl elke eerdere beoordeling behouden blijft",
+    "translation_of": "research-evidence-en-le"
+  },
+  {
+    "name": "research-evidence-pt-le",
+    "files": [
+      "research-evidence-pt.le"
+    ],
+    "description": "Relatórios de estudos datados e uma correção mudam a avaliação de uma hipótese sobre telhados frescos, preservando o que cada revisão anterior podia concluir",
+    "translation_of": "research-evidence-en-le"
+  },
+  {
+    "name": "research-evidence-es-le",
+    "files": [
+      "research-evidence-es.le"
+    ],
+    "description": "Informes de estudios fechados y una corrección cambian la valoración de una hipótesis sobre tejados frescos, preservando lo que cada revisión anterior podía concluir",
+    "translation_of": "research-evidence-en-le"
+  },
+  {
+    "name": "research-evidence-fr-le",
+    "files": [
+      "research-evidence-fr.le"
+    ],
+    "description": "Des rapports d'études datés et une correction changent l'évaluation d'une hypothèse sur les toits frais, en préservant ce que chaque examen antérieur pouvait conclure",
+    "translation_of": "research-evidence-en-le"
+  },
+  {
+    "name": "research-evidence-it-le",
+    "files": [
+      "research-evidence-it.le"
+    ],
+    "description": "Rapporti di studio datati e una correzione cambiano la valutazione di un'ipotesi sui tetti freschi, preservando ciò che ogni revisione precedente poteva concludere",
+    "translation_of": "research-evidence-en-le"
+  },
+  {
+    "name": "research-evidence-de-le",
+    "files": [
+      "research-evidence-de.le"
+    ],
+    "description": "Datierte Studienberichte und eine Korrektur ändern die Bewertung einer Hypothese zu kühlen Dächern und erhalten, was jede frühere Prüfung folgern konnte",
+    "translation_of": "research-evidence-en-le"
+  },
+  {
+    "name": "research-evidence-sv-le",
+    "files": [
+      "research-evidence-sv.le"
+    ],
+    "description": "Daterade studierapporter och en rättelse ändrar bedömningen av en hypotes om svala tak och bevarar vad varje tidigare granskning kunde dra för slutsats",
+    "translation_of": "research-evidence-en-le"
+  },
+  {
+    "name": "research-evidence-da-le",
+    "files": [
+      "research-evidence-da.le"
+    ],
+    "description": "Daterede undersøgelsesrapporter og en rettelse ændrer konklusionen om en hypotese om kølige tage og bevarer, hvad hver tidligere vurdering kunne konkludere",
+    "translation_of": "research-evidence-en-le"
+  },
+  {
+    "name": "research-evidence-no-le",
+    "files": [
+      "research-evidence-no.le"
+    ],
+    "description": "Daterte studierapporter og en rettelse endrer konklusjonen om en hypotese om kjølige tak og bevarer det hver tidligere vurdering kunne konkludere",
+    "translation_of": "research-evidence-en-le"
+  },
+  {
+    "name": "research-evidence-el-le",
+    "files": [
+      "research-evidence-el.le"
+    ],
+    "description": "Χρονολογημένες εκθέσεις μελετών και μια διόρθωση αλλάζουν την αξιολόγηση μιας υπόθεσης για δροσερές στέγες, διατηρώντας ό,τι μπορούσε να συμπεράνει κάθε προηγούμενος έλεγχος",
+    "translation_of": "research-evidence-en-le"
+  },
+  {
+    "name": "research-evidence-pl-le",
+    "files": [
+      "research-evidence-pl.le"
+    ],
+    "description": "Datowane raporty z badań i korekta zmieniają ocenę hipotezy o chłodnych dachach, zachowując to, co mógł stwierdzić każdy wcześniejszy przegląd",
+    "translation_of": "research-evidence-en-le"
+  },
+  {
+    "name": "beetle-nl-le",
+    "files": [
+      "beetle-nl.le"
+    ],
+    "description": "De Kever is een auto. Auto’s zijn groen of blauw, en beide kleuren maken iets mooi.",
+    "translation_of": "beetle-en-le"
+  },
+  {
+    "name": "beetle-pt-le",
+    "files": [
+      "beetle-pt.le"
+    ],
+    "description": "O Carocha é um automóvel verde ou azul. Cada uma dessas cores implica a beleza.",
+    "translation_of": "beetle-en-le"
+  },
+  {
+    "name": "beetle-es-le",
+    "files": [
+      "beetle-es.le"
+    ],
+    "description": "El Escarabajo es un coche verde o azul. Cada uno de esos colores implica la belleza.",
+    "translation_of": "beetle-en-le"
+  },
+  {
+    "name": "beetle-fr-le",
+    "files": [
+      "beetle-fr.le"
+    ],
+    "description": "La Coccinelle est une voiture verte ou bleue. Chacune des couleurs implique la beauté.",
+    "translation_of": "beetle-en-le"
+  },
+  {
+    "name": "beetle-it-le",
+    "files": [
+      "beetle-it.le"
+    ],
+    "description": "Il Maggiolino è un’automobile verde o blu. Entrambi i colori implicano la bellezza.",
+    "translation_of": "beetle-en-le"
+  },
+  {
+    "name": "beetle-de-le",
+    "files": [
+      "beetle-de.le"
+    ],
+    "description": "Der Käfer ist ein grünes oder blaues Auto. Beide Farben implizieren Schönheit.",
+    "translation_of": "beetle-en-le"
+  },
+  {
+    "name": "beetle-sv-le",
+    "files": [
+      "beetle-sv.le"
+    ],
+    "description": "Bubblan är en grön eller blå bil. Båda färgerna medför skönhet.",
+    "translation_of": "beetle-en-le"
+  },
+  {
+    "name": "beetle-da-le",
+    "files": [
+      "beetle-da.le"
+    ],
+    "description": "Boblen er en grøn eller blå bil. Begge farver indebærer skønhed.",
+    "translation_of": "beetle-en-le"
+  },
+  {
+    "name": "beetle-no-le",
+    "files": [
+      "beetle-no.le"
+    ],
+    "description": "Bobla er en grønn eller blå bil. Begge fargene innebærer skjønnhet.",
+    "translation_of": "beetle-en-le"
+  },
+  {
+    "name": "beetle-el-le",
+    "files": [
+      "beetle-el.le"
+    ],
+    "description": "Ο Σκαραβαίος είναι πράσινο ή μπλε αυτοκίνητο. Και τα δύο χρώματα συνεπάγονται ομορφιά.",
+    "translation_of": "beetle-en-le"
+  },
+  {
+    "name": "beetle-pl-le",
+    "files": [
+      "beetle-pl.le"
+    ],
+    "description": "Garbus jest zielonym lub niebieskim samochodem. Każdy z tych kolorów implikuje piękno.",
+    "translation_of": "beetle-en-le"
   }
 ]

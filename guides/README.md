@@ -5,6 +5,12 @@ covers one topic. The most recently updated guides come first.*
 
 ## Guides
 
+- [Translating a Logical English program](translating-logical-english.md) · updated 8 December 2026 ·
+  translate templates for every value they hold, refer back with letters, and confirm the compiled rules match.
+- [Encoding a statute with a rebuttable presumption](statutes.md) · updated 8 December 2026 ·
+  one rule per subsection, a presumption as negation, scenario tests, and explanations from the checked proof.
+- [Proof by cases in Logical English](proof-by-cases.md) · updated 8 December 2026 ·
+  keep alternatives together, rule one out, and pass a guarantee up a tree of cases.
 - [Reviewing conflicting readings in a sliding window](message-windows.md) · updated 8 December 2026 ·
   trace entering and expiring readings, and report a verdict alongside any raw conflict.
 - [Tracing a wrong answer to a Prolog rule](tracing-rule-errors.md) · updated 8 December 2026 ·

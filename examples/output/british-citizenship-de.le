@@ -1,0 +1,11 @@
+% Abfrage Staatsbürger im Szenario Familien
+Eve hat die britische Staatsbürgerschaft.
+Gwen hat die britische Staatsbürgerschaft.
+Anna hat die britische Staatsbürgerschaft.
+Ben hat die britische Staatsbürgerschaft.
+
+% Abfrage Eltern im Szenario Familien
+Farid ist qualifizierender Elternteil von Anna.
+Gwen ist qualifizierender Elternteil von Hugo.
+Anna ist qualifizierender Elternteil von Ben.
+Anna ist qualifizierender Elternteil von Jo.

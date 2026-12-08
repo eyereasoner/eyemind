@@ -1,0 +1,26 @@
+% Abfrage Fristen im Szenario Onlineshop
+die Widerrufsfrist von Kopfhörerbestellung endet am 2026-03-18.
+die Widerrufsfrist von Jackenbestellung endet am 2026-03-18.
+die Widerrufsfrist von Sprachkursbuchung endet am 2026-03-16.
+die Widerrufsfrist von Kaffeemaschinenbestellung endet am 2026-04-24.
+
+% Abfrage Ausgeschlossen im Szenario Onlineshop
+das Widerrufsrecht zu Heizkesselreparatur ist nach Artikel 16(a) ausgeschlossen.
+das Widerrufsrecht zu Gravurringbestellung ist nach Artikel 16(c) ausgeschlossen.
+das Widerrufsrecht zu Gesichtscremebestellung ist nach Artikel 16(e) ausgeschlossen.
+
+% Abfrage Wirksam im Szenario Onlineshop
+der Widerruf von Kopfhörerbestellung ist wirksam.
+der Widerruf von Kaffeemaschinenbestellung ist wirksam.
+der Widerruf von Sprachkursbuchung ist wirksam.
+
+% Abfrage Verspätet im Szenario Onlineshop
+der Widerruf von Jackenbestellung ist verspätet.
+
+% Abfrage Erstattungen im Szenario Onlineshop
+der Unternehmer muss 125 für Kopfhörerbestellung bis 2026-03-29 erstatten.
+der Unternehmer muss 210 für Kaffeemaschinenbestellung bis 2026-05-04 erstatten.
+der Unternehmer muss 300 für Sprachkursbuchung bis 2026-03-24 erstatten.
+
+% Abfrage Zurückbehalten im Szenario Onlineshop
+der Unternehmer darf die Erstattung für Kaffeemaschinenbestellung zurückhalten.

@@ -1,0 +1,11 @@
+% consulta ciudadanos en el escenario familias
+Eve tiene la ciudadanía británica.
+Gwen tiene la ciudadanía británica.
+Anna tiene la ciudadanía británica.
+Ben tiene la ciudadanía británica.
+
+% consulta progenitores en el escenario familias
+Farid es progenitor cualificado de Anna.
+Gwen es progenitor cualificado de Hugo.
+Anna es progenitor cualificado de Ben.
+Anna es progenitor cualificado de Jo.

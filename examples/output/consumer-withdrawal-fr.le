@@ -1,0 +1,26 @@
+% requête délais dans le scénario boutique en ligne
+le délai de rétractation de commande-casque se termine en date du 2026-03-18.
+le délai de rétractation de commande-veste se termine en date du 2026-03-18.
+le délai de rétractation de commande-cours-de-langue se termine en date du 2026-03-16.
+le délai de rétractation de commande-machine-à-café se termine en date du 2026-04-24.
+
+% requête exclus dans le scénario boutique en ligne
+le droit de rétractation pour réparation-chaudière est exclu par article 16(a).
+le droit de rétractation pour commande-bague-gravée est exclu par article 16(c).
+le droit de rétractation pour commande-crème-visage est exclu par article 16(e).
+
+% requête valables dans le scénario boutique en ligne
+la rétractation de commande-casque est valable.
+la rétractation de commande-machine-à-café est valable.
+la rétractation de commande-cours-de-langue est valable.
+
+% requête tardives dans le scénario boutique en ligne
+la rétractation de commande-veste est tardive.
+
+% requête remboursements dans le scénario boutique en ligne
+le professionnel doit rembourser 125 pour commande-casque au plus tard en date du 2026-03-29.
+le professionnel doit rembourser 210 pour commande-machine-à-café au plus tard en date du 2026-05-04.
+le professionnel doit rembourser 300 pour commande-cours-de-langue au plus tard en date du 2026-03-24.
+
+% requête différés dans le scénario boutique en ligne
+le professionnel peut différer le remboursement pour commande-machine-à-café.

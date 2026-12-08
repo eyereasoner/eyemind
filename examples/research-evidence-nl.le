@@ -1,0 +1,99 @@
+% Een fictief onderzoeksteam beoordeelt of reflecterende daken de hoogste
+% binnentemperaturen verlagen. Een pilot meldt afkoeling, een onafhankelijke
+% replicatie meldt een onduidelijk effect, en een correctie meldt afkoeling
+% nadat een kalibratiefout van een thermometer is hersteld. De beoordeling
+% gaat van geen bevindingen naar voorlopige steun, gemengde bevindingen en
+% gerepliceerde steun.
+% Toont gedateerd bewijs, negatie om per studie het laatste rapport te
+% kiezen, en tellingen die een beoordeling bijwerken terwijl eerdere
+% beoordelingen behouden blijven.
+
+de doeltaal is: prolog.
+
+de sjablonen zijn:
+    *een datum* geldt als beoordelingsdatum.
+    *een rapport* meldt *een bevinding* voor *een studie* op *een datum*.
+    *een studie* heeft nieuwere rapportage na *een datum* per *een datum*.
+    *een rapport* levert *een bevinding* voor *een studie* per *een datum*.
+    het studietotaal met bevinding *een bevinding* per *een datum* is *een getal*.
+    per *een datum* heeft de hypothese de beoordeling *een beoordeling*.
+
+de kennisbank onderzoek naar koele daken bevat:
+
+% Elke studie heeft hooguit één rapport per publicatiedatum. Een correctie
+% is een ander rapport voor dezelfde studie, beschikbaar vanaf haar eigen
+% datum.
+een studie S heeft nieuwere rapportage na een publicatiedatum P per een beoordelingsdatum R
+    als een rapport X meldt een bevinding F voor S op een latere datum L
+    en L valt na P
+    en L valt op of voor R.
+
+een rapport X levert een bevinding F voor een studie S per een beoordelingsdatum R
+    als R geldt als beoordelingsdatum
+    en X meldt F voor S op een publicatiedatum P
+    en P valt op of voor R
+    en het is niet zo dat
+        S heeft nieuwere rapportage na P per R.
+
+% Tel studies met hun gekozen rapport. Het oorspronkelijke en het
+% gecorrigeerde rapport van de replicatie dragen bij elke beoordeling één
+% bevinding bij.
+het studietotaal met bevinding een bevinding F per een datum D is een getal N
+    als D geldt als beoordelingsdatum
+    en F zit in [afkoeling, onduidelijk-effect]
+    en N is het aantal van elke studie S waarvoor
+        een rapport X levert F voor S per D.
+
+% Deze labels vatten de rapporten samen volgens het beoordelingsbeleid van
+% dit voorbeeld. De twee studies zijn onafhankelijk en tellen even zwaar.
+per D heeft de hypothese de beoordeling geen-bevindingen
+    als het studietotaal met bevinding afkoeling per D is 0
+    en het studietotaal met bevinding onduidelijk-effect per D is 0.
+
+per D heeft de hypothese de beoordeling onbesliste-bevindingen
+    als het studietotaal met bevinding afkoeling per D is 0
+    en het studietotaal met bevinding onduidelijk-effect per D is U
+    en U > 0.
+
+per D heeft de hypothese de beoordeling voorlopige-steun
+    als het studietotaal met bevinding afkoeling per D is 1
+    en het studietotaal met bevinding onduidelijk-effect per D is 0.
+
+per D heeft de hypothese de beoordeling gemengde-bevindingen
+    als het studietotaal met bevinding afkoeling per D is C
+    en het studietotaal met bevinding onduidelijk-effect per D is U
+    en C > 0
+    en U > 0.
+
+per D heeft de hypothese de beoordeling gerepliceerde-steun
+    als het studietotaal met bevinding afkoeling per D is C
+    en het studietotaal met bevinding onduidelijk-effect per D is 0
+    en C >= 2.
+
+scenario publicatieoverzicht is:
+    2026-01-31 geldt als beoordelingsdatum.
+    2026-02-10 geldt als beoordelingsdatum.
+    2026-03-10 geldt als beoordelingsdatum.
+    2026-04-10 geldt als beoordelingsdatum.
+
+    pilotrapport meldt afkoeling voor dakpilot op 2026-02-10.
+    replicatierapport meldt onduidelijk-effect voor dakreplicatie op 2026-03-10.
+    correctierapport meldt afkoeling voor dakreplicatie op 2026-04-10.
+
+    beoordelingen verwacht antwoorden [
+        "per 2026-01-31 heeft de hypothese de beoordeling geen-bevindingen",
+        "per 2026-02-10 heeft de hypothese de beoordeling voorlopige-steun",
+        "per 2026-03-10 heeft de hypothese de beoordeling gemengde-bevindingen",
+        "per 2026-04-10 heeft de hypothese de beoordeling gerepliceerde-steun"].
+    rapporten verwacht antwoorden [
+        "pilotrapport levert afkoeling voor dakpilot per 2026-02-10",
+        "pilotrapport levert afkoeling voor dakpilot per 2026-03-10",
+        "replicatierapport levert onduidelijk-effect voor dakreplicatie per 2026-03-10",
+        "pilotrapport levert afkoeling voor dakpilot per 2026-04-10",
+        "correctierapport levert afkoeling voor dakreplicatie per 2026-04-10"].
+
+vraag beoordelingen is:
+    per welke datum heeft de hypothese de beoordeling welke beoordeling.
+
+vraag rapporten is:
+    welk rapport levert welke bevinding voor welke studie per welke datum.

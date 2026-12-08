@@ -1,0 +1,96 @@
+% Ett fiktivt forskarlag prövar om reflekterande tak sänker de högsta
+% inomhustemperaturerna. En pilotstudie redovisar avkylning, en oberoende
+% replikering en oklar effekt, och en rättelse redovisar avkylning sedan ett
+% kalibreringsfel i en termometer åtgärdats. Bedömningen går från inga fynd
+% till preliminärt stöd, blandade fynd och replikerat stöd.
+% Visar daterade belägg, negation som väljer den senaste rapporten per
+% studie, och räkningar som uppdaterar en bedömning men bevarar vad varje
+% tidigare granskning kunde dra för slutsats.
+
+målspråket är: prolog.
+
+mallarna är:
+    *ett datum* räknas som granskningsdatum.
+    *en rapport* redovisar *ett fynd* för *en studie* den *ett datum*.
+    *en studie* har nyare rapportering efter *ett datum* per *ett datum*.
+    *en rapport* ger *ett fynd* för *en studie* per *ett datum*.
+    räkningen av studier med *ett fynd* per *ett datum* är *ett tal*.
+    per *ett datum* får hypotesen omdömet *en bedömning*.
+
+kunskapsbasen forskning om svala tak innehåller:
+
+% Varje studie har högst en rapport per publiceringsdatum. En rättelse är en
+% annan rapport för samma studie, tillgänglig från sitt eget datum.
+en studie S har nyare rapportering efter ett publiceringsdatum P per ett granskningsdatum R
+    om en rapport X redovisar ett fynd F för S den ett senare datum L
+    och L infaller efter P
+    och L infaller på eller före R.
+
+en rapport X ger ett fynd F för en studie S per ett granskningsdatum R
+    om R räknas som granskningsdatum
+    och X redovisar F för S den ett publiceringsdatum P
+    och P infaller på eller före R
+    och det är inte så att
+        S har nyare rapportering efter P per R.
+
+% Räkna studierna efter den valda rapporten. Replikeringens ursprungliga och
+% rättade rapport bidrar med ett enda fynd vid varje granskning.
+räkningen av studier med ett fynd F per ett datum D är ett tal N
+    om D räknas som granskningsdatum
+    och F finns i [avkylning, oklar-effekt]
+    och N är antalet av varje studie S så att
+        en rapport X ger F för S per D.
+
+% Dessa etiketter sammanfattar rapporterna enligt exemplets
+% granskningspolicy. De två studierna är oberoende och väger lika.
+per D får hypotesen omdömet inga-fynd
+    om räkningen av studier med avkylning per D är 0
+    och räkningen av studier med oklar-effekt per D är 0.
+
+per D får hypotesen omdömet obestämda-fynd
+    om räkningen av studier med avkylning per D är 0
+    och räkningen av studier med oklar-effekt per D är U
+    och U > 0.
+
+per D får hypotesen omdömet preliminärt-stöd
+    om räkningen av studier med avkylning per D är 1
+    och räkningen av studier med oklar-effekt per D är 0.
+
+per D får hypotesen omdömet blandade-fynd
+    om räkningen av studier med avkylning per D är C
+    och räkningen av studier med oklar-effekt per D är U
+    och C > 0
+    och U > 0.
+
+per D får hypotesen omdömet replikerat-stöd
+    om räkningen av studier med avkylning per D är C
+    och räkningen av studier med oklar-effekt per D är 0
+    och C >= 2.
+
+scenario publiceringsförlopp är:
+    2026-01-31 räknas som granskningsdatum.
+    2026-02-10 räknas som granskningsdatum.
+    2026-03-10 räknas som granskningsdatum.
+    2026-04-10 räknas som granskningsdatum.
+
+    pilotrapport redovisar avkylning för takpilot den 2026-02-10.
+    replikeringsrapport redovisar oklar-effekt för takreplikering den 2026-03-10.
+    rättelserapport redovisar avkylning för takreplikering den 2026-04-10.
+
+    bedömningar förväntar sig svaren [
+        "per 2026-01-31 får hypotesen omdömet inga-fynd",
+        "per 2026-02-10 får hypotesen omdömet preliminärt-stöd",
+        "per 2026-03-10 får hypotesen omdömet blandade-fynd",
+        "per 2026-04-10 får hypotesen omdömet replikerat-stöd"].
+    rapporter förväntar sig svaren [
+        "pilotrapport ger avkylning för takpilot per 2026-02-10",
+        "pilotrapport ger avkylning för takpilot per 2026-03-10",
+        "replikeringsrapport ger oklar-effekt för takreplikering per 2026-03-10",
+        "pilotrapport ger avkylning för takpilot per 2026-04-10",
+        "rättelserapport ger avkylning för takreplikering per 2026-04-10"].
+
+fråga bedömningar är:
+    per vilket datum får hypotesen omdömet vilken bedömning.
+
+fråga rapporter är:
+    vilken rapport ger vilket fynd för vilken studie per vilket datum.

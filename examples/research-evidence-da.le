@@ -1,0 +1,96 @@
+% Et fiktivt forskerhold undersøger, om reflekterende tage sænker de højeste
+% indendørstemperaturer. Et pilotstudie angiver afkøling, en uafhængig
+% replikation en uklar effekt, og en rettelse angiver afkøling, efter at en
+% kalibreringsfejl i et termometer er rettet. Konklusionen går fra ingen fund
+% til foreløbig støtte, blandede fund og replikeret støtte.
+% Viser daterede belæg, negation til at vælge den seneste rapport pr.
+% undersøgelse, og optællinger, der opdaterer en konklusion og bevarer, hvad
+% hver tidligere vurdering kunne konkludere.
+
+målsproget er: prolog.
+
+skabelonerne er:
+    *en dato* regnes som vurderingsdato.
+    *en rapport* angiver *et fund* for *en undersøgelse* den *en dato*.
+    *en undersøgelse* har nyere rapportering efter *en dato* per *en dato*.
+    *en rapport* giver *et fund* for *en undersøgelse* per *en dato*.
+    optællingen af undersøgelser med *et fund* per *en dato* er *et tal*.
+    per *en dato* lyder konklusionen om hypotesen *en vurdering*.
+
+vidensbasen forskning i kølige tage indeholder:
+
+% Hver undersøgelse har højst én rapport pr. udgivelsesdato. En rettelse er
+% en anden rapport for samme undersøgelse, tilgængelig fra sin egen dato.
+en undersøgelse S har nyere rapportering efter en udgivelsesdato P per en vurderingsdato R
+    hvis en rapport X angiver et fund F for S den en senere dato L
+    og L er efter P
+    og L er før eller lig med R.
+
+en rapport X giver et fund F for en undersøgelse S per en vurderingsdato R
+    hvis R regnes som vurderingsdato
+    og X angiver F for S den en udgivelsesdato P
+    og P er før eller lig med R
+    og det er ikke tilfældet at
+        S har nyere rapportering efter P per R.
+
+% Tæl undersøgelserne efter den valgte rapport. Replikationens oprindelige og
+% rettede rapport bidrager med ét fund ved hver vurdering.
+optællingen af undersøgelser med et fund F per en dato D er et tal N
+    hvis D regnes som vurderingsdato
+    og F er i [afkøling, uklar-effekt]
+    og N er antallet af hver undersøgelse S således at
+        en rapport X giver F for S per D.
+
+% Disse betegnelser sammenfatter rapporterne efter eksemplets
+% vurderingspraksis. De to undersøgelser er uafhængige og vejer lige meget.
+per D lyder konklusionen om hypotesen ingen-fund
+    hvis optællingen af undersøgelser med afkøling per D er 0
+    og optællingen af undersøgelser med uklar-effekt per D er 0.
+
+per D lyder konklusionen om hypotesen uafklarede-fund
+    hvis optællingen af undersøgelser med afkøling per D er 0
+    og optællingen af undersøgelser med uklar-effekt per D er U
+    og U > 0.
+
+per D lyder konklusionen om hypotesen foreløbig-støtte
+    hvis optællingen af undersøgelser med afkøling per D er 1
+    og optællingen af undersøgelser med uklar-effekt per D er 0.
+
+per D lyder konklusionen om hypotesen blandede-fund
+    hvis optællingen af undersøgelser med afkøling per D er C
+    og optællingen af undersøgelser med uklar-effekt per D er U
+    og C > 0
+    og U > 0.
+
+per D lyder konklusionen om hypotesen replikeret-støtte
+    hvis optællingen af undersøgelser med afkøling per D er C
+    og optællingen af undersøgelser med uklar-effekt per D er 0
+    og C >= 2.
+
+scenarie udgivelsesforløb er:
+    2026-01-31 regnes som vurderingsdato.
+    2026-02-10 regnes som vurderingsdato.
+    2026-03-10 regnes som vurderingsdato.
+    2026-04-10 regnes som vurderingsdato.
+
+    pilotrapport angiver afkøling for tagpilot den 2026-02-10.
+    replikationsrapport angiver uklar-effekt for tagreplikation den 2026-03-10.
+    rettelsesrapport angiver afkøling for tagreplikation den 2026-04-10.
+
+    vurderinger forventer svarene [
+        "per 2026-01-31 lyder konklusionen om hypotesen ingen-fund",
+        "per 2026-02-10 lyder konklusionen om hypotesen foreløbig-støtte",
+        "per 2026-03-10 lyder konklusionen om hypotesen blandede-fund",
+        "per 2026-04-10 lyder konklusionen om hypotesen replikeret-støtte"].
+    rapporter forventer svarene [
+        "pilotrapport giver afkøling for tagpilot per 2026-02-10",
+        "pilotrapport giver afkøling for tagpilot per 2026-03-10",
+        "replikationsrapport giver uklar-effekt for tagreplikation per 2026-03-10",
+        "pilotrapport giver afkøling for tagpilot per 2026-04-10",
+        "rettelsesrapport giver afkøling for tagreplikation per 2026-04-10"].
+
+forespørgsel vurderinger er:
+    per hvilken dato lyder konklusionen om hypotesen hvilken vurdering.
+
+forespørgsel rapporter er:
+    hvilken rapport giver hvilket fund for hvilken undersøgelse per hvilken dato.

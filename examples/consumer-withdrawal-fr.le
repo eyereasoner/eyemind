@@ -1,0 +1,212 @@
+% Une boutique en ligne statue sur sept rétractations de contrats à distance
+% selon la directive de l'UE relative aux droits des consommateurs. Le délai
+% de rétractation de 14 jours commence à la livraison pour des biens et à la
+% conclusion du contrat pour un service (article 9). Lorsque la boutique a
+% informé tardivement le consommateur de ce droit, le délai expire 14 jours
+% après cette information (article 10, paragraphe 2). Les biens
+% personnalisés, les biens d'hygiène descellés et un service pleinement
+% exécuté sont exclus (article 16). Une rétractation valable est remboursée
+% intégralement dans les 14 jours, et la boutique peut différer le
+% remboursement de biens pas encore renvoyés (article 13).
+% Trois rétractations sont valables, une est tardive et trois sont exclues ;
+% le remboursement de la machine à café peut être différé.
+% Montre le calcul de dates avec « est 14 jours après », des règles
+% alternatives pour le début et la fin d'un délai, des exclusions sous forme
+% d'articles, une somme de montants et une négation sur une date ouverte.
+% Chaque information tardive du scénario intervient dans les douze mois de
+% l'article 10, paragraphe 2 ; le programme ne modélise pas la limite de
+% douze mois de l'article 10, paragraphe 1.
+% Source https://eur-lex.europa.eu/eli/dir/2011/83/oj (articles 9, 10, 13 et 16)
+
+la langue cible est: prolog.
+
+les modèles sont:
+    *un consommateur* a conclu *un contrat* en date du *une date*.
+    *un contrat* est qualifié de contrat de vente.
+    *un contrat* est qualifié de contrat de service.
+    les biens de *un contrat* ont été livrés en date du *une date*.
+    le professionnel a informé du droit de rétractation pour *un contrat* en date du *une date*.
+    *un contrat* a facturé *un montant* pour *un poste*.
+    les biens de *un contrat* ont été personnalisés pour le consommateur.
+    les biens de *un contrat* étaient scellés pour la protection de la santé.
+    les biens de *un contrat* ont été descellés après la livraison.
+    le service de *un contrat* a été pleinement exécuté.
+    le consommateur a reconnu la perte du droit de rétractation pour *un contrat*.
+    le consommateur a exercé la rétractation de *un contrat* en date du *une date*.
+    le consommateur a renvoyé les biens de *un contrat* en date du *une date*.
+    le délai de rétractation de *un contrat* commence en date du *une date*.
+    le délai de rétractation de *un contrat* se termine en date du *une date*.
+    le droit de rétractation pour *un contrat* est exclu par *un article*.
+    la rétractation de *un contrat* est valable.
+    la rétractation de *un contrat* est tardive.
+    le professionnel doit rembourser *un montant* pour *un contrat* au plus tard en date du *une date*.
+    le professionnel peut différer le remboursement pour *un contrat*.
+
+la base de connaissances droits des consommateurs comprend:
+
+% Article 9, paragraphe 2, point b) : pour des biens, le délai commence
+% quand le consommateur prend physiquement possession des biens.
+le délai de rétractation d'un contrat C commence en date du une date D
+    si C est qualifié de contrat de vente
+    et les biens de C ont été livrés en date du D.
+
+% Article 9, paragraphe 2, point a) : pour un service, il commence à la
+% conclusion du contrat.
+le délai de rétractation d'un contrat C commence en date du une date D
+    si C est qualifié de contrat de service
+    et une personne K a conclu C en date du D.
+
+% Article 9, paragraphe 1 : le délai court 14 jours après son premier jour,
+% lorsque le consommateur connaissait le droit dès le départ.
+le délai de rétractation d'un contrat C se termine en date du une date E
+    si le délai de rétractation de C commence en date du une première date B
+    et le professionnel a informé du droit de rétractation pour C en date du une deuxième date I
+    et I est antérieure ou égale à B
+    et E est 14 jours après B
+    et il n'est pas vrai que le droit de rétractation pour C est exclu par un article A.
+
+% Article 10, paragraphe 2 : une information tardive fait courir à nouveau
+% les 14 jours à partir de sa propre date.
+le délai de rétractation d'un contrat C se termine en date du une date E
+    si le délai de rétractation de C commence en date du une première date B
+    et le professionnel a informé du droit de rétractation pour C en date du une deuxième date I
+    et I est postérieure à B
+    et E est 14 jours après I
+    et il n'est pas vrai que le droit de rétractation pour C est exclu par un article A.
+
+% Article 16, point a), tel que modifié par la directive (UE) 2019/2161 : un
+% service pleinement exécuté après que le consommateur a reconnu perdre son
+% droit.
+le droit de rétractation pour un contrat C est exclu par "article 16(a)"
+    si le service de C a été pleinement exécuté
+    et le consommateur a reconnu la perte du droit de rétractation pour C.
+
+% Article 16, point c) : des biens confectionnés selon les spécifications du
+% consommateur.
+le droit de rétractation pour un contrat C est exclu par "article 16(c)"
+    si les biens de C ont été personnalisés pour le consommateur.
+
+% Article 16, point e) : des biens scellés ne pouvant être renvoyés pour des
+% raisons de protection de la santé, descellés après la livraison.
+le droit de rétractation pour un contrat C est exclu par "article 16(e)"
+    si les biens de C étaient scellés pour la protection de la santé
+    et les biens de C ont été descellés après la livraison.
+
+% Article 11, paragraphe 2 : il suffit d'envoyer la rétractation avant
+% l'expiration du délai.
+la rétractation d'un contrat C est valable
+    si le consommateur a exercé la rétractation de C en date du une date D
+    et le délai de rétractation de C se termine en date du une deuxième date E
+    et D est antérieure ou égale à E.
+
+la rétractation d'un contrat C est tardive
+    si le consommateur a exercé la rétractation de C en date du une date D
+    et le délai de rétractation de C se termine en date du une deuxième date E
+    et D est postérieure à E.
+
+% Article 13, paragraphe 1 : tous les paiements, livraison comprise, dans
+% les 14 jours.
+le professionnel doit rembourser un montant S pour un contrat C au plus tard en date du une date T
+    si la rétractation de C est valable
+    et le consommateur a exercé la rétractation de C en date du une première date D
+    et T est 14 jours après D
+    et S est la somme de chaque montant X tel que
+        C a facturé X pour un poste P.
+
+% Article 13, paragraphe 3 : pour des biens, le remboursement peut attendre
+% leur renvoi.
+le professionnel peut différer le remboursement pour un contrat C
+    si la rétractation de C est valable
+    et C est qualifié de contrat de vente
+    et il n'est pas vrai que
+        le consommateur a renvoyé les biens de C en date du une date T.
+
+scénario boutique en ligne est:
+    Ana a conclu commande-casque en date du 2026-03-01.
+    commande-casque est qualifié de contrat de vente.
+    le professionnel a informé du droit de rétractation pour commande-casque en date du 2026-03-01.
+    les biens de commande-casque ont été livrés en date du 2026-03-04.
+    commande-casque a facturé 120 pour biens.
+    commande-casque a facturé 5 pour livraison.
+    le consommateur a exercé la rétractation de commande-casque en date du 2026-03-15.
+    le consommateur a renvoyé les biens de commande-casque en date du 2026-03-16.
+
+    Ben a conclu commande-veste en date du 2026-03-01.
+    commande-veste est qualifié de contrat de vente.
+    le professionnel a informé du droit de rétractation pour commande-veste en date du 2026-03-01.
+    les biens de commande-veste ont été livrés en date du 2026-03-04.
+    commande-veste a facturé 80 pour biens.
+    le consommateur a exercé la rétractation de commande-veste en date du 2026-03-20.
+
+    Cleo a conclu commande-bague-gravée en date du 2026-03-02.
+    commande-bague-gravée est qualifié de contrat de vente.
+    le professionnel a informé du droit de rétractation pour commande-bague-gravée en date du 2026-03-02.
+    les biens de commande-bague-gravée ont été livrés en date du 2026-03-05.
+    les biens de commande-bague-gravée ont été personnalisés pour le consommateur.
+    commande-bague-gravée a facturé 150 pour biens.
+    le consommateur a exercé la rétractation de commande-bague-gravée en date du 2026-03-06.
+
+    Dirk a conclu commande-crème-visage en date du 2026-03-02.
+    commande-crème-visage est qualifié de contrat de vente.
+    le professionnel a informé du droit de rétractation pour commande-crème-visage en date du 2026-03-02.
+    les biens de commande-crème-visage ont été livrés en date du 2026-03-05.
+    les biens de commande-crème-visage étaient scellés pour la protection de la santé.
+    les biens de commande-crème-visage ont été descellés après la livraison.
+    commande-crème-visage a facturé 30 pour biens.
+    le consommateur a exercé la rétractation de commande-crème-visage en date du 2026-03-09.
+
+    Eva a conclu commande-machine-à-café en date du 2026-03-01.
+    commande-machine-à-café est qualifié de contrat de vente.
+    les biens de commande-machine-à-café ont été livrés en date du 2026-03-04.
+    le professionnel a informé du droit de rétractation pour commande-machine-à-café en date du 2026-04-10.
+    commande-machine-à-café a facturé 200 pour biens.
+    commande-machine-à-café a facturé 10 pour livraison.
+    le consommateur a exercé la rétractation de commande-machine-à-café en date du 2026-04-20.
+
+    Finn a conclu commande-cours-de-langue en date du 2026-03-02.
+    commande-cours-de-langue est qualifié de contrat de service.
+    le professionnel a informé du droit de rétractation pour commande-cours-de-langue en date du 2026-03-02.
+    commande-cours-de-langue a facturé 300 pour frais-de-cours.
+    le consommateur a exercé la rétractation de commande-cours-de-langue en date du 2026-03-10.
+
+    Gert a conclu réparation-chaudière en date du 2026-03-02.
+    réparation-chaudière est qualifié de contrat de service.
+    le professionnel a informé du droit de rétractation pour réparation-chaudière en date du 2026-03-02.
+    le service de réparation-chaudière a été pleinement exécuté.
+    le consommateur a reconnu la perte du droit de rétractation pour réparation-chaudière.
+    réparation-chaudière a facturé 90 pour travaux.
+    le consommateur a exercé la rétractation de réparation-chaudière en date du 2026-03-05.
+
+    délais attend les réponses ["le délai de rétractation de commande-casque se termine en date du 2026-03-18",
+        "le délai de rétractation de commande-veste se termine en date du 2026-03-18",
+        "le délai de rétractation de commande-machine-à-café se termine en date du 2026-04-24",
+        "le délai de rétractation de commande-cours-de-langue se termine en date du 2026-03-16"].
+    exclus attend les réponses ["le droit de rétractation pour commande-bague-gravée est exclu par article 16(c)",
+        "le droit de rétractation pour commande-crème-visage est exclu par article 16(e)",
+        "le droit de rétractation pour réparation-chaudière est exclu par article 16(a)"].
+    valables attend les réponses ["la rétractation de commande-casque est valable",
+        "la rétractation de commande-machine-à-café est valable",
+        "la rétractation de commande-cours-de-langue est valable"].
+    tardives attend les réponses ["la rétractation de commande-veste est tardive"].
+    remboursements attend les réponses ["le professionnel doit rembourser 125 pour commande-casque au plus tard en date du 2026-03-29",
+        "le professionnel doit rembourser 210 pour commande-machine-à-café au plus tard en date du 2026-05-04",
+        "le professionnel doit rembourser 300 pour commande-cours-de-langue au plus tard en date du 2026-03-24"].
+    différés attend les réponses ["le professionnel peut différer le remboursement pour commande-machine-à-café"].
+
+requête délais est:
+    le délai de rétractation de quel contrat se termine en date du quelle date.
+
+requête exclus est:
+    le droit de rétractation pour quel contrat est exclu par quel article.
+
+requête valables est:
+    la rétractation de quel contrat est valable.
+
+requête tardives est:
+    la rétractation de quel contrat est tardive.
+
+requête remboursements est:
+    le professionnel doit rembourser quel montant pour quel contrat au plus tard en date du quelle date.
+
+requête différés est:
+    le professionnel peut différer le remboursement pour quel contrat.

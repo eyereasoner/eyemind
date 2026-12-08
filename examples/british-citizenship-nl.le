@@ -1,0 +1,79 @@
+% Artikel 1 van de British Nationality Act 1981, naar het logische programma
+% van Sergot, Sadri, Kowalski, Kriwaczek, Hammond en Cory (1986). Anna, na de
+% inwerkingtreding in het VK geboren uit een gevestigde vader, is Brits
+% staatsburger, en haar zoon Ben via haar ook. Hugo is voor de
+% inwerkingtreding geboren, Dara voordat haar vader zich vestigde en Jo in het
+% buitenland; geen van hen is staatsburger volgens artikel 1.
+% Het vondelingetje Eve is staatsburger; voor Finn is het tegendeel aangetoond.
+% Toont sjablonen, alternatieven gegroepeerd door inspringing, "het is niet zo
+% dat", datumvergelijkingen, een scenario en de verwachte antwoorden.
+
+de doeltaal is: prolog.
+
+de sjablonen zijn:
+    *een persoon* is Brits staatsburger.
+    *een persoon* is een kwalificerende ouder van *een persoon*.
+    *een persoon* is ouder van *een persoon*.
+    *een persoon* is geboren in *een plaats* op *een datum*.
+    *een persoon* is als pasgeboren vondeling gevonden in *een plaats* op *een datum*.
+    *een persoon* is gevestigd in het VK sinds *een datum*.
+    *een datum* ligt in de werkingsperiode van de wet.
+    het tegendeel is aangetoond voor *een persoon*.
+
+de kennisbank britse nationaliteitswet bevat:
+
+% Artikel 1(1): geboren in het VK na de inwerkingtreding uit een ouder die
+% toen Brits staatsburger was of in het VK gevestigd was.
+een persoon P is Brits staatsburger
+    als P is geboren in Verenigd-Koninkrijk op een datum D
+    en D ligt in de werkingsperiode van de wet
+    en een persoon O is een kwalificerende ouder van P.
+
+% Artikel 1(2): na de inwerkingtreding als pasgeboren vondeling in het VK
+% gevonden, tenzij het tegendeel is aangetoond.
+een persoon P is Brits staatsburger
+    als P is als pasgeboren vondeling gevonden in Verenigd-Koninkrijk op een datum D
+    en D ligt in de werkingsperiode van de wet
+    en het is niet zo dat het tegendeel is aangetoond voor P.
+
+% De diepere regels binden sterker: een ouder kwalificeert als
+% staatsburger, of als gevestigd op of voor de geboorte.
+een persoon O is een kwalificerende ouder van een persoon K
+    als O is ouder van K
+    en O is Brits staatsburger
+        of K is geboren in een plaats L op een datum D
+            en O is gevestigd in het VK sinds een datum S
+            en S valt op of voor D.
+
+% De wet trad in werking op 1 januari 1983.
+een datum D ligt in de werkingsperiode van de wet
+    als D valt op of na 1983-01-01.
+
+% Gwen is staatsburger volgens eerder recht, dat dit programma niet modelleert.
+scenario families is:
+    Farid is ouder van Anna.
+    Farid is gevestigd in het VK sinds 1975-03-01.
+    Anna is geboren in Verenigd-Koninkrijk op 1990-05-12.
+    Anna is ouder van Ben.
+    Ben is geboren in Verenigd-Koninkrijk op 2015-08-20.
+    Anna is ouder van Jo.
+    Jo is geboren in Frankrijk op 2017-02-03.
+    Gwen is Brits staatsburger.
+    Gwen is ouder van Hugo.
+    Hugo is geboren in Verenigd-Koninkrijk op 1980-01-01.
+    Ivan is ouder van Dara.
+    Ivan is gevestigd in het VK sinds 2005-01-01.
+    Dara is geboren in Verenigd-Koninkrijk op 2001-03-04.
+    Eve is als pasgeboren vondeling gevonden in Verenigd-Koninkrijk op 2020-06-01.
+    Finn is als pasgeboren vondeling gevonden in Verenigd-Koninkrijk op 2018-01-01.
+    het tegendeel is aangetoond voor Finn.
+    staatsburgers verwacht antwoorden ["Anna is Brits staatsburger", "Ben is Brits staatsburger",
+        "Eve is Brits staatsburger", "Gwen is Brits staatsburger"].
+    ouders verwacht antwoorden ["Farid is een kwalificerende ouder van Anna", "Anna is een kwalificerende ouder van Ben",
+        "Anna is een kwalificerende ouder van Jo", "Gwen is een kwalificerende ouder van Hugo"].
+
+vraag staatsburgers is:
+    welke persoon is Brits staatsburger.
+
+vraag ouders is:
+    welke persoon is een kwalificerende ouder van welke andere persoon.

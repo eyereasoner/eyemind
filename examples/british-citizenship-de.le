@@ -1,0 +1,81 @@
+% Abschnitt 1 des British Nationality Act 1981, nach dem Logikprogramm von
+% Sergot, Sadri, Kowalski, Kriwaczek, Hammond und Cory (1986). Anna, nach dem
+% Inkrafttreten im Vereinigten Königreich als Kind eines ansässigen Vaters
+% geboren, hat die britische Staatsbürgerschaft, und über sie auch ihr Sohn
+% Ben. Hugo wurde vor dem Inkrafttreten geboren, Dara bevor ihr Vater sich
+% niederließ und Jo im Ausland; keiner von ihnen erwirbt sie nach Abschnitt 1.
+% Das Findelkind Eve hat die Staatsbürgerschaft; für Finn ist das Gegenteil
+% erwiesen.
+% Zeigt Vorlagen, durch Einrückung gruppierte Alternativen, "es ist nicht der
+% Fall, dass", Datumsvergleiche, ein Szenario und die erwarteten Antworten.
+
+die Zielsprache ist: prolog.
+
+die Vorlagen sind:
+    *eine Person* hat die britische Staatsbürgerschaft.
+    *eine Person* ist qualifizierender Elternteil von *einer Person*.
+    *eine Person* ist Elternteil von *einer Person*.
+    *eine Person* hat als Geburtsort *einen Ort* und als Geburtsdatum *ein Datum*.
+    *eine Person* gilt als neugeborenes Findelkind aus *einem Ort* mit Funddatum *einem Datum*.
+    *eine Person* ist ansässig im Vereinigten Königreich seit *einem Datum*.
+    *ein Datum* fällt in die Geltungsdauer des Gesetzes.
+    *eine Person* ist durch Gegenbeweis ausgeschlossen.
+
+die Wissensbasis britisches Staatsangehörigkeitsgesetz enthält:
+
+% Abschnitt 1(1): nach dem Inkrafttreten im Vereinigten Königreich geboren,
+% von einem Elternteil, der damals britischer Staatsbürger oder dort ansässig
+% war.
+eine Person P hat die britische Staatsbürgerschaft
+    wenn P als Geburtsort Vereinigtes-Königreich und als Geburtsdatum ein Datum D hat
+    und D in die Geltungsdauer des Gesetzes fällt
+    und eine Person O qualifizierender Elternteil von P ist.
+
+% Abschnitt 1(2): nach dem Inkrafttreten als ausgesetztes Neugeborenes im
+% Vereinigten Königreich gefunden, sofern nicht das Gegenteil erwiesen ist.
+eine Person P hat die britische Staatsbürgerschaft
+    wenn P als neugeborenes Findelkind aus Vereinigtes-Königreich mit Funddatum einem Datum D gilt
+    und D in die Geltungsdauer des Gesetzes fällt
+    und es ist nicht der Fall, dass P durch Gegenbeweis ausgeschlossen ist.
+
+% Die tieferen Zeilen binden stärker: ein Elternteil qualifiziert als
+% Staatsbürger oder als spätestens bei der Geburt ansässig.
+eine Person O ist qualifizierender Elternteil von einer Person K
+    wenn O Elternteil von K ist
+    und O die britische Staatsbürgerschaft hat
+        oder K als Geburtsort einen Ort L und als Geburtsdatum ein Datum D hat
+            und O ansässig im Vereinigten Königreich seit einem Datum S ist
+            und S vor oder auf D liegt.
+
+% Das Gesetz trat am 1. Januar 1983 in Kraft.
+ein Datum D fällt in die Geltungsdauer des Gesetzes
+    wenn D nicht vor 1983-01-01 liegt.
+
+% Gwen ist Staatsbürgerin nach früherem Recht, das dieses Programm nicht modelliert.
+szenario Familien ist:
+    Farid ist Elternteil von Anna.
+    Farid ist ansässig im Vereinigten Königreich seit 1975-03-01.
+    Anna hat als Geburtsort Vereinigtes-Königreich und als Geburtsdatum 1990-05-12.
+    Anna ist Elternteil von Ben.
+    Ben hat als Geburtsort Vereinigtes-Königreich und als Geburtsdatum 2015-08-20.
+    Anna ist Elternteil von Jo.
+    Jo hat als Geburtsort Frankreich und als Geburtsdatum 2017-02-03.
+    Gwen hat die britische Staatsbürgerschaft.
+    Gwen ist Elternteil von Hugo.
+    Hugo hat als Geburtsort Vereinigtes-Königreich und als Geburtsdatum 1980-01-01.
+    Ivan ist Elternteil von Dara.
+    Ivan ist ansässig im Vereinigten Königreich seit 2005-01-01.
+    Dara hat als Geburtsort Vereinigtes-Königreich und als Geburtsdatum 2001-03-04.
+    Eve gilt als neugeborenes Findelkind aus Vereinigtes-Königreich mit Funddatum 2020-06-01.
+    Finn gilt als neugeborenes Findelkind aus Vereinigtes-Königreich mit Funddatum 2018-01-01.
+    Finn ist durch Gegenbeweis ausgeschlossen.
+    Staatsbürger erwartet die Antworten ["Anna hat die britische Staatsbürgerschaft", "Ben hat die britische Staatsbürgerschaft",
+        "Eve hat die britische Staatsbürgerschaft", "Gwen hat die britische Staatsbürgerschaft"].
+    Eltern erwartet die Antworten ["Farid ist qualifizierender Elternteil von Anna", "Anna ist qualifizierender Elternteil von Ben",
+        "Anna ist qualifizierender Elternteil von Jo", "Gwen ist qualifizierender Elternteil von Hugo"].
+
+abfrage Staatsbürger ist:
+    welche Person hat die britische Staatsbürgerschaft.
+
+abfrage Eltern ist:
+    welche Person ist qualifizierender Elternteil von welcher anderen Person.

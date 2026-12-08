@@ -1,0 +1,79 @@
+% Sezione 1 del British Nationality Act 1981, secondo il programma logico di
+% Sergot, Sadri, Kowalski, Kriwaczek, Hammond e Cory (1986). Anna, nata nel
+% Regno Unito dopo l'entrata in vigore da un padre stabilito, ha la
+% cittadinanza britannica, e anche suo figlio Ben, tramite lei. Hugo è nato
+% prima dell'entrata in vigore, Dara prima che il padre si stabilisse e Jo
+% all'estero; nessuno di loro la ha in base alla sezione 1.
+% La trovatella Eve ha la cittadinanza; per Finn è provato il contrario.
+% Mostra modelli, alternative raggruppate dal rientro, "non è il caso che",
+% confronti tra date, uno scenario e le risposte attese.
+
+il linguaggio obiettivo è: prolog.
+
+i modelli sono:
+    *una persona* ha la cittadinanza britannica.
+    *una persona* è genitore qualificante di *una persona*.
+    *una persona* è genitore di *una persona*.
+    *una persona* ha come luogo di nascita *un luogo* e come data di nascita *una data*.
+    *una persona* figura come neonato abbandonato trovato in *un luogo* in data *una data*.
+    *una persona* risiede stabilmente nel Regno Unito da *una data*.
+    *una data* rientra nel periodo di vigenza della legge.
+    è provato il contrario per *una persona*.
+
+la base di conoscenza legge sulla cittadinanza britannica include:
+
+% Sezione 1(1): nato nel Regno Unito dopo l'entrata in vigore da un genitore
+% che era allora cittadino britannico o stabilito nel Regno Unito.
+una persona P ha la cittadinanza britannica
+    se P ha come luogo di nascita Regno-Unito e come data di nascita una data D
+    e D rientra nel periodo di vigenza della legge
+    e una persona O è genitore qualificante di P.
+
+% Sezione 1(2): trovato abbandonato nel Regno Unito come neonato dopo
+% l'entrata in vigore, salvo prova contraria.
+una persona P ha la cittadinanza britannica
+    se P figura come neonato abbandonato trovato in Regno-Unito in data una data D
+    e D rientra nel periodo di vigenza della legge
+    e non è il caso che è provato il contrario per P.
+
+% Le righe più rientrate legano più strettamente: un genitore è qualificante
+% come cittadino, o come stabilito entro la data di nascita.
+una persona O è genitore qualificante di una persona K
+    se O è genitore di K
+    e O ha la cittadinanza britannica
+        o K ha come luogo di nascita un luogo L e come data di nascita una data D
+            e O risiede stabilmente nel Regno Unito da una data S
+            e S è anteriore o uguale a D.
+
+% La legge è entrata in vigore il 1° gennaio 1983.
+una data D rientra nel periodo di vigenza della legge
+    se D è posteriore o uguale a 1983-01-01.
+
+% Gwen è cittadina in base al diritto precedente, che questo programma non modella.
+scenario famiglie è:
+    Farid è genitore di Anna.
+    Farid risiede stabilmente nel Regno Unito da 1975-03-01.
+    Anna ha come luogo di nascita Regno-Unito e come data di nascita 1990-05-12.
+    Anna è genitore di Ben.
+    Ben ha come luogo di nascita Regno-Unito e come data di nascita 2015-08-20.
+    Anna è genitore di Jo.
+    Jo ha come luogo di nascita Francia e come data di nascita 2017-02-03.
+    Gwen ha la cittadinanza britannica.
+    Gwen è genitore di Hugo.
+    Hugo ha come luogo di nascita Regno-Unito e come data di nascita 1980-01-01.
+    Ivan è genitore di Dara.
+    Ivan risiede stabilmente nel Regno Unito da 2005-01-01.
+    Dara ha come luogo di nascita Regno-Unito e come data di nascita 2001-03-04.
+    Eve figura come neonato abbandonato trovato in Regno-Unito in data 2020-06-01.
+    Finn figura come neonato abbandonato trovato in Regno-Unito in data 2018-01-01.
+    è provato il contrario per Finn.
+    cittadini attende risposte ["Anna ha la cittadinanza britannica", "Ben ha la cittadinanza britannica",
+        "Eve ha la cittadinanza britannica", "Gwen ha la cittadinanza britannica"].
+    genitori attende risposte ["Farid è genitore qualificante di Anna", "Anna è genitore qualificante di Ben",
+        "Anna è genitore qualificante di Jo", "Gwen è genitore qualificante di Hugo"].
+
+interrogazione cittadini è:
+    quale persona ha la cittadinanza britannica.
+
+interrogazione genitori è:
+    quale persona è genitore qualificante di quale altra persona.

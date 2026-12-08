@@ -1,0 +1,12 @@
+% vraag beoordelingen bij scenario publicatieoverzicht
+per 2026-01-31 heeft de hypothese de beoordeling geen-bevindingen.
+per 2026-02-10 heeft de hypothese de beoordeling voorlopige-steun.
+per 2026-03-10 heeft de hypothese de beoordeling gemengde-bevindingen.
+per 2026-04-10 heeft de hypothese de beoordeling gerepliceerde-steun.
+
+% vraag rapporten bij scenario publicatieoverzicht
+pilotrapport levert afkoeling voor dakpilot per 2026-02-10.
+pilotrapport levert afkoeling voor dakpilot per 2026-03-10.
+replicatierapport levert onduidelijk-effect voor dakreplicatie per 2026-03-10.
+pilotrapport levert afkoeling voor dakpilot per 2026-04-10.
+correctierapport levert afkoeling voor dakreplicatie per 2026-04-10.

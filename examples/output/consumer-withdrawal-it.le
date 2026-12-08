@@ -1,0 +1,26 @@
+% interrogazione periodi nello scenario negozio online
+il periodo di recesso di ordine-cuffie termina in data 2026-03-18.
+il periodo di recesso di ordine-giacca termina in data 2026-03-18.
+il periodo di recesso di ordine-corso-di-lingua termina in data 2026-03-16.
+il periodo di recesso di ordine-macchina-caffè termina in data 2026-04-24.
+
+% interrogazione esclusi nello scenario negozio online
+il diritto di recesso da riparazione-caldaia è escluso da articolo 16(a).
+il diritto di recesso da ordine-anello-inciso è escluso da articolo 16(c).
+il diritto di recesso da ordine-crema-viso è escluso da articolo 16(e).
+
+% interrogazione validi nello scenario negozio online
+il recesso da ordine-cuffie è valido.
+il recesso da ordine-macchina-caffè è valido.
+il recesso da ordine-corso-di-lingua è valido.
+
+% interrogazione tardivi nello scenario negozio online
+il recesso da ordine-giacca è tardivo.
+
+% interrogazione rimborsi nello scenario negozio online
+il professionista deve rimborsare 125 per ordine-cuffie entro 2026-03-29.
+il professionista deve rimborsare 210 per ordine-macchina-caffè entro 2026-05-04.
+il professionista deve rimborsare 300 per ordine-corso-di-lingua entro 2026-03-24.
+
+% interrogazione trattenuti nello scenario negozio online
+il professionista può trattenere il rimborso per ordine-macchina-caffè.
