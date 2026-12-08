@@ -116,7 +116,7 @@ writeFrame(OUT, '04-fold.svg', {
   title: 'Mind folds the multiplication of two and three into six. The branch multiplying a sensor reading by four stays on the expression tree.',
   cast: ['mind'],
   body: GROUND + character('mind', 6, 105, 0.78) +
-    bubble({ x: 11, y: 12, w: 199, h: 58, tx: 59, lines: ['I can do this part', 'before the reading arrives.'], size: 16 }) +
+    bubble({ x: 11, y: 12, w: 228, h: 58, tx: 59, lines: ['I can do this part', 'before the reading arrives.'], size: 16 }) +
     `        <path class="ln thin" d="M271 75 L200 127 L165 180 M200 127 L234 180 M271 75 L341 127 L304 180 M341 127 L397 180"/>
         <path class="ln thin" d="M520 75 L461 127 M520 75 L565 127 L505 180 M565 127 L604 180"/>
         <path class="ln" d="M382 113 H436 M427 105 L436 113 L427 121"/>

@@ -29,9 +29,9 @@
         <title>Mind folds the multiplication of two and three into six. The branch multiplying a sensor reading by four stays on the expression tree.</title>
         <path class="ln thin" d="M20 230 L620 230" stroke-dasharray="2 9"/>
         <use href="#mind" x="6" y="105" width="109.2" height="127.14"/>
-        <path class="paperf" d="M23 12 L198 12 Q210 12 210 24 L210 58 Q210 70 198 70 L69 70 L59 88 L53 70 L23 70 Q11 70 11 58 L11 24 Q11 12 23 12 Z"/>
-        <text class="hand" x="110.5" y="36" font-size="16" text-anchor="middle">I can do this part</text>
-        <text class="hand" x="110.5" y="56" font-size="16" text-anchor="middle">before the reading arrives.</text>
+        <path class="paperf" d="M23 12 L227 12 Q239 12 239 24 L239 58 Q239 70 227 70 L69 70 L59 88 L53 70 L23 70 Q11 70 11 58 L11 24 Q11 12 23 12 Z"/>
+        <text class="hand" x="125" y="36" font-size="16" text-anchor="middle">I can do this part</text>
+        <text class="hand" x="125" y="56" font-size="16" text-anchor="middle">before the reading arrives.</text>
         <path class="ln thin" d="M271 75 L200 127 L165 180 M200 127 L234 180 M271 75 L341 127 L304 180 M341 127 L397 180"/>
         <path class="ln thin" d="M520 75 L461 127 M520 75 L565 127 L505 180 M565 127 L604 180"/>
         <path class="ln" d="M382 113 H436 M427 105 L436 113 L427 121"/>
