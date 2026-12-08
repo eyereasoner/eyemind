@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -12 664 284" width="664" height="284" role="img">
+<style>
+  .ln { fill: none; stroke: #1d2a44; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .thin { stroke-width: 2; }
+  .inkf { fill: #1d2a44; }
+  .paperf { fill: #ffffff; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .skyf { fill: #c7dbff; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .hif { fill: #ffd43b; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .peachf { fill: #f7c5a9; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .mintf { fill: #b8e3c9; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .okl { fill: none; stroke: #16a34a; stroke-width: 4; stroke-linejoin: round; }
+  .nol { fill: none; stroke: #dc2626; stroke-width: 4; stroke-linejoin: round; }
+  .hand { font-family: "Patrick Hand", "Comic Neue", "Comic Sans MS", "Chalkboard SE", cursive; fill: #1d2a44; }
+  .handok { font-family: "Patrick Hand", "Comic Neue", "Comic Sans MS", "Chalkboard SE", cursive; fill: #16a34a; }
+  .handno { font-family: "Patrick Hand", "Comic Neue", "Comic Sans MS", "Chalkboard SE", cursive; fill: #dc2626; }
+  .mono { font-family: "JetBrains Mono", Menlo, Consolas, monospace; fill: #1d2a44; }
+</style>
+<defs>
+    <symbol id="mind" viewBox="0 0 120 140">
+      <path class="skyf" d="M18 70 C14 34 40 12 62 12 C88 12 106 34 102 70 C100 98 86 112 60 112 C34 112 20 98 18 70 Z"/>
+      <ellipse class="paperf" cx="60" cy="58" rx="24" ry="20"/>
+      <g class="blink"><circle class="inkf" cx="64" cy="58" r="9"/><circle fill="#ffffff" cx="67" cy="55" r="3"/></g>
+      <path class="ln thin" d="M50 90 Q60 97 72 90"/>
+      <path class="ln" d="M40 112 L36 132 M80 112 L84 132 M28 132 L44 132 M76 132 L92 132"/>
+      <path class="ln" d="M60 12 L60 2"/><circle class="hif" cx="60" cy="2" r="4"/>
+    </symbol>
+  </defs>
+<rect x="-10" y="-10" width="660" height="280" rx="6" fill="#ffffff" stroke="#1d2a44" stroke-width="2.5"/>
+        <title>Mind folds the multiplication of two and three into six. The branch multiplying a sensor reading by four stays on the expression tree.</title>
+        <path class="ln thin" d="M20 230 L620 230" stroke-dasharray="2 9"/>
+        <use href="#mind" x="6" y="105" width="109.2" height="127.14"/>
+        <path class="paperf" d="M23 12 L198 12 Q210 12 210 24 L210 58 Q210 70 198 70 L69 70 L59 88 L53 70 L23 70 Q11 70 11 58 L11 24 Q11 12 23 12 Z"/>
+        <text class="hand" x="110.5" y="36" font-size="16" text-anchor="middle">I can do this part</text>
+        <text class="hand" x="110.5" y="56" font-size="16" text-anchor="middle">before the reading arrives.</text>
+        <path class="ln thin" d="M271 75 L200 127 L165 180 M200 127 L234 180 M271 75 L341 127 L304 180 M341 127 L397 180"/>
+        <path class="ln thin" d="M520 75 L461 127 M520 75 L565 127 L505 180 M565 127 L604 180"/>
+        <path class="ln" d="M382 113 H436 M427 105 L436 113 L427 121"/>
+        <rect class="paperf" x="247.5" y="59" width="47" height="32" rx="7"/>
+        <text class="mono" x="271" y="80" text-anchor="middle" font-size="15">add</text>
+        <rect class="hif" x="176.5" y="111" width="47" height="32" rx="7"/>
+        <text class="mono" x="200" y="132" text-anchor="middle" font-size="15">mul</text>
+        <rect class="paperf" x="317.5" y="111" width="47" height="32" rx="7"/>
+        <text class="mono" x="341" y="132" text-anchor="middle" font-size="15">mul</text>
+        <rect class="hif" x="150.5" y="164" width="29" height="32" rx="7"/>
+        <text class="mono" x="165" y="185" text-anchor="middle" font-size="15">2</text>
+        <rect class="hif" x="219.5" y="164" width="29" height="32" rx="7"/>
+        <text class="mono" x="234" y="185" text-anchor="middle" font-size="15">3</text>
+        <rect class="skyf" x="262.5" y="164" width="83" height="32" rx="7"/>
+        <text class="mono" x="304" y="185" text-anchor="middle" font-size="15">reading</text>
+        <rect class="paperf" x="382.5" y="164" width="29" height="32" rx="7"/>
+        <text class="mono" x="397" y="185" text-anchor="middle" font-size="15">4</text>
+        <rect class="paperf" x="496.5" y="59" width="47" height="32" rx="7"/>
+        <text class="mono" x="520" y="80" text-anchor="middle" font-size="15">add</text>
+        <rect class="hif" x="446.5" y="111" width="29" height="32" rx="7"/>
+        <text class="mono" x="461" y="132" text-anchor="middle" font-size="15">6</text>
+        <rect class="paperf" x="541.5" y="111" width="47" height="32" rx="7"/>
+        <text class="mono" x="565" y="132" text-anchor="middle" font-size="15">mul</text>
+        <rect class="skyf" x="463.5" y="164" width="83" height="32" rx="7"/>
+        <text class="mono" x="505" y="185" text-anchor="middle" font-size="15">reading</text>
+        <rect class="paperf" x="589.5" y="164" width="29" height="32" rx="7"/>
+        <text class="mono" x="604" y="185" text-anchor="middle" font-size="15">4</text>
+      </svg>

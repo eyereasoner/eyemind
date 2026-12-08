@@ -67,3 +67,4 @@ node bin/eyemind.js --explain examples/river-crossing-en.le
 Reduce the crossing limit to 6: the query has no answers. Increase it to 9:
 additional plans with wasted crossings appear. The bound limits the recursive
 search rather than merely hiding a long output.
+[From river crossings to shortest routes](https://eyereasoner.github.io/eyemind/guides/river-crossing)

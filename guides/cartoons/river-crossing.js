@@ -44,3 +44,24 @@ writeFrame(OUT, '03-plans.svg', {
     card(150, 92, 470, 'goat · nothing · wolf · goat · cabbage · nothing · goat', 'first plan', 'mintf') +
     card(150, 165, 470, 'goat · nothing · cabbage · goat · wolf · nothing · goat', 'second plan', 'skyf'),
 });
+
+function stop(x, y, label) {
+  return `        <rect class="paperf" x="${x - 44}" y="${y - 15}" width="88" height="30" rx="8"/>
+        <text class="hand" x="${x}" y="${y + 6}" text-anchor="middle" font-size="18">${label}</text>\n`;
+}
+
+writeFrame(OUT, '04-road-times.svg', {
+  title: 'Checker compares three ways from the atrium to the harbor. The direct road takes fifteen minutes. The routes through the library and the garden each take ten.',
+  cast: ['checker'],
+  body: GROUND + character('checker', 513, 94, 0.88) +
+    bubble({ x: 392, y: 12, w: 231, h: 58, tx: 569, lines: ['Two roads can take', 'less time than one.'], size: 18 }) +
+    `        <path class="ln thin" d="M109 138 L196 100 M187 98 L196 100 L192 108 M284 100 L368 138 M364 130 L368 138 L359 139"/>
+        <path class="ln thin" d="M109 168 L196 196 M191 188 L196 196 L187 199 M284 196 L370 168 M361 166 L370 168 L365 175"/>
+        <path class="ln thin" d="M122 153 H360 M353 147 L360 153 L353 159"/>
+        <text class="mono" x="146" y="114" font-size="15">4</text>
+        <text class="mono" x="331" y="114" font-size="15">6</text>
+        <text class="mono" x="146" y="198" font-size="15">3</text>
+        <text class="mono" x="331" y="198" font-size="15">7</text>
+        <text class="mono" x="240" y="146" text-anchor="middle" font-size="15">15 min</text>
+` + stop(78, 153, 'atrium') + stop(240, 92, 'library') + stop(240, 207, 'garden') + stop(404, 153, 'harbor'),
+});

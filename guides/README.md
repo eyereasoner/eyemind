@@ -1,12 +1,17 @@
 # eyemind guides
 
-*Illustrated guides to eyemind, with Mind, Checker and Quill. Each guide
-covers one topic. The most recently updated guides come first.*
+*Illustrated guides to eyemind, with Mind, Checker and Quill. The most
+recently updated guides come first.*
 
 ## Guides
 
-- [Planning a river crossing](river-crossing.md) · updated 8 December 2026 ·
-  Alcuin's wolf, goat and cabbage: states as lists, a safety rule, and every plan within a bound.
+- [From words to checked answers](reading-logic-programs.md) · updated 8 December 2026 ·
+  parse an ambiguous note, follow a list tail and a running count, then test what a rewrite preserves.
+- [From river crossings to shortest routes](river-crossing.md) · updated 8 December 2026 ·
+  plan Alcuin's safe crossing, then see why the fewest roads and the least time can give different routes.
+- [Prolog with checked proofs](prolog.md) · updated 8 December 2026 ·
+  a pure Prolog with set semantics, disjunction, grammar rules and a list
+  library, puzzles and schedules, and tabled calls.
 - [Walking every bridge once](eulerian-circuits.md) · updated 8 December 2026 ·
   Euler's bridges of Königsberg: count degrees, test reachability, and see one bridge break the circuit.
 - [Exact Markov chains](markov-chains.md) · updated 8 December 2026 ·
@@ -29,9 +34,6 @@ covers one topic. The most recently updated guides come first.*
   write rules for deadlines and exceptions and test them in a web-shop scenario.
 - [Proofs you can check](proofs.md) · updated 8 December 2026 ·
   what a proof holds, how a forged one fails, and the clauses no conclusion needs.
-- [Prolog with checked proofs](prolog.md) · updated 8 December 2026 ·
-  a pure Prolog with set semantics, disjunction, grammar rules and a list
-  library, puzzles and schedules, and tabled calls.
 - [SPARQL queries, Update and RL](sparql.md) · updated 8 December 2026 ·
   queries with checked proofs, lists and maps, updates, and rules in SPARQL.
 - [Reasoning over RDF: OWL 2 RL, SKOS, QUDT and SHACL](rdf-profiles.md) · updated 8 December 2026 ·
@@ -66,8 +68,10 @@ covers one topic. The most recently updated guides come first.*
 
 ## Writing or updating a guide
 
-A guide covers one topic. Keep it to the steps and details the reader needs.
-When a change affects a guide, update the guide in the same change.
+Give a worked guide a question that carries across examples. Bring in a
+second example when it lets the reader test an idea in a different setting
+or see where it stops applying. Decks hold the details of individual
+examples. When a change affects a guide, update the guide in the same change.
 
 1. Name a new guide `guides/topic.md`, with its title as the first heading
    and `*Updated D Month YYYY*` in the line below.

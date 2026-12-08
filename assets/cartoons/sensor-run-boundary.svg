@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -12 664 284" width="664" height="284" role="img">
+<style>
+  .ln { fill: none; stroke: #1d2a44; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .thin { stroke-width: 2; }
+  .inkf { fill: #1d2a44; }
+  .paperf { fill: #ffffff; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .skyf { fill: #c7dbff; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .hif { fill: #ffd43b; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .peachf { fill: #f7c5a9; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .mintf { fill: #b8e3c9; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .okl { fill: none; stroke: #16a34a; stroke-width: 4; stroke-linejoin: round; }
+  .nol { fill: none; stroke: #dc2626; stroke-width: 4; stroke-linejoin: round; }
+  .hand { font-family: "Patrick Hand", "Comic Neue", "Comic Sans MS", "Chalkboard SE", cursive; fill: #1d2a44; }
+  .handok { font-family: "Patrick Hand", "Comic Neue", "Comic Sans MS", "Chalkboard SE", cursive; fill: #16a34a; }
+  .handno { font-family: "Patrick Hand", "Comic Neue", "Comic Sans MS", "Chalkboard SE", cursive; fill: #dc2626; }
+  .mono { font-family: "JetBrains Mono", Menlo, Consolas, monospace; fill: #1d2a44; }
+</style>
+<defs>
+    <symbol id="mind" viewBox="0 0 120 140">
+      <path class="skyf" d="M18 70 C14 34 40 12 62 12 C88 12 106 34 102 70 C100 98 86 112 60 112 C34 112 20 98 18 70 Z"/>
+      <ellipse class="paperf" cx="60" cy="58" rx="24" ry="20"/>
+      <g class="blink"><circle class="inkf" cx="64" cy="58" r="9"/><circle fill="#ffffff" cx="67" cy="55" r="3"/></g>
+      <path class="ln thin" d="M50 90 Q60 97 72 90"/>
+      <path class="ln" d="M40 112 L36 132 M80 112 L84 132 M28 132 L44 132 M76 132 L92 132"/>
+      <path class="ln" d="M60 12 L60 2"/><circle class="hif" cx="60" cy="2" r="4"/>
+    </symbol>
+  </defs>
+<rect x="-10" y="-10" width="660" height="280" rx="6" fill="#ffffff" stroke="#1d2a44" stroke-width="2.5"/>
+        <title>Mind sees the first busy sample and closes the run of three idle samples. A new busy run starts at one.</title>
+        <path class="ln thin" d="M20 230 L620 230" stroke-dasharray="2 9"/>
+        <use href="#mind" x="513" y="94" width="123.2" height="143.44"/>
+        <path class="paperf" d="M414 12 L610 12 Q622 12 622 24 L622 58 Q622 70 610 70 L582 70 L572 88 L566 70 L414 70 Q402 70 402 58 L402 24 Q402 12 414 12 Z"/>
+        <text class="hand" x="512" y="36" font-size="18" text-anchor="middle">A different state</text>
+        <text class="hand" x="512" y="58" font-size="18" text-anchor="middle">starts a fresh run.</text>
+        <text class="hand" x="100" y="90" text-anchor="middle" font-size="18">Current run</text>
+        <text class="hand" x="99" y="163" text-anchor="middle" font-size="18">Next sample</text>
+        <text class="hand" x="355" y="90" text-anchor="middle" font-size="18">Emit</text>
+        <text class="hand" x="355" y="163" text-anchor="middle" font-size="18">Start</text>
+        <path class="ln" d="M176 116 H265 M257 109 L265 116 L257 123 M176 188 H265 M257 181 L265 188 L257 195"/>
+        <rect class="skyf" x="32" y="99" width="135" height="35" rx="6"/>
+        <text class="mono" x="99.5" y="122" text-anchor="middle" font-size="15">idle × 3</text>
+        <rect class="peachf" x="32" y="171" width="135" height="35" rx="6"/>
+        <text class="mono" x="99.5" y="194" text-anchor="middle" font-size="15">busy</text>
+        <rect class="skyf" x="286" y="99" width="138" height="35" rx="6"/>
+        <text class="mono" x="355" y="122" text-anchor="middle" font-size="15">run(idle, 3)</text>
+        <rect class="peachf" x="286" y="171" width="138" height="35" rx="6"/>
+        <text class="mono" x="355" y="194" text-anchor="middle" font-size="15">busy × 1</text>
+      </svg>

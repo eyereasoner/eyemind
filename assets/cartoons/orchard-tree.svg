@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -12 664 284" width="664" height="284" role="img">
+<style>
+  .ln { fill: none; stroke: #1d2a44; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .thin { stroke-width: 2; }
+  .inkf { fill: #1d2a44; }
+  .paperf { fill: #ffffff; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .skyf { fill: #c7dbff; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .hif { fill: #ffd43b; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .peachf { fill: #f7c5a9; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .mintf { fill: #b8e3c9; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .okl { fill: none; stroke: #16a34a; stroke-width: 4; stroke-linejoin: round; }
+  .nol { fill: none; stroke: #dc2626; stroke-width: 4; stroke-linejoin: round; }
+  .hand { font-family: "Patrick Hand", "Comic Neue", "Comic Sans MS", "Chalkboard SE", cursive; fill: #1d2a44; }
+  .handok { font-family: "Patrick Hand", "Comic Neue", "Comic Sans MS", "Chalkboard SE", cursive; fill: #16a34a; }
+  .handno { font-family: "Patrick Hand", "Comic Neue", "Comic Sans MS", "Chalkboard SE", cursive; fill: #dc2626; }
+  .mono { font-family: "JetBrains Mono", Menlo, Consolas, monospace; fill: #1d2a44; }
+</style>
+<defs>
+    <symbol id="quill" viewBox="0 0 120 140">
+      <g transform="translate(0 14)">
+        <rect fill="#b8e3c9" stroke="#1d2a44" stroke-width="3" stroke-linejoin="round" x="40" y="8" width="40" height="80" rx="16"/>
+        <path class="ln thin" d="M40 32 L80 32 M74 12 L74 44"/>
+        <circle class="inkf" cx="52" cy="54" r="4"/><circle class="inkf" cx="68" cy="54" r="4"/>
+        <path class="ln thin" d="M52 68 Q60 75 68 68"/>
+        <path class="paperf" d="M44 88 L76 88 L60 118 Z"/>
+        <path class="ln thin" d="M60 96 L60 110"/><circle class="inkf" cx="60" cy="96" r="2.5"/>
+      </g>
+    </symbol>
+  </defs>
+<rect x="-10" y="-10" width="660" height="280" rx="6" fill="#ffffff" stroke="#1d2a44" stroke-width="2.5"/>
+        <title>Quill reads three fruit labels from left to right on a branching orchard map. The left branch holds pear and quince, and the right branch holds plum.</title>
+        <path class="ln thin" d="M20 230 L620 230" stroke-dasharray="2 9"/>
+        <use href="#quill" x="8" y="94" width="123.2" height="143.44"/>
+        <path class="paperf" d="M28 12 L244 12 Q256 12 256 24 L256 58 Q256 70 244 70 L80 70 L70 88 L64 70 L28 70 Q16 70 16 58 L16 24 Q16 12 28 12 Z"/>
+        <text class="hand" x="136" y="36" font-size="17" text-anchor="middle">Pear, quince, plum.</text>
+        <text class="hand" x="136" y="57" font-size="17" text-anchor="middle">That is the order on the map.</text>
+        <path class="ln" d="M413 58 L306 110 L235 167 M306 110 L371 167 M413 58 L529 167"/>
+        <circle class="mintf" cx="413" cy="58" r="13"/>
+        <circle class="mintf" cx="306" cy="110" r="13"/>
+        <rect class="hif" x="183" y="166" width="104" height="38" rx="8"/>
+        <rect class="peachf" x="319" y="166" width="104" height="38" rx="8"/>
+        <rect class="skyf" x="477" y="166" width="104" height="38" rx="8"/>
+        <text class="mono" x="235" y="191" text-anchor="middle" font-size="17">pear</text>
+        <text class="mono" x="371" y="191" text-anchor="middle" font-size="17">quince</text>
+        <text class="mono" x="529" y="191" text-anchor="middle" font-size="17">plum</text>
+      </svg>

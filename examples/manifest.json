@@ -1955,6 +1955,41 @@
     "description": "Grammar rules read arithmetic written as text and compute its value, with phrase and the atom library"
   },
   {
+    "name": "tree-leaves-pl",
+    "files": [
+      "tree-leaves-pl.pl"
+    ],
+    "description": "Two Prolog rules collect a tree's leaves in order, first with append and then with a shared list tail"
+  },
+  {
+    "name": "constant-folding-pl",
+    "files": [
+      "constant-folding-pl.pl"
+    ],
+    "description": "Fold the constant parts of an arithmetic tree and check its value before and after the rewrite"
+  },
+  {
+    "name": "attachment-grammar-pl",
+    "files": [
+      "attachment-grammar-pl.pl"
+    ],
+    "description": "A grammar assigns two trees to one sentence and shows who might have the binoculars"
+  },
+  {
+    "name": "run-length-pl",
+    "files": [
+      "run-length-pl.pl"
+    ],
+    "description": "Count consecutive equal sensor states with an accumulator and recover the original sequence from the runs"
+  },
+  {
+    "name": "associativity-pl",
+    "files": [
+      "associativity-pl.pl"
+    ],
+    "description": "Compare two complete operation tables and return the triples on which regrouping changes the result"
+  },
+  {
     "name": "five-queens-pl",
     "files": [
       "five-queens-pl.pl"

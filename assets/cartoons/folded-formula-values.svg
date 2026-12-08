@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -12 664 284" width="664" height="284" role="img">
+<style>
+  .ln { fill: none; stroke: #1d2a44; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .thin { stroke-width: 2; }
+  .inkf { fill: #1d2a44; }
+  .paperf { fill: #ffffff; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .skyf { fill: #c7dbff; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .hif { fill: #ffd43b; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .peachf { fill: #f7c5a9; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .mintf { fill: #b8e3c9; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .okl { fill: none; stroke: #16a34a; stroke-width: 4; stroke-linejoin: round; }
+  .nol { fill: none; stroke: #dc2626; stroke-width: 4; stroke-linejoin: round; }
+  .hand { font-family: "Patrick Hand", "Comic Neue", "Comic Sans MS", "Chalkboard SE", cursive; fill: #1d2a44; }
+  .handok { font-family: "Patrick Hand", "Comic Neue", "Comic Sans MS", "Chalkboard SE", cursive; fill: #16a34a; }
+  .handno { font-family: "Patrick Hand", "Comic Neue", "Comic Sans MS", "Chalkboard SE", cursive; fill: #dc2626; }
+  .mono { font-family: "JetBrains Mono", Menlo, Consolas, monospace; fill: #1d2a44; }
+</style>
+<defs>
+    <symbol id="checker" viewBox="0 0 120 140">
+      <rect fill="#f3d697" stroke="#1d2a44" stroke-width="3" stroke-linejoin="round" x="28" y="30" width="64" height="82" rx="6"/>
+      <path class="ln thin" d="M38 48 L82 48 M38 60 L82 60 M38 72 L70 72"/>
+      <path class="ln" d="M44 112 L40 132 M76 112 L80 132 M32 132 L48 132 M72 132 L88 132"/>
+      <circle class="inkf" cx="48" cy="88" r="4"/><circle class="inkf" cx="72" cy="88" r="4"/>
+      <path class="ln thin" d="M50 102 L70 102"/>
+      <path class="ln" d="M44 80 L54 78 M66 78 L76 80"/>
+    </symbol>
+  </defs>
+<rect x="-10" y="-10" width="660" height="280" rx="6" fill="#ffffff" stroke="#1d2a44" stroke-width="2.5"/>
+        <title>Checker compares the original and folded formulas. Both give twenty-six for a reading of five and forty-two for a reading of nine.</title>
+        <path class="ln thin" d="M20 230 L620 230" stroke-dasharray="2 9"/>
+        <use href="#checker" x="513" y="94" width="123.2" height="143.44"/>
+        <path class="paperf" d="M409 12 L613 12 Q625 12 625 24 L625 58 Q625 70 613 70 L584 70 L574 88 L568 70 L409 70 Q397 70 397 58 L397 24 Q397 12 409 12 Z"/>
+        <text class="hand" x="511" y="36" font-size="17" text-anchor="middle">Both formulas agree</text>
+        <text class="hand" x="511" y="57" font-size="17" text-anchor="middle">for each reading we tried.</text>
+        <rect class="mintf" x="26" y="52" width="356" height="157" rx="10"/>
+        <path class="ln thin" d="M26 101 H382 M26 155 H382 M145 52 V209 M263 52 V209"/>
+        <text class="hand" x="85" y="82" text-anchor="middle" font-size="19">Reading</text>
+        <text class="hand" x="204" y="82" text-anchor="middle" font-size="19">Original</text>
+        <text class="hand" x="323" y="82" text-anchor="middle" font-size="19">Folded</text>
+        <text class="mono" x="85" y="135" text-anchor="middle" font-size="18">5</text>
+        <text class="mono" x="204" y="135" text-anchor="middle" font-size="18">26</text>
+        <text class="mono" x="323" y="135" text-anchor="middle" font-size="18">26</text>
+        <text class="mono" x="85" y="189" text-anchor="middle" font-size="18">9</text>
+        <text class="mono" x="204" y="189" text-anchor="middle" font-size="18">42</text>
+        <text class="mono" x="323" y="189" text-anchor="middle" font-size="18">42</text>
+      </svg>

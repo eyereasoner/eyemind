@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -12 664 284" width="664" height="284" role="img">
+<style>
+  .ln { fill: none; stroke: #1d2a44; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .thin { stroke-width: 2; }
+  .inkf { fill: #1d2a44; }
+  .paperf { fill: #ffffff; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .skyf { fill: #c7dbff; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .hif { fill: #ffd43b; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .peachf { fill: #f7c5a9; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .mintf { fill: #b8e3c9; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .okl { fill: none; stroke: #16a34a; stroke-width: 4; stroke-linejoin: round; }
+  .nol { fill: none; stroke: #dc2626; stroke-width: 4; stroke-linejoin: round; }
+  .hand { font-family: "Patrick Hand", "Comic Neue", "Comic Sans MS", "Chalkboard SE", cursive; fill: #1d2a44; }
+  .handok { font-family: "Patrick Hand", "Comic Neue", "Comic Sans MS", "Chalkboard SE", cursive; fill: #16a34a; }
+  .handno { font-family: "Patrick Hand", "Comic Neue", "Comic Sans MS", "Chalkboard SE", cursive; fill: #dc2626; }
+  .mono { font-family: "JetBrains Mono", Menlo, Consolas, monospace; fill: #1d2a44; }
+</style>
+<defs>
+    <symbol id="checker" viewBox="0 0 120 140">
+      <rect fill="#f3d697" stroke="#1d2a44" stroke-width="3" stroke-linejoin="round" x="28" y="30" width="64" height="82" rx="6"/>
+      <path class="ln thin" d="M38 48 L82 48 M38 60 L82 60 M38 72 L70 72"/>
+      <path class="ln" d="M44 112 L40 132 M76 112 L80 132 M32 132 L48 132 M72 132 L88 132"/>
+      <circle class="inkf" cx="48" cy="88" r="4"/><circle class="inkf" cx="72" cy="88" r="4"/>
+      <path class="ln thin" d="M50 102 L70 102"/>
+      <path class="ln" d="M44 80 L54 78 M66 78 L76 80"/>
+    </symbol>
+  </defs>
+<rect x="-10" y="-10" width="660" height="280" rx="6" fill="#ffffff" stroke="#1d2a44" stroke-width="2.5"/>
+        <title>Checker compares three ways from the atrium to the harbor. The direct road takes fifteen minutes. The routes through the library and the garden each take ten.</title>
+        <path class="ln thin" d="M20 230 L620 230" stroke-dasharray="2 9"/>
+        <use href="#checker" x="513" y="94" width="123.2" height="143.44"/>
+        <path class="paperf" d="M404 12 L611 12 Q623 12 623 24 L623 58 Q623 70 611 70 L579 70 L569 88 L563 70 L404 70 Q392 70 392 58 L392 24 Q392 12 404 12 Z"/>
+        <text class="hand" x="507.5" y="36" font-size="18" text-anchor="middle">Two roads can take</text>
+        <text class="hand" x="507.5" y="58" font-size="18" text-anchor="middle">less time than one.</text>
+        <path class="ln thin" d="M109 138 L196 100 M187 98 L196 100 L192 108 M284 100 L368 138 M364 130 L368 138 L359 139"/>
+        <path class="ln thin" d="M109 168 L196 196 M191 188 L196 196 L187 199 M284 196 L370 168 M361 166 L370 168 L365 175"/>
+        <path class="ln thin" d="M122 153 H360 M353 147 L360 153 L353 159"/>
+        <text class="mono" x="146" y="114" font-size="15">4</text>
+        <text class="mono" x="331" y="114" font-size="15">6</text>
+        <text class="mono" x="146" y="198" font-size="15">3</text>
+        <text class="mono" x="331" y="198" font-size="15">7</text>
+        <text class="mono" x="240" y="146" text-anchor="middle" font-size="15">15 min</text>
+        <rect class="paperf" x="34" y="138" width="88" height="30" rx="8"/>
+        <text class="hand" x="78" y="159" text-anchor="middle" font-size="18">atrium</text>
+        <rect class="paperf" x="196" y="77" width="88" height="30" rx="8"/>
+        <text class="hand" x="240" y="98" text-anchor="middle" font-size="18">library</text>
+        <rect class="paperf" x="196" y="192" width="88" height="30" rx="8"/>
+        <text class="hand" x="240" y="213" text-anchor="middle" font-size="18">garden</text>
+        <rect class="paperf" x="360" y="138" width="88" height="30" rx="8"/>
+        <text class="hand" x="404" y="159" text-anchor="middle" font-size="18">harbor</text>
+      </svg>

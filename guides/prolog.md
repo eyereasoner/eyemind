@@ -107,6 +107,9 @@ resource, so a sentence rule can call predicates already written in Prolog.
 [Compilation to LS](https://eyereasoner.github.io/eyemind/PL-SPEC#12-compilation-to-ls) ·
 [Embedded Prolog in Logical English](https://eyereasoner.github.io/eyemind/LE-SPEC#8-embedded-prolog)
 
+Follow the same ideas across grammars, recursive list rules and checks on
+program transformations. [From words to checked answers](reading-logic-programs.md)
+
 ## Both ways across
 
 ![Mind pilots a boat with the goat aboard. On the far bank, Checker holds two route cards, one with the wolf first and the other with the cabbage first. Both plans take seven crossings.](../assets/guides/prolog/02-crossing.svg)

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -12 664 284" width="664" height="284" role="img">
+<style>
+  .ln { fill: none; stroke: #1d2a44; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .thin { stroke-width: 2; }
+  .inkf { fill: #1d2a44; }
+  .paperf { fill: #ffffff; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .skyf { fill: #c7dbff; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .hif { fill: #ffd43b; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .peachf { fill: #f7c5a9; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .mintf { fill: #b8e3c9; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .okl { fill: none; stroke: #16a34a; stroke-width: 4; stroke-linejoin: round; }
+  .nol { fill: none; stroke: #dc2626; stroke-width: 4; stroke-linejoin: round; }
+  .hand { font-family: "Patrick Hand", "Comic Neue", "Comic Sans MS", "Chalkboard SE", cursive; fill: #1d2a44; }
+  .handok { font-family: "Patrick Hand", "Comic Neue", "Comic Sans MS", "Chalkboard SE", cursive; fill: #16a34a; }
+  .handno { font-family: "Patrick Hand", "Comic Neue", "Comic Sans MS", "Chalkboard SE", cursive; fill: #dc2626; }
+  .mono { font-family: "JetBrains Mono", Menlo, Consolas, monospace; fill: #1d2a44; }
+</style>
+<defs>
+    <symbol id="quill" viewBox="0 0 120 140">
+      <g transform="translate(0 14)">
+        <rect fill="#b8e3c9" stroke="#1d2a44" stroke-width="3" stroke-linejoin="round" x="40" y="8" width="40" height="80" rx="16"/>
+        <path class="ln thin" d="M40 32 L80 32 M74 12 L74 44"/>
+        <circle class="inkf" cx="52" cy="54" r="4"/><circle class="inkf" cx="68" cy="54" r="4"/>
+        <path class="ln thin" d="M52 68 Q60 75 68 68"/>
+        <path class="paperf" d="M44 88 L76 88 L60 118 Z"/>
+        <path class="ln thin" d="M60 96 L60 110"/><circle class="inkf" cx="60" cy="96" r="2.5"/>
+      </g>
+    </symbol>
+  </defs>
+<rect x="-10" y="-10" width="660" height="280" rx="6" fill="#ffffff" stroke="#1d2a44" stroke-width="2.5"/>
+        <title>Quill reads a field note saying the ranger spots the child with the binoculars and asks who has the binoculars.</title>
+        <path class="ln thin" d="M20 230 L620 230" stroke-dasharray="2 9"/>
+        <use href="#quill" x="8" y="94" width="123.2" height="143.44"/>
+        <path class="paperf" d="M26 12 L216 12 Q228 12 228 24 L228 58 Q228 70 216 70 L78 70 L68 88 L62 70 L26 70 Q14 70 14 58 L14 24 Q14 12 26 12 Z"/>
+        <text class="hand" x="121" y="36" font-size="18" text-anchor="middle">Who has</text>
+        <text class="hand" x="121" y="58" font-size="18" text-anchor="middle">the binoculars?</text>
+        <rect class="paperf" x="159" y="98" width="310" height="104" rx="12"/>
+        <text class="hand" x="314" y="140" text-anchor="middle" font-size="23">The ranger spots the child</text>
+        <text class="hand" x="314" y="171" text-anchor="middle" font-size="23">with the binoculars.</text>
+        <path class="ln thin" d="M224 179 H406"/>
+        <path class="skyf" d="M498 158 L516 112 H538 L548 158 Z M553 158 L564 112 H586 L604 158 Z"/>
+        <path class="ln" d="M537 134 H565"/>
+        <ellipse class="mintf" cx="523" cy="158" rx="25" ry="17"/>
+        <ellipse class="mintf" cx="579" cy="158" rx="25" ry="17"/>
+        <ellipse class="ln thin" cx="523" cy="158" rx="16" ry="10"/>
+        <ellipse class="ln thin" cx="579" cy="158" rx="16" ry="10"/>
+      </svg>

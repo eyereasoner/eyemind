@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -12 664 284" width="664" height="284" role="img">
+<style>
+  .ln { fill: none; stroke: #1d2a44; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .thin { stroke-width: 2; }
+  .inkf { fill: #1d2a44; }
+  .paperf { fill: #ffffff; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .skyf { fill: #c7dbff; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .hif { fill: #ffd43b; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .peachf { fill: #f7c5a9; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .mintf { fill: #b8e3c9; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .okl { fill: none; stroke: #16a34a; stroke-width: 4; stroke-linejoin: round; }
+  .nol { fill: none; stroke: #dc2626; stroke-width: 4; stroke-linejoin: round; }
+  .hand { font-family: "Patrick Hand", "Comic Neue", "Comic Sans MS", "Chalkboard SE", cursive; fill: #1d2a44; }
+  .handok { font-family: "Patrick Hand", "Comic Neue", "Comic Sans MS", "Chalkboard SE", cursive; fill: #16a34a; }
+  .handno { font-family: "Patrick Hand", "Comic Neue", "Comic Sans MS", "Chalkboard SE", cursive; fill: #dc2626; }
+  .mono { font-family: "JetBrains Mono", Menlo, Consolas, monospace; fill: #1d2a44; }
+</style>
+<defs>
+    <symbol id="quill" viewBox="0 0 120 140">
+      <g transform="translate(0 14)">
+        <rect fill="#b8e3c9" stroke="#1d2a44" stroke-width="3" stroke-linejoin="round" x="40" y="8" width="40" height="80" rx="16"/>
+        <path class="ln thin" d="M40 32 L80 32 M74 12 L74 44"/>
+        <circle class="inkf" cx="52" cy="54" r="4"/><circle class="inkf" cx="68" cy="54" r="4"/>
+        <path class="ln thin" d="M52 68 Q60 75 68 68"/>
+        <path class="paperf" d="M44 88 L76 88 L60 118 Z"/>
+        <path class="ln thin" d="M60 96 L60 110"/><circle class="inkf" cx="60" cy="96" r="2.5"/>
+      </g>
+    </symbol>
+  </defs>
+<rect x="-10" y="-10" width="660" height="280" rx="6" fill="#ffffff" stroke="#1d2a44" stroke-width="2.5"/>
+        <title>Quill compares two operation tables. The cell in row a and column a changes from b to a, while the other entries stay the same.</title>
+        <path class="ln thin" d="M20 230 L620 230" stroke-dasharray="2 9"/>
+        <use href="#quill" x="8" y="94" width="123.2" height="143.44"/>
+        <path class="paperf" d="M22 12 L164 12 Q176 12 176 24 L176 58 Q176 70 164 70 L79 70 L69 88 L63 70 L22 70 Q10 70 10 58 L10 24 Q10 12 22 12 Z"/>
+        <text class="hand" x="93" y="36" font-size="18" text-anchor="middle">I changed</text>
+        <text class="hand" x="93" y="58" font-size="18" text-anchor="middle">one cell.</text>
+        <text class="hand" x="278" y="70" text-anchor="middle" font-size="20">Cyclic</text>
+        <rect class="paperf" x="202" y="84" width="152" height="128" rx="6"/>
+        <rect class="mintf" x="278" y="148" width="38" height="32"/>
+        <path class="ln thin" d="M202 116 h152 M202 148 h152 M202 180 h152 M240 84 v128 M278 84 v128 M316 84 v128"/>
+        <text class="mono" x="221" y="106" text-anchor="middle" font-size="17">×</text>
+        <text class="mono" x="259" y="106" text-anchor="middle" font-size="17">e</text>
+        <text class="mono" x="297" y="106" text-anchor="middle" font-size="17">a</text>
+        <text class="mono" x="335" y="106" text-anchor="middle" font-size="17">b</text>
+        <text class="mono" x="221" y="138" text-anchor="middle" font-size="17">e</text>
+        <text class="mono" x="259" y="138" text-anchor="middle" font-size="17">e</text>
+        <text class="mono" x="297" y="138" text-anchor="middle" font-size="17">a</text>
+        <text class="mono" x="335" y="138" text-anchor="middle" font-size="17">b</text>
+        <text class="mono" x="221" y="170" text-anchor="middle" font-size="17">a</text>
+        <text class="mono" x="259" y="170" text-anchor="middle" font-size="17">a</text>
+        <text class="mono" x="297" y="170" text-anchor="middle" font-size="17">b</text>
+        <text class="mono" x="335" y="170" text-anchor="middle" font-size="17">e</text>
+        <text class="mono" x="221" y="202" text-anchor="middle" font-size="17">b</text>
+        <text class="mono" x="259" y="202" text-anchor="middle" font-size="17">b</text>
+        <text class="mono" x="297" y="202" text-anchor="middle" font-size="17">e</text>
+        <text class="mono" x="335" y="202" text-anchor="middle" font-size="17">a</text>
+        <text class="hand" x="512" y="70" text-anchor="middle" font-size="20">Changed</text>
+        <rect class="paperf" x="436" y="84" width="152" height="128" rx="6"/>
+        <rect class="peachf" x="512" y="148" width="38" height="32"/>
+        <path class="ln thin" d="M436 116 h152 M436 148 h152 M436 180 h152 M474 84 v128 M512 84 v128 M550 84 v128"/>
+        <text class="mono" x="455" y="106" text-anchor="middle" font-size="17">×</text>
+        <text class="mono" x="493" y="106" text-anchor="middle" font-size="17">e</text>
+        <text class="mono" x="531" y="106" text-anchor="middle" font-size="17">a</text>
+        <text class="mono" x="569" y="106" text-anchor="middle" font-size="17">b</text>
+        <text class="mono" x="455" y="138" text-anchor="middle" font-size="17">e</text>
+        <text class="mono" x="493" y="138" text-anchor="middle" font-size="17">e</text>
+        <text class="mono" x="531" y="138" text-anchor="middle" font-size="17">a</text>
+        <text class="mono" x="569" y="138" text-anchor="middle" font-size="17">b</text>
+        <text class="mono" x="455" y="170" text-anchor="middle" font-size="17">a</text>
+        <text class="mono" x="493" y="170" text-anchor="middle" font-size="17">a</text>
+        <text class="mono" x="531" y="170" text-anchor="middle" font-size="17">a</text>
+        <text class="mono" x="569" y="170" text-anchor="middle" font-size="17">e</text>
+        <text class="mono" x="455" y="202" text-anchor="middle" font-size="17">b</text>
+        <text class="mono" x="493" y="202" text-anchor="middle" font-size="17">b</text>
+        <text class="mono" x="531" y="202" text-anchor="middle" font-size="17">e</text>
+        <text class="mono" x="569" y="202" text-anchor="middle" font-size="17">a</text>
+        <path class="ln" d="M373 164 H416 M408 157 L416 164 L408 171"/>
+      </svg>
