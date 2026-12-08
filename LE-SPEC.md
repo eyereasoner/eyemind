@@ -2,7 +2,7 @@
 
 ```text
 Title:      Logical English Input for Logic Script
-Version:    eyemind 0.9.88
+Version:    eyemind 0.9.89
 ```
 
 This document specifies the Logical English (LE) that eyemind reads from
