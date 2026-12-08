@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -12 664 284" width="664" height="284" role="img">
+<style>
+  .ln { fill: none; stroke: #1d2a44; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .thin { stroke-width: 2; }
+  .inkf { fill: #1d2a44; }
+  .paperf { fill: #ffffff; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .skyf { fill: #c7dbff; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .hif { fill: #ffd43b; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .peachf { fill: #f7c5a9; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .mintf { fill: #b8e3c9; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .okl { fill: none; stroke: #16a34a; stroke-width: 4; stroke-linejoin: round; }
+  .nol { fill: none; stroke: #dc2626; stroke-width: 4; stroke-linejoin: round; }
+  .hand { font-family: "Patrick Hand", "Comic Neue", "Comic Sans MS", "Chalkboard SE", cursive; fill: #1d2a44; }
+  .handok { font-family: "Patrick Hand", "Comic Neue", "Comic Sans MS", "Chalkboard SE", cursive; fill: #16a34a; }
+  .handno { font-family: "Patrick Hand", "Comic Neue", "Comic Sans MS", "Chalkboard SE", cursive; fill: #dc2626; }
+  .mono { font-family: "JetBrains Mono", Menlo, Consolas, monospace; fill: #1d2a44; }
+</style>
+<defs>
+    <symbol id="mind" viewBox="0 0 120 140">
+      <path class="skyf" d="M18 70 C14 34 40 12 62 12 C88 12 106 34 102 70 C100 98 86 112 60 112 C34 112 20 98 18 70 Z"/>
+      <ellipse class="paperf" cx="60" cy="58" rx="24" ry="20"/>
+      <g class="blink"><circle class="inkf" cx="64" cy="58" r="9"/><circle fill="#ffffff" cx="67" cy="55" r="3"/></g>
+      <path class="ln thin" d="M50 90 Q60 97 72 90"/>
+      <path class="ln" d="M40 112 L36 132 M80 112 L84 132 M28 132 L44 132 M76 132 L92 132"/>
+      <path class="ln" d="M60 12 L60 2"/><circle class="hif" cx="60" cy="2" r="4"/>
+    </symbol>
+  </defs>
+<rect x="-10" y="-10" width="660" height="280" rx="6" fill="#ffffff" stroke="#1d2a44" stroke-width="2.5"/>
+        <title>Mind stands on a riverbank in a city of islands and bridges, and asks: can I cross every bridge exactly once and come home?</title>
+        <path class="ln thin" d="M20 230 L620 230" stroke-dasharray="2 9"/>
+        <use href="#mind" x="8" y="91" width="123.2" height="143.44"/>
+        <path class="paperf" d="M26 12 L282 12 Q294 12 294 24 L294 58 Q294 70 282 70 L79 70 L69 88 L63 70 L26 70 Q14 70 14 58 L14 24 Q14 12 26 12 Z"/>
+        <text class="hand" x="154" y="36" font-size="17" text-anchor="middle">Every bridge exactly once,</text>
+        <text class="hand" x="154" y="57" font-size="17" text-anchor="middle">and back home?</text>
+        <path class="skyf" d="M150 105 C300 95 450 115 630 100 V205 C450 215 300 195 150 210 Z"/>
+        <ellipse class="mintf" cx="310" cy="157" rx="58" ry="23"/>
+        <ellipse class="mintf" cx="510" cy="157" rx="42" ry="19"/>
+        <rect class="hif" x="276" y="99" width="12" height="36" rx="3"/>
+        <rect class="hif" x="332" y="99" width="12" height="36" rx="3"/>
+        <rect class="hif" x="276" y="179" width="12" height="31" rx="3"/>
+        <rect class="hif" x="332" y="179" width="12" height="31" rx="3"/>
+        <rect class="hif" x="498" y="101" width="12" height="37" rx="3"/>
+        <rect class="hif" x="498" y="175" width="12" height="34" rx="3"/>
+        <rect class="hif" x="367" y="151" width="102" height="12" rx="3"/>
+      </svg>

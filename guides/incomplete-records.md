@@ -11,6 +11,17 @@ register models those questions in Logical English.
 [Open Unknown Facts in the Playground](https://eyereasoner.github.io/eyemind/playground/#example=unknown-facts-en-le) ·
 [Read the example deck](https://eyereasoner.github.io/eyemind/examples/deck/unknown-facts-en-le)
 
+## Historical background
+
+In 1978 Raymond Reiter formalized the closed-world assumption, under which
+what is not currently known to be true is taken to be false. In the same
+year Keith Clark showed that negation as failure in logic programs is
+correct with respect to the completion of the program. A register with
+gaps does not fit that assumption, so the example states the absence it
+confirms and marks the fields it cannot yet answer as unknown.
+[Closed-world assumption, Wikipedia](https://en.wikipedia.org/wiki/Closed-world_assumption) ·
+[Negation as failure, Wikipedia](https://en.wikipedia.org/wiki/Negation_as_failure)
+
 ## Give an empty field a status
 
 In the `open-fields` scenario, the register says that the decision is absent

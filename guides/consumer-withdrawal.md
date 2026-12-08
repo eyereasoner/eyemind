@@ -1,6 +1,6 @@
 # Modeling consumer withdrawals in Logical English
 
-*Updated 7 December 2026*
+*Updated 8 December 2026*
 
 ![A template card reads: the consumer withdrew from a contract on a date, with the two places highlighted in yellow. Arrows lead from each place to a sentence that fills it: the consumer withdrew from the jacket order on 2026-03-20. Mind says: fill in the blanks.](../assets/guides/consumer-withdrawal/03-templates.svg)
 
@@ -9,6 +9,17 @@ under selected articles of the EU Consumer Rights Directive. Its `.le`
 file puts rules, test cases and questions in the same vocabulary.
 [Example and source notes](https://eyereasoner.github.io/eyemind/examples/deck/consumer-withdrawal-en-le) ·
 [Open in the playground](https://eyereasoner.github.io/eyemind/playground/#example=consumer-withdrawal-en-le)
+
+## Historical background
+
+Directive 2011/83/EU on consumer rights replaced the 1985 directive on
+contracts negotiated away from business premises and the 1997 directive on
+distance contracts with one set of rules. Member States had to transpose it
+by 13 December 2013 and apply it from 13 June 2014. Its 14-day right of
+withdrawal, the exceptions of Article 16 and the refund rules of Article 13
+are the provisions this guide writes as rules.
+[Directive 2011/83/EU](https://www.legislation.gov.uk/eudr/2011/83/contents) ·
+[Article 28](https://www.legislation.gov.uk/eudr/2011/83/article/28)
 
 ## From a template to a rule
 

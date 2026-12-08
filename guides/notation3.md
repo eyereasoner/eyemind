@@ -1,6 +1,6 @@
 # Notation3 rules
 
-*Updated 6 December 2026*
+*Updated 8 December 2026*
 
 ![Quill holds an N3 rule card, braces around a human pattern and an arrow to a mortal pattern, and says: braces hold a graph. An arrow leads to Mind, who holds the implies rule it compiles to and says: a rule, with a proof.](../assets/guides/notation3/01-rule.svg)
 
@@ -27,6 +27,13 @@ contradiction. Backward rules and `log:query` work too, as in the family
 example, and `log:semantics` reads the documents a rule names before the
 program is compiled.
 [Family](https://eyereasoner.github.io/eyemind/examples/deck/family-n3)
+
+## Historical background
+
+Tim Berners-Lee and Dan Connolly submitted Notation3 to the W3C as a Team
+Submission in January 2008, and updated it in March 2011. The
+specification eyemind follows is the later community draft linked above.
+[Notation3 Team Submission](https://www.w3.org/TeamSubmission/n3/)
 
 ## Graphs as terms
 

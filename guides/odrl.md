@@ -1,6 +1,6 @@
 # Policies with ODRL
 
-*Updated 6 December 2026*
+*Updated 8 December 2026*
 
 ![Checker holds two request cards, Alice stamped Allowed in green and Bob stamped Prohibited in red, and says: allowed for Alice, a conflict for Bob. Mind says: every decision has its reason.](../assets/guides/odrl/01-decisions.svg)
 
@@ -11,6 +11,13 @@ policies against candidate requests and the state of the world they are
 made in, and writes a report with a decision for each request: `Allowed`,
 `Prohibited`, `NotApplicable` or `Undetermined`. The evaluation compiles to
 Logic Script, so each decision has a checked proof.
+
+## Historical background
+
+ODRL grew out of the earlier ODRL Initiative. Its Information Model 2.2
+became a W3C Recommendation on 15 February 2018, and gives policies, permissions, prohibitions and duties the
+meaning that `--odrl` evaluates.
+[ODRL Information Model 2.2](https://www.w3.org/TR/odrl-model/)
 
 ## A snapshot
 

@@ -11,6 +11,17 @@ results as the lists grow.
 [Open the faulty rule in the Playground](https://eyereasoner.github.io/eyemind/playground/#example=declarative-fault-localization-pl) ·
 [Read the example deck](https://eyereasoner.github.io/eyemind/examples/deck/declarative-fault-localization-pl)
 
+## Historical background
+
+Ehud Shapiro introduced algorithmic program debugging in his PhD thesis at
+Yale, selected as a 1982 ACM Distinguished Dissertation, and implemented
+it in Prolog. The debugger asks the programmer whether the results of
+computations are correct, and the answers narrow the search to the clause
+that is wrong. This guide follows the same idea by hand: check the results
+of the smallest calls first.
+[Algorithmic program debugging, Wikipedia](https://en.wikipedia.org/wiki/Algorithmic_program_debugging) ·
+[Ehud Shapiro, Wikipedia](https://en.wikipedia.org/wiki/Ehud_Shapiro)
+
 ## Find the first wrong result
 
 The example asks for the whole-list, pair, and base-case results, plus the

@@ -1,6 +1,6 @@
 # Reasoning over RDF: OWL 2 RL, SKOS, QUDT and SHACL
 
-*Updated 6 December 2026*
+*Updated 8 December 2026*
 
 ![Mind stands by a panel of four switches labelled owl2rl, skos, qudt and shacl, two of them on, and says: only the switches you turn on. Checker says: inference first, then validation.](../assets/guides/rdf-profiles/01-switches.svg)
 
@@ -19,6 +19,17 @@ eyemind --owl2rl -c examples/family-owl2rl.ttl           # with a checked proof
 eyemind --qudt --shacl examples/measurement-shacl.ttl    # profiles combine
 ```
 
+
+## Historical background
+
+The profiles follow W3C Recommendations. The SKOS Reference became one on
+18 August 2009. OWL 2 RL is the OWL 2 profile aimed at applications that
+require scalable reasoning; the second edition of the profiles is dated
+11 December 2012. SHACL, for validating
+RDF graphs against shapes, became a Recommendation on 20 July 2017.
+[SKOS Reference](https://www.w3.org/TR/skos-reference/) ·
+[OWL 2 Profiles](https://www.w3.org/TR/owl2-profiles/) ·
+[SHACL](https://www.w3.org/TR/shacl/)
 
 ## OWL 2 RL and RDFS
 

@@ -5,32 +5,54 @@ covers one topic. The most recently updated guides come first.*
 
 ## Guides
 
-- [Translating a Logical English program](translating-logical-english.md) · updated 8 December 2026 ·
-  translate templates for every value they hold, refer back with letters, and confirm the compiled rules match.
+- [Planning a river crossing](river-crossing.md) · updated 8 December 2026 ·
+  Alcuin's wolf, goat and cabbage: states as lists, a safety rule, and every plan within a bound.
+- [Walking every bridge once](eulerian-circuits.md) · updated 8 December 2026 ·
+  Euler's bridges of Königsberg: count degrees, test reachability, and see one bridge break the circuit.
+- [Exact Markov chains](markov-chains.md) · updated 8 December 2026 ·
+  Markov's chains from Eugene Onegin: validate a matrix and follow probabilities with exact integers.
 - [Encoding a statute with a rebuttable presumption](statutes.md) · updated 8 December 2026 ·
   one rule per subsection, a presumption as negation, scenario tests, and explanations from the checked proof.
 - [Proof by cases in Logical English](proof-by-cases.md) · updated 8 December 2026 ·
   keep alternatives together, rule one out, and pass a guarantee up a tree of cases.
-- [Reviewing conflicting readings in a sliding window](message-windows.md) · updated 8 December 2026 ·
-  trace entering and expiring readings, and report a verdict alongside any raw conflict.
 - [Tracing a wrong answer to a Prolog rule](tracing-rule-errors.md) · updated 8 December 2026 ·
   find the first wrong recursive call and test both branches of a list rule.
-- [Separating quoted claims from recorded measurements](quoted-claims.md) · updated 8 December 2026 ·
-  ask what each report says and verify where a recorded value comes from.
 - [Reasoning with incomplete records](incomplete-records.md) · updated 8 December 2026 ·
   record a confirmed absence, answer the questions the evidence settles, and find the fields still needed.
-- [Choosing repairs that restore a service](recovery-plans.md) · updated 8 December 2026 ·
-  model service dependencies, compare feasible repairs, and test a cycle that lacks independent support.
 - [Logical English in twelve languages](logical-english.md) · updated 8 December 2026 ·
   one `.le` extension for English, Dutch, Portuguese, Spanish, French, Italian,
   German, Swedish, Danish, Norwegian, Greek and Polish, a Dutch case, answers
   explained in their own language, and the language in full.
+- [Reviewing decisions with checked proofs](checked-decisions.md) · updated 8 December 2026 ·
+  trace a changed research assessment to its evidence and share a checkable result.
+- [Modeling consumer withdrawals in Logical English](consumer-withdrawal.md) · updated 8 December 2026 ·
+  write rules for deadlines and exceptions and test them in a web-shop scenario.
+- [Proofs you can check](proofs.md) · updated 8 December 2026 ·
+  what a proof holds, how a forged one fails, and the clauses no conclusion needs.
+- [Prolog with checked proofs](prolog.md) · updated 8 December 2026 ·
+  a pure Prolog with set semantics, disjunction, grammar rules and a list
+  library, puzzles and schedules, and tabled calls.
+- [SPARQL queries, Update and RL](sparql.md) · updated 8 December 2026 ·
+  queries with checked proofs, lists and maps, updates, and rules in SPARQL.
+- [Reasoning over RDF: OWL 2 RL, SKOS, QUDT and SHACL](rdf-profiles.md) · updated 8 December 2026 ·
+  the profile switches, units in SI, and standard validation reports.
+- [Policies with ODRL](odrl.md) · updated 8 December 2026 ·
+  decisions and conflicts, DPV categories, duties and streamed requests.
+- [Notation3 rules](notation3.md) · updated 8 December 2026 ·
+  rules over graphs, graph terms, scoped negation and Skolem witnesses.
+- [Standards and formats](standards.md) · updated 8 December 2026 ·
+  RDF in every syntax, SPARQL, SHACL and the profiles, the upstream suites,
+  and canonical RDF.
+- [Translating a Logical English program](translating-logical-english.md) · updated 8 December 2026 ·
+  translate templates for every value they hold, refer back with letters, and confirm the compiled rules match.
+- [Reviewing conflicting readings in a sliding window](message-windows.md) · updated 8 December 2026 ·
+  trace entering and expiring readings, and report a verdict alongside any raw conflict.
+- [Separating quoted claims from recorded measurements](quoted-claims.md) · updated 8 December 2026 ·
+  ask what each report says and verify where a recorded value comes from.
+- [Choosing repairs that restore a service](recovery-plans.md) · updated 8 December 2026 ·
+  model service dependencies, compare feasible repairs, and test a cycle that lacks independent support.
 - [Running eyemind from the command line](command-line.md) · updated 7 December 2026 ·
   input and output options, exit codes, JSON reports and resource limits.
-- [Reviewing decisions with checked proofs](checked-decisions.md) · updated 7 December 2026 ·
-  trace a changed research assessment to its evidence and share a checkable result.
-- [Modeling consumer withdrawals in Logical English](consumer-withdrawal.md) · updated 7 December 2026 ·
-  write rules for deadlines and exceptions and test them in a web-shop scenario.
 - [Using eyemind from JavaScript](javascript.md) · updated 7 December 2026 ·
   run a program, check a proof and work with the format and profile APIs.
 - [Testing and releasing eyemind](development.md) · updated 7 December 2026 ·
@@ -38,25 +60,9 @@ covers one topic. The most recently updated guides come first.*
 - [Writing Logic Script](logic-script.md) · updated 7 December 2026 ·
   statements, terms and names, derived and inspected rules, how eyemind
   reasons, why negation is safe, and troubleshooting.
-- [Proofs you can check](proofs.md) · updated 7 December 2026 ·
-  what a proof holds, how a forged one fails, and the clauses no conclusion needs.
-- [Prolog with checked proofs](prolog.md) · updated 7 December 2026 ·
-  a pure Prolog with set semantics, disjunction, grammar rules and a list
-  library, puzzles and schedules, and tabled calls.
-- [SPARQL queries, Update and RL](sparql.md) · updated 6 December 2026 ·
-  queries with checked proofs, lists and maps, updates, and rules in SPARQL.
 - [RDF Messages and streaming](rdf-messages.md) · updated 6 December 2026 ·
   message logs with a checked proof, one message at a time, rules specialized
   to a background and an output contract.
-- [Reasoning over RDF: OWL 2 RL, SKOS, QUDT and SHACL](rdf-profiles.md) · updated 6 December 2026 ·
-  the profile switches, units in SI, and standard validation reports.
-- [Policies with ODRL](odrl.md) · updated 6 December 2026 ·
-  decisions and conflicts, DPV categories, duties and streamed requests.
-- [Notation3 rules](notation3.md) · updated 6 December 2026 ·
-  rules over graphs, graph terms, scoped negation and Skolem witnesses.
-- [Standards and formats](standards.md) · updated 6 December 2026 ·
-  RDF in every syntax, SPARQL, SHACL and the profiles, the upstream suites,
-  and canonical RDF.
 
 ## Writing or updating a guide
 

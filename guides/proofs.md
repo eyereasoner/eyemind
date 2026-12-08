@@ -1,12 +1,21 @@
 # Proofs you can check
 
-*Updated 7 December 2026*
+*Updated 8 December 2026*
 
 ![Mind hands Checker a proof card. Checker compares it with the program card, not with anything Mind says, and says: I check it against the program, not against you.](../assets/guides/proofs/01-check.svg)
 
 Reasoning with Logic Script, Logical English, Prolog, Notation3, SPARQL or
 an RDF profile uses the same proof format. The proof cites clauses of the
 Logic Script program that eyemind ran.
+
+## Historical background
+
+In 1996 George Necula and Peter Lee described proof-carrying code: a program
+comes with a formal proof that the host can check quickly before running
+it. eyemind's proofs follow the same division of labour. The reasoner
+does the search, and the checker only verifies what the proof records
+against the program.
+[Proof-carrying code, Wikipedia](https://en.wikipedia.org/wiki/Proof-carrying_code)
 
 ## What a proof holds
 

@@ -1,6 +1,6 @@
 # Prolog with checked proofs
 
-*Updated 7 December 2026*
+*Updated 8 December 2026*
 
 ![Quill hands Mind a Prolog card that asks who is mortal. Mind sends Checker a JavaScript proof, and Checker stamps it checked.](../assets/guides/prolog/01-prolog.svg)
 
@@ -19,6 +19,16 @@ section per question.
 eyemind socrates.pl                     # the answers, as a Prolog document
 eyemind --prove-and-check socrates.pl   # and the proof, checked
 ```
+
+## Historical background
+
+Prolog was created around 1972 by Alain Colmerauer with Philippe Roussel,
+at the Faculty of Sciences of Luminy in Marseille. It was based on Robert
+Kowalski's procedural interpretation of Horn clauses: a rule can be read
+as a statement and run as a procedure. The ISO standard of its core,
+ISO/IEC 13211-1, followed in 1995. eyemind reads a pure subset of it, with
+set semantics, and checks each answer's proof.
+[Prolog, Wikipedia](https://en.wikipedia.org/wiki/Prolog)
 
 ## Requests and answers
 

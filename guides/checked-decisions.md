@@ -1,6 +1,6 @@
 # Reviewing decisions with checked proofs
 
-*Updated 7 December 2026*
+*Updated 8 December 2026*
 
 ![Quill compares two reports. The corrected report changes from unclear to cooling, and Checker checks the new assessment.](../assets/guides/checked-decisions/01-review.svg)
 
@@ -10,6 +10,16 @@ reports cooling. The example asks for an assessment as of each review date
 and for the exact report used for each study.
 [Open the research example](https://eyereasoner.github.io/eyemind/playground/#example=research-evidence-en-le) ·
 [See the rules and saved answers](https://eyereasoner.github.io/eyemind/examples/deck/research-evidence-en-le)
+
+## Historical background
+
+The phrase replication crisis was coined in the early 2010s, as researchers
+became aware that many published findings did not hold up when repeated.
+In 2015 the Reproducibility Project: Psychology, coordinated by Brian
+Nosek, redid 100 studies; of 97 original studies with significant effects,
+36% replicated successfully. A review that records which report it relied
+on, and when, can be revisited when a replication or a correction arrives.
+[Replication crisis, Wikipedia](https://en.wikipedia.org/wiki/Replication_crisis)
 
 ## Review the rules and the evidence
 

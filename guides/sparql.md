@@ -1,6 +1,6 @@
 # SPARQL queries, Update and RL
 
-*Updated 6 December 2026*
+*Updated 8 December 2026*
 
 ![Quill holds a SELECT query card asking who knows Rust. Mind hands back a table with two rows, ada on the platform team and linus on the tools team, and says: two rows, with a checked proof.](../assets/guides/sparql/01-select.svg)
 
@@ -8,6 +8,14 @@ SPARQL is the query language of RDF. eyemind compiles a SPARQL 1.2 query to
 Logic Script over the dataset of its RDF inputs, so its answer comes with a
 proof that Checker verifies like any other. It also applies SPARQL Update
 requests and runs SPARQL 1.2 RL rule sets.
+
+## Historical background
+
+SPARQL 1.0 became a W3C Recommendation on 15 January 2008, and SPARQL 1.1
+followed in March 2013. SPARQL 1.2 was
+released in April 2026, together with RDF 1.2.
+[SPARQL, Wikipedia](https://en.wikipedia.org/wiki/SPARQL) ·
+[Resource Description Framework, Wikipedia](https://en.wikipedia.org/wiki/Resource_Description_Framework)
 
 ## Queries
 

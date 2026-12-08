@@ -1,12 +1,19 @@
 # Standards and formats
 
-*Updated 6 December 2026*
+*Updated 8 December 2026*
 
 ![Mind juggles seven balls labelled RDF/XML, JSON-LD, Jelly, SPARQL, SPARQL Update, SHACL and CDTs, while Checker watches and a bubble says: not one dropped.](../assets/guides/standards/01-formats.svg)
 
 eyemind speaks the standards of the Web of data. Every input compiles to an
 ordinary Logic Script program, so whatever the format, Mind answers with a
 proof and Checker verifies it against that program.
+
+## Historical background
+
+The W3C published its first RDF specification, the Model and Syntax
+Specification, in 1999. RDF 1.0 followed in 2004 and RDF 1.1 in 2014.
+RDF 1.2 was released in April 2026, along with SPARQL 1.2.
+[Resource Description Framework, Wikipedia](https://en.wikipedia.org/wiki/Resource_Description_Framework)
 
 ## Reading and writing RDF
 

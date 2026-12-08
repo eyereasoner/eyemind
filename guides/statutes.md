@@ -4,14 +4,22 @@
 
 ![Quill reads a page of the British Nationality Act. Mind turns each subsection into a rule card, and one card has a grey corner marked unless shown otherwise.](../assets/guides/statutes/01-subsections.svg)
 
-In 1986 Sergot, Kowalski and their colleagues wrote the British Nationality
-Act 1981 as a logic program and showed that a statute can be run and
-questioned. The citizenship example follows section 1 of the Act in Logical
-English: citizenship by birth, and the foundling rule with its rebuttable
+The citizenship example follows section 1 of the British Nationality Act
+1981 in Logical English: citizenship by birth, and the foundling rule with its rebuttable
 presumption. This guide shows how such a provision becomes rules, how to
 test it, and how to read eyemind's explanation of an answer.
 [Open British citizenship in the Playground](https://eyereasoner.github.io/eyemind/playground/#example=british-citizenship-en-le) ·
 [Read the example deck](https://eyereasoner.github.io/eyemind/examples/deck/british-citizenship-en-le)
+
+## Historical background
+
+Sergot, Sadri, Kowalski, Kriwaczek, Hammond and Cory published *The
+British Nationality Act as a Logic Program* in Communications of the ACM in
+1986, a formalization of the Act as a logic program. The citizenship
+example follows that work for section 1, in Logical English, where the
+foundling rule's presumption becomes a negation.
+[The British Nationality Act as a Logic Program](https://doi.org/10.1145/5689.5920) ·
+[Robert Kowalski, Wikipedia](https://en.wikipedia.org/wiki/Robert_Kowalski)
 
 ## Write one rule per subsection
 

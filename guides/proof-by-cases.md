@@ -11,6 +11,16 @@ small examples show how to write it in Logical English and how far it goes.
 [Open Beetle in the Playground](https://eyereasoner.github.io/eyemind/playground/#example=beetle-en-le) ·
 [Read the example deck](https://eyereasoner.github.io/eyemind/examples/deck/beetle-en-le)
 
+## Historical background
+
+Proof by cases, also called case analysis or disjunction elimination, is
+one of the oldest rules of inference: from *A or B*, *A implies C* and
+*B implies C*, conclude *C*. Gerhard Gentzen made it one of the elimination
+rules of natural deduction, the system he proposed in 1933. The beetle
+examples apply this rule with Logical English rules, one case at a time.
+[Disjunction elimination, Wikipedia](https://en.wikipedia.org/wiki/Disjunction_elimination) ·
+[Natural deduction, Wikipedia](https://en.wikipedia.org/wiki/Natural_deduction)
+
 ## Keep the alternatives together
 
 A conclusion with two alternatives is one sentence, with both places in

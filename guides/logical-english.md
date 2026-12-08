@@ -11,6 +11,17 @@ Logic Script and answers the questions, and Checker verifies every answer's
 proof against the compiled program.
 [Modeling consumer withdrawals in Logical English](consumer-withdrawal.md)
 
+## Historical background
+
+Robert Kowalski's procedural interpretation of Horn clauses underlies
+Prolog, created around 1972. More recently he has been developing Logical
+English as syntactic sugar for Prolog: a restricted syntax that reads as
+ordinary English. His earlier work includes the 1986 formalization of the
+British Nationality Act as a logic program, which
+[Encoding a statute with a rebuttable presumption](statutes.md) follows.
+[Robert Kowalski, Wikipedia](https://en.wikipedia.org/wiki/Robert_Kowalski) ·
+[Prolog, Wikipedia](https://en.wikipedia.org/wiki/Prolog)
+
 ## One extension, twelve languages
 
 A `.le` document is written in English, Dutch, Portuguese, Spanish, French,
