@@ -37,6 +37,7 @@ import { sparqlUpdate } from './sparql-update.js';
 import { checkOdrlInput, compileOdrl } from './odrl.js';
 import { compileRdfLogic, messageReasoner, RDF_PROFILES, shaclIn as shaclInPatterns, shaclOut as shaclOutPatterns } from './rdf-logic.js';
 import { compileLe, writeLe } from './le.js';
+import { isLeModel } from './le-model.js';
 import { compilePl, writePl } from './pl.js';
 import { write } from './writer.js';
 import { isRdfMessageLog, parseRdfMessages } from './messages.js';
@@ -204,9 +205,12 @@ function load(inputs, io, { base = null, messageInputs = null, srlContext = null
     if (kinds.some((kind) => kind !== 'le' && kind !== 'rdf' && kind !== 'n3') || odrl || profiles.length) {
       throw new EyemindError('a Logical English run takes .le files, and RDF or Notation3 data for its RDF properties, without RDF logic switches or other input formats');
     }
+    const le = inputs.filter((_, k) => kinds[k] === 'le');
+    const model = inputs.length > 1 && le.find(([text]) => isLeModel(text));
+    if (model) throw new EyemindError(`${model[1]}: a Logical English model is a standalone .le document`);
     const data = graphs('a Logical English run reads an RDF Message Log one message at a time, with --stream-messages', true);
     const source = inputs.filter((_, k) => kinds[k] !== 'le').map(([, name]) => name).join(', ');
-    return compileLe(inputs.filter((_, k) => kinds[k] === 'le'), io, { data: data.quads, source, tabling });
+    return compileLe(le, io, { data: data.quads, source, tabling });
   }
   if (kinds.includes('pl')) {
     if (kinds.some((kind) => kind !== 'pl' && kind !== 'rdf') || odrl || profiles.length) {

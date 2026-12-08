@@ -1,8 +1,10 @@
 # Notation3 rules
 
-*Updated 8 December 2026*
+*Updated 9 December 2026*
 
 ![Quill holds an N3 rule card, braces around a human pattern and an arrow to a mortal pattern, and says: braces hold a graph. An arrow leads to Mind, who holds the implies rule it compiles to and says: a rule, with a proof.](../assets/guides/notation3/01-rule.svg)
+
+<p aria-hidden="true"><em>Quill holds an N3 rule card, braces around a human pattern and an arrow to a mortal pattern, and says: braces hold a graph. An arrow leads to Mind, who holds the implies rule it compiles to and says: a rule, with a proof.</em></p>
 
 [Notation3](https://w3c.github.io/N3/spec/) (N3) extends Turtle with
 rules: a graph between braces is a formula, and `=>` says that whenever the
@@ -51,6 +53,8 @@ which graph.
 
 ![Three orders: order1 paid and shipped, order2 paid but on hold for an address check, order3 still open. Mind says: ship what is paid and has no hold. Checker says: once every hold is known.](../assets/guides/notation3/02-negation.svg)
 
+<p aria-hidden="true"><em>Three orders: order1 paid and shipped, order2 paid but on hold for an address check, order3 still open. Mind says: ship what is paid and has no hold. Checker says: once every hold is known.</em></p>
+
 `log:notIncludes` asks what a formula does not contain, and with `[]` as its
 subject, what the reasoner's own conclusions do not contain. eyemind waits
 until everything that could add to those conclusions has been derived:
@@ -68,6 +72,8 @@ listing must be closed under the rules, so a hold left out fails the check.
 ## A witness only where none is known
 
 ![Jo's card points to Bob, a known father. Ann has none on record, so Mind writes a new name card for her father and says: a witness only where none is known.](../assets/guides/notation3/03-witness.svg)
+
+<p aria-hidden="true"><em>Jo's card points to Bob, a known father. Ann has none on record, so Mind writes a new name card for her father and says: a witness only where none is known.</em></p>
 
 A rule with a blank node in its conclusion says that something exists. An
 unrestricted reasoner would make a new node every time the rule fires. eyemind

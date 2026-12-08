@@ -6,7 +6,7 @@ Version:    eyemind 0.9.89
 ```
 
 This document specifies the Logical English (LE) that eyemind reads from
-`.le` files, in twelve languages: its syntax, its meaning, its compilation to
+`.le` files, in ten languages: its syntax, its meaning, its compilation to
 Logic Script (LS), and the sentences that report its answers. eyemind is an
 implementation of this specification.
 
@@ -46,9 +46,10 @@ Related specifications: [Logic Script](https://eyereasoner.github.io/eyemind/LS-
   - [18.7 Scenarios, assumptions and sources](#187-scenarios-assumptions-and-sources)
   - [18.8 Words in answers](#188-words-in-answers)
   - [18.9 German and Dutch clauses](#189-german-and-dutch-clauses)
-  - [18.10 Swedish, Danish, Norwegian, Greek and Polish](#1810-swedish-danish-norwegian-greek-and-polish)
+  - [18.10 Swedish, Danish and Polish](#1810-swedish-danish-and-polish)
 - [19. Conformance](#19-conformance)
 - [20. Security](#20-security)
+- [21. Quantity models](#21-quantity-models)
 - [Appendix A. Logisch Nederlands](#appendix-a-logisch-nederlands)
   - [A.1 Een eerste document](#a1-een-eerste-document)
   - [A.2 Documenten en secties](#a2-documenten-en-secties)
@@ -76,11 +77,12 @@ rules as English that a computer runs. This specification covers the core
 that the original implementation, LE 1.0 with its
 [syntax document](https://github.com/LogicalContractsOrg/LogicalEnglish/blob/main/le_syntax.md),
 shares with [Logical English 2](https://github.com/LogicalContractsOrg/LogicalEnglish2).
-It also covers the twelve languages of [Section 18](#18-languages), and four
-additions of eyemind: witnesses for `some` in facts and conclusions
+It also covers the ten languages of [Section 18](#18-languages) and
+eyemind's extensions, including witnesses for `some` in facts and conclusions
 ([Section 5](#5-facts-and-rules)), indefinite pronouns such as `someone`
 ([Section 4](#4-sentences)), inline negation such as `is not`
-([Section 7](#7-negation)) and RDF data ([Section 13](#13-rdf-data)).
+([Section 7](#7-negation)), RDF data ([Section 13](#13-rdf-data)) and quantity
+models ([Section 21](#21-quantity-models)).
 
 For the shared core, the upstream implementations decide what is correct:
 their examples that state expected answers show it. Where this specification
@@ -873,7 +875,7 @@ with decimals matches an answer rounded to as many decimals.
 
 ## 18. Languages
 
-A document is written in one of twelve languages, which its declaration
+A document is written in one of ten languages, which its declaration
 selects ([Section 2](#2-documents)). The declaration is the first sentence of
 a `.le` document. Comments can precede it, and its opening words are compared
 without case.
@@ -889,20 +891,18 @@ without case.
 | Logisches Deutsch | `die Zielsprache ist: prolog.` |
 | Logisk svenska | `målspråket är: prolog.` |
 | Logisk dansk | `målsproget er: prolog.` |
-| Logisk norsk | `målspråket er: prolog.` |
-| Λογικά Ελληνικά | `η γλώσσα-στόχος είναι: prolog.` |
 | Logiczny Polski | `językiem docelowym jest: prolog.` |
 
-Sections [2](#2-documents)–[17](#17-not-supported) apply to all twelve
+Sections [2](#2-documents)–[17](#17-not-supported) apply to all ten
 languages, with the words of the tables below and of
-[Section 18.10](#1810-swedish-danish-norwegian-greek-and-polish). In each table, commas between
+[Section 18.10](#1810-swedish-danish-and-polish). In each table, commas between
 code spans separate alternative forms, and a dash marks a feature without a
 spelling of its own in that language, which the English words then provide.
 Punctuation, operators, the `prolog` condition and Prolog syntax are the same
 in every language. The declarations and vocabulary of the first seven
 languages follow the
 [Logical English 2 language guide](https://github.com/LogicalContractsOrg/LogicalEnglish2/blob/main/docs/user/guide/languages.md);
-Swedish, Danish, Norwegian, Greek and Polish are additions of eyemind, in the
+Swedish, Danish and Polish are additions of eyemind, in the
 same pattern.
 A run writes its answers in the language of its documents. The program, proof
 and check report are the same LS documents in every language, and
@@ -932,23 +932,23 @@ template is a phrase between asterisks. Authors supply its words.
 | IRI prefixes | `the prefixes are:` | `de prefixen zijn:` | `os prefixos são:` | `los prefijos son:` | `les préfixes sont:` | `i prefissi sono:` | `die Präfixe sind:` |
 | RDF properties | `the RDF properties are:` | `de RDF-eigenschappen zijn:` | `as propriedades RDF são:` | `las propiedades RDF son:` | `les propriétés RDF sont:` | `le proprietà RDF sono:` | `die RDF-Eigenschaften sind:` |
 
-| Form | Svenska | Dansk | Norsk | Ελληνικά | Polski |
-| --- | --- | --- | --- | --- | --- |
-| Templates | `mallarna är:`, `satsmönstren är:` | `skabelonerne er:`, `sætningsmønstrene er:` | `malene er:`, `setningsmalene er:` | `τα πρότυπα είναι:`, `τα υποδείγματα είναι:` | `szablony są:`, `wzorce są:` |
-| Predicates | `predikaten är:` | `prædikaterne er:` | `predikatene er:` | `τα κατηγορήματα είναι:` | `predykaty są:` |
-| Functions | `funktionerna är:` | `funktionerne er:` | `funksjonene er:` | `οι συναρτήσεις είναι:` | `funkcje są:` |
-| Constants | `konstanterna är:` | `konstanterne er:` | `konstantene er:` | `οι σταθερές είναι:` | `stałe są:` |
-| Ontology | `ontologin är:` | `ontologien er:`, `taksonomien er:` | `ontologien er:`, `taksonomien er:` | `η οντολογία είναι:`, `η ταξινομία είναι:` | `ontologia jest:`, `taksonomia jest:` |
-| Knowledge base | `kunskapsbasen NAME innehåller:`, `kunskapsbasen NAME omfattar:` | `vidensbasen NAME indeholder:`, `vidensbasen NAME omfatter:`, `videnbasen NAME indeholder:`, `videnbasen NAME omfatter:` | `kunnskapsbasen NAME inneholder:`, `kunnskapsbasen NAME omfatter:` | `η βάση γνώσης NAME περιλαμβάνει:`, `η βάση γνώσης NAME περιέχει:`, `η βάση γνώσεων NAME περιλαμβάνει:`, `η βάση γνώσεων NAME περιέχει:` | `baza wiedzy NAME zawiera:`, `baza wiedzy NAME obejmuje:` |
-| Contract | `avtalet NAME föreskriver att:`, `avtalet NAME anger att:` | `kontrakten NAME fastsætter at:`, `kontrakten NAME bestemmer at:`, `aftalen NAME fastsætter at:`, `aftalen NAME bestemmer at:` | `kontrakten NAME fastsetter at:`, `kontrakten NAME bestemmer at:`, `avtalen NAME fastsetter at:`, `avtalen NAME bestemmer at:` | `η σύμβαση NAME ορίζει ότι:`, `η σύμβαση NAME προβλέπει ότι:` | `umowa NAME stanowi że:`, `umowa NAME określa że:` |
-| Include resources | `kunskapsbasen NAME innehåller dessa resurser:`, `kunskapsbasen NAME omfattar dessa resurser:` | `vidensbasen NAME indeholder disse ressourcer:`, `vidensbasen NAME omfatter disse ressourcer:`, `videnbasen NAME indeholder disse ressourcer:`, `videnbasen NAME omfatter disse ressourcer:` | `kunnskapsbasen NAME inneholder disse ressursene:`, `kunnskapsbasen NAME omfatter disse ressursene:` | `η βάση γνώσης NAME περιλαμβάνει τους εξής πόρους:`, `η βάση γνώσης NAME περιέχει τους εξής πόρους:`, `η βάση γνώσεων NAME περιλαμβάνει τους εξής πόρους:`, `η βάση γνώσεων NAME περιέχει τους εξής πόρους:` | `baza wiedzy NAME zawiera te zasoby:`, `baza wiedzy NAME obejmuje te zasoby:` |
-| Include scenarios | `kunskapsbasen NAME innehåller dessa scenarier:`, `kunskapsbasen NAME omfattar dessa scenarier:` | `vidensbasen NAME indeholder disse scenarier:`, `vidensbasen NAME omfatter disse scenarier:`, `videnbasen NAME indeholder disse scenarier:`, `videnbasen NAME omfatter disse scenarier:` | `kunnskapsbasen NAME inneholder disse scenarioene:`, `kunnskapsbasen NAME omfatter disse scenarioene:` | `η βάση γνώσης NAME περιλαμβάνει τα εξής σενάρια:`, `η βάση γνώσης NAME περιέχει τα εξής σενάρια:`, `η βάση γνώσεων NAME περιλαμβάνει τα εξής σενάρια:`, `η βάση γνώσεων NAME περιέχει τα εξής σενάρια:` | `baza wiedzy NAME zawiera te scenariusze:`, `baza wiedzy NAME obejmuje te scenariusze:` |
-| Scenario | `scenario NAME är:`, `sakförhållande NAME är:` | `scenarie NAME er:`, `scenario NAME er:` | `scenario NAME er:`, `saksforhold NAME er:` | `σενάριο NAME είναι:` | `scenariusz NAME jest:` |
-| Query | `fråga NAME är:` | `forespørgsel NAME er:` | `spørring NAME er:`, `spørsmål NAME er:` | `ερώτημα NAME είναι:` | `zapytanie NAME jest:` |
-| Section marker | `avsnitt NAME är:` | `afsnit NAME er:` | `seksjon NAME er:`, `avsnitt NAME er:` | `ενότητα NAME είναι:` | `sekcja NAME jest:` |
-| Rule label | `regel NAME:` | `regel NAME:` | `regel NAME:` | `κανόνας NAME:` | `reguła NAME:` |
-| IRI prefixes | `prefixen är:` | `præfikserne er:` | `prefiksene er:` | `τα προθέματα είναι:` | `prefiksy są:` |
-| RDF properties | `RDF-egenskaperna är:` | `RDF-egenskaberne er:` | `RDF-egenskapene er:` | `οι ιδιότητες RDF είναι:` | `właściwości RDF są:` |
+| Form | Svenska | Dansk | Polski |
+| --- | --- | --- | --- |
+| Templates | `mallarna är:`, `satsmönstren är:` | `skabelonerne er:`, `sætningsmønstrene er:` | `szablony są:`, `wzorce są:` |
+| Predicates | `predikaten är:` | `prædikaterne er:` | `predykaty są:` |
+| Functions | `funktionerna är:` | `funktionerne er:` | `funkcje są:` |
+| Constants | `konstanterna är:` | `konstanterne er:` | `stałe są:` |
+| Ontology | `ontologin är:` | `ontologien er:`, `taksonomien er:` | `ontologia jest:`, `taksonomia jest:` |
+| Knowledge base | `kunskapsbasen NAME innehåller:`, `kunskapsbasen NAME omfattar:` | `vidensbasen NAME indeholder:`, `vidensbasen NAME omfatter:`, `videnbasen NAME indeholder:`, `videnbasen NAME omfatter:` | `baza wiedzy NAME zawiera:`, `baza wiedzy NAME obejmuje:` |
+| Contract | `avtalet NAME föreskriver att:`, `avtalet NAME anger att:` | `kontrakten NAME fastsætter at:`, `kontrakten NAME bestemmer at:`, `aftalen NAME fastsætter at:`, `aftalen NAME bestemmer at:` | `umowa NAME stanowi że:`, `umowa NAME określa że:` |
+| Include resources | `kunskapsbasen NAME innehåller dessa resurser:`, `kunskapsbasen NAME omfattar dessa resurser:` | `vidensbasen NAME indeholder disse ressourcer:`, `vidensbasen NAME omfatter disse ressourcer:`, `videnbasen NAME indeholder disse ressourcer:`, `videnbasen NAME omfatter disse ressourcer:` | `baza wiedzy NAME zawiera te zasoby:`, `baza wiedzy NAME obejmuje te zasoby:` |
+| Include scenarios | `kunskapsbasen NAME innehåller dessa scenarier:`, `kunskapsbasen NAME omfattar dessa scenarier:` | `vidensbasen NAME indeholder disse scenarier:`, `vidensbasen NAME omfatter disse scenarier:`, `videnbasen NAME indeholder disse scenarier:`, `videnbasen NAME omfatter disse scenarier:` | `baza wiedzy NAME zawiera te scenariusze:`, `baza wiedzy NAME obejmuje te scenariusze:` |
+| Scenario | `scenario NAME är:`, `sakförhållande NAME är:` | `scenarie NAME er:`, `scenario NAME er:` | `scenariusz NAME jest:` |
+| Query | `fråga NAME är:` | `forespørgsel NAME er:` | `zapytanie NAME jest:` |
+| Section marker | `avsnitt NAME är:` | `afsnit NAME er:` | `sekcja NAME jest:` |
+| Rule label | `regel NAME:` | `regel NAME:` | `reguła NAME:` |
+| IRI prefixes | `prefixen är:` | `præfikserne er:` | `prefiksy są:` |
+| RDF properties | `RDF-egenskaperna är:` | `RDF-egenskaberne er:` | `właściwości RDF są:` |
 
 
 For example, save this as `mortel.le` and run `eyemind mortel.le`.
@@ -998,24 +998,24 @@ Template additions such as synonyms and opposites follow a semicolon.
 | Synonym | `synonym` | `synoniem` | `sinónimo`, `sinônimo` | `sinónimo` | `synonyme` | `sinonimo` | `Synonym` |
 | Opposite | `opposite` | `tegengestelde` | `oposto` | `opuesto` | `opposé` | `opposto` | `Gegenteil` |
 
-| Use | Svenska | Dansk | Norsk | Ελληνικά | Polski |
-| --- | --- | --- | --- | --- | --- |
-| If | `om` | `hvis` | `hvis`, `dersom` | `αν`, `εάν` | `jeżeli`, `jeśli` |
-| Only if | `endast om`, `bara om` | `kun hvis` | `bare hvis`, `bare dersom`, `kun hvis`, `kun dersom` | `μόνο αν`, `μόνο εάν` | `tylko jeżeli`, `tylko jeśli`, `wyłącznie jeżeli` |
-| And | `och` | `og` | `og` | `και` | `i`, `oraz` |
-| Or | `eller` | `eller` | `eller` | `ή` | `lub`, `albo` |
-| All of | `samtliga följande villkor:`, `alla följande villkor:`, `samtliga följande:`, `alla följande:` | `alle følgende betingelser:`, `alle de følgende:`, `alle følgende:` | `alle følgende vilkår:`, `alle de følgende:`, `alle følgende:` | `όλες οι ακόλουθες:`, `όλα τα ακόλουθα:` | `wszystkie następujące warunki:`, `wszystkie następujące:` |
-| At least one of | `minst ett av följande villkor:`, `minst ett av följande:`, `minst en av följande:` | `mindst en af følgende betingelser:`, `mindst én af følgende betingelser:`, `mindst en af følgende:`, `mindst én af følgende:`, `mindst et af følgende:`, `mindst ét af følgende:` | `minst ett av følgende vilkår:`, `minst ett av følgende:`, `minst en av følgende:` | `τουλάχιστον μία από τις ακόλουθες:`, `τουλάχιστον ένα από τα ακόλουθα:` | `co najmniej jeden z następujących warunków:`, `co najmniej jeden z następujących:`, `co najmniej jedno z następujących:` |
-| Any of | `något av följande villkor:`, `något av följande:`, `någon av följande:` | `en hvilken som helst af følgende betingelser:`, `en hvilken som helst af følgende:`, `et hvilket som helst af følgende:` | `hvilket som helst av følgende vilkår:`, `hvilket som helst av følgende:`, `hvilken som helst av følgende:` | `οποιαδήποτε από τις ακόλουθες:`, `οποιοδήποτε από τα ακόλουθα:` | `dowolny z następujących warunków:`, `dowolny z następujących:`, `dowolne z następujących:` |
-| Either | `ett av följande villkor:`, `ett av följande:`, `en av följande:` | `en af følgende betingelser:`, `én af følgende betingelser:`, `en af følgende:`, `én af følgende:`, `et af følgende:`, `ét af følgende:` | `ett av følgende vilkår:`, `ett av følgende:`, `en av følgende:` | `μία από τις ακόλουθες:`, `ένα από τα ακόλουθα:` | `jeden z następujących warunków:`, `jeden z następujących:`, `jedno z następujących:` |
-| Inline negation | `inte` | `ikke` | `ikke` | `δεν` | `nie` |
-| Negation | `det är inte så att`, `det gäller inte att`, `det förhåller sig inte så att`, `är det inte så att`, `gäller det inte att` | `det er ikke tilfældet at`, `det ikke er tilfældet at`, `er det ikke tilfældet at`, `det gælder ikke at`, `det ikke gælder at`, `gælder det ikke at`, `det gælder ikke længere at`, `det ikke længere gælder at`, `ikke tilfældet at` | `det er ikke slik at`, `det er ikke tilfelle at`, `det ikke er slik at`, `det ikke er tilfelle at`, `det gjelder ikke at`, `det ikke gjelder at`, `det gjelder ikke lenger at`, `det ikke lenger gjelder at` | `δεν ισχύει ότι`, `δεν συμβαίνει ότι` | `nie jest prawdą że`, `nieprawda że`, `nie zachodzi przypadek że` |
-| Universal condition | `för alla fall där`, `i alla fall där`, `närhelst` | `for alle tilfælde hvor`, `i alle tilfælde hvor`, `i alle tilfælde hvori` | `for alle tilfeller der`, `i alle tilfeller der`, `for alle tilfeller hvor` | `για όλες τις περιπτώσεις στις οποίες`, `σε όλες τις περιπτώσεις όπου`, `όποτε` | `dla wszystkich przypadków w których`, `we wszystkich przypadkach w których` |
-| Universal consequence | `gäller det att`, `det gäller att`, `är det så att`, `det är så att` | `gælder det at`, `er det tilfældet at`, `det gælder at`, `det er tilfældet at` | `gjelder det at`, `det gjelder at`, `er det slik at`, `det er slik at` | `ισχύει ότι` | `jest prawdą że`, `zachodzi przypadek że` |
-| Nested sentence marker | `att` | `at` | `at` | `ότι` | `że` |
-| Integrity constraint | `det får inte vara så att`, `det får inte gälla att`, `det är otillåtet att` | `det må ikke være sandt at`, `det må ikke være tilfældet at`, `det er ikke tilladt at` | `det må ikke være slik at`, `det er ikke tillatt at`, `det må ikke være sant at` | `δεν πρέπει να ισχύει ότι`, `απαγορεύεται να ισχύει ότι` | `nie może być prawdą że`, `jest niedopuszczalne aby` |
-| Synonym | `synonym` | `synonym` | `synonym` | `συνώνυμο` | `synonim` |
-| Opposite | `motsats` | `modsætning` | `motsetning` | `αντίθετο` | `przeciwieństwo` |
+| Use | Svenska | Dansk | Polski |
+| --- | --- | --- | --- |
+| If | `om` | `hvis` | `jeżeli`, `jeśli` |
+| Only if | `endast om`, `bara om` | `kun hvis` | `tylko jeżeli`, `tylko jeśli`, `wyłącznie jeżeli` |
+| And | `och` | `og` | `i`, `oraz` |
+| Or | `eller` | `eller` | `lub`, `albo` |
+| All of | `samtliga följande villkor:`, `alla följande villkor:`, `samtliga följande:`, `alla följande:` | `alle følgende betingelser:`, `alle de følgende:`, `alle følgende:` | `wszystkie następujące warunki:`, `wszystkie następujące:` |
+| At least one of | `minst ett av följande villkor:`, `minst ett av följande:`, `minst en av följande:` | `mindst en af følgende betingelser:`, `mindst én af følgende betingelser:`, `mindst en af følgende:`, `mindst én af følgende:`, `mindst et af følgende:`, `mindst ét af følgende:` | `co najmniej jeden z następujących warunków:`, `co najmniej jeden z następujących:`, `co najmniej jedno z następujących:` |
+| Any of | `något av följande villkor:`, `något av följande:`, `någon av följande:` | `en hvilken som helst af følgende betingelser:`, `en hvilken som helst af følgende:`, `et hvilket som helst af følgende:` | `dowolny z następujących warunków:`, `dowolny z następujących:`, `dowolne z następujących:` |
+| Either | `ett av följande villkor:`, `ett av följande:`, `en av följande:` | `en af følgende betingelser:`, `én af følgende betingelser:`, `en af følgende:`, `én af følgende:`, `et af følgende:`, `ét af følgende:` | `jeden z następujących warunków:`, `jeden z następujących:`, `jedno z następujących:` |
+| Inline negation | `inte` | `ikke` | `nie` |
+| Negation | `det är inte så att`, `det gäller inte att`, `det förhåller sig inte så att`, `är det inte så att`, `gäller det inte att` | `det er ikke tilfældet at`, `det ikke er tilfældet at`, `er det ikke tilfældet at`, `det gælder ikke at`, `det ikke gælder at`, `gælder det ikke at`, `det gælder ikke længere at`, `det ikke længere gælder at`, `ikke tilfældet at` | `nie jest prawdą że`, `nieprawda że`, `nie zachodzi przypadek że` |
+| Universal condition | `för alla fall där`, `i alla fall där`, `närhelst` | `for alle tilfælde hvor`, `i alle tilfælde hvor`, `i alle tilfælde hvori` | `dla wszystkich przypadków w których`, `we wszystkich przypadkach w których` |
+| Universal consequence | `gäller det att`, `det gäller att`, `är det så att`, `det är så att` | `gælder det at`, `er det tilfældet at`, `det gælder at`, `det er tilfældet at` | `jest prawdą że`, `zachodzi przypadek że` |
+| Nested sentence marker | `att` | `at` | `że` |
+| Integrity constraint | `det får inte vara så att`, `det får inte gälla att`, `det är otillåtet att` | `det må ikke være sandt at`, `det må ikke være tilfældet at`, `det er ikke tilladt at` | `nie może być prawdą że`, `jest niedopuszczalne aby` |
+| Synonym | `synonym` | `synonym` | `synonim` |
+| Opposite | `motsats` | `modsætning` | `przeciwieństwo` |
 
 
 ### 18.3 Articles, variables and values
@@ -1042,20 +1042,20 @@ noun, and commits to no gender or number, as in `alguém gosta de gatos.`
 | True | `true` | `ja` | `verdadeiro` | `verdadero` | `vrai` | `vero` | `wahr` |
 | False | `false` | `nee` | `falso` | `falso` | `faux` | `falso` | `falsch` |
 
-| Use | Svenska | Dansk | Norsk | Ελληνικά | Polski |
-| --- | --- | --- | --- | --- | --- |
-| Introduce a variable | `en`, `ett` | `en`, `et` | `en`, `ei`, `et` | `ένας`, `μία`, `μια`, `ένα`, `ενός`, `μιας`, `έναν` | `pewien`, `pewna`, `pewne`, `pewnego`, `pewnej`, `pewnemu`, `pewnym`, `pewną` |
-| Refer to a variable | `-en`, `-et`, `den`, `det`, `de` | `-en`, `-et`, `den`, `det`, `de` | `-en`, `-et`, `den`, `det`, `de` | `ο`, `η`, `το`, `οι`, `τα`, `τον`, `την`, `τη`, `του`, `της`, `των`, `τους`, `τις` | `ten`, `ta`, `to`, `tego`, `tej`, `temu`, `tym`, `tę`, `tą` |
-| Existential witness | `någon`, `något`, `några` | `nogen`, `noget`, `nogle` | `noen`, `noe` | `κάποιος`, `κάποια`, `κάποιο`, `κάποιου`, `κάποιας`, `κάποιον`, `κάποιοι`, `κάποιες`, `κάποιων`, `κάποιους` | `jakiś`, `jakaś`, `jakieś`, `jakiegoś`, `jakiejś`, `jakiemuś`, `jakimś`, `jakąś` |
-| Indefinite pronoun | `någon`, `något` | `nogen`, `noget` | `noen`, `noe` | `κάποιος`, `κάτι` | `ktoś`, `coś` |
-| Each | `varje` | `hver`, `hvert`, `enhver`, `ethvert` | `hver`, `hvert`, `enhver`, `ethvert` | `κάθε` | `każdy`, `każda`, `każde`, `każdego`, `każdej`, `każdemu`, `każdym`, `każdą` |
-| Which | `vilken`, `vilket`, `vilka` | `hvilken`, `hvilket`, `hvilke` | `hvilken`, `hvilket`, `hvilke` | `ποιος`, `ποια`, `ποιο`, `ποιου`, `ποιας`, `ποιον`, `ποιοι`, `ποιες`, `ποιων`, `ποιους` | `który`, `która`, `które`, `którego`, `której`, `któremu`, `którym`, `którą`, `jaki`, `jaka`, `jakie`, `jakiego`, `jakiej`, `jakiemu`, `jakim`, `jaką` |
-| Who | `vem` | `hvem` | `hvem` | `ποιος` | `kto` |
-| What | `vad` | `hvad` | `hva` | `τι` | `co` |
-| When | `när` | `hvornår` | `når` | `πότε` | `kiedy` |
-| Where | `var` | `hvor` | `hvor` | `πού` | `gdzie` |
-| True | `sant` | `sand` | `sann`, `sant` | `αληθές` | `prawda` |
-| False | `falskt` | `falsk` | `usann`, `usant` | `ψευδές` | `fałsz` |
+| Use | Svenska | Dansk | Polski |
+| --- | --- | --- | --- |
+| Introduce a variable | `en`, `ett` | `en`, `et` | `pewien`, `pewna`, `pewne`, `pewnego`, `pewnej`, `pewnemu`, `pewnym`, `pewną` |
+| Refer to a variable | `-en`, `-et`, `den`, `det`, `de` | `-en`, `-et`, `den`, `det`, `de` | `ten`, `ta`, `to`, `tego`, `tej`, `temu`, `tym`, `tę`, `tą` |
+| Existential witness | `någon`, `något`, `några` | `nogen`, `noget`, `nogle` | `jakiś`, `jakaś`, `jakieś`, `jakiegoś`, `jakiejś`, `jakiemuś`, `jakimś`, `jakąś` |
+| Indefinite pronoun | `någon`, `något` | `nogen`, `noget` | `ktoś`, `coś` |
+| Each | `varje` | `hver`, `hvert`, `enhver`, `ethvert` | `każdy`, `każda`, `każde`, `każdego`, `każdej`, `każdemu`, `każdym`, `każdą` |
+| Which | `vilken`, `vilket`, `vilka` | `hvilken`, `hvilket`, `hvilke` | `który`, `która`, `które`, `którego`, `której`, `któremu`, `którym`, `którą`, `jaki`, `jaka`, `jakie`, `jakiego`, `jakiej`, `jakiemu`, `jakim`, `jaką` |
+| Who | `vem` | `hvem` | `kto` |
+| What | `vad` | `hvad` | `co` |
+| When | `när` | `hvornår` | `kiedy` |
+| Where | `var` | `hvor` | `gdzie` |
+| True | `sant` | `sand` | `prawda` |
+| False | `falskt` | `falsk` | `fałsz` |
 
 
 | Variable phrase | English | Nederlands | Português | Español | Français | Italiano | Deutsch |
@@ -1064,11 +1064,11 @@ noun, and commits to no gender or number, as in `alguém gosta de gatos.`
 | Refer back | `the person` | `de persoon` | `a pessoa` | `la persona` | `la personne` | `la persona` | `die Person` |
 | Ask for a value | `which person` | `welke persoon` | `qual pessoa` | `qué persona` | `quelle personne` | `quale persona` | `welche Person`, `was für eine Person` |
 
-| Variable phrase | Svenska | Dansk | Norsk | Ελληνικά | Polski |
-| --- | --- | --- | --- | --- | --- |
-| Introduce | `en person` | `en person` | `en person` | `ένα πρόσωπο` | `pewna osoba` |
-| Refer back | `personen` | `personen` | `personen` | `το πρόσωπο` | `ta osoba` |
-| Ask for a value | `vilken person` | `hvilken person` | `hvilken person` | `ποιο πρόσωπο` | `która osoba` |
+| Variable phrase | Svenska | Dansk | Polski |
+| --- | --- | --- | --- |
+| Introduce | `en person` | `en person` | `pewna osoba` |
+| Refer back | `personen` | `personen` | `ta osoba` |
+| Ask for a value | `vilken person` | `hvilken person` | `która osoba` |
 
 
 ### 18.4 Values and conditions
@@ -1098,18 +1098,18 @@ delimiter. English also accepts `is a collection of … where` for a list.
 | Start the condition | `such that` | `waarvoor` | `tal que`, `tais que` | `tal que`, `tales que` | `tel que`, `telle que`, `tels que`, `telles que` | `tale che`, `tali che` | `so dass`, `sodass`, `für die gilt dass`, `für den gilt dass`, `für das gilt dass` |
 | Sum example | `a total is the sum of each value such that` | `een totaal is de som van elke waarde waarvoor` | `um total é a soma de cada valor tal que` | `un total es la suma de cada valor tal que` | `un total est la somme de chaque valeur tel que` | `un totale è la somma di ogni valore tale che` | `eine Summe ist die Summe von jedem Betrag so dass` |
 
-| Use | Svenska | Dansk | Norsk | Ελληνικά | Polski |
-| --- | --- | --- | --- | --- | --- |
-| Start after the result | `är` | `er` | `er` | `είναι ο`, `είναι η`, `είναι το` | `jest` |
-| Sum | `summan` | `summen` | `summen`, `sum` | `άθροισμα` | `sumą`, `suma` |
-| Count | `antalet` | `antallet` | `antallet`, `antall` | `πλήθος` | `liczbą`, `liczba` |
-| Average | `medelvärdet`, `genomsnittet` | `gennemsnittet`, `middelværdien` | `gjennomsnittet`, `snittet` | `μέσος όρος`, `μέση τιμή` | `średnią`, `średnia` |
-| Minimum | `minimum`, `minimivärdet`, `min` | `minimum`, `minimummet`, `min` | `minimum`, `minimumet`, `min` | `ελάχιστο`, `ελάχιστη τιμή` | `minimum`, `min` |
-| Maximum | `maximum`, `maximivärdet`, `max` | `maksimum`, `maksimummet`, `maks` | `maksimum`, `maksimumet`, `maks` | `μέγιστο`, `μέγιστη τιμή` | `maksimum`, `maks` |
-| List | `listan` | `listen` | `lista`, `listen` | `λίστα`, `κατάλογος` | `listą`, `lista` |
-| Introduce the item | `av varje` | `af hvert`, `af hver` | `av hver`, `av hvert`, `av enhver`, `av ethvert` | `κάθε` | `każdego`, `każdej` |
-| Start the condition | `så att`, `sådant att`, `sådan att`, `sådana att` | `således at`, `sådan at`, `for hvilket det gælder at`, `for hvilken det gælder at` | `slik at`, `der` | `τέτοιας ώστε`, `τέτοιου ώστε`, `τέτοιο ώστε`, `τέτοιος ώστε`, `τέτοια ώστε`, `τέτοιον ώστε`, `για το οποίο`, `για τον οποίο`, `για την οποία` | `takiej że`, `takiego że`, `takich że`, `taki że`, `taka że`, `takie że` |
-| Sum example | `en total är summan av varje värde så att` | `en total er summen af hvert beløb således at` | `en total er summen av hver verdi slik at` | `ένα σύνολο είναι το άθροισμα κάθε τιμής τέτοιας ώστε` | `pewna suma jest sumą każdej wartości takiej że` |
+| Use | Svenska | Dansk | Polski |
+| --- | --- | --- | --- |
+| Start after the result | `är` | `er` | `jest` |
+| Sum | `summan` | `summen` | `sumą`, `suma` |
+| Count | `antalet` | `antallet` | `liczbą`, `liczba` |
+| Average | `medelvärdet`, `genomsnittet` | `gennemsnittet`, `middelværdien` | `średnią`, `średnia` |
+| Minimum | `minimum`, `minimivärdet`, `min` | `minimum`, `minimummet`, `min` | `minimum`, `min` |
+| Maximum | `maximum`, `maximivärdet`, `max` | `maksimum`, `maksimummet`, `maks` | `maksimum`, `maks` |
+| List | `listan` | `listen` | `listą`, `lista` |
+| Introduce the item | `av varje` | `af hvert`, `af hver` | `każdego`, `każdej` |
+| Start the condition | `så att`, `sådant att`, `sådan att`, `sådana att` | `således at`, `sådan at`, `for hvilket det gælder at`, `for hvilken det gælder at` | `takiej że`, `takiego że`, `takich że`, `taki że`, `taka że`, `takie że` |
+| Sum example | `en total är summan av varje värde så att` | `en total er summen af hvert beløb således at` | `pewna suma jest sumą każdej wartości takiej że` |
 
 
 ### 18.6 Built-in conditions
@@ -1143,31 +1143,31 @@ built-in template. Symbolic comparisons and arithmetic operators are shared.
 | List head and tail | `A has B as head before C` | `A heeft B als eerste element en C als rest` | `A tem B como primeiro elemento e C como resto` | `A tiene B como primer elemento y C como resto` | `A a pour premier élément B et pour reste C` | `A ha B come primo elemento e C come resto` | `A hat B als erstes Element und C als Rest` |
 | Triple in a graph | `G contains the triple (S, P, O)` | `G bevat de triple (S, P, O)` | `G contém o triplo (S, P, O)` | `G contiene la tripleta (S, P, O)` | `G contient le triplet (S, P, O)` | `G contiene la tripla (S, P, O)` | `G enthält das Tripel (S, P, O)` |
 
-| Use | Svenska | Dansk | Norsk | Ελληνικά | Polski |
-| --- | --- | --- | --- | --- | --- |
-| Type or kind (A … B) | `är en`, `är ett`, `är av typen` | `er en`, `er et`, `er af typen` | `er en`, `er ei`, `er et`, `er av typen` | `είναι ένας`, `είναι μια`, `είναι μία`, `είναι ένα`, `είναι τύπου` | `jest typu`, `jest rodzaju` |
-| Assign or equate | `A är B`, `A uppgår till B` | `A er B`, `A udgør B` | `A er B`, `A utgjør B` | `A είναι B` | `A jest B`, `A wynosi B` |
-| Equality | `A är lika med B` | `A er lig med B` | `A er lik B`, `A er det samme som B` | `A είναι ίσο με B`, `A είναι ίσος με B`, `A είναι ίση με B` | `A jest równy B`, `A jest równa B`, `A jest równe B`, `A równa się B` |
-| Inequality | `A är inte lika med B`, `A skiljer sig från B`, `A är skild från B` | `A er ikke lig med B`, `A er forskellig fra B` | `A er ikke lik B`, `A er forskjellig fra B`, `A er ulik B` | `A δεν είναι ίσο με B`, `A δεν είναι ίσος με B`, `A δεν είναι ίση με B`, `A είναι διαφορετικό από B`, `A είναι διαφορετικός από B`, `A είναι διαφορετική από B` | `A nie jest równy B`, `A nie jest równa B`, `A nie jest równe B`, `A jest różny od B`, `A jest różna od B`, `A jest różne od B` |
-| At least | `A är större än eller lika med B`, `A är minst B`, `A uppgår till minst B` | `A er større end eller lig med B`, `A er mindst B`, `A udgør mindst B` | `A er større enn eller lik B`, `A er minst B`, `A utgjør minst B` | `A είναι μεγαλύτερο ή ίσο με B`, `A είναι μεγαλύτερος ή ίσος με B`, `A είναι μεγαλύτερη ή ίση με B`, `A είναι τουλάχιστον B` | `A jest większy lub równy B`, `A jest większa lub równa B`, `A jest większe lub równe B`, `A wynosi co najmniej B` |
-| At most | `A är mindre än eller lika med B`, `A är högst B`, `A uppgår till högst B` | `A er mindre end eller lig med B`, `A er højst B`, `A udgør højst B` | `A er mindre enn eller lik B`, `A er høyst B`, `A utgjør høyst B` | `A είναι μικρότερο ή ίσο με B`, `A είναι μικρότερος ή ίσος με B`, `A είναι μικρότερη ή ίση με B`, `A είναι το πολύ B` | `A jest mniejszy lub równy B`, `A jest mniejsza lub równa B`, `A jest mniejsze lub równe B`, `A wynosi co najwyżej B` |
-| Greater than | `A är större än B`, `A överstiger B` | `A er større end B`, `A overstiger B` | `A er større enn B`, `A overstiger B` | `A είναι μεγαλύτερο από B`, `A είναι μεγαλύτερος από B`, `A είναι μεγαλύτερη από B`, `A υπερβαίνει B` | `A jest większy niż B`, `A jest większa niż B`, `A jest większe niż B`, `A przekracza B` |
-| Less than | `A är mindre än B`, `A understiger B` | `A er mindre end B`, `A underskrider B` | `A er mindre enn B`, `A underskrider B` | `A είναι μικρότερο από B`, `A είναι μικρότερος από B`, `A είναι μικρότερη από B` | `A jest mniejszy niż B`, `A jest mniejsza niż B`, `A jest mniejsze niż B`, `A jest poniżej B` |
-| On or after | `A infaller på eller efter B`, `A är inte före B`, `A infaller inte före B` | `A er efter eller lig med B`, `A er ikke før B`, `A ligger ikke før B` | `A er ikke før B`, `A er på eller etter B`, `A faller på eller etter B` | `A είναι μεταγενέστερη ή ίδια με B`, `A είναι μεταγενέστερο ή ίδιο με B`, `A δεν είναι πριν από B` | `A przypada nie wcześniej niż B`, `A przypada w dniu B lub później` |
-| On or before | `A infaller på eller före B`, `A är inte efter B`, `A infaller inte efter B` | `A er før eller lig med B`, `A er ikke efter B`, `A ligger ikke efter B` | `A er ikke etter B`, `A er på eller før B`, `A faller på eller før B` | `A είναι προγενέστερη ή ίδια με B`, `A είναι προγενέστερο ή ίδιο με B`, `A δεν είναι μετά από B` | `A przypada nie później niż B`, `A przypada w dniu B lub wcześniej` |
-| After | `A är efter B`, `A infaller efter B` | `A er efter B`, `A ligger efter B` | `A er etter B`, `A faller etter B` | `A είναι μετά από B`, `A είναι μεταγενέστερη από B`, `A είναι μεταγενέστερο από B` | `A przypada po B`, `A następuje po B` |
-| Before | `A är före B`, `A infaller före B` | `A er før B`, `A ligger før B` | `A er før B`, `A faller før B` | `A είναι πριν από B`, `A είναι προγενέστερη από B`, `A είναι προγενέστερο από B` | `A przypada przed B`, `A poprzedza B` |
-| Days after | `A är N dagar efter B`, `A infaller N dagar efter B`, `A är N dag efter B` | `A er N dage efter B`, `A ligger N dage efter B` | `A er N dager etter B`, `A faller N dager etter B` | `A είναι N ημέρες μετά από B`, `A είναι N ημέρα μετά από B` | `A przypada N dni po B`, `A przypada N dzień po B`, `A jest N dni po B` |
-| Known value | `A är känd`, `A är känt` | `A er kendt` | `A er kjent` | `A είναι γνωστό`, `A είναι γνωστός`, `A είναι γνωστή` | `A jest znany`, `A jest znana`, `A jest znane` |
-| List membership | `A finns i B`, `A ingår i B` | `A er i B`, `A er indeholdt i B`, `A indgår i B` | `A er i B`, `A finnes i B`, `A inngår i B` | `A περιέχεται σε B`, `A ανήκει σε B` | `A jest w B`, `A należy do B`, `A znajduje się w B` |
-| Minimum of two values | `minimum av A och B är C`, `det minsta av A och B är C` | `minimum af A og B er C`, `minimummet af A og B er C` | `minimum av A og B er C`, `minimumet av A og B er C` | `το ελάχιστο μεταξύ A και B είναι C` | `minimum z A i B wynosi C`, `minimum z A i B jest C` |
-| Maximum of two values | `maximum av A och B är C`, `det största av A och B är C` | `maksimum af A og B er C`, `maksimummet af A og B er C` | `maksimum av A og B er C`, `maksimumet av A og B er C` | `το μέγιστο μεταξύ A και B είναι C` | `maksimum z A i B wynosi C`, `maksimum z A i B jest C` |
-| Admissible source | `A är tillåtlig enligt B`, `A är tillåtligt enligt B`, `A är tillåten enligt B` | `A er tilladt i henhold til B`, `A er tilladt efter B` | `A er tillatt etter B`, `A er tillatt i henhold til B`, `A er tillatt ifølge B` | `A είναι παραδεκτό σύμφωνα με B`, `A είναι παραδεκτός σύμφωνα με B`, `A είναι παραδεκτή σύμφωνα με B` | `A jest dopuszczalny według B`, `A jest dopuszczalna według B`, `A jest dopuszczalne według B`, `A jest dopuszczalny na podstawie B` |
-| List length | `längden på A är B` | `længden af A er B` | `lengden på A er B` | `το μήκος της λίστας A είναι B` | `długość A wynosi B` |
-| Reverse a list | `A är omvändningen av B` | `A er den omvendte liste af B` | `A er den omvendte listen av B` | `A είναι η αντίστροφη λίστα της B` | `A jest odwróceniem B` |
-| Append lists | `A följd av B ger C` | `A efterfulgt af B giver C` | `A etterfulgt av B gir C` | `A ακολουθούμενη από B δίνει C` | `A połączona z B daje C` |
-| List head and tail | `A har B som första element och C som resten` | `A har B som første element og C som resten` | `A har B som første element og C som resten` | `A έχει πρώτο στοιχείο B και υπόλοιπο C` | `A ma pierwszy element B i resztę C` |
-| Triple in a graph | `G innehåller trippeln (S, P, O)` | `G indeholder triplen (S, P, O)` | `G inneholder trippelen (S, P, O)` | `G περιέχει την τριάδα (S, P, O)` | `G zawiera trójkę (S, P, O)` |
+| Use | Svenska | Dansk | Polski |
+| --- | --- | --- | --- |
+| Type or kind (A … B) | `är en`, `är ett`, `är av typen` | `er en`, `er et`, `er af typen` | `jest typu`, `jest rodzaju` |
+| Assign or equate | `A är B`, `A uppgår till B` | `A er B`, `A udgør B` | `A jest B`, `A wynosi B` |
+| Equality | `A är lika med B` | `A er lig med B` | `A jest równy B`, `A jest równa B`, `A jest równe B`, `A równa się B` |
+| Inequality | `A är inte lika med B`, `A skiljer sig från B`, `A är skild från B` | `A er ikke lig med B`, `A er forskellig fra B` | `A nie jest równy B`, `A nie jest równa B`, `A nie jest równe B`, `A jest różny od B`, `A jest różna od B`, `A jest różne od B` |
+| At least | `A är större än eller lika med B`, `A är minst B`, `A uppgår till minst B` | `A er større end eller lig med B`, `A er mindst B`, `A udgør mindst B` | `A jest większy lub równy B`, `A jest większa lub równa B`, `A jest większe lub równe B`, `A wynosi co najmniej B` |
+| At most | `A är mindre än eller lika med B`, `A är högst B`, `A uppgår till högst B` | `A er mindre end eller lig med B`, `A er højst B`, `A udgør højst B` | `A jest mniejszy lub równy B`, `A jest mniejsza lub równa B`, `A jest mniejsze lub równe B`, `A wynosi co najwyżej B` |
+| Greater than | `A är större än B`, `A överstiger B` | `A er større end B`, `A overstiger B` | `A jest większy niż B`, `A jest większa niż B`, `A jest większe niż B`, `A przekracza B` |
+| Less than | `A är mindre än B`, `A understiger B` | `A er mindre end B`, `A underskrider B` | `A jest mniejszy niż B`, `A jest mniejsza niż B`, `A jest mniejsze niż B`, `A jest poniżej B` |
+| On or after | `A infaller på eller efter B`, `A är inte före B`, `A infaller inte före B` | `A er efter eller lig med B`, `A er ikke før B`, `A ligger ikke før B` | `A przypada nie wcześniej niż B`, `A przypada w dniu B lub później` |
+| On or before | `A infaller på eller före B`, `A är inte efter B`, `A infaller inte efter B` | `A er før eller lig med B`, `A er ikke efter B`, `A ligger ikke efter B` | `A przypada nie później niż B`, `A przypada w dniu B lub wcześniej` |
+| After | `A är efter B`, `A infaller efter B` | `A er efter B`, `A ligger efter B` | `A przypada po B`, `A następuje po B` |
+| Before | `A är före B`, `A infaller före B` | `A er før B`, `A ligger før B` | `A przypada przed B`, `A poprzedza B` |
+| Days after | `A är N dagar efter B`, `A infaller N dagar efter B`, `A är N dag efter B` | `A er N dage efter B`, `A ligger N dage efter B` | `A przypada N dni po B`, `A przypada N dzień po B`, `A jest N dni po B` |
+| Known value | `A är känd`, `A är känt` | `A er kendt` | `A jest znany`, `A jest znana`, `A jest znane` |
+| List membership | `A finns i B`, `A ingår i B` | `A er i B`, `A er indeholdt i B`, `A indgår i B` | `A jest w B`, `A należy do B`, `A znajduje się w B` |
+| Minimum of two values | `minimum av A och B är C`, `det minsta av A och B är C` | `minimum af A og B er C`, `minimummet af A og B er C` | `minimum z A i B wynosi C`, `minimum z A i B jest C` |
+| Maximum of two values | `maximum av A och B är C`, `det största av A och B är C` | `maksimum af A og B er C`, `maksimummet af A og B er C` | `maksimum z A i B wynosi C`, `maksimum z A i B jest C` |
+| Admissible source | `A är tillåtlig enligt B`, `A är tillåtligt enligt B`, `A är tillåten enligt B` | `A er tilladt i henhold til B`, `A er tilladt efter B` | `A jest dopuszczalny według B`, `A jest dopuszczalna według B`, `A jest dopuszczalne według B`, `A jest dopuszczalny na podstawie B` |
+| List length | `längden på A är B` | `længden af A er B` | `długość A wynosi B` |
+| Reverse a list | `A är omvändningen av B` | `A er den omvendte liste af B` | `A jest odwróceniem B` |
+| Append lists | `A följd av B ger C` | `A efterfulgt af B giver C` | `A połączona z B daje C` |
+| List head and tail | `A har B som första element och C som resten` | `A har B som første element og C som resten` | `A ma pierwszy element B i resztę C` |
+| Triple in a graph | `G innehåller trippeln (S, P, O)` | `G indeholder triplen (S, P, O)` | `G zawiera trójkę (S, P, O)` |
 
 
 ### 18.7 Scenarios, assumptions and sources
@@ -1200,22 +1200,22 @@ with the phrase for `with provenance`.
 | Because | `because` | `omdat` | `porque` | `porque` | `car`, `parce que`, `au motif que` | `perché`, `poiché` | `denn`, `weil`, `da` |
 | Refer to a source | `confer` | `vergelijk` | `confer`, `confira` | `confer`, `véase` | `confer`, `voir` | `confer`, `confronta` | `vergleiche`, `siehe` |
 
-| Use | Svenska | Dansk | Norsk | Ελληνικά | Polski |
-| --- | --- | --- | --- | --- | --- |
-| Expected answers | `NAME förväntar sig svaren`, `NAME förväntar sig svar` | `NAME forventer svarene`, `NAME forventer svar` | `NAME forventer svarene`, `NAME forventer svar` | `NAME αναμένει τις απαντήσεις`, `NAME αναμένει απαντήσεις` | `NAME oczekuje odpowiedzi` |
-| Expected unknowns | `och okända` | `og ukendte` | `og ukjente` | `και άγνωστα` | `oraz niewiadome`, `i niewiadome` |
-| Any unknowns | `och eventuella okända` | `og eventuelle ukendte` | `og eventuelle ukjente` | `και οποιαδήποτε άγνωστα` | `oraz dowolne niewiadome`, `i dowolne niewiadome` |
-| Assumable template | `okänd`, `okänt`, `antagbar` | `ukendt`, `antaget`, `formodet` | `ukjent`, `antatt`, `skjønnsmessig` | `άγνωστο`, `άγνωστος`, `άγνωστη`, `υποθέσιμο` | `nieznany`, `nieznana`, `nieznane`, `domniemany`, `domniemana`, `domniemane` |
-| Memoization annotation | `memorerad`, `memorerat`, `cachad`, `cachat` | `husket`, `mellemlagret`, `cachelagret` | `memorert`, `hurtigbufret`, `bufret` | `απομνημονευμένο`, `απομνημονευμένος`, `απομνημονευμένη`, `απομνημονεύσιμο` | `zapamiętywany`, `zapamiętywana`, `zapamiętywane`, `zapamiętany`, `zapamiętana`, `zapamiętane` |
-| Undefined or scenario annotation | `odefinierad`, `odefinierat`, `scenarioelement` | `udefineret`, `scenarieelement` | `udefinert`, `scenarioelement` | `απροσδιόριστο`, `απροσδιόριστος`, `απροσδιόριστη`, `στοιχείο σεναρίου` | `nieokreślony`, `nieokreślona`, `nieokreślone`, `element scenariusza` |
-| Minimum-change query | `vilken minimal ändring av scenariot gör att`, `vilka minimala ändringar av scenariot gör att` | `hvilken minimal ændring af scenariet bevirker at`, `hvilke minimale ændringer af scenariet bevirker at` | `hvilken minimal endring av scenarioet gjør at`, `hvilke minimale endringer av scenarioet gjør at` | `ποια ελάχιστη αλλαγή του σεναρίου έχει ως αποτέλεσμα να ισχύει ότι`, `ποιες ελάχιστες αλλαγές του σεναρίου έχουν ως αποτέλεσμα να ισχύει ότι` | `jaka minimalna zmiana scenariusza sprawia że`, `jakie minimalne zmiany scenariusza sprawiają że` |
-| Expected changes | `NAME förväntar sig ändringarna`, `NAME förväntar sig ändringar` | `NAME forventer ændringerne`, `NAME forventer ændringer` | `NAME forventer endringene`, `NAME forventer endringer` | `NAME αναμένει τις αλλαγές`, `NAME αναμένει αλλαγές` | `NAME oczekuje zmian`, `NAME oczekuje zmiany` |
-| According to | `enligt` | `ifølge`, `i henhold til` | `ifølge`, `i henhold til` | `σύμφωνα με`, `κατά` | `według`, `zgodnie z` |
-| As stated in | `såsom anges i`, `som anges i` | `som anført i`, `som angivet i` | `som angitt i`, `som fastslått i` | `όπως αναφέρεται σε`, `όπως αναφέρεται στο`, `όπως αναφέρεται στη`, `όπως αναφέρεται στην`, `όπως αναφέρεται στον` | `jak stwierdzono w`, `jak podano w` |
-| At a location | `vid`, `på` | `hos`, `ved`, `på` | `ved`, `på`, `hos` | `σε`, `στο`, `στη`, `στην`, `στον` | `w`, `przy` |
-| With provenance | `med källa`, `med ursprung` | `med kildeangivelse`, `med oprindelse` | `med kildeangivelse`, `med opphav` | `με προέλευση`, `με πηγή` | `ze wskazaniem źródła`, `ze źródłem` |
-| Because | `eftersom`, `därför att` | `fordi`, `da`, `idet` | `fordi`, `da`, `ettersom` | `επειδή`, `διότι`, `καθώς` | `ponieważ`, `gdyż`, `bo` |
-| Refer to a source | `jämför`, `se` | `jævnfør`, `se` | `sammenlign`, `se` | `βλέπε`, `πρβλ` | `porównaj`, `zobacz` |
+| Use | Svenska | Dansk | Polski |
+| --- | --- | --- | --- |
+| Expected answers | `NAME förväntar sig svaren`, `NAME förväntar sig svar` | `NAME forventer svarene`, `NAME forventer svar` | `NAME oczekuje odpowiedzi` |
+| Expected unknowns | `och okända` | `og ukendte` | `oraz niewiadome`, `i niewiadome` |
+| Any unknowns | `och eventuella okända` | `og eventuelle ukendte` | `oraz dowolne niewiadome`, `i dowolne niewiadome` |
+| Assumable template | `okänd`, `okänt`, `antagbar` | `ukendt`, `antaget`, `formodet` | `nieznany`, `nieznana`, `nieznane`, `domniemany`, `domniemana`, `domniemane` |
+| Memoization annotation | `memorerad`, `memorerat`, `cachad`, `cachat` | `husket`, `mellemlagret`, `cachelagret` | `zapamiętywany`, `zapamiętywana`, `zapamiętywane`, `zapamiętany`, `zapamiętana`, `zapamiętane` |
+| Undefined or scenario annotation | `odefinierad`, `odefinierat`, `scenarioelement` | `udefineret`, `scenarieelement` | `nieokreślony`, `nieokreślona`, `nieokreślone`, `element scenariusza` |
+| Minimum-change query | `vilken minimal ändring av scenariot gör att`, `vilka minimala ändringar av scenariot gör att` | `hvilken minimal ændring af scenariet bevirker at`, `hvilke minimale ændringer af scenariet bevirker at` | `jaka minimalna zmiana scenariusza sprawia że`, `jakie minimalne zmiany scenariusza sprawiają że` |
+| Expected changes | `NAME förväntar sig ändringarna`, `NAME förväntar sig ändringar` | `NAME forventer ændringerne`, `NAME forventer ændringer` | `NAME oczekuje zmian`, `NAME oczekuje zmiany` |
+| According to | `enligt` | `ifølge`, `i henhold til` | `według`, `zgodnie z` |
+| As stated in | `såsom anges i`, `som anges i` | `som anført i`, `som angivet i` | `jak stwierdzono w`, `jak podano w` |
+| At a location | `vid`, `på` | `hos`, `ved`, `på` | `w`, `przy` |
+| With provenance | `med källa`, `med ursprung` | `med kildeangivelse`, `med oprindelse` | `ze wskazaniem źródła`, `ze źródłem` |
+| Because | `eftersom`, `därför att` | `fordi`, `da`, `idet` | `ponieważ`, `gdyż`, `bo` |
+| Refer to a source | `jämför`, `se` | `jævnfør`, `se` | `porównaj`, `zobacz` |
 
 
 ### 18.8 Words in answers
@@ -1235,16 +1235,16 @@ minimal-change queries.
 | Add a fact | `add` | `voeg toe` | `adicionar` | `añadir` | `ajouter` | `aggiungi` | `hinzufügen` |
 | Remove a fact | `remove` | `verwijder` | `remover` | `quitar` | `retirer` | `rimuovi` | `entfernen` |
 
-| Use | Svenska | Dansk | Norsk | Ελληνικά | Polski |
-| --- | --- | --- | --- | --- | --- |
-| In a scenario | `i scenariot` | `i scenariet` | `i scenario` | `στο σενάριο` | `w scenariuszu` |
-| No answers | `inga svar` | `ingen svar` | `ingen svar` | `καμία απάντηση` | `brak odpowiedzi` |
-| No queries | `inga frågor` | `ingen forespørgsler` | `ingen spørringer` | `κανένα ερώτημα` | `brak zapytań` |
-| Expectation mismatch | `avviker från det förväntade` | `afviger fra det forventede` | `avviker fra forventningen` | `διαφορετικό από το αναμενόμενο` | `niezgodne z oczekiwaniami` |
-| Assumption | `under antagandet att`, `förutsatt att` | `under forudsætning af at`, `forudsat at`, `antaget at` | `forutsatt at`, `under forutsetning av at`, `gitt at` | `υποθέτοντας ότι`, `με την παραδοχή ότι` | `przy założeniu że`, `zakładając że`, `zakładając` |
-| No change needed | `ingen ändring behövs` | `ingen ændring nødvendig` | `ingen endring nødvendig` | `δεν απαιτείται καμία αλλαγή` | `żadna zmiana nie jest potrzebna` |
-| Add a fact | `lägg till` | `tilføj` | `legg til` | `προσθήκη` | `dodaj` |
-| Remove a fact | `ta bort` | `fjern` | `fjern` | `αφαίρεση` | `usuń` |
+| Use | Svenska | Dansk | Polski |
+| --- | --- | --- | --- |
+| In a scenario | `i scenariot` | `i scenariet` | `w scenariuszu` |
+| No answers | `inga svar` | `ingen svar` | `brak odpowiedzi` |
+| No queries | `inga frågor` | `ingen forespørgsler` | `brak zapytań` |
+| Expectation mismatch | `avviker från det förväntade` | `afviger fra det forventede` | `niezgodne z oczekiwaniami` |
+| Assumption | `under antagandet att`, `förutsatt att` | `under forudsætning af at`, `forudsat at`, `antaget at` | `przy założeniu że`, `zakładając że`, `zakładając` |
+| No change needed | `ingen ändring behövs` | `ingen ændring nødvendig` | `żadna zmiana nie jest potrzebna` |
+| Add a fact | `lägg till` | `tilføj` | `dodaj` |
+| Remove a fact | `ta bort` | `fjern` | `usuń` |
 
 
 ### 18.9 German and Dutch clauses
@@ -1278,19 +1278,16 @@ id such as `P` makes a reference explicit. A genitive place such as
 `im` can match their expanded forms. Before a date, `am` can fill
 `an *einem Datum*`.
 
-### 18.10 Swedish, Danish, Norwegian, Greek and Polish
+### 18.10 Swedish, Danish and Polish
 
-These five languages refer back to a variable in their own way:
+These three languages refer back to a variable in their own way:
 
-- Swedish, Danish and Norwegian mark *the* with a suffix on the noun. `en
+- Swedish and Danish mark *the* with a suffix on the noun. `en
   person` introduces a variable and `personen` refers back to it, as `ett
-  belopp` and `beloppet` do. The suffixes are `-en`, `-et`, `-n`, `-t`, `-a`
+  belopp` and `beloppet` do. The suffixes are `-en`, `-et`, `-n`, `-t`
   and the plural `-na`, `-ne`, `-ene`, `-arna`, `-erna` and `-orna`. Before a
   qualifier the free article `den`, `det` or `de` also refers back, as in
   `den andra personen` for `en annan person`.
-- Greek declines its articles and nouns. A definite phrase refers to the
-  variable whose words have the same stems, compared without accents, so
-  `τον άνθρωπο` and `του ανθρώπου` refer to `ένας άνθρωπος`.
 - Polish has no articles. A form of `pewien` (*a certain*) introduces a
   variable and a form of `ten` (*this*) refers back to it, with the words
   compared by stem: `pewna osoba`, then `ta osoba` or `tej osoby`.
@@ -1301,13 +1298,13 @@ any of these rules and is written with Latin capitals in every language.
 
 
 Below each table of Sections [18.1](#181-sections-and-sentences)–[18.8](#188-words-in-answers),
-a second table gives the same rows for these five languages.
+a second table gives the same rows for these three languages.
 
 ## 19. Conformance
 
 A conforming processor MUST accept the documents that Sections
 [2](#2-documents)–[13](#13-rdf-data) and [18](#18-languages) describe, in
-each of the twelve languages. It MUST raise an error for the constructs that
+each of the ten languages. It MUST raise an error for the constructs that
 those sections and [Section 17](#17-not-supported) reject. It MUST give the
 answers, unknowns and changes that Sections [5](#5-facts-and-rules)–[12](#12-flip-queries)
 define, written as [Section 15](#15-output) specifies. An implementation that
@@ -1357,6 +1354,82 @@ compiled rules ([Section 15](#15-output)). It does not establish that the
 rules say what the English says, or that the sources of scenario facts are
 trustworthy.
 
+## 21. Quantity models
+
+A standalone `.le` document whose first line after comments and an optional
+[language opener](#18-languages) is `model NAME` can declare measured inputs
+and dimension-checked numerical calculations. The notation, type names, units
+and decimal point are shared across the ten languages. The opener selects the
+language of the lowered rules and answers. It defaults to English.
+Each declaration, equation, comparison and assignment occupies one line.
+Blank lines, indentation and comments beginning with `%` or `#` are ignored.
+The model header names the model for the reader. A symbol is an ASCII letter
+followed by zero or more ASCII letters, digits or underscores. Symbols are
+case-sensitive. `pi`, `sqrt` and `abs` are reserved in a model.
+
+```text
+model Small-angle pendulum
+    given L : length
+    given g : acceleration
+    require L > 0 m
+    require g > 0 m/s^2
+    compute T : time = 2 * pi * sqrt(L / g)
+
+scenario bench
+    L = 100 cm
+    g = 9.81 m/s^2
+    expect abs(T - 2.00 s) < 0.01 s
+```
+
+`given SYMBOL : TYPE` declares an input. `require COMPARISON` tests earlier
+inputs before the model derives any computed quantities for a scenario.
+`compute SYMBOL : TYPE = FORMULA` declares a new result and evaluates the
+formula using previously declared quantities. A model has at least one
+`compute` declaration. It has at least one scenario after the declarations.
+Each `scenario NAME` has a distinct name beginning with a lowercase ASCII
+letter, followed by lowercase letters, digits or hyphens. It assigns exactly
+one value to each input. A scenario can use `expect COMPARISON` to check a
+condition involving any declared quantity. Each check is numbered from 1
+within its scenario. A check passes if the comparison has an answer and
+fails if it has no answer. If a requirement fails, the scenario has no
+computed values, so a check that needs such a value fails.
+
+| Type | Canonical unit | Accepted units |
+| --- | --- | --- |
+| `length` | `m` | `m`, `cm`, `mm`, `km` |
+| `area` | `m^2` | `m^2`, `cm^2` |
+| `time` | `s` | `s`, `ms`, `min`, `h` |
+| `mass` | `kg` | `kg`, `g` |
+| `speed` | `m/s` | `m/s`, `km/h` |
+| `acceleration` | `m/s^2` | `m/s^2` |
+| `dimensionless` | `1` | `1` or an omitted unit |
+
+A measurement is a number followed by a space and its unit. Units in the
+table have fixed multiplicative conversions from the offline QUDT catalog.
+A number alone denotes a dimensionless quantity. Formulas use `+`, `-`,
+`*`, `/`, unary `-`, parentheses, `sqrt`, `abs`, and `pi`, with the
+arithmetic of [Section 9](#9-arithmetic-comparisons-and-built-in-templates).
+Comparisons use `<`, `<=`, `=`, `!=`, `>=` or `>` and compare numeric values.
+Use an explicit difference and tolerance to compare approximately.
+
+A dimension is a vector of base-unit exponents. A product adds the vectors,
+a quotient subtracts them, and a square root halves the vector. Absolute
+value and negation preserve it. Addition, subtraction and comparisons
+require equal dimensions. A formula's result must match the declared type,
+and a scenario value's unit must match the input's dimension. Errors name
+the source line before the program runs. A computation has an explicit
+output and a fixed direction given by its formula.
+
+A model lowers to LE templates, rules and scenarios. Each measurement is a
+fact in its original unit, with a rule that supplies the value in the
+canonical unit. The compiler emits a `value SYMBOL` query for each computed
+quantity and a `checks` query when any scenario has expectations. The
+normal LE output, `--program`, explanations and checked LS proofs all apply.
+A proof certifies the computation and the stated checks under the supplied
+model and inputs, including checks whose reported status is `failed` in English
+or its counterpart in another language.
+[Runnable pendulum model](https://eyereasoner.github.io/eyemind/examples/deck/pendulum-model-en-le)
+
 ## Appendix A. Logisch Nederlands
 
 Logisch Nederlands (LN) is een gecontroleerde taal voor feiten, regels en
@@ -1367,7 +1440,7 @@ beschrijft de Nederlandse schrijfwijzen die eyemind ondersteunt. De
 betekenis van een gecompileerd programma ligt vast in de specificatie van
 Logic Script. Deze bijlage is informatief: waar ze afwijkt van de
 Engelstalige secties, gelden die secties. De Engelstalige gids
-[Logical English in twelve languages](https://eyereasoner.github.io/eyemind/guides/logical-english)
+[Logical English in ten languages](https://eyereasoner.github.io/eyemind/guides/logical-english)
 volgt ook een Nederlands voorbeeld, de mobiliteitsdossiers.
 
 ### A.1 Een eerste document

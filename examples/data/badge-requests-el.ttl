@@ -1,6 +1,0 @@
-# The clearance each department requires, the background of every message.
-
-@prefix ex: <https://example.org/badges#> .
-
-ex:hr ex:requiredClearance 2 .
-ex:finance ex:requiredClearance 3 .

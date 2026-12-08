@@ -47,17 +47,20 @@ export const tests = {
     assert.deepEqual(dates, [...dates].sort().reverse(), 'the most recently updated guide comes first');
   },
 
-  'every guide has its scene script and cartoons whose alt text is their title'() {
+  'every guide has its scene script and cartoons with alt text and visible captions'() {
     for (const guide of guides()) {
       const topic = guide.slice(0, -3), text = read(`guides/${guide}`);
       assert.ok(existsSync(join(GUIDES, 'cartoons', `${topic}.js`)), `${guide}: guides/cartoons/${topic}.js`);
       const images = [...text.matchAll(/!\[([^\]]+)\]\(([^)]+\.svg)\)/g)];
       assert.ok(images.length > 0, guide);
-      for (const [, alt, src] of images) {
+      for (const image of images) {
+        const [markup, alt, src] = image;
         assert.ok(src.startsWith(`../assets/guides/${topic}/`), `${guide}: ${src}`);
         const svg = join(GUIDES, src);
         assert.ok(existsSync(svg), `${guide}: ${src}`);
         assert.equal(/<title>([^<]*)<\/title>/.exec(readFileSync(svg, 'utf8'))?.[1], alt, `${guide}: ${src}`);
+        const below = text.slice(image.index + markup.length);
+        assert.match(below, /^\n\n<p aria-hidden="true"><em>[^\n]+<\/em><\/p>\n/, `${guide}: caption for ${src}`);
       }
       // A frame the guide no longer shows is removed with its scene.
       const shown = new Set(images.map(([, , src]) => src.split('/').pop()));

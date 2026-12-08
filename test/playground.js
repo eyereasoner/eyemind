@@ -214,7 +214,7 @@ export const tests = [
     assert.ok(groups['Logic Script'].includes('socrates'));
     assert.ok(groups['Logical English'].includes('socrates-en-le'));
     assert.ok(groups['Logisch Nederlands'].includes('socrates-nl-le'));
-    assert.ok(groups['Λογικά Ελληνικά'].includes('socrates-el-le'));
+    assert.ok(groups['Logiczny Polski'].includes('socrates-pl-le'));
     assert.ok(groups.Prolog.includes('socrates-pl') && !groups.Prolog.includes('socrates-pl-le'));
     assert.ok(groups['SPARQL 1.2 RL'].includes('socrates-srl'));
     await p.run();
@@ -574,6 +574,19 @@ vraag scores is:
     await p.run();
     assert.match(await p.messages(), /line 3: Logical English: a sentence comes before any section/);
     assert.equal(await p.marked(), 'Socrates is human.');
+  }],
+
+  ['a Logical English quantity model runs and reports dimension errors on the measurement line', async (page, base) => {
+    const p = driver(page), name = 'pendulum-model-en-le';
+    await p.open(`${base}#example=${name}`);
+    await p.run();
+    const entry = manifest.find((entry) => entry.name === name);
+    assert.equal(await p.output(), readFileSync(artifactPath('output', entry), 'utf8'));
+    await p.type('input', readFileSync(new URL('../examples/pendulum-model-en.le', import.meta.url), 'utf8')
+      .replace('g = 9.81 m/s^2', 'g = 9.81 m/s'));
+    await p.run();
+    assert.match(await p.messages(), /unit m\/s is incompatible with m\/s\^2/);
+    assert.equal((await p.marked()).trim(), 'g = 9.81 m/s');
   }],
 
   ['the tabling switch runs a Logical English example, proves and explains it, and survives shared links', async (page, base) => {

@@ -1,8 +1,10 @@
 # Testing and releasing eyemind
 
-*Updated 7 December 2026*
+*Updated 9 December 2026*
 
 ![Quill edits a program. Mind runs the saved examples and Checker compares the results and proofs.](../assets/guides/development/01-tests.svg)
+
+<p aria-hidden="true"><em>Quill edits a program. Mind runs the saved examples and Checker compares the results and proofs.</em></p>
 
 ## Run the tests
 

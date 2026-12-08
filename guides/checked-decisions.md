@@ -1,8 +1,10 @@
 # Reviewing decisions with checked proofs
 
-*Updated 8 December 2026*
+*Updated 9 December 2026*
 
 ![Quill compares two reports. The corrected report changes from unclear to cooling, and Checker checks the new assessment.](../assets/guides/checked-decisions/01-review.svg)
+
+<p aria-hidden="true"><em>Quill compares two reports. The corrected report changes from unclear to cooling, and Checker checks the new assessment.</em></p>
 
 In a fictional review of reflective roofs, one study reports cooling and a
 replication initially reports an unclear effect. A corrected replication

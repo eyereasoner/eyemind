@@ -1,8 +1,10 @@
 # Exact Markov chains
 
-*Updated 8 December 2026*
+*Updated 9 December 2026*
 
 ![Mind watches three jars labelled alpha, beta and gamma pass marbles to one another along arrows, and says: the totals always add up.](../assets/guides/markov-chains/01-jars.svg)
+
+<p aria-hidden="true"><em>Mind watches three jars labelled alpha, beta and gamma pass marbles to one another along arrows, and says: the totals always add up.</em></p>
 
 A Markov chain moves between states with fixed probabilities that depend
 only on the current state. This guide writes a three-state chain in Logical
@@ -48,6 +50,8 @@ computed, and only step 0 is reported.
 
 ![Checker multiplies a row of three weights by a three-by-three matrix of percentages, and the denominator grows by a factor of 100 at each step.](../assets/guides/markov-chains/02-exact.svg)
 
+<p aria-hidden="true"><em>Checker multiplies a row of three weights by a three-by-three matrix of percentages, and the denominator grows by a factor of 100 at each step.</em></p>
+
 Instead of fractions or floats, the distribution is a list of integer
 weights over a total. Each step multiplies the weights by the matrix and
 the total by 100, so nothing is rounded:
@@ -67,6 +71,8 @@ weights stay exact however many steps you ask for.
 
 ![Quill adds a fourth step to the list of steps to report, and a longer row of exact weights appears.](../assets/guides/markov-chains/03-more.svg)
 
+<p aria-hidden="true"><em>Quill adds a fourth step to the list of steps to report, and a longer row of exact weights appears.</em></p>
+
 The steps to report are facts. Add `4 is a step to report.` and run the
 example again:
 
@@ -81,5 +87,5 @@ proof checks the original answers:
 ```sh
 node bin/eyemind.js --check-proof examples/proof/markov-chain-en-le.js examples/markov-chain-en.le
 ```
-[Logical English in twelve languages](logical-english.md) ·
+[Logical English in ten languages](logical-english.md) ·
 [Proofs you can check](proofs.md)

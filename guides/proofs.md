@@ -1,8 +1,10 @@
 # Proofs you can check
 
-*Updated 8 December 2026*
+*Updated 9 December 2026*
 
 ![Mind hands Checker a proof card. Checker compares it with the program card, not with anything Mind says, and says: I check it against the program, not against you.](../assets/guides/proofs/01-check.svg)
+
+<p aria-hidden="true"><em>Mind hands Checker a proof card. Checker compares it with the program card, not with anything Mind says, and says: I check it against the program, not against you.</em></p>
 
 Reasoning with Logic Script, Logical English, Prolog, Notation3, SPARQL or
 an RDF profile uses the same proof format. The proof cites clauses of the
@@ -104,6 +106,8 @@ specification; they are JavaScript comments, so reading the report with
 
 ![Quill slips an extra line, plato is mortal, into a proof. Checker marks that line with a red cross and says: no step supports this claim, failed.](../assets/guides/proofs/02-forged.svg)
 
+<p aria-hidden="true"><em>Quill slips an extra line, plato is mortal, into a proof. Checker marks that line with a red cross and says: no step supports this claim, failed.</em></p>
+
 Add one claim to the proof above, `type('plato', 'mortal')`, and check it
 again:
 
@@ -132,11 +136,13 @@ Some results cannot be certified by this format, and `--proof` then reports an e
 A Logical English proof can also be read aloud: `--explain` checks the proof,
 then fills the document's own templates with the values it records, in the
 document's own language.
-[Logical English in twelve languages](logical-english.md#answers-that-explain-themselves)
+[Logical English in ten languages](logical-english.md#answers-that-explain-themselves)
 
 ## Checking the translation
 
 ![Quill asks which rules do nothing. Checker points at a program with three highlighted clauses and says: these three change no conclusion.](../assets/guides/proofs/03-unused.svg)
+
+<p aria-hidden="true"><em>Quill asks which rules do nothing. Checker points at a program with three highlighted clauses and says: these three change no conclusion.</em></p>
 
 A checked proof shows that the conclusions follow from the program, not
 that the program says what the law or the textbook says. `--unused` points

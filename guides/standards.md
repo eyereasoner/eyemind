@@ -1,8 +1,10 @@
 # Standards and formats
 
-*Updated 8 December 2026*
+*Updated 9 December 2026*
 
 ![Mind juggles seven balls labelled RDF/XML, JSON-LD, Jelly, SPARQL, SPARQL Update, SHACL and CDTs, while Checker watches and a bubble says: not one dropped.](../assets/guides/standards/01-formats.svg)
+
+<p aria-hidden="true"><em>Mind juggles seven balls labelled RDF/XML, JSON-LD, Jelly, SPARQL, SPARQL Update, SHACL and CDTs, while Checker watches and a bubble says: not one dropped.</em></p>
 
 eyemind speaks the standards of the Web of data. Every input compiles to an
 ordinary Logic Script program, so whatever the format, Mind answers with a
@@ -69,6 +71,8 @@ logic profiles add OWL 2 RL, SKOS and QUDT unit conversion.
 
 ![Mind stands by a table of W3C suites, RDF, SPARQL, SPARQL Update, SHACL and SPARQL RL, each with a green tick, and says: every suite passes. Checker holds an envelope addressed to the W3C and says: EARL reports, ready to send.](../assets/guides/standards/02-suites.svg)
 
+<p aria-hidden="true"><em>Mind stands by a table of W3C suites, RDF, SPARQL, SPARQL Update, SHACL and SPARQL RL, each with a green tick, and says: every suite passes. Checker holds an envelope addressed to the W3C and says: EARL reports, ready to send.</em></p>
+
 The upstream test suites decide what is correct, and `npm test` runs them
 all: the W3C RDF, SPARQL query and Update, SPARQL 1.2 RL, SHACL 1.2,
 JSON-LD and RDF Dataset Canonicalization tests, the Jelly-RDF, SPARQL CDTs
@@ -84,6 +88,8 @@ after asking.
 ## One canonical form
 
 ![Two cards say the same thing with different blank node names, _:x and _:y on one, _:n and _:m on the other, and ask: different names, same data? Mind turns both into one card with _:c14n0 and _:c14n1, and a bubble says: one canonical form.](../assets/guides/standards/03-canonical.svg)
+
+<p aria-hidden="true"><em>Two cards say the same thing with different blank node names, _:x and _:y on one, _:n and _:m on the other, and ask: different names, same data? Mind turns both into one card with _:c14n0 and _:c14n1, and a bubble says: one canonical form.</em></p>
 
 Two datasets that differ only in the names of their blank nodes get the same
 canonical N-Quads under

@@ -1,12 +1,14 @@
 # Translating a Logical English program
 
-*Updated 8 December 2026*
+*Updated 9 December 2026*
 
 ![Quill holds an English rule card and a Dutch rule card. Checker lays them over each other and says the shapes match.](../assets/guides/translating-logical-english/01-same-shape.svg)
 
+<p aria-hidden="true"><em>Quill holds an English rule card and a Dutch rule card. Checker lays them over each other and says the shapes match.</em></p>
+
 A rule written in Logical English can be read by a lawyer in Utrecht or
 Kraków as well as in London, if it is written in their language. eyemind
-reads twelve languages, and a translation compiles to the same Logic Script
+reads ten languages, and a translation compiles to the same Logic Script
 program as the original. This guide shows how to translate an example,
 using the British citizenship rules as the case, and how to confirm that
 nothing changed.
@@ -35,11 +37,12 @@ same text for Anna and for Ben, so in French the citizenship example says
 
 ## Name the variables with letters
 
-![Mind points at a rule where the letters P, O and K connect the conditions, in Greek, Polish and Swedish alike.](../assets/guides/translating-logical-english/02-letters.svg)
+![Mind points at a rule where the letters P, O and K connect the conditions, in German, Polish and Swedish alike.](../assets/guides/translating-logical-english/02-letters.svg)
 
-Each language refers back to a variable in its own way: Dutch and German
-with articles, Swedish, Danish and Norwegian with a suffix, Greek by the stem
-of a declined noun, and Polish with a form of `ten`. A capital letter after
+<p aria-hidden="true"><em>Mind points at a rule where the letters P, O and K connect the conditions, in German, Polish and Swedish alike.</em></p>
+
+Dutch and German refer back to a variable with articles, Swedish and Danish
+with a suffix, and Polish with a form of `ten`. A capital letter after
 the phrase that introduces a variable refers back without any of those rules.
 
 ```text
@@ -67,6 +70,8 @@ schloss` reads `K C` as one name.
 
 ![Checker compares two compiled programs line by line and finds one place where a name stands where a variable should be.](../assets/guides/translating-logical-english/03-compare.svg)
 
+<p aria-hidden="true"><em>Checker compares two compiled programs line by line and finds one place where a name stands where a variable should be.</em></p>
+
 Copy the scenario and its expected answers, translated. The run then tells
 you at once when an answer differs. Compile both documents to Logic Script
 and compare the rules, ignoring the predicate names:
@@ -89,5 +94,5 @@ node bin/eyemind.js --check-proof /tmp/proof.js examples/british-citizenship-nl.
 In the repository, a translation joins its family in
 `examples/manifest.json` with `translation_of`, and the tests require its
 answers to match the original's, query by query.
-[Logical English in twelve languages](logical-english.md) ·
+[Logical English in ten languages](logical-english.md) ·
 [Proofs you can check](proofs.md)

@@ -16,6 +16,7 @@ import { CONTROL_KEYS, Program, RESERVED_KEYS, Source } from './program.js';
 import { loadText } from './lang.js';
 import { compilePlResource, plHelpers } from './pl.js';
 import { decimalGoal, decimalTerm, decimalText, leDecimalRules, matchesDecimal, usesDecimals } from './le-decimal.js';
+import { expandLeModel, isLeModel } from './le-model.js';
 import { DEFAULT_GRAPH, literalOf } from './rdf.js';
 import { cdtTerm, cdtValue } from './cdt.js';
 import { dutchOpener, leLanguage, leLanguages } from './le-languages.js';
@@ -487,22 +488,17 @@ const VERB_FINAL_MATCHES = Object.fromEntries(Object.entries(VERB_FINAL).map(([c
 // shown" or "het dossier is niet verzekerd"; a second word may follow, as
 // in "nicht mehr". French negates with ne ... pas around the verb.
 const INLINE_NEGATION = { en: ['not'], nl: ['niet', 'meer'], de: ['nicht', 'mehr'], pt: ['não'], es: ['no'], it: ['non'], fr: ['pas'],
-  sv: ['inte'], da: ['ikke'], no: ['ikke'], el: ['δεν'], pl: ['nie'] };
+  sv: ['inte'], da: ['ikke'], pl: ['nie'] };
 
-// How a reference may differ from its introduction, by language. In Swedish,
-// Danish and Norwegian the noun takes a definite suffix, and a qualifier its
-// definite form: en annan person, den andra personen. Greek and Polish nouns
-// and qualifiers decline, so their words compare by stem, Greek without its
-// accents.
-const unaccented = (word) => word.normalize('NFD').replace(/\p{M}/gu, '').normalize('NFC');
-const stemmer = (endings, accents = false) => (word) => {
-  const plain = accents ? unaccented(word) : word;
-  const ending = endings.find((e) => plain.endsWith(e) && plain.length - e.length >= 2);
-  return ending ? plain.slice(0, -ending.length) : plain;
-};
+// How a reference may differ from its introduction, by language. In Swedish
+// and Danish the noun takes a definite suffix, and a qualifier its definite
+// form: en annan person, den andra personen. Polish words compare by stem.
 const byLength = (endings) => [...endings].sort((a, b) => b.length - a.length);
-const GREEK_ENDINGS = byLength(['ους', 'ων', 'ου', 'ος', 'ας', 'ες', 'ης', 'εις', 'οι', 'αι', 'α', 'ο', 'η', 'ε', 'ι', 'υ', 'ς', 'ν']);
 const POLISH_ENDINGS = byLength(['ami', 'ach', 'owi', 'ego', 'emu', 'iej', 'ymi', 'imi', 'ów', 'om', 'ej', 'ie', 'ią', 'ię', 'ym', 'im', 'ą', 'ę', 'a', 'e', 'i', 'o', 'u', 'y']);
+const polishStem = (word) => {
+  const ending = POLISH_ENDINGS.find((e) => word.endsWith(e) && word.length - e.length >= 2);
+  return ending ? word.slice(0, -ending.length) : word;
+};
 const scandinavian = (suffixes, qualifiers) => ({
   suffixed: true,
   same: (introduced, referred, last, definite) => last
@@ -510,13 +506,10 @@ const scandinavian = (suffixes, qualifiers) => ({
       suffixes.some((s) => referred === introduced + s || (s.startsWith('e') && introduced.endsWith('e') && referred === introduced + s.slice(1)))
     : referred === introduced || qualifiers[introduced]?.includes(referred),
 });
-const stemmed = (stem) => ({ same: (introduced, referred) => stem(introduced) === stem(referred) });
 const INFLECTED = {
   sv: scandinavian(['en', 'et', 'n', 't', 'na', 'arna', 'erna', 'orna'], { annan: ['andra'], annat: ['andra'], ny: ['nya'], nytt: ['nya'] }),
   da: scandinavian(['en', 'et', 'n', 't', 'ene', 'ne'], { anden: ['anden'], andet: ['andet'], ny: ['nye'], nyt: ['nye'] }),
-  no: scandinavian(['en', 'et', 'a', 'n', 't', 'ene', 'ne'], { annen: ['andre'], anna: ['andre'], annet: ['andre'], ny: ['nye'], nytt: ['nye'] }),
-  el: stemmed(stemmer(GREEK_ENDINGS, true)),
-  pl: stemmed(stemmer(POLISH_ENDINGS)),
+  pl: { same: (introduced, referred) => polishStem(introduced) === polishStem(referred) },
 };
 
 function sameWord(token, part) {
@@ -672,8 +665,8 @@ class Compiler {
   }
 
   // A reference whose words differ from the introduction by their endings:
-  // a Scandinavian definite suffix, as personen for en person, or a Greek or
-  // Polish case, as τον άνθρωπο for ένας άνθρωπος and tej osoby for pewna
+  // a Scandinavian definite suffix, as personen for en person, or a Polish
+  // case, as tej osoby for pewna
   // osoba. Only a reference that fits exactly one variable resolves.
   inflectedReference(scope, words, definite = null) {
     const { same } = INFLECTED[this.language];
@@ -1813,11 +1806,19 @@ const LN_ADDITIONS = new Map([['aanneembaar', 'assumable'], ['onbekend', 'unknow
 // RDF quads, eyemind terms (rdf.js) from source: each statement whose property
 // "the RDF properties are:" binds to a template states a sentence of it.
 export function compileLe(inputs, io = null, options = {}) {
+  const model = inputs.find(([text]) => isLeModel(text));
+  if (model) {
+    const [text, file] = model;
+    if (inputs.length !== 1 || options.data?.length) throw new EyemindError(`${file}: a Logical English model is a standalone .le document`);
+    const parse = (expression) => new Compiler(file, [], false).expression(tokenize(expression, file).slice(0, -1), new Scope());
+    const expanded = expandLeModel(text, file, parse);
+    return compile([[expanded.text, file]], io, options, expanded.code === 'nl', expanded.locale ?? null, expanded.origins);
+  }
   const code = inputs.map(([text]) => leLanguage(text)).find(Boolean);
   return compile(inputs, io, options, code === 'nl', leLanguages[code] ?? null);
 }
 
-function compile(inputs, io, { data = [], source = 'RDF data', tabling = false }, dutch, locale) {
+function compile(inputs, io, { data = [], source = 'RDF data', tabling = false }, dutch, locale, origins = null) {
   const items = [], read = new Set(), variableWording = new WeakMap();
   const language = locale?.name ?? (dutch ? 'Logisch Nederlands' : 'Logical English');
   const words = locale?.words;
@@ -1843,7 +1844,11 @@ function compile(inputs, io, { data = [], source = 'RDF data', tabling = false }
     if (declared && declared !== code) {
       languageError(file, 1, dutch, `all documents in one run must use ${language}`, locale);
     }
-    for (const item of sections(tokenize(String(text), file, prefixed || prefixSection.test(String(text)), dutch, locale), file, dutch, locale)) {
+    const tokens = tokenize(String(text), file, prefixed || prefixSection.test(String(text)), dutch, locale);
+    const document = sections(tokens, file, dutch, locale);
+    if (origins) for (const token of tokens) token.line = origins[token.line - 1] ?? token.line;
+    for (const item of document) {
+      if (origins) item[3] = origins[item[3] - 1] ?? item[3];
       if (item[0] === 'include') {
         const [, includeKind, names, line] = item;
         const fail = (message) => languageError(file, line, dutch, message, locale);

@@ -1,6 +1,6 @@
 # Logical English conformance suite
 
-These 667 black-box cases test the LE dialects described by the
+These 673 black-box cases test the LE dialects described by the
 [Logical English reference](https://eyereasoner.github.io/eyemind/LE-SPEC).
 Each case gives the adapter its LE input and compares the output and exit code
 with the expected result. The adapter may translate the command line to any
@@ -38,7 +38,7 @@ its own runner and manifest.
 | [11-collections-and-lists.js](https://github.com/eyereasoner/eyemind/blob/main/le-conformance/11-collections-and-lists.js) | LE-SPEC.5, LE-SPEC.9 | 89 | Empty and nonempty aggregates, duplicate solutions and list operations |
 | [12-assumptions-and-changes.js](https://github.com/eyereasoner/eyemind/blob/main/le-conformance/12-assumptions-and-changes.js) | LE-SPEC.11, LE-SPEC.12 | 34 | Proved, absent and denied facts and minimal changes across conjunction and disjunction |
 | [13-rejected-input.js](https://github.com/eyereasoner/eyemind/blob/main/le-conformance/13-rejected-input.js) | LE-SPEC.2, LE-SPEC.3, LE-SPEC.4, LE-SPEC.5, LE-SPEC.6, LE-SPEC.9, LE-SPEC.10, LE-SPEC.11, LE-SPEC.17 | 21 | Input errors and unsupported syntax |
-| [14-languages.js](14-languages.js) | LE-SPEC.2, LE-SPEC.15 | 11 | Language declarations and localized answers |
+| [14-languages.js](14-languages.js) | LE-SPEC.2, LE-SPEC.15 | 9 | Language declarations and localized answers |
 
 Every section of the Logical English reference has a tagged case. Ordinary
 cases check LE sentences. The proof and explanation file also checks the

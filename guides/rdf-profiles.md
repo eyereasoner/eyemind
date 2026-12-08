@@ -1,8 +1,10 @@
 # Reasoning over RDF: OWL 2 RL, SKOS, QUDT and SHACL
 
-*Updated 8 December 2026*
+*Updated 9 December 2026*
 
 ![Mind stands by a panel of four switches labelled owl2rl, skos, qudt and shacl, two of them on, and says: only the switches you turn on. Checker says: inference first, then validation.](../assets/guides/rdf-profiles/01-switches.svg)
+
+<p aria-hidden="true"><em>Mind stands by a panel of four switches labelled owl2rl, skos, qudt and shacl, two of them on, and says: only the switches you turn on. Checker says: inference first, then validation.</em></p>
 
 RDF data often comes with a vocabulary that promises more than it states:
 an ontology says every researcher is an employee, a thesaurus that cycling
@@ -54,6 +56,8 @@ and the members of ordered collections.
 
 ![Mind turns a card reading 36 km/h into a card reading 10.0 m/s and says: the same speed, in SI units.](../assets/guides/rdf-profiles/02-units.svg)
 
+<p aria-hidden="true"><em>Mind turns a card reading 36 km/h into a card reading 10.0 m/s and says: the same speed, in SI units.</em></p>
+
 `--qudt` normalizes quantities to SI units from an offline catalog adapted
 from QUDT: `"36 km/h"^^cdt:speed` becomes `"10.0 m/s"^^cdt:speed`, 68 °F a
 temperature in kelvin, and a gain in decibels a plain ratio. Data can
@@ -66,6 +70,8 @@ quantity whose unit has no usable conversion is reported, not guessed.
 ## Validation with SHACL
 
 ![Checker holds a validation report with two red results, supply one name and the directory requires adults, and says: two results, in a standard report.](../assets/guides/rdf-profiles/03-report.svg)
+
+<p aria-hidden="true"><em>Checker holds a validation report with two red results, supply one name and the directory requires adults, and says: two results, in a standard report.</em></p>
 
 `--shacl` compiles shapes to Logic Script and writes a standard
 `sh:ValidationReport`. It implements SHACL 1.2 Core, node expressions,

@@ -1,8 +1,10 @@
 # Tracing a wrong answer to a Prolog rule
 
-*Updated 8 December 2026*
+*Updated 9 December 2026*
 
 ![Quill expects the list rule to pick the tallest block. The rule hands back the shortest one.](../assets/guides/tracing-rule-errors/01-wrong-answer.svg)
+
+<p aria-hidden="true"><em>Quill expects the list rule to pick the tallest block. The rule hands back the shortest one.</em></p>
 
 A list rule meant to return the maximum gives 1 for `[1, 5, 3]`. Its
 recursive clauses compare the head of the list with the result for the
@@ -35,6 +37,8 @@ result from a reference implementation. Run it to get `answer(1, 3, 3, 5).`
 
 ![Mind follows a correct tail result into a comparison that keeps the shorter block even though the head is taller.](../assets/guides/tracing-rule-errors/02-first-failure.svg)
 
+<p aria-hidden="true"><em>Mind follows a correct tail result into a comparison that keeps the shorter block even though the head is taller.</em></p>
+
 The base case returns 3 correctly. For `[5, 3]`, the recursive call
 therefore supplies the right tail maximum. The guard `X > Before` also
 succeeds, since 5 is greater than 3. The fault is in the result of that
@@ -53,6 +57,8 @@ clause returns it. The two comparisons reveal a separate mistake in each
 branch.
 
 ![Checker tests the corrected rule with the tallest block first and then last. Both orders now select the tallest block.](../assets/guides/tracing-rule-errors/03-mirror.svg)
+
+<p aria-hidden="true"><em>Checker tests the corrected rule with the tallest block first and then last. Both orders now select the tallest block.</em></p>
 
 Keep the base case and change the recursive clauses so each returns the
 larger candidate.

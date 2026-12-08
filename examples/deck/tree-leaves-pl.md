@@ -28,6 +28,8 @@ supplied tail, then puts the left subtree's leaves in front of that result.
 
 ![Quill reads three fruit labels from left to right on a branching orchard map. The left branch holds pear and quince, and the right branch holds plum.](../../assets/cartoons/orchard-tree.svg)
 
+<p aria-hidden="true"><em>Quill reads three fruit labels from left to right on a branching orchard map. The left branch holds pear and quince, and the right branch holds plum.</em></p>
+
 The right child runs first so its result supplies a ground tail for the
 left child. Both recursive calls start with known input. The left child
 puts its leaves in front of that tail, preserving the map's left-to-right

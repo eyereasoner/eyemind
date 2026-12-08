@@ -1,8 +1,10 @@
 # Using eyemind from JavaScript
 
-*Updated 7 December 2026*
+*Updated 9 December 2026*
 
 ![Quill passes a program to run and hands the program and its proof to checkProof. Checker returns valid.](../assets/guides/javascript/01-library.svg)
+
+<p aria-hidden="true"><em>Quill passes a program to run and hands the program and its proof to checkProof. Checker returns valid.</em></p>
 
 ## JavaScript library
 

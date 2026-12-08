@@ -5,23 +5,23 @@ import { GROUND, bubble, character, writeFrame } from '../../tools/cartoon.js';
 
 const OUT = fileURLToPath(new URL('../../assets/guides/logical-english/', import.meta.url));
 
-// Quill writes the conclusion in all twelve languages.
+// Quill writes the conclusion in all ten languages.
 const slips = [['Socrates is mortal.', 'paperf'], ['Socrates is sterfelijk.', 'mintf'], ['Sócrates é mortal.', 'peachf'],
   ['Sócrates es mortal.', 'skyf'], ['Socrate est mortel.', 'hif'], ['Socrate è mortale.', 'mintf'],
   ['Sokrates ist sterblich.', 'peachf'], ['Sokrates är dödlig.', 'paperf'], ['Sokrates er dødelig.', 'skyf'],
-  ['Sokrates er dødelig.', 'hif'], ['Ο Σωκράτης είναι θνητός.', 'mintf'], ['Sokrates jest śmiertelny.', 'peachf']];
+  ['Sokrates jest śmiertelny.', 'peachf']];
 writeFrame(OUT, '01-languages.svg', {
-  title: 'Quill shows twelve slips that say Socrates is mortal. Mind checks the proofs.',
+  title: 'Quill shows ten slips that say Socrates is mortal. Mind checks the proofs.',
   cast: ['quill', 'mind'],
   body: GROUND + character('quill', 10, 70) +
     slips.map(([text, cls], i) => {
-      const x = 132 + Math.floor(i / 6) * 195;
-      const y = 78 + i % 6 * 24;
+      const x = 132 + Math.floor(i / 5) * 195;
+      const y = 89 + i % 5 * 24;
       return `        <rect class="${cls}" x="${x}" y="${y}" width="184" height="21" rx="3"/>` +
         `<text class="mono" x="${x + 8}" y="${y + 14}" font-size="11">${text}</text>\n`;
     }).join('') +
     character('mind', 520, 70) +
-    bubble({ x: 20, y: 14, w: 230, h: 56, tx: 80, lines: ['Twelve ways', 'to say it.'] }) +
+    bubble({ x: 20, y: 14, w: 230, h: 56, tx: 80, lines: ['Ten ways', 'to say it.'] }) +
     bubble({ x: 380, y: 14, w: 250, h: 56, tx: 565, lines: ['Same reasoning,', 'checked proofs.'] }),
 });
 

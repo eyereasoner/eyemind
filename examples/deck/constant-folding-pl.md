@@ -30,6 +30,8 @@ the evaluator.
 
 ![Checker compares the original and folded formulas. Both give twenty-six for a reading of five and forty-two for a reading of nine.](../../assets/cartoons/folded-formula-values.svg)
 
+<p aria-hidden="true"><em>Checker compares the original and folded formulas. Both give twenty-six for a reading of five and forty-two for a reading of nine.</em></p>
+
 ## What eyemind concludes
 
 ```prolog

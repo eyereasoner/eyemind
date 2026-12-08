@@ -29,6 +29,8 @@ the two groupings of every triple.
 
 ![Quill compares two operation tables. The cell in row a and column a changes from b to a, while the other entries stay the same.](../../assets/cartoons/operation-table-change.svg)
 
+<p aria-hidden="true"><em>Quill compares two operation tables. The cell in row a and column a changes from b to a, while the other entries stay the same.</em></p>
+
 ## What eyemind concludes
 
 Both tables are complete, have identity `e` and commute. The cyclic table

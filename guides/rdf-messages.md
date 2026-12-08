@@ -1,8 +1,10 @@
 # RDF Messages and streaming
 
-*Updated 6 December 2026*
+*Updated 9 December 2026*
 
 ![Three envelopes on a conveyor carry sensor readings of 21, 29 and 22 degrees. A bell rings above the middle one only, and Mind says: each message on its own.](../assets/guides/rdf-messages/01-stream.svg)
+
+<p aria-hidden="true"><em>Three envelopes on a conveyor carry sensor readings of 21, 29 and 22 degrees. A bell rings above the middle one only, and Mind says: each message on its own.</em></p>
 
 Sensors, logs and services rarely send one graph and stop. They send
 messages: a reading, then another, then a heartbeat with nothing in it.
@@ -82,6 +84,8 @@ The playground runs the same: choose an output of independent RDF Messages.
 
 ![Checker holds a large background graph with a green tick and says: background closed once. Mind sorts arriving envelopes that share one shape onto one rule card and says: same shape, same rules.](../assets/guides/rdf-messages/02-background.svg)
 
+<p aria-hidden="true"><em>Checker holds a large background graph with a green tick and says: background closed once. Mind sorts arriving envelopes that share one shape onto one rule card and says: same shape, same rules.</em></p>
+
 With an RDF logic profile such as `--owl2rl`, the other inputs form a
 background graph, an ontology or a register, and each message gets the
 triples it adds to what the background alone concludes. The background is
@@ -98,6 +102,8 @@ which program each message used.
 ## Only what you ask for
 
 ![Checker holds a contract card asking for sosa:madeBySensor, sosa:resultTime and a sosa:Observation type, and says: only what I ask for. Mind sets aside a card that would only add rdfs:Resource types and says: then I skip the other rules.](../assets/guides/rdf-messages/03-contract.svg)
+
+<p aria-hidden="true"><em>Checker holds a contract card asking for sosa:madeBySensor, sosa:resultTime and a sosa:Observation type, and says: only what I ask for. Mind sets aside a card that would only add rdfs:Resource types and says: then I skip the other rules.</em></p>
 
 An output contract says which triples a consumer wants, as Logic Script
 `query(rdf(S, P, O))` statements or as SHACL output shapes with

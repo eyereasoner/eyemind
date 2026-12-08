@@ -2,7 +2,7 @@
 
 [eulerian-circuit-en.le](https://github.com/eyereasoner/eyemind/blob/main/examples/eulerian-circuit-en.le) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/eulerian-circuit-en.le) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/eulerian-circuit-en-le.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/eulerian-circuit-en-le.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=eulerian-circuit-en-le)
 
-[Nederlands](https://eyereasoner.github.io/eyemind/examples/deck/eulerian-circuit-nl-le) · [Português](https://eyereasoner.github.io/eyemind/examples/deck/eulerian-circuit-pt-le) · [Español](https://eyereasoner.github.io/eyemind/examples/deck/eulerian-circuit-es-le) · [Français](https://eyereasoner.github.io/eyemind/examples/deck/eulerian-circuit-fr-le) · [Italiano](https://eyereasoner.github.io/eyemind/examples/deck/eulerian-circuit-it-le) · [Deutsch](https://eyereasoner.github.io/eyemind/examples/deck/eulerian-circuit-de-le) · [Svenska](https://eyereasoner.github.io/eyemind/examples/deck/eulerian-circuit-sv-le) · [Dansk](https://eyereasoner.github.io/eyemind/examples/deck/eulerian-circuit-da-le) · [Norsk bokmål](https://eyereasoner.github.io/eyemind/examples/deck/eulerian-circuit-no-le) · [Ελληνικά](https://eyereasoner.github.io/eyemind/examples/deck/eulerian-circuit-el-le) · [Polski](https://eyereasoner.github.io/eyemind/examples/deck/eulerian-circuit-pl-le)
+[Nederlands](https://eyereasoner.github.io/eyemind/examples/deck/eulerian-circuit-nl-le) · [Português](https://eyereasoner.github.io/eyemind/examples/deck/eulerian-circuit-pt-le) · [Español](https://eyereasoner.github.io/eyemind/examples/deck/eulerian-circuit-es-le) · [Français](https://eyereasoner.github.io/eyemind/examples/deck/eulerian-circuit-fr-le) · [Italiano](https://eyereasoner.github.io/eyemind/examples/deck/eulerian-circuit-it-le) · [Deutsch](https://eyereasoner.github.io/eyemind/examples/deck/eulerian-circuit-de-le) · [Svenska](https://eyereasoner.github.io/eyemind/examples/deck/eulerian-circuit-sv-le) · [Dansk](https://eyereasoner.github.io/eyemind/examples/deck/eulerian-circuit-da-le) · [Polski](https://eyereasoner.github.io/eyemind/examples/deck/eulerian-circuit-pl-le)
 
 ---
 
@@ -13,6 +13,8 @@ undirected edge exactly once? The example compares a six-vertex network,
 a chain and two disjoint triangles.
 
 ![Mind sees two paths at every stop. Quill asks how Mind will reach the other island. Each island has its own triangle of paths, with water between the islands.](../../assets/cartoons/euler-islands.svg)
+
+<p aria-hidden="true"><em>Mind sees two paths at every stop. Quill asks how Mind will reach the other island. Each island has its own triangle of paths, with water between the islands.</em></p>
 
 ## Historical background
 

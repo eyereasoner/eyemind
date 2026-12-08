@@ -1,8 +1,10 @@
-# Logical English in twelve languages
+# Logical English in ten languages
 
-*Updated 8 December 2026*
+*Updated 9 December 2026*
 
-![Quill shows twelve slips that say Socrates is mortal. Mind checks the proofs.](../assets/guides/logical-english/01-languages.svg)
+![Quill shows ten slips that say Socrates is mortal. Mind checks the proofs.](../assets/guides/logical-english/01-languages.svg)
+
+<p aria-hidden="true"><em>Quill shows ten slips that say Socrates is mortal. Mind checks the proofs.</em></p>
 
 Logical English (LE) is Kowalski's controlled natural language: facts, rules
 and questions written as ordinary sentences, with a small, fixed grammar
@@ -22,10 +24,10 @@ British Nationality Act as a logic program, which
 [Robert Kowalski, Wikipedia](https://en.wikipedia.org/wiki/Robert_Kowalski) ·
 [Prolog, Wikipedia](https://en.wikipedia.org/wiki/Prolog)
 
-## One extension, twelve languages
+## One extension, ten languages
 
 A `.le` document is written in English, Dutch, Portuguese, Spanish, French,
-Italian, German, Swedish, Danish, Norwegian, Greek or Polish. Its first
+Italian, German, Swedish, Danish or Polish. Its first
 sentence says which; a document without one is English. The opening sentence
 comes from Logical English 2, whose programs name the language they compile
 to:
@@ -41,8 +43,6 @@ to:
 | Deutsch | `die Zielsprache ist: prolog.` |
 | Svenska | `målspråket är: prolog.` |
 | Dansk | `målsproget er: prolog.` |
-| Norsk | `målspråket er: prolog.` |
-| Ελληνικά | `η γλώσσα-στόχος είναι: prolog.` |
 | Polski | `językiem docelowym jest: prolog.` |
 
 Here is Socrates in German. The templates name the sentences the program
@@ -76,7 +76,7 @@ languages and German, and `02.03.2026` is a German date.
 [Run Socrates in German](https://eyereasoner.github.io/eyemind/playground/#example=socrates-de-le)
 
 Examples such as Socrates, the invoice total and the cyclic train network are
-available in all twelve languages. Their files share an English stem, with
+available in all ten languages. Their files share an English stem, with
 `socrates-fr.le` for French and `socrates-pt.le` for Portuguese. Each deck
 explains the result in that language and links to the other versions.
 [Socrates](https://eyereasoner.github.io/eyemind/examples/deck/socrates-en-le) ·
@@ -126,6 +126,8 @@ difference. The thresholds are invented for the example.
 
 ![Mind holds up an answer card that reads: Socrate est mortel, car Socrate est un être humain, and says: here is why, in French. Checker, with a green tick, says: and every reason is checked.](../assets/guides/logical-english/02-explain.svg)
 
+<p aria-hidden="true"><em>Mind holds up an answer card that reads: Socrate est mortel, car Socrate est un être humain, and says: here is why, in French. Checker, with a green tick, says: and every reason is checked.</em></p>
+
 Whatever the language, the document compiles to an ordinary Logic Script
 program, and `--proof` and `--check-proof` work on it as on any other.
 `--explain` goes one step further: it checks the proof, then fills the
@@ -149,6 +151,8 @@ fails it; the language has its own conformance suite as well.
 ## Rules that recur
 
 ![Quill adds a history page to a Dutch train example while Mind traces the route from Amsterdam through Brussels and Paris to Lyon. London has an arrow to Paris.](../assets/guides/logical-english/03-trains.svg)
+
+<p aria-hidden="true"><em>Quill adds a history page to a Dutch train example while Mind traces the route from Amsterdam through Brussels and Paris to Lyon. London has an arrow to Paris.</em></p>
 
 A recursive rule, such as one place reaching another through a third, is
 written as it is said. When the facts it builds on are finite, as the
@@ -293,7 +297,7 @@ the RDF properties are:
 
 Use a third place to read triples from named graphs and keep the graph name.
 An LE run can also read a quoted graph from a `.n3` data file and
-test which triples it contains, in each of the twelve languages
+test which triples it contains, in each of the ten languages
 (`G enthält das Tripel (S, P, O)`).
 [Named graphs in LE](https://eyereasoner.github.io/eyemind/examples/deck/named-graphs-en-le) ·
 [Benoemde grafen, in Dutch](https://eyereasoner.github.io/eyemind/examples/deck/named-graphs-nl-le) ·
@@ -310,6 +314,30 @@ answers follow `% message N`. See the
 [badge requests](https://eyereasoner.github.io/eyemind/examples/deck/badge-requests-en-le)
 decks, [RDF data](https://eyereasoner.github.io/eyemind/LE-SPEC#13-rdf-data) in the
 LE specification, and [RDF Messages and streaming](rdf-messages.md).
+
+## Quantities and equations
+
+LE arithmetic already lets the Heron example compare two formulas using
+exact integers before it takes a square root. A quantity model makes the
+units part of the declarations as well. In the pendulum example, a length
+in centimetres becomes metres, the acceleration is given in metres per
+second squared, and `compute T : time = 2 * pi * sqrt(L / g)` declares the
+formula and its result's dimension. One tolerance about two seconds passes
+and a tighter one fails. The proof follows the values from the original
+measurements to the arithmetic and both checks.
+
+The model notation stays the same across the ten versions. The language
+declaration selects the wording of the answers and explanations, and the
+model name and comments can be written in that language.
+
+```sh
+node bin/eyemind.js --explain examples/pendulum-model-en.le
+```
+
+[Heron's formula](https://eyereasoner.github.io/eyemind/examples/deck/heron-theorem-en-le) ·
+[A pendulum model with quantities](https://eyereasoner.github.io/eyemind/examples/deck/pendulum-model-en-le) ·
+[Quantity models in the specification](https://eyereasoner.github.io/eyemind/LE-SPEC#21-quantity-models) ·
+[Units in RDF data](rdf-profiles.md#units-with-qudt)
 
 ## Logical English 2
 
@@ -334,13 +362,13 @@ follows family relationships and settlement dates. Other examples work
 through [evolving research evidence](https://eyereasoner.github.io/eyemind/examples/deck/research-evidence-en-le)
 or [withdrawing from an online purchase](https://eyereasoner.github.io/eyemind/examples/deck/consumer-withdrawal-en-le).
 
-The examples available in all twelve languages include
+The examples available in all ten languages include
 [ontology competency questions](https://eyereasoner.github.io/eyemind/examples/deck/ontology-questions-en-le),
 [sliding-window message repair](https://eyereasoner.github.io/eyemind/examples/deck/sliding-window-repair-en-le),
 [molar masses](https://eyereasoner.github.io/eyemind/examples/deck/molar-mass-en-le),
 [Heron's formula](https://eyereasoner.github.io/eyemind/examples/deck/heron-theorem-en-le)
 and [river-crossing plans](https://eyereasoner.github.io/eyemind/examples/deck/river-crossing-en-le).
-[Browse the translated examples](https://eyereasoner.github.io/eyemind/examples/#logical-english-in-twelve-languages)
+[Browse the translated examples](https://eyereasoner.github.io/eyemind/examples/#logical-english-in-ten-languages)
 
 Examples originally written in Dutch include the
 [mobiliteitsdossiers](https://eyereasoner.github.io/eyemind/examples/deck/mobility-dossiers-nl-le)

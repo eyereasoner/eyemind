@@ -46,8 +46,6 @@ const HEADINGS = {
   de: ['Die Frage', 'Historischer Hintergrund', 'Was wir eyemind mitteilen', 'Was eyemind folgert', 'Was der Beweis zeigt', 'Ausprobieren'],
   sv: ['Frågan', 'Historisk bakgrund', 'Vad vi berättar för eyemind', 'Vad eyemind drar för slutsats', 'Vad beviset visar', 'Prova själv'],
   da: ['Spørgsmålet', 'Historisk baggrund', 'Hvad vi fortæller eyemind', 'Hvad eyemind konkluderer', 'Hvad beviset viser', 'Prøv selv'],
-  no: ['Spørsmålet', 'Historisk bakgrunn', 'Hva vi forteller eyemind', 'Hva eyemind konkluderer', 'Hva beviset viser', 'Prøv selv'],
-  el: ['Το ερώτημα', 'Ιστορικό πλαίσιο', 'Τι λέμε στο eyemind', 'Τι συμπεραίνει το eyemind', 'Τι αποδεικνύει η απόδειξη', 'Δοκιμάστε το'],
   pl: ['Pytanie', 'Tło historyczne', 'Co mówimy eyemind', 'Co wnioskuje eyemind', 'Co ustala dowód', 'Wypróbuj'],
 };
 const headingsFor = (heading) => Object.values(HEADINGS).map((headings) => headings[HEADINGS.en.indexOf(heading)]).filter(Boolean);
@@ -250,6 +248,16 @@ export const tests = {
         assert.ok(links.has(`https://github.com/eyereasoner/eyemind/blob/main/examples/${file}`), `${name}: ${file}`);
       }
       assert.ok(links.has(`https://eyereasoner.github.io/eyemind/playground/#example=${name}`), name);
+    }
+  },
+
+  'every deck cartoon has a visible caption directly below it'() {
+    for (const { name } of MANIFEST) {
+      const text = deck(name);
+      for (const image of text.matchAll(/!\[[^\]]+\]\(([^)]+\/assets\/cartoons\/[^)]+\.svg)\)/g)) {
+        const below = text.slice(image.index + image[0].length);
+        assert.match(below, /^\n\n<p aria-hidden="true"><em>[^\n]+<\/em><\/p>\n/, `${name}: caption for ${image[1]}`);
+      }
     }
   },
 

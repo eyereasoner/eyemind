@@ -31,6 +31,8 @@ requires the grammar to consume every word in either case.
 
 ![Quill reads a field note saying the ranger spots the child with the binoculars and asks who has the binoculars.](../../assets/cartoons/field-note-binoculars.svg)
 
+<p aria-hidden="true"><em>Quill reads a field note saying the ranger spots the child with the binoculars and asks who has the binoculars.</em></p>
+
 ## What eyemind concludes
 
 ```prolog

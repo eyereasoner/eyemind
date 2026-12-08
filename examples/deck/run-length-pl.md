@@ -28,6 +28,8 @@ the log by repeating each state the recorded number of times.
 
 ![Mind sees the first busy sample and closes the run of three idle samples. A new busy run starts at one.](../../assets/cartoons/sensor-run-boundary.svg)
 
+<p aria-hidden="true"><em>Mind sees the first busy sample and closes the run of three idle samples. A new busy run starts at one.</em></p>
+
 ## What eyemind concludes
 
 ```prolog

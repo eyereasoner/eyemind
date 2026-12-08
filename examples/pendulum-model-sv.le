@@ -1,0 +1,17 @@
+% Omvandlar 100 cm till 1 m och prövar pendelns period mot två toleranser.
+% Christiaan Huygens, Horologium Oscillatorium (1673).
+
+målspråket är: prolog.
+
+model Pendel med små svängningar
+    given L : length
+    given g : acceleration
+    require L > 0 m
+    require g > 0 m/s^2
+    compute T : time = 2 * pi * sqrt(L / g)
+
+scenario provbank
+    L = 100 cm
+    g = 9.81 m/s^2
+    expect abs(T - 2.00 s) < 0.01 s
+    expect abs(T - 2.00 s) < 0.001 s

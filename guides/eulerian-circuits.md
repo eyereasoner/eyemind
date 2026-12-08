@@ -1,8 +1,10 @@
 # Walking every bridge once
 
-*Updated 8 December 2026*
+*Updated 9 December 2026*
 
 ![Mind stands on a riverbank in a city of islands and bridges, and asks: can I cross every bridge exactly once and come home?](../assets/guides/eulerian-circuits/01-bridges.svg)
+
+<p aria-hidden="true"><em>Mind stands on a riverbank in a city of islands and bridges, and asks: can I cross every bridge exactly once and come home?</em></p>
 
 Is there a walk that crosses every bridge of a city exactly once and returns
 to where it started? Trying all walks soon gets out of hand. Euler found
@@ -46,6 +48,8 @@ the graph has verdict odd degree
 
 ![Checker walks out from the starting vertex, ticking each vertex it reaches, and points at a second triangle that no tick ever reaches.](../assets/guides/eulerian-circuits/02-reach.svg)
 
+<p aria-hidden="true"><em>Checker walks out from the starting vertex, ticking each vertex it reaches, and points at a second triangle that no tick ever reaches.</em></p>
+
 Even degrees are not enough: two separate triangles have only even degrees,
 but no single walk covers both. Reachability is recursive. The starting
 vertex is reachable, and so is every neighbour of a reachable vertex. A
@@ -64,6 +68,8 @@ reachability, so the answer does not depend on the order of the rules.
 ## Break the circuit with one more bridge
 
 ![Quill adds a bridge between two vertices. Two degrees turn odd, and the verdict changes from circuit exists to odd degree.](../assets/guides/eulerian-circuits/03-one-more.svg)
+
+<p aria-hidden="true"><em>Quill adds a bridge between two vertices. Two degrees turn odd, and the verdict changes from circuit exists to odd degree.</em></p>
 
 The example has three scenarios: six vertices with a circuit, an open chain
 that fails the degree test, and two triangles that fail the connectivity

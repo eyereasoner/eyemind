@@ -1,0 +1,18 @@
+% Estimate the period of a small-angle pendulum using length and acceleration.
+% A length of 100 cm gives about 2.00607 s. A tolerance of 0.01 s about the
+% two-second target passes, while a tolerance of 0.001 s fails.
+% Shows quantity declarations, dimensional checks and QUDT unit conversion.
+% Historical background: Christiaan Huygens, Horologium Oscillatorium (1673).
+
+model Small-angle pendulum
+    given L : length
+    given g : acceleration
+    require L > 0 m
+    require g > 0 m/s^2
+    compute T : time = 2 * pi * sqrt(L / g)
+
+scenario bench
+    L = 100 cm
+    g = 9.81 m/s^2
+    expect abs(T - 2.00 s) < 0.01 s
+    expect abs(T - 2.00 s) < 0.001 s

@@ -25,11 +25,11 @@ writeFrame(OUT, '01-same-shape.svg', {
 });
 
 writeFrame(OUT, '02-letters.svg', {
-  title: 'Mind points at a rule where the letters P, O and K connect the conditions, in Greek, Polish and Swedish alike.',
+  title: 'Mind points at a rule where the letters P, O and K connect the conditions, in German, Polish and Swedish alike.',
   cast: ['mind'],
   body: GROUND + character('mind', 8, 91, 0.88) +
     bubble({ x: 14, y: 12, w: 243, h: 58, tx: 69, lines: ['Letters refer back', 'in every language.'], size: 17 }) +
-    card(150, 90, 150, 'Ελληνικά', 'πρόσωπο P … P', 'skyf') +
+    card(150, 90, 150, 'Deutsch', 'eine Person P … P', 'skyf') +
     card(310, 90, 150, 'Polski', 'pewna osoba O … O', 'mintf') +
     card(470, 90, 150, 'Svenska', 'en person K … K', 'peachf') +
     card(270, 164, 230, 'One variable each', 'P · O · K', 'hif') +

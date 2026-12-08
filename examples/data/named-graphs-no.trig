@@ -1,8 +1,0 @@
-# An original report and a correction give Milan different walking scores.
-# A separate entry in the default graph has no report graph name.
-
-@prefix ex: <https://example.org/study/> .
-
-ex:milan ex:walkingScore 9 .
-ex:original { ex:milan ex:walkingScore 4 . }
-ex:corrected { ex:milan ex:walkingScore 6 . }

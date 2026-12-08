@@ -1,8 +1,10 @@
 # Writing Logic Script
 
-*Updated 7 December 2026*
+*Updated 9 December 2026*
 
 ![Quill asks which way a rule runs. Between them, an implies card has an arrow forward, round after round, and an implied_by card an arrow back, when a goal asks. Mind says: the statement says which.](../assets/guides/logic-script/01-directions.svg)
+
+<p aria-hidden="true"><em>Quill asks which way a rule runs. Between them, an implies card has an arrow forward, round after round, and an implied_by card an arrow back, when a goal asks. Mind says: the statement says which.</em></p>
 
 Logic Script (LS) is the language every eyemind input becomes: facts, rules
 and queries written as JavaScript calls, in files with the `.js` extension.
@@ -88,6 +90,8 @@ for (let level = 1; level <= 10; level++) {
 ## Exact integers, decimal values and floats
 
 ![Mind beside a board with three sums. Float: 0.1 + 0.2 = 0.30000000000000004. Decimal: 0.1 + 0.2 = 0.3. Integer: 10^20 + 1 = 100000000000000000001. Mind says: no surprises.](../assets/guides/logic-script/07-numbers.svg)
+
+<p aria-hidden="true"><em>Mind beside a board with three sums. Float: 0.1 + 0.2 = 0.30000000000000004. Decimal: 0.1 + 0.2 = 0.3. Integer: 10^20 + 1 = 100000000000000000001. Mind says: no surprises.</em></p>
 
 With binary floats, `add(0.1, 0.2)` gives `0.30000000000000004`.
 Logic Script integers are exact, so `add(100000000000000000000n, 1)`
@@ -182,6 +186,8 @@ defines the details.
 ## Why negation and collection are safe
 
 ![Mind waits by an hourglass beside a card reading not(hold(X)) until the rules for hold are finished, and says: I ask what is absent only when it is final. Checker says: and I check that nothing was missing.](../assets/guides/logic-script/02-negation.svg)
+
+<p aria-hidden="true"><em>Mind waits by an hourglass beside a card reading not(hold(X)) until the rules for hold are finished, and says: I ask what is absent only when it is final. Checker says: and I check that nothing was missing.</em></p>
 
 A negation `not(G)` concludes from what is *absent* and a collection
 `findall(T, G, L)` from *everything* present, so both are only right once

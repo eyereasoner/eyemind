@@ -1,8 +1,10 @@
 # Encoding a statute with a rebuttable presumption
 
-*Updated 8 December 2026*
+*Updated 9 December 2026*
 
 ![Quill reads a page of the British Nationality Act. Mind turns each subsection into a rule card, and one card has a grey corner marked unless shown otherwise.](../assets/guides/statutes/01-subsections.svg)
+
+<p aria-hidden="true"><em>Quill reads a page of the British Nationality Act. Mind turns each subsection into a rule card, and one card has a grey corner marked unless shown otherwise.</em></p>
 
 The citizenship example follows section 1 of the British Nationality Act
 1981 in Logical English: citizenship by birth, and the foundling rule with its rebuttable
@@ -50,6 +52,8 @@ and her son Hugo's case can be decided from it.
 
 ![Checker holds a clipboard of expected answers. Each person in a row of families gets a tick or a cross, and one cross is marked contrary shown.](../assets/guides/statutes/02-scenario.svg)
 
+<p aria-hidden="true"><em>Checker holds a clipboard of expected answers. Each person in a row of families gets a tick or a cross, and one cross is marked contrary shown.</em></p>
+
 A scenario lists the families and the answers the drafter expects. When
 eyemind's answers differ, the output says so, with a
 `% not as expected` line naming the query.
@@ -68,6 +72,8 @@ when the law's outcome changes.
 ## Read the explanation
 
 ![Mind reads an explanation that branches down the page: Ben is a citizen because Anna qualifies as his parent, because Farid was settled before her birth.](../assets/guides/statutes/03-explain.svg)
+
+<p aria-hidden="true"><em>Mind reads an explanation that branches down the page: Ben is a citizen because Anna qualifies as his parent, because Farid was settled before her birth.</em></p>
 
 `--explain` writes each answer with its reasons, in the words of the
 templates. Ben's citizenship rests on his mother's, which rests on his
@@ -92,7 +98,7 @@ checker has confirmed against the program.
 node bin/eyemind.js --explain examples/british-citizenship-en.le
 ```
 
-The same rules are written in the eleven other languages of Logical
+The same rules are written in the nine other languages of Logical
 English; [Translating a Logical English program](translating-logical-english.md)
 uses them as its case.
 [Modeling consumer withdrawals in Logical English](consumer-withdrawal.md) ·

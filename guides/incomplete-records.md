@@ -1,8 +1,10 @@
 # Reasoning with incomplete records
 
-*Updated 8 December 2026*
+*Updated 9 December 2026*
 
 ![Quill compares an absent decision with an empty rent field. Checker asks what the register actually confirms.](../assets/guides/incomplete-records/01-register.svg)
+
+<p aria-hidden="true"><em>Quill compares an absent decision with an empty rent field. Checker asks what the register actually confirms.</em></p>
 
 A register confirms that no decision has been made on an application. The
 applicant’s rent is still missing. A reviewer wants to know which questions
@@ -44,6 +46,8 @@ Comparing the two rents needs both amounts.
 
 ![Mind uses a known false test to settle an AND question and a known true test to settle an OR question, with rent still unknown.](../assets/guides/incomplete-records/02-known-test.svg)
 
+<p aria-hidden="true"><em>Mind uses a known false test to settle an AND question and a known true test to settle an OR question, with rent still unknown.</em></p>
+
 The register also asks questions that combine `rent-high`, the test for
 rent above 500, with another test. Its rules say when the second test
 decides the result on its own. A conjunction with a known false test is
@@ -63,6 +67,8 @@ the result of `rent-high`. They report rent as missing if its status is
 ## Add one fact and check what changes
 
 ![Quill enters the applicant's rent. The increase can now be calculated, and the comparison still needs the partner's rent.](../assets/guides/incomplete-records/03-one-fact.svg)
+
+<p aria-hidden="true"><em>Quill enters the applicant's rent. The increase can now be calculated, and the comparison still needs the partner's rent.</em></p>
 
 In the Playground, find `scenario open-fields is:`. Add the rent amount
 just after `open-file is in the pilot register.`
@@ -88,5 +94,5 @@ node bin/eyemind.js --check-proof examples/proof/unknown-facts-en-le.js examples
 
 The report ends with `verdict('checked')`. After changing the facts, make
 a fresh proof against the edited file.
-[Logical English in twelve languages](logical-english.md) ·
+[Logical English in ten languages](logical-english.md) ·
 [Proofs you can check](proofs.md)

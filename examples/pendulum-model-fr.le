@@ -1,0 +1,17 @@
+% Convertit 100 cm en 1 m et vérifie la période du pendule avec deux tolérances.
+% Christiaan Huygens, Horologium Oscillatorium (1673).
+
+la langue cible est: prolog.
+
+model Pendule aux petites oscillations
+    given L : length
+    given g : acceleration
+    require L > 0 m
+    require g > 0 m/s^2
+    compute T : time = 2 * pi * sqrt(L / g)
+
+scenario banc
+    L = 100 cm
+    g = 9.81 m/s^2
+    expect abs(T - 2.00 s) < 0.01 s
+    expect abs(T - 2.00 s) < 0.001 s

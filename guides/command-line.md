@@ -1,8 +1,10 @@
 # Running eyemind from the command line
 
-*Updated 7 December 2026*
+*Updated 9 December 2026*
 
 ![Quill pipes a program into eyemind. Mind hands Checker the saved proof and Checker reports checked.](../assets/guides/command-line/01-command.svg)
+
+<p aria-hidden="true"><em>Quill pipes a program into eyemind. Mind hands Checker the saved proof and Checker reports checked.</em></p>
 
 ## Command line
 

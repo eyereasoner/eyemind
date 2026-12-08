@@ -1,0 +1,17 @@
+% Converte 100 cm em 1 m e verifica o período do pêndulo com duas tolerâncias.
+% Christiaan Huygens, Horologium Oscillatorium (1673).
+
+a linguagem alvo é: prolog.
+
+model Pêndulo de pequena amplitude
+    given L : length
+    given g : acceleration
+    require L > 0 m
+    require g > 0 m/s^2
+    compute T : time = 2 * pi * sqrt(L / g)
+
+scenario bancada
+    L = 100 cm
+    g = 9.81 m/s^2
+    expect abs(T - 2.00 s) < 0.01 s
+    expect abs(T - 2.00 s) < 0.001 s

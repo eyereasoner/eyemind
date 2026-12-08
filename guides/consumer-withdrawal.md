@@ -1,8 +1,10 @@
 # Modeling consumer withdrawals in Logical English
 
-*Updated 8 December 2026*
+*Updated 9 December 2026*
 
 ![A template card reads: the consumer withdrew from a contract on a date, with the two places highlighted in yellow. Arrows lead from each place to a sentence that fills it: the consumer withdrew from the jacket order on 2026-03-20. Mind says: fill in the blanks.](../assets/guides/consumer-withdrawal/03-templates.svg)
+
+<p aria-hidden="true"><em>A template card reads: the consumer withdrew from a contract on a date, with the two places highlighted in yellow. Arrows lead from each place to a sentence that fills it: the consumer withdrew from the jacket order on 2026-03-20. Mind says: fill in the blanks.</em></p>
 
 The web-shop example models withdrawal deadlines, exceptions and refunds
 under selected articles of the EU Consumer Rights Directive. Its `.le`
@@ -47,6 +49,8 @@ concluded.
 
 ![A calendar of March 2026. The 4th is circled in blue: delivered. The 18th is circled in green: the last day, 14 days later. The 20th is circled in red: Ben withdrew, too late. Mind says: 14 days after the 4th is the 18th.](../assets/guides/consumer-withdrawal/05-days.svg)
 
+<p aria-hidden="true"><em>A calendar of March 2026. The 4th is circled in blue: delivered. The 18th is circled in green: the last day, 14 days later. The 20th is circled in red: Ben withdrew, too late. Mind says: 14 days after the 4th is the 18th.</em></p>
+
 The jacket arrived on March 4. The example uses `is 14 days after` to find
 March 18 as the last day and `is after` to mark the March 20 withdrawal late.
 The coffee machine's period ends April 24 because the shop gave notice late.
@@ -62,6 +66,8 @@ completeness of the charges included in the sum.
 ## Test a change in the scenario
 
 ![Quill stands beside a clipboard titled scenario web shop. Three lines carry green ticks: periods as expected, valid as expected, late as expected. A fourth line is red: withheld not as expected. Mind points at it and says: one answer changed, look here.](../assets/guides/consumer-withdrawal/06-scenarios.svg)
+
+<p aria-hidden="true"><em>Quill stands beside a clipboard titled scenario web shop. Three lines carry green ticks: periods as expected, valid as expected, late as expected. A fourth line is red: withheld not as expected. Mind points at it and says: one answer changed, look here.</em></p>
 
 The `web shop` scenario declares expected answers for each query. The
 `withheld` query expects the shop to be allowed to withhold the refund for
@@ -89,5 +95,5 @@ own words. `--program` shows the compiled Logic Script clauses that the
 proof cites. Review the source rules against the articles they model and
 use the scenarios to test how those rules apply.
 [Logical English reference](https://eyereasoner.github.io/eyemind/LE-SPEC) ·
-[Logical English in twelve languages](logical-english.md) ·
+[Logical English in ten languages](logical-english.md) ·
 [Proofs you can check](proofs.md)

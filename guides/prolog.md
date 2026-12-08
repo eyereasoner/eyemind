@@ -1,8 +1,10 @@
 # Prolog with checked proofs
 
-*Updated 8 December 2026*
+*Updated 9 December 2026*
 
 ![Quill hands Mind a Prolog card that asks who is mortal. Mind sends Checker a JavaScript proof, and Checker stamps it checked.](../assets/guides/prolog/01-prolog.svg)
+
+<p aria-hidden="true"><em>Quill hands Mind a Prolog card that asks who is mortal. Mind sends Checker a JavaScript proof, and Checker stamps it checked.</em></p>
 
 In a `.pl` file, the facts `type(socrates, human).` and
 `subclass_of(human, mortal).` and the rule
@@ -114,6 +116,8 @@ program transformations. [From words to checked answers](reading-logic-programs.
 
 ![Mind pilots a boat with the goat aboard. On the far bank, Checker holds two route cards, one with the wolf first and the other with the cabbage first. Both plans take seven crossings.](../assets/guides/prolog/02-crossing.svg)
 
+<p aria-hidden="true"><em>Mind pilots a boat with the goat aboard. On the far bank, Checker holds two route cards, one with the wolf first and the other with the cabbage first. Both plans take seven crossings.</em></p>
+
 The Prolog examples range from Socrates to scheduling jobs on a mill and a
 lathe. In the wolf, goat and cabbage puzzle, each step moves between safe
 states. A negated membership test keeps a route from revisiting a state,
@@ -127,6 +131,8 @@ checked proof supports the minimum and both routes.
 ## Reusing an answer
 
 ![Two Fibonacci calls both point to the same F(298) card. Mind says to compute it once, and Checker follows the recorded links.](../assets/guides/prolog/03-fibonacci.svg)
+
+<p aria-hidden="true"><em>Two Fibonacci calls both point to the same F(298) card. Mind says to compute it once, and Checker follows the recorded links.</em></p>
 
 Computing F(300) calls for F(299) and F(298), and F(299) also needs F(298).
 The Fibonacci example declares `:- table fibonacci/2.`, so recursive calls

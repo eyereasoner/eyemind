@@ -149,15 +149,15 @@ export const tests = {
 
   },
 
-  'the language reference tables give runnable syntax in all twelve languages'() {
+  'the language reference tables give runnable syntax in all ten languages'() {
     const all = document('LE-SPEC.md').split('## 18. Languages\n')[1].split('## 19. Conformance\n')[0];
     const openers = [...all.matchAll(/^\| [^|]+ \| `([^`]+: prolog\.)` \|$/gm)].map(([, opener]) => opener);
     assert.deepEqual(openers.map(leLanguage), ['en', 'nl', ...Object.keys(leLanguages)]);
     // Each table of Sections 18.1 to 18.8 has a column for each of the first
-    // seven languages, and a twin below it one for each of the other five.
+    // seven languages, and a twin below it one for each of the other three.
     const tables = [...all.matchAll(/^\| [^|]+ \|(.+)\|\n\| ---.*\n((?:\|.*\|\n)*)/gm)]
       .map(([, headings, rows]) => ({ columns: headings.split('|').map((column) => column.trim()), rows: rows.split('\n') }));
-    const groups = [['English', 'Nederlands', 'Português', 'Español', 'Français', 'Italiano', 'Deutsch'], ['Svenska', 'Dansk', 'Norsk', 'Ελληνικά', 'Polski']];
+    const groups = [['English', 'Nederlands', 'Português', 'Español', 'Français', 'Italiano', 'Deutsch'], ['Svenska', 'Dansk', 'Polski']];
     for (const { columns } of tables) {
       if (columns[0] !== 'Opening sentence') assert.ok(groups.some((group) => group.join() === columns.join()), columns.join());
     }
@@ -375,13 +375,13 @@ ${query.replace('NAME', 'total')} total ${result}.`;
     assert.deepEqual(contents.trim().split('\n'), ['Contents', '',
       ...topics.map(([title]) => `- [${title}](#${slug(title)})`)]);
     // A translation family is listed once in its topic, by its original, and
-    // the last section links each family's twelve decks.
+    // the last section links each family's ten decks.
     const families = topics.pop();
-    assert.equal(families[0], 'Logical English in twelve languages');
+    assert.equal(families[0], 'Logical English in ten languages');
     const rows = topics.flatMap(([, ...lists]) => lists.flatMap((list) => list.split('\n')));
     const versions = ['en', 'nl', ...Object.keys(leLanguages)];
     const own = { en: 'English', nl: 'Nederlands', pt: 'Português', es: 'Español', fr: 'Français', it: 'Italiano',
-      de: 'Deutsch', sv: 'Svenska', da: 'Dansk', no: 'Norsk bokmål', el: 'Ελληνικά', pl: 'Polski' };
+      de: 'Deutsch', sv: 'Svenska', da: 'Dansk', pl: 'Polski' };
     const deckUrl = (name) => `https://eyereasoner.github.io/eyemind/examples/deck/${name}`;
     const stems = [...new Set(manifest.filter((entry) => entry.translation_of).map((entry) => entry.translation_of.slice(0, -6)))];
     const familyRows = stems.map((stem) => {

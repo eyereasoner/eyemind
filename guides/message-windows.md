@@ -1,8 +1,10 @@
 # Reviewing conflicting readings in a sliding window
 
-*Updated 8 December 2026*
+*Updated 9 December 2026*
 
 ![Mind reviews a window with both open and closed readings. The highest-priority readings tie, so the verdict is unresolved.](../assets/guides/message-windows/01-tie.svg)
+
+<p aria-hidden="true"><em>Mind reviews a window with both open and closed readings. The highest-priority readings tie, so the verdict is unresolved.</em></p>
 
 A door monitor gets readings that sometimes disagree. Its operator needs
 both a verdict and a record of disagreement. In this Logical English
@@ -27,6 +29,8 @@ arrive, see [RDF Messages and streaming](rdf-messages.md).
 
 ![Checker sees a stronger closed reading enter. The verdict becomes closed while the earlier open reading still causes a raw conflict.](../assets/guides/message-windows/02-priority.svg)
 
+<p aria-hidden="true"><em>Checker sees a stronger closed reading enter. The verdict becomes closed while the earlier open reading still causes a raw conflict.</em></p>
+
 The verdict rule looks at every state reported at the highest priority.
 If those readings agree, it returns their state. If they report both
 open and closed, it returns `unresolved`. The two queries can therefore
@@ -39,6 +43,8 @@ give different kinds of information for the same window.
 | 6 | The open reading has expired | Closed |
 
 ![Quill watches the open reading leave the window. The readings now agree and the verdict remains closed.](../assets/guides/message-windows/03-expiry.svg)
+
+<p aria-hidden="true"><em>Quill watches the open reading leave the window. The readings now agree and the verdict remains closed.</em></p>
 
 ## Try a tie at the highest priority
 

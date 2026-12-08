@@ -114,38 +114,6 @@ conformance("Logisk dansk: a .le language declaration selects syntax, references
   stdout(["% forespørgsel tung", "Kiwi er tung."]),
 ])
 
-conformance("Logisk norsk: a .le language declaration selects syntax, references and answers", [
-  spec("LE-SPEC.2, LE-SPEC.15"),
-  args("program.le"),
-  file("program.le", [
-    "målspråket er: prolog.",
-    "malene er: *en frukt* veier *en vekt*. *en frukt* er tung.",
-    "kunnskapsbasen test inneholder:",
-    "en frukt er tung hvis frukten veier en vekt og vekten > 2.",
-    "Kiwi veier 2,5.",
-    "Lime veier 1,5.",
-    "spørring tung er: hvilken frukt er tung.",
-  ]),
-  stderr("empty"),
-  stdout(["% spørring tung", "Kiwi er tung."]),
-])
-
-conformance("Λογικά Ελληνικά: a .le language declaration selects syntax, references and answers", [
-  spec("LE-SPEC.2, LE-SPEC.15"),
-  args("program.le"),
-  file("program.le", [
-    "η γλώσσα-στόχος είναι: prolog.",
-    "τα πρότυπα είναι: *ένα φρούτο* ζυγίζει *ένα βάρος*. *ένα φρούτο* είναι βαρύ.",
-    "η βάση γνώσης test περιλαμβάνει:",
-    "ένα φρούτο είναι βαρύ αν το φρούτο ζυγίζει ένα βάρος και το βάρος > 2.",
-    "Ακτινίδιο ζυγίζει 2,5.",
-    "Λάιμ ζυγίζει 1,5.",
-    "ερώτημα βαρύ είναι: ποιο φρούτο είναι βαρύ.",
-  ]),
-  stderr("empty"),
-  stdout(["% ερώτημα βαρύ", "Ακτινίδιο είναι βαρύ."]),
-])
-
 conformance("Logiczny Polski: a .le language declaration selects syntax, references and answers", [
   spec("LE-SPEC.2, LE-SPEC.15"),
   args("program.le"),

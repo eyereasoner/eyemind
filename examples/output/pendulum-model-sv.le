@@ -1,0 +1,6 @@
+% fråga värde T i scenariot provbank
+storhet T är 2,0060666807106475 s.
+
+% fråga tester i scenariot provbank
+test 1 har status godkänt.
+test 2 har status underkänt.

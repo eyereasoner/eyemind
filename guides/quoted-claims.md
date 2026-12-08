@@ -1,8 +1,10 @@
 # Separating quoted claims from recorded measurements
 
-*Updated 8 December 2026*
+*Updated 9 December 2026*
 
 ![Quill lays out the original report, the corrected report, and the separate measurement register. Checker asks which source the question is about.](../assets/guides/quoted-claims/01-sources.svg)
+
+<p aria-hidden="true"><em>Quill lays out the original report, the corrected report, and the separate measurement register. Checker asks which source the question is about.</em></p>
 
 An original report claims a walking score of 4 for Milan, and a corrected
 report claims 6. The register records 6 in a separate statement. The
@@ -26,6 +28,8 @@ ex:milan ex:walkingScore 6 .
 
 ![Mind opens a quoted report to read its claim. The separate register stays on Checker's desk.](../assets/guides/quoted-claims/02-boundary.svg)
 
+<p aria-hidden="true"><em>Mind opens a quoted report to read its claim. The separate register stays on Checker's desk.</em></p>
+
 The Logical English rule follows `ex:quotes` and asks whether the
 selected graph `contains the triple` about Milan’s score. It concludes
 what that report claims. The recorded-score template reads
@@ -47,6 +51,8 @@ input, changing 4 to 7 inside the original report’s braces. Run again.
 
 ![The original report now claims a different score. The recorded measurement still reads the same value.](../assets/guides/quoted-claims/03-edited-report.svg)
 
+<p aria-hidden="true"><em>The original report now claims a different score. The recorded measurement still reads the same value.</em></p>
+
 The report query now shows 7 for the original and 6 for the correction.
 The measurement query reads 6 from the register. Ask the report query to
 trace a claim to its source, or the measurement query for the value
@@ -59,4 +65,4 @@ node bin/eyemind.js --check-proof examples/proof/quoted-report-en-le.js examples
 ```
 
 [Notation3 graph terms](notation3.md#graphs-as-terms) ·
-[Logical English in twelve languages](logical-english.md)
+[Logical English in ten languages](logical-english.md)

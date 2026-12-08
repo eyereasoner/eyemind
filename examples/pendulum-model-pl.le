@@ -1,0 +1,17 @@
+% Przelicza 100 cm na 1 m i sprawdza okres wahadła z dwiema tolerancjami.
+% Christiaan Huygens, Horologium Oscillatorium (1673).
+
+językiem docelowym jest: prolog.
+
+model Wahadło o małych wychyleniach
+    given L : length
+    given g : acceleration
+    require L > 0 m
+    require g > 0 m/s^2
+    compute T : time = 2 * pi * sqrt(L / g)
+
+scenario stanowisko
+    L = 100 cm
+    g = 9.81 m/s^2
+    expect abs(T - 2.00 s) < 0.01 s
+    expect abs(T - 2.00 s) < 0.001 s

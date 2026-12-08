@@ -1,0 +1,6 @@
+% requête valeur T dans le scénario banc
+grandeur T est 2,0060666807106475 s.
+
+% requête tests dans le scénario banc
+test 1 a pour résultat réussi.
+test 2 a pour résultat échoué.

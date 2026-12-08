@@ -1,8 +1,10 @@
 # Policies with ODRL
 
-*Updated 8 December 2026*
+*Updated 9 December 2026*
 
 ![Checker holds two request cards, Alice stamped Allowed in green and Bob stamped Prohibited in red, and says: allowed for Alice, a conflict for Bob. Mind says: every decision has its reason.](../assets/guides/odrl/01-decisions.svg)
+
+<p aria-hidden="true"><em>Checker holds two request cards, Alice stamped Allowed in green and Bob stamped Prohibited in red, and says: allowed for Alice, a conflict for Bob. Mind says: every decision has its reason.</em></p>
 
 The [Open Digital Rights Language](https://www.w3.org/TR/odrl-model/)
 (ODRL) states who may do what with which asset: permissions, prohibitions
@@ -48,6 +50,8 @@ broader links.
 ## Duties and their evidence
 
 ![Three streamed requests arrive: ready is Allowed, pending is Undetermined and marketing is NotApplicable. Mind says: pending still waits for its duty evidence.](../assets/guides/odrl/02-duties.svg)
+
+<p aria-hidden="true"><em>Three streamed requests arrive: ready is Allowed, pending is Undetermined and marketing is NotApplicable. Mind says: pending still waits for its duty evidence.</em></p>
 
 A permission can require a duty, such as crediting the source, and each
 request carries the evidence that the duty is fulfilled. With

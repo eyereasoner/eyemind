@@ -914,22 +914,6 @@
     "translation_of": "mobility-dossiers-nl-le"
   },
   {
-    "name": "mobility-dossiers-no-le",
-    "files": [
-      "mobility-dossiers-no.le"
-    ],
-    "description": "Tre fiktive mobilitetssaker med poengsummer og én vurderingsmodell for en reservert parkeringsplass og et EU-funksjonshemmingskort",
-    "translation_of": "mobility-dossiers-nl-le"
-  },
-  {
-    "name": "mobility-dossiers-el-le",
-    "files": [
-      "mobility-dossiers-el.le"
-    ],
-    "description": "Τρεις φανταστικοί φάκελοι κινητικότητας με βαθμολογίες και ένα μοντέλο αξιολόγησης για δεσμευμένη θέση στάθμευσης και Ευρωπαϊκή Κάρτα Αναπηρίας",
-    "translation_of": "mobility-dossiers-nl-le"
-  },
-  {
     "name": "mobility-dossiers-pl-le",
     "files": [
       "mobility-dossiers-pl.le"
@@ -1006,22 +990,6 @@
       "diemen-social-assistance-da.le"
     ],
     "description": "Diemen fastsætter en nedsættelse på 30 procent i en måned, og modellen beregner ydelsen uden mellemliggende afrunding",
-    "translation_of": "diemen-social-assistance-nl-le"
-  },
-  {
-    "name": "diemen-social-assistance-no-le",
-    "files": [
-      "diemen-social-assistance-no.le"
-    ],
-    "description": "Diemen fastsetter en reduksjon på 30 prosent i én måned, og modellen beregner ytelsen uten avrunding underveis",
-    "translation_of": "diemen-social-assistance-nl-le"
-  },
-  {
-    "name": "diemen-social-assistance-el-le",
-    "files": [
-      "diemen-social-assistance-el.le"
-    ],
-    "description": "Το Diemen ορίζει μείωση 30 τοις εκατό για έναν μήνα και το μοντέλο υπολογίζει την παροχή χωρίς ενδιάμεση στρογγυλοποίηση",
     "translation_of": "diemen-social-assistance-nl-le"
   },
   {
@@ -1104,22 +1072,6 @@
     "translation_of": "amsterdam-property-boundary-nl-le"
   },
   {
-    "name": "amsterdam-property-boundary-no-le",
-    "files": [
-      "amsterdam-property-boundary-no.le"
-    ],
-    "description": "En fiktiv Amsterdam-ordning gir et tre i postnummerområde 1012 én meter til eiendomsgrensen, mens de to meterne i BW 5:42 gjelder utenfor, og hver sak nevner den første manglende opplysningen for oppfølgingsvurderingene.",
-    "translation_of": "amsterdam-property-boundary-nl-le"
-  },
-  {
-    "name": "amsterdam-property-boundary-el-le",
-    "files": [
-      "amsterdam-property-boundary-el.le"
-    ],
-    "description": "Μια φανταστική ρύθμιση του Άμστερνταμ δίνει σε ένα δέντρο της ταχυδρομικής περιοχής 1012 ένα μέτρο από το όριο του οικοπέδου, ενώ εκτός αυτής ισχύουν τα δύο μέτρα του BW 5:42, και κάθε φάκελος αναφέρει το πρώτο στοιχείο που λείπει για τις επόμενες αξιολογήσεις.",
-    "translation_of": "amsterdam-property-boundary-nl-le"
-  },
-  {
     "name": "amsterdam-property-boundary-pl-le",
     "files": [
       "amsterdam-property-boundary-pl.le"
@@ -1196,22 +1148,6 @@
       "unknown-facts-da.le"
     ],
     "description": "Et register skelner mellem bekræftet fravær og ukendt husleje og viser, hvilke resultater der allerede kan afgøres.",
-    "translation_of": "unknown-facts-nl-le"
-  },
-  {
-    "name": "unknown-facts-no-le",
-    "files": [
-      "unknown-facts-no.le"
-    ],
-    "description": "Et register skiller bekreftet fravær fra ukjent husleie og viser hvilke resultater som allerede kan avgjøres.",
-    "translation_of": "unknown-facts-nl-le"
-  },
-  {
-    "name": "unknown-facts-el-le",
-    "files": [
-      "unknown-facts-el.le"
-    ],
-    "description": "Ένα μητρώο διακρίνει την επιβεβαιωμένη απουσία από το άγνωστο ενοίκιο και δείχνει ποια αποτελέσματα μπορούν ήδη να προσδιοριστούν.",
     "translation_of": "unknown-facts-nl-le"
   },
   {
@@ -1298,22 +1234,6 @@
       "partial-conditions-proof-da.le"
     ],
     "description": "Et rabatkort accepterer for hver delbetingelse beregnede oplysninger eller en passende ekstern bevisbekræftelse",
-    "translation_of": "partial-conditions-proof-nl-le"
-  },
-  {
-    "name": "partial-conditions-proof-no-le",
-    "files": [
-      "partial-conditions-proof-no.le"
-    ],
-    "description": "Et rabattkort godtar for hvert delvilkår beregnede opplysninger eller en passende ekstern bevisbekreftelse",
-    "translation_of": "partial-conditions-proof-nl-le"
-  },
-  {
-    "name": "partial-conditions-proof-el-le",
-    "files": [
-      "partial-conditions-proof-el.le"
-    ],
-    "description": "Μια κάρτα έκπτωσης δέχεται για κάθε μερική προϋπόθεση υπολογισμένα στοιχεία ή μια κατάλληλη εξωτερική επιβεβαίωση απόδειξης",
     "translation_of": "partial-conditions-proof-nl-le"
   },
   {
@@ -1829,6 +1749,13 @@
     "description": "The small-angle period of a one-meter pendulum, within tolerance of two seconds, computed with a real power"
   },
   {
+    "name": "pendulum-model-en-le",
+    "files": [
+      "pendulum-model-en.le"
+    ],
+    "description": "A quantity model converts centimetres to metres, computes the pendulum period and checks two tolerances"
+  },
+  {
     "name": "pointer-analysis-pl",
     "files": [
       "pointer-analysis-pl.pl"
@@ -2325,24 +2252,6 @@
     "translation_of": "nitrogen-dioxide-nl-le"
   },
   {
-    "name": "nitrogen-dioxide-no-le",
-    "files": [
-      "nitrogen-dioxide-no.le",
-      "data/nitrogen-dioxide-no.ttl"
-    ],
-    "description": "Timeverdier for nitrogendioksid som SPARQL CDT-map med null for en manglende time gir overskridelser av timegrenseverdien, den høyeste verdien og forklarte og uforklarte hull",
-    "translation_of": "nitrogen-dioxide-nl-le"
-  },
-  {
-    "name": "nitrogen-dioxide-el-le",
-    "files": [
-      "nitrogen-dioxide-el.le",
-      "data/nitrogen-dioxide-el.ttl"
-    ],
-    "description": "Ωριαίες τιμές διοξειδίου του αζώτου ως χάρτης SPARQL CDT με null για ώρα που λείπει δίνουν τις υπερβάσεις της ωριαίας οριακής τιμής, την υψηλότερη τιμή και τα εξηγημένα και ανεξήγητα κενά",
-    "translation_of": "nitrogen-dioxide-nl-le"
-  },
-  {
     "name": "nitrogen-dioxide-pl-le",
     "files": [
       "nitrogen-dioxide-pl.le",
@@ -2482,38 +2391,6 @@
     "translation_of": "invoice-line-total-en-le"
   },
   {
-    "name": "socrates-no-le",
-    "files": [
-      "socrates-no.le"
-    ],
-    "description": "Medlemskap i en klasse følger underklassehierarkiet: Sokrates er dødelig.",
-    "translation_of": "socrates-en-le"
-  },
-  {
-    "name": "invoice-line-total-no-le",
-    "files": [
-      "invoice-line-total-no.le"
-    ],
-    "description": "Tre fakturalinjer, to av dem med samme beløp, gir til sammen nøyaktig 5,8 euro.",
-    "translation_of": "invoice-line-total-en-le"
-  },
-  {
-    "name": "socrates-el-le",
-    "files": [
-      "socrates-el.le"
-    ],
-    "description": "Η συμμετοχή σε μια κλάση ακολουθεί την ιεραρχία των υποκλάσεων: ο Σωκράτης είναι θνητός.",
-    "translation_of": "socrates-en-le"
-  },
-  {
-    "name": "invoice-line-total-el-le",
-    "files": [
-      "invoice-line-total-el.le"
-    ],
-    "description": "Τρεις γραμμές τιμολογίου, από τις οποίες οι δύο έχουν το ίδιο ποσό, δίνουν ακριβώς 5,8 ευρώ.",
-    "translation_of": "invoice-line-total-en-le"
-  },
-  {
     "name": "socrates-pl-le",
     "files": [
       "socrates-pl.le"
@@ -2608,24 +2485,6 @@
     "translation_of": "named-graphs-en-le"
   },
   {
-    "name": "named-graphs-no-le",
-    "files": [
-      "named-graphs-no.le",
-      "data/named-graphs-no.trig"
-    ],
-    "description": "Den opprinnelige rapporten oppgir 4, og rettelsen oppgir 6.",
-    "translation_of": "named-graphs-en-le"
-  },
-  {
-    "name": "named-graphs-el-le",
-    "files": [
-      "named-graphs-el.le",
-      "data/named-graphs-el.trig"
-    ],
-    "description": "Η αρχική έκθεση δίνει βαθμολογία 4 και η διόρθωση δίνει 6.",
-    "translation_of": "named-graphs-en-le"
-  },
-  {
     "name": "named-graphs-pl-le",
     "files": [
       "named-graphs-pl.le",
@@ -2695,24 +2554,6 @@
       "data/quoted-report-da.n3"
     ],
     "description": "Reglen søger efter scoren i den citerede graf.",
-    "translation_of": "quoted-report-en-le"
-  },
-  {
-    "name": "quoted-report-no-le",
-    "files": [
-      "quoted-report-no.le",
-      "data/quoted-report-no.n3"
-    ],
-    "description": "Regelen søker etter skåren i den siterte grafen.",
-    "translation_of": "quoted-report-en-le"
-  },
-  {
-    "name": "quoted-report-el-le",
-    "files": [
-      "quoted-report-el.le",
-      "data/quoted-report-el.n3"
-    ],
-    "description": "Ο κανόνας αναζητά τη βαθμολογία στον γράφο που παρατίθεται.",
     "translation_of": "quoted-report-en-le"
   },
   {
@@ -2794,24 +2635,6 @@
     ],
     "tabling": true,
     "description": "Reglen søger først efter et tal, der kan nås, og lægger så én til. Med --tabling stopper søgningen, så snart forespørgslen om 3 er besvaret.",
-    "translation_of": "reachable-number-en-le"
-  },
-  {
-    "name": "reachable-number-no-le",
-    "files": [
-      "reachable-number-no.le"
-    ],
-    "tabling": true,
-    "description": "Regelen søker først etter et tall som kan nås, og legger deretter til én. Med --tabling slutter søket så snart spørringen om 3 er besvart.",
-    "translation_of": "reachable-number-en-le"
-  },
-  {
-    "name": "reachable-number-el-le",
-    "files": [
-      "reachable-number-el.le"
-    ],
-    "tabling": true,
-    "description": "Ο κανόνας βρίσκει πρώτα έναν προσπελάσιμο αριθμό και προσθέτει ένα. Με την επιλογή --tabling η αναζήτηση τελειώνει μόλις απαντηθεί το ερώτημα για το 3.",
     "translation_of": "reachable-number-en-le"
   },
   {
@@ -2952,38 +2775,6 @@
     "translation_of": "beetle12-en-le"
   },
   {
-    "name": "beetle6-no-le",
-    "files": [
-      "beetle6-no.le"
-    ],
-    "description": "Grønn innebærer trivelig eller pen. Blå og pen innebærer vakker, en egenskap en bil ikke kan ha.",
-    "translation_of": "beetle6-en-le"
-  },
-  {
-    "name": "beetle12-no-le",
-    "files": [
-      "beetle12-no.le"
-    ],
-    "description": "Grønn deler seg i trivelig og pen, med fire endegrener hver. Blå og de åtte endegrenene innebærer skjønnhet.",
-    "translation_of": "beetle12-en-le"
-  },
-  {
-    "name": "beetle6-el-le",
-    "files": [
-      "beetle6-el.le"
-    ],
-    "description": "Η ιδιότητα πράσινος συνεπάγεται συμπαθητικός ή χαριτωμένος. Οι ιδιότητες μπλε και χαριτωμένος συνεπάγονται όμορφος, που αποκλείεται για τα αυτοκίνητα.",
-    "translation_of": "beetle6-en-le"
-  },
-  {
-    "name": "beetle12-el-le",
-    "files": [
-      "beetle12-el.le"
-    ],
-    "description": "Η ιδιότητα πράσινος διακλαδίζεται σε συμπαθητικός και χαριτωμένος, με τέσσερα φύλλα το καθένα. Η ιδιότητα μπλε και τα οκτώ φύλλα συνεπάγονται ομορφιά.",
-    "translation_of": "beetle12-en-le"
-  },
-  {
     "name": "beetle6-pl-le",
     "files": [
       "beetle6-pl.le"
@@ -3064,22 +2855,6 @@
     "translation_of": "registration-badges-en-le"
   },
   {
-    "name": "registration-badges-no-le",
-    "files": [
-      "registration-badges-no.le"
-    ],
-    "description": "Alice og Bob er registrert. Regelen gir hver av dem et kort med merket badge og deres eget navn.",
-    "translation_of": "registration-badges-en-le"
-  },
-  {
-    "name": "registration-badges-el-le",
-    "files": [
-      "registration-badges-el.le"
-    ],
-    "description": "Η Alice και ο Bob έχουν εγγραφεί. Ο κανόνας δίνει στον καθένα μια κάρτα με την ετικέτα badge και το όνομά του.",
-    "translation_of": "registration-badges-en-le"
-  },
-  {
     "name": "registration-badges-pl-le",
     "files": [
       "registration-badges-pl.le"
@@ -3152,22 +2927,6 @@
     "translation_of": "train-network-nl-le"
   },
   {
-    "name": "train-network-no-le",
-    "files": [
-      "train-network-no.le"
-    ],
-    "description": "Resultatet checked bekrefter tillukningen, inkludert reisen tilbake til Amsterdam. Bare London er utilgjengelig.",
-    "translation_of": "train-network-nl-le"
-  },
-  {
-    "name": "train-network-el-le",
-    "files": [
-      "train-network-el.le"
-    ],
-    "description": "Το αποτέλεσμα checked επιβεβαιώνει τη μεταβατική κλειστότητα, μαζί με την επιστροφή στο Άμστερνταμ. Μόνο το Λονδίνο μένει απρόσιτο.",
-    "translation_of": "train-network-nl-le"
-  },
-  {
     "name": "train-network-pl-le",
     "files": [
       "train-network-pl.le"
@@ -3229,22 +2988,6 @@
       "beam-bending-da.le"
     ],
     "description": "Resultatet checked bekræfter, at kun lasten 10 000 N giver en spænding over 12 000 kPa. Sammenligningen bruger eksakt krydsmultiplikation.",
-    "translation_of": "beam-bending-en-le"
-  },
-  {
-    "name": "beam-bending-no-le",
-    "files": [
-      "beam-bending-no.le"
-    ],
-    "description": "Resultatet checked bekrefter at bare lasten 10 000 N gir en spenning over 12 000 kPa. Sammenligningen bruker eksakt kryssmultiplikasjon.",
-    "translation_of": "beam-bending-en-le"
-  },
-  {
-    "name": "beam-bending-el-le",
-    "files": [
-      "beam-bending-el.le"
-    ],
-    "description": "Το αποτέλεσμα checked επιβεβαιώνει ότι μόνο το φορτίο 10 000 N οδηγεί σε τάση πάνω από 12 000 kPa. Η σύγκριση χρησιμοποιεί ακριβή χιαστί γινόμενα.",
     "translation_of": "beam-bending-en-le"
   },
   {
@@ -3320,22 +3063,6 @@
     "translation_of": "three-out-of-five-en-le"
   },
   {
-    "name": "three-out-of-five-no-le",
-    "files": [
-      "three-out-of-five-no.le"
-    ],
-    "description": "Bare kriteriene 1 til 5 teller. De fire søknadene oppfyller henholdsvis tre, to, fem og null gyldige kriterier.",
-    "translation_of": "three-out-of-five-en-le"
-  },
-  {
-    "name": "three-out-of-five-el-le",
-    "files": [
-      "three-out-of-five-el.le"
-    ],
-    "description": "Μετρούν μόνο τα κριτήρια 1 έως 5. Οι τέσσερις αιτήσεις πληρούν αντίστοιχα τρία, δύο, πέντε και μηδέν έγκυρα κριτήρια.",
-    "translation_of": "three-out-of-five-en-le"
-  },
-  {
     "name": "three-out-of-five-pl-le",
     "files": [
       "three-out-of-five-pl.le"
@@ -3397,22 +3124,6 @@
       "euclid-da.le"
     ],
     "description": "Når B er positiv, erstatter reglen A og B med B og resten ved division af A med B. Når B er nul, er resultatet A.",
-    "translation_of": "euclid-en-le"
-  },
-  {
-    "name": "euclid-no-le",
-    "files": [
-      "euclid-no.le"
-    ],
-    "description": "Når B er positivt, erstatter regelen A og B med B og resten av A delt på B. Når B er null, blir resultatet A.",
-    "translation_of": "euclid-en-le"
-  },
-  {
-    "name": "euclid-el-le",
-    "files": [
-      "euclid-el.le"
-    ],
-    "description": "Όταν το B είναι θετικό, ο κανόνας αντικαθιστά τα A και B με το B και το υπόλοιπο της διαίρεσης. Όταν το B είναι μηδέν, το αποτέλεσμα είναι το A.",
     "translation_of": "euclid-en-le"
   },
   {
@@ -3480,22 +3191,6 @@
     "translation_of": "gray-code-counter-en-le"
   },
   {
-    "name": "gray-code-counter-no-le",
-    "files": [
-      "gray-code-counter-no.le"
-    ],
-    "description": "Signalet 1 oppdaterer de tre bitene etter portenes ligninger. Signalet 0 holder på tilstanden. Regelen leser signalene i rekkefølgen i listen.",
-    "translation_of": "gray-code-counter-en-le"
-  },
-  {
-    "name": "gray-code-counter-el-le",
-    "files": [
-      "gray-code-counter-el.le"
-    ],
-    "description": "Το σήμα 1 ενημερώνει τα τρία μπιτ σύμφωνα με τις εξισώσεις των πυλών. Το σήμα 0 διατηρεί την κατάσταση. Ο κανόνας επεξεργάζεται τα σήματα με τη σειρά της λίστας.",
-    "translation_of": "gray-code-counter-en-le"
-  },
-  {
     "name": "gray-code-counter-pl-le",
     "files": [
       "gray-code-counter-pl.le"
@@ -3557,22 +3252,6 @@
       "molar-mass-da.le"
     ],
     "description": "Antallet af atomer ganges med atommassen for hvert grundstof, og produkterne lægges sammen. Heltalsdivision giver grundstoffets andel i promille.",
-    "translation_of": "molar-mass-en-le"
-  },
-  {
-    "name": "molar-mass-no-le",
-    "files": [
-      "molar-mass-no.le"
-    ],
-    "description": "Antallet atomer ganges med atommassen for hvert grunnstoff, og produktene summeres. Heltallsdivisjon gir andelen til et grunnstoff i promille.",
-    "translation_of": "molar-mass-en-le"
-  },
-  {
-    "name": "molar-mass-el-le",
-    "files": [
-      "molar-mass-el.le"
-    ],
-    "description": "Πολλαπλασιάζουμε την ατομική μάζα κάθε στοιχείου με το πλήθος των ατόμων του και προσθέτουμε τα γινόμενα. Η ακέραια διαίρεση δίνει την αναλογία κάθε στοιχείου σε χιλιοστά.",
     "translation_of": "molar-mass-en-le"
   },
   {
@@ -3656,24 +3335,6 @@
     "translation_of": "library-loans-en-le"
   },
   {
-    "name": "library-loans-no-le",
-    "files": [
-      "library-loans-no.le",
-      "data/library-loans-no.ttl"
-    ],
-    "description": "RDF-data angir låneren, fristen og en eventuell innleveringsdato. Lånet er forsinket etter fristen så lenge ingen innlevering er registrert.",
-    "translation_of": "library-loans-en-le"
-  },
-  {
-    "name": "library-loans-el-le",
-    "files": [
-      "library-loans-el.le",
-      "data/library-loans-el.ttl"
-    ],
-    "description": "Τα δεδομένα RDF δίνουν το μέλος, την προθεσμία και, αν υπάρχει, την ημερομηνία επιστροφής. Ο δανεισμός είναι εκπρόθεσμος μετά την προθεσμία όσο δεν έχει καταγραφεί επιστροφή.",
-    "translation_of": "library-loans-en-le"
-  },
-  {
     "name": "library-loans-pl-le",
     "files": [
       "library-loans-pl.le",
@@ -3744,22 +3405,6 @@
       "markov-chain-da.le"
     ],
     "description": "Startvægtene er 60, 30 og 10 af 100. Ved hvert trin ganges vægtene med matricen. En gyldig række indeholder ikke-negative værdier med summen 100.",
-    "translation_of": "markov-chain-en-le"
-  },
-  {
-    "name": "markov-chain-no-le",
-    "files": [
-      "markov-chain-no.le"
-    ],
-    "description": "Startvektene er 60, 30 og 10 av 100. På hvert trinn multipliseres vektene med matrisen. En gyldig rad har ikke-negative vekter med sum 100.",
-    "translation_of": "markov-chain-en-le"
-  },
-  {
-    "name": "markov-chain-el-le",
-    "files": [
-      "markov-chain-el.le"
-    ],
-    "description": "Αρχίζουμε με βάρη 60, 30 και 10 στα 100. Σε κάθε βήμα πολλαπλασιάζουμε τα βάρη με τον πίνακα. Μια έγκυρη γραμμή έχει μη αρνητικά βάρη που αθροίζονται σε 100.",
     "translation_of": "markov-chain-en-le"
   },
   {
@@ -3835,22 +3480,6 @@
     "translation_of": "pilot-allowance-nl-le"
   },
   {
-    "name": "pilot-allowance-no-le",
-    "files": [
-      "pilot-allowance-no.le"
-    ],
-    "description": "Grensen er 200000 eurocent. Inntekt og tillegg oppgis i hundredeler av en cent slik at subtraksjonen blir eksakt.",
-    "translation_of": "pilot-allowance-nl-le"
-  },
-  {
-    "name": "pilot-allowance-el-le",
-    "files": [
-      "pilot-allowance-el.le"
-    ],
-    "description": "Το όριο είναι 200000 λεπτά του ευρώ. Το εισόδημα και το συμπλήρωμα μετρώνται σε εκατοστά του λεπτού ώστε η αφαίρεση να είναι ακριβής.",
-    "translation_of": "pilot-allowance-nl-le"
-  },
-  {
     "name": "pilot-allowance-pl-le",
     "files": [
       "pilot-allowance-pl.le"
@@ -3920,22 +3549,6 @@
       "museum-routes-da.le"
     ],
     "description": "Gården og galleriet fører begge til vestlige sal. Gården fører også til østlige sal og galleriet til atrium.",
-    "translation_of": "museum-routes-en-le"
-  },
-  {
-    "name": "museum-routes-no-le",
-    "files": [
-      "museum-routes-no.le"
-    ],
-    "description": "Gårdsrommet og galleriet fører begge til vestlige sal. Gårdsrommet fører også til østlige sal og galleriet til atriet.",
-    "translation_of": "museum-routes-en-le"
-  },
-  {
-    "name": "museum-routes-el-le",
-    "files": [
-      "museum-routes-el.le"
-    ],
-    "description": "Η αυλή και η πινακοθήκη οδηγούν στη δυτική αίθουσα. Η αυλή οδηγεί επίσης στην ανατολική αίθουσα και η πινακοθήκη στο αίθριο.",
     "translation_of": "museum-routes-en-le"
   },
   {
@@ -4035,28 +3648,6 @@
     "translation_of": "badge-requests-en-le"
   },
   {
-    "name": "badge-requests-no-le",
-    "files": [
-      "badge-requests-no.le",
-      "data/badge-requests-no.ttl",
-      "data/badge-requests-no.jelly"
-    ],
-    "stream_messages": true,
-    "description": "En forespørsel godkjennes hvis kortets nivå når avdelingens minstekrav. Kravene brukes for hver melding.",
-    "translation_of": "badge-requests-en-le"
-  },
-  {
-    "name": "badge-requests-el-le",
-    "files": [
-      "badge-requests-el.le",
-      "data/badge-requests-el.ttl",
-      "data/badge-requests-el.jelly"
-    ],
-    "stream_messages": true,
-    "description": "Ένα αίτημα εγκρίνεται όταν το επίπεδο της κάρτας φτάνει το ελάχιστο επίπεδο του τμήματος. Οι απαιτήσεις ισχύουν για κάθε μήνυμα.",
-    "translation_of": "badge-requests-en-le"
-  },
-  {
     "name": "badge-requests-pl-le",
     "files": [
       "badge-requests-pl.le",
@@ -4132,22 +3723,6 @@
     "translation_of": "heron-theorem-en-le"
   },
   {
-    "name": "heron-theorem-no-le",
-    "files": [
-      "heron-theorem-no.le"
-    ],
-    "description": "Sidelengdene er i tideler. Fortegnet til et produkt av fire heltallsfaktorer skiller gyldige, degenererte og ugyldige trekanter.",
-    "translation_of": "heron-theorem-en-le"
-  },
-  {
-    "name": "heron-theorem-el-le",
-    "files": [
-      "heron-theorem-el.le"
-    ],
-    "description": "Τα μήκη δίνονται σε δέκατα. Το πρόσημο ενός γινομένου τεσσάρων ακέραιων παραγόντων διακρίνει τα έγκυρα, εκφυλισμένα και άκυρα τρίγωνα.",
-    "translation_of": "heron-theorem-en-le"
-  },
-  {
     "name": "heron-theorem-pl-le",
     "files": [
       "heron-theorem-pl.le"
@@ -4220,22 +3795,6 @@
     "translation_of": "shortest-path-en-le"
   },
   {
-    "name": "shortest-path-no-le",
-    "files": [
-      "shortest-path-no.le"
-    ],
-    "description": "Hver rute bruker høyst fire veier og vender ikke tilbake til starten. Den direkte veien tar femten minutter.",
-    "translation_of": "shortest-path-en-le"
-  },
-  {
-    "name": "shortest-path-el-le",
-    "files": [
-      "shortest-path-el.le"
-    ],
-    "description": "Κάθε διαδρομή περιλαμβάνει το πολύ τέσσερις δρόμους και δεν επιστρέφει στην αφετηρία. Ο απευθείας δρόμος απαιτεί δεκαπέντε λεπτά.",
-    "translation_of": "shortest-path-en-le"
-  },
-  {
     "name": "shortest-path-pl-le",
     "files": [
       "shortest-path-pl.le"
@@ -4305,22 +3864,6 @@
       "river-crossing-da.le"
     ],
     "description": "En tilstand angiver hver rejsendes bred. Båden tager højst én last ud over bonden. Uden bonden skal geden være adskilt fra ulven og kålen.",
-    "translation_of": "river-crossing-en-le"
-  },
-  {
-    "name": "river-crossing-no-le",
-    "files": [
-      "river-crossing-no.le"
-    ],
-    "description": "En tilstand angir bredden til hver reisende. Båten tar høyst én last i tillegg til bonden. Uten bonden må geita holdes borte fra ulven og kålen.",
-    "translation_of": "river-crossing-en-le"
-  },
-  {
-    "name": "river-crossing-el-le",
-    "files": [
-      "river-crossing-el.le"
-    ],
-    "description": "Μια κατάσταση δείχνει την όχθη κάθε ταξιδιώτη. Η βάρκα χωρά το πολύ ένα φορτίο μαζί με τον γεωργό. Χωρίς αυτόν η κατσίκα μένει μακριά από τον λύκο και το λάχανο.",
     "translation_of": "river-crossing-en-le"
   },
   {
@@ -4404,24 +3947,6 @@
     "translation_of": "ontology-questions-en-le"
   },
   {
-    "name": "ontology-questions-no-le",
-    "files": [
-      "ontology-questions-no.le",
-      "data/ontology-questions-no.ttl"
-    ],
-    "description": "Klasser, underklasser, domener, verdimengder og inverse egenskaper fyller spørsmålsfeltene.",
-    "translation_of": "ontology-questions-en-le"
-  },
-  {
-    "name": "ontology-questions-el-le",
-    "files": [
-      "ontology-questions-el.le",
-      "data/ontology-questions-el.ttl"
-    ],
-    "description": "Οι κλάσεις, οι υποκλάσεις, τα πεδία ορισμού και τιμών και οι αντίστροφες ιδιότητες συμπληρώνουν τα πεδία των ερωτημάτων.",
-    "translation_of": "ontology-questions-en-le"
-  },
-  {
     "name": "ontology-questions-pl-le",
     "files": [
       "ontology-questions-pl.le",
@@ -4492,22 +4017,6 @@
       "diamond-property-da.le"
     ],
     "description": "To trin fra en knude skal kunne mødes i en fælles knude med ét yderligere trin på hver gren. Lukningen tilføjer en løkke ved hver knude.",
-    "translation_of": "diamond-property-en-le"
-  },
-  {
-    "name": "diamond-property-no-le",
-    "files": [
-      "diamond-property-no.le"
-    ],
-    "description": "To trinn fra én node må kunne møtes i en felles node med ett trinn til på hver gren. Tillukningen legger en løkke til hver node.",
-    "translation_of": "diamond-property-en-le"
-  },
-  {
-    "name": "diamond-property-el-le",
-    "files": [
-      "diamond-property-el.le"
-    ],
-    "description": "Δύο βήματα από έναν κόμβο πρέπει να οδηγούν σε κοινό κόμβο με ένα ακόμη βήμα σε κάθε κλάδο. Η κλειστότητα προσθέτει βρόχο σε κάθε κόμβο.",
     "translation_of": "diamond-property-en-le"
   },
   {
@@ -4583,22 +4092,6 @@
     "translation_of": "eulerian-circuit-en-le"
   },
   {
-    "name": "eulerian-circuit-no-le",
-    "files": [
-      "eulerian-circuit-no.le"
-    ],
-    "description": "Vi finner noder som kan nås fra starten og teller naboene deres. En Eulerkrets krever sammenheng og partallsgrader.",
-    "translation_of": "eulerian-circuit-en-le"
-  },
-  {
-    "name": "eulerian-circuit-el-le",
-    "files": [
-      "eulerian-circuit-el.le"
-    ],
-    "description": "Βρίσκουμε τους κόμβους που είναι προσβάσιμοι από την αρχή και μετράμε τους γείτονές τους. Το κύκλωμα απαιτεί συνεκτικότητα και άρτιους βαθμούς.",
-    "translation_of": "eulerian-circuit-en-le"
-  },
-  {
     "name": "eulerian-circuit-pl-le",
     "files": [
       "eulerian-circuit-pl.le"
@@ -4668,22 +4161,6 @@
       "sliding-window-repair-da.le"
     ],
     "description": "Hvert vindue gemmer tre beskeder. Alle tilstande med højeste prioritet er kandidater. Lige prioritet giver et uafgjort resultat.",
-    "translation_of": "sliding-window-repair-en-le"
-  },
-  {
-    "name": "sliding-window-repair-no-le",
-    "files": [
-      "sliding-window-repair-no.le"
-    ],
-    "description": "Et vindu beholder tre meldinger. Alle tilstander med høyeste prioritet er kandidater. Lik prioritet gir en uavklart vurdering.",
-    "translation_of": "sliding-window-repair-en-le"
-  },
-  {
-    "name": "sliding-window-repair-el-le",
-    "files": [
-      "sliding-window-repair-el.le"
-    ],
-    "description": "Ένα παράθυρο κρατά τρία μηνύματα. Όλες οι καταστάσεις με μέγιστη προτεραιότητα παραμένουν υποψήφιες. Με ίση προτεραιότητα η κρίση μένει αδιευκρίνιστη.",
     "translation_of": "sliding-window-repair-en-le"
   },
   {
@@ -4759,22 +4236,6 @@
     "translation_of": "british-citizenship-en-le"
   },
   {
-    "name": "british-citizenship-no-le",
-    "files": [
-      "british-citizenship-no.le"
-    ],
-    "description": "Avsnitt 1 i British Nationality Act 1981 gir britisk statsborgerskap ved fødsel av en forelder som er statsborger eller bosatt, eller til et hittebarn med mindre det motsatte godtgjøres",
-    "translation_of": "british-citizenship-en-le"
-  },
-  {
-    "name": "british-citizenship-el-le",
-    "files": [
-      "british-citizenship-el.le"
-    ],
-    "description": "Η ενότητα 1 του British Nationality Act 1981 δίνει βρετανική ιθαγένεια με γέννηση από γονέα πολίτη ή εγκατεστημένο, ή σε έκθετο νεογνό εκτός αν υπάρχει ανταπόδειξη",
-    "translation_of": "british-citizenship-en-le"
-  },
-  {
     "name": "british-citizenship-pl-le",
     "files": [
       "british-citizenship-pl.le"
@@ -4844,22 +4305,6 @@
       "consumer-withdrawal-da.le"
     ],
     "description": "EU's direktiv om forbrugerrettigheder daterer syv fortrydelsesfrister, udelukker tilpassede, åbnede og udførte ordrer og fastsætter tilbagebetalinger og deres frister",
-    "translation_of": "consumer-withdrawal-en-le"
-  },
-  {
-    "name": "consumer-withdrawal-no-le",
-    "files": [
-      "consumer-withdrawal-no.le"
-    ],
-    "description": "EUs forbrukerrettighetsdirektiv daterer sju angrefrister, utelukker tilpassede, åpnede og utførte ordrer, og fastsetter tilbakebetalinger og fristene for dem",
-    "translation_of": "consumer-withdrawal-en-le"
-  },
-  {
-    "name": "consumer-withdrawal-el-le",
-    "files": [
-      "consumer-withdrawal-el.le"
-    ],
-    "description": "Η οδηγία της ΕΕ για τα δικαιώματα των καταναλωτών χρονολογεί επτά προθεσμίες υπαναχώρησης, αποκλείει εξατομικευμένες, αποσφραγισμένες και εκτελεσμένες παραγγελίες και ορίζει επιστροφές και προθεσμίες",
     "translation_of": "consumer-withdrawal-en-le"
   },
   {
@@ -4935,22 +4380,6 @@
     "translation_of": "research-evidence-en-le"
   },
   {
-    "name": "research-evidence-no-le",
-    "files": [
-      "research-evidence-no.le"
-    ],
-    "description": "Daterte studierapporter og en rettelse endrer konklusjonen om en hypotese om kjølige tak og bevarer det hver tidligere vurdering kunne konkludere",
-    "translation_of": "research-evidence-en-le"
-  },
-  {
-    "name": "research-evidence-el-le",
-    "files": [
-      "research-evidence-el.le"
-    ],
-    "description": "Χρονολογημένες εκθέσεις μελετών και μια διόρθωση αλλάζουν την αξιολόγηση μιας υπόθεσης για δροσερές στέγες, διατηρώντας ό,τι μπορούσε να συμπεράνει κάθε προηγούμενος έλεγχος",
-    "translation_of": "research-evidence-en-le"
-  },
-  {
     "name": "research-evidence-pl-le",
     "files": [
       "research-evidence-pl.le"
@@ -5023,27 +4452,83 @@
     "translation_of": "beetle-en-le"
   },
   {
-    "name": "beetle-no-le",
-    "files": [
-      "beetle-no.le"
-    ],
-    "description": "Bobla er en grønn eller blå bil. Begge fargene innebærer skjønnhet.",
-    "translation_of": "beetle-en-le"
-  },
-  {
-    "name": "beetle-el-le",
-    "files": [
-      "beetle-el.le"
-    ],
-    "description": "Ο Σκαραβαίος είναι πράσινο ή μπλε αυτοκίνητο. Και τα δύο χρώματα συνεπάγονται ομορφιά.",
-    "translation_of": "beetle-en-le"
-  },
-  {
     "name": "beetle-pl-le",
     "files": [
       "beetle-pl.le"
     ],
     "description": "Garbus jest zielonym lub niebieskim samochodem. Każdy z tych kolorów implikuje piękno.",
     "translation_of": "beetle-en-le"
+  },
+  {
+    "name": "pendulum-model-nl-le",
+    "files": [
+      "pendulum-model-nl.le"
+    ],
+    "description": "Rekent 100 cm om naar 1 m en toetst de slingertijd aan twee toleranties",
+    "translation_of": "pendulum-model-en-le"
+  },
+  {
+    "name": "pendulum-model-pt-le",
+    "files": [
+      "pendulum-model-pt.le"
+    ],
+    "description": "Converte 100 cm em 1 m e verifica o período do pêndulo com duas tolerâncias",
+    "translation_of": "pendulum-model-en-le"
+  },
+  {
+    "name": "pendulum-model-es-le",
+    "files": [
+      "pendulum-model-es.le"
+    ],
+    "description": "Convierte 100 cm en 1 m y comprueba el período con dos tolerancias",
+    "translation_of": "pendulum-model-en-le"
+  },
+  {
+    "name": "pendulum-model-fr-le",
+    "files": [
+      "pendulum-model-fr.le"
+    ],
+    "description": "Convertit 100 cm en 1 m et vérifie la période du pendule avec deux tolérances",
+    "translation_of": "pendulum-model-en-le"
+  },
+  {
+    "name": "pendulum-model-it-le",
+    "files": [
+      "pendulum-model-it.le"
+    ],
+    "description": "Converte 100 cm in 1 m e verifica il periodo con due tolleranze",
+    "translation_of": "pendulum-model-en-le"
+  },
+  {
+    "name": "pendulum-model-de-le",
+    "files": [
+      "pendulum-model-de.le"
+    ],
+    "description": "Rechnet 100 cm in 1 m um und prüft die Pendelperiode mit zwei Toleranzen",
+    "translation_of": "pendulum-model-en-le"
+  },
+  {
+    "name": "pendulum-model-sv-le",
+    "files": [
+      "pendulum-model-sv.le"
+    ],
+    "description": "Omvandlar 100 cm till 1 m och prövar pendelns period mot två toleranser",
+    "translation_of": "pendulum-model-en-le"
+  },
+  {
+    "name": "pendulum-model-da-le",
+    "files": [
+      "pendulum-model-da.le"
+    ],
+    "description": "Omregner 100 cm til 1 m og kontrollerer pendulets periode med to tolerancer",
+    "translation_of": "pendulum-model-en-le"
+  },
+  {
+    "name": "pendulum-model-pl-le",
+    "files": [
+      "pendulum-model-pl.le"
+    ],
+    "description": "Przelicza 100 cm na 1 m i sprawdza okres wahadła z dwiema tolerancjami",
+    "translation_of": "pendulum-model-en-le"
   }
 ]

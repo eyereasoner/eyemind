@@ -1,7 +1,0 @@
-% spørring vedtak i scenario testtilfeller
-testsøknad får vedtaket innvilget.
-grensetilfelle får vedtaket avslått.
-
-% spørring beløp i scenario testtilfeller
-testsøknad får et tillegg på 1234568 hundredeler av en eurocent.
-grensetilfelle får et tillegg på 0 hundredeler av en eurocent.

@@ -66,10 +66,11 @@ goals, and keep error messages specific and user-facing text direct.
     `the RDF properties are:` makes RDF triples, also of streamed messages, sentences of templates.
     `le-languages.js`: the vocabularies of the localized `.le` languages, selected by a document's
     first sentence (`de doeltaal is: prolog.`, `la langue cible est: prolog.`, ...): English, Dutch,
-    Portuguese, Spanish, French, Italian, German, Swedish, Danish, Norwegian, Greek and Polish.
-    `LE-SPEC.md` describes them; `le.js` matches a Scandinavian definite suffix, and Greek and
-    Polish cases by stem, when a phrase refers back to a variable.
-    `le-explain.js`: `--explain`, each LE answer explained in English from its checked proof.
+    Portuguese, Spanish, French, Italian, German, Swedish, Danish and Polish.
+    `LE-SPEC.md` describes them; `le.js` matches a Scandinavian definite suffix and Polish cases by stem, when a phrase refers back to a variable.
+    `le-model.js` lowers quantity models with units, formulas and scenario
+    checks to ordinary LE. `le-explain.js`: `--explain`, each LE answer
+    explained in English from its checked proof.
   - `pl.js`: Prolog (`.pl`), a pure subset with set semantics, compiled to LS, and its answers as a
     Prolog document; `PL-SPEC.md` says what it reads. Range-restricted rules run forward, other
     demand-driven rules backward, and recursive ones forward behind demand facts (magic sets),
@@ -300,6 +301,9 @@ very large proofs; redirect them to a file and inspect focused parts.
   Dutch deck has `## De vraag`, `## Historische achtergrond`,
   `## Wat we eyemind vertellen`, `## Wat eyemind besluit`,
   `## Wat het bewijs vaststelt` and `## Probeer het`.
+- Give each cartoon a visible caption directly below the image in the
+  guide's or deck's language. When it repeats the alt text, mark the caption
+  with `aria-hidden="true"` so screen readers read it once.
 - Every deck has a `## Historical background` section after the deck's
   question (`## Historische achtergrond` in a Dutch deck). Tell the documented
   history of the example itself when it has one, and otherwise that of the
@@ -316,7 +320,7 @@ very large proofs; redirect them to a file and inspect focused parts.
 
 ## Other formats
 
-RDF data, N3, SPARQL 1.2 RL, SPARQL 1.2 queries, Logical English in its twelve languages
+RDF data, N3, SPARQL 1.2 RL, SPARQL 1.2 queries, Logical English in its ten languages
 and Prolog are inputs of the command line, compiled to ordinary LS programs.
 They are implementation extensions described in the guides,
 outside the language and proof specification. For Logical English, the upstream

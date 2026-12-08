@@ -26,7 +26,7 @@
     </symbol>
   </defs>
 <rect x="-10" y="-10" width="660" height="280" rx="6" fill="#ffffff" stroke="#1d2a44" stroke-width="2.5"/>
-        <title>Mind points at a rule where the letters P, O and K connect the conditions, in Greek, Polish and Swedish alike.</title>
+        <title>Mind points at a rule where the letters P, O and K connect the conditions, in German, Polish and Swedish alike.</title>
         <path class="ln thin" d="M20 230 L620 230" stroke-dasharray="2 9"/>
         <use href="#mind" x="8" y="91" width="123.2" height="143.44"/>
         <path class="paperf" d="M26 12 L245 12 Q257 12 257 24 L257 58 Q257 70 245 70 L79 70 L69 88 L63 70 L26 70 Q14 70 14 58 L14 24 Q14 12 26 12 Z"/>
@@ -34,8 +34,8 @@
         <text class="hand" x="135.5" y="57" font-size="17" text-anchor="middle">in every language.</text>
         <g>
           <rect class="skyf" x="150" y="90" width="150" height="55" rx="8"/>
-          <text class="hand" x="225" y="113" text-anchor="middle" font-size="17">Ελληνικά</text>
-          <text class="hand" x="225" y="132" text-anchor="middle" font-size="14">πρόσωπο P … P</text>
+          <text class="hand" x="225" y="113" text-anchor="middle" font-size="17">Deutsch</text>
+          <text class="hand" x="225" y="132" text-anchor="middle" font-size="14">eine Person P … P</text>
         </g>
         <g>
           <rect class="mintf" x="310" y="90" width="150" height="55" rx="8"/>

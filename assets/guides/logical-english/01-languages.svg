@@ -36,24 +36,22 @@
     </symbol>
   </defs>
 <rect x="-10" y="-10" width="660" height="280" rx="6" fill="#ffffff" stroke="#1d2a44" stroke-width="2.5"/>
-        <title>Quill shows twelve slips that say Socrates is mortal. Mind checks the proofs.</title>
+        <title>Quill shows ten slips that say Socrates is mortal. Mind checks the proofs.</title>
         <path class="ln thin" d="M20 230 L620 230" stroke-dasharray="2 9"/>
         <use href="#quill" x="10" y="70" width="140" height="163"/>
-        <rect class="paperf" x="132" y="78" width="184" height="21" rx="3"/><text class="mono" x="140" y="92" font-size="11">Socrates is mortal.</text>
-        <rect class="mintf" x="132" y="102" width="184" height="21" rx="3"/><text class="mono" x="140" y="116" font-size="11">Socrates is sterfelijk.</text>
-        <rect class="peachf" x="132" y="126" width="184" height="21" rx="3"/><text class="mono" x="140" y="140" font-size="11">Sócrates é mortal.</text>
-        <rect class="skyf" x="132" y="150" width="184" height="21" rx="3"/><text class="mono" x="140" y="164" font-size="11">Sócrates es mortal.</text>
-        <rect class="hif" x="132" y="174" width="184" height="21" rx="3"/><text class="mono" x="140" y="188" font-size="11">Socrate est mortel.</text>
-        <rect class="mintf" x="132" y="198" width="184" height="21" rx="3"/><text class="mono" x="140" y="212" font-size="11">Socrate è mortale.</text>
-        <rect class="peachf" x="327" y="78" width="184" height="21" rx="3"/><text class="mono" x="335" y="92" font-size="11">Sokrates ist sterblich.</text>
-        <rect class="paperf" x="327" y="102" width="184" height="21" rx="3"/><text class="mono" x="335" y="116" font-size="11">Sokrates är dödlig.</text>
-        <rect class="skyf" x="327" y="126" width="184" height="21" rx="3"/><text class="mono" x="335" y="140" font-size="11">Sokrates er dødelig.</text>
-        <rect class="hif" x="327" y="150" width="184" height="21" rx="3"/><text class="mono" x="335" y="164" font-size="11">Sokrates er dødelig.</text>
-        <rect class="mintf" x="327" y="174" width="184" height="21" rx="3"/><text class="mono" x="335" y="188" font-size="11">Ο Σωκράτης είναι θνητός.</text>
-        <rect class="peachf" x="327" y="198" width="184" height="21" rx="3"/><text class="mono" x="335" y="212" font-size="11">Sokrates jest śmiertelny.</text>
+        <rect class="paperf" x="132" y="89" width="184" height="21" rx="3"/><text class="mono" x="140" y="103" font-size="11">Socrates is mortal.</text>
+        <rect class="mintf" x="132" y="113" width="184" height="21" rx="3"/><text class="mono" x="140" y="127" font-size="11">Socrates is sterfelijk.</text>
+        <rect class="peachf" x="132" y="137" width="184" height="21" rx="3"/><text class="mono" x="140" y="151" font-size="11">Sócrates é mortal.</text>
+        <rect class="skyf" x="132" y="161" width="184" height="21" rx="3"/><text class="mono" x="140" y="175" font-size="11">Sócrates es mortal.</text>
+        <rect class="hif" x="132" y="185" width="184" height="21" rx="3"/><text class="mono" x="140" y="199" font-size="11">Socrate est mortel.</text>
+        <rect class="mintf" x="327" y="89" width="184" height="21" rx="3"/><text class="mono" x="335" y="103" font-size="11">Socrate è mortale.</text>
+        <rect class="peachf" x="327" y="113" width="184" height="21" rx="3"/><text class="mono" x="335" y="127" font-size="11">Sokrates ist sterblich.</text>
+        <rect class="paperf" x="327" y="137" width="184" height="21" rx="3"/><text class="mono" x="335" y="151" font-size="11">Sokrates är dödlig.</text>
+        <rect class="skyf" x="327" y="161" width="184" height="21" rx="3"/><text class="mono" x="335" y="175" font-size="11">Sokrates er dødelig.</text>
+        <rect class="peachf" x="327" y="185" width="184" height="21" rx="3"/><text class="mono" x="335" y="199" font-size="11">Sokrates jest śmiertelny.</text>
         <use href="#mind" x="520" y="70" width="140" height="163"/>
         <path class="paperf" d="M32 14 L238 14 Q250 14 250 26 L250 58 Q250 70 238 70 L90 70 L80 88 L74 70 L32 70 Q20 70 20 58 L20 26 Q20 14 32 14 Z"/>
-        <text class="hand" x="135" y="37" font-size="20" text-anchor="middle">Twelve ways</text>
+        <text class="hand" x="135" y="37" font-size="20" text-anchor="middle">Ten ways</text>
         <text class="hand" x="135" y="61" font-size="20" text-anchor="middle">to say it.</text>
         <path class="paperf" d="M392 14 L618 14 Q630 14 630 26 L630 58 Q630 70 618 70 L575 70 L565 88 L559 70 L392 70 Q380 70 380 58 L380 26 Q380 14 392 14 Z"/>
         <text class="hand" x="505" y="37" font-size="20" text-anchor="middle">Same reasoning,</text>

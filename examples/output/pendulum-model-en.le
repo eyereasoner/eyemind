@@ -1,0 +1,6 @@
+% query value T with scenario bench
+quantity T is 2.0060666807106475 s.
+
+% query checks with scenario bench
+expectation 1 has status passed.
+expectation 2 has status failed.

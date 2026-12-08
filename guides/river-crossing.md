@@ -1,8 +1,10 @@
 # From river crossings to shortest routes
 
-*Updated 8 December 2026*
+*Updated 9 December 2026*
 
 ![Quill stands on a riverbank with a wolf, a goat and a cabbage, a small boat waiting. Mind says: one passenger at a time, and nobody gets eaten.](../assets/guides/river-crossing/01-bank.svg)
+
+<p aria-hidden="true"><em>Quill stands on a riverbank with a wolf, a goat and a cabbage, a small boat waiting. Mind says: one passenger at a time, and nobody gets eaten.</em></p>
 
 A farmer must ferry a wolf, a goat and a cabbage across a river in a boat
 that holds the farmer and one of them. Left alone, the wolf eats the goat and
@@ -47,6 +49,8 @@ a state moves to another state carrying wolf
 
 ![Checker holds a list of four banks and stamps it safe when the farmer stands with the goat, or the goat is apart from both the wolf and the cabbage.](../assets/guides/river-crossing/02-safe.svg)
 
+<p aria-hidden="true"><em>Checker holds a list of four banks and stamps it safe when the farmer stands with the goat, or the goat is apart from both the wolf and the cabbage.</em></p>
+
 A state is safe when the farmer is with the goat, or when the goat is on a
 bank of its own. The indentation groups the second alternative:
 
@@ -66,6 +70,8 @@ puzzle a puzzle.
 ## Search within a bound
 
 ![Mind follows two paths of seven boat trips across the river. Both start and end with the goat, and they differ in whether the wolf or the cabbage goes over first.](../assets/guides/river-crossing/03-plans.svg)
+
+<p aria-hidden="true"><em>Mind follows two paths of seven boat trips across the river. Both start and end with the goat, and they differ in whether the wolf or the cabbage goes over first.</em></p>
 
 A plan is the list of what each crossing carries. The planning rule takes
 one safe step and asks for a plan for the rest with one crossing less, so
@@ -96,6 +102,8 @@ node bin/eyemind.js --check-proof proof.js examples/river-crossing-en.le
 
 ![Checker compares three ways from the atrium to the harbor. The direct road takes fifteen minutes. The routes through the library and the garden each take ten.](../assets/guides/river-crossing/04-road-times.svg)
 
+<p aria-hidden="true"><em>Checker compares three ways from the atrium to the harbor. The direct road takes fifteen minutes. The routes through the library and the garden each take ten.</em></p>
+
 Now the state is a place. A road gives a next place and a travel time. The
 route program puts that next step together with the rest of the route,
 just as the river program does, but adds the step's minutes to the rest's
@@ -124,8 +132,8 @@ routes are both part of the question the proof answers.
 node bin/eyemind.js --check-proof examples/proof/shortest-path-en-le.js examples/shortest-path-en.le
 ```
 
-The river puzzle and the road example are available in all twelve Logical
+The river puzzle and the road example are available in all ten Logical
 English languages. A different question on a graph is whether you can walk
 every edge exactly once.
-[Logical English in twelve languages](logical-english.md) ·
+[Logical English in ten languages](logical-english.md) ·
 [Walking every bridge once](eulerian-circuits.md)

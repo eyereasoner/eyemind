@@ -11,8 +11,61 @@ const output = (text) => {
 // The answer sentences of a document, without the query headings.
 const sentences = (text) => output(text).split('\n').filter((line) => line && !line.startsWith('%'));
 const document = (templates, rules, query) => `the templates are:\n${templates}\n\nthe knowledge base test includes:\n${rules}\n\nquery q is:\n${query}\n`;
+const motionModel = `model Constant speed
+    given d : length
+    given t : time
+    require t > 0 s
+    compute v : speed = d / t
+    compute D : length = v * t
+
+scenario centimeters
+    d = 100 cm
+    t = 500 ms
+    expect D = 1 m
+    expect v < 1 m/s
+
+scenario stopped-clock
+    d = 1 m
+    t = 0 s
+    expect v = 2 m/s`;
 
 export const tests = {
+  'quantity models normalize measurements, chain equations and certify each scenario check'() {
+    const loaded = compile(motionModel);
+    const result = run(loaded.program, { proof: true });
+    assert.deepEqual(writeLe(result, loaded).split('\n').filter((line) => line && !line.startsWith('%')), [
+      'quantity v is 2.0 m/s.', 'quantity D is 1.0 m.', 'expectation 1 has status passed.',
+      'expectation 2 has status failed.', 'expectation 1 has status failed.',
+    ]);
+    assert.match(writeLe(result, loaded), /% query value v with scenario stopped-clock\n% no answers/);
+    assert.ok(checkProof(loaded.program, result.proof).valid);
+    assert.deepEqual(run(loadText(loaded.text)).answers, result.answers);
+    assert.match(loaded.text, /input\.le: line 9\nfact\(struct\("quantity_was_measured_as_in", "centimeters", "d", 100n, "cm"\)\)/);
+  },
+
+  'quantity model errors identify the source line and the incompatible measurement or expression'() {
+    for (const [before, after, message] of [
+      ['t = 500 ms', 't = 500 m/s', /line 10: .*unit m\/s is incompatible with s/],
+      ['t = 500 ms', 't = 500 furlongs', /line 10: .*unknown unit furlongs/],
+      ['d = 100 cm', 'd = 100 cm\n    d = 1 m', /line 10: .*duplicate value for d/],
+      ['    t = 500 ms\n', '', /line 8: .*scenario centimeters needs a value for t/],
+      ['t = 500 ms', 't = 1e500 ms', /line 10: .*nonfinite number 1e500/],
+      ['compute v : speed = d / t', 'compute v : time = d / t', /line 5: .*formula for v does not have the dimension of time/],
+      ['compute v : speed = d / t', 'compute v : speed = d + t', /line 5: .*addition and subtraction require matching dimensions/],
+      ['compute v : speed = d / t', 'compute v : speed = D / t', /line 5: .*unknown quantity or function D/],
+      ['expect v < 1 m/s', 'expect v < 1 s', /line 12: .*comparison requires matching dimensions/],
+    ]) assert.match(errorOf(() => compile(motionModel.replace(before, after))), message);
+    assert.match(errorOf(() => loadInputs([[motionModel, 'input.le'], ['', 'data.ttl']])), /a standalone \.le document/);
+  },
+
+  'quantity model formulas evaluate a bare pi and allow an explicit dimensionless unit'() {
+    assert.deepEqual(sentences(`model Constants
+compute P : dimensionless = pi
+compute I : dimensionless = 1 1
+scenario constants
+    expect P > 3 1`), ['quantity P is 3.141592653589793 1.', 'quantity I is 1 1.', 'expectation 1 has status passed.']);
+  },
+
   'templates, rules and queries compile to LS and answer with sentences'() {
     const text = document('*a thing* is human,\n*a thing* is mortal.', 'a person is mortal if the person is human.\nSocrates is human.', 'which thing is mortal.');
     assert.equal(output(text), '% query q\nSocrates is mortal.\n');

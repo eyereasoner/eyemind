@@ -1,0 +1,17 @@
+% Rechnet 100 cm in 1 m um und prüft die Pendelperiode mit zwei Toleranzen.
+% Christiaan Huygens, Horologium Oscillatorium (1673).
+
+die Zielsprache ist: prolog.
+
+model Pendel bei kleiner Auslenkung
+    given L : length
+    given g : acceleration
+    require L > 0 m
+    require g > 0 m/s^2
+    compute T : time = 2 * pi * sqrt(L / g)
+
+scenario pruefstand
+    L = 100 cm
+    g = 9.81 m/s^2
+    expect abs(T - 2.00 s) < 0.01 s
+    expect abs(T - 2.00 s) < 0.001 s

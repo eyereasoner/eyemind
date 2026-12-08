@@ -1,9 +1,0 @@
-% spørring grunnlag i scenario prøvesøknader
-søknad-Ada fra Ada påviser eldre-enn-65 gjennom fødselsdato.
-søknad-Ada fra Ada påviser inntekt-under-grense gjennom inntektsopplysning.
-søknad-Bo fra Bo påviser eldre-enn-65 gjennom bevisbekreftelse.
-søknad-Bo fra Bo påviser inntekt-under-grense gjennom bevisbekreftelse.
-
-% spørring rabattkort i scenario prøvesøknader
-søknad-Ada fra Ada oppfyller vilkårene for rabattkortet.
-søknad-Bo fra Bo oppfyller vilkårene for rabattkortet.

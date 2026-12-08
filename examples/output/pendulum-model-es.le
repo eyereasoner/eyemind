@@ -1,0 +1,6 @@
+% consulta valor T en el escenario banco
+magnitud T es 2,0060666807106475 s.
+
+% consulta pruebas en el escenario banco
+prueba 1 tiene estado superada.
+prueba 2 tiene estado fallida.

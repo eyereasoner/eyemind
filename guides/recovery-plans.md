@@ -1,8 +1,10 @@
 # Choosing repairs that restore a service
 
-*Updated 8 December 2026*
+*Updated 9 December 2026*
 
 ![Quill follows the closed checkout sign down to two requirements, a working catalog and a working payment service.](../assets/guides/recovery-plans/01-checkout.svg)
+
+<p aria-hidden="true"><em>Quill follows the closed checkout sign down to two requirements, a working catalog and a working payment service.</em></p>
 
 A shop’s website and app are up, but customers can’t place orders. Both
 channels need checkout, and checkout needs a working catalog and payment
@@ -34,6 +36,8 @@ critical service operates, here the website and the app.
 
 ![Mind looks at two repair tickets that both reopen checkout. Checker points to the replica and bank backup ticket because it costs less.](../assets/guides/recovery-plans/02-repair-tickets.svg)
 
+<p aria-hidden="true"><em>Mind looks at two repair tickets that both reopen checkout. Checker points to the replica and bank backup ticket because it costs less.</em></p>
+
 From a repository checkout, list the feasible plans with their costs.
 
 ```sh
@@ -58,6 +62,8 @@ fact in the model before it could influence the result.
 ## Test one failure beyond the original outage
 
 ![The risk cache goes dark. Mind traces a loop where payment waits for a risk check and the risk check would have to get its signal from payment.](../assets/guides/recovery-plans/03-risk-cycle.svg)
+
+<p aria-hidden="true"><em>The risk cache goes dark. Mind traces a loop where payment waits for a risk check and the risk check would have to get its signal from payment.</em></p>
 
 Reload the original example and change `node('risk_cache', 'up', [])` to
 `node('risk_cache', 'down', [])`. Payment needs the risk check. When the

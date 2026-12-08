@@ -1,6 +1,6 @@
 # From words to checked answers
 
-*Updated 8 December 2026*
+*Updated 9 December 2026*
 
 A field note has two readings. A sensor log can be written as samples or
 as runs. A formula can be simplified before a reading arrives. Each step
@@ -30,6 +30,8 @@ asks for evidence that tests the intended claim.
 ## Read the words into a tree
 
 ![Mind draws two trees. In the first, the binoculars modify the child. In the second, the binoculars are the instrument used to spot the child.](../assets/guides/reading-logic-programs/01-attachments.svg)
+
+<p aria-hidden="true"><em>Mind draws two trees. In the first, the binoculars modify the child. In the second, the binoculars are the instrument used to spot the child.</em></p>
 
 Read “The ranger spots the child with the binoculars” aloud and decide
 who might have the binoculars. Then run the field note. The grammar puts
@@ -64,6 +66,8 @@ uses `append/3` and the other passes the tail directly.
 
 ![Mind starts with an empty tail. The right branch puts plum before it, and the left branch puts pear and quince before that same middle list.](../assets/guides/reading-logic-programs/02-tree-tail.svg)
 
+<p aria-hidden="true"><em>Mind starts with an empty tail. The right branch puts plum before it, and the left branch puts pear and quince before that same middle list.</em></p>
+
 Now carry a count instead of a list tail. The sensor encoder hands each
 recursive call the state and length of the current run. When the state
 changes, it emits a run and starts another. Predict what happens to the
@@ -73,9 +77,13 @@ last `idle` below, then expand the runs to check that the order survives.
 
 ![Quill groups six sensor samples into three runs. Three idle samples come first, then two busy samples, then one idle sample.](../assets/guides/reading-logic-programs/03-sensor-samples.svg)
 
+<p aria-hidden="true"><em>Quill groups six sensor samples into three runs. Three idle samples come first, then two busy samples, then one idle sample.</em></p>
+
 ## Change the program and compare answers
 
 ![Mind folds the multiplication of two and three into six. The branch multiplying a sensor reading by four stays on the expression tree.](../assets/guides/reading-logic-programs/04-fold.svg)
+
+<p aria-hidden="true"><em>Mind folds the multiplication of two and three into six. The branch multiplying a sensor reading by four stays on the expression tree.</em></p>
 
 The log had to recover the original sequence exactly. For a formula, we
 can let its shape change as long as it yields the same value. Suppose a
@@ -92,6 +100,8 @@ the same operands.
 ## Ask for a counterexample
 
 ![Checker uses the changed table to group a, a and b in two ways. Grouping the first two gives e, and grouping the last two gives a.](../assets/guides/reading-logic-programs/05-counterexample.svg)
+
+<p aria-hidden="true"><em>Checker uses the changed table to group a, a and b in two ways. Grouping the first two gives e, and grouping the last two gives a.</em></p>
 
 Try the same idea of preserving a value with a different operation. Start
 with the cyclic table on `e`, `a` and `b`, then change `a × a` from `b` to

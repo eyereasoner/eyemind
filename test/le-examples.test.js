@@ -51,7 +51,7 @@ export const tests = {
     }
   },
 
-  'multilingual LE families have twelve languages and matching answers'() {
+  'multilingual LE families have ten languages and matching answers'() {
     const families = new Map();
     for (const entry of readManifest()) {
       if (!entry.files?.some((file) => file.endsWith('.le'))) continue;

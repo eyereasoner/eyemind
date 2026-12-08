@@ -1,0 +1,17 @@
+% Omregner 100 cm til 1 m og kontrollerer pendulets periode med to tolerancer.
+% Christiaan Huygens, Horologium Oscillatorium (1673).
+
+målsproget er: prolog.
+
+model Pendul med små udsving
+    given L : length
+    given g : acceleration
+    require L > 0 m
+    require g > 0 m/s^2
+    compute T : time = 2 * pi * sqrt(L / g)
+
+scenario proevebaenk
+    L = 100 cm
+    g = 9.81 m/s^2
+    expect abs(T - 2.00 s) < 0.01 s
+    expect abs(T - 2.00 s) < 0.001 s

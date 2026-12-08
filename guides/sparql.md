@@ -1,8 +1,10 @@
 # SPARQL queries, Update and RL
 
-*Updated 8 December 2026*
+*Updated 9 December 2026*
 
 ![Quill holds a SELECT query card asking who knows Rust. Mind hands back a table with two rows, ada on the platform team and linus on the tools team, and says: two rows, with a checked proof.](../assets/guides/sparql/01-select.svg)
+
+<p aria-hidden="true"><em>Quill holds a SELECT query card asking who knows Rust. Mind hands back a table with two rows, ada on the platform team and linus on the tools team, and says: two rows, with a checked proof.</em></p>
 
 SPARQL is the query language of RDF. eyemind compiles a SPARQL 1.2 query to
 Logic Script over the dataset of its RDF inputs, so its answer comes with a
@@ -116,6 +118,8 @@ example shows.
 ## Update
 
 ![Mind moves a station reading of 19 degrees from the current graph to a history graph and puts the corrected 18 in its place, and says: one operation after another.](../assets/guides/sparql/02-update.svg)
+
+<p aria-hidden="true"><em>Mind moves a station reading of 19 degrees from the current graph to a history graph and puts the corrected 18 in its place, and says: one operation after another.</em></p>
 
 A `.ru` file applies a [SPARQL Update](https://www.w3.org/TR/sparql12-update/)
 request to the asserted RDF dataset supplied on the command line. Each
