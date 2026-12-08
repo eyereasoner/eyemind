@@ -5,6 +5,10 @@ covers one topic. The most recently updated guides come first.*
 
 ## Guides
 
+- [Reasoning with incomplete records](incomplete-records.md) · updated 8 December 2026 ·
+  record a confirmed absence, answer the questions the evidence settles, and find the fields still needed.
+- [Choosing repairs that restore a service](recovery-plans.md) · updated 8 December 2026 ·
+  model service dependencies, compare feasible repairs, and test a cycle that lacks independent support.
 - [Logical English in twelve languages](logical-english.md) · updated 8 December 2026 ·
   one `.le` extension for English, Dutch, Portuguese, Spanish, French, Italian,
   German, Swedish, Danish, Norwegian, Greek and Polish, a Dutch case, answers
