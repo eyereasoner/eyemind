@@ -5,6 +5,12 @@ covers one topic. The most recently updated guides come first.*
 
 ## Guides
 
+- [Reviewing conflicting readings in a sliding window](message-windows.md) · updated 8 December 2026 ·
+  trace entering and expiring readings, and report a verdict alongside any raw conflict.
+- [Tracing a wrong answer to a Prolog rule](tracing-rule-errors.md) · updated 8 December 2026 ·
+  find the first wrong recursive call and test both branches of a list rule.
+- [Separating quoted claims from recorded measurements](quoted-claims.md) · updated 8 December 2026 ·
+  ask what each report says and verify where a recorded value comes from.
 - [Reasoning with incomplete records](incomplete-records.md) · updated 8 December 2026 ·
   record a confirmed absence, answer the questions the evidence settles, and find the fields still needed.
 - [Choosing repairs that restore a service](recovery-plans.md) · updated 8 December 2026 ·

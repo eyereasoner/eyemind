@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -12 664 284" width="664" height="284" role="img">
+<style>
+  .ln { fill: none; stroke: #1d2a44; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .thin { stroke-width: 2; }
+  .inkf { fill: #1d2a44; }
+  .paperf { fill: #ffffff; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .skyf { fill: #c7dbff; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .hif { fill: #ffd43b; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .peachf { fill: #f7c5a9; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .mintf { fill: #b8e3c9; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .okl { fill: none; stroke: #16a34a; stroke-width: 4; stroke-linejoin: round; }
+  .nol { fill: none; stroke: #dc2626; stroke-width: 4; stroke-linejoin: round; }
+  .hand { font-family: "Patrick Hand", "Comic Neue", "Comic Sans MS", "Chalkboard SE", cursive; fill: #1d2a44; }
+  .handok { font-family: "Patrick Hand", "Comic Neue", "Comic Sans MS", "Chalkboard SE", cursive; fill: #16a34a; }
+  .handno { font-family: "Patrick Hand", "Comic Neue", "Comic Sans MS", "Chalkboard SE", cursive; fill: #dc2626; }
+  .mono { font-family: "JetBrains Mono", Menlo, Consolas, monospace; fill: #1d2a44; }
+</style>
+<defs>
+    <symbol id="quill" viewBox="0 0 120 140">
+      <g transform="translate(0 14)">
+        <rect fill="#b8e3c9" stroke="#1d2a44" stroke-width="3" stroke-linejoin="round" x="40" y="8" width="40" height="80" rx="16"/>
+        <path class="ln thin" d="M40 32 L80 32 M74 12 L74 44"/>
+        <circle class="inkf" cx="52" cy="54" r="4"/><circle class="inkf" cx="68" cy="54" r="4"/>
+        <path class="ln thin" d="M52 68 Q60 75 68 68"/>
+        <path class="paperf" d="M44 88 L76 88 L60 118 Z"/>
+        <path class="ln thin" d="M60 96 L60 110"/><circle class="inkf" cx="60" cy="96" r="2.5"/>
+      </g>
+    </symbol>
+  </defs>
+<rect x="-10" y="-10" width="660" height="280" rx="6" fill="#ffffff" stroke="#1d2a44" stroke-width="2.5"/>
+        <title>Quill watches the open reading leave the window. The readings now agree and the verdict remains closed.</title>
+        <path class="ln thin" d="M20 230 L620 230" stroke-dasharray="2 9"/>
+        <use href="#quill" x="8" y="92" width="123.2" height="143.44"/>
+        <path class="paperf" d="M26 12 L255 12 Q267 12 267 24 L267 58 Q267 70 255 70 L79 70 L69 88 L63 70 L26 70 Q14 70 14 58 L14 24 Q14 12 26 12 Z"/>
+        <text class="hand" x="140.5" y="36" font-size="17" text-anchor="middle">The open reading</text>
+        <text class="hand" x="140.5" y="57" font-size="17" text-anchor="middle">has left the window.</text>
+        <text class="hand" x="385" y="76" font-size="18" text-anchor="middle">Current window</text>
+        <rect x="141" y="85" width="487" height="91" rx="12" fill="none" stroke="#1d2a44" stroke-width="2" stroke-dasharray="4 5"/>
+        <g transform="translate(151 94)">
+          <rect class="mintf" width="141" height="73" rx="8"/>
+          <path class="ln thin" d="M16 58 V16 H41 V58 Z"/>
+          <circle class="inkf" cx="34" cy="38" r="2"/>
+          <text class="hand" x="93" y="31" font-size="18" text-anchor="middle">Closed</text>
+          <text class="hand" x="93" y="51" font-size="14" text-anchor="middle">Regular</text>
+        </g>
+        <g transform="translate(310 94)">
+          <rect class="mintf" width="141" height="73" rx="8"/>
+          <path class="ln thin" d="M16 58 V16 H41 V58 Z"/>
+          <circle class="inkf" cx="34" cy="38" r="2"/>
+          <text class="hand" x="93" y="31" font-size="18" text-anchor="middle">Closed</text>
+          <text class="hand" x="93" y="51" font-size="14" text-anchor="middle">Stronger</text>
+        </g>
+        <g transform="translate(469 94)">
+          <rect class="mintf" width="141" height="73" rx="8"/>
+          <path class="ln thin" d="M16 58 V16 H41 V58 Z"/>
+          <circle class="inkf" cx="34" cy="38" r="2"/>
+          <text class="hand" x="93" y="31" font-size="18" text-anchor="middle">Closed</text>
+          <text class="hand" x="93" y="51" font-size="14" text-anchor="middle">Regular</text>
+        </g>
+        <g>
+          <rect class="paperf" x="151" y="186" width="216" height="31" rx="7"/>
+          <text class="hand" x="259" y="207" font-size="16" text-anchor="middle">Raw readings agree</text>
+        </g>
+        <g>
+          <rect class="mintf" x="382" y="186" width="228" height="31" rx="7"/>
+          <text class="hand" x="496" y="207" font-size="16" text-anchor="middle">Verdict · Closed</text>
+        </g>
+      </svg>
