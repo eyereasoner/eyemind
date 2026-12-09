@@ -220,6 +220,7 @@ export const tests = [
     assert.ok(groups.Prolog.includes('socrates-pl') && !groups.Prolog.includes('socrates-pl-le'));
     assert.ok(groups['SPARQL 1.2 RL'].includes('socrates-srl'));
     assert.ok(groups['JSON-LD Rules'].includes('family-jrl'));
+    assert.ok(groups['JSON-LD Rules'].includes('train-network-jrl'));
     await p.run();
     assert.match(await p.status(), /^Done · exit 0/);
     assert.equal(await p.output(), socrates);
@@ -719,6 +720,7 @@ vraag scores is:
     // The example corpus checks the remaining programs outside the browser.
     for (const example of [
       'family-n3', 'triple-term-n3', 'trig-named-graph-n3', 'distances-srl', 'family-jrl', 'socrates-jrl',
+      'inventory-jrl', 'train-network-jrl',
       'staffing-rq', 'public-catalog-rq', 'reviewed-measurement-rq', 'complete-inspections-rq',
       'fuse-n3', 'message-boundaries-n3', 'library-n3',
       'named-graphs-en-le', 'named-graphs-nl-le', 'quoted-report-en-le', 'quoted-report-nl-le',

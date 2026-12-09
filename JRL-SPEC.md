@@ -5,9 +5,11 @@ Title:      JSON-LD Rules (JRL)
 Version:    eyemind 0.9.91
 ```
 
-JSON-LD Rules describes positive rules and construct-style queries over an
-RDF dataset. eyemind reads rule descriptions from `.jrl` documents, compiles
-them to Logic Script (LS), and can produce an LS proof of the result.
+JSON-LD Rules describes recursive rules and queries over RDF datasets and
+ordinary logical relations. A rule's premises and conclusions are JSON-LD
+graphs, written as the node objects of the data they match. eyemind compiles
+`.jrl` documents to Logic Script (LS) and can produce an LS proof of the
+result.
 [Logic Script specification](https://eyereasoner.github.io/eyemind/LS-SPEC) ·
 [JSON-LD Rules guide](https://eyereasoner.github.io/eyemind/guides/jsonld-rules)
 
@@ -15,127 +17,322 @@ them to Logic Script (LS), and can produce an LS proof of the result.
 
 - [1. Scope](#1-scope)
 - [2. Rule Documents](#2-rule-documents)
-- [3. Patterns and Variables](#3-patterns-and-variables)
+  - [2.1 The context](#21-the-context)
+  - [2.2 Programs and statements](#22-programs-and-statements)
+- [3. Patterns](#3-patterns)
+  - [3.1 Graph patterns](#31-graph-patterns)
+  - [3.2 Variables and blank nodes](#32-variables-and-blank-nodes)
+  - [3.3 Named graphs](#33-named-graphs)
+  - [3.4 Goals](#34-goals)
+  - [3.5 Logical terms](#35-logical-terms)
 - [4. Evaluation](#4-evaluation)
-  - [4.1 Rules](#41-rules)
-  - [4.2 Queries](#42-queries)
+  - [4.1 Rules and queries](#41-rules-and-queries)
+  - [4.2 Controls and primitives](#42-controls-and-primitives)
+  - [4.3 RDF functions](#43-rdf-functions)
 - [5. Compilation and Proofs](#5-compilation-and-proofs)
 - [6. Conclusions](#6-conclusions)
-- [Appendix A. Example](#appendix-a-example)
+- [Appendix A. Examples](#appendix-a-examples)
+- [Appendix B. Design notes](#appendix-b-design-notes)
 
 ---
 
 ## 1. Scope
 
 JRL is an RDF vocabulary defined by this specification. JSON-LD supplies the
-serialization, context expansion and conversion to RDF. A rule file is
-processed as data before its rule descriptions are interpreted. Ordinary
-`.jsonld` input supplies RDF facts even when it uses this vocabulary.
-[JSON-LD Processing Algorithms and API](https://www.w3.org/TR/json-ld11-api/)
+serialization, context expansion and conversion to RDF. A rule document is
+processed as JSON-LD data before its statements are interpreted, so any
+document that expands to the same RDF dataset describes the same program.
+Ordinary `.jsonld` input supplies RDF facts even when it uses this
+vocabulary.
+[JSON-LD 1.1](https://www.w3.org/TR/json-ld11/) ·
+[JSON-LD 1.1 Processing Algorithms and API](https://www.w3.org/TR/json-ld11-api/)
 
 The uppercase requirement terms follow [BCP 14](https://www.rfc-editor.org/info/bcp14)
 (RFC 2119 and RFC 8174). An error requires the processor to stop and report
 it before returning any result. Wording and presentation of errors are
 implementation choices.
 
-JRL supports conjunction, recursion, and projection over default and named
-graphs. Rules have only positive quad patterns. They can copy existing RDF
-terms and use constant terms in their heads. The language has no operators
-for negation, arithmetic, fresh witnesses, or external goals.
-
 ## 2. Rule Documents
 
-`jrl:` denotes `https://eyereasoner.github.io/eyemind/jsonld-rules#` and
+`jrl:` denotes `https://eyereasoner.github.io/eyemind/jsonld-rules#`,
+`var:` denotes `https://eyereasoner.github.io/eyemind/jsonld-rules#var/` and
 `rdf:` denotes `http://www.w3.org/1999/02/22-rdf-syntax-ns#`. These are
-prefixes in this specification. A JSON-LD document can use any context that
-expands to the same RDF graph. Relative IRIs resolve under the JSON-LD
+prefixes in this specification. Relative IRIs resolve under the JSON-LD
 processing options for the document.
 
-A run takes one or more rule documents and a dataset supplied separately.
-Each rule document MUST expand to RDF quads in the default graph. It MUST
-have exactly one subject with `rdf:type jrl:Program`. That subject MUST have
-exactly one `jrl:statements` value, the head of a nonempty RDF list.
+A rule document is a JSON-LD document with the file extension `.jrl`. Its
+media type is `application/ld+json`. A run takes one or more rule documents
+and any companion RDF datasets.
 
-Every member of `jrl:statements` MUST have exactly one `rdf:type`, either
-`jrl:Rule` or `jrl:Query`. It MUST also have exactly one `jrl:where` value
-and one `jrl:then` value, each the head of a nonempty RDF list of patterns.
-Each list cell MUST have exactly one `rdf:first` and one `rdf:rest`. The
-chain MUST end at `rdf:nil` without revisiting a cell. In JSON-LD, `@list`
-or a context definition with `"@container": "@list"` can express these
-lists directly.
+### 2.1 The context
 
-Cardinality applies to distinct RDF values. Only statements in the program's
-list and the fields this specification assigns to their nodes influence
-compilation. Other properties can annotate a program, statement or pattern,
-for example with `rdfs:comment`.
+The context published at
+`https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld` defines the
+terms this specification uses. It is a JSON-LD 1.1 context with
+`@protected` terms, so a document's own context can add terms but cannot
+redefine these. A processor MUST supply this context for that URL without
+retrieving it, so rule documents work offline.
 
-## 3. Patterns and Variables
-
-A pattern is an RDF node with these fields.
-
-| Field | Cardinality | Values |
+| Term | Expands to | Container |
 | --- | --- | --- |
-| `jrl:subject` | Exactly one | IRI or variable |
-| `jrl:predicate` | Exactly one | IRI or variable |
-| `jrl:object` | Exactly one | IRI, literal or variable |
-| `jrl:graph` | Zero or one | IRI or variable |
+| `Program`, `Fact`, `Rule`, `BackwardRule`, `Query`, `Contradiction`, `Tabled` | `jrl:` + the term | |
+| `statements` | `jrl:statements` | `@list` |
+| `if`, `then`, `graph` | `jrl:if`, `jrl:then`, `jrl:graph` | `@graph` |
+| `and`, `args`, `list` | `jrl:and`, `jrl:args`, `jrl:list` | `@list` |
+| `call`, `tail`, `arity` | `jrl:call`, `jrl:tail`, `jrl:arity` | |
+| `Float`, `String` | `jrl:Float`, `jrl:String` | |
+| `comment` | `rdfs:comment` | |
+| `jrl`, `var`, `rdf`, `rdfs`, `xsd` | prefixes | |
 
-An absent `jrl:graph` denotes the default graph. An IRI constant in that
-field denotes the named graph with that IRI. A variable in the graph field
-can bind to any graph label, including the default graph marker. Blank
-nodes from the input dataset can bind to variables. Blank nodes in rule
-descriptions can identify syntax nodes such as patterns and list cells.
+A document typically adds term definitions for its data, in an array after
+the published context:
 
-An IRI beginning with `https://eyereasoner.github.io/eyemind/jsonld-rules#var/`
-in a pattern field denotes a variable. Its suffix MUST match
-`[A-Za-z][A-Za-z0-9_]*`. The same suffix in one statement denotes the same
-variable in every pattern of that statement. Each statement has its own
-variable scope. Every variable in `then` MUST also occur in `where`.
+```json
+{
+  "@context": [
+    "https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld",
+    { "ex": "http://example.org/family#",
+      "parent": { "@id": "ex:parent", "@type": "@id" } }
+  ]
+}
+```
 
-Constants and repeated variables match by RDF term identity. Use explicit
-JSON-LD value objects to specify the lexical form of a typed literal, a
-language tag, or a string in a field coerced to `@id` by the context.
+A term with `"@type": "@id"` makes a string value an IRI, so a pattern
+such as `"parent": "var:y"` holds a variable. A JSON number or boolean
+under such a term stays a literal. A string literal under that term needs
+a value object, such as `{"@value": "Bob"}`.
+
+### 2.2 Programs and statements
+
+The default graph of a rule document MUST have exactly one subject with
+`rdf:type jrl:Program`. That subject MUST have exactly one `jrl:statements`
+value, the head of a nonempty RDF list. Its order is the order of the
+compiled program.
+
+Each statement has exactly one `rdf:type` and the fields for its type.
+`if` and `then` are graph patterns ([Section 3.1](#31-graph-patterns)).
+`and` is an ordered list of goals ([Section 3.4](#34-goals)).
+
+| Type | Fields | Meaning |
+| --- | --- | --- |
+| `Fact` | `then` | State ground triples and logical facts |
+| `Rule` | `if`, `and`, `then` | Derive the heads forward |
+| `BackwardRule` | `if`, `and`, `then` | Resolve calls to its one head from its premises |
+| `Query` | `if`, `and`, `then` | Project each eligible head from the matches of the premises |
+| `Contradiction` | `if`, `and` | Halt with the LS conclusion `'false'` when the premises succeed |
+| `Tabled` | `call`, `arity` | Table backward calls with that name and nonnegative integer arity |
+
+A statement other than a `Fact` or `Tabled` declaration MUST have a premise:
+a triple in `if` or a goal in `and`. A `BackwardRule` has exactly one head.
+Every RDF list cell MUST have exactly one `rdf:first` and one `rdf:rest`,
+and the chain MUST end at `rdf:nil` without revisiting a cell. Other
+properties can annotate a statement, for example `comment`.
+
+## 3. Patterns
+
+### 3.1 Graph patterns
+
+`if` and `then` have the `@graph` container, so their value is a JSON-LD
+graph: a node object or an array of node objects. Each becomes an anonymous
+named graph of the rule document, and the triples of those graphs are the
+statement's triple patterns. A field can hold several graphs; their triples
+together form the pattern.
+
+Within a pattern, JSON-LD keeps its ordinary meaning. `@id` gives the
+subject, `@type` an `rdf:type` triple, a nested node object a triple whose
+object is that node, `@reverse` a triple in the other direction, and `@list`
+the cells of an RDF list. Literals, language tags and datatypes are written
+as in data. A pattern matches the RDF terms of the dataset by identity, as
+the RDF reader represents them.
+
+```json
+"if": {
+  "@id": "var:x",
+  "ancestor": { "@id": "var:y", "parent": "var:z" }
+}
+```
+
+This `if` holds two triple patterns, `var:x ancestor var:y` and
+`var:y parent var:z`. The triples of `if` form a basic graph pattern: a
+set, which the processor matches in an order of its choosing. Answers do not
+depend on that order. To fix the order, for example in a backward rule that
+calls itself, write later patterns as graph goals in `and`
+([Section 3.4](#34-goals)).
+
+A named graph with an `@id` of its own, outside `if`, `then` and the graph
+goals, is no pattern: its triples land in a dataset graph shared by the
+whole document. It is an error.
+
+### 3.2 Variables and blank nodes
+
+An IRI `var:NAME` denotes a logical variable. `NAME` MUST match
+`[A-Za-z][A-Za-z0-9_]*` or be `_`. A name has statement scope, and each
+occurrence of `var:_` is a new anonymous variable. A variable can occupy any
+position of a triple pattern, including the predicate, written as a key
+such as `"var:p"`, and the type, written as `"@type": "var:class"`.
+
+A blank node in a premise is a variable local to the statement, as in a
+SPARQL basic graph pattern. A node object without `@id` gives one. A blank
+node in the `then` of a forward `Rule` is a fresh witness: each firing makes
+a new node, shared by every head of that firing, as a blank node in a SPARQL
+`CONSTRUCT` template does. A blank node MUST NOT appear in both the premises
+and the heads of a statement; a `var:` variable carries a binding from one
+to the other. The `then` of a `Query` or `BackwardRule` MUST NOT contain a
+blank node. In a `Fact`, a blank node is a constant.
+
+Every variable in `then` MUST occur in the premises, and a head MUST NOT
+contain `var:_`. A head variable must be ground before a head is produced.
+This also applies to a variable introduced by a call nested inside a
+disjunction, negation or collection. A `Fact` MUST be ground.
+
+### 3.3 Named graphs
+
+Within a pattern, a node object with `graph` places its triples in a
+dataset graph. The node's `@id` names the graph, with an IRI or a variable.
+`graph` has the `@graph` container, so its value is again a graph pattern.
+
+```json
+"if": { "@id": "var:g", "graph": { "@id": "var:s", "ex:name": "var:n" } }
+```
+
+Triples outside a `graph` node belong to the default graph. In a premise, a
+graph variable or blank node binds only to the name of a named graph, as in
+SPARQL's `GRAPH`. In a head, the bound name places the triple in that graph.
+`graph` nodes MUST NOT nest.
+
+### 3.4 Goals
+
+`and` lists goals that run after the triples of `if` have matched, in their
+listed order. A goal is one of these.
+
+- A graph object, `{"@graph": ...}`, matches its triples at that point of
+  the order.
+- A call, `{"call": NAME, "args": [...]}`, calls an LS predicate or control
+  ([Section 4.2](#42-controls-and-primitives)).
+- A `list` term is a conjunction of its items.
+
+A graph object passed as an argument of a call is a goal that holds when its
+pattern matches. Its blank nodes are local to it. `not` of a graph
+argument succeeds when the pattern has no match. In `findall`, every match
+contributes, including matches with equal templates from different blank
+nodes:
+
+```json
+{ "call": "not", "args": [{ "@graph": { "product": "var:p" } }] }
+```
+
+A call MUST NOT appear in `if`. In `then`, and in a `Fact`, a node object
+with `call` is a logical head instead of a triple pattern.
+
+### 3.5 Logical terms
+
+A node with `call` describes an LS call or compound. `call` is one
+`xsd:string` literal naming the predicate or functor. Its optional `args` is
+one RDF list of terms in argument order. An absent or empty argument list
+represents the atom of that name. Expressions such as `add` use the same
+form as calls such as `is`. The form constructs a term by name, including
+names that would be reserved words in JavaScript.
+
+A node with `list` describes an LS list. Its value is one RDF list of items,
+possibly empty. An optional `tail` gives the tail term of a nonempty list.
+A syntax node MUST NOT combine `call` and `list`, or refer to itself
+through its terms.
+
+In logical term positions an `xsd:string` is an LS atom, an IRI is an RDF
+IRI term, a `var:` IRI is a variable, and a canonical `xsd:integer` is an
+exact LS integer. A variable in `args` is written `{"@id": "var:x"}`, since
+a string there is an atom. Other RDF literals keep their RDF term
+representation, including booleans, language-tagged literals and decimal
+values. A value with `@type` `Float` denotes an LS binary64 number, with a
+decimal or exponent lexical form that MUST yield a finite value. `String`
+denotes an RDF `xsd:string` literal in a logical term position. These two
+types are syntax markers in logical terms; patterns use RDF constants with
+their actual datatypes.
+
+`.`, `rdf`, `result_rdf`, `skolem` and names beginning `srl_` or `jrl_` are
+reserved in calls, and properties in the `jrl:` namespace other than those
+of [Section 2.1](#21-the-context) are reserved in patterns. `Tabled` may
+name `rdf` at arity four to table the matching of triple patterns. The RDF
+functions of [Section 4.3](#43-rdf-functions) are provided by the compiler
+and cannot serve as heads or table declarations.
 
 ## 4. Evaluation
 
-A match of a `where` list is a single substitution under which every
-pattern is a quad in the working dataset. Each `then` pattern is
-instantiated separately under that substitution. An instantiated head is
-eligible when its subject is an IRI or blank node, its predicate is an
-IRI, and its graph is the default graph or has an IRI or blank node as
-its name. For example, a variable bound to a literal in the object of a
-premise can be copied into an object position in the head. If it is also
-used as the subject of another head pattern, that other quad is skipped.
+### 4.1 Rules and queries
 
-### 4.1 Rules
+Facts begin with the supplied data and the program's `Fact` statements.
+Rules match their premises using one substitution: first the triples of
+`if`, then the goals of `and` in order. Forward rules produce facts
+according to LS stratification and forward rounds. Backward rules answer
+when called. A tabled predicate works under the LS rules for recursion and
+tables.
 
-The working dataset starts with the supplied data. Rules repeatedly add
-their eligible instantiated heads until no new quads can be added. The
-result is the least dataset that contains the supplied quads and is closed
-under all rules. Rules can be recursive across statements and documents.
+In a triple head, an eligible subject is an IRI or blank node, a predicate
+is an IRI, an object is an RDF term, and a graph is the default graph, an
+IRI or a blank node. A head without witnesses is considered independently
+for each match. When a rule introduces witnesses, its heads are emitted as
+a group when all heads are eligible. Derived witnesses can participate in
+later matches.
 
-### 4.2 Queries
+A query runs against the program after the rules needed by its goals are
+available. It returns the union of its eligible projected heads. These
+triples and logical terms are answers only. Rules and other queries see the
+facts and rule conclusions, never the answers of a query.
 
-Queries match against the completed working dataset. Each query contributes
-its eligible instantiated heads to one answer dataset. These quads are
-answers only. Rules and other queries have access to the working dataset
-through their `where` patterns.
+### 4.2 Controls and primitives
+
+Any ordinary LS goal can be written using the term forms of
+[Section 3.5](#35-logical-terms). `or` takes two goals, and either can
+itself be a `list` of goals or a graph object. `not` tests failure of a
+ground goal, with anonymous variables and the blank nodes of a graph
+argument permitted. `once` chooses a first answer. `findall` and
+`findall_sorted` collect the instances of a template from a goal into a
+list, preserving repeats. Primitive calls such as `is`, `gt`, `identical`
+and `regex_match` retain their LS argument and binding requirements.
+[LS controls and primitives](https://eyereasoner.github.io/eyemind/LS-SPEC#4-goals-and-primitives)
+
+### 4.3 RDF functions
+
+The RDF functions use the same LS implementations as SPARQL RL for their
+operations on RDF terms. Thus decimal addition, subtraction and
+multiplication are exact. Division uses the SPARQL arithmetic rules.
+Operands can be RDF terms matched by a pattern or passed as typed values in
+the argument list.
+
+| Function | Arguments | Result |
+| --- | --- | --- |
+| `rdf_add`, `rdf_sub`, `rdf_mul`, `rdf_div` | Left, right, result | Numeric value as an RDF term |
+| `rdf_equal` | Left, right, truth | Atom `'true'` or `'false'` for comparable RDF values |
+| `rdf_order` | Left, right, order | Atom `'<'`, `'='` or `'>'` for ordered RDF values |
+| `rdf_count`, `rdf_count_distinct` | List, result | Number of items or of distinct terms |
+| `rdf_sum` | List, result | Numeric sum, with integer zero for an empty list |
+| `rdf_min`, `rdf_max` | List, result | Least or greatest item in RDF result order, with no answer for an empty list |
+
+The collection goal decides which values contribute. Collecting over a
+graph argument whose record is a blank node keeps one value per record,
+so equal values from different records all count. Selecting distinct terms
+is an explicit aggregate operation.
 
 ## 5. Compilation and Proofs
 
-In eyemind, RDF input quads become `rdf(S, P, O, G)` facts. IRIs use
-`iri(Iri)`, input blank nodes use `bnode(Scope, Label)`, and absent graph
-labels use the atom `'default_graph'`. Canonical `xsd:integer` values use
-LS integers. Other typed and language-tagged literals use `literal/2`.
+RDF input quads become `rdf(S, P, O, G)` facts. IRIs use `iri(Iri)`, input
+blank nodes use `bnode(Scope, Label)`, and absent graph labels use the atom
+`'default_graph'`. Canonical `xsd:integer` values use LS integers. Other
+typed and language-tagged literals use `literal/2`.
 
-After the facts, rule files compile in input order. For each file, list
-order determines statement order, premise order and head order. A
-`jrl:Rule` generates an `implies` clause for each head. A `jrl:Query`
-generates an `implied_by` clause for each head with the predicate
-`result_rdf/4`. Both use `rdf/4` premises followed by the head's position
-checks where a variable is projected into the subject, predicate or graph
-position. If a program contains any query, a final
-`query(result_rdf(S, P, O, G))` asks for the projected results.
+Rule files compile in input order after the companion facts. The statement
+list governs the order of clauses, and `and` the order of goals. A triple
+pattern compiles to an `rdf/4` goal or head; `var:x` becomes the LS variable
+`V_x`, and a blank node a variable numbered within its statement: `B_1`,
+`B_2`, ... in a premise and `W_1`, `W_2`, ... as a witness. A `Rule` generates an `implies` clause per head, or one multi-head
+clause if it introduces witnesses. `BackwardRule` generates `implied_by`.
+`Query` generates an `implied_by` clause per head for `result_rdf/4` or
+`jrl_result/1`. Final `query` statements report the projections from those
+predicates. A graph argument of a call compiles to a backward predicate
+`jrl_patternN` over its variables, so a collection rests on that call's
+table. Generated clauses check groundness, and the RDF position of a head
+variable that no premise triple binds in a position of the same kind. The
+compiler emits supporting clauses for the RDF functions the program uses.
 
 Proofs cite clauses of the compiled LS program. The LS checker verifies
 them against that program, including the queries and the rule firings
@@ -146,18 +343,78 @@ or the associated compiled LS source.
 
 ## 6. Conclusions
 
-If the program contains a query, the result consists of exactly the quads
-in the answer dataset. Otherwise, it consists of the quads added by rules.
-Both forms use set semantics. RDF serialization order has no effect on a
-conclusion. eyemind writes expanded JSON-LD by default, and `--all` adds the
-given data to the serialized result.
+If the program contains a query, the result consists of exactly its
+projected triples and logical answers. Otherwise, it consists of the facts
+added by rules. Both forms use set semantics. RDF serialization order has
+no effect on a conclusion. eyemind defaults to expanded JSON-LD. To carry
+a logical answer in an RDF format, it writes a blank node typed as
+`jrl:Answer` with one `jrl:term` value containing the canonical LS data term
+as a string. `--to eyemind` writes the LS conclusions directly, and `--all`
+includes the given facts when writing RDF. An RDF format's own limits
+still apply, for example to triple terms in JSON-LD.
 
-## Appendix A. Example
+## Appendix A. Examples
 
-The Socrates rule joins a person's `rdf:type` with an `rdfs:subClassOf` link
-and produces one new type, `Mortal`, from the supplied data. The family
-program adds recursive rules and a query whose output uses a different
-predicate from the ancestry rules it reads.
-[Socrates rule](https://github.com/eyereasoner/eyemind/blob/main/examples/socrates-jrl.jrl) ·
-[Socrates data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/socrates-jrl.jsonld) ·
-[Family ancestry](https://eyereasoner.github.io/eyemind/examples/deck/family-jrl)
+The Socrates rule joins a person's `@type` with an `rdfs:subClassOf` link
+and derives that Socrates is mortal:
+
+```json
+{
+  "@context": [
+    "https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld",
+    { "subClassOf": { "@id": "rdfs:subClassOf", "@type": "@id" } }
+  ],
+  "@type": "Program",
+  "statements": [
+    {
+      "@type": "Rule",
+      "if": [
+        { "@id": "var:person", "@type": "var:class" },
+        { "@id": "var:class", "subClassOf": "var:super" }
+      ],
+      "then": { "@id": "var:person", "@type": "var:super" }
+    }
+  ]
+}
+```
+
+Four other programs can be run beside examples in other formats.
+
+| JRL | Original | Comparison |
+| --- | --- | --- |
+| [Ancestry on demand](https://eyereasoner.github.io/eyemind/examples/deck/family-recursion-jrl) | [Notation3](https://eyereasoner.github.io/eyemind/examples/deck/family-recursion-n3) | Three ancestry triples |
+| [Stock across locations](https://eyereasoner.github.io/eyemind/examples/deck/inventory-jrl) | [SPARQL RL](https://eyereasoner.github.io/eyemind/examples/deck/inventory-srl) | Input and inferred RDF with `--all` |
+| [One invoice per order](https://eyereasoner.github.io/eyemind/examples/deck/orders-jrl) | [SPARQL RL](https://eyereasoner.github.io/eyemind/examples/deck/orders-srl) | Input and inferred RDF up to blank node labels with `--all` |
+| [Train network from Amsterdam](https://eyereasoner.github.io/eyemind/examples/deck/train-network-jrl) | [Logical English](https://eyereasoner.github.io/eyemind/examples/deck/train-network-en-le) | Same reachable and unreachable cities |
+
+## Appendix B. Design notes
+
+This appendix is informative.
+
+**Patterns are graphs.** Gregg Kellogg, an editor of JSON-LD, observed that
+anonymous JSON-LD named graphs "are already very much like formulae" in
+Notation3. He sketched rules as a graph of premises beside a graph of
+conclusions, written with `@container: @graph`
+([public-n3-dev, March 2019](https://lists.w3.org/Archives/Public/public-n3-dev/2019Mar/0002.html);
+[September 2020](https://lists.w3.org/Archives/Public/public-n3-dev/2020Sep/0001.html)).
+JRL follows that design: a pattern reuses the data's own context, nesting,
+`@type`, `@reverse` and `@list`, and so reads like the data it matches.
+
+**Variables are IRIs.** Those sketches wrote variables as `?x`. A standard
+JSON-LD processor resolves `"?x"` against the document base, and drops it
+as a key, so the variable would be lost. A `var:` compact IRI survives every
+JSON-LD algorithm in every position, keys and `@type` included. Blank nodes
+keep their RDF meaning: existential in a premise, new in a head.
+
+**Order where it matters.** A graph is a set, which suits a basic graph
+pattern. Negation, collection, arithmetic and recursion need an order, so
+they live in the `and` list, beside graph goals that join at a chosen point.
+
+**Rules are a program, not a graph of `log:implies`.** A `Program` names its
+statements in a list, so a document that holds both rules and data keeps
+them apart. Ordinary `.jsonld` input stays data even when it mentions this
+vocabulary, and a rule document is never mistaken for facts.
+
+**The extension.** `.jrl` states a document's role, as `.rq` does for a
+SPARQL query and `.srl` for SPARQL RL. The content stays plain JSON-LD:
+editors can treat `.jrl` as JSON, and any JSON-LD processor can expand it.

@@ -6,7 +6,7 @@ recently updated guides come first.*
 ## Guides
 
 - [Writing JSON-LD Rules](jsonld-rules.md) · updated 9 December 2026 ·
-  derive a new type for Socrates, follow recursive ancestry, and check the RDF answers.
+  write rules as JSON-LD graphs that read like the data they match, derive a new type for Socrates, make new nodes, write tabled rules and aggregates, and compare the answers with N3, SRL and Logical English.
 - [Standards and formats](standards.md) · updated 9 December 2026 ·
   RDF in every syntax, JSON-LD Rules, SPARQL, SHACL, the profiles and canonical RDF.
 - [Running eyemind from the command line](command-line.md) · updated 9 December 2026 ·

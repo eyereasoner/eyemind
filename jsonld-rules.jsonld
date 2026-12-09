@@ -1,0 +1,52 @@
+{
+  "@context": {
+    "@version": 1.1,
+    "@protected": true,
+    "jrl": "https://eyereasoner.github.io/eyemind/jsonld-rules#",
+    "var": "https://eyereasoner.github.io/eyemind/jsonld-rules#var/",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "Program": "jrl:Program",
+    "Fact": "jrl:Fact",
+    "Rule": "jrl:Rule",
+    "BackwardRule": "jrl:BackwardRule",
+    "Query": "jrl:Query",
+    "Contradiction": "jrl:Contradiction",
+    "Tabled": "jrl:Tabled",
+    "Float": "jrl:Float",
+    "String": "jrl:String",
+    "statements": {
+      "@id": "jrl:statements",
+      "@container": "@list"
+    },
+    "if": {
+      "@id": "jrl:if",
+      "@container": "@graph"
+    },
+    "and": {
+      "@id": "jrl:and",
+      "@container": "@list"
+    },
+    "then": {
+      "@id": "jrl:then",
+      "@container": "@graph"
+    },
+    "graph": {
+      "@id": "jrl:graph",
+      "@container": "@graph"
+    },
+    "call": "jrl:call",
+    "args": {
+      "@id": "jrl:args",
+      "@container": "@list"
+    },
+    "list": {
+      "@id": "jrl:list",
+      "@container": "@list"
+    },
+    "tail": "jrl:tail",
+    "arity": "jrl:arity",
+    "comment": "rdfs:comment"
+  }
+}

@@ -14,6 +14,26 @@
     "files": ["family-jrl.jrl", "data/family-jrl.jsonld"]
   },
   {
+    "name": "family-recursion-jrl",
+    "description": "Backward rules over JSON-LD graph patterns return Ann's three descendants, matching the Notation3 query",
+    "files": ["family-recursion-jrl.jrl"]
+  },
+  {
+    "name": "inventory-jrl",
+    "description": "Collections over graph patterns reproduce the SRL totals, distinct location counts and quantity bounds",
+    "files": ["inventory-jrl.jrl", "data/inventory-jrl.ttl"]
+  },
+  {
+    "name": "orders-jrl",
+    "description": "A node object without @id gives each of two identical orders its own invoice, as in the SRL rule",
+    "files": ["orders-jrl.jrl", "data/orders-jrl.ttl"]
+  },
+  {
+    "name": "train-network-jrl",
+    "description": "Tabled recursion and negation reproduce the Logical English answers for the Amsterdam railway network",
+    "files": ["train-network-jrl.jrl"]
+  },
+  {
     "name": "deep-taxonomy-10",
     "description": "A ten-level subclass chain with branches that lead nowhere"
   },

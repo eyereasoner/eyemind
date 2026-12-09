@@ -1,0 +1,16 @@
+[
+  {
+    "@id": "http://example.org/family#ann",
+    "http://example.org/family#ancestor": [
+      {
+        "@id": "http://example.org/family#bob"
+      },
+      {
+        "@id": "http://example.org/family#cat"
+      },
+      {
+        "@id": "http://example.org/family#dan"
+      }
+    ]
+  }
+]

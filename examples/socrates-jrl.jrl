@@ -1,27 +1,21 @@
 {
-  "@context": {
-    "jrl": "https://eyereasoner.github.io/eyemind/jsonld-rules#",
-    "var": "https://eyereasoner.github.io/eyemind/jsonld-rules#var/",
-    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
-    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
-    "statements": { "@id": "jrl:statements", "@container": "@list" },
-    "where": { "@id": "jrl:where", "@container": "@list" },
-    "then": { "@id": "jrl:then", "@container": "@list" },
-    "s": { "@id": "jrl:subject", "@type": "@id" },
-    "p": { "@id": "jrl:predicate", "@type": "@id" },
-    "o": { "@id": "jrl:object", "@type": "@id" }
-  },
-  "@type": "jrl:Program",
-  "rdfs:comment": "Socrates is human and humans are mortal. One JSON-LD rule follows rdf:type and rdfs:subClassOf from RDF Schema (W3C) to conclude that Socrates is mortal.",
+  "@context": [
+    "https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld",
+    {
+      "subClassOf": { "@id": "rdfs:subClassOf", "@type": "@id" }
+    }
+  ],
+  "@type": "Program",
+  "comment": "Socrates is human and humans are mortal. One JSON-LD rule follows rdf:type and rdfs:subClassOf from RDF Schema (W3C) to conclude that Socrates is mortal. Its if and then are JSON-LD graphs written like the data they match.",
 
   "statements": [
     {
-      "@type": "jrl:Rule",
-      "where": [
-        { "s": "var:person", "p": "rdf:type", "o": "var:class" },
-        { "s": "var:class", "p": "rdfs:subClassOf", "o": "var:super" }
+      "@type": "Rule",
+      "if": [
+        { "@id": "var:person", "@type": "var:class" },
+        { "@id": "var:class", "subClassOf": "var:super" }
       ],
-      "then": [{ "s": "var:person", "p": "rdf:type", "o": "var:super" }]
+      "then": { "@id": "var:person", "@type": "var:super" }
     }
   ]
 }

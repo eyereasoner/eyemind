@@ -1,0 +1,26 @@
+{
+  "@context": [
+    "https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld",
+    {
+      "ex": "http://example.org/orders#",
+      "customer": { "@id": "ex:customer", "@type": "@id" },
+      "amount": { "@id": "ex:amount", "@type": "@id" },
+      "invoice": { "@id": "ex:invoice", "@type": "@id" },
+      "billedTo": { "@id": "ex:billedTo", "@type": "@id" },
+      "total": { "@id": "ex:total", "@type": "@id" }
+    }
+  ],
+  "@type": "Program",
+  "comment": "Alice places two orders of the same amount. The invoice in then is a node object without an @id, so each firing makes a new blank node for it, as a blank node in the orders-srl rule and SPARQL CONSTRUCT templates (W3C) does.",
+
+  "statements": [
+    {
+      "@type": "Rule",
+      "if": { "@id": "var:order", "customer": "var:customer", "amount": "var:amount" },
+      "then": {
+        "@id": "var:order",
+        "invoice": { "billedTo": "var:customer", "total": "var:amount" }
+      }
+    }
+  ]
+}

@@ -82,8 +82,10 @@ goals, and keep error messages specific and user-facing text direct.
     `rdf-xml.js` reads RDF/XML, and RDF/XML message logs, from the XML tree
     of `parseXml` in `xml.js`, and writes RDF/XML; `jsonld.js` deserializes
     JSON-LD 1.2 to RDF and serializes RDF as JSON-LD; `jsonld-rules.js`
-    compiles `.jrl` rules and queries over RDF quads to LS, as described in
-    `JRL-SPEC.md`; `jelly.js` reads and
+    compiles `.jrl` facts, rules and queries, whose patterns are JSON-LD graphs and whose ordered goals
+    call logical relations, to LS, as described in `JRL-SPEC.md`; it holds the published context that
+    `jsonld-rules.jsonld` repeats for Pages, and `jsonld-rules.html` sends the `jrl:` namespace to the
+    specification; `jelly.js` reads and
     writes Jelly, with its own Protocol Buffers wire format, and reads its
     files as one character per byte. `rdfc.js` canonicalizes RDF datasets with
     RDFC-1.0, and `entailment.js` decides simple, RDF and RDFS entailment between

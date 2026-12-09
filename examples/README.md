@@ -102,12 +102,14 @@ links to every version's deck.
 - [N3 scoped negation](https://eyereasoner.github.io/eyemind/examples/deck/scoped-negation-n3) (Notation3) — Notation3 scoped negation waits for a derived order hold
 - [Network latency agreement](https://eyereasoner.github.io/eyemind/examples/deck/network-sla-pl) (Prolog) — A tabled list recursion totals a path's link delays and finds its 47 ms latency below a strict 50 ms limit
 - [One invoice per order](https://eyereasoner.github.io/eyemind/examples/deck/orders-srl) (SPARQL 1.2 RL) — Each order gets its own invoice with a customer and total
+- [One invoice per order](https://eyereasoner.github.io/eyemind/examples/deck/orders-jrl) (JSON-LD Rules) — A node object without @id gives each of two identical orders its own invoice, as in the SRL rule
 - [Responding to vulnerabilities in a software bill of materials](https://eyereasoner.github.io/eyemind/examples/deck/sbom-vulnerability-response-pl) (Prolog) — Unwaived vulnerabilities on its dependency paths block a deployment, and the cheapest upgrade plan that fixes them is a platform rollup at cost 4
 - [Restoring checkout after an outage](https://eyereasoner.github.io/eyemind/examples/deck/service-outage-recovery) (Logic Script) — Least-cost repairs that restore checkout through redundant providers and a dependency cycle
 - [Shipping without a hold](https://eyereasoner.github.io/eyemind/examples/deck/closed-world-n3) (Notation3) — Paid orders ship when no hold is on record
 - [Spacecraft battery diagnosis](https://eyereasoner.github.io/eyemind/examples/deck/spacecraft-battery-diagnosis-pl) (Prolog) — Battery telemetry over its limits combines into a thermal runaway precursor and, with a redundant sensor, an isolate-and-cool recommendation
 - [State transitions](https://eyereasoner.github.io/eyemind/examples/deck/state-transitions) (Logic Script) — Account balances from an ordered event log
 - [Stock across locations](https://eyereasoner.github.io/eyemind/examples/deck/inventory-srl) (SPARQL 1.2 RL) — Grouped stock records yield location counts, totals, minimums and maximums
+- [Stock across locations](https://eyereasoner.github.io/eyemind/examples/deck/inventory-jrl) (JSON-LD Rules) — Collections over graph patterns reproduce the SRL totals, distinct location counts and quantity bounds
 - [The critical path of a release](https://eyereasoner.github.io/eyemind/examples/deck/critical-path-pl) (Prolog) — Tabled recursion over task dependencies finds a 23-day release schedule and its seven critical tasks
 - [Three out of five](https://eyereasoner.github.io/eyemind/examples/deck/three-out-of-five-en-le) (Logical English) — A checklist qualifies submissions that meet at least three of its five criteria and ignores extra criteria in the record
 - [When should the battery charge?](https://eyereasoner.github.io/eyemind/examples/deck/battery-dispatch) (Logic Script) — Cheapest four-slot battery schedule under energy and power limits
@@ -170,6 +172,7 @@ links to every version's deck.
 - [The cheapest listed routes](https://eyereasoner.github.io/eyemind/examples/deck/dijkstra-srl) (SPARQL 1.2 RL) — Listed candidate routes receive total costs and the cheapest alternatives survive stratified negation
 - [Tower of Hanoi](https://eyereasoner.github.io/eyemind/examples/deck/hanoi) (Logic Script) — Recursive construction of a disk-move sequence
 - [Train network](https://eyereasoner.github.io/eyemind/examples/deck/train-network) (Logic Script) — Cities reached by trains around cycles, through a tabled left-recursive rule
+- [Train network from Amsterdam](https://eyereasoner.github.io/eyemind/examples/deck/train-network-jrl) (JSON-LD Rules) — Tabled recursion and negation reproduce the Logical English answers for the Amsterdam railway network
 - [Weighted interval scheduling](https://eyereasoner.github.io/eyemind/examples/deck/weighted-interval-scheduling-pl) (Prolog) — Tabled dynamic programming chooses intervals 1, 4 and 8, the nonoverlapping schedule of greatest total value 13
 - [Who Killed Aunt Agatha?](https://eyereasoner.github.io/eyemind/examples/deck/aunt-agatha) (Logic Script) — Who killed Aunt Agatha? A conclusion entailed by holding in every model of the premises
 - [Who plays the flute?](https://eyereasoner.github.io/eyemind/examples/deck/flute-puzzle-pl) (Prolog) — Generating distinct assignments of occupations and instruments and testing them against the clues shows that Sandy plays the flute
@@ -250,6 +253,7 @@ links to every version's deck.
 - [Ancestry by forward closure](https://eyereasoner.github.io/eyemind/examples/deck/family-srl) (SPARQL 1.2 RL) — Recursive forward ancestry over a three-generation family tree
 - [Ancestry in JSON-LD](https://eyereasoner.github.io/eyemind/examples/deck/family-jrl) (JSON-LD Rules) — Recursive ancestry over JSON-LD data, with a query that projects Alice's descendants
 - [Ancestry on demand](https://eyereasoner.github.io/eyemind/examples/deck/family-recursion-n3) (Notation3) — Recursive backward ancestry selected by a query
+- [Ancestry on demand](https://eyereasoner.github.io/eyemind/examples/deck/family-recursion-jrl) (JSON-LD Rules) — Backward rules over JSON-LD graph patterns return Ann's three descendants, matching the Notation3 query
 - [Completing route distances](https://eyereasoner.github.io/eyemind/examples/deck/distances-srl) (SPARQL 1.2 RL) — Missing kilometre distances are converted from miles without replacing base data
 - [Counting airports with scheduled service](https://eyereasoner.github.io/eyemind/examples/deck/scheduled-airports-rq) (SPARQL 1.2) — California airports with scheduled service are counted by size in a public OurAirports dataset of more than 100,000 triples
 - [Cousins across family branches](https://eyereasoner.github.io/eyemind/examples/deck/family-cousins-srl) (SPARQL 1.2 RL) — Bounded generations and inherited branch labels identify cousins across a family tree

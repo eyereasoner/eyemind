@@ -1,0 +1,39 @@
+{
+  "@context": [
+    "https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld",
+    {
+      "ex": "http://example.org/family#",
+      "parent": { "@id": "ex:parent", "@type": "@id" },
+      "ancestor": { "@id": "ex:ancestor", "@type": "@id" }
+    }
+  ],
+  "@type": "Program",
+  "comment": "Ann is Bob's parent, Bob is Cat's parent, and Cat is Dan's parent. Backward rules give Ann the same three descendants as family-recursion-n3's Notation3 query. The recursive rule lists its second pattern in and, which keeps the order in which the patterns are matched.",
+
+  "statements": [
+    {
+      "@type": "Fact",
+      "then": [
+        { "@id": "ex:ann", "parent": "ex:bob" },
+        { "@id": "ex:bob", "parent": "ex:cat" },
+        { "@id": "ex:cat", "parent": "ex:dan" }
+      ]
+    },
+    {
+      "@type": "BackwardRule",
+      "if": { "@id": "var:x", "parent": "var:y" },
+      "then": { "@id": "var:x", "ancestor": "var:y" }
+    },
+    {
+      "@type": "BackwardRule",
+      "if": { "@id": "var:x", "parent": "var:y" },
+      "and": [{ "@graph": { "@id": "var:y", "ancestor": "var:z" } }],
+      "then": { "@id": "var:x", "ancestor": "var:z" }
+    },
+    {
+      "@type": "Query",
+      "if": { "@id": "ex:ann", "ancestor": "var:who" },
+      "then": { "@id": "ex:ann", "ancestor": "var:who" }
+    }
+  ]
+}

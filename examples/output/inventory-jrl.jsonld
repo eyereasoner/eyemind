@@ -1,0 +1,56 @@
+[
+  {
+    "@id": "http://example.org/inventory#bolt",
+    "http://example.org/inventory#largest": [
+      {
+        "@value": "120",
+        "@type": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+    ],
+    "http://example.org/inventory#locations": [
+      {
+        "@value": "2",
+        "@type": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+    ],
+    "http://example.org/inventory#smallest": [
+      {
+        "@value": "80",
+        "@type": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+    ],
+    "http://example.org/inventory#total": [
+      {
+        "@value": "200",
+        "@type": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/inventory#nut",
+    "http://example.org/inventory#largest": [
+      {
+        "@value": "500",
+        "@type": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+    ],
+    "http://example.org/inventory#locations": [
+      {
+        "@value": "1",
+        "@type": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+    ],
+    "http://example.org/inventory#smallest": [
+      {
+        "@value": "500",
+        "@type": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+    ],
+    "http://example.org/inventory#total": [
+      {
+        "@value": "500",
+        "@type": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+    ]
+  }
+]

@@ -3,8 +3,9 @@
 *Updated 9 December 2026*
 
 Socrates is human, and humans are mortal. Two JSON-LD facts and a rule are
-enough for eyemind to derive that Socrates is mortal. The same rule works
-for any person and subclass in the data.
+enough for eyemind to derive that Socrates is mortal. The rule is written
+like the data: its premises and its conclusion are JSON-LD node objects,
+with variables where the data has names.
 [Socrates in the playground](https://eyereasoner.github.io/eyemind/playground/#example=socrates-jrl)
 
 ![Quill sets out two RDF facts. Mind joins them on Human and concludes that Socrates is Mortal.](../assets/guides/jsonld-rules/01-socrates.svg)
@@ -30,41 +31,34 @@ The second says that `Human` is a subclass of `Mortal`.
 }
 ```
 
-Save this rule as `socrates.jrl`. The context gives short names to the
-rule vocabulary, graph pattern fields and variables. The three list
-properties preserve the order of statements, premises and conclusions.
+Save this rule as `socrates.jrl`. The first context gives the rule
+vocabulary: `Program`, `Rule`, `if`, `then` and the `var:` prefix. eyemind
+has it built in, so the rule also runs offline. The second context is the
+data's own definition of `subClassOf`.
 
 ```json
 {
-  "@context": {
-    "jrl": "https://eyereasoner.github.io/eyemind/jsonld-rules#",
-    "var": "https://eyereasoner.github.io/eyemind/jsonld-rules#var/",
-    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
-    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
-    "statements": { "@id": "jrl:statements", "@container": "@list" },
-    "where": { "@id": "jrl:where", "@container": "@list" },
-    "then": { "@id": "jrl:then", "@container": "@list" },
-    "s": { "@id": "jrl:subject", "@type": "@id" },
-    "p": { "@id": "jrl:predicate", "@type": "@id" },
-    "o": { "@id": "jrl:object", "@type": "@id" }
-  },
-  "@type": "jrl:Program",
+  "@context": [
+    "https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld",
+    { "subClassOf": { "@id": "rdfs:subClassOf", "@type": "@id" } }
+  ],
+  "@type": "Program",
   "statements": [
     {
-      "@type": "jrl:Rule",
-      "where": [
-        { "s": "var:person", "p": "rdf:type", "o": "var:class" },
-        { "s": "var:class", "p": "rdfs:subClassOf", "o": "var:super" }
+      "@type": "Rule",
+      "if": [
+        { "@id": "var:person", "@type": "var:class" },
+        { "@id": "var:class", "subClassOf": "var:super" }
       ],
-      "then": [{ "s": "var:person", "p": "rdf:type", "o": "var:super" }]
+      "then": { "@id": "var:person", "@type": "var:super" }
     }
   ]
 }
 ```
 
-The first pattern binds `var:class` to `Human`, and the second uses that
-same binding to find `Mortal`. The head uses `var:person` and `var:super`
-to produce the new type. Both were bound in `where`.
+The `if` graph binds `var:class` to `Human` and then finds `Mortal` through
+the same binding. The `then` graph uses `var:person` and `var:super` to
+state the new type. Both were bound in `if`.
 
 ```sh
 eyemind socrates.jrl socrates.jsonld
@@ -85,50 +79,155 @@ Add `--all` to write the given facts alongside the conclusion. You can
 replace `socrates.jsonld` with equivalent Turtle data and run the same rule.
 [Socrates example and saved artifacts](https://eyereasoner.github.io/eyemind/examples/deck/socrates-jrl)
 
-## Follow a chain and ask for part of it
+## Write patterns as you write data
 
-In the family example, one rule makes every parent an ancestor. A second
-extends an ancestor link by one more parent link. Given Alice → Bob and
-Bob → Carol, the rules infer Alice → Carol. To see the recursive rule in
-isolation, start with the example and remove the first rule. The second
-rule then has no ancestor facts to extend, and the query returns `[]`.
+`if` and `then` take JSON-LD graphs, so everything JSON-LD offers for data
+works in a pattern. A nested node object joins two triples on a shared
+node. This rule extends an ancestor link by one more parent link:
+
+```json
+{
+  "@type": "Rule",
+  "if": { "@id": "var:x", "ancestor": { "@id": "var:y", "parent": "var:z" } },
+  "then": { "@id": "var:x", "ancestor": "var:z" }
+}
+```
+
+Given Alice → Bob and Bob → Carol, a first rule makes every parent an
+ancestor, and this one infers Alice → Carol. The family example declares
+`parent` and `ancestor` with `"@type": "@id"`, as its data does. A string
+such as `"var:z"` is then an IRI, and so a variable.
 [Family ancestry in the playground](https://eyereasoner.github.io/eyemind/playground/#example=family-jrl)
 
 ![Mind follows the parent links from Alice through Bob to Carol. Checker traces the inferred ancestor link back to both parent facts.](../assets/guides/jsonld-rules/02-ancestry.svg)
 
 <p aria-hidden="true"><em>Mind follows the parent links from Alice through Bob to Carol. Checker traces the inferred ancestor link back to both parent facts.</em></p>
 
-The query uses the ancestry rules' conclusions and projects the two quads
-it wants to return. This object in the family example's `statements` list
-asks for Alice's descendants.
+A query projects what it finds without adding it to the facts. This
+statement asks for Alice's descendants:
 
 ```json
 {
-  "@type": "jrl:Query",
-  "where": [{ "s": "ex:alice", "p": "ex:ancestor", "o": "var:y" }],
-  "then": [{ "s": "ex:alice", "p": "ex:descendant", "o": "var:y" }]
+  "@type": "Query",
+  "if": { "@id": "ex:alice", "ancestor": "var:y" },
+  "then": { "@id": "ex:alice", "descendant": "var:y" }
 }
 ```
 
-The projected `ex:descendant` quads go to the output dataset. The rules
-continue to work with parent and ancestor quads. Remove the query to see
-all three inferred `ex:ancestor` quads.
+The projected `ex:descendant` triples go to the output dataset. The rules
+continue to work with parent and ancestor triples. Remove the query to see
+all three inferred `ex:ancestor` triples.
 [Family rules and their answers](https://eyereasoner.github.io/eyemind/examples/deck/family-jrl)
 
-## Work with literals and named graphs
+More of JSON-LD carries over. `@reverse` matches a triple in the other
+direction: `{"@id": "var:child", "@reverse": {"parent": "var:p"}}` finds a
+parent of `var:child`. `@list` matches the cells of an RDF list. A value
+object such as `{"@value": "chat", "@language": "fr"}` matches the French
+literal `"chat"@fr`. A variable can even stand in a key, as in
+`"var:p": "var:o"`.
 
-The context above treats a string in `s`, `p` or `o` as an IRI. An object
-written as `{"@value": "chat", "@language": "fr"}` matches the French
-literal `"chat"@fr`. Use a value object with `@type` when a datatype
-matters.
+## New nodes and named graphs
 
-By default a pattern reads or writes the default graph. To place it in a
-named graph, add a graph alias to the context such as
-`"g": {"@id": "jrl:graph", "@type": "@id"}`. Then use an IRI such as
-`"g": "ex:catalog"` in the pattern. A graph variable such as
-`"g": "var:graph"` binds to the matching graph, so a `then` pattern can
-write into the same graph. `--to trig` displays graph names in a compact
-text format. [JSON-LD Rules specification](https://eyereasoner.github.io/eyemind/JRL-SPEC)
+A node object without `@id` in a forward rule's `then` is a new blank node
+for each firing. The orders example gives every order its own invoice:
+
+```json
+{
+  "@type": "Rule",
+  "if": { "@id": "var:order", "customer": "var:customer", "amount": "var:amount" },
+  "then": {
+    "@id": "var:order",
+    "invoice": { "billedTo": "var:customer", "total": "var:amount" }
+  }
+}
+```
+
+Two orders by Alice for 25 get two invoices, not one shared invoice.
+SPARQL `CONSTRUCT` treats a blank node in its template the same way. In
+`if`, a node object without `@id` is a variable that is not projected,
+again as in SPARQL. [One invoice per order](https://eyereasoner.github.io/eyemind/examples/deck/orders-jrl)
+
+`graph` places a pattern in a named graph. Its `@id` names the graph, with
+an IRI or a variable:
+
+```json
+"if": { "@id": "var:g", "graph": { "@id": "var:s", "ex:name": "var:n" } }
+```
+
+As with SPARQL's `GRAPH`, a variable here matches only named graphs. Use
+the same `graph` node in `then` to write into the matched graph, and
+`--to trig` to see the graph names.
+[Named graphs](https://eyereasoner.github.io/eyemind/JRL-SPEC#33-named-graphs)
+
+## Goals in order
+
+A graph is a set: eyemind decides in which order it matches the triples of
+`if`. Negation, collection, arithmetic and recursion need an order, so they
+go in the `and` list, which runs after `if` in the order written. A call
+names a predicate and gives an ordered `args` list. Strings in `args` are
+logical atoms, so a variable there is written `{"@id": "var:city"}`.
+
+```json
+{
+  "call": "not",
+  "args": [
+    { "call": "reaches", "args": ["Amsterdam", { "@id": "var:city" }] }
+  ]
+}
+```
+
+The train program binds `var:city` to a known city before using this call.
+It declares `reaches` as `Tabled`, so a recursive call can reuse answers
+while following cycles. Queries with call heads return `jrl:Answer` nodes
+whose `jrl:term` values carry the canonical Logic Script terms. A single
+program can return both kinds of result. `--to eyemind` displays the
+underlying logical conclusions.
+[Train network from Amsterdam](https://eyereasoner.github.io/eyemind/examples/deck/train-network-jrl)
+
+A graph object can be a goal too. In `and`, `{"@graph": ...}` matches its
+triples at that point. Passed to `not`, it succeeds when the pattern has no
+match. Passed to `findall`, it collects one entry per match. The inventory
+example sums the quantity of every stock record, even when two records hold
+the same quantity:
+
+```json
+{ "call": "findall_sorted", "args": [
+  { "@id": "var:amount" },
+  { "@graph": { "product": "var:product", "quantity": "var:amount" } },
+  { "@id": "var:amounts" }
+] }
+```
+
+The stock record has no `@id`, so each record is its own match. `rdf_sum`
+then adds the list exactly, and `rdf_count_distinct` counts distinct
+values. Use `is` with expressions such as `add` for Logic Script
+arithmetic, or `rdf_add` with RDF numeric values.
+[Stock across locations](https://eyereasoner.github.io/eyemind/examples/deck/inventory-jrl) ·
+[Controls and RDF functions](https://eyereasoner.github.io/eyemind/JRL-SPEC#42-controls-and-primitives)
+
+## Compare the same program in two formats
+
+These ports use the same facts and questions as the examples they link to.
+The RDF comparisons treat the results as datasets, and the train comparison
+compares the two sets of city answers.
+
+| JRL | Original | What to compare |
+| --- | --- | --- |
+| [Ancestry on demand](https://eyereasoner.github.io/eyemind/examples/deck/family-recursion-jrl) | [Notation3](https://eyereasoner.github.io/eyemind/examples/deck/family-recursion-n3) | Ann is an ancestor of Bob, Cat and Dan. |
+| [Stock across locations](https://eyereasoner.github.io/eyemind/examples/deck/inventory-jrl) | [SPARQL RL](https://eyereasoner.github.io/eyemind/examples/deck/inventory-srl) | The same counts, totals, minima and maxima. |
+| [One invoice per order](https://eyereasoner.github.io/eyemind/examples/deck/orders-jrl) | [SPARQL RL](https://eyereasoner.github.io/eyemind/examples/deck/orders-srl) | Two separate invoice nodes, each for Alice and 25. |
+| [Train network from Amsterdam](https://eyereasoner.github.io/eyemind/examples/deck/train-network-jrl) | [Logical English](https://eyereasoner.github.io/eyemind/examples/deck/train-network-en-le) | Four reachable cities, including Amsterdam by a round trip, and London unreachable. |
+
+For the invoice comparison, run the JRL translation with `--all` to
+include the input orders, as the SRL inference graph does.
+
+```sh
+eyemind --all --to turtle examples/orders-jrl.jrl examples/data/orders-jrl.ttl
+eyemind examples/orders-srl.srl
+```
+
+Blank node labels and triple order can differ between the outputs. Follow
+each order's invoice link to compare its customer and total.
 
 ## Check the result
 

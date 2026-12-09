@@ -1,0 +1,10 @@
+# The same three inventory products and three stock records as inventory-srl.
+
+PREFIX : <http://example.org/inventory#>
+
+:bolt a :Product .
+:nut a :Product .
+:gear a :Product .
+:s1 :product :bolt ; :location :ghent ; :quantity 120 .
+:s2 :product :bolt ; :location :lyon ; :quantity 80 .
+:s3 :product :nut ; :location :ghent ; :quantity 500 .

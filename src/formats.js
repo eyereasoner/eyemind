@@ -33,7 +33,8 @@ import { readTerms } from './reader.js';
 import { DEFAULT_GRAPH, parseRdf, rdfDocument, rdfFormat, writeRdf } from './rdf.js';
 import { resultToN3, compileSources, readN3Data } from './n3.js';
 import { compileSrl, srlAnswers, srlQuads } from './srl.js';
-import { compileJsonLdRules } from './jsonld-rules.js';
+import { compileJsonLdRules, JRL_RDF_CHECKS, logicalAnswer } from './jsonld-rules.js';
+import { libraryText } from './srl-functions.js';
 import { compileSparql, loadSparql, RESULT_FORMATS, writeSparql } from './sparql.js';
 import { sparqlUpdate } from './sparql-update.js';
 import { checkOdrlInput, compileOdrl } from './odrl.js';
@@ -229,15 +230,23 @@ function load(inputs, io, { base = null, messageInputs = null, srlContext = null
     }
     const data = graphs('a JSON-LD Rules run reads an RDF Message Log one message at a time, with --stream-messages');
     const sources = [[`facts_from({ text: ${JSON.stringify(rdfDocument(data.quads))} })\n`, '<RDF data>']];
-    let queries = false;
+    const facts = [], library = new Set(), files = [];
+    let rdfQueries = false, termQueries = false;
     for (const [k, [text, name]] of inputs.entries()) {
       if (kinds[k] !== 'jrl') continue;
-      const compiled = compileJsonLdRules(text, { filename: name, base: baseOf(name), scope: scopeOf(inputs, name, k), loadDocument: documentLoader(io) });
-      sources.push([compiled.text, name]);
-      queries ||= compiled.queries;
+      const compiled = compileJsonLdRules(text, { filename: name, base: baseOf(name), scope: scopeOf(inputs, name, k), loadDocument: documentLoader(io), patterns: files.at(-1)?.patterns ?? 0 });
+      files.push({ name, ...compiled });
+      for (const fact of compiled.facts) facts.push(fact);
+      for (const name of compiled.library) library.add(name);
+      rdfQueries ||= compiled.rdfQueries;
+      termQueries ||= compiled.termQueries;
     }
-    if (queries) sources.push(["query(result_rdf(S, P, O, G))\n", '<JSON-LD queries>']);
-    return { kind: 'jrl', program: loadSources(sources, io), text: sources.map(([text]) => text).join('\n'), prefixes: data.prefixes };
+    for (const file of files) sources.push([file.text, file.name]);
+    if (files.some((file) => file.rdfChecks)) sources.push([JRL_RDF_CHECKS, '<JSON-LD RDF positions>']);
+    if (library.size) sources.push([`${libraryText(library)}\n`, '<JSON-LD RDF functions>']);
+    if (rdfQueries) sources.push(["query(result_rdf(S, P, O, G))\n", '<JSON-LD queries>']);
+    if (termQueries) sources.push(["query(jrl_result(T))\n", '<JSON-LD queries>']);
+    return { kind: 'jrl', program: loadSources(sources, io), text: sources.map(([text]) => text).join('\n'), prefixes: data.prefixes, compiled: { facts } };
   }
   if (kinds.includes('sparql')) {
     if (kinds.filter((k) => k === 'sparql').length > 1 || kinds.some((k) => k !== 'sparql' && k !== 'rdf')) {
@@ -399,7 +408,9 @@ export function writeConclusions(loaded, result, { format, all = false, blankNod
   } else {
     // Ground conclusions need not be written and read back.
     const terms = result.conclusions?.every((term) => isGround(term)) ? result.conclusions : null;
-    quads = conclusionQuads(terms ?? result.answers, all ? loaded.text : null, [], terms !== null);
+    const jrl = loaded.kind === 'jrl';
+    const facts = jrl && all ? loaded.compiled.facts : [];
+    quads = conclusionQuads(terms ?? result.answers, all ? loaded.text : null, facts, terms !== null, jrl);
   }
   return writeRdf(quads, { format, prefixes: loaded.kind === 'n3' ? Object.fromEntries(loaded.prefixes) : loaded.prefixes, blankNodePrefix });
 }
@@ -408,7 +419,7 @@ export function writeConclusions(loaded, result, { format, all = false, blankNod
 // result_rdf/4, as quads; given, the program's own rdf facts come first.
 // The answers are terms, or else their texts, which name their variables as
 // the run's answers do.
-function conclusionQuads(answers, given, facts = [], terms = false) {
+function conclusionQuads(answers, given, facts = [], terms = false, jrl = false) {
   const quads = [];
   const seen = new Set();
   const add = (t) => {
@@ -424,14 +435,24 @@ function conclusionQuads(answers, given, facts = [], terms = false) {
       for (const [t] of readTerms(JSON.parse(match[1]))) add(t);
     }
   }
-  for (const fact of facts) add(fact);
-  for (const answer of answers) {
-    const t = terms ? answer : readTerms(answer)[0][0];
-    if (t === 'false') continue;
-    const triple = t instanceof Struct && ['rdf', 'result', 'inf'].includes(t.name) && t.args.length === 3;
+  let answerIndex = 0;
+  const logical = new Set();
+  function addConclusion(t, text) {
+    if (t === 'false' && !jrl) return;
+    const triple = !jrl && t instanceof Struct && ['rdf', 'result', 'inf'].includes(t.name) && t.args.length === 3;
     const quad = t instanceof Struct && ['rdf', 'result_rdf'].includes(t.name) && t.args.length === 4;
-    if (!triple && !quad) throw new EyemindError(`${terms ? write(answer) : answer} is no triple; write rdf(S, P, O) or rdf(S, P, O, G) conclusions, or leave out --to`);
-    add(t);
+    if (triple || quad) {
+      add(t);
+    } else if (jrl) {
+      const key = identity(t instanceof Struct && t.name === 'jrl_result' ? t.args[0] : t);
+      if (logical.has(key)) return;
+      logical.add(key);
+      for (const statement of logicalAnswer(t, ++answerIndex)) add(statement);
+    } else {
+      throw new EyemindError(`${text ?? write(t)} is no triple; write rdf(S, P, O) or rdf(S, P, O, G) conclusions, or leave out --to`);
+    }
   }
+  for (const fact of facts) addConclusion(fact, null);
+  for (const answer of answers) addConclusion(terms ? answer : readTerms(answer)[0][0], terms ? null : answer);
   return quads;
 }

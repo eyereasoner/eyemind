@@ -1,0 +1,51 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld",
+  "@type": "Program",
+  "comment": "The same trains as in train-network-en.le reach four cities from Amsterdam, including Amsterdam by a round trip. London is unreachable. The rules relate cities by logical relations rather than RDF triples, and the backward traversal uses tables to handle cycles, as described in the SWI-Prolog tabling manual.",
+
+  "statements": [
+    {
+      "@type": "Fact",
+      "then": [
+        { "call": "city", "args": ["Amsterdam"] },
+        { "call": "city", "args": ["Brussels"] },
+        { "call": "city", "args": ["Paris"] },
+        { "call": "city", "args": ["Lyon"] },
+        { "call": "city", "args": ["London"] },
+        { "call": "train", "args": ["Amsterdam", "Brussels"] },
+        { "call": "train", "args": ["Brussels", "Amsterdam"] },
+        { "call": "train", "args": ["Brussels", "Paris"] },
+        { "call": "train", "args": ["Paris", "Brussels"] },
+        { "call": "train", "args": ["Paris", "Lyon"] },
+        { "call": "train", "args": ["London", "Paris"] }
+      ]
+    },
+    { "@type": "Tabled", "call": "reaches", "arity": 2 },
+    {
+      "@type": "BackwardRule",
+      "and": [{ "call": "train", "args": [{ "@id": "var:from" }, { "@id": "var:to" }] }],
+      "then": { "call": "reaches", "args": [{ "@id": "var:from" }, { "@id": "var:to" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "reaches", "args": [{ "@id": "var:from" }, { "@id": "var:via" }] },
+        { "call": "train", "args": [{ "@id": "var:via" }, { "@id": "var:to" }] }
+      ],
+      "then": { "call": "reaches", "args": [{ "@id": "var:from" }, { "@id": "var:to" }] }
+    },
+    {
+      "@type": "Query",
+      "and": [{ "call": "reaches", "args": ["Amsterdam", { "@id": "var:city" }] }],
+      "then": { "call": "reaches", "args": ["Amsterdam", { "@id": "var:city" }] }
+    },
+    {
+      "@type": "Query",
+      "and": [
+        { "call": "city", "args": [{ "@id": "var:city" }] },
+        { "call": "not", "args": [{ "call": "reaches", "args": ["Amsterdam", { "@id": "var:city" }] }] }
+      ],
+      "then": { "call": "unreachable", "args": ["Amsterdam", { "@id": "var:city" }] }
+    }
+  ]
+}

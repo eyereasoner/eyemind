@@ -18,7 +18,9 @@ preserve the structure eyemind needs to compile it.
 ## What we tell eyemind
 
 The first rule makes every parent an ancestor. The second extends each
-ancestor relationship by one parent link. The query finds matches for Alice
+ancestor relationship by one parent link, written as a node object nested
+under `ancestor`, as JSON-LD data would nest it. The rules declare
+`parent` and `ancestor` as the data does. The query finds matches for Alice
 as an ancestor and projects a `descendant` statement for each match.
 
 ## What eyemind concludes

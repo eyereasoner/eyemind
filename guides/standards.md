@@ -54,9 +54,10 @@ background graph. Notation3 rules run over the same data.
 
 ## JSON-LD Rules
 
-A `.jrl` file describes positive rules and queries in JSON-LD. eyemind
-compiles these descriptions to Logic Script and runs them over RDF data
-from companion files. The conclusions default to expanded JSON-LD.
+A `.jrl` file describes forward and backward rules, facts and queries in
+JSON-LD. A rule's premises and conclusions are JSON-LD graphs, written like
+the data they match, and ordered goals can call logical relations. eyemind
+compiles them to Logic Script and writes results as expanded JSON-LD by default.
 [Writing JSON-LD Rules](jsonld-rules.md) ·
 [JSON-LD Rules specification](https://eyereasoner.github.io/eyemind/JRL-SPEC)
 

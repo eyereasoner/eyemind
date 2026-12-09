@@ -1,0 +1,48 @@
+{
+  "@context": [
+    "https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld",
+    {
+      "ex": "http://example.org/inventory#",
+      "product": { "@id": "ex:product", "@type": "@id" },
+      "location": { "@id": "ex:location", "@type": "@id" },
+      "quantity": { "@id": "ex:quantity", "@type": "@id" },
+      "locations": { "@id": "ex:locations", "@type": "@id" },
+      "total": { "@id": "ex:total", "@type": "@id" },
+      "smallest": { "@id": "ex:smallest", "@type": "@id" },
+      "largest": { "@id": "ex:largest", "@type": "@id" }
+    }
+  ],
+  "@type": "Program",
+  "comment": "A warehouse has stock for bolts and nuts but no records for gears. Collections over graph patterns and RDF aggregates reproduce inventory-srl's SPARQL groups (W3C): the stock record is a blank node in each pattern, so every record contributes its own quantity to the total, and the locations are counted once each.",
+
+  "statements": [
+    {
+      "@type": "Rule",
+      "if": { "@id": "var:product", "@type": "ex:Product" },
+      "and": [
+        { "call": "once", "args": [{ "@graph": { "product": "var:product" } }] },
+        { "call": "findall_sorted", "args": [
+          { "@id": "var:place" },
+          { "@graph": { "product": "var:product", "location": "var:place" } },
+          { "@id": "var:places" }
+        ] },
+        { "call": "findall_sorted", "args": [
+          { "@id": "var:amount" },
+          { "@graph": { "product": "var:product", "quantity": "var:amount" } },
+          { "@id": "var:amounts" }
+        ] },
+        { "call": "rdf_count_distinct", "args": [{ "@id": "var:places" }, { "@id": "var:count" }] },
+        { "call": "rdf_sum", "args": [{ "@id": "var:amounts" }, { "@id": "var:sum" }] },
+        { "call": "rdf_min", "args": [{ "@id": "var:amounts" }, { "@id": "var:min" }] },
+        { "call": "rdf_max", "args": [{ "@id": "var:amounts" }, { "@id": "var:max" }] }
+      ],
+      "then": {
+        "@id": "var:product",
+        "locations": "var:count",
+        "total": "var:sum",
+        "smallest": "var:min",
+        "largest": "var:max"
+      }
+    }
+  ]
+}

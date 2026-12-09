@@ -18,9 +18,11 @@ inference explicitly, using `rdf:type` for class membership.
 ## What we tell eyemind
 
 The `.jsonld` data gives Socrates the type `Human` and links `Human` to
-`Mortal` with `rdfs:subClassOf`. The `.jrl` rule uses `var:class` in both
-premises, so the class named in the first premise must also be the subclass
-in the second. Its head gives the person the superclass as another type.
+`Mortal` with `rdfs:subClassOf`. The `.jrl` rule's `if` and `then` are
+JSON-LD graphs, written like that data with variables in place of names.
+`var:class` appears in both premises, so the class named in the first must
+also be the subclass in the second. The head gives the person the
+superclass as another `@type`.
 
 ## What eyemind concludes
 

@@ -1,0 +1,46 @@
+[
+  {
+    "@id": "_:b0",
+    "http://example.org/orders#billedTo": [
+      {
+        "@id": "http://example.org/orders#alice"
+      }
+    ],
+    "http://example.org/orders#total": [
+      {
+        "@value": "25",
+        "@type": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+    ]
+  },
+  {
+    "@id": "_:b1",
+    "http://example.org/orders#billedTo": [
+      {
+        "@id": "http://example.org/orders#alice"
+      }
+    ],
+    "http://example.org/orders#total": [
+      {
+        "@value": "25",
+        "@type": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/orders#o1",
+    "http://example.org/orders#invoice": [
+      {
+        "@id": "_:b0"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/orders#o2",
+    "http://example.org/orders#invoice": [
+      {
+        "@id": "_:b1"
+      }
+    ]
+  }
+]
