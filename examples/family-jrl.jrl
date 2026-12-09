@@ -1,0 +1,37 @@
+{
+  "@context": {
+    "jrl": "https://eyereasoner.github.io/eyemind/jsonld-rules#",
+    "var": "https://eyereasoner.github.io/eyemind/jsonld-rules#var/",
+    "ex": "https://example.org/family/",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "statements": { "@id": "jrl:statements", "@container": "@list" },
+    "where": { "@id": "jrl:where", "@container": "@list" },
+    "then": { "@id": "jrl:then", "@container": "@list" },
+    "s": { "@id": "jrl:subject", "@type": "@id" },
+    "p": { "@id": "jrl:predicate", "@type": "@id" },
+    "o": { "@id": "jrl:object", "@type": "@id" }
+  },
+  "@type": "jrl:Program",
+  "rdfs:comment": "Alice is Bob's parent and Bob is Carol's parent. Recursive JSON-LD rules establish ancestry and a query returns Alice's two descendants. The rules use the ordered lists of JSON-LD 1.1 (W3C).",
+
+  "statements": [
+    {
+      "@type": "jrl:Rule",
+      "where": [{ "s": "var:x", "p": "ex:parent", "o": "var:y" }],
+      "then": [{ "s": "var:x", "p": "ex:ancestor", "o": "var:y" }]
+    },
+    {
+      "@type": "jrl:Rule",
+      "where": [
+        { "s": "var:x", "p": "ex:ancestor", "o": "var:y" },
+        { "s": "var:y", "p": "ex:parent", "o": "var:z" }
+      ],
+      "then": [{ "s": "var:x", "p": "ex:ancestor", "o": "var:z" }]
+    },
+    {
+      "@type": "jrl:Query",
+      "where": [{ "s": "ex:alice", "p": "ex:ancestor", "o": "var:y" }],
+      "then": [{ "s": "ex:alice", "p": "ex:descendant", "o": "var:y" }]
+    }
+  ]
+}

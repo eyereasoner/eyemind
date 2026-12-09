@@ -5,6 +5,14 @@ recently updated guides come first.*
 
 ## Guides
 
+- [Writing JSON-LD Rules](jsonld-rules.md) · updated 9 December 2026 ·
+  derive a new type for Socrates, follow recursive ancestry, and check the RDF answers.
+- [Standards and formats](standards.md) · updated 9 December 2026 ·
+  RDF in every syntax, JSON-LD Rules, SPARQL, SHACL, the profiles and canonical RDF.
+- [Running eyemind from the command line](command-line.md) · updated 9 December 2026 ·
+  input and output options, exit codes, JSON reports and resource limits.
+- [Using eyemind from JavaScript](javascript.md) · updated 9 December 2026 ·
+  run a program, check a proof and work with the format and profile APIs.
 - [Logical English in ten languages](logical-english.md) · updated 9 December 2026 ·
   one `.le` extension for ten languages, checked explanations, and quantity
   models with units, equations and scenario checks.
@@ -45,17 +53,10 @@ recently updated guides come first.*
   decisions and conflicts, DPV categories, duties and streamed requests.
 - [Notation3 rules](notation3.md) · updated 9 December 2026 ·
   rules over graphs, graph terms, scoped negation and Skolem witnesses.
-- [Standards and formats](standards.md) · updated 9 December 2026 ·
-  RDF in every syntax, SPARQL, SHACL and the profiles, the upstream suites,
-  and canonical RDF.
 - [Reviewing conflicting readings in a sliding window](message-windows.md) · updated 9 December 2026 ·
   trace entering and expiring readings, and report a verdict alongside any raw conflict.
 - [Choosing repairs that restore a service](recovery-plans.md) · updated 9 December 2026 ·
   model service dependencies, compare feasible repairs, and test a cycle that lacks independent support.
-- [Running eyemind from the command line](command-line.md) · updated 9 December 2026 ·
-  input and output options, exit codes, JSON reports and resource limits.
-- [Using eyemind from JavaScript](javascript.md) · updated 9 December 2026 ·
-  run a program, check a proof and work with the format and profile APIs.
 - [Testing and releasing eyemind](development.md) · updated 9 December 2026 ·
   run the tests and benchmarks, refresh the upstream data and publish a release.
 - [Writing Logic Script](logic-script.md) · updated 9 December 2026 ·

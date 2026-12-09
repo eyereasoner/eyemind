@@ -11,6 +11,7 @@ how a proof is checked. eyemind is an implementation of LS.
 
 Related specifications: [Logical English](https://eyereasoner.github.io/eyemind/LE-SPEC)
 · [Prolog](https://eyereasoner.github.io/eyemind/PL-SPEC)
+· [JSON-LD Rules](https://eyereasoner.github.io/eyemind/JRL-SPEC)
 
 ## Table of Contents
 
@@ -98,8 +99,8 @@ independently of those choices.
 
 Command-line options, exit codes, library APIs, browser interfaces,
 additional input formats, installation and release
-procedures are outside this specification. The Logical English and Prolog
-specifications define two input formats that compile to LS programs. [Section 1.3](#13-terminology)
+procedures are outside this specification. The Logical English, Prolog and
+JSON-LD Rules specifications define input formats that compile to LS programs. [Section 1.3](#13-terminology)
 defines the terms used throughout.
 
 ### 1.2 Requirements and notation

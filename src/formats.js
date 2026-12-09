@@ -12,6 +12,7 @@
 //                            rule set, its base graph
 //   .n3                      Notation3, compiled to an LS program
 //   .srl                     a SPARQL 1.2 RL rule set, compiled to one
+//   .jrl                     JSON-LD rules and queries over RDF data
 //   .rq                      a SPARQL 1.2 query, compiled to one over the
 //                            dataset of the RDF inputs
 //   .ru                      a SPARQL Update request over the RDF inputs
@@ -32,6 +33,7 @@ import { readTerms } from './reader.js';
 import { DEFAULT_GRAPH, parseRdf, rdfDocument, rdfFormat, writeRdf } from './rdf.js';
 import { resultToN3, compileSources, readN3Data } from './n3.js';
 import { compileSrl, srlAnswers, srlQuads } from './srl.js';
+import { compileJsonLdRules } from './jsonld-rules.js';
 import { compileSparql, loadSparql, RESULT_FORMATS, writeSparql } from './sparql.js';
 import { sparqlUpdate } from './sparql-update.js';
 import { checkOdrlInput, compileOdrl } from './odrl.js';
@@ -51,6 +53,7 @@ export function inputKind(name) {
   if (rdfFormat(name)) return 'rdf';
   if (/\.n3$/i.test(name)) return 'n3';
   if (/\.srl$/i.test(name)) return 'srl';
+  if (/\.jrl$/i.test(name)) return 'jrl';
   if (/\.rq$/i.test(name)) return 'sparql';
   if (/\.ru$/i.test(name)) return 'sparql-update';
   if (/\.le$/i.test(name)) return 'le';
@@ -220,6 +223,22 @@ function load(inputs, io, { base = null, messageInputs = null, srlContext = null
     const source = inputs.filter((_, k) => kinds[k] === 'rdf').map(([, name]) => name).join(', ');
     return compilePl(inputs.filter((_, k) => kinds[k] === 'pl'), io, { data: data.quads, source });
   }
+  if (kinds.includes('jrl')) {
+    if (kinds.some((kind) => kind !== 'jrl' && kind !== 'rdf') || odrl || profiles.length) {
+      throw new EyemindError('a JSON-LD Rules run takes .jrl files and RDF data, without RDF logic profiles or other program formats');
+    }
+    const data = graphs('a JSON-LD Rules run reads an RDF Message Log one message at a time, with --stream-messages');
+    const sources = [[`facts_from({ text: ${JSON.stringify(rdfDocument(data.quads))} })\n`, '<RDF data>']];
+    let queries = false;
+    for (const [k, [text, name]] of inputs.entries()) {
+      if (kinds[k] !== 'jrl') continue;
+      const compiled = compileJsonLdRules(text, { filename: name, base: baseOf(name), scope: scopeOf(inputs, name, k), loadDocument: documentLoader(io) });
+      sources.push([compiled.text, name]);
+      queries ||= compiled.queries;
+    }
+    if (queries) sources.push(["query(result_rdf(S, P, O, G))\n", '<JSON-LD queries>']);
+    return { kind: 'jrl', program: loadSources(sources, io), text: sources.map(([text]) => text).join('\n'), prefixes: data.prefixes };
+  }
   if (kinds.includes('sparql')) {
     if (kinds.filter((k) => k === 'sparql').length > 1 || kinds.some((k) => k !== 'sparql' && k !== 'rdf')) {
       throw new EyemindError('a SPARQL query run takes one .rq query, and RDF data for its dataset');
@@ -346,9 +365,9 @@ function importResolver(io) {
 }
 
 // Default output: LE for LE, Prolog for Prolog, N3 for N3, Turtle for SRL and the RDF logic
-// extensions, a SPARQL query's own, TriG for Update, and eyemind's own text for LS.
+// extensions, JSON-LD for JRL, a SPARQL query's own, TriG for Update, and eyemind's own text for LS.
 // A SPARQL query's own: SPARQL JSON results, or Turtle for CONSTRUCT and DESCRIBE.
-export const defaultFormat = (kind) => RDF_PROFILES.includes(kind) ? 'turtle' : ({ le: 'le', pl: 'pl', n3: 'n3', srl: 'turtle', odrl: 'turtle', sparql: 'sparql', 'sparql-update': 'trig' })[kind] ?? 'eyemind';
+export const defaultFormat = (kind) => RDF_PROFILES.includes(kind) ? 'turtle' : ({ le: 'le', pl: 'pl', n3: 'n3', srl: 'turtle', jrl: 'json-ld', odrl: 'turtle', sparql: 'sparql', 'sparql-update': 'trig' })[kind] ?? 'eyemind';
 
 export function writeUpdateDataset({ quads, namedGraphs, prefixes }, { format = 'trig', blankNodePrefix = '' } = {}) {
   const populated = new Set(quads.map((quad) => write(quad[3])));

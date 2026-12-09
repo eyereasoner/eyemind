@@ -39,12 +39,14 @@ From a checkout, use `node bin/eyemind.js` in place of `eyemind`.
 ## Languages and data
 
 eyemind reads RDF 1.2, Notation3, SPARQL 1.2 queries, Update and RL,
-Logical English in ten languages, and a pure subset of Prolog with
-set semantics. Its RDF profiles cover OWL 2 RL, SKOS, QUDT, SHACL and ODRL.
+JSON-LD Rules, Logical English in ten languages, and a pure subset of Prolog
+with set semantics. Its RDF profiles cover OWL 2 RL, SKOS, QUDT, SHACL and ODRL.
 
 [Logic Script specification](https://eyereasoner.github.io/eyemind/LS-SPEC) ·
 [Logical English reference](https://eyereasoner.github.io/eyemind/LE-SPEC) ·
 [Prolog reference](https://eyereasoner.github.io/eyemind/PL-SPEC) ·
+[JSON-LD Rules specification](https://eyereasoner.github.io/eyemind/JRL-SPEC) ·
+[Writing JSON-LD Rules](https://eyereasoner.github.io/eyemind/guides/jsonld-rules) ·
 [Standards and formats](https://eyereasoner.github.io/eyemind/guides/standards)
 
 ## Running and developing eyemind

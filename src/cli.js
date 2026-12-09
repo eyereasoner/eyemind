@@ -17,8 +17,9 @@ export const HELP = `Usage: eyemind [OPTION ...] [FILE ...]
 Logic Script (LS) programs use JavaScript syntax. Forward rules run to a fixpoint.
 Files are read by extension: .js as LS, .ttl, .trig, .nt, .nq, .rdf (RDF/XML),
 .jsonld (JSON-LD), .ndjson (NDJSON-LD log) and .jelly (Jelly) as RDF 1.2 data,
-.n3 as Notation3, .srl as SPARQL 1.2 RL, .rq as a SPARQL 1.2 query, .le as
-Logical English in its declared language, and .pl as Prolog, all compiled to LS.
+.n3 as Notation3, .srl as SPARQL 1.2 RL, .jrl as JSON-LD Rules, .rq as a SPARQL
+1.2 query, .le as Logical English in its declared language, and .pl as Prolog.
+These programs and queries compile to LS.
 A .ru SPARQL Update request updates the RDF input dataset and prints TriG.
   -p, --proof             Print a proof of the conclusions
   -c, --prove-and-check   Generate a proof and check it against the input program
@@ -43,6 +44,7 @@ A .ru SPARQL Update request updates the RDF input dataset and prints TriG.
                           also take sparql-json or sparql-xml. SELECT takes csv and tsv.
                           The defaults are le for LE, pl for Prolog, n3 for N3, sparql-json for SELECT and ASK,
                           turtle for SRL, ODRL, RDF logic profiles, CONSTRUCT and DESCRIBE,
+                          json-ld for JSON-LD Rules,
                           eyemind otherwise or with --goal
       --all               With RDF or N3 output, write the given data too
       --program           Print the program the inputs compile to

@@ -2,7 +2,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import { checkProof, checkReport, compileLe, compilePl, loadText, run, writeLe, writePl } from '../src/index.js';
-import { loadInputs } from '../src/formats.js';
+import { loadInputs, writeConclusions } from '../src/formats.js';
 import { leLanguage, leLanguages } from '../src/le-languages.js';
 import { parseCases } from '../conformance/run.js';
 import { loadCases as loadPlCases } from '../pl-conformance/run.js';
@@ -21,10 +21,11 @@ function blocks(path, heading, language = 'js') {
 
 // The anchor GitHub and the site's kramdown give a heading.
 const slug = (title) => title.trim().toLowerCase().replace(/[^\p{L}\p{N}_\- ]/gu, '').replace(/ /g, '-');
+const specifications = ['LS-SPEC.md', 'LE-SPEC.md', 'PL-SPEC.md', 'JRL-SPEC.md'];
 
 export const tests = {
   'public descriptions name Logic Script as the language and eyemind as the reasoner'() {
-    for (const path of ['README.md', 'LS-SPEC.md', 'LE-SPEC.md', 'AGENTS.md', 'examples/README.md', 'conformance/README.md']) {
+    for (const path of ['README.md', ...specifications, 'AGENTS.md', 'examples/README.md', 'conformance/README.md']) {
       assert.match(document(path), /Logic Script \(LS\)/, path);
     }
     for (const path of ['package.json', '.zenodo.json']) {
@@ -71,7 +72,7 @@ export const tests = {
       const link = (target) => path === '_layouts/default.html' ? `{{ '/${target}' | relative_url }}` : target;
       const page = (target) => link(path === '_layouts/default.html' ? target : `../${target}`);
       assert.deepEqual(menus, {
-        Specification: [`Logic Script ${page('LS-SPEC')}`, `Logical English ${page('LE-SPEC')}`, `Prolog ${page('PL-SPEC')}`],
+        Specification: [`Logic Script ${page('LS-SPEC')}`, `Logical English ${page('LE-SPEC')}`, `Prolog ${page('PL-SPEC')}`, `JSON-LD Rules ${page('JRL-SPEC')}`],
         Conformance: [`Logic Script ${link(path === '_layouts/default.html' ? 'playground/conformance' : 'conformance')}`,
           `Logical English ${link(path === '_layouts/default.html' ? 'playground/conformance?suite=le' : 'conformance?suite=le')}`,
           `Prolog ${link(path === '_layouts/default.html' ? 'playground/conformance?suite=pl' : 'conformance?suite=pl')}`],
@@ -91,11 +92,11 @@ export const tests = {
   },
 
   'documents link the guide, the specification and the decks through GitHub Pages'() {
-    for (const path of ['README.md', 'LS-SPEC.md', 'LE-SPEC.md', 'PL-SPEC.md', 'conformance/README.md', 'le-conformance/README.md', 'pl-conformance/README.md', 'examples/README.md']) {
+    for (const path of ['README.md', ...specifications, 'conformance/README.md', 'le-conformance/README.md', 'pl-conformance/README.md', 'examples/README.md']) {
       for (const [, target] of document(path).matchAll(/\]\(([^)#][^)]*)\)/g)) {
-        assert.doesNotMatch(target, /^(?!https?:)(?:.*\/)?(?:LS-SPEC|LE-SPEC|PL-SPEC|SPEC|GUIDE)(?:\.md)?(?:#|$)|^(?!https?:).*\bdeck\//,
+        assert.doesNotMatch(target, /^(?!https?:)(?:.*\/)?(?:(?:LS-|LE-|PL-|JRL-)?SPEC|GUIDE)(?:\.md)?(?:#|$)|^(?!https?:).*\bdeck\//,
           `${path}: ${target} should be a https://eyereasoner.github.io/eyemind/ link`);
-        assert.doesNotMatch(target, /^https:\/\/github\.com\/eyereasoner\/eyemind\/(?:blob|tree)\/main\/(?:(?:LS-SPEC|LE-SPEC|PL-SPEC|SPEC|GUIDE)\.md|conformance\/?$)/, `${path}: ${target}`);
+        assert.doesNotMatch(target, /^https:\/\/github\.com\/eyereasoner\/eyemind\/(?:blob|tree)\/main\/(?:(?:(?:LS-|LE-|PL-|JRL-)?SPEC|GUIDE)\.md|conformance\/?$)/, `${path}: ${target}`);
       }
     }
   },
@@ -111,7 +112,7 @@ export const tests = {
 
   'consecutive lines with inline comments align them in one column'() {
     // Every hand-written file: documents, sources, examples and the playground.
-    const sources = ['README.md', 'LS-SPEC.md', 'LE-SPEC.md', 'PL-SPEC.md', 'AGENTS.md',
+    const sources = ['README.md', ...specifications, 'AGENTS.md',
       ...['src', 'bin', 'tools', 'test', 'conformance', 'le-conformance', 'pl-conformance', 'bench', 'assets', 'playground', 'examples', 'examples/deck', 'guides', 'guides/cartoons']
         .flatMap((dir) => readdirSync(join(ROOT, dir)).filter((name) => /\.(m?js|md|html)$/.test(name)).map((name) => `${dir}/${name}`))
         .filter((path) => path !== 'src/qudt-catalog.js')];
@@ -275,7 +276,7 @@ ${query.replace('NAME', 'total')} total ${result}.`;
   },
 
   'each specification lists its headings in order and has valid internal links'() {
-    for (const path of ['LS-SPEC.md', 'LE-SPEC.md', 'PL-SPEC.md']) {
+    for (const path of specifications) {
       const spec = document(path).replace(/^```[^\n]*\n[\s\S]*?^```$/gm, '');
       const headings = [...spec.matchAll(/^(#{2,6}) (.+)$/gm)].filter(([, , title]) => title !== 'Table of Contents');
       const contents = spec.split('## Table of Contents\n')[1].split(/\n---\n/)[0];
@@ -365,6 +366,15 @@ ${query.replace('NAME', 'total')} total ${result}.`;
     }
   },
 
+  'the published JSON-LD Rules guide derives and checks the Socrates conclusion'() {
+    assert.ok(JSON.parse(document('package.json')).files.includes('JRL-SPEC.md'));
+    const [data, source, expected] = blocks('guides/jsonld-rules.md', '## The facts and the rule', 'json');
+    const loaded = loadInputs([[source, 'socrates.jrl'], [data, 'socrates.jsonld']]);
+    const result = run(loaded.program, { proof: true });
+    assert.deepEqual(JSON.parse(writeConclusions(loaded, result, { format: 'json-ld' })), JSON.parse(expected));
+    assert.ok(checkProof(loaded.program, result.proof).valid);
+  },
+
   'the contents link to the topics and every example has its deck and input language'() {
     const manifest = JSON.parse(document('examples/manifest.json'));
     const catalog = document('examples/README.md');
@@ -408,8 +418,8 @@ ${query.replace('NAME', 'total')} total ${result}.`;
       const title = deck.match(/^# (.+)$/m)[1];
       for (const file of files) assert.ok(deck.includes(`/examples/${file})`), file);
       assert.ok(deck.includes(`/playground/#example=${entry.name})`), entry.name);
-      const languages = { le: 'Logical English', pl: 'Prolog', n3: 'Notation3', srl: 'SPARQL 1.2 RL', rq: 'SPARQL 1.2', ru: 'SPARQL Update' };
-      const native = files.find((file) => /\.(le|pl|n3|srl|rq|ru)$/.test(file));
+      const languages = { le: 'Logical English', pl: 'Prolog', n3: 'Notation3', srl: 'SPARQL 1.2 RL', jrl: 'JSON-LD Rules', rq: 'SPARQL 1.2', ru: 'SPARQL Update' };
+      const native = files.find((file) => /\.(le|pl|n3|srl|jrl|rq|ru)$/.test(file));
       const code = native?.endsWith('.le') ? leLanguage(document(`examples/${native}`)) : null;
       const input = code === 'nl' ? 'Logisch Nederlands' : leLanguages[code]?.name ?? (native ? languages[native.split('.').at(-1)]
         : files.some((file) => /\.(ttl|trig|nt|nq)$/.test(file)) ? 'RDF' : 'Logic Script');

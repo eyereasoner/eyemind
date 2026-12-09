@@ -4,6 +4,16 @@
     "description": "Class membership derived through a subclass rule"
   },
   {
+    "name": "socrates-jrl",
+    "description": "A JSON-LD rule derives that Socrates is mortal from class membership and a subclass link",
+    "files": ["socrates-jrl.jrl", "data/socrates-jrl.jsonld"]
+  },
+  {
+    "name": "family-jrl",
+    "description": "Recursive ancestry over JSON-LD data, with a query that projects Alice's descendants",
+    "files": ["family-jrl.jrl", "data/family-jrl.jsonld"]
+  },
+  {
     "name": "deep-taxonomy-10",
     "description": "A ten-level subclass chain with branches that lead nowhere"
   },

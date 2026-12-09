@@ -219,6 +219,7 @@ export const tests = [
     assert.ok(groups['Logiczny Polski'].includes('socrates-pl-le'));
     assert.ok(groups.Prolog.includes('socrates-pl') && !groups.Prolog.includes('socrates-pl-le'));
     assert.ok(groups['SPARQL 1.2 RL'].includes('socrates-srl'));
+    assert.ok(groups['JSON-LD Rules'].includes('family-jrl'));
     await p.run();
     assert.match(await p.status(), /^Done · exit 0/);
     assert.equal(await p.output(), socrates);
@@ -717,7 +718,7 @@ vraag scores is:
     // Cover each loading path, including a contradiction and message replay.
     // The example corpus checks the remaining programs outside the browser.
     for (const example of [
-      'family-n3', 'triple-term-n3', 'trig-named-graph-n3', 'distances-srl',
+      'family-n3', 'triple-term-n3', 'trig-named-graph-n3', 'distances-srl', 'family-jrl', 'socrates-jrl',
       'staffing-rq', 'public-catalog-rq', 'reviewed-measurement-rq', 'complete-inspections-rq',
       'fuse-n3', 'message-boundaries-n3', 'library-n3',
       'named-graphs-en-le', 'named-graphs-nl-le', 'quoted-report-en-le', 'quoted-report-nl-le',
@@ -733,6 +734,13 @@ vraag scores is:
       const status = entry.halt_code === 65 ? 'Contradiction' : 'Done';
       assert.match(await p.status(), new RegExp(`^${status} · exit ${entry.halt_code ?? 0}`), name);
       assert.equal(await p.output(), readFileSync(artifactPath('output', entry), 'utf8'), name);
+      if (name === 'family-jrl') {
+        await page.evaluate(`(() => {
+          HTMLAnchorElement.prototype.click = function () { window.savedFilename = this.download; };
+          document.getElementById('save-output').click();
+        })()`);
+        assert.equal(await page.evaluate('window.savedFilename'), 'output.jsonld');
+      }
       await p.select('mode', '--check-proof');
       await p.type('proof-input', readFileSync(artifactPath('proof', entry), 'utf8'));
       if (mobile) {
@@ -1051,7 +1059,7 @@ query(or(q(X), r(X)))`);
     }
     await page.command('Emulation.setDeviceMetricsOverride', { width: 1280, height: 1000, deviceScaleFactor: 1, mobile: false });
     assert.deepEqual(await page.evaluate("[...document.querySelectorAll('nav details:nth-of-type(1) a')].map(a => a.getAttribute('href'))"),
-      ['../LS-SPEC', '../LE-SPEC', '../PL-SPEC']);
+      ['../LS-SPEC', '../LE-SPEC', '../PL-SPEC', '../JRL-SPEC']);
     assert.equal(await page.evaluate("[...document.querySelectorAll('nav > a')].find(a => a.textContent === 'Guides').getAttribute('href')"), '../guides/');
 
     const ready = (count) => p.until(`document.querySelectorAll('.cases > li').length === ${count} && !document.getElementById('run').disabled`, 'conformance cases');

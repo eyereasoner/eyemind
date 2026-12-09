@@ -81,7 +81,9 @@ goals, and keep error messages specific and user-facing text direct.
     `rdf-prelude.js`) after the strict token pass of `rdf-syntax.js`;
     `rdf-xml.js` reads RDF/XML, and RDF/XML message logs, from the XML tree
     of `parseXml` in `xml.js`, and writes RDF/XML; `jsonld.js` deserializes
-    JSON-LD 1.2 to RDF and serializes RDF as JSON-LD; `jelly.js` reads and
+    JSON-LD 1.2 to RDF and serializes RDF as JSON-LD; `jsonld-rules.js`
+    compiles `.jrl` rules and queries over RDF quads to LS, as described in
+    `JRL-SPEC.md`; `jelly.js` reads and
     writes Jelly, with its own Protocol Buffers wire format, and reads its
     files as one character per byte. `rdfc.js` canonicalizes RDF datasets with
     RDFC-1.0, and `entailment.js` decides simple, RDF and RDFS entailment between
@@ -134,9 +136,9 @@ goals, and keep error messages specific and user-facing text direct.
   `examples/output/`,
   `examples/proof/` and `examples/check/` hold each one's saved conclusions,
   proof and check report; `examples/deck/` a card deck per example. Outputs
-  use the input format’s default (`.js`, `.n3`, `.le`, `.ttl`, or `.srj` for a SPARQL query; `.txt` for the text
+  use the input format’s default (`.js`, `.n3`, `.le`, `.ttl`, `.jsonld` for JSON-LD Rules, or `.srj` for a SPARQL query; `.txt` for the text
   report); proofs and check reports are `.js` for every example. Every file of an example is named after the example, and the
-  name of an N3, SRL or SPARQL query example ends in `-n3`, `-srl` or `-rq`: `socrates.js`,
+  name of an N3, SRL, JRL or SPARQL query example ends in `-n3`, `-srl`, `-jrl` or `-rq`: `socrates.js`,
   `socrates-n3.n3` and `socrates-srl.srl` with
   `data/annotation-n3.ttl`, `output/socrates-srl.ttl`,
   `proof/socrates-n3.js`, `check/socrates-n3.js` and
@@ -320,7 +322,7 @@ very large proofs; redirect them to a file and inspect focused parts.
 
 ## Other formats
 
-RDF data, N3, SPARQL 1.2 RL, SPARQL 1.2 queries, Logical English in its ten languages
+RDF data, N3, SPARQL 1.2 RL, SPARQL 1.2 queries, JSON-LD Rules, Logical English in its ten languages
 and Prolog are inputs of the command line, compiled to ordinary LS programs.
 They are implementation extensions described in the guides,
 outside the language and proof specification. For Logical English, the upstream
@@ -426,7 +428,7 @@ release. The script rejects empty and version-only messages before doing work.
 
 The script requires a clean working tree, switches to `main`, pulls with
 `--ff-only`, runs `npm test` under a memory cap, bumps the version with
-`npm version`, writes it into `src/version.js` and the three specifications with
+`npm version`, writes it into `src/version.js` and the specifications with
 `node tools/version.js`, commits, creates an annotated `v*` tag, and pushes
 the branch and tag atomically. A push to `main` runs CI and deploys GitHub
 Pages; a `v*` tag creates the GitHub release (which Zenodo archives) and

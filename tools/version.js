@@ -15,6 +15,7 @@ const PLACES = [
   ['LS-SPEC.md', /eyemind \d+\.\d+\.\d+/g, `eyemind ${version}`],
   ['LE-SPEC.md', /eyemind \d+\.\d+\.\d+/g, `eyemind ${version}`],
   ['PL-SPEC.md', /eyemind \d+\.\d+\.\d+/g, `eyemind ${version}`],
+  ['JRL-SPEC.md', /eyemind \d+\.\d+\.\d+/g, `eyemind ${version}`],
 ];
 
 const stale = [];

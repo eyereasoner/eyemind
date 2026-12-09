@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -12 664 284" width="664" height="284" role="img">
+<style>
+  .ln { fill: none; stroke: #1d2a44; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .thin { stroke-width: 2; }
+  .inkf { fill: #1d2a44; }
+  .paperf { fill: #ffffff; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .skyf { fill: #c7dbff; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .hif { fill: #ffd43b; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .peachf { fill: #f7c5a9; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .mintf { fill: #b8e3c9; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .okl { fill: none; stroke: #16a34a; stroke-width: 4; stroke-linejoin: round; }
+  .nol { fill: none; stroke: #dc2626; stroke-width: 4; stroke-linejoin: round; }
+  .hand { font-family: "Patrick Hand", "Comic Neue", "Comic Sans MS", "Chalkboard SE", cursive; fill: #1d2a44; }
+  .handok { font-family: "Patrick Hand", "Comic Neue", "Comic Sans MS", "Chalkboard SE", cursive; fill: #16a34a; }
+  .handno { font-family: "Patrick Hand", "Comic Neue", "Comic Sans MS", "Chalkboard SE", cursive; fill: #dc2626; }
+  .mono { font-family: "JetBrains Mono", Menlo, Consolas, monospace; fill: #1d2a44; }
+</style>
+<defs>
+    <symbol id="mind" viewBox="0 0 120 140">
+      <path class="skyf" d="M18 70 C14 34 40 12 62 12 C88 12 106 34 102 70 C100 98 86 112 60 112 C34 112 20 98 18 70 Z"/>
+      <ellipse class="paperf" cx="60" cy="58" rx="24" ry="20"/>
+      <g class="blink"><circle class="inkf" cx="64" cy="58" r="9"/><circle fill="#ffffff" cx="67" cy="55" r="3"/></g>
+      <path class="ln thin" d="M50 90 Q60 97 72 90"/>
+      <path class="ln" d="M40 112 L36 132 M80 112 L84 132 M28 132 L44 132 M76 132 L92 132"/>
+      <path class="ln" d="M60 12 L60 2"/><circle class="hif" cx="60" cy="2" r="4"/>
+    </symbol>
+    <symbol id="checker" viewBox="0 0 120 140">
+      <rect fill="#f3d697" stroke="#1d2a44" stroke-width="3" stroke-linejoin="round" x="28" y="30" width="64" height="82" rx="6"/>
+      <path class="ln thin" d="M38 48 L82 48 M38 60 L82 60 M38 72 L70 72"/>
+      <path class="ln" d="M44 112 L40 132 M76 112 L80 132 M32 132 L48 132 M72 132 L88 132"/>
+      <circle class="inkf" cx="48" cy="88" r="4"/><circle class="inkf" cx="72" cy="88" r="4"/>
+      <path class="ln thin" d="M50 102 L70 102"/>
+      <path class="ln" d="M44 80 L54 78 M66 78 L76 80"/>
+    </symbol>
+  </defs>
+<rect x="-10" y="-10" width="660" height="280" rx="6" fill="#ffffff" stroke="#1d2a44" stroke-width="2.5"/>
+        <title>Mind follows the parent links from Alice through Bob to Carol. Checker traces the inferred ancestor link back to both parent facts.</title>
+        <path class="ln thin" d="M20 230 L620 230" stroke-dasharray="2 9"/>
+        <use href="#mind" x="3" y="92" width="112" height="130.4"/>
+        <use href="#checker" x="521" y="87" width="116.19999999999999" height="135.29"/>
+        <path class="ln" d="M213 150 H275 M266 143 L275 150 L266 157 M359 150 H421 M412 143 L421 150 L412 157"/>
+        <path class="ln" d="M173 179 C173 224 465 224 465 179 M458 189 L465 179 L472 189" stroke-dasharray="5 5"/>
+        <rect class="skyf" x="131" y="127" width="82" height="47" rx="6"/>
+        <rect class="paperf" x="277" y="127" width="82" height="47" rx="6"/>
+        <rect class="mintf" x="424" y="127" width="82" height="47" rx="6"/>
+        <text class="mono" x="172" y="156" font-size="16" text-anchor="middle">Alice</text>
+        <text class="mono" x="318" y="156" font-size="16" text-anchor="middle">Bob</text>
+        <text class="mono" x="465" y="156" font-size="16" text-anchor="middle">Carol</text>
+        <text class="hand" x="245" y="139" font-size="16" text-anchor="middle">parent</text>
+        <text class="hand" x="390" y="139" font-size="16" text-anchor="middle">parent</text>
+        <text class="hand" x="319" y="202" font-size="18" text-anchor="middle">ancestor</text>
+        <path class="paperf" d="M28 17 L275 17 Q287 17 287 29 L287 53 Q287 65 275 65 L70 65 L60 83 L54 65 L28 65 Q16 65 16 53 L16 29 Q16 17 28 17 Z"/>
+        <text class="hand" x="151.5" y="47" font-size="17" text-anchor="middle">A second link reaches Carol.</text>
+        <path class="paperf" d="M353 17 L610 17 Q622 17 622 29 L622 53 Q622 65 610 65 L575 65 L565 83 L559 65 L353 65 Q341 65 341 53 L341 29 Q341 17 353 17 Z"/>
+        <text class="hand" x="481.5" y="47" font-size="17" text-anchor="middle">I can trace both parent facts.</text>
+      </svg>

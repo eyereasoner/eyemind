@@ -57,6 +57,12 @@ in the document's language.
 | `eyemind/rdfc` | `canonicalize(quads, { hash })`, RDF Dataset Canonicalization (RDFC-1.0) with SHA-256 or SHA-384: the canonical N-Quads and the identifiers issued |
 | `eyemind/sparql` | `loadSparql(text, { data, base, load })`, a SPARQL 1.2 query compiled over RDF quads with its `nativeProgram`; `sparqlResult(loaded.query, run(loaded.nativeProgram))` gives its rows, boolean or triples, and `writeSparql(loaded.query, result, { format })` its results |
 
+To run JSON-LD Rules, pass the `.jrl` sources and their RDF data to
+`loadInputs`. Run `loaded.program`, and use
+`writeConclusions(loaded, result, { format: 'json-ld' })` from
+`eyemind/formats` to serialize the resulting dataset. `loaded.text` contains
+the generated Logic Script. [JSON-LD Rules](jsonld-rules.md)
+
 `unitConversion` takes two QUDT unit IRIs and returns `{ scale, offset,
 dimensionVector, sharedQuantityKinds }`, where a value in the second unit is
 the value in the first times `scale` plus `offset`, or `null` when either unit

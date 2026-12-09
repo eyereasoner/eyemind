@@ -1,0 +1,11 @@
+{
+  "@context": {
+    "ex": "http://example.org/socrates#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "subClassOf": { "@id": "rdfs:subClassOf", "@type": "@id" }
+  },
+  "@graph": [
+    { "@id": "ex:Socrates", "@type": "ex:Human" },
+    { "@id": "ex:Human", "subClassOf": "ex:Mortal" }
+  ]
+}

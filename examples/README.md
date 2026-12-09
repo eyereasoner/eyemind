@@ -1,7 +1,7 @@
 # Examples
 
 Browse examples in Logic Script (LS), Logical English in ten languages, Prolog, Notation3, SPARQL 1.2
-queries, SPARQL 1.2 RL, SPARQL Update and RDF, or [run Socrates in the Playground](https://eyereasoner.github.io/eyemind/playground/#example=socrates-en-le).
+queries, SPARQL 1.2 RL, SPARQL Update, JSON-LD Rules and RDF, or [run Socrates in the Playground](https://eyereasoner.github.io/eyemind/playground/#example=socrates-en-le).
 Each deck explains the result and links to the source and Playground.
 
 Logical English source files and saved answers share an English stem with
@@ -69,6 +69,7 @@ links to every version's deck.
 - [Socrates](https://eyereasoner.github.io/eyemind/examples/deck/socrates-n3) (Notation3) — Class membership follows the subclass hierarchy in Notation3
 - [Socrates](https://eyereasoner.github.io/eyemind/examples/deck/socrates-en-le) (Logical English) — Class membership follows the subclass hierarchy in Logical English
 - [Socrates](https://eyereasoner.github.io/eyemind/examples/deck/socrates-pl) (Prolog) — Class membership follows the subclass hierarchy in Prolog, with a goal check
+- [Socrates](https://eyereasoner.github.io/eyemind/examples/deck/socrates-jrl) (JSON-LD Rules) — A JSON-LD rule derives that Socrates is mortal from class membership and a subclass link
 - [Socrates in SPARQL rules](https://eyereasoner.github.io/eyemind/examples/deck/socrates-srl) (SPARQL 1.2 RL) — Class membership follows the subclass hierarchy in SPARQL 1.2 RL
 - [Summarizing player scores](https://eyereasoner.github.io/eyemind/examples/deck/aggregation-pl) (Prolog) — aggregate_all counts, sums and takes the minimum and maximum of player scores, where a repeated fact counts once and equal scores of different players count apart
 - [Terms](https://eyereasoner.github.io/eyemind/examples/deck/terms) (Logic Script) — Quoted graphs, triple terms and residual witnesses
@@ -247,6 +248,7 @@ links to every version's deck.
 - [A Unicode directory](https://eyereasoner.github.io/eyemind/examples/deck/strings-srl) (SPARQL 1.2 RL) — Directory listings, initials and language information from Unicode names
 - [Age](https://eyereasoner.github.io/eyemind/examples/deck/age) (Logic Script) — Calendar-year and elapsed-day age checks at an explicit reference date
 - [Ancestry by forward closure](https://eyereasoner.github.io/eyemind/examples/deck/family-srl) (SPARQL 1.2 RL) — Recursive forward ancestry over a three-generation family tree
+- [Ancestry in JSON-LD](https://eyereasoner.github.io/eyemind/examples/deck/family-jrl) (JSON-LD Rules) — Recursive ancestry over JSON-LD data, with a query that projects Alice's descendants
 - [Ancestry on demand](https://eyereasoner.github.io/eyemind/examples/deck/family-recursion-n3) (Notation3) — Recursive backward ancestry selected by a query
 - [Completing route distances](https://eyereasoner.github.io/eyemind/examples/deck/distances-srl) (SPARQL 1.2 RL) — Missing kilometre distances are converted from miles without replacing base data
 - [Counting airports with scheduled service](https://eyereasoner.github.io/eyemind/examples/deck/scheduled-airports-rq) (SPARQL 1.2) — California airports with scheduled service are counted by size in a public OurAirports dataset of more than 100,000 triples

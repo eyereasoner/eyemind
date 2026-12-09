@@ -1,0 +1,10 @@
+{
+  "@context": {
+    "ex": "https://example.org/family/",
+    "parent": { "@id": "ex:parent", "@type": "@id" }
+  },
+  "@graph": [
+    { "@id": "ex:alice", "parent": "ex:bob" },
+    { "@id": "ex:bob", "parent": "ex:carol" }
+  ]
+}

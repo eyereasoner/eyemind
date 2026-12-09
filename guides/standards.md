@@ -52,6 +52,14 @@ background graph. Notation3 rules run over the same data.
 [RDF Messages and streaming](rdf-messages.md) ·
 [Notation3 rules](notation3.md)
 
+## JSON-LD Rules
+
+A `.jrl` file describes positive rules and queries in JSON-LD. eyemind
+compiles these descriptions to Logic Script and runs them over RDF data
+from companion files. The conclusions default to expanded JSON-LD.
+[Writing JSON-LD Rules](jsonld-rules.md) ·
+[JSON-LD Rules specification](https://eyereasoner.github.io/eyemind/JRL-SPEC)
+
 ## Asking and checking
 
 SPARQL 1.2 queries, SELECT, ASK, CONSTRUCT and DESCRIBE, compile to Logic

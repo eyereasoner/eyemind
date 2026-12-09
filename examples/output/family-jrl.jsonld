@@ -1,0 +1,13 @@
+[
+  {
+    "@id": "https://example.org/family/alice",
+    "https://example.org/family/descendant": [
+      {
+        "@id": "https://example.org/family/bob"
+      },
+      {
+        "@id": "https://example.org/family/carol"
+      }
+    ]
+  }
+]
