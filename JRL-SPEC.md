@@ -2,7 +2,7 @@
 
 ```text
 Title:      JSON-LD Rules (JRL)
-Version:    eyemind 0.9.90
+Version:    eyemind 0.9.91
 ```
 
 JSON-LD Rules describes positive rules and construct-style queries over an
