@@ -13,5 +13,25 @@
     "file": "03-goals.js",
     "spec": "JRL-SPEC.3.4, JRL-SPEC.4.2, JRL-SPEC.3.2, JRL-SPEC.4.1, JRL-SPEC.2.2, JRL-SPEC.4.3, JRL-SPEC.3.5",
     "topic": "Ordered goals, negation, collection, logical heads, tables, contradictions, RDF functions and rdf/4"
+  },
+  {
+    "file": "04-terms.js",
+    "spec": "JRL-SPEC.3.5, JRL-SPEC.3.1, JRL-SPEC.3.2",
+    "topic": "Logical terms, literals of every kind, lists, numbers and IRIs"
+  },
+  {
+    "file": "05-functions.js",
+    "spec": "JRL-SPEC.4.2, JRL-SPEC.4.3",
+    "topic": "Controls, primitives and every RDF function, with exact and binary64 values"
+  },
+  {
+    "file": "06-heads.js",
+    "spec": "JRL-SPEC.3.1, JRL-SPEC.3.3, JRL-SPEC.4.1, JRL-SPEC.3.2, JRL-SPEC.2.2, JRL-SPEC.3.5",
+    "topic": "Heads, statements, witnesses, @type, @list, named graphs, tables and queries"
+  },
+  {
+    "file": "07-rejected.js",
+    "spec": "JRL-SPEC.2.2, JRL-SPEC.3.2, JRL-SPEC.3.3, JRL-SPEC.3.1, JRL-SPEC.3.5, JRL-SPEC.4.3, JRL-SPEC.3.4",
+    "topic": "Rejected documents, statements, names, variables and patterns"
   }
 ]

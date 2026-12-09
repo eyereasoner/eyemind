@@ -329,7 +329,7 @@ export function compileJsonLdRules(text, { filename, base, scope, loadDocument, 
     statement = { blanks: new Map() };
     const type = value(node, `${RDF}type`, at);
     const kind = isIri(type) && type.args[0].startsWith(JRL) ? type.args[0].slice(JRL.length) : null;
-    if (!STATEMENTS.has(kind)) error(`${at} must be a Fact, Rule, BackwardRule, Query, Contradiction or Tabled declaration`);
+    if (!STATEMENTS.has(kind)) error(`${at} must be a Fact, Rule, RestrictedRule, BackwardRule, Query, Contradiction or Tabled declaration`);
     if (kind === 'Tabled') {
       const name = nameOf(value(node, `${JRL}call`, at), at);
       if (RDF_FUNCTIONS.has(name)) error(`${at} cannot table an RDF function`);

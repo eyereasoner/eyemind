@@ -1,6 +1,6 @@
 # JSON-LD Rules conformance suite
 
-These 23 black-box cases test JSON-LD Rules as the
+These 108 black-box cases test JSON-LD Rules as the
 [JSON-LD Rules specification](https://eyereasoner.github.io/eyemind/JRL-SPEC)
 describes it. Each case gives the adapter a `.jrl` rule document, and most a
 JSON-LD data file, and compares the Logic Script conclusions written with
@@ -26,3 +26,7 @@ defines the manifest, settings and pass criteria.
 | [01-documents.js](https://github.com/eyereasoner/eyemind/blob/main/jrl-conformance/01-documents.js) | JRL-SPEC.2.2, JRL-SPEC.2.1 | 5 | Rule documents, the published context, programs and statements |
 | [02-patterns.js](https://github.com/eyereasoner/eyemind/blob/main/jrl-conformance/02-patterns.js) | JRL-SPEC.3.1, JRL-SPEC.3.2, JRL-SPEC.3.3, JRL-SPEC.3.4 | 8 | Graph patterns, variables, blank nodes, witnesses and named graphs |
 | [03-goals.js](https://github.com/eyereasoner/eyemind/blob/main/jrl-conformance/03-goals.js) | JRL-SPEC.3.4, JRL-SPEC.4.2, JRL-SPEC.3.2, JRL-SPEC.4.1, JRL-SPEC.2.2, JRL-SPEC.4.3, JRL-SPEC.3.5 | 10 | Ordered goals, negation, collection, logical heads, tables, contradictions, RDF functions and rdf/4 |
+| [04-terms.js](https://github.com/eyereasoner/eyemind/blob/main/jrl-conformance/04-terms.js) | JRL-SPEC.3.5, JRL-SPEC.3.1, JRL-SPEC.3.2 | 17 | Logical terms, literals of every kind, lists, numbers and IRIs |
+| [05-functions.js](https://github.com/eyereasoner/eyemind/blob/main/jrl-conformance/05-functions.js) | JRL-SPEC.4.2, JRL-SPEC.4.3 | 24 | Controls, primitives and every RDF function, with exact and binary64 values |
+| [06-heads.js](https://github.com/eyereasoner/eyemind/blob/main/jrl-conformance/06-heads.js) | JRL-SPEC.3.1, JRL-SPEC.3.3, JRL-SPEC.4.1, JRL-SPEC.3.2, JRL-SPEC.2.2, JRL-SPEC.3.5 | 20 | Heads, statements, witnesses, @type, @list, named graphs, tables and queries |
+| [07-rejected.js](https://github.com/eyereasoner/eyemind/blob/main/jrl-conformance/07-rejected.js) | JRL-SPEC.2.2, JRL-SPEC.3.2, JRL-SPEC.3.3, JRL-SPEC.3.1, JRL-SPEC.3.5, JRL-SPEC.4.3, JRL-SPEC.3.4 | 24 | Rejected documents, statements, names, variables and patterns |

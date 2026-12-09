@@ -343,6 +343,16 @@
         const ends = new RegExp(syntaxPhrases(phrases, ['resources', 'scenarios', 'includes', 'states', 'is'], '[ \\t]+'));
         return [code, sentenceTokens(sections, words, ends, locale)];
       }));
+      // JSON, JSON-LD and JSON-LD Rules: a key colored apart from a string
+      // value, numbers, and true, false and null.
+      const jsonTokens = new RegExp([
+        /(?<keyword>"(?:[^"\\\n]|\\.)*"(?=\s*:))/,
+        /(?<string>"(?:[^"\\\n]|\\.)*"?)/,
+        /(?<number>-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?)/,
+        /(?<variable>\b(?:true|false|null)\b)/,
+        /(?<brace>[[\]{}])/,
+        /(?<punct>[,:])/,
+      ].map((part) => part.source).join('|'), 'gu');
       const tokenClasses = { comment: 't-comment', string: 't-string', number: 't-number', date: 't-number', variable: 't-var',
         keyword: 't-keyword', operator: 't-keyword', name: 't-iri', brace: 't-brace', punct: 't-punct' };
       // Coloring a very large document would stall typing; it is shown plain.
@@ -354,6 +364,7 @@
           const code = leLanguage(text);
           return code === 'nl' ? lnTokens : localizedTokens[code] ?? leTokens;
         }
+        if (/\.(?:jsonld|jrl|json|srj)$/.test(filename)) return jsonTokens;
         return filename.endsWith('.pl') ? plTokens : jsTokens;
       }
 

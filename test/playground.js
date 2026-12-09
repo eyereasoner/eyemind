@@ -279,6 +279,18 @@ export const tests = [
     await p.select('mode', '');
   }],
 
+  ['JSON-LD Rules and their JSON-LD output are colored as JSON', async (page, base) => {
+    const p = driver(page);
+    await p.open(`${base}#example=critical-path-jrl`);
+    const colored = (selector, kind) => page.evaluate(`[...document.querySelectorAll('${selector} .highlight .${kind}')].map((node) => node.textContent)`);
+    const keys = await colored('.input-card', 't-keyword');
+    assert.ok(keys.includes('"@context"') && keys.includes('"statements"'), keys.slice(0, 5).join(' '));
+    assert.ok((await colored('.input-card', 't-string')).includes('"BackwardRule"'));
+    assert.ok((await colored('.input-card', 't-number')).includes('0'));
+    await p.run();
+    assert.ok((await page.evaluate("[...document.querySelectorAll('.editor > .highlight .t-keyword')].map((node) => node.textContent)")).includes('"@id"'));
+  }],
+
   ['OWL 2 RL runs RDFS and OWL examples, checks proofs and survives shared links', async (page, base) => {
     const p = driver(page);
     for (const name of ['family-owl2rl', 'people-owl2rl']) {
