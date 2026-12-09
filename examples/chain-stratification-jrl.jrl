@@ -1,0 +1,58 @@
+{
+  "@context": [
+    "https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld",
+    {
+      "ex": "http://example.org/",
+      "participant": { "@id": "ex:participant", "@type": "@id" },
+      "teacher": { "@id": "ex:teacher", "@type": "@id" },
+      "examiner": { "@id": "ex:examiner", "@type": "@id" },
+      "subPropertyOf": { "@id": "rdfs:subPropertyOf", "@type": "@id" }
+    }
+  ],
+  "@type": "Program",
+  "comment": "Participants of a course are students, and teachers who are not students examine it. Subproperties carry their facts up, and three contradictions rule out the examiner relation being a subproperty of participation, of subPropertyOf itself or of rdf:type. eyemind concludes that Ann is a student, that both teachers are staff, and that Tim, not Ann, examines the course. The subproperty rule reaches every negation, so the rules have no strata, but every chain of rule applications that could make a teacher a student breaks a contradiction: chain stratification. The rules are L1-L7 of N. Küchenmeister, A. Ivliev, D. Arndt and M. Krötzsch, Stratified Negation in RDF Rules: A Correct Approach (arXiv:2607.28778). A port of chain-stratification-n3.",
+
+  "statements": [
+    {
+      "@type": "Rule",
+      "comment": "L1: participants are students.",
+      "if": { "@id": "var:c", "participant": "var:p" },
+      "then": { "@id": "var:p", "@type": "ex:Student" }
+    },
+    {
+      "@type": "Rule",
+      "comment": "L2: teachers who are not students are examiners.",
+      "if": { "@id": "var:c", "teacher": "var:p" },
+      "and": [{ "call": "not", "args": [{ "@graph": { "@id": "var:p", "@type": "ex:Student" } }] }],
+      "then": { "@id": "var:c", "examiner": "var:p" }
+    },
+    {
+      "@type": "Rule",
+      "comment": "L3: subproperty is transitive (RDFS rule rdfs5).",
+      "if": { "@id": "var:p", "subPropertyOf": { "@id": "var:q", "subPropertyOf": "var:r" } },
+      "then": { "@id": "var:p", "subPropertyOf": "var:r" }
+    },
+    {
+      "@type": "Rule",
+      "comment": "L4: a fact holds under every superproperty (RDFS rule rdfs7).",
+      "if": [
+        { "@id": "var:p", "subPropertyOf": "var:q" },
+        { "@id": "var:x", "var:p": { "@id": "var:y" } }
+      ],
+      "then": { "@id": "var:x", "var:q": { "@id": "var:y" } }
+    },
+    {
+      "@type": "Contradiction",
+      "comment": "L5-L7: constraints that rule out negative feedback.",
+      "if": { "@id": "ex:examiner", "subPropertyOf": "ex:participant" }
+    },
+    {
+      "@type": "Contradiction",
+      "if": { "@id": "ex:examiner", "subPropertyOf": "rdfs:subPropertyOf" }
+    },
+    {
+      "@type": "Contradiction",
+      "if": { "@id": "ex:examiner", "subPropertyOf": "rdf:type" }
+    }
+  ]
+}

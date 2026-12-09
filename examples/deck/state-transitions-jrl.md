@@ -1,0 +1,52 @@
+# A balance from an event log in JSON-LD Rules
+
+[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/state-transitions-jrl.jrl) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/state-transitions-jrl.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/state-transitions-jrl.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/state-transitions-jrl.js) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/state-transitions-jrl.js) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=state-transitions-jrl)
+
+## The question
+
+An account opens with 100. Its log then records a deposit of 25, a
+withdrawal of 40 and a withdrawal of 20, in that order. What is the
+balance?
+
+## Historical background
+
+An account ledger preserves the sequence of changes from which a balance
+can be reconstructed. The software pattern called event sourcing gives that
+idea a general form, recording changes as events and rebuilding state by
+replaying them. The example reconstructs the balance from its ordered log.
+[Martin Fowler, Event Sourcing](https://martinfowler.com/eaaDev/EventSourcing.html)
+
+## What we tell eyemind
+
+The JSON-LD data gives the account its opening balance and its `events` as
+a `@list`, so the log is an RDF list whose order is part of the data; each
+event is a node without `@id`, typed `ex:Deposit` or `ex:Withdrawal`. The
+logical relation `balance(Log, Before, After)` folds over the list: after
+`rdf:nil`, a fact with a variable, the balance is what it was; a backward
+rule per kind of event matches a list cell with that event in
+`rdf:first`, applies the amount, and continues with `rdf:rest`. The query
+starts the fold at the opening balance.
+[Logic Script version](https://eyereasoner.github.io/eyemind/examples/deck/state-transitions)
+
+## What eyemind concludes
+
+The balance is 65, as in the Logic Script example. No balance is stored
+and overwritten: each intermediate state is an answer of `balance`.
+
+```js
+result_rdf(iri('http://example.org/bank#account'), iri('http://example.org/bank#balance'), 65, 'default_graph')
+```
+
+## What the proof establishes
+
+The checker answers each `balance` call again, from the list cell and its
+event in the data down to `rdf:nil`. The report ends with
+`verdict('checked')`.
+
+## Try it
+
+```sh
+node bin/eyemind.js examples/state-transitions-jrl.jrl examples/data/state-transitions-jrl.jsonld
+node bin/eyemind.js --proof examples/state-transitions-jrl.jrl examples/data/state-transitions-jrl.jsonld
+node bin/eyemind.js --check-proof examples/proof/state-transitions-jrl.js examples/state-transitions-jrl.jrl examples/data/state-transitions-jrl.jsonld
+```

@@ -1,0 +1,77 @@
+{
+  "@context": [
+    "https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld",
+    {
+      "owl": "http://www.w3.org/2002/07/owl#",
+      "ex": "https://example.org/family#",
+      "inverseOf": { "@id": "owl:inverseOf", "@type": "@id" },
+      "domain": { "@id": "rdfs:domain", "@type": "@id" },
+      "range": { "@id": "rdfs:range", "@type": "@id" },
+      "subPropertyOf": { "@id": "rdfs:subPropertyOf", "@type": "@id" },
+      "chain": { "@id": "owl:propertyChainAxiom", "@type": "@id" },
+      "sameAs": { "@id": "owl:sameAs", "@type": "@id" },
+      "differentFrom": { "@id": "owl:differentFrom", "@type": "@id" },
+      "rule": { "@id": "ex:rule" },
+      "left": { "@id": "ex:left", "@type": "@id" },
+      "right": { "@id": "ex:right", "@type": "@id" }
+    }
+  ],
+  "@type": "Program",
+  "comment": "A family graph combines a property chain, inverse and functional properties. The rules are those of the OWL 2 RL/RDF rule table of OWL 2 Profiles (W3C) that this ontology needs, each named after its row: they infer Alice's grandparents and two names for the same father, and report that the stated difference between those names conflicts, as family-owl2rl does with --owl2rl and the whole table. prp-spo2 is written for chains of two steps, read with @list.",
+
+  "statements": [
+    {
+      "@type": "Rule",
+      "comment": "prp-spo1: a fact holds under every superproperty.",
+      "if": [{ "@id": "var:p1", "subPropertyOf": "var:p2" }, { "@id": "var:x", "var:p1": { "@id": "var:y" } }],
+      "then": { "@id": "var:x", "var:p2": { "@id": "var:y" } }
+    },
+    {
+      "@type": "Rule",
+      "comment": "prp-inv1 and prp-inv2: inverse properties hold in both directions.",
+      "if": [{ "@id": "var:p1", "inverseOf": "var:p2" }, { "@id": "var:x", "var:p1": { "@id": "var:y" } }],
+      "then": { "@id": "var:y", "var:p2": { "@id": "var:x" } }
+    },
+    {
+      "@type": "Rule",
+      "if": [{ "@id": "var:p1", "inverseOf": "var:p2" }, { "@id": "var:x", "var:p2": { "@id": "var:y" } }],
+      "then": { "@id": "var:y", "var:p1": { "@id": "var:x" } }
+    },
+    {
+      "@type": "Rule",
+      "comment": "prp-dom and prp-rng.",
+      "if": [{ "@id": "var:p", "domain": "var:c" }, { "@id": "var:x", "var:p": { "@id": "var:_" } }],
+      "then": { "@id": "var:x", "@type": "var:c" }
+    },
+    {
+      "@type": "Rule",
+      "if": [{ "@id": "var:p", "range": "var:c" }, { "@id": "var:_", "var:p": { "@id": "var:y" } }],
+      "then": { "@id": "var:y", "@type": "var:c" }
+    },
+    {
+      "@type": "Rule",
+      "comment": "prp-spo2 for two steps: the chain is an RDF list of two properties.",
+      "if": [
+        { "@id": "var:p", "chain": { "@list": ["var:p1", "var:p2"] } },
+        { "@id": "var:x", "var:p1": { "@id": "var:y", "var:p2": { "@id": "var:z" } } }
+      ],
+      "then": { "@id": "var:x", "var:p": { "@id": "var:z" } }
+    },
+    {
+      "@type": "Rule",
+      "comment": "prp-fp: two values of a functional property are the same.",
+      "if": [
+        { "@id": "var:p", "@type": "owl:FunctionalProperty" },
+        { "@id": "var:x", "var:p": [{ "@id": "var:y1" }, { "@id": "var:y2" }] }
+      ],
+      "and": [{ "call": "not_identical", "args": [{ "@id": "var:y1" }, { "@id": "var:y2" }] }],
+      "then": { "@id": "var:y1", "sameAs": "var:y2" }
+    },
+    {
+      "@type": "Rule",
+      "comment": "eq-diff1 concludes false; this report names the rule and the two resources instead, so reasoning goes on.",
+      "if": { "@id": "var:x", "sameAs": "var:y", "differentFrom": "var:y" },
+      "then": { "@type": "ex:Conflict", "rule": "eq-diff1", "left": "var:x", "right": "var:y" }
+    }
+  ]
+}

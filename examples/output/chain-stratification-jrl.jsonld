@@ -1,0 +1,24 @@
+[
+  {
+    "@id": "http://example.org/ann",
+    "@type": [
+      "http://example.org/Student"
+    ]
+  },
+  {
+    "@id": "http://example.org/c1",
+    "http://example.org/staff": [
+      {
+        "@id": "http://example.org/ann"
+      },
+      {
+        "@id": "http://example.org/tim"
+      }
+    ],
+    "http://example.org/examiner": [
+      {
+        "@id": "http://example.org/tim"
+      }
+    ]
+  }
+]

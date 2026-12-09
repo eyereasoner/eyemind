@@ -1,0 +1,15 @@
+{
+  "@context": {
+    "ex": "http://example.org/bank#",
+    "opening": { "@id": "ex:opening" },
+    "events": { "@id": "ex:events", "@container": "@list" },
+    "amount": { "@id": "ex:amount" }
+  },
+  "@id": "ex:account",
+  "opening": 100,
+  "events": [
+    { "@type": "ex:Deposit", "amount": 25 },
+    { "@type": "ex:Withdrawal", "amount": 40 },
+    { "@type": "ex:Withdrawal", "amount": 20 }
+  ]
+}

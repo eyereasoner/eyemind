@@ -1,0 +1,16 @@
+{
+  "@context": {
+    "ex": "http://example.org/network#",
+    "from": { "@id": "ex:from", "@type": "@id" },
+    "to": { "@id": "ex:to", "@type": "@id" },
+    "cost": { "@id": "ex:cost" }
+  },
+  "@graph": [
+    { "@type": "ex:Link", "from": "ex:a", "to": "ex:b", "cost": 4 },
+    { "@type": "ex:Link", "from": "ex:a", "to": "ex:c", "cost": 2 },
+    { "@type": "ex:Link", "from": "ex:c", "to": "ex:b", "cost": 1 },
+    { "@type": "ex:Link", "from": "ex:b", "to": "ex:d", "cost": 3 },
+    { "@type": "ex:Link", "from": "ex:c", "to": "ex:d", "cost": 8 },
+    { "@id": "ex:trip", "@type": "ex:Question", "from": "ex:a", "to": "ex:d" }
+  ]
+}

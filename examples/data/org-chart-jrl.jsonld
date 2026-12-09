@@ -1,0 +1,16 @@
+{
+  "@context": {
+    "ex": "https://example.org/org#",
+    "name": { "@id": "ex:name" },
+    "reportsTo": { "@id": "ex:reportsTo", "@type": "@id" }
+  },
+  "@graph": [
+    { "@id": "ex:ada", "name": "Ada" },
+    { "@id": "ex:grace", "name": "Grace", "reportsTo": "ex:ada" },
+    { "@id": "ex:linus", "name": "Linus", "reportsTo": "ex:ada" },
+    { "@id": "ex:alan", "name": "Alan", "reportsTo": "ex:grace" },
+    { "@id": "ex:barbara", "name": "Barbara", "reportsTo": "ex:grace" },
+    { "@id": "ex:ken", "name": "Ken", "reportsTo": "ex:linus" },
+    { "@id": "ex:dennis", "name": "Dennis", "reportsTo": "ex:alan" }
+  ]
+}

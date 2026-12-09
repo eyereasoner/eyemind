@@ -1,0 +1,7 @@
+{
+  "@context": { "ex": "http://example.org/pets#" },
+  "@graph": [
+    { "@id": "ex:Minka", "@type": "ex:Cat" },
+    { "@id": "ex:Charly", "@type": "ex:Dog" }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "@context": [
+    "https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld",
+    {
+      "skos": "http://www.w3.org/2004/02/skos/core#",
+      "hasTopConcept": { "@id": "skos:hasTopConcept", "@type": "@id" },
+      "topConceptOf": { "@id": "skos:topConceptOf", "@type": "@id" },
+      "broader": { "@id": "skos:broader", "@type": "@id" },
+      "narrower": { "@id": "skos:narrower", "@type": "@id" },
+      "broaderTransitive": { "@id": "skos:broaderTransitive", "@type": "@id" },
+      "narrowerTransitive": { "@id": "skos:narrowerTransitive", "@type": "@id" },
+      "related": { "@id": "skos:related", "@type": "@id" },
+      "exactMatch": { "@id": "skos:exactMatch", "@type": "@id" },
+      "memberList": { "@id": "skos:memberList", "@type": "@id" },
+      "member": { "@id": "skos:member", "@type": "@id" }
+    }
+  ],
+  "@type": "Program",
+  "comment": "A transport thesaurus links cycling to active travel and travel, matches it exactly to biking and bike travel, relates it to walking, and lists both in an ordered collection. The rules are SKOS Reference (W3C, 2009) entailments this thesaurus needs: top concepts, inverse broader and narrower links, their transitive closure, symmetric related links, symmetric and transitive exact matches, and the members of an ordered collection, read by walking its RDF list. thesaurus-skos runs all of them with --skos.",
+
+  "statements": [
+    {
+      "@type": "Rule",
+      "comment": "S8: hasTopConcept and topConceptOf are inverses.",
+      "if": { "@id": "var:scheme", "hasTopConcept": "var:concept" },
+      "then": { "@id": "var:concept", "topConceptOf": "var:scheme" }
+    },
+    {
+      "@type": "Rule",
+      "comment": "S25: broader and narrower are inverses.",
+      "if": { "@id": "var:x", "broader": "var:y" },
+      "then": { "@id": "var:y", "narrower": "var:x" }
+    },
+    {
+      "@type": "Rule",
+      "comment": "S21 and S22: broader is a subproperty of broaderTransitive, which is transitive.",
+      "if": { "@id": "var:x", "broader": "var:y" },
+      "then": { "@id": "var:x", "broaderTransitive": "var:y" }
+    },
+    {
+      "@type": "Rule",
+      "if": { "@id": "var:x", "broaderTransitive": { "@id": "var:y", "broaderTransitive": "var:z" } },
+      "then": { "@id": "var:x", "broaderTransitive": "var:z" }
+    },
+    {
+      "@type": "Rule",
+      "comment": "S26: narrowerTransitive is the inverse of broaderTransitive.",
+      "if": { "@id": "var:x", "broaderTransitive": "var:y" },
+      "then": { "@id": "var:y", "narrowerTransitive": "var:x" }
+    },
+    {
+      "@type": "Rule",
+      "comment": "S23: related is symmetric.",
+      "if": { "@id": "var:x", "related": "var:y" },
+      "then": { "@id": "var:y", "related": "var:x" }
+    },
+    {
+      "@type": "Rule",
+      "comment": "S44 and S45: exactMatch is symmetric and transitive.",
+      "if": { "@id": "var:x", "exactMatch": "var:y" },
+      "then": { "@id": "var:y", "exactMatch": "var:x" }
+    },
+    {
+      "@type": "Rule",
+      "if": { "@id": "var:x", "exactMatch": { "@id": "var:y", "exactMatch": "var:z" } },
+      "then": { "@id": "var:x", "exactMatch": "var:z" }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "S36: a member of the memberList of an ordered collection is a member of the collection. The backward relation in_list walks from a list cell back to the collection whose list holds it.",
+      "if": { "@id": "var:collection", "memberList": "var:list" },
+      "then": { "call": "in_list", "args": [{ "@id": "var:collection" }, { "@id": "var:list" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "if": { "@id": "var:cell", "rdf:rest": { "@id": "var:rest" } },
+      "and": [{ "call": "in_list", "args": [{ "@id": "var:collection" }, { "@id": "var:cell" }] }],
+      "then": { "call": "in_list", "args": [{ "@id": "var:collection" }, { "@id": "var:rest" }] }
+    },
+    {
+      "@type": "Rule",
+      "if": { "@id": "var:cell", "rdf:first": { "@id": "var:concept" } },
+      "and": [{ "call": "in_list", "args": [{ "@id": "var:collection" }, { "@id": "var:cell" }] }],
+      "then": { "@id": "var:collection", "member": "var:concept" }
+    }
+  ]
+}

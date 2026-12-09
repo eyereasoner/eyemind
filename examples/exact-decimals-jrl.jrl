@@ -1,0 +1,47 @@
+{
+  "@context": [
+    "https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld",
+    {
+      "ex": "https://example.org/numbers/",
+      "price": { "@id": "ex:price", "@type": "@id" },
+      "reading": { "@id": "ex:reading", "@type": "@id" },
+      "numerator": { "@id": "ex:numerator", "@type": "@id" },
+      "denominator": { "@id": "ex:denominator", "@type": "@id" },
+      "total": { "@id": "ex:total", "@type": "@id" },
+      "sum": { "@id": "ex:sum", "@type": "@id" },
+      "value": { "@id": "ex:value", "@type": "@id" }
+    }
+  ],
+  "@type": "Program",
+  "comment": "Invoices add decimal prices without binary rounding, even above the exact integer range of a double, while a measurement's readings, plain JSON numbers and so doubles in JSON-LD, add as binary64. Ratios divide exactly where a decimal can hold the result and round where it cannot. The RDF functions follow the numeric operations of SPARQL over the datatypes of XML Schema (W3C), as exact-decimals-srl does.",
+
+  "statements": [
+    {
+      "@type": "Rule",
+      "comment": "The data types each price xsd:decimal, so the sum is exact.",
+      "if": { "@id": "var:invoice", "@type": "ex:Invoice" },
+      "and": [
+        { "call": "findall_sorted", "args": [{ "@id": "var:price" }, { "@graph": { "@id": "var:invoice", "price": "var:price" } }, { "@id": "var:prices" }] },
+        { "call": "rdf_sum", "args": [{ "@id": "var:prices" }, { "@id": "var:total" }] }
+      ],
+      "then": { "@id": "var:invoice", "total": "var:total" }
+    },
+    {
+      "@type": "Rule",
+      "comment": "A JSON number with a fraction is an xsd:double, so this sum is binary64.",
+      "if": { "@id": "var:measurement", "@type": "ex:Measurement" },
+      "and": [
+        { "call": "findall_sorted", "args": [{ "@id": "var:reading" }, { "@graph": { "@id": "var:measurement", "reading": "var:reading" } }, { "@id": "var:readings" }] },
+        { "call": "rdf_sum", "args": [{ "@id": "var:readings" }, { "@id": "var:sum" }] }
+      ],
+      "then": { "@id": "var:measurement", "sum": "var:sum" }
+    },
+    {
+      "@type": "Rule",
+      "comment": "Integer division gives a decimal: exact for 1/8, rounded for 1/3.",
+      "if": { "@id": "var:ratio", "@type": "ex:Ratio", "numerator": "var:n", "denominator": "var:d" },
+      "and": [{ "call": "rdf_div", "args": [{ "@id": "var:n" }, { "@id": "var:d" }, { "@id": "var:value" }] }],
+      "then": { "@id": "var:ratio", "value": "var:value" }
+    }
+  ]
+}

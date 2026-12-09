@@ -1,0 +1,20 @@
+{
+  "@context": {
+    "ex": "http://example.org/release#",
+    "duration": { "@id": "ex:duration" },
+    "after": { "@id": "ex:after", "@type": "@id", "@container": "@list" }
+  },
+  "@graph": [
+    { "@id": "ex:requirements", "duration": 2, "after": [] },
+    { "@id": "ex:architecture", "duration": 3, "after": ["ex:requirements"] },
+    { "@id": "ex:api_design", "duration": 2, "after": ["ex:requirements"] },
+    { "@id": "ex:database", "duration": 4, "after": ["ex:architecture"] },
+    { "@id": "ex:backend", "duration": 6, "after": ["ex:api_design", "ex:database"] },
+    { "@id": "ex:frontend", "duration": 5, "after": ["ex:api_design"] },
+    { "@id": "ex:auth", "duration": 3, "after": ["ex:architecture"] },
+    { "@id": "ex:integration", "duration": 4, "after": ["ex:backend", "ex:frontend", "ex:auth"] },
+    { "@id": "ex:security_review", "duration": 3, "after": ["ex:integration"] },
+    { "@id": "ex:load_test", "duration": 2, "after": ["ex:integration"] },
+    { "@id": "ex:launch", "duration": 1, "after": ["ex:security_review", "ex:load_test"] }
+  ]
+}

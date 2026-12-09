@@ -1,0 +1,35 @@
+[
+  {
+    "@id": "https://example.org/staff#ada",
+    "https://example.org/staff#level": [
+      {
+        "@value": "3",
+        "@type": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+    ],
+    "https://example.org/staff#team": [
+      {
+        "@id": "https://example.org/staff#platform"
+      }
+    ],
+    "https://example.org/staff#manager": [
+      {
+        "@id": "https://example.org/staff#grace"
+      }
+    ]
+  },
+  {
+    "@id": "https://example.org/staff#linus",
+    "https://example.org/staff#level": [
+      {
+        "@value": "2",
+        "@type": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+    ],
+    "https://example.org/staff#team": [
+      {
+        "@id": "https://example.org/staff#tools"
+      }
+    ]
+  }
+]

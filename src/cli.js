@@ -6,6 +6,7 @@ import { replayMessages, RdfMessageReader, writeRdfMessages } from './messages.j
 import { checkProof, checkReport, publicReport } from './proof.js';
 import { parseRdf, rdfFormat, writeRdf } from './rdf.js';
 import { programText } from './specialize.js';
+import { writeJsonLdRules } from './jsonld-rules.js';
 import { readTerm } from './reader.js';
 import { EyemindError } from './terms.js';
 import { write } from './writer.js';
@@ -47,7 +48,8 @@ A .ru SPARQL Update request updates the RDF input dataset and prints TriG.
                           json-ld for JSON-LD Rules,
                           eyemind otherwise or with --goal
       --all               With RDF or N3 output, write the given data too
-      --program           Print the program the inputs compile to
+      --program           Print the program the inputs compile to; with --to jrl,
+                          as the JSON-LD Rules program that states the same clauses
       --odrl              Add ODRL validation and evaluation to one Turtle snapshot
       --owl2rl            Add OWL 2 RL inference, including RDFS, and conflict rules
       --qudt              Normalize QUDT quantities and CDT unit literals
@@ -151,7 +153,7 @@ export function main(argv, io) {
         if (arg === '--check-proof') {
           proofFile = value;
         } else if (arg === '--to') {
-          if (!OUTPUT_FORMATS.includes(value)) throw new UsageError(`--to takes one of ${OUTPUT_FORMATS.join(', ')}, not ${value}`);
+          if (!OUTPUT_FORMATS.includes(value) && value !== 'jrl') throw new UsageError(`--to takes one of ${OUTPUT_FORMATS.join(', ')}, or jrl with --program, not ${value}`);
           format = value;
         } else if (arg === '--base') {
           base = value;
@@ -194,6 +196,7 @@ export function main(argv, io) {
     // The shapes are contracts for the run, not inputs of the program.
     const shapes = Object.fromEntries(Object.entries(shapeFiles).map(([option, names]) =>
       [option, names.length ? names.map((name) => [readSource(name, io), name]) : null]));
+    if (format === 'jrl' && (!printProgram || streamMessages)) throw new UsageError('--to jrl writes the program as JSON-LD Rules; use it with --program');
     if (!files.length) files.push('-');
     if (files.filter((file) => file === '-').length > 1) throw new UsageError('stdin can only be read once');
     const updating = files.some((file) => inputKind(file) === 'sparql-update');
@@ -290,7 +293,7 @@ export function main(argv, io) {
                            'a Logic Script program states tabled(Name, Arity)');
     }
     if (printProgram) {
-      stdout(loaded.text);
+      stdout(format === 'jrl' ? writeJsonLdRules(program.sources) : loaded.text);
       return 0;
     }
     // Compiled inputs have larger default bounds.

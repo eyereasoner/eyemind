@@ -1,0 +1,16 @@
+{
+  "@context": {
+    "ex": "https://example.org/staff#",
+    "knows": { "@id": "ex:knows", "@type": "@id" },
+    "level": { "@id": "ex:level" },
+    "reportsTo": { "@id": "ex:reportsTo", "@type": "@id" },
+    "onLeave": { "@id": "ex:onLeave" }
+  },
+  "@graph": [
+    { "@id": "ex:ada", "knows": ["ex:rust", "ex:python"], "level": 3, "reportsTo": "ex:grace" },
+    { "@id": "ex:linus", "knows": "ex:rust", "level": 2 },
+    { "@id": "ex:alan", "knows": "ex:rust", "level": 4, "onLeave": true },
+    { "@id": "ex:barbara", "knows": "ex:python", "level": 3, "reportsTo": "ex:grace" },
+    { "@id": "ex:ken", "knows": "ex:rust", "level": 1 }
+  ]
+}

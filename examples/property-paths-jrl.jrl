@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld",
+    {
+      "ex": "http://example.org/property-paths#",
+      "parentOf": { "@id": "ex:parentOf", "@type": "@id" },
+      "grandparentOf": { "@id": "ex:grandparentOf", "@type": "@id" },
+      "hasParent": { "@id": "ex:hasParent", "@type": "@id" }
+    }
+  ],
+  "@type": "Program",
+  "comment": "A three-generation family gets grandparent and inverse parent links, as the property paths of SPARQL 1.1 (W3C) in property-paths-srl do. A sequence path is a nested node object without @id, whose blank node is a variable no head needs, and an inverse path is JSON-LD's @reverse.",
+
+  "statements": [
+    {
+      "@type": "Rule",
+      "comment": "parentOf/parentOf: the middle generation is a blank node.",
+      "if": { "@id": "var:x", "parentOf": { "parentOf": "var:z" } },
+      "then": { "@id": "var:x", "grandparentOf": "var:z" }
+    },
+    {
+      "@type": "Rule",
+      "comment": "^parentOf: the parent link read from the child's side.",
+      "if": { "@id": "var:child", "@reverse": { "parentOf": "var:parent" } },
+      "then": { "@id": "var:child", "hasParent": "var:parent" }
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "@context": [
+    "https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld",
+    {
+      "ex": "http://example.org/release#",
+      "duration": { "@id": "ex:duration", "@type": "@id" },
+      "after": { "@id": "ex:after", "@type": "@id" },
+      "start": { "@id": "ex:start", "@type": "@id" },
+      "finish": { "@id": "ex:finish", "@type": "@id" }
+    }
+  ],
+  "@type": "Program",
+  "comment": "A team plans a release in eleven tasks, each with a duration in days and an RDF list of the tasks that must finish first, after the critical-path method of Kelley and Walker (1959). Tabled backward rules recurse over each list's cells to give every task its earliest start and finish: the project takes 23 days, and seven tasks, from requirements to launch, are critical. A port of critical-path-pl.",
+
+  "statements": [
+    { "@type": "Tabled", "call": "start", "arity": 2 },
+    { "@type": "Tabled", "call": "finish", "arity": 2 },
+    { "@type": "Tabled", "call": "latest", "arity": 2 },
+    { "@type": "Tabled", "call": "critical", "arity": 1 },
+    {
+      "@type": "Fact",
+      "comment": "The latest finish among no predecessors is day 0.",
+      "then": { "call": "latest", "args": [{ "@id": "rdf:nil" }, 0] }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "The latest finish of a list: its first task's finish or that of the rest, whichever is later.",
+      "if": { "@id": "var:list", "rdf:first": { "@id": "var:task" }, "rdf:rest": { "@id": "var:rest" } },
+      "and": [
+        { "call": "finish", "args": [{ "@id": "var:task" }, { "@id": "var:first" }] },
+        { "call": "latest", "args": [{ "@id": "var:rest" }, { "@id": "var:others" }] },
+        { "call": "is", "args": [{ "@id": "var:latest" }, { "call": "max", "args": [{ "@id": "var:first" }, { "@id": "var:others" }] }] }
+      ],
+      "then": { "call": "latest", "args": [{ "@id": "var:list" }, { "@id": "var:latest" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "A task starts when the last of its predecessors finishes.",
+      "if": { "@id": "var:task", "after": "var:list" },
+      "and": [{ "call": "latest", "args": [{ "@id": "var:list" }, { "@id": "var:start" }] }],
+      "then": { "call": "start", "args": [{ "@id": "var:task" }, { "@id": "var:start" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "if": { "@id": "var:task", "duration": "var:days" },
+      "and": [
+        { "call": "start", "args": [{ "@id": "var:task" }, { "@id": "var:start" }] },
+        { "call": "is", "args": [{ "@id": "var:finish" }, { "call": "add", "args": [{ "@id": "var:start" }, { "@id": "var:days" }] }] }
+      ],
+      "then": { "call": "finish", "args": [{ "@id": "var:task" }, { "@id": "var:finish" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "A task is on a list when it is the first item, or on the rest.",
+      "if": { "@id": "var:list", "rdf:first": { "@id": "var:task" } },
+      "then": { "call": "on", "args": [{ "@id": "var:list" }, { "@id": "var:task" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "if": { "@id": "var:list", "rdf:rest": { "@id": "var:rest" } },
+      "and": [{ "call": "on", "args": [{ "@id": "var:rest" }, { "@id": "var:task" }] }],
+      "then": { "call": "on", "args": [{ "@id": "var:list" }, { "@id": "var:task" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "The project ends when its last task does: the maximum over every task.",
+      "and": [
+        { "call": "findall", "args": [
+          { "@id": "var:finish" },
+          { "list": [{ "@graph": { "@id": "var:task", "duration": "var:_" } }, { "call": "finish", "args": [{ "@id": "var:task" }, { "@id": "var:finish" }] }] },
+          { "@id": "var:finishes" }
+        ] },
+        { "call": "rdf_max", "args": [{ "@id": "var:finishes" }, { "@id": "var:end" }] }
+      ],
+      "then": { "call": "project_finish", "args": [{ "@id": "var:end" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "The task that ends the project is critical...",
+      "if": { "@id": "var:task", "duration": "var:_" },
+      "and": [
+        { "call": "project_finish", "args": [{ "@id": "var:end" }] },
+        { "call": "finish", "args": [{ "@id": "var:task" }, { "@id": "var:end" }] }
+      ],
+      "then": { "call": "critical", "args": [{ "@id": "var:task" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "...and so is a predecessor of a critical task that finishes the day that task starts; a tie keeps both branches.",
+      "and": [
+        { "call": "critical", "args": [{ "@id": "var:task" }] },
+        { "@graph": { "@id": "var:task", "after": "var:list" } },
+        { "call": "on", "args": [{ "@id": "var:list" }, { "@id": "var:before" }] },
+        { "call": "finish", "args": [{ "@id": "var:before" }, { "@id": "var:day" }] },
+        { "call": "start", "args": [{ "@id": "var:task" }, { "@id": "var:day" }] }
+      ],
+      "then": { "call": "critical", "args": [{ "@id": "var:before" }] }
+    },
+    {
+      "@type": "Query",
+      "if": { "@id": "var:task", "duration": "var:_" },
+      "and": [
+        { "call": "start", "args": [{ "@id": "var:task" }, { "@id": "var:start" }] },
+        { "call": "finish", "args": [{ "@id": "var:task" }, { "@id": "var:finish" }] }
+      ],
+      "then": { "@id": "var:task", "start": "var:start", "finish": "var:finish" }
+    },
+    {
+      "@type": "Query",
+      "and": [{ "call": "project_finish", "args": [{ "@id": "var:end" }] }],
+      "then": { "@id": "ex:release", "finish": "var:end" }
+    },
+    {
+      "@type": "Query",
+      "and": [{ "call": "critical", "args": [{ "@id": "var:task" }] }],
+      "then": { "@id": "var:task", "@type": "ex:CriticalTask" }
+    }
+  ]
+}

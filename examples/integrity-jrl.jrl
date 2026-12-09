@@ -1,0 +1,19 @@
+{
+  "@context": [
+    "https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld",
+    {
+      "ex": "http://example.org/bank#",
+      "balance": { "@id": "ex:balance", "@type": "@id" }
+    }
+  ],
+  "@type": "Program",
+  "comment": "An integrity constraint on account balances: no balance may be negative, in the spirit of Codd's integrity independence and SQL's check constraint. Alice has 30 and Bob has -5. A Contradiction concludes 'false' when its premises hold and so stops the run, like a fuse: Bob's balance violates it, so the output is 'false' and the eyemind command exits with code 65. A port of the Logic Script integrity example.",
+
+  "statements": [
+    {
+      "@type": "Contradiction",
+      "if": { "@id": "var:account", "@type": "ex:Account", "balance": "var:balance" },
+      "and": [{ "call": "lt", "args": [{ "@id": "var:balance" }, 0] }]
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+[
+  {
+    "@id": "http://example.org/network#trip",
+    "http://example.org/network#shortest": [
+      {
+        "@value": "6",
+        "@type": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+    ]
+  }
+]

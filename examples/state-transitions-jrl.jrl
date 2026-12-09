@@ -1,0 +1,48 @@
+{
+  "@context": [
+    "https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld",
+    {
+      "ex": "http://example.org/bank#",
+      "opening": { "@id": "ex:opening", "@type": "@id" },
+      "events": { "@id": "ex:events", "@type": "@id" },
+      "amount": { "@id": "ex:amount", "@type": "@id" },
+      "balance": { "@id": "ex:balance", "@type": "@id" }
+    }
+  ],
+  "@type": "Program",
+  "comment": "Following a bank account's balance through an ordered log of events, as event sourcing rebuilds state by replaying changes. The account opens with 100, then a deposit of 25, a withdrawal of 40 and a withdrawal of 20, so its balance is 65. The log is an RDF list in the JSON-LD data, and backward rules fold the balance over its cells, one rule per kind of event; no balance is stored and overwritten. A port of the Logic Script state-transitions example.",
+
+  "statements": [
+    {
+      "@type": "Fact",
+      "comment": "After no events, the balance is what it was: a fact whose variable stands for any value.",
+      "then": { "call": "balance", "args": [{ "@id": "rdf:nil" }, { "@id": "var:amount" }, { "@id": "var:amount" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "A deposit adds its amount, and the rest of the log continues from there.",
+      "if": { "@id": "var:log", "rdf:first": { "@type": "ex:Deposit", "amount": "var:value" }, "rdf:rest": { "@id": "var:rest" } },
+      "and": [
+        { "call": "is", "args": [{ "@id": "var:next" }, { "call": "add", "args": [{ "@id": "var:before" }, { "@id": "var:value" }] }] },
+        { "call": "balance", "args": [{ "@id": "var:rest" }, { "@id": "var:next" }, { "@id": "var:after" }] }
+      ],
+      "then": { "call": "balance", "args": [{ "@id": "var:log" }, { "@id": "var:before" }, { "@id": "var:after" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "A withdrawal subtracts its amount.",
+      "if": { "@id": "var:log", "rdf:first": { "@type": "ex:Withdrawal", "amount": "var:value" }, "rdf:rest": { "@id": "var:rest" } },
+      "and": [
+        { "call": "is", "args": [{ "@id": "var:next" }, { "call": "sub", "args": [{ "@id": "var:before" }, { "@id": "var:value" }] }] },
+        { "call": "balance", "args": [{ "@id": "var:rest" }, { "@id": "var:next" }, { "@id": "var:after" }] }
+      ],
+      "then": { "call": "balance", "args": [{ "@id": "var:log" }, { "@id": "var:before" }, { "@id": "var:after" }] }
+    },
+    {
+      "@type": "Query",
+      "if": { "@id": "var:account", "opening": "var:opening", "events": "var:log" },
+      "and": [{ "call": "balance", "args": [{ "@id": "var:log" }, { "@id": "var:opening" }, { "@id": "var:final" }] }],
+      "then": { "@id": "var:account", "balance": "var:final" }
+    }
+  ]
+}

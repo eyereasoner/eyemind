@@ -8,17 +8,9 @@
     }
   ],
   "@type": "Program",
-  "comment": "Ann is Bob's parent, Bob is Cat's parent, and Cat is Dan's parent. Backward rules give Ann the same three descendants as family-recursion-n3's Notation3 query. The recursive rule lists its second pattern in and, which keeps the order in which the patterns are matched.",
+  "comment": "The JSON-LD data says Ann is Bob's parent, Bob is Cat's parent, and Cat is Dan's parent. Backward rules give Ann the same three descendants as family-recursion-n3's Notation3 query. The recursive rule lists its second pattern in and, which keeps the order in which the patterns are matched.",
 
   "statements": [
-    {
-      "@type": "Fact",
-      "then": [
-        { "@id": "ex:ann", "parent": "ex:bob" },
-        { "@id": "ex:bob", "parent": "ex:cat" },
-        { "@id": "ex:cat", "parent": "ex:dan" }
-      ]
-    },
     {
       "@type": "BackwardRule",
       "if": { "@id": "var:x", "parent": "var:y" },

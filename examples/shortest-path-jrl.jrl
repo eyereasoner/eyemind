@@ -1,0 +1,51 @@
+{
+  "@context": [
+    "https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld",
+    {
+      "ex": "http://example.org/network#",
+      "from": { "@id": "ex:from", "@type": "@id" },
+      "to": { "@id": "ex:to", "@type": "@id" },
+      "cost": { "@id": "ex:cost", "@type": "@id" },
+      "shortest": { "@id": "ex:shortest", "@type": "@id" }
+    }
+  ],
+  "@type": "Program",
+  "comment": "The cheapest route between two points in a small one-way network where each link has a cost, the problem of Dijkstra's 1959 paper. The network has no cycles, so forward rules list every route as a new node with its total cost, and a route is the shortest when no route between the same two nodes costs less. From a to d there are three routes, a-b-d costing 7, a-c-d costing 10 and a-c-b-d costing 6, so the answer is 6. This enumerates all routes before choosing, which suits a small graph; it is not Dijkstra's algorithm. A port of the Logic Script shortest-path example.",
+
+  "statements": [
+    {
+      "@type": "Rule",
+      "comment": "Every link is a route; the route node has no @id, so each route is a new node.",
+      "if": { "@type": "ex:Link", "from": "var:x", "to": "var:y", "cost": "var:cost" },
+      "then": { "@type": "ex:Route", "from": "var:x", "to": "var:y", "cost": "var:cost" }
+    },
+    {
+      "@type": "Rule",
+      "comment": "A route followed by a link is a route, at the sum of their costs.",
+      "if": [
+        { "@type": "ex:Route", "from": "var:x", "to": "var:y", "cost": "var:before" },
+        { "@type": "ex:Link", "from": "var:y", "to": "var:z", "cost": "var:weight" }
+      ],
+      "and": [{ "call": "is", "args": [{ "@id": "var:cost" }, { "call": "add", "args": [{ "@id": "var:before" }, { "@id": "var:weight" }] }] }],
+      "then": { "@type": "ex:Route", "from": "var:x", "to": "var:z", "cost": "var:cost" }
+    },
+    {
+      "@type": "Rule",
+      "comment": "A route's cost is the shortest when no route between the same nodes costs less. The other cost is var:_1: bound inside the negation, and anonymous to it.",
+      "if": { "@type": "ex:Route", "from": "var:x", "to": "var:y", "cost": "var:cost" },
+      "and": [
+        { "call": "not", "args": [{ "list": [
+          { "@graph": { "@type": "ex:Route", "from": "var:x", "to": "var:y", "cost": "var:_1" } },
+          { "call": "lt", "args": [{ "@id": "var:_1" }, { "@id": "var:cost" }] }
+        ] }] }
+      ],
+      "then": { "call": "shortest", "args": [{ "@id": "var:x" }, { "@id": "var:y" }, { "@id": "var:cost" }] }
+    },
+    {
+      "@type": "Query",
+      "if": { "@id": "var:trip", "@type": "ex:Question", "from": "var:x", "to": "var:y" },
+      "and": [{ "call": "shortest", "args": [{ "@id": "var:x" }, { "@id": "var:y" }, { "@id": "var:cost" }] }],
+      "then": { "@id": "var:trip", "shortest": "var:cost" }
+    }
+  ]
+}

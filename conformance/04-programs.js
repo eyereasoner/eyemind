@@ -2002,6 +2002,45 @@ conformance('a program whose negation cycle every chain breaks is chain-stratifi
   ]),
 ])
 
+conformance('a test, a relation fixed before any rule fires, counts as a primitive in chains', [
+  spec('6.4'),
+  file('program.js', [
+    "fact(rdf('c1', 'participant', 'ann'), rdf('c1', 'teacher', 'ann'), rdf('c1', 'teacher', 'tim'))",
+    "fact(name('ann'), name('tim'), name('c1'))",
+    "implied_by(term(X), or(name(X), unify(X, 'Student')))",
+    "implies([rdf(C, 'participant', P), term(P)], rdf(P, 'type', 'Student'))",
+    "implies([rdf(C, 'teacher', P), not(rdf(P, 'type', 'Student')), term(C)], rdf(C, 'examiner', P))",
+    "implies([rdf(P, 'spo', Q), rdf(Q, 'spo', R)], rdf(P, 'spo', R))",
+    "implies([rdf(P, 'spo', Q), rdf(X, P, Y)], rdf(X, Q, Y))",
+    "contradiction(rdf('examiner', 'spo', 'participant'))",
+    "contradiction(rdf('examiner', 'spo', 'spo'))",
+    "contradiction(rdf('examiner', 'spo', 'type'))",
+  ]),
+  stdout([
+    '// Conclusions: the facts the program derives, in the order derived.',
+    "rdf('ann', 'type', 'Student')",
+    "rdf('c1', 'examiner', 'tim')",
+  ]),
+])
+
+conformance('a relation that rests on a derived fact is no test: its rule with or is not chain-stratified', [
+  spec('6.4'),
+  exit(1),
+  stderr(prefix('eyemind:')),
+  file('program.js', [
+    "fact(name('ann'), name('tim'), name('c1'))",
+    "implied_by(term(X), or(name(X), rdf(X, 'type', 'Student')))",
+    "implies([rdf(C, 'participant', P), term(P)], rdf(P, 'type', 'Student'))",
+    "implies([rdf(C, 'teacher', P), not(rdf(P, 'type', 'Student')), term(C)], rdf(C, 'examiner', P))",
+    "implies([rdf(P, 'spo', Q), rdf(Q, 'spo', R)], rdf(P, 'spo', R))",
+    "implies([rdf(P, 'spo', Q), rdf(X, P, Y)], rdf(X, Q, Y))",
+    "contradiction(rdf('examiner', 'spo', 'participant'))",
+    "contradiction(rdf('examiner', 'spo', 'spo'))",
+    "contradiction(rdf('examiner', 'spo', 'type'))",
+  ]),
+  stdout([]),
+])
+
 conformance('without the contradiction on participant, a chain makes the negation fail', [
   spec('6.4'),
   exit(1),

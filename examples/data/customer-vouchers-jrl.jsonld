@@ -1,0 +1,16 @@
+{
+  "@context": {
+    "ex": "http://example.org/shop#",
+    "line": { "@id": "ex:line" },
+    "item": { "@id": "ex:item", "@type": "@id" },
+    "price": { "@id": "ex:price" },
+    "blocked": { "@id": "ex:blocked" }
+  },
+  "@graph": [
+    { "@id": "ex:ada", "@type": "ex:Customer", "line": [
+      { "item": "ex:book", "price": 12 },
+      { "item": "ex:pen", "price": 3 }
+    ] },
+    { "@id": "ex:bea", "@type": "ex:Customer", "blocked": true, "line": { "item": "ex:map", "price": 7 } }
+  ]
+}

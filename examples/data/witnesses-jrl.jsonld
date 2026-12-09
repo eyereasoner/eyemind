@@ -1,0 +1,7 @@
+{
+  "@context": { "ex": "http://example.org/people/" },
+  "@graph": [
+    { "@id": "ex:alice", "@type": "ex:Person" },
+    { "@id": "ex:bob", "@type": "ex:Person" }
+  ]
+}

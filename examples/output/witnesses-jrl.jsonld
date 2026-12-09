@@ -1,0 +1,34 @@
+[
+  {
+    "@id": "http://example.org/people/alice",
+    "http://example.org/people/record": [
+      {
+        "@id": "http://example.org/people/alice/record"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/people/alice/record",
+    "http://example.org/people/owner": [
+      {
+        "@id": "http://example.org/people/alice"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/people/bob",
+    "http://example.org/people/record": [
+      {
+        "@id": "http://example.org/people/bob/record"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/people/bob/record",
+    "http://example.org/people/owner": [
+      {
+        "@id": "http://example.org/people/bob"
+      }
+    ]
+  }
+]

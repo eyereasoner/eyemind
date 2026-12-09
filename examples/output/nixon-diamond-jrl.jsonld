@@ -1,0 +1,17 @@
+[
+  {
+    "@id": "http://example.org/defaults#ada",
+    "@type": [
+      "http://example.org/defaults#Pacifist",
+      "http://example.org/defaults#Quaker"
+    ]
+  },
+  {
+    "@id": "http://example.org/defaults#nixon",
+    "@type": [
+      "http://example.org/defaults#Nonpacifist",
+      "http://example.org/defaults#Quaker",
+      "http://example.org/defaults#Republican"
+    ]
+  }
+]

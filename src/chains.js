@@ -25,11 +25,13 @@ const CHAIN_LIMITS = { states: 4096, facts: 2048 };
 // a collection or a restriction ranks above every rule a chain from it can
 // disable.
 export function chainStrata(clauses) {
+  const tests = testKeys(clauses);
   const rules = [];
   for (const clause of clauses) {
     if (clause.parentId !== null || clause.templates.length || clause.captures !== null) return null;
     if (!clause.forward && !clause.body.length) continue;
-    const rule = ruleOf(clause);
+    if (!clause.forward && tests.has(key(clause.head))) continue;
+    const rule = ruleOf(clause, tests);
     if (rule === null) return null;
     rules.push(rule);
   }
@@ -106,11 +108,53 @@ function reaches(edges, from, to) {
   return false;
 }
 
+// The relations no forward rule concludes, stated by facts and by backward
+// rules whose goals are primitives or other such relations, with negations
+// and collections of primitives only. They hold or fail before any rule
+// fires and no chain changes them, so the analysis reads them as it reads
+// primitives: a check on a head's terms is one. A negation or collection
+// cycle cannot hide in them.
+function testKeys(clauses) {
+  const derived = new Set(), defined = new Map();
+  for (const clause of clauses) {
+    if (clause.forward) {
+      for (const head of clause.plainHeads) derived.add(key(head));
+    } else {
+      const headKey = key(clause.head);
+      if (!defined.has(headKey)) defined.set(headKey, []);
+      defined.get(headKey).push(clause);
+    }
+  }
+  const tests = new Set([...defined.keys()].filter((headKey) => !derived.has(headKey)));
+  // Whether a goal calls only primitives and tests; within a negation or a
+  // collection, only primitives.
+  const calls = (goal, primitive) => {
+    if (goal instanceof Var || !isCallable(goal)) return false;
+    const goalKey = key(goal);
+    if (goalKey === 'and/2' || goalKey === 'or/2') return calls(goal.args[0], primitive) && calls(goal.args[1], primitive);
+    if (goalKey === 'once/1') return calls(goal.args[0], primitive);
+    if (goalKey === 'not/1') return calls(goal.args[0], true);
+    if (goalKey === 'findall/3' || goalKey === 'findall_sorted/3') return calls(goal.args[1], true);
+    if (goal instanceof Struct && goal.name === '.' && goal.args.length === 2) return flattenConjunction(goal).every((inner) => calls(inner, primitive));
+    return goalKey !== 'call/1' && (PRIMITIVE_KEYS.has(goalKey) || (!primitive && tests.has(goalKey)));
+  };
+  for (let changed = true; changed;) {
+    changed = false;
+    for (const testKey of tests) {
+      if (defined.get(testKey).every((clause) => clause.body.every((goal) => calls(goal, false)))) continue;
+      tests.delete(testKey);
+      changed = true;
+    }
+  }
+  return tests;
+}
+
 // A clause as the analysis reads it: positive goals, negated groups (a
 // negation or a collection), heads, and whether it is Datalog (no negation,
 // collection or restriction) and pure (no primitive, so its closure is
 // exact). A control other than these, or a variable goal, gives null.
-function ruleOf(clause) {
+function ruleOf(clause, tests) {
+  const isTest = (goalKey) => PRIMITIVE_KEYS.has(goalKey) || tests.has(goalKey);
   const positive = [];
   const negated = [];
   let pure = true;
@@ -123,7 +167,7 @@ function ruleOf(clause) {
       const group = [];
       for (const inner of flattenConjunction(goalKey === 'not/1' ? goal.args[0] : goal.args[1])) {
         if (inner instanceof Var || !isCallable(inner)) return null;
-        if (PRIMITIVE_KEYS.has(key(inner))) continue;
+        if (isTest(key(inner))) continue;
         if (['not/1', 'findall/3', 'findall_sorted/3', 'or/2', 'once/1', 'call/1'].includes(key(inner))) return null;
         group.push(inner);
       }
@@ -131,7 +175,7 @@ function ruleOf(clause) {
       pure = false;
     } else if (['or/2', 'once/1', 'call/1'].includes(goalKey)) {
       return null;
-    } else if (PRIMITIVE_KEYS.has(goalKey)) {
+    } else if (isTest(goalKey)) {
       pure = false;
     } else {
       positive.push(goal);

@@ -1,0 +1,38 @@
+[
+  {
+    "@id": "http://example.org/fibonacci#cassini300",
+    "http://example.org/fibonacci#holds": [
+      {
+        "@value": "true",
+        "@type": "http://www.w3.org/2001/XMLSchema#boolean"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/fibonacci#f10",
+    "http://example.org/fibonacci#value": [
+      {
+        "@value": "55",
+        "@type": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/fibonacci#f100",
+    "http://example.org/fibonacci#value": [
+      {
+        "@value": "354224848179261915075",
+        "@type": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/fibonacci#f300",
+    "http://example.org/fibonacci#value": [
+      {
+        "@value": "222232244629420445529739893461909967206666939096499764990979600",
+        "@type": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+    ]
+  }
+]

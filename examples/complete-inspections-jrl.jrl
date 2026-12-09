@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld",
+    {
+      "ex": "https://example.org/workshop#",
+      "machine": { "@id": "ex:machine", "@type": "@id" },
+      "outcome": { "@id": "ex:outcome", "@type": "@id" },
+      "complete": { "@id": "ex:complete", "@type": "@id" }
+    }
+  ],
+  "@type": "Program",
+  "comment": "An equipment inventory lists machines and recorded inspection outcomes. As with the nested FILTER NOT EXISTS of SPARQL 1.1 (W3C) in complete-inspections-rq, the records are complete when no machine lacks a passing inspection: they are not, since the lift only failed one. A second query names the machine without a pass. The variable var:_1 is shared by the two nested negations and anonymous to the outer one.",
+
+  "statements": [
+    {
+      "@type": "Query",
+      "comment": "The inventory has a machine, and no machine is without a passing inspection.",
+      "and": [
+        { "call": "once", "args": [{ "@graph": { "@id": "var:_", "@type": "ex:Machine" } }] },
+        { "call": "not", "args": [{ "list": [
+          { "@graph": { "@id": "var:_1", "@type": "ex:Machine" } },
+          { "call": "not", "args": [{ "@graph": { "machine": "var:_1", "outcome": "ex:passed" } }] }
+        ] }] }
+      ],
+      "then": { "@id": "ex:records", "complete": true }
+    },
+    {
+      "@type": "Query",
+      "comment": "The counterexample: a machine whose inspections include no pass.",
+      "if": { "@id": "var:machine", "@type": "ex:Machine" },
+      "and": [{ "call": "not", "args": [{ "@graph": { "machine": "var:machine", "outcome": "ex:passed" } }] }],
+      "then": { "@id": "var:machine", "@type": "ex:WithoutPass" }
+    }
+  ]
+}

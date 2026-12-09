@@ -1,0 +1,13 @@
+{
+  "@context": {
+    "ex": "http://example.org/people#",
+    "given": { "@id": "ex:given" },
+    "family": { "@id": "ex:family" },
+    "name": { "@id": "ex:name" }
+  },
+  "@graph": [
+    { "@id": "ex:p1", "given": "Ada", "family": "Lovelace" },
+    { "@id": "ex:p2", "given": "Alan", "family": "Turing" },
+    { "@id": "ex:p3", "name": { "@value": "Ἀριστοτέλης", "@language": "grc" } }
+  ]
+}

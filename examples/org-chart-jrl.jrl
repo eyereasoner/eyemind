@@ -1,0 +1,66 @@
+{
+  "@context": [
+    "https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld",
+    {
+      "ex": "https://example.org/org#",
+      "name": { "@id": "ex:name", "@type": "@id" },
+      "reportsTo": { "@id": "ex:reportsTo", "@type": "@id" },
+      "under": { "@id": "ex:under", "@type": "@id" },
+      "people": { "@id": "ex:people", "@type": "@id" },
+      "names": { "@id": "ex:names", "@type": "@id" }
+    }
+  ],
+  "@type": "Program",
+  "comment": "Who has the most people under them? Everyone but the director reports to one manager, and the people under a manager report to them directly or through others. Recursive forward rules follow the reporting line, as the property path reportsTo+ of SPARQL 1.1 (W3C) does in org-chart-rq, and a query counts each manager's people and joins their names, as COUNT and GROUP_CONCAT do. A rule has no ORDER BY or LIMIT: the query reports every manager.",
+
+  "statements": [
+    {
+      "@type": "Rule",
+      "comment": "One step up the reporting line...",
+      "if": { "@id": "var:person", "reportsTo": "var:manager" },
+      "then": { "@id": "var:person", "under": "var:manager" }
+    },
+    {
+      "@type": "Rule",
+      "comment": "...and one step more.",
+      "if": { "@id": "var:person", "reportsTo": { "@id": "var:manager", "under": "var:top" } },
+      "then": { "@id": "var:person", "under": "var:top" }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "Names joined with a comma, as GROUP_CONCAT with SEPARATOR ', ' joins them.",
+      "and": [{ "call": "unify", "args": [{ "@id": "var:names" }, { "list": [{ "@id": "var:text" }] }] }],
+      "then": { "call": "joined", "args": [{ "@id": "var:names" }, { "@id": "var:text" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "unify", "args": [{ "@id": "var:names" }, { "list": [{ "@id": "var:first" }, { "@id": "var:second" }], "tail": { "@id": "var:rest" } }] },
+        { "call": "joined", "args": [{ "list": [{ "@id": "var:second" }], "tail": { "@id": "var:rest" } }, { "@id": "var:others" }] },
+        { "call": "atom_concat", "args": [{ "@id": "var:first" }, ", ", { "@id": "var:head" }] },
+        { "call": "atom_concat", "args": [{ "@id": "var:head" }, { "@id": "var:others" }, { "@id": "var:text" }] }
+      ],
+      "then": { "call": "joined", "args": [{ "@id": "var:names" }, { "@id": "var:text" }] }
+    },
+    {
+      "@type": "Query",
+      "comment": "Per manager: the number of people under them, and their names in order as one string literal.",
+      "if": { "under": "var:manager" },
+      "and": [
+        { "call": "findall_sorted", "args": [{ "@id": "var:person" }, { "@graph": { "@id": "var:person", "under": "var:manager" } }, { "@id": "var:persons" }] },
+        { "call": "rdf_count", "args": [{ "@id": "var:persons" }, { "@id": "var:count" }] },
+        { "call": "findall_sorted", "args": [
+          { "@id": "var:text" },
+          { "list": [
+            { "@graph": { "under": "var:manager", "name": "var:name" } },
+            { "call": "unify", "args": [{ "@id": "var:name" }, { "call": "literal", "args": [{ "@id": "var:text" }, { "@id": "var:_" }] }] }
+          ] },
+          { "@id": "var:texts" }
+        ] },
+        { "call": "joined", "args": [{ "@id": "var:texts" }, { "@id": "var:joined" }] },
+        { "call": "unify", "args": [{ "@id": "var:names" }, { "call": "literal", "args": [{ "@id": "var:joined" }, { "call": "datatype", "args": ["http://www.w3.org/2001/XMLSchema#string"] }] }] }
+      ],
+      "then": { "@id": "var:manager", "people": "var:count", "names": "var:names" }
+    }
+  ]
+}

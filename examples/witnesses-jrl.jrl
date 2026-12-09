@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld",
+    {
+      "ex": "http://example.org/people/",
+      "record": { "@id": "ex:record", "@type": "@id" },
+      "owner": { "@id": "ex:owner", "@type": "@id" }
+    }
+  ],
+  "@type": "Program",
+  "comment": "Giving each person a record that says where it came from, as a dependency in the database chase of Maier, Mendelzon and Sagiv requires a related record. One rule concludes two triples: the person has a record, and the record is owned by that person. The record's IRI is minted from the person's IRI, so it is the same each time the rule fires for that person and different for each person: the rule names its witness itself, rather than leaving a blank node for eyemind to name. A port of the Logic Script witnesses example.",
+
+  "statements": [
+    {
+      "@type": "Rule",
+      "if": { "@id": "var:person", "@type": "ex:Person" },
+      "and": [
+        { "call": "unify", "args": [{ "@id": "var:person" }, { "call": "iri", "args": [{ "@id": "var:text" }] }] },
+        { "call": "atom_concat", "args": [{ "@id": "var:text" }, "/record", { "@id": "var:recordText" }] },
+        { "call": "unify", "args": [{ "@id": "var:record" }, { "call": "iri", "args": [{ "@id": "var:recordText" }] }] }
+      ],
+      "then": { "@id": "var:person", "record": { "@id": "var:record", "owner": "var:person" } }
+    }
+  ]
+}

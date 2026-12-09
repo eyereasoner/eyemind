@@ -1,0 +1,60 @@
+{
+  "@context": [
+    "https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld",
+    {
+      "ex": "http://example.org/fibonacci#",
+      "index": { "@id": "ex:index", "@type": "@id" },
+      "value": { "@id": "ex:value", "@type": "@id" },
+      "holds": { "@id": "ex:holds", "@type": "@id" }
+    }
+  ],
+  "@type": "Program",
+  "comment": "The Fibonacci numbers of Leonardo of Pisa's Liber Abaci start with 0 and 1, and each next one is the sum of the two before it. The JSON-LD data asks for F(10), F(100) and F(300), and for Cassini's identity, F(n+1) F(n-1) - F(n)^2 = (-1)^n, at n = 300. A tabled logical relation answers each call once, with exact integers, and queries attach the answers to the questions as RDF. A port of fibonacci-pl.",
+
+  "statements": [
+    { "@type": "Tabled", "call": "fibonacci", "arity": 2 },
+    {
+      "@type": "Fact",
+      "then": [
+        { "call": "fibonacci", "args": [0, 0] },
+        { "call": "fibonacci", "args": [1, 1] }
+      ]
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "The rule needs its call's index, and its two calls demand the two smaller indexes, whose answers every later call reuses.",
+      "and": [
+        { "call": "gt", "args": [{ "@id": "var:n" }, 1] },
+        { "call": "is", "args": [{ "@id": "var:a" }, { "call": "sub", "args": [{ "@id": "var:n" }, 1] }] },
+        { "call": "fibonacci", "args": [{ "@id": "var:a" }, { "@id": "var:x" }] },
+        { "call": "is", "args": [{ "@id": "var:b" }, { "call": "sub", "args": [{ "@id": "var:n" }, 2] }] },
+        { "call": "fibonacci", "args": [{ "@id": "var:b" }, { "@id": "var:y" }] },
+        { "call": "is", "args": [{ "@id": "var:f" }, { "call": "add", "args": [{ "@id": "var:x" }, { "@id": "var:y" }] }] }
+      ],
+      "then": { "call": "fibonacci", "args": [{ "@id": "var:n" }, { "@id": "var:f" }] }
+    },
+    {
+      "@type": "Query",
+      "if": { "@id": "var:question", "@type": "ex:Question", "index": "var:n" },
+      "and": [{ "call": "fibonacci", "args": [{ "@id": "var:n" }, { "@id": "var:f" }] }],
+      "then": { "@id": "var:question", "value": "var:f" }
+    },
+    {
+      "@type": "Query",
+      "comment": "Cassini's identity at the index n, with exact integers.",
+      "if": { "@id": "var:check", "@type": "ex:CassiniCheck", "index": "var:n" },
+      "and": [
+        { "call": "is", "args": [{ "@id": "var:before" }, { "call": "sub", "args": [{ "@id": "var:n" }, 1] }] },
+        { "call": "is", "args": [{ "@id": "var:after" }, { "call": "add", "args": [{ "@id": "var:n" }, 1] }] },
+        { "call": "fibonacci", "args": [{ "@id": "var:before" }, { "@id": "var:p" }] },
+        { "call": "fibonacci", "args": [{ "@id": "var:n" }, { "@id": "var:f" }] },
+        { "call": "fibonacci", "args": [{ "@id": "var:after" }, { "@id": "var:q" }] },
+        { "call": "eq", "args": [
+          { "call": "sub", "args": [{ "call": "mul", "args": [{ "@id": "var:q" }, { "@id": "var:p" }] }, { "call": "mul", "args": [{ "@id": "var:f" }, { "@id": "var:f" }] }] },
+          { "call": "pow", "args": [-1, { "@id": "var:n" }] }
+        ] }
+      ],
+      "then": { "@id": "var:check", "holds": true }
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld",
+    {
+      "ex": "https://example.org/",
+      "parent": { "@id": "ex:parent", "@type": "@id" },
+      "ancestor": { "@id": "ex:ancestor", "@type": "@id" }
+    }
+  ],
+  "@type": "Program",
+  "comment": "Alice is Bob's parent and Bob is Carol's in the family named graph of the JSON-LD data. Two rules conclude the three ancestor links in the same named graph, as trig-named-graph-n3 does with TriG (W3C) and graph:content formulas; none of them is stated in the default graph. A graph node, written with graph, matches and writes inside the graph its @id names.",
+
+  "statements": [
+    {
+      "@type": "Rule",
+      "comment": "A variable in a graph node binds to the name of a named graph, as in SPARQL's GRAPH.",
+      "if": { "@id": "var:g", "graph": { "@id": "var:s", "parent": "var:o" } },
+      "then": { "@id": "var:g", "graph": { "@id": "var:s", "ancestor": "var:o" } }
+    },
+    {
+      "@type": "Rule",
+      "comment": "The two-hop match keeps the new ancestor triple inside the same named graph.",
+      "if": { "@id": "var:g", "graph": { "@id": "var:s", "parent": { "parent": "var:o" } } },
+      "then": { "@id": "var:g", "graph": { "@id": "var:s", "ancestor": "var:o" } }
+    }
+  ]
+}

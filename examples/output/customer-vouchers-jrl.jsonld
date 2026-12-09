@@ -1,0 +1,22 @@
+[
+  {
+    "@id": "_:b0",
+    "@type": [
+      "http://example.org/shop#Voucher"
+    ],
+    "http://example.org/shop#total": [
+      {
+        "@value": "15",
+        "@type": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/shop#ada",
+    "http://example.org/shop#voucher": [
+      {
+        "@id": "_:b0"
+      }
+    ]
+  }
+]

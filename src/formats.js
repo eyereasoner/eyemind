@@ -235,13 +235,14 @@ function load(inputs, io, { base = null, messageInputs = null, srlContext = null
     for (const [k, [text, name]] of inputs.entries()) {
       if (kinds[k] !== 'jrl') continue;
       const compiled = compileJsonLdRules(text, { filename: name, base: baseOf(name), scope: scopeOf(inputs, name, k), loadDocument: documentLoader(io), patterns: files.at(-1)?.patterns ?? 0 });
-      files.push({ name, ...compiled });
+      files.push(Object.assign(compiled, { name }));
       for (const fact of compiled.facts) facts.push(fact);
       for (const name of compiled.library) library.add(name);
       rdfQueries ||= compiled.rdfQueries;
       termQueries ||= compiled.termQueries;
     }
-    for (const file of files) sources.push([file.text, file.name]);
+    const generalized = files.some((file) => file.generalized);
+    for (const file of files) sources.push([file.render(generalized), file.name]);
     if (files.some((file) => file.rdfChecks)) sources.push([JRL_RDF_CHECKS, '<JSON-LD RDF positions>']);
     if (library.size) sources.push([`${libraryText(library)}\n`, '<JSON-LD RDF functions>']);
     if (rdfQueries) sources.push(["query(result_rdf(S, P, O, G))\n", '<JSON-LD queries>']);

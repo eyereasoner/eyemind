@@ -1,6 +1,0 @@
-# The two orders in orders-srl have the same customer and amount.
-
-PREFIX : <http://example.org/orders#>
-
-:o1 :customer :alice ; :amount 25 .
-:o2 :customer :alice ; :amount 25 .

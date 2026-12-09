@@ -1,0 +1,48 @@
+{
+  "@context": [
+    "https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld",
+    {
+      "ex": "https://example.org/staff#",
+      "knows": { "@id": "ex:knows", "@type": "@id" },
+      "level": { "@id": "ex:level", "@type": "@id" },
+      "reportsTo": { "@id": "ex:reportsTo", "@type": "@id" },
+      "onLeave": { "@id": "ex:onLeave" },
+      "team": { "@id": "ex:team", "@type": "@id" },
+      "manager": { "@id": "ex:manager", "@type": "@id" }
+    }
+  ],
+  "@type": "Program",
+  "comment": "A project needs Rust developers. Which team members know Rust well enough and are not on leave, which team would each join, and who is their manager where one is recorded? The SPARQL 1.1 (W3C) query of staffing-rq uses FILTER, MINUS, BIND with IF, and OPTIONAL: here a comparison, a negation, a disjunction of two conjunctions, and a second query that reports a manager only where one exists.",
+
+  "statements": [
+    {
+      "@type": "BackwardRule",
+      "comment": "A candidate knows Rust at level 2 or more (FILTER) and is not on leave (MINUS).",
+      "if": { "@id": "var:person", "knows": "ex:rust", "level": "var:level" },
+      "and": [
+        { "call": "ge", "args": [{ "@id": "var:level" }, 2] },
+        { "call": "not", "args": [{ "@graph": { "@id": "var:person", "onLeave": true } }] }
+      ],
+      "then": { "call": "candidate", "args": [{ "@id": "var:person" }, { "@id": "var:level" }] }
+    },
+    {
+      "@type": "Query",
+      "comment": "BIND(IF(?level >= 3, :platform, :tools) AS ?team): one branch of the or holds.",
+      "and": [
+        { "call": "candidate", "args": [{ "@id": "var:person" }, { "@id": "var:level" }] },
+        { "call": "or", "args": [
+          { "list": [{ "call": "ge", "args": [{ "@id": "var:level" }, 3] }, { "call": "unify", "args": [{ "@id": "var:team" }, { "@id": "ex:platform" }] }] },
+          { "list": [{ "call": "lt", "args": [{ "@id": "var:level" }, 3] }, { "call": "unify", "args": [{ "@id": "var:team" }, { "@id": "ex:tools" }] }] }
+        ] }
+      ],
+      "then": { "@id": "var:person", "level": "var:level", "team": "var:team" }
+    },
+    {
+      "@type": "Query",
+      "comment": "OPTIONAL { ?person :reportsTo ?manager }: a manager is reported only where one is recorded.",
+      "if": { "@id": "var:person", "reportsTo": "var:manager" },
+      "and": [{ "call": "candidate", "args": [{ "@id": "var:person" }, { "@id": "var:_" }] }],
+      "then": { "@id": "var:person", "manager": "var:manager" }
+    }
+  ]
+}

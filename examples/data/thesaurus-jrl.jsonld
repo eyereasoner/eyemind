@@ -1,0 +1,21 @@
+{
+  "@context": {
+    "ex": "https://example.org/transport#",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "hasTopConcept": { "@id": "skos:hasTopConcept", "@type": "@id" },
+    "prefLabel": { "@id": "skos:prefLabel" },
+    "broader": { "@id": "skos:broader", "@type": "@id" },
+    "exactMatch": { "@id": "skos:exactMatch", "@type": "@id" },
+    "related": { "@id": "skos:related", "@type": "@id" },
+    "definition": { "@id": "skos:definition" },
+    "memberList": { "@id": "skos:memberList", "@type": "@id", "@container": "@list" }
+  },
+  "@graph": [
+    { "@id": "ex:scheme", "hasTopConcept": "ex:travel" },
+    { "@id": "ex:cycling", "prefLabel": { "@value": "Cycling", "@language": "en" }, "broader": "ex:activeTravel", "exactMatch": "ex:biking" },
+    { "@id": "ex:activeTravel", "broader": "ex:travel" },
+    { "@id": "ex:biking", "exactMatch": "ex:bikeTravel" },
+    { "@id": "ex:activeModes", "memberList": ["ex:cycling", "ex:walking"] },
+    { "@id": "ex:walking", "definition": { "@value": "Travel on foot", "@language": "en" }, "related": "ex:cycling" }
+  ]
+}

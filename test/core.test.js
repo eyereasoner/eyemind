@@ -410,6 +410,28 @@ ${constraints.join('\n')}`);
     }
   },
 
+  'a relation fixed before any rule fires is a test that chain stratification reads as a primitive'() {
+    // Checks on a head's terms, as JSON-LD Rules make, by backward rules
+    // with a disjunction over facts: they hold or fail before any rule fires.
+    const checks = `fact(name('ann'), name('tim'))
+implied_by(term(X), or(name(X), unify(X, 'Student')))`;
+    const rules = `
+implies([rdf(C, 'participant', P), term(P)], rdf(P, 'type', 'Student'))
+implies([rdf(C, 'teacher', P), not(rdf(P, 'type', 'Student')), term(C)], rdf(C, 'examiner', P))
+implies([rdf(P, 'spo', Q), rdf(Q, 'spo', R)], rdf(P, 'spo', R))
+implies([rdf(P, 'spo', Q), rdf(X, P, Y)], rdf(X, Q, Y))
+${['participant', 'spo', 'type'].map((name) => `contradiction(rdf('examiner', 'spo', '${name}'))`).join('\n')}`;
+    const source = program(`fact(rdf('c1', 'participant', 'ann'), rdf('c1', 'teacher', 'ann'), rdf('c1', 'teacher', 'tim'), name('c1'))
+${checks}${rules}`);
+    assert.equal(source.layered, true);
+    const result = run(source, { proof: true });
+    assert.deepEqual(result.answers, ["rdf('ann', 'type', 'Student')", "rdf('c1', 'examiner', 'tim')"]);
+    assert.equal(checkProof(source, result.proof).valid, true);
+    // A relation that rests on derived facts is no test: its backward rule
+    // is a rule, whose or the analysis does not read.
+    throwsMatching(() => program(`${checks.replace("unify(X, 'Student')", "rdf(X, 'type', 'Student')")}${rules}`), /unstratified/);
+  },
+
   'closed dependency cycles are rejected'() {
     throwsMatching(() => program('implies(not(q), p)\nimplies(p, q)'), /unstratified/);
     throwsMatching(() => program('implies(findall(Y, p(Y), X), p(X))'), /unstratified/);

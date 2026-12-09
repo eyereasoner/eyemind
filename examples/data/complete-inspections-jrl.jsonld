@@ -1,0 +1,15 @@
+{
+  "@context": {
+    "ex": "https://example.org/workshop#",
+    "machine": { "@id": "ex:machine", "@type": "@id" },
+    "outcome": { "@id": "ex:outcome", "@type": "@id" }
+  },
+  "@graph": [
+    { "@id": "ex:drill", "@type": "ex:Machine" },
+    { "@id": "ex:saw", "@type": "ex:Machine" },
+    { "@id": "ex:lift", "@type": "ex:Machine" },
+    { "@id": "ex:drillInspection", "machine": "ex:drill", "outcome": "ex:passed" },
+    { "@id": "ex:sawInspection", "machine": "ex:saw", "outcome": "ex:passed" },
+    { "@id": "ex:liftInspection", "machine": "ex:lift", "outcome": "ex:failed" }
+  ]
+}

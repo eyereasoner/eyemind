@@ -33,7 +33,7 @@ eyemind [OPTION ...] [FILE ...]
 | `--max-depth N`, `--max-iterations N`, `--max-inferences N` | Bound backward depth, forward rounds per stratum and goals started. See [Resource limits](#resource-limits) for defaults. |
 | `--to FORMAT` | Write conclusions as `turtle`, `trig`, `n-triples`, `n-quads`, `rdf-xml`, `json-ld`, `jelly`, `n3` (N3 only), `le` (LE in the input language), `pl` (Prolog only) or `eyemind`. SELECT and ASK default to `sparql-json` and also accept `sparql-xml`. SELECT also accepts `csv` and `tsv`. SRL, ODRL, RDF profiles, CONSTRUCT and DESCRIBE default to Turtle. JSON-LD Rules default to `json-ld`. LE, Prolog and N3 default to their own formats. Other runs and `--goal` default to `eyemind`. |
 | `--all` | With RDF or N3 output, write the given data too. |
-| `--program` | Print the program the inputs compile to. |
+| `--program` | Print the program the inputs compile to. With `--to jrl`, print it as the JSON-LD Rules program that states the same clauses. |
 | `--odrl` | Validate and evaluate policies over the RDF inputs or over each message with the other inputs. The [ODRL guide](odrl.md) covers combining ODRL with other profiles. |
 | `--owl2rl` | Add the documented OWL 2 RL inference rules, including RDFS, and RDF conflict reports to RDF inputs. |
 | `--qudt` | Normalize supported QUDT/CDT quantities, with source provenance. |

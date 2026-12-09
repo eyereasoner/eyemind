@@ -1,0 +1,58 @@
+{
+  "@context": [
+    "https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld",
+    {
+      "subClassOf": { "@id": "rdfs:subClassOf", "@type": "@id" },
+      "subPropertyOf": { "@id": "rdfs:subPropertyOf", "@type": "@id" },
+      "domain": { "@id": "rdfs:domain", "@type": "@id" },
+      "range": { "@id": "rdfs:range", "@type": "@id" }
+    }
+  ],
+  "@type": "Program",
+  "comment": "A small RDF Schema (W3C) lets a reasoner fill in facts nobody stated: Koko the cat is a mammal and an animal, a cat is an animal, Alice is related to Bob, and both are people. Five forward rules read the schema from the JSON-LD data; three of them match the data's property with a variable predicate, written as a var: key. A port of the Logic Script schema-inference example.",
+
+  "statements": [
+    {
+      "@type": "Rule",
+      "comment": "Subclass is transitive.",
+      "if": { "@id": "var:a", "subClassOf": { "@id": "var:b", "subClassOf": "var:c" } },
+      "then": { "@id": "var:a", "subClassOf": "var:c" }
+    },
+    {
+      "@type": "Rule",
+      "comment": "A member of a class is a member of its superclasses.",
+      "if": [
+        { "@id": "var:x", "@type": "var:a" },
+        { "@id": "var:a", "subClassOf": "var:b" }
+      ],
+      "then": { "@id": "var:x", "@type": "var:b" }
+    },
+    {
+      "@type": "Rule",
+      "comment": "A relationship also holds under every broader property.",
+      "if": [
+        { "@id": "var:s", "var:p": { "@id": "var:o" } },
+        { "@id": "var:p", "subPropertyOf": "var:q" }
+      ],
+      "then": { "@id": "var:s", "var:q": { "@id": "var:o" } }
+    },
+    {
+      "@type": "Rule",
+      "comment": "Using a property classifies its subject by the property's domain...",
+      "if": [
+        { "@id": "var:s", "var:p": { "@id": "var:_" } },
+        { "@id": "var:p", "domain": "var:class" }
+      ],
+      "then": { "@id": "var:s", "@type": "var:class" }
+    },
+    {
+      "@type": "Rule",
+      "comment": "...and its object by the property's range.",
+      "if": [
+        { "@id": "var:_", "var:p": { "@id": "var:o" } },
+        { "@id": "var:p", "range": "var:class" }
+      ],
+      "then": { "@id": "var:o", "@type": "var:class" }
+    }
+  ]
+}

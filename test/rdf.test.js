@@ -158,6 +158,13 @@ export const tests = {
     assert.throws(() => parseRdf('{"@context": {"@id": "x"}}', { format: 'json-ld' }), /keyword redefinition/);
   },
 
+  'JSON-LD drops a value that a graph container places directly in a graph'() {
+    const text = '{"@context": {"t": {"@id": "http://e/t", "@container": "@graph"}}, "@id": "http://e/a", "t": ["hello", {"@id": "http://e/b", "http://e/p": 1}]}';
+    const quads = parseRdf(text, { format: 'json-ld', scope: 'd' }).quads;
+    assert.equal(quads.filter((q) => q[3] !== DEFAULT_GRAPH).map((q) => write(q[0])).join(), "iri('http://e/b')");
+    assert.ok(!quads.some((q) => write(q[2]).includes('hello')));
+  },
+
   'writing and reading again gives the same dataset'() {
     const text = 'PREFIX : <http://e/>\n:s :p 1, "x"@en, <<( :a :b :c )>> .\n:G { _:b :p 2.5 }\n';
     const { quads, prefixes } = parseRdf(text, { format: 'trig' });

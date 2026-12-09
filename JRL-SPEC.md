@@ -30,7 +30,8 @@ result.
   - [4.2 Controls and primitives](#42-controls-and-primitives)
   - [4.3 RDF functions](#43-rdf-functions)
 - [5. Compilation and Proofs](#5-compilation-and-proofs)
-- [6. Conclusions](#6-conclusions)
+- [6. Every Program as JSON-LD Rules](#6-every-program-as-json-ld-rules)
+- [7. Conclusions](#7-conclusions)
 - [Appendix A. Examples](#appendix-a-examples)
 - [Appendix B. Design notes](#appendix-b-design-notes)
 
@@ -75,7 +76,7 @@ retrieving it, so rule documents work offline.
 
 | Term | Expands to | Container |
 | --- | --- | --- |
-| `Program`, `Fact`, `Rule`, `BackwardRule`, `Query`, `Contradiction`, `Tabled` | `jrl:` + the term | |
+| `Program`, `Fact`, `Rule`, `RestrictedRule`, `BackwardRule`, `Query`, `Contradiction`, `Tabled` | `jrl:` + the term | |
 | `statements` | `jrl:statements` | `@list` |
 | `if`, `then`, `graph` | `jrl:if`, `jrl:then`, `jrl:graph` | `@graph` |
 | `and`, `args`, `list` | `jrl:and`, `jrl:args`, `jrl:list` | `@list` |
@@ -115,8 +116,9 @@ Each statement has exactly one `rdf:type` and the fields for its type.
 
 | Type | Fields | Meaning |
 | --- | --- | --- |
-| `Fact` | `then` | State ground triples and logical facts |
+| `Fact` | `then` | State triples and logical facts |
 | `Rule` | `if`, `and`, `then` | Derive the heads forward |
+| `RestrictedRule` | `if`, `and`, `then` | Derive the heads forward, unless known values already satisfy them |
 | `BackwardRule` | `if`, `and`, `then` | Resolve calls to its one head from its premises |
 | `Query` | `if`, `and`, `then` | Project each eligible head from the matches of the premises |
 | `Contradiction` | `if`, `and` | Halt with the LS conclusion `'false'` when the premises succeed |
@@ -166,24 +168,39 @@ whole document. It is an error.
 ### 3.2 Variables and blank nodes
 
 An IRI `var:NAME` denotes a logical variable. `NAME` MUST match
-`[A-Za-z][A-Za-z0-9_]*` or be `_`. A name has statement scope, and each
-occurrence of `var:_` is a new anonymous variable. A variable can occupy any
+`[A-Za-z][A-Za-z0-9_]*`, be `_`, or be `_` followed by digits. A name has
+statement scope, and each occurrence of `var:_` is a new anonymous variable.
+`var:_1`, `var:_2`, ... are the LS variables `_1`, `_2`, ...: shared within
+the statement, and anonymous to a negation. A variable can occupy any
 position of a triple pattern, including the predicate, written as a key
 such as `"var:p"`, and the type, written as `"@type": "var:class"`.
 
 A blank node in a premise is a variable local to the statement, as in a
 SPARQL basic graph pattern. A node object without `@id` gives one. A blank
-node in the `then` of a forward `Rule` is a fresh witness: each firing makes
+node in the `then` of a forward rule is a fresh witness: each firing makes
 a new node, shared by every head of that firing, as a blank node in a SPARQL
 `CONSTRUCT` template does. A blank node MUST NOT appear in both the premises
 and the heads of a statement; a `var:` variable carries a binding from one
 to the other. The `then` of a `Query` or `BackwardRule` MUST NOT contain a
 blank node. In a `Fact`, a blank node is a constant.
 
-Every variable in `then` MUST occur in the premises, and a head MUST NOT
-contain `var:_`. A head variable must be ground before a head is produced.
-This also applies to a variable introduced by a call nested inside a
-disjunction, negation or collection. A `Fact` MUST be ground.
+Heads of two kinds follow different rules.
+
+- A **triple pattern** in `then` writes RDF. In a forward rule, a variable
+  the premises do not bind is a fresh witness, as a blank node is, but not
+  in the predicate. In a `Query` or `BackwardRule`, every variable of the
+  triple MUST occur in the premises. A triple head MUST NOT contain `var:_`.
+  A head variable must be ground before a head is produced, and a triple is
+  produced only when its terms are eligible
+  ([Section 4.1](#41-rules-and-queries)). This also applies to a variable
+  introduced by a call nested inside a disjunction, negation or collection.
+- A **logical head**, a `call` node, follows LS. In a forward rule, a
+  variable the premises leave free is a witness
+  ([LS Section 7.2](https://eyereasoner.github.io/eyemind/LS-SPEC#72-variables-and-witnesses)).
+  A backward rule, a query or a fact can hold variables, and its answers can
+  be nonground.
+
+A variable in a `Fact` stands for any value, as in LS.
 
 ### 3.3 Named graphs
 
@@ -249,12 +266,22 @@ denotes an RDF `xsd:string` literal in a logical term position. These two
 types are syntax markers in logical terms; patterns use RDF constants with
 their actual datatypes.
 
-`.`, `rdf`, `result_rdf`, `skolem` and names beginning `srl_` or `jrl_` are
-reserved in calls, and properties in the `jrl:` namespace other than those
-of [Section 2.1](#21-the-context) are reserved in patterns. `Tabled` may
-name `rdf` at arity four to table the matching of triple patterns. The RDF
-functions of [Section 4.3](#43-rdf-functions) are provided by the compiler
-and cannot serve as heads or table declarations.
+The name `.`, the relations `result_rdf/4` and `jrl_result/1`, and names
+beginning `jrl_` are reserved in calls; names beginning `srl_` are reserved
+when the program calls an RDF function. Properties in the `jrl:` namespace
+other than those of [Section 2.1](#21-the-context) are reserved in patterns.
+The RDF functions of [Section 4.3](#43-rdf-functions) are provided by the
+compiler and cannot serve as heads or table declarations.
+
+A call to `rdf/4`, with subject, predicate, object and graph, is the quad
+relation that triple patterns compile to. As a goal it matches a quad, with
+any terms, including those a JSON-LD graph cannot write: a literal with a
+variable datatype, or an RDF 1.2 triple term. As a head or fact it states
+the quad as written, as LS does, without the checks of a triple pattern:
+the quad may be generalized RDF, such as one with a literal subject, which
+later rules can match but an RDF format cannot write. In a program with such
+a head, every triple-pattern head checks all its terms. `Tabled` may name
+`rdf` at arity four to table the matching of quads.
 
 ## 4. Evaluation
 
@@ -269,8 +296,9 @@ tables.
 
 In a triple head, an eligible subject is an IRI or blank node, a predicate
 is an IRI, an object is an RDF term, and a graph is the default graph, an
-IRI or a blank node. A head without witnesses is considered independently
-for each match. When a rule introduces witnesses, its heads are emitted as
+IRI or a blank node. A head of a call to `rdf/4` is not checked
+([Section 3.5](#35-logical-terms)). A head without witnesses is considered
+independently for each match. When a rule introduces witnesses, its heads are emitted as
 a group when all heads are eligible. Derived witnesses can participate in
 later matches.
 
@@ -323,9 +351,10 @@ typed and language-tagged literals use `literal/2`.
 Rule files compile in input order after the companion facts. The statement
 list governs the order of clauses, and `and` the order of goals. A triple
 pattern compiles to an `rdf/4` goal or head; `var:x` becomes the LS variable
-`V_x`, and a blank node a variable numbered within its statement: `B_1`,
+`V_x`, and a blank node a variable numbered within its statement, by kind: `B_1`,
 `B_2`, ... in a premise and `W_1`, `W_2`, ... as a witness. A `Rule` generates an `implies` clause per head, or one multi-head
-clause if it introduces witnesses. `BackwardRule` generates `implied_by`.
+clause if it introduces witnesses. `RestrictedRule` generates `restricted`
+in the same way. `BackwardRule` generates `implied_by`.
 `Query` generates an `implied_by` clause per head for `result_rdf/4` or
 `jrl_result/1`. Final `query` statements report the projections from those
 predicates. A graph argument of a call compiles to a backward predicate
@@ -341,7 +370,40 @@ LS source, and `--check-proof` checks a proof using the original inputs
 or the associated compiled LS source.
 [LS proof documents and checking](https://eyereasoner.github.io/eyemind/LS-SPEC#10-proof-documents)
 
-## 6. Conclusions
+## 6. Every Program as JSON-LD Rules
+
+Every LS statement form has a JRL statement that states the same clauses.
+So every program, whatever language it was written in, can be written as
+JSON-LD Rules: Logic Script, Notation3, SPARQL RL, SPARQL queries, Logical
+English, Prolog and the RDF profiles all compile to LS.
+
+| LS statement | JRL statement |
+| --- | --- |
+| `fact(T)` | `Fact` with `then` `T` |
+| `implies(Body, Heads)` | `Rule` with `and` `Body` and `then` `Heads` |
+| `restricted(Body, Heads)` | `RestrictedRule` |
+| `implied_by(Head, Body)` | `BackwardRule` |
+| `query(G1, ..., Gn)` | `Query` with `and` the goals and `then` the reported term: `G1`, or the conjunction `and(and(G1, G2), ...)` |
+| `contradiction(Goals)` | `Contradiction` |
+| `tabled(Name, Arity)` | `Tabled` |
+
+An LS term becomes the term form of [Section 3.5](#35-logical-terms): a
+variable a `var:` IRI, an atom a string, an integer a number or an
+`xsd:integer` value, a float a `Float` value, a list a `list` node, an IRI
+term `iri(I)` an `@id`, and any other compound a `call` node. A
+compiler's own relations, such as `result_rdf/4`, are renamed, and a
+compiled query of `result_rdf/4` becomes a `Query` with an `rdf/4` head.
+
+`eyemind --program --to jrl` writes the program of its inputs this way,
+one statement a line. Ground facts that a JSON-LD graph writes exactly are
+graph patterns. Other quads, those with blank nodes among them, and every
+rule's quad head are calls to `rdf/4`, which keep their terms exactly. The
+example suite writes every example program as JSON-LD Rules and checks that
+it gives the same answers: the reported terms, up to the clause numbers and
+names that witnesses carry. Streamed RDF Messages and SPARQL Update
+requests are no single program and are not written this way.
+
+## 7. Conclusions
 
 If the program contains a query, the result consists of exactly its
 projected triples and logical answers. Otherwise, it consists of the facts
@@ -378,7 +440,12 @@ and derives that Socrates is mortal:
 }
 ```
 
-Four other programs can be run beside examples in other formats.
+The example catalog holds thirty JSON-LD Rules programs, each with its
+JSON-LD data, output, checked proof and deck, ported from examples in the
+other input languages so that together they show the kinds of rule pattern
+of this specification. Four of them can be compared directly with the
+examples they port.
+[Examples](https://eyereasoner.github.io/eyemind/examples/)
 
 | JRL | Original | Comparison |
 | --- | --- | --- |
@@ -414,6 +481,12 @@ they live in the `and` list, beside graph goals that join at a chosen point.
 statements in a list, so a document that holds both rules and data keeps
 them apart. Ordinary `.jsonld` input stays data even when it mentions this
 vocabulary, and a rule document is never mistaken for facts.
+
+**Nothing Logic Script says is out of reach.** Each LS statement form has a
+JRL statement, logical heads follow the LS rules, and a call to `rdf/4`
+reaches the quads a JSON-LD graph cannot write. So a program in any of
+eyemind's languages can be published as JSON-LD, and checked to answer as
+the original does.
 
 **The extension.** `.jrl` states a document's role, as `.rq` does for a
 SPARQL query and `.srl` for SPARQL RL. The content stays plain JSON-LD:

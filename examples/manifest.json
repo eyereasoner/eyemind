@@ -16,22 +16,143 @@
   {
     "name": "family-recursion-jrl",
     "description": "Backward rules over JSON-LD graph patterns return Ann's three descendants, matching the Notation3 query",
-    "files": ["family-recursion-jrl.jrl"]
+    "files": ["family-recursion-jrl.jrl", "data/family-recursion-jrl.jsonld"]
   },
   {
     "name": "inventory-jrl",
     "description": "Collections over graph patterns reproduce the SRL totals, distinct location counts and quantity bounds",
-    "files": ["inventory-jrl.jrl", "data/inventory-jrl.ttl"]
+    "files": ["inventory-jrl.jrl", "data/inventory-jrl.jsonld"]
   },
   {
     "name": "orders-jrl",
     "description": "A node object without @id gives each of two identical orders its own invoice, as in the SRL rule",
-    "files": ["orders-jrl.jrl", "data/orders-jrl.ttl"]
+    "files": ["orders-jrl.jrl", "data/orders-jrl.jsonld"]
   },
   {
     "name": "train-network-jrl",
     "description": "Tabled recursion and negation reproduce the Logical English answers for the Amsterdam railway network",
     "files": ["train-network-jrl.jrl"]
+  },
+  {
+    "name": "schema-inference-jrl",
+    "description": "Variable predicates read an RDF Schema in JSON-LD to type Koko, relate Alice to Bob and classify both as people",
+    "files": ["schema-inference-jrl.jrl", "data/schema-inference-jrl.jsonld"]
+  },
+  {
+    "name": "graphs-jrl",
+    "description": "A negation over a graph pattern allows only the unblocked child, and a collection lists Alice's children",
+    "files": ["graphs-jrl.jrl", "data/graphs-jrl.jsonld"]
+  },
+  {
+    "name": "nixon-diamond-jrl",
+    "description": "A pacifist default guarded by negation yields to the Republican rule, accepted by chain stratification",
+    "files": ["nixon-diamond-jrl.jrl", "data/nixon-diamond-jrl.jsonld"]
+  },
+  {
+    "name": "chain-stratification-jrl",
+    "description": "Rules L1-L7 with three contradictions make Tim, not Ann, the examiner, though the rules have no strata",
+    "files": ["chain-stratification-jrl.jrl", "data/chain-stratification-jrl.jsonld"]
+  },
+  {
+    "name": "integrity-jrl",
+    "description": "A contradiction over a negative JSON-LD balance halts the run with 'false'",
+    "files": ["integrity-jrl.jrl", "data/integrity-jrl.jsonld"],
+    "halt_code": 65
+  },
+  {
+    "name": "existential-rules-jrl",
+    "description": "Blank nodes in heads give each person a parent, each customer one invoice and colleagues one shared meeting",
+    "files": ["existential-rules-jrl.jrl", "data/existential-rules-jrl.jsonld"]
+  },
+  {
+    "name": "witnesses-jrl",
+    "description": "A record IRI minted from each person's IRI names the witness both head triples share",
+    "files": ["witnesses-jrl.jrl", "data/witnesses-jrl.jsonld"]
+  },
+  {
+    "name": "derived-rule-jrl",
+    "description": "A rule whose head is an implies term switches on a rule that waits for a dog",
+    "files": ["derived-rule-jrl.jrl", "data/derived-rule-jrl.jsonld"]
+  },
+  {
+    "name": "critical-path-jrl",
+    "description": "Tabled recursion over RDF lists of predecessors finds the 23-day release schedule and its seven critical tasks",
+    "files": ["critical-path-jrl.jrl", "data/critical-path-jrl.jsonld"]
+  },
+  {
+    "name": "complete-inspections-jrl",
+    "description": "Nested negations with a shared anonymous variable find the lift without a passing inspection",
+    "files": ["complete-inspections-jrl.jrl", "data/complete-inspections-jrl.jsonld"]
+  },
+  {
+    "name": "customer-vouchers-jrl",
+    "description": "A sum over nested purchase lines, a negation and a node without @id give Ada a voucher of her own",
+    "files": ["customer-vouchers-jrl.jrl", "data/customer-vouchers-jrl.jsonld"]
+  },
+  {
+    "name": "staffing-jrl",
+    "description": "A comparison, a negation, a disjunction and a second query stand for SPARQL's FILTER, MINUS, BIND and OPTIONAL",
+    "files": ["staffing-jrl.jrl", "data/staffing-jrl.jsonld"]
+  },
+  {
+    "name": "state-transitions-jrl",
+    "description": "Backward rules fold an account's balance over the RDF list of its events",
+    "files": ["state-transitions-jrl.jrl", "data/state-transitions-jrl.jsonld"]
+  },
+  {
+    "name": "shortest-path-jrl",
+    "description": "Routes as new nodes and a negation over cheaper routes find the cost-6 route from a to d",
+    "files": ["shortest-path-jrl.jrl", "data/shortest-path-jrl.jsonld"]
+  },
+  {
+    "name": "fibonacci-jrl",
+    "description": "A tabled logical relation answers RDF questions for F(10), F(100) and F(300) exactly and checks Cassini's identity",
+    "files": ["fibonacci-jrl.jrl", "data/fibonacci-jrl.jsonld"]
+  },
+  {
+    "name": "exact-decimals-jrl",
+    "description": "Typed decimals add exactly, JSON numbers add as doubles, and integer ratios divide to decimals",
+    "files": ["exact-decimals-jrl.jrl", "data/exact-decimals-jrl.jsonld"]
+  },
+  {
+    "name": "org-chart-jrl",
+    "description": "Recursive rules follow the reporting line, and sorted collections count and name the people under each manager",
+    "files": ["org-chart-jrl.jrl", "data/org-chart-jrl.jsonld"]
+  },
+  {
+    "name": "strings-jrl",
+    "description": "String primitives and a fact with variables build directory listings, initials and a name's language",
+    "files": ["strings-jrl.jrl", "data/strings-jrl.jsonld"]
+  },
+  {
+    "name": "property-paths-jrl",
+    "description": "A nested node without @id and @reverse express SPARQL's sequence and inverse property paths",
+    "files": ["property-paths-jrl.jrl", "data/property-paths-jrl.jsonld"]
+  },
+  {
+    "name": "named-graph-jrl",
+    "description": "Graph nodes match parent links in a named JSON-LD graph and write ancestry into the same graph",
+    "files": ["named-graph-jrl.jrl", "data/named-graph-jrl.jsonld"]
+  },
+  {
+    "name": "good-cobbler-jrl",
+    "description": "An @list pattern with a variable reads Joe's trade from the RDF list (good Cobbler)",
+    "files": ["good-cobbler-jrl.jrl", "data/good-cobbler-jrl.jsonld"]
+  },
+  {
+    "name": "family-owl-jrl",
+    "description": "Named OWL 2 RL rules infer grandparents through a property chain and report a sameAs conflict",
+    "files": ["family-owl-jrl.jrl", "data/family-owl-jrl.jsonld"]
+  },
+  {
+    "name": "thesaurus-jrl",
+    "description": "Numbered SKOS entailments close broader links and exact matches and read an ordered collection's members",
+    "files": ["thesaurus-jrl.jrl", "data/thesaurus-jrl.jsonld"]
+  },
+  {
+    "name": "people-validation-jrl",
+    "description": "Rules for SHACL Core constraints report Bob's missing name and underage age as validation results",
+    "files": ["people-validation-jrl.jrl", "data/people-validation-jrl.jsonld"]
   },
   {
     "name": "deep-taxonomy-10",

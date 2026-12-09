@@ -1,0 +1,42 @@
+[
+  {
+    "@id": "http://example.org/people#p1",
+    "http://example.org/people#initial": [
+      {
+        "@value": "A"
+      }
+    ],
+    "http://example.org/people#listing": [
+      {
+        "@value": "LOVELACE, Ada"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/people#p2",
+    "http://example.org/people#initial": [
+      {
+        "@value": "A"
+      }
+    ],
+    "http://example.org/people#listing": [
+      {
+        "@value": "TURING, Alan"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/people#p3",
+    "http://example.org/people#length": [
+      {
+        "@value": "11",
+        "@type": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+    ],
+    "http://example.org/people#script": [
+      {
+        "@value": "grc"
+      }
+    ]
+  }
+]

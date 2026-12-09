@@ -1,0 +1,26 @@
+[
+  {
+    "@id": "https://example.org/family",
+    "@graph": [
+      {
+        "@id": "https://example.org/alice",
+        "https://example.org/ancestor": [
+          {
+            "@id": "https://example.org/bob"
+          },
+          {
+            "@id": "https://example.org/carol"
+          }
+        ]
+      },
+      {
+        "@id": "https://example.org/bob",
+        "https://example.org/ancestor": [
+          {
+            "@id": "https://example.org/carol"
+          }
+        ]
+      }
+    ]
+  }
+]

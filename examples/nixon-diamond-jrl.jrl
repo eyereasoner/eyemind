@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld",
+    { "ex": "http://example.org/defaults#" }
+  ],
+  "@type": "Program",
+  "comment": "Two defaults that disagree about one person, after Reiter and Criscuolo's interacting defaults (1981). In this fictional rulebook Quakers are pacifists by default and Republicans are nonpacifists; nixon is both, ada only a Quaker, and the Republican rule has priority. The default is guarded by a negation over a graph pattern, so eyemind applies it only once no rule can still conclude the contrary: nixon is a nonpacifist, ada a pacifist. Group membership and the defaults are supplied assumptions, not claims about anyone's beliefs. A port of the Logic Script nixon-diamond example.",
+
+  "statements": [
+    {
+      "@type": "Rule",
+      "comment": "Being found a nonpacifist is positive evidence.",
+      "if": { "@id": "var:person", "@type": "ex:Republican" },
+      "then": { "@id": "var:person", "@type": "ex:Nonpacifist" }
+    },
+    {
+      "@type": "Rule",
+      "comment": "The default: not being found a nonpacifist only means none was concluded.",
+      "if": { "@id": "var:person", "@type": "ex:Quaker" },
+      "and": [{ "call": "not", "args": [{ "@graph": { "@id": "var:person", "@type": "ex:Nonpacifist" } }] }],
+      "then": { "@id": "var:person", "@type": "ex:Pacifist" }
+    },
+    {
+      "@type": "Query",
+      "if": { "@id": "var:person", "@type": "var:class" },
+      "then": { "@id": "var:person", "@type": "var:class" }
+    }
+  ]
+}

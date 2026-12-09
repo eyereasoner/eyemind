@@ -1,0 +1,197 @@
+[
+  {
+    "@id": "http://example.org/release#api_design",
+    "http://example.org/release#finish": [
+      {
+        "@value": "4",
+        "@type": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+    ],
+    "http://example.org/release#start": [
+      {
+        "@value": "2",
+        "@type": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/release#architecture",
+    "http://example.org/release#finish": [
+      {
+        "@value": "5",
+        "@type": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+    ],
+    "http://example.org/release#start": [
+      {
+        "@value": "2",
+        "@type": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+    ],
+    "@type": [
+      "http://example.org/release#CriticalTask"
+    ]
+  },
+  {
+    "@id": "http://example.org/release#auth",
+    "http://example.org/release#finish": [
+      {
+        "@value": "8",
+        "@type": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+    ],
+    "http://example.org/release#start": [
+      {
+        "@value": "5",
+        "@type": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/release#backend",
+    "http://example.org/release#finish": [
+      {
+        "@value": "15",
+        "@type": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+    ],
+    "http://example.org/release#start": [
+      {
+        "@value": "9",
+        "@type": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+    ],
+    "@type": [
+      "http://example.org/release#CriticalTask"
+    ]
+  },
+  {
+    "@id": "http://example.org/release#database",
+    "http://example.org/release#finish": [
+      {
+        "@value": "9",
+        "@type": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+    ],
+    "http://example.org/release#start": [
+      {
+        "@value": "5",
+        "@type": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+    ],
+    "@type": [
+      "http://example.org/release#CriticalTask"
+    ]
+  },
+  {
+    "@id": "http://example.org/release#frontend",
+    "http://example.org/release#finish": [
+      {
+        "@value": "9",
+        "@type": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+    ],
+    "http://example.org/release#start": [
+      {
+        "@value": "4",
+        "@type": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/release#integration",
+    "http://example.org/release#finish": [
+      {
+        "@value": "19",
+        "@type": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+    ],
+    "http://example.org/release#start": [
+      {
+        "@value": "15",
+        "@type": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+    ],
+    "@type": [
+      "http://example.org/release#CriticalTask"
+    ]
+  },
+  {
+    "@id": "http://example.org/release#launch",
+    "http://example.org/release#finish": [
+      {
+        "@value": "23",
+        "@type": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+    ],
+    "http://example.org/release#start": [
+      {
+        "@value": "22",
+        "@type": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+    ],
+    "@type": [
+      "http://example.org/release#CriticalTask"
+    ]
+  },
+  {
+    "@id": "http://example.org/release#load_test",
+    "http://example.org/release#finish": [
+      {
+        "@value": "21",
+        "@type": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+    ],
+    "http://example.org/release#start": [
+      {
+        "@value": "19",
+        "@type": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/release#release",
+    "http://example.org/release#finish": [
+      {
+        "@value": "23",
+        "@type": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/release#requirements",
+    "http://example.org/release#finish": [
+      {
+        "@value": "2",
+        "@type": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+    ],
+    "http://example.org/release#start": [
+      {
+        "@value": "0",
+        "@type": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+    ],
+    "@type": [
+      "http://example.org/release#CriticalTask"
+    ]
+  },
+  {
+    "@id": "http://example.org/release#security_review",
+    "http://example.org/release#finish": [
+      {
+        "@value": "22",
+        "@type": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+    ],
+    "http://example.org/release#start": [
+      {
+        "@value": "19",
+        "@type": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+    ],
+    "@type": [
+      "http://example.org/release#CriticalTask"
+    ]
+  }
+]

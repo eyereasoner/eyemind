@@ -1,0 +1,11 @@
+[
+  {
+    "@id": "http://example.org/pets#test",
+    "http://example.org/pets#is": [
+      {
+        "@value": "true",
+        "@type": "http://www.w3.org/2001/XMLSchema#boolean"
+      }
+    ]
+  }
+]

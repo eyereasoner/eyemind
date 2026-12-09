@@ -1,6 +1,6 @@
 # One invoice per order in JSON-LD Rules
 
-[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/orders-jrl.jrl) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/orders-jrl.ttl) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/orders-jrl.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/orders-jrl.js) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/orders-jrl.js) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=orders-jrl)
+[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/orders-jrl.jrl) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/orders-jrl.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/orders-jrl.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/orders-jrl.js) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/orders-jrl.js) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=orders-jrl)
 
 ## The question
 
@@ -44,7 +44,7 @@ ends with `verdict('checked')`.
 ## Try it
 
 ```sh
-node bin/eyemind.js examples/orders-jrl.jrl examples/data/orders-jrl.ttl
-node bin/eyemind.js --proof examples/orders-jrl.jrl examples/data/orders-jrl.ttl
-node bin/eyemind.js --check-proof examples/proof/orders-jrl.js examples/orders-jrl.jrl examples/data/orders-jrl.ttl
+node bin/eyemind.js examples/orders-jrl.jrl examples/data/orders-jrl.jsonld
+node bin/eyemind.js --proof examples/orders-jrl.jrl examples/data/orders-jrl.jsonld
+node bin/eyemind.js --check-proof examples/proof/orders-jrl.js examples/orders-jrl.jrl examples/data/orders-jrl.jsonld
 ```

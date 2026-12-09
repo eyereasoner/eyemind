@@ -1,0 +1,10 @@
+{
+  "@context": {
+    "ex": "http://example.org/property-paths#",
+    "parentOf": { "@id": "ex:parentOf", "@type": "@id" }
+  },
+  "@graph": [
+    { "@id": "ex:alice", "parentOf": "ex:bob" },
+    { "@id": "ex:bob", "parentOf": "ex:carol" }
+  ]
+}

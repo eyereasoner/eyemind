@@ -1,0 +1,34 @@
+[
+  {
+    "@id": "http://example.org/schema#Cat",
+    "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+      {
+        "@id": "http://example.org/schema#Animal"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/schema#alice",
+    "http://example.org/schema#relatedTo": [
+      {
+        "@id": "http://example.org/schema#bob"
+      }
+    ],
+    "@type": [
+      "http://example.org/schema#Person"
+    ]
+  },
+  {
+    "@id": "http://example.org/schema#bob",
+    "@type": [
+      "http://example.org/schema#Person"
+    ]
+  },
+  {
+    "@id": "http://example.org/schema#koko",
+    "@type": [
+      "http://example.org/schema#Animal",
+      "http://example.org/schema#Mammal"
+    ]
+  }
+]

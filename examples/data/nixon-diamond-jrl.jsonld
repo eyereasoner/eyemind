@@ -1,0 +1,7 @@
+{
+  "@context": { "ex": "http://example.org/defaults#" },
+  "@graph": [
+    { "@id": "ex:nixon", "@type": ["ex:Quaker", "ex:Republican"] },
+    { "@id": "ex:ada", "@type": "ex:Quaker" }
+  ]
+}

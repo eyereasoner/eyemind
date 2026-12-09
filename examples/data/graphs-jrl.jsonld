@@ -1,0 +1,11 @@
+{
+  "@context": {
+    "ex": "http://example.org/graphs#",
+    "parentOf": { "@id": "ex:parentOf", "@type": "@id" },
+    "blocked": { "@id": "ex:blocked" }
+  },
+  "@graph": [
+    { "@id": "ex:alice", "parentOf": ["ex:bob", "ex:carol"] },
+    { "@id": "ex:bob", "blocked": true }
+  ]
+}

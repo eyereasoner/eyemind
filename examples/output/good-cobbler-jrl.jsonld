@@ -1,0 +1,18 @@
+[
+  {
+    "@id": "http://example.org/good-cobbler#joe",
+    "http://example.org/good-cobbler#classifiedAs": [
+      {
+        "@id": "http://example.org/good-cobbler#Cobbler"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/good-cobbler#test",
+    "http://example.org/good-cobbler#goodAt": [
+      {
+        "@id": "http://example.org/good-cobbler#Cobbler"
+      }
+    ]
+  }
+]

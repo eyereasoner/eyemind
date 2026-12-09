@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "ex": "https://example.org/family#",
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "inverseOf": { "@id": "owl:inverseOf", "@type": "@id" },
+    "domain": { "@id": "rdfs:domain", "@type": "@id" },
+    "range": { "@id": "rdfs:range", "@type": "@id" },
+    "subPropertyOf": { "@id": "rdfs:subPropertyOf", "@type": "@id" },
+    "chain": { "@id": "owl:propertyChainAxiom", "@type": "@id", "@container": "@list" },
+    "differentFrom": { "@id": "owl:differentFrom", "@type": "@id" },
+    "parent": { "@id": "ex:parent", "@type": "@id" },
+    "father": { "@id": "ex:father", "@type": "@id" }
+  },
+  "@graph": [
+    { "@id": "ex:parent", "inverseOf": "ex:child", "domain": "ex:Person", "range": "ex:Person" },
+    { "@id": "ex:grandparent", "chain": ["ex:parent", "ex:parent"] },
+    { "@id": "ex:father", "@type": "owl:FunctionalProperty", "subPropertyOf": "ex:parent" },
+    { "@id": "ex:Alice", "parent": "ex:Bob" },
+    { "@id": "ex:Bob", "father": ["ex:Charles", "ex:Charlie"] },
+    { "@id": "ex:Charles", "differentFrom": "ex:Charlie" }
+  ]
+}

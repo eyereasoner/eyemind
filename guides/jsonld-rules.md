@@ -205,6 +205,32 @@ arithmetic, or `rdf_add` with RDF numeric values.
 [Stock across locations](https://eyereasoner.github.io/eyemind/examples/deck/inventory-jrl) ·
 [Controls and RDF functions](https://eyereasoner.github.io/eyemind/JRL-SPEC#42-controls-and-primitives)
 
+A collection over facts that rules derive, rather than the data's own,
+needs `findall_sorted` for a checked proof: its order then rests on the
+values alone, not on the order in which the rules derived them.
+[Counting the people under each manager](https://eyereasoner.github.io/eyemind/examples/deck/org-chart-jrl)
+
+## Patterns and the examples that show them
+
+Each JSON-LD Rules example ports an example of another input language, with
+its facts in a JSON-LD data file.
+
+| Pattern | Example |
+| --- | --- |
+| Joins written as nested node objects | [Socrates](https://eyereasoner.github.io/eyemind/examples/deck/socrates-jrl), [Ancestry in JSON-LD](https://eyereasoner.github.io/eyemind/examples/deck/family-jrl) |
+| Variable predicates and schema rules | [Schema inference](https://eyereasoner.github.io/eyemind/examples/deck/schema-inference-jrl), [OWL 2 RL family rules](https://eyereasoner.github.io/eyemind/examples/deck/family-owl-jrl), [SKOS thesaurus rules](https://eyereasoner.github.io/eyemind/examples/deck/thesaurus-jrl) |
+| Paths with `@reverse` and blank-node steps | [Property paths](https://eyereasoner.github.io/eyemind/examples/deck/property-paths-jrl) |
+| RDF lists with `@list` | [A good cobbler](https://eyereasoner.github.io/eyemind/examples/deck/good-cobbler-jrl), [A balance from an event log](https://eyereasoner.github.io/eyemind/examples/deck/state-transitions-jrl) |
+| Named graphs | [Ancestry inside a named graph](https://eyereasoner.github.io/eyemind/examples/deck/named-graph-jrl) |
+| Backward and tabled recursion | [Ancestry on demand](https://eyereasoner.github.io/eyemind/examples/deck/family-recursion-jrl), [Train network](https://eyereasoner.github.io/eyemind/examples/deck/train-network-jrl), [Fibonacci numbers](https://eyereasoner.github.io/eyemind/examples/deck/fibonacci-jrl), [A release's critical path](https://eyereasoner.github.io/eyemind/examples/deck/critical-path-jrl) |
+| Negation, defaults and chain stratification | [Negation and collection](https://eyereasoner.github.io/eyemind/examples/deck/graphs-jrl), [The Nixon diamond](https://eyereasoner.github.io/eyemind/examples/deck/nixon-diamond-jrl), [Incomplete inspection records](https://eyereasoner.github.io/eyemind/examples/deck/complete-inspections-jrl), [Chain-stratified examiners](https://eyereasoner.github.io/eyemind/examples/deck/chain-stratification-jrl) |
+| Aggregates and minimality | [Stock across locations](https://eyereasoner.github.io/eyemind/examples/deck/inventory-jrl), [People under each manager](https://eyereasoner.github.io/eyemind/examples/deck/org-chart-jrl), [The cheapest route](https://eyereasoner.github.io/eyemind/examples/deck/shortest-path-jrl) |
+| Filters, alternatives and optional parts | [Staffing a Rust project](https://eyereasoner.github.io/eyemind/examples/deck/staffing-jrl) |
+| New nodes and minted IRIs | [One invoice per order](https://eyereasoner.github.io/eyemind/examples/deck/orders-jrl), [Existential rules](https://eyereasoner.github.io/eyemind/examples/deck/existential-rules-jrl), [A voucher of one's own](https://eyereasoner.github.io/eyemind/examples/deck/customer-vouchers-jrl), [Minted record IRIs](https://eyereasoner.github.io/eyemind/examples/deck/witnesses-jrl) |
+| Numbers and strings | [Exact decimals and doubles](https://eyereasoner.github.io/eyemind/examples/deck/exact-decimals-jrl), [A name directory](https://eyereasoner.github.io/eyemind/examples/deck/strings-jrl) |
+| Constraints and validation | [An integrity constraint](https://eyereasoner.github.io/eyemind/examples/deck/integrity-jrl), [Validating with SHACL shapes](https://eyereasoner.github.io/eyemind/examples/deck/people-validation-jrl) |
+| Rules that make rules | [A rule that makes a rule](https://eyereasoner.github.io/eyemind/examples/deck/derived-rule-jrl) |
+
 ## Compare the same program in two formats
 
 These ports use the same facts and questions as the examples they link to.
@@ -222,12 +248,45 @@ For the invoice comparison, run the JRL translation with `--all` to
 include the input orders, as the SRL inference graph does.
 
 ```sh
-eyemind --all --to turtle examples/orders-jrl.jrl examples/data/orders-jrl.ttl
+eyemind --all --to turtle examples/orders-jrl.jrl examples/data/orders-jrl.jsonld
 eyemind examples/orders-srl.srl
 ```
 
 Blank node labels and triple order can differ between the outputs. Follow
 each order's invoice link to compare its customer and total.
+
+## Write any program as JSON-LD Rules
+
+Every eyemind input compiles to Logic Script, and every Logic Script
+statement has a JSON-LD Rules form. `--program --to jrl` writes the
+program of any input as a `.jrl` document, one statement a line:
+
+```sh
+eyemind --program --to jrl examples/socrates.js > socrates-ls.jrl
+eyemind --to eyemind socrates-ls.jrl
+```
+
+```json
+{
+  "@context": "https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld",
+  "@type": "Program",
+  "statements": [
+    {"@type":"Fact","then":[{"call":"type","args":["socrates","human"]},{"call":"subclass_of","args":["human","mortal"]}]},
+    {"@type":"Rule","and":[{"call":"type","args":[{"@id":"var:S"},{"@id":"var:A"}]},{"call":"subclass_of","args":[{"@id":"var:A"},{"@id":"var:B"}]}],"then":[{"call":"type","args":[{"@id":"var:S"},{"@id":"var:B"}]}]},
+    {"@type":"Query","and":[{"call":"type","args":[{"@id":"var:X"},{"@id":"var:Y"}]}],"then":{"call":"type","args":[{"@id":"var:X"},{"@id":"var:Y"}]}}
+  ]
+}
+```
+
+The `.jrl` program answers what `socrates.js` answers, inside `jrl_result`
+because a JRL query reports them. The same works for Notation3, SPARQL,
+Logical English, Prolog and the RDF profiles. A logical head follows the
+Logic Script rules: a forward rule's variable that the premises leave free
+is a witness, and a `RestrictedRule` adds no witness where known values
+already satisfy its heads. A call to `rdf/4` states or matches a quad with
+any terms, including triple terms that JSON-LD cannot write. The example
+suite writes every example this way and checks the answers.
+[Every program as JSON-LD Rules](https://eyereasoner.github.io/eyemind/JRL-SPEC#6-every-program-as-json-ld-rules)
 
 ## Check the result
 

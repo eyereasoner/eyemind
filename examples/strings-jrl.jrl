@@ -1,0 +1,54 @@
+{
+  "@context": [
+    "https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld",
+    {
+      "ex": "http://example.org/people#",
+      "given": { "@id": "ex:given", "@type": "@id" },
+      "family": { "@id": "ex:family", "@type": "@id" },
+      "name": { "@id": "ex:name", "@type": "@id" },
+      "listing": { "@id": "ex:listing", "@type": "@id" },
+      "initial": { "@id": "ex:initial", "@type": "@id" },
+      "script": { "@id": "ex:script", "@type": "@id" },
+      "length": { "@id": "ex:length", "@type": "@id" }
+    }
+  ],
+  "@type": "Program",
+  "comment": "Names are tidied for a directory listing: an upper-case surname, initials, and the script of a name in Unicode's Greek, with its length in characters, as strings-srl does with SPARQL 1.1 (W3C) string functions. Here Logic Script primitives work on the text of a literal; one fact with variables relates an xsd:string literal to its text, in both directions.",
+
+  "statements": [
+    {
+      "@type": "Fact",
+      "comment": "An xsd:string literal and its text: a fact whose variables stand for any value.",
+      "then": { "call": "text", "args": [
+        { "call": "literal", "args": [{ "@id": "var:text" }, { "call": "datatype", "args": ["http://www.w3.org/2001/XMLSchema#string"] }] },
+        { "@id": "var:text" }
+      ] }
+    },
+    {
+      "@type": "Rule",
+      "if": { "@id": "var:person", "given": "var:given", "family": "var:family" },
+      "and": [
+        { "call": "text", "args": [{ "@id": "var:given" }, { "@id": "var:first" }] },
+        { "call": "text", "args": [{ "@id": "var:family" }, { "@id": "var:last" }] },
+        { "call": "atom_chars", "args": [{ "@id": "var:first" }, { "list": [{ "@id": "var:letter" }], "tail": { "@id": "var:_" } }] },
+        { "call": "text", "args": [{ "@id": "var:initial" }, { "@id": "var:letter" }] },
+        { "call": "atom_upper", "args": [{ "@id": "var:last" }, { "@id": "var:upper" }] },
+        { "call": "atom_concat", "args": [{ "@id": "var:upper" }, ", ", { "@id": "var:head" }] },
+        { "call": "atom_concat", "args": [{ "@id": "var:head" }, { "@id": "var:first" }, { "@id": "var:line" }] },
+        { "call": "text", "args": [{ "@id": "var:listing" }, { "@id": "var:line" }] }
+      ],
+      "then": { "@id": "var:person", "listing": "var:listing", "initial": "var:initial" }
+    },
+    {
+      "@type": "Rule",
+      "comment": "Read the language tag of the literal; do not rebuild a name from its spelling.",
+      "if": { "@id": "var:person", "name": "var:name" },
+      "and": [
+        { "call": "unify", "args": [{ "@id": "var:name" }, { "call": "literal", "args": [{ "@id": "var:text" }, { "call": "lang", "args": [{ "@id": "var:tag" }] }] }] },
+        { "call": "atom_length", "args": [{ "@id": "var:text" }, { "@id": "var:length" }] },
+        { "call": "text", "args": [{ "@id": "var:script" }, { "@id": "var:tag" }] }
+      ],
+      "then": { "@id": "var:person", "script": "var:script", "length": "var:length" }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "@context": [
+    "https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld",
+    { "ex": "http://example.org/pets#" }
+  ],
+  "@type": "Program",
+  "comment": "A rule that creates another rule, as a Notation3 (W3C Team Submission) rule can conclude a rule. Minka is a cat and Charly is a dog. The outer rule says: once some cat is known, add a new rule that concludes ex:test ex:is true whenever some dog is known. Minka enables that rule, Charly satisfies it, and the program concludes the test triple. The new rule is a logical head, an implies term whose premise and conclusion are rdf/4 calls; var:dog occurs only inside it, so it is the new rule's own variable. A port of the Logic Script derived-rule example.",
+
+  "statements": [
+    {
+      "@type": "Rule",
+      "if": { "@id": "var:cat", "@type": "ex:Cat" },
+      "then": { "call": "implies", "args": [
+        { "list": [{ "call": "rdf", "args": [{ "@id": "var:dog" }, { "@id": "rdf:type" }, { "@id": "ex:Dog" }, "default_graph"] }] },
+        { "call": "rdf", "args": [{ "@id": "ex:test" }, { "@id": "ex:is" }, true, "default_graph"] }
+      ] }
+    }
+  ]
+}

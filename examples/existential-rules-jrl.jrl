@@ -1,0 +1,50 @@
+{
+  "@context": [
+    "https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld",
+    {
+      "ex": "http://example.org/people#",
+      "hasParent": { "@id": "ex:hasParent", "@type": "@id" },
+      "sibling": { "@id": "ex:sibling", "@type": "@id" },
+      "ordered": { "@id": "ex:ordered", "@type": "@id" },
+      "invoice": { "@id": "ex:invoice", "@type": "@id" },
+      "colleague": { "@id": "ex:colleague", "@type": "@id" },
+      "attendee": { "@id": "ex:attendee", "@type": "@id" }
+    }
+  ],
+  "@type": "Program",
+  "comment": "Existential rules, as in the chase of Maier, Mendelzon and Sagiv: a blank node in a rule's head says that something exists, without saying what. eyemind names each such node with a Skolem term built from the rule and the bound values in its head: the same name when those values come back, never one that could stand for anything else. Ann and Bob each get an unnamed parent of their own, Dan and Fay are siblings, Carl and Dora each have one sent invoice, and Ann and Dora attend one shared meeting. A port of the Logic Script existential-rules example.",
+
+  "statements": [
+    {
+      "@type": "Rule",
+      "comment": "Every person has a parent, even when nobody knows who; Ann and Bob do not become siblings by accident.",
+      "if": { "@id": "var:x", "@type": "ex:Person" },
+      "then": { "@id": "var:x", "hasParent": { "@id": "_:parent" } }
+    },
+    {
+      "@type": "Rule",
+      "comment": "Dan and Fay share a parent the data names: @reverse reads the parent's other child.",
+      "if": { "@id": "var:x", "hasParent": { "@id": "var:p", "@reverse": { "hasParent": "var:y" } } },
+      "and": [{ "call": "not_identical", "args": [{ "@id": "var:x" }, { "@id": "var:y" }] }],
+      "then": { "@id": "var:x", "sibling": "var:y" }
+    },
+    {
+      "@type": "Rule",
+      "comment": "Carl ordered twice, but the head's bound values are the same both times, so one invoice is enough.",
+      "if": { "@id": "var:customer", "ordered": "var:_" },
+      "then": { "@id": "var:customer", "invoice": { "@id": "_:invoice" } }
+    },
+    {
+      "@type": "Rule",
+      "comment": "An invented invoice is used like any other value, and reasoning comes to an end.",
+      "if": { "@id": "var:customer", "invoice": "var:invoice" },
+      "then": { "@id": "var:invoice", "@type": "ex:SentInvoice" }
+    },
+    {
+      "@type": "Rule",
+      "comment": "One meeting, shared by the three triples about it.",
+      "if": { "@id": "var:x", "colleague": "var:y" },
+      "then": { "@id": "_:meeting", "@type": "ex:Meeting", "attendee": ["var:x", "var:y"] }
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+[
+  {
+    "@id": "_:b0",
+    "@type": [
+      "https://example.org/family#Conflict"
+    ],
+    "https://example.org/family#left": [
+      {
+        "@id": "https://example.org/family#Charles"
+      }
+    ],
+    "https://example.org/family#right": [
+      {
+        "@id": "https://example.org/family#Charlie"
+      }
+    ],
+    "https://example.org/family#rule": [
+      {
+        "@value": "eq-diff1"
+      }
+    ]
+  },
+  {
+    "@id": "https://example.org/family#Alice",
+    "@type": [
+      "https://example.org/family#Person"
+    ],
+    "https://example.org/family#grandparent": [
+      {
+        "@id": "https://example.org/family#Charles"
+      },
+      {
+        "@id": "https://example.org/family#Charlie"
+      }
+    ]
+  },
+  {
+    "@id": "https://example.org/family#Bob",
+    "https://example.org/family#parent": [
+      {
+        "@id": "https://example.org/family#Charles"
+      },
+      {
+        "@id": "https://example.org/family#Charlie"
+      }
+    ],
+    "https://example.org/family#child": [
+      {
+        "@id": "https://example.org/family#Alice"
+      }
+    ],
+    "@type": [
+      "https://example.org/family#Person"
+    ]
+  },
+  {
+    "@id": "https://example.org/family#Charles",
+    "https://example.org/family#child": [
+      {
+        "@id": "https://example.org/family#Bob"
+      }
+    ],
+    "@type": [
+      "https://example.org/family#Person"
+    ],
+    "http://www.w3.org/2002/07/owl#sameAs": [
+      {
+        "@id": "https://example.org/family#Charlie"
+      }
+    ]
+  },
+  {
+    "@id": "https://example.org/family#Charlie",
+    "https://example.org/family#child": [
+      {
+        "@id": "https://example.org/family#Bob"
+      }
+    ],
+    "@type": [
+      "https://example.org/family#Person"
+    ],
+    "http://www.w3.org/2002/07/owl#sameAs": [
+      {
+        "@id": "https://example.org/family#Charles"
+      }
+    ]
+  }
+]

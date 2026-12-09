@@ -895,24 +895,32 @@ This section defines a conservative decision procedure: a program it
 accepts is chain-stratified in the paper's sense.
 It is made only for a program [Section 6.1](#61-dependencies-and-stratification) rejects for a closed cycle.
 
+**Tests.** A relation is a **test** when no forward rule concludes it and
+each of its clauses is a fact or a backward rule whose body goals, and the
+goals inside `and`, `or` and `once`, are primitives and tests, and whose
+negations and collections hold primitives only; the tests are the largest
+set of relations with this property. A test holds or fails before any rule
+fires, and no rule application changes it, so below a goal of a test counts
+as a primitive: a check on a head's terms, for example.
+
 **Rules.** The rules are the forward clauses and the backward clauses with a
-body. A program with templates or captures, a rule body goal `or`, `once`,
+body, other than those of tests. A program with templates or captures, a rule body goal `or`, `once`,
 `call` or a variable, or a backward rule with a negation or collection, is
 not chain-stratified. A rule has:
 
-- **positive goals**: its body goals other than primitives, negations,
+- **positive goals**: its body goals other than primitives and tests, negations,
   collections and `'true'`, and other than a restricted rule's guard
   ([Section 7.2](#72-variables-and-witnesses));
 - **negated groups**: for each `not(G)` and collection `findall(T, G, L)` or
   `findall_sorted(T, G, L)` body goal,
-  the goals of the conjunction `G` other than primitives; a group with a
+  the goals of the conjunction `G` other than primitives and tests; a group with a
   control or a variable makes the program not chain-stratified, and an
   empty group is left out;
 - **heads**: a forward rule's heads other than `'true'` and `'false'`, or a
   backward rule's head.
 
 A rule is **Datalog** when it has no negation or collection and is not
-restricted; a Datalog rule without primitives is **pure**. A contradiction is
+restricted; a Datalog rule without primitives or tests is **pure**. A contradiction is
 a forward rule whose head is `'false'`.
 
 **Closure.** Chain facts are terms whose variables are treated as distinct

@@ -1,0 +1,11 @@
+{
+  "@context": {
+    "ex": "http://example.org/orders#",
+    "customer": { "@id": "ex:customer", "@type": "@id" },
+    "amount": { "@id": "ex:amount" }
+  },
+  "@graph": [
+    { "@id": "ex:o1", "customer": "ex:alice", "amount": 25 },
+    { "@id": "ex:o2", "customer": "ex:alice", "amount": 25 }
+  ]
+}

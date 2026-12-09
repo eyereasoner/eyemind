@@ -1,0 +1,101 @@
+[
+  {
+    "@id": "https://example.org/transport#activeModes",
+    "http://www.w3.org/2004/02/skos/core#member": [
+      {
+        "@id": "https://example.org/transport#cycling"
+      },
+      {
+        "@id": "https://example.org/transport#walking"
+      }
+    ]
+  },
+  {
+    "@id": "https://example.org/transport#activeTravel",
+    "http://www.w3.org/2004/02/skos/core#narrower": [
+      {
+        "@id": "https://example.org/transport#cycling"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#broaderTransitive": [
+      {
+        "@id": "https://example.org/transport#travel"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#narrowerTransitive": [
+      {
+        "@id": "https://example.org/transport#cycling"
+      }
+    ]
+  },
+  {
+    "@id": "https://example.org/transport#bikeTravel",
+    "http://www.w3.org/2004/02/skos/core#exactMatch": [
+      {
+        "@id": "https://example.org/transport#biking"
+      },
+      {
+        "@id": "https://example.org/transport#cycling"
+      },
+      {
+        "@id": "https://example.org/transport#bikeTravel"
+      }
+    ]
+  },
+  {
+    "@id": "https://example.org/transport#biking",
+    "http://www.w3.org/2004/02/skos/core#exactMatch": [
+      {
+        "@id": "https://example.org/transport#cycling"
+      },
+      {
+        "@id": "https://example.org/transport#biking"
+      }
+    ]
+  },
+  {
+    "@id": "https://example.org/transport#cycling",
+    "http://www.w3.org/2004/02/skos/core#broaderTransitive": [
+      {
+        "@id": "https://example.org/transport#activeTravel"
+      },
+      {
+        "@id": "https://example.org/transport#travel"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#related": [
+      {
+        "@id": "https://example.org/transport#walking"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#exactMatch": [
+      {
+        "@id": "https://example.org/transport#cycling"
+      },
+      {
+        "@id": "https://example.org/transport#bikeTravel"
+      }
+    ]
+  },
+  {
+    "@id": "https://example.org/transport#travel",
+    "http://www.w3.org/2004/02/skos/core#topConceptOf": [
+      {
+        "@id": "https://example.org/transport#scheme"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#narrower": [
+      {
+        "@id": "https://example.org/transport#activeTravel"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#narrowerTransitive": [
+      {
+        "@id": "https://example.org/transport#activeTravel"
+      },
+      {
+        "@id": "https://example.org/transport#cycling"
+      }
+    ]
+  }
+]

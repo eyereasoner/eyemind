@@ -1,0 +1,102 @@
+[
+  {
+    "@id": "https://example.org/directory#report",
+    "@type": [
+      "http://www.w3.org/ns/shacl#ValidationReport"
+    ],
+    "http://www.w3.org/ns/shacl#conforms": [
+      {
+        "@value": "false",
+        "@type": "http://www.w3.org/2001/XMLSchema#boolean"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#result": [
+      {
+        "@id": "https://example.org/directory#result-Bob-AgeShape-MinInclusiveConstraintComponent"
+      },
+      {
+        "@id": "https://example.org/directory#result-Bob-NameShape-MinCountConstraintComponent"
+      }
+    ]
+  },
+  {
+    "@id": "https://example.org/directory#result-Bob-AgeShape-MinInclusiveConstraintComponent",
+    "@type": [
+      "http://www.w3.org/ns/shacl#ValidationResult"
+    ],
+    "http://www.w3.org/ns/shacl#focusNode": [
+      {
+        "@id": "https://example.org/directory#Bob"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#resultMessage": [
+      {
+        "@language": "en",
+        "@value": "The directory requires adults."
+      }
+    ],
+    "http://www.w3.org/ns/shacl#resultPath": [
+      {
+        "@id": "https://example.org/directory#age"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#resultSeverity": [
+      {
+        "@id": "http://www.w3.org/ns/shacl#Violation"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#sourceConstraintComponent": [
+      {
+        "@id": "http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#sourceShape": [
+      {
+        "@id": "https://example.org/directory#AgeShape"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#value": [
+      {
+        "@value": "17",
+        "@type": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+    ]
+  },
+  {
+    "@id": "https://example.org/directory#result-Bob-NameShape-MinCountConstraintComponent",
+    "@type": [
+      "http://www.w3.org/ns/shacl#ValidationResult"
+    ],
+    "http://www.w3.org/ns/shacl#focusNode": [
+      {
+        "@id": "https://example.org/directory#Bob"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#resultMessage": [
+      {
+        "@language": "en",
+        "@value": "Supply one name."
+      }
+    ],
+    "http://www.w3.org/ns/shacl#resultPath": [
+      {
+        "@id": "https://example.org/directory#name"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#resultSeverity": [
+      {
+        "@id": "http://www.w3.org/ns/shacl#Violation"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#sourceConstraintComponent": [
+      {
+        "@id": "http://www.w3.org/ns/shacl#MinCountConstraintComponent"
+      }
+    ],
+    "http://www.w3.org/ns/shacl#sourceShape": [
+      {
+        "@id": "https://example.org/directory#NameShape"
+      }
+    ]
+  }
+]

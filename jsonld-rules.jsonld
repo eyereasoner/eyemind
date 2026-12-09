@@ -10,6 +10,7 @@
     "Program": "jrl:Program",
     "Fact": "jrl:Fact",
     "Rule": "jrl:Rule",
+    "RestrictedRule": "jrl:RestrictedRule",
     "BackwardRule": "jrl:BackwardRule",
     "Query": "jrl:Query",
     "Contradiction": "jrl:Contradiction",

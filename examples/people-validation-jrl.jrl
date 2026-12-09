@@ -1,0 +1,150 @@
+{
+  "@context": [
+    "https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld",
+    {
+      "sh": "http://www.w3.org/ns/shacl#",
+      "targetClass": { "@id": "sh:targetClass", "@type": "@id" },
+      "property": { "@id": "sh:property", "@type": "@id" },
+      "path": { "@id": "sh:path", "@type": "@id" },
+      "datatype": { "@id": "sh:datatype", "@type": "@id" },
+      "minCount": { "@id": "sh:minCount", "@type": "@id" },
+      "maxCount": { "@id": "sh:maxCount", "@type": "@id" },
+      "minInclusive": { "@id": "sh:minInclusive", "@type": "@id" },
+      "message": { "@id": "sh:message", "@type": "@id" },
+      "focusNode": { "@id": "sh:focusNode", "@type": "@id" },
+      "sourceShape": { "@id": "sh:sourceShape", "@type": "@id" },
+      "resultPath": { "@id": "sh:resultPath", "@type": "@id" },
+      "component": { "@id": "sh:sourceConstraintComponent", "@type": "@id" },
+      "severity": { "@id": "sh:resultSeverity", "@type": "@id" },
+      "resultMessage": { "@id": "sh:resultMessage", "@type": "@id" },
+      "value": { "@id": "sh:value", "@type": "@id" },
+      "result": { "@id": "sh:result", "@type": "@id" },
+      "conforms": { "@id": "sh:conforms", "@type": "@id" }
+    }
+  ],
+  "@type": "Program",
+  "comment": "A people directory requires one string name and an integer age of at least 18 for every person, stated as SHACL (W3C, 2017) shapes in the JSON-LD data. Rules for the SHACL Core constraints the shapes use - minCount, maxCount, datatype and minInclusive - derive each violation as a logical relation, and queries report them as sh:ValidationResult nodes, each with an IRI minted from its focus node, shape and component: Bob has no name and is underage. people-shacl validates the same directory with --shacl.",
+
+  "statements": [
+    {
+      "@type": "BackwardRule",
+      "comment": "A focus node of a property shape: an instance of the target class of a node shape that has the property shape.",
+      "if": { "targetClass": "var:class", "property": "var:shape" },
+      "and": [{ "@graph": { "@id": "var:focus", "@type": "var:class" } }],
+      "then": { "call": "focus", "args": [{ "@id": "var:shape" }, { "@id": "var:focus" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "The number of values a focus node has on a path.",
+      "and": [
+        { "call": "findall_sorted", "args": [{ "@id": "var:value" }, { "@graph": { "@id": "var:focus", "var:path": { "@id": "var:value" } } }, { "@id": "var:values" }] },
+        { "call": "rdf_count", "args": [{ "@id": "var:values" }, { "@id": "var:count" }] }
+      ],
+      "then": { "call": "values", "args": [{ "@id": "var:focus" }, { "@id": "var:path" }, { "@id": "var:count" }] }
+    },
+    {
+      "@type": "Fact",
+      "comment": "A literal has the datatype it names; an integer is an xsd:integer.",
+      "then": [
+        { "call": "has_datatype", "args": [{ "call": "literal", "args": [{ "@id": "var:_" }, { "call": "datatype", "args": [{ "@id": "var:datatype" }] }] }, { "@id": "var:datatype" }] }
+      ]
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [{ "call": "is_int", "args": [{ "@id": "var:value" }] }],
+      "then": { "call": "has_datatype", "args": [{ "@id": "var:value" }, "http://www.w3.org/2001/XMLSchema#integer"] }
+    },
+    {
+      "@type": "Rule",
+      "comment": "sh:minCount: too few values.",
+      "if": { "@id": "var:shape", "path": "var:path", "minCount": "var:min", "message": "var:message" },
+      "and": [
+        { "call": "focus", "args": [{ "@id": "var:shape" }, { "@id": "var:focus" }] },
+        { "call": "values", "args": [{ "@id": "var:focus" }, { "@id": "var:path" }, { "@id": "var:count" }] },
+        { "call": "lt", "args": [{ "@id": "var:count" }, { "@id": "var:min" }] }
+      ],
+      "then": { "call": "violation", "args": [{ "@id": "var:focus" }, { "@id": "var:shape" }, { "@id": "var:path" }, { "@id": "sh:MinCountConstraintComponent" }, "none", { "@id": "var:message" }] }
+    },
+    {
+      "@type": "Rule",
+      "comment": "sh:maxCount: too many values.",
+      "if": { "@id": "var:shape", "path": "var:path", "maxCount": "var:max", "message": "var:message" },
+      "and": [
+        { "call": "focus", "args": [{ "@id": "var:shape" }, { "@id": "var:focus" }] },
+        { "call": "values", "args": [{ "@id": "var:focus" }, { "@id": "var:path" }, { "@id": "var:count" }] },
+        { "call": "gt", "args": [{ "@id": "var:count" }, { "@id": "var:max" }] }
+      ],
+      "then": { "call": "violation", "args": [{ "@id": "var:focus" }, { "@id": "var:shape" }, { "@id": "var:path" }, { "@id": "sh:MaxCountConstraintComponent" }, "none", { "@id": "var:message" }] }
+    },
+    {
+      "@type": "Rule",
+      "comment": "sh:datatype: a value of another datatype.",
+      "if": { "@id": "var:shape", "path": "var:path", "datatype": "var:datatype", "message": "var:message" },
+      "and": [
+        { "call": "focus", "args": [{ "@id": "var:shape" }, { "@id": "var:focus" }] },
+        { "@graph": { "@id": "var:focus", "var:path": { "@id": "var:value" } } },
+        { "call": "unify", "args": [{ "@id": "var:datatype" }, { "call": "iri", "args": [{ "@id": "var:name" }] }] },
+        { "call": "not", "args": [{ "call": "has_datatype", "args": [{ "@id": "var:value" }, { "@id": "var:name" }] }] }
+      ],
+      "then": { "call": "violation", "args": [{ "@id": "var:focus" }, { "@id": "var:shape" }, { "@id": "var:path" }, { "@id": "sh:DatatypeConstraintComponent" }, { "@id": "var:value" }, { "@id": "var:message" }] }
+    },
+    {
+      "@type": "Rule",
+      "comment": "sh:minInclusive: a value below the minimum.",
+      "if": { "@id": "var:shape", "path": "var:path", "minInclusive": "var:min", "message": "var:message" },
+      "and": [
+        { "call": "focus", "args": [{ "@id": "var:shape" }, { "@id": "var:focus" }] },
+        { "@graph": { "@id": "var:focus", "var:path": { "@id": "var:value" } } },
+        { "call": "rdf_order", "args": [{ "@id": "var:value" }, { "@id": "var:min" }, "<"] }
+      ],
+      "then": { "call": "violation", "args": [{ "@id": "var:focus" }, { "@id": "var:shape" }, { "@id": "var:path" }, { "@id": "sh:MinInclusiveConstraintComponent" }, { "@id": "var:value" }, { "@id": "var:message" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "A result's IRI, minted from the local names of its focus node, shape and component.",
+      "and": [
+        { "call": "local_name", "args": [{ "@id": "var:focus" }, { "@id": "var:f" }] },
+        { "call": "local_name", "args": [{ "@id": "var:shape" }, { "@id": "var:s" }] },
+        { "call": "local_name", "args": [{ "@id": "var:component" }, { "@id": "var:c" }] },
+        { "call": "atom_concat", "args": ["https://example.org/directory#result-", { "@id": "var:f" }, { "@id": "var:a" }] },
+        { "call": "atom_concat", "args": [{ "@id": "var:a" }, "-", { "@id": "var:b" }] },
+        { "call": "atom_concat", "args": [{ "@id": "var:b" }, { "@id": "var:s" }, { "@id": "var:d" }] },
+        { "call": "atom_concat", "args": [{ "@id": "var:d" }, "-", { "@id": "var:e" }] },
+        { "call": "atom_concat", "args": [{ "@id": "var:e" }, { "@id": "var:c" }, { "@id": "var:text" }] },
+        { "call": "unify", "args": [{ "@id": "var:result" }, { "call": "iri", "args": [{ "@id": "var:text" }] }] }
+      ],
+      "then": { "call": "result_iri", "args": [{ "@id": "var:focus" }, { "@id": "var:shape" }, { "@id": "var:component" }, { "@id": "var:result" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "unify", "args": [{ "@id": "var:term" }, { "call": "iri", "args": [{ "@id": "var:text" }] }] },
+        { "call": "regex_find", "args": ["[^#/]+$", { "@id": "var:text" }, { "list": [{ "@id": "var:name" }] }] }
+      ],
+      "then": { "call": "local_name", "args": [{ "@id": "var:term" }, { "@id": "var:name" }] }
+    },
+    {
+      "@type": "Query",
+      "comment": "Each violation is a validation result of the report.",
+      "and": [
+        { "call": "violation", "args": [{ "@id": "var:focus" }, { "@id": "var:shape" }, { "@id": "var:path" }, { "@id": "var:component" }, { "@id": "var:_" }, { "@id": "var:message" }] },
+        { "call": "result_iri", "args": [{ "@id": "var:focus" }, { "@id": "var:shape" }, { "@id": "var:component" }, { "@id": "var:result" }] }
+      ],
+      "then": [
+        { "@id": "https://example.org/directory#report", "@type": "sh:ValidationReport", "conforms": false, "result": "var:result" },
+        { "@id": "var:result", "@type": "sh:ValidationResult", "focusNode": "var:focus", "sourceShape": "var:shape", "resultPath": "var:path",
+          "component": "var:component", "severity": "sh:Violation", "resultMessage": "var:message" }
+      ]
+    },
+    {
+      "@type": "Query",
+      "comment": "A result names the offending value, where there is one.",
+      "and": [
+        { "call": "violation", "args": [{ "@id": "var:focus" }, { "@id": "var:shape" }, { "@id": "var:_" }, { "@id": "var:component" }, { "@id": "var:value" }, { "@id": "var:_" }] },
+        { "call": "not_identical", "args": [{ "@id": "var:value" }, "none"] },
+        { "call": "result_iri", "args": [{ "@id": "var:focus" }, { "@id": "var:shape" }, { "@id": "var:component" }, { "@id": "var:result" }] }
+      ],
+      "then": { "@id": "var:result", "value": "var:value" }
+    }
+  ]
+}

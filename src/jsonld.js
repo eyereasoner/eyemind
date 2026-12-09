@@ -614,6 +614,9 @@ function nodes(state, element, map, graphName, subject = null, property = null, 
   const graph = map[graphName] ??= {};
   const subjectNode = typeof subject === 'string' ? graph[subject] : null;
   if (Array.isArray(element['@type'])) element['@type'] = element['@type'].map((t) => (isBlank(t) ? blank(state, t) : t));
+  // A value or list directly in a graph, as a graph container can place it,
+  // is free-floating: like a top-level value, it states nothing.
+  if (('@value' in element || '@list' in element) && subjectNode === null && list === null) return;
   if ('@value' in element) {
     if (list === null) {
       const values = subjectNode[property] ??= [];

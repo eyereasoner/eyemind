@@ -1,0 +1,41 @@
+{
+  "@context": [
+    "https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld",
+    {
+      "ex": "http://example.org/graphs#",
+      "parentOf": { "@id": "ex:parentOf", "@type": "@id" },
+      "childOf": { "@id": "ex:childOf", "@type": "@id" },
+      "blocked": { "@id": "ex:blocked" }
+    }
+  ],
+  "@type": "Program",
+  "comment": "Alice is the parent of Bob and Carol, and Bob is blocked. The rules conclude that Bob and Carol are children of Alice, that only Carol is allowed, since a negation over a graph pattern excludes the blocked Bob, and, with findall_sorted, that Alice's children are [bob, carol]. The negation is negation as failure, as Keith Clark explained it in 1978. A port of the Logic Script graphs example.",
+
+  "statements": [
+    {
+      "@type": "Rule",
+      "if": { "@id": "var:parent", "parentOf": "var:child" },
+      "then": { "@id": "var:child", "childOf": "var:parent" }
+    },
+    {
+      "@type": "Rule",
+      "comment": "not succeeds when its graph pattern has no match: no blocked triple for the child.",
+      "if": { "@id": "var:child", "childOf": "ex:alice" },
+      "and": [{ "call": "not", "args": [{ "@graph": { "@id": "var:child", "blocked": true } }] }],
+      "then": { "@id": "var:child", "@type": "ex:Allowed" }
+    },
+    {
+      "@type": "Rule",
+      "comment": "A collection over a derived pattern waits until every childOf triple is known; a list is no RDF term, so the head is a logical relation.",
+      "if": { "@id": "var:parent", "parentOf": "var:_" },
+      "and": [
+        { "call": "findall_sorted", "args": [
+          { "@id": "var:child" },
+          { "@graph": { "@id": "var:child", "childOf": "var:parent" } },
+          { "@id": "var:children" }
+        ] }
+      ],
+      "then": { "call": "children", "args": [{ "@id": "var:parent" }, { "@id": "var:children" }] }
+    }
+  ]
+}

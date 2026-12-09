@@ -1,0 +1,47 @@
+[
+  {
+    "@id": "https://example.org/numbers/eighth",
+    "https://example.org/numbers/value": [
+      {
+        "@value": "0.125",
+        "@type": "http://www.w3.org/2001/XMLSchema#decimal"
+      }
+    ]
+  },
+  {
+    "@id": "https://example.org/numbers/invoice",
+    "https://example.org/numbers/total": [
+      {
+        "@value": "0.3",
+        "@type": "http://www.w3.org/2001/XMLSchema#decimal"
+      }
+    ]
+  },
+  {
+    "@id": "https://example.org/numbers/largeInvoice",
+    "https://example.org/numbers/total": [
+      {
+        "@value": "9007199254740993.3",
+        "@type": "http://www.w3.org/2001/XMLSchema#decimal"
+      }
+    ]
+  },
+  {
+    "@id": "https://example.org/numbers/measurement",
+    "https://example.org/numbers/sum": [
+      {
+        "@value": "0.30000000000000004",
+        "@type": "http://www.w3.org/2001/XMLSchema#double"
+      }
+    ]
+  },
+  {
+    "@id": "https://example.org/numbers/third",
+    "https://example.org/numbers/value": [
+      {
+        "@value": "0.3333333333333333333333333333333333",
+        "@type": "http://www.w3.org/2001/XMLSchema#decimal"
+      }
+    ]
+  }
+]

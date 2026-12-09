@@ -1,0 +1,11 @@
+[
+  {
+    "@id": "http://example.org/bank#account",
+    "http://example.org/bank#balance": [
+      {
+        "@value": "65",
+        "@type": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+    ]
+  }
+]

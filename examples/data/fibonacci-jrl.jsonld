@@ -1,0 +1,12 @@
+{
+  "@context": {
+    "ex": "http://example.org/fibonacci#",
+    "index": { "@id": "ex:index" }
+  },
+  "@graph": [
+    { "@id": "ex:f10", "@type": "ex:Question", "index": 10 },
+    { "@id": "ex:f100", "@type": "ex:Question", "index": 100 },
+    { "@id": "ex:f300", "@type": "ex:Question", "index": 300 },
+    { "@id": "ex:cassini300", "@type": "ex:CassiniCheck", "index": 300 }
+  ]
+}

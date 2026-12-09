@@ -1,0 +1,76 @@
+[
+  {
+    "@id": "_:b2",
+    "@type": [
+      "http://example.org/people#SentInvoice"
+    ]
+  },
+  {
+    "@id": "_:b3",
+    "@type": [
+      "http://example.org/people#SentInvoice"
+    ]
+  },
+  {
+    "@id": "_:b4",
+    "@type": [
+      "http://example.org/people#Meeting"
+    ],
+    "http://example.org/people#attendee": [
+      {
+        "@id": "http://example.org/people#ann"
+      },
+      {
+        "@id": "http://example.org/people#dora"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/people#ann",
+    "http://example.org/people#hasParent": [
+      {
+        "@id": "_:b0"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/people#bob",
+    "http://example.org/people#hasParent": [
+      {
+        "@id": "_:b1"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/people#carl",
+    "http://example.org/people#invoice": [
+      {
+        "@id": "_:b2"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/people#dan",
+    "http://example.org/people#sibling": [
+      {
+        "@id": "http://example.org/people#fay"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/people#dora",
+    "http://example.org/people#invoice": [
+      {
+        "@id": "_:b3"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/people#fay",
+    "http://example.org/people#sibling": [
+      {
+        "@id": "http://example.org/people#dan"
+      }
+    ]
+  }
+]

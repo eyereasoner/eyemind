@@ -1,0 +1,16 @@
+{
+  "@context": {
+    "ex": "http://example.org/people#",
+    "hasParent": { "@id": "ex:hasParent", "@type": "@id" },
+    "ordered": { "@id": "ex:ordered", "@type": "@id" },
+    "colleague": { "@id": "ex:colleague", "@type": "@id" }
+  },
+  "@graph": [
+    { "@id": "ex:ann", "@type": "ex:Person", "colleague": "ex:dora" },
+    { "@id": "ex:bob", "@type": "ex:Person" },
+    { "@id": "ex:dan", "hasParent": "ex:eve" },
+    { "@id": "ex:fay", "hasParent": "ex:eve" },
+    { "@id": "ex:carl", "ordered": ["ex:lamp", "ex:desk"] },
+    { "@id": "ex:dora", "ordered": "ex:chair" }
+  ]
+}

@@ -1,6 +1,6 @@
 # Ancestry on demand in JSON-LD Rules
 
-[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/family-recursion-jrl.jrl) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/family-recursion-jrl.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/family-recursion-jrl.js) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/family-recursion-jrl.js) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=family-recursion-jrl)
+[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/family-recursion-jrl.jrl) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/family-recursion-jrl.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/family-recursion-jrl.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/family-recursion-jrl.js) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/family-recursion-jrl.js) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=family-recursion-jrl)
 
 ## The question
 
@@ -18,7 +18,7 @@ the parent links needed to answer the query.
 
 ## What we tell eyemind
 
-Three inline RDF facts state the parent links. Two backward rules cover
+The JSON-LD data states the three parent links. Two backward rules cover
 direct ancestry and ancestry through an intermediate parent. The recursive
 rule matches the parent link in `if` and the further ancestry as a graph
 goal in `and`, which fixes the order: the parent is known before the call
@@ -46,7 +46,7 @@ and accounts for every projected answer. The report ends with
 ## Try it
 
 ```sh
-node bin/eyemind.js examples/family-recursion-jrl.jrl
-node bin/eyemind.js --proof examples/family-recursion-jrl.jrl
-node bin/eyemind.js --check-proof examples/proof/family-recursion-jrl.js examples/family-recursion-jrl.jrl
+node bin/eyemind.js examples/family-recursion-jrl.jrl examples/data/family-recursion-jrl.jsonld
+node bin/eyemind.js --proof examples/family-recursion-jrl.jrl examples/data/family-recursion-jrl.jsonld
+node bin/eyemind.js --check-proof examples/proof/family-recursion-jrl.js examples/family-recursion-jrl.jrl examples/data/family-recursion-jrl.jsonld
 ```

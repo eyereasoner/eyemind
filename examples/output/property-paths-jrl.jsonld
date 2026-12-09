@@ -1,0 +1,26 @@
+[
+  {
+    "@id": "http://example.org/property-paths#alice",
+    "http://example.org/property-paths#grandparentOf": [
+      {
+        "@id": "http://example.org/property-paths#carol"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/property-paths#bob",
+    "http://example.org/property-paths#hasParent": [
+      {
+        "@id": "http://example.org/property-paths#alice"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/property-paths#carol",
+    "http://example.org/property-paths#hasParent": [
+      {
+        "@id": "http://example.org/property-paths#bob"
+      }
+    ]
+  }
+]

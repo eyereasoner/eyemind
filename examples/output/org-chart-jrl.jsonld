@@ -1,0 +1,58 @@
+[
+  {
+    "@id": "https://example.org/org#ada",
+    "https://example.org/org#names": [
+      {
+        "@value": "Alan, Barbara, Dennis, Grace, Ken, Linus"
+      }
+    ],
+    "https://example.org/org#people": [
+      {
+        "@value": "6",
+        "@type": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+    ]
+  },
+  {
+    "@id": "https://example.org/org#alan",
+    "https://example.org/org#names": [
+      {
+        "@value": "Dennis"
+      }
+    ],
+    "https://example.org/org#people": [
+      {
+        "@value": "1",
+        "@type": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+    ]
+  },
+  {
+    "@id": "https://example.org/org#grace",
+    "https://example.org/org#names": [
+      {
+        "@value": "Alan, Barbara, Dennis"
+      }
+    ],
+    "https://example.org/org#people": [
+      {
+        "@value": "3",
+        "@type": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+    ]
+  },
+  {
+    "@id": "https://example.org/org#linus",
+    "https://example.org/org#names": [
+      {
+        "@value": "Ken"
+      }
+    ],
+    "https://example.org/org#people": [
+      {
+        "@value": "1",
+        "@type": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+    ]
+  }
+]

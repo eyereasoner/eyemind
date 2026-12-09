@@ -1,6 +1,6 @@
 # Stock across locations in JSON-LD Rules
 
-[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/inventory-jrl.jrl) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/inventory-jrl.ttl) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/inventory-jrl.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/inventory-jrl.js) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/inventory-jrl.js) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=inventory-jrl)
+[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/inventory-jrl.jrl) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/inventory-jrl.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/inventory-jrl.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/inventory-jrl.js) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/inventory-jrl.js) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=inventory-jrl)
 
 ## The question
 
@@ -45,7 +45,7 @@ replay recomputes the aggregates from those records. The report ends with
 ## Try it
 
 ```sh
-node bin/eyemind.js examples/inventory-jrl.jrl examples/data/inventory-jrl.ttl
-node bin/eyemind.js --proof examples/inventory-jrl.jrl examples/data/inventory-jrl.ttl
-node bin/eyemind.js --check-proof examples/proof/inventory-jrl.js examples/inventory-jrl.jrl examples/data/inventory-jrl.ttl
+node bin/eyemind.js examples/inventory-jrl.jrl examples/data/inventory-jrl.jsonld
+node bin/eyemind.js --proof examples/inventory-jrl.jrl examples/data/inventory-jrl.jsonld
+node bin/eyemind.js --check-proof examples/proof/inventory-jrl.js examples/inventory-jrl.jrl examples/data/inventory-jrl.jsonld
 ```

@@ -1,0 +1,32 @@
+[
+  {
+    "@id": "_:answer1",
+    "@type": [
+      "https://eyereasoner.github.io/eyemind/jsonld-rules#Answer"
+    ],
+    "https://eyereasoner.github.io/eyemind/jsonld-rules#term": [
+      {
+        "@value": "children(iri('http://example.org/graphs#alice'), [iri('http://example.org/graphs#bob'), iri('http://example.org/graphs#carol')])"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/graphs#bob",
+    "http://example.org/graphs#childOf": [
+      {
+        "@id": "http://example.org/graphs#alice"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/graphs#carol",
+    "http://example.org/graphs#childOf": [
+      {
+        "@id": "http://example.org/graphs#alice"
+      }
+    ],
+    "@type": [
+      "http://example.org/graphs#Allowed"
+    ]
+  }
+]

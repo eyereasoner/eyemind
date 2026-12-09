@@ -1,0 +1,13 @@
+{
+  "@context": {
+    "ex": "http://example.org/",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "participant": { "@id": "ex:participant", "@type": "@id" },
+    "teacher": { "@id": "ex:teacher", "@type": "@id" },
+    "subPropertyOf": { "@id": "rdfs:subPropertyOf", "@type": "@id" }
+  },
+  "@graph": [
+    { "@id": "ex:c1", "participant": "ex:ann", "teacher": ["ex:ann", "ex:tim"] },
+    { "@id": "ex:teacher", "subPropertyOf": "ex:staff" }
+  ]
+}

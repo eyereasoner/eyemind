@@ -1,0 +1,16 @@
+{
+  "@context": {
+    "ex": "http://example.org/inventory#",
+    "product": { "@id": "ex:product", "@type": "@id" },
+    "location": { "@id": "ex:location", "@type": "@id" },
+    "quantity": { "@id": "ex:quantity" }
+  },
+  "@graph": [
+    { "@id": "ex:bolt", "@type": "ex:Product" },
+    { "@id": "ex:nut", "@type": "ex:Product" },
+    { "@id": "ex:gear", "@type": "ex:Product" },
+    { "@id": "ex:s1", "product": "ex:bolt", "location": "ex:ghent", "quantity": 120 },
+    { "@id": "ex:s2", "product": "ex:bolt", "location": "ex:lyon", "quantity": 80 },
+    { "@id": "ex:s3", "product": "ex:nut", "location": "ex:ghent", "quantity": 500 }
+  ]
+}

@@ -26,7 +26,7 @@ have their own runners and manifests.
 | File | SPEC | Cases | What it tests |
 | --- | --- | --- | --- |
 | [03-terms.js](https://github.com/eyereasoner/eyemind/blob/main/conformance/03-terms.js) | 2 | 90 | Unification, the occurs check, integers and finite floats, lists, the standard order |
-| [04-programs.js](https://github.com/eyereasoner/eyemind/blob/main/conformance/04-programs.js) | 3, 6 | 169 | Statements, tabled relations, clause numbering, names a program leaves undefined, reserved heads, rejected clauses, stratification, chain stratification |
+| [04-programs.js](https://github.com/eyereasoner/eyemind/blob/main/conformance/04-programs.js) | 3, 6 | 171 | Statements, tabled relations, clause numbering, names a program leaves undefined, reserved heads, rejected clauses, stratification, chain stratification and its tests |
 | [05-controls-and-primitives.js](https://github.com/eyereasoner/eyemind/blob/main/conformance/05-controls-and-primitives.js) | 4 | 217 | Every control and primitive, and the errors of their flow patterns |
 | [06-arithmetic.js](https://github.com/eyereasoner/eyemind/blob/main/conformance/06-arithmetic.js) | 5, README.resource-limits | 192 | The meaning of every arithmetic term and function, exact integers, and each error |
 | [07-reasoning.js](https://github.com/eyereasoner/eyemind/blob/main/conformance/07-reasoning.js) | 7, 8 | 173 | Search order, tabled calls, forward rounds, Skolem terms, restricted rules, chain strata, conclusions, halting, bounds |

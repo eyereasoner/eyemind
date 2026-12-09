@@ -1,0 +1,34 @@
+{
+  "@context": [
+    "https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld",
+    {
+      "ex": "http://example.org/shop#",
+      "line": { "@id": "ex:line" },
+      "price": { "@id": "ex:price", "@type": "@id" },
+      "blocked": { "@id": "ex:blocked" },
+      "voucher": { "@id": "ex:voucher" },
+      "total": { "@id": "ex:total", "@type": "@id" }
+    }
+  ],
+  "@type": "Program",
+  "comment": "A shop totals each customer's purchases and gives every customer who spent at least 10 and is not blocked a voucher of their own. Ada spent 15 and gets a voucher; Bea is blocked. One rule shows an aggregate over each customer's lines, a negation, a comparison and a fresh witness: the voucher is a node without @id, made once for each customer and total, as a Skolem term names a witness by the values before it. A port of customer-vouchers-pl.",
+
+  "statements": [
+    {
+      "@type": "Rule",
+      "comment": "The customer is bound before the collection, so each customer's lines are summed apart; every line counts, also two at the same price.",
+      "if": { "@id": "var:customer", "@type": "ex:Customer" },
+      "and": [
+        { "call": "findall_sorted", "args": [
+          { "@id": "var:price" },
+          { "@graph": { "@id": "var:customer", "line": { "price": "var:price" } } },
+          { "@id": "var:prices" }
+        ] },
+        { "call": "rdf_sum", "args": [{ "@id": "var:prices" }, { "@id": "var:total" }] },
+        { "call": "not", "args": [{ "@graph": { "@id": "var:customer", "blocked": true } }] },
+        { "call": "ge", "args": [{ "@id": "var:total" }, 10] }
+      ],
+      "then": { "@id": "var:customer", "voucher": { "@type": "ex:Voucher", "total": "var:total" } }
+    }
+  ]
+}

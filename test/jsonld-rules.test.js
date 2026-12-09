@@ -4,7 +4,7 @@ import { isomorphic } from './w3c.js';
 import { checkProof, loadText, readTerm, run } from '../src/index.js';
 import { defaultFormat, loadInputs, writeConclusions } from '../src/formats.js';
 import { parseRdf, rdfDocument, writeRdf } from '../src/rdf.js';
-import { JRL_CONTEXT, JRL_CONTEXT_URL } from '../src/jsonld-rules.js';
+import { JRL_CONTEXT, JRL_CONTEXT_URL, writeJsonLdRules } from '../src/jsonld-rules.js';
 
 const JRL = 'https://eyereasoner.github.io/eyemind/jsonld-rules#';
 const XSD = 'http://www.w3.org/2001/XMLSchema#';
@@ -68,14 +68,14 @@ export const tests = {
 
   'JSON-LD Rules reject unsafe heads, misplaced calls and blank nodes, and the retired quad nodes'() {
     const triple = { '@id': 'var:s', 'ex:p': ref('var:o') };
-    assert.throws(() => load(program(rule({ if: triple }, { '@id': 'var:unbound', 'ex:p': 1 }))), /rules\.jrl: statement 1 then uses unbound variable unbound/);
+    assert.throws(() => load(program(ask({ if: triple }, { '@id': 'var:unbound', 'ex:p': 1 }))), /rules\.jrl: statement 1 then uses unbound variable unbound/);
+    assert.throws(() => load(program(rule({ if: triple }, { '@id': 'var:s', 'var:unbound': 1 }))), /cannot use a new node as a predicate/);
     assert.throws(() => load(program(rule({}, triple))), /statement 1 needs a premise in if or and/);
     assert.throws(() => load(program(rule({ if: [triple, call('q', ref('var:s'))] }, triple))), /puts a call in a graph pattern; list calls in and/);
     assert.throws(() => load(program(rule({ if: { '@id': '_:x', 'ex:p': ref('var:o') } }, { '@id': '_:x', 'ex:q': ref('var:o') }))),
       /one blank node in a premise and a head/);
     assert.throws(() => load(program(ask({ if: triple }, { '@id': 'var:s', 'ex:q': { 'ex:r': ref('var:o') } }))), /only a forward rule's then makes new nodes/);
-    assert.throws(() => load(program(rule({ if: triple }, { '@id': 'var:s', 'ex:q': ref('var:_') }))), /anonymous variable var:_ in a head/);
-    assert.throws(() => load(program(fact({ '@id': 'ex:a', 'ex:p': ref('var:x') }))), /facts must be ground/);
+    assert.throws(() => load(program(rule({ if: triple }, { '@id': 'var:s', 'ex:q': ref('var:_') }))), /anonymous variable var:_ in a triple head/);
     assert.throws(() => load(JSON.stringify({ '@context': context, '@graph': [
       { '@type': 'Program', statements: [rule({ if: triple }, triple)] },
       { '@id': 'ex:g', '@graph': triple },
@@ -88,7 +88,8 @@ export const tests = {
     ] });
     assert.throws(() => load(cyclic), /and has a cyclic RDF list/);
     assert.throws(() => load('{'), /rules\.jrl:/);
-    assert.throws(() => load(program({ '@type': 'Tabled', call: 'rdf', arity: 3 })), /rdf\/4/);
+    assert.throws(() => load(program({ '@type': 'Tabled', call: 'jrl_pattern1', arity: 1 })), /reserved predicate name jrl_pattern1/);
+    assert.throws(() => load(program(rule({ if: triple }, call('rdf_add', 1, 2, 3)))), /cannot use an RDF function as a head/);
     assert.throws(() => loadInputs([[program(rule({ if: triple }, triple)), 'rules.jrl'], ['', 'rules.n3']]), /takes \.jrl files and RDF data/);
   },
 
@@ -206,9 +207,10 @@ export const tests = {
 
   'JSON-LD Rules ports agree with the running Notation3 and SPARQL RL examples'() {
     for (const [name, original, data] of [
-      ['family-recursion', 'n3'], ['inventory', 'srl', 'inventory'], ['orders', 'srl', 'orders'],
+      ['family-recursion', 'n3'], ['inventory', 'srl', true], ['orders', 'srl', true],
+      ['property-paths', 'srl', true], ['good-cobbler', 'srl', true],
     ]) {
-      const inputs = [`examples/${name}-jrl.jrl`, ...(data ? [`examples/data/${data}-jrl.ttl`] : [])];
+      const inputs = [`examples/${name}-jrl.jrl`, `examples/data/${name}-jrl.jsonld`];
       const translated = cli(data ? ['--all', ...inputs] : inputs);
       const native = cli([`examples/${name}-${original}.${original}`]);
       assert.equal(translated.code, 0, translated.stderr);
@@ -217,6 +219,63 @@ export const tests = {
       const right = parseRdf(native.stdout, { format: 'turtle' });
       assert.ok(isomorphic(left.quads, right.quads), name);
     }
+  },
+
+  'JSON-LD Rules give logical heads the LS rules: witnesses, unbound and anonymous variables, restricted rules'() {
+    const [x, y] = ['x', 'y'].map((name) => ref(`var:${name}`));
+    const text = program(
+      fact(call('person', 'ann'), call('person', 'bob'), call('parent', 'bob', 'ann'), call('same', x, x)),
+      rule({ and: [call('person', x)] }, call('parent', x, y)),
+      { '@type': 'RestrictedRule', and: [call('person', x)], then: call('mother', x, ref('_:m')) },
+      { '@type': 'BackwardRule', and: [call('person', x)], then: call('tagged', x, ref('var:_1')) },
+      ask({ and: [call('parent', x, y), call('not', call('same', x, ref('var:_1')))] }, call('found', x)),
+      ask({ and: [call('same', 1, y)] }, call('same', y)),
+      ask({ and: [call('tagged', 'ann', y)] }, call('tag', y)),
+    );
+    const loaded = load(text);
+    const result = proven(loaded.program);
+    assert.ok(result.answers.includes('jrl_result(same(1))'));
+    assert.ok(result.answers.includes('jrl_result(tag(A))'));
+    assert.ok(!result.answers.some((answer) => answer.startsWith('jrl_result(found(')));
+    assert.match(loaded.text, /^restricted\(/m);
+    assert.ok(checkProof(loadText(loaded.text), result.proof).valid);
+  },
+
+  'a call to rdf/4 states generalized quads, which make every triple head check its terms'() {
+    const text = program(
+      fact(call('rdf', { '@value': '1.0', '@type': `${XSD}decimal` }, ref('ex:p'), ref('ex:o'), 'default_graph')),
+      rule({ and: [call('rdf', ref('var:s'), ref('ex:p'), ref('var:o'), 'default_graph')] },
+        call('rdf', ref('var:o'), ref('ex:q'), ref('var:s'), 'default_graph')),
+      ask({ if: { '@id': 'var:s', 'ex:p': ref('var:o') } }, { '@id': 'var:s', 'ex:r': ref('var:o') }),
+      ask({ if: { '@id': 'var:o', 'ex:q': ref('var:s') } }, { '@id': 'var:o', 'ex:r': ref('var:s') }),
+    );
+    const loaded = load(text);
+    const result = proven(loaded.program);
+    assert.deepEqual(result.answers, [`result_rdf(iri('${EX}o'), iri('${EX}r'), literal('1.0', datatype('${XSD}decimal')), 'default_graph')`]);
+    assert.match(loaded.text, /jrl_resource\(V_s\)/);
+  },
+
+  'any program written as JSON-LD Rules states the same clauses'() {
+    const source = `fact(edge('a', 'b'), edge('b', 'c'), big(9007199254740993), half(float(0.5)), iri_of(iri('rdf:type')))
+tabled('path', 2)
+implied_by(path(X, Y), edge(X, Y))
+implied_by(path(X, Y), [path(X, Z), edge(Z, Y)])
+implies([edge(X, _), not(edge(_1, X))], root(X, W))
+restricted(root(X, _), labelled(X, L))
+query(path('a', Y), big(N), half(H), iri_of(I))
+query(root(R, _))
+contradiction(edge(X, X))`;
+    const original = loadText(source);
+    const jrl = writeJsonLdRules(original.sources);
+    assert.match(jrl, /^ {4}\{"@type":"Tabled","call":"path","arity":2\},$/m);
+    const emulated = loadInputs([[jrl, 'emulated.jrl']]);
+    const result = proven(emulated.program);
+    const plain = (answer) => answer.replace(/^jrl_result\((.*)\)$/, '$1').replace(/skolem\([^[]*/g, 'skolem(');
+    assert.deepEqual(result.answers.map(plain).sort(), run(original).answers.map(plain).sort());
+    assert.ok(checkProof(loadText(emulated.text), result.proof).valid);
+    const written = cli(['--program', '--to', 'jrl', 'examples/socrates.js']);
+    assert.equal(written.code, 0, written.stderr);
+    assert.deepEqual(cli(['--to', 'jrl', 'examples/socrates.js']).stderr, 'eyemind: --to jrl writes the program as JSON-LD Rules; use it with --program\n');
   },
 
   'the train network returns the same answers in JSON-LD Rules and Logical English'() {

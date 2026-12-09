@@ -155,6 +155,8 @@ goals, and keep error messages specific and user-facing text direct.
   `output/name-rq.srj`. CONSTRUCT and DESCRIBE save Turtle in
   `output/name-rq.ttl`, with `output` set to `ttl` in the manifest. A profile
   flag such as `owl2rl` runs the query on that profile's entailments.
+  JSON-LD Rules examples keep their RDF facts in `examples/data/NAME-jrl.jsonld`, and each ports an
+  example of another input language; together they cover the kinds of rule pattern of `JRL-SPEC.md`.
   RDF Message examples keep their logs in `examples/data/`; payloads are
   quoted `log:nameOf` formulas. Replay has proofs and check reports;
   `--stream-messages` runs each message independently. A manifest entry with
@@ -262,6 +264,7 @@ npm test -- -k skolem                                 # only tests whose line co
 npm test -- playground                                # the playground in a headless Chrome
 EYEMIND_PROPERTY_SCALE=20 npm test -- -k properties   # deeper generated tests
 EYEMIND_CLI_ALL=1 npm test -- cli                     # every case through the command, as CI runs it
+EYEMIND_JRL_ALL=1 npm test -- examples                # large examples written as JSON-LD Rules too, as CI does
 node conformance/run.js 11-checking.js -v
 node tools/update-examples.js [NAME ...]
 npm run sync

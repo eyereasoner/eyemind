@@ -1,0 +1,13 @@
+[
+  {
+    "@id": "_:answer1",
+    "@type": [
+      "https://eyereasoner.github.io/eyemind/jsonld-rules#Answer"
+    ],
+    "https://eyereasoner.github.io/eyemind/jsonld-rules#term": [
+      {
+        "@value": "'false'"
+      }
+    ]
+  }
+]

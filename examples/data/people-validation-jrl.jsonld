@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "ex": "https://example.org/directory#",
+    "sh": "http://www.w3.org/ns/shacl#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "targetClass": { "@id": "sh:targetClass", "@type": "@id" },
+    "property": { "@id": "sh:property", "@type": "@id" },
+    "path": { "@id": "sh:path", "@type": "@id" },
+    "datatype": { "@id": "sh:datatype", "@type": "@id" },
+    "minCount": { "@id": "sh:minCount" },
+    "maxCount": { "@id": "sh:maxCount" },
+    "minInclusive": { "@id": "sh:minInclusive" },
+    "message": { "@id": "sh:message", "@language": "en" },
+    "name": { "@id": "ex:name" },
+    "age": { "@id": "ex:age" }
+  },
+  "@graph": [
+    { "@id": "ex:PersonShape", "@type": "sh:NodeShape", "targetClass": "ex:Person", "property": ["ex:NameShape", "ex:AgeShape"] },
+    { "@id": "ex:NameShape", "path": "ex:name", "minCount": 1, "maxCount": 1, "datatype": "xsd:string", "message": "Supply one name." },
+    { "@id": "ex:AgeShape", "path": "ex:age", "minCount": 1, "datatype": "xsd:integer", "minInclusive": 18, "message": "The directory requires adults." },
+    { "@id": "ex:Alice", "@type": "ex:Person", "name": "Alice", "age": 28 },
+    { "@id": "ex:Bob", "@type": "ex:Person", "age": 17 }
+  ]
+}

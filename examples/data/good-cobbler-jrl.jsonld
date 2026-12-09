@@ -1,0 +1,8 @@
+{
+  "@context": {
+    "ex": "http://example.org/good-cobbler#",
+    "is": { "@id": "ex:is", "@type": "@id" }
+  },
+  "@id": "ex:joe",
+  "is": { "@list": ["ex:good", "ex:Cobbler"] }
+}

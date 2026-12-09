@@ -1,0 +1,10 @@
+{
+  "@context": {
+    "ex": "http://example.org/bank#",
+    "balance": { "@id": "ex:balance" }
+  },
+  "@graph": [
+    { "@id": "ex:alice", "@type": "ex:Account", "balance": 30 },
+    { "@id": "ex:bob", "@type": "ex:Account", "balance": -5 }
+  ]
+}
