@@ -2,7 +2,7 @@
 
 ```text
 Title:      JSON-LD Rules (JRL)
-Version:    eyemind 0.9.91
+Version:    eyemind 0.9.92
 ```
 
 JSON-LD Rules describes recursive rules and queries over RDF datasets and
