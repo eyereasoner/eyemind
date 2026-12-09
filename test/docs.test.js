@@ -245,7 +245,7 @@ ${query.replace('NAME', 'total')} total ${result}.`;
     const defined = new Set([...section.matchAll(/^\| `([a-z_]+)\(/gm)].map((match) => match[1]));
     assert.deepEqual([...defined].sort(),
       ['args', 'exit', 'file', 'spec', 'stderr', 'stdin', 'stdout', 'stdout_json', 'stdout_text']);
-    for (const suite of ['conformance', 'le-conformance', 'pl-conformance']) {
+    for (const suite of ['conformance', 'le-conformance', 'pl-conformance', 'jrl-conformance']) {
       const manifest = JSON.parse(document(`${suite}/manifest.json`));
       for (const entry of manifest) {
         assert.deepEqual(Object.keys(entry).sort(), ['file', 'spec', 'topic'], JSON.stringify(entry));

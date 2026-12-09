@@ -1,0 +1,17 @@
+[
+  {
+    "file": "01-documents.js",
+    "spec": "JRL-SPEC.2.2, JRL-SPEC.2.1",
+    "topic": "Rule documents, the published context, programs and statements"
+  },
+  {
+    "file": "02-patterns.js",
+    "spec": "JRL-SPEC.3.1, JRL-SPEC.3.2, JRL-SPEC.3.3, JRL-SPEC.3.4",
+    "topic": "Graph patterns, variables, blank nodes, witnesses and named graphs"
+  },
+  {
+    "file": "03-goals.js",
+    "spec": "JRL-SPEC.3.4, JRL-SPEC.4.2, JRL-SPEC.3.2, JRL-SPEC.4.1, JRL-SPEC.2.2, JRL-SPEC.4.3, JRL-SPEC.3.5",
+    "topic": "Ordered goals, negation, collection, logical heads, tables, contradictions, RDF functions and rdf/4"
+  }
+]

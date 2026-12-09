@@ -363,6 +363,9 @@ table. Generated clauses check groundness, and the RDF position of a head
 variable that no premise triple binds in a position of the same kind. The
 compiler emits supporting clauses for the RDF functions the program uses.
 
+The [JSON-LD Rules conformance suite](https://github.com/eyereasoner/eyemind/tree/main/jrl-conformance)
+tests these rules as black-box cases.
+
 Proofs cite clauses of the compiled LS program. The LS checker verifies
 them against that program, including the queries and the rule firings
 needed to establish the reported claims. `--program` prints the compiled

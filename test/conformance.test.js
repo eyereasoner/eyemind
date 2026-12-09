@@ -5,12 +5,14 @@ import { uniqueNames } from '../conformance/cases.js';
 import { executeMemory } from '../conformance/memory.js';
 import { HERE as LE_HERE, loadCases as loadLeCases, readManifest as readLeManifest } from '../le-conformance/run.js';
 import { HERE as PL_HERE, loadCases as loadPlCases, readManifest as readPlManifest } from '../pl-conformance/run.js';
+import { HERE as JRL_HERE, loadCases as loadJrlCases, readManifest as readJrlManifest } from '../jrl-conformance/run.js';
 import { ROOT, assert } from './helpers.js';
 
 const suites = [
   [HERE, readManifest, loadCases],
   [LE_HERE, readLeManifest, loadLeCases],
   [PL_HERE, readPlManifest, loadPlCases],
+  [JRL_HERE, readJrlManifest, loadJrlCases],
 ];
 const headingSlugs = (file, before) => {
   const text = readFileSync(join(ROOT, file), 'utf8');
