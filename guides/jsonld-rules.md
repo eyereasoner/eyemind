@@ -315,8 +315,7 @@ Logical English, Prolog and the RDF profiles. A logical head follows the
 Logic Script rules: a forward rule's variable that the premises leave free
 is a witness, and a `RestrictedRule` adds no witness where known values
 already satisfy its heads. A call to `rdf/4` states or matches a quad with
-any terms, including triple terms that JSON-LD cannot write. The example
-suite writes every example this way and checks the answers.
+any terms, including triple terms that JSON-LD cannot write.
 [Every program as JSON-LD Rules](https://eyereasoner.github.io/eyemind/JRL-SPEC#6-every-program-as-json-ld-rules)
 
 ## Check the result

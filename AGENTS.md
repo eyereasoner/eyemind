@@ -265,7 +265,8 @@ npm test -- -k skolem                                 # only tests whose line co
 npm test -- playground                                # the playground in a headless Chrome
 EYEMIND_PROPERTY_SCALE=20 npm test -- -k properties   # deeper generated tests
 EYEMIND_CLI_ALL=1 npm test -- cli                     # every case through the command, as CI runs it
-EYEMIND_JRL_ALL=1 npm test -- examples                # large examples written as JSON-LD Rules too, as CI does
+EYEMIND_PROOF_FORGERIES_ALL=1 npm test -- unit -k 'a forged proof of examples'
+node test/browser.mjs                               # extended browser workflows as well as the default checks
 node conformance/run.js 11-checking.js -v
 node tools/update-examples.js [NAME ...]
 npm run sync
@@ -380,7 +381,8 @@ stratification must only accept programs with one stable model:
 engine generates is checked before it is returned. For every new check, add a
 forged proof the checker rejects, and confirm that all saved example proofs
 still check. `test/properties.test.js` forges proofs at random; after changing
-the checker, run it with a larger `EYEMIND_PROPERTY_SCALE`.
+the checker, run it with a larger `EYEMIND_PROPERTY_SCALE`. Set
+`EYEMIND_PROOF_FORGERIES_ALL=1` to mutate all eligible saved proofs.
 
 LS-SPEC.md and the conformance suite are written for implementations by
 independent parties: interoperability comes from them, not from keeping

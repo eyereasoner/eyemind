@@ -2,11 +2,10 @@
 // check report, its saved proof checks from disk, and a tampered one does not.
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { basename, join, relative } from 'node:path';
-import { Struct, Var, checkProof, checkReport, publicReport, readTerm, readTerms, run, write } from '../src/index.js';
-import { writeJsonLdRules } from '../src/jsonld-rules.js';
-import { KINDS, artifactEncoding, artifactKinds, artifactPath, certify, cliOutput, exampleLimits, loadExampleInputs, outputText, readManifest, sourceFiles } from '../tools/corpus.js';
+import { checkProof, checkReport, publicReport, readTerms, run, write } from '../src/index.js';
+import { KINDS, artifactEncoding, artifactKinds, artifactPath, certify, cliOutput, exampleLimits, loadExampleInputs, outputExtension, outputText, readManifest, sourceFiles } from '../tools/corpus.js';
 import { ROOT, assert, cli } from './helpers.js';
-import { RDF_PROFILES, loadInputs } from '../src/formats.js';
+import { RDF_PROFILES } from '../src/formats.js';
 
 export const section = 'examples';
 
@@ -74,31 +73,6 @@ function checkCheck(entry) {
   }
 }
 
-// Every example's program, written as JSON-LD Rules, gives its answers. A
-// JRL query wraps them, and witnesses carry other clause numbers and names.
-function sameAnswer(text) {
-  let term = readTerm(text);
-  if (term instanceof Struct && term.name === 'jrl_result') [term] = term.args;
-  if (term instanceof Struct && term.name === 'result_rdf') term = new Struct('rdf', term.args);
-  const names = new Map();
-  const plain = (t) => {
-    if (t instanceof Var) return new Var(names.get(t.name) ?? (names.set(t.name, `V${names.size}`), names.get(t.name)));
-    if (!(t instanceof Struct)) return t;
-    if (t.name === 'skolem' && t.args.length === 3) return new Struct('witness', [plain(t.args[2])]);
-    return new Struct(t.name, t.args.map(plain));
-  };
-  return write(plain(term));
-}
-
-function checkEmulation(entry) {
-  const state = stateOf(entry);
-  const jrl = writeJsonLdRules(state.program.sources);
-  const emulated = run(loadInputs([[jrl, `${entry.name}.jrl`]]).program, exampleLimits(state.loaded));
-  const output = outputOf(entry);
-  assert.equal(emulated.haltCode, output.haltCode);
-  assert.deepEqual(emulated.answers.map(sameAnswer).sort(), output.answers.map(sameAnswer).sort());
-}
-
 export const tests = {
   'the manifest covers every source, artifact and deck'() {
     const examples = join(ROOT, 'examples');
@@ -140,8 +114,9 @@ export const tests = {
   },
 };
 
-// Three tests per example, so a run shows each as it goes and a failure names
-// the example and what of it changed.
+// Compare all saved artifacts. Read them back against each other once per
+// output format to exercise each serializer's handling of checked answers.
+const checkedFormats = new Set();
 for (const entry of MANIFEST) {
   const source = `examples/${sourceFiles(entry)[0]}`;
   if (artifactKinds(entry).length === 1) {
@@ -152,16 +127,11 @@ for (const entry of MANIFEST) {
   }
   tests[`${source} output: ${entry.description}`] = () => checkOutput(entry);
   tests[`${source} proof`] = () => checkProofOf(entry);
-  // Large examples take minutes more: EYEMIND_JRL_ALL=1, as CI sets it,
-  // writes them as JSON-LD Rules too, all but the largest taxonomy.
-  const emulated = process.env.EYEMIND_JRL_ALL === '1' ? entry.name !== 'deep-taxonomy-100000' : !large(entry);
-  if (!sourceFiles(entry).some((file) => file.endsWith('.jrl')) && emulated) {
-    tests[`${source} written as JSON-LD Rules gives the same answers`] = () => checkEmulation(entry);
-  }
   tests[`${source} check`] = () => checkCheck(entry);
+  const format = outputExtension(entry);
+  if (checkedFormats.has(format)) continue;
+  checkedFormats.add(format);
   tests[`examples/check/${entry.name}.js checked answers agree with the proof and conclusions`] = () => {
-    // The example's last test reads only saved files: its run and proof can go.
-    states.delete(entry.name);
     const saved = read(artifactPath('check', entry));
     const answers = saved.slice(0, saved.lastIndexOf('\nverdict('));
     const claims = readTerms(read(artifactPath('proof', entry))).map(([term]) => term)

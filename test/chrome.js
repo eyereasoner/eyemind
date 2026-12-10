@@ -7,6 +7,7 @@ import { existsSync, mkdtempSync, readFileSync, rmSync, statSync } from 'node:fs
 import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { extname, join, normalize, sep } from 'node:path';
+import { setTimeout as delay } from 'node:timers/promises';
 
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8',
@@ -100,7 +101,7 @@ export async function launch(executable) {
     async close() {
       if (child.exitCode === null) {
         const exited = new Promise((resolve) => child.once('exit', resolve));
-        const wait = (ms) => Promise.race([exited.then(() => true), new Promise((resolve) => setTimeout(() => resolve(false), ms))]);
+        const wait = (ms) => Promise.race([exited.then(() => true), delay(ms, false, { ref: false })]);
         try {
           const { webSocketDebuggerUrl } = await (await fetch(`${debugUrl}/json/version`)).json();
           const socket = new WebSocket(webSocketDebuggerUrl);

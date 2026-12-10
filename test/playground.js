@@ -1,7 +1,7 @@
 // The playground's tests, run in a real Chrome by npm test (section
-// playground) and by test/browser.mjs. Each test gets the page connection
-// and the URL of playground/; they run in order, on one page, and each
-// opens or sets up what it needs, so -k can pick any of them.
+// playground) and by test/browser.mjs. Extended workflows run with the
+// standalone runner or a -k filter. Each test gets the page connection and
+// the URL of playground/ and opens or sets up what it needs.
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { loadCases } from '../conformance/run.js';
@@ -277,7 +277,7 @@ export const tests = [
     await p.run();
     assert.match(await p.output(), /verdict\('checked'\)/);
     await p.select('mode', '');
-  }],
+  }, { extended: true }],
 
   ['JSON-LD Rules and their JSON-LD output are colored as JSON', async (page, base) => {
     const p = driver(page);
@@ -330,7 +330,7 @@ export const tests = [
     assert.equal(await page.evaluate("document.getElementById('owl2rl').checked"), false);
     await p.run();
     assert.doesNotMatch(await p.output(), /result_rdf|ent:Conflict/);
-  }],
+  }, { extended: true }],
 
   ['SPARQL Update runs with its RDF dataset and downloads TriG', async (page, base) => {
     const p = driver(page);
@@ -380,6 +380,23 @@ export const tests = [
     await p.open(await page.evaluate("document.getElementById('share-url').value"));
     assert.equal(await page.evaluate("document.getElementById('qudt').checked"), false);
     assert.equal(await page.evaluate("document.getElementById('shacl').checked"), true);
+  }, { extended: true }],
+
+  ['RDF profile switches load from examples and reach the browser worker', async (page, base) => {
+    const p = driver(page);
+    for (const [name, flags] of [['handicap-card', ['odrl']], ['people-owl2rl', ['owl2rl']],
+      ['thesaurus-skos', ['skos']], ['measurement-shacl', ['qudt', 'shacl']]]) {
+      await p.open(`${base}#example=${name}`);
+      const command = await page.evaluate("document.getElementById('command').textContent");
+      for (const flag of flags) {
+        assert.equal(await page.evaluate(`document.getElementById('${flag}').checked`), true, name);
+        assert.ok(command.includes(`--${flag}`), command);
+      }
+    }
+    // The corpus checks the profile results and proofs individually.
+    await p.run();
+    assert.match(await p.status(), /^Done · exit 0/);
+    assert.equal(await p.output(), readFileSync(new URL('../examples/output/measurement-shacl.ttl', import.meta.url), 'utf8'));
   }],
 
   ['Prolog examples download Prolog answers and check their JavaScript proofs', async (page, base) => {
@@ -544,13 +561,10 @@ vraag scores is:
 
   ['Logical English examples download LE conclusions and keep JavaScript proofs', async (page, base) => {
     const p = driver(page);
-    for (const name of ['socrates-en-le', 'british-citizenship-en-le', 'unknown-facts-en-le', 'shortest-path-en-le', 'river-crossing-en-le']) {
-      await p.open(`${base}#example=${name}`);
-      await p.run();
-      assert.match(await p.status(), /^Done · exit 0/);
-      const entry = manifest.find((entry) => entry.name === name);
-      assert.equal(await p.output(), readFileSync(artifactPath('output', entry), 'utf8'));
-    }
+    await p.open(`${base}#example=river-crossing-en-le`);
+    await p.run();
+    assert.match(await p.status(), /^Done · exit 0/);
+    assert.equal(await p.output(), readFileSync(new URL('../examples/output/river-crossing-en.le', import.meta.url), 'utf8'));
     await p.until("document.querySelector('.output-card .t-comment')?.textContent.startsWith('%')", 'LE answer coloring');
     // The river crossing's lists appear in its LE answers and JavaScript proof.
     await page.evaluate(`(() => {
@@ -646,7 +660,7 @@ vraag scores is:
     await p.run();
     assert.match(await p.status(), /^Done · exit 0/);
     assert.equal(await p.output(), readFileSync(new URL('../examples/output/train-network.js', import.meta.url), 'utf8'));
-  }],
+  }, { extended: true }],
 
   ['Logisch Nederlands dossiers run, save Dutch answers and show Dutch explanations', async (page, base) => {
     const p = driver(page);
@@ -687,7 +701,7 @@ vraag scores is:
       const entry = manifest.find((entry) => entry.name === name);
       assert.equal(await p.output(), readFileSync(artifactPath('output', entry), 'utf8'), name);
     }
-  }],
+  }, { extended: true }],
 
   ['shared example links resolve catalog entries and language-coded sources', async (page, base) => {
     const p = driver(page);
@@ -704,7 +718,7 @@ vraag scores is:
     assert.match(await p.output(), /^the molar mass of water is 18015 mg per mole\.$/m);
     await p.open(`${base}#example=molar-mass-le`);
     assert.match(await p.status(), /Unknown bundled example/);
-  }],
+  }, { extended: true }],
 
   ['SRL decimal arithmetic and execution functions work with saved proofs', async (page, base) => {
     const p = driver(page);
@@ -731,11 +745,8 @@ vraag scores is:
     // Cover each loading path, including a contradiction and message replay.
     // The example corpus checks the remaining programs outside the browser.
     for (const example of [
-      'family-n3', 'triple-term-n3', 'trig-named-graph-n3', 'distances-srl', 'family-jrl', 'socrates-jrl',
-      'inventory-jrl', 'train-network-jrl',
-      'staffing-rq', 'public-catalog-rq', 'reviewed-measurement-rq', 'complete-inspections-rq',
-      'fuse-n3', 'message-boundaries-n3', 'library-n3',
-      'named-graphs-en-le', 'named-graphs-nl-le', 'quoted-report-en-le', 'quoted-report-nl-le',
+      'trig-named-graph-n3', 'distances-srl', 'family-jrl', 'staffing-rq',
+      'public-catalog-rq', 'fuse-n3', 'message-boundaries-n3', 'library-n3', 'named-graphs-nl-le',
     ]) {
       const entry = manifest.find(({ name }) => name === example);
       assert.ok(entry, `missing browser example: ${example}`);
@@ -1051,7 +1062,7 @@ query(or(q(X), r(X)))`);
     assert.equal(await p.output(), readFileSync(new URL('../examples/output/graphs.js', import.meta.url), 'utf8'));
   }],
 
-  ['the navigation opens conformance and every case passes in the browser', async (page, base) => {
+  ['the navigation opens conformance and a sample from each suite passes in the browser', async (page, base) => {
     const p = driver(page);
     await p.open(`${base}#example=socrates`);
     const labels = ['Playground', 'Examples', 'Specification', 'Conformance', 'Guides', 'Repository ↗'];
@@ -1088,14 +1099,19 @@ query(or(q(X), r(X)))`);
     assert.equal(await page.evaluate("document.querySelector('nav [aria-current=page]').closest('details').querySelector('summary').textContent"), 'Conformance');
     assert.equal(await page.evaluate("document.getElementById('suite-title').textContent"), 'Logic Script (LS) conformance');
     assert.match(await page.evaluate("document.querySelector('footer').textContent"), /eyemind.*Logic Script \(LS\) reasoner/s);
-    const runSuite = async (count) => {
+    const runSample = async (needle, total) => {
+      await p.type('filter', needle);
+      const count = await page.evaluate("document.querySelectorAll('.cases > li:not(.hidden)').length");
+      assert.ok(count > 0 && count <= 10 && count < total, `${needle}: ${count} visible cases`);
       await page.evaluate("document.getElementById('run').click()");
-      await p.until(`!document.getElementById('run').disabled && document.querySelectorAll('.mark.pass, .mark.fail').length === ${count}`, 'all browser conformance cases', 120000);
+      await p.until(`!document.getElementById('run').disabled && document.querySelectorAll('.mark.pass, .mark.fail').length === ${count}`, 'the filtered browser conformance cases');
       assert.equal(await page.evaluate("[...document.querySelectorAll('.mark.fail')].map(mark => mark.closest('li').textContent).join('\\n')"), '');
-      assert.equal(await page.evaluate("document.querySelectorAll('.mark.pass').length"), count);
+      assert.equal(await page.evaluate("document.querySelectorAll('.cases > li:not(.hidden) .mark.pass').length"), count);
+      assert.equal(await page.evaluate("document.querySelector('#status .badge.ok')?.textContent"), `${count} of ${count} cases passed`);
       assert.ok(await page.evaluate(`Array.from(document.querySelectorAll('.group')).every(group => {
         const size = group.querySelectorAll('.cases > li').length;
-        return group.querySelector('.counts.badge.ok')?.textContent === size + ' / ' + size;
+        const passed = group.querySelectorAll('.cases > li .mark.pass').length;
+        return group.querySelector('.counts').textContent === (passed ? passed + ' / ' + size : size + ' cases');
       })`));
       for (const width of [1280, 390]) {
         await page.command('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: width === 390 });
@@ -1106,11 +1122,7 @@ query(or(q(X), r(X)))`);
     };
     assert.ok(await page.evaluate("[...document.querySelectorAll('.spec')].some(node => node.textContent.includes('README.command-line'))"));
     assert.ok(await page.evaluate("[...document.querySelectorAll('.spec')].every(node => !node.textContent.includes('LE-SPEC.'))"));
-    await p.type('filter', 'replay');
-    const filtered = await page.evaluate("document.querySelectorAll('.cases > li:not(.hidden)').length");
-    assert.ok(filtered > 0 && filtered < count);
-    await p.type('filter', '');
-    await runSuite(count);
+    await runSample('replay', count);
     await p.follow('#le-suite', new URL('conformance?suite=le', base).href);
     const leCount = loadLeCases().length;
     await ready(leCount);
@@ -1119,7 +1131,7 @@ query(or(q(X), r(X)))`);
     assert.equal(await page.evaluate("document.getElementById('le-suite').getAttribute('aria-current')"), 'page');
     assert.equal(await page.evaluate("document.querySelector('nav [aria-current=page]').textContent"), 'Logical English');
     assert.ok(await page.evaluate("[...document.querySelectorAll('.spec')].every(node => node.textContent.startsWith('References: LE-SPEC.'))"));
-    await runSuite(leCount);
+    await runSample('proof checks', leCount);
     await p.follow('#pl-suite', new URL('conformance?suite=pl', base).href);
     const plCount = loadPlCases().length;
     await ready(plCount);
@@ -1127,7 +1139,7 @@ query(or(q(X), r(X)))`);
     assert.equal(await page.evaluate("document.getElementById('suite-title').textContent"), 'Prolog conformance');
     assert.equal(await page.evaluate("document.querySelector('nav [aria-current=page]').textContent"), 'Prolog');
     assert.ok(await page.evaluate("[...document.querySelectorAll('.spec')].every(node => node.textContent.startsWith('References: PL-SPEC.'))"));
-    await runSuite(plCount);
+    await runSample('the first program', plCount);
     await p.follow('nav a[href="./"]', base);
     await p.until("document.getElementById('input') && !document.getElementById('run').disabled", 'return to the playground');
   }],

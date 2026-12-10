@@ -1,6 +1,6 @@
 # Testing and releasing eyemind
 
-*Updated 9 December 2026*
+*Updated 10 December 2026*
 
 ![Quill edits a program. Mind runs the saved examples and Checker compares the results and proofs.](../assets/guides/development/01-tests.svg)
 
@@ -18,9 +18,14 @@ systemd-run --user --scope -q -p MemoryMax=3G -p MemorySwapMax=0 -- npm test
 
 Run `npm test -- -k skolem` to select by test name or
 `EYEMIND_PROPERTY_SCALE=20 npm test -- -k properties` for more generated
-cases. Example tests compare saved conclusions and proofs and check each
-saved proof. After an intentional example change, regenerate its files
-with `node tools/update-examples.js [NAME ...]` and review the diff.
+cases. To mutate every eligible saved proof, run
+`EYEMIND_PROOF_FORGERIES_ALL=1 npm test -- unit -k 'a forged proof of examples'`.
+`node test/browser.mjs` runs the extended browser workflows as well. A
+`-k` filter can select one of those workflows through `npm test`.
+
+Example tests compare saved conclusions and proofs and check each saved
+proof. After an intentional example change, regenerate its files with
+`node tools/update-examples.js [NAME ...]` and review the diff.
 
 ## Upstream suites and benchmarks
 

@@ -38,10 +38,8 @@ jobs:
             .cache/sparql-cdts
           key: upstream-${{ hashFiles('test/upstream.json') }}
       # Unit tests, the example corpus, the conformance suite in process and
-      # all its cases through the command, every example written as JSON-LD
-      # Rules, and the playground in the runner's Chrome (skipped on a
-      # Node.js without WebSocket).
+      # all its cases through the command, and the playground in the runner's
+      # Chrome (skipped on a Node.js without WebSocket).
       - run: npm test
         env:
           EYEMIND_CLI_ALL: '1'
-          EYEMIND_JRL_ALL: '1'

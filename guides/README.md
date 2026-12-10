@@ -5,6 +5,8 @@ recently updated guides come first.*
 
 ## Guides
 
+- [Testing and releasing eyemind](development.md) · updated 10 December 2026 ·
+  run the tests and benchmarks, refresh the upstream data and publish a release.
 - [Getting started with JSON-LD and JSON-LD Rules](jsonld-intro.md) · updated 10 December 2026 ·
   read a link between two people, infer an ancestor link, and check family data with a list and a graph pattern.
 - [Writing JSON-LD Rules](jsonld-rules.md) · updated 10 December 2026 ·
@@ -59,8 +61,6 @@ recently updated guides come first.*
   trace entering and expiring readings, and report a verdict alongside any raw conflict.
 - [Choosing repairs that restore a service](recovery-plans.md) · updated 9 December 2026 ·
   model service dependencies, compare feasible repairs, and test a cycle that lacks independent support.
-- [Testing and releasing eyemind](development.md) · updated 9 December 2026 ·
-  run the tests and benchmarks, refresh the upstream data and publish a release.
 - [Writing Logic Script](logic-script.md) · updated 9 December 2026 ·
   statements, terms and names, derived and inspected rules, how eyemind
   reasons, why negation is safe, and troubleshooting.

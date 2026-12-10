@@ -249,17 +249,17 @@ function runInProcess(reporter, cases) {
 // The cases that run through the command. The conformance section has already
 // run every case in process through the same main(); a process adds only what
 // bin/eyemind.js does with its arguments, standard streams and exit code. So
-// by default these are every command-line case, the first case of each kind
-// (case file, exit code, standard input or not, standard error setting) and
-// every tenth case besides; EYEMIND_CLI_ALL=1, as CI sets it, runs them all.
+// by default these are every command-line case and the first case of each kind
+// (case file, exit code, standard input or not, standard error setting).
+// EYEMIND_CLI_ALL=1, as CI sets it, runs them all.
 function throughCommand(cases) {
   if (process.env.EYEMIND_CLI_ALL === '1') return cases;
   const kinds = new Set();
-  return cases.filter((item, i) => {
+  return cases.filter((item) => {
     const kind = [item.path, item.exit, item.stdin !== null, item.stderr].join('\0');
     const first = !kinds.has(kind);
     kinds.add(kind);
-    return item.path.endsWith('14-command-line.js') || first || i % 10 === 0;
+    return item.path.endsWith('14-command-line.js') || first;
   });
 }
 
@@ -272,7 +272,7 @@ async function runThroughCommandLine(reporter) {
   const all = casesFor(reporter, [...loadCases(), ...loadLeCases(), ...loadPlCases()]);
   const cases = throughCommand(all);
   if (cases.length < all.length) {
-    reporter.note(`${cases.length} of ${all.length} cases, each kind of case and every tenth; EYEMIND_CLI_ALL=1 runs them all.`);
+    reporter.note(`${cases.length} of ${all.length} cases, every command-line case and the first of each kind. EYEMIND_CLI_ALL=1 runs them all.`);
   }
   const outcomes = new Array(cases.length);
   // Starting Node dominates each case; a compile cache shared by the cases
@@ -318,7 +318,8 @@ async function runThroughCommandLine(reporter) {
 // loads playground/index.html from a server of the repository started here.
 async function runPlayground(reporter) {
   const { tests, prepare } = await import('./playground.js');
-  const wanted = tests.filter(([name]) => reporter.wanted(`playground: ${name}`));
+  const wanted = tests.filter(([name, , options]) =>
+    (reporter.pattern !== null || !options?.extended) && reporter.wanted(`playground: ${name}`));
   if (!wanted.length) return;
   if (typeof WebSocket === 'undefined') {
     reporter.note('This Node.js has no WebSocket, which talking to Chrome needs, so the playground tests did not run.');
@@ -367,9 +368,8 @@ async function runPlayground(reporter) {
 // One section, in a child process of a whole run, its events written to a file.
 async function child(section, file, pattern) {
   const recorder = new Recorder(pattern);
-  const tests = await moduleTests();
   if (section === 'playground') await runPlayground(recorder);
-  else await runTests(recorder, tests.filter(([name]) => name === section));
+  else await runTests(recorder, (await moduleTests()).filter(([name]) => name === section));
   writeFileSync(file, JSON.stringify(recorder.events));
   return 0;
 }

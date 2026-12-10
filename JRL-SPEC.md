@@ -411,11 +411,9 @@ compiled query of `result_rdf/4` becomes a `Query` with an `rdf/4` head.
 `eyemind --program --to jrl` writes the program of its inputs this way,
 one statement a line. Ground facts that a JSON-LD graph writes exactly are
 graph patterns. Other quads, those with blank nodes among them, and every
-rule's quad head are calls to `rdf/4`, which keep their terms exactly. The
-example suite writes every example program as JSON-LD Rules and checks that
-it gives the same answers: the reported terms, up to the clause numbers and
-names that witnesses carry. Streamed RDF Messages and SPARQL Update
-requests are no single program and are not written this way.
+rule's quad head are calls to `rdf/4`, which keep their terms exactly.
+Streamed RDF Messages and SPARQL Update requests are no single program and
+are not written this way.
 
 ## 7. Conclusions
 

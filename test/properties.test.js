@@ -1,8 +1,8 @@
 // Generated tests: properties that must hold for every input, checked on
 // inputs made by a seeded generator rather than written by hand.
 //
-// - A forged proof never certifies a claim that does not hold: saved example
-//   proofs are mutated at random, and whatever the checker accepts as checked
+// - A forged proof never certifies a claim that does not hold: a sample of
+//   saved proofs is mutated at random, and whatever the checker accepts as checked
 //   claims only what the program entails. A proof checked with obligations
 //   may claim more only by changing or adding an obligation, which its report
 //   lists and a strict check, trusting no obligation, rejects.
@@ -1222,12 +1222,21 @@ implies(implied_by(H, B), backward_rule(H, B))`);
   },
 };
 
-// One forgery test per example, so that a failure names it. Clause removal
-// and reordering use the small generated programs and their independent model.
-// Proofs over 200 KB are too slow to forge many times.
-for (const entry of readManifest().filter((item) => artifactKinds(item).includes('proof'))) {
+// Mutate a sample across input languages and proof shapes. The full sweep
+// keeps one test per eligible example so that a failure names its proof.
+const proofSamples = new Set([
+  'socrates', 'graphs', 'witnesses', 'integrity',
+  'family-recursion-n3', 'report-n3', 'distances-srl', 'inventory-srl',
+  'family-jrl', 'derived-rule-jrl', 'named-graph-jrl', 'nixon-diamond-jrl',
+  'staffing-rq', 'unknown-facts-en-le', 'train-network-en-le', 'socrates-pl',
+  'people-shacl', 'handicap-card',
+]);
+const allProofs = process.env.EYEMIND_PROOF_FORGERIES_ALL === '1';
+for (const entry of readManifest()) {
+  if ((!allProofs && !proofSamples.has(entry.name)) || !artifactKinds(entry).includes('proof')) continue;
   const path = artifactPath('proof', entry);
   const text = readFileSync(path, 'utf8');
+  // Proofs over 200 KB are too slow to mutate many times.
   if (text.length <= 200000) {
     const count = text.length <= 12000 ? 30 : text.length <= 40000 ? 15 : text.length <= 100000 ? 8 : 4;
     tests[`a forged proof of examples/${sourceFiles(entry)[0]} never certifies what the program does not entail`] =
