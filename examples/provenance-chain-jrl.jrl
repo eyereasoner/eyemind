@@ -1,0 +1,69 @@
+{
+  "@context": [
+    "https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld",
+    {
+      "prov": "http://www.w3.org/ns/prov#",
+      "dct": "http://purl.org/dc/terms/",
+      "ex": "http://example.org/city-data#",
+      "used": { "@id": "prov:used", "@type": "@id" },
+      "wasGeneratedBy": { "@id": "prov:wasGeneratedBy", "@type": "@id" },
+      "wasDerivedFrom": { "@id": "prov:wasDerivedFrom", "@type": "@id" },
+      "wasAttributedTo": { "@id": "prov:wasAttributedTo", "@type": "@id" },
+      "wasAssociatedWith": { "@id": "prov:wasAssociatedWith", "@type": "@id" },
+      "license": { "@id": "dct:license", "@type": "@id" },
+      "dependsOnRestricted": { "@id": "ex:dependsOnRestricted", "@type": "@id" },
+      "inheritsLicence": { "@id": "ex:inheritsLicence", "@type": "@id" },
+      "responsibleAgent": { "@id": "ex:responsibleAgent", "@type": "@id" }
+    }
+  ],
+  "@type": "Program",
+  "comment": "A city's open-data portal records the provenance of its datasets in PROV-O (W3C, 2013): which activity generated each one, what it used, what it was derived from and whom it is attributed to. One source, the hospital admissions, carries a restrictive licence. A tabled backward relation closes prov:wasDerivedFrom through every step of a chain, and the restriction passes down it: the published asthma risk map and the risk dashboard built on it both depend on the restricted source, through two and three derivations, and the reports name the agent each is attributed to and the person who ran the activity that generated it. The monthly air report, derived from open data only, is clear for release, found by a negation with an anonymous variable.",
+
+  "statements": [
+    { "@type": "Tabled", "call": "depends_on", "arity": 2 },
+    {
+      "@type": "BackwardRule",
+      "comment": "A dataset depends on what it was derived from...",
+      "if": { "@id": "var:dataset", "wasDerivedFrom": "var:source" },
+      "then": { "call": "depends_on", "args": [{ "@id": "var:dataset" }, { "@id": "var:source" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "...and on everything that was derived from in turn, however long the chain.",
+      "if": { "@id": "var:dataset", "wasDerivedFrom": "var:step" },
+      "and": [{ "call": "depends_on", "args": [{ "@id": "var:step" }, { "@id": "var:source" }] }],
+      "then": { "call": "depends_on", "args": [{ "@id": "var:dataset" }, { "@id": "var:source" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "A restrictive licence on a source passes down to every dataset that depends on it.",
+      "and": [
+        { "call": "depends_on", "args": [{ "@id": "var:dataset" }, { "@id": "var:source" }] },
+        { "@graph": { "@id": "var:source", "license": { "@id": "var:licence", "@type": "ex:RestrictiveLicence" } } }
+      ],
+      "then": { "call": "restricted", "args": [{ "@id": "var:dataset" }, { "@id": "var:source" }, { "@id": "var:licence" }] }
+    },
+    {
+      "@type": "Query",
+      "comment": "Which published datasets depend on a restricted source, under which licence, and who is responsible: the agent the dataset is attributed to, and the agent of the activity that generated it.",
+      "if": { "@id": "var:dataset", "@type": "ex:PublishedDataset" },
+      "and": [
+        { "call": "restricted", "args": [{ "@id": "var:dataset" }, { "@id": "var:source" }, { "@id": "var:licence" }] },
+        { "@graph": { "@id": "var:dataset", "wasAttributedTo": "var:owner", "wasGeneratedBy": { "@id": "var:activity", "wasAssociatedWith": "var:person" } } }
+      ],
+      "then": {
+        "@id": "var:dataset",
+        "dependsOnRestricted": "var:source",
+        "inheritsLicence": "var:licence",
+        "responsibleAgent": ["var:owner", "var:person"]
+      }
+    },
+    {
+      "@type": "Query",
+      "comment": "A published dataset with no restricted source anywhere up its chain is clear for release.",
+      "if": { "@id": "var:dataset", "@type": "ex:PublishedDataset" },
+      "and": [{ "call": "not", "args": [{ "call": "restricted", "args": [{ "@id": "var:dataset" }, { "@id": "var:_" }, { "@id": "var:_" }] }] }],
+      "then": { "@id": "var:dataset", "@type": "ex:ClearForRelease" }
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld",
+    {
+      "ex": "https://example.org/alerts#",
+      "eymsg": "https://eyereasoner.github.io/eyemind/vocab/message#",
+      "payloadGraph": { "@id": "eymsg:payloadGraph", "@type": "@id" },
+      "sensor": { "@id": "ex:sensor", "@type": "@id" },
+      "temperature": { "@id": "ex:temperature", "@type": "@id" },
+      "alert": { "@id": "ex:alert", "@type": "@id" }
+    }
+  ],
+  "@type": "Program",
+  "comment": "A sensor reports temperatures of 21, 29 and 22 degrees in three RDF Messages. Replayed as one dataset, the log keeps its envelopes in the default graph and each payload in a named graph, so a graph node reads one observation inside its own message: only the second message, at 29 degrees, raises an alert. A port of message-alerts-n3.",
+
+  "statements": [
+    {
+      "@type": "Query",
+      "comment": "Read the observation inside its envelope's payload graph, so each alert stays with its message.",
+      "if": [
+        { "@id": "var:envelope", "payloadGraph": "var:payload" },
+        { "@id": "var:payload", "graph": { "@id": "var:reading", "sensor": "var:sensor", "temperature": "var:temperature" } }
+      ],
+      "and": [{ "call": "rdf_order", "args": [{ "@id": "var:temperature" }, 25, ">"] }],
+      "then": { "@id": "var:envelope", "alert": "ex:overheat", "sensor": "var:sensor", "temperature": "var:temperature" }
+    }
+  ]
+}

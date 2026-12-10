@@ -1,0 +1,35 @@
+{
+  "@context": {
+    "ex": "http://example.org/euler#",
+    "edge": { "@id": "ex:edge", "@type": "@id" }
+  },
+  "@graph": [
+    {
+      "@id": "ex:sixVertices",
+      "@graph": [
+        { "@id": "ex:v1", "@type": "ex:StartingVertex", "edge": ["ex:v2", "ex:v3", "ex:v5", "ex:v6"] },
+        { "@id": "ex:v2", "edge": ["ex:v3", "ex:v4", "ex:v6"] },
+        { "@id": "ex:v3", "edge": ["ex:v4", "ex:v6"] },
+        { "@id": "ex:v4", "edge": ["ex:v5", "ex:v6"] }
+      ]
+    },
+    {
+      "@id": "ex:openChain",
+      "@graph": [
+        { "@id": "ex:v1", "@type": "ex:StartingVertex", "edge": "ex:v2" },
+        { "@id": "ex:v2", "edge": "ex:v3" }
+      ]
+    },
+    {
+      "@id": "ex:twoTriangles",
+      "@graph": [
+        { "@id": "ex:v1", "@type": "ex:StartingVertex", "edge": "ex:v2" },
+        { "@id": "ex:v2", "edge": "ex:v3" },
+        { "@id": "ex:v3", "edge": "ex:v1" },
+        { "@id": "ex:v4", "edge": "ex:v5" },
+        { "@id": "ex:v5", "edge": "ex:v6" },
+        { "@id": "ex:v6", "edge": "ex:v4" }
+      ]
+    }
+  ]
+}

@@ -72,7 +72,8 @@ The context published at
 terms this specification uses. It is a JSON-LD 1.1 context with
 `@protected` terms, so a document's own context can add terms but cannot
 redefine these. A processor MUST supply this context for that URL without
-retrieving it, so rule documents work offline.
+retrieving it, so rule documents, and JSON-LD data that names the context,
+work offline.
 
 | Term | Expands to | Container |
 | --- | --- | --- |
@@ -452,10 +453,10 @@ and derives that Socrates is mortal:
 }
 ```
 
-The example catalog holds thirty JSON-LD Rules programs, each with its
-JSON-LD data, output, checked proof and deck, ported from examples in the
-other input languages so that together they show the kinds of rule pattern
-of this specification. Four of them can be compared directly with the
+The example catalog holds fifty JSON-LD Rules programs, each with its
+output, checked proof and deck, and most with JSON-LD data. Most are ported
+from examples in the other input languages, and together they show the
+kinds of rule pattern of this specification. Four of them can be compared directly with the
 examples they port.
 [Examples](https://eyereasoner.github.io/eyemind/examples/)
 

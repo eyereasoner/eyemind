@@ -1,0 +1,51 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld",
+  "@type": "Program",
+  "comment": "The Towers of Hanoi: move a stack of three disks from the left peg to the right peg, one disk at a time, never putting a larger disk on a smaller one, with the center peg as a spare. The query answers with the seven moves of the shortest solution. Backward rules over logical relations build the move list, with list terms whose tail is the rest of the list. A port of hanoi.",
+
+  "statements": [
+    {
+      "@type": "Fact",
+      "comment": "Appending a list to the empty list gives that list.",
+      "then": { "call": "append", "args": [{ "list": [] }, { "@id": "var:ys" }, { "@id": "var:ys" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [{ "call": "append", "args": [{ "@id": "var:xs" }, { "@id": "var:ys" }, { "@id": "var:zs" }] }],
+      "then": { "call": "append", "args": [
+        { "list": [{ "@id": "var:x" }], "tail": { "@id": "var:xs" } },
+        { "@id": "var:ys" },
+        { "list": [{ "@id": "var:x" }], "tail": { "@id": "var:zs" } }
+      ] }
+    },
+    {
+      "@type": "Fact",
+      "comment": "moves(N, From, To, Spare, Moves): one disk moves directly.",
+      "then": { "call": "moves", "args": [
+        1, { "@id": "var:from" }, { "@id": "var:to" }, { "@id": "var:_" },
+        { "list": [{ "call": "move", "args": [{ "@id": "var:from" }, { "@id": "var:to" }] }] }
+      ] }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "More disks: move the smaller ones onto the spare peg, move the largest disk, then move the smaller ones on top of it; append joins the two move lists around the middle move.",
+      "and": [
+        { "call": "gt", "args": [{ "@id": "var:n" }, 1] },
+        { "call": "is", "args": [{ "@id": "var:smaller" }, { "call": "sub", "args": [{ "@id": "var:n" }, 1] }] },
+        { "call": "moves", "args": [{ "@id": "var:smaller" }, { "@id": "var:from" }, { "@id": "var:spare" }, { "@id": "var:to" }, { "@id": "var:first" }] },
+        { "call": "moves", "args": [{ "@id": "var:smaller" }, { "@id": "var:spare" }, { "@id": "var:to" }, { "@id": "var:from" }, { "@id": "var:last" }] },
+        { "call": "append", "args": [
+          { "@id": "var:first" },
+          { "list": [{ "call": "move", "args": [{ "@id": "var:from" }, { "@id": "var:to" }] }], "tail": { "@id": "var:last" } },
+          { "@id": "var:moves" }
+        ] }
+      ],
+      "then": { "call": "moves", "args": [{ "@id": "var:n" }, { "@id": "var:from" }, { "@id": "var:to" }, { "@id": "var:spare" }, { "@id": "var:moves" }] }
+    },
+    {
+      "@type": "Query",
+      "and": [{ "call": "moves", "args": [3, "left", "right", "center", { "@id": "var:moves" }] }],
+      "then": { "call": "moves", "args": [3, "left", "right", "center", { "@id": "var:moves" }] }
+    }
+  ]
+}

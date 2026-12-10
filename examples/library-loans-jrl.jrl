@@ -1,0 +1,47 @@
+{
+  "@context": [
+    "https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld",
+    {
+      "lib": "https://example.org/library#",
+      "name": { "@id": "lib:name", "@type": "@id" },
+      "borrower": { "@id": "lib:borrower", "@type": "@id" },
+      "dueOn": { "@id": "lib:dueOn", "@type": "@id" },
+      "returnedOn": { "@id": "lib:returnedOn", "@type": "@id" },
+      "overdueOn": { "@id": "lib:overdueOn", "@type": "@id" },
+      "remindOn": { "@id": "lib:remindOn", "@type": "@id" }
+    }
+  ],
+  "@type": "Program",
+  "comment": "A library keeps its loans as JSON-LD: who borrowed what, when each loan is due and when it came back. On 28 November 2026 one of three loans is overdue, and Ann, its borrower, gets a reminder. RDF functions order xsd:date literals, and a negation over a graph pattern with an anonymous variable finds a loan with no return date at all. A port of library-loans-en.",
+
+  "statements": [
+    {
+      "@type": "BackwardRule",
+      "comment": "A loan is overdue after its due date until it is returned. The day is bound by the caller, so the dates compare as RDF values.",
+      "if": { "@id": "var:loan", "dueOn": "var:due" },
+      "and": [
+        { "call": "rdf_order", "args": [{ "@id": "var:day" }, { "@id": "var:due" }, ">"] },
+        { "call": "not", "args": [{ "@graph": { "@id": "var:loan", "returnedOn": "var:_" } }] }
+      ],
+      "then": { "call": "overdue", "args": [{ "@id": "var:loan" }, { "@id": "var:day" }] }
+    },
+    {
+      "@type": "Query",
+      "and": [
+        { "call": "unify", "args": [{ "@id": "var:day" }, { "@value": "2026-11-28", "@type": "xsd:date" }] },
+        { "call": "overdue", "args": [{ "@id": "var:loan" }, { "@id": "var:day" }] }
+      ],
+      "then": { "@id": "var:loan", "overdueOn": "var:day" }
+    },
+    {
+      "@type": "Query",
+      "comment": "The borrower of an overdue loan gets a reminder, addressed by name.",
+      "and": [
+        { "call": "unify", "args": [{ "@id": "var:day" }, { "@value": "2026-11-28", "@type": "xsd:date" }] },
+        { "call": "overdue", "args": [{ "@id": "var:loan" }, { "@id": "var:day" }] },
+        { "@graph": { "@id": "var:loan", "borrower": { "@id": "var:member", "name": "var:name" } } }
+      ],
+      "then": { "@id": "var:member", "name": "var:name", "remindOn": "var:day" }
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "@context": {
+    "ex": "http://example.org/access#",
+    "policy": { "@id": "ex:policy", "@type": "@id" },
+    "has": { "@id": "ex:has", "@type": "@id" },
+    "allOf": { "@id": "ex:allOf", "@type": "@id" },
+    "anyOf": { "@id": "ex:anyOf", "@type": "@id" },
+    "noneOf": { "@id": "ex:noneOf", "@type": "@id" }
+  },
+  "@graph": [
+    { "@id": "ex:test1", "@type": "ex:Request", "policy": "ex:PolicyX", "has": ["ex:A", "ex:B", "ex:C"] },
+    { "@id": "ex:PolicyX", "@type": "ex:Policy", "allOf": ["ex:A", "ex:B"], "anyOf": "ex:C", "noneOf": "ex:D" }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "@context": {
+    "lib": "https://example.org/library#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "name": { "@id": "lib:name" },
+    "borrower": { "@id": "lib:borrower", "@type": "@id" },
+    "dueOn": { "@id": "lib:dueOn", "@type": "xsd:date" },
+    "returnedOn": { "@id": "lib:returnedOn", "@type": "xsd:date" }
+  },
+  "@graph": [
+    { "@id": "lib:ann", "name": "Ann" },
+    { "@id": "lib:ben", "name": "Ben" },
+    { "@id": "lib:loan1", "borrower": "lib:ann", "dueOn": "2026-11-20" },
+    { "@id": "lib:loan2", "borrower": "lib:ben", "dueOn": "2026-11-15", "returnedOn": "2026-11-14" },
+    { "@id": "lib:loan3", "borrower": "lib:ben", "dueOn": "2026-12-05" }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "@context": {
+    "ex": "http://example.org/curriculum#",
+    "requires": { "@id": "ex:requires", "@type": "@id" },
+    "passed": { "@id": "ex:passed", "@type": "@id" },
+    "goal": { "@id": "ex:goal", "@type": "@id" }
+  },
+  "@graph": [
+    { "@id": "ex:intro_programming", "@type": "ex:Course" },
+    { "@id": "ex:discrete_math", "@type": "ex:Course" },
+    { "@id": "ex:calculus", "@type": "ex:Course" },
+    { "@id": "ex:data_structures", "@type": "ex:Course", "requires": ["ex:intro_programming", "ex:discrete_math"] },
+    { "@id": "ex:algorithms", "@type": "ex:Course", "requires": "ex:data_structures" },
+    { "@id": "ex:databases", "@type": "ex:Course", "requires": "ex:data_structures" },
+    { "@id": "ex:theory_of_computation", "@type": "ex:Course", "requires": "ex:discrete_math" },
+    { "@id": "ex:compilers", "@type": "ex:Course", "requires": ["ex:algorithms", "ex:theory_of_computation"] },
+    { "@id": "ex:linear_algebra", "@type": "ex:Course", "requires": "ex:calculus" },
+    { "@id": "ex:probability", "@type": "ex:Course", "requires": "ex:calculus" },
+    { "@id": "ex:machine_learning", "@type": "ex:Course", "requires": ["ex:algorithms", "ex:linear_algebra", "ex:probability"] },
+    { "@id": "ex:research_seminar", "@type": "ex:Course", "requires": ["ex:algorithms", "ex:thesis_proposal"] },
+    { "@id": "ex:thesis_proposal", "@type": "ex:Course", "requires": "ex:research_seminar" },
+    {
+      "@id": "ex:sam",
+      "@type": "ex:Student",
+      "passed": ["ex:intro_programming", "ex:discrete_math", "ex:calculus", "ex:data_structures"],
+      "goal": "ex:machine_learning"
+    },
+    { "@id": "ex:ada", "@type": "ex:Student", "passed": "ex:intro_programming" }
+  ]
+}

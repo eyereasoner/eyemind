@@ -155,6 +155,106 @@
     "files": ["people-validation-jrl.jrl", "data/people-validation-jrl.jsonld"]
   },
   {
+    "name": "restricted-chase-jrl",
+    "description": "A father IRI minted from a SHA-256 digest only for a human without a supplied father keeps Bob and gives Ann one father",
+    "files": ["restricted-chase-jrl.jrl", "data/restricted-chase-jrl.jsonld"]
+  },
+  {
+    "name": "unknown-facts-jrl",
+    "description": "Negations over named-graph patterns separate unknown fields from confirmed absences and show which outcomes the register can already decide",
+    "files": ["unknown-facts-jrl.jrl", "data/unknown-facts-jrl.jsonld"]
+  },
+  {
+    "name": "deontic-logic-jrl",
+    "description": "Blank-node violations and a negation over compensation leave Alice's missed consent uncompensated, so her case requires review",
+    "files": ["deontic-logic-jrl.jrl", "data/deontic-logic-jrl.jsonld"]
+  },
+  {
+    "name": "aunt-agatha-jrl",
+    "description": "All four models of Pelletier's clues make Agatha the killer, counted per resident with findall and rdf_count",
+    "files": ["aunt-agatha-jrl.jrl", "data/aunt-agatha-jrl.jsonld"]
+  },
+  {
+    "name": "bill-of-materials-jrl",
+    "description": "Tabled paths explode a bicycle's structure to 64 spokes and 9 bolts and roll up its exact decimal parts cost of 625.30",
+    "files": ["bill-of-materials-jrl.jrl", "data/bill-of-materials-jrl.jsonld"]
+  },
+  {
+    "name": "hanoi-jrl",
+    "description": "Backward rules over list terms with tails find the seven moves that carry three disks from the left peg to the right",
+    "files": ["hanoi-jrl.jrl"]
+  },
+  {
+    "name": "wolf-goat-cabbage-jrl",
+    "description": "A negation over every shorter search shows the river crossing needs seven trips and lists both seven-trip plans",
+    "files": ["wolf-goat-cabbage-jrl.jrl"]
+  },
+  {
+    "name": "monkey-bananas-jrl",
+    "description": "A forward rule over plan lengths drives a backward search that finds four plans for the monkey to reach the bananas",
+    "files": ["monkey-bananas-jrl.jrl"]
+  },
+  {
+    "name": "collatz-jrl",
+    "description": "A tabled relation builds the Collatz sequence of each starting value from 1 to 20, and 18 and 19 take 21 values",
+    "files": ["collatz-jrl.jrl"]
+  },
+  {
+    "name": "tournament-standings-jrl",
+    "description": "Collections over each club's matches total three points per win and goal difference, and a negation finds the league leader",
+    "files": ["tournament-standings-jrl.jrl", "data/tournament-standings-jrl.jsonld"]
+  },
+  {
+    "name": "four-color-jrl",
+    "description": "Backward rules walk RDF lists of countries and colours and test neighbour triples under once and not, colouring the EU map as four-color does",
+    "files": ["four-color-jrl.jrl", "data/four-color-jrl.jsonld"]
+  },
+  {
+    "name": "eulerian-circuit-jrl",
+    "description": "Rules confined to each named graph test Euler's degree and connectivity criterion on three networks, matching the Logical English verdicts",
+    "files": ["eulerian-circuit-jrl.jrl", "data/eulerian-circuit-jrl.jsonld"]
+  },
+  {
+    "name": "euclid-jrl",
+    "description": "A tabled gcd relation gives three JSON-LD pairs their divisors and multiples and four fractions their lowest terms, as the Logical English example does",
+    "files": ["euclid-jrl.jrl", "data/euclid-jrl.jsonld"]
+  },
+  {
+    "name": "sieve-jrl",
+    "description": "Backward rules over logical lists, written as list nodes with a tail, sift the 25 primes up to 100 as sieve does",
+    "files": ["sieve-jrl.jrl"]
+  },
+  {
+    "name": "course-prerequisites-jrl",
+    "description": "Transitive prerequisites and a nested negation over graph patterns find the courses each student may take next, and a query reports a prerequisite cycle instead of halting",
+    "files": ["course-prerequisites-jrl.jrl", "data/course-prerequisites-jrl.jsonld"]
+  },
+  {
+    "name": "access-control-policy-jrl",
+    "description": "Negations over graph patterns and helper relations accept PolicyX's request, and a count confirms its three passing tests",
+    "files": ["access-control-policy-jrl.jrl", "data/access-control-policy-jrl.jsonld"]
+  },
+  {
+    "name": "three-out-of-five-jrl",
+    "description": "A count over the criteria on an RDF-list checklist scores four submissions and qualifies the two that meet at least three",
+    "files": ["three-out-of-five-jrl.jrl", "data/three-out-of-five-jrl.jsonld"]
+  },
+  {
+    "name": "library-loans-jrl",
+    "description": "RDF date ordering and a negation over a return date find the overdue loan and remind Ann by name",
+    "files": ["library-loans-jrl.jrl", "data/library-loans-jrl.jsonld"]
+  },
+  {
+    "name": "invoice-totals-jrl",
+    "description": "A sorted collection over blank-node invoice lines sums each invoice exactly and marks the one above 200 as large",
+    "files": ["invoice-totals-jrl.jrl", "data/invoice-totals-jrl.jsonld"]
+  },
+  {
+    "name": "provenance-chain-jrl",
+    "description": "Tabled closure of prov:wasDerivedFrom passes a restrictive licence down a PROV-O chain to two published datasets and names who answers for them",
+    "files": ["provenance-chain-jrl.jrl", "data/provenance-chain-jrl.jsonld"]
+  },
+  {
     "name": "deep-taxonomy-10",
     "description": "A ten-level subclass chain with branches that lead nowhere"
   },
@@ -918,6 +1018,22 @@
       "data/message-alerts-n3.nt"
     ],
     "description": "Independent sensor messages raise an alert only for the observation above the temperature threshold"
+  },
+  {
+    "name": "message-alerts-jrl",
+    "description": "A graph node reads each observation inside its message's payload graph when a whole log replays as a dataset, so only the 29-degree message raises an alert",
+    "files": ["message-alerts-jrl.jrl", "data/message-alerts-jrl.nt"]
+  },
+  {
+    "name": "message-alerts-rq",
+    "description": "CONSTRUCT with GRAPH reads each observation inside its message's payload graph of a replayed log, so only the 29-degree message raises an alert",
+    "files": ["message-alerts-rq.rq", "data/message-alerts-rq.nt"],
+    "output": "ttl"
+  },
+  {
+    "name": "message-alerts-srl",
+    "description": "A SPARQL RL rule reads each observation through the triple terms its payload links in a replayed log, so only the 29-degree message raises an alert",
+    "files": ["message-alerts-srl.srl", "data/message-alerts-srl.nt"]
   },
   {
     "name": "message-provenance-n3",

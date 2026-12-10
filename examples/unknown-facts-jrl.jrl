@@ -1,0 +1,194 @@
+{
+  "@context": [
+    "https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld",
+    {
+      "ex": "http://example.org/register#",
+      "entry": { "@id": "ex:entry" },
+      "field": { "@id": "ex:field", "@type": "@id" },
+      "amount": { "@id": "ex:amount" },
+      "code": { "@id": "ex:code", "@type": "@id" },
+      "requires": { "@id": "ex:requires", "@type": "@id" },
+      "operation": { "@id": "ex:operation", "@type": "@id" },
+      "test": { "@id": "ex:test", "@type": "@id" },
+      "decidingValue": { "@id": "ex:decidingValue" },
+      "passingValue": { "@id": "ex:passingValue" },
+      "truth": { "@id": "ex:truth" },
+      "status": { "@id": "ex:status", "@type": "@id" },
+      "value": { "@id": "ex:value" },
+      "lacks": { "@id": "ex:lacks", "@type": "@id" }
+    }
+  ],
+  "@type": "Program",
+  "comment": "A pilot register confirms that a decision is absent and leaves the rent of an applicant and partner open; a second file is complete. A field with a value is known, a field recorded as absent is absent, and a field with neither is unknown, a negation over two derived graph patterns. Each outcome then either has a value or names the missing fields it lacks, all written in a named graph per file. For the open file, false decides a conjunction and true a disjunction, even with the rent unknown, as in Kleene's strong three-valued logic; the completed file's rent of 650 decides every outcome. A port of unknown-facts-en.le.",
+
+  "statements": [
+    {
+      "@type": "Fact",
+      "comment": "The knowledge base: the register's fields, what each outcome requires, and how the combined outcomes are built.",
+      "then": [
+        { "@id": "ex:rent", "@type": "ex:Field" },
+        { "@id": "ex:partner-rent", "@type": "ex:Field" },
+        { "@id": "ex:partner-code", "@type": "ex:Field" },
+        { "@id": "ex:decision", "@type": "ex:Field" },
+        { "@id": "ex:lists-equal", "@type": "ex:CodeComparison" },
+        { "@id": "ex:list-in-lists", "@type": "ex:CodeComparison" },
+        { "@id": "ex:sets-equal", "@type": "ex:CodeComparison" },
+        { "@id": "ex:rent-high", "requires": "ex:rent" },
+        { "@id": "ex:raised-rent", "requires": "ex:rent" },
+        { "@id": "ex:not-high", "requires": "ex:rent" },
+        { "@id": "ex:rent-class", "requires": "ex:rent" },
+        { "@id": "ex:rent-equals-partner", "requires": ["ex:rent", "ex:partner-rent"] },
+        { "@id": "ex:high-and-known", "operation": "ex:conjunction", "test": "ex:self-equal" },
+        { "@id": "ex:high-and-false", "operation": "ex:conjunction", "test": "ex:self-unequal" },
+        { "@id": "ex:high-or-unknown", "operation": "ex:disjunction", "test": "ex:self-unequal" },
+        { "@id": "ex:high-or-true", "operation": "ex:disjunction", "test": "ex:self-equal" },
+        { "@id": "ex:conjunction", "decidingValue": false, "passingValue": true },
+        { "@id": "ex:disjunction", "decidingValue": true, "passingValue": false }
+      ]
+    },
+    {
+      "@type": "Rule",
+      "comment": "Absent is a statement of the register; a value makes a field known. The blank entry node matches each entry of the file.",
+      "if": { "@id": "var:file", "entry": { "field": "var:field", "@type": "ex:ConfirmedAbsent" } },
+      "then": { "@id": "var:file", "graph": { "@id": "var:field", "status": "ex:absent" } }
+    },
+    {
+      "@type": "Rule",
+      "if": { "@id": "var:file", "entry": { "field": "var:field", "amount": { "@id": "var:_" } } },
+      "then": { "@id": "var:file", "graph": { "@id": "var:field", "status": "ex:known" } }
+    },
+    {
+      "@type": "Rule",
+      "if": { "@id": "var:file", "entry": { "field": "var:field", "code": "var:_" } },
+      "then": { "@id": "var:file", "graph": { "@id": "var:field", "status": "ex:known" } }
+    },
+    {
+      "@type": "Rule",
+      "comment": "Unknown is an open field: neither known nor absent.",
+      "if": [
+        { "@id": "var:file", "@type": "ex:RegisterFile" },
+        { "@id": "var:field", "@type": "ex:Field" }
+      ],
+      "and": [
+        { "call": "not", "args": [{ "@graph": { "@id": "var:file", "graph": { "@id": "var:field", "status": "ex:known" } } }] },
+        { "call": "not", "args": [{ "@graph": { "@id": "var:file", "graph": { "@id": "var:field", "status": "ex:absent" } } }] }
+      ],
+      "then": { "@id": "var:file", "graph": { "@id": "var:field", "status": "ex:unknown" } }
+    },
+    {
+      "@type": "Rule",
+      "comment": "The three comparisons need the rent and the partner code.",
+      "if": { "@id": "var:outcome", "@type": "ex:CodeComparison" },
+      "then": { "@id": "var:outcome", "requires": ["ex:rent", "ex:partner-code"] }
+    },
+    {
+      "@type": "Rule",
+      "comment": "An outcome lacks each field it requires that is unknown.",
+      "if": [
+        { "@id": "var:outcome", "requires": "var:field" },
+        { "@id": "var:file", "graph": { "@id": "var:field", "status": "ex:unknown" } }
+      ],
+      "then": { "@id": "var:file", "graph": { "@id": "var:outcome", "lacks": "var:field" } }
+    },
+    {
+      "@type": "Rule",
+      "comment": "The rent test compares the rent with 500.",
+      "if": { "@id": "var:file", "entry": { "field": "ex:rent", "amount": { "@id": "var:rent" } } },
+      "and": [{ "call": "gt", "args": [{ "@id": "var:rent" }, 500] }],
+      "then": { "@id": "var:file", "graph": { "@id": "ex:rent-high", "value": true } }
+    },
+    {
+      "@type": "Rule",
+      "if": { "@id": "var:file", "entry": { "field": "ex:rent", "amount": { "@id": "var:rent" } } },
+      "and": [{ "call": "le", "args": [{ "@id": "var:rent" }, 500] }],
+      "then": { "@id": "var:file", "graph": { "@id": "ex:rent-high", "value": false } }
+    },
+    {
+      "@type": "Rule",
+      "if": { "@id": "var:file", "entry": { "field": "ex:rent", "amount": { "@id": "var:rent" } } },
+      "and": [{ "call": "is", "args": [{ "@id": "var:raised" }, { "call": "add", "args": [{ "@id": "var:rent" }, 100] }] }],
+      "then": { "@id": "var:file", "graph": { "@id": "ex:raised-rent", "value": { "@id": "var:raised" } } }
+    },
+    {
+      "@type": "Rule",
+      "if": { "@id": "var:file", "graph": { "@id": "ex:rent-high", "value": false } },
+      "then": { "@id": "var:file", "graph": [{ "@id": "ex:not-high", "value": true }, { "@id": "ex:rent-class", "value": { "@id": "ex:low" } }] }
+    },
+    {
+      "@type": "Rule",
+      "if": { "@id": "var:file", "graph": { "@id": "ex:rent-high", "value": true } },
+      "then": { "@id": "var:file", "graph": [{ "@id": "ex:not-high", "value": false }, { "@id": "ex:rent-class", "value": { "@id": "ex:high" } }] }
+    },
+    {
+      "@type": "Rule",
+      "comment": "The tests compare the known file name with itself, so they are true or false whatever the rent.",
+      "if": { "@id": "var:file", "@type": "ex:RegisterFile" },
+      "and": [{ "call": "identical", "args": [{ "@id": "var:file" }, { "@id": "var:file" }] }],
+      "then": { "@id": "var:file", "graph": [{ "@id": "ex:self-equal", "truth": true }, { "@id": "ex:self-unequal", "truth": false }] }
+    },
+    {
+      "@type": "Rule",
+      "comment": "A deciding right value gives the outcome without consulting the rent: false for a conjunction, true for a disjunction.",
+      "if": [
+        { "@id": "var:outcome", "operation": { "@id": "var:op", "decidingValue": { "@id": "var:value" } }, "test": "var:test" },
+        { "@id": "var:file", "graph": { "@id": "var:test", "truth": { "@id": "var:value" } } }
+      ],
+      "then": { "@id": "var:file", "graph": { "@id": "var:outcome", "value": { "@id": "var:value" } } }
+    },
+    {
+      "@type": "Rule",
+      "comment": "Otherwise the rent test decides, or the outcome lacks the rent.",
+      "if": [
+        { "@id": "var:outcome", "operation": { "@id": "var:op", "passingValue": { "@id": "var:right" } }, "test": "var:test" },
+        { "@id": "var:file", "graph": [{ "@id": "var:test", "truth": { "@id": "var:right" } }, { "@id": "ex:rent-high", "value": { "@id": "var:value" } }] }
+      ],
+      "then": { "@id": "var:file", "graph": { "@id": "var:outcome", "value": { "@id": "var:value" } } }
+    },
+    {
+      "@type": "Rule",
+      "if": [
+        { "@id": "var:outcome", "operation": { "@id": "var:op", "passingValue": { "@id": "var:right" } }, "test": "var:test" },
+        { "@id": "var:file", "graph": [{ "@id": "var:test", "truth": { "@id": "var:right" } }, { "@id": "ex:rent", "status": "ex:unknown" }] }
+      ],
+      "then": { "@id": "var:file", "graph": { "@id": "var:outcome", "lacks": "ex:rent" } }
+    },
+    {
+      "@type": "Rule",
+      "comment": "The rent equals the partner's rent when both amounts are the same, and differs otherwise.",
+      "if": { "@id": "var:file", "entry": [{ "field": "ex:rent", "amount": { "@id": "var:rent" } }, { "field": "ex:partner-rent", "amount": { "@id": "var:rent" } }] },
+      "then": { "@id": "var:file", "graph": { "@id": "ex:rent-equals-partner", "value": true } }
+    },
+    {
+      "@type": "Rule",
+      "if": { "@id": "var:file", "entry": [{ "field": "ex:rent", "amount": { "@id": "var:rent" } }, { "field": "ex:partner-rent", "amount": { "@id": "var:partner" } }] },
+      "and": [{ "call": "not_identical", "args": [{ "@id": "var:rent" }, { "@id": "var:partner" }] }],
+      "then": { "@id": "var:file", "graph": { "@id": "ex:rent-equals-partner", "value": false } }
+    },
+    {
+      "@type": "Rule",
+      "comment": "A comparison of a rent amount with a partner code never finds them equal.",
+      "if": [
+        { "@id": "var:outcome", "@type": "ex:CodeComparison" },
+        { "@id": "var:file", "entry": [{ "field": "ex:rent", "amount": { "@id": "var:rent" } }, { "field": "ex:partner-code", "code": "var:code" }] }
+      ],
+      "and": [{ "call": "not_identical", "args": [{ "@id": "var:rent" }, { "@id": "var:code" }] }],
+      "then": { "@id": "var:file", "graph": { "@id": "var:outcome", "value": false } }
+    },
+    {
+      "@type": "Query",
+      "comment": "The register status, the values and the missing items of each file, in the graph named after the file.",
+      "if": { "@id": "var:file", "graph": { "@id": "var:field", "status": "var:status" } },
+      "then": { "@id": "var:file", "graph": { "@id": "var:field", "status": "var:status" } }
+    },
+    {
+      "@type": "Query",
+      "if": { "@id": "var:file", "graph": { "@id": "var:outcome", "value": { "@id": "var:value" } } },
+      "then": { "@id": "var:file", "graph": { "@id": "var:outcome", "value": { "@id": "var:value" } } }
+    },
+    {
+      "@type": "Query",
+      "if": { "@id": "var:file", "graph": { "@id": "var:outcome", "lacks": "var:field" } },
+      "then": { "@id": "var:file", "graph": { "@id": "var:outcome", "lacks": "var:field" } }
+    }
+  ]
+}

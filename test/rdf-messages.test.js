@@ -177,12 +177,68 @@ export const tests = {
     assert.ok(checkProof(loaded.program, result.proof).valid);
   },
 
-  'replay loads ordinary JavaScript facts and rejects an incompatible SRL base graph'() {
+  'replay loads ordinary JavaScript facts'() {
     const js = `query(rdf(S, iri('${MESSAGE_NS}offset'), N, 'default_graph'))`;
     const loaded = loadInputs([[js, 'rules.js'], [V + A + 'MESSAGE\n' + A, 'data.trig']]);
     assert.equal(run(loaded.program).answers.length, 2);
-    assert.throws(() => loadInputs([['PREFIX : <http://example/> RULE { ?s :q ?o } WHERE { ?s :p ?o }', 'rules.srl'],
-      [V + A, 'data.trig']]), /replay needs N3 or JavaScript/);
+  },
+
+  'a whole log replays as a dataset, each payload a named graph, with checked proofs'() {
+    const log = [V + P + ':a :p :b .\nMESSAGE\nMESSAGE\n:b :p :c .\n', 'log.trig'];
+    const m = `<${MESSAGE_NS}>`;
+    const rq = `PREFIX : <http://example.org/> PREFIX m: ${m}
+      SELECT ?n ?s ?o WHERE { ?e m:offset ?n ; m:payloadGraph ?g . GRAPH ?g { ?s :p ?o } }`;
+    const jrl = JSON.stringify({ '@context': ['https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld', { ex: 'http://example.org/', m: MESSAGE_NS }],
+      '@type': 'Program', statements: [{ '@type': 'Query',
+        if: [{ '@id': 'var:e', 'm:offset': { '@id': 'var:n' }, 'm:payloadGraph': { '@id': 'var:g' } }, { '@id': 'var:g', graph: { '@id': 'var:s', 'ex:p': { '@id': 'var:o' } } }],
+        then: { call: 'sent', args: [{ '@id': 'var:n' }, { '@id': 'var:s' }, { '@id': 'var:o' }] } }] });
+    const pl = `sent(N, S, O) :- rdf(E, iri('${MESSAGE_NS}offset'), N, default_graph),
+      rdf(E, iri('${MESSAGE_NS}payloadGraph'), G, default_graph), rdf(S, iri('http://example.org/p'), O, G).\n?- sent(N, S, O).\n`;
+    const le = `the prefixes are:\n    ex is http://example.org/.\n    m is ${MESSAGE_NS}.\n\nthe templates are:\n    *an envelope* has offset *a number*,\n` +
+      '    *an envelope* carries *a payload*,\n    *a thing* links to *a target* in *a payload*,\n    message *a number* says *a thing* links to *a target*.\n\n' +
+      'the RDF properties are:\n    *an envelope* has offset *a number* is m:offset.\n    *an envelope* carries *a payload* is m:payloadGraph.\n' +
+      '    *a thing* links to *a target* in *a payload* is ex:p.\n\nthe knowledge base messages includes:\n' +
+      'message a number N says a thing A links to a target B\nif an envelope E has offset N\nand E carries a payload P\nand A links to B in P.\n\n' +
+      'scenario s is:\n\nquery q is:\nmessage which number says which thing links to which target.\n';
+    for (const rules of [[rq, 'q.rq'], [jrl, 'q.jrl'], [pl, 'q.pl'], [le, 'q.le']]) {
+      const loaded = loadInputs([rules, log]);
+      const result = run(loaded.program, { proof: true });
+      const text = result.answers.join('\n');
+      // The empty second message has no payload graph; the third is offset 3.
+      const row = (n, s, o) => `${n}, iri('http://example.org/${s}'), iri('http://example.org/${o}')`;
+      assert.ok(text.includes(row(1, 'a', 'b')) && text.includes(row(3, 'b', 'c')), `${rules[1]}: ${text}`);
+      assert.doesNotMatch(text, /\b2, iri/, rules[1]);
+      assert.ok(checkProof(loaded.program, result.proof).valid, rules[1]);
+    }
+    // A SPARQL RL rule set reads one graph: each payload links its triples.
+    const srl = [`PREFIX : <http://example.org/> PREFIX m: ${m}
+      RULE { ?o :q ?s . ?o :in ?n } WHERE { ?e m:offset ?n ; m:payloadGraph ?g . ?g m:payloadTriple <<( ?s :p ?o )>> }`, 'q.srl'];
+    const loaded = loadInputs([srl, log]);
+    const result = run(loaded.program, { proof: true });
+    assert.deepEqual(result.answers.filter((a) => a.includes("/in'")).length, 2);
+    assert.ok(checkProof(loaded.program, result.proof).valid);
+    // The ordered envelopes are an RDF collection, and an update writes them.
+    const written = loadInputs([['INSERT DATA { }', 'u.ru'], log]).update({});
+    const rest = written.quads.filter(([, p]) => write(p) === "iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#rest')");
+    assert.equal(rest.length, 3);
+    // A dataset cannot nest a message's own named graphs.
+    assert.throws(() => loadInputs([[pl, 'q.pl'], [V + P + ':g { :a :p :b }', 'log.trig']]), /message 1 has named graphs, which a dataset cannot nest/);
+  },
+
+  'SPARQL RL, SPARQL queries and updates run once per streamed message'() {
+    const tmp = mkdtempSync(join(tmpdir(), 'eyemind-messages-'));
+    const data = join(tmp, 'log.trig');
+    writeFileSync(data, V + P + ':a :p :b .\nMESSAGE\n:b :p :c .\n');
+    for (const [name, text] of [['r.srl', 'PREFIX : <http://example.org/> RULE { ?o :q ?s } WHERE { ?s :p ?o }'],
+      ['r.rq', 'PREFIX : <http://example.org/> CONSTRUCT { ?o :q ?s } WHERE { ?s :p ?o }'],
+      ['r.ru', 'PREFIX : <http://example.org/> INSERT { ?o :q ?s } WHERE { ?s :p ?o }']]) {
+      writeFileSync(join(tmp, name), text);
+      const result = cli(['--stream-messages', join(tmp, name), data]);
+      assert.equal(result.code, 0, result.stderr);
+      // Nothing carries over: each message answers only for its own triple.
+      assert.match(result.stdout, /:b :q :a \.[\s\S]*:c :q :b \./, name);
+      assert.doesNotMatch(result.stdout, /:c :q :a/, name);
+    }
   },
 
   'streaming files and stdin uses the same replay vocabulary and never combines payload facts'() {

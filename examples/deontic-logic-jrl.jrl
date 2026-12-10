@@ -1,0 +1,79 @@
+{
+  "@context": [
+    "https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld",
+    {
+      "ex": "http://example.org/deontic#",
+      "obliged": { "@id": "ex:obliged", "@type": "@id" },
+      "prohibited": { "@id": "ex:prohibited", "@type": "@id" },
+      "compensatedBy": { "@id": "ex:compensatedBy", "@type": "@id" },
+      "performed": { "@id": "ex:performed", "@type": "@id" },
+      "notPerformed": { "@id": "ex:notPerformed", "@type": "@id" },
+      "violation": { "@id": "ex:violation", "@type": "@id" },
+      "action": { "@id": "ex:action", "@type": "@id" },
+      "compensation": { "@id": "ex:compensation", "@type": "@id" },
+      "uncompensated": { "@id": "ex:uncompensated", "@type": "@id" },
+      "status": { "@id": "ex:status", "@type": "@id" }
+    }
+  ],
+  "@type": "Program",
+  "comment": "Alice was obliged to obtain consent and prohibited from sharing a record. The JSON-LD observations say she shared the record, notified the data protection officer and did not obtain consent; notifying the officer compensates sharing. Each violation is a blank node witness with its kind and action: alice has a missed obligation and a prohibited action, the sharing is compensated but stays on record, nothing compensates the missed consent, so her status is requires_review. Not deleting an unneeded copy breaks no norm. A negation over a graph pattern finds the uncompensated violations after the compensation rule has finished: stratified negation. The rulebook is illustrative and says nothing about legal compliance. A port of deontic-logic.",
+
+  "statements": [
+    {
+      "@type": "Rule",
+      "comment": "An obligation observed not met is a missed obligation; an action with no observation is not assumed either way. The violation is a blank node, one per actor and action.",
+      "if": { "@id": "var:actor", "obliged": "var:action", "notPerformed": "var:action" },
+      "then": { "@id": "var:actor", "violation": { "@type": "ex:MissedObligation", "action": "var:action" } }
+    },
+    {
+      "@type": "Rule",
+      "comment": "A prohibition observed broken is a prohibited action.",
+      "if": { "@id": "var:actor", "prohibited": "var:action", "performed": "var:action" },
+      "then": { "@id": "var:actor", "violation": { "@type": "ex:ProhibitedAction", "action": "var:action" } }
+    },
+    {
+      "@type": "Rule",
+      "comment": "A prohibited action is compensated when its compensating action was performed too. The violation itself stays on record.",
+      "if": [
+        { "@id": "var:actor", "violation": { "@id": "var:v", "@type": "ex:ProhibitedAction", "action": "var:action" }, "performed": "var:amends" },
+        { "@id": "var:action", "compensatedBy": "var:amends" }
+      ],
+      "then": { "@id": "var:v", "compensation": "var:amends" }
+    },
+    {
+      "@type": "Rule",
+      "comment": "Nothing compensates a missed obligation in this rulebook.",
+      "if": { "@id": "var:actor", "violation": { "@id": "var:v", "@type": "ex:MissedObligation" } },
+      "then": { "@id": "var:actor", "uncompensated": "var:v" }
+    },
+    {
+      "@type": "Rule",
+      "comment": "A prohibited action stays uncompensated when no compensation was concluded for it; the blank node in the negated pattern stands for any compensation.",
+      "if": { "@id": "var:actor", "violation": { "@id": "var:v", "@type": "ex:ProhibitedAction" } },
+      "and": [{ "call": "not", "args": [{ "@graph": { "@id": "var:v", "compensation": {} } }] }],
+      "then": { "@id": "var:actor", "uncompensated": "var:v" }
+    },
+    {
+      "@type": "Rule",
+      "comment": "One uncompensated violation is enough to require a review.",
+      "if": { "@id": "var:actor", "uncompensated": "var:_" },
+      "then": { "@id": "var:actor", "status": "ex:requires_review" }
+    },
+    {
+      "@type": "Query",
+      "comment": "The violations, their compensations and the status.",
+      "if": { "@id": "var:actor", "violation": { "@id": "var:v", "@type": "var:kind", "action": "var:action" } },
+      "then": { "@id": "var:actor", "violation": { "@id": "var:v", "@type": "var:kind", "action": "var:action" } }
+    },
+    {
+      "@type": "Query",
+      "if": { "@id": "var:v", "compensation": "var:amends" },
+      "then": { "@id": "var:v", "compensation": "var:amends" }
+    },
+    {
+      "@type": "Query",
+      "if": { "@id": "var:actor", "status": "var:status" },
+      "then": { "@id": "var:actor", "status": "var:status" }
+    }
+  ]
+}

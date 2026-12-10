@@ -1,0 +1,85 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld",
+  "@type": "Program",
+  "comment": "Finding the prime numbers up to 100 with the sieve of Eratosthenes: list the integers from 2 to the limit, then repeatedly keep the first number left and strike out its multiples from the rest. The answer is the 25 primes from 2 to 97. Backward rules work on whole logical lists, written as list nodes whose tail is the rest, with exact integer arithmetic and comparisons as guards; there is no RDF data. A port of sieve.",
+
+  "statements": [
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "integers", "args": [2, { "@id": "var:limit" }, { "@id": "var:integers" }] },
+        { "call": "sift", "args": [{ "@id": "var:integers" }, { "@id": "var:primes" }] }
+      ],
+      "then": { "call": "primes", "args": [{ "@id": "var:limit" }, { "@id": "var:primes" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "integers(Start, End, List): List is Start, Start + 1, ..., End.",
+      "and": [{ "call": "gt", "args": [{ "@id": "var:start" }, { "@id": "var:end" }] }],
+      "then": { "call": "integers", "args": [{ "@id": "var:start" }, { "@id": "var:end" }, { "list": [] }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "le", "args": [{ "@id": "var:start" }, { "@id": "var:end" }] },
+        { "call": "is", "args": [{ "@id": "var:next" }, { "call": "add", "args": [{ "@id": "var:start" }, 1] }] },
+        { "call": "integers", "args": [{ "@id": "var:next" }, { "@id": "var:end" }, { "@id": "var:rest" }] }
+      ],
+      "then": { "call": "integers", "args": [
+        { "@id": "var:start" },
+        { "@id": "var:end" },
+        { "list": [{ "@id": "var:start" }], "tail": { "@id": "var:rest" } }
+      ] }
+    },
+    {
+      "@type": "Fact",
+      "comment": "sift keeps the first number as a prime and sifts what is left after removing its multiples.",
+      "then": { "call": "sift", "args": [{ "list": [] }, { "list": [] }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "remove", "args": [{ "@id": "var:i" }, { "@id": "var:is" }, { "@id": "var:new" }] },
+        { "call": "sift", "args": [{ "@id": "var:new" }, { "@id": "var:ps" }] }
+      ],
+      "then": { "call": "sift", "args": [
+        { "list": [{ "@id": "var:i" }], "tail": { "@id": "var:is" } },
+        { "list": [{ "@id": "var:i" }], "tail": { "@id": "var:ps" } }
+      ] }
+    },
+    {
+      "@type": "Fact",
+      "comment": "remove(P, List, Rest): Rest is List without the multiples of P; exactly one of the two guards, I mod P = 0 or not, holds for each number.",
+      "then": { "call": "remove", "args": [{ "@id": "var:_" }, { "list": [] }, { "list": [] }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "eq", "args": [0, { "call": "mod", "args": [{ "@id": "var:i" }, { "@id": "var:p" }] }] },
+        { "call": "remove", "args": [{ "@id": "var:p" }, { "@id": "var:is" }, { "@id": "var:rest" }] }
+      ],
+      "then": { "call": "remove", "args": [
+        { "@id": "var:p" },
+        { "list": [{ "@id": "var:i" }], "tail": { "@id": "var:is" } },
+        { "@id": "var:rest" }
+      ] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "ne", "args": [0, { "call": "mod", "args": [{ "@id": "var:i" }, { "@id": "var:p" }] }] },
+        { "call": "remove", "args": [{ "@id": "var:p" }, { "@id": "var:is" }, { "@id": "var:rest" }] }
+      ],
+      "then": { "call": "remove", "args": [
+        { "@id": "var:p" },
+        { "list": [{ "@id": "var:i" }], "tail": { "@id": "var:is" } },
+        { "list": [{ "@id": "var:i" }], "tail": { "@id": "var:rest" } }
+      ] }
+    },
+    {
+      "@type": "Query",
+      "and": [{ "call": "primes", "args": [100, { "@id": "var:primes" }] }],
+      "then": { "call": "primes", "args": [100, { "@id": "var:primes" }] }
+    }
+  ]
+}

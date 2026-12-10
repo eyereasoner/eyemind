@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -12 664 284" width="664" height="284" role="img">
+<style>
+  .ln { fill: none; stroke: #1d2a44; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .thin { stroke-width: 2; }
+  .inkf { fill: #1d2a44; }
+  .paperf { fill: #ffffff; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .skyf { fill: #c7dbff; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .hif { fill: #ffd43b; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .peachf { fill: #f7c5a9; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .mintf { fill: #b8e3c9; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .okl { fill: none; stroke: #16a34a; stroke-width: 4; stroke-linejoin: round; }
+  .nol { fill: none; stroke: #dc2626; stroke-width: 4; stroke-linejoin: round; }
+  .hand { font-family: "Patrick Hand", "Comic Neue", "Comic Sans MS", "Chalkboard SE", cursive; fill: #1d2a44; }
+  .handok { font-family: "Patrick Hand", "Comic Neue", "Comic Sans MS", "Chalkboard SE", cursive; fill: #16a34a; }
+  .handno { font-family: "Patrick Hand", "Comic Neue", "Comic Sans MS", "Chalkboard SE", cursive; fill: #dc2626; }
+  .mono { font-family: "JetBrains Mono", Menlo, Consolas, monospace; fill: #1d2a44; }
+</style>
+<defs>
+    <symbol id="mind" viewBox="0 0 120 140">
+      <path class="skyf" d="M18 70 C14 34 40 12 62 12 C88 12 106 34 102 70 C100 98 86 112 60 112 C34 112 20 98 18 70 Z"/>
+      <ellipse class="paperf" cx="60" cy="58" rx="24" ry="20"/>
+      <g class="blink"><circle class="inkf" cx="64" cy="58" r="9"/><circle fill="#ffffff" cx="67" cy="55" r="3"/></g>
+      <path class="ln thin" d="M50 90 Q60 97 72 90"/>
+      <path class="ln" d="M40 112 L36 132 M80 112 L84 132 M28 132 L44 132 M76 132 L92 132"/>
+      <path class="ln" d="M60 12 L60 2"/><circle class="hif" cx="60" cy="2" r="4"/>
+    </symbol>
+    <symbol id="checker" viewBox="0 0 120 140">
+      <rect fill="#f3d697" stroke="#1d2a44" stroke-width="3" stroke-linejoin="round" x="28" y="30" width="64" height="82" rx="6"/>
+      <path class="ln thin" d="M38 48 L82 48 M38 60 L82 60 M38 72 L70 72"/>
+      <path class="ln" d="M44 112 L40 132 M76 112 L80 132 M32 132 L48 132 M72 132 L88 132"/>
+      <circle class="inkf" cx="48" cy="88" r="4"/><circle class="inkf" cx="72" cy="88" r="4"/>
+      <path class="ln thin" d="M50 102 L70 102"/>
+      <path class="ln" d="M44 80 L54 78 M66 78 L76 80"/>
+    </symbol>
+  </defs>
+<rect x="-10" y="-10" width="660" height="280" rx="6" fill="#ffffff" stroke="#1d2a44" stroke-width="2.5"/>
+        <title>On the left Checker ticks a whole scroll of envelopes and says: the whole log, with a proof. On the right Mind unwraps envelopes on a conveyor one at a time and says: one at a time, just the triples.</title>
+        <path class="ln thin" d="M20 230 L620 230" stroke-dasharray="2 9"/>
+        <use href="#checker" x="10" y="70" width="140" height="163"/>
+        <rect class="paperf" x="150" y="96" width="110" height="118" rx="5"/>
+        <path class="ln thin" d="M162 118 L248 118 M162 140 L248 140 M162 162 L248 162 M162 184 L230 184"/>
+        <path class="okl" d="M222 196 L232 206 L252 184"/>
+        <path class="ln" d="M290 214 L470 214"/>
+        <rect class="paperf" x="290" y="150" width="96" height="60" rx="3"/><path class="ln thin" d="M290 150 L338 178 L386 150"/>
+        <text class="hand" x="338" y="202" font-size="17" text-anchor="middle">m1</text>
+        <rect class="paperf" x="394" y="150" width="96" height="60" rx="3"/><path class="ln thin" d="M394 150 L442 178 L490 150"/>
+        <text class="hand" x="442" y="202" font-size="17" text-anchor="middle">m2</text>
+        <use href="#mind" x="490" y="70" width="140" height="163"/>
+        <path class="paperf" d="M32 14 L258 14 Q270 14 270 26 L270 58 Q270 70 258 70 L100 70 L90 88 L84 70 L32 70 Q20 70 20 58 L20 26 Q20 14 32 14 Z"/>
+        <text class="handok" x="145" y="37" font-size="20" text-anchor="middle">The whole log,</text>
+        <text class="handok" x="145" y="61" font-size="20" text-anchor="middle">with a proof.</text>
+        <path class="paperf" d="M392 14 L618 14 Q630 14 630 26 L630 58 Q630 70 618 70 L570 70 L560 88 L554 70 L392 70 Q380 70 380 58 L380 26 Q380 14 392 14 Z"/>
+        <text class="hand" x="505" y="37" font-size="20" text-anchor="middle">One at a time,</text>
+        <text class="hand" x="505" y="61" font-size="20" text-anchor="middle">just the triples.</text>
+      </svg>

@@ -201,8 +201,8 @@ export function main(argv, io) {
     if (files.filter((file) => file === '-').length > 1) throw new UsageError('stdin can only be read once');
     const updating = files.some((file) => inputKind(file) === 'sparql-update');
     if (updating) {
-      if (options.proof || proofFile !== null || proveAndCheck || printProgram || unused || goals.length || explain || stats || all || streamMessages) {
-        throw new UsageError('SPARQL Update writes a dataset; proof, program inspection, reasoning statistics and message streaming options apply to reasoning runs');
+      if (options.proof || proofFile !== null || proveAndCheck || printProgram || unused || goals.length || explain || stats || all) {
+        throw new UsageError('SPARQL Update writes a dataset; proof, program inspection and reasoning statistics options apply to reasoning runs');
       }
       if (format && !['trig', 'n-quads'].includes(format)) throw new UsageError('SPARQL Update writes trig or n-quads');
     }

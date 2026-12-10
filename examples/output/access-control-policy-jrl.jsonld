@@ -1,0 +1,25 @@
+[
+  {
+    "@id": "http://example.org/access#PolicyX",
+    "@type": [
+      "http://example.org/access#AcceptedPolicy"
+    ],
+    "http://example.org/access#passes": [
+      {
+        "@id": "http://example.org/access#allOfTest"
+      },
+      {
+        "@id": "http://example.org/access#anyOfTest"
+      },
+      {
+        "@id": "http://example.org/access#noneOfTest"
+      }
+    ],
+    "http://example.org/access#passCount": [
+      {
+        "@value": "3",
+        "@type": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+    ]
+  }
+]

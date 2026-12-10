@@ -79,6 +79,7 @@ links to every version's deck.
 - [Socrates](https://eyereasoner.github.io/eyemind/examples/deck/socrates-jrl) (JSON-LD Rules) — A JSON-LD rule derives that Socrates is mortal from class membership and a subclass link
 - [Socrates in SPARQL rules](https://eyereasoner.github.io/eyemind/examples/deck/socrates-srl) (SPARQL 1.2 RL) — Class membership follows the subclass hierarchy in SPARQL 1.2 RL
 - [Summarizing player scores](https://eyereasoner.github.io/eyemind/examples/deck/aggregation-pl) (Prolog) — aggregate_all counts, sums and takes the minimum and maximum of player scores, where a repeated fact counts once and equal scores of different players count apart
+- [Supplied and minted fathers](https://eyereasoner.github.io/eyemind/examples/deck/restricted-chase-jrl) (JSON-LD Rules) — A father IRI minted from a SHA-256 digest only for a human without a supplied father keeps Bob and gives Ann one father
 - [Terms](https://eyereasoner.github.io/eyemind/examples/deck/terms) (Logic Script) — Quoted graphs, triple terms and residual witnesses
 - [The Nixon diamond](https://eyereasoner.github.io/eyemind/examples/deck/nixon-diamond-jrl) (JSON-LD Rules) — A pacifist default guarded by negation yields to the Republican rule, accepted by chain stratification
 - [Two derived backward rules](https://eyereasoner.github.io/eyemind/examples/deck/derived-backward-rule-2) (Logic Script) — A conjunction of backward templates supplies premises for forward reasoning
@@ -91,15 +92,19 @@ links to every version's deck.
 ## Operations and decisions
 
 - [A balance from an event log](https://eyereasoner.github.io/eyemind/examples/deck/state-transitions-jrl) (JSON-LD Rules) — Backward rules fold an account's balance over the RDF list of its events
+- [A bicycle's bill of materials](https://eyereasoner.github.io/eyemind/examples/deck/bill-of-materials-jrl) (JSON-LD Rules) — Tabled paths explode a bicycle's structure to 64 spokes and 9 bolts and roll up its exact decimal parts cost of 625.30
 - [A release's critical path](https://eyereasoner.github.io/eyemind/examples/deck/critical-path-jrl) (JSON-LD Rules) — Tabled recursion over RDF lists of predecessors finds the 23-day release schedule and its seven critical tasks
+- [A round-robin league table](https://eyereasoner.github.io/eyemind/examples/deck/tournament-standings-jrl) (JSON-LD Rules) — Collections over each club's matches total three points per win and goal difference, and a negation finds the league leader
 - [A school can look close on a map](https://eyereasoner.github.io/eyemind/examples/deck/school-placement-audit) (Logic Script) — Walking-route and preference scores audit provisional school placements
 - [A text invoice](https://eyereasoner.github.io/eyemind/examples/deck/report-n3) (Notation3) — A formatted text report of fruit quantities, prices and costs
 - [A voucher of one's own](https://eyereasoner.github.io/eyemind/examples/deck/customer-vouchers-jrl) (JSON-LD Rules) — A sum over nested purchase lines, a negation and a node without @id give Ada a voucher of her own
 - [Adding invoice lines](https://eyereasoner.github.io/eyemind/examples/deck/invoice-totals-n3) (Notation3) — Collected line amounts produce invoice totals and a large-invoice classification
+- [Adding invoice lines](https://eyereasoner.github.io/eyemind/examples/deck/invoice-totals-jrl) (JSON-LD Rules) — A sorted collection over blank-node invoice lines sums each invoice exactly and marks the one above 200 as large
 - [Can this component deploy?](https://eyereasoner.github.io/eyemind/examples/deck/deployment-srl) (SPARQL 1.2 RL) — Service dependencies propagate severe vulnerabilities and safe deployment decisions
 - [Checking a canary release](https://eyereasoner.github.io/eyemind/examples/deck/canary-release-pl) (Prolog) — A canary release whose 1.5 percent error rate exceeds its budget is rolled back while its latency passes, with float arithmetic and comparisons
 - [Choosing an electric-vehicle charger](https://eyereasoner.github.io/eyemind/examples/deck/explainable-ev-depot-configuration-pl) (Prolog) — Blockers explain why three electric-vehicle chargers do not fit a depot, and the cheapest compatible one is recommended with an aggregate minimum
 - [Collecting order items into lists](https://eyereasoner.github.io/eyemind/examples/deck/list-collection-pl) (Prolog) — aggregate_all(list(...)) collects each order's items into a pick list, keeping distinct lines apart and giving an order without lines the empty list
+- [Course prerequisites](https://eyereasoner.github.io/eyemind/examples/deck/course-prerequisites-jrl) (JSON-LD Rules) — Transitive prerequisites and a nested negation over graph patterns find the courses each student may take next, and a query reports a prerequisite cycle instead of halting
 - [Customer vouchers](https://eyereasoner.github.io/eyemind/examples/deck/customer-vouchers-pl) (Prolog) — An aggregate, a negation and a fresh witness give each eligible customer a voucher of their own
 - [Does every machine have a passing inspection?](https://eyereasoner.github.io/eyemind/examples/deck/complete-inspections-rq) (SPARQL 1.2) — ASK finds that the workshop records lack a passing inspection for one machine
 - [Exact invoice totals and floating measurements](https://eyereasoner.github.io/eyemind/examples/deck/exact-decimals-srl) (SPARQL 1.2 RL) — Exact decimal invoice totals and division alongside binary64 double arithmetic
@@ -125,6 +130,8 @@ links to every version's deck.
 - [Stock across locations](https://eyereasoner.github.io/eyemind/examples/deck/inventory-jrl) (JSON-LD Rules) — Collections over graph patterns reproduce the SRL totals, distinct location counts and quantity bounds
 - [The critical path of a release](https://eyereasoner.github.io/eyemind/examples/deck/critical-path-pl) (Prolog) — Tabled recursion over task dependencies finds a 23-day release schedule and its seven critical tasks
 - [Three out of five](https://eyereasoner.github.io/eyemind/examples/deck/three-out-of-five-en-le) (Logical English) — A checklist qualifies submissions that meet at least three of its five criteria and ignores extra criteria in the record
+- [Three out of five](https://eyereasoner.github.io/eyemind/examples/deck/three-out-of-five-jrl) (JSON-LD Rules) — A count over the criteria on an RDF-list checklist scores four submissions and qualifies the two that meet at least three
+- [Unknown facts](https://eyereasoner.github.io/eyemind/examples/deck/unknown-facts-jrl) (JSON-LD Rules) — Negations over named-graph patterns separate unknown fields from confirmed absences and show which outcomes the register can already decide
 - [When should the battery charge?](https://eyereasoner.github.io/eyemind/examples/deck/battery-dispatch) (Logic Script) — Cheapest four-slot battery schedule under energy and power limits
 - [Which tasks determine the launch date?](https://eyereasoner.github.io/eyemind/examples/deck/critical-path-schedule) (Logic Script) — Earliest task times and every critical predecessor in a launch schedule
 - [Which temperature evidence drives a quarantine?](https://eyereasoner.github.io/eyemind/examples/deck/cold-chain-recall) (Logic Script) — Conflicting temperature evidence, checkpoint filtering and a witnessed inspection task
@@ -137,6 +144,7 @@ links to every version's deck.
 - [A research portal under two rulebooks](https://eyereasoner.github.io/eyemind/examples/deck/research-portal) (Logic Script) — A hospital research portal combines ODRL/DPV policy decisions with Digital Omnibus device consent and breach plans
 - [A right to the value of personal data](https://eyereasoner.github.io/eyemind/examples/deck/data-value-right) (Logic Script) — A right to the value of personal data in the age of AI: how it fits existing EU law, and how it could become an autonomous right
 - [Access control policy](https://eyereasoner.github.io/eyemind/examples/deck/access-control-policy-pl) (Prolog) — A request satisfies a policy whose all-of, any-of and none-of tests are decided by negation over helper predicates
+- [Access control policy](https://eyereasoner.github.io/eyemind/examples/deck/access-control-policy-jrl) (JSON-LD Rules) — Negations over graph patterns and helper relations accept PolicyX's request, and a count confirms its three passing tests
 - [Audited grants](https://eyereasoner.github.io/eyemind/examples/deck/audited-grants) (Logic Script) — A grant policy whose own proof and check report are read back as facts and audited, in the same language
 - [Badge requests streamed as Jelly](https://eyereasoner.github.io/eyemind/examples/deck/badge-requests-en-le) (Logical English) — Badge requests streamed as Jelly are granted or refused, message by message, by Logical English rules that compare clearances with department requirements
 - [Bijstand in Diemen](https://eyereasoner.github.io/eyemind/examples/deck/diemen-social-assistance-nl-le) (Logisch Nederlands) — Diemen vult een verlaging van 30 procent voor één maand in en het model berekent de uitkering zonder tussentijdse afronding
@@ -144,6 +152,7 @@ links to every version's deck.
 - [Deelvoorwaarden met bewijs](https://eyereasoner.github.io/eyemind/examples/deck/partial-conditions-proof-nl-le) (Logisch Nederlands) — Een kortingspas accepteert voor elke deelvoorwaarde berekende gegevens of een passende externe bewijsbevestiging
 - [Delfour](https://eyereasoner.github.io/eyemind/examples/deck/delfour) (Logic Script) — A store scanner gives low-sugar advice from a signed, scoped insight, without learning the household's diabetes
 - [Deontic Logic](https://eyereasoner.github.io/eyemind/examples/deck/deontic-logic) (Logic Script) — Obligations, prohibitions and compensation that does not erase a violation
+- [Deontic logic](https://eyereasoner.github.io/eyemind/examples/deck/deontic-logic-jrl) (JSON-LD Rules) — Blank-node violations and a negation over compensation leave Alice's missed consent uncompensated, so her case requires review
 - [Dog license](https://eyereasoner.github.io/eyemind/examples/deck/dog-license) (Logic Script) — A licensing threshold based on collected dog counts
 - [Drought relief for a farm](https://eyereasoner.github.io/eyemind/examples/deck/agri-drought-relief-pl) (Prolog) — Three policy tests approve a farm's drought-relief application, which gets a fresh payment record and keeps its submitted status
 - [Erfgrens in Amsterdam](https://eyereasoner.github.io/eyemind/examples/deck/amsterdam-property-boundary-nl-le) (Logisch Nederlands) — Een fictieve Amsterdamse regel geeft één meter binnen het postcodegebied en de landelijke modelregel geeft twee meter erbuiten
@@ -170,6 +179,7 @@ links to every version's deck.
 - [Eulerian circuit](https://eyereasoner.github.io/eyemind/examples/deck/eulerian-circuit-en-le) (Logical English) — Reachability and even degrees decide which of three graphs has an Eulerian circuit
 - [Five queens](https://eyereasoner.github.io/eyemind/examples/deck/five-queens-pl) (Prolog) — The library's numlist, permutation and nth1 with forall place five queens in all ten ways
 - [Four colours](https://eyereasoner.github.io/eyemind/examples/deck/four-color) (Logic Script) — Four-colouring the map of the European Union
+- [Four colours for the EU map](https://eyereasoner.github.io/eyemind/examples/deck/four-color-jrl) (JSON-LD Rules) — Backward rules walk RDF lists of countries and colours and test neighbour triples under once and not, colouring the EU map as four-color does
 - [GPS: goal-driven routes](https://eyereasoner.github.io/eyemind/examples/deck/gps) (Logic Script) — Goal-driven parallel sequences: routes to a goal state within duration, cost, belief and comfort limits
 - [Hamiltonian paths in a small graph](https://eyereasoner.github.io/eyemind/examples/deck/hamiltonian-path-pl) (Prolog) — A finite rule, a tabled list helper and aggregate_all count the 120 directed Hamiltonian paths of a six-vertex graph
 - [Job shop scheduling](https://eyereasoner.github.io/eyemind/examples/deck/job-shop-scheduling-pl) (Prolog) — Three jobs on a mill and a lathe have a minimum makespan of 9, reached by 11 of their 35 feasible schedules with start times up to 6
@@ -184,13 +194,17 @@ links to every version's deck.
 - [Shortest paths](https://eyereasoner.github.io/eyemind/examples/deck/shortest-path-en-le) (Logical English) — Recursive routes over lists, bounded in length, keep both cheapest routes through a graph containing a cycle
 - [The cheapest listed routes](https://eyereasoner.github.io/eyemind/examples/deck/dijkstra-srl) (SPARQL 1.2 RL) — Listed candidate routes receive total costs and the cheapest alternatives survive stratified negation
 - [The cheapest route](https://eyereasoner.github.io/eyemind/examples/deck/shortest-path-jrl) (JSON-LD Rules) — Routes as new nodes and a negation over cheaper routes find the cost-6 route from a to d
+- [The monkey and bananas](https://eyereasoner.github.io/eyemind/examples/deck/monkey-bananas-jrl) (JSON-LD Rules) — A forward rule over plan lengths drives a backward search that finds four plans for the monkey to reach the bananas
 - [Tower of Hanoi](https://eyereasoner.github.io/eyemind/examples/deck/hanoi) (Logic Script) — Recursive construction of a disk-move sequence
+- [Tower of Hanoi](https://eyereasoner.github.io/eyemind/examples/deck/hanoi-jrl) (JSON-LD Rules) — Backward rules over list terms with tails find the seven moves that carry three disks from the left peg to the right
 - [Train network](https://eyereasoner.github.io/eyemind/examples/deck/train-network) (Logic Script) — Cities reached by trains around cycles, through a tabled left-recursive rule
 - [Train network from Amsterdam](https://eyereasoner.github.io/eyemind/examples/deck/train-network-jrl) (JSON-LD Rules) — Tabled recursion and negation reproduce the Logical English answers for the Amsterdam railway network
 - [Weighted interval scheduling](https://eyereasoner.github.io/eyemind/examples/deck/weighted-interval-scheduling-pl) (Prolog) — Tabled dynamic programming chooses intervals 1, 4 and 8, the nonoverlapping schedule of greatest total value 13
+- [Who killed Aunt Agatha](https://eyereasoner.github.io/eyemind/examples/deck/aunt-agatha-jrl) (JSON-LD Rules) — All four models of Pelletier's clues make Agatha the killer, counted per resident with findall and rdf_count
 - [Who Killed Aunt Agatha?](https://eyereasoner.github.io/eyemind/examples/deck/aunt-agatha) (Logic Script) — Who killed Aunt Agatha? A conclusion entailed by holding in every model of the premises
 - [Who plays the flute?](https://eyereasoner.github.io/eyemind/examples/deck/flute-puzzle-pl) (Prolog) — Generating distinct assignments of occupations and instruments and testing them against the clues shows that Sandy plays the flute
 - [Wolf, goat and cabbage](https://eyereasoner.github.io/eyemind/examples/deck/wolf-goat-cabbage) (Logic Script) — The river crossing, with seven crossings shown to be minimal
+- [Wolf, goat and cabbage](https://eyereasoner.github.io/eyemind/examples/deck/wolf-goat-cabbage-jrl) (JSON-LD Rules) — A negation over every shorter search shows the river crossing needs seven trips and lists both seven-trip plans
 - [Zebra](https://eyereasoner.github.io/eyemind/examples/deck/zebra) (Logic Script) — The zebra puzzle solved by narrowing five partially known houses
 
 ## Mathematics and computing
@@ -203,6 +217,7 @@ links to every version's deck.
 - [An expression grammar](https://eyereasoner.github.io/eyemind/examples/deck/expression-grammar-pl) (Prolog) — Grammar rules read arithmetic written as text and compute its value, with phrase and the atom library
 - [Catalan numbers by convolution](https://eyereasoner.github.io/eyemind/examples/deck/catalan-convolution-pl) (Prolog) — A tabled convolution computes Catalan numbers exactly, counting the triangulations of a 14-gon and the parenthesizations of 13 factors
 - [Collatz](https://eyereasoner.github.io/eyemind/examples/deck/collatz) (Logic Script) — Parity-based recursive trajectories over a range of starts
+- [Collatz sequences](https://eyereasoner.github.io/eyemind/examples/deck/collatz-jrl) (JSON-LD Rules) — A tabled relation builds the Collatz sequence of each starting value from 1 to 20, and 18 and 19 take 21 values
 - [Collecting leaves from an orchard map](https://eyereasoner.github.io/eyemind/examples/deck/tree-leaves-pl) (Prolog) — Two Prolog rules collect a tree's leaves in order, first with append and then with a shared list tail
 - [Convergents of the square root of two](https://eyereasoner.github.io/eyemind/examples/deck/continued-fraction-sqrt2-pl) (Prolog) — Tabled recursion computes the convergents of the square root of two as exact fractions and checks Pell's equation at every index up to 15
 - [Count the same selection in two ways](https://eyereasoner.github.io/eyemind/examples/deck/binomial-vandermonde) (Logic Script) — Exact binomial coefficients and finite checks of Vandermonde and Pascal row sums
@@ -210,7 +225,9 @@ links to every version's deck.
 - [Declarative fault localization](https://eyereasoner.github.io/eyemind/examples/deck/declarative-fault-localization-pl) (Prolog) — Calling a faulty list-maximum rule on shorter lists localizes its fault to one recursive clause, and the corrected rule agrees with an aggregate maximum
 - [Eight-point FFT](https://eyereasoner.github.io/eyemind/examples/deck/fft8-numeric-pl) (Prolog) — A radix-2 fast Fourier transform, as tabled rules over complex terms, turns eight samples into eight frequency components
 - [Euclid's algorithm](https://eyereasoner.github.io/eyemind/examples/deck/euclid-en-le) (Logical English) — Euclid's algorithm gives greatest common divisors and least common multiples, finds coprime pairs and reduces fractions
+- [Euclid's algorithm](https://eyereasoner.github.io/eyemind/examples/deck/euclid-jrl) (JSON-LD Rules) — A tabled gcd relation gives three JSON-LD pairs their divisors and multiples and four fractions their lowest terms, as the Logical English example does
 - [Euler's totient and its sum](https://eyereasoner.github.io/eyemind/examples/deck/totient-summatory-pl) (Prolog) — Euler's totient by Euclid's algorithm and a count, and the sum of the totients through 30, 278, with exact integers
+- [Eulerian circuits in named graphs](https://eyereasoner.github.io/eyemind/examples/deck/eulerian-circuit-jrl) (JSON-LD Rules) — Rules confined to each named graph test Euler's degree and connectivity criterion on three networks, matching the Logical English verdicts
 - [Exact decimals and doubles](https://eyereasoner.github.io/eyemind/examples/deck/exact-decimals-jrl) (JSON-LD Rules) — Typed decimals add exactly, JSON numbers add as doubles, and integer ratios divide to decimals
 - [Expression Evaluation](https://eyereasoner.github.io/eyemind/examples/deck/expression-eval) (Logic Script) — Recursive expression graphs used in forward inference
 - [Fibonacci](https://eyereasoner.github.io/eyemind/examples/deck/fibonacci) (Logic Script) — Fast doubling for exact Fibonacci numbers, and the golden ratio
@@ -253,6 +270,7 @@ links to every version's deck.
 - [Text processing](https://eyereasoner.github.io/eyemind/examples/deck/text-processing-pl) (Prolog) — Code lists build the name sensor_0042, read 42 and a 21-digit number exactly, and count an emoji as one code point
 - [The law of cosines](https://eyereasoner.github.io/eyemind/examples/deck/law-of-cosines-pl) (Prolog) — The law of cosines gives the third side of six triangles from two sides and the included angle, with floats, cos and sqrt
 - [The Sieve of Eratosthenes](https://eyereasoner.github.io/eyemind/examples/deck/sieve) (Logic Script) — The sieve of Eratosthenes over an explicit list of integers
+- [The sieve of Eratosthenes](https://eyereasoner.github.io/eyemind/examples/deck/sieve-jrl) (JSON-LD Rules) — Backward rules over logical lists, written as list nodes with a tail, sift the 25 primes up to 100 as sieve does
 - [The zeta function](https://eyereasoner.github.io/eyemind/examples/deck/zeta) (Logic Script) — Exact Bernoulli numbers give zeta at the negative and even integers, and Borwein's series over complex terms finds zeros on Riemann's critical line
 - [Type Inference](https://eyereasoner.github.io/eyemind/examples/deck/type-inference) (Logic Script) — Typing rules for a small expression language, run as a checker
 - [Vector similarity](https://eyereasoner.github.io/eyemind/examples/deck/vector-similarity-pl) (Prolog) — The dot product, lengths and cosine similarity of two vectors, computed with tabled list folds
@@ -290,6 +308,7 @@ links to every version's deck.
 
 - [A good cobbler](https://eyereasoner.github.io/eyemind/examples/deck/good-cobbler-jrl) (JSON-LD Rules) — An @list pattern with a variable reads Joe's trade from the RDF list (good Cobbler)
 - [A named graph inside a message](https://eyereasoner.github.io/eyemind/examples/deck/message-provenance-n3) (Notation3) — Reporters and named-graph readings join within each message without crossing its boundary
+- [A provenance chain](https://eyereasoner.github.io/eyemind/examples/deck/provenance-chain-jrl) (JSON-LD Rules) — Tabled closure of prov:wasDerivedFrom passes a restrictive licence down a PROV-O chain to two published datasets and names who answers for them
 - [A reviewed claim](https://eyereasoner.github.io/eyemind/examples/deck/nested-triple-term-n3) (Notation3) — Nested RDF 1.2 triple terms: one pattern reaches the triple inside a claim inside a review
 - [A time and identifiers for each order](https://eyereasoner.github.io/eyemind/examples/deck/execution-identifiers-srl) (SPARQL 1.2 RL) — Orders share one execution time and receive distinct UUID IRIs and strings
 - [A transport thesaurus](https://eyereasoner.github.io/eyemind/examples/deck/thesaurus-skos) (RDF) — SKOS closes concept hierarchies, exact mappings and ordered collection membership
@@ -304,6 +323,7 @@ links to every version's deck.
 - [Exact OWL numeric values](https://eyereasoner.github.io/eyemind/examples/deck/datatypes-owl2rl) (RDF) — OWL exact numeric values substitute across lexical forms and an invalid byte range yields a conflict
 - [Joining a graph and its reporter](https://eyereasoner.github.io/eyemind/examples/deck/trig-graph-join-n3) (Notation3) — Data about a named graph in the default graph joined with data inside that graph
 - [Labels that keep their direction](https://eyereasoner.github.io/eyemind/examples/deck/directional-language-n3) (Notation3) — RDF 1.2 directional language strings keep their base direction through a display rule
+- [Library loans](https://eyereasoner.github.io/eyemind/examples/deck/library-loans-jrl) (JSON-LD Rules) — RDF date ordering and a negation over a return date find the overdue loan and remind Ann by name
 - [Messages keep their boundaries](https://eyereasoner.github.io/eyemind/examples/deck/message-boundaries-n3) (Notation3) — Ordered RDF Messages preserve an empty heartbeat and distinguish reused blank-node labels
 - [Ontology competency questions](https://eyereasoner.github.io/eyemind/examples/deck/ontology-questions-en-le) (Logical English) — Class and property declarations in RDF generate structured competency questions and expected answer shapes
 - [OWL 2 RL family rules](https://eyereasoner.github.io/eyemind/examples/deck/family-owl-jrl) (JSON-LD Rules) — Named OWL 2 RL rules infer grandparents through a property chain and report a sameAs conflict
@@ -327,7 +347,10 @@ links to every version's deck.
 - [A pendulum model with quantities](https://eyereasoner.github.io/eyemind/examples/deck/pendulum-model-en-le) (Logical English) — A quantity model converts centimetres to metres, computes the pendulum period and checks two tolerances
 - [A resistor-capacitor filter](https://eyereasoner.github.io/eyemind/examples/deck/electrical-rc-filter-pl) (Prolog) — The time constant and cutoff frequency of a resistor-capacitor low-pass filter, computed with floats and pi and rounded to eight decimals
 - [Activity after radioactive decay](https://eyereasoner.github.io/eyemind/examples/deck/radioactive-decay-pl) (Prolog) — A sample at 80 becquerels keeps 20.0 after two half-lives, with float arithmetic and a power
+- [An alert belongs to one observation](https://eyereasoner.github.io/eyemind/examples/deck/message-alerts-jrl) (JSON-LD Rules) — A graph node reads each observation inside its message's payload graph when a whole log replays as a dataset, so only the 29-degree message raises an alert
 - [An alert belongs to one observation](https://eyereasoner.github.io/eyemind/examples/deck/message-alerts-n3) (Notation3) — Independent sensor messages raise an alert only for the observation above the temperature threshold
+- [An alert belongs to one observation in SPARQL](https://eyereasoner.github.io/eyemind/examples/deck/message-alerts-rq) (SPARQL 1.2) — CONSTRUCT with GRAPH reads each observation inside its message's payload graph of a replayed log, so only the 29-degree message raises an alert
+- [An alert belongs to one observation in SPARQL RL](https://eyereasoner.github.io/eyemind/examples/deck/message-alerts-srl) (SPARQL 1.2 RL) — A SPARQL RL rule reads each observation through the triple terms its payload links in a replayed log, so only the 29-degree message raises an alert
 - [Bayes Diagnosis](https://eyereasoner.github.io/eyemind/examples/deck/bayes-diagnosis) (Logic Script) — Normalized probabilities for illustrative printer faults
 - [Beam bending](https://eyereasoner.github.io/eyemind/examples/deck/beam-bending-en-le) (Logical English) — Four illustrative beams compare bending stresses with a limit using exact cross-multiplication
 - [Beam deflection](https://eyereasoner.github.io/eyemind/examples/deck/beam-deflection-pl) (Prolog) — A cantilever under an end load bends 3.90625 mm, within its 5 mm limit, by the formula F L^3 / (3 E I) in float arithmetic

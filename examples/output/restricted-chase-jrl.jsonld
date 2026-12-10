@@ -1,0 +1,40 @@
+[
+  {
+    "@id": "http://example.org/ann",
+    "http://example.org/father": [
+      {
+        "@id": "https://eyereasoner.github.io/.well-known/genid/277aa42c177ba05114fc60349a038157131415db9bec7275538a263eb9ef4b03"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/bob",
+    "@type": [
+      "http://example.org/Man"
+    ],
+    "http://example.org/eq": [
+      {
+        "@id": "http://example.org/bob"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/jo",
+    "http://example.org/father": [
+      {
+        "@id": "http://example.org/bob"
+      }
+    ]
+  },
+  {
+    "@id": "https://eyereasoner.github.io/.well-known/genid/277aa42c177ba05114fc60349a038157131415db9bec7275538a263eb9ef4b03",
+    "@type": [
+      "http://example.org/Man"
+    ],
+    "http://example.org/eq": [
+      {
+        "@id": "https://eyereasoner.github.io/.well-known/genid/277aa42c177ba05114fc60349a038157131415db9bec7275538a263eb9ef4b03"
+      }
+    ]
+  }
+]

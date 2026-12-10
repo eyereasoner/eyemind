@@ -1,0 +1,284 @@
+[
+  {
+    "@id": "http://example.org/register#completed-file",
+    "@graph": [
+      {
+        "@id": "http://example.org/register#decision",
+        "http://example.org/register#status": [
+          {
+            "@id": "http://example.org/register#absent"
+          }
+        ]
+      },
+      {
+        "@id": "http://example.org/register#high-and-false",
+        "http://example.org/register#value": [
+          {
+            "@value": "false",
+            "@type": "http://www.w3.org/2001/XMLSchema#boolean"
+          }
+        ]
+      },
+      {
+        "@id": "http://example.org/register#high-and-known",
+        "http://example.org/register#value": [
+          {
+            "@value": "true",
+            "@type": "http://www.w3.org/2001/XMLSchema#boolean"
+          }
+        ]
+      },
+      {
+        "@id": "http://example.org/register#high-or-true",
+        "http://example.org/register#value": [
+          {
+            "@value": "true",
+            "@type": "http://www.w3.org/2001/XMLSchema#boolean"
+          }
+        ]
+      },
+      {
+        "@id": "http://example.org/register#high-or-unknown",
+        "http://example.org/register#value": [
+          {
+            "@value": "true",
+            "@type": "http://www.w3.org/2001/XMLSchema#boolean"
+          }
+        ]
+      },
+      {
+        "@id": "http://example.org/register#list-in-lists",
+        "http://example.org/register#value": [
+          {
+            "@value": "false",
+            "@type": "http://www.w3.org/2001/XMLSchema#boolean"
+          }
+        ]
+      },
+      {
+        "@id": "http://example.org/register#lists-equal",
+        "http://example.org/register#value": [
+          {
+            "@value": "false",
+            "@type": "http://www.w3.org/2001/XMLSchema#boolean"
+          }
+        ]
+      },
+      {
+        "@id": "http://example.org/register#not-high",
+        "http://example.org/register#value": [
+          {
+            "@value": "false",
+            "@type": "http://www.w3.org/2001/XMLSchema#boolean"
+          }
+        ]
+      },
+      {
+        "@id": "http://example.org/register#partner-code",
+        "http://example.org/register#status": [
+          {
+            "@id": "http://example.org/register#known"
+          }
+        ]
+      },
+      {
+        "@id": "http://example.org/register#partner-rent",
+        "http://example.org/register#status": [
+          {
+            "@id": "http://example.org/register#known"
+          }
+        ]
+      },
+      {
+        "@id": "http://example.org/register#raised-rent",
+        "http://example.org/register#value": [
+          {
+            "@value": "750",
+            "@type": "http://www.w3.org/2001/XMLSchema#integer"
+          }
+        ]
+      },
+      {
+        "@id": "http://example.org/register#rent",
+        "http://example.org/register#status": [
+          {
+            "@id": "http://example.org/register#known"
+          }
+        ]
+      },
+      {
+        "@id": "http://example.org/register#rent-class",
+        "http://example.org/register#value": [
+          {
+            "@id": "http://example.org/register#high"
+          }
+        ]
+      },
+      {
+        "@id": "http://example.org/register#rent-equals-partner",
+        "http://example.org/register#value": [
+          {
+            "@value": "true",
+            "@type": "http://www.w3.org/2001/XMLSchema#boolean"
+          }
+        ]
+      },
+      {
+        "@id": "http://example.org/register#rent-high",
+        "http://example.org/register#value": [
+          {
+            "@value": "true",
+            "@type": "http://www.w3.org/2001/XMLSchema#boolean"
+          }
+        ]
+      },
+      {
+        "@id": "http://example.org/register#sets-equal",
+        "http://example.org/register#value": [
+          {
+            "@value": "false",
+            "@type": "http://www.w3.org/2001/XMLSchema#boolean"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/register#open-file",
+    "@graph": [
+      {
+        "@id": "http://example.org/register#decision",
+        "http://example.org/register#status": [
+          {
+            "@id": "http://example.org/register#absent"
+          }
+        ]
+      },
+      {
+        "@id": "http://example.org/register#high-and-false",
+        "http://example.org/register#value": [
+          {
+            "@value": "false",
+            "@type": "http://www.w3.org/2001/XMLSchema#boolean"
+          }
+        ]
+      },
+      {
+        "@id": "http://example.org/register#high-and-known",
+        "http://example.org/register#lacks": [
+          {
+            "@id": "http://example.org/register#rent"
+          }
+        ]
+      },
+      {
+        "@id": "http://example.org/register#high-or-true",
+        "http://example.org/register#value": [
+          {
+            "@value": "true",
+            "@type": "http://www.w3.org/2001/XMLSchema#boolean"
+          }
+        ]
+      },
+      {
+        "@id": "http://example.org/register#high-or-unknown",
+        "http://example.org/register#lacks": [
+          {
+            "@id": "http://example.org/register#rent"
+          }
+        ]
+      },
+      {
+        "@id": "http://example.org/register#list-in-lists",
+        "http://example.org/register#lacks": [
+          {
+            "@id": "http://example.org/register#rent"
+          }
+        ]
+      },
+      {
+        "@id": "http://example.org/register#lists-equal",
+        "http://example.org/register#lacks": [
+          {
+            "@id": "http://example.org/register#rent"
+          }
+        ]
+      },
+      {
+        "@id": "http://example.org/register#not-high",
+        "http://example.org/register#lacks": [
+          {
+            "@id": "http://example.org/register#rent"
+          }
+        ]
+      },
+      {
+        "@id": "http://example.org/register#partner-code",
+        "http://example.org/register#status": [
+          {
+            "@id": "http://example.org/register#known"
+          }
+        ]
+      },
+      {
+        "@id": "http://example.org/register#partner-rent",
+        "http://example.org/register#status": [
+          {
+            "@id": "http://example.org/register#unknown"
+          }
+        ]
+      },
+      {
+        "@id": "http://example.org/register#raised-rent",
+        "http://example.org/register#lacks": [
+          {
+            "@id": "http://example.org/register#rent"
+          }
+        ]
+      },
+      {
+        "@id": "http://example.org/register#rent",
+        "http://example.org/register#status": [
+          {
+            "@id": "http://example.org/register#unknown"
+          }
+        ]
+      },
+      {
+        "@id": "http://example.org/register#rent-class",
+        "http://example.org/register#lacks": [
+          {
+            "@id": "http://example.org/register#rent"
+          }
+        ]
+      },
+      {
+        "@id": "http://example.org/register#rent-equals-partner",
+        "http://example.org/register#lacks": [
+          {
+            "@id": "http://example.org/register#rent"
+          },
+          {
+            "@id": "http://example.org/register#partner-rent"
+          }
+        ]
+      },
+      {
+        "@id": "http://example.org/register#rent-high",
+        "http://example.org/register#lacks": [
+          {
+            "@id": "http://example.org/register#rent"
+          }
+        ]
+      },
+      {
+        "@id": "http://example.org/register#sets-equal",
+        "http://example.org/register#lacks": [
+          {
+            "@id": "http://example.org/register#rent"
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -707,7 +707,10 @@ with the longest declared prefix whose remainder is a local name, or as the IRI.
 An RDF Message Log is read one message at a time, with `--stream-messages`:
 each message's triples are the RDF data of a run of their own, together with
 the other RDF inputs, and its answers follow a line `% message N`. Without
-`--stream-messages` a log is refused. Data needs a `the RDF properties are:`
+`--stream-messages` the whole log is one dataset: its envelopes, in the
+`https://eyereasoner.github.io/eyemind/vocab/message#` vocabulary, are in
+the default graph, and each payload is a named graph that a three-place
+binding reads, with the payload IRI that `payloadGraph` links as its name. Data needs a `the RDF properties are:`
 section. The RDF logic switches do not combine with LE.
 
 ### 13.1 Quoted graphs

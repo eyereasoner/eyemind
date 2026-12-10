@@ -1,6 +1,6 @@
 # Running eyemind from the command line
 
-*Updated 9 December 2026*
+*Updated 10 December 2026*
 
 ![Quill pipes a program into eyemind. Mind hands Checker the saved proof and Checker reports checked.](../assets/guides/command-line/01-command.svg)
 
@@ -26,7 +26,7 @@ eyemind [OPTION ...] [FILE ...]
 | `--unused` | List the clauses that make no difference to the conclusions. |
 | `--explain` | Explain each LE answer in its own language, from its checked proof. |
 | `--tabling` | Table the calls of LE recursive rules that run backward (`tabled(Name, Arity)`), so a call met again waits for its answers instead of recurring. |
-| `--stream-messages` | Run the rules separately for each RDF message. Node reads the log incrementally from files, stdin or HTTP(S). With an RDF logic profile, eyemind closes the background graph once and specializes the rules to the message shapes. Logical English and ODRL read each message alongside the other inputs. |
+| `--stream-messages` | Run the rules, a SPARQL query or a SPARQL Update separately for each RDF message. Node reads the log incrementally from files, stdin or HTTP(S). With an RDF logic profile, eyemind closes the background graph once and specializes the rules to the message shapes. Logical English and ODRL read each message alongside the other inputs. |
 | `--shacl-in FILE` | With `--stream-messages` and an RDF logic profile, trust the SHACL shapes in `FILE` to describe the messages: the rules are planned and specialized for them before the first message, and a closed shape drops triples of other properties. |
 | `--shacl-out FILE` | With an RDF logic profile, plan only the rules that conclude triples the SHACL shapes in `FILE` describe, or what those rules read, and write only those triples. |
 | `--stats` | Print reasoning statistics as JSON to standard error. |

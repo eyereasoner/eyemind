@@ -1,0 +1,20 @@
+{
+  "@context": {
+    "ex": "http://example.org/deontic#",
+    "obliged": { "@id": "ex:obliged", "@type": "@id" },
+    "prohibited": { "@id": "ex:prohibited", "@type": "@id" },
+    "compensatedBy": { "@id": "ex:compensatedBy", "@type": "@id" },
+    "performed": { "@id": "ex:performed", "@type": "@id" },
+    "notPerformed": { "@id": "ex:notPerformed", "@type": "@id" }
+  },
+  "@graph": [
+    {
+      "@id": "ex:alice",
+      "obliged": "ex:obtain_consent",
+      "prohibited": "ex:share_record",
+      "performed": ["ex:share_record", "ex:notify_dpo"],
+      "notPerformed": ["ex:obtain_consent", "ex:delete_unneeded_copy"]
+    },
+    { "@id": "ex:share_record", "compensatedBy": "ex:notify_dpo" }
+  ]
+}

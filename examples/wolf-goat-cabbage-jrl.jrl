@@ -1,0 +1,153 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld",
+  "@type": "Program",
+  "comment": "A farmer must ferry a wolf, a goat and a cabbage across a river in a boat that holds him and one passenger. Left alone, the wolf eats the goat and the goat eats the cabbage. A state lists which bank, w or e, the farmer, wolf, goat and cabbage are on; all start on the west bank. The program shows that a safe plan of seven crossings exists and that no plan with fewer does, and lists both seven-crossing plans; each starts and ends by taking the goat across. Backward rules search plans of a fixed length, which keeps the search finite though states repeat, and a negation states that every shorter search fails. A port of wolf-goat-cabbage.",
+
+  "statements": [
+    {
+      "@type": "Fact",
+      "comment": "Everyone on the east bank needs no more moves.",
+      "then": { "call": "solution", "args": [{ "list": ["e", "e", "e", "e"] }, { "list": [] }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "A plan from a state is a safe move followed by a plan from the next state.",
+      "and": [
+        { "call": "move", "args": [{ "@id": "var:state" }, { "@id": "var:move" }, { "@id": "var:next" }] },
+        { "call": "safe", "args": [{ "@id": "var:next" }] },
+        { "call": "solution", "args": [{ "@id": "var:next" }, { "@id": "var:rest" }] }
+      ],
+      "then": { "call": "solution", "args": [{ "@id": "var:state" }, { "list": [{ "@id": "var:move" }], "tail": { "@id": "var:rest" } }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "The farmer crosses alone or with one passenger that is on his bank.",
+      "and": [{ "call": "change", "args": [{ "@id": "var:x" }, { "@id": "var:y" }] }],
+      "then": { "call": "move", "args": [
+        { "list": [{ "@id": "var:x" }, { "@id": "var:x" }, { "@id": "var:goat" }, { "@id": "var:cabbage" }] },
+        "wolf",
+        { "list": [{ "@id": "var:y" }, { "@id": "var:y" }, { "@id": "var:goat" }, { "@id": "var:cabbage" }] }
+      ] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [{ "call": "change", "args": [{ "@id": "var:x" }, { "@id": "var:y" }] }],
+      "then": { "call": "move", "args": [
+        { "list": [{ "@id": "var:x" }, { "@id": "var:wolf" }, { "@id": "var:x" }, { "@id": "var:cabbage" }] },
+        "goat",
+        { "list": [{ "@id": "var:y" }, { "@id": "var:wolf" }, { "@id": "var:y" }, { "@id": "var:cabbage" }] }
+      ] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [{ "call": "change", "args": [{ "@id": "var:x" }, { "@id": "var:y" }] }],
+      "then": { "call": "move", "args": [
+        { "list": [{ "@id": "var:x" }, { "@id": "var:wolf" }, { "@id": "var:goat" }, { "@id": "var:x" }] },
+        "cabbage",
+        { "list": [{ "@id": "var:y" }, { "@id": "var:wolf" }, { "@id": "var:goat" }, { "@id": "var:y" }] }
+      ] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [{ "call": "change", "args": [{ "@id": "var:x" }, { "@id": "var:y" }] }],
+      "then": { "call": "move", "args": [
+        { "list": [{ "@id": "var:x" }, { "@id": "var:wolf" }, { "@id": "var:goat" }, { "@id": "var:cabbage" }] },
+        "nothing",
+        { "list": [{ "@id": "var:y" }, { "@id": "var:wolf" }, { "@id": "var:goat" }, { "@id": "var:cabbage" }] }
+      ] }
+    },
+    {
+      "@type": "Fact",
+      "then": [
+        { "call": "change", "args": ["e", "w"] },
+        { "call": "change", "args": ["w", "e"] }
+      ]
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "Safe when the goat is with the farmer, or with neither the wolf nor the cabbage.",
+      "and": [
+        { "call": "one_eq", "args": [{ "@id": "var:farmer" }, { "@id": "var:goat" }, { "@id": "var:wolf" }] },
+        { "call": "one_eq", "args": [{ "@id": "var:farmer" }, { "@id": "var:goat" }, { "@id": "var:cabbage" }] }
+      ],
+      "then": { "call": "safe", "args": [{ "list": [{ "@id": "var:farmer" }, { "@id": "var:wolf" }, { "@id": "var:goat" }, { "@id": "var:cabbage" }] }] }
+    },
+    {
+      "@type": "Fact",
+      "comment": "one_eq(X, Y, Z): X equals Y or Z.",
+      "then": [
+        { "call": "one_eq", "args": [{ "@id": "var:x" }, { "@id": "var:x" }, { "@id": "var:_" }] },
+        { "call": "one_eq", "args": [{ "@id": "var:x" }, { "@id": "var:_" }, { "@id": "var:x" }] }
+      ]
+    },
+    {
+      "@type": "Fact",
+      "comment": "A plan of a given length is a list of that many moves still to be chosen.",
+      "then": { "call": "moves", "args": [0, { "list": [] }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "gt", "args": [{ "@id": "var:n" }, 0] },
+        { "call": "is", "args": [{ "@id": "var:m" }, { "call": "sub", "args": [{ "@id": "var:n" }, 1] }] },
+        { "call": "moves", "args": [{ "@id": "var:m" }, { "@id": "var:rest" }] }
+      ],
+      "then": { "call": "moves", "args": [{ "@id": "var:n" }, { "list": [{ "@id": "var:_" }], "tail": { "@id": "var:rest" } }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "in_range(Low, High, N): N is one of Low, Low + 1, ..., High.",
+      "and": [{ "call": "le", "args": [{ "@id": "var:low" }, { "@id": "var:high" }] }],
+      "then": { "call": "in_range", "args": [{ "@id": "var:low" }, { "@id": "var:high" }, { "@id": "var:low" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "lt", "args": [{ "@id": "var:low" }, { "@id": "var:high" }] },
+        { "call": "is", "args": [{ "@id": "var:next" }, { "call": "add", "args": [{ "@id": "var:low" }, 1] }] },
+        { "call": "in_range", "args": [{ "@id": "var:next" }, { "@id": "var:high" }, { "@id": "var:n" }] }
+      ],
+      "then": { "call": "in_range", "args": [{ "@id": "var:low" }, { "@id": "var:high" }, { "@id": "var:n" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "Some plan of 0 to 6 crossings works.",
+      "and": [
+        { "call": "in_range", "args": [0, 6, { "@id": "var:n" }] },
+        { "call": "moves", "args": [{ "@id": "var:n" }, { "@id": "var:plan" }] },
+        { "call": "solution", "args": [{ "list": ["w", "w", "w", "w"] }, { "@id": "var:plan" }] }
+      ],
+      "then": { "call": "shorter_solution" }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "No shorter plan works, and once stops at the first plan of seven crossings.",
+      "and": [
+        { "call": "not", "args": [{ "call": "shorter_solution" }] },
+        { "call": "moves", "args": [7, { "@id": "var:plan" }] },
+        { "call": "once", "args": [{ "call": "solution", "args": [{ "list": ["w", "w", "w", "w"] }, { "@id": "var:plan" }] }] }
+      ],
+      "then": { "call": "wolf_goat_cabbage_verified", "args": [7] }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "Every plan of seven crossings is a shortest one.",
+      "and": [
+        { "call": "not", "args": [{ "call": "shorter_solution" }] },
+        { "call": "moves", "args": [7, { "@id": "var:plan" }] },
+        { "call": "solution", "args": [{ "list": ["w", "w", "w", "w"] }, { "@id": "var:plan" }] }
+      ],
+      "then": { "call": "shortest_crossing", "args": [{ "@id": "var:plan" }] }
+    },
+    {
+      "@type": "Query",
+      "and": [{ "call": "wolf_goat_cabbage_verified", "args": [7] }],
+      "then": { "call": "wolf_goat_cabbage_verified", "args": [7] }
+    },
+    {
+      "@type": "Query",
+      "and": [{ "call": "shortest_crossing", "args": [{ "@id": "var:plan" }] }],
+      "then": { "call": "shortest_crossing", "args": [{ "@id": "var:plan" }] }
+    }
+  ]
+}

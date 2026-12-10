@@ -63,7 +63,11 @@ export const tests = {
     assert.deepEqual(result.answers, [`rdf(iri('${EX}x'), iri('${EX}q'), 42, 'default_graph')`]);
     assert.ok(checkProof(equivalent.program, result.proof).valid);
     assert.doesNotMatch(compact.text, /jrl_resource|is_ground/);
-    assert.throws(() => run(loadInputs([[text, 'data.jsonld'], data]).program), /eyemind reads no remote documents|cannot read the context/);
+    // As .jsonld the same document is data, its published context supplied
+    // without a host that could retrieve it.
+    const asData = loadInputs([[text, 'data.jsonld'], data]);
+    assert.doesNotMatch(asData.text, /implies/);
+    assert.match(asData.text, new RegExp(`iri\\('${JRL}Program'\\)`));
   },
 
   'JSON-LD Rules reject unsafe heads, misplaced calls and blank nodes, and the retired quad nodes'() {

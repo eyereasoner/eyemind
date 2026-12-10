@@ -1,0 +1,63 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld",
+  "@type": "Program",
+  "comment": "The Collatz sequence: halve an even number, replace an odd number by three times it plus one, and stop at 1. The program lists the whole sequence for every starting value from 1 to 20; 18 and 19 take the longest, 21 values each. That each of them reaches 1 is shown only for these starting values, not for every positive integer. Recursive backward rules build each sequence as a list, with the parity test choosing which rule applies; the relation is tabled, so a sequence that runs into one already found, as 9 runs into 7, reuses its answer. The query is a conjunction of two goals. A port of collatz.",
+
+  "statements": [
+    { "@type": "Tabled", "call": "trajectory", "arity": 2 },
+    {
+      "@type": "Fact",
+      "comment": "trajectory(N, Values): the sequence from N down to 1, both included.",
+      "then": { "call": "trajectory", "args": [1, { "list": [1] }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "An even number is halved.",
+      "and": [
+        { "call": "gt", "args": [{ "@id": "var:n" }, 1] },
+        { "call": "eq", "args": [0, { "call": "mod", "args": [{ "@id": "var:n" }, 2] }] },
+        { "call": "is", "args": [{ "@id": "var:next" }, { "call": "floordiv", "args": [{ "@id": "var:n" }, 2] }] },
+        { "call": "trajectory", "args": [{ "@id": "var:next" }, { "@id": "var:rest" }] }
+      ],
+      "then": { "call": "trajectory", "args": [{ "@id": "var:n" }, { "list": [{ "@id": "var:n" }], "tail": { "@id": "var:rest" } }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "An odd number becomes three times itself plus one.",
+      "and": [
+        { "call": "gt", "args": [{ "@id": "var:n" }, 1] },
+        { "call": "eq", "args": [1, { "call": "mod", "args": [{ "@id": "var:n" }, 2] }] },
+        { "call": "is", "args": [{ "@id": "var:next" }, { "call": "add", "args": [{ "call": "mul", "args": [3, { "@id": "var:n" }] }, 1] }] },
+        { "call": "trajectory", "args": [{ "@id": "var:next" }, { "@id": "var:rest" }] }
+      ],
+      "then": { "call": "trajectory", "args": [{ "@id": "var:n" }, { "list": [{ "@id": "var:n" }], "tail": { "@id": "var:rest" } }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "A range of starting values, enumerated by ordinary clauses.",
+      "and": [{ "call": "le", "args": [{ "@id": "var:low" }, { "@id": "var:high" }] }],
+      "then": { "call": "in_range", "args": [{ "@id": "var:low" }, { "@id": "var:high" }, { "@id": "var:low" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "lt", "args": [{ "@id": "var:low" }, { "@id": "var:high" }] },
+        { "call": "is", "args": [{ "@id": "var:next" }, { "call": "add", "args": [{ "@id": "var:low" }, 1] }] },
+        { "call": "in_range", "args": [{ "@id": "var:next" }, { "@id": "var:high" }, { "@id": "var:n" }] }
+      ],
+      "then": { "call": "in_range", "args": [{ "@id": "var:low" }, { "@id": "var:high" }, { "@id": "var:n" }] }
+    },
+    {
+      "@type": "Query",
+      "comment": "The reported term is the conjunction of the two goals, as a query of two goals reports it.",
+      "and": [
+        { "call": "in_range", "args": [1, 20, { "@id": "var:n" }] },
+        { "call": "trajectory", "args": [{ "@id": "var:n" }, { "@id": "var:values" }] }
+      ],
+      "then": { "call": "and", "args": [
+        { "call": "in_range", "args": [1, 20, { "@id": "var:n" }] },
+        { "call": "trajectory", "args": [{ "@id": "var:n" }, { "@id": "var:values" }] }
+      ] }
+    }
+  ]
+}

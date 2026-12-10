@@ -1,0 +1,74 @@
+{
+  "@context": [
+    "https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld",
+    {
+      "ex": "http://example.org/euclid#",
+      "first": { "@id": "ex:first", "@type": "@id" },
+      "second": { "@id": "ex:second", "@type": "@id" },
+      "numerator": { "@id": "ex:numerator", "@type": "@id" },
+      "denominator": { "@id": "ex:denominator", "@type": "@id" },
+      "gcd": { "@id": "ex:gcd", "@type": "@id" },
+      "lcm": { "@id": "ex:lcm", "@type": "@id" },
+      "lowestNumerator": { "@id": "ex:lowestNumerator", "@type": "@id" },
+      "lowestDenominator": { "@id": "ex:lowestDenominator", "@type": "@id" }
+    }
+  ],
+  "@type": "Program",
+  "comment": "Euclid's algorithm finds the greatest common divisor of two numbers: that of A and 0 is A, and that of A and B is that of B and the remainder of A divided by B. The JSON-LD data names three pairs and four fractions; the rules give 1071 and 462 the divisor 21 and the least common multiple 23562, find 35 and 64 coprime, and reduce 84/126 to 2/3 and 1071/462 to 51/22. A tabled logical relation recurses to its base case with exact integers, and queries attach every result to its pair or fraction as RDF. After Euclid's Elements, Book VII, Propositions 1 and 2. A port of euclid-en-le.",
+
+  "statements": [
+    { "@type": "Tabled", "call": "gcd", "arity": 3 },
+    {
+      "@type": "BackwardRule",
+      "comment": "Book VII, Proposition 2: the greatest common divisor of A and 0 is A...",
+      "and": [{ "call": "gt", "args": [{ "@id": "var:a" }, 0] }],
+      "then": { "call": "gcd", "args": [{ "@id": "var:a" }, 0, { "@id": "var:a" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "...and otherwise that of B and the remainder of A divided by B, which shrinks to 0.",
+      "and": [
+        { "call": "gt", "args": [{ "@id": "var:b" }, 0] },
+        { "call": "is", "args": [{ "@id": "var:r" }, { "call": "mod", "args": [{ "@id": "var:a" }, { "@id": "var:b" }] }] },
+        { "call": "gcd", "args": [{ "@id": "var:b" }, { "@id": "var:r" }, { "@id": "var:g" }] }
+      ],
+      "then": { "call": "gcd", "args": [{ "@id": "var:a" }, { "@id": "var:b" }, { "@id": "var:g" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "The least common multiple reuses the divisor: A times B, divided by it.",
+      "and": [
+        { "call": "gcd", "args": [{ "@id": "var:a" }, { "@id": "var:b" }, { "@id": "var:g" }] },
+        { "call": "is", "args": [{ "@id": "var:m" }, { "call": "floordiv", "args": [{ "call": "mul", "args": [{ "@id": "var:a" }, { "@id": "var:b" }] }, { "@id": "var:g" }] }] }
+      ],
+      "then": { "call": "lcm", "args": [{ "@id": "var:a" }, { "@id": "var:b" }, { "@id": "var:m" }] }
+    },
+    {
+      "@type": "Query",
+      "if": { "@id": "var:pair", "@type": "ex:Pair", "first": "var:a", "second": "var:b" },
+      "and": [
+        { "call": "gcd", "args": [{ "@id": "var:a" }, { "@id": "var:b" }, { "@id": "var:g" }] },
+        { "call": "lcm", "args": [{ "@id": "var:a" }, { "@id": "var:b" }, { "@id": "var:m" }] }
+      ],
+      "then": { "@id": "var:pair", "gcd": "var:g", "lcm": "var:m" }
+    },
+    {
+      "@type": "Query",
+      "comment": "Book VII, Proposition 1: numbers whose only common measure is the unit are prime to one another.",
+      "if": { "@id": "var:pair", "@type": "ex:Pair", "first": "var:a", "second": "var:b" },
+      "and": [{ "call": "gcd", "args": [{ "@id": "var:a" }, { "@id": "var:b" }, 1] }],
+      "then": { "@id": "var:pair", "@type": "ex:CoprimePair" }
+    },
+    {
+      "@type": "Query",
+      "comment": "A fraction in lowest terms divides both of its parts by their greatest common divisor.",
+      "if": { "@id": "var:fraction", "@type": "ex:Fraction", "numerator": "var:n", "denominator": "var:d" },
+      "and": [
+        { "call": "gcd", "args": [{ "@id": "var:n" }, { "@id": "var:d" }, { "@id": "var:g" }] },
+        { "call": "is", "args": [{ "@id": "var:p" }, { "call": "floordiv", "args": [{ "@id": "var:n" }, { "@id": "var:g" }] }] },
+        { "call": "is", "args": [{ "@id": "var:q" }, { "call": "floordiv", "args": [{ "@id": "var:d" }, { "@id": "var:g" }] }] }
+      ],
+      "then": { "@id": "var:fraction", "lowestNumerator": "var:p", "lowestDenominator": "var:q" }
+    }
+  ]
+}

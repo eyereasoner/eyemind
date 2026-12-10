@@ -1,6 +1,6 @@
 # RDF Messages and streaming
 
-*Updated 9 December 2026*
+*Updated 10 December 2026*
 
 ![Three envelopes on a conveyor carry sensor readings of 21, 29 and 22 degrees. A bell rings above the middle one only, and Mind says: each message on its own.](../assets/guides/rdf-messages/01-stream.svg)
 
@@ -63,13 +63,46 @@ messages too: in the
 [sliding-window repair](https://eyereasoner.github.io/eyemind/examples/deck/sliding-window-repair-en-le)
 example, windows of three messages track when facts arrive and expire.
 
+## Every rule language
+
+N3 and Logic Script read the replay above, with its quoted payload graphs.
+The other rule languages read RDF datasets, so for them the same replay is
+a dataset: the envelope triples stay in the default graph, and each
+non-empty payload is a named graph whose name is the payload IRI that
+`eymsg:payloadGraph` links. `eymsg:orderedEnvelopes` is an RDF collection.
+JSON-LD Rules match a payload with a `graph` node, SPARQL queries and
+updates with `GRAPH ?payload`, Prolog with the fourth place of `rdf/4`, and
+Logical English with a three-place RDF binding. A SPARQL RL rule set reads
+one graph, so in its replay each payload links its triples instead, as
+triple terms: `?payload eymsg:payloadTriple <<( ?s ?p ?o )>>`.
+
+```text
+SELECT ?n ?s ?o WHERE {
+  ?envelope eymsg:offset ?n ; eymsg:payloadGraph ?payload .
+  GRAPH ?payload { ?s ex:link ?o }
+}
+```
+
+Every one of these runs has a checked proof, as the N3 replay has; a SPARQL
+Update writes its dataset. A dataset cannot nest graphs, so a message with
+named graphs of its own replays only for N3 and Logic Script; stream it
+otherwise. The RDF logic profiles and ODRL reason over one graph and read a
+log only with `--stream-messages`.
+[One message log, every rule language](message-languages.md) ·
+[Alerts in JSON-LD Rules](https://eyereasoner.github.io/eyemind/examples/deck/message-alerts-jrl) ·
+[in SPARQL](https://eyereasoner.github.io/eyemind/examples/deck/message-alerts-rq) ·
+[in SPARQL RL](https://eyereasoner.github.io/eyemind/examples/deck/message-alerts-srl)
+
 ## One message at a time
 
 `--stream-messages` runs the rules once per message instead, and nothing
 carries over from one message to the next: the cooler third reading does not
 inherit the alarm of the second. eyemind reads files, standard input and
 HTTP(S) incrementally, so a message is answered as soon as it is complete,
-however long the stream runs. Streamed messages have no proofs.
+however long the stream runs. Streamed messages have no proofs. Every input
+language streams: N3 and Logic Script read each message in the replay
+vocabulary, and the others read its triples as data, so a SPARQL query
+answers and a SPARQL Update writes a dataset once per message.
 
 ```sh
 eyemind --stream-messages alerts.n3 readings.nt                     # one answer per message

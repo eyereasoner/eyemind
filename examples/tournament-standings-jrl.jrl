@@ -1,0 +1,125 @@
+{
+  "@context": [
+    "https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld",
+    {
+      "ex": "http://example.org/league#",
+      "team": { "@id": "ex:team", "@type": "@id" },
+      "home": { "@id": "ex:home", "@type": "@id" },
+      "away": { "@id": "ex:away", "@type": "@id" },
+      "homeGoals": { "@id": "ex:homeGoals", "@type": "@id" },
+      "awayGoals": { "@id": "ex:awayGoals", "@type": "@id" },
+      "played": { "@id": "ex:played", "@type": "@id" },
+      "points": { "@id": "ex:points", "@type": "@id" },
+      "goalDifference": { "@id": "ex:goalDifference", "@type": "@id" },
+      "position": { "@id": "ex:position", "@type": "@id" },
+      "leader": { "@id": "ex:leader", "@type": "@id" }
+    }
+  ],
+  "@type": "Program",
+  "comment": "Four clubs play a round-robin cup, each meeting each other once, and the six results are JSON-LD data. A win earns three points, a draw one and a loss none, and clubs level on points are separated by goal difference. Station Rovers and Harbour FC both take 7 points, and Station Rovers lead on a goal difference of 3 against 2; Mill United are third with 3 points and Castle Athletic last with none. Collections over each club's matches keep one value per match, so two wins count twice, and rdf_count and rdf_sum total them; a club's position counts the clubs ahead of it, and the leader is the club no other is ahead of.",
+
+  "statements": [
+    {
+      "@type": "BackwardRule",
+      "comment": "A club's result in a match: its own goals and those against it, at home...",
+      "if": { "@id": "var:match", "home": "var:club", "homeGoals": "var:for", "awayGoals": "var:against" },
+      "then": { "call": "result", "args": [{ "@id": "var:match" }, { "@id": "var:club" }, { "@id": "var:for" }, { "@id": "var:against" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "...and away.",
+      "if": { "@id": "var:match", "away": "var:club", "homeGoals": "var:against", "awayGoals": "var:for" },
+      "then": { "call": "result", "args": [{ "@id": "var:match" }, { "@id": "var:club" }, { "@id": "var:for" }, { "@id": "var:against" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "Three points for a win, one for a draw and none for a loss.",
+      "and": [{ "call": "gt", "args": [{ "@id": "var:for" }, { "@id": "var:against" }] }],
+      "then": { "call": "match_points", "args": [{ "@id": "var:for" }, { "@id": "var:against" }, 3] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [{ "call": "eq", "args": [{ "@id": "var:for" }, { "@id": "var:against" }] }],
+      "then": { "call": "match_points", "args": [{ "@id": "var:for" }, { "@id": "var:against" }, 1] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [{ "call": "lt", "args": [{ "@id": "var:for" }, { "@id": "var:against" }] }],
+      "then": { "call": "match_points", "args": [{ "@id": "var:for" }, { "@id": "var:against" }, 0] }
+    },
+    {
+      "@type": "Rule",
+      "comment": "A club's record: findall_sorted keeps one value per match, so equal values from different matches all count.",
+      "if": { "@id": "var:league", "team": "var:club" },
+      "and": [
+        { "call": "findall_sorted", "args": [
+          { "@id": "var:earned" },
+          { "list": [
+            { "call": "result", "args": [{ "@id": "var:_1" }, { "@id": "var:club" }, { "@id": "var:for" }, { "@id": "var:against" }] },
+            { "call": "match_points", "args": [{ "@id": "var:for" }, { "@id": "var:against" }, { "@id": "var:earned" }] }
+          ] },
+          { "@id": "var:earnings" }
+        ] },
+        { "call": "findall_sorted", "args": [
+          { "@id": "var:margin" },
+          { "list": [
+            { "call": "result", "args": [{ "@id": "var:_2" }, { "@id": "var:club" }, { "@id": "var:scored" }, { "@id": "var:conceded" }] },
+            { "call": "is", "args": [{ "@id": "var:margin" }, { "call": "sub", "args": [{ "@id": "var:scored" }, { "@id": "var:conceded" }] }] }
+          ] },
+          { "@id": "var:margins" }
+        ] },
+        { "call": "rdf_count", "args": [{ "@id": "var:earnings" }, { "@id": "var:games" }] },
+        { "call": "rdf_sum", "args": [{ "@id": "var:earnings" }, { "@id": "var:total" }] },
+        { "call": "rdf_sum", "args": [{ "@id": "var:margins" }, { "@id": "var:difference" }] }
+      ],
+      "then": { "@id": "var:club", "played": "var:games", "points": "var:total", "goalDifference": "var:difference" }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "One club is ahead of another with more points...",
+      "if": [
+        { "@id": "var:other", "points": "var:more" },
+        { "@id": "var:club", "points": "var:fewer" }
+      ],
+      "and": [{ "call": "gt", "args": [{ "@id": "var:more" }, { "@id": "var:fewer" }] }],
+      "then": { "call": "ahead", "args": [{ "@id": "var:other" }, { "@id": "var:club" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "...or with as many points and a better goal difference.",
+      "if": [
+        { "@id": "var:other", "points": "var:level", "goalDifference": "var:better" },
+        { "@id": "var:club", "points": "var:level", "goalDifference": "var:worse" }
+      ],
+      "and": [{ "call": "gt", "args": [{ "@id": "var:better" }, { "@id": "var:worse" }] }],
+      "then": { "call": "ahead", "args": [{ "@id": "var:other" }, { "@id": "var:club" }] }
+    },
+    {
+      "@type": "Query",
+      "if": { "@id": "var:club", "played": "var:games", "points": "var:total", "goalDifference": "var:difference" },
+      "then": { "@id": "var:club", "played": "var:games", "points": "var:total", "goalDifference": "var:difference" }
+    },
+    {
+      "@type": "Query",
+      "comment": "A club's position is one more than the number of clubs ahead of it.",
+      "if": { "@id": "var:club", "points": "var:_" },
+      "and": [
+        { "call": "findall_sorted", "args": [
+          { "@id": "var:other" },
+          { "call": "ahead", "args": [{ "@id": "var:other" }, { "@id": "var:club" }] },
+          { "@id": "var:others" }
+        ] },
+        { "call": "rdf_count", "args": [{ "@id": "var:others" }, { "@id": "var:count" }] },
+        { "call": "is", "args": [{ "@id": "var:place" }, { "call": "add", "args": [{ "@id": "var:count" }, 1] }] }
+      ],
+      "then": { "@id": "var:club", "position": "var:place" }
+    },
+    {
+      "@type": "Query",
+      "comment": "The leader is a club of the league that no club is ahead of.",
+      "if": { "@id": "var:league", "@type": "ex:League", "team": "var:club" },
+      "and": [{ "call": "not", "args": [{ "call": "ahead", "args": [{ "@id": "var:_" }, { "@id": "var:club" }] }] }],
+      "then": { "@id": "var:league", "leader": "var:club" }
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "@context": {
+    "ex": "http://example.org/bom#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "component": { "@id": "ex:component" },
+    "item": { "@id": "ex:item", "@type": "@id" },
+    "quantity": { "@id": "ex:quantity" },
+    "unitCost": { "@id": "ex:unitCost", "@type": "xsd:decimal" }
+  },
+  "@graph": [
+    {
+      "@id": "ex:bicycle",
+      "@type": ["ex:Product", "ex:Assembly"],
+      "component": [
+        { "item": "ex:frame-assembly", "quantity": 1 },
+        { "item": "ex:wheel-assembly", "quantity": 2 },
+        { "item": "ex:drivetrain", "quantity": 1 },
+        { "item": "ex:saddle", "quantity": 1 }
+      ]
+    },
+    {
+      "@id": "ex:frame-assembly",
+      "@type": "ex:Assembly",
+      "component": [
+        { "item": "ex:frame", "quantity": 1 },
+        { "item": "ex:fork", "quantity": 1 },
+        { "item": "ex:headset", "quantity": 1 },
+        { "item": "ex:bolt", "quantity": 4 }
+      ]
+    },
+    {
+      "@id": "ex:wheel-assembly",
+      "@type": "ex:Assembly",
+      "component": [
+        { "item": "ex:rim", "quantity": 1 },
+        { "item": "ex:hub", "quantity": 1 },
+        { "item": "ex:spoke", "quantity": 32 },
+        { "item": "ex:tire", "quantity": 1 },
+        { "item": "ex:tube", "quantity": 1 }
+      ]
+    },
+    {
+      "@id": "ex:drivetrain",
+      "@type": "ex:Assembly",
+      "component": [
+        { "item": "ex:crankset", "quantity": 1 },
+        { "item": "ex:chain", "quantity": 1 },
+        { "item": "ex:pedal", "quantity": 2 }
+      ]
+    },
+    {
+      "@id": "ex:crankset",
+      "@type": "ex:Assembly",
+      "component": [
+        { "item": "ex:crank-arm", "quantity": 2 },
+        { "item": "ex:chainring", "quantity": 1 },
+        { "item": "ex:bolt", "quantity": 5 }
+      ]
+    },
+    { "@id": "ex:frame", "@type": "ex:PurchasedPart", "unitCost": "189.00" },
+    { "@id": "ex:fork", "@type": "ex:PurchasedPart", "unitCost": "64.50" },
+    { "@id": "ex:headset", "@type": "ex:PurchasedPart", "unitCost": "18.75" },
+    { "@id": "ex:bolt", "@type": "ex:PurchasedPart", "unitCost": "0.35" },
+    { "@id": "ex:rim", "@type": "ex:PurchasedPart", "unitCost": "24.90" },
+    { "@id": "ex:hub", "@type": "ex:PurchasedPart", "unitCost": "31.20" },
+    { "@id": "ex:spoke", "@type": "ex:PurchasedPart", "unitCost": "0.45" },
+    { "@id": "ex:tire", "@type": "ex:PurchasedPart", "unitCost": "27.99" },
+    { "@id": "ex:tube", "@type": "ex:PurchasedPart", "unitCost": "6.49" },
+    { "@id": "ex:chain", "@type": "ex:PurchasedPart", "unitCost": "21.95" },
+    { "@id": "ex:pedal", "@type": "ex:PurchasedPart", "unitCost": "12.40" },
+    { "@id": "ex:crank-arm", "@type": "ex:PurchasedPart", "unitCost": "17.80" },
+    { "@id": "ex:chainring", "@type": "ex:PurchasedPart", "unitCost": "22.60" },
+    { "@id": "ex:saddle", "@type": "ex:PurchasedPart", "unitCost": "34.99" }
+  ]
+}

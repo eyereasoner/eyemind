@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld",
+    {
+      "ex": "http://example.org/invoice#",
+      "line": { "@id": "ex:line" },
+      "amount": { "@id": "ex:amount", "@type": "@id" },
+      "total": { "@id": "ex:total", "@type": "@id" }
+    }
+  ],
+  "@type": "Program",
+  "comment": "Two invoices list their lines as blank nodes with amounts. A collection over a graph pattern gathers every line amount of an invoice and rdf_sum adds them exactly: inv1 totals 245 and inv2 25. An RDF order test then classifies inv1, above 200, as a large invoice. Each line is a blank node of the pattern, so two lines with equal amounts would both count. A port of invoice-totals-n3.",
+
+  "statements": [
+    {
+      "@type": "Rule",
+      "comment": "Collect all line amounts of the invoice before summing them; the blank line node keeps one amount per line. The sorted collection depends only on which amounts there are and how often, not on the order rules published them.",
+      "if": { "@id": "var:invoice", "line": {} },
+      "and": [
+        { "call": "findall_sorted", "args": [
+          { "@id": "var:amount" },
+          { "@graph": { "@id": "var:invoice", "line": { "amount": "var:amount" } } },
+          { "@id": "var:amounts" }
+        ] },
+        { "call": "rdf_sum", "args": [{ "@id": "var:amounts" }, { "@id": "var:total" }] }
+      ],
+      "then": { "@id": "var:invoice", "total": "var:total" }
+    },
+    {
+      "@type": "Rule",
+      "comment": "A total above 200 makes a large invoice.",
+      "if": { "@id": "var:invoice", "total": "var:total" },
+      "and": [{ "call": "rdf_order", "args": [{ "@id": "var:total" }, 200, ">"] }],
+      "then": { "@id": "var:invoice", "@type": "ex:LargeInvoice" }
+    }
+  ]
+}

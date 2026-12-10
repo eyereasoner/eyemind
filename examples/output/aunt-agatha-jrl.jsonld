@@ -1,0 +1,45 @@
+[
+  {
+    "@id": "_:answer1",
+    "@type": [
+      "https://eyereasoner.github.io/eyemind/jsonld-rules#Answer"
+    ],
+    "https://eyereasoner.github.io/eyemind/jsonld-rules#term": [
+      {
+        "@value": "witness(iri('http://example.org/dreadbury#agatha'), world(richer('no', 'yes', 'yes'), hates('yes', 'no', 'yes', 'yes', 'no', 'yes', 'no', 'yes', 'no')))"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/dreadbury#agatha",
+    "http://example.org/dreadbury#models": [
+      {
+        "@value": "4",
+        "@type": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+    ],
+    "http://example.org/dreadbury#killed": [
+      {
+        "@id": "http://example.org/dreadbury#agatha"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/dreadbury#butler",
+    "http://example.org/dreadbury#models": [
+      {
+        "@value": "0",
+        "@type": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/dreadbury#charles",
+    "http://example.org/dreadbury#models": [
+      {
+        "@value": "0",
+        "@type": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+    ]
+  }
+]

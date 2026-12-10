@@ -1,0 +1,73 @@
+{
+  "@context": [
+    "https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld",
+    {
+      "ex": "http://example.org/curriculum#",
+      "requires": { "@id": "ex:requires", "@type": "@id" },
+      "needs": { "@id": "ex:needs", "@type": "@id" },
+      "passed": { "@id": "ex:passed", "@type": "@id" },
+      "goal": { "@id": "ex:goal", "@type": "@id" },
+      "mayTake": { "@id": "ex:mayTake", "@type": "@id" },
+      "stillNeeds": { "@id": "ex:stillNeeds", "@type": "@id" },
+      "coursesLeft": { "@id": "ex:coursesLeft", "@type": "@id" }
+    }
+  ],
+  "@type": "Program",
+  "comment": "A small computer science curriculum in JSON-LD lists thirteen courses with their direct prerequisites, and two students with the courses they passed. Rules close the prerequisites transitively, then find the courses each student may take next: not yet passed, with no prerequisite left unpassed, a negation over a graph pattern nested in another. Sam may take algorithms, databases, theory of computation, linear algebra and probability, and still needs three courses before machine learning, his goal; Ada may take discrete mathematics and calculus. The catalog makes the research seminar and the thesis proposal require each other: instead of halting on a contradiction, a query reports both as a prerequisite cycle, and no student is ever offered them.",
+
+  "statements": [
+    {
+      "@type": "Rule",
+      "comment": "A course needs its direct prerequisites, and everything they need in turn.",
+      "if": { "@id": "var:course", "requires": "var:before" },
+      "then": { "@id": "var:course", "needs": "var:before" }
+    },
+    {
+      "@type": "Rule",
+      "if": { "@id": "var:course", "requires": { "@id": "var:before", "needs": "var:earlier" } },
+      "then": { "@id": "var:course", "needs": "var:earlier" }
+    },
+    {
+      "@type": "Query",
+      "comment": "A student may take a course not yet passed when no direct prerequisite of it is unpassed; var:_1 is shared by the two nested negations and anonymous to the outer one.",
+      "if": [{ "@id": "var:student", "@type": "ex:Student" }, { "@id": "var:course", "@type": "ex:Course" }],
+      "and": [
+        { "call": "not", "args": [{ "@graph": { "@id": "var:student", "passed": "var:course" } }] },
+        { "call": "not", "args": [{ "list": [
+          { "@graph": { "@id": "var:course", "requires": "var:_1" } },
+          { "call": "not", "args": [{ "@graph": { "@id": "var:student", "passed": "var:_1" } }] }
+        ] }] }
+      ],
+      "then": { "@id": "var:student", "mayTake": "var:course" }
+    },
+    {
+      "@type": "Query",
+      "comment": "The courses between a student and the goal: everything the goal needs that is not yet passed, and how many there are.",
+      "if": { "@id": "var:student", "goal": { "@id": "var:target", "needs": "var:course" } },
+      "and": [{ "call": "not", "args": [{ "@graph": { "@id": "var:student", "passed": "var:course" } }] }],
+      "then": { "@id": "var:student", "stillNeeds": "var:course" }
+    },
+    {
+      "@type": "Query",
+      "if": { "@id": "var:student", "goal": "var:target" },
+      "and": [
+        { "call": "findall_sorted", "args": [
+          { "@id": "var:course" },
+          { "list": [
+            { "@graph": { "@id": "var:target", "needs": "var:course" } },
+            { "call": "not", "args": [{ "@graph": { "@id": "var:student", "passed": "var:course" } }] }
+          ] },
+          { "@id": "var:left" }
+        ] },
+        { "call": "rdf_count", "args": [{ "@id": "var:left" }, { "@id": "var:count" }] }
+      ],
+      "then": { "@id": "var:student", "coursesLeft": "var:count" }
+    },
+    {
+      "@type": "Query",
+      "comment": "A course that needs itself lies on a prerequisite cycle: a report about the catalog, not a contradiction that halts the run.",
+      "if": { "@id": "var:course", "needs": "var:course" },
+      "then": { "@id": "var:course", "@type": "ex:PrerequisiteCycle" }
+    }
+  ]
+}

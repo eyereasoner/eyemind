@@ -1,0 +1,46 @@
+[
+  {
+    "@id": "_:answer1",
+    "@type": [
+      "https://eyereasoner.github.io/eyemind/jsonld-rules#Answer"
+    ],
+    "https://eyereasoner.github.io/eyemind/jsonld-rules#term": [
+      {
+        "@value": "plan([go('loc3'), push('loc1'), 'climb_on', 'grab'])"
+      }
+    ]
+  },
+  {
+    "@id": "_:answer2",
+    "@type": [
+      "https://eyereasoner.github.io/eyemind/jsonld-rules#Answer"
+    ],
+    "https://eyereasoner.github.io/eyemind/jsonld-rules#term": [
+      {
+        "@value": "plan([go('loc1'), go('loc3'), push('loc1'), 'climb_on', 'grab'])"
+      }
+    ]
+  },
+  {
+    "@id": "_:answer3",
+    "@type": [
+      "https://eyereasoner.github.io/eyemind/jsonld-rules#Answer"
+    ],
+    "https://eyereasoner.github.io/eyemind/jsonld-rules#term": [
+      {
+        "@value": "plan([go('loc3'), push('loc1'), 'climb_on', 'grab', 'climb_off'])"
+      }
+    ]
+  },
+  {
+    "@id": "_:answer4",
+    "@type": [
+      "https://eyereasoner.github.io/eyemind/jsonld-rules#Answer"
+    ],
+    "https://eyereasoner.github.io/eyemind/jsonld-rules#term": [
+      {
+        "@value": "plan([go('loc3'), push('loc2'), push('loc1'), 'climb_on', 'grab'])"
+      }
+    ]
+  }
+]

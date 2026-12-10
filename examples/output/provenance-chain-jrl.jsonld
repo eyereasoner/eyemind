@@ -1,0 +1,50 @@
+[
+  {
+    "@id": "http://example.org/city-data#asthma-risk-map",
+    "http://example.org/city-data#dependsOnRestricted": [
+      {
+        "@id": "http://example.org/city-data#hospital-admissions"
+      }
+    ],
+    "http://example.org/city-data#inheritsLicence": [
+      {
+        "@id": "http://example.org/city-data#restricted-health-licence"
+      }
+    ],
+    "http://example.org/city-data#responsibleAgent": [
+      {
+        "@id": "http://example.org/city-data#open-data-team"
+      },
+      {
+        "@id": "http://example.org/city-data#ben"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/city-data#monthly-air-report",
+    "@type": [
+      "http://example.org/city-data#ClearForRelease"
+    ]
+  },
+  {
+    "@id": "http://example.org/city-data#risk-dashboard",
+    "http://example.org/city-data#dependsOnRestricted": [
+      {
+        "@id": "http://example.org/city-data#hospital-admissions"
+      }
+    ],
+    "http://example.org/city-data#inheritsLicence": [
+      {
+        "@id": "http://example.org/city-data#restricted-health-licence"
+      }
+    ],
+    "http://example.org/city-data#responsibleAgent": [
+      {
+        "@id": "http://example.org/city-data#press-office"
+      },
+      {
+        "@id": "http://example.org/city-data#cleo"
+      }
+    ]
+  }
+]

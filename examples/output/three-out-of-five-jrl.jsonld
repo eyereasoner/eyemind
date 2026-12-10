@@ -1,0 +1,44 @@
+[
+  {
+    "@id": "http://example.org/review#complete_submission",
+    "http://example.org/review#score": [
+      {
+        "@value": "5",
+        "@type": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+    ],
+    "@type": [
+      "http://example.org/review#Qualified"
+    ]
+  },
+  {
+    "@id": "http://example.org/review#empty_submission",
+    "http://example.org/review#score": [
+      {
+        "@value": "0",
+        "@type": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/review#near_miss",
+    "http://example.org/review#score": [
+      {
+        "@value": "2",
+        "@type": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/review#sample",
+    "http://example.org/review#score": [
+      {
+        "@value": "3",
+        "@type": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+    ],
+    "@type": [
+      "http://example.org/review#Qualified"
+    ]
+  }
+]

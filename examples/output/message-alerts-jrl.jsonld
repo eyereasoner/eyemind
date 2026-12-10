@@ -1,0 +1,21 @@
+[
+  {
+    "@id": "urn:eyemind:message-log:message-alerts-jrl.nt#message2",
+    "https://example.org/alerts#alert": [
+      {
+        "@id": "https://example.org/alerts#overheat"
+      }
+    ],
+    "https://example.org/alerts#sensor": [
+      {
+        "@id": "https://example.org/alerts#sensorA"
+      }
+    ],
+    "https://example.org/alerts#temperature": [
+      {
+        "@value": "29",
+        "@type": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+    ]
+  }
+]

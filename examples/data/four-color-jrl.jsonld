@@ -1,0 +1,48 @@
+{
+  "@context": {
+    "ex": "http://example.org/map#",
+    "countries": { "@id": "ex:countries", "@type": "@id", "@container": "@list" },
+    "palette": { "@id": "ex:palette", "@type": "@id", "@container": "@list" },
+    "neighbour": { "@id": "ex:neighbour", "@type": "@id" }
+  },
+  "@graph": [
+    {
+      "@id": "ex:mapEU",
+      "countries": [
+        "ex:Belgium", "ex:Netherlands", "ex:Luxemburg", "ex:France", "ex:Germany", "ex:Italy",
+        "ex:Denmark", "ex:Ireland", "ex:Greece", "ex:Spain", "ex:Portugal", "ex:Austria",
+        "ex:Sweden", "ex:Finland", "ex:Cyprus", "ex:Malta", "ex:Poland", "ex:Hungary",
+        "ex:Czech_Republic", "ex:Slovakia", "ex:Slovenia", "ex:Estonia", "ex:Latvia", "ex:Lithuania",
+        "ex:Bulgaria", "ex:Romania", "ex:Croatia"
+      ],
+      "palette": ["ex:red", "ex:green", "ex:blue", "ex:yellow"]
+    },
+    { "@id": "ex:Belgium", "neighbour": ["ex:France", "ex:Netherlands", "ex:Luxemburg", "ex:Germany"] },
+    { "@id": "ex:Netherlands", "neighbour": ["ex:Belgium", "ex:Germany"] },
+    { "@id": "ex:Luxemburg", "neighbour": ["ex:Belgium", "ex:France", "ex:Germany"] },
+    { "@id": "ex:France", "neighbour": ["ex:Spain", "ex:Belgium", "ex:Luxemburg", "ex:Germany", "ex:Italy"] },
+    { "@id": "ex:Germany", "neighbour": ["ex:Netherlands", "ex:Belgium", "ex:Luxemburg", "ex:Denmark", "ex:France", "ex:Austria", "ex:Poland", "ex:Czech_Republic"] },
+    { "@id": "ex:Italy", "neighbour": ["ex:France", "ex:Austria", "ex:Slovenia"] },
+    { "@id": "ex:Denmark", "neighbour": ["ex:Germany"] },
+    { "@id": "ex:Ireland" },
+    { "@id": "ex:Greece", "neighbour": ["ex:Bulgaria"] },
+    { "@id": "ex:Spain", "neighbour": ["ex:France", "ex:Portugal"] },
+    { "@id": "ex:Portugal", "neighbour": ["ex:Spain"] },
+    { "@id": "ex:Austria", "neighbour": ["ex:Czech_Republic", "ex:Germany", "ex:Hungary", "ex:Italy", "ex:Slovenia", "ex:Slovakia"] },
+    { "@id": "ex:Sweden", "neighbour": ["ex:Finland"] },
+    { "@id": "ex:Finland", "neighbour": ["ex:Sweden"] },
+    { "@id": "ex:Cyprus" },
+    { "@id": "ex:Malta" },
+    { "@id": "ex:Poland", "neighbour": ["ex:Germany", "ex:Czech_Republic", "ex:Slovakia", "ex:Lithuania"] },
+    { "@id": "ex:Hungary", "neighbour": ["ex:Austria", "ex:Slovakia", "ex:Romania", "ex:Croatia", "ex:Slovenia"] },
+    { "@id": "ex:Czech_Republic", "neighbour": ["ex:Germany", "ex:Poland", "ex:Slovakia", "ex:Austria"] },
+    { "@id": "ex:Slovakia", "neighbour": ["ex:Czech_Republic", "ex:Poland", "ex:Hungary", "ex:Austria"] },
+    { "@id": "ex:Slovenia", "neighbour": ["ex:Austria", "ex:Italy", "ex:Hungary", "ex:Croatia"] },
+    { "@id": "ex:Estonia", "neighbour": ["ex:Latvia"] },
+    { "@id": "ex:Latvia", "neighbour": ["ex:Estonia", "ex:Lithuania"] },
+    { "@id": "ex:Lithuania", "neighbour": ["ex:Latvia", "ex:Poland"] },
+    { "@id": "ex:Bulgaria", "neighbour": ["ex:Romania", "ex:Greece"] },
+    { "@id": "ex:Romania", "neighbour": ["ex:Hungary", "ex:Bulgaria"] },
+    { "@id": "ex:Croatia", "neighbour": ["ex:Slovenia", "ex:Hungary"] }
+  ]
+}

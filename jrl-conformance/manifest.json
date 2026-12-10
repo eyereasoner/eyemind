@@ -33,5 +33,30 @@
     "file": "07-rejected.js",
     "spec": "JRL-SPEC.2.2, JRL-SPEC.3.2, JRL-SPEC.3.3, JRL-SPEC.3.1, JRL-SPEC.3.5, JRL-SPEC.4.3, JRL-SPEC.3.4",
     "topic": "Rejected documents, statements, names, variables and patterns"
+  },
+  {
+    "file": "08-documents.js",
+    "spec": "JRL-SPEC.1, JRL-SPEC.2.2, JRL-SPEC.3.2, JRL-SPEC.2, JRL-SPEC.2.1, JRL-SPEC.5, JRL-SPEC.4.1, JRL-SPEC.3.5",
+    "topic": "Expanded documents, contexts, annotations, statement order and several inputs"
+  },
+  {
+    "file": "09-patterns.js",
+    "spec": "JRL-SPEC.3.1, JRL-SPEC.3.2, JRL-SPEC.2.1, JRL-SPEC.3.3, JRL-SPEC.3.4, JRL-SPEC.4.1",
+    "topic": "Nested patterns, @reverse, @list, typed and tagged literals, blank nodes and named graphs"
+  },
+  {
+    "file": "10-evaluation.js",
+    "spec": "JRL-SPEC.4.1, JRL-SPEC.7, JRL-SPEC.3.2, JRL-SPEC.2.2, JRL-SPEC.4.2",
+    "topic": "Forward rounds, stratified negation, eligibility, witnesses, restricted and backward rules, queries, contradictions and conclusions"
+  },
+  {
+    "file": "11-functions.js",
+    "spec": "JRL-SPEC.4.3, JRL-SPEC.4.2, JRL-SPEC.3.4",
+    "topic": "RDF function types and errors, collections, controls and LS primitives"
+  },
+  {
+    "file": "12-rejected.js",
+    "spec": "JRL-SPEC.2.1, JRL-SPEC.2.2, JRL-SPEC.3.2, JRL-SPEC.3.4, JRL-SPEC.3.5, JRL-SPEC.3.3, JRL-SPEC.2",
+    "topic": "Rejected contexts, lists, statements, fields, names, terms and nested graphs"
   }
 ]

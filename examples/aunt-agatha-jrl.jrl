@@ -1,0 +1,171 @@
+{
+  "@context": [
+    "https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld",
+    {
+      "ex": "http://example.org/dreadbury#",
+      "resident": { "@id": "ex:resident", "@type": "@id" },
+      "models": { "@id": "ex:models" },
+      "killed": { "@id": "ex:killed", "@type": "@id" }
+    }
+  ],
+  "@type": "Program",
+  "comment": "Who killed Aunt Agatha? Someone who lives in Dreadbury Mansion killed her; Agatha, the butler and Charles, the residents in the JSON-LD data, are the only ones living there; a killer hates the victim and is never richer; Charles hates no one Agatha hates; Agatha hates everyone except the butler; the butler hates everyone not richer than Agatha and everyone Agatha hates; no one hates everyone; Agatha is not the butler. A model answers yes or no to each of the nine questions of who hates whom and the three of who is richer than Agatha. A backward rule finds every model, findall and rdf_count count them per suspect, and since all four models make Agatha the killer, her killing herself is entailed, not merely possible; one model is shown in full as a witness. This is Pelletier's problem 55, puzzle PUZ001 in TPTP. A port of aunt-agatha.",
+
+  "statements": [
+    {
+      "@type": "BackwardRule",
+      "comment": "A model: twelve yes/no answers, nine for who hates whom (aa: does Agatha hate Agatha, ab: Agatha the butler, ...) and three for who is richer than Agatha, that satisfy every clue with the killer a resident of Dreadbury Mansion (clues 1 and 2). Clue 9 needs no goal: two different IRIs never match.",
+      "if": { "@id": "ex:dreadbury", "resident": "var:killer" },
+      "and": [
+        { "call": "unify", "args": [{ "@id": "var:richer" }, { "call": "richer", "args": [{ "@id": "var:ra" }, { "@id": "var:rb" }, { "@id": "var:rc" }] }] },
+        { "call": "unify", "args": [{ "@id": "var:hates" }, { "call": "hates", "args": [{ "@id": "var:aa" }, { "@id": "var:ab" }, { "@id": "var:ac" }, { "@id": "var:ba" }, { "@id": "var:bb" }, { "@id": "var:bc" }, { "@id": "var:ca" }, { "@id": "var:cb" }, { "@id": "var:cc" }] }] },
+        { "call": "hates", "args": [{ "@id": "var:hates" }, { "@id": "var:killer" }, { "@id": "ex:agatha" }, "yes"] },
+        { "call": "richer", "args": [{ "@id": "var:richer" }, { "@id": "var:killer" }, "no"] },
+        { "call": "if_then_not", "args": [{ "@id": "var:aa" }, { "@id": "var:ca" }] },
+        { "call": "if_then_not", "args": [{ "@id": "var:ab" }, { "@id": "var:cb" }] },
+        { "call": "if_then_not", "args": [{ "@id": "var:ac" }, { "@id": "var:cc" }] },
+        { "call": "unify", "args": [{ "@id": "var:aa" }, "yes"] },
+        { "call": "unify", "args": [{ "@id": "var:ac" }, "yes"] },
+        { "call": "unless", "args": [{ "@id": "var:ra" }, { "@id": "var:ba" }] },
+        { "call": "unless", "args": [{ "@id": "var:rb" }, { "@id": "var:bb" }] },
+        { "call": "unless", "args": [{ "@id": "var:rc" }, { "@id": "var:bc" }] },
+        { "call": "if_then", "args": [{ "@id": "var:aa" }, { "@id": "var:ba" }] },
+        { "call": "if_then", "args": [{ "@id": "var:ab" }, { "@id": "var:bb" }] },
+        { "call": "if_then", "args": [{ "@id": "var:ac" }, { "@id": "var:bc" }] },
+        { "call": "label", "args": [{ "list": [{ "@id": "var:ra" }, { "@id": "var:rb" }, { "@id": "var:rc" }, { "@id": "var:aa" }, { "@id": "var:ab" }, { "@id": "var:ac" }, { "@id": "var:ba" }, { "@id": "var:bb" }, { "@id": "var:bc" }, { "@id": "var:ca" }, { "@id": "var:cb" }, { "@id": "var:cc" }] }] },
+        { "call": "some_no", "args": [{ "@id": "var:aa" }, { "@id": "var:ab" }, { "@id": "var:ac" }] },
+        { "call": "some_no", "args": [{ "@id": "var:ba" }, { "@id": "var:bb" }, { "@id": "var:bc" }] },
+        { "call": "some_no", "args": [{ "@id": "var:ca" }, { "@id": "var:cb" }, { "@id": "var:cc" }] }
+      ],
+      "then": { "call": "model", "args": [{ "@id": "var:killer" }, { "call": "world", "args": [{ "@id": "var:richer" }, { "@id": "var:hates" }] }] }
+    },
+    {
+      "@type": "Fact",
+      "comment": "hates(Hates, X, Y, V): V answers whether X hates Y. Each fact is a statement of its own, since a variable is shared within a statement.",
+      "then": { "call": "hates", "args": [{ "call": "hates", "args": [{ "@id": "var:v" }, { "@id": "var:_" }, { "@id": "var:_" }, { "@id": "var:_" }, { "@id": "var:_" }, { "@id": "var:_" }, { "@id": "var:_" }, { "@id": "var:_" }, { "@id": "var:_" }] }, { "@id": "ex:agatha" }, { "@id": "ex:agatha" }, { "@id": "var:v" }] }
+    },
+    {
+      "@type": "Fact",
+      "then": { "call": "hates", "args": [{ "call": "hates", "args": [{ "@id": "var:_" }, { "@id": "var:v" }, { "@id": "var:_" }, { "@id": "var:_" }, { "@id": "var:_" }, { "@id": "var:_" }, { "@id": "var:_" }, { "@id": "var:_" }, { "@id": "var:_" }] }, { "@id": "ex:agatha" }, { "@id": "ex:butler" }, { "@id": "var:v" }] }
+    },
+    {
+      "@type": "Fact",
+      "then": { "call": "hates", "args": [{ "call": "hates", "args": [{ "@id": "var:_" }, { "@id": "var:_" }, { "@id": "var:v" }, { "@id": "var:_" }, { "@id": "var:_" }, { "@id": "var:_" }, { "@id": "var:_" }, { "@id": "var:_" }, { "@id": "var:_" }] }, { "@id": "ex:agatha" }, { "@id": "ex:charles" }, { "@id": "var:v" }] }
+    },
+    {
+      "@type": "Fact",
+      "then": { "call": "hates", "args": [{ "call": "hates", "args": [{ "@id": "var:_" }, { "@id": "var:_" }, { "@id": "var:_" }, { "@id": "var:v" }, { "@id": "var:_" }, { "@id": "var:_" }, { "@id": "var:_" }, { "@id": "var:_" }, { "@id": "var:_" }] }, { "@id": "ex:butler" }, { "@id": "ex:agatha" }, { "@id": "var:v" }] }
+    },
+    {
+      "@type": "Fact",
+      "then": { "call": "hates", "args": [{ "call": "hates", "args": [{ "@id": "var:_" }, { "@id": "var:_" }, { "@id": "var:_" }, { "@id": "var:_" }, { "@id": "var:v" }, { "@id": "var:_" }, { "@id": "var:_" }, { "@id": "var:_" }, { "@id": "var:_" }] }, { "@id": "ex:butler" }, { "@id": "ex:butler" }, { "@id": "var:v" }] }
+    },
+    {
+      "@type": "Fact",
+      "then": { "call": "hates", "args": [{ "call": "hates", "args": [{ "@id": "var:_" }, { "@id": "var:_" }, { "@id": "var:_" }, { "@id": "var:_" }, { "@id": "var:_" }, { "@id": "var:v" }, { "@id": "var:_" }, { "@id": "var:_" }, { "@id": "var:_" }] }, { "@id": "ex:butler" }, { "@id": "ex:charles" }, { "@id": "var:v" }] }
+    },
+    {
+      "@type": "Fact",
+      "then": { "call": "hates", "args": [{ "call": "hates", "args": [{ "@id": "var:_" }, { "@id": "var:_" }, { "@id": "var:_" }, { "@id": "var:_" }, { "@id": "var:_" }, { "@id": "var:_" }, { "@id": "var:v" }, { "@id": "var:_" }, { "@id": "var:_" }] }, { "@id": "ex:charles" }, { "@id": "ex:agatha" }, { "@id": "var:v" }] }
+    },
+    {
+      "@type": "Fact",
+      "then": { "call": "hates", "args": [{ "call": "hates", "args": [{ "@id": "var:_" }, { "@id": "var:_" }, { "@id": "var:_" }, { "@id": "var:_" }, { "@id": "var:_" }, { "@id": "var:_" }, { "@id": "var:_" }, { "@id": "var:v" }, { "@id": "var:_" }] }, { "@id": "ex:charles" }, { "@id": "ex:butler" }, { "@id": "var:v" }] }
+    },
+    {
+      "@type": "Fact",
+      "then": { "call": "hates", "args": [{ "call": "hates", "args": [{ "@id": "var:_" }, { "@id": "var:_" }, { "@id": "var:_" }, { "@id": "var:_" }, { "@id": "var:_" }, { "@id": "var:_" }, { "@id": "var:_" }, { "@id": "var:_" }, { "@id": "var:v" }] }, { "@id": "ex:charles" }, { "@id": "ex:charles" }, { "@id": "var:v" }] }
+    },
+    {
+      "@type": "Fact",
+      "comment": "richer(Richer, X, V): V answers whether X is richer than Agatha; no clue compares anyone else's wealth.",
+      "then": { "call": "richer", "args": [{ "call": "richer", "args": [{ "@id": "var:v" }, { "@id": "var:_" }, { "@id": "var:_" }] }, { "@id": "ex:agatha" }, { "@id": "var:v" }] }
+    },
+    {
+      "@type": "Fact",
+      "then": { "call": "richer", "args": [{ "call": "richer", "args": [{ "@id": "var:_" }, { "@id": "var:v" }, { "@id": "var:_" }] }, { "@id": "ex:butler" }, { "@id": "var:v" }] }
+    },
+    {
+      "@type": "Fact",
+      "then": { "call": "richer", "args": [{ "call": "richer", "args": [{ "@id": "var:_" }, { "@id": "var:_" }, { "@id": "var:v" }] }, { "@id": "ex:charles" }, { "@id": "var:v" }] }
+    },
+    {
+      "@type": "Fact",
+      "comment": "The connectives: their clauses differ in the first argument, so an open answer is fixed to a different value by each clause and no model is found twice. if_then: yes gives yes; if_then_not: yes gives no; unless: no gives yes; some_no: at least one no.",
+      "then": [
+        { "call": "truth", "args": ["yes"] },
+        { "call": "truth", "args": ["no"] },
+        { "call": "label", "args": [{ "list": [] }] },
+        { "call": "if_then", "args": ["no", { "@id": "var:_" }] },
+        { "call": "if_then", "args": ["yes", "yes"] },
+        { "call": "if_then_not", "args": ["no", { "@id": "var:_" }] },
+        { "call": "if_then_not", "args": ["yes", "no"] },
+        { "call": "unless", "args": ["yes", { "@id": "var:_" }] },
+        { "call": "unless", "args": ["no", "yes"] },
+        { "call": "some_no", "args": ["no", { "@id": "var:_" }, { "@id": "var:_" }] },
+        { "call": "some_no", "args": ["yes", "no", { "@id": "var:_" }] },
+        { "call": "some_no", "args": ["yes", "yes", "no"] }
+      ]
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "Labelling tries yes and then no for each answer still open.",
+      "and": [
+        { "call": "truth", "args": [{ "@id": "var:v" }] },
+        { "call": "label", "args": [{ "@id": "var:vs" }] }
+      ],
+      "then": { "call": "label", "args": [{ "list": [{ "@id": "var:v" }], "tail": { "@id": "var:vs" } }] }
+    },
+    {
+      "@type": "Rule",
+      "comment": "How many models make each resident the killer: findall collects the worlds and rdf_count counts them. The conclusions are logical facts, so the RDF data stays given and every search over it is answered from the data alone.",
+      "if": { "@id": "ex:dreadbury", "resident": "var:suspect" },
+      "and": [
+        { "call": "findall", "args": [{ "@id": "var:w" }, { "call": "model", "args": [{ "@id": "var:suspect" }, { "@id": "var:w" }] }, { "@id": "var:ws" }] },
+        { "call": "rdf_count", "args": [{ "@id": "var:ws" }, { "@id": "var:n" }] }
+      ],
+      "then": { "call": "models", "args": [{ "@id": "var:suspect" }, { "@id": "var:n" }] }
+    },
+    {
+      "@type": "Rule",
+      "comment": "Entailment: some model exists, and every model has Agatha as the killer.",
+      "and": [
+        { "call": "models", "args": [{ "@id": "ex:agatha" }, { "@id": "var:n" }] },
+        { "call": "gt", "args": [{ "@id": "var:n" }, 0] },
+        { "call": "models", "args": [{ "@id": "ex:butler" }, 0] },
+        { "call": "models", "args": [{ "@id": "ex:charles" }, 0] }
+      ],
+      "then": { "call": "entailed", "args": [{ "call": "killed", "args": [{ "@id": "ex:agatha" }, { "@id": "ex:agatha" }] }] }
+    },
+    {
+      "@type": "Rule",
+      "comment": "One model in full, as a witness.",
+      "and": [
+        { "call": "once", "args": [{ "call": "model", "args": [{ "@id": "var:killer" }, { "@id": "var:w" }] }] }
+      ],
+      "then": { "call": "witness", "args": [{ "@id": "var:killer" }, { "@id": "var:w" }] }
+    },
+    {
+      "@type": "Query",
+      "comment": "The counts and the verdict as RDF, and the witness as a logical answer.",
+      "and": [
+        { "call": "models", "args": [{ "@id": "var:suspect" }, { "@id": "var:n" }] }
+      ],
+      "then": { "@id": "var:suspect", "models": { "@id": "var:n" } }
+    },
+    {
+      "@type": "Query",
+      "and": [
+        { "call": "entailed", "args": [{ "call": "killed", "args": [{ "@id": "var:killer" }, { "@id": "var:victim" }] }] }
+      ],
+      "then": { "@id": "var:killer", "killed": "var:victim" }
+    },
+    {
+      "@type": "Query",
+      "and": [
+        { "call": "witness", "args": [{ "@id": "var:killer" }, { "@id": "var:w" }] }
+      ],
+      "then": { "call": "witness", "args": [{ "@id": "var:killer" }, { "@id": "var:w" }] }
+    }
+  ]
+}

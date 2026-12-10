@@ -1,6 +1,6 @@
 # Logical English in ten languages
 
-*Updated 9 December 2026*
+*Updated 10 December 2026*
 
 ![Quill shows ten slips that say Socrates is mortal. Mind checks the proofs.](../assets/guides/logical-english/01-languages.svg)
 
@@ -309,7 +309,8 @@ string its text. An RDF boolean matches `true` or `false` in LE and
 `ja` or `nee` in Dutch. Answers write IRIs as prefixed names. With
 `--stream-messages`, the rules run over each RDF Message of a log, such as a
 Jelly stream, with the other RDF inputs as background, and each message's
-answers follow `% message N`. See the
+answers follow `% message N`. Without it, the whole log is one dataset
+whose payloads are named graphs, which three-place bindings read. See the
 [library loans](https://eyereasoner.github.io/eyemind/examples/deck/library-loans-en-le) and
 [badge requests](https://eyereasoner.github.io/eyemind/examples/deck/badge-requests-en-le)
 decks, [RDF data](https://eyereasoner.github.io/eyemind/LE-SPEC#13-rdf-data) in the

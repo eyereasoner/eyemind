@@ -1,0 +1,102 @@
+{
+  "@context": [
+    "https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld",
+    {
+      "ex": "http://example.org/access#",
+      "policy": { "@id": "ex:policy", "@type": "@id" },
+      "has": { "@id": "ex:has", "@type": "@id" },
+      "allOf": { "@id": "ex:allOf", "@type": "@id" },
+      "anyOf": { "@id": "ex:anyOf", "@type": "@id" },
+      "noneOf": { "@id": "ex:noneOf", "@type": "@id" },
+      "passes": { "@id": "ex:passes", "@type": "@id" },
+      "passCount": { "@id": "ex:passCount", "@type": "@id" }
+    }
+  ],
+  "@type": "Program",
+  "comment": "A request carries the attributes A, B and C and asks for PolicyX, which needs all of A and B, at least one of C, and none of D, in the manner of attribute-based access control (NIST SP 800-162). PolicyX accepts the request: its all-of, any-of and none-of tests pass, three in all. Negations over graph patterns find a missing required attribute, negations over helper relations turn those findings into tests, and a count over the passing tests confirms there are three. A port of access-control-policy-pl.",
+
+  "statements": [
+    {
+      "@type": "BackwardRule",
+      "comment": "A helper records a missing required attribute: one the policy needs that no triple gives the request.",
+      "if": [
+        { "@id": "var:request", "policy": "var:policy" },
+        { "@id": "var:policy", "@type": "ex:Policy", "allOf": "var:attribute" }
+      ],
+      "and": [{ "call": "not", "args": [{ "@graph": { "@id": "var:request", "has": "var:attribute" } }] }],
+      "then": { "call": "missing_all", "args": [{ "@id": "var:policy" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "if": [
+        { "@id": "var:request", "policy": "var:policy", "has": "var:attribute" },
+        { "@id": "var:policy", "@type": "ex:Policy", "anyOf": "var:attribute" }
+      ],
+      "then": { "call": "matched_any", "args": [{ "@id": "var:policy" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "if": [
+        { "@id": "var:request", "policy": "var:policy", "has": "var:attribute" },
+        { "@id": "var:policy", "@type": "ex:Policy", "noneOf": "var:attribute" }
+      ],
+      "then": { "call": "matched_none", "args": [{ "@id": "var:policy" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "Each test passes on its own; the all-of and none-of tests pass when their helper finds nothing for the policy.",
+      "if": { "@id": "var:policy", "@type": "ex:Policy" },
+      "and": [{ "call": "not", "args": [{ "call": "missing_all", "args": [{ "@id": "var:policy" }] }] }],
+      "then": { "call": "pass", "args": [{ "@id": "var:policy" }, { "@id": "ex:allOfTest" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "One matching attribute is enough, so the any-of test passes once however many match.",
+      "if": { "@id": "var:policy", "@type": "ex:Policy" },
+      "and": [{ "call": "once", "args": [{ "call": "matched_any", "args": [{ "@id": "var:policy" }] }] }],
+      "then": { "call": "pass", "args": [{ "@id": "var:policy" }, { "@id": "ex:anyOfTest" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "if": { "@id": "var:policy", "@type": "ex:Policy" },
+      "and": [{ "call": "not", "args": [{ "call": "matched_none", "args": [{ "@id": "var:policy" }] }] }],
+      "then": { "call": "pass", "args": [{ "@id": "var:policy" }, { "@id": "ex:noneOfTest" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "A policy accepts when all three of its tests pass.",
+      "if": { "@id": "var:policy", "@type": "ex:Policy" },
+      "and": [
+        { "call": "pass", "args": [{ "@id": "var:policy" }, { "@id": "ex:allOfTest" }] },
+        { "call": "pass", "args": [{ "@id": "var:policy" }, { "@id": "ex:anyOfTest" }] },
+        { "call": "pass", "args": [{ "@id": "var:policy" }, { "@id": "ex:noneOfTest" }] }
+      ],
+      "then": { "call": "accepted", "args": [{ "@id": "var:policy" }] }
+    },
+    {
+      "@type": "Query",
+      "and": [{ "call": "accepted", "args": [{ "@id": "var:policy" }] }],
+      "then": { "@id": "var:policy", "@type": "ex:AcceptedPolicy" }
+    },
+    {
+      "@type": "Query",
+      "and": [{ "call": "pass", "args": [{ "@id": "ex:PolicyX" }, { "@id": "var:test" }] }],
+      "then": { "@id": "ex:PolicyX", "passes": "var:test" }
+    },
+    {
+      "@type": "Query",
+      "comment": "The goal checks of the Prolog version: exactly three tests pass, and neither helper finds anything.",
+      "and": [
+        { "call": "findall", "args": [
+          { "@id": "var:test" },
+          { "call": "pass", "args": [{ "@id": "ex:PolicyX" }, { "@id": "var:test" }] },
+          { "@id": "var:tests" }
+        ] },
+        { "call": "rdf_count", "args": [{ "@id": "var:tests" }, { "@id": "var:count" }] },
+        { "call": "not", "args": [{ "call": "missing_all", "args": [{ "@id": "ex:PolicyX" }] }] },
+        { "call": "not", "args": [{ "call": "matched_none", "args": [{ "@id": "ex:PolicyX" }] }] }
+      ],
+      "then": { "@id": "ex:PolicyX", "passCount": "var:count" }
+    }
+  ]
+}

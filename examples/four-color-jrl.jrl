@@ -1,0 +1,138 @@
+{
+  "@context": [
+    "https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld",
+    {
+      "ex": "http://example.org/map#",
+      "countries": { "@id": "ex:countries", "@type": "@id" },
+      "palette": { "@id": "ex:palette", "@type": "@id" },
+      "neighbour": { "@id": "ex:neighbour", "@type": "@id" },
+      "color": { "@id": "ex:color", "@type": "@id" }
+    }
+  ],
+  "@type": "Program",
+  "comment": "Colour the map of the European Union with four colours so that no two neighbouring countries share one. The JSON-LD data gives the 27 member states and the palette of red, green, blue and yellow as RDF lists, and each country's land neighbours as triples. Countries are visited from the end of the list, trying the colours in palette order; if later countries cannot be coloured, the search revisits an earlier choice. The first complete colouring is reported as one colour triple per country: yellow is needed only for Belgium and Austria. Backward rules walk the RDF list cells, carry the colouring as a logical list, and test each neighbour with a graph goal under once and not. The four colour theorem concerns planar maps; this example checks one map. A port of four-color.",
+
+  "statements": [
+    {
+      "@type": "BackwardRule",
+      "comment": "The map's list of countries, reversed while its cells are walked, is coloured with the map's palette.",
+      "if": { "@id": "var:map", "countries": "var:countries", "palette": "var:palette" },
+      "and": [
+        { "call": "reversed", "args": [{ "@id": "var:countries" }, { "list": [] }, { "@id": "var:order" }] },
+        { "call": "color_places", "args": [{ "@id": "var:order" }, { "@id": "var:palette" }, { "list": [] }, { "call": "solved", "args": [{ "@id": "var:places" }] }] }
+      ],
+      "then": { "call": "colors", "args": [{ "@id": "var:map" }, { "@id": "var:places" }] }
+    },
+    {
+      "@type": "Fact",
+      "comment": "Visit the last country first, restoring the original order in the result.",
+      "then": { "call": "reversed", "args": [{ "@id": "rdf:nil" }, { "@id": "var:reversed" }, { "@id": "var:reversed" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "if": { "@id": "var:cell", "rdf:first": { "@id": "var:country" }, "rdf:rest": { "@id": "var:rest" } },
+      "and": [{ "call": "reversed", "args": [
+        { "@id": "var:rest" },
+        { "list": [{ "@id": "var:country" }], "tail": { "@id": "var:done" } },
+        { "@id": "var:reversed" }
+      ] }],
+      "then": { "call": "reversed", "args": [{ "@id": "var:cell" }, { "@id": "var:done" }, { "@id": "var:reversed" }] }
+    },
+    {
+      "@type": "Fact",
+      "then": { "call": "color_places", "args": [{ "list": [] }, { "@id": "var:_" }, { "@id": "var:coloured" }, { "call": "solved", "args": [{ "@id": "var:coloured" }] }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [{ "call": "try_colors", "args": [
+        { "@id": "var:palette" }, { "@id": "var:palette" }, { "@id": "var:place" }, { "@id": "var:places" }, { "@id": "var:coloured" }, { "@id": "var:result" }
+      ] }],
+      "then": { "call": "color_places", "args": [
+        { "list": [{ "@id": "var:place" }], "tail": { "@id": "var:places" } }, { "@id": "var:palette" }, { "@id": "var:coloured" }, { "@id": "var:result" }
+      ] }
+    },
+    {
+      "@type": "Fact",
+      "comment": "Exhausting the palette, the end of its RDF list, reports failure to the previous choice.",
+      "then": { "call": "try_colors", "args": [{ "@id": "rdf:nil" }, { "@id": "var:_" }, { "@id": "var:_" }, { "@id": "var:_" }, { "@id": "var:_" }, "failed"] }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "A colour that an already-coloured neighbour has is skipped...",
+      "if": { "@id": "var:cell", "rdf:first": { "@id": "var:color" }, "rdf:rest": { "@id": "var:colors" } },
+      "and": [
+        { "call": "once", "args": [{ "call": "conflict", "args": [{ "@id": "var:color" }, { "@id": "var:coloured" }, { "@id": "var:place" }] }] },
+        { "call": "try_colors", "args": [
+          { "@id": "var:colors" }, { "@id": "var:palette" }, { "@id": "var:place" }, { "@id": "var:places" }, { "@id": "var:coloured" }, { "@id": "var:result" }
+        ] }
+      ],
+      "then": { "call": "try_colors", "args": [
+        { "@id": "var:cell" }, { "@id": "var:palette" }, { "@id": "var:place" }, { "@id": "var:places" }, { "@id": "var:coloured" }, { "@id": "var:result" }
+      ] }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "...and a free colour is tried on the remaining countries.",
+      "if": { "@id": "var:cell", "rdf:first": { "@id": "var:color" }, "rdf:rest": { "@id": "var:colors" } },
+      "and": [
+        { "call": "not", "args": [{ "call": "conflict", "args": [{ "@id": "var:color" }, { "@id": "var:coloured" }, { "@id": "var:place" }] }] },
+        { "call": "color_places", "args": [
+          { "@id": "var:places" },
+          { "@id": "var:palette" },
+          { "list": [{ "list": [{ "@id": "var:place" }, { "@id": "var:color" }] }], "tail": { "@id": "var:coloured" } },
+          { "@id": "var:attempt" }
+        ] },
+        { "call": "after_attempt", "args": [
+          { "@id": "var:attempt" }, { "@id": "var:colors" }, { "@id": "var:palette" }, { "@id": "var:place" }, { "@id": "var:places" }, { "@id": "var:coloured" }, { "@id": "var:result" }
+        ] }
+      ],
+      "then": { "call": "try_colors", "args": [
+        { "@id": "var:cell" }, { "@id": "var:palette" }, { "@id": "var:place" }, { "@id": "var:places" }, { "@id": "var:coloured" }, { "@id": "var:result" }
+      ] }
+    },
+    {
+      "@type": "Fact",
+      "comment": "Keep a complete colouring, or try the next colour after a failed attempt.",
+      "then": { "call": "after_attempt", "args": [
+        { "call": "solved", "args": [{ "@id": "var:places" }] }, { "@id": "var:_" }, { "@id": "var:_" }, { "@id": "var:_" }, { "@id": "var:_" }, { "@id": "var:_" },
+        { "call": "solved", "args": [{ "@id": "var:places" }] }
+      ] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [{ "call": "try_colors", "args": [
+        { "@id": "var:colors" }, { "@id": "var:palette" }, { "@id": "var:place" }, { "@id": "var:places" }, { "@id": "var:coloured" }, { "@id": "var:result" }
+      ] }],
+      "then": { "call": "after_attempt", "args": [
+        "failed", { "@id": "var:colors" }, { "@id": "var:palette" }, { "@id": "var:place" }, { "@id": "var:places" }, { "@id": "var:coloured" }, { "@id": "var:result" }
+      ] }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "A colour conflicts when a coloured country that has it is a neighbour, a triple of the data.",
+      "and": [
+        { "call": "member", "args": [{ "list": [{ "@id": "var:neighbour" }, { "@id": "var:color" }] }, { "@id": "var:coloured" }] },
+        { "@graph": { "@id": "var:place", "neighbour": "var:neighbour" } }
+      ],
+      "then": { "call": "conflict", "args": [{ "@id": "var:color" }, { "@id": "var:coloured" }, { "@id": "var:place" }] }
+    },
+    {
+      "@type": "Fact",
+      "comment": "member(X, List): X is an element of List.",
+      "then": { "call": "member", "args": [{ "@id": "var:x" }, { "list": [{ "@id": "var:x" }], "tail": { "@id": "var:_" } }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [{ "call": "member", "args": [{ "@id": "var:x" }, { "@id": "var:rest" }] }],
+      "then": { "call": "member", "args": [{ "@id": "var:x" }, { "list": [{ "@id": "var:_" }], "tail": { "@id": "var:rest" } }] }
+    },
+    {
+      "@type": "Query",
+      "and": [
+        { "call": "colors", "args": [{ "@id": "ex:mapEU" }, { "@id": "var:places" }] },
+        { "call": "member", "args": [{ "list": [{ "@id": "var:country" }, { "@id": "var:color" }] }, { "@id": "var:places" }] }
+      ],
+      "then": { "@id": "var:country", "color": "var:color" }
+    }
+  ]
+}

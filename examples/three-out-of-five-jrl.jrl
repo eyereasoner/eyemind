@@ -1,0 +1,63 @@
+{
+  "@context": [
+    "https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld",
+    {
+      "ex": "http://example.org/review#",
+      "checklist": { "@id": "ex:checklist", "@type": "@id" },
+      "reviewedIn": { "@id": "ex:reviewedIn", "@type": "@id" },
+      "meets": { "@id": "ex:meets", "@type": "@id" },
+      "score": { "@id": "ex:score", "@type": "@id" }
+    }
+  ],
+  "@type": "Program",
+  "comment": "A review qualifies a submission when it meets at least three of the five criteria on its checklist, a threshold test in the manner of the McCulloch-Pitts neuron (1943). The sample scores 3 and qualifies, the complete submission scores 5 and qualifies, the near miss scores 2 and the empty submission 0. The checklist is an RDF list in the data; a backward rule walks its cells, and a count over the criteria on the list that a submission meets ignores the extra criteria a record holds and gives 0 when none match. A port of three-out-of-five-en.",
+
+  "statements": [
+    {
+      "@type": "BackwardRule",
+      "comment": "A criterion is on a list when it is the first item, or on the rest.",
+      "if": { "@id": "var:list", "rdf:first": { "@id": "var:criterion" } },
+      "then": { "call": "on", "args": [{ "@id": "var:list" }, { "@id": "var:criterion" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "if": { "@id": "var:list", "rdf:rest": { "@id": "var:rest" } },
+      "and": [{ "call": "on", "args": [{ "@id": "var:rest" }, { "@id": "var:criterion" }] }],
+      "then": { "call": "on", "args": [{ "@id": "var:list" }, { "@id": "var:criterion" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "Only the criteria on the checklist count. A criterion without evidence that it was met makes no contribution, so an empty record scores 0.",
+      "if": [
+        { "@id": "var:submission", "reviewedIn": "var:review" },
+        { "@id": "var:review", "checklist": "var:list" }
+      ],
+      "and": [
+        { "call": "findall", "args": [
+          { "@id": "var:criterion" },
+          { "list": [
+            { "call": "on", "args": [{ "@id": "var:list" }, { "@id": "var:criterion" }] },
+            { "@graph": { "@id": "var:submission", "meets": "var:criterion" } }
+          ] },
+          { "@id": "var:met" }
+        ] },
+        { "call": "rdf_count", "args": [{ "@id": "var:met" }, { "@id": "var:score" }] }
+      ],
+      "then": { "call": "checklist_score", "args": [{ "@id": "var:submission" }, { "@id": "var:score" }] }
+    },
+    {
+      "@type": "Query",
+      "and": [{ "call": "checklist_score", "args": [{ "@id": "var:submission" }, { "@id": "var:score" }] }],
+      "then": { "@id": "var:submission", "score": "var:score" }
+    },
+    {
+      "@type": "Query",
+      "comment": "A submission qualifies when its score reaches the threshold of three.",
+      "and": [
+        { "call": "checklist_score", "args": [{ "@id": "var:submission" }, { "@id": "var:score" }] },
+        { "call": "ge", "args": [{ "@id": "var:score" }, 3] }
+      ],
+      "then": { "@id": "var:submission", "@type": "ex:Qualified" }
+    }
+  ]
+}

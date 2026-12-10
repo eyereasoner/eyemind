@@ -1,0 +1,167 @@
+[
+  {
+    "@id": "http://example.org/euler#openChain",
+    "http://example.org/euler#verdict": [
+      {
+        "@id": "http://example.org/euler#oddDegree"
+      }
+    ],
+    "@graph": [
+      {
+        "@id": "http://example.org/euler#v1",
+        "http://example.org/euler#degree": [
+          {
+            "@value": "1",
+            "@type": "http://www.w3.org/2001/XMLSchema#integer"
+          }
+        ]
+      },
+      {
+        "@id": "http://example.org/euler#v2",
+        "http://example.org/euler#degree": [
+          {
+            "@value": "2",
+            "@type": "http://www.w3.org/2001/XMLSchema#integer"
+          }
+        ]
+      },
+      {
+        "@id": "http://example.org/euler#v3",
+        "http://example.org/euler#degree": [
+          {
+            "@value": "1",
+            "@type": "http://www.w3.org/2001/XMLSchema#integer"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/euler#sixVertices",
+    "http://example.org/euler#verdict": [
+      {
+        "@id": "http://example.org/euler#circuitExists"
+      }
+    ],
+    "@graph": [
+      {
+        "@id": "http://example.org/euler#v1",
+        "http://example.org/euler#degree": [
+          {
+            "@value": "4",
+            "@type": "http://www.w3.org/2001/XMLSchema#integer"
+          }
+        ]
+      },
+      {
+        "@id": "http://example.org/euler#v2",
+        "http://example.org/euler#degree": [
+          {
+            "@value": "4",
+            "@type": "http://www.w3.org/2001/XMLSchema#integer"
+          }
+        ]
+      },
+      {
+        "@id": "http://example.org/euler#v3",
+        "http://example.org/euler#degree": [
+          {
+            "@value": "4",
+            "@type": "http://www.w3.org/2001/XMLSchema#integer"
+          }
+        ]
+      },
+      {
+        "@id": "http://example.org/euler#v4",
+        "http://example.org/euler#degree": [
+          {
+            "@value": "4",
+            "@type": "http://www.w3.org/2001/XMLSchema#integer"
+          }
+        ]
+      },
+      {
+        "@id": "http://example.org/euler#v5",
+        "http://example.org/euler#degree": [
+          {
+            "@value": "2",
+            "@type": "http://www.w3.org/2001/XMLSchema#integer"
+          }
+        ]
+      },
+      {
+        "@id": "http://example.org/euler#v6",
+        "http://example.org/euler#degree": [
+          {
+            "@value": "4",
+            "@type": "http://www.w3.org/2001/XMLSchema#integer"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/euler#twoTriangles",
+    "http://example.org/euler#verdict": [
+      {
+        "@id": "http://example.org/euler#disconnected"
+      }
+    ],
+    "@graph": [
+      {
+        "@id": "http://example.org/euler#v1",
+        "http://example.org/euler#degree": [
+          {
+            "@value": "2",
+            "@type": "http://www.w3.org/2001/XMLSchema#integer"
+          }
+        ]
+      },
+      {
+        "@id": "http://example.org/euler#v2",
+        "http://example.org/euler#degree": [
+          {
+            "@value": "2",
+            "@type": "http://www.w3.org/2001/XMLSchema#integer"
+          }
+        ]
+      },
+      {
+        "@id": "http://example.org/euler#v3",
+        "http://example.org/euler#degree": [
+          {
+            "@value": "2",
+            "@type": "http://www.w3.org/2001/XMLSchema#integer"
+          }
+        ]
+      },
+      {
+        "@id": "http://example.org/euler#v4",
+        "http://example.org/euler#degree": [
+          {
+            "@value": "2",
+            "@type": "http://www.w3.org/2001/XMLSchema#integer"
+          }
+        ]
+      },
+      {
+        "@id": "http://example.org/euler#v5",
+        "http://example.org/euler#degree": [
+          {
+            "@value": "2",
+            "@type": "http://www.w3.org/2001/XMLSchema#integer"
+          }
+        ]
+      },
+      {
+        "@id": "http://example.org/euler#v6",
+        "http://example.org/euler#degree": [
+          {
+            "@value": "2",
+            "@type": "http://www.w3.org/2001/XMLSchema#integer"
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -143,7 +143,9 @@ When RDF data is given with the program, each quad states one fact
 `literal(Lexical, datatype(IRI))` or `literal(Lexical, lang(Tag))`, an
 `xsd:integer` is an integer, and the default graph is `default_graph`. With
 eyemind's `--stream-messages`, each RDF message supplies its own facts for a
-separate run. A Prolog run takes only `.pl` sources and RDF data as direct
+separate run. A whole RDF Message Log, without it, is one dataset: its
+envelopes in the default graph, and each payload in a named graph whose name
+the envelope's `payloadGraph` links. A Prolog run takes only `.pl` sources and RDF data as direct
 inputs, and the RDF logic profiles are unavailable.
 
 ## 3. Syntax

@@ -155,10 +155,12 @@ goals, and keep error messages specific and user-facing text direct.
   `output/name-rq.srj`. CONSTRUCT and DESCRIBE save Turtle in
   `output/name-rq.ttl`, with `output` set to `ttl` in the manifest. A profile
   flag such as `owl2rl` runs the query on that profile's entailments.
-  JSON-LD Rules examples keep their RDF facts in `examples/data/NAME-jrl.jsonld`, and each ports an
-  example of another input language; together they cover the kinds of rule pattern of `JRL-SPEC.md`.
-  RDF Message examples keep their logs in `examples/data/`; payloads are
-  quoted `log:nameOf` formulas. Replay has proofs and check reports;
+  JSON-LD Rules examples keep their RDF facts in `examples/data/NAME-jrl.jsonld`, or state purely
+  logical facts in the program; most port an example of another input language, and together they
+  cover the kinds of rule pattern of `JRL-SPEC.md`.
+  RDF Message examples keep their logs in `examples/data/`; for N3 and LS
+  payloads are quoted `log:nameOf` formulas, for the dataset languages named
+  graphs, and for SRL `eymsg:payloadTriple` triple terms. Replay has proofs and check reports;
   `--stream-messages` runs each message independently. A manifest entry with
   `stream_messages` runs that way and saves only its output; its files
   `NAME-shacl-in.ttl` and `NAME-shacl-out.ttl` are given with `--shacl-in`

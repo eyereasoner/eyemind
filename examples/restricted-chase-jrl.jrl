@@ -1,0 +1,55 @@
+{
+  "@context": [
+    "https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld",
+    {
+      "ex": "http://example.org/",
+      "knownFather": { "@id": "ex:knownFather", "@type": "@id" },
+      "father": { "@id": "ex:father", "@type": "@id" },
+      "eq": { "@id": "ex:eq", "@type": "@id" },
+      "nef": { "@id": "ex:nef", "@type": "@id" }
+    }
+  ],
+  "@type": "Program",
+  "comment": "Every human has some father who is a man. Jo's father Bob is supplied and Ann's is not. A rule copies supplied fathers, and only a human without a supplied father gets a father IRI minted from a SHA-256 digest of the rule's head context, as log:skolem mints it: Bob is classified as a man, Ann gets one minted father, Jo gets no extra father, and the two-father rule flags no one. The guard is a negation over a graph pattern of the supplied relation, so it is stratified and the proof checks; the restricted chase's own guard, which a RestrictedRule states, would also inspect derived fathers but cannot be certified by a proof. The rules adapt L8-L11 of N. Küchenmeister, A. Ivliev, D. Arndt and M. Krötzsch, Stratified Negation in RDF Rules: A Correct Approach (arXiv:2607.28778). A port of restricted-chase-n3.",
+
+  "statements": [
+    {
+      "@type": "Rule",
+      "comment": "Supplied fathers are fathers.",
+      "if": { "@id": "var:x", "knownFather": "var:f" },
+      "then": { "@id": "var:x", "father": "var:f" }
+    },
+    {
+      "@type": "Rule",
+      "comment": "L8: a human without a supplied father gets one, who is a man. The blank node in the negated pattern stands for any supplied father; the father's IRI is the genid IRI of the SHA-256 digest of the list (ex:father, the human), the same each time.",
+      "if": { "@id": "var:x", "@type": "ex:Human" },
+      "and": [
+        { "call": "not", "args": [{ "@graph": { "@id": "var:x", "knownFather": {} } }] },
+        { "call": "term_text", "args": [{ "list": [{ "@id": "ex:father" }, { "@id": "var:x" }] }, { "@id": "var:text" }] },
+        { "call": "digest", "args": ["sha256", { "@id": "var:text" }, { "@id": "var:hash" }] },
+        { "call": "atom_concat", "args": ["https://eyereasoner.github.io/.well-known/genid/", { "@id": "var:hash" }, { "@id": "var:iri" }] },
+        { "call": "unify", "args": [{ "@id": "var:f" }, { "call": "iri", "args": [{ "@id": "var:iri" }] }] }
+      ],
+      "then": { "@id": "var:x", "father": { "@id": "var:f", "@type": "ex:Man" } }
+    },
+    {
+      "@type": "Rule",
+      "comment": "L9: a father is a man.",
+      "if": { "@id": "var:x", "father": "var:y" },
+      "then": { "@id": "var:y", "@type": "ex:Man" }
+    },
+    {
+      "@type": "Rule",
+      "comment": "L10: every father equals himself.",
+      "if": { "@id": "var:x", "father": "var:y" },
+      "then": { "@id": "var:y", "eq": "var:y" }
+    },
+    {
+      "@type": "Rule",
+      "comment": "L11: two fathers of one child not known to be equal.",
+      "if": { "@id": "var:x", "father": ["var:y1", "var:y2"] },
+      "and": [{ "call": "not", "args": [{ "@graph": { "@id": "var:y1", "eq": "var:y2" } }] }],
+      "then": { "@id": "var:y1", "nef": "var:y2" }
+    }
+  ]
+}

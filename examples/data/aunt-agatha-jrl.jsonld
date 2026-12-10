@@ -1,0 +1,9 @@
+{
+  "@context": {
+    "ex": "http://example.org/dreadbury#",
+    "resident": { "@id": "ex:resident", "@type": "@id" }
+  },
+  "@graph": [
+    { "@id": "ex:dreadbury", "resident": ["ex:agatha", "ex:butler", "ex:charles"] }
+  ]
+}

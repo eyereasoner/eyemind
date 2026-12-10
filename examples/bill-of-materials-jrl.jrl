@@ -1,0 +1,87 @@
+{
+  "@context": [
+    "https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld",
+    {
+      "ex": "http://example.org/bom#",
+      "component": { "@id": "ex:component" },
+      "item": { "@id": "ex:item", "@type": "@id" },
+      "quantity": { "@id": "ex:quantity" },
+      "unitCost": { "@id": "ex:unitCost" },
+      "rolledUpCost": { "@id": "ex:rolledUpCost" }
+    }
+  ],
+  "@type": "Program",
+  "comment": "A bicycle's bill of materials, as JSON-LD data: assemblies and subassemblies list their components, each link a blank node with the item and its quantity, and purchased parts carry an xsd:decimal unit cost. A tabled backward rule explodes the structure, multiplying quantities along every path; a part reached along two paths, as the bolts in the frame and in the crankset are, adds them up. Exact decimal arithmetic with RDF functions then rolls up each assembly's material cost: the bicycle needs 64 spokes and 9 bolts and costs 625.30 in parts, a wheel 104.98.",
+
+  "statements": [
+    { "@type": "Tabled", "call": "uses", "arity": 4 },
+    {
+      "@type": "BackwardRule",
+      "comment": "uses(Assembly, Item, Path, Quantity): one path of component links from the assembly down to the item, and the quantity along it. A direct component is a path of one link.",
+      "if": { "@id": "var:assembly", "component": { "@id": "var:link", "item": "var:item", "quantity": { "@id": "var:quantity" } } },
+      "then": { "call": "uses", "args": [{ "@id": "var:assembly" }, { "@id": "var:item" }, { "list": [{ "@id": "var:link" }] }, { "@id": "var:quantity" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "Through a subassembly the quantities multiply. The path keeps two routes with equal quantities apart, so the table holds each route once.",
+      "if": { "@id": "var:assembly", "component": { "@id": "var:link", "item": "var:sub", "quantity": { "@id": "var:per" } } },
+      "and": [
+        { "call": "uses", "args": [{ "@id": "var:sub" }, { "@id": "var:item" }, { "@id": "var:path" }, { "@id": "var:inner" }] },
+        { "call": "is", "args": [{ "@id": "var:quantity" }, { "call": "mul", "args": [{ "@id": "var:per" }, { "@id": "var:inner" }] }] }
+      ],
+      "then": { "call": "uses", "args": [{ "@id": "var:assembly" }, { "@id": "var:item" }, { "list": [{ "@id": "var:link" }], "tail": { "@id": "var:path" } }, { "@id": "var:quantity" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "The exploded quantity of a purchased part in an assembly: the sum over every path that reaches it, when some path does. The call leaves the item open, so one table per assembly serves every part.",
+      "if": { "@id": "var:part", "@type": "ex:PurchasedPart" },
+      "and": [
+        { "call": "findall", "args": [
+          { "@id": "var:quantity" },
+          { "list": [
+            { "call": "uses", "args": [{ "@id": "var:assembly" }, { "@id": "var:item" }, { "@id": "var:_" }, { "@id": "var:quantity" }] },
+            { "call": "identical", "args": [{ "@id": "var:item" }, { "@id": "var:part" }] }
+          ] },
+          { "@id": "var:quantities" }
+        ] },
+        { "call": "not_identical", "args": [{ "@id": "var:quantities" }, { "list": [] }] },
+        { "call": "rdf_sum", "args": [{ "@id": "var:quantities" }, { "@id": "var:total" }] }
+      ],
+      "then": { "call": "needs", "args": [{ "@id": "var:assembly" }, { "@id": "var:part" }, { "@id": "var:total" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "The rolled-up cost: each part's exploded quantity times its decimal unit cost, summed exactly.",
+      "if": { "@id": "var:assembly", "@type": "ex:Assembly" },
+      "and": [
+        { "call": "findall", "args": [
+          { "@id": "var:line" },
+          { "list": [
+            { "@graph": { "@id": "var:part", "unitCost": { "@id": "var:unit" } } },
+            { "call": "needs", "args": [{ "@id": "var:assembly" }, { "@id": "var:part" }, { "@id": "var:total" }] },
+            { "call": "rdf_mul", "args": [{ "@id": "var:total" }, { "@id": "var:unit" }, { "@id": "var:line" }] }
+          ] },
+          { "@id": "var:lines" }
+        ] },
+        { "call": "rdf_sum", "args": [{ "@id": "var:lines" }, { "@id": "var:cost" }] }
+      ],
+      "then": { "call": "cost", "args": [{ "@id": "var:assembly" }, { "@id": "var:cost" }] }
+    },
+    {
+      "@type": "Query",
+      "comment": "The exploded parts list of each product, in the graph named after the product.",
+      "if": [
+        { "@id": "var:product", "@type": "ex:Product" },
+        { "@id": "var:part", "@type": "ex:PurchasedPart" }
+      ],
+      "and": [{ "call": "needs", "args": [{ "@id": "var:product" }, { "@id": "var:part" }, { "@id": "var:total" }] }],
+      "then": { "@id": "var:product", "graph": { "@id": "var:part", "quantity": { "@id": "var:total" } } }
+    },
+    {
+      "@type": "Query",
+      "comment": "The rolled-up material cost of every assembly.",
+      "and": [{ "call": "cost", "args": [{ "@id": "var:assembly" }, { "@id": "var:cost" }] }],
+      "then": { "@id": "var:assembly", "rolledUpCost": { "@id": "var:cost" } }
+    }
+  ]
+}

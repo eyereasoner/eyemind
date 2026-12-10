@@ -1,0 +1,18 @@
+{
+  "@context": {
+    "ex": "http://example.org/euclid#",
+    "first": { "@id": "ex:first" },
+    "second": { "@id": "ex:second" },
+    "numerator": { "@id": "ex:numerator" },
+    "denominator": { "@id": "ex:denominator" }
+  },
+  "@graph": [
+    { "@id": "ex:pair_1071_462", "@type": "ex:Pair", "first": 1071, "second": 462 },
+    { "@id": "ex:pair_35_64", "@type": "ex:Pair", "first": 35, "second": 64 },
+    { "@id": "ex:pair_48_180", "@type": "ex:Pair", "first": 48, "second": 180 },
+    { "@id": "ex:fraction_84_126", "@type": "ex:Fraction", "numerator": 84, "denominator": 126 },
+    { "@id": "ex:fraction_1071_462", "@type": "ex:Fraction", "numerator": 1071, "denominator": 462 },
+    { "@id": "ex:fraction_17_51", "@type": "ex:Fraction", "numerator": 17, "denominator": 51 },
+    { "@id": "ex:fraction_10_7", "@type": "ex:Fraction", "numerator": 10, "denominator": 7 }
+  ]
+}

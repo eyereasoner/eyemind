@@ -1,0 +1,110 @@
+[
+  {
+    "@id": "http://example.org/euclid#fraction_1071_462",
+    "http://example.org/euclid#lowestDenominator": [
+      {
+        "@value": "22",
+        "@type": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+    ],
+    "http://example.org/euclid#lowestNumerator": [
+      {
+        "@value": "51",
+        "@type": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/euclid#fraction_10_7",
+    "http://example.org/euclid#lowestDenominator": [
+      {
+        "@value": "7",
+        "@type": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+    ],
+    "http://example.org/euclid#lowestNumerator": [
+      {
+        "@value": "10",
+        "@type": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/euclid#fraction_17_51",
+    "http://example.org/euclid#lowestDenominator": [
+      {
+        "@value": "3",
+        "@type": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+    ],
+    "http://example.org/euclid#lowestNumerator": [
+      {
+        "@value": "1",
+        "@type": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/euclid#fraction_84_126",
+    "http://example.org/euclid#lowestDenominator": [
+      {
+        "@value": "3",
+        "@type": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+    ],
+    "http://example.org/euclid#lowestNumerator": [
+      {
+        "@value": "2",
+        "@type": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/euclid#pair_1071_462",
+    "http://example.org/euclid#gcd": [
+      {
+        "@value": "21",
+        "@type": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+    ],
+    "http://example.org/euclid#lcm": [
+      {
+        "@value": "23562",
+        "@type": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/euclid#pair_35_64",
+    "http://example.org/euclid#gcd": [
+      {
+        "@value": "1",
+        "@type": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+    ],
+    "http://example.org/euclid#lcm": [
+      {
+        "@value": "2240",
+        "@type": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+    ],
+    "@type": [
+      "http://example.org/euclid#CoprimePair"
+    ]
+  },
+  {
+    "@id": "http://example.org/euclid#pair_48_180",
+    "http://example.org/euclid#gcd": [
+      {
+        "@value": "12",
+        "@type": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+    ],
+    "http://example.org/euclid#lcm": [
+      {
+        "@value": "720",
+        "@type": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+    ]
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "@context": {
+    "ex": "http://example.org/",
+    "knownFather": { "@id": "ex:knownFather", "@type": "@id" }
+  },
+  "@graph": [
+    { "@id": "ex:jo", "@type": "ex:Human", "knownFather": "ex:bob" },
+    { "@id": "ex:ann", "@type": "ex:Human" }
+  ]
+}

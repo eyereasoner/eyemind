@@ -1,0 +1,45 @@
+[
+  {
+    "@id": "_:b0",
+    "@type": [
+      "http://example.org/deontic#MissedObligation"
+    ],
+    "http://example.org/deontic#action": [
+      {
+        "@id": "http://example.org/deontic#obtain_consent"
+      }
+    ]
+  },
+  {
+    "@id": "_:b1",
+    "@type": [
+      "http://example.org/deontic#ProhibitedAction"
+    ],
+    "http://example.org/deontic#action": [
+      {
+        "@id": "http://example.org/deontic#share_record"
+      }
+    ],
+    "http://example.org/deontic#compensation": [
+      {
+        "@id": "http://example.org/deontic#notify_dpo"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/deontic#alice",
+    "http://example.org/deontic#violation": [
+      {
+        "@id": "_:b0"
+      },
+      {
+        "@id": "_:b1"
+      }
+    ],
+    "http://example.org/deontic#status": [
+      {
+        "@id": "http://example.org/deontic#requires_review"
+      }
+    ]
+  }
+]

@@ -1,0 +1,23 @@
+[
+  {
+    "@id": "http://example.org/invoice#inv1",
+    "http://example.org/invoice#total": [
+      {
+        "@value": "245",
+        "@type": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+    ],
+    "@type": [
+      "http://example.org/invoice#LargeInvoice"
+    ]
+  },
+  {
+    "@id": "http://example.org/invoice#inv2",
+    "http://example.org/invoice#total": [
+      {
+        "@value": "25",
+        "@type": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+    ]
+  }
+]

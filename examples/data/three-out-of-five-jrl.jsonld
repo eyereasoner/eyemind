@@ -1,0 +1,15 @@
+{
+  "@context": {
+    "ex": "http://example.org/review#",
+    "checklist": { "@id": "ex:checklist", "@container": "@list" },
+    "reviewedIn": { "@id": "ex:reviewedIn", "@type": "@id" },
+    "meets": { "@id": "ex:meets" }
+  },
+  "@graph": [
+    { "@id": "ex:review", "checklist": [1, 2, 3, 4, 5] },
+    { "@id": "ex:sample", "reviewedIn": "ex:review", "meets": [1, 3, 4, 6, 7] },
+    { "@id": "ex:near_miss", "reviewedIn": "ex:review", "meets": [1, 3, 6] },
+    { "@id": "ex:complete_submission", "reviewedIn": "ex:review", "meets": [1, 2, 3, 4, 5] },
+    { "@id": "ex:empty_submission", "reviewedIn": "ex:review" }
+  ]
+}

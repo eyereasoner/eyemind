@@ -33,7 +33,7 @@ import { readTerms } from './reader.js';
 import { DEFAULT_GRAPH, parseRdf, rdfDocument, rdfFormat, writeRdf } from './rdf.js';
 import { resultToN3, compileSources, readN3Data } from './n3.js';
 import { compileSrl, srlAnswers, srlQuads } from './srl.js';
-import { compileJsonLdRules, JRL_RDF_CHECKS, logicalAnswer } from './jsonld-rules.js';
+import { compileJsonLdRules, JRL_CONTEXT, JRL_CONTEXT_URL, JRL_RDF_CHECKS, logicalAnswer } from './jsonld-rules.js';
 import { libraryText } from './srl-functions.js';
 import { compileSparql, loadSparql, RESULT_FORMATS, writeSparql } from './sparql.js';
 import { sparqlUpdate } from './sparql-update.js';
@@ -43,7 +43,7 @@ import { compileLe, writeLe } from './le.js';
 import { isLeModel } from './le-model.js';
 import { compilePl, writePl } from './pl.js';
 import { write } from './writer.js';
-import { isRdfMessageLog, parseRdfMessages } from './messages.js';
+import { isRdfMessageLog, parseRdfMessages, replayMessages } from './messages.js';
 import { isJellyMessages } from './jelly.js';
 
 export const OUTPUT_FORMATS = ['eyemind', 'turtle', 'trig', 'n-triples', 'n-quads', 'rdf-xml', 'json-ld', 'jelly', 'n3', 'le', 'pl', ...RESULT_FORMATS];
@@ -96,7 +96,7 @@ function profileGraph(inputs, kinds, rdf, baseOf, switches, io) {
   inputs.forEach(([text, name], k) => {
     if (kinds[k] === 'js' && name !== '<stdin>') return;
     const parsed = name === '<stdin>' ? parseRdf(text, { format: 'turtle', base: baseOf(name), scope: scopeOf(inputs, name, k) }) : rdf(text, name, k);
-    if (parsed.triples) throw new EyemindError(`${switches} takes RDF graphs, not RDF Message Logs`);
+    if (parsed.triples) throw new EyemindError(`${switches} takes RDF graphs, not RDF Message Logs; read a log one message at a time, with --stream-messages`);
     Object.assign(prefixes, parsed.prefixes);
     quads.push(...parsed.quads);
   });
@@ -126,14 +126,16 @@ export function isLog(text, name) {
   return isRdfMessageLog(text);
 }
 
-// The remote contexts of a JSON-LD input: a file: IRI is read as a file, an
-// HTTP(S) one as the documents of N3 are.
+// The remote contexts of a JSON-LD input: the published JSON-LD Rules
+// context is supplied without retrieving it, as for a rule document; a file:
+// IRI is read as a file, an HTTP(S) one as the documents of N3 are.
 // SERVICE queries an endpoint where the host can (node.js), and is not
 // supported otherwise.
 const endpointOf = (io) => (io?.queryEndpoint ? (endpoint, query) => io.queryEndpoint(endpoint, query) : null);
 
 function documentLoader(io) {
   return (url) => {
+    if (url === JRL_CONTEXT_URL) return { document: JRL_CONTEXT, documentUrl: url };
     if (url.startsWith('file:') && io?.readFile) return { document: io.readFile(decodeURIComponent(new URL(url).pathname)), documentUrl: url };
     if (/^https?:/.test(url) && io?.readDocument) return { document: io.readDocument(url), documentUrl: url };
     throw new EyemindError(`cannot read the context ${url}`);
@@ -165,9 +167,21 @@ function load(inputs, io, { base = null, messageInputs = null, srlContext = null
     (isLog(text, name) ? parseRdfMessages : parseRdf)(text, {
       format: rdfFormat(name) ?? 'trig', base: baseOf(name), scope: scopeOf(inputs, name, k), loadDocument: documentLoader(io), preserveNamedGraphs,
     });
-  // The quads of the data inputs. A streamed message gives its own quads.
+  // An RDF input as a dataset: a streamed message is its own quads, and a
+  // whole RDF Message Log replays as its envelopes in the default graph and a
+  // named graph per payload. N3 and Logic Script read the N3 replay instead.
+  // A SPARQL RL rule set reads one graph, so its replay links each payload
+  // triple from its payload instead.
+  const dataset = (text, name, k, preserveNamedGraphs = false, view = true) => {
+    const parsed = rdf(text, name, k, preserveNamedGraphs);
+    if (!parsed.triples) return parsed;
+    if (!messageInputs?.has(name)) return { ...replayMessages(parsed.messages, { scope: scopeOf(inputs, name, k), dataset: view }), messages: parsed.messages };
+    return { ...parsed, quads: parsed.messages.flatMap((m) => m.quads), namedGraphs: [] };
+  };
+  // The quads of the data inputs; ODRL decides one snapshot of one graph, so
+  // it reads a log only one message at a time.
   // In LE, N3 companion files supply statements in the default graph.
-  const graphs = (refusal, notation3Data = false) => {
+  const graphs = (notation3Data = false, refusal = null) => {
     const quads = [], prefixes = {};
     inputs.forEach(([text, name], k) => {
       if (notation3Data && kinds[k] === 'n3') {
@@ -176,10 +190,10 @@ function load(inputs, io, { base = null, messageInputs = null, srlContext = null
         return;
       }
       if (kinds[k] !== 'rdf') return;
-      const parsed = rdf(text, name, k);
-      if (parsed.triples && !(parsed.messages && messageInputs?.has(name))) throw new EyemindError(refusal);
+      const parsed = dataset(text, name, k);
+      if (refusal && parsed.messages && !messageInputs?.has(name)) throw new EyemindError(refusal);
       Object.assign(prefixes, parsed.prefixes);
-      for (const quad of parsed.triples ? parsed.messages.flatMap((m) => m.quads) : parsed.quads) quads.push(quad);
+      for (const quad of parsed.quads) quads.push(quad);
     });
     return { quads, prefixes };
   };
@@ -191,9 +205,7 @@ function load(inputs, io, { base = null, messageInputs = null, srlContext = null
     const [text, name] = inputs[index];
     const data = inputs.flatMap(([t, n], k) => {
       if (k === index) return [];
-      const parsed = rdf(t, n, k, true);
-      if (parsed.triples) throw new EyemindError('SPARQL Update takes an RDF dataset, not an RDF Message Log');
-      return [parsed];
+      return [dataset(t, n, k, true)];
     });
     const quads = data.flatMap((parsed) => parsed.quads);
     const namedGraphs = data.flatMap((parsed) => parsed.namedGraphs);
@@ -212,7 +224,7 @@ function load(inputs, io, { base = null, messageInputs = null, srlContext = null
     const le = inputs.filter((_, k) => kinds[k] === 'le');
     const model = inputs.length > 1 && le.find(([text]) => isLeModel(text));
     if (model) throw new EyemindError(`${model[1]}: a Logical English model is a standalone .le document`);
-    const data = graphs('a Logical English run reads an RDF Message Log one message at a time, with --stream-messages', true);
+    const data = graphs(true);
     const source = inputs.filter((_, k) => kinds[k] !== 'le').map(([, name]) => name).join(', ');
     return compileLe(le, io, { data: data.quads, source, tabling });
   }
@@ -220,7 +232,7 @@ function load(inputs, io, { base = null, messageInputs = null, srlContext = null
     if (kinds.some((kind) => kind !== 'pl' && kind !== 'rdf') || odrl || profiles.length) {
       throw new EyemindError('a Prolog run takes .pl files, and RDF data for its rdf/4 facts, without RDF logic switches or other input formats');
     }
-    const data = graphs('a Prolog run reads an RDF Message Log one message at a time, with --stream-messages');
+    const data = graphs();
     const source = inputs.filter((_, k) => kinds[k] === 'rdf').map(([, name]) => name).join(', ');
     return compilePl(inputs.filter((_, k) => kinds[k] === 'pl'), io, { data: data.quads, source });
   }
@@ -228,7 +240,7 @@ function load(inputs, io, { base = null, messageInputs = null, srlContext = null
     if (kinds.some((kind) => kind !== 'jrl' && kind !== 'rdf') || odrl || profiles.length) {
       throw new EyemindError('a JSON-LD Rules run takes .jrl files and RDF data, without RDF logic profiles or other program formats');
     }
-    const data = graphs('a JSON-LD Rules run reads an RDF Message Log one message at a time, with --stream-messages');
+    const data = graphs();
     const sources = [[`facts_from({ text: ${JSON.stringify(rdfDocument(data.quads))} })\n`, '<RDF data>']];
     const facts = [], library = new Set(), files = [];
     let rdfQueries = false, termQueries = false;
@@ -258,8 +270,7 @@ function load(inputs, io, { base = null, messageInputs = null, srlContext = null
     const prefixes = {};
     const data = inputs.flatMap(([t, n], k) => {
       if (kinds[k] !== 'rdf') return [];
-      const parsed = rdf(t, n, k);
-      if (parsed.triples) throw new EyemindError('a SPARQL query takes an RDF dataset, not an RDF Message Log');
+      const parsed = dataset(t, n, k);
       Object.assign(prefixes, parsed.prefixes);
       return parsed.quads;
     });
@@ -314,7 +325,7 @@ function load(inputs, io, { base = null, messageInputs = null, srlContext = null
     inputs.forEach(([, name], k) => { if (!rdfFormat(name) && !messageInputs?.has(name) && (inputs.length === 1 || name === '<stdin>')) kinds[k] = 'rdf'; });
     if (kinds.some((kind) => kind !== 'rdf')) throw new EyemindError('--odrl takes RDF snapshots containing policies, requests and SOTW, not rules or queries');
     // TriG, the default, reads Turtle too.
-    const snapshot = graphs('--odrl reads an RDF Message Log one message at a time, with --stream-messages');
+    const snapshot = graphs(false, '--odrl reads an RDF Message Log one message at a time, with --stream-messages');
     return compileOdrl(snapshot, { source: inputs.map(([, name]) => name).join(', ') });
   }
   if (kinds.includes('srl')) {
@@ -325,9 +336,7 @@ function load(inputs, io, { base = null, messageInputs = null, srlContext = null
     const [text, name] = inputs[kinds.indexOf('srl')];
     const data = inputs.flatMap(([t, n], k) => {
       if (kinds[k] !== 'rdf') return [];
-      const parsed = rdf(t, n, k);
-      if (parsed.triples) throw new EyemindError('RDF Message Log replay needs N3 or JavaScript rules; a SPARQL rule set takes an RDF base graph');
-      return parsed.quads;
+      return dataset(t, n, k, false, 'graph').quads;
     });
     const compiled = compileSrl(text, { base: baseOf(name), filename: name, resolve: importResolver(io), data, context: srlContext });
     for (const warning of compiled.warnings) io?.stderr?.(`eyemind: warning: ${warning}\n`);

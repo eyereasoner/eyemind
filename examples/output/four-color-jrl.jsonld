@@ -1,0 +1,218 @@
+[
+  {
+    "@id": "http://example.org/map#Austria",
+    "http://example.org/map#color": [
+      {
+        "@id": "http://example.org/map#yellow"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/map#Belgium",
+    "http://example.org/map#color": [
+      {
+        "@id": "http://example.org/map#yellow"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/map#Bulgaria",
+    "http://example.org/map#color": [
+      {
+        "@id": "http://example.org/map#green"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/map#Croatia",
+    "http://example.org/map#color": [
+      {
+        "@id": "http://example.org/map#red"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/map#Cyprus",
+    "http://example.org/map#color": [
+      {
+        "@id": "http://example.org/map#red"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/map#Czech_Republic",
+    "http://example.org/map#color": [
+      {
+        "@id": "http://example.org/map#green"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/map#Denmark",
+    "http://example.org/map#color": [
+      {
+        "@id": "http://example.org/map#green"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/map#Estonia",
+    "http://example.org/map#color": [
+      {
+        "@id": "http://example.org/map#red"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/map#Finland",
+    "http://example.org/map#color": [
+      {
+        "@id": "http://example.org/map#red"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/map#France",
+    "http://example.org/map#color": [
+      {
+        "@id": "http://example.org/map#blue"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/map#Germany",
+    "http://example.org/map#color": [
+      {
+        "@id": "http://example.org/map#red"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/map#Greece",
+    "http://example.org/map#color": [
+      {
+        "@id": "http://example.org/map#red"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/map#Hungary",
+    "http://example.org/map#color": [
+      {
+        "@id": "http://example.org/map#blue"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/map#Ireland",
+    "http://example.org/map#color": [
+      {
+        "@id": "http://example.org/map#red"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/map#Italy",
+    "http://example.org/map#color": [
+      {
+        "@id": "http://example.org/map#red"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/map#Latvia",
+    "http://example.org/map#color": [
+      {
+        "@id": "http://example.org/map#green"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/map#Lithuania",
+    "http://example.org/map#color": [
+      {
+        "@id": "http://example.org/map#red"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/map#Luxemburg",
+    "http://example.org/map#color": [
+      {
+        "@id": "http://example.org/map#green"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/map#Malta",
+    "http://example.org/map#color": [
+      {
+        "@id": "http://example.org/map#red"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/map#Netherlands",
+    "http://example.org/map#color": [
+      {
+        "@id": "http://example.org/map#green"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/map#Poland",
+    "http://example.org/map#color": [
+      {
+        "@id": "http://example.org/map#blue"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/map#Portugal",
+    "http://example.org/map#color": [
+      {
+        "@id": "http://example.org/map#red"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/map#Romania",
+    "http://example.org/map#color": [
+      {
+        "@id": "http://example.org/map#red"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/map#Slovakia",
+    "http://example.org/map#color": [
+      {
+        "@id": "http://example.org/map#red"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/map#Slovenia",
+    "http://example.org/map#color": [
+      {
+        "@id": "http://example.org/map#green"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/map#Spain",
+    "http://example.org/map#color": [
+      {
+        "@id": "http://example.org/map#green"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/map#Sweden",
+    "http://example.org/map#color": [
+      {
+        "@id": "http://example.org/map#green"
+      }
+    ]
+  }
+]

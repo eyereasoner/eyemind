@@ -1,0 +1,35 @@
+[
+  {
+    "@id": "_:answer1",
+    "@type": [
+      "https://eyereasoner.github.io/eyemind/jsonld-rules#Answer"
+    ],
+    "https://eyereasoner.github.io/eyemind/jsonld-rules#term": [
+      {
+        "@value": "wolf_goat_cabbage_verified(7)"
+      }
+    ]
+  },
+  {
+    "@id": "_:answer2",
+    "@type": [
+      "https://eyereasoner.github.io/eyemind/jsonld-rules#Answer"
+    ],
+    "https://eyereasoner.github.io/eyemind/jsonld-rules#term": [
+      {
+        "@value": "shortest_crossing(['goat', 'nothing', 'wolf', 'goat', 'cabbage', 'nothing', 'goat'])"
+      }
+    ]
+  },
+  {
+    "@id": "_:answer3",
+    "@type": [
+      "https://eyereasoner.github.io/eyemind/jsonld-rules#Answer"
+    ],
+    "https://eyereasoner.github.io/eyemind/jsonld-rules#term": [
+      {
+        "@value": "shortest_crossing(['goat', 'nothing', 'cabbage', 'goat', 'wolf', 'nothing', 'goat'])"
+      }
+    ]
+  }
+]

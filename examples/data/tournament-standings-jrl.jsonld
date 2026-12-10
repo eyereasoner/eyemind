@@ -1,0 +1,29 @@
+{
+  "@context": {
+    "ex": "http://example.org/league#",
+    "name": "ex:name",
+    "team": { "@id": "ex:team", "@type": "@id" },
+    "home": { "@id": "ex:home", "@type": "@id" },
+    "away": { "@id": "ex:away", "@type": "@id" },
+    "homeGoals": "ex:homeGoals",
+    "awayGoals": "ex:awayGoals"
+  },
+  "@graph": [
+    {
+      "@id": "ex:league",
+      "@type": "ex:League",
+      "name": "Riverside Cup",
+      "team": ["ex:harbour", "ex:mill", "ex:station", "ex:castle"]
+    },
+    { "@id": "ex:harbour", "@type": "ex:Team", "name": "Harbour FC" },
+    { "@id": "ex:mill", "@type": "ex:Team", "name": "Mill United" },
+    { "@id": "ex:station", "@type": "ex:Team", "name": "Station Rovers" },
+    { "@id": "ex:castle", "@type": "ex:Team", "name": "Castle Athletic" },
+    { "@id": "ex:match1", "@type": "ex:Match", "home": "ex:harbour", "away": "ex:mill", "homeGoals": 2, "awayGoals": 1 },
+    { "@id": "ex:match2", "@type": "ex:Match", "home": "ex:station", "away": "ex:castle", "homeGoals": 1, "awayGoals": 0 },
+    { "@id": "ex:match3", "@type": "ex:Match", "home": "ex:harbour", "away": "ex:station", "homeGoals": 1, "awayGoals": 1 },
+    { "@id": "ex:match4", "@type": "ex:Match", "home": "ex:mill", "away": "ex:castle", "homeGoals": 3, "awayGoals": 0 },
+    { "@id": "ex:match5", "@type": "ex:Match", "home": "ex:castle", "away": "ex:harbour", "homeGoals": 1, "awayGoals": 2 },
+    { "@id": "ex:match6", "@type": "ex:Match", "home": "ex:station", "away": "ex:mill", "homeGoals": 2, "awayGoals": 0 }
+  ]
+}

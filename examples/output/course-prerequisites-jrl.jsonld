@@ -1,0 +1,62 @@
+[
+  {
+    "@id": "http://example.org/curriculum#ada",
+    "http://example.org/curriculum#mayTake": [
+      {
+        "@id": "http://example.org/curriculum#calculus"
+      },
+      {
+        "@id": "http://example.org/curriculum#discrete_math"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/curriculum#research_seminar",
+    "@type": [
+      "http://example.org/curriculum#PrerequisiteCycle"
+    ]
+  },
+  {
+    "@id": "http://example.org/curriculum#sam",
+    "http://example.org/curriculum#mayTake": [
+      {
+        "@id": "http://example.org/curriculum#algorithms"
+      },
+      {
+        "@id": "http://example.org/curriculum#databases"
+      },
+      {
+        "@id": "http://example.org/curriculum#linear_algebra"
+      },
+      {
+        "@id": "http://example.org/curriculum#probability"
+      },
+      {
+        "@id": "http://example.org/curriculum#theory_of_computation"
+      }
+    ],
+    "http://example.org/curriculum#stillNeeds": [
+      {
+        "@id": "http://example.org/curriculum#algorithms"
+      },
+      {
+        "@id": "http://example.org/curriculum#linear_algebra"
+      },
+      {
+        "@id": "http://example.org/curriculum#probability"
+      }
+    ],
+    "http://example.org/curriculum#coursesLeft": [
+      {
+        "@value": "3",
+        "@type": "http://www.w3.org/2001/XMLSchema#integer"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/curriculum#thesis_proposal",
+    "@type": [
+      "http://example.org/curriculum#PrerequisiteCycle"
+    ]
+  }
+]

@@ -1,0 +1,18 @@
+# A sensor reports temperatures of 21, 29 and 22 degrees in three RDF Messages.
+# A rule set reads one graph, so the replayed log links each payload to its
+# triples as triple terms, and a rule reads one observation inside its own
+# message: only the second message, at 29 degrees, raises an alert.
+# A port of message-alerts-n3.
+
+PREFIX : <https://example.org/alerts#>
+PREFIX eymsg: <https://eyereasoner.github.io/eyemind/vocab/message#>
+
+# Both triples of the observation come from the same payload, so each alert
+# stays with its message.
+RULE { ?envelope :alert :overheat ; :sensor ?sensor ; :temperature ?temperature }
+WHERE {
+  ?envelope eymsg:payloadGraph ?payload .
+  ?payload eymsg:payloadTriple <<( ?reading :sensor ?sensor )>> .
+  ?payload eymsg:payloadTriple <<( ?reading :temperature ?temperature )>> .
+  FILTER (?temperature > 25)
+}

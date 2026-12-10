@@ -1,0 +1,132 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld",
+  "@type": "Program",
+  "comment": "The monkey and bananas: bananas hang at loc1, a monkey stands at loc2 and a box sits at loc3. The monkey can walk, push the box while on the ground, climb on or off the box, and grab the bananas when standing on the box beneath them. The program finds every plan of one to five moves that ends with the monkey holding the bananas: four plans, the shortest being go to loc3, push the box to loc1, climb on and grab. Planning is a backward search over states, written as logical lists, driven by one forward rule that tries each plan length in turn; the bound keeps the search finite despite walks back and forth. A state is [Bananas, Monkey, Box, OnBox, HasBananas]: the locations of the bananas, monkey and box, then y or n for whether the monkey is on the box and whether it holds the bananas. A port of monkey-bananas.",
+
+  "statements": [
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "initial_state", "args": [{ "@id": "var:initial" }] },
+        { "call": "goal_state", "args": [{ "@id": "var:goal" }] },
+        { "call": "reachable", "args": [{ "@id": "var:initial" }, { "@id": "var:moves" }, { "@id": "var:goal" }] }
+      ],
+      "then": { "call": "reaches_goal", "args": [{ "@id": "var:moves" }] }
+    },
+    {
+      "@type": "Fact",
+      "comment": "No moves leave the state as it is.",
+      "then": { "call": "reachable", "args": [{ "@id": "var:s" }, { "list": [] }, { "@id": "var:s" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "legal_move", "args": [{ "@id": "var:s1" }, { "@id": "var:move" }, { "@id": "var:s2" }] },
+        { "call": "reachable", "args": [{ "@id": "var:s2" }, { "@id": "var:rest" }, { "@id": "var:s3" }] }
+      ],
+      "then": { "call": "reachable", "args": [{ "@id": "var:s1" }, { "list": [{ "@id": "var:move" }], "tail": { "@id": "var:rest" } }, { "@id": "var:s3" }] }
+    },
+    {
+      "@type": "Fact",
+      "comment": "Any state in which the monkey holds the bananas is a goal.",
+      "then": [
+        { "call": "initial_state", "args": [{ "list": ["loc1", "loc2", "loc3", "n", "n"] }] },
+        { "call": "goal_state", "args": [{ "list": [{ "@id": "var:_" }, { "@id": "var:_" }, { "@id": "var:_" }, { "@id": "var:_" }, "y"] }] }
+      ]
+    },
+    {
+      "@type": "Fact",
+      "comment": "Climbing needs the monkey and box at the same place, and grabbing needs all three there with the monkey on the box.",
+      "then": [
+        { "call": "legal_move", "args": [
+          { "list": [{ "@id": "var:b" }, { "@id": "var:m" }, { "@id": "var:m" }, "n", { "@id": "var:h" }] },
+          "climb_on",
+          { "list": [{ "@id": "var:b" }, { "@id": "var:m" }, { "@id": "var:m" }, "y", { "@id": "var:h" }] }
+        ] },
+        { "call": "legal_move", "args": [
+          { "list": [{ "@id": "var:b" }, { "@id": "var:m" }, { "@id": "var:m" }, "y", { "@id": "var:h" }] },
+          "climb_off",
+          { "list": [{ "@id": "var:b" }, { "@id": "var:m" }, { "@id": "var:m" }, "n", { "@id": "var:h" }] }
+        ] },
+        { "call": "legal_move", "args": [
+          { "list": [{ "@id": "var:b" }, { "@id": "var:b" }, { "@id": "var:b" }, "y", "n"] },
+          "grab",
+          { "list": [{ "@id": "var:b" }, { "@id": "var:b" }, { "@id": "var:b" }, "y", "y"] }
+        ] }
+      ]
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "Pushing moves monkey and box together, and needs the monkey on the ground; not_unify says the two locations differ.",
+      "and": [
+        { "call": "location", "args": [{ "@id": "var:x" }] },
+        { "call": "not_unify", "args": [{ "@id": "var:x" }, { "@id": "var:m" }] }
+      ],
+      "then": { "call": "legal_move", "args": [
+        { "list": [{ "@id": "var:b" }, { "@id": "var:m" }, { "@id": "var:m" }, "n", { "@id": "var:h" }] },
+        { "call": "push", "args": [{ "@id": "var:x" }] },
+        { "list": [{ "@id": "var:b" }, { "@id": "var:x" }, { "@id": "var:x" }, "n", { "@id": "var:h" }] }
+      ] }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "Walking moves only the monkey, also on the ground.",
+      "and": [
+        { "call": "location", "args": [{ "@id": "var:x" }] },
+        { "call": "not_unify", "args": [{ "@id": "var:x" }, { "@id": "var:m" }] }
+      ],
+      "then": { "call": "legal_move", "args": [
+        { "list": [{ "@id": "var:b" }, { "@id": "var:m" }, { "@id": "var:l" }, "n", { "@id": "var:h" }] },
+        { "call": "go", "args": [{ "@id": "var:x" }] },
+        { "list": [{ "@id": "var:b" }, { "@id": "var:x" }, { "@id": "var:l" }, "n", { "@id": "var:h" }] }
+      ] }
+    },
+    {
+      "@type": "Fact",
+      "then": [
+        { "call": "location", "args": ["loc1"] },
+        { "call": "location", "args": ["loc2"] },
+        { "call": "location", "args": ["loc3"] }
+      ]
+    },
+    {
+      "@type": "Fact",
+      "comment": "A plan of a given length is a list of that many moves still to be chosen.",
+      "then": { "call": "moves", "args": [0, { "list": [] }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "gt", "args": [{ "@id": "var:n" }, 0] },
+        { "call": "is", "args": [{ "@id": "var:m" }, { "call": "sub", "args": [{ "@id": "var:n" }, 1] }] },
+        { "call": "moves", "args": [{ "@id": "var:m" }, { "@id": "var:rest" }] }
+      ],
+      "then": { "call": "moves", "args": [{ "@id": "var:n" }, { "list": [{ "@id": "var:_" }], "tail": { "@id": "var:rest" } }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "in_range(1, 5, N) yields N = 1, 2, ..., 5, so plans are tried shortest first.",
+      "and": [{ "call": "le", "args": [{ "@id": "var:low" }, { "@id": "var:high" }] }],
+      "then": { "call": "in_range", "args": [{ "@id": "var:low" }, { "@id": "var:high" }, { "@id": "var:low" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "lt", "args": [{ "@id": "var:low" }, { "@id": "var:high" }] },
+        { "call": "is", "args": [{ "@id": "var:next" }, { "call": "add", "args": [{ "@id": "var:low" }, 1] }] },
+        { "call": "in_range", "args": [{ "@id": "var:next" }, { "@id": "var:high" }, { "@id": "var:n" }] }
+      ],
+      "then": { "call": "in_range", "args": [{ "@id": "var:low" }, { "@id": "var:high" }, { "@id": "var:n" }] }
+    },
+    {
+      "@type": "Rule",
+      "comment": "The one forward rule: every plan of one to five moves that reaches the goal.",
+      "and": [
+        { "call": "in_range", "args": [1, 5, { "@id": "var:n" }] },
+        { "call": "moves", "args": [{ "@id": "var:n" }, { "@id": "var:moves" }] },
+        { "call": "reaches_goal", "args": [{ "@id": "var:moves" }] }
+      ],
+      "then": { "call": "plan", "args": [{ "@id": "var:moves" }] }
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "@context": [
+    "https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld",
+    {
+      "ex": "http://example.org/euler#",
+      "edge": { "@id": "ex:edge", "@type": "@id" },
+      "adjacent": { "@id": "ex:adjacent", "@type": "@id" },
+      "degree": { "@id": "ex:degree", "@type": "@id" },
+      "verdict": { "@id": "ex:verdict", "@type": "@id" }
+    }
+  ],
+  "@type": "Program",
+  "comment": "Three networks, each a named graph of the JSON-LD data with its edges listed once, ask whether a closed walk can use every edge exactly once. Rules confined to each graph make the edges undirected, spread reachability from the starting vertex and count every vertex's neighbours: the six-vertex network has degrees 4, 4, 4, 4, 2 and 4 and a circuit, the chain fails the degree test and the two disjoint triangles fail the connectivity test. Shows named graphs bound by a variable, collections and negations over graph patterns, and verdicts as RDF. The criterion takes its name from Leonhard Euler's work on Königsberg. A port of eulerian-circuit-en-le.",
+
+  "statements": [
+    {
+      "@type": "Rule",
+      "comment": "Each undirected edge is listed once, so adjacency runs both ways, inside the edge's own graph.",
+      "if": { "@id": "var:g", "graph": { "@id": "var:x", "edge": "var:y" } },
+      "then": { "@id": "var:g", "graph": [{ "@id": "var:x", "adjacent": "var:y" }, { "@id": "var:y", "adjacent": "var:x" }] }
+    },
+    {
+      "@type": "Rule",
+      "comment": "The starting vertex is reachable, and so is every vertex adjacent to a reachable one.",
+      "if": { "@id": "var:g", "graph": { "@id": "var:x", "@type": "ex:StartingVertex" } },
+      "then": { "@id": "var:g", "graph": { "@id": "var:x", "@type": "ex:Reachable" } }
+    },
+    {
+      "@type": "Rule",
+      "if": { "@id": "var:g", "graph": { "@id": "var:x", "@type": "ex:Reachable", "adjacent": "var:y" } },
+      "then": { "@id": "var:g", "graph": { "@id": "var:y", "@type": "ex:Reachable" } }
+    },
+    {
+      "@type": "Rule",
+      "comment": "A vertex of the graph is one with an edge; its degree is the number of its neighbours in that graph.",
+      "if": { "@id": "var:g", "graph": { "@id": "var:x", "adjacent": "var:_" } },
+      "and": [
+        { "call": "findall_sorted", "args": [
+          { "@id": "var:neighbour" },
+          { "@graph": { "@id": "var:g", "graph": { "@id": "var:x", "adjacent": "var:neighbour" } } },
+          { "@id": "var:neighbours" }
+        ] },
+        { "call": "rdf_count", "args": [{ "@id": "var:neighbours" }, { "@id": "var:d" }] }
+      ],
+      "then": { "@id": "var:g", "graph": { "@id": "var:x", "degree": "var:d" } }
+    },
+    {
+      "@type": "Rule",
+      "comment": "A vertex of the graph that the walk cannot reach leaves it disconnected.",
+      "if": { "@id": "var:g", "graph": { "@id": "var:x", "adjacent": "var:_" } },
+      "and": [{ "call": "not", "args": [{ "@graph": { "@id": "var:g", "graph": { "@id": "var:x", "@type": "ex:Reachable" } } }] }],
+      "then": { "@id": "var:g", "verdict": "ex:disconnected" }
+    },
+    {
+      "@type": "Rule",
+      "comment": "Every arrival at a vertex pairs with a departure, so an odd degree rules a circuit out.",
+      "if": { "@id": "var:g", "graph": { "@id": "var:x", "degree": "var:d" } },
+      "and": [{ "call": "eq", "args": [{ "call": "mod", "args": [{ "@id": "var:d" }, 2] }, 1] }],
+      "then": { "@id": "var:g", "verdict": "ex:oddDegree" }
+    },
+    {
+      "@type": "Rule",
+      "comment": "A circuit exists when the starting vertex has an edge and neither test fails.",
+      "if": { "@id": "var:g", "graph": { "@id": "var:x", "@type": "ex:StartingVertex", "adjacent": "var:_" } },
+      "and": [
+        { "call": "not", "args": [{ "@graph": { "@id": "var:g", "verdict": "ex:disconnected" } }] },
+        { "call": "not", "args": [{ "@graph": { "@id": "var:g", "verdict": "ex:oddDegree" } }] }
+      ],
+      "then": { "@id": "var:g", "verdict": "ex:circuitExists" }
+    },
+    {
+      "@type": "Query",
+      "if": { "@id": "var:g", "graph": { "@id": "var:x", "degree": "var:d" } },
+      "then": { "@id": "var:g", "graph": { "@id": "var:x", "degree": "var:d" } }
+    },
+    {
+      "@type": "Query",
+      "if": { "@id": "var:g", "verdict": "var:verdict" },
+      "then": { "@id": "var:g", "verdict": "var:verdict" }
+    }
+  ]
+}

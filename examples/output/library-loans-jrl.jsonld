@@ -1,0 +1,25 @@
+[
+  {
+    "@id": "https://example.org/library#ann",
+    "https://example.org/library#name": [
+      {
+        "@value": "Ann"
+      }
+    ],
+    "https://example.org/library#remindOn": [
+      {
+        "@value": "2026-11-28",
+        "@type": "http://www.w3.org/2001/XMLSchema#date"
+      }
+    ]
+  },
+  {
+    "@id": "https://example.org/library#loan1",
+    "https://example.org/library#overdueOn": [
+      {
+        "@value": "2026-11-28",
+        "@type": "http://www.w3.org/2001/XMLSchema#date"
+      }
+    ]
+  }
+]

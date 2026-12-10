@@ -1,0 +1,29 @@
+{
+  "@context": {
+    "ex": "http://example.org/register#",
+    "entry": { "@id": "ex:entry" },
+    "field": { "@id": "ex:field", "@type": "@id" },
+    "amount": { "@id": "ex:amount" },
+    "code": { "@id": "ex:code", "@type": "@id" }
+  },
+  "@graph": [
+    {
+      "@id": "ex:open-file",
+      "@type": "ex:RegisterFile",
+      "entry": [
+        { "field": "ex:partner-code", "code": "ex:partner-A" },
+        { "field": "ex:decision", "@type": "ex:ConfirmedAbsent" }
+      ]
+    },
+    {
+      "@id": "ex:completed-file",
+      "@type": "ex:RegisterFile",
+      "entry": [
+        { "field": "ex:rent", "amount": 650 },
+        { "field": "ex:partner-rent", "amount": 650 },
+        { "field": "ex:partner-code", "code": "ex:partner-A" },
+        { "field": "ex:decision", "@type": "ex:ConfirmedAbsent" }
+      ]
+    }
+  ]
+}

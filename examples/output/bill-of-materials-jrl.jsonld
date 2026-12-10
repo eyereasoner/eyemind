@@ -1,0 +1,175 @@
+[
+  {
+    "@id": "http://example.org/bom#bicycle",
+    "http://example.org/bom#rolledUpCost": [
+      {
+        "@value": "625.3",
+        "@type": "http://www.w3.org/2001/XMLSchema#decimal"
+      }
+    ],
+    "@graph": [
+      {
+        "@id": "http://example.org/bom#bolt",
+        "http://example.org/bom#quantity": [
+          {
+            "@value": "9",
+            "@type": "http://www.w3.org/2001/XMLSchema#integer"
+          }
+        ]
+      },
+      {
+        "@id": "http://example.org/bom#chain",
+        "http://example.org/bom#quantity": [
+          {
+            "@value": "1",
+            "@type": "http://www.w3.org/2001/XMLSchema#integer"
+          }
+        ]
+      },
+      {
+        "@id": "http://example.org/bom#chainring",
+        "http://example.org/bom#quantity": [
+          {
+            "@value": "1",
+            "@type": "http://www.w3.org/2001/XMLSchema#integer"
+          }
+        ]
+      },
+      {
+        "@id": "http://example.org/bom#crank-arm",
+        "http://example.org/bom#quantity": [
+          {
+            "@value": "2",
+            "@type": "http://www.w3.org/2001/XMLSchema#integer"
+          }
+        ]
+      },
+      {
+        "@id": "http://example.org/bom#fork",
+        "http://example.org/bom#quantity": [
+          {
+            "@value": "1",
+            "@type": "http://www.w3.org/2001/XMLSchema#integer"
+          }
+        ]
+      },
+      {
+        "@id": "http://example.org/bom#frame",
+        "http://example.org/bom#quantity": [
+          {
+            "@value": "1",
+            "@type": "http://www.w3.org/2001/XMLSchema#integer"
+          }
+        ]
+      },
+      {
+        "@id": "http://example.org/bom#headset",
+        "http://example.org/bom#quantity": [
+          {
+            "@value": "1",
+            "@type": "http://www.w3.org/2001/XMLSchema#integer"
+          }
+        ]
+      },
+      {
+        "@id": "http://example.org/bom#hub",
+        "http://example.org/bom#quantity": [
+          {
+            "@value": "2",
+            "@type": "http://www.w3.org/2001/XMLSchema#integer"
+          }
+        ]
+      },
+      {
+        "@id": "http://example.org/bom#pedal",
+        "http://example.org/bom#quantity": [
+          {
+            "@value": "2",
+            "@type": "http://www.w3.org/2001/XMLSchema#integer"
+          }
+        ]
+      },
+      {
+        "@id": "http://example.org/bom#rim",
+        "http://example.org/bom#quantity": [
+          {
+            "@value": "2",
+            "@type": "http://www.w3.org/2001/XMLSchema#integer"
+          }
+        ]
+      },
+      {
+        "@id": "http://example.org/bom#saddle",
+        "http://example.org/bom#quantity": [
+          {
+            "@value": "1",
+            "@type": "http://www.w3.org/2001/XMLSchema#integer"
+          }
+        ]
+      },
+      {
+        "@id": "http://example.org/bom#spoke",
+        "http://example.org/bom#quantity": [
+          {
+            "@value": "64",
+            "@type": "http://www.w3.org/2001/XMLSchema#integer"
+          }
+        ]
+      },
+      {
+        "@id": "http://example.org/bom#tire",
+        "http://example.org/bom#quantity": [
+          {
+            "@value": "2",
+            "@type": "http://www.w3.org/2001/XMLSchema#integer"
+          }
+        ]
+      },
+      {
+        "@id": "http://example.org/bom#tube",
+        "http://example.org/bom#quantity": [
+          {
+            "@value": "2",
+            "@type": "http://www.w3.org/2001/XMLSchema#integer"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/bom#crankset",
+    "http://example.org/bom#rolledUpCost": [
+      {
+        "@value": "59.95",
+        "@type": "http://www.w3.org/2001/XMLSchema#decimal"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/bom#drivetrain",
+    "http://example.org/bom#rolledUpCost": [
+      {
+        "@value": "106.7",
+        "@type": "http://www.w3.org/2001/XMLSchema#decimal"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/bom#frame-assembly",
+    "http://example.org/bom#rolledUpCost": [
+      {
+        "@value": "273.65",
+        "@type": "http://www.w3.org/2001/XMLSchema#decimal"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/bom#wheel-assembly",
+    "http://example.org/bom#rolledUpCost": [
+      {
+        "@value": "104.98",
+        "@type": "http://www.w3.org/2001/XMLSchema#decimal"
+      }
+    ]
+  }
+]
