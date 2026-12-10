@@ -65,9 +65,9 @@ example, windows of three messages track when facts arrive and expire.
 
 ## Every rule language
 
-N3 and Logic Script read the replay above, with its quoted payload graphs.
-The other rule languages read RDF datasets, so for them the same replay is
-a dataset: the envelope triples stay in the default graph, and each
+N3 rules, and Logic Script programs written by hand, read the replay above,
+with its quoted payload graphs. The other rule languages read RDF datasets,
+so for them the same replay is a dataset: the envelope triples stay in the default graph, and each
 non-empty payload is a named graph whose name is the payload IRI that
 `eymsg:payloadGraph` links. `eymsg:orderedEnvelopes` is an RDF collection.
 JSON-LD Rules match a payload with a `graph` node, SPARQL queries and
@@ -85,7 +85,7 @@ SELECT ?n ?s ?o WHERE {
 
 Every one of these runs has a checked proof, as the N3 replay has; a SPARQL
 Update writes its dataset. A dataset cannot nest graphs, so a message with
-named graphs of its own replays only for N3 and Logic Script; stream it
+named graphs of its own replays only for N3 and Logic Script programs; stream it
 otherwise. The RDF logic profiles and ODRL reason over one graph and read a
 log only with `--stream-messages`.
 [One message log, every rule language](message-languages.md) ·
@@ -100,7 +100,7 @@ carries over from one message to the next: the cooler third reading does not
 inherit the alarm of the second. eyemind reads files, standard input and
 HTTP(S) incrementally, so a message is answered as soon as it is complete,
 however long the stream runs. Streamed messages have no proofs. Every input
-language streams: N3 and Logic Script read each message in the replay
+language streams: N3 and Logic Script programs read each message in the replay
 vocabulary, and the others read its triples as data, so a SPARQL query
 answers and a SPARQL Update writes a dataset once per message.
 

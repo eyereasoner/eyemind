@@ -6,7 +6,7 @@ recently updated guides come first.*
 ## Guides
 
 - [One message log, every rule language](message-languages.md) · updated 10 December 2026 ·
-  replay a log of RDF Messages with a checked proof in Notation3, Logic Script, JSON-LD Rules, Prolog, Logical English, SPARQL RL and SPARQL, or stream it one message at a time.
+  replay a log of RDF Messages with a checked proof in Notation3, JSON-LD Rules, Prolog, Logical English, SPARQL RL and SPARQL, which all compile to Logic Script, or stream it one message at a time.
 - [Testing and releasing eyemind](development.md) · updated 10 December 2026 ·
   run the tests and benchmarks, refresh the upstream data and publish a release.
 - [Getting started with JSON-LD and JSON-LD Rules](jsonld-intro.md) · updated 10 December 2026 ·

@@ -9,9 +9,10 @@
 An [RDF Message](https://w3c-cg.github.io/rsp/spec/messages) is a small
 RDF dataset that is meant to be read on its own: a sensor reading, a badge
 request, a heartbeat. eyemind reads a log of such messages in every one of
-its rule languages: Notation3, Logic Script, JSON-LD Rules, Prolog, Logical
-English, SPARQL RL, SPARQL queries and SPARQL Update. This guide follows one
-question through all of them: a sensor reports 21, 29 and 22 degrees in
+its rule languages: Notation3, JSON-LD Rules, Prolog, Logical English,
+SPARQL RL, SPARQL queries and SPARQL Update. Each of them compiles to Logic
+Script, eyemind's own language, so a Logic Script program reads the log as
+well. This guide follows one question through all of them: a sensor reports 21, 29 and 22 degrees in
 three messages, and which message raises an overheat alert?
 [RDF Messages and streaming](rdf-messages.md) introduces message logs
 themselves.
@@ -53,11 +54,12 @@ languages is how they reach a payload's triples.
 
 | Languages | The payload is | A rule reaches it with |
 | --- | --- | --- |
-| Notation3, Logic Script | A quoted graph, named with `log:nameOf` | `?payload log:nameOf ?data . ?data log:includes { ... }` |
+| Notation3, and Logic Script programs | A quoted graph, named with `log:nameOf` | `?payload log:nameOf ?data . ?data log:includes { ... }` |
 | JSON-LD Rules, Prolog, Logical English, SPARQL queries and updates | A named graph, named by the payload IRI | A `graph` node, `rdf(S, P, O, Payload)`, a three-place binding, `GRAPH ?payload` |
 | SPARQL RL | Triple terms the payload links | `?payload eymsg:payloadTriple <<( ?s ?p ?o )>>` |
 
-Notation3 and Logic Script can hold a graph as a value, so they quote it.
+Notation3 can hold a graph as a value, and so can a Logic Script program, so
+they quote it.
 The languages of RDF datasets give each payload a named graph instead. A
 SPARQL RL rule set reads one graph and has no `GRAPH`, so its payload links
 each of its triples as an RDF 1.2 triple term. All three views carry the
@@ -212,7 +214,8 @@ message.
 
 A replayed payload with named graphs of its own cannot become one named
 graph, because a dataset cannot nest graphs. Replay such a log with
-Notation3 or Logic Script, which quote graphs inside graphs, or stream it.
+Notation3 or a Logic Script program, which quote graphs inside graphs, or
+stream it.
 The RDF logic profiles and ODRL reason over one graph and read a log only
 with `--stream-messages`; there they close a background once and specialize
 their rules to each shape of message, as
