@@ -5,7 +5,9 @@ recently updated guides come first.*
 
 ## Guides
 
-- [Writing JSON-LD Rules](jsonld-rules.md) · updated 9 December 2026 ·
+- [Getting started with JSON-LD and JSON-LD Rules](jsonld-intro.md) · updated 10 December 2026 ·
+  read a link between two people, infer an ancestor link, and check family data with a list and a graph pattern.
+- [Writing JSON-LD Rules](jsonld-rules.md) · updated 10 December 2026 ·
   write rules as JSON-LD graphs that read like the data they match, derive a new type for Socrates, make new nodes, write tabled rules and aggregates, and compare the answers with N3, SRL and Logical English.
 - [Standards and formats](standards.md) · updated 9 December 2026 ·
   RDF in every syntax, JSON-LD Rules, SPARQL, SHACL, the profiles and canonical RDF.

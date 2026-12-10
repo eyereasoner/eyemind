@@ -46,6 +46,7 @@ with set semantics. Its RDF profiles cover OWL 2 RL, SKOS, QUDT, SHACL and ODRL.
 [Logical English reference](https://eyereasoner.github.io/eyemind/LE-SPEC) ·
 [Prolog reference](https://eyereasoner.github.io/eyemind/PL-SPEC) ·
 [JSON-LD Rules specification](https://eyereasoner.github.io/eyemind/JRL-SPEC) ·
+[Getting started with JSON-LD and JSON-LD Rules](https://eyereasoner.github.io/eyemind/guides/jsonld-intro) ·
 [Writing JSON-LD Rules](https://eyereasoner.github.io/eyemind/guides/jsonld-rules) ·
 [Standards and formats](https://eyereasoner.github.io/eyemind/guides/standards)
 

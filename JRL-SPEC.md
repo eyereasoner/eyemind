@@ -147,10 +147,14 @@ the cells of an RDF list. Literals, language tags and datatypes are written
 as in data. A pattern matches the RDF terms of the dataset by identity, as
 the RDF reader represents them.
 
+This excerpt shows the `if` field of a statement.
+
 ```json
-"if": {
-  "@id": "var:x",
-  "ancestor": { "@id": "var:y", "parent": "var:z" }
+{
+  "if": {
+    "@id": "var:x",
+    "ancestor": { "@id": "var:y", "parent": "var:z" }
+  }
 }
 ```
 
@@ -208,8 +212,15 @@ Within a pattern, a node object with `graph` places its triples in a
 dataset graph. The node's `@id` names the graph, with an IRI or a variable.
 `graph` has the `@graph` container, so its value is again a graph pattern.
 
+This excerpt shows an `if` field that matches a named graph.
+
 ```json
-"if": { "@id": "var:g", "graph": { "@id": "var:s", "ex:name": "var:n" } }
+{
+  "if": {
+    "@id": "var:g",
+    "graph": { "@id": "var:s", "ex:name": "var:n" }
+  }
+}
 ```
 
 Triples outside a `graph` node belong to the default graph. In a premise, a

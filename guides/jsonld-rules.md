@@ -1,6 +1,9 @@
 # Writing JSON-LD Rules
 
-*Updated 9 December 2026*
+*Updated 10 December 2026*
+
+For a first look at JSON-LD and a rule with one condition, start with
+[Getting started with JSON-LD and JSON-LD Rules](https://eyereasoner.github.io/eyemind/guides/jsonld-intro).
 
 Socrates is human, and humans are mortal. Two JSON-LD facts and a rule are
 enough for eyemind to derive that Socrates is mortal. The rule is written
@@ -148,10 +151,15 @@ SPARQL `CONSTRUCT` treats a blank node in its template the same way. In
 again as in SPARQL. [One invoice per order](https://eyereasoner.github.io/eyemind/examples/deck/orders-jrl)
 
 `graph` places a pattern in a named graph. Its `@id` names the graph, with
-an IRI or a variable:
+an IRI or a variable. This excerpt shows the `if` field of a statement.
 
 ```json
-"if": { "@id": "var:g", "graph": { "@id": "var:s", "ex:name": "var:n" } }
+{
+  "if": {
+    "@id": "var:g",
+    "graph": { "@id": "var:s", "ex:name": "var:n" }
+  }
+}
 ```
 
 As with SPARQL's `GRAPH`, a variable here matches only named graphs. Use
@@ -259,21 +267,44 @@ each order's invoice link to compare its customer and total.
 
 Every eyemind input compiles to Logic Script, and every Logic Script
 statement has a JSON-LD Rules form. `--program --to jrl` writes the
-program of any input as a `.jrl` document, one statement a line:
+program of any input as a `.jrl` document, one statement per line.
 
 ```sh
 eyemind --program --to jrl examples/socrates.js > socrates-ls.jrl
 eyemind --to eyemind socrates-ls.jrl
 ```
 
+Here is the generated program with each statement spread over several lines.
+
 ```json
 {
   "@context": "https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld",
   "@type": "Program",
   "statements": [
-    {"@type":"Fact","then":[{"call":"type","args":["socrates","human"]},{"call":"subclass_of","args":["human","mortal"]}]},
-    {"@type":"Rule","and":[{"call":"type","args":[{"@id":"var:S"},{"@id":"var:A"}]},{"call":"subclass_of","args":[{"@id":"var:A"},{"@id":"var:B"}]}],"then":[{"call":"type","args":[{"@id":"var:S"},{"@id":"var:B"}]}]},
-    {"@type":"Query","and":[{"call":"type","args":[{"@id":"var:X"},{"@id":"var:Y"}]}],"then":{"call":"type","args":[{"@id":"var:X"},{"@id":"var:Y"}]}}
+    {
+      "@type": "Fact",
+      "then": [
+        { "call": "type", "args": ["socrates", "human"] },
+        { "call": "subclass_of", "args": ["human", "mortal"] }
+      ]
+    },
+    {
+      "@type": "Rule",
+      "and": [
+        { "call": "type", "args": [{ "@id": "var:S" }, { "@id": "var:A" }] },
+        { "call": "subclass_of", "args": [{ "@id": "var:A" }, { "@id": "var:B" }] }
+      ],
+      "then": [
+        { "call": "type", "args": [{ "@id": "var:S" }, { "@id": "var:B" }] }
+      ]
+    },
+    {
+      "@type": "Query",
+      "and": [
+        { "call": "type", "args": [{ "@id": "var:X" }, { "@id": "var:Y" }] }
+      ],
+      "then": { "call": "type", "args": [{ "@id": "var:X" }, { "@id": "var:Y" }] }
+    }
   ]
 }
 ```

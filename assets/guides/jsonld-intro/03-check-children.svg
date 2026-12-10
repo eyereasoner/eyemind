@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -12 664 284" width="664" height="284" role="img">
+<style>
+  .ln { fill: none; stroke: #1d2a44; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .thin { stroke-width: 2; }
+  .inkf { fill: #1d2a44; }
+  .paperf { fill: #ffffff; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .skyf { fill: #c7dbff; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .hif { fill: #ffd43b; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .peachf { fill: #f7c5a9; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .mintf { fill: #b8e3c9; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .okl { fill: none; stroke: #16a34a; stroke-width: 4; stroke-linejoin: round; }
+  .nol { fill: none; stroke: #dc2626; stroke-width: 4; stroke-linejoin: round; }
+  .hand { font-family: "Patrick Hand", "Comic Neue", "Comic Sans MS", "Chalkboard SE", cursive; fill: #1d2a44; }
+  .handok { font-family: "Patrick Hand", "Comic Neue", "Comic Sans MS", "Chalkboard SE", cursive; fill: #16a34a; }
+  .handno { font-family: "Patrick Hand", "Comic Neue", "Comic Sans MS", "Chalkboard SE", cursive; fill: #dc2626; }
+  .mono { font-family: "JetBrains Mono", Menlo, Consolas, monospace; fill: #1d2a44; }
+</style>
+<defs>
+    <symbol id="quill" viewBox="0 0 120 140">
+      <g transform="translate(0 14)">
+        <rect fill="#b8e3c9" stroke="#1d2a44" stroke-width="3" stroke-linejoin="round" x="40" y="8" width="40" height="80" rx="16"/>
+        <path class="ln thin" d="M40 32 L80 32 M74 12 L74 44"/>
+        <circle class="inkf" cx="52" cy="54" r="4"/><circle class="inkf" cx="68" cy="54" r="4"/>
+        <path class="ln thin" d="M52 68 Q60 75 68 68"/>
+        <path class="paperf" d="M44 88 L76 88 L60 118 Z"/>
+        <path class="ln thin" d="M60 96 L60 110"/><circle class="inkf" cx="60" cy="96" r="2.5"/>
+      </g>
+    </symbol>
+    <symbol id="mind" viewBox="0 0 120 140">
+      <path class="skyf" d="M18 70 C14 34 40 12 62 12 C88 12 106 34 102 70 C100 98 86 112 60 112 C34 112 20 98 18 70 Z"/>
+      <ellipse class="paperf" cx="60" cy="58" rx="24" ry="20"/>
+      <g class="blink"><circle class="inkf" cx="64" cy="58" r="9"/><circle fill="#ffffff" cx="67" cy="55" r="3"/></g>
+      <path class="ln thin" d="M50 90 Q60 97 72 90"/>
+      <path class="ln" d="M40 112 L36 132 M80 112 L84 132 M28 132 L44 132 M76 132 L92 132"/>
+      <path class="ln" d="M60 12 L60 2"/><circle class="hif" cx="60" cy="2" r="4"/>
+    </symbol>
+  </defs>
+<rect x="-10" y="-10" width="660" height="280" rx="6" fill="#ffffff" stroke="#1d2a44" stroke-width="2.5"/>
+        <title>Quill lists Bob as Alice’s expected child. Mind follows the parentOf arrow from Alice to Bob and confirms the list.</title>
+        <path class="ln thin" d="M20 230 L620 230" stroke-dasharray="2 9"/>
+        <use href="#quill" x="8" y="84" width="126" height="146.70000000000002"/>
+        <use href="#mind" x="506" y="84" width="126" height="146.70000000000002"/>
+        <text class="mono" x="204" y="111" font-size="17" text-anchor="middle">list</text>
+        <path class="ln" d="M153 132 H142 V190 H153 M255 132 H266 V190 H255"/>
+        <rect class="skyf" x="158" y="137" width="92" height="48" rx="6"/>
+        <text class="hand" x="204" y="168" font-size="22" text-anchor="middle">Bob</text>
+        <text class="mono" x="404" y="111" font-size="17" text-anchor="middle">@graph</text>
+        <rect class="mintf" x="306" y="137" width="73" height="48" rx="6"/>
+        <rect class="skyf" x="429" y="137" width="73" height="48" rx="6"/>
+        <text class="hand" x="342" y="168" font-size="22" text-anchor="middle">Alice</text>
+        <text class="hand" x="465" y="168" font-size="22" text-anchor="middle">Bob</text>
+        <path class="ln" d="M379 161 H429 M419 154 L429 161 L419 168"/>
+        <text class="mono" x="404" y="207" font-size="15" text-anchor="middle">parentOf</text>
+        <path class="paperf" d="M28 17 L244 17 Q256 17 256 29 L256 53 Q256 65 244 65 L80 65 L70 83 L64 65 L28 65 Q16 65 16 53 L16 29 Q16 17 28 17 Z"/>
+        <text class="hand" x="136" y="48" font-size="20" text-anchor="middle">I expect Bob.</text>
+        <path class="paperf" d="M367 17 L613 17 Q625 17 625 29 L625 53 Q625 65 613 65 L580 65 L570 83 L564 65 L367 65 Q355 65 355 53 L355 29 Q355 17 367 17 Z"/>
+        <text class="hand" x="490" y="48" font-size="20" text-anchor="middle">The family data agrees.</text>
+      </svg>
