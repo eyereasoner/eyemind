@@ -1,7 +1,10 @@
 # Examples
 
-Browse examples in Logic Script (LS), Logical English in ten languages, Prolog, Notation3, SPARQL 1.2
-queries, SPARQL 1.2 RL, SPARQL Update, JSON-LD Rules and RDF, or [run Socrates in the Playground](https://eyereasoner.github.io/eyemind/playground/#example=socrates-en-le).
+Every example runs as Logic Script (LS), eyemind's own language: written
+in it directly, or in a language that compiles to it, namely Logical English
+in ten languages, Prolog, Notation3, SPARQL 1.2 queries, SPARQL 1.2 RL,
+SPARQL Update and JSON-LD Rules, or as RDF data with the RDF profiles.
+Browse them below, or [run Socrates in the Playground](https://eyereasoner.github.io/eyemind/playground/#example=socrates-en-le).
 Each deck explains the result and links to the source and Playground.
 
 Logical English source files and saved answers share an English stem with
