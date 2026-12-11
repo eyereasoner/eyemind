@@ -2,7 +2,7 @@
 
 ```text
 Title:      JSON-LD Rules (JRL)
-Version:    eyemind 0.9.101
+Version:    eyemind 0.9.102
 ```
 
 JSON-LD Rules lets you write rules and questions about linked data in the
