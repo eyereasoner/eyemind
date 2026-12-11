@@ -4,7 +4,6 @@
 Title:      The Logic Script (LS) Language and Proof Format
 Version:    eyemind 0.9.103
 Author:     Jos De Roo (KNoWS, IDLab, Ghent University – imec)
-ORCID:      https://orcid.org/0000-0001-8862-0666
 ```
 
 This document specifies Logic Script (LS): the syntax and meaning of its

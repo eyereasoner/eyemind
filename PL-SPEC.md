@@ -4,7 +4,6 @@
 Title:      Prolog Input with Set Semantics
 Version:    eyemind 0.9.103
 Author:     Jos De Roo (KNoWS, IDLab, Ghent University – imec)
-ORCID:      https://orcid.org/0000-0001-8862-0666
 ```
 
 This document specifies the pure subset of Prolog that eyemind reads from

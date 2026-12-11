@@ -4,7 +4,6 @@
 Title:      JSON-LD Rules (JRL)
 Version:    eyemind 0.9.103
 Author:     Jos De Roo (KNoWS, IDLab, Ghent University – imec)
-ORCID:      https://orcid.org/0000-0001-8862-0666
 ```
 
 JSON-LD Rules lets you write rules and questions about linked data in the
