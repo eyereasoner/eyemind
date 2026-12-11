@@ -1,4 +1,4 @@
-// JRL-SPEC 5. Semantics. Datasets, term identity, merged inputs, solutions, negation, witnesses per frontier, eligibility, models and answers.
+// JRL-SPEC 5. Semantics. Datasets, term identity, opaque graph terms, merged inputs, solutions, negation, witnesses per frontier, eligibility, models, quoted triples and answers.
 
 // 5.1 Documents and their datasets.
 conformance("JRL: a program in expanded form means what its compact form means", [
@@ -32,6 +32,13 @@ conformance("JRL: the default graph is not the union of the named graphs", [
   args("--to eyemind program.jrl"),
   file("program.jrl", ["{ \"@context\": [\"https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld\", {\"ex\": \"http://example.org/\", \"p\": {\"@id\": \"ex:p\", \"@type\": \"@id\"}, \"q\": {\"@id\": \"ex:q\", \"@type\": \"@id\"}, \"r\": {\"@id\": \"ex:r\", \"@type\": \"@id\"}, \"v\": {\"@id\": \"ex:v\"}}], \"@type\": \"Program\", \"statements\": [", "{\"@type\": \"Fact\", \"then\": {\"@id\": \"ex:g\", \"graph\": {\"@id\": \"ex:a\", \"p\": \"ex:b\"}}},", "{\"@type\": \"Rule\", \"if\": {\"@id\": \"var:x\", \"p\": \"var:y\"}, \"then\": {\"@id\": \"var:x\", \"r\": \"ex:default\"}},", "{\"@type\": \"Rule\", \"if\": {\"@id\": \"var:g\", \"graph\": {\"@id\": \"var:x\", \"p\": \"var:y\"}}, \"then\": {\"@id\": \"var:x\", \"r\": \"var:g\"}}", "] }"]),
   stdout(["// Conclusions: the facts the program derives, in the order derived.", "rdf(iri('http://example.org/a'), iri('http://example.org/r'), iri('http://example.org/g'), 'default_graph')"]),
+])
+
+conformance("JRL: graph terms are opaque to what their names denote", [
+  spec("JRL-SPEC.5.2"),
+  args("--to eyemind program.jrl"),
+  file("program.jrl", ["{ \"@context\": [\"https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld\", {\"ex\": \"http://example.org/\", \"says\": {\"@id\": \"ex:says\", \"@type\": \"@id\"}, \"likes\": {\"@id\": \"ex:likes\", \"@type\": \"@id\"}, \"p\": {\"@id\": \"ex:p\", \"@type\": \"@id\"}, \"q\": {\"@id\": \"ex:q\", \"@type\": \"@id\"}}], \"@type\": \"Program\", \"statements\": [", "{\"@type\": \"Fact\", \"then\": [{\"@id\": \"ex:superman\", \"http://www.w3.org/2002/07/owl#sameAs\": {\"@id\": \"ex:clarkKent\"}}, {\"@id\": \"ex:lois\", \"ex:believes\": {\"quote\": {\"@id\": \"ex:superman\", \"ex:can\": {\"@id\": \"ex:fly\"}}}}]},", "{\"@type\": \"Rule\", \"if\": {\"@id\": \"var:x\", \"ex:believes\": {\"quote\": {\"@id\": \"ex:clarkKent\", \"ex:can\": {\"@id\": \"ex:fly\"}}}}, \"then\": {\"@id\": \"var:x\", \"@type\": \"ex:InTheKnow\"}}", "] }"]),
+  stdout(["// No conclusions: the program derives no facts."]),
 ])
 
 // 5.3 Solutions.
@@ -83,6 +90,20 @@ conformance("JRL: the model does not depend on the order of the rules", [
   file("program.jrl", ["{ \"@context\": [\"https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld\", {\"ex\": \"http://example.org/\", \"p\": {\"@id\": \"ex:p\", \"@type\": \"@id\"}, \"q\": {\"@id\": \"ex:q\", \"@type\": \"@id\"}, \"r\": {\"@id\": \"ex:r\", \"@type\": \"@id\"}, \"v\": {\"@id\": \"ex:v\"}}], \"@type\": \"Program\", \"statements\": [", "{\"@type\": \"Rule\", \"if\": [{\"@id\": \"var:x\", \"r\": \"var:y\"}, {\"@id\": \"var:y\", \"p\": \"var:z\"}], \"then\": {\"@id\": \"var:x\", \"r\": \"var:z\"}},", "{\"@type\": \"Rule\", \"if\": {\"@id\": \"var:x\", \"p\": \"var:y\"}, \"then\": {\"@id\": \"var:x\", \"r\": \"var:y\"}}", "] }"]),
   file("data.jsonld", ["{\"@context\": {\"ex\": \"http://example.org/\", \"p\": {\"@id\": \"ex:p\", \"@type\": \"@id\"}, \"q\": {\"@id\": \"ex:q\", \"@type\": \"@id\"}}, \"@graph\": [{\"@id\": \"ex:bob\", \"p\": \"ex:carol\"}, {\"@id\": \"ex:alice\", \"p\": \"ex:bob\"}]}"]),
   stdout(["// Conclusions: the facts the program derives, in the order derived.", "rdf(iri('http://example.org/alice'), iri('http://example.org/r'), iri('http://example.org/bob'), 'default_graph')", "rdf(iri('http://example.org/bob'), iri('http://example.org/r'), iri('http://example.org/carol'), 'default_graph')", "rdf(iri('http://example.org/alice'), iri('http://example.org/r'), iri('http://example.org/carol'), 'default_graph')"]),
+])
+
+conformance("JRL: a quoted triple does not hold", [
+  spec("JRL-SPEC.5.5"),
+  args("--to eyemind program.jrl"),
+  file("program.jrl", ["{ \"@context\": [\"https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld\", {\"ex\": \"http://example.org/\", \"says\": {\"@id\": \"ex:says\", \"@type\": \"@id\"}, \"likes\": {\"@id\": \"ex:likes\", \"@type\": \"@id\"}, \"p\": {\"@id\": \"ex:p\", \"@type\": \"@id\"}, \"q\": {\"@id\": \"ex:q\", \"@type\": \"@id\"}}], \"@type\": \"Program\", \"statements\": [", "{\"@type\": \"Fact\", \"then\": [{\"@id\": \"ex:bob\", \"says\": {\"quote\": {\"@id\": \"ex:amy\", \"likes\": \"ex:pizza\"}}}]},", "{\"@type\": \"Rule\", \"if\": {\"@id\": \"var:who\", \"likes\": \"ex:pizza\"}, \"then\": {\"@id\": \"var:who\", \"@type\": \"ex:PizzaLover\"}}", "] }"]),
+  stdout(["// No conclusions: the program derives no facts."]),
+])
+
+conformance("JRL: a rule makes a quoted claim hold by stating its triples", [
+  spec("JRL-SPEC.5.5"),
+  args("--to eyemind program.jrl"),
+  file("program.jrl", ["{ \"@context\": [\"https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld\", {\"ex\": \"http://example.org/\", \"says\": {\"@id\": \"ex:says\", \"@type\": \"@id\"}, \"likes\": {\"@id\": \"ex:likes\", \"@type\": \"@id\"}, \"p\": {\"@id\": \"ex:p\", \"@type\": \"@id\"}, \"q\": {\"@id\": \"ex:q\", \"@type\": \"@id\"}}], \"@type\": \"Program\", \"statements\": [", "{\"@type\": \"Fact\", \"then\": [{\"@id\": \"ex:bob\", \"@type\": \"ex:Trusted\", \"says\": {\"quote\": {\"@id\": \"ex:amy\", \"likes\": \"ex:pizza\"}}}]},", "{\"@type\": \"Rule\", \"if\": {\"@id\": \"var:s\", \"@type\": \"ex:Trusted\", \"says\": {\"quote\": {\"@id\": \"var:who\", \"likes\": \"var:food\"}}}, \"then\": {\"@id\": \"var:who\", \"likes\": \"var:food\"}}", "] }"]),
+  stdout(["// Conclusions: the facts the program derives, in the order derived.", "rdf(iri('http://example.org/amy'), iri('http://example.org/likes'), iri('http://example.org/pizza'), 'default_graph')"]),
 ])
 
 // 5.6 Answers and conclusions.

@@ -6,7 +6,7 @@ recently updated guides come first.*
 ## Guides
 
 - [Writing JSON-LD Rules](jsonld-rules.md) · updated 11 December 2026 ·
-  write rules as JSON-LD graphs that read like the data they match, derive a new type for Socrates, make new nodes, write tabled rules and aggregates, and compare the answers with N3, SRL and Logical English.
+  write rules as JSON-LD graphs that read like the data they match, derive a new type for Socrates, make new nodes, record what sources say with graph terms, write tabled rules and aggregates, and compare the answers with N3, SRL and Logical English.
 - [One message log, every rule language](message-languages.md) · updated 10 December 2026 ·
   replay a log of RDF Messages with a checked proof in Notation3, JSON-LD Rules, Prolog, Logical English, SPARQL RL and SPARQL, which all compile to Logic Script, or stream it one message at a time.
 - [Testing and releasing eyemind](development.md) · updated 10 December 2026 ·

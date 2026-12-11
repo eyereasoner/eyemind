@@ -259,6 +259,13 @@ conformance("JRL: a query with only goals and a triple head", [
   stdout(["// Answers: each instance of a query() that holds.", "result_rdf(iri('http://example.org/total'), iri('http://example.org/value'), 42, 'default_graph')"]),
 ])
 
+conformance("JRL: a graph term is an eligible subject of a triple head", [
+  spec("JRL-SPEC.4.1"),
+  args("--to eyemind program.jrl"),
+  file("program.jrl", ["{ \"@context\": [\"https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld\", {\"ex\": \"http://example.org/\", \"says\": {\"@id\": \"ex:says\", \"@type\": \"@id\"}, \"likes\": {\"@id\": \"ex:likes\", \"@type\": \"@id\"}, \"p\": {\"@id\": \"ex:p\", \"@type\": \"@id\"}, \"q\": {\"@id\": \"ex:q\", \"@type\": \"@id\"}}], \"@type\": \"Program\", \"statements\": [", "{\"@type\": \"Fact\", \"then\": [{\"@id\": \"ex:bob\", \"says\": {\"quote\": {\"@id\": \"ex:amy\", \"likes\": \"ex:pizza\"}}}]},", "{\"@type\": \"Rule\", \"if\": {\"@id\": \"var:s\", \"says\": {\"@id\": \"var:g\"}}, \"then\": {\"@id\": \"var:g\", \"ex:saidBy\": {\"@id\": \"var:s\"}}}", "] }"]),
+  stdout(["// Conclusions: the facts the program derives, in the order derived.", "rdf(graph([rdf(iri('http://example.org/amy'), iri('http://example.org/likes'), iri('http://example.org/pizza'))]), iri('http://example.org/saidBy'), iri('http://example.org/bob'), 'default_graph')"]),
+])
+
 // 4.2 Controls and primitives.
 conformance("JRL: findall_sorted over a graph collects every match", [
   spec("JRL-SPEC.4.2"),

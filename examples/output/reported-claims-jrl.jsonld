@@ -1,0 +1,34 @@
+[
+  {
+    "@id": "http://example.org/news#acme",
+    "http://example.org/news#acquired": [
+      {
+        "@id": "http://example.org/news#widgetCo"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/news#blog",
+    "http://example.org/news#corroboratedBy": [
+      {
+        "@id": "http://example.org/news#wire"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/news#tabloid",
+    "http://example.org/news#reportsLeakOf": [
+      {
+        "@id": "http://example.org/news#memo"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/news#wire",
+    "http://example.org/news#corroboratedBy": [
+      {
+        "@id": "http://example.org/news#blog"
+      }
+    ]
+  }
+]

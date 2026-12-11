@@ -62,7 +62,7 @@ export const tests = {
     const result = proven(compact.program);
     assert.deepEqual(result.answers, [`rdf(iri('${EX}x'), iri('${EX}q'), 42, 'default_graph')`]);
     assert.ok(checkProof(equivalent.program, result.proof).valid);
-    assert.doesNotMatch(compact.text, /jrl_resource|is_ground/);
+    assert.doesNotMatch(compact.text, /jrl_subject|jrl_resource|is_ground/);
     // As .jsonld the same document is data, its published context supplied
     // without a host that could retrieve it.
     const asData = loadInputs([[text, 'data.jsonld'], data]);
@@ -256,7 +256,7 @@ export const tests = {
     const loaded = load(text);
     const result = proven(loaded.program);
     assert.deepEqual(result.answers, [`result_rdf(iri('${EX}o'), iri('${EX}r'), literal('1.0', datatype('${XSD}decimal')), 'default_graph')`]);
-    assert.match(loaded.text, /jrl_resource\(V_s\)/);
+    assert.match(loaded.text, /jrl_subject\(V_s\)/);
   },
 
   'any program written as JSON-LD Rules states the same clauses'() {
@@ -280,6 +280,58 @@ contradiction(edge(X, X))`;
     const written = cli(['--program', '--to', 'jrl', 'examples/socrates.js']);
     assert.equal(written.code, 0, written.stderr);
     assert.deepEqual(cli(['--to', 'jrl', 'examples/socrates.js']).stderr, 'eyemind: --to jrl writes the program as JSON-LD Rules; use it with --program\n');
+  },
+
+  'graph terms match up to isomorphism, keep their own blank nodes, and are written as quote graphs'() {
+    const says = { '@id': 'ex:says', '@type': '@id' }, p = { '@id': 'ex:p', '@type': '@id' }, q = { '@id': 'ex:q', '@type': '@id' };
+    const local = [JRL_CONTEXT_URL, { ex: EX, says, p, q }];
+    const doc = (...statements) => JSON.stringify({ '@context': local, '@type': 'Program', statements });
+    const nested = (outer, inner, first = true) => {
+      const triples = [{ '@id': outer, p: 'ex:c' }, { '@id': 'ex:bob', 'ex:believes': { quote: { '@id': inner, q: 'ex:d' } } }];
+      return { quote: first ? triples : triples.reverse() };
+    };
+    const text = doc(
+      fact({ '@id': 'ex:ann', says: nested('_:a', '_:a') }, { '@id': 'ex:cid', says: nested('_:b', '_:b', false) },
+        { '@id': 'ex:dan', says: nested('_:e', '_:f') }, { '@id': 'ex:eve', says: { quote: { '@id': 'ex:eve', p: 'ex:c' } } },
+        { quote: { '@id': 'ex:x', p: 'ex:y' }, q: 'ex:z' }),
+      // One blank node in both graph terms, written in either order.
+      rule({ if: { '@id': 'var:s', says: nested('_:u', '_:u') } }, { '@id': 'var:s', '@type': 'ex:Shared' }),
+      // Two blank nodes; the same label in another statement is another node.
+      rule({ if: { '@id': 'var:s', says: nested('_:u', '_:w') } }, { '@id': 'var:s', '@type': 'ex:Separate' }),
+      // A rule variable takes closed values only, never a blank node of the term.
+      rule({ if: { '@id': 'var:s', says: { quote: { '@id': 'var:who', p: 'ex:c' } } } }, { '@id': 'var:s', 'ex:names': ref('var:who') }),
+      // A whole graph term matches, not a part of it.
+      rule({ if: { '@id': 'var:s', says: { quote: { '@id': '_:k', p: 'ex:c' } } } }, { '@id': 'var:s', '@type': 'ex:Single' }),
+      rule({ if: { quote: { '@id': 'var:x', p: 'var:y' }, q: 'var:z' } }, { '@id': 'var:x', 'ex:r': ref('var:z') }),
+      rule({ if: { '@id': 'var:s', says: { quote: { '@id': 'var:s', p: 'var:o' } } } },
+        { '@id': 'var:s', 'ex:repeats': { quote: { '@id': '_:n', p: 'var:o', q: 'var:s' } } }),
+    );
+    const loaded = load(text);
+    const result = proven(loaded.program);
+    const short = (answer) => answer.replaceAll(EX, 'ex:').replaceAll('http://www.w3.org/1999/02/22-rdf-syntax-ns#', 'rdf:');
+    assert.deepEqual(result.answers.map(short), [
+      "rdf(iri('ex:ann'), iri('rdf:type'), iri('ex:Shared'), 'default_graph')",
+      "rdf(iri('ex:cid'), iri('rdf:type'), iri('ex:Shared'), 'default_graph')",
+      "rdf(iri('ex:dan'), iri('rdf:type'), iri('ex:Separate'), 'default_graph')",
+      "rdf(iri('ex:eve'), iri('ex:names'), iri('ex:eve'), 'default_graph')",
+      "rdf(iri('ex:x'), iri('ex:r'), iri('ex:z'), 'default_graph')",
+      "rdf(iri('ex:eve'), iri('ex:repeats'), graph([rdf(qbnode('s7.b1'), iri('ex:p'), iri('ex:c')), rdf(qbnode('s7.b1'), iri('ex:q'), iri('ex:eve'))]), 'default_graph')",
+    ]);
+    assert.ok(checkProof(loadText(loaded.text), result.proof).valid);
+    // As RDF, a derived graph term is a node whose quote is a named graph.
+    const trig = writeConclusions(loaded, result, { format: 'trig' });
+    const expected = `PREFIX ex: <${EX}> PREFIX jrl: <${JRL}>
+      ex:ann a ex:Shared . ex:cid a ex:Shared . ex:dan a ex:Separate . ex:eve ex:names ex:eve . ex:x ex:r ex:z .
+      ex:eve ex:repeats _:t . _:t jrl:quote _:g . _:g { _:n ex:p ex:c ; ex:q ex:eve . }`;
+    assert.ok(isomorphic(parseRdf(trig, { format: 'trig' }).quads, parseRdf(expected, { format: 'trig' }).quads), trig);
+    for (const [statement, message] of [
+      [rule({ if: { '@id': 'var:s', p: 'var:o' }, and: [call('eq', ref('var:o'), { quote: { '@id': 'ex:a', p: 'ex:b' } })] }, { '@id': 'var:s', q: 'ex:z' }), /matches a graph term in a triple pattern/],
+      [fact({ '@id': 'ex:a', p: { quote: { '@id': 'ex:g', graph: { '@id': 'ex:a', p: 'ex:b' } } } }), /a graph term holds triples, not named graphs/],
+      [fact({ '@id': 'ex:a', p: { quote: call('f', 1) } }), /a graph term holds triples, not calls/],
+      [fact({ quote: { '@id': 'ex:a', p: 'ex:b' } }), /needs a graph term as the subject or object of a triple/],
+    ]) {
+      assert.throws(() => load(doc(statement)), message);
+    }
   },
 
   'the train network returns the same answers in JSON-LD Rules and Logical English'() {

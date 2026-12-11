@@ -11,8 +11,8 @@
   },
   {
     "file": "03-patterns.js",
-    "spec": "JRL-SPEC.3.1, JRL-SPEC.3.2, JRL-SPEC.3.3, JRL-SPEC.3.4, JRL-SPEC.3.5",
-    "topic": "Graph patterns, variables and blank nodes, named graphs, goals and logical terms"
+    "spec": "JRL-SPEC.3.1, JRL-SPEC.3.2, JRL-SPEC.3.3, JRL-SPEC.3.4, JRL-SPEC.3.5, JRL-SPEC.3.6",
+    "topic": "Graph patterns, variables and blank nodes, named graphs, goals, logical terms and graph terms"
   },
   {
     "file": "04-evaluation.js",
@@ -22,7 +22,7 @@
   {
     "file": "05-semantics.js",
     "spec": "JRL-SPEC.5.1, JRL-SPEC.5.2, JRL-SPEC.5.3, JRL-SPEC.5.4, JRL-SPEC.5.5, JRL-SPEC.5.6",
-    "topic": "Datasets, term identity, merged inputs, solutions, negation, witnesses per frontier, eligibility, models and answers"
+    "topic": "Datasets, term identity, opaque graph terms, merged inputs, solutions, negation, witnesses per frontier, eligibility, models, quoted triples and answers"
   },
   {
     "file": "06-compilation-and-proofs.js",

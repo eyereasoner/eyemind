@@ -60,6 +60,13 @@ conformance("JRL: redefining a protected term is rejected", [
   stdout([]),
 ])
 
+conformance("JRL: jrl:quote written in full, with an explicit graph, is a graph term", [
+  spec("JRL-SPEC.2.1"),
+  args("--to eyemind program.jrl"),
+  file("program.jrl", ["{ \"@context\": [\"https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld\", {\"ex\": \"http://example.org/\", \"says\": {\"@id\": \"ex:says\", \"@type\": \"@id\"}, \"likes\": {\"@id\": \"ex:likes\", \"@type\": \"@id\"}, \"p\": {\"@id\": \"ex:p\", \"@type\": \"@id\"}, \"q\": {\"@id\": \"ex:q\", \"@type\": \"@id\"}}], \"@type\": \"Program\", \"statements\": [", "{\"@type\": \"Fact\", \"then\": [{\"@id\": \"ex:bob\", \"says\": {\"https://eyereasoner.github.io/eyemind/jsonld-rules#quote\": {\"@graph\": {\"@id\": \"ex:amy\", \"likes\": \"ex:pizza\"}}}}]},", "{\"@type\": \"Rule\", \"if\": {\"@id\": \"var:s\", \"says\": {\"quote\": {\"@id\": \"var:who\", \"likes\": \"ex:pizza\"}}}, \"then\": {\"@id\": \"var:who\", \"ex:mentionedBy\": {\"@id\": \"var:s\"}}}", "] }"]),
+  stdout(["// Conclusions: the facts the program derives, in the order derived.", "rdf(iri('http://example.org/amy'), iri('http://example.org/mentionedBy'), iri('http://example.org/bob'), 'default_graph')"]),
+])
+
 // 2.2 Programs and statements.
 conformance("JRL: a rule joins two triple patterns of JSON-LD data", [
   spec("JRL-SPEC.2.2"),

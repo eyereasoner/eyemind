@@ -83,7 +83,7 @@ goals, and keep error messages specific and user-facing text direct.
     of `parseXml` in `xml.js`, and writes RDF/XML; `jsonld.js` deserializes
     JSON-LD 1.2 to RDF and serializes RDF as JSON-LD; `jsonld-rules.js`
     compiles `.jrl` facts, rules and queries, whose patterns are JSON-LD graphs and whose ordered goals
-    call logical relations, to LS, as described in `JRL-SPEC.md`; it holds the published context that
+    call logical relations, to LS, with `quote` graph terms matched up to isomorphism as Notation3 defines them, as described in `JRL-SPEC.md`; it holds the published context that
     `jsonld-rules.jsonld` repeats for Pages, and `jsonld-rules.html` sends the `jrl:` namespace to the
     specification; `jelly.js` reads and
     writes Jelly, with its own Protocol Buffers wire format, and reads its

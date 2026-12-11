@@ -37,6 +37,10 @@
       "@id": "jrl:graph",
       "@container": "@graph"
     },
+    "quote": {
+      "@id": "jrl:quote",
+      "@container": "@graph"
+    },
     "call": "jrl:call",
     "args": {
       "@id": "jrl:args",

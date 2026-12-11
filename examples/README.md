@@ -71,6 +71,7 @@ links to every version's deck.
 - [Quantifier scopes](https://eyereasoner.github.io/eyemind/examples/deck/quantifier-scopes-n3) (Notation3) — An @forSome of the document reaches into quoted formulas, and an inner declaration shadows it
 - [Reasoning about a rule](https://eyereasoner.github.io/eyemind/examples/deck/rule-inspection) (Logic Script) — Inspecting a source rule as data while preserving its shared variable
 - [Registration badges](https://eyereasoner.github.io/eyemind/examples/deck/registration-badges-en-le) (Logical English) — A rule gives each registered visitor an explicit badge witness built from their name
+- [Reported claims](https://eyereasoner.github.io/eyemind/examples/deck/reported-claims-jrl) (JSON-LD Rules) — Graph terms record what sources say: a trusted claim is unquoted, an anonymous leaker matches by shape, and quoted names stay opaque
 - [Schema Inference](https://eyereasoner.github.io/eyemind/examples/deck/schema-inference) (Logic Script) — Subclasses, subproperties, domains and ranges
 - [Schema inference](https://eyereasoner.github.io/eyemind/examples/deck/schema-inference-jrl) (JSON-LD Rules) — Variable predicates read an RDF Schema in JSON-LD to type Koko, relate Alice to Bob and classify both as people
 - [Scoped audit](https://eyereasoner.github.io/eyemind/examples/deck/scoped-audit) (Logic Script) — Presence and absence within separate quoted graphs

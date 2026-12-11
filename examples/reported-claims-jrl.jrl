@@ -1,0 +1,65 @@
+{
+  "@context": [
+    "https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld",
+    {
+      "ex": "http://example.org/news#",
+      "owl": "http://www.w3.org/2002/07/owl#",
+      "says": { "@id": "ex:says", "@type": "@id" },
+      "acquired": { "@id": "ex:acquired", "@type": "@id" },
+      "leaked": { "@id": "ex:leaked", "@type": "@id" },
+      "sameAs": { "@id": "owl:sameAs", "@type": "@id" }
+    }
+  ],
+  "@type": "Program",
+  "comment": "A newsroom records what its sources say as graph terms: quoted claims that the data does not assert. It concludes that Acme acquired WidgetCo, because a trusted wire says so, while the blog's claim that WidgetCo acquired GadgetInc stays a claim; that the tabloid reports a leak by an unnamed person, whose blank node matches the rule's blank node and never a variable; and, as graph terms are opaque, that no source said anything about Acme Corporation, though the data names it as Acme.",
+
+  "statements": [
+    {
+      "@type": "Fact",
+      "comment": "Each source's claim is a graph term, written with quote. The wire and the blog report the same acquisition, and the blog one more; the tabloid's leaker is a blank node of its claim.",
+      "then": [
+        { "@id": "ex:wire", "@type": "ex:TrustedSource", "says": { "quote": { "@id": "ex:acme", "acquired": "ex:widgetCo" } } },
+        { "@id": "ex:blog", "says": [
+          { "quote": { "@id": "ex:acme", "acquired": "ex:widgetCo" } },
+          { "quote": { "@id": "ex:widgetCo", "acquired": "ex:gadgetInc" } }
+        ] },
+        { "@id": "ex:tabloid", "says": { "quote": { "@id": "_:someone", "leaked": "ex:memo" } } },
+        { "@id": "ex:acme", "sameAs": "ex:acmeCorporation" }
+      ]
+    },
+    {
+      "@type": "Rule",
+      "comment": "Unquoting: an acquisition a trusted source reports holds. The claim must be exactly one acquisition triple.",
+      "if": { "@id": "var:source", "@type": "ex:TrustedSource", "says": { "quote": { "@id": "var:buyer", "acquired": "var:target" } } },
+      "then": { "@id": "var:buyer", "acquired": "var:target" }
+    },
+    {
+      "@type": "Rule",
+      "comment": "A claim that someone leaked a document: the blank node matches the tabloid's unnamed leaker one to one.",
+      "if": { "@id": "var:source", "says": { "quote": { "@id": "_:leaker", "leaked": "var:document" } } },
+      "then": { "@id": "var:source", "ex:reportsLeakOf": { "@id": "var:document" } }
+    },
+    {
+      "@type": "Rule",
+      "comment": "A named leaker: var:who takes only closed values, so the tabloid's unnamed leaker gives no match.",
+      "if": { "@id": "var:source", "says": { "quote": { "@id": "var:who", "leaked": "var:document" } } },
+      "then": { "@id": "var:source", "ex:namesLeaker": { "@id": "var:who" } }
+    },
+    {
+      "@type": "Rule",
+      "comment": "Graph terms are opaque: a claim about ex:acme is not a claim about ex:acmeCorporation, whatever sameAs says.",
+      "if": { "@id": "var:source", "says": { "quote": { "@id": "ex:acmeCorporation", "acquired": "var:target" } } },
+      "then": { "@id": "var:source", "ex:mentionsAcmeCorporation": { "@id": "var:target" } }
+    },
+    {
+      "@type": "Rule",
+      "comment": "Two sources that make the same claim corroborate each other; var:claim compares the two graph terms as written.",
+      "if": [
+        { "@id": "var:first", "says": { "@id": "var:claim" } },
+        { "@id": "var:second", "says": { "@id": "var:claim" } }
+      ],
+      "and": [{ "call": "not_unify", "args": [{ "@id": "var:first" }, { "@id": "var:second" }] }],
+      "then": { "@id": "var:first", "ex:corroboratedBy": { "@id": "var:second" } }
+    }
+  ]
+}

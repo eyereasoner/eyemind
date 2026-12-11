@@ -1,4 +1,4 @@
-// JRL-SPEC 3. Patterns. Graph patterns, variables and blank nodes, named graphs, goals and logical terms.
+// JRL-SPEC 3. Patterns. Graph patterns, variables and blank nodes, named graphs, goals, logical terms and graph terms.
 
 // 3.1 Graph patterns.
 conformance("JRL: @reverse matches a triple from its object", [
@@ -1145,6 +1145,101 @@ conformance("JRL: a Float that overflows binary64 is rejected", [
   spec("JRL-SPEC.3.5"),
   args("--to eyemind program.jrl"),
   file("program.jrl", ["{ \"@context\": [\"https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld\", {\"ex\": \"http://example.org/\", \"p\": {\"@id\": \"ex:p\", \"@type\": \"@id\"}, \"q\": {\"@id\": \"ex:q\", \"@type\": \"@id\"}, \"r\": {\"@id\": \"ex:r\", \"@type\": \"@id\"}, \"v\": {\"@id\": \"ex:v\"}}], \"@type\": \"Program\", \"statements\": [", "{\"@type\": \"Fact\", \"then\": {\"call\": \"f\", \"args\": [{\"@value\": \"1e400\", \"@type\": \"Float\"}]}}", "] }"]),
+  exit(1),
+  stderr(prefix("eyemind:")),
+  stdout([]),
+])
+
+// 3.6 Graph terms.
+conformance("JRL: a graph term matches a graph term with the same triples in another order", [
+  spec("JRL-SPEC.3.6"),
+  args("--to eyemind program.jrl"),
+  file("program.jrl", ["{ \"@context\": [\"https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld\", {\"ex\": \"http://example.org/\", \"says\": {\"@id\": \"ex:says\", \"@type\": \"@id\"}, \"likes\": {\"@id\": \"ex:likes\", \"@type\": \"@id\"}, \"p\": {\"@id\": \"ex:p\", \"@type\": \"@id\"}, \"q\": {\"@id\": \"ex:q\", \"@type\": \"@id\"}}], \"@type\": \"Program\", \"statements\": [", "{\"@type\": \"Fact\", \"then\": [{\"@id\": \"ex:bob\", \"says\": {\"quote\": [{\"@id\": \"ex:amy\", \"likes\": \"ex:pasta\"}, {\"@id\": \"ex:amy\", \"likes\": \"ex:pizza\"}]}}]},", "{\"@type\": \"Rule\", \"if\": {\"@id\": \"var:s\", \"says\": {\"quote\": {\"@id\": \"var:who\", \"likes\": [\"ex:pizza\", \"ex:pasta\"]}}}, \"then\": {\"@id\": \"var:who\", \"@type\": \"ex:Gourmet\"}}", "] }"]),
+  stdout(["// Conclusions: the facts the program derives, in the order derived.", "rdf(iri('http://example.org/amy'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Gourmet'), 'default_graph')"]),
+])
+
+conformance("JRL: a blank node of a graph term pattern matches a blank node of the matched graph term", [
+  spec("JRL-SPEC.3.6"),
+  args("--to eyemind program.jrl"),
+  file("program.jrl", ["{ \"@context\": [\"https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld\", {\"ex\": \"http://example.org/\", \"says\": {\"@id\": \"ex:says\", \"@type\": \"@id\"}, \"likes\": {\"@id\": \"ex:likes\", \"@type\": \"@id\"}, \"p\": {\"@id\": \"ex:p\", \"@type\": \"@id\"}, \"q\": {\"@id\": \"ex:q\", \"@type\": \"@id\"}}], \"@type\": \"Program\", \"statements\": [", "{\"@type\": \"Fact\", \"then\": [{\"@id\": \"ex:bob\", \"says\": {\"quote\": {\"@id\": \"_:x\", \"likes\": [\"ex:pasta\", \"ex:pizza\"]}}}]},", "{\"@type\": \"Rule\", \"if\": {\"@id\": \"var:s\", \"says\": {\"quote\": {\"@id\": \"_:y\", \"likes\": [\"ex:pizza\", \"ex:pasta\"]}}}, \"then\": {\"@id\": \"var:s\", \"@type\": \"ex:Gourmet\"}}", "] }"]),
+  stdout(["// Conclusions: the facts the program derives, in the order derived.", "rdf(iri('http://example.org/bob'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Gourmet'), 'default_graph')"]),
+])
+
+conformance("JRL: a variable never takes a blank node that belongs to the matched graph term", [
+  spec("JRL-SPEC.3.6"),
+  args("--to eyemind program.jrl"),
+  file("program.jrl", ["{ \"@context\": [\"https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld\", {\"ex\": \"http://example.org/\", \"says\": {\"@id\": \"ex:says\", \"@type\": \"@id\"}, \"likes\": {\"@id\": \"ex:likes\", \"@type\": \"@id\"}, \"p\": {\"@id\": \"ex:p\", \"@type\": \"@id\"}, \"q\": {\"@id\": \"ex:q\", \"@type\": \"@id\"}}], \"@type\": \"Program\", \"statements\": [", "{\"@type\": \"Fact\", \"then\": [{\"@id\": \"ex:bob\", \"says\": {\"quote\": {\"@id\": \"_:x\", \"likes\": \"ex:pizza\"}}}]},", "{\"@type\": \"Rule\", \"if\": {\"@id\": \"var:s\", \"says\": {\"quote\": {\"@id\": \"var:who\", \"likes\": \"ex:pizza\"}}}, \"then\": {\"@id\": \"var:s\", \"ex:names\": {\"@id\": \"var:who\"}}}", "] }"]),
+  stdout(["// No conclusions: the program derives no facts."]),
+])
+
+conformance("JRL: a graph term pattern matches a whole graph term, not a part of it", [
+  spec("JRL-SPEC.3.6"),
+  args("--to eyemind program.jrl"),
+  file("program.jrl", ["{ \"@context\": [\"https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld\", {\"ex\": \"http://example.org/\", \"says\": {\"@id\": \"ex:says\", \"@type\": \"@id\"}, \"likes\": {\"@id\": \"ex:likes\", \"@type\": \"@id\"}, \"p\": {\"@id\": \"ex:p\", \"@type\": \"@id\"}, \"q\": {\"@id\": \"ex:q\", \"@type\": \"@id\"}}], \"@type\": \"Program\", \"statements\": [", "{\"@type\": \"Fact\", \"then\": [{\"@id\": \"ex:bob\", \"says\": {\"quote\": {\"@id\": \"ex:amy\", \"likes\": [\"ex:pasta\", \"ex:pizza\"]}}}]},", "{\"@type\": \"Rule\", \"if\": {\"@id\": \"var:s\", \"says\": {\"quote\": {\"@id\": \"var:who\", \"likes\": \"ex:pizza\"}}}, \"then\": {\"@id\": \"var:who\", \"@type\": \"ex:PizzaLover\"}}", "] }"]),
+  stdout(["// No conclusions: the program derives no facts."]),
+])
+
+conformance("JRL: a blank node belongs to the innermost graph term that holds all its occurrences", [
+  spec("JRL-SPEC.3.6"),
+  args("--to eyemind program.jrl"),
+  file("program.jrl", ["{ \"@context\": [\"https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld\", {\"ex\": \"http://example.org/\", \"says\": {\"@id\": \"ex:says\", \"@type\": \"@id\"}, \"likes\": {\"@id\": \"ex:likes\", \"@type\": \"@id\"}, \"p\": {\"@id\": \"ex:p\", \"@type\": \"@id\"}, \"q\": {\"@id\": \"ex:q\", \"@type\": \"@id\"}}], \"@type\": \"Program\", \"statements\": [", "{\"@type\": \"Fact\", \"then\": [{\"@id\": \"ex:ann\", \"says\": {\"quote\": [{\"@id\": \"_:a\", \"p\": \"ex:c\"}, {\"@id\": \"ex:bob\", \"ex:believes\": {\"quote\": {\"@id\": \"_:a\", \"q\": \"ex:d\"}}}]}}, {\"@id\": \"ex:cid\", \"says\": {\"quote\": [{\"@id\": \"ex:bob\", \"ex:believes\": {\"quote\": {\"@id\": \"_:b\", \"q\": \"ex:d\"}}}, {\"@id\": \"_:b\", \"p\": \"ex:c\"}]}}, {\"@id\": \"ex:dan\", \"says\": {\"quote\": [{\"@id\": \"_:e\", \"p\": \"ex:c\"}, {\"@id\": \"ex:bob\", \"ex:believes\": {\"quote\": {\"@id\": \"_:f\", \"q\": \"ex:d\"}}}]}}]},", "{\"@type\": \"Rule\", \"if\": {\"@id\": \"var:s\", \"says\": {\"quote\": [{\"@id\": \"_:u\", \"p\": \"ex:c\"}, {\"@id\": \"ex:bob\", \"ex:believes\": {\"quote\": {\"@id\": \"_:u\", \"q\": \"ex:d\"}}}]}}, \"then\": {\"@id\": \"var:s\", \"@type\": \"ex:Shared\"}},", "{\"@type\": \"Rule\", \"if\": {\"@id\": \"var:s\", \"says\": {\"quote\": [{\"@id\": \"_:u\", \"p\": \"ex:c\"}, {\"@id\": \"ex:bob\", \"ex:believes\": {\"quote\": {\"@id\": \"_:w\", \"q\": \"ex:d\"}}}]}}, \"then\": {\"@id\": \"var:s\", \"@type\": \"ex:Separate\"}}", "] }"]),
+  stdout(["// Conclusions: the facts the program derives, in the order derived.", "rdf(iri('http://example.org/ann'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Shared'), 'default_graph')", "rdf(iri('http://example.org/cid'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Shared'), 'default_graph')", "rdf(iri('http://example.org/dan'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Separate'), 'default_graph')"]),
+])
+
+conformance("JRL: a graph term can be the subject of a triple", [
+  spec("JRL-SPEC.3.6"),
+  args("--to eyemind program.jrl"),
+  file("program.jrl", ["{ \"@context\": [\"https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld\", {\"ex\": \"http://example.org/\", \"says\": {\"@id\": \"ex:says\", \"@type\": \"@id\"}, \"likes\": {\"@id\": \"ex:likes\", \"@type\": \"@id\"}, \"p\": {\"@id\": \"ex:p\", \"@type\": \"@id\"}, \"q\": {\"@id\": \"ex:q\", \"@type\": \"@id\"}}], \"@type\": \"Program\", \"statements\": [", "{\"@type\": \"Fact\", \"then\": [{\"quote\": {\"@id\": \"ex:amy\", \"likes\": \"ex:pizza\"}, \"ex:source\": {\"@id\": \"ex:survey\"}}]},", "{\"@type\": \"Rule\", \"if\": {\"quote\": {\"@id\": \"var:who\", \"likes\": \"var:food\"}, \"ex:source\": {\"@id\": \"var:src\"}}, \"then\": {\"@id\": \"var:src\", \"ex:mentions\": {\"@id\": \"var:who\"}}}", "] }"]),
+  stdout(["// Conclusions: the facts the program derives, in the order derived.", "rdf(iri('http://example.org/survey'), iri('http://example.org/mentions'), iri('http://example.org/amy'), 'default_graph')"]),
+])
+
+conformance("JRL: a forward rule states a graph term with the values of its variables and its own blank nodes", [
+  spec("JRL-SPEC.3.6"),
+  args("--to eyemind program.jrl"),
+  file("program.jrl", ["{ \"@context\": [\"https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld\", {\"ex\": \"http://example.org/\", \"says\": {\"@id\": \"ex:says\", \"@type\": \"@id\"}, \"likes\": {\"@id\": \"ex:likes\", \"@type\": \"@id\"}, \"p\": {\"@id\": \"ex:p\", \"@type\": \"@id\"}, \"q\": {\"@id\": \"ex:q\", \"@type\": \"@id\"}}], \"@type\": \"Program\", \"statements\": [", "{\"@type\": \"Fact\", \"then\": [{\"@id\": \"ex:amy\", \"likes\": \"ex:pizza\"}]},", "{\"@type\": \"Rule\", \"if\": {\"@id\": \"var:who\", \"likes\": \"var:food\"}, \"then\": {\"@id\": \"ex:survey\", \"ex:records\": {\"quote\": {\"@id\": \"_:n\", \"ex:about\": {\"@id\": \"var:who\"}, \"likes\": \"var:food\"}}}}", "] }"]),
+  stdout(["// Conclusions: the facts the program derives, in the order derived.", "rdf(iri('http://example.org/survey'), iri('http://example.org/records'), graph([rdf(qbnode('s2.b1'), iri('http://example.org/about'), iri('http://example.org/amy')), rdf(qbnode('s2.b1'), iri('http://example.org/likes'), iri('http://example.org/pizza'))]), 'default_graph')"]),
+])
+
+conformance("JRL: reject a graph term as an argument of a premise goal", [
+  spec("JRL-SPEC.3.6"),
+  args("--to eyemind program.jrl"),
+  file("program.jrl", ["{ \"@context\": [\"https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld\", {\"ex\": \"http://example.org/\", \"says\": {\"@id\": \"ex:says\", \"@type\": \"@id\"}, \"likes\": {\"@id\": \"ex:likes\", \"@type\": \"@id\"}, \"p\": {\"@id\": \"ex:p\", \"@type\": \"@id\"}, \"q\": {\"@id\": \"ex:q\", \"@type\": \"@id\"}}], \"@type\": \"Program\", \"statements\": [", "{\"@type\": \"Fact\", \"then\": [{\"@id\": \"ex:bob\", \"p\": \"ex:c\"}]},", "{\"@type\": \"Rule\", \"if\": {\"@id\": \"var:s\", \"p\": \"var:o\"}, \"and\": [{\"call\": \"unify\", \"args\": [{\"@id\": \"var:o\"}, {\"quote\": {\"@id\": \"ex:a\", \"p\": \"ex:b\"}}]}], \"then\": {\"@id\": \"var:s\", \"q\": \"ex:z\"}}", "] }"]),
+  exit(1),
+  stderr(prefix("eyemind:")),
+  stdout([]),
+])
+
+conformance("JRL: reject a named graph in a graph term", [
+  spec("JRL-SPEC.3.6"),
+  args("--to eyemind program.jrl"),
+  file("program.jrl", ["{ \"@context\": [\"https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld\", {\"ex\": \"http://example.org/\", \"says\": {\"@id\": \"ex:says\", \"@type\": \"@id\"}, \"likes\": {\"@id\": \"ex:likes\", \"@type\": \"@id\"}, \"p\": {\"@id\": \"ex:p\", \"@type\": \"@id\"}, \"q\": {\"@id\": \"ex:q\", \"@type\": \"@id\"}}], \"@type\": \"Program\", \"statements\": [", "{\"@type\": \"Fact\", \"then\": [{\"@id\": \"ex:bob\", \"says\": {\"quote\": {\"@id\": \"ex:g\", \"graph\": {\"@id\": \"ex:a\", \"p\": \"ex:b\"}}}}]}", "] }"]),
+  exit(1),
+  stderr(prefix("eyemind:")),
+  stdout([]),
+])
+
+conformance("JRL: reject a call in a graph term", [
+  spec("JRL-SPEC.3.6"),
+  args("--to eyemind program.jrl"),
+  file("program.jrl", ["{ \"@context\": [\"https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld\", {\"ex\": \"http://example.org/\", \"says\": {\"@id\": \"ex:says\", \"@type\": \"@id\"}, \"likes\": {\"@id\": \"ex:likes\", \"@type\": \"@id\"}, \"p\": {\"@id\": \"ex:p\", \"@type\": \"@id\"}, \"q\": {\"@id\": \"ex:q\", \"@type\": \"@id\"}}], \"@type\": \"Program\", \"statements\": [", "{\"@type\": \"Fact\", \"then\": [{\"@id\": \"ex:bob\", \"says\": {\"quote\": {\"call\": \"f\", \"args\": [1]}}}]}", "] }"]),
+  exit(1),
+  stderr(prefix("eyemind:")),
+  stdout([]),
+])
+
+conformance("JRL: reject a graph term that is no subject, object or argument", [
+  spec("JRL-SPEC.3.6"),
+  args("--to eyemind program.jrl"),
+  file("program.jrl", ["{ \"@context\": [\"https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld\", {\"ex\": \"http://example.org/\", \"says\": {\"@id\": \"ex:says\", \"@type\": \"@id\"}, \"likes\": {\"@id\": \"ex:likes\", \"@type\": \"@id\"}, \"p\": {\"@id\": \"ex:p\", \"@type\": \"@id\"}, \"q\": {\"@id\": \"ex:q\", \"@type\": \"@id\"}}], \"@type\": \"Program\", \"statements\": [", "{\"@type\": \"Fact\", \"then\": [{\"quote\": {\"@id\": \"ex:a\", \"p\": \"ex:b\"}}]}", "] }"]),
+  exit(1),
+  stderr(prefix("eyemind:")),
+  stdout([]),
+])
+
+conformance("JRL: reject a node with quote and call", [
+  spec("JRL-SPEC.3.6"),
+  args("--to eyemind program.jrl"),
+  file("program.jrl", ["{ \"@context\": [\"https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld\", {\"ex\": \"http://example.org/\", \"says\": {\"@id\": \"ex:says\", \"@type\": \"@id\"}, \"likes\": {\"@id\": \"ex:likes\", \"@type\": \"@id\"}, \"p\": {\"@id\": \"ex:p\", \"@type\": \"@id\"}, \"q\": {\"@id\": \"ex:q\", \"@type\": \"@id\"}}], \"@type\": \"Program\", \"statements\": [", "{\"@type\": \"Fact\", \"then\": [{\"@id\": \"ex:bob\", \"says\": {\"quote\": {\"@id\": \"ex:a\", \"p\": \"ex:b\"}, \"call\": \"f\"}}]}", "] }"]),
   exit(1),
   stderr(prefix("eyemind:")),
   stdout([]),

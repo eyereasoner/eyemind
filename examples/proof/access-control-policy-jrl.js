@@ -16,6 +16,7 @@ called(pass(iri('http://example.org/access#PolicyX'), iri('http://example.org/ac
 called(matched_any(iri('http://example.org/access#PolicyX')), [matched_any(iri('http://example.org/access#PolicyX'))])
 called(pass(iri('http://example.org/access#PolicyX'), iri('http://example.org/access#noneOfTest')), [pass(iri('http://example.org/access#PolicyX'), iri('http://example.org/access#noneOfTest'))])
 called(matched_none(iri('http://example.org/access#PolicyX')), [])
+called(jrl_subject(iri('http://example.org/access#PolicyX')), [jrl_subject(iri('http://example.org/access#PolicyX'))])
 called(jrl_resource(iri('http://example.org/access#PolicyX')), [jrl_resource(iri('http://example.org/access#PolicyX'))])
 called(jrl_iri(iri('http://example.org/access#PolicyX')), [jrl_iri(iri('http://example.org/access#PolicyX'))])
 called(jrl_iri_text('http://example.org/access#PolicyX'), [jrl_iri_text('http://example.org/access#PolicyX')])

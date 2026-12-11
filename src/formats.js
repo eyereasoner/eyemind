@@ -33,7 +33,7 @@ import { readTerms } from './reader.js';
 import { DEFAULT_GRAPH, parseRdf, rdfDocument, rdfFormat, writeRdf } from './rdf.js';
 import { resultToN3, compileSources, readN3Data } from './n3.js';
 import { compileSrl, srlAnswers, srlQuads } from './srl.js';
-import { compileJsonLdRules, JRL_CONTEXT, JRL_CONTEXT_URL, JRL_RDF_CHECKS, logicalAnswer } from './jsonld-rules.js';
+import { compileJsonLdRules, graphTermWriter, JRL_CONTEXT, JRL_CONTEXT_URL, JRL_GRAPH_TERMS, JRL_RDF_CHECKS, logicalAnswer } from './jsonld-rules.js';
 import { libraryText } from './srl-functions.js';
 import { compileSparql, loadSparql, RESULT_FORMATS, writeSparql } from './sparql.js';
 import { sparqlUpdate } from './sparql-update.js';
@@ -256,6 +256,7 @@ function load(inputs, io, { base = null, messageInputs = null, srlContext = null
     const generalized = files.some((file) => file.generalized);
     for (const file of files) sources.push([file.render(generalized), file.name]);
     if (files.some((file) => file.rdfChecks)) sources.push([JRL_RDF_CHECKS, '<JSON-LD RDF positions>']);
+    if (files.some((file) => file.graphTerms)) sources.push([JRL_GRAPH_TERMS, '<JSON-LD graph terms>']);
     if (library.size) sources.push([`${libraryText(library)}\n`, '<JSON-LD RDF functions>']);
     if (rdfQueries) sources.push(["query(result_rdf(S, P, O, G))\n", '<JSON-LD queries>']);
     if (termQueries) sources.push(["query(jrl_result(T))\n", '<JSON-LD queries>']);
@@ -432,12 +433,15 @@ export function writeConclusions(loaded, result, { format, all = false, blankNod
 function conclusionQuads(answers, given, facts = [], terms = false, jrl = false) {
   const quads = [];
   const seen = new Set();
+  // A JSON-LD Rules graph term is written as RDF the way a rule document writes it.
+  const expand = jrl ? graphTermWriter() : (quad) => [quad];
   const add = (t) => {
-    const quad = t.args.length === 3 ? [...t.args, DEFAULT_GRAPH] : t.args;
-    const key = identity(new Struct('quad', quad));
-    if (!seen.has(key)) {
-      seen.add(key);
-      quads.push(quad);
+    for (const quad of expand(t.args.length === 3 ? [...t.args, DEFAULT_GRAPH] : t.args)) {
+      const key = identity(new Struct('quad', quad));
+      if (!seen.has(key)) {
+        seen.add(key);
+        quads.push(quad);
+      }
     }
   };
   if (given) {

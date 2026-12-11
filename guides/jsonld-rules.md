@@ -167,6 +167,30 @@ the same `graph` node in `then` to write into the matched graph, and
 `--to trig` to see the graph names.
 [Named graphs](https://eyereasoner.github.io/eyemind/JRL-SPEC#33-named-graphs)
 
+## What someone said: graph terms
+
+A named graph is part of the data: its triples hold. To record what a
+source says without saying it yourself, put the triples in a graph term,
+a node with `quote`. This fact states one triple, that the tabloid says
+something; it does not state that anyone leaked a memo:
+
+```json
+{ "@id": "ex:tabloid", "says": { "quote": { "@id": "_:someone", "leaked": "ex:memo" } } }
+```
+
+A graph term in a rule's `if` matches a graph term with the same triples,
+in any order, its own blank nodes renamed one to one. So `_:leaker` in a
+rule matches the tabloid's `_:someone`, while `var:who` does not: a
+variable never takes a blank node that belongs to the claim. A claim with
+more triples than the pattern does not match it either. A rule that states
+the triples of a matched claim makes the claim hold, which is how a trusted
+source's report becomes a fact. Graph terms are opaque: an `owl:sameAs`
+between two names does not change what a claim says. Their meaning is the
+one Notation3 gives its graph terms.
+[Reported claims](https://eyereasoner.github.io/eyemind/examples/deck/reported-claims-jrl) ·
+[Graph terms](https://eyereasoner.github.io/eyemind/JRL-SPEC#36-graph-terms) ·
+[What graph terms mean](https://eyereasoner.github.io/eyemind/JRL-SPEC#52-terms-and-interpretations)
+
 ## Goals in order
 
 A graph is a set: eyemind decides in which order it matches the triples of
@@ -230,6 +254,7 @@ provenance chain, a league table and course prerequisites are new.
 | Variable predicates and schema rules | [Schema inference](https://eyereasoner.github.io/eyemind/examples/deck/schema-inference-jrl), [OWL 2 RL family rules](https://eyereasoner.github.io/eyemind/examples/deck/family-owl-jrl), [SKOS thesaurus rules](https://eyereasoner.github.io/eyemind/examples/deck/thesaurus-jrl) |
 | Paths with `@reverse` and blank-node steps | [Property paths](https://eyereasoner.github.io/eyemind/examples/deck/property-paths-jrl) |
 | RDF lists with `@list` | [A good cobbler](https://eyereasoner.github.io/eyemind/examples/deck/good-cobbler-jrl), [A balance from an event log](https://eyereasoner.github.io/eyemind/examples/deck/state-transitions-jrl), [Three out of five](https://eyereasoner.github.io/eyemind/examples/deck/three-out-of-five-jrl), [Four colours for the EU map](https://eyereasoner.github.io/eyemind/examples/deck/four-color-jrl) |
+| Graph terms | [Reported claims](https://eyereasoner.github.io/eyemind/examples/deck/reported-claims-jrl) |
 | Named graphs | [Ancestry inside a named graph](https://eyereasoner.github.io/eyemind/examples/deck/named-graph-jrl), [Eulerian circuits in named graphs](https://eyereasoner.github.io/eyemind/examples/deck/eulerian-circuit-jrl), [Unknown facts](https://eyereasoner.github.io/eyemind/examples/deck/unknown-facts-jrl) |
 | Backward and tabled recursion | [Ancestry on demand](https://eyereasoner.github.io/eyemind/examples/deck/family-recursion-jrl), [Train network](https://eyereasoner.github.io/eyemind/examples/deck/train-network-jrl), [Fibonacci numbers](https://eyereasoner.github.io/eyemind/examples/deck/fibonacci-jrl), [A release's critical path](https://eyereasoner.github.io/eyemind/examples/deck/critical-path-jrl), [Euclid's algorithm](https://eyereasoner.github.io/eyemind/examples/deck/euclid-jrl), [Collatz sequences](https://eyereasoner.github.io/eyemind/examples/deck/collatz-jrl), [Tower of Hanoi](https://eyereasoner.github.io/eyemind/examples/deck/hanoi-jrl), [The monkey and bananas](https://eyereasoner.github.io/eyemind/examples/deck/monkey-bananas-jrl), [A provenance chain](https://eyereasoner.github.io/eyemind/examples/deck/provenance-chain-jrl), [A bicycle's bill of materials](https://eyereasoner.github.io/eyemind/examples/deck/bill-of-materials-jrl) |
 | Negation, defaults and chain stratification | [Negation and collection](https://eyereasoner.github.io/eyemind/examples/deck/graphs-jrl), [The Nixon diamond](https://eyereasoner.github.io/eyemind/examples/deck/nixon-diamond-jrl), [Incomplete inspection records](https://eyereasoner.github.io/eyemind/examples/deck/complete-inspections-jrl), [Chain-stratified examiners](https://eyereasoner.github.io/eyemind/examples/deck/chain-stratification-jrl), [Course prerequisites](https://eyereasoner.github.io/eyemind/examples/deck/course-prerequisites-jrl), [Access control policy](https://eyereasoner.github.io/eyemind/examples/deck/access-control-policy-jrl), [Deontic logic](https://eyereasoner.github.io/eyemind/examples/deck/deontic-logic-jrl), [Wolf, goat and cabbage](https://eyereasoner.github.io/eyemind/examples/deck/wolf-goat-cabbage-jrl) |

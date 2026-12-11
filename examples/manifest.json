@@ -135,6 +135,11 @@
     "files": ["named-graph-jrl.jrl", "data/named-graph-jrl.jsonld"]
   },
   {
+    "name": "reported-claims-jrl",
+    "description": "Graph terms record what sources say: a trusted claim is unquoted, an anonymous leaker matches by shape, and quoted names stay opaque",
+    "files": ["reported-claims-jrl.jrl"]
+  },
+  {
     "name": "good-cobbler-jrl",
     "description": "An @list pattern with a variable reads Joe's trade from the RDF list (good Cobbler)",
     "files": ["good-cobbler-jrl.jrl", "data/good-cobbler-jrl.jsonld"]

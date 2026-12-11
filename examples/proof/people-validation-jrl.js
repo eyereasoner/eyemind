@@ -43,6 +43,8 @@ called(jrl_object(iri('https://example.org/directory#result-Bob-NameShape-MinCou
 called(jrl_resource(iri('https://example.org/directory#result-Bob-NameShape-MinCountConstraintComponent')), [jrl_resource(iri('https://example.org/directory#result-Bob-NameShape-MinCountConstraintComponent'))])
 called(jrl_iri(iri('https://example.org/directory#result-Bob-NameShape-MinCountConstraintComponent')), [jrl_iri(iri('https://example.org/directory#result-Bob-NameShape-MinCountConstraintComponent'))])
 called(jrl_iri_text('https://example.org/directory#result-Bob-NameShape-MinCountConstraintComponent'), [jrl_iri_text('https://example.org/directory#result-Bob-NameShape-MinCountConstraintComponent')])
+called(jrl_subject(iri('https://example.org/directory#result-Bob-AgeShape-MinInclusiveConstraintComponent')), [jrl_subject(iri('https://example.org/directory#result-Bob-AgeShape-MinInclusiveConstraintComponent'))])
+called(jrl_subject(iri('https://example.org/directory#result-Bob-NameShape-MinCountConstraintComponent')), [jrl_subject(iri('https://example.org/directory#result-Bob-NameShape-MinCountConstraintComponent'))])
 called(jrl_object(iri('https://example.org/directory#Bob')), [jrl_object(iri('https://example.org/directory#Bob'))])
 called(jrl_resource(iri('https://example.org/directory#Bob')), [jrl_resource(iri('https://example.org/directory#Bob'))])
 called(jrl_iri(iri('https://example.org/directory#Bob')), [jrl_iri(iri('https://example.org/directory#Bob'))])

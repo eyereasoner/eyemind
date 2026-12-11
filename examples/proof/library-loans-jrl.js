@@ -19,6 +19,7 @@ called(jrl_pattern1(iri('https://example.org/library#loan2')), [jrl_pattern1(iri
 called(srl_order(literal('2026-11-28', datatype('http://www.w3.org/2001/XMLSchema#date')), literal('2026-12-05', datatype('http://www.w3.org/2001/XMLSchema#date')), '>'), [])
 called(srl_order_(literal('2026-11-28', datatype('http://www.w3.org/2001/XMLSchema#date')), literal('2026-12-05', datatype('http://www.w3.org/2001/XMLSchema#date')), '>'), [])
 called(srl_pair(literal('2026-11-28', datatype('http://www.w3.org/2001/XMLSchema#date')), literal('2026-12-05', datatype('http://www.w3.org/2001/XMLSchema#date')), _14, P, Q), [])
+called(jrl_subject(iri('https://example.org/library#loan1')), [jrl_subject(iri('https://example.org/library#loan1'))])
 called(jrl_resource(iri('https://example.org/library#loan1')), [jrl_resource(iri('https://example.org/library#loan1'))])
 called(jrl_iri(iri('https://example.org/library#loan1')), [jrl_iri(iri('https://example.org/library#loan1'))])
 called(jrl_iri_text('https://example.org/library#loan1'), [jrl_iri_text('https://example.org/library#loan1')])
