@@ -1244,3 +1244,74 @@ conformance("JRL: reject a node with quote and call", [
   stderr(prefix("eyemind:")),
   stdout([]),
 ])
+
+conformance("JRL: unquoting states the triples of the graph term a variable is bound to", [
+  spec("JRL-SPEC.3.6"),
+  args("--to eyemind program.jrl"),
+  file("program.jrl", ["{ \"@context\": [\"https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld\", {\"ex\": \"http://example.org/\", \"says\": {\"@id\": \"ex:says\", \"@type\": \"@id\"}, \"likes\": {\"@id\": \"ex:likes\", \"@type\": \"@id\"}, \"p\": {\"@id\": \"ex:p\", \"@type\": \"@id\"}, \"q\": {\"@id\": \"ex:q\", \"@type\": \"@id\"}}], \"@type\": \"Program\", \"statements\": [", "{\"@type\": \"Fact\", \"then\": [{\"@id\": \"ex:bob\", \"says\": {\"quote\": {\"@id\": \"ex:amy\", \"likes\": [\"ex:pizza\", \"ex:pasta\"]}}}]},", "{\"@type\": \"Rule\", \"if\": {\"@id\": \"ex:bob\", \"says\": {\"@id\": \"var:claim\"}}, \"then\": {\"unquote\": \"var:claim\"}}", "] }"]),
+  stdout(["// Conclusions: the facts the program derives, in the order derived.", "rdf(iri('http://example.org/amy'), iri('http://example.org/likes'), iri('http://example.org/pizza'), 'default_graph')", "rdf(iri('http://example.org/amy'), iri('http://example.org/likes'), iri('http://example.org/pasta'), 'default_graph')"]),
+])
+
+conformance("JRL: unquoting makes one new node for each blank node of the graph term", [
+  spec("JRL-SPEC.3.6"),
+  args("--to eyemind program.jrl"),
+  file("program.jrl", ["{ \"@context\": [\"https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld\", {\"ex\": \"http://example.org/\", \"says\": {\"@id\": \"ex:says\", \"@type\": \"@id\"}, \"likes\": {\"@id\": \"ex:likes\", \"@type\": \"@id\"}, \"p\": {\"@id\": \"ex:p\", \"@type\": \"@id\"}, \"q\": {\"@id\": \"ex:q\", \"@type\": \"@id\"}}], \"@type\": \"Program\", \"statements\": [", "{\"@type\": \"Fact\", \"then\": [{\"@id\": \"ex:bob\", \"says\": {\"quote\": {\"@id\": \"_:someone\", \"likes\": [\"ex:pizza\", \"ex:pasta\"]}}}]},", "{\"@type\": \"Rule\", \"if\": {\"@id\": \"ex:bob\", \"says\": {\"@id\": \"var:claim\"}}, \"then\": {\"unquote\": \"var:claim\"}}", "] }"]),
+  stdout(["// Conclusions: the facts the program derives, in the order derived.", "rdf(bnode('<JSON-LD Rules unquoted>', '410d0963bb1dbc7caaa0cd9354fc5dfd2255f8cdde374dd40be06068430c2a02'), iri('http://example.org/likes'), iri('http://example.org/pizza'), 'default_graph')", "rdf(bnode('<JSON-LD Rules unquoted>', '410d0963bb1dbc7caaa0cd9354fc5dfd2255f8cdde374dd40be06068430c2a02'), iri('http://example.org/likes'), iri('http://example.org/pasta'), 'default_graph')"]),
+])
+
+conformance("JRL: unquoting inside a graph node states the triples in that graph", [
+  spec("JRL-SPEC.3.6"),
+  args("--to eyemind program.jrl"),
+  file("program.jrl", ["{ \"@context\": [\"https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld\", {\"ex\": \"http://example.org/\", \"says\": {\"@id\": \"ex:says\", \"@type\": \"@id\"}, \"likes\": {\"@id\": \"ex:likes\", \"@type\": \"@id\"}, \"p\": {\"@id\": \"ex:p\", \"@type\": \"@id\"}, \"q\": {\"@id\": \"ex:q\", \"@type\": \"@id\"}}], \"@type\": \"Program\", \"statements\": [", "{\"@type\": \"Fact\", \"then\": [{\"@id\": \"ex:bob\", \"says\": {\"quote\": {\"@id\": \"ex:amy\", \"likes\": \"ex:pizza\"}}}]},", "{\"@type\": \"Rule\", \"if\": {\"@id\": \"var:s\", \"says\": {\"@id\": \"var:claim\"}}, \"then\": {\"@id\": \"ex:heard\", \"graph\": {\"unquote\": \"var:claim\"}}}", "] }"]),
+  stdout(["// Conclusions: the facts the program derives, in the order derived.", "rdf(iri('http://example.org/amy'), iri('http://example.org/likes'), iri('http://example.org/pizza'), iri('http://example.org/heard'))"]),
+])
+
+conformance("JRL: unquoting a value that is no graph term states nothing", [
+  spec("JRL-SPEC.3.6"),
+  args("--to eyemind program.jrl"),
+  file("program.jrl", ["{ \"@context\": [\"https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld\", {\"ex\": \"http://example.org/\", \"says\": {\"@id\": \"ex:says\", \"@type\": \"@id\"}, \"likes\": {\"@id\": \"ex:likes\", \"@type\": \"@id\"}, \"p\": {\"@id\": \"ex:p\", \"@type\": \"@id\"}, \"q\": {\"@id\": \"ex:q\", \"@type\": \"@id\"}}], \"@type\": \"Program\", \"statements\": [", "{\"@type\": \"Fact\", \"then\": [{\"@id\": \"ex:bob\", \"says\": {\"@id\": \"ex:nothing\"}}]},", "{\"@type\": \"Rule\", \"if\": {\"@id\": \"ex:bob\", \"says\": {\"@id\": \"var:claim\"}}, \"then\": {\"unquote\": \"var:claim\"}}", "] }"]),
+  stdout(["// No conclusions: the program derives no facts."]),
+])
+
+conformance("JRL: reject unquoting in a query", [
+  spec("JRL-SPEC.3.6"),
+  args("--to eyemind program.jrl"),
+  file("program.jrl", ["{ \"@context\": [\"https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld\", {\"ex\": \"http://example.org/\", \"says\": {\"@id\": \"ex:says\", \"@type\": \"@id\"}, \"likes\": {\"@id\": \"ex:likes\", \"@type\": \"@id\"}, \"p\": {\"@id\": \"ex:p\", \"@type\": \"@id\"}, \"q\": {\"@id\": \"ex:q\", \"@type\": \"@id\"}}], \"@type\": \"Program\", \"statements\": [", "{\"@type\": \"Fact\", \"then\": [{\"@id\": \"ex:bob\", \"says\": {\"quote\": {\"@id\": \"ex:amy\", \"likes\": \"ex:pizza\"}}}]},", "{\"@type\": \"Query\", \"if\": {\"@id\": \"ex:bob\", \"says\": {\"@id\": \"var:claim\"}}, \"then\": {\"unquote\": \"var:claim\"}}", "] }"]),
+  exit(1),
+  stderr(prefix("eyemind:")),
+  stdout([]),
+])
+
+conformance("JRL: reject unquoting a variable the premises do not bind", [
+  spec("JRL-SPEC.3.6"),
+  args("--to eyemind program.jrl"),
+  file("program.jrl", ["{ \"@context\": [\"https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld\", {\"ex\": \"http://example.org/\", \"says\": {\"@id\": \"ex:says\", \"@type\": \"@id\"}, \"likes\": {\"@id\": \"ex:likes\", \"@type\": \"@id\"}, \"p\": {\"@id\": \"ex:p\", \"@type\": \"@id\"}, \"q\": {\"@id\": \"ex:q\", \"@type\": \"@id\"}}], \"@type\": \"Program\", \"statements\": [", "{\"@type\": \"Fact\", \"then\": [{\"@id\": \"ex:bob\", \"says\": {\"quote\": {\"@id\": \"ex:amy\", \"likes\": \"ex:pizza\"}}}]},", "{\"@type\": \"Rule\", \"if\": {\"@id\": \"ex:bob\", \"says\": {\"@id\": \"var:claim\"}}, \"then\": {\"unquote\": \"var:other\"}}", "] }"]),
+  exit(1),
+  stderr(prefix("eyemind:")),
+  stdout([]),
+])
+
+conformance("JRL: reject an unquoting node with other fields", [
+  spec("JRL-SPEC.3.6"),
+  args("--to eyemind program.jrl"),
+  file("program.jrl", ["{ \"@context\": [\"https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld\", {\"ex\": \"http://example.org/\", \"says\": {\"@id\": \"ex:says\", \"@type\": \"@id\"}, \"likes\": {\"@id\": \"ex:likes\", \"@type\": \"@id\"}, \"p\": {\"@id\": \"ex:p\", \"@type\": \"@id\"}, \"q\": {\"@id\": \"ex:q\", \"@type\": \"@id\"}}], \"@type\": \"Program\", \"statements\": [", "{\"@type\": \"Fact\", \"then\": [{\"@id\": \"ex:bob\", \"says\": {\"quote\": {\"@id\": \"ex:amy\", \"likes\": \"ex:pizza\"}}}]},", "{\"@type\": \"Rule\", \"if\": {\"@id\": \"ex:bob\", \"says\": {\"@id\": \"var:claim\"}}, \"then\": {\"unquote\": \"var:claim\", \"likes\": \"ex:tea\"}}", "] }"]),
+  exit(1),
+  stderr(prefix("eyemind:")),
+  stdout([]),
+])
+
+conformance("JRL: reject an unquoting node as the object of a triple", [
+  spec("JRL-SPEC.3.6"),
+  args("--to eyemind program.jrl"),
+  file("program.jrl", ["{ \"@context\": [\"https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld\", {\"ex\": \"http://example.org/\", \"says\": {\"@id\": \"ex:says\", \"@type\": \"@id\"}, \"likes\": {\"@id\": \"ex:likes\", \"@type\": \"@id\"}, \"p\": {\"@id\": \"ex:p\", \"@type\": \"@id\"}, \"q\": {\"@id\": \"ex:q\", \"@type\": \"@id\"}}], \"@type\": \"Program\", \"statements\": [", "{\"@type\": \"Fact\", \"then\": [{\"@id\": \"ex:bob\", \"says\": {\"quote\": {\"@id\": \"ex:amy\", \"likes\": \"ex:pizza\"}}}]},", "{\"@type\": \"Rule\", \"if\": {\"@id\": \"ex:bob\", \"says\": {\"@id\": \"var:claim\"}}, \"then\": {\"@id\": \"ex:bob\", \"ex:meant\": {\"unquote\": \"var:claim\"}}}", "] }"]),
+  exit(1),
+  stderr(prefix("eyemind:")),
+  stdout([]),
+])
+
+conformance("JRL: one blank node label in two graph terms of a statement is a blank node of the statement", [
+  spec("JRL-SPEC.3.6"),
+  args("--to eyemind program.jrl"),
+  file("program.jrl", ["{ \"@context\": [\"https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld\", {\"ex\": \"http://example.org/\", \"says\": {\"@id\": \"ex:says\", \"@type\": \"@id\"}, \"likes\": {\"@id\": \"ex:likes\", \"@type\": \"@id\"}, \"p\": {\"@id\": \"ex:p\", \"@type\": \"@id\"}, \"q\": {\"@id\": \"ex:q\", \"@type\": \"@id\"}}], \"@type\": \"Program\", \"statements\": [", "{\"@type\": \"Fact\", \"then\": [{\"@id\": \"ex:bob\", \"says\": {\"quote\": {\"@id\": \"_:someone\", \"likes\": \"ex:pizza\"}}}, {\"@id\": \"ex:ann\", \"says\": {\"quote\": {\"@id\": \"_:someone\", \"likes\": \"ex:pasta\"}}}]},", "{\"@type\": \"Rule\", \"if\": {\"@id\": \"var:s\", \"says\": {\"quote\": {\"@id\": \"_:who\", \"likes\": \"var:food\"}}}, \"then\": {\"@id\": \"var:s\", \"ex:quotesAnyone\": {\"@id\": \"var:food\"}}}", "] }"]),
+  stdout(["// No conclusions: the program derives no facts."]),
+])

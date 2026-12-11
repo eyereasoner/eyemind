@@ -1,0 +1,85 @@
+{
+  "@context": [
+    "https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld",
+    {
+      "ex": "http://example.org/",
+      "owl": "http://www.w3.org/2002/07/owl#",
+      "says": { "@id": "ex:says", "@type": "@id" },
+      "likes": { "@id": "ex:likes", "@type": "@id" },
+      "knows": { "@id": "ex:knows", "@type": "@id" },
+      "sameAs": { "@id": "owl:sameAs", "@type": "@id" }
+    }
+  ],
+  "@type": "Program",
+  "comment": "Bob says things about Alice, and everything Bob says is true; Lois Lane knows that Superman can fly, and Superman is Clark Kent; a graph term says that someone knows ex:p and that ex:p calls someone a genius. eyemind concludes what Alice likes, that Lois Lane's knowledge stays about Superman, that renaming a graph term's own blank nodes keeps it the same graph term, and that everyone says of themselves that they are wise. It shows graph terms written with quote, unquoted with unquote, opaque, and matched as sets up to a one-to-one renaming of their own blank nodes. The statements are the examples of D. Arndt and P.-A. Champin, \"Notation3: Graph Terms for RDF\" (arXiv:2610.31266), Equations 2, 5, 8, 9 and 26 and Section 4.4, as the Notation3 example states them.",
+
+  "statements": [
+    {
+      "@type": "Fact",
+      "comment": "Bob says that Alice likes pizza and pasta; what Lois Lane knows is a statement about Superman, who is Clark Kent; and everyone says of themselves that they are wise: var:x belongs to the whole fact, inside the graph term too.",
+      "then": [
+        { "@id": "ex:bob", "says": { "quote": { "@id": "ex:alice", "likes": ["ex:pizza", "ex:pasta"] } } },
+        { "@id": "ex:superman", "sameAs": "ex:clarkKent" },
+        { "@id": "ex:loisLane", "knows": { "quote": { "@id": "ex:superman", "ex:can": { "@id": "ex:fly" } } } },
+        { "@id": "var:x", "says": { "quote": { "@id": "var:x", "ex:is": { "@id": "ex:wise" } } } }
+      ]
+    },
+    {
+      "@type": "Fact",
+      "comment": "G1 of Section 4.4. In Notation3 text its two _:x are two blank nodes, one in each graph term; JSON-LD names one blank node per label, so the inner one is _:w.",
+      "then": {
+        "@id": "ex:g1",
+        "ex:is": { "quote": [
+          { "@id": "_:x", "knows": "ex:p" },
+          { "@id": "ex:p", "says": { "quote": { "@id": "_:w", "@type": "ex:Genius" } } }
+        ] }
+      }
+    },
+    {
+      "@type": "Rule",
+      "comment": "Everything Bob says is true: unquote states the triples of each graph term Bob says.",
+      "if": { "@id": "ex:bob", "says": { "@id": "var:claim" } },
+      "then": { "unquote": "var:claim" }
+    },
+    {
+      "@type": "Rule",
+      "comment": "Whoever likes pasta also likes spaghetti.",
+      "if": { "@id": "var:x", "likes": "ex:pasta" },
+      "then": { "@id": "var:x", "likes": "ex:spaghetti" }
+    },
+    {
+      "@type": "Rule",
+      "comment": "Graph terms are opaque: Superman is Clark Kent, but what Lois Lane knows is not a statement about Clark Kent.",
+      "if": { "@id": "ex:loisLane", "knows": { "quote": { "@id": "ex:clarkKent", "ex:can": { "@id": "ex:fly" } } } },
+      "then": { "@id": "ex:loisLane", "ex:knowsAbout": { "@id": "ex:clarkKent" } }
+    },
+    {
+      "@type": "Rule",
+      "if": { "@id": "ex:loisLane", "knows": { "quote": { "@id": "ex:superman", "ex:can": { "@id": "ex:fly" } } } },
+      "then": { "@id": "ex:loisLane", "ex:knowsAbout": { "@id": "ex:superman" } }
+    },
+    {
+      "@type": "Rule",
+      "comment": "G2 renames G1's own blank nodes, so it is the same graph term.",
+      "if": { "@id": "ex:g1", "ex:is": { "quote": [
+        { "@id": "_:y", "knows": "ex:p" },
+        { "@id": "ex:p", "says": { "quote": { "@id": "_:x", "@type": "ex:Genius" } } }
+      ] } },
+      "then": { "@id": "ex:g1", "ex:isomorphicTo": { "@id": "ex:g2" } }
+    },
+    {
+      "@type": "Rule",
+      "comment": "G3 turns the constant ex:Genius into a blank node, so it is another graph term.",
+      "if": { "@id": "ex:g1", "ex:is": { "quote": [
+        { "@id": "_:y", "knows": "ex:p" },
+        { "@id": "ex:p", "says": { "quote": { "@id": "_:x", "@type": "_:z" } } }
+      ] } },
+      "then": { "@id": "ex:g1", "ex:isomorphicTo": { "@id": "ex:g3" } }
+    },
+    {
+      "@type": "Rule",
+      "if": { "@id": "ex:tom", "says": { "@id": "var:g" } },
+      "then": { "@id": "ex:tom", "ex:said": { "@id": "var:g" } }
+    }
+  ]
+}

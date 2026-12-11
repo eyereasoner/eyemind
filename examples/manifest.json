@@ -140,6 +140,11 @@
     "files": ["reported-claims-jrl.jrl"]
   },
   {
+    "name": "graph-terms-jrl",
+    "description": "Graph terms quoted and unquoted: what Bob says holds, Lois Lane's knowledge stays about Superman, and renaming a graph term's own blank nodes keeps it the same",
+    "files": ["graph-terms-jrl.jrl"]
+  },
+  {
     "name": "good-cobbler-jrl",
     "description": "An @list pattern with a variable reads Joe's trade from the RDF list (good Cobbler)",
     "files": ["good-cobbler-jrl.jrl", "data/good-cobbler-jrl.jsonld"]

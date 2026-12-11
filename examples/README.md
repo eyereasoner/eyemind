@@ -56,6 +56,7 @@ links to every version's deck.
 - [Flat Map](https://eyereasoner.github.io/eyemind/examples/deck/flat-map) (Logic Script) — Predicate-based mapping with multiple or missing values
 - [Friends](https://eyereasoner.github.io/eyemind/examples/deck/friends-pl) (Prolog) — Milo is a friend because he likes Luna, a cat, and the relation is not mutual
 - [Graph terms](https://eyereasoner.github.io/eyemind/examples/deck/graph-terms-n3) (Notation3) — Quoted formulas as opaque graph terms: unquoting, identity up to renaming, and universals inside quotes
+- [Graph terms](https://eyereasoner.github.io/eyemind/examples/deck/graph-terms-jrl) (JSON-LD Rules) — Graph terms quoted and unquoted: what Bob says holds, Lois Lane's knowledge stays about Superman, and renaming a graph term's own blank nodes keeps it the same
 - [Graphs](https://eyereasoner.github.io/eyemind/examples/deck/graphs) (Logic Script) — Base data, negation and collection
 - [Guarded Skolem fathers](https://eyereasoner.github.io/eyemind/examples/deck/restricted-chase-n3) (Notation3) — Reuse supplied fathers and generate a Skolem father IRI only where none is supplied
 - [Information growth in a Kripke model](https://eyereasoner.github.io/eyemind/examples/deck/intuitionistic-logic-kripke-pl) (Prolog) — The formulas a Kripke model forces at its root, decided by folding Boolean values over every later world instead of recursive negation

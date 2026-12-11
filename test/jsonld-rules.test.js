@@ -223,6 +223,12 @@ export const tests = {
       const right = parseRdf(native.stdout, { format: 'turtle' });
       assert.ok(isomorphic(left.quads, right.quads), name);
     }
+    // Graph terms and unquoting: the same triples, a graph term among them.
+    const conclusions = (args, pattern) => cli(['--to', 'eyemind', ...args]).stdout.split('\n')
+      .filter((line) => line.startsWith('rdf(')).map((line) => line.replace(pattern, ')')).sort();
+    const quoted = conclusions(['examples/graph-terms-jrl.jrl'], /, 'default_graph'\)$/);
+    assert.equal(quoted.length, 7);
+    assert.deepEqual(quoted, conclusions(['examples/graph-terms-n3.n3'], /\)$/));
   },
 
   'JSON-LD Rules give logical heads the LS rules: witnesses, unbound and anonymous variables, restricted rules'() {

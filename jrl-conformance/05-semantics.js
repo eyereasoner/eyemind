@@ -83,6 +83,13 @@ conformance("JRL: a backward rule states what a forward rule states", [
   stdout(["// Answers: each instance of a query() that holds.", "result_rdf(iri('http://example.org/b'), iri('http://example.org/p'), iri('http://example.org/a'), 'default_graph')", "result_rdf(iri('http://example.org/c'), iri('http://example.org/p'), iri('http://example.org/a'), 'default_graph')"]),
 ])
 
+conformance("JRL: unquoting one graph term twice makes the same new node", [
+  spec("JRL-SPEC.5.4"),
+  args("--to eyemind program.jrl"),
+  file("program.jrl", ["{ \"@context\": [\"https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld\", {\"ex\": \"http://example.org/\", \"says\": {\"@id\": \"ex:says\", \"@type\": \"@id\"}, \"likes\": {\"@id\": \"ex:likes\", \"@type\": \"@id\"}, \"p\": {\"@id\": \"ex:p\", \"@type\": \"@id\"}, \"q\": {\"@id\": \"ex:q\", \"@type\": \"@id\"}}], \"@type\": \"Program\", \"statements\": [", "{\"@type\": \"Fact\", \"then\": [{\"@id\": \"ex:bob\", \"says\": {\"quote\": {\"@id\": \"_:a\", \"likes\": \"ex:pizza\"}}}, {\"@id\": \"ex:ann\", \"says\": {\"quote\": {\"@id\": \"_:b\", \"likes\": \"ex:pizza\"}}}]},", "{\"@type\": \"Rule\", \"if\": {\"@id\": \"var:s\", \"says\": {\"@id\": \"var:claim\"}}, \"then\": {\"unquote\": \"var:claim\"}}", "] }"]),
+  stdout(["// Conclusions: the facts the program derives, in the order derived.", "rdf(bnode('<JSON-LD Rules unquoted>', '5e0147a2e73ada413cf2a16645ece77794670d355265a27ab2db371831170c89'), iri('http://example.org/likes'), iri('http://example.org/pizza'), 'default_graph')"]),
+])
+
 // 5.5 Models.
 conformance("JRL: the model does not depend on the order of the rules", [
   spec("JRL-SPEC.5.5"),

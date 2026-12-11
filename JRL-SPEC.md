@@ -114,6 +114,7 @@ work offline.
 | `if`, `then`, `graph`, `quote` | `jrl:if`, `jrl:then`, `jrl:graph`, `jrl:quote` | `@graph` |
 | `and`, `args`, `list` | `jrl:and`, `jrl:args`, `jrl:list` | `@list` |
 | `call`, `tail`, `arity` | `jrl:call`, `jrl:tail`, `jrl:arity` | |
+| `unquote` | `jrl:unquote`, with IRI values | |
 | `Float`, `String` | `jrl:Float`, `jrl:String` | |
 | `comment` | `rdfs:comment` | |
 | `jrl`, `var`, `rdf`, `rdfs`, `xsd` | prefixes | |
@@ -240,7 +241,8 @@ blank node. In a `Fact`, a blank node is a constant. These rules concern the
 statement's own blank nodes; a blank node that belongs to a graph term
 follows [Section 3.6](#36-graph-terms).
 
-Heads of two kinds follow different rules.
+Heads of two kinds follow different rules; a third, unquoting, states the
+triples of a graph term ([Section 3.6](#36-graph-terms)).
 
 - A **triple pattern** in `then` writes RDF. In a forward rule, a variable
   the premises do not bind is a fresh witness, as a blank node is, but not
@@ -420,6 +422,30 @@ In a premise a graph term MUST appear in a triple pattern, not as an
 argument of a goal. In a forward rule's head, a graph term's own blank
 nodes are part of the term, not witnesses, and a variable the premises
 leave free is a witness, as in any head.
+
+**Unquoting** makes a quoted claim hold. A node object whose one field is
+`unquote` is an unquoting head: its value, a `var:` variable that the
+premises bind or a graph term, names a graph term, and the rule states that
+graph term's triples, in the default graph or, inside a `graph` node, in
+that node's graph. This rule makes everything Bob says hold:
+
+```json
+{
+  "@type": "Rule",
+  "if": { "@id": "ex:bob", "ex:says": { "@id": "var:claim" } },
+  "then": { "unquote": "var:claim" }
+}
+```
+
+Each blank node that belongs to the unquoted graph term becomes a blank
+node of the data: one for each graph term and blank node, shared by all
+triples of that graph term, as "someone likes pizza" becomes a new someone
+who likes pizza. Graph terms inside the unquoted triples stay graph terms.
+An unquoted triple is stated only when it is eligible
+([Section 4.1](#41-rules-and-queries)); a value that is not a graph term
+states nothing. Only a forward rule's `then` can unquote. An unquoting node
+MUST have no other field, MUST NOT be the object of a triple, and its
+variable MUST occur in the premises.
 
 A graph term is not a named graph ([Section 3.3](#33-named-graphs)): a
 named graph is part of the dataset, and its triples hold; a graph term is a
@@ -720,6 +746,14 @@ together. An ineligible instance is left out, as SPARQL leaves an
 ill-formed triple out of a `CONSTRUCT` result. Heads that are calls to
 `rdf/4`, and logical heads, have `ok` true.
 
+An unquoting head `{"unquote": g}` states the sentence
+`∀x̄ (B(x̄) → F′)`, where `σ(g)` is the graph term `⟨F, E⟩` and `F′` is
+`F` with each blank node `e` of `E` replaced by the term `f_e(⟨F, E⟩)`: a
+Skolem function, as for witnesses, but of the graph term rather than of a
+rule's frontier, so that unquoting the same graph term twice makes the same
+nodes. This is the unquoting of the Notation3 Semantics, where a rule
+`{ :simon :says ?x } => ?x` states the formula `?x` is bound to.
+
 A `BackwardRule` and a `Rule` without witnesses state the same sentence: the
 direction of a rule decides how it is evaluated, never what it means.
 
@@ -781,8 +815,8 @@ the patterns within `if` and of the input triples.
 Graph terms add values to the model, never triples: given
 `ex:bob ex:says ⟨{_:s ex:likes ex:pizza}⟩`, the model holds that one quad,
 and no quad says that anyone likes pizza. A rule can still make a quoted
-claim hold, by matching the graph term and stating its triples, which is
-what Notation3 calls unquoting.
+claim hold by unquoting it ([Section 3.6](#36-graph-terms)): the model then
+holds a quad that some new node likes pizza.
 
 ### 5.6 Answers and conclusions
 
@@ -821,6 +855,7 @@ This section is informative.
 | Existential conclusion | blank node, or unbound variable, of a head | witness `skolem/3` | blank node of a consequent | blank node of a template |
 | Named graph | `graph` node | fourth argument of `rdf/4` | no counterpart | `GRAPH` |
 | Graph term | `quote` node | `graph([rdf(S, P, O), ...])` | formula `{ ... }` | no counterpart |
+| Unquoting | `unquote` head | a rule over the triples of `graph(Ts)` | `{ ... } => ?x` | no counterpart |
 | Negation | `not` of a pattern | `not` | `log:notIncludes` | `NOT EXISTS` |
 | Constraint | `Contradiction` | `contradiction` | rule with conclusion `false` | |
 
@@ -833,10 +868,7 @@ And in Notation3 text a blank node label belongs to the innermost formula
 it is written in, so `_:x :knows :p . :p :says { _:x a :Genius }` has two
 blank nodes (Arndt and Champin, Section 4.4); in JRL, whose blank node
 identifiers are JSON-LD's, the same label there is one blank node of the
-outer graph term, and the inner one needs a label of its own. A JRL rule
-also has no head that states the triples of a graph term held in a
-variable, as Notation3's `{ ... } => ?x` does; it states the triples of a
-graph term whose shape it matches.
+outer graph term, and the inner one needs a label of its own.
 
 A JRL named graph is a graph of the dataset, which patterns query by name,
 as in SPARQL. Arndt and Champin note that "for named graphs, there is so
@@ -889,7 +921,12 @@ statement's variables listed in `Free`. The goal holds when `G` and
 `Pattern` have the same triples as sets, at every level of nesting, the
 variables of `Locals` take distinct `qbnode` constants, and those of `Free`
 take closed values. The compiler emits the clauses of `jrl_quoted` when the
-program uses it.
+program uses it. An unquoting head compiles to a clause of its own,
+`implies([Premises, jrl_unquoted(G, U_s, U_p, U_o)], [rdf(U_s, U_p, U_o, Graph)])`:
+`jrl_unquoted` gives each eligible triple of the graph term `G`, with each
+of its own blank nodes `qbnode(L)` as `bnode('<JSON-LD Rules unquoted>', D)`,
+where `D` is the lowercase hexadecimal SHA-256 digest of the canonical text
+of `f(G, L)`.
 
 The [JSON-LD Rules conformance suite](https://github.com/eyereasoner/eyemind/tree/main/jrl-conformance)
 tests these rules as black-box cases.
@@ -1008,10 +1045,10 @@ takes a blank node of the graph term it matches.
 }
 ```
 
-The example catalog holds fifty-two JSON-LD Rules programs, each with its
+The example catalog holds fifty-three JSON-LD Rules programs, each with its
 output, checked proof and deck, and most with JSON-LD data. Most are ported
 from examples in the other input languages, and together they show the
-kinds of rule pattern of this specification. Four of them can be compared directly with the
+kinds of rule pattern of this specification. Five of them can be compared directly with the
 examples they port.
 [Examples](https://eyereasoner.github.io/eyemind/examples/)
 
@@ -1020,6 +1057,7 @@ examples they port.
 | [Ancestry on demand](https://eyereasoner.github.io/eyemind/examples/deck/family-recursion-jrl) | [Notation3](https://eyereasoner.github.io/eyemind/examples/deck/family-recursion-n3) | Three ancestry triples |
 | [Stock across locations](https://eyereasoner.github.io/eyemind/examples/deck/inventory-jrl) | [SPARQL RL](https://eyereasoner.github.io/eyemind/examples/deck/inventory-srl) | Input and inferred RDF with `--all` |
 | [One invoice per order](https://eyereasoner.github.io/eyemind/examples/deck/orders-jrl) | [SPARQL RL](https://eyereasoner.github.io/eyemind/examples/deck/orders-srl) | Input and inferred RDF up to blank node labels with `--all` |
+| [Graph terms](https://eyereasoner.github.io/eyemind/examples/deck/graph-terms-jrl) | [Notation3](https://eyereasoner.github.io/eyemind/examples/deck/graph-terms-n3) | The same seven conclusions, a graph term among them |
 | [Train network from Amsterdam](https://eyereasoner.github.io/eyemind/examples/deck/train-network-jrl) | [Logical English](https://eyereasoner.github.io/eyemind/examples/deck/train-network-en-le) | Same reachable and unreachable cities |
 
 ## Appendix B. Design notes
@@ -1089,5 +1127,6 @@ This appendix is informative.
 | Quad | A triple together with the graph it is in. |
 | Solution | Values for a rule's variables that make all its premises hold ([Section 5.3](#53-solutions)). |
 | Triple | One statement: a subject, a predicate and an object, such as `ex:bob ex:likes ex:pizza`. |
+| Unquoting | Making the triples of a graph term hold, with `unquote` ([Section 3.6](#36-graph-terms)). |
 | Variable | A `var:` name in a statement, standing for any value ([Section 3.2](#32-variables-and-blank-nodes)). |
 | Witness | The new node a forward rule makes for a blank node or an unbound variable of its conclusion ([Section 5.4](#54-statements-as-sentences)). |

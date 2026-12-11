@@ -39,6 +39,7 @@ export const JRL_CONTEXT = {
     then: { '@id': 'jrl:then', '@container': '@graph' },
     graph: { '@id': 'jrl:graph', '@container': '@graph' },
     quote: { '@id': 'jrl:quote', '@container': '@graph' },
+    unquote: { '@id': 'jrl:unquote', '@type': '@id' },
     call: 'jrl:call',
     args: { '@id': 'jrl:args', '@container': '@list' },
     list: { '@id': 'jrl:list', '@container': '@list' },
@@ -56,6 +57,7 @@ const STATEMENTS = new Set(['Fact', 'Rule', 'RestrictedRule', 'BackwardRule', 'Q
 const PRIVATE = new Set(['rdf/4', 'result_rdf/4', 'jrl_result/1']);
 const SYNTAX = new Set(['call', 'args', 'list', 'tail']);
 const QUOTE = `${JRL}quote`;
+const UNQUOTE = `${JRL}unquote`;
 const RDF_FUNCTIONS = new Map([
   ['rdf_add', ['srl_add', 3]], ['rdf_sub', ['srl_sub', 3]], ['rdf_mul', ['srl_mul', 3]], ['rdf_div', ['srl_div', 3]],
   ['rdf_equal', ['srl_equal', 3]], ['rdf_order', ['srl_order', 3]],
@@ -112,6 +114,18 @@ implied_by(jrl_qclosed(V), is_var(V))
 implied_by(jrl_qclosed(V), [is_nonvar(V), functor(V, N, A), once(or(and(unify(N, 'qbnode'), unify(A, 1), unify(K, 'local')), or(and(unify(N, 'graph'), unify(A, 1), unify(K, 'closed')), unify(K, 'term')))), jrl_qclosed_(K, V)])
 fact(jrl_qclosed_('closed', _))
 implied_by(jrl_qclosed_('term', V), [univ(V, [_, ...As]), jrl_qfree(As)])
+// jrl_unquoted(G, S, P, O): a triple of the graph term G, unquoted. G's own
+// blank nodes become blank nodes of the data, one for each graph term and
+// blank node, labelled by the SHA-256 digest of their canonical text; graph
+// terms inside the triple stay graph terms.
+implied_by(jrl_unquoted(graph(Ts), S, P, O), [jrl_qmember(rdf(S0, P0, O0), Ts), jrl_qplace(graph(Ts), S0, S), jrl_qplace(graph(Ts), P0, P), jrl_qplace(graph(Ts), O0, O), jrl_subject(S), jrl_iri(P), jrl_object(O)])
+implied_by(jrl_qown(graph(Ts), L), [jrl_qmember(rdf(S, P, O), Ts), jrl_qmember(qbnode(L), [S, P, O])])
+implied_by(jrl_qplace(G, X, Y), [functor(X, N, A), once(or(and(unify(N, 'qbnode'), unify(A, 1), unify(K, 'local')), or(and(unify(A, 0), unify(K, 'atomic')), unify(K, 'term')))), jrl_qplace_(K, G, X, Y)])
+implied_by(jrl_qplace_('local', G, qbnode(L), Y), once(or(and(jrl_qown(G, L), term_text(f(G, L), T), digest('sha256', T, D), unify(Y, bnode('<JSON-LD Rules unquoted>', D))), unify(Y, qbnode(L)))))
+fact(jrl_qplace_('atomic', _, X, X))
+implied_by(jrl_qplace_('term', G, X, Y), [univ(X, [N, ...As]), jrl_qplaces(G, As, Bs), univ(Y, [N, ...Bs])])
+fact(jrl_qplaces(_, [], []))
+implied_by(jrl_qplaces(G, [A, ...As], [B, ...Bs]), [jrl_qplace(G, A, B), jrl_qplaces(G, As, Bs)])
 `;
 
 const datatype = (term, iri) => term instanceof Struct && term.name === 'literal' &&
@@ -332,6 +346,14 @@ export function compileJsonLdRules(text, { filename, base, scope, loadDocument, 
     for (const [subject, predicate, object] of own) {
       const property = predicate.args[0];
       if (consumed.has(`${g} ${identity(subject)}`) && !isQuote(subject, g) || property === QUOTE) continue;
+      if (property === UNQUOTE) {
+        // Unquoting states the triples of a graph term in this graph.
+        if (role !== 'then') error(`${at} can unquote a graph term only in a forward rule's then`);
+        if (fieldsOf(subject, g).size !== 1 || values(subject, UNQUOTE, g).length !== 1) error(`${at} unquote needs one graph term and no other fields`);
+        if (objects.has(identity(subject))) error(`${at} unquote states triples; it is no term`);
+        heads.push(new Struct('jrl_unquote', [isQuote(object, g) ? graphTermOf(object, g, at, role, null) : variable(object, at, role), graphTerm]));
+        continue;
+      }
       if (property === `${JRL}graph`) {
         if (graphTerm !== DEFAULT_GRAPH) error(`${at} nests a graph inside a graph`);
         if (!isGraphName(object)) error(`${at} graph needs a JSON-LD graph`);
@@ -532,8 +554,21 @@ export function compileJsonLdRules(text, { filename, base, scope, loadDocument, 
       continue;
     }
     const forward = kind === 'Rule' || kind === 'RestrictedRule';
-    const heads = graphsOf('then').flatMap((name) => patternGraph(name, `${at} then`, forward ? 'then' : 'head'));
-    if (!heads.length) error(`${at} needs a head in then`);
+    const all = graphsOf('then').flatMap((name) => patternGraph(name, `${at} then`, forward ? 'then' : 'head'));
+    if (!all.length) error(`${at} needs a head in then`);
+    // An unquoting head states each triple of its graph term, in a clause of
+    // its own: jrl_unquoted gives the triples, with new nodes for the graph
+    // term's own blank nodes, and checks that each is RDF.
+    const unquoting = (head) => head instanceof Struct && head.name === 'jrl_unquote';
+    for (const [quoted, name] of all.filter(unquoting).map((head) => head.args)) {
+      const free = [...variables([quoted, name])].filter((n) => !variables(premises).has(n));
+      if (free.length) error(`${at} unquotes a graph term its premises do not bind`);
+      graphTerms = rdfChecks = true;
+      const triple = ['U_s', 'U_p', 'U_o'].map((n) => new Var(n));
+      lines.push(`implies([${[...goals, source(new Struct('jrl_unquoted', [quoted, ...triple]))].join(', ')}], [${source(new Struct('rdf', [...triple, name]))}])`);
+    }
+    const heads = all.filter((head) => !unquoting(head));
+    if (!heads.length) continue;
     if (kind === 'BackwardRule' && heads.length !== 1) error(`${at} needs exactly one backward rule head`);
     // A forward head's variable the premises leave free is a witness, as in
     // LS. A triple a query or backward rule projects needs its variables.

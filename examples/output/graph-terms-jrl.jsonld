@@ -1,0 +1,69 @@
+[
+  {
+    "@id": "_:g1",
+    "@graph": [
+      {
+        "@id": "http://example.org/tom",
+        "http://example.org/is": [
+          {
+            "@id": "http://example.org/wise"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "@id": "_:t1",
+    "https://eyereasoner.github.io/eyemind/jsonld-rules#quote": [
+      {
+        "@id": "_:g1"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/alice",
+    "http://example.org/likes": [
+      {
+        "@id": "http://example.org/pizza"
+      },
+      {
+        "@id": "http://example.org/pasta"
+      },
+      {
+        "@id": "http://example.org/spaghetti"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/bob",
+    "http://example.org/is": [
+      {
+        "@id": "http://example.org/wise"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/g1",
+    "http://example.org/isomorphicTo": [
+      {
+        "@id": "http://example.org/g2"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/loisLane",
+    "http://example.org/knowsAbout": [
+      {
+        "@id": "http://example.org/superman"
+      }
+    ]
+  },
+  {
+    "@id": "http://example.org/tom",
+    "http://example.org/said": [
+      {
+        "@id": "_:t1"
+      }
+    ]
+  }
+]

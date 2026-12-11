@@ -182,12 +182,14 @@ A graph term in a rule's `if` matches a graph term with the same triples,
 in any order, its own blank nodes renamed one to one. So `_:leaker` in a
 rule matches the tabloid's `_:someone`, while `var:who` does not: a
 variable never takes a blank node that belongs to the claim. A claim with
-more triples than the pattern does not match it either. A rule that states
-the triples of a matched claim makes the claim hold, which is how a trusted
-source's report becomes a fact. Graph terms are opaque: an `owl:sameAs`
+more triples than the pattern does not match it either. To make a claim
+hold, unquote it: `"then": {"unquote": "var:claim"}` states the triples of
+the graph term `var:claim` is bound to, each of its own blank nodes a new
+node. Graph terms are opaque: an `owl:sameAs`
 between two names does not change what a claim says. Their meaning is the
 one Notation3 gives its graph terms.
 [Reported claims](https://eyereasoner.github.io/eyemind/examples/deck/reported-claims-jrl) ·
+[Graph terms, ported from Notation3](https://eyereasoner.github.io/eyemind/examples/deck/graph-terms-jrl) ·
 [Graph terms](https://eyereasoner.github.io/eyemind/JRL-SPEC#36-graph-terms) ·
 [What graph terms mean](https://eyereasoner.github.io/eyemind/JRL-SPEC#52-terms-and-interpretations)
 
@@ -254,7 +256,7 @@ provenance chain, a league table and course prerequisites are new.
 | Variable predicates and schema rules | [Schema inference](https://eyereasoner.github.io/eyemind/examples/deck/schema-inference-jrl), [OWL 2 RL family rules](https://eyereasoner.github.io/eyemind/examples/deck/family-owl-jrl), [SKOS thesaurus rules](https://eyereasoner.github.io/eyemind/examples/deck/thesaurus-jrl) |
 | Paths with `@reverse` and blank-node steps | [Property paths](https://eyereasoner.github.io/eyemind/examples/deck/property-paths-jrl) |
 | RDF lists with `@list` | [A good cobbler](https://eyereasoner.github.io/eyemind/examples/deck/good-cobbler-jrl), [A balance from an event log](https://eyereasoner.github.io/eyemind/examples/deck/state-transitions-jrl), [Three out of five](https://eyereasoner.github.io/eyemind/examples/deck/three-out-of-five-jrl), [Four colours for the EU map](https://eyereasoner.github.io/eyemind/examples/deck/four-color-jrl) |
-| Graph terms | [Reported claims](https://eyereasoner.github.io/eyemind/examples/deck/reported-claims-jrl) |
+| Graph terms | [Reported claims](https://eyereasoner.github.io/eyemind/examples/deck/reported-claims-jrl), [Graph terms](https://eyereasoner.github.io/eyemind/examples/deck/graph-terms-jrl) |
 | Named graphs | [Ancestry inside a named graph](https://eyereasoner.github.io/eyemind/examples/deck/named-graph-jrl), [Eulerian circuits in named graphs](https://eyereasoner.github.io/eyemind/examples/deck/eulerian-circuit-jrl), [Unknown facts](https://eyereasoner.github.io/eyemind/examples/deck/unknown-facts-jrl) |
 | Backward and tabled recursion | [Ancestry on demand](https://eyereasoner.github.io/eyemind/examples/deck/family-recursion-jrl), [Train network](https://eyereasoner.github.io/eyemind/examples/deck/train-network-jrl), [Fibonacci numbers](https://eyereasoner.github.io/eyemind/examples/deck/fibonacci-jrl), [A release's critical path](https://eyereasoner.github.io/eyemind/examples/deck/critical-path-jrl), [Euclid's algorithm](https://eyereasoner.github.io/eyemind/examples/deck/euclid-jrl), [Collatz sequences](https://eyereasoner.github.io/eyemind/examples/deck/collatz-jrl), [Tower of Hanoi](https://eyereasoner.github.io/eyemind/examples/deck/hanoi-jrl), [The monkey and bananas](https://eyereasoner.github.io/eyemind/examples/deck/monkey-bananas-jrl), [A provenance chain](https://eyereasoner.github.io/eyemind/examples/deck/provenance-chain-jrl), [A bicycle's bill of materials](https://eyereasoner.github.io/eyemind/examples/deck/bill-of-materials-jrl) |
 | Negation, defaults and chain stratification | [Negation and collection](https://eyereasoner.github.io/eyemind/examples/deck/graphs-jrl), [The Nixon diamond](https://eyereasoner.github.io/eyemind/examples/deck/nixon-diamond-jrl), [Incomplete inspection records](https://eyereasoner.github.io/eyemind/examples/deck/complete-inspections-jrl), [Chain-stratified examiners](https://eyereasoner.github.io/eyemind/examples/deck/chain-stratification-jrl), [Course prerequisites](https://eyereasoner.github.io/eyemind/examples/deck/course-prerequisites-jrl), [Access control policy](https://eyereasoner.github.io/eyemind/examples/deck/access-control-policy-jrl), [Deontic logic](https://eyereasoner.github.io/eyemind/examples/deck/deontic-logic-jrl), [Wolf, goat and cabbage](https://eyereasoner.github.io/eyemind/examples/deck/wolf-goat-cabbage-jrl) |
@@ -276,6 +278,7 @@ compares the two sets of city answers.
 | [Ancestry on demand](https://eyereasoner.github.io/eyemind/examples/deck/family-recursion-jrl) | [Notation3](https://eyereasoner.github.io/eyemind/examples/deck/family-recursion-n3) | Ann is an ancestor of Bob, Cat and Dan. |
 | [Stock across locations](https://eyereasoner.github.io/eyemind/examples/deck/inventory-jrl) | [SPARQL RL](https://eyereasoner.github.io/eyemind/examples/deck/inventory-srl) | The same counts, totals, minima and maxima. |
 | [One invoice per order](https://eyereasoner.github.io/eyemind/examples/deck/orders-jrl) | [SPARQL RL](https://eyereasoner.github.io/eyemind/examples/deck/orders-srl) | Two separate invoice nodes, each for Alice and 25. |
+| [Graph terms](https://eyereasoner.github.io/eyemind/examples/deck/graph-terms-jrl) | [Notation3](https://eyereasoner.github.io/eyemind/examples/deck/graph-terms-n3) | Seven conclusions, among them that Bob is wise and that Tom said the graph term that he is wise. |
 | [Train network from Amsterdam](https://eyereasoner.github.io/eyemind/examples/deck/train-network-jrl) | [Logical English](https://eyereasoner.github.io/eyemind/examples/deck/train-network-en-le) | Four reachable cities, including Amsterdam by a round trip, and London unreachable. |
 
 For the invoice comparison, run the JRL translation with `--all` to

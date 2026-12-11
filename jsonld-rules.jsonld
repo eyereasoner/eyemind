@@ -41,6 +41,10 @@
       "@id": "jrl:quote",
       "@container": "@graph"
     },
+    "unquote": {
+      "@id": "jrl:unquote",
+      "@type": "@id"
+    },
     "call": "jrl:call",
     "args": {
       "@id": "jrl:args",
