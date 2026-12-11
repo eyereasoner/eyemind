@@ -62,10 +62,12 @@ export function parseRdf(text, { preserveNamedGraphs = false, ...options } = {})
   return { ...parsed, namedGraphs: [...names.values()] };
 }
 
-// An IRI of 128 random bits, from the host's cryptographic source.
+// An IRI of 128 random bits, drawn after the document is written, from the
+// host's cryptographic source, or from Math.random where Node 18 has none.
 function randomMarker() {
   const bytes = new Uint8Array(16);
-  globalThis.crypto.getRandomValues(bytes);
+  if (globalThis.crypto?.getRandomValues) globalThis.crypto.getRandomValues(bytes);
+  else for (let i = 0; i < bytes.length; i++) bytes[i] = Math.floor(Math.random() * 256);
   return `urn:eyemind:trig-graph:${[...bytes].map((b) => b.toString(16).padStart(2, '0')).join('')}`;
 }
 
