@@ -3,6 +3,8 @@
 ```text
 Title:      Logical English Input for Logic Script
 Version:    eyemind 0.9.103
+Author:     Jos De Roo (KNoWS, IDLab, Ghent University – imec)
+ORCID:      https://orcid.org/0000-0001-8862-0666
 ```
 
 This document specifies the Logical English (LE) that eyemind reads from
