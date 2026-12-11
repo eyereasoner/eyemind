@@ -1,6 +1,6 @@
 # Getting started with JSON-LD and JSON-LD Rules
 
-*Updated 10 December 2026*
+*Updated 12 December 2026*
 
 Alice is Bob's parent. That also makes her his ancestor. How can we tell a
 computer the first thing and have it work out the second?
@@ -205,12 +205,12 @@ graph patterns or calls such as the one in the next example.
 [Graph patterns](https://eyereasoner.github.io/eyemind/JRL-SPEC#31-graph-patterns) ·
 [Goals in `and`](https://eyereasoner.github.io/eyemind/JRL-SPEC#34-goals)
 
-## Use a list term and a graph term
+## Use a list term and a graph pattern
 
 Does our file list exactly the children we expect for Alice? A **list term**
 holds items in order. We'll use `"list"` to write the expected list, with
-Bob as its only item. A **graph term** holds a pattern of links to look for.
-We'll use `"@graph"` to look for every `parentOf` link from Alice.
+Bob as its only item. A **graph pattern** describes links to look for, as in
+`"if"`. We'll use `"@graph"` to look for every `parentOf` link from Alice.
 
 The name `"list"` comes from the rules context. In `"if"` and `"then"`,
 the field already tells JSON-LD to read its value as a graph. Here the
@@ -254,7 +254,7 @@ Inside `"and"`, `"call"` names the operation to run. The three inputs in
 list to compare the result with.
 
 1. `{ "@id": "var:child" }` asks for the child's identifier from each match.
-2. The graph term asks eyemind to find links from Alice and fill in `var:child`.
+2. The graph pattern asks eyemind to find links from Alice and fill in `var:child`.
 3. The list term supplies the expected result. The call collects and sorts
    the identifiers it finds, then checks whether the list matches.
 

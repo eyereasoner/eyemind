@@ -182,11 +182,11 @@ may stand.
 `if` and `then` hold JSON-LD node objects, written exactly as data is
 written; each property of a node is one triple of the pattern.
 
-`if` and `then` have the `@graph` container, so their value is a JSON-LD
-graph: a node object or an array of node objects. Each becomes an anonymous
-named graph of the rule document, and the triples of those graphs are the
-statement's triple patterns. A field can hold several graphs; their triples
-together form the pattern.
+`if` and `then` hold a JSON-LD graph: a node object or an array of node
+objects. Its triples are the statement's triple patterns. They describe
+what to match or produce, and are not facts of the document.
+[Section 5.1](#51-documents-and-their-datasets) says where the dataset
+keeps them.
 
 Within a pattern, JSON-LD keeps its ordinary meaning. `@id` gives the
 subject, `@type` an `rdf:type` triple, a nested node object a triple whose
@@ -572,6 +572,12 @@ and canonical blank node identifiers. Read the graphs referenced by a
 pattern in the order of their reference quads. Order the merged companion
 quads the same way, before compiling the rule files in input order. The LS
 search order then governs `once` and the order of items in `findall`.
+
+`if`, `then` and `graph` have the `@graph` container, and a graph goal is a
+graph object, so JSON-LD places their triples in named graphs whose names
+are blank nodes, apart from the default graph. An array value gives one
+such graph for each item. The triples of all the graphs of one field
+together form its pattern.
 
 The dataset determines the program's **abstract syntax**. A program is the
 sequence of its statements. A statement other than `Tabled` is a tuple
