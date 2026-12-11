@@ -1,6 +1,6 @@
 # Writing Logic Script
 
-*Updated 9 December 2026*
+*Updated 12 December 2026*
 
 ![Quill asks which way a rule runs. Between them, an implies card has an arrow forward, round after round, and an implied_by card an arrow back, when a goal asks. Mind says: the statement says which.](../assets/guides/logic-script/01-directions.svg)
 
@@ -11,7 +11,7 @@ and queries written as JavaScript calls, in files with the `.js` extension.
 This guide covers the statements, terms and names of a program, how eyemind
 runs it, and what to do when it stops with an error. The
 [specification](https://eyereasoner.github.io/eyemind/LS-SPEC) defines the
-language. [Your first program](https://eyereasoner.github.io/eyemind/#your-first-program)
+language. [Try the Socrates example](https://eyereasoner.github.io/eyemind/examples/deck/socrates)
 
 ## Statements
 

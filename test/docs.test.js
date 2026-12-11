@@ -305,11 +305,6 @@ ${query.replace('NAME', 'total')} total ${result}.`;
     assert.equal(report, document('examples/check/socrates.js'));
   },
 
-  'the guide first program concludes what it says'() {
-    const [source] = blocks('README.md', '## Your first program');
-    assert.deepEqual(run(loadText(source)).answers, ["related('alice', 'carol')"]);
-  },
-
   'the guide unused clauses are what --unused lists'() {
     const [source] = blocks('guides/proofs.md', '## Checking the translation');
     const [listing] = blocks('guides/proofs.md', '## Checking the translation', 'text');

@@ -9,6 +9,9 @@ recently updated guides come first.*
   write rules as JSON-LD graphs that read like the data they match, derive a new type for Socrates, make new nodes, record what sources say with graph terms, write tabled rules and aggregates, and compare the answers with N3, SRL and Logical English.
 - [Running eyemind from the command line](command-line.md) · updated 12 December 2026 ·
   input and output options, exit codes, JSON reports and resource limits.
+- [Writing Logic Script](logic-script.md) · updated 12 December 2026 ·
+  statements, terms and names, derived and inspected rules, how eyemind
+  reasons, why negation is safe, and troubleshooting.
 - [One message log, every rule language](message-languages.md) · updated 11 December 2026 ·
   replay a log of RDF Messages with a checked proof in Notation3, JSON-LD Rules, Prolog, Logical English, SPARQL RL and SPARQL, which all compile to Logic Script, or stream it one message at a time.
 - [RDF Messages and streaming](rdf-messages.md) · updated 11 December 2026 ·
@@ -66,9 +69,6 @@ recently updated guides come first.*
   trace entering and expiring readings, and report a verdict alongside any raw conflict.
 - [Choosing repairs that restore a service](recovery-plans.md) · updated 9 December 2026 ·
   model service dependencies, compare feasible repairs, and test a cycle that lacks independent support.
-- [Writing Logic Script](logic-script.md) · updated 9 December 2026 ·
-  statements, terms and names, derived and inspected rules, how eyemind
-  reasons, why negation is safe, and troubleshooting.
 
 ## Writing or updating a guide
 
