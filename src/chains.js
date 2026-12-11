@@ -1,5 +1,5 @@
 // Chain stratification: an ordering of forward rules for programs whose
-// negations or collections lie on a dependency cycle (SPEC Section 6.4).
+// negations or collections lie on a dependency cycle (LS-SPEC Section 6.4).
 //
 // Classic stratification (program.js) asks whether a rule's head can unify
 // with a negated goal. A head written with variables in every position, as

@@ -3,7 +3,7 @@ result_rdf(iri('https://example.org/library#loan1'), iri('https://example.org/li
 result_rdf(iri('https://example.org/library#ann'), iri('https://example.org/library#name'), literal('Ann', datatype('http://www.w3.org/2001/XMLSchema#string')), 'default_graph')
 result_rdf(iri('https://example.org/library#ann'), iri('https://example.org/library#remindOn'), literal('2026-11-28', datatype('http://www.w3.org/2001/XMLSchema#date')), 'default_graph')
 
-// Proof check (SPEC 11.2-11.6):
+// Proof check (LS-SPEC 11.2-11.6):
 // Questions: every claim is an answer, and every required answer is claimed.
 // Call tables: every consulted table matches its one-level expansion against the program.
 // Derived listings: every consulted listing is closed under the forward rules.

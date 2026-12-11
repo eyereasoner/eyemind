@@ -1,62 +1,37 @@
 [
   {
-    "file": "01-documents.js",
-    "spec": "JRL-SPEC.2.2, JRL-SPEC.2.1",
-    "topic": "Rule documents, the published context, programs and statements"
+    "file": "01-scope.js",
+    "spec": "JRL-SPEC.1",
+    "topic": "Scope: any document that expands to the same dataset describes the same program"
   },
   {
-    "file": "02-patterns.js",
-    "spec": "JRL-SPEC.3.1, JRL-SPEC.3.2, JRL-SPEC.3.3, JRL-SPEC.3.4",
-    "topic": "Graph patterns, variables, blank nodes, witnesses and named graphs"
+    "file": "02-rule-documents.js",
+    "spec": "JRL-SPEC.2, JRL-SPEC.2.1, JRL-SPEC.2.2",
+    "topic": "Rule documents, the published context, programs, statements and their fields"
   },
   {
-    "file": "03-goals.js",
-    "spec": "JRL-SPEC.3.4, JRL-SPEC.4.2, JRL-SPEC.3.2, JRL-SPEC.4.1, JRL-SPEC.2.2, JRL-SPEC.4.3, JRL-SPEC.3.5",
-    "topic": "Ordered goals, negation, collection, logical heads, tables, contradictions, RDF functions and rdf/4"
+    "file": "03-patterns.js",
+    "spec": "JRL-SPEC.3.1, JRL-SPEC.3.2, JRL-SPEC.3.3, JRL-SPEC.3.4, JRL-SPEC.3.5",
+    "topic": "Graph patterns, variables and blank nodes, named graphs, goals and logical terms"
   },
   {
-    "file": "04-terms.js",
-    "spec": "JRL-SPEC.3.5, JRL-SPEC.3.1, JRL-SPEC.3.2",
-    "topic": "Logical terms, literals of every kind, lists, numbers and IRIs"
+    "file": "04-evaluation.js",
+    "spec": "JRL-SPEC.4.1, JRL-SPEC.4.2, JRL-SPEC.4.3",
+    "topic": "Rules and queries, controls and primitives, and every RDF function"
   },
   {
-    "file": "05-functions.js",
-    "spec": "JRL-SPEC.4.2, JRL-SPEC.4.3",
-    "topic": "Controls, primitives and every RDF function, with exact and binary64 values"
+    "file": "05-semantics.js",
+    "spec": "JRL-SPEC.5.1, JRL-SPEC.5.2, JRL-SPEC.5.3, JRL-SPEC.5.4, JRL-SPEC.5.5, JRL-SPEC.5.6",
+    "topic": "Datasets, term identity, merged inputs, solutions, negation, witnesses per frontier, eligibility, models and answers"
   },
   {
-    "file": "06-heads.js",
-    "spec": "JRL-SPEC.3.1, JRL-SPEC.3.3, JRL-SPEC.4.1, JRL-SPEC.3.2, JRL-SPEC.2.2, JRL-SPEC.3.5",
-    "topic": "Heads, statements, witnesses, @type, @list, named graphs, tables and queries"
+    "file": "06-compilation-and-proofs.js",
+    "spec": "JRL-SPEC.6",
+    "topic": "Compilation: the order of goals and of rule documents"
   },
   {
-    "file": "07-rejected.js",
-    "spec": "JRL-SPEC.2.2, JRL-SPEC.3.2, JRL-SPEC.3.3, JRL-SPEC.3.1, JRL-SPEC.3.5, JRL-SPEC.4.3, JRL-SPEC.3.4",
-    "topic": "Rejected documents, statements, names, variables and patterns"
-  },
-  {
-    "file": "08-documents.js",
-    "spec": "JRL-SPEC.1, JRL-SPEC.2.2, JRL-SPEC.3.2, JRL-SPEC.2, JRL-SPEC.2.1, JRL-SPEC.5, JRL-SPEC.4.1, JRL-SPEC.3.5",
-    "topic": "Expanded documents, contexts, annotations, statement order and several inputs"
-  },
-  {
-    "file": "09-patterns.js",
-    "spec": "JRL-SPEC.3.1, JRL-SPEC.3.2, JRL-SPEC.2.1, JRL-SPEC.3.3, JRL-SPEC.3.4, JRL-SPEC.4.1",
-    "topic": "Nested patterns, @reverse, @list, typed and tagged literals, blank nodes and named graphs"
-  },
-  {
-    "file": "10-evaluation.js",
-    "spec": "JRL-SPEC.4.1, JRL-SPEC.7, JRL-SPEC.3.2, JRL-SPEC.2.2, JRL-SPEC.4.2",
-    "topic": "Forward rounds, stratified negation, eligibility, witnesses, restricted and backward rules, queries, contradictions and conclusions"
-  },
-  {
-    "file": "11-functions.js",
-    "spec": "JRL-SPEC.4.3, JRL-SPEC.4.2, JRL-SPEC.3.4",
-    "topic": "RDF function types and errors, collections, controls and LS primitives"
-  },
-  {
-    "file": "12-rejected.js",
-    "spec": "JRL-SPEC.2.1, JRL-SPEC.2.2, JRL-SPEC.3.2, JRL-SPEC.3.4, JRL-SPEC.3.5, JRL-SPEC.3.3, JRL-SPEC.2",
-    "topic": "Rejected contexts, lists, statements, fields, names, terms and nested graphs"
+    "file": "08-conclusions.js",
+    "spec": "JRL-SPEC.8",
+    "topic": "Conclusions: set semantics and what a run reports"
   }
 ]

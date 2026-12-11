@@ -167,16 +167,21 @@ goals, and keep error messages specific and user-facing text direct.
   and `--shacl-out`, also in the playground.
 - `conformance/`: black-box language and proof cases from LS-SPEC.md, plus
   implementation interface checks tagged with their headings in the command-line guide.
+  Every suite has one case file per chapter of its specification, numbered as the
+  chapter (`11-proof-checking.js`), holding each case in the chapter of its first
+  `spec` tag (`LS-SPEC.11.3`); `99-command-line.js` holds the interface checks.
   Each case file is an eyemind document of `conformance(Name, [Setting, ...])` terms, listed in
   order by `manifest.json` and read by `conformance/run.js`; `cases.js` parses
   and compares cases for the Node runner and the browser `worker.js`, which
   runs them in memory through `memory.js`. `conformance/README.md` describes the format.
 - `le-conformance/`: black-box cases from LE-SPEC.md, with a separate runner
   and manifest. It uses the same case format and browser worker. The
-  table-driven cases come from `tools/le-conformance-cases.js`.
+  table-driven cases come from `tools/le-conformance-cases.js`, which writes
+  them at the end of each chapter's file, after the hand-written cases.
 - `pl-conformance/`: black-box cases from PL-SPEC.md and ISO/IEC 13211-1 queries, in the same
   format, with a separate runner and manifest; the browser runner takes `?suite=pl`.
-- `jrl-conformance/`: black-box cases from JRL-SPEC.md in the same format, with a separate runner and manifest.
+- `jrl-conformance/`: black-box cases from JRL-SPEC.md in the same format, with a separate runner and manifest;
+  the browser runner takes `?suite=jrl`.
 - `test/`: `run.js` runs every `*.test.js` module, all four conformance suites and
   the playground tests of `playground.js` in a headless Chrome that
   `chrome.js` starts; `browser.mjs` runs those alone and can take screenshots.
@@ -269,7 +274,7 @@ EYEMIND_PROPERTY_SCALE=20 npm test -- -k properties   # deeper generated tests
 EYEMIND_CLI_ALL=1 npm test -- cli                     # every case through the command, as CI runs it
 EYEMIND_PROOF_FORGERIES_ALL=1 npm test -- unit -k 'a forged proof of examples'
 node test/browser.mjs                               # extended browser workflows as well as the default checks
-node conformance/run.js 11-checking.js -v
+node conformance/run.js 11-proof-checking.js -v
 node tools/update-examples.js [NAME ...]
 npm run sync
 npm run bench
@@ -289,14 +294,14 @@ very large proofs; redirect them to a file and inspect focused parts.
 ## Language and examples
 
 - Read the relevant section of `LS-SPEC.md` before changing language behavior,
-  and Sections 10–12 before changing proofs. Keep the implementation, SPEC,
+  and Sections 10–12 before changing proofs. Keep the implementation, LS-SPEC,
   README, guides, examples, conformance cases and tests consistent.
 - Operators never build terms: `add(X, 1)`, `gt(X, 1)`, and an array for a
   conjunction. A term used with an operator must raise an error that says
   what to write instead.
 - In a program an integral number is an integer and `float(N)` a float;
   integers are BigInts and exact. Do not coerce between integers and floats.
-- Documents are data: the reader accepts only the forms of SPEC Section 9
+- Documents are data: the reader accepts only the forms of LS-SPEC Section 9
   and must never execute text.
 - Every example starts with header comments in its source format saying
   what situation it models, what it concludes, and which feature it shows.
@@ -392,7 +397,7 @@ another implementation's code in sync. Decide behavior from the
 specification, keep the suite free of anything only eyemind can run, and put
 what another implementer needs in LS-SPEC.md rather than only in eyemind's code.
 Floats from a host's math library (`exp`, `log`, trigonometry, `pow`) may
-differ in the last place between implementations; SPEC Section 13 allows it,
+differ in the last place between implementations; LS-SPEC Section 13 allows it,
 and a proof whose answers rest on such a result may then not check on
 another implementation.
 

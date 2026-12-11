@@ -9,7 +9,7 @@ struct('le:answer', 'oceny', 'historia-publikacji', date(2026, 2, 10), 'wstępne
 struct('le:answer', 'oceny', 'historia-publikacji', date(2026, 3, 10), 'mieszane-wyniki')
 struct('le:answer', 'oceny', 'historia-publikacji', date(2026, 4, 10), 'powtórzone-poparcie')
 
-// Proof check (SPEC 11.2-11.6):
+// Proof check (LS-SPEC 11.2-11.6):
 // Questions: every claim is an answer, and every required answer is claimed.
 // Call tables: every consulted table matches its one-level expansion against the program.
 // Derived listings: every consulted listing is closed under the forward rules.

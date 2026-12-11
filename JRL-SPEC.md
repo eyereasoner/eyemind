@@ -1,4 +1,4 @@
-# <img src="assets/eye.png" alt="" width="48" height="48" align="absmiddle"> JSON-LD Rules specification
+# <img src="assets/eye.png" alt="" width="48" height="48" align="absmiddle"> JSON-LD Rules (JRL) specification
 
 ```text
 Title:      JSON-LD Rules (JRL)
@@ -29,9 +29,17 @@ result.
   - [4.1 Rules and queries](#41-rules-and-queries)
   - [4.2 Controls and primitives](#42-controls-and-primitives)
   - [4.3 RDF functions](#43-rdf-functions)
-- [5. Compilation and Proofs](#5-compilation-and-proofs)
-- [6. Every Program as JSON-LD Rules](#6-every-program-as-json-ld-rules)
-- [7. Conclusions](#7-conclusions)
+- [5. Semantics](#5-semantics)
+  - [5.1 Documents and their datasets](#51-documents-and-their-datasets)
+  - [5.2 Terms and interpretations](#52-terms-and-interpretations)
+  - [5.3 Solutions](#53-solutions)
+  - [5.4 Statements as sentences](#54-statements-as-sentences)
+  - [5.5 Models](#55-models)
+  - [5.6 Answers and conclusions](#56-answers-and-conclusions)
+  - [5.7 Relation to other languages](#57-relation-to-other-languages)
+- [6. Compilation and Proofs](#6-compilation-and-proofs)
+- [7. Every Program as JSON-LD Rules](#7-every-program-as-json-ld-rules)
+- [8. Conclusions](#8-conclusions)
 - [Appendix A. Examples](#appendix-a-examples)
 - [Appendix B. Design notes](#appendix-b-design-notes)
 
@@ -353,7 +361,239 @@ graph argument whose record is a blank node keeps one value per record,
 so equal values from different records all count. Selecting distinct terms
 is an explicit aggregate operation.
 
-## 5. Compilation and Proofs
+## 5. Semantics
+
+[Section 4](#4-evaluation) says how a program runs; this section says what
+its conclusions mean, independently of the order in which a processor finds
+them. A rule document is read in three layers. JSON-LD gives the document's
+RDF dataset; the dataset gives a program of statements; and the program has
+the model of [LS Section 7](https://eyereasoner.github.io/eyemind/LS-SPEC#7-semantics),
+over a Herbrand base of quads and logical atoms. The compilation of
+[Section 6](#6-compilation-and-proofs) gives each program an LS program
+whose model, restricted to the atoms of this section, is the model defined
+here.
+[RDF 1.2 Semantics](https://www.w3.org/TR/rdf12-semantics/) ·
+[SPARQL 1.2 Query Language](https://www.w3.org/TR/sparql12-query/) ·
+[Notation3](https://w3c.github.io/N3/spec/)
+
+### 5.1 Documents and their datasets
+
+The meaning of a rule document depends only on the RDF dataset that JSON-LD
+deserialization gives it. Contexts, compact or expanded form, the order of
+keys and of array items outside a `@list`, and blank node labels do not
+change it, so documents with isomorphic datasets describe the same program.
+Order is meaningful only where the dataset holds an RDF list: the
+statements, the goals of `and` and the arguments of a call.
+
+The dataset determines the program's **abstract syntax**. A program is the
+sequence of its statements. A statement other than `Tabled` is a tuple
+`⟨kind, P, G, H⟩`:
+
+- `P` is the **premise pattern**, the set of quad patterns of the anonymous
+  graphs of `if`. A triple of such a graph is in the default graph, and a
+  triple of a `graph` node is in the graph that node names
+  ([Section 3.3](#33-named-graphs)). `P` is a set: it has no order and no
+  repeats.
+- `G` is the sequence of goals of `and`.
+- `H` is the set of heads of `then`: quad patterns and logical heads.
+
+A `Fact` has only `H`, and a `Contradiction` no `H`. The variables of a
+statement are its `var:` names and the blank nodes of its patterns. A
+blank node of `P` or of a graph goal is a variable whose name does not
+matter, as in a SPARQL basic graph pattern; a blank node of `H` is a
+witness ([Section 5.4](#54-statements-as-sentences)).
+
+### 5.2 Terms and interpretations
+
+The terms of JRL are the RDF terms of the inputs and the heads, and the
+ground LS terms of [LS Section 2](https://eyereasoner.github.io/eyemind/LS-SPEC#2-terms)
+that logical terms construct. Each RDF term has one representation
+([Section 6](#6-compilation-and-proofs)), and two RDF terms are the same
+term exactly when they are equal as RDF terms. Matching compares terms,
+not values: `"01"^^xsd:integer` and `"1"^^xsd:integer` are different
+terms, as are `"1.0"^^xsd:decimal` and `1`, and a pattern holding one does
+not match the other. This is SPARQL's matching under simple entailment.
+The value of a literal enters only through an RDF function
+([Section 4.3](#43-rdf-functions)) or an LS primitive.
+
+The **Herbrand base** holds the ground quad atoms `rdf(S, P, O, G)`, where
+`G` is the atom `'default_graph'` or a graph name, and the ground logical
+atoms of the program's predicates. An **interpretation** is a set of such
+atoms. A quad atom need not be an RDF quad: `rdf/4` heads can state
+generalized RDF ([Section 3.5](#35-logical-terms)).
+
+An input dataset is read as the set of its quad atoms. Each input keeps its
+own blank nodes, so blank nodes of two inputs are never the same node, even
+under the same label: the inputs are merged, not unioned, as RDF Semantics
+merges graphs. A blank node of the data is a constant of the reasoning: it
+matches only itself, and a variable can bind to it. This is the Skolemized
+reading of RDF Semantics, under which a graph and the graph with its blank
+nodes replaced by fresh constants entail the same graphs without those
+constants. A named graph of the dataset is a separate set of quads that
+patterns reach by name. JRL gives it no further meaning: no quad of one graph
+follows from those of another, and the default graph is not their union.
+
+### 5.3 Solutions
+
+A **substitution** maps variables to ground terms. A substitution `σ` is a
+**solution** of a premise pattern `P` in an interpretation `I` when
+`σ(t)` is in `I` for every quad pattern `t` of `P`, where a graph variable
+or blank node must take the name of a named graph, never
+`'default_graph'`. Because `P` is a set, its solutions do not depend on the
+order of its patterns, as the solutions of a SPARQL basic graph pattern do
+not.
+
+The goals of `G` then extend each solution in their order:
+
+- a graph goal extends `σ` to the solutions of its pattern in `I`;
+- a call extends `σ` as [LS Section 7](https://eyereasoner.github.io/eyemind/LS-SPEC#7-semantics)
+  gives the meaning of that goal;
+- `not` of a goal keeps `σ` when no extension of `σ` solves the goal in `I`,
+  and fails otherwise;
+- `findall` and `findall_sorted` bind their result to the list of the
+  template's instances under the solutions of their goal, and the RDF
+  functions bind their result to a value computed from their arguments.
+
+`sol(P, G, I)` is the set of the substitutions that result, restricted to
+the statement's variables. For goals whose meaning does not depend on the
+current bindings, the order of `G` does not change this set either; it
+changes only which goals can be solved, since a primitive needs its inputs
+bound ([LS Section 7.5](https://eyereasoner.github.io/eyemind/LS-SPEC#75-sets-and-operational-behavior)).
+
+Negation is **negation as failure**, relative to the program: `not` of a
+pattern holds when the model does not contain a match, not when the world
+is known to lack one. It is scoped to the pattern it names, as SPARQL's
+`NOT EXISTS` is and as Notation3's `log:notIncludes` is to a formula.
+
+### 5.4 Statements as sentences
+
+A program states a set of first-order sentences with Skolem functions. In
+each, `x̄` are the variables that `P` and `G` bind, `B(x̄)` holds when
+the restriction of a substitution to them is in `sol(P, G, I)`, and `ȳ` are
+the variables of a logical head that the premises leave free, which LS
+reads universally
+([LS Section 7.2](https://eyereasoner.github.io/eyemind/LS-SPEC#72-variables-and-witnesses)).
+
+| Statement | Sentence |
+| --- | --- |
+| `Fact` with heads `H` | `∀ȳ H(ȳ)`, where `ȳ` are its variables |
+| `Rule` | `∀x̄ (B(x̄) ∧ ok(H, x̄) → ∃w̄ H(x̄, w̄))` |
+| `RestrictedRule` | the sentence of a `Rule`, with lean witnesses ([Section 5.5](#55-models)) |
+| `BackwardRule` | `∀x̄ ∀ȳ (B(x̄) → H(x̄, ȳ))` |
+| `Query` | no sentence; it defines answers ([Section 5.6](#56-answers-and-conclusions)) |
+| `Contradiction` | `∀x̄ ¬B(x̄)` |
+| `Tabled` | no sentence; it affects only termination ([LS Section 7.6](https://eyereasoner.github.io/eyemind/LS-SPEC#76-termination-and-proof-claims)) |
+
+The blank nodes of a `Fact` are constants, so it states ground quads.
+
+`w̄` are a forward rule's **witnesses**: the blank nodes of its heads and
+the head variables that `P` and `G` leave unbound. The sentence is read
+Skolemized: each witness `w` is the term `f_w(ā)`, where `f_w` is a function
+of the rule and the witness, and `ā` the values that the solution gives
+the heads' other variables, the **frontier**. Two solutions with the same
+frontier therefore share their witnesses, and all heads of one firing share
+them too. A head that is the same for two solutions holds once; a rule
+introduces one witness per frontier however many solutions reach it, and
+not, as a blank node of a SPARQL `CONSTRUCT` template does, one per
+solution. The witness is an ordinary term in later matches and is written as
+a blank node ([Section 8](#8-conclusions)).
+
+`ok(H, x̄)` holds when every triple-pattern head of `H` is eligible under
+`x̄` ([Section 4.1](#41-rules-and-queries)): its subject an IRI or blank
+node, its predicate an IRI, its graph the default graph, an IRI or a blank
+node. A rule without witnesses states one sentence per head, each with the
+`ok` of its own head; a rule with witnesses states one sentence for all its
+heads together. An ineligible instance is left out, as SPARQL leaves an
+ill-formed triple out of a `CONSTRUCT` result. Heads that are calls to
+`rdf/4`, and logical heads, have `ok` true.
+
+A `BackwardRule` and a `Rule` without witnesses state the same sentence: the
+direction of a rule decides how it is evaluated, never what it means.
+
+### 5.5 Models
+
+Let the **base program** be the input quads, the `Fact` statements and the
+rules. Its meaning is a set of atoms `M`, the **model**.
+
+- When the rules have no negation and no collection, `M` is the **least
+  Herbrand model**: the least interpretation that contains the input quads
+  and the facts and satisfies every rule sentence. It is the least fixpoint
+  of the immediate-consequence operator: start from the quads and facts and
+  add each eligible head instance of a rule whose premises hold, until
+  nothing changes
+  ([LS Section 7.3](https://eyereasoner.github.io/eyemind/LS-SPEC#73-positive-least-model)).
+  This fragment is monotonic: more input quads never remove a conclusion.
+- With negation and collection, the rules are ranked by their dependencies,
+  which compare the compiled goals with the compiled heads
+  ([LS Section 6.1](https://eyereasoner.github.io/eyemind/LS-SPEC#61-dependencies-and-stratification)).
+  A triple pattern depends only on heads it can match, so patterns with
+  different constant properties or classes are different relations. `M` is
+  the iterated least model: each rank's least model over the model of the
+  ranks below, with every negation and collection decided by those lower
+  ranks. A program whose negations lie on a dependency cycle has the one
+  stable model of
+  [LS Section 7.4](https://eyereasoner.github.io/eyemind/LS-SPEC#74-negation-and-collection)
+  when it is chain-stratified, and is otherwise an error.
+- A `RestrictedRule` makes a witness only when no known values satisfy its
+  heads, as the restricted chase does. `M` is then the lean result of LS
+  Section 7.4, which the order of rule applications can decide.
+
+Negation makes a program nonmonotonic: an added input quad can remove a
+conclusion that rested on its absence. RDF and its entailment regimes are
+monotonic and assume an open world; JRL reasons about the quads its model
+holds, as SPARQL queries the dataset it is given.
+
+`M` can be infinite, for example when witnesses or arithmetic keep making
+new terms; evaluation then does not end within its bounds
+([LS Section 8.3](https://eyereasoner.github.io/eyemind/LS-SPEC#83-resource-bounds)).
+When `M` satisfies a `Contradiction`'s premises, the program has no model:
+its sentence `∀x̄ ¬B(x̄)` is false in every interpretation that satisfies
+the others, and the run halts with the conclusion `'false'`.
+
+For example, given the data `ex:alice ex:parent ex:bob` and
+`ex:bob ex:parent ex:carol`, the rules `parent(x, y) → ancestor(x, y)` and
+`ancestor(x, y) ∧ parent(y, z) → ancestor(x, z)` have the model of the two
+input quads and three `ancestor` quads, whatever the order of the rules, of
+the patterns within `if` and of the input triples.
+
+### 5.6 Answers and conclusions
+
+A `Query` with premises `P`, goals `G` and heads `H` has the **answers**
+`{ σ(h) | σ ∈ sol(P, G, M), h ∈ H, σ(h) eligible }`. Its triple heads
+introduce no witnesses, so a triple answer is ground; a logical answer can
+hold variables, as an LS answer can. Answers are not in `M`: rules and
+other queries never see them, and the answers of all queries form their
+union.
+
+The **conclusions** of a program ([Section 8](#8-conclusions)) are the
+answers of its queries when it has one, and otherwise the atoms that
+forward rules add to `M`: neither the input quads and facts, nor the
+consequences that only backward rules reach. Both are sets. Written as RDF,
+the witnesses become blank nodes, and two results are the same when their
+datasets are isomorphic: blank node labels and the order in which a
+serialization writes the quads carry no meaning.
+
+### 5.7 Relation to other languages
+
+This section is informative.
+
+| Notion | JRL | LS | Notation3 | SPARQL 1.2 and SPARQL RL |
+| --- | --- | --- | --- | --- |
+| Universal variable | `var:x` | `X` | `?x` | `?x` |
+| Variable of a premise only | blank node | a body-only variable | blank node | blank node of a pattern |
+| Existential conclusion | blank node, or unbound variable, of a head | witness `skolem/3` | blank node of a consequent | blank node of a template |
+| Named graph | `graph` node | fourth argument of `rdf/4` | quoted formula | `GRAPH` |
+| Negation | `not` of a pattern | `not` | `log:notIncludes` | `NOT EXISTS` |
+| Constraint | `Contradiction` | `contradiction` | rule with conclusion `false` | |
+
+A JRL named graph is a graph of the dataset, which patterns query by name,
+as in SPARQL. A Notation3 formula is a quoted term, which a rule can match
+and build without asserting. A JRL witness depends on the rule's frontier,
+so a closure is the same set however often a rule matched. SPARQL RL states rules as a
+template over a `WHERE` pattern, as a JRL `Rule` does over `if` and `and`,
+and both rank negation after what it depends on.
+
+## 6. Compilation and Proofs
 
 RDF input quads become `rdf(S, P, O, G)` facts. IRIs use `iri(Iri)`, input
 blank nodes use `bnode(Scope, Label)`, and absent graph labels use the atom
@@ -385,7 +625,7 @@ LS source, and `--check-proof` checks a proof using the original inputs
 or the associated compiled LS source.
 [LS proof documents and checking](https://eyereasoner.github.io/eyemind/LS-SPEC#10-proof-documents)
 
-## 6. Every Program as JSON-LD Rules
+## 7. Every Program as JSON-LD Rules
 
 Every LS statement form has a JRL statement that states the same clauses.
 So every program, whatever language it was written in, can be written as
@@ -416,7 +656,7 @@ rule's quad head are calls to `rdf/4`, which keep their terms exactly.
 Streamed RDF Messages and SPARQL Update requests are no single program and
 are not written this way.
 
-## 7. Conclusions
+## 8. Conclusions
 
 If the program contains a query, the result consists of exactly its
 projected triples and logical answers. Otherwise, it consists of the facts

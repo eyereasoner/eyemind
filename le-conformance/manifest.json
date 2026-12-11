@@ -1,72 +1,82 @@
 [
   {
-    "file": "01-documents.js",
-    "spec": "LE-SPEC.2, LE-SPEC.3, LE-SPEC.4, LE-SPEC.17, LE-SPEC.13, LE-SPEC.13.1",
-    "topic": "Document sections, resources, template matching, variables, names, RDF data and rejected syntax"
+    "file": "02-documents.js",
+    "spec": "LE-SPEC.2, LE-SPEC.4, LE-SPEC.8, LE-SPEC.15",
+    "topic": "Documents, sections, target languages and their first sentences"
   },
   {
-    "file": "02-rules.js",
-    "spec": "LE-SPEC.5, LE-SPEC.6, LE-SPEC.7, LE-SPEC.8, LE-SPEC.14, LE-SPEC.4",
-    "topic": "Rule grouping, ontologies, recursion, tabling, functions, negation, source scopes and Prolog"
+    "file": "03-templates.js",
+    "spec": "LE-SPEC.3, LE-SPEC.4, LE-SPEC.17",
+    "topic": "Templates and their declarations"
   },
   {
-    "file": "03-values.js",
-    "spec": "LE-SPEC.5, LE-SPEC.9",
-    "topic": "Aggregates, exact arithmetic, comparisons, dates and lists"
+    "file": "04-sentences.js",
+    "spec": "LE-SPEC.4, LE-SPEC.5, LE-SPEC.7, LE-SPEC.9",
+    "topic": "Sentences, names, articles and variables"
   },
   {
-    "file": "04-scenarios.js",
-    "spec": "LE-SPEC.10, LE-SPEC.11, LE-SPEC.12, LE-SPEC.15",
-    "topic": "Scenario isolation, expected answers, assumptions, constraints and minimal changes"
-  },
-  {
-    "file": "05-proof-and-explanations.js",
-    "spec": "LE-SPEC.14, LE-SPEC.15, LE-SPEC.16",
-    "topic": "Answer formats, checking proofs against LE inputs and explaining answers"
-  },
-  {
-    "file": "06-names-and-variables.js",
-    "spec": "LE-SPEC.4",
-    "topic": "Names, quoted literals, URLs, dates, lists and variable forms"
-  },
-  {
-    "file": "07-arithmetic-operators.js",
-    "spec": "LE-SPEC.9",
-    "topic": "Precedence, associativity, exact integers and signed division"
-  },
-  {
-    "file": "08-comparisons-and-functions.js",
-    "spec": "LE-SPEC.9, LE-SPEC.15",
-    "topic": "Comparison truth tables, term equality, arithmetic functions and call answers"
-  },
-  {
-    "file": "09-calendar.js",
-    "spec": "LE-SPEC.9",
-    "topic": "Calendar order and date arithmetic in all three modes"
-  },
-  {
-    "file": "10-rule-conditions.js",
+    "file": "05-facts-and-rules.js",
     "spec": "LE-SPEC.5",
-    "topic": "Truth tables for grouping, numbered conditions, universals and ontology entailment"
+    "topic": "Facts and rules, conditions, collections and lists"
   },
   {
-    "file": "11-collections-and-lists.js",
-    "spec": "LE-SPEC.5, LE-SPEC.9",
-    "topic": "Empty and nonempty aggregates, duplicate solutions and list operations"
+    "file": "06-functions.js",
+    "spec": "LE-SPEC.6",
+    "topic": "Functions"
   },
   {
-    "file": "12-assumptions-and-changes.js",
-    "spec": "LE-SPEC.11, LE-SPEC.12",
-    "topic": "Proved, absent and denied facts and minimal changes across conjunction and disjunction"
+    "file": "07-negation.js",
+    "spec": "LE-SPEC.7",
+    "topic": "Negation"
   },
   {
-    "file": "13-rejected-input.js",
-    "spec": "LE-SPEC.2, LE-SPEC.3, LE-SPEC.4, LE-SPEC.5, LE-SPEC.6, LE-SPEC.9, LE-SPEC.10, LE-SPEC.11, LE-SPEC.17",
-    "topic": "Input errors and unsupported syntax"
+    "file": "08-embedded-prolog.js",
+    "spec": "LE-SPEC.8",
+    "topic": "Embedded Prolog"
   },
   {
-    "file": "14-languages.js",
-    "spec": "LE-SPEC.2, LE-SPEC.15",
-    "topic": "Language declarations and localized answers"
+    "file": "09-arithmetic-comparisons-and-builtin-templates.js",
+    "spec": "LE-SPEC.9, LE-SPEC.17",
+    "topic": "Arithmetic, comparisons, built-in templates, functions and the calendar"
+  },
+  {
+    "file": "10-scenarios-queries-and-expected-answers.js",
+    "spec": "LE-SPEC.10, LE-SPEC.14, LE-SPEC.15",
+    "topic": "Scenarios, queries and expected answers"
+  },
+  {
+    "file": "11-abduction.js",
+    "spec": "LE-SPEC.11",
+    "topic": "Abduction and assumptions"
+  },
+  {
+    "file": "12-flip-queries.js",
+    "spec": "LE-SPEC.12",
+    "topic": "Flip queries and changes"
+  },
+  {
+    "file": "13-rdf-data.js",
+    "spec": "LE-SPEC.13, LE-SPEC.13.1",
+    "topic": "RDF data, RDF Messages, named graphs and quoted graphs"
+  },
+  {
+    "file": "14-compilation-to-ls.js",
+    "spec": "LE-SPEC.14, LE-SPEC.15",
+    "topic": "Compilation to LS: recursion, fixpoints and tabling"
+  },
+  {
+    "file": "15-output.js",
+    "spec": "LE-SPEC.15",
+    "topic": "Output: answers as sentences"
+  },
+  {
+    "file": "16-explanations.js",
+    "spec": "LE-SPEC.16",
+    "topic": "Explanations of answers from their checked proofs"
+  },
+  {
+    "file": "17-not-supported.js",
+    "spec": "LE-SPEC.17",
+    "topic": "Input that is not supported, and its errors"
   }
 ]

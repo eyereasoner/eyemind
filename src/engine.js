@@ -549,7 +549,7 @@ export class Solver {
     return true;
   }
 
-  // The table of a call to a tabled relation (SPEC Section 8.1): every
+  // The table of a call to a tabled relation (LS-SPEC Section 8.1): every
   // answer of the call in the least model, once each, ground, in the
   // standard order. A call that met tables still being made below it
   // returns its answers so far, and the lowest of those tables, which made
@@ -1328,7 +1328,7 @@ export class Solver {
     this.forwardRounds(reporting);
     // A restricted rule's witness must still be needed once reasoning ends:
     // otherwise later facts satisfy its heads, and the result depends on
-    // the order in which rules were applied (SPEC Section 8.2).
+    // the order in which rules were applied (LS-SPEC Section 8.2).
     if (this.haltCode !== null) return;
     for (const [clause, guard, conclusions] of this.guards) {
       if (this.holds(guard)) continue;
@@ -1368,7 +1368,7 @@ export class Solver {
       return this.round(rules, reporting);
     };
     if (this.program.layered) {
-      // Chain strata (SPEC Section 6.4): a layer runs a round only when
+      // Chain strata (LS-SPEC Section 6.4): a layer runs a round only when
       // every lower layer's last round derived nothing, and after a round
       // that derives something the lowest layer runs again.
       for (let i = 0; i < ranks.length;) {
@@ -1724,7 +1724,7 @@ export function run(program, { goal = null, goals = null, proof = false, maxDept
 }
 
 // The comment that opens a run's output and proof: what its conclusions are
-// (SPEC Section 8.6), and that there are none when there are none.
+// (LS-SPEC Section 8.6), and that there are none when there are none.
 function conclusionsHeading(kind, count) {
   if (kind === 'halted') return "// Halted: a contradiction() holds; the facts derived until then, ending with 'false'.";
   if (kind === 'goals') {

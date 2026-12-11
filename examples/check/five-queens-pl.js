@@ -11,7 +11,7 @@ struct('$pl:answer', 1, [[3, 5, 2, 4, 1]])
 struct('$pl:answer', 1, [[4, 2, 5, 3, 1]])
 struct('$pl:answer', 2, [[[1, 3, 5, 2, 4], [1, 4, 2, 5, 3], [2, 4, 1, 3, 5], [2, 5, 3, 1, 4], [3, 1, 4, 2, 5], [3, 5, 2, 4, 1], [4, 1, 3, 5, 2], [4, 2, 5, 3, 1], [5, 2, 4, 1, 3], [5, 3, 1, 4, 2]], 10])
 
-// Proof check (SPEC 11.2-11.6):
+// Proof check (LS-SPEC 11.2-11.6):
 // Questions: every claim is an answer, and every required answer is claimed.
 // Call tables: every consulted table matches its one-level expansion against the program.
 // Derived listings: every consulted listing is closed under the forward rules.

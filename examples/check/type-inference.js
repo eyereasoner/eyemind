@@ -8,7 +8,7 @@ type_answer('first_of_pair', 'bool')
 type_reason('compose', 'application unifies f with t1 -> t2 and g with t0 -> t1')
 type_reason('apply_id', 'the identity function\'s parameter type is unified with int')
 
-// Proof check (SPEC 11.2-11.6):
+// Proof check (LS-SPEC 11.2-11.6):
 // Questions: every claim is an answer, and every required answer is claimed.
 // Call tables: every consulted table matches its one-level expansion against the program.
 // Derived listings: every consulted listing is closed under the forward rules.

@@ -1,0 +1,310 @@
+// PL-SPEC 3. Syntax. Layout, comments, names, variables, quotes and operators.
+
+// The chapter as a whole.
+conformance("PL: a comparison is a goal, not a term", [
+  spec("PL-SPEC.3, PL-SPEC.3.3"),
+  args("program.pl"),
+  exit(1),
+  file("program.pl", [
+    "p(X = Y).",
+  ]),
+  stderr("nonempty"),
+  stdout([]),
+])
+
+conformance("PL: functional notation writes a comparison term", [
+  spec("PL-SPEC.3, PL-SPEC.4"),
+  args("program.pl"),
+  file("program.pl", [
+    "?- X = '='(a, b), X =.. L.",
+  ]),
+  stderr("empty"),
+  stdout([
+    "% Answer 1",
+    "answer(1, [",
+    "    binding(\"X\", '='(a, b)),",
+    "    binding(\"L\", ['=', a, b])",
+    "]).",
+  ]),
+])
+
+conformance("PL rejects: a statement without its full stop", [
+  spec("PL-SPEC.3"),
+  args("program.pl"),
+  exit(1),
+  file("program.pl", [
+    "p(1)",
+  ]),
+  stderr("nonempty"),
+  stdout([]),
+])
+
+// 3.1 Layout and comments.
+conformance("PL: comments and a full stop before a comment", [
+  spec("PL-SPEC.3.1"),
+  args("program.pl"),
+  file("program.pl", [
+    "% A line comment.",
+    "p(1). /* a block comment,",
+    "   over two lines */ p(2).%",
+    "p(3).",
+    "?- p(3).",
+  ]),
+  stderr("empty"),
+  stdout([
+    "% Answer 1",
+    "p(3).",
+  ]),
+])
+
+conformance("PL: an unclosed block comment is rejected", [
+  spec("PL-SPEC.3.1"),
+  args("program.pl"),
+  exit(1),
+  file("program.pl", [
+    "p(1).",
+    "/* not closed",
+  ]),
+  stderr("nonempty"),
+  stdout([]),
+])
+
+// 3.2 Names, variables and quotes.
+conformance("PL: quoted atoms, strings, reals and escapes", [
+  spec("PL-SPEC.3.2"),
+  args("program.pl"),
+  file("program.pl", [
+    "p('red-fox', \"text\", 'it''s', 0.5, 1.0e3, 'a\\nb', '\\u00e9').",
+    "?- p(A, B, C, D, E, F, G).",
+  ]),
+  stderr("empty"),
+  stdout([
+    "% Answer 1",
+    "p('red-fox', \"text\", 'it\\'s', 0.5, 1000.0, 'a\\nb', 'é').",
+  ]),
+])
+
+conformance("PL: a quoted atom that needs no quotes is the same atom", [
+  spec("PL-SPEC.3.2, PL-SPEC.4"),
+  args("program.pl"),
+  file("program.pl", [
+    "?- socrates = 'socrates', '[]' = [].",
+  ]),
+  stderr("empty"),
+  stdout([
+    "% Answer 1",
+    "answer(1, []).",
+  ]),
+])
+
+conformance("PL: a real needs digits before its point", [
+  spec("PL-SPEC.3.2"),
+  args("program.pl"),
+  exit(1),
+  file("program.pl", [
+    "p(.5).",
+  ]),
+  stderr("nonempty"),
+  stdout([]),
+])
+
+conformance("PL ISO: ISO 6.4: quoted atoms, decimal numbers, layout, and comments", [
+  spec("PL-SPEC.3.2"),
+  args("program.pl"),
+  file("program.pl", [
+    "% ISO 6.4: quoted atoms, decimal numbers, layout, and comments.",
+    "% The quoted comment markers also cover Neumerkel syntax rows 35-37:",
+    "% https://www.complang.tuwien.ac.at/ulrich/iso-prolog/conformity_testing",
+    "% These test term values directly; read/1 and writeq/1 are not implemented.",
+    "?- alpha = 'alpha'.",
+    "?- 'can''t' = 'can\\'t'.",
+    "?- atom_codes('\\t',[9]).",
+    "?- atom_codes('\\n',[10]).",
+    "?- atom_codes('\\\\',[92]).",
+    "?- atom_codes('/*',[47,42]).",
+    "?- atom_codes('/**',[47,42,42]).",
+    "?- atom_codes('*/',[42,47]).",
+    "?- X = /* inline comment */ point(a,",
+    "    b). % comment after a term",
+    "?- 1.25e2 = 125.0.",
+    "?- 1.25e-2 = 0.0125.",
+  ]),
+  stderr("empty"),
+  stdout([
+    "% Answer 1",
+    "answer(1, []).",
+    "",
+    "% Answer 2",
+    "answer(2, []).",
+    "",
+    "% Answer 3",
+    "answer(3, []).",
+    "",
+    "% Answer 4",
+    "answer(4, []).",
+    "",
+    "% Answer 5",
+    "answer(5, []).",
+    "",
+    "% Answer 6",
+    "answer(6, []).",
+    "",
+    "% Answer 7",
+    "answer(7, []).",
+    "",
+    "% Answer 8",
+    "answer(8, []).",
+    "",
+    "% Answer 9",
+    "answer(9, [",
+    "    binding(\"X\", point(a, b))",
+    "]).",
+    "",
+    "% Answer 10",
+    "answer(10, []).",
+    "",
+    "% Answer 11",
+    "answer(11, []).",
+  ]),
+])
+
+conformance("PL ISO: ISO 6.1 / 7.4: anonymous variables, sharing, and clause scope", [
+  spec("PL-SPEC.3.2, PL-SPEC.5"),
+  args("program.pl"),
+  file("program.pl", [
+    "% ISO 6.1 / 7.4: anonymous variables, sharing, and clause scope.",
+    "pair(a,b).",
+    "same(X,X).",
+    "left(X) :- X = a.",
+    "right(X) :- X = b.",
+    "?- pair(_,_).",
+    "?- pair(_Shared,_Shared).",
+    "?- pair(_Left,_Right).",
+    "?- same(a,b).",
+    "?- same(a,X).",
+    "?- left(X), right(Y).",
+    "?- X = b.",
+  ]),
+  stderr("empty"),
+  stdout([
+    "% Answer 1",
+    "answer(1, []).",
+    "",
+    "% Answer 2",
+    "no_answer(2).",
+    "",
+    "% Answer 3",
+    "pair(a, b).",
+    "",
+    "% Answer 4",
+    "no_answer(4).",
+    "",
+    "% Answer 5",
+    "same(a, a).",
+    "",
+    "% Answer 6",
+    "left(a).",
+    "right(b).",
+    "",
+    "% Answer 7",
+    "answer(7, [",
+    "    binding(\"X\", b)",
+    "]).",
+  ]),
+])
+
+// 3.3 Operators.
+conformance("PL: a negative number binds tightest and ^ groups to the right", [
+  spec("PL-SPEC.3.3"),
+  args("program.pl"),
+  file("program.pl", [
+    "?- X is 2 ** -2, Y is -2 ^ 2, Z is 2 ^ 3 ^ 2.",
+  ]),
+  stderr("empty"),
+  stdout([
+    "% Answer 1",
+    "answer(1, [",
+    "    binding(\"X\", 0.25),",
+    "    binding(\"Y\", -4),",
+    "    binding(\"Z\", 512)",
+    "]).",
+  ]),
+])
+
+conformance("PL ISO: ISO arithmetic through Corrigenda 1-3: operator priorities", [
+  spec("PL-SPEC.3.3"),
+  args("program.pl"),
+  file("program.pl", [
+    "% ISO arithmetic through Corrigenda 1-3: operator priorities.",
+    "?- X is 1 \\/ 2 + 1.",
+    "?- X is 2 /\\ 1 + 1.",
+    "?- X is 1 << 2 + 1.",
+    "?- X is 16 >> 1 * 2.",
+    "?- X is 16 >> (1 * 2).",
+    "?- X is \\ 1 + 2.",
+    "?- X is -2 ^ 2 * 3.",
+    "?- X is 2 ^ -2.0.",
+    "?- +3 = '+'(3).",
+    "?- +3 = 3.",
+    "?- X is 2 ** -2.",
+    "?- X is 2 ^ +3.",
+  ]),
+  stderr("empty"),
+  stdout([
+    "% Answer 1",
+    "answer(1, [",
+    "    binding(\"X\", 4)",
+    "]).",
+    "",
+    "% Answer 2",
+    "answer(2, [",
+    "    binding(\"X\", 1)",
+    "]).",
+    "",
+    "% Answer 3",
+    "answer(3, [",
+    "    binding(\"X\", 5)",
+    "]).",
+    "",
+    "% Answer 4",
+    "answer(4, [",
+    "    binding(\"X\", 16)",
+    "]).",
+    "",
+    "% Answer 5",
+    "answer(5, [",
+    "    binding(\"X\", 4)",
+    "]).",
+    "",
+    "% Answer 6",
+    "answer(6, [",
+    "    binding(\"X\", 0)",
+    "]).",
+    "",
+    "% Answer 7",
+    "answer(7, [",
+    "    binding(\"X\", -12)",
+    "]).",
+    "",
+    "% Answer 8",
+    "answer(8, [",
+    "    binding(\"X\", 0.25)",
+    "]).",
+    "",
+    "% Answer 9",
+    "answer(9, []).",
+    "",
+    "% Answer 10",
+    "no_answer(10).",
+    "",
+    "% Answer 11",
+    "answer(11, [",
+    "    binding(\"X\", 0.25)",
+    "]).",
+    "",
+    "% Answer 12",
+    "answer(12, [",
+    "    binding(\"X\", 8)",
+    "]).",
+  ]),
+])

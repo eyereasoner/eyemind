@@ -12,7 +12,7 @@ An implementation can provide an adapter for this harness. Cases tagged
 node conformance/run.js                                   # eyemind from this checkout
 node conformance/run.js --command "/path/to/my-eyemind"   # against another implementation
 node conformance/run.js -k skolem                         # cases whose name contains "skolem"
-node conformance/run.js 11-checking.js -v                 # one file, listing every case
+node conformance/run.js 11-proof-checking.js -v           # one file, listing every case
 ```
 
 The suite also runs with `npm test -- conformance`.
@@ -23,22 +23,23 @@ have their own runners and manifests.
 
 ## Coverage
 
-| File | SPEC | Cases | What it tests |
+| File | Reference | Cases | What it tests |
 | --- | --- | --- | --- |
-| [03-terms.js](https://github.com/eyereasoner/eyemind/blob/main/conformance/03-terms.js) | 2 | 90 | Unification, the occurs check, integers and finite floats, lists, the standard order |
-| [04-programs.js](https://github.com/eyereasoner/eyemind/blob/main/conformance/04-programs.js) | 3, 6 | 171 | Statements, tabled relations, clause numbering, names a program leaves undefined, reserved heads, rejected clauses, stratification, chain stratification and its tests |
-| [05-controls-and-primitives.js](https://github.com/eyereasoner/eyemind/blob/main/conformance/05-controls-and-primitives.js) | 4 | 217 | Every control and primitive, and the errors of their flow patterns |
-| [06-arithmetic.js](https://github.com/eyereasoner/eyemind/blob/main/conformance/06-arithmetic.js) | 5, README.resource-limits | 192 | The meaning of every arithmetic term and function, exact integers, and each error |
-| [07-reasoning.js](https://github.com/eyereasoner/eyemind/blob/main/conformance/07-reasoning.js) | 7, 8 | 173 | Search order, tabled calls, forward rounds, Skolem terms, restricted rules, chain strata, conclusions, halting, bounds |
-| [08-canonical-text.js](https://github.com/eyereasoner/eyemind/blob/main/conformance/08-canonical-text.js) | 9 | 57 | The one spelling of atoms, numbers, variables, lists and compounds |
-| [09-reading.js](https://github.com/eyereasoner/eyemind/blob/main/conformance/09-reading.js) | 9.1 | 115 | What a document reader accepts, and what it must reject without running anything |
-| [10-proofs.js](https://github.com/eyereasoner/eyemind/blob/main/conformance/10-proofs.js) | 10 | 62 | Proof documents: claims, steps of firings and controls, call tables and listings, their order and sharing |
-| [11-checking.js](https://github.com/eyereasoner/eyemind/blob/main/conformance/11-checking.js) | 11, 11.3, 11.4, 11.6, 12, README.json-check-reports | 76 | Reading proofs, answering calls from call tables, replaying derived facts, nothing unused, and the exact reports of valid proofs |
-| [12-fidelity.js](https://github.com/eyereasoner/eyemind/blob/main/conformance/12-fidelity.js) | 11.1, 11.2, 11.5 | 30 | Original questions and deciding the claims: every claim an answer, every answer claimed, halted proofs |
-| [13-unused.js](https://github.com/eyereasoner/eyemind/blob/main/conformance/13-unused.js) | README.unused-clauses | 29 | Unused clauses, including those a negation or collection consults |
-| [14-command-line.js](https://github.com/eyereasoner/eyemind/blob/main/conformance/14-command-line.js) | README.command-line | 60 | Options, their combinations, standard input, errors and exit codes |
+| [01-scope-and-conventions.js](https://github.com/eyereasoner/eyemind/blob/main/conformance/01-scope-and-conventions.js) | LS-SPEC.1.3, LS-SPEC.4.3, LS-SPEC.9.2 | 1 | Terminology: canonical identity, which distinguishes signed zero |
+| [02-terms.js](https://github.com/eyereasoner/eyemind/blob/main/conformance/02-terms.js) | LS-SPEC.2, LS-SPEC.2.1, LS-SPEC.2.2, LS-SPEC.2.3, LS-SPEC.2.4, LS-SPEC.3.3, LS-SPEC.4.1, LS-SPEC.4.2, LS-SPEC.4.3, LS-SPEC.9.1, LS-SPEC.9.2, LS-SPEC.9.3 | 123 | Kinds of terms, lists, identity and unification with the occurs check, and the standard order |
+| [03-program-syntax.js](https://github.com/eyereasoner/eyemind/blob/main/conformance/03-program-syntax.js) | LS-SPEC.3.1, LS-SPEC.3.2, LS-SPEC.3.3, LS-SPEC.3.4, LS-SPEC.3.5, LS-SPEC.4.1, LS-SPEC.4.2, LS-SPEC.5, LS-SPEC.5.1, LS-SPEC.6.2, LS-SPEC.8.2, LS-SPEC.8.5, LS-SPEC.9.1, LS-SPEC.9.2, LS-SPEC.10.2, README.command-line, README.unused-clauses | 150 | Scripts, names, term construction, statements, and clause constraints and numbering |
+| [04-goals-and-primitives.js](https://github.com/eyereasoner/eyemind/blob/main/conformance/04-goals-and-primitives.js) | LS-SPEC.3.5, LS-SPEC.4.1, LS-SPEC.4.2, LS-SPEC.4.3, LS-SPEC.5, LS-SPEC.5.1, LS-SPEC.5.2, LS-SPEC.5.3, LS-SPEC.5.4, LS-SPEC.6.1, LS-SPEC.6.2, LS-SPEC.7.2, LS-SPEC.7.4, LS-SPEC.7.5, LS-SPEC.8.1, LS-SPEC.8.2, LS-SPEC.8.4, LS-SPEC.9.1, LS-SPEC.9.2, LS-SPEC.9.3, LS-SPEC.9.4, LS-SPEC.10.1, LS-SPEC.10.2, LS-SPEC.10.3, LS-SPEC.11, LS-SPEC.11.3, README.command-line | 218 | Goal syntax, every control and every primitive, with their binding requirements and errors |
+| [05-arithmetic.js](https://github.com/eyereasoner/eyemind/blob/main/conformance/05-arithmetic.js) | LS-SPEC.5, LS-SPEC.5.1, LS-SPEC.5.2, LS-SPEC.5.3, LS-SPEC.5.4, LS-SPEC.9.1, LS-SPEC.9.2, LS-SPEC.9.3, README.resource-limits | 189 | Arithmetic expressions, every function and its arity errors, numeric results, errors and limits |
+| [06-rule-structure.js](https://github.com/eyereasoner/eyemind/blob/main/conformance/06-rule-structure.js) | LS-SPEC.6.1, LS-SPEC.6.2, LS-SPEC.6.3, LS-SPEC.6.4, LS-SPEC.7.4, LS-SPEC.7.5, LS-SPEC.8.2, LS-SPEC.8.5, LS-SPEC.8.6, LS-SPEC.10.2, LS-SPEC.11.3, LS-SPEC.11.4, README.unused-clauses | 62 | Dependencies and stratification, inline rule templates, source rule inspection and chain stratification |
+| [07-semantics.js](https://github.com/eyereasoner/eyemind/blob/main/conformance/07-semantics.js) | LS-SPEC.2.1, LS-SPEC.2.3, LS-SPEC.4.2, LS-SPEC.5.1, LS-SPEC.6.1, LS-SPEC.7.1, LS-SPEC.7.2, LS-SPEC.7.3, LS-SPEC.7.4, LS-SPEC.7.5, LS-SPEC.7.6, LS-SPEC.8.1, LS-SPEC.8.2, LS-SPEC.8.3, LS-SPEC.8.4, LS-SPEC.8.5, LS-SPEC.8.6, LS-SPEC.11.4 | 50 | Herbrand interpretation, variables and witnesses, least models, negation, collection and termination |
+| [08-evaluation-and-conclusions.js](https://github.com/eyereasoner/eyemind/blob/main/conformance/08-evaluation-and-conclusions.js) | LS-SPEC.2.3, LS-SPEC.4.2, LS-SPEC.6.1, LS-SPEC.6.2, LS-SPEC.7.5, LS-SPEC.8.1, LS-SPEC.8.2, LS-SPEC.8.3, LS-SPEC.8.4, LS-SPEC.8.5, LS-SPEC.8.6, LS-SPEC.8.7, LS-SPEC.9.2, LS-SPEC.9.3, LS-SPEC.9.4, LS-SPEC.10.1, LS-SPEC.10.2, LS-SPEC.10.3, LS-SPEC.11.1, LS-SPEC.11.3, LS-SPEC.11.4, LS-SPEC.12, README.command-line, README.unused-clauses | 127 | Goal search, forward evaluation and witnesses, resource bounds, external goals, contradictions, reported conclusions and proof generation |
+| [09-document-syntax-and-canonical-text.js](https://github.com/eyereasoner/eyemind/blob/main/conformance/09-document-syntax-and-canonical-text.js) | LS-SPEC.9, LS-SPEC.9.1, LS-SPEC.9.2, LS-SPEC.9.3, LS-SPEC.9.4, LS-SPEC.10.1, LS-SPEC.10.2, LS-SPEC.10.3, LS-SPEC.11, LS-SPEC.11.5, LS-SPEC.12, LS-SPEC.14, README.command-line | 166 | Accepted document syntax, canonical text and variable scope in output, and documents that must never execute |
+| [10-proof-documents.js](https://github.com/eyereasoner/eyemind/blob/main/conformance/10-proof-documents.js) | LS-SPEC.10.1, LS-SPEC.10.2, LS-SPEC.10.3, LS-SPEC.11, LS-SPEC.11.3, LS-SPEC.11.4, README.command-line | 47 | Proof document structure, steps and certificates |
+| [11-proof-checking.js](https://github.com/eyereasoner/eyemind/blob/main/conformance/11-proof-checking.js) | LS-SPEC.11, LS-SPEC.11.1, LS-SPEC.11.2, LS-SPEC.11.3, LS-SPEC.11.4, LS-SPEC.11.5, LS-SPEC.11.6, LS-SPEC.12, README.command-line | 81 | What a checked proof establishes, original questions, answering calls, replaying derived facts, deciding the claims and nothing unused |
+| [12-check-reports.js](https://github.com/eyereasoner/eyemind/blob/main/conformance/12-check-reports.js) | LS-SPEC.12, README.command-line, README.json-check-reports | 5 | Check reports, in JSON too, and the exit codes of checks |
+| [99-command-line.js](https://github.com/eyereasoner/eyemind/blob/main/conformance/99-command-line.js) | README.command-line, README.json-check-reports, README.unused-clauses | 53 | Options, standard input, errors, exit codes, unused clauses and JSON check reports |
 
-Every behavioral subsection of SPEC Sections 2–12 has an explicitly tagged
+Every behavioral subsection of LS-SPEC Sections 2–12 has an explicitly tagged
 case, and Section 14 has document-security cases. The suite includes every
 arithmetic function, its arity errors, every control and primitive, and valid
 and forged proofs for each requirement of the check: reading the document,
@@ -48,20 +49,27 @@ claims and using every statement. Tags index the requirements exercised.
 ## Case format
 
 This section defines the harness manifest, case format and pass criteria.
-Case files are data documents in [SPEC Section 9.1](https://eyereasoner.github.io/eyemind/LS-SPEC#91-accepted-document-syntax).
-Numeric `spec` tags refer to that specification. Tags beginning `LE-SPEC.`
-refer to headings of the Logical English reference, such as
-`LE-SPEC.facts-and-rules`, and tags beginning `PL-SPEC.` to headings of the
-Prolog reference, such as `PL-SPEC.aggregates`. Tags beginning `README.`
-retain their original prefix and refer to headings in the command-line
-guide, such as `README.command-line`, `README.json-check-reports` and
-`README.unused-clauses`. These tags distinguish the implementation interface
-from the language and proof requirements.
+Case files are data documents in [LS-SPEC Section 9.1](https://eyereasoner.github.io/eyemind/LS-SPEC#91-accepted-document-syntax).
+A `spec` tag names a numbered section of a specification: `LS-SPEC.9.1` of
+the Logic Script specification, and tags beginning `LE-SPEC.`, `PL-SPEC.` and
+`JRL-SPEC.` those of the Logical English, Prolog and JSON-LD Rules
+specifications. Tags beginning `README.` retain their original prefix and
+refer to headings in the command-line guide, such as `README.command-line`,
+`README.json-check-reports` and `README.unused-clauses`. These tags
+distinguish the implementation interface from the language and proof
+requirements.
+
+Each suite has one case file per chapter of its specification, numbered as
+that chapter, such as `11-proof-checking.js` for Section 11 of LS-SPEC. A case
+belongs to the chapter of its first tag, and within its file to the run of
+cases headed by the subsection of that tag. The Logic Script cases tagged only
+with command-line guide headings are in `99-command-line.js`.
 
 **Manifest.** `manifest.json` is a JSON array that lists the case files in
 the order they run. Each element is an object with three string members:
-`file` names a case file in the same directory. `spec` gives the SPEC
-sections or command-line guide headings separated by commas. `topic`
+`file` names a case file in the same directory. `spec` gives the
+specification sections or command-line guide headings its cases are tagged
+with, separated by commas. `topic`
 describes the cases. They run in the order they appear in the file.
 
 **Case files.** A case file is a document ([Section 9.1](https://eyereasoner.github.io/eyemind/LS-SPEC#91-accepted-document-syntax)), read as data and
@@ -94,7 +102,7 @@ For example, this case requires the proof of one forward firing:
 
 ```js
 conformance('a firing is recorded as a step', [
-  spec('10.2'),
+  spec('LS-SPEC.10.2'),
   args('--proof program.js'),
   file('program.js', [
     'fact(p(1))',

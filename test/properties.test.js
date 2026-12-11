@@ -632,7 +632,7 @@ function restrainsNaive(a, b) {
   return piece.length > 0 && match(piece, {});
 }
 
-// The derived facts of a restricted program as SPEC Sections 7.2 and 8.2
+// The derived facts of a restricted program as LS-SPEC Sections 7.2 and 8.2
 // define them, worked out directly: rounds of the plain rules until one adds
 // nothing, then a round of the restricted rules, each searching the state as
 // it was before its own firings and firing only where nothing but its own

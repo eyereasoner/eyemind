@@ -42,7 +42,7 @@ export class Clause {
   }
 
   // The names of the variables only the conclusion mentions: a forward rule
-  // gives each a Skolem witness per firing (SPEC Section 8.2).
+  // gives each a Skolem witness per firing (LS-SPEC Section 8.2).
   get witnessNames() {
     if (this.witnessed === null) {
       const inBody = new Set();
@@ -262,7 +262,7 @@ export class Program {
 
   // Restricted rules in the order they run: one whose heads can satisfy
   // another's, its witnesses free, before that one, and otherwise, as on a
-  // cycle of such rules, in clause order (SPEC Section 8.2).
+  // cycle of such rules, in clause order (LS-SPEC Section 8.2).
   restraining(rules) {
     if (rules.length < 2) return rules;
     const before = new Map(rules.map((rule) => [rule.id, new Set()]));
@@ -415,7 +415,7 @@ function dependencies(goal, closed = false, out = []) {
 // The guard of a restricted rule with witnesses, or null:
 // not([Heads', not_unify(Witnesses', Skolems)]), where Heads' are its heads
 // with each witness an anonymous variable of the guard and Skolems the terms
-// a firing gives them (SPEC Section 8.2). It holds when nothing but the
+// a firing gives them (LS-SPEC Section 8.2). It holds when nothing but the
 // firing's own witnesses satisfies the heads: before the firing, when no
 // known values do; after it, when the witnesses are needed.
 function restriction(ordinal, head, heads, body) {

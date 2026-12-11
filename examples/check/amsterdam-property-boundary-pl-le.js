@@ -10,7 +10,7 @@ struct('le:answer', 'centymetry', 'drzewa', 'drzewo-zewnętrzne', 200, 'BW 5:42 
 struct('le:answer', 'metry', 'drzewa', 'drzewo-centrum', 1)
 struct('le:answer', 'metry', 'drzewa', 'drzewo-zewnętrzne', 2)
 
-// Proof check (SPEC 11.2-11.6):
+// Proof check (LS-SPEC 11.2-11.6):
 // Questions: every claim is an answer, and every required answer is claimed.
 // Call tables: every consulted table matches its one-level expansion against the program.
 // Derived listings: every consulted listing is closed under the forward rules.

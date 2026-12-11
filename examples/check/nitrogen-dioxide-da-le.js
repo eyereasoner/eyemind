@@ -12,7 +12,7 @@ struct('le:answer', 'højeste', iri('https://example.org/lucht/havenkade'), 214)
 struct('le:answer', 'manglende', iri('https://example.org/lucht/stationsplein'), 10, 'vedligeholdelse')
 struct('le:answer', 'manglende', iri('https://example.org/lucht/parkweg'), 9, 'ukendt')
 
-// Proof check (SPEC 11.2-11.6):
+// Proof check (LS-SPEC 11.2-11.6):
 // Questions: every claim is an answer, and every required answer is claimed.
 // Call tables: every consulted table matches its one-level expansion against the program.
 // Derived listings: every consulted listing is closed under the forward rules.

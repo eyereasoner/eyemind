@@ -1,62 +1,67 @@
 [
   {
-    "file": "03-terms.js",
-    "spec": "2",
-    "topic": "Unification, the occurs check, integers and finite floats, lists, the standard order"
+    "file": "01-scope-and-conventions.js",
+    "spec": "LS-SPEC.1.3, LS-SPEC.4.3, LS-SPEC.9.2",
+    "topic": "Terminology: canonical identity, which distinguishes signed zero"
   },
   {
-    "file": "04-programs.js",
-    "spec": "3, 6",
-    "topic": "Statements, tabled relations, clause numbering, names a program leaves undefined, reserved heads, rejected clauses, stratification, chain stratification"
+    "file": "02-terms.js",
+    "spec": "LS-SPEC.2, LS-SPEC.2.1, LS-SPEC.2.2, LS-SPEC.2.3, LS-SPEC.2.4, LS-SPEC.3.3, LS-SPEC.4.1, LS-SPEC.4.2, LS-SPEC.4.3, LS-SPEC.9.1, LS-SPEC.9.2, LS-SPEC.9.3",
+    "topic": "Kinds of terms, lists, identity and unification with the occurs check, and the standard order"
   },
   {
-    "file": "05-controls-and-primitives.js",
-    "spec": "4",
-    "topic": "Every control and primitive, and the errors of their flow patterns"
+    "file": "03-program-syntax.js",
+    "spec": "LS-SPEC.3.1, LS-SPEC.3.2, LS-SPEC.3.3, LS-SPEC.3.4, LS-SPEC.3.5, LS-SPEC.4.1, LS-SPEC.4.2, LS-SPEC.5, LS-SPEC.5.1, LS-SPEC.6.2, LS-SPEC.8.2, LS-SPEC.8.5, LS-SPEC.9.1, LS-SPEC.9.2, LS-SPEC.10.2, README.command-line, README.unused-clauses",
+    "topic": "Scripts, names, term construction, statements, and clause constraints and numbering"
   },
   {
-    "file": "06-arithmetic.js",
-    "spec": "5, README.resource-limits",
-    "topic": "The meaning of every arithmetic term and function, exact integers, and each error"
+    "file": "04-goals-and-primitives.js",
+    "spec": "LS-SPEC.3.5, LS-SPEC.4.1, LS-SPEC.4.2, LS-SPEC.4.3, LS-SPEC.5, LS-SPEC.5.1, LS-SPEC.5.2, LS-SPEC.5.3, LS-SPEC.5.4, LS-SPEC.6.1, LS-SPEC.6.2, LS-SPEC.7.2, LS-SPEC.7.4, LS-SPEC.7.5, LS-SPEC.8.1, LS-SPEC.8.2, LS-SPEC.8.4, LS-SPEC.9.1, LS-SPEC.9.2, LS-SPEC.9.3, LS-SPEC.9.4, LS-SPEC.10.1, LS-SPEC.10.2, LS-SPEC.10.3, LS-SPEC.11, LS-SPEC.11.3, README.command-line",
+    "topic": "Goal syntax, every control and every primitive, with their binding requirements and errors"
   },
   {
-    "file": "07-reasoning.js",
-    "spec": "7, 8",
-    "topic": "Search order, tabled calls, forward rounds, Skolem terms, restricted rules, chain strata, conclusions, halting, bounds"
+    "file": "05-arithmetic.js",
+    "spec": "LS-SPEC.5, LS-SPEC.5.1, LS-SPEC.5.2, LS-SPEC.5.3, LS-SPEC.5.4, LS-SPEC.9.1, LS-SPEC.9.2, LS-SPEC.9.3, README.resource-limits",
+    "topic": "Arithmetic expressions, every function and its arity errors, numeric results, errors and limits"
   },
   {
-    "file": "08-canonical-text.js",
-    "spec": "9",
-    "topic": "The one spelling of atoms, numbers, variables, lists and compounds"
+    "file": "06-rule-structure.js",
+    "spec": "LS-SPEC.6.1, LS-SPEC.6.2, LS-SPEC.6.3, LS-SPEC.6.4, LS-SPEC.7.4, LS-SPEC.7.5, LS-SPEC.8.2, LS-SPEC.8.5, LS-SPEC.8.6, LS-SPEC.10.2, LS-SPEC.11.3, LS-SPEC.11.4, README.unused-clauses",
+    "topic": "Dependencies and stratification, inline rule templates, source rule inspection and chain stratification"
   },
   {
-    "file": "09-reading.js",
-    "spec": "9.1",
-    "topic": "What a document reader accepts, and what it must reject without running anything"
+    "file": "07-semantics.js",
+    "spec": "LS-SPEC.2.1, LS-SPEC.2.3, LS-SPEC.4.2, LS-SPEC.5.1, LS-SPEC.6.1, LS-SPEC.7.1, LS-SPEC.7.2, LS-SPEC.7.3, LS-SPEC.7.4, LS-SPEC.7.5, LS-SPEC.7.6, LS-SPEC.8.1, LS-SPEC.8.2, LS-SPEC.8.3, LS-SPEC.8.4, LS-SPEC.8.5, LS-SPEC.8.6, LS-SPEC.11.4",
+    "topic": "Herbrand interpretation, variables and witnesses, least models, negation, collection and termination"
   },
   {
-    "file": "10-proofs.js",
-    "spec": "10",
-    "topic": "Proof documents: claims, steps of firings and controls, call tables and listings, their order and sharing"
+    "file": "08-evaluation-and-conclusions.js",
+    "spec": "LS-SPEC.2.3, LS-SPEC.4.2, LS-SPEC.6.1, LS-SPEC.6.2, LS-SPEC.7.5, LS-SPEC.8.1, LS-SPEC.8.2, LS-SPEC.8.3, LS-SPEC.8.4, LS-SPEC.8.5, LS-SPEC.8.6, LS-SPEC.8.7, LS-SPEC.9.2, LS-SPEC.9.3, LS-SPEC.9.4, LS-SPEC.10.1, LS-SPEC.10.2, LS-SPEC.10.3, LS-SPEC.11.1, LS-SPEC.11.3, LS-SPEC.11.4, LS-SPEC.12, README.command-line, README.unused-clauses",
+    "topic": "Goal search, forward evaluation and witnesses, resource bounds, external goals, contradictions, reported conclusions and proof generation"
   },
   {
-    "file": "11-checking.js",
-    "spec": "11, 11.3, 11.4, 11.6, 12, README.json-check-reports",
-    "topic": "Reading proofs, answering calls from call tables, replaying derived facts, nothing unused, and the exact reports of valid proofs"
+    "file": "09-document-syntax-and-canonical-text.js",
+    "spec": "LS-SPEC.9, LS-SPEC.9.1, LS-SPEC.9.2, LS-SPEC.9.3, LS-SPEC.9.4, LS-SPEC.10.1, LS-SPEC.10.2, LS-SPEC.10.3, LS-SPEC.11, LS-SPEC.11.5, LS-SPEC.12, LS-SPEC.14, README.command-line",
+    "topic": "Accepted document syntax, canonical text and variable scope in output, and documents that must never execute"
   },
   {
-    "file": "12-fidelity.js",
-    "spec": "11.1, 11.2, 11.5",
-    "topic": "Original questions and deciding the claims: every claim an answer, every answer claimed, halted proofs"
+    "file": "10-proof-documents.js",
+    "spec": "LS-SPEC.10.1, LS-SPEC.10.2, LS-SPEC.10.3, LS-SPEC.11, LS-SPEC.11.3, LS-SPEC.11.4, README.command-line",
+    "topic": "Proof document structure, steps and certificates"
   },
   {
-    "file": "13-unused.js",
-    "spec": "README.unused-clauses",
-    "topic": "Unused clauses, including those a negation or collection consults"
+    "file": "11-proof-checking.js",
+    "spec": "LS-SPEC.11, LS-SPEC.11.1, LS-SPEC.11.2, LS-SPEC.11.3, LS-SPEC.11.4, LS-SPEC.11.5, LS-SPEC.11.6, LS-SPEC.12, README.command-line",
+    "topic": "What a checked proof establishes, original questions, answering calls, replaying derived facts, deciding the claims and nothing unused"
   },
   {
-    "file": "14-command-line.js",
-    "spec": "README.command-line",
-    "topic": "Options, their combinations, standard input, errors and exit codes"
+    "file": "12-check-reports.js",
+    "spec": "LS-SPEC.12, README.command-line, README.json-check-reports",
+    "topic": "Check reports, in JSON too, and the exit codes of checks"
+  },
+  {
+    "file": "99-command-line.js",
+    "spec": "README.command-line, README.json-check-reports, README.unused-clauses",
+    "topic": "Options, standard input, errors, exit codes, unused clauses and JSON check reports"
   }
 ]

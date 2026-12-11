@@ -15,7 +15,7 @@ result_rdf(iri('http://example.org/euclid#fraction_10_7'), iri('http://example.o
 result_rdf(iri('http://example.org/euclid#fraction_17_51'), iri('http://example.org/euclid#lowestNumerator'), 1, 'default_graph')
 result_rdf(iri('http://example.org/euclid#fraction_84_126'), iri('http://example.org/euclid#lowestNumerator'), 2, 'default_graph')
 
-// Proof check (SPEC 11.2-11.6):
+// Proof check (LS-SPEC 11.2-11.6):
 // Questions: every claim is an answer, and every required answer is claimed.
 // Call tables: every consulted table matches its one-level expansion against the program.
 // Derived listings: every consulted listing is closed under the forward rules.

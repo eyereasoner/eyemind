@@ -1,7 +1,7 @@
 {
   "notation3tests": {
     "source": "https://codeberg.org/phochste/notation3tests",
-    "revision": "71e1216caaa7bbf57d5cc2f72f6144714fa119f6",
+    "revision": "943f4f042026c1c51da65424192d0f81021bb08b",
     "cases": 1163
   },
   "rdf": {
@@ -29,13 +29,13 @@
   },
   "srl": {
     "source": "https://github.com/w3c/data-shapes",
-    "revision": "55880b62ed74ac316131171ecc33de7ab7da1f46",
+    "revision": "f59986dc7a6ce02fa4d22ada8749f74a622316b5",
     "path": "shacl12-test-suite/tests/sparql-rl",
     "cases": 394
   },
   "shacl": {
     "source": "https://github.com/w3c/data-shapes",
-    "revision": "55880b62ed74ac316131171ecc33de7ab7da1f46",
+    "revision": "f59986dc7a6ce02fa4d22ada8749f74a622316b5",
     "path": "shacl12-test-suite/tests",
     "manifest": "https://w3c.github.io/data-shapes/shacl12-test-suite/tests/manifest.ttl",
     "cases": 609
@@ -49,7 +49,7 @@
   },
   "le": {
     "source": "https://github.com/LogicalContractsOrg/LogicalEnglish2",
-    "revision": "bd1f4348dff40aafc24c2908fe018c837892644a",
+    "revision": "31644552c5305d4596bc682ea546b75491aaaa37",
     "path": "examples/moreExamples",
     "cases": 81
   },

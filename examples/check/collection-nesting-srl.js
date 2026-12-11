@@ -14,7 +14,7 @@ inf(bnode('srl', 'b4'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#first'),
 inf(bnode('srl', 'b4'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#rest'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#nil'))
 inf(iri('http://example.org/collection-nesting#root'), iri('http://example.org/collection-nesting#nested'), bnode('srl', 'b1'))
 
-// Proof check (SPEC 11.2-11.6):
+// Proof check (LS-SPEC 11.2-11.6):
 // Questions: every claim is an answer, and every required answer is claimed.
 // Call tables: every consulted table matches its one-level expansion against the program.
 // Derived listings: every consulted listing is closed under the forward rules.

@@ -523,7 +523,7 @@ result_rdf(skolem(575, 'B', ['default_graph', 'eq-diff1', iri('https://example.o
 result_rdf(skolem(575, 'B', ['default_graph', 'eq-diff1', iri('https://example.org/family#Charlie'), iri('http://www.w3.org/2002/07/owl#differentFrom'), iri('https://example.org/family#Charles')]), iri('https://eyereasoner.github.io/eyemind/entailment#left'), iri('http://www.w3.org/2002/07/owl#differentFrom'), 'default_graph')
 result_rdf(skolem(575, 'B', ['default_graph', 'eq-diff1', iri('https://example.org/family#Charlie'), iri('http://www.w3.org/2002/07/owl#differentFrom'), iri('https://example.org/family#Charles')]), iri('https://eyereasoner.github.io/eyemind/entailment#right'), iri('https://example.org/family#Charles'), 'default_graph')
 
-// Proof check (SPEC 11.2-11.6):
+// Proof check (LS-SPEC 11.2-11.6):
 // Questions: every claim is an answer, and every required answer is claimed.
 // Call tables: every consulted table matches its one-level expansion against the program.
 // Derived listings: every consulted listing is closed under the forward rules.

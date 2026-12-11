@@ -249,8 +249,8 @@ function runInProcess(reporter, cases) {
 // The cases that run through the command. The conformance section has already
 // run every case in process through the same main(); a process adds only what
 // bin/eyemind.js does with its arguments, standard streams and exit code. So
-// by default these are every command-line case and the first case of each kind
-// (case file, exit code, standard input or not, standard error setting).
+// by default these are every case tagged README.command-line and the first case
+// of each kind (case file, exit code, standard input or not, standard error setting).
 // EYEMIND_CLI_ALL=1, as CI sets it, runs them all.
 function throughCommand(cases) {
   if (process.env.EYEMIND_CLI_ALL === '1') return cases;
@@ -259,7 +259,7 @@ function throughCommand(cases) {
     const kind = [item.path, item.exit, item.stdin !== null, item.stderr].join('\0');
     const first = !kinds.has(kind);
     kinds.add(kind);
-    return item.path.endsWith('14-command-line.js') || first;
+    return item.spec.split(/,\s*/).includes('README.command-line') || first;
   });
 }
 

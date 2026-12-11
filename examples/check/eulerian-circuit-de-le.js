@@ -18,7 +18,7 @@ struct('le:answer', 'Kreise', 'sechs Knoten', 'Kreis vorhanden')
 struct('le:answer', 'Kreise', 'offene Kette', 'ungerader Grad')
 struct('le:answer', 'Kreise', 'zwei Dreiecke', 'nicht zusammenhängend')
 
-// Proof check (SPEC 11.2-11.6):
+// Proof check (LS-SPEC 11.2-11.6):
 // Questions: every claim is an answer, and every required answer is claimed.
 // Call tables: every consulted table matches its one-level expansion against the program.
 // Derived listings: every consulted listing is closed under the forward rules.

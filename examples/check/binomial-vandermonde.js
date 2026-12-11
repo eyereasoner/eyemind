@@ -4,7 +4,7 @@ choose(100, 50, 100891344545564193334812497256)
 vandermonde(12, 10, 8, 319770)
 row_sum(12, 0, 4096)
 
-// Proof check (SPEC 11.2-11.6):
+// Proof check (LS-SPEC 11.2-11.6):
 // Questions: every claim is an answer, and every required answer is claimed.
 // Call tables: every consulted table matches its one-level expansion against the program.
 // Derived listings: every consulted listing is closed under the forward rules.

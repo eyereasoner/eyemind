@@ -75,7 +75,8 @@ export const tests = {
         Specification: [`Logic Script ${page('LS-SPEC')}`, `Logical English ${page('LE-SPEC')}`, `Prolog ${page('PL-SPEC')}`, `JSON-LD Rules ${page('JRL-SPEC')}`],
         Conformance: [`Logic Script ${link(path === '_layouts/default.html' ? 'playground/conformance' : 'conformance')}`,
           `Logical English ${link(path === '_layouts/default.html' ? 'playground/conformance?suite=le' : 'conformance?suite=le')}`,
-          `Prolog ${link(path === '_layouts/default.html' ? 'playground/conformance?suite=pl' : 'conformance?suite=pl')}`],
+          `Prolog ${link(path === '_layouts/default.html' ? 'playground/conformance?suite=pl' : 'conformance?suite=pl')}`,
+          `JSON-LD Rules ${link(path === '_layouts/default.html' ? 'playground/conformance?suite=jrl' : 'conformance?suite=jrl')}`],
       }, path);
       assert.match(document(path), /nav\.css/, path);
       assert.match(document(path), /nav\.js/, path);
@@ -94,9 +95,9 @@ export const tests = {
   'documents link the guide, the specification and the decks through GitHub Pages'() {
     for (const path of ['README.md', ...specifications, 'conformance/README.md', 'le-conformance/README.md', 'pl-conformance/README.md', 'examples/README.md']) {
       for (const [, target] of document(path).matchAll(/\]\(([^)#][^)]*)\)/g)) {
-        assert.doesNotMatch(target, /^(?!https?:)(?:.*\/)?(?:(?:LS-|LE-|PL-|JRL-)?SPEC|GUIDE)(?:\.md)?(?:#|$)|^(?!https?:).*\bdeck\//,
+        assert.doesNotMatch(target, /^(?!https?:)(?:.*\/)?(?:(?:LS|LE|PL|JRL)-SPEC|GUIDE)(?:\.md)?(?:#|$)|^(?!https?:).*\bdeck\//,
           `${path}: ${target} should be a https://eyereasoner.github.io/eyemind/ link`);
-        assert.doesNotMatch(target, /^https:\/\/github\.com\/eyereasoner\/eyemind\/(?:blob|tree)\/main\/(?:(?:(?:LS-|LE-|PL-|JRL-)?SPEC|GUIDE)\.md|conformance\/?$)/, `${path}: ${target}`);
+        assert.doesNotMatch(target, /^https:\/\/github\.com\/eyereasoner\/eyemind\/(?:blob|tree)\/main\/(?:(?:(?:LS|LE|PL|JRL)-SPEC|GUIDE)\.md|conformance\/?$)/, `${path}: ${target}`);
       }
     }
   },

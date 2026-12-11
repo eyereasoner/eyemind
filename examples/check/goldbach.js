@@ -24,7 +24,7 @@ goldbach(8388608, [37, 8388571])
 goldbach(16777216, [3, 16777213])
 goldbach(33554432, [61, 33554371])
 
-// Proof check (SPEC 11.2-11.6):
+// Proof check (LS-SPEC 11.2-11.6):
 // Questions: every claim is an answer, and every required answer is claimed.
 // Call tables: every consulted table matches its one-level expansion against the program.
 // Derived listings: every consulted listing is closed under the forward rules.

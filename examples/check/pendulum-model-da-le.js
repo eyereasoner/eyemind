@@ -3,7 +3,7 @@ struct('le:answer', 'værdi T', 'proevebaenk', 2.0060666807106475)
 struct('le:answer', 'test', 'proevebaenk', 1, 'bestået')
 struct('le:answer', 'test', 'proevebaenk', 2, 'fejlet')
 
-// Proof check (SPEC 11.2-11.6):
+// Proof check (LS-SPEC 11.2-11.6):
 // Questions: every claim is an answer, and every required answer is claimed.
 // Call tables: every consulted table matches its one-level expansion against the program.
 // Derived listings: every consulted listing is closed under the forward rules.

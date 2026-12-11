@@ -34,12 +34,12 @@ export const tests = {
     const tagged = tagsOf(loadCases());
     for (const tag of tagged) {
       if (tag.startsWith('README.')) assert.ok(guideHeadings.has(tag.slice(7)), `unknown command-line guide heading ${tag}`);
-      else assert.ok(headings.includes(tag), `unknown SPEC section ${tag}`);
+      else assert.ok(tag.startsWith('LS-SPEC.') && headings.includes(tag.slice(8)), `unknown LS-SPEC section ${tag}`);
     }
     for (const section of headings.filter((id) => id.includes('.') && Number(id.split('.')[0]) >= 2 && Number(id.split('.')[0]) <= 12)) {
-      assert.ok(tagged.has(section), `SPEC ${section} has no explicitly tagged case`);
+      assert.ok(tagged.has(`LS-SPEC.${section}`), `LS-SPEC ${section} has no explicitly tagged case`);
     }
-    assert.ok(tagged.has('14'), 'document security needs conformance cases');
+    assert.ok(tagged.has('LS-SPEC.14'), 'document security needs conformance cases');
   },
 
   'the LE suite covers each shared grammar section and runs only LE inputs'() {
@@ -58,7 +58,7 @@ export const tests = {
   'every documented arithmetic function has a successful evaluation case'() {
     const specification = readFileSync(join(ROOT, 'LS-SPEC.md'), 'utf8').split('### 5.2 Functions and arities')[1].split('### 5.3')[0];
     const names = [...specification.matchAll(/^\| ([^|]+) \| [^|]+ \|/gm)].flatMap((m) => [...m[1].matchAll(/`([a-z0-9_]+)`/g)].map((n) => n[1]));
-    const positive = loadCases(['06-arithmetic.js']).filter((item) => item.exit === 0).map((item) => item.args).join('\n');
+    const positive = loadCases(['05-arithmetic.js']).filter((item) => item.exit === 0).map((item) => item.args).join('\n');
     for (const name of names) assert.match(positive, new RegExp(`\\b${name}\\(`), `no successful arithmetic case for ${name}`);
   },
 

@@ -1,7 +1,7 @@
 // Checked answers: these follow from the input program and are every answer of its questions.
 sparql_select(['person', 'level', 'manager', 'team'], [[iri('https://example.org/staff#ada'), 3, iri('https://example.org/staff#grace'), iri('https://example.org/staff#platform')], [iri('https://example.org/staff#linus'), 2, 'undef', iri('https://example.org/staff#tools')]])
 
-// Proof check (SPEC 11.2-11.6):
+// Proof check (LS-SPEC 11.2-11.6):
 // Questions: every claim is an answer, and every required answer is claimed.
 // Call tables: every consulted table matches its one-level expansion against the program.
 // Derived listings: every consulted listing is closed under the forward rules.

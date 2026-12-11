@@ -71,8 +71,8 @@ for (let level = 1; level <= 10; level++) {
   `gt(X, 1)` compares. `X + 1` or `X > 1` stops the program with a message
   saying what to write instead, and operators on plain numbers are
   JavaScript's own (`2 ** 60 + 1` arrives already rounded). The primitives
-  are listed in [SPEC §4](https://eyereasoner.github.io/eyemind/LS-SPEC#4-goals-and-primitives)
-  and the arithmetic functions in [SPEC §5](https://eyereasoner.github.io/eyemind/LS-SPEC#5-arithmetic).
+  are listed in [LS-SPEC §4](https://eyereasoner.github.io/eyemind/LS-SPEC#4-goals-and-primitives)
+  and the arithmetic functions in [LS-SPEC §5](https://eyereasoner.github.io/eyemind/LS-SPEC#5-arithmetic).
 - **Numbers are exact.** An integral number is an integer, `2` and `2.0`
   alike, and `float(2)` is a float; write integers beyond 2^53 as a
   `BigInt`, `9007199254740993n`. `1` and `float(1)` do not unify, yet compare
@@ -120,7 +120,7 @@ is fresh each time a derived rule is applied. Every potential derived rule
 takes part in stratification before reasoning starts, and a proof cites the
 generator's premises directly.
 [Derived rule deck](https://eyereasoner.github.io/eyemind/examples/deck/derived-rule) ·
-[SPEC §6.2](https://eyereasoner.github.io/eyemind/LS-SPEC#62-inline-rule-templates)
+[LS-SPEC §6.2](https://eyereasoner.github.io/eyemind/LS-SPEC#62-inline-rule-templates)
 
 ## Inspecting rules
 
@@ -137,7 +137,7 @@ The answer is `test(a(A), c(A))`, with the shared variable preserved.
 Inspection sees ordinary source rules only, not facts, queries, generators
 or itself, and its proof step names the source rule it matched.
 [Rule inspection deck](https://eyereasoner.github.io/eyemind/examples/deck/rule-inspection) ·
-[SPEC §6.3](https://eyereasoner.github.io/eyemind/LS-SPEC#63-source-rule-inspection)
+[LS-SPEC §6.3](https://eyereasoner.github.io/eyemind/LS-SPEC#63-source-rule-inspection)
 
 ## How eyemind reasons
 
@@ -177,10 +177,10 @@ Ivliev, Arndt and Krötzsch define it: no chain of rule applications from a
 rule with a negation can make one of its negated goals true without also
 satisfying a `contradiction`. Its rules then run in ranks, the Datalog rules
 first, and a rule fires only while no lower-ranked rule has a firing left
-([SPEC §6.4](https://eyereasoner.github.io/eyemind/LS-SPEC#64-chain-stratification)).
+([LS-SPEC §6.4](https://eyereasoner.github.io/eyemind/LS-SPEC#64-chain-stratification)).
 `--max-depth`, `--max-iterations` and `--max-inferences` bound a run, and
 exceeding one is an error, never a partial answer.
-[SPEC §8](https://eyereasoner.github.io/eyemind/LS-SPEC#8-evaluation-and-conclusions)
+[LS-SPEC §8](https://eyereasoner.github.io/eyemind/LS-SPEC#8-evaluation-and-conclusions)
 defines the details.
 
 ## Why negation and collection are safe

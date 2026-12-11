@@ -20,7 +20,7 @@ struct('le:answer', 'stany', 'boki', 'współliniowy', 'zdegenerowany')
 struct('le:answer', 'stany', 'boki', 'za długi', 'niepoprawny')
 struct('le:answer', 'stany', 'boki', 'bok zerowy', 'niepoprawny')
 
-// Proof check (SPEC 11.2-11.6):
+// Proof check (LS-SPEC 11.2-11.6):
 // Questions: every claim is an answer, and every required answer is claimed.
 // Call tables: every consulted table matches its one-level expansion against the program.
 // Derived listings: every consulted listing is closed under the forward rules.

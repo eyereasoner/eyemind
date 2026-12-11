@@ -73,7 +73,7 @@ result_rdf(skolem(739, 'B', [iri('https://example.org/readings#pyranometer'), 'd
 result_rdf(skolem(739, 'B', [iri('https://example.org/readings#lead'), 'default_graph', '1.2e-11 kg/m3', 'https://w3id.org/cdt/ucum', literal('1.2e-11', datatype('http://www.w3.org/2001/XMLSchema#double')), iri('http://qudt.org/vocab/unit/KiloGM-PER-M3'), iri('https://example.org/readings#concentration'), iri('https://eyereasoner.github.io/eyemind/qudt#sourceLiteral'), literal('12 ng/m3', datatype('https://w3id.org/cdt/ucum')), iri('https://example.org/readings#ng-per-m3')]), iri('https://eyereasoner.github.io/eyemind/qudt#sourceLiteral'), literal('12 ng/m3', datatype('https://w3id.org/cdt/ucum')), 'default_graph')
 result_rdf(bnode('composed-units-qudt.ttl', 'b12'), iri('https://eyereasoner.github.io/eyemind/qudt#unresolvedUnit'), iri('http://qudt.org/vocab/unit/CCY_USD'), 'default_graph')
 
-// Proof check (SPEC 11.2-11.6):
+// Proof check (LS-SPEC 11.2-11.6):
 // Questions: every claim is an answer, and every required answer is claimed.
 // Call tables: every consulted table matches its one-level expansion against the program.
 // Derived listings: every consulted listing is closed under the forward rules.

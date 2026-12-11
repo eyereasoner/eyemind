@@ -15,7 +15,7 @@ z_enclosure('h21_1', -0.08824156957988483, -0.0881991343458041)
 z_enclosure('h24_9', -0.1498220197204312, -0.14960548561547557)
 z_enclosure('h25_1', 0.12354636574444405, 0.12376514485508538)
 
-// Proof check (SPEC 11.2-11.6):
+// Proof check (LS-SPEC 11.2-11.6):
 // Questions: every claim is an answer, and every required answer is claimed.
 // Call tables: every consulted table matches its one-level expansion against the program.
 // Derived listings: every consulted listing is closed under the forward rules.

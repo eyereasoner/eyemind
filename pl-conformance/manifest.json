@@ -1,47 +1,62 @@
 [
   {
-    "file": "01-programs.js",
-    "spec": "PL-SPEC.11, PL-SPEC.2, PL-SPEC.3.1, PL-SPEC.3.2, PL-SPEC.4, PL-SPEC.3.3, PL-SPEC.3, PL-SPEC.11.1, PL-SPEC.5.2",
-    "topic": "Programs, documents, layout, names, operators, requests and the output document"
+    "file": "02-documents.js",
+    "spec": "PL-SPEC.2",
+    "topic": "Documents: several files, directives and RDF data"
   },
   {
-    "file": "02-iso-terms.js",
-    "spec": "PL-SPEC.3.2, PL-SPEC.5, PL-SPEC.4, PL-SPEC.3.3",
-    "topic": "ISO lexical forms, variables, unification, lists and operator priorities"
+    "file": "03-syntax.js",
+    "spec": "PL-SPEC.3, PL-SPEC.3.1, PL-SPEC.3.2, PL-SPEC.3.3, PL-SPEC.4, PL-SPEC.5",
+    "topic": "Layout, comments, names, variables, quotes and operators"
   },
   {
-    "file": "03-iso-clauses-and-built-ins.js",
-    "spec": "PL-SPEC.5.2, PL-SPEC.5, PL-SPEC.8, PL-SPEC.6",
-    "topic": "ISO clauses, control, atom order, univ and the atom and number predicates"
+    "file": "04-terms.js",
+    "spec": "PL-SPEC.4",
+    "topic": "Terms"
   },
   {
-    "file": "04-iso-arithmetic.js",
+    "file": "05-clauses-and-goals.js",
+    "spec": "PL-SPEC.5, PL-SPEC.5.1, PL-SPEC.5.2, PL-SPEC.5.3, PL-SPEC.6, PL-SPEC.8, PL-SPEC.10",
+    "topic": "Clauses and goals, binding modes, evaluation and grammar rules"
+  },
+  {
+    "file": "06-builtin-predicates.js",
+    "spec": "PL-SPEC.5.1, PL-SPEC.6, PL-SPEC.6.1, PL-SPEC.12",
+    "topic": "Built-in and library predicates"
+  },
+  {
+    "file": "07-arithmetic.js",
     "spec": "PL-SPEC.7",
-    "topic": "ISO evaluation, quotients, functions, powers, rounding, the integer model and bits"
+    "topic": "ISO arithmetic and its errors"
   },
   {
-    "file": "05-negation-aggregates-witnesses.js",
-    "spec": "PL-SPEC.8, PL-SPEC.5.1, PL-SPEC.9, PL-SPEC.10, PL-SPEC.5.2, PL-SPEC.6, PL-SPEC.5",
-    "topic": "Goals, binding modes, evaluation, built-ins, negation, aggregates and witnesses"
+    "file": "08-negation.js",
+    "spec": "PL-SPEC.5.1, PL-SPEC.8",
+    "topic": "Negation"
   },
   {
-    "file": "06-compilation.js",
-    "spec": "PL-SPEC.12, PL-SPEC.6",
-    "topic": "Proofs of the compiled program, LS names and negations over demands"
+    "file": "09-aggregates.js",
+    "spec": "PL-SPEC.9, PL-SPEC.9.1",
+    "topic": "Aggregates: findall, bagof and setof"
   },
   {
-    "file": "07-rejected-input.js",
-    "spec": "PL-SPEC.13, PL-SPEC.4, PL-SPEC.3, PL-SPEC.2",
-    "topic": "Syntax and directives outside the subset"
+    "file": "10-witnesses.js",
+    "spec": "PL-SPEC.10",
+    "topic": "Witnesses"
   },
   {
-    "file": "08-rejected-iso.js",
-    "spec": "PL-SPEC.7, PL-SPEC.13",
-    "topic": "Arithmetic and other errors ISO requires, and unsupported input"
+    "file": "11-requests.js",
+    "spec": "PL-SPEC.5.2, PL-SPEC.11, PL-SPEC.11.1",
+    "topic": "Requests and their output"
   },
   {
-    "file": "09-extensions.js",
-    "spec": "PL-SPEC.5.2, PL-SPEC.5.3, PL-SPEC.6.1, PL-SPEC.8, PL-SPEC.9.1",
-    "topic": "Disjunction, grammar rules, library predicates, forall, findall, bagof and setof"
+    "file": "12-compilation-to-ls.js",
+    "spec": "PL-SPEC.12",
+    "topic": "Compilation to LS"
+  },
+  {
+    "file": "13-not-supported.js",
+    "spec": "PL-SPEC.4, PL-SPEC.13",
+    "topic": "Input that is not supported, and its errors"
   }
 ]

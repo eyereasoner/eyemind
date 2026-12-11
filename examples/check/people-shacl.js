@@ -19,7 +19,7 @@ result_rdf(skolem(498, 'Result', [iri('https://example.org/directory#AgeShape'),
 result_rdf(skolem(498, 'Result', [iri('https://example.org/directory#NameShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#name'), 'sh_none', iri('http://www.w3.org/ns/shacl#MinCountConstraintComponent'), 'sh_none', 'sh_c_3', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#resultMessage'), literal('Supply one name.', lang('en')), 'default_graph')
 result_rdf(skolem(498, 'Result', [iri('https://example.org/directory#AgeShape'), iri('https://example.org/directory#Bob'), iri('https://example.org/directory#age'), 17, iri('http://www.w3.org/ns/shacl#MinInclusiveConstraintComponent'), 'sh_none', 'sh_c_7', sh_via(0, iri('https://example.org/directory#Bob'), 'sh_target'), 'default_graph']), iri('http://www.w3.org/ns/shacl#resultMessage'), literal('The directory requires adults.', lang('en')), 'default_graph')
 
-// Proof check (SPEC 11.2-11.6):
+// Proof check (LS-SPEC 11.2-11.6):
 // Questions: every claim is an answer, and every required answer is claimed.
 // Call tables: every consulted table matches its one-level expansion against the program.
 // Derived listings: every consulted listing is closed under the forward rules.

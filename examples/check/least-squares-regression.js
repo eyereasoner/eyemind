@@ -5,7 +5,7 @@ rejected('single', 'too_few_points')
 rejected('vertical', 'no_x_variation')
 rejected('constant', 'no_y_variation')
 
-// Proof check (SPEC 11.2-11.6):
+// Proof check (LS-SPEC 11.2-11.6):
 // Questions: every claim is an answer, and every required answer is claimed.
 // Call tables: every consulted table matches its one-level expansion against the program.
 // Derived listings: every consulted listing is closed under the forward rules.

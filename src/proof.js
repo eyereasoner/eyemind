@@ -349,7 +349,7 @@ export function checkReport(report) {
     lines.push('');
   }
   if (report.valid) {
-    lines.push('// Proof check (SPEC 11.2-11.6):');
+    lines.push('// Proof check (LS-SPEC 11.2-11.6):');
     if (report.halted) {
       lines.push("// Halted proof: every claim, including 'false', replays its recorded firing.",
         '// Answer completeness is not established for a halted proof.');
@@ -362,7 +362,7 @@ export function checkReport(report) {
       '// Skolem witnesses are checked at the bindings where they run.',
       '// Evidence: every recorded step, call table and listing is used by the check.');
   } else {
-    lines.push('// Proof check (SPEC 11): failed; no claim is certified by this report.');
+    lines.push('// Proof check (LS-SPEC 11): failed; no claim is certified by this report.');
   }
   lines.push('');
   lines.push(text(new Struct('verdict', [verdict(report)])));

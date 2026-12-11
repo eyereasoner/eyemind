@@ -28,7 +28,7 @@ result_rdf(skolem(663, 'B', [iri('https://example.org/instrument-logs#patient'),
 result_rdf(skolem(663, 'B', [iri('https://example.org/instrument-logs#kettle'), 'default_graph', '373.15 K', 'https://w3id.org/cdt/temperature', literal('373.15', datatype('http://www.w3.org/2001/XMLSchema#double')), iri('http://qudt.org/vocab/unit/K'), iri('https://example.org/instrument-logs#temperature'), iri('https://eyereasoner.github.io/eyemind/qudt#sourceLiteral'), literal('80 degRe', datatype('https://w3id.org/cdt/temperature')), iri('https://example.org/instrument-logs#Reaumur')]), iri('https://eyereasoner.github.io/eyemind/qudt#sourceLiteral'), literal('80 degRe', datatype('https://w3id.org/cdt/temperature')), 'default_graph')
 result_rdf(bnode('local-units-qudt.ttl', 'b2'), iri('https://eyereasoner.github.io/eyemind/qudt#unresolvedUnit'), iri('https://example.org/instrument-logs#GasMark'), 'default_graph')
 
-// Proof check (SPEC 11.2-11.6):
+// Proof check (LS-SPEC 11.2-11.6):
 // Questions: every claim is an answer, and every required answer is claimed.
 // Call tables: every consulted table matches its one-level expansion against the program.
 // Derived listings: every consulted listing is closed under the forward rules.

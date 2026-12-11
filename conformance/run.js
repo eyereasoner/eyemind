@@ -3,7 +3,7 @@
 //
 //     node conformance/run.js                          every case, in this process
 //     node conformance/run.js --command "my-eyemind"    against another implementation
-//     node conformance/run.js -k skolem 07-reasoning.js
+//     node conformance/run.js -k skolem 07-semantics.js
 //
 // The case format is described in conformance/README.md.
 import { spawnSync } from 'node:child_process';
@@ -70,7 +70,7 @@ export function runCase(item, command = null) {
   return check(item, ...execute(item, command));
 }
 
-// The case files, in order, with the SPEC sections and topic of each.
+// The case files, in order, with the specification sections and topic of each.
 export function readManifest(directory = HERE) {
   return JSON.parse(readFileSync(join(directory, 'manifest.json'), 'utf8'));
 }
@@ -103,7 +103,7 @@ export function mainCommand(argv, directory = HERE) {
     const problems = runCase(item, command);
     if (problems.length) {
       failed++;
-      console.log(`FAIL ${item.where} ${item.name} [SPEC ${item.spec}]`);
+      console.log(`FAIL ${item.where} ${item.name} [${item.spec}]`);
       for (const problem of problems) console.log(`     ${problem.replace(/\n/g, '\n     ')}`);
     } else if (verbose) {
       console.log(`ok   ${item.where} ${item.name}`);

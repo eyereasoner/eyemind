@@ -6,7 +6,7 @@ rdf(iri('http://example.org/people#p2'), iri('http://example.org/people#listing'
 rdf(iri('http://example.org/people#p3'), iri('http://example.org/people#length'), 11, 'default_graph')
 rdf(iri('http://example.org/people#p3'), iri('http://example.org/people#script'), literal('grc', datatype('http://www.w3.org/2001/XMLSchema#string')), 'default_graph')
 
-// Proof check (SPEC 11.2-11.6):
+// Proof check (LS-SPEC 11.2-11.6):
 // Questions: every claim is an answer, and every required answer is claimed.
 // Call tables: every consulted table matches its one-level expansion against the program.
 // Derived listings: every consulted listing is closed under the forward rules.

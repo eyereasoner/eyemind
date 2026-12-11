@@ -10,7 +10,7 @@ struct('le:answer', 'passi', 'matrice-valida', 2, [495500, 342750, 161750], 1000
 struct('le:answer', 'passi', 'matrice-valida', 3, [47111250, 35468750, 17420000], 100000000)
 struct('le:answer', 'passi', 'riga-incompleta', 0, [60, 30, 10], 100)
 
-// Proof check (SPEC 11.2-11.6):
+// Proof check (LS-SPEC 11.2-11.6):
 // Questions: every claim is an answer, and every required answer is claimed.
 // Call tables: every consulted table matches its one-level expansion against the program.
 // Derived listings: every consulted listing is closed under the forward rules.

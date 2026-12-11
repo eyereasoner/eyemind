@@ -36,7 +36,7 @@ result_rdf(skolem(651, 'B', [iri('https://example.org/measurements#car'), 'defau
 result_rdf(skolem(651, 'B', [iri('https://example.org/measurements#amplifier'), 'default_graph', '100.0 1', 'https://w3id.org/cdt/dimensionless', literal('100.0', datatype('http://www.w3.org/2001/XMLSchema#double')), iri('http://qudt.org/vocab/unit/UNITLESS'), iri('https://example.org/measurements#gain'), iri('https://eyereasoner.github.io/eyemind/qudt#sourceLiteral'), literal('20 dB', datatype('https://w3id.org/cdt/dimensionless')), iri('http://qudt.org/vocab/unit/DeciB')]), iri('https://eyereasoner.github.io/eyemind/qudt#sourceLiteral'), literal('20 dB', datatype('https://w3id.org/cdt/dimensionless')), 'default_graph')
 result_rdf(skolem(651, 'B', [iri('https://example.org/measurements#table'), 'default_graph', '2.0 m', 'https://w3id.org/cdt/length', literal('2.0', datatype('http://www.w3.org/2001/XMLSchema#double')), iri('http://qudt.org/vocab/unit/M'), iri('https://example.org/measurements#length'), iri('https://eyereasoner.github.io/eyemind/qudt#sourceLiteral'), literal('4 cb', datatype('https://w3id.org/cdt/length')), iri('https://example.org/measurements#cubit')]), iri('https://eyereasoner.github.io/eyemind/qudt#sourceLiteral'), literal('4 cb', datatype('https://w3id.org/cdt/length')), 'default_graph')
 
-// Proof check (SPEC 11.2-11.6):
+// Proof check (LS-SPEC 11.2-11.6):
 // Questions: every claim is an answer, and every required answer is claimed.
 // Call tables: every consulted table matches its one-level expansion against the program.
 // Derived listings: every consulted listing is closed under the forward rules.

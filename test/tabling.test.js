@@ -1,7 +1,7 @@
 import { checkProof, compileLe, run } from '../src/index.js';
 import { assert, cli, program, throwsMatching } from './helpers.js';
 
-// Tabled calls (SPEC Section 8.1): each call's answers are those of the least
+// Tabled calls (LS-SPEC Section 8.1): each call's answers are those of the least
 // model, once each, in the standard order, so a left-recursive rule ends on a
 // cyclic graph; their proofs check the tables by closure and each answer by
 // the replay of a derivation that does not rest on itself.

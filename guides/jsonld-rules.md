@@ -1,6 +1,6 @@
 # Writing JSON-LD Rules
 
-*Updated 10 December 2026*
+*Updated 11 December 2026*
 
 For a first look at JSON-LD and a rule with one condition, start with
 [Getting started with JSON-LD and JSON-LD Rules](https://eyereasoner.github.io/eyemind/guides/jsonld-intro).
@@ -317,7 +317,7 @@ Logic Script rules: a forward rule's variable that the premises leave free
 is a witness, and a `RestrictedRule` adds no witness where known values
 already satisfy its heads. A call to `rdf/4` states or matches a quad with
 any terms, including triple terms that JSON-LD cannot write.
-[Every program as JSON-LD Rules](https://eyereasoner.github.io/eyemind/JRL-SPEC#6-every-program-as-json-ld-rules)
+[Every program as JSON-LD Rules](https://eyereasoner.github.io/eyemind/JRL-SPEC#7-every-program-as-json-ld-rules)
 
 ## Check the result
 

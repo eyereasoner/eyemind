@@ -6,7 +6,7 @@ struct('le:answer', 'fundamentos', 'pedidos fictícios', 'pedido-Bo', 'Bo', 'ren
 struct('le:answer', 'cartão de desconto', 'pedidos fictícios', 'pedido-Ada', 'Ada')
 struct('le:answer', 'cartão de desconto', 'pedidos fictícios', 'pedido-Bo', 'Bo')
 
-// Proof check (SPEC 11.2-11.6):
+// Proof check (LS-SPEC 11.2-11.6):
 // Questions: every claim is an answer, and every required answer is claimed.
 // Call tables: every consulted table matches its one-level expansion against the program.
 // Derived listings: every consulted listing is closed under the forward rules.
