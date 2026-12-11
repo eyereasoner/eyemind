@@ -4,7 +4,7 @@ import { createReadStream, readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { resolve } from 'node:path';
 import { rdfMessageFormat } from './formats.js';
-import { replayMessages, RdfMessageReader } from './messages.js';
+import { RdfMessageReader } from './messages.js';
 import { isJellyMessages } from './jelly.js';
 
 const remote = (name) => /^https?:/.test(name);
@@ -69,7 +69,7 @@ export async function streamMessages(request, io) {
       let code = 0;
       const reader = new RdfMessageReader({ format: source.format ?? rdfMessageFormat(name), base: request.base ?? source.base, scope,
         onMessage: (message) => {
-          code = request.run(inputs, name, replayMessages([message], { scope }), message);
+          code = request.run(inputs, name, message);
           return code === 0;
         } });
       for await (const text of source.body) {

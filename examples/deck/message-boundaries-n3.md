@@ -34,6 +34,7 @@ still identify separate nodes.
 # See https://w3c-cg.github.io/rsp/spec/messages
 @prefix : <https://example.org/messages#> .
 @prefix eymsg: <https://eyereasoner.github.io/eyemind/vocab/message#> .
+@prefix graph: <https://eyereasoner.github.io/eyemind/graph#> .
 @prefix log: <http://www.w3.org/2000/10/swap/log#> .
 @prefix list: <http://www.w3.org/2000/10/swap/list#> .
 
@@ -42,7 +43,7 @@ still identify separate nodes.
 
 {
   ?envelope eymsg:offset ?offset ; eymsg:payloadGraph ?payload .
-  ?payload log:nameOf ?data .
+  ?payload graph:content ?data .
   ?data log:includes { ?reading :temperature ?temperature } .
 } => {
   ?envelope :position ?offset ; :observation ?reading ; :temperature ?temperature .
@@ -116,7 +117,7 @@ rdf(iri('https://example.org/messages#scope'), iri('https://example.org/messages
 
 ## Why these conclusions follow
 
-VERSION "1.2-messages" enables the message syntax. Each MESSAGE closes a dataset. The reader assigns blank nodes a fresh scope per message, then replay creates ordered envelopes and quoted payload formulas. The rules inspect each formula with log:includes. list:length counts the envelopes and log:notEqualTo confirms that the two observations differ.
+VERSION "1.2-messages" enables the message syntax. Each MESSAGE closes a dataset. The reader assigns blank nodes a fresh scope per message, then replay creates ordered envelopes and a payload graph per message, which Notation3 reads as `graph:content` a formula. The rules inspect each formula with log:includes. list:length counts the envelopes and log:notEqualTo confirms that the two observations differ.
 
 The replay vocabulary describes the stream; its envelope links do not assert
 the payload triples in the outer graph. Rules can inspect and deliberately

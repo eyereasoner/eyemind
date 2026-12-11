@@ -34,12 +34,13 @@ reporter to its readings.
 # See https://w3c-cg.github.io/rsp/spec/messages
 @prefix : <https://example.org/provenance#> .
 @prefix eymsg: <https://eyereasoner.github.io/eyemind/vocab/message#> .
+@prefix graph: <https://eyereasoner.github.io/eyemind/graph#> .
 @prefix log: <http://www.w3.org/2000/10/swap/log#> .
 
 {
   ?envelope eymsg:payloadGraph ?payload .
-  ?payload log:nameOf ?data .
-  ?data log:includes { :dataset :reportedBy ?station . ?graph log:nameOf ?contents } .
+  ?payload graph:content ?data .
+  ?data log:includes { :dataset :reportedBy ?station . ?graph graph:content ?contents } .
   ?contents log:includes { ?reading :temperature ?temperature } .
 } => {
   ?envelope :reportedBy ?station ; :graph ?graph ; :temperature ?temperature .
@@ -98,7 +99,7 @@ rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message2'), iri('htt
 
 ## Why these conclusions follow
 
-The outer payload formula contains its message’s default graph plus a log:nameOf formula for its named graph. The first log:includes joins a station with that inner formula; the second reads the temperature inside it. Both operations stay within the same envelope.
+The payload is a named graph, which Notation3 reads as `graph:content` a formula; it contains its message’s default graph plus a `graph:content` formula for the message’s own named graph. The first log:includes joins a station with that inner formula; the second reads the temperature inside it. Both operations stay within the same envelope.
 
 The replay vocabulary describes the stream; its envelope links do not assert
 the payload triples in the outer graph. Rules can inspect and deliberately
@@ -135,13 +136,17 @@ node bin/eyemind.js --proof examples/message-provenance-n3.n3 examples/data/mess
 node bin/eyemind.js --check-proof examples/proof/message-provenance-n3.js examples/message-provenance-n3.n3 examples/data/message-provenance-n3.trig
 ```
 
-Process each message independently:
+With `--stream-messages` every rule language reads each message as its own
+triples, with no envelope: its default graph, and its named graph as
+`graph:content` a formula, so these rules, which read envelopes, conclude
+nothing there. A streaming rule joins the same two contexts directly:
 
-```sh
-node bin/eyemind.js --stream-messages examples/message-provenance-n3.n3 examples/data/message-provenance-n3.trig
+```n3
+{ :dataset :reportedBy ?station . ?graph graph:content ?contents .
+  ?contents log:includes { ?reading :temperature ?temperature } }
+  => { ?graph :reportedBy ?station ; :temperature ?temperature } .
 ```
 
-This example produces the same displayed output in streaming mode. Each run
-sees one envelope, and derived facts are discarded before the next message.
+Each run sees one message, and derived facts are discarded before the next.
 Node reads files, stdin and HTTP(S) incrementally; the playground processes
 its loaded text with the same message boundaries.

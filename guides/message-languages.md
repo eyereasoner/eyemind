@@ -1,10 +1,10 @@
 # One message log, every rule language
 
-*Updated 10 December 2026*
+*Updated 11 December 2026*
 
-![Mind holds out one envelope. Three arrows lead from it to three cards: a quoted graph in braces, a named graph, and a triple term in double angle brackets. Mind says: one log. Checker says: three ways to read it.](../assets/guides/message-languages/01-three-views.svg)
+![Mind holds out one envelope, and an arrow leads from it to one green box, the payload graph, holding sensor A and 29. Below it six tags, N3, SPARQL, SRL, JRL, Prolog and LE, each send a line up to that same box. Mind says: one message, one graph. Checker says: every language opens the same box.](../assets/guides/message-languages/01-one-model.svg)
 
-<p aria-hidden="true"><em>Mind holds out one envelope. Three arrows lead from it to three cards: a quoted graph in braces, a named graph, and a triple term in double angle brackets. Mind says: one log. Checker says: three ways to read it.</em></p>
+<p aria-hidden="true"><em>Mind holds out one envelope, and an arrow leads from it to one green box, the payload graph, holding sensor A and 29. Below it six tags, N3, SPARQL, SRL, JRL, Prolog and LE, each send a line up to that same box. Mind says: one message, one graph. Checker says: every language opens the same box.</em></p>
 
 An [RDF Message](https://w3c-cg.github.io/rsp/spec/messages) is a small
 RDF dataset that is meant to be read on its own: a sensor reading, a badge
@@ -41,29 +41,34 @@ one input, so rules can compare messages, and the run has a checked proof.
 With `--stream-messages` it runs the rules once per message, and nothing
 carries over.
 
-## One replay, three views
+## One replay, one model
 
 The replay describes the log in eyemind's message vocabulary, `eymsg:` for
-`https://eyereasoner.github.io/eyemind/vocab/message#`. Each message has an
-envelope, `<urn:eyemind:message-log:FILE#messageN>`, with its `eymsg:offset`,
-its `eymsg:nextEnvelope` and, when it is not empty, its payload
-`<...#messageN/payload>` linked by `eymsg:payloadGraph`. The envelopes never
-state the payload's triples outright, so a rule cannot mix one message's
-sensor with another's temperature by accident. What differs between the
-languages is how they reach a payload's triples.
+`https://eyereasoner.github.io/eyemind/vocab/message#`, as one RDF dataset,
+the same for every rule language. Each message has an envelope in the
+default graph, `<urn:eyemind:message-log:FILE#messageN>`, with its
+`eymsg:offset`, its `eymsg:nextEnvelope` and, when it is not empty, its
+payload `<...#messageN/payload>` linked by `eymsg:payloadGraph`. The payload
+is a named graph under that IRI. The envelopes never state the payload's
+triples in the default graph, so a rule cannot mix one message's sensor with
+another's temperature by accident.
 
-| Languages | The payload is | A rule reaches it with |
-| --- | --- | --- |
-| Notation3, and Logic Script programs | A quoted graph, named with `log:nameOf` | `?payload log:nameOf ?data . ?data log:includes { ... }` |
-| JSON-LD Rules, Prolog, Logical English, SPARQL queries and updates | A named graph, named by the payload IRI | A `graph` node, `rdf(S, P, O, Payload)`, a three-place binding, `GRAPH ?payload` |
-| SPARQL RL | Triple terms the payload links | `?payload eymsg:payloadTriple <<( ?s ?p ?o )>>` |
+Each language opens the named graph in its own syntax:
 
-Notation3 can hold a graph as a value, and so can a Logic Script program, so
-they quote it.
-The languages of RDF datasets give each payload a named graph instead. A
-SPARQL RL rule set reads one graph and has no `GRAPH`, so its payload links
-each of its triples as an RDF 1.2 triple term. All three views carry the
-same envelopes and the same payload IRIs.
+| Language | A rule reaches the payload's triples with |
+| --- | --- |
+| SPARQL queries and updates | `GRAPH ?payload { ... }` |
+| SPARQL RL | `GRAPH ?payload { ... }`, which eyemind adds to the language |
+| JSON-LD Rules | a `graph` node whose `@id` is the payload |
+| Prolog and Logic Script | the fourth place of `rdf(S, P, O, Payload)` |
+| Logical English | a three-place RDF binding, the graph last |
+| Notation3 | `?payload graph:content ?data . ?data log:includes { ... }` |
+
+Notation3 has no named graphs, so it reads a payload as it reads every
+named graph of TriG data: the name is `graph:content` a quoted graph that
+holds the triples, with `graph:` for
+`https://eyereasoner.github.io/eyemind/graph#`. It is the same payload IRI
+and the same triples.
 
 ## The alert in each language
 
@@ -71,14 +76,14 @@ same envelopes and the same payload IRIs.
 
 <p aria-hidden="true"><em>Checker opens a box labelled payload 2 that holds sensor A and 29 °C, with a bell ringing above it, next to closed boxes labelled payload 1 and payload 3. Checker says: same box, same message. Mind says: GRAPH ?payload opens one box.</em></p>
 
-Each version below finds the envelope, opens its payload, and reads the
-sensor and the temperature from that one payload. The Notation3 rule reads
-the quoted graph:
+Each version below finds the envelope, opens its payload graph, and reads the
+sensor and the temperature from that one graph. The Notation3 rule reads
+the named graph through `graph:content`:
 
 ```text
 {
   ?envelope eymsg:payloadGraph ?payload .
-  ?payload log:nameOf ?data .
+  ?payload graph:content ?data .
   ?data log:includes { ?reading :sensor ?sensor ; :temperature ?temperature } .
   ?temperature math:greaterThan 25 .
 } => {
@@ -119,15 +124,13 @@ JSON-LD Rules open it with a `graph` node, whose `@id` is the payload:
 
 [JSON-LD Rules alerts](https://eyereasoner.github.io/eyemind/examples/deck/message-alerts-jrl)
 
-A SPARQL RL rule matches two triple terms of the same payload, joined by
-the reading:
+A SPARQL RL rule opens it with the same `GRAPH` block:
 
 ```text
 RULE { ?envelope :alert :overheat ; :sensor ?sensor ; :temperature ?temperature }
 WHERE {
   ?envelope eymsg:payloadGraph ?payload .
-  ?payload eymsg:payloadTriple <<( ?reading :sensor ?sensor )>> .
-  ?payload eymsg:payloadTriple <<( ?reading :temperature ?temperature )>> .
+  GRAPH ?payload { ?reading :sensor ?sensor ; :temperature ?temperature }
   FILTER (?temperature > 25)
 }
 ```
@@ -189,12 +192,11 @@ eyemind --check-proof proof.js examples/message-alerts-rq.rq examples/data/messa
 
 `--stream-messages` suits a stream that never ends: each message is answered
 as soon as it is complete, from files, standard input or HTTP(S), and
-nothing carries over. Streamed answers have no proofs. Notation3 and Logic
-Script still read each message through its envelope, so the alert rule above
-works in both modes. The other languages read a streamed message's triples
-as plain data, with no envelope, so their streaming rules match the triples
-directly. A SPARQL query answers, and a SPARQL Update writes its dataset,
-once per message:
+nothing carries over. Streamed answers have no proofs. Every language reads
+a streamed message as its own triples, a default graph and any named graphs
+of the message, with no envelope: a run sees one message, so there is no log
+to describe. Streaming rules match the triples directly. A SPARQL query
+answers, and a SPARQL Update writes its dataset, once per message:
 
 ```text
 CONSTRUCT { ?reading :alert :overheat }
@@ -214,8 +216,7 @@ message.
 
 A replayed payload with named graphs of its own cannot become one named
 graph, because a dataset cannot nest graphs. Replay such a log with
-Notation3 or a Logic Script program, which quote graphs inside graphs, or
-stream it.
+Notation3, which quotes graphs inside graphs, or stream it.
 The RDF logic profiles and ODRL reason over one graph and read a log only
 with `--stream-messages`; there they close a background once and specialize
 their rules to each shape of message, as

@@ -1042,7 +1042,7 @@
   },
   {
     "name": "message-alerts-srl",
-    "description": "A SPARQL RL rule reads each observation through the triple terms its payload links in a replayed log, so only the 29-degree message raises an alert",
+    "description": "A GRAPH block reads each observation inside its message's payload graph of a replayed log, so only the 29-degree message raises an alert",
     "files": ["message-alerts-srl.srl", "data/message-alerts-srl.nt"]
   },
   {

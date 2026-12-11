@@ -22,11 +22,15 @@ const A = '<http://example.org/a> <http://example.org/value> 1 .\n';
 const NT = '<http://example.org/a> <http://example.org/value> "1" .\n';
 const RULES = `@prefix : <http://example.org/>.
   @prefix m: <${MESSAGE_NS}>.
-  { ?e m:payloadGraph ?p. ?p log:nameOf ?data. ?data log:includes { ?s :value ?v } }
+  { ?e m:payloadGraph ?p. ?p <https://eyereasoner.github.io/eyemind/graph#content> ?data. ?data log:includes { ?s :value ?v } }
     => { ?e :value ?v }.
   { ?e m:payloadKind m:empty } => { ?e :heartbeat true }.
-  { ?e m:payloadGraph ?p. ?p log:nameOf ?data.
+  { ?e m:payloadGraph ?p. ?p <https://eyereasoner.github.io/eyemind/graph#content> ?data.
     ?data log:includes { ?s :first :yes; :second :yes } } => { :result :is :joined }.`;
+// A streamed message is its own triples, in every rule language.
+const STREAM_RULES = `@prefix : <http://example.org/>.
+  { ?s :value ?v } => { ?s :seen ?v }.
+  { ?s :first :yes; :second :yes } => { :result :is :joined }.`;
 const parse = (text, options) => parseRdfMessages(text, options).messages;
 const counts = (text, options) => parse(text, options).map((m) => m.quads.length);
 
@@ -166,8 +170,8 @@ export const tests = {
 
   'replayed named graphs can be inspected without asserting their contents in the outer graph'() {
     const rules = `@prefix : <http://example.org/>. @prefix m: <${MESSAGE_NS}>.
-      { ?e m:payloadGraph ?p. ?p log:nameOf ?data.
-        ?data log:includes { :g log:nameOf ?graph }.
+      { ?e m:payloadGraph ?p. ?p <https://eyereasoner.github.io/eyemind/graph#content> ?data.
+        ?data log:includes { :g <https://eyereasoner.github.io/eyemind/graph#content> ?graph }.
         ?graph log:includes { ?s :value ?v } } => { ?e :nestedValue ?v }.
       { ?s :value ?v } => { :result :is :leaked }.`;
     const loaded = loadInputs([[rules, 'rules.n3'], [V + P + ':g { :a :value 1 }\nMESSAGE\n:g { :a :value 2 }', 'data.trig']]);
@@ -210,13 +214,19 @@ export const tests = {
       assert.doesNotMatch(text, /\b2, iri/, rules[1]);
       assert.ok(checkProof(loaded.program, result.proof).valid, rules[1]);
     }
-    // A SPARQL RL rule set reads one graph: each payload links its triples.
+    // SPARQL RL and Logic Script read the same named graphs: a GRAPH block
+    // and the fourth place of rdf/4.
     const srl = [`PREFIX : <http://example.org/> PREFIX m: ${m}
-      RULE { ?o :q ?s . ?o :in ?n } WHERE { ?e m:offset ?n ; m:payloadGraph ?g . ?g m:payloadTriple <<( ?s :p ?o )>> }`, 'q.srl'];
-    const loaded = loadInputs([srl, log]);
-    const result = run(loaded.program, { proof: true });
-    assert.deepEqual(result.answers.filter((a) => a.includes("/in'")).length, 2);
-    assert.ok(checkProof(loaded.program, result.proof).valid);
+      RULE { ?o :q ?s . ?o :in ?n } WHERE { ?e m:offset ?n ; m:payloadGraph ?g . GRAPH ?g { ?s :p ?o } }`, 'q.srl'];
+    const ls = ['implies([rdf(E, iri(\'https://eyereasoner.github.io/eyemind/vocab/message#offset\'), N, default_graph), ' +
+      'rdf(E, iri(\'https://eyereasoner.github.io/eyemind/vocab/message#payloadGraph\'), G, default_graph), ' +
+      'rdf(S, iri(\'http://example.org/p\'), O, G)], seen(O, N))\nquery(seen(O, N))\n', 'q.js'];
+    for (const [rules, count] of [[srl, (as) => as.filter((a) => a.includes("/in'")).length], [ls, (as) => as.length]]) {
+      const loaded = loadInputs([rules, log]);
+      const result = run(loaded.program, { proof: true });
+      assert.equal(count(result.answers), 2, rules[1]);
+      assert.ok(checkProof(loaded.program, result.proof).valid, rules[1]);
+    }
     // The ordered envelopes are an RDF collection, and an update writes them.
     const written = loadInputs([['INSERT DATA { }', 'u.ru'], log]).update({});
     const rest = written.quads.filter(([, p]) => write(p) === "iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#rest')");
@@ -241,52 +251,50 @@ export const tests = {
     }
   },
 
-  'streaming files and stdin uses the same replay vocabulary and never combines payload facts'() {
+  'streaming files and stdin reads each message as its own triples and never combines payload facts'() {
     const tmp = mkdtempSync(join(tmpdir(), 'eyemind-messages-'));
     const rules = join(tmp, 'rules.n3');
+    const replayRules = join(tmp, 'replay.n3');
     const data = join(tmp, 'data.trig');
     const text = V + P + ':a :first :yes; :value 1.\nMESSAGE\nMESSAGE\n:a :second :yes; :value 2.\nMESSAGE\n';
-    writeFileSync(rules, RULES + `
-      { ?e m:payloadGraph ?p. ?p log:nameOf ?data. ?data log:includes { :a :first :yes } }
-        => { :state :first :yes }.
-      { ?e m:payloadGraph ?p. ?p log:nameOf ?data. ?data log:includes { :a :second :yes }. :state :first :yes }
-        => { :result :is :joined }.`);
+    writeFileSync(rules, STREAM_RULES);
+    writeFileSync(replayRules, RULES);
     writeFileSync(data, text);
     const args = ['--stream-messages', rules, data];
     const local = command(args);
     assert.equal(local.code, 0, local.stderr);
     assert.deepEqual(local, cli(args));
-    assert.match(local.stdout, /#message1> :value 1/);
-    assert.match(local.stdout, /#message2> :heartbeat true/);
-    assert.match(local.stdout, /#message3> :value 2/);
+    assert.match(local.stdout, /:a :seen 1/);
+    assert.match(local.stdout, /:a :seen 2/);
+    // No envelope: the replay vocabulary belongs to a whole replayed log.
+    assert.doesNotMatch(local.stdout, /#message|heartbeat/);
     assert.doesNotMatch(local.stdout, /:joined/);
-    assert.match(cli([rules, data]).stdout, /:joined/);
+    assert.equal(command(['--stream-messages', replayRules, data]).stdout.trim(), '');
+    assert.match(cli([replayRules, data]).stdout, /#message2> :heartbeat true/);
     const stdin = command(['--stream-messages', rules, '-'], text);
     assert.equal(stdin.code, 0, stdin.stderr);
-    assert.match(stdin.stdout, /:value 1/);
-    assert.match(stdin.stdout, /:value 2/);
+    assert.match(stdin.stdout, /:seen 1/);
+    assert.match(stdin.stdout, /:seen 2/);
     const twice = command(['--stream-messages', rules, data, data]);
     assert.equal(twice.code, 0, twice.stderr);
-    assert.match(twice.stdout, /data.trig%231#message1/);
-    assert.match(twice.stdout, /data.trig%232#message1/);
+    assert.equal(twice.stdout.match(/:seen 1/g).length, 2);
   },
 
   'a streaming inference fuse stops before reading or validating later payloads'() {
     const tmp = mkdtempSync(join(tmpdir(), 'eyemind-message-halt-'));
     const rules = join(tmp, 'rules.n3');
-    writeFileSync(rules, RULES + '{ ?e :value 1 } => false.');
+    writeFileSync(rules, STREAM_RULES + '{ ?s :seen 1 } => false.');
     const result = command(['--stream-messages', rules, '-'], V + A + 'MESSAGE\nthis is invalid RDF');
     assert.equal(result.code, 65, result.stderr);
-    assert.match(result.stdout, /:value 1/);
+    assert.match(result.stdout, /:seen 1/);
     assert.equal(result.stderr, '');
   },
 
   'streamed RDF and N3 output keep blank nodes distinct without rewriting literal text'() {
     const tmp = mkdtempSync(join(tmpdir(), 'eyemind-message-blanks-'));
     const rules = join(tmp, 'rules.n3');
-    writeFileSync(rules, `@prefix : <http://example.org/>. @prefix m: <${MESSAGE_NS}>.
-      { ?e m:payloadGraph ?p. ?p log:nameOf ?data. ?data log:includes { ?s :value ?v } }
-        => { ?s :copied ?v; :label "_:b0" }.`);
+    writeFileSync(rules, `@prefix : <http://example.org/>.
+      { ?s :value ?v } => { ?s :copied ?v; :label "_:b0" }.`);
     const text = V + P + '_:same :value 1.\nMESSAGE\n_:same :value 2.\nMESSAGE\n';
     for (const format of ['n3', 'turtle', 'n-triples']) {
       const result = command(['--stream-messages', '--to', format, rules, '-'], text);
@@ -335,7 +343,7 @@ export const tests = {
   async 'HTTP streaming emits a completed message before the response ends and decodes split UTF-8'() {
     const tmp = mkdtempSync(join(tmpdir(), 'eyemind-messages-http-'));
     const rules = join(tmp, 'rules.n3');
-    writeFileSync(rules, RULES);
+    writeFileSync(rules, STREAM_RULES);
     let sentTail = false;
     let beforeEnd = false;
     let response;
@@ -368,7 +376,7 @@ export const tests = {
       assert.ok(sentTail, 'the first result must be emitted before the rest of the HTTP input is supplied');
       assert.ok(beforeEnd);
       assert.match(stdout, /مرحبا/);
-      assert.match(stdout, /:value 2/);
+      assert.match(stdout, /:seen 2/);
     } finally {
       clearTimeout(timer);
       response?.end();

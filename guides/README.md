@@ -7,15 +7,17 @@ recently updated guides come first.*
 
 - [Writing JSON-LD Rules](jsonld-rules.md) · updated 11 December 2026 ·
   write rules as JSON-LD graphs that read like the data they match, derive a new type for Socrates, make new nodes, record what sources say with graph terms, write tabled rules and aggregates, and compare the answers with N3, SRL and Logical English.
-- [One message log, every rule language](message-languages.md) · updated 10 December 2026 ·
+- [One message log, every rule language](message-languages.md) · updated 11 December 2026 ·
   replay a log of RDF Messages with a checked proof in Notation3, JSON-LD Rules, Prolog, Logical English, SPARQL RL and SPARQL, which all compile to Logic Script, or stream it one message at a time.
+- [RDF Messages and streaming](rdf-messages.md) · updated 11 December 2026 ·
+  message logs with a checked proof in every rule language, one message at a time, rules specialized
+  to a background and an output contract.
+- [SPARQL queries, Update and RL](sparql.md) · updated 11 December 2026 ·
+  queries with checked proofs, lists and maps, updates, and rules in SPARQL.
 - [Testing and releasing eyemind](development.md) · updated 10 December 2026 ·
   run the tests and benchmarks, refresh the upstream data and publish a release.
 - [Getting started with JSON-LD and JSON-LD Rules](jsonld-intro.md) · updated 10 December 2026 ·
   read a link between two people, infer an ancestor link, and check family data with a list and a graph pattern.
-- [RDF Messages and streaming](rdf-messages.md) · updated 10 December 2026 ·
-  message logs with a checked proof in every rule language, one message at a time, rules specialized
-  to a background and an output contract.
 - [Running eyemind from the command line](command-line.md) · updated 10 December 2026 ·
   input and output options, exit codes, JSON reports and resource limits.
 - [Logical English in ten languages](logical-english.md) · updated 10 December 2026 ·
@@ -54,8 +56,6 @@ recently updated guides come first.*
   find the first wrong recursive call and test both branches of a list rule.
 - [Reviewing decisions with checked proofs](checked-decisions.md) · updated 9 December 2026 ·
   trace a changed research assessment to its evidence and share a checkable result.
-- [SPARQL queries, Update and RL](sparql.md) · updated 9 December 2026 ·
-  queries with checked proofs, lists and maps, updates, and rules in SPARQL.
 - [Reasoning over RDF: OWL 2 RL, SKOS, QUDT and SHACL](rdf-profiles.md) · updated 9 December 2026 ·
   the profile switches, units in SI, and standard validation reports.
 - [Policies with ODRL](odrl.md) · updated 9 December 2026 ·

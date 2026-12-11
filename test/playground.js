@@ -798,12 +798,14 @@ vraag scores is:
     assert.ok(await page.evaluate("document.getElementById('json').disabled"));
     await p.run();
     assert.match(await p.status(), /^Done · exit 0/);
-    assert.equal(await p.output(), output);
+    // A streamed message is its own triples, with no envelope for the rule to read.
+    assert.equal(await p.output(), '');
     await page.evaluate("document.getElementById('share-link').click()");
     await p.until("document.getElementById('share-url').value.includes('#state=')", 'the shared streaming mode');
     const url = await page.evaluate("document.getElementById('share-url').value");
     await p.open(url, 390, true);
     assert.equal(await page.evaluate("document.getElementById('mode').value"), '--stream-messages');
+    await p.select('mode', '');
     await p.run();
     assert.equal(await p.output(), output);
     await p.select('mode', '--check-proof');

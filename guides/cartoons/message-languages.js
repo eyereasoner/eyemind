@@ -15,16 +15,26 @@ const card = (x, y, text, cls = 'paperf') =>
   `        <rect class="${cls}" x="${x}" y="${y}" width="150" height="36" rx="4"/>\n` +
   `        <text class="mono" x="${x + 75}" y="${y + 23}" font-size="13" text-anchor="middle">${text}</text>\n`;
 
-// One envelope, three ways to read its payload.
-writeFrame(OUT, '01-three-views.svg', {
-  title: 'Mind holds out one envelope. Three arrows lead from it to three cards: a quoted graph in braces, a named graph, and a triple term in double angle brackets. Mind says: one log. Checker says: three ways to read it.',
-  body: GROUND + character('mind', 10, 70) +
-    envelope(150, 128, 'message') +
-    '        <path class="ln" d="M250 146 L300 104 M250 158 L300 158 M250 170 L300 212"/>\n' +
-    card(304, 86, '{ quoted graph }', 'skyf') + card(304, 140, 'GRAPH ?payload', 'mintf') + card(304, 194, '&lt;&lt;( s p o )&gt;&gt;', 'peachf') +
-    character('checker', 480, 70) +
-    bubble({ x: 20, y: 14, w: 200, h: 56, tx: 90, lines: ['One log,'] }) +
-    bubble({ x: 400, y: 14, w: 230, h: 56, tx: 550, lines: ['three ways', 'to read it.'] }),
+// One message, one payload graph, and every language reading that same graph.
+const LANGUAGES = ['N3', 'SPARQL', 'SRL', 'JRL', 'Prolog', 'LE'];
+writeFrame(OUT, '01-one-model.svg', {
+  title: 'Mind holds out one envelope, and an arrow leads from it to one green box, the payload graph, holding sensor A and 29. Below it six tags, N3, SPARQL, SRL, JRL, Prolog and LE, each send a line up to that same box. Mind says: one message, one graph. Checker says: every language opens the same box.',
+  height: 340,
+  body: '        <path class="ln thin" d="M20 286 L620 286" stroke-dasharray="2 9"/>\n' + character('mind', 10, 126) +
+    envelope(168, 110, 'message') +
+    '        <path class="ln" d="M270 140 L296 140 M286 132 L296 140 L286 148"/>\n' +
+    '        <rect class="mintf" x="304" y="96" width="160" height="90" rx="6"/>\n' +
+    '        <text class="hand" x="384" y="120" font-size="17" text-anchor="middle">payload graph</text>\n' +
+    '        <text class="mono" x="384" y="148" font-size="14" text-anchor="middle">:sensorA</text><text class="mono" x="384" y="172" font-size="14" text-anchor="middle">29</text>\n' +
+    LANGUAGES.map((name, k) => {
+      const x = 152 + k * 56;
+      return `        <path class="ln thin" d="M${x + 25} 228 L${334 + k * 20} 186"/>\n` +
+        `        <rect class="paperf" x="${x}" y="228" width="50" height="26" rx="4"/>\n` +
+        `        <text class="mono" x="${x + 25}" y="246" font-size="11" text-anchor="middle">${name}</text>\n`;
+    }).join('') +
+    character('checker', 480, 126) +
+    bubble({ x: 20, y: 40, w: 200, h: 56, tx: 90, lines: ['One message,', 'one graph.'] }) +
+    bubble({ x: 380, y: 40, w: 250, h: 56, tx: 560, cls: 'handok', lines: ['Every language', 'opens the same box.'] }),
 });
 
 // A payload is a named graph: the sensor and its reading stay in one box.

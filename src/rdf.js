@@ -22,7 +22,7 @@ import { Parser } from './rdf-parser.js';
 import { parseRdfXml, parseRdfXmlMessages, writeRdfXml } from './rdf-xml.js';
 import { jsonLdToRdf, rdfToJsonLd } from './jsonld.js';
 import { readJelly, writeJelly } from './jelly.js';
-import { Blank, GraphTerm, Iri, ListTerm, Literal, LOG_NS, RDF_NS, clearParserCaches, literalParts } from './rdf-prelude.js';
+import { Blank, GraphTerm, Iri, ListTerm, Literal, RDF_NS, clearParserCaches, literalParts } from './rdf-prelude.js';
 import { EyemindError, Struct } from './terms.js';
 import { write } from './writer.js';
 import { CDT_LIST, CDT_MAP, exportCdtLexical, importCdtLexical } from './cdt.js';
@@ -62,6 +62,13 @@ export function parseRdf(text, { preserveNamedGraphs = false, ...options } = {})
   return { ...parsed, namedGraphs: [...names.values()] };
 }
 
+// An IRI of 128 random bits, from the host's cryptographic source.
+function randomMarker() {
+  const bytes = new Uint8Array(16);
+  globalThis.crypto.getRandomValues(bytes);
+  return `urn:eyemind:trig-graph:${[...bytes].map((b) => b.toString(16).padStart(2, '0')).join('')}`;
+}
+
 function parseRdfData(text, { format = 'turtle', base = null, scope = 'rdf', ...jsonld } = {}) {
   try {
     if (format === 'jelly') {
@@ -75,7 +82,10 @@ function parseRdfData(text, { format = 'turtle', base = null, scope = 'rdf', ...
     if (format === 'json-ld') return { quads: neutralToTerms(jsonLdToRdf(text, { ...jsonld, base }), scope), prefixes: {}, base };
     checkRdfSyntax(text, format);
     assertRdf12SurfaceSyntax(text, format);
-    const parser = new Parser(lex(text, { trig: format === 'trig' }));
+    // TriG graph blocks reach the parser as triples of a predicate no document
+    // can name: an IRI drawn at random for this one.
+    const graphMarker = format === 'trig' ? randomMarker() : null;
+    const parser = new Parser(lex(text, { trig: format === 'trig', graphMarker }));
     parser.verbatimIris = format === 'n-triples' || format === 'n-quads';
     if (base) parser.prefixes.setBase(base);
     const state = { scope, lists: 0, out: [] };
@@ -93,7 +103,7 @@ function parseRdfData(text, { format = 'turtle', base = null, scope = 'rdf', ...
     } else {
       const [, triples] = parser.parseDocument();
       for (const t of triples) {
-        if (format === 'trig' && t.p instanceof Iri && t.p.value === `${LOG_NS}nameOf` && t.o instanceof GraphTerm) {
+        if (format === 'trig' && t.p instanceof Iri && t.p.value === graphMarker && t.o instanceof GraphTerm) {
           const g = convert(t.s, 'graph', DEFAULT_GRAPH, state);
           if (!t.o.triples.length) namedGraphs.push(g);
           for (const inner of t.o.triples) quad(inner.s, inner.p, inner.o, g, state);

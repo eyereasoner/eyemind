@@ -1,6 +1,6 @@
 # RDF Messages and streaming
 
-*Updated 10 December 2026*
+*Updated 11 December 2026*
 
 ![Three envelopes on a conveyor carry sensor readings of 21, 29 and 22 degrees. A bell rings above the middle one only, and Mind says: each message on its own.](../assets/guides/rdf-messages/01-stream.svg)
 
@@ -41,7 +41,7 @@ one.
 
 By default the rules see the whole log replayed as ordered envelopes in the
 `eymsg:` vocabulary: the log lists its envelopes in order, and each envelope
-holds its payload as a quoted graph. A rule can compare messages, count them or follow them in
+links its payload, a named graph. A rule can compare messages, count them or follow them in
 order, and the run has a proof that Checker verifies like any other. The
 [alerts example](https://eyereasoner.github.io/eyemind/examples/deck/message-alerts-n3)'s
 N3 rule reads the observation inside its envelope, so the alert stays with
@@ -50,7 +50,7 @@ its message:
 ```text
 {
   ?envelope eymsg:payloadGraph ?payload .
-  ?payload log:nameOf ?data .
+  ?payload graph:content ?data .
   ?data log:includes { ?reading :sensor ?sensor ; :temperature ?temperature } .
   ?temperature math:greaterThan 25 .
 } => {
@@ -65,16 +65,16 @@ example, windows of three messages track when facts arrive and expire.
 
 ## Every rule language
 
-N3 rules, and Logic Script programs written by hand, read the replay above,
-with its quoted payload graphs. The other rule languages read RDF datasets,
-so for them the same replay is a dataset: the envelope triples stay in the default graph, and each
-non-empty payload is a named graph whose name is the payload IRI that
-`eymsg:payloadGraph` links. `eymsg:orderedEnvelopes` is an RDF collection.
+Every rule language reads the same replay, a dataset: the envelope triples
+are in the default graph, and each non-empty payload is a named graph whose
+name is the payload IRI that `eymsg:payloadGraph` links.
+`eymsg:orderedEnvelopes` is an RDF collection. Notation3 reads a named graph
+as it reads every named graph of TriG data, the name `graph:content` its
+graph, as in the rule above.
 JSON-LD Rules match a payload with a `graph` node, SPARQL queries and
-updates with `GRAPH ?payload`, Prolog with the fourth place of `rdf/4`, and
-Logical English with a three-place RDF binding. A SPARQL RL rule set reads
-one graph, so in its replay each payload links its triples instead, as
-triple terms: `?payload eymsg:payloadTriple <<( ?s ?p ?o )>>`.
+updates with `GRAPH ?payload`, SPARQL RL rules with a `GRAPH ?payload` block
+that eyemind adds to the language, Prolog and Logic Script programs with the
+fourth place of `rdf/4`, and Logical English with a three-place RDF binding.
 
 ```text
 SELECT ?n ?s ?o WHERE {
@@ -85,7 +85,7 @@ SELECT ?n ?s ?o WHERE {
 
 Every one of these runs has a checked proof, as the N3 replay has; a SPARQL
 Update writes its dataset. A dataset cannot nest graphs, so a message with
-named graphs of its own replays only for N3 and Logic Script programs; stream it
+named graphs of its own replays only for N3, whose graphs nest; stream it
 otherwise. The RDF logic profiles and ODRL reason over one graph and read a
 log only with `--stream-messages`.
 [One message log, every rule language](message-languages.md) ·
@@ -100,9 +100,9 @@ carries over from one message to the next: the cooler third reading does not
 inherit the alarm of the second. eyemind reads files, standard input and
 HTTP(S) incrementally, so a message is answered as soon as it is complete,
 however long the stream runs. Streamed messages have no proofs. Every input
-language streams: N3 and Logic Script programs read each message in the replay
-vocabulary, and the others read its triples as data, so a SPARQL query
-answers and a SPARQL Update writes a dataset once per message.
+language streams, and every one reads a message as its own triples, with no
+envelope, so the rules match the triples directly: a SPARQL query answers and
+a SPARQL Update writes a dataset once per message.
 
 ```sh
 eyemind --stream-messages alerts.n3 readings.nt                     # one answer per message
@@ -111,7 +111,7 @@ tail -f readings.nt | eyemind --stream-messages alerts.n3 -         # or from st
 ```
 
 The playground runs the same: choose an output of independent RDF Messages.
-[Try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=message-alerts-n3)
+[Try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=badge-requests-en-le)
 
 ## A background, closed once
 

@@ -323,13 +323,16 @@ function assertValidStringLiteralValue(s, offset = null) {
 
 // eyemind: RDF/TriG syntax is normalized to the parser's N3 representation:
 //   - RDF 1.2 triple terms <<( s p o )>> become singleton graph terms { s p o }.
-//   - TriG named graph blocks g { ... } become g log:nameOf { ... } .
+//   - TriG named graph blocks g { ... } become g <marker> { ... } .
 //   - A top-level default graph block { ... } is unwrapped into ordinary triples.
 // This keeps all downstream parsing/reasoning N3-only.
-const LOG_NAME_OF_IRI = '<http://www.w3.org/2000/10/swap/log#nameOf>';
+// eyemind: the marker, the predicate of a rewritten graph block, is an IRI
+// the caller draws at random for each document, so that no triple the
+// document states, such as :g log:nameOf <<( :s :p :o )>>, whose triple term
+// is a graph term too, is read as a named graph.
 const RDF_REIFIES_IRI = '<http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies>';
 
-function normalizeRdfCompatibility(inputText, { trig = false } = {}) {
+function normalizeRdfCompatibility(inputText, { trig = false, graphMarker = null } = {}) {
   let text = String(inputText ?? '');
 
   // eyemind: ordinary N3 input does not need RDF/TriG
@@ -843,7 +846,7 @@ function normalizeRdfCompatibility(inputText, { trig = false } = {}) {
           if (s[afterTerm] === '{') {
             const block = readBalancedBlock(s, afterTerm);
             const afterBlock = skipWsAndComments(s, block.end);
-            out += `${term.text} ${LOG_NAME_OF_IRI} ${block.text} .`;
+            out += `${term.text} <${graphMarker}> ${block.text} .`;
             i = afterBlock < s.length && s[afterBlock] === '.' ? afterBlock + 1 : block.end;
             statementStart = true;
             continue;
@@ -947,7 +950,7 @@ function isNumericLikeIdentifier(word) {
 }
 
 function lex(inputText, opts = {}) {
-  inputText = normalizeRdfCompatibility(inputText, { trig: !!opts.trig });
+  inputText = normalizeRdfCompatibility(inputText, { trig: !!opts.trig, graphMarker: opts.graphMarker ?? null });
   // Avoid copying large ASCII/BMP inputs into an Array.  Array.from() is
   // only needed when the text contains surrogate pairs and we want the old
   // code-point iteration behavior for non-BMP characters.

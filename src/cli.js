@@ -2,7 +2,7 @@
 import { COMPILED_LIMITS, run, unusedClauses } from './engine.js';
 import { OUTPUT_FORMATS, RDF_PROFILES, defaultFormat, inputKind, isLog, loadInputs, loadMessageReasoner, rdfMessageFormat, scopeOf, writeConclusions, writeUpdateDataset } from './formats.js';
 import { explainLe } from './le-explain.js';
-import { replayMessages, RdfMessageReader, writeRdfMessages } from './messages.js';
+import { RdfMessageReader, writeRdfMessages } from './messages.js';
 import { checkProof, checkReport, publicReport } from './proof.js';
 import { parseRdf, rdfFormat, writeRdf } from './rdf.js';
 import { programText } from './specialize.js';
@@ -241,13 +241,13 @@ export function main(argv, io) {
       const request = {
         files, base,
         scope: (name, index = files.indexOf(name)) => scopeOf(files.map((f) => ['', f]), name, index),
-        run: (inputs, name, replay, message) => profiles.length ? infer(inputs, message) : main([...args, ...inputs.map(([path]) => path), name], {
+        run: (inputs, name, message) => profiles.length ? infer(inputs, message) : main([...args, ...inputs.map(([path]) => path), name], {
           ...io,
           // Each result is serialized separately; keep its blank labels
           // distinct without retaining nodes from previous messages.
           blankNodePrefix: `m${++messageNumber}_`,
-          // LE and ODRL read the message's own quads.
-          messageInputs: new Map([[name === '-' ? '<stdin>' : name, { ...replay, messages: [message] }]]),
+          // Every rule language reads the message's own quads, with no envelope.
+          messageInputs: new Map([[name === '-' ? '<stdin>' : name, { quads: message.quads, prefixes: message.prefixes, messages: [message] }]]),
           messageIndex: message.index,
           readFile: (path) => path === name ? '' : inputs.find(([p]) => p === path)?.[1] ?? io.readFile(path),
           stdin: () => name === '-' ? '' : io.stdin(),
@@ -264,7 +264,7 @@ export function main(argv, io) {
         let code = 0;
         const scope = request.scope(name, index);
         const reader = new RdfMessageReader({ format: rdfMessageFormat(name), base: base ?? io.fileIri?.(name), scope, onMessage: (message) => {
-          code = request.run(inputs, name, replayMessages([message], { scope }), message);
+          code = request.run(inputs, name, message);
           return code === 0;
         } });
         reader.write(text);

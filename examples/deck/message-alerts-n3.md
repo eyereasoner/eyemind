@@ -29,17 +29,18 @@ rule to one observation cannot pick up another observation's reading.
 ```n3
 # A sensor reports temperatures of 21, 29 and 22 degrees in separate messages.
 # Only the middle observation exceeds the threshold and produces an alert.
-# Run normally to inspect the whole log, or with --stream-messages to process
-# each envelope independently; no alarm or reading is carried to the next run.
+# The rule reads the whole log replayed, each payload a named graph of its
+# envelope; --stream-messages gives a run only one message's own triples.
 # See https://w3c-cg.github.io/rsp/spec/messages
 @prefix : <https://example.org/alerts#> .
 @prefix eymsg: <https://eyereasoner.github.io/eyemind/vocab/message#> .
+@prefix graph: <https://eyereasoner.github.io/eyemind/graph#> .
 @prefix log: <http://www.w3.org/2000/10/swap/log#> .
 @prefix math: <http://www.w3.org/2000/10/swap/math#> .
 
 {
   ?envelope eymsg:payloadGraph ?payload .
-  ?payload log:nameOf ?data .
+  ?payload graph:content ?data .
   ?data log:includes { ?reading :sensor ?sensor ; :temperature ?temperature } .
   ?temperature math:greaterThan 25 .
 } => {
@@ -92,7 +93,7 @@ rdf(iri('urn:eyemind:message-log:message-alerts-n3.nt#message2'), iri('https://e
 
 ## Why these conclusions follow
 
-The N-Triples log keeps every observation in its own message and blank-node scope. The rule reads one payload formula and compares its temperature with 25. Whole-log replay produces the same alert as processing these messages independently.
+The N-Triples log keeps every observation in its own message and blank-node scope. The rule reads one payload graph and compares its temperature with 25. The payload is a named graph, which Notation3 reads as `graph:content` a formula, as it reads every named graph of TriG data.
 
 The replay vocabulary describes the stream; its envelope links do not assert
 the payload triples in the outer graph. Rules can inspect and deliberately
@@ -129,13 +130,15 @@ node bin/eyemind.js --proof examples/message-alerts-n3.n3 examples/data/message-
 node bin/eyemind.js --check-proof examples/proof/message-alerts-n3.js examples/message-alerts-n3.n3 examples/data/message-alerts-n3.nt
 ```
 
-Process each message independently:
+With `--stream-messages` every rule language reads each message as its own
+triples, with no envelope, so this rule, which reads envelopes, concludes
+nothing there. A streaming rule matches the reading directly:
 
-```sh
-node bin/eyemind.js --stream-messages examples/message-alerts-n3.n3 examples/data/message-alerts-n3.nt
+```n3
+{ ?reading :sensor ?sensor ; :temperature ?temperature . ?temperature math:greaterThan 25 }
+  => { ?reading :alert :overheat } .
 ```
 
-This example produces the same displayed output in streaming mode. Each run
-sees one envelope, and derived facts are discarded before the next message.
+Each run sees one message, and derived facts are discarded before the next.
 Node reads files, stdin and HTTP(S) incrementally; the playground processes
 its loaded text with the same message boundaries.

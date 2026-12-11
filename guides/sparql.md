@@ -1,6 +1,6 @@
 # SPARQL queries, Update and RL
 
-*Updated 9 December 2026*
+*Updated 11 December 2026*
 
 ![Quill holds a SELECT query card asking who knows Rust. Mind hands back a table with two rows, ada on the platform team and linus on the tools team, and says: two rows, with a checked proof.](../assets/guides/sparql/01-select.svg)
 
@@ -157,6 +157,11 @@ floats are binary64. `WHERE DATA` and `NOT DATA` match only the supplied
 base graph. eyemind also accepts `GROUND` in those positions for W3C test
 suite compatibility. `NOW()` and `UUID()` use a clock and seed captured at
 compilation, which a saved proof retains.
+
+The base graph is the default graph of the data. As an extension of the
+language, a `GRAPH ?g { ... }` or `GRAPH <g> { ... }` block of triple patterns
+matches a named graph of TriG or N-Quads data, or the payload of a replayed
+[RDF Message](rdf-messages.md); rules conclude only into the inference graph.
 
 ```sh
 eyemind -c rules.srl facts.ttl                           # the inference graph, with a checked proof

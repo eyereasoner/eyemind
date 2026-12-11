@@ -22,12 +22,12 @@ message's sensor with another's temperature.
 
 ## What we tell eyemind
 
-A SPARQL RL rule set reads one graph, so the replayed log, without
-`--stream-messages`, is one graph: each message's envelope, in eyemind's
-`eymsg:` vocabulary, links its payload, and the payload links each of its
-triples as an RDF 1.2 triple term with `eymsg:payloadTriple`. The rule
-matches the sensor and the temperature as two triple terms of the same
-payload, joined by the reading's blank node, and a `FILTER` keeps
+The replayed log, without `--stream-messages`, is a dataset, as it is for
+every rule language: each message's envelope, in eyemind's `eymsg:`
+vocabulary, sits in the default graph and links its payload, and the payload
+is a named graph. A SPARQL RL rule set reads one graph, so eyemind adds a
+`GRAPH` block to it, as SPARQL queries have: the rule matches the sensor and
+the temperature inside the same payload graph, and a `FILTER` keeps
 temperatures above 25.
 [Notation3 version](https://eyereasoner.github.io/eyemind/examples/deck/message-alerts-n3) ·
 [RDF Messages and streaming](https://eyereasoner.github.io/eyemind/guides/rdf-messages)

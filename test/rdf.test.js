@@ -64,6 +64,15 @@ export const tests = {
     assert.equal(quads.filter((q) => q[1] === "iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#reifies')").length, 2);
   },
 
+  'a TriG triple whose object is a triple term is no named graph, whatever its predicate'() {
+    const quads = terms('VERSION "1.2"\nPREFIX : <http://e/>\nPREFIX log: <http://www.w3.org/2000/10/swap/log#>\n' +
+      ':g log:nameOf <<( :s :p :o )>> .\n:h { :a :b :c }', 'trig');
+    assert.deepEqual(quads, [
+      ["iri('http://e/g')", "iri('http://www.w3.org/2000/10/swap/log#nameOf')", "triple(iri('http://e/s'), iri('http://e/p'), iri('http://e/o'))", DEFAULT_GRAPH],
+      ["iri('http://e/a')", "iri('http://e/b')", "iri('http://e/c')", "iri('http://e/h')"],
+    ]);
+  },
+
   'relative IRIs may start with = or -, which are not N3 operators in Turtle'() {
     assert.deepEqual(terms('BASE <http://e/>\n<=a> <-b> <=c> .')[0].slice(0, 3), ["iri('http://e/=a')", "iri('http://e/-b')", "iri('http://e/=c')"]);
   },

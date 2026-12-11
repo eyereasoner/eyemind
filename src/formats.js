@@ -169,14 +169,14 @@ function load(inputs, io, { base = null, messageInputs = null, srlContext = null
     });
   // An RDF input as a dataset: a streamed message is its own quads, and a
   // whole RDF Message Log replays as its envelopes in the default graph and a
-  // named graph per payload. N3 and Logic Script read the N3 replay instead.
-  // A SPARQL RL rule set reads one graph, so its replay links each payload
-  // triple from its payload instead.
-  const dataset = (text, name, k, preserveNamedGraphs = false, view = true) => {
+  // named graph per payload, in every rule language. Notation3 reads the
+  // same named graphs as every TriG named graph, each payload IRI
+  // graph:content its graph.
+  const dataset = (text, name, k, preserveNamedGraphs = false) => {
     const parsed = rdf(text, name, k, preserveNamedGraphs);
+    if (messageInputs?.has(name)) return { ...parsed, namedGraphs: [] };
     if (!parsed.triples) return parsed;
-    if (!messageInputs?.has(name)) return { ...replayMessages(parsed.messages, { scope: scopeOf(inputs, name, k), dataset: view }), messages: parsed.messages };
-    return { ...parsed, quads: parsed.messages.flatMap((m) => m.quads), namedGraphs: [] };
+    return { ...replayMessages(parsed.messages, { scope: scopeOf(inputs, name, k), dataset: true }), messages: parsed.messages };
   };
   // The quads of the data inputs; ODRL decides one snapshot of one graph, so
   // it reads a log only one message at a time.
@@ -337,7 +337,7 @@ function load(inputs, io, { base = null, messageInputs = null, srlContext = null
     const [text, name] = inputs[kinds.indexOf('srl')];
     const data = inputs.flatMap(([t, n], k) => {
       if (kinds[k] !== 'rdf') return [];
-      return dataset(t, n, k, false, 'graph').quads;
+      return dataset(t, n, k).quads;
     });
     const compiled = compileSrl(text, { base: baseOf(name), filename: name, resolve: importResolver(io), data, context: srlContext });
     for (const warning of compiled.warnings) io?.stderr?.(`eyemind: warning: ${warning}\n`);
@@ -352,11 +352,12 @@ function load(inputs, io, { base = null, messageInputs = null, srlContext = null
     return { kind: 'n3', program: compiled.nativeProgram ?? loadSources([[compiled.program, inputs[kinds.indexOf('n3')][1]]], io),
       get text() { return compiled.program; }, prefixes: compiled.doc.prefixes, compiled };
   }
-  // RDF data joins a program as rdf/4 facts, read without running anything.
+  // RDF data joins a program as rdf/4 facts, read without running anything;
+  // a replayed log as the dataset the other rule languages read.
   const prefixes = {};
   const sources = inputs.map(([t, n], k) => {
     if (kinds[k] !== 'rdf') return [t, n];
-    const parsed = rdf(t, n, k);
+    const parsed = dataset(t, n, k);
     Object.assign(prefixes, parsed.prefixes);
     return [`facts_from({ text: ${JSON.stringify(rdfDocument(parsed.quads))} })\n`, n];
   });
