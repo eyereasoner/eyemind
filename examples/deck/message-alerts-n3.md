@@ -29,19 +29,16 @@ rule to one observation cannot pick up another observation's reading.
 ```n3
 # A sensor reports temperatures of 21, 29 and 22 degrees in separate messages.
 # Only the middle observation exceeds the threshold and produces an alert.
-# The rule reads the whole log replayed, each payload a named graph of its
-# envelope; --stream-messages gives a run only one message's own triples.
+# The rule reads the whole log replayed, each payload the triple terms of its
+# triples; --stream-messages gives a run only one message's own triples.
 # See https://w3c-cg.github.io/rsp/spec/messages
 @prefix : <https://example.org/alerts#> .
 @prefix eymsg: <https://eyereasoner.github.io/eyemind/vocab/message#> .
-@prefix graph: <https://eyereasoner.github.io/eyemind/graph#> .
-@prefix log: <http://www.w3.org/2000/10/swap/log#> .
 @prefix math: <http://www.w3.org/2000/10/swap/math#> .
 
 {
-  ?envelope eymsg:payloadGraph ?payload .
-  ?payload graph:content ?data .
-  ?data log:includes { ?reading :sensor ?sensor ; :temperature ?temperature } .
+    ?envelope eymsg:payload ?payload .
+  ?payload eymsg:triple <<( ?reading :sensor ?sensor )>> , <<( ?reading :temperature ?temperature )>> .
   ?temperature math:greaterThan 25 .
 } => {
   ?envelope :alert :overheat ; :sensor ?sensor ; :temperature ?temperature .
@@ -93,7 +90,7 @@ rdf(iri('urn:eyemind:message-log:message-alerts-n3.nt#message2'), iri('https://e
 
 ## Why these conclusions follow
 
-The N-Triples log keeps every observation in its own message and blank-node scope. The rule reads one payload graph and compares its temperature with 25. The payload is a named graph, which Notation3 reads as `graph:content` a formula, as it reads every named graph of TriG data.
+The N-Triples log keeps every observation in its own message and blank-node scope. The rule reads two triple terms of one payload and compares its temperature with 25. The payload describes each triple of its message by an RDF 1.2 triple term, which states nothing by itself, the same replay that every rule language reads.
 
 The replay vocabulary describes the stream; its envelope links do not assert
 the payload triples in the outer graph. Rules can inspect and deliberately

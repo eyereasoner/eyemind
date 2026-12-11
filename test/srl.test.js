@@ -207,26 +207,9 @@ test('WHERE and NOT with DATA or GROUND read only the base graph', () => {
       [':s :p :t .', ':s :p 1 .']);
   }
 });
-test('GRAPH blocks read the named graphs of the data, which no rule writes', () => {
-  const data = [[`${P}:a :p :b .\n:g1 { :x :p :y . :y :p :z }\n:g2 { :x :p :w }`, 'd.trig']];
-  assert.deepEqual(derived('RULE { ?s :in ?g } WHERE { GRAPH ?g { ?s :p ?o } }', { data }), [':x :in :g1 .', ':y :in :g1 .', ':x :in :g2 .']);
-  // A block joins within its graph, a path stays in it, and the default graph is the base graph.
-  assert.deepEqual(derived('RULE { ?s :two ?o } WHERE { GRAPH :g1 { ?s :p/:p ?o } }', { data }), [':x :two :z .']);
-  assert.deepEqual(derived('RULE { ?s :plain ?o } WHERE { ?s :p ?o }', { data }), [':a :plain :b .']);
-  // NOT and GROUP may hold one; a conclusion never enters a named graph.
-  assert.deepEqual(derived('RULE { ?s :only1 1 } WHERE { GRAPH :g1 { ?s :p ?o } NOT { GRAPH :g2 { ?s :p ?any } } }', { data }), [':y :only1 1 .']);
-  assert.deepEqual(derived('RULE { ?g :size ?n } WHERE { GROUP BY ?g { GRAPH ?g { ?s :p ?o } } [ ?n := COUNT(*) ] }', { data }), [':g1 :size 2 .', ':g2 :size 1 .']);
-  assert.deepEqual(derived('RULE { ?s :p :new } WHERE { GRAPH :g2 { ?s :p ?o } } RULE { ?s :seen 1 } WHERE { GRAPH :g2 { ?s :p :new } }', { data }), [':x :p :new .']);
-  // A proof of a GRAPH match checks.
-  const loaded = loadInputs([[`${P}RULE { ?s :in ?g } WHERE { GRAPH ?g { ?s :p ?o } }`, 'r.srl'], data[0]]);
-  const result = run(loaded.program, { proof: true });
-  assert.ok(checkProof(loaded.program, result.proof).valid);
-  const forged = result.proof.replaceAll("iri('http://example/g2')", "iri('http://example/g3')");
-  assert.notEqual(forged, result.proof);
-  assert.ok(!checkProof(loaded.program, forged).valid);
-  assert.throws(() => parseRuleSet(`${P}RULE { ?s :q 1 } WHERE { GRAPH ?g { ?s :p ?o FILTER(?o > 1) } }`), /GRAPH holds triple patterns only; write FILTER after its block/);
-  assert.throws(() => parseRuleSet(`${P}RULE { ?s :q 1 } WHERE { GRAPH "g" { ?s :p ?o } }`), /GRAPH takes an IRI or a variable/);
-  assert.throws(() => readRuleSet(`${P}RULE { ?s :q 1 } WHERE { ?g :p ?o NOT { GRAPH ?g { ?s :p ?o } } }`), /unbound head variable \?s/);
+test('the base graph is one graph: no GRAPH pattern, and no named graph in the data', () => {
+  assert.throws(() => parseRuleSet(`${P}RULE { ?s :in ?g } WHERE { GRAPH ?g { ?s :p ?o } }`), /GRAPH/);
+  assert.throws(() => derived('RULE { ?s :q ?o } WHERE { ?s :p ?o }', { data: [[`${P}:g { :x :p :y }`, 'd.trig']] }), /the base graph is one graph/);
 });
 test('recursion runs to a fixpoint', () => {
   assert.equal(derived('DATA { :a :e :b . :b :e :c . :c :e :a } RULE { ?x :r ?y } WHERE { ?x :e ?y } RULE { ?x :r ?z } WHERE { ?x :r ?y . ?y :e ?z }').length, 12);

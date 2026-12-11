@@ -22,12 +22,12 @@ message's sensor with another's temperature.
 
 ## What we tell eyemind
 
-Replayed without `--stream-messages`, the log is the query's RDF dataset:
-each message's envelope, in eyemind's `eymsg:` vocabulary, is in the default
-graph, and each non-empty payload is a named graph whose name the envelope's
-`payloadGraph` links. The `CONSTRUCT` query binds that name and reads the
-observation with `GRAPH ?payload`, so the sensor and the temperature come
-from the same payload. A `FILTER` keeps temperatures above 25.
+Replayed without `--stream-messages`, the log is the query's RDF data: each
+message's envelope, in eyemind's `eymsg:` vocabulary, links its payload, and
+each non-empty payload describes each triple of its message by an RDF 1.2
+triple term. The `CONSTRUCT` query matches two triple terms of the same
+payload, so the sensor and the temperature come from one message. A `FILTER`
+keeps temperatures above 25.
 [Notation3 version](https://eyereasoner.github.io/eyemind/examples/deck/message-alerts-n3) ·
 [RDF Messages and streaming](https://eyereasoner.github.io/eyemind/guides/rdf-messages)
 

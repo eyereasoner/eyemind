@@ -158,10 +158,9 @@ base graph. eyemind also accepts `GROUND` in those positions for W3C test
 suite compatibility. `NOW()` and `UUID()` use a clock and seed captured at
 compilation, which a saved proof retains.
 
-The base graph is the default graph of the data. As an extension of the
-language, a `GRAPH ?g { ... }` or `GRAPH <g> { ... }` block of triple patterns
-matches a named graph of TriG or N-Quads data, or the payload of a replayed
-[RDF Message](rdf-messages.md); rules conclude only into the inference graph.
+The base graph is one graph, the data in Turtle or N-Triples; a replayed
+[RDF Message](rdf-messages.md) log is one graph too, its payloads described
+by triple terms that rules match with the standard patterns.
 
 ```sh
 eyemind -c rules.srl facts.ttl                           # the inference graph, with a checked proof

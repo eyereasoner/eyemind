@@ -396,8 +396,6 @@ class Parser {
         clauses.push(this.parseGroupClause());
       } else if (this.matchWord('BIND')) {
         throw this.error('BIND is not part of the SPARQL 1.2 RL grammar; use SET');
-      } else if (this.matchWord('GRAPH')) {
-        for (const clause of this.parseGraphClause()) clauses.push(clause);
       } else if (this.matchWord('NOT')) {
         const groundData = this.matchBaseGraph();
         this.expectValue('{');
@@ -413,30 +411,6 @@ class Parser {
         continue;
       }
       this.inBlock = false;
-      this.consumeOptionalDot();
-    }
-    this.inBlock = false;
-    return clauses;
-  }
-
-  // eyemind: GRAPH ?g { P } or GRAPH <g> { P } matches the triple patterns
-  // P in a named graph of the base dataset, such as the payload of a
-  // replayed RDF Message. It extends the SRL grammar, whose base is one
-  // graph; each pattern becomes a triple clause that carries its graph.
-  parseGraphClause() {
-    const graph = this.parseTerm();
-    if (graph.type !== 'iri' && graph.type !== 'var') throw this.error('GRAPH takes an IRI or a variable');
-    this.expectValue('{');
-    const clauses = [];
-    this.inBlock = false;
-    this.enterBlock();
-    while (!this.matchValue('}')) {
-      if (this.checkType('word') && ['FILTER', 'SET', 'BIND', 'NOT', 'GROUP', 'GRAPH'].includes(this.peek().value.toUpperCase())) {
-        throw this.error(`GRAPH holds triple patterns only; write ${this.peek().value.toUpperCase()} after its block`);
-      }
-      for (const triple of this.parseTripleStatement({ allowPath: true, context: 'body' })) {
-        clauses.push({ type: triple.p && triple.p.type === 'path' ? 'path' : 'triple', triple, graph });
-      }
       this.consumeOptionalDot();
     }
     this.inBlock = false;
@@ -481,8 +455,6 @@ class Parser {
         clauses.push(this.parseSetClause());
       } else if (this.matchWord('BIND')) {
         throw this.error(`BIND is not allowed inside ${context} blocks by the SRL grammar`);
-      } else if (this.matchWord('GRAPH')) {
-        for (const clause of this.parseGraphClause()) clauses.push(clause);
       } else if (this.matchWord('NOT')) {
         throw this.error(`NOT is not allowed inside ${context} blocks by the SRL grammar`);
       } else if (this.matchWord('GROUP')) {

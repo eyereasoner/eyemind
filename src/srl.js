@@ -15,8 +15,6 @@
 //   base data T                     rdf(T) and base(T), by facts_from
 //   RULE { H } WHERE { B }          implies(B, [rdf(H), inf(H)])
 //   RULE { H } WHERE DATA { B }     B matches base(T) instead of rdf(T)
-//   GRAPH G { P }                   P matches named(S, P, O, G), the named
-//                                   graphs of the base dataset (an extension)
 //   NOT { P }                       not(srl_not_N(Bound...)), with
 //                                   implied_by(srl_not_N(Bound...), P)
 //   FILTER(E), SET(?v := E)         goals that bind E's value
@@ -126,15 +124,14 @@ export function compileRuleSet(ruleSet, { data = [], source = '<input>', context
     '// Each RDF triple is rdf(Subject, Predicate, Object); base(S, P, O) is the',
     '// base graph and inf(S, P, O) the inference graph, the conclusions.',
   ];
-  // The default graph is the base graph; a named graph is read only by
-  // GRAPH patterns, and no rule concludes into it.
-  const facts = ([S, P, O, G]) => (G === DEFAULT_GRAPH
-    ? [new Struct('rdf', [S, P, O]), new Struct('base', [S, P, O])] : [new Struct('named', [S, P, O, G])]);
+  if (data.some((q) => q[3] !== DEFAULT_GRAPH)) throw new SrlError('the base graph is one graph; give the data as Turtle or N-Triples');
   if (data.length) {
     parts.push({
       // Through facts_from, as document text, so integers of any size are exact.
-      text: () => `facts_from({ text: ${JSON.stringify(data.flatMap((quad) => facts(quad).map((fact) => write(fact))).join('\n'))} })`,
-      sources: (line) => data.flatMap((quad) => facts(quad).map((fact) => new Source('fact', fact, [], line))),
+      text: () => `facts_from({ text: ${JSON.stringify(data.flatMap(([S, P, O]) =>
+        [write(new Struct('rdf', [S, P, O])), write(new Struct('base', [S, P, O]))]).join('\n'))} })`,
+      sources: (line) => data.flatMap(([S, P, O]) =>
+        [new Source('fact', new Struct('rdf', [S, P, O]), [], line), new Source('fact', new Struct('base', [S, P, O]), [], line)]),
     });
   }
   const terms = new Terms('srl');
@@ -353,7 +350,7 @@ export class RuleCompiler {
   // rule.
   plain(terms) {
     const { rule } = this;
-    if (rule.head.length === 0 || !rule.body.every((c) => c.type === 'triple' && !c.graph)) return null;
+    if (rule.head.length === 0 || !rule.body.every((c) => c.type === 'triple')) return null;
     const predicates = new Set(rule.body.filter((c) => c.triple.p.type === 'var').map((c) => c.triple.p.value));
     if (rule.head.some((t) => (t.p.type === 'var' && !predicates.has(t.p.value)) || hasBlank(t))) return null;
     const scope = new Scope(this, null, rule.groundData ? 'base' : 'rdf');
@@ -402,10 +399,10 @@ export class RuleCompiler {
     for (const clause of clauses) {
       switch (clause.type) {
         case 'triple':
-          goals.push(scope.pattern(clause.triple.s, clause.triple.p, clause.triple.o, clause.graph));
+          goals.push(scope.pattern(clause.triple.s, clause.triple.p, clause.triple.o));
           break;
         case 'path':
-          goals.push(...scope.path(clause.triple.s, clause.triple.p, clause.triple.o, clause.graph));
+          goals.push(...scope.path(clause.triple.s, clause.triple.p, clause.triple.o));
           break;
         case 'filter': {
           const { goals: g, value } = this.expression(clause.expr, scope);
@@ -746,22 +743,20 @@ class Scope {
     return this.compiler.terms.term(t);
   }
 
-  // A pattern of a GRAPH block matches the named graph its graph term names.
-  pattern(s, p, o, graph = null) {
-    if (graph) return `named(${this.term(s)}, ${this.term(p)}, ${this.term(o)}, ${this.term(graph)})`;
+  pattern(s, p, o) {
     return `${this.graph}(${this.term(s)}, ${this.term(p)}, ${this.term(o)})`;
   }
 
   // A property path of sequences and inverses as triple patterns.
-  path(s, path, o, graph = null) {
-    if (path.type !== 'path') return [this.pattern(s, path, o, graph)];
-    if (path.kind === 'inverse') return this.path(o, path.path, s, graph);
+  path(s, path, o) {
+    if (path.type !== 'path') return [this.pattern(s, path, o)];
+    if (path.kind === 'inverse') return this.path(o, path.path, s);
     if (path.kind === 'sequence') {
       const goals = [];
       let from = s;
       path.parts.forEach((part, k) => {
         const to = k === path.parts.length - 1 ? o : { type: 'var', value: `__path${this.compiler.helperCount++}` };
-        goals.push(...this.path(from, part, to, graph));
+        goals.push(...this.path(from, part, to));
         from = to;
       });
       return goals;
@@ -792,7 +787,7 @@ function collectClauseVars(clauses, out) {
     else if (e.type === 'term') term(e.value);
   };
   for (const c of clauses) {
-    if (c.type === 'triple' || c.type === 'path') [c.triple.s, c.triple.p, c.triple.o, c.graph].forEach(term);
+    if (c.type === 'triple' || c.type === 'path') [c.triple.s, c.triple.p, c.triple.o].forEach(term);
     else if (c.type === 'filter') expr(c.expr);
     else if (c.type === 'set') { out.add(c.variable); expr(c.expr); }
   }

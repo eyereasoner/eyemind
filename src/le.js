@@ -26,6 +26,8 @@ import { write } from './writer.js';
 
 const st = (name, ...args) => new Struct(name, args);
 const XSD = 'http://www.w3.org/2001/XMLSchema#';
+// The triple terms of a replayed RDF Message payload.
+const PAYLOAD_TRIPLE = 'https://eyereasoner.github.io/eyemind/vocab/message#triple';
 const BOOLEAN_DATATYPE = `${XSD}boolean`;
 const BOOLEAN_WORDS = { le: ['false', 'true'], nl: ['nee', 'ja'] };
 const BOOLEAN_VALUES = BOOLEAN_WORDS.le.map((word) => literalOf(word, BOOLEAN_DATATYPE));
@@ -103,6 +105,7 @@ implied_by(struct('le:consistent', S, U, V), [once(struct('le:violation', S, U, 
 implied_by(struct('le:member', X, [_, ...T]), struct('le:member', X, T))`,
   member: `implied_by(member(X, L), struct('le:member', X, L))`,
   'le:graph_contains': `implied_by(struct('le:graph_contains', graph(T), S, P, O), [is_nonvar(T), struct('le:member', rdf(X, P, Y), T), struct('le:graph_value', X, S), struct('le:graph_value', Y, O)])
+implied_by(struct('le:graph_contains', G, S, P, O), [is_nonvar(G), struct('le:payload_triple', G, X, P, Y), struct('le:graph_value', X, S), struct('le:graph_value', Y, O)])
 implied_by(struct('le:graph_value', T, V), struct('le:graph_literal', T, V))
 implied_by(struct('le:graph_value', T, T), not(struct('le:graph_literal', T, _)))`,
   // Days since 1970-01-01 in the proleptic Gregorian calendar, and back.
@@ -2249,6 +2252,12 @@ function compile(inputs, io, { data = [], source = 'RDF data', tabling = false }
   // The sentences of the data, in every scenario when there are any.
   const stated = new Set(), quoted = new Map(), inspectGraphs = helpers.has('le:graph_contains');
   for (const [s, p, o, graph = DEFAULT_GRAPH] of data) {
+    // A replayed RDF Message payload contains the triples its triple terms describe.
+    if (inspectGraphs && p instanceof Struct && p.name === 'iri' && p.args[0] === PAYLOAD_TRIPLE && o instanceof Struct && o.name === 'triple') {
+      const head = st('le:payload_triple', s, ...o.args), key = javascript(head);
+      graphLiterals(o, quoted);
+      if (!stated.has(key)) { stated.add(key); emit('fact', head, [], null, source); }
+    }
     const bindings = p instanceof Struct && p.name === 'iri' ? properties.get(p.args[0]) : undefined;
     if (!bindings) continue;
     const args = [rdfValue(s), rdfValue(o)];

@@ -322,7 +322,7 @@ function sequentialWellFormednessDiagnostics(clauses, ruleNameValue, prefixes = 
     for (const clause of items) {
       if (clause.type === 'triple' || clause.type === 'path') {
         const names = new Set();
-        collectClauseVars(clause, names);
+        collectTripleVars(clause.triple, names);
         for (const name of names) {
           if (inUse.has(name)) error('variable-already-in-use', `pattern reuses ?${name}, which is already in use${scopeLabel}`);
           bound.add(name);
@@ -396,9 +396,6 @@ function sequentialWellFormednessDiagnostics(clauses, ruleNameValue, prefixes = 
 function bodyTriplePatterns(clauses, wantNegative, inNegativeContext = false) {
   const out = [];
   for (const clause of clauses) {
-    // A GRAPH pattern reads a named graph of the base dataset, which no rule
-    // head writes, so it depends on no rule.
-    if (clause.graph) continue;
     if ((clause.type === 'triple' || clause.type === 'path') && wantNegative === inNegativeContext) {
       if (clause.type === 'path') out.push(...pathTriplePatterns(clause.triple));
       else out.push(clause.triple);
@@ -514,7 +511,7 @@ function assignmentConstantTerms(clauses) {
   const bound = new Set();
   for (const clause of clauses) {
     if (clause.type === 'triple' || clause.type === 'path') {
-      collectClauseVars(clause, bound);
+      collectTripleVars(clause.triple, bound);
       continue;
     }
     if (clause.type === 'filter') continue;
@@ -588,7 +585,7 @@ function ruleHeadHasBlankNode(rule) {
 function boundVariables(clauses, initialBound = new Set()) {
   const vars = new Set(initialBound);
   for (const clause of clauses) {
-    if (clause.type === 'triple' || clause.type === 'path') collectClauseVars(clause, vars);
+    if (clause.type === 'triple' || clause.type === 'path') collectTripleVars(clause.triple, vars);
     if ((clause.type === 'set' || clause.type === 'bind')) vars.add(clause.variable);
     if (clause.type === 'group') {
       for (const key of clause.keys) vars.add(key);
@@ -600,12 +597,6 @@ function boundVariables(clauses, initialBound = new Set()) {
 
 function collectTripleVars(triple, vars) {
   for (const term of [triple.s, triple.p, triple.o]) collectTermVars(term, vars);
-}
-
-// A triple pattern's variables, with its graph's in a GRAPH block.
-function collectClauseVars(clause, vars) {
-  collectTripleVars(clause.triple, vars);
-  if (clause.graph) collectTermVars(clause.graph, vars);
 }
 
 function collectTermVars(term, vars) {

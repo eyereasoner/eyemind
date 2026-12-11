@@ -158,9 +158,9 @@ goals, and keep error messages specific and user-facing text direct.
   JSON-LD Rules examples keep their RDF facts in `examples/data/NAME-jrl.jsonld`, or state purely
   logical facts in the program; most port an example of another input language, and together they
   cover the kinds of rule pattern of `JRL-SPEC.md`.
-  RDF Message examples keep their logs in `examples/data/`; a replayed payload
-  is a named graph in every rule language: N3 reads it as every TriG named graph, a
-  `graph:content` formula, and SRL with an eyemind `GRAPH` block. Replay has proofs and check reports;
+  RDF Message examples keep their logs in `examples/data/`; a replayed log is one graph in every
+  rule language, each payload an `eymsg:triple` triple term per triple of its message, and each named
+  graph of a message an `eymsg:namedGraph` node of its payload. Replay has proofs and check reports;
   `--stream-messages` runs each message independently, every language reading its own triples with no envelope. A manifest entry with
   `stream_messages` runs that way and saves only its output; its files
   `NAME-shacl-in.ttl` and `NAME-shacl-out.ttl` are given with `--shacl-in`

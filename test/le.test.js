@@ -920,7 +920,7 @@ ex:f ex:consent "yes"^^xsd:boolean .`;
     assert.match(run('the RDF properties are:\n    *a thing* connects *a left* with *a right* for *a purpose* is ex:connects.'), /two places, or three places with the graph name last/);
     assert.match(run('the RDF properties are:\n    *a thing* has *a value* is somewhere.'), /not an IRI/);
     assert.match(run(''), /RDF data joins a Logical English run through "the RDF properties are:"/);
-    // A whole log replays as a dataset, its payloads named graphs.
+    // A whole log replays, its payloads described by triple terms.
     assert.doesNotThrow(() => loadInputs([[`the prefixes are:\n    ex is https://example.org/.\n\n${templates}the RDF properties are:\n    *a thing* has *a value* is ex:has.`, 'x.le'],
       ['VERSION "1.2-messages"\n<https://example.org/a> <https://example.org/has> 1 .\n', 'x.ttl']]));
     // Without declared prefixes, LE2's words around a colon keep their meaning.

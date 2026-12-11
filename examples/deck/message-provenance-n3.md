@@ -34,14 +34,11 @@ reporter to its readings.
 # See https://w3c-cg.github.io/rsp/spec/messages
 @prefix : <https://example.org/provenance#> .
 @prefix eymsg: <https://eyereasoner.github.io/eyemind/vocab/message#> .
-@prefix graph: <https://eyereasoner.github.io/eyemind/graph#> .
-@prefix log: <http://www.w3.org/2000/10/swap/log#> .
 
 {
-  ?envelope eymsg:payloadGraph ?payload .
-  ?payload graph:content ?data .
-  ?data log:includes { :dataset :reportedBy ?station . ?graph graph:content ?contents } .
-  ?contents log:includes { ?reading :temperature ?temperature } .
+  ?envelope eymsg:payload ?payload .
+  ?payload eymsg:triple <<( :dataset :reportedBy ?station )>> ; eymsg:namedGraph ?named .
+  ?named eymsg:graphName ?graph ; eymsg:triple <<( ?reading :temperature ?temperature )>> .
 } => {
   ?envelope :reportedBy ?station ; :graph ?graph ; :temperature ?temperature .
 } .
@@ -99,7 +96,7 @@ rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message2'), iri('htt
 
 ## Why these conclusions follow
 
-The payload is a named graph, which Notation3 reads as `graph:content` a formula; it contains its message’s default graph plus a `graph:content` formula for the message’s own named graph. The first log:includes joins a station with that inner formula; the second reads the temperature inside it. Both operations stay within the same envelope.
+The payload describes each triple of its message’s default graph by an RDF 1.2 triple term, and the message’s own named graph is an `eymsg:namedGraph` node of the payload, with its `eymsg:graphName` and the triple terms of its triples. The rule joins the station of the payload with the temperature of its named graph node, so both stay within the same envelope. A triple term states nothing, so neither station nor reading holds in the replay itself.
 
 The replay vocabulary describes the stream; its envelope links do not assert
 the payload triples in the outer graph. Rules can inspect and deliberately

@@ -22,11 +22,9 @@ const A = '<http://example.org/a> <http://example.org/value> 1 .\n';
 const NT = '<http://example.org/a> <http://example.org/value> "1" .\n';
 const RULES = `@prefix : <http://example.org/>.
   @prefix m: <${MESSAGE_NS}>.
-  { ?e m:payloadGraph ?p. ?p <https://eyereasoner.github.io/eyemind/graph#content> ?data. ?data log:includes { ?s :value ?v } }
-    => { ?e :value ?v }.
+  { ?e m:payload ?p. ?p m:triple <<( ?s :value ?v )>> } => { ?e :value ?v }.
   { ?e m:payloadKind m:empty } => { ?e :heartbeat true }.
-  { ?e m:payloadGraph ?p. ?p <https://eyereasoner.github.io/eyemind/graph#content> ?data.
-    ?data log:includes { ?s :first :yes; :second :yes } } => { :result :is :joined }.`;
+  { ?e m:payload ?p. ?p m:triple <<( ?s :first :yes )>>, <<( ?s :second :yes )>> } => { :result :is :joined }.`;
 // A streamed message is its own triples, in every rule language.
 const STREAM_RULES = `@prefix : <http://example.org/>.
   { ?s :value ?v } => { ?s :seen ?v }.
@@ -168,11 +166,9 @@ export const tests = {
     assert.ok(!checkProof(loaded.program, forged).valid);
   },
 
-  'replayed named graphs can be inspected without asserting their contents in the outer graph'() {
+  'a message\'s named graphs replay as nodes of its payload, their triples never asserted'() {
     const rules = `@prefix : <http://example.org/>. @prefix m: <${MESSAGE_NS}>.
-      { ?e m:payloadGraph ?p. ?p <https://eyereasoner.github.io/eyemind/graph#content> ?data.
-        ?data log:includes { :g <https://eyereasoner.github.io/eyemind/graph#content> ?graph }.
-        ?graph log:includes { ?s :value ?v } } => { ?e :nestedValue ?v }.
+      { ?e m:payload ?p. ?p m:namedGraph ?n. ?n m:graphName :g; m:triple <<( ?s :value ?v )>> } => { ?e :nestedValue ?v }.
       { ?s :value ?v } => { :result :is :leaked }.`;
     const loaded = loadInputs([[rules, 'rules.n3'], [V + P + ':g { :a :value 1 }\nMESSAGE\n:g { :a :value 2 }', 'data.trig']]);
     const result = run(loaded.program, { proof: true });
@@ -187,52 +183,61 @@ export const tests = {
     assert.equal(run(loaded.program).answers.length, 2);
   },
 
-  'a whole log replays as a dataset, each payload a named graph, with checked proofs'() {
+  'a whole log replays as the triple terms of each payload, in every rule language, with checked proofs'() {
     const log = [V + P + ':a :p :b .\nMESSAGE\nMESSAGE\n:b :p :c .\n', 'log.trig'];
     const m = `<${MESSAGE_NS}>`;
     const rq = `PREFIX : <http://example.org/> PREFIX m: ${m}
-      SELECT ?n ?s ?o WHERE { ?e m:offset ?n ; m:payloadGraph ?g . GRAPH ?g { ?s :p ?o } }`;
+      SELECT ?n ?s ?o WHERE { ?e m:offset ?n ; m:payload ?g . ?g m:triple <<( ?s :p ?o )>> }`;
     const jrl = JSON.stringify({ '@context': ['https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld', { ex: 'http://example.org/', m: MESSAGE_NS }],
       '@type': 'Program', statements: [{ '@type': 'Query',
-        if: [{ '@id': 'var:e', 'm:offset': { '@id': 'var:n' }, 'm:payloadGraph': { '@id': 'var:g' } }, { '@id': 'var:g', graph: { '@id': 'var:s', 'ex:p': { '@id': 'var:o' } } }],
+        if: { '@id': 'var:e', 'm:offset': { '@id': 'var:n' }, 'm:payload': { '@id': 'var:g' } },
+        and: [{ call: 'rdf', args: [{ '@id': 'var:g' }, { '@id': 'm:triple' }, { call: 'triple', args: [{ '@id': 'var:s' }, { '@id': 'ex:p' }, { '@id': 'var:o' }] }, 'default_graph'] }],
         then: { call: 'sent', args: [{ '@id': 'var:n' }, { '@id': 'var:s' }, { '@id': 'var:o' }] } }] });
     const pl = `sent(N, S, O) :- rdf(E, iri('${MESSAGE_NS}offset'), N, default_graph),
-      rdf(E, iri('${MESSAGE_NS}payloadGraph'), G, default_graph), rdf(S, iri('http://example.org/p'), O, G).\n?- sent(N, S, O).\n`;
+      rdf(E, iri('${MESSAGE_NS}payload'), G, default_graph),
+      rdf(G, iri('${MESSAGE_NS}triple'), triple(S, iri('http://example.org/p'), O), default_graph).\n?- sent(N, S, O).\n`;
     const le = `the prefixes are:\n    ex is http://example.org/.\n    m is ${MESSAGE_NS}.\n\nthe templates are:\n    *an envelope* has offset *a number*,\n` +
-      '    *an envelope* carries *a payload*,\n    *a thing* links to *a target* in *a payload*,\n    message *a number* says *a thing* links to *a target*.\n\n' +
-      'the RDF properties are:\n    *an envelope* has offset *a number* is m:offset.\n    *an envelope* carries *a payload* is m:payloadGraph.\n' +
-      '    *a thing* links to *a target* in *a payload* is ex:p.\n\nthe knowledge base messages includes:\n' +
-      'message a number N says a thing A links to a target B\nif an envelope E has offset N\nand E carries a payload P\nand A links to B in P.\n\n' +
+      '    *an envelope* carries *a payload*,\n    message *a number* says *a thing* links to *a target*.\n\n' +
+      'the RDF properties are:\n    *an envelope* has offset *a number* is m:offset.\n    *an envelope* carries *a payload* is m:payload.\n\n' +
+      'the knowledge base messages includes:\n' +
+      'message a number N says a thing A links to a target B\nif an envelope E has offset N\nand E carries a payload P\nand P contains the triple (A, ex:p, B).\n\n' +
       'scenario s is:\n\nquery q is:\nmessage which number says which thing links to which target.\n';
     for (const rules of [[rq, 'q.rq'], [jrl, 'q.jrl'], [pl, 'q.pl'], [le, 'q.le']]) {
       const loaded = loadInputs([rules, log]);
       const result = run(loaded.program, { proof: true });
       const text = result.answers.join('\n');
-      // The empty second message has no payload graph; the third is offset 3.
+      // The empty second message has no payload; the third is offset 3.
       const row = (n, s, o) => `${n}, iri('http://example.org/${s}'), iri('http://example.org/${o}')`;
       assert.ok(text.includes(row(1, 'a', 'b')) && text.includes(row(3, 'b', 'c')), `${rules[1]}: ${text}`);
       assert.doesNotMatch(text, /\b2, iri/, rules[1]);
       assert.ok(checkProof(loaded.program, result.proof).valid, rules[1]);
     }
-    // SPARQL RL and Logic Script read the same named graphs: a GRAPH block
-    // and the fourth place of rdf/4.
+    // SPARQL RL and Logic Script read the same triple terms, with standard
+    // patterns and with triple/3.
     const srl = [`PREFIX : <http://example.org/> PREFIX m: ${m}
-      RULE { ?o :q ?s . ?o :in ?n } WHERE { ?e m:offset ?n ; m:payloadGraph ?g . GRAPH ?g { ?s :p ?o } }`, 'q.srl'];
+      RULE { ?o :q ?s . ?o :in ?n } WHERE { ?e m:offset ?n ; m:payload ?g . ?g m:triple <<( ?s :p ?o )>> }`, 'q.srl'];
     const ls = ['implies([rdf(E, iri(\'https://eyereasoner.github.io/eyemind/vocab/message#offset\'), N, default_graph), ' +
-      'rdf(E, iri(\'https://eyereasoner.github.io/eyemind/vocab/message#payloadGraph\'), G, default_graph), ' +
-      'rdf(S, iri(\'http://example.org/p\'), O, G)], seen(O, N))\nquery(seen(O, N))\n', 'q.js'];
+      'rdf(E, iri(\'https://eyereasoner.github.io/eyemind/vocab/message#payload\'), G, default_graph), ' +
+      'rdf(G, iri(\'https://eyereasoner.github.io/eyemind/vocab/message#triple\'), triple(S, iri(\'http://example.org/p\'), O), default_graph)], seen(O, N))\nquery(seen(O, N))\n', 'q.js'];
     for (const [rules, count] of [[srl, (as) => as.filter((a) => a.includes("/in'")).length], [ls, (as) => as.length]]) {
       const loaded = loadInputs([rules, log]);
       const result = run(loaded.program, { proof: true });
       assert.equal(count(result.answers), 2, rules[1]);
       assert.ok(checkProof(loaded.program, result.proof).valid, rules[1]);
+      // A proof that moves a triple term to another message fails.
+      const forged = result.proof.replace("iri('http://example.org/b'), iri('http://example.org/p'), iri('http://example.org/c')", "iri('http://example.org/a'), iri('http://example.org/p'), iri('http://example.org/c')");
+      assert.notEqual(forged, result.proof, rules[1]);
+      assert.ok(!checkProof(loaded.program, forged).valid, rules[1]);
     }
     // The ordered envelopes are an RDF collection, and an update writes them.
     const written = loadInputs([['INSERT DATA { }', 'u.ru'], log]).update({});
     const rest = written.quads.filter(([, p]) => write(p) === "iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#rest')");
     assert.equal(rest.length, 3);
-    // A dataset cannot nest a message's own named graphs.
-    assert.throws(() => loadInputs([[pl, 'q.pl'], [V + P + ':g { :a :p :b }', 'log.trig']]), /message 1 has named graphs, which a dataset cannot nest/);
+    // A message's own named graph is a node of its payload, in every language.
+    const named = `rdf(G, iri('${MESSAGE_NS}namedGraph'), N, default_graph), rdf(N, iri('${MESSAGE_NS}graphName'), Name, default_graph),
+      rdf(N, iri('${MESSAGE_NS}triple'), triple(S, P, O), default_graph)`;
+    const inGraph = loadInputs([[`in(Name, S, P, O) :- ${named}.\n?- in(Name, S, P, O).\n`, 'q.pl'], [V + P + ':g { :a :p :b }', 'log.trig']]);
+    assert.match(run(inGraph.program).answers.join('\n'), /iri\('http:\/\/example.org\/g'\), iri\('http:\/\/example.org\/a'\)/);
   },
 
   'SPARQL RL, SPARQL queries and updates run once per streamed message'() {

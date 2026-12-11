@@ -708,10 +708,11 @@ with the longest declared prefix whose remainder is a local name, or as the IRI.
 An RDF Message Log is read one message at a time, with `--stream-messages`:
 each message's triples are the RDF data of a run of their own, together with
 the other RDF inputs, and its answers follow a line `% message N`. Without
-`--stream-messages` the whole log is one dataset: its envelopes, in the
-`https://eyereasoner.github.io/eyemind/vocab/message#` vocabulary, are in
-the default graph, and each payload is a named graph that a three-place
-binding reads, with the payload IRI that `payloadGraph` links as its name. Data needs a `the RDF properties are:`
+`--stream-messages` the whole log is replayed as one graph: its envelopes, in the
+`https://eyereasoner.github.io/eyemind/vocab/message#` vocabulary, and each
+payload, the IRI that `payload` links, with a `triple` triple term for each
+triple of its message. `P contains the triple (S, P, O)` reads them, as it
+reads a quoted graph (Section 13.1). Data needs a `the RDF properties are:`
 section. The RDF logic switches do not combine with LE.
 
 ### 13.1 Quoted graphs
@@ -729,7 +730,9 @@ Bind the graph first. Any of the three positions in the triple can be a
 variable. Literal values in the condition use the same conversions as RDF
 data. Quoted triples stay inside their graphs, including when a graph
 contains another graph. Top-level N3 rules and queries are rejected in
-this data mode. The [quoted report example](https://eyereasoner.github.io/eyemind/examples/deck/quoted-report-en-le)
+this data mode. The same condition reads a replayed RDF Message payload, or a
+named graph node of one: it contains the triples its `triple` terms
+describe. The [quoted report example](https://eyereasoner.github.io/eyemind/examples/deck/quoted-report-en-le)
 queries a report's claim and the recorded measurement separately.
 
 ## 14. Compilation to LS

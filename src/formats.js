@@ -168,10 +168,9 @@ function load(inputs, io, { base = null, messageInputs = null, srlContext = null
       format: rdfFormat(name) ?? 'trig', base: baseOf(name), scope: scopeOf(inputs, name, k), loadDocument: documentLoader(io), preserveNamedGraphs,
     });
   // An RDF input as a dataset: a streamed message is its own quads, and a
-  // whole RDF Message Log replays as its envelopes in the default graph and a
-  // named graph per payload, in every rule language. Notation3 reads the
-  // same named graphs as every TriG named graph, each payload IRI
-  // graph:content its graph.
+  // whole RDF Message Log replays in the default graph, as its envelopes and
+  // the triple terms of each payload, in every rule language; Notation3
+  // reads the same replay as triples.
   const dataset = (text, name, k, preserveNamedGraphs = false) => {
     const parsed = rdf(text, name, k, preserveNamedGraphs);
     if (messageInputs?.has(name)) return { ...parsed, namedGraphs: [] };

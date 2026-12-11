@@ -34,7 +34,7 @@
     </symbol>
   </defs>
 <rect x="-10" y="-10" width="660" height="280" rx="6" fill="#ffffff" stroke="#1d2a44" stroke-width="2.5"/>
-        <title>Checker opens a box labelled payload 2 that holds sensor A and 29 °C, with a bell ringing above it, next to closed boxes labelled payload 1 and payload 3. Checker says: same box, same message. Mind says: GRAPH ?payload opens one box.</title>
+        <title>Checker opens a box labelled payload 2 that holds sensor A and 29 °C, with a bell ringing above it, next to closed boxes labelled payload 1 and payload 3. Checker says: same box, same message. Mind says: one payload, its own triples.</title>
         <path class="ln thin" d="M20 230 L620 230" stroke-dasharray="2 9"/>
         <use href="#checker" x="10" y="70" width="140" height="163"/>
         <rect class="paperf" x="150" y="150" width="90" height="62" rx="4"/><text class="hand" x="195" y="186" font-size="16" text-anchor="middle">payload 1</text>
@@ -47,6 +47,6 @@
         <text class="handok" x="135" y="37" font-size="20" text-anchor="middle">Same box,</text>
         <text class="handok" x="135" y="61" font-size="20" text-anchor="middle">same message.</text>
         <path class="paperf" d="M392 14 L618 14 Q630 14 630 26 L630 58 Q630 70 618 70 L570 70 L560 88 L554 70 L392 70 Q380 70 380 58 L380 26 Q380 14 392 14 Z"/>
-        <text class="hand" x="505" y="37" font-size="20" text-anchor="middle">GRAPH ?payload</text>
-        <text class="hand" x="505" y="61" font-size="20" text-anchor="middle">opens one box.</text>
+        <text class="hand" x="505" y="37" font-size="20" text-anchor="middle">One payload,</text>
+        <text class="hand" x="505" y="61" font-size="20" text-anchor="middle">its own triples.</text>
       </svg>

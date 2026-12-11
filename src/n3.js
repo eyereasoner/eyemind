@@ -1206,7 +1206,7 @@ function rdfQuadsToN3(quads) {
   return triples;
 }
 
-function rdfTermToN3(t) {
+export function rdfTermToN3(t) {
   if (typeof t === 'bigint') return { t: 'int', v: t };
   const [a, b, c] = t.args;
   switch (t.name) {

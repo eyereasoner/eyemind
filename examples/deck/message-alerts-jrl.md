@@ -22,11 +22,12 @@ message's sensor with another's temperature.
 
 ## What we tell eyemind
 
-Replayed without `--stream-messages`, the log is one RDF dataset: each
-message's envelope, in eyemind's `eymsg:` vocabulary, is in the default
-graph, and each non-empty payload is a named graph whose name the envelope's
-`payloadGraph` links. A `Query` binds that name and opens it with a `graph`
-node, so the sensor and the temperature come from the same payload. An
+Replayed without `--stream-messages`, the log is one RDF graph: each
+message's envelope, in eyemind's `eymsg:` vocabulary, links its payload, and
+each non-empty payload describes each triple of its message by an RDF 1.2
+triple term. JSON-LD cannot write a triple term, so the `Query` matches two
+with calls of `rdf`, the quad relation, whose object is a `triple` term: the
+sensor and the temperature come from the same payload. An
 `rdf_order` goal compares the temperature with 25, and the head writes the
 alert on the envelope.
 [Notation3 version](https://eyereasoner.github.io/eyemind/examples/deck/message-alerts-n3) ·

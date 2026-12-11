@@ -1,19 +1,19 @@
 # A sensor reports temperatures of 21, 29 and 22 degrees in three RDF Messages.
-# Replayed as one dataset, the log keeps its envelopes in the default graph and
-# each payload in a named graph, so GRAPH reads one observation inside its own
-# message: only the second message, at 29 degrees, raises an alert.
+# Replayed, the log describes each payload by the triple terms of its triples,
+# so triple-term patterns read one observation inside its own message: only
+# the second message, at 29 degrees, raises an alert.
 # A port of message-alerts-n3.
 
 PREFIX : <https://example.org/alerts#>
 PREFIX eymsg: <https://eyereasoner.github.io/eyemind/vocab/message#>
 
-# Read the observation inside its envelope's payload graph, so each alert
-# stays with its message.
+# Read the observation inside its envelope's payload, so each alert stays
+# with its message.
 CONSTRUCT {
   ?envelope :alert :overheat ; :sensor ?sensor ; :temperature ?temperature .
 }
 WHERE {
-  ?envelope eymsg:payloadGraph ?payload .
-  GRAPH ?payload { ?reading :sensor ?sensor ; :temperature ?temperature . }
+  ?envelope eymsg:payload ?payload .
+  ?payload eymsg:triple <<( ?reading :sensor ?sensor )>> , <<( ?reading :temperature ?temperature )>> .
   FILTER (?temperature > 25)
 }

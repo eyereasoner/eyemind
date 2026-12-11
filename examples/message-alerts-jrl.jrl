@@ -4,24 +4,25 @@
     {
       "ex": "https://example.org/alerts#",
       "eymsg": "https://eyereasoner.github.io/eyemind/vocab/message#",
-      "payloadGraph": { "@id": "eymsg:payloadGraph", "@type": "@id" },
+      "payload": { "@id": "eymsg:payload", "@type": "@id" },
       "sensor": { "@id": "ex:sensor", "@type": "@id" },
       "temperature": { "@id": "ex:temperature", "@type": "@id" },
       "alert": { "@id": "ex:alert", "@type": "@id" }
     }
   ],
   "@type": "Program",
-  "comment": "A sensor reports temperatures of 21, 29 and 22 degrees in three RDF Messages. Replayed as one dataset, the log keeps its envelopes in the default graph and each payload in a named graph, so a graph node reads one observation inside its own message: only the second message, at 29 degrees, raises an alert. A port of message-alerts-n3.",
+  "comment": "A sensor reports temperatures of 21, 29 and 22 degrees in three RDF Messages. Replayed, the log describes each payload by the triple terms of its triples, which JSON-LD cannot write, so rdf goals with a triple term read one observation inside its own message: only the second message, at 29 degrees, raises an alert. A port of message-alerts-n3.",
 
   "statements": [
     {
       "@type": "Query",
-      "comment": "Read the observation inside its envelope's payload graph, so each alert stays with its message.",
-      "if": [
-        { "@id": "var:envelope", "payloadGraph": "var:payload" },
-        { "@id": "var:payload", "graph": { "@id": "var:reading", "sensor": "var:sensor", "temperature": "var:temperature" } }
+      "comment": "Read the observation inside its envelope's payload, so each alert stays with its message.",
+      "if": { "@id": "var:envelope", "payload": "var:payload" },
+      "and": [
+        { "call": "rdf", "args": [{ "@id": "var:payload" }, { "@id": "eymsg:triple" }, { "call": "triple", "args": [{ "@id": "var:reading" }, { "@id": "ex:sensor" }, { "@id": "var:sensor" }] }, "default_graph"] },
+        { "call": "rdf", "args": [{ "@id": "var:payload" }, { "@id": "eymsg:triple" }, { "call": "triple", "args": [{ "@id": "var:reading" }, { "@id": "ex:temperature" }, { "@id": "var:temperature" }] }, "default_graph"] },
+        { "call": "rdf_order", "args": [{ "@id": "var:temperature" }, 25, ">"] }
       ],
-      "and": [{ "call": "rdf_order", "args": [{ "@id": "var:temperature" }, 25, ">"] }],
       "then": { "@id": "var:envelope", "alert": "ex:overheat", "sensor": "var:sensor", "temperature": "var:temperature" }
     }
   ]

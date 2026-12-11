@@ -41,7 +41,8 @@ one.
 
 By default the rules see the whole log replayed as ordered envelopes in the
 `eymsg:` vocabulary: the log lists its envelopes in order, and each envelope
-links its payload, a named graph. A rule can compare messages, count them or follow them in
+links its payload, which describes each of the message's triples by an
+RDF 1.2 triple term. A rule can compare messages, count them or follow them in
 order, and the run has a proof that Checker verifies like any other. The
 [alerts example](https://eyereasoner.github.io/eyemind/examples/deck/message-alerts-n3)'s
 N3 rule reads the observation inside its envelope, so the alert stays with
@@ -49,9 +50,8 @@ its message:
 
 ```text
 {
-  ?envelope eymsg:payloadGraph ?payload .
-  ?payload graph:content ?data .
-  ?data log:includes { ?reading :sensor ?sensor ; :temperature ?temperature } .
+  ?envelope eymsg:payload ?payload .
+  ?payload eymsg:triple <<( ?reading :sensor ?sensor )>> , <<( ?reading :temperature ?temperature )>> .
   ?temperature math:greaterThan 25 .
 } => {
   ?envelope :alert :overheat ; :sensor ?sensor ; :temperature ?temperature .
@@ -65,28 +65,28 @@ example, windows of three messages track when facts arrive and expire.
 
 ## Every rule language
 
-Every rule language reads the same replay, a dataset: the envelope triples
-are in the default graph, and each non-empty payload is a named graph whose
-name is the payload IRI that `eymsg:payloadGraph` links.
-`eymsg:orderedEnvelopes` is an RDF collection. Notation3 reads a named graph
-as it reads every named graph of TriG data, the name `graph:content` its
-graph, as in the rule above.
-JSON-LD Rules match a payload with a `graph` node, SPARQL queries and
-updates with `GRAPH ?payload`, SPARQL RL rules with a `GRAPH ?payload` block
-that eyemind adds to the language, Prolog and Logic Script programs with the
-fourth place of `rdf/4`, and Logical English with a three-place RDF binding.
+Every rule language reads the same replay, one graph: the envelopes, and
+for each non-empty payload, the payload IRI that `eymsg:payload` links, with
+an `eymsg:triple` triple term for each triple of the message. A triple term
+describes a triple without asserting it, so no payload triple holds in the
+replay itself. A named graph of a message is an `eymsg:namedGraph` node of
+its payload, with its `eymsg:graphName` and the `eymsg:triple` terms of its
+triples. `eymsg:orderedEnvelopes` is a list, an RDF collection outside N3.
+Notation3, SPARQL queries and updates, and SPARQL RL match a triple term with
+the same standard pattern, as in the rule above; JSON-LD Rules with a call of
+`rdf` whose object is a `triple` term, Prolog and Logic Script programs with
+`triple(S, P, O)` in `rdf/4`, and Logical English with
+`the payload contains the triple (S, P, O)`.
 
 ```text
 SELECT ?n ?s ?o WHERE {
-  ?envelope eymsg:offset ?n ; eymsg:payloadGraph ?payload .
-  GRAPH ?payload { ?s ex:link ?o }
+  ?envelope eymsg:offset ?n ; eymsg:payload ?payload .
+  ?payload eymsg:triple <<( ?s ex:link ?o )>> .
 }
 ```
 
 Every one of these runs has a checked proof, as the N3 replay has; a SPARQL
-Update writes its dataset. A dataset cannot nest graphs, so a message with
-named graphs of its own replays only for N3, whose graphs nest; stream it
-otherwise. The RDF logic profiles and ODRL reason over one graph and read a
+Update writes its dataset. The RDF logic profiles and ODRL reason over one graph and read a
 log only with `--stream-messages`.
 [One message log, every rule language](message-languages.md) ·
 [Alerts in JSON-LD Rules](https://eyereasoner.github.io/eyemind/examples/deck/message-alerts-jrl) ·

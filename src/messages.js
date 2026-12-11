@@ -3,16 +3,19 @@
 // See https://w3c-cg.github.io/rsp/spec/messages and its companion tests.
 import { DEFAULT_GRAPH, neutralQuads, neutralToTerms, parseRdf, parseRdfXmlLog, writeRdf } from './rdf.js';
 import { readJelly, writeJelly } from './jelly.js';
-import { readSources } from './n3.js';
+import { rdfTermToN3 } from './n3.js';
 import { termToEyemind, tripleToEyemind } from './n3-writer.js';
 import { EyemindError, Struct } from './terms.js';
+import { write } from './writer.js';
 
 export const MESSAGE_NS = 'https://eyereasoner.github.io/eyemind/vocab/message#';
 const RDF_TYPE = 'http://www.w3.org/1999/02/22-rdf-syntax-ns#type';
 const RDF_FIRST = new Struct('iri', ['http://www.w3.org/1999/02/22-rdf-syntax-ns#first']);
 const RDF_REST = new Struct('iri', ['http://www.w3.org/1999/02/22-rdf-syntax-ns#rest']);
 const RDF_NIL = new Struct('iri', ['http://www.w3.org/1999/02/22-rdf-syntax-ns#nil']);
-const GRAPH_CONTENT = 'https://eyereasoner.github.io/eyemind/graph#content';
+const PAYLOAD_TRIPLE = new Struct('iri', [`${MESSAGE_NS}triple`]);
+const NAMED_GRAPH = new Struct('iri', [`${MESSAGE_NS}namedGraph`]);
+const GRAPH_NAME = new Struct('iri', [`${MESSAGE_NS}graphName`]);
 const iri = (v) => ({ t: 'iri', v });
 const triple = (s, p, o) => ({ s, p: iri(p), o });
 const int = (v) => ({ t: 'int', v: BigInt(v) });
@@ -320,13 +323,12 @@ export function isRdfMessageLog(text) {
   return reader.isLog;
 }
 
-// Materialize the application's replay vocabulary: the envelopes in the
-// default graph, and each payload the named graph of its payload IRI, which
-// no envelope link asserts in the default graph. As a dataset the payload's
-// triples are quads in that named graph; as N3 data the same named graph is
-// the payload IRI graph:content its graph term, as every TriG named graph is
-// in N3, its own named graphs nested the same way. A dataset cannot nest
-// graphs, so a message with named graphs of its own replays only as N3 data.
+// Materialize the application's replay vocabulary, in one default graph: the
+// envelopes, and each payload the triple terms of its triples, which RDF 1.2
+// describes without asserting. A named graph of a message is a node of its
+// payload, with the graph's name and the triple terms of the graph's triples.
+// Nothing nests, so every rule language reads the same replay: N3 as triples,
+// the others as quads of the default graph.
 export function replayMessages(messages, { scope = 'messages', dataset = false } = {}) {
   const root = `urn:eyemind:message-log:${encodeURIComponent(scope)}`;
   const stream = iri(`${root}#stream`);
@@ -336,7 +338,7 @@ export function replayMessages(messages, { scope = 'messages', dataset = false }
     triple(stream, `${MESSAGE_NS}orderedEnvelopes`, { t: 'list', items: envelopes })];
   if (envelopes.length) triples.push(triple(stream, `${MESSAGE_NS}firstEnvelope`, envelopes[0]),
     triple(stream, `${MESSAGE_NS}lastEnvelope`, envelopes.at(-1)));
-  const prefixes = { eymsg: MESSAGE_NS }, payloads = [], namedGraphs = [];
+  const prefixes = { eymsg: MESSAGE_NS }, described = [];
   messages.forEach((message, i) => {
     Object.assign(prefixes, message.prefixes);
     const envelope = envelopes[i];
@@ -345,23 +347,27 @@ export function replayMessages(messages, { scope = 'messages', dataset = false }
       triple(envelope, `${MESSAGE_NS}offset`, int(message.index)),
       triple(envelope, `${MESSAGE_NS}payloadKind`, iri(`${MESSAGE_NS}${message.quads.length ? 'nonEmpty' : 'empty'}`)));
     if (envelopes[i + 1]) triples.push(triple(envelope, `${MESSAGE_NS}nextEnvelope`, envelopes[i + 1]));
-    if (message.quads.length && dataset) {
-      if (message.quads.some((q) => q[3] !== DEFAULT_GRAPH)) {
-        throw new EyemindError(`message ${message.index} has named graphs, which a dataset cannot nest: replay the log with N3 rules, or stream it with --stream-messages`);
+    if (!message.quads.length) return;
+    triples.push(triple(envelope, `${MESSAGE_NS}payload`, iri(`${envelope.v}/payload`)));
+    const payload = new Struct('iri', [`${envelope.v}/payload`]), graphs = new Map();
+    for (const [s, p, o, g] of message.quads) {
+      let holder = payload;
+      if (g !== DEFAULT_GRAPH) {
+        const key = write(g);
+        if (!graphs.has(key)) {
+          const node = new Struct('iri', [`${envelope.v}/graph${graphs.size + 1}`]);
+          graphs.set(key, node);
+          described.push([payload, NAMED_GRAPH, node], [node, GRAPH_NAME, g]);
+        }
+        holder = graphs.get(key);
       }
-      const payload = iri(`${envelope.v}/payload`);
-      triples.push(triple(envelope, `${MESSAGE_NS}payloadGraph`, payload));
-      const [name] = tripleToEyemind(triple(payload, RDF_TYPE, payload));
-      payloads.push(...message.quads.map(([s, p, o]) => [s, p, o, name]));
-      namedGraphs.push(name);
-    } else if (message.quads.length) {
-      const payload = iri(`${envelope.v}/payload`);
-      const contents = readSources([message]).triples;
-      triples.push(triple(envelope, `${MESSAGE_NS}payloadGraph`, payload),
-        triple(payload, GRAPH_CONTENT, { t: 'graph', triples: contents, scope: 0 }));
+      described.push([holder, PAYLOAD_TRIPLE, new Struct('triple', [s, p, o])]);
     }
   });
-  if (!dataset) return { triples, prefixes, quads: triples.map((t) => [...tripleToEyemind(t), DEFAULT_GRAPH]) };
+  if (!dataset) {
+    for (const [s, p, o] of described) triples.push({ s: rdfTermToN3(s), p: rdfTermToN3(p), o: rdfTermToN3(o) });
+    return { triples, prefixes, quads: triples.map((t) => [...tripleToEyemind(t), DEFAULT_GRAPH]) };
+  }
   // A dataset holds RDF terms only: the ordered envelopes are an RDF
   // collection, its cells blank nodes of the log.
   const cells = envelopes.map((_, i) => new Struct('bnode', [scope, `envelopes${i + 1}`]));
@@ -369,7 +375,8 @@ export function replayMessages(messages, { scope = 'messages', dataset = false }
     p instanceof Struct && p.args[0] === `${MESSAGE_NS}orderedEnvelopes` ? [s, p, cells[0] ?? RDF_NIL, g] : [s, p, o, g]);
   envelopes.forEach((envelope, i) => quads.push([cells[i], RDF_FIRST, termToEyemind(envelope), DEFAULT_GRAPH],
     [cells[i], RDF_REST, cells[i + 1] ?? RDF_NIL, DEFAULT_GRAPH]));
-  return { prefixes, quads: [...quads, ...payloads], namedGraphs };
+  for (const [s, p, o] of described) quads.push([s, p, o, DEFAULT_GRAPH]);
+  return { prefixes, quads, namedGraphs: [] };
 }
 
 export function parseRdfMessages(text, options = {}) {

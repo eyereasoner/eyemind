@@ -1031,18 +1031,18 @@
   },
   {
     "name": "message-alerts-jrl",
-    "description": "A graph node reads each observation inside its message's payload graph when a whole log replays as a dataset, so only the 29-degree message raises an alert",
+    "description": "Calls of rdf/4 with triple terms read each observation inside its message's payload when a whole log replays, so only the 29-degree message raises an alert",
     "files": ["message-alerts-jrl.jrl", "data/message-alerts-jrl.nt"]
   },
   {
     "name": "message-alerts-rq",
-    "description": "CONSTRUCT with GRAPH reads each observation inside its message's payload graph of a replayed log, so only the 29-degree message raises an alert",
+    "description": "CONSTRUCT with triple-term patterns reads each observation inside its message's payload of a replayed log, so only the 29-degree message raises an alert",
     "files": ["message-alerts-rq.rq", "data/message-alerts-rq.nt"],
     "output": "ttl"
   },
   {
     "name": "message-alerts-srl",
-    "description": "A GRAPH block reads each observation inside its message's payload graph of a replayed log, so only the 29-degree message raises an alert",
+    "description": "Standard triple-term patterns read each observation inside its message's payload of a replayed log, so only the 29-degree message raises an alert",
     "files": ["message-alerts-srl.srl", "data/message-alerts-srl.nt"]
   },
   {
