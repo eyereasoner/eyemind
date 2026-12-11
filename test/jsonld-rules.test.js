@@ -265,7 +265,7 @@ export const tests = {
     assert.match(loaded.text, /jrl_subject\(V_s\)/);
   },
 
-  'any program written as JSON-LD Rules states the same clauses'() {
+  'supported Logic Script clauses round-trip through JSON-LD Rules'() {
     const source = `fact(edge('a', 'b'), edge('b', 'c'), big(9007199254740993), half(float(0.5)), iri_of(iri('rdf:type')))
 tabled('path', 2)
 implied_by(path(X, Y), edge(X, Y))
@@ -286,6 +286,61 @@ contradiction(edge(X, X))`;
     const written = cli(['--program', '--to', 'jrl', 'examples/socrates.js']);
     assert.equal(written.code, 0, written.stderr);
     assert.deepEqual(cli(['--to', 'jrl', 'examples/socrates.js']).stderr, 'eyemind: --to jrl writes the program as JSON-LD Rules; use it with --program\n');
+  },
+
+  'JRL export preserves empty programs and the fact order observed by once'() {
+    const empty = writeJsonLdRules(loadText('fact()').sources);
+    assert.deepEqual(run(load(empty).program).answers, []);
+    const ordered = loadText("fact(p('second'), p('first'))\nquery(once(p(X)))");
+    const exported = load(writeJsonLdRules(ordered.sources));
+    assert.deepEqual(run(exported.program).answers, ["jrl_result(once(p('second')))"]);
+    assert.throws(() => writeJsonLdRules(loadText('fact(rdf_add(1, 2, 3))').sources),
+      /cannot export rdf_add to JSON-LD Rules: that name denotes a JRL RDF function/);
+  },
+
+  'JRL graph order is the same in compact and reordered inputs, including companion data'() {
+    const first = ask({ and: [call('once', { '@graph': { '@id': 'ex:root', link: 'var:x' } })] }, call('selected', ref('var:x')));
+    const document = (links) => program(fact({ '@id': 'ex:root', link: links }), first);
+    const compact = load(document(['ex:c', 'ex:b']));
+    const reordered = load(document(['ex:b', 'ex:c']));
+    assert.equal(compact.text, reordered.text);
+    assert.deepEqual(proven(compact.program).answers, [`jrl_result(selected(iri('${EX}b')))`]);
+
+    const input = (links) => loadInputs([[program(first), 'rules.jrl'], [`PREFIX ex: <${EX}> ex:root ex:link ${links} .`, 'data.ttl']]);
+    const companion = input('ex:c, ex:b');
+    assert.equal(companion.text, input('ex:b, ex:c').text);
+    assert.deepEqual(proven(companion.program).answers, [`jrl_result(selected(iri('${EX}b')))`]);
+  },
+
+  'JRL quotes constructed with bindings have the same term and checked join as ground quotes'() {
+    const puts = (subject, person, dishes) => ({ '@id': subject, 'ex:says': { quote: { '@id': person, 'ex:likes': dishes.map(ref) } } });
+    const text = program(
+      fact(puts('ex:alice', '_:person', ['ex:tea', 'ex:toast'])),
+      fact({ '@id': 'ex:bob', link: 'ex:toast' }),
+      rule({ if: { '@id': 'ex:bob', link: 'var:dish' } }, puts('ex:bob', '_:who', ['var:dish', 'ex:tea'])),
+      ask({ if: ['ex:alice', 'ex:bob'].map((subject) => ({ '@id': subject, 'ex:says': ref('var:claim') })) }, call('same')),
+    );
+    const loaded = load(text);
+    const result = proven(loaded.program);
+    assert.deepEqual(result.answers, ["jrl_result('same')"]);
+    assert.ok(checkProof(loadText(loaded.text), result.proof).valid);
+    assert.equal(checkProof(loaded.program, result.proof.replace("jrl_result('same')", "jrl_result('different')")).valid, false);
+  },
+
+  'JRL nested quotes use sets and captured closed graphs have standalone identities'() {
+    const says = (who, value) => ({ '@id': who, 'ex:says': value });
+    const claim = (name) => ({ quote: { '@id': `_:${name}`, 'ex:likes': ref('ex:tea') } });
+    const enclosing = (...claims) => ({ quote: { '@id': 'ex:topic', 'ex:has': claims } });
+    const text = program(
+      fact(says('ex:alice', enclosing(claim('a'), claim('b')))),
+      fact(says('ex:bob', enclosing(claim('c')))),
+      fact(says('ex:carol', claim('d'))),
+      fact(says('ex:dan', { quote: [{ '@id': '_:shared', 'ex:known': true }, { '@id': 'ex:topic', 'ex:has': claim('shared') }] })),
+      ask({ if: [says('ex:alice', ref('var:claim')), says('ex:bob', ref('var:claim'))] }, call('same_set')),
+      ask({ if: [says('ex:alice', enclosing(ref('var:part'))), says('ex:carol', ref('var:part'))] }, call('same_part')),
+      ask({ if: says('ex:dan', { quote: [{ '@id': '_:matching', 'ex:known': true }, { '@id': 'ex:topic', 'ex:has': ref('var:part') }] }) }, call('open_part')),
+    );
+    assert.deepEqual(proven(load(text).program).answers, ["jrl_result('same_set')", "jrl_result('same_part')"]);
   },
 
   'graph terms match up to isomorphism, keep their own blank nodes, and are written as quote graphs'() {
@@ -316,12 +371,12 @@ contradiction(edge(X, X))`;
     const result = proven(loaded.program);
     const short = (answer) => answer.replaceAll(EX, 'ex:').replaceAll('http://www.w3.org/1999/02/22-rdf-syntax-ns#', 'rdf:');
     assert.deepEqual(result.answers.map(short), [
-      "rdf(iri('ex:ann'), iri('rdf:type'), iri('ex:Shared'), 'default_graph')",
       "rdf(iri('ex:cid'), iri('rdf:type'), iri('ex:Shared'), 'default_graph')",
+      "rdf(iri('ex:ann'), iri('rdf:type'), iri('ex:Shared'), 'default_graph')",
       "rdf(iri('ex:dan'), iri('rdf:type'), iri('ex:Separate'), 'default_graph')",
       "rdf(iri('ex:eve'), iri('ex:names'), iri('ex:eve'), 'default_graph')",
       "rdf(iri('ex:x'), iri('ex:r'), iri('ex:z'), 'default_graph')",
-      "rdf(iri('ex:eve'), iri('ex:repeats'), graph([rdf(qbnode('s7.b1'), iri('ex:p'), iri('ex:c')), rdf(qbnode('s7.b1'), iri('ex:q'), iri('ex:eve'))]), 'default_graph')",
+      "rdf(iri('ex:eve'), iri('ex:repeats'), graph([rdf(qbnode('c14n2'), iri('ex:p'), iri('ex:c')), rdf(qbnode('c14n2'), iri('ex:q'), iri('ex:eve'))]), 'default_graph')",
     ]);
     assert.ok(checkProof(loadText(loaded.text), result.proof).valid);
     // As RDF, a derived graph term is a node whose quote is a named graph.

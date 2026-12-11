@@ -30,20 +30,20 @@ backward rule states the clues as goals over those twelve answers, with the
 killer matched from the residents by a graph pattern. Logical facts look up
 one answer, and small tables of connectives fix each open answer to a
 different value per clause. A labelling rule recurses over a `list` with a
-`tail` and tries yes and then no for each answer still open, so every model
+`tail` and tries both truth values for each answer still open, so every model
 is found once. A forward rule counts the models per suspect with
 `findall` and `rdf_count`. Agatha's guilt is entailed when she is the
 killer in some model and the others in none. Queries report the counts and
 the verdict as RDF, and one model in full as a logical witness. The counts
-are logical facts, so the RDF data stays as given and the first model that
-`once` finds rests on the data alone.
+are logical facts, so the RDF data stays as given. The witness comes from
+the first model that `once` finds in JRL search order.
 [Logic Script version](https://eyereasoner.github.io/eyemind/examples/deck/aunt-agatha)
 
 ## What eyemind concludes
 
 The clues allow four models, and Agatha is the killer in all of them, so
-she killed herself. The butler and Charles kill in none. The witness is the
-first model of the Logic Script version.
+she killed herself. The butler and Charles kill in none. The witness shows
+one of the four models in full.
 
 ```js
 result_rdf(iri('http://example.org/dreadbury#agatha'), iri('http://example.org/dreadbury#models'), 4, 'default_graph')

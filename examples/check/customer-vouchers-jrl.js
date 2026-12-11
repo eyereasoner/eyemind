@@ -1,7 +1,7 @@
 // Checked answers: these follow from the input program and are every answer of its questions.
-rdf(skolem(15, 'W_1', [15, iri('http://example.org/shop#ada')]), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/shop#Voucher'), 'default_graph')
-rdf(skolem(15, 'W_1', [15, iri('http://example.org/shop#ada')]), iri('http://example.org/shop#total'), 15, 'default_graph')
-rdf(iri('http://example.org/shop#ada'), iri('http://example.org/shop#voucher'), skolem(15, 'W_1', [15, iri('http://example.org/shop#ada')]), 'default_graph')
+rdf(iri('http://example.org/shop#ada'), iri('http://example.org/shop#voucher'), skolem(15, 'W_1', [iri('http://example.org/shop#ada'), 15]), 'default_graph')
+rdf(skolem(15, 'W_1', [iri('http://example.org/shop#ada'), 15]), iri('http://example.org/shop#total'), 15, 'default_graph')
+rdf(skolem(15, 'W_1', [iri('http://example.org/shop#ada'), 15]), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/shop#Voucher'), 'default_graph')
 
 // Proof check (LS-SPEC 11.2-11.6):
 // Questions: every claim is an answer, and every required answer is claimed.

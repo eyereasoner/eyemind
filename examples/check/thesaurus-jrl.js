@@ -16,8 +16,8 @@ rdf(iri('https://example.org/transport#bikeTravel'), iri('http://www.w3.org/2004
 rdf(iri('https://example.org/transport#biking'), iri('http://www.w3.org/2004/02/skos/core#exactMatch'), iri('https://example.org/transport#biking'), 'default_graph')
 rdf(iri('https://example.org/transport#cycling'), iri('http://www.w3.org/2004/02/skos/core#exactMatch'), iri('https://example.org/transport#cycling'), 'default_graph')
 rdf(iri('https://example.org/transport#cycling'), iri('http://www.w3.org/2004/02/skos/core#exactMatch'), iri('https://example.org/transport#bikeTravel'), 'default_graph')
-rdf(iri('https://example.org/transport#activeModes'), iri('http://www.w3.org/2004/02/skos/core#member'), iri('https://example.org/transport#cycling'), 'default_graph')
 rdf(iri('https://example.org/transport#activeModes'), iri('http://www.w3.org/2004/02/skos/core#member'), iri('https://example.org/transport#walking'), 'default_graph')
+rdf(iri('https://example.org/transport#activeModes'), iri('http://www.w3.org/2004/02/skos/core#member'), iri('https://example.org/transport#cycling'), 'default_graph')
 
 // Proof check (LS-SPEC 11.2-11.6):
 // Questions: every claim is an answer, and every required answer is claimed.

@@ -2,8 +2,10 @@
 // A statement's if and then are anonymous named graphs written as ordinary
 // node objects; its and list holds ordered Logic Script goals. Queries
 // project through private predicates without asserting their answers.
-import { DEFAULT_GRAPH, parseRdf } from './rdf.js';
-import { EMPTY, EyemindError, Struct, Var, identity, isGround, listFromItems, properListItems } from './terms.js';
+import { DEFAULT_GRAPH, parseRdf, writeRdf } from './rdf.js';
+import { canonicalize } from './rdfc.js';
+import { canonicalGraph } from './jrl-graph.js';
+import { EMPTY, EyemindError, Struct, Var, compareText, identity, isGround, listFromItems, properListItems } from './terms.js';
 import { floatText, quote, write } from './writer.js';
 
 export const JRL = 'https://eyereasoner.github.io/eyemind/jsonld-rules#';
@@ -84,42 +86,46 @@ implied_by(jrl_graph(X), jrl_resource(X))
 fact(jrl_graph('default_graph'))
 `;
 
-// Graph terms, as Notation3 gives them meaning: a graph term is closed and
-// stands for itself up to isomorphism. jrl_quoted(G, P, Ls, Fs): the graph
-// term G is an isomorphic copy of the pattern P. Ls lists the variables of
-// the blank nodes of P's graph terms, which take G's blank nodes one to one;
-// Fs lists the statement's variables in P, which take closed values only,
-// never a blank node of G outside a graph term of its own.
-export const JRL_GRAPH_TERMS = String.raw`implied_by(jrl_quoted(G, P, Ls, Fs), [is_nonvar(G), jrl_qm(G, P), jrl_qblanks(Ls), jrl_qdistinct(Ls), jrl_qfree(Fs)])
-implied_by(jrl_qm(T, P), [is_var(P), unify(T, P)])
-implied_by(jrl_qm(T, P), [is_nonvar(P), is_nonvar(T), functor(P, N, A), once(or(and(unify(N, 'graph'), unify(A, 1), unify(K, 'graph')), unify(K, 'term'))), jrl_qm_(K, T, P)])
-// Graph terms match as sets of triples, each way; other terms part by part.
-implied_by(jrl_qm_('graph', graph(Ts), graph(Ps)), [jrl_qcover(Ps, Ts), jrl_qcovered(Ts, Ps)])
-implied_by(jrl_qm_('term', T, P), [univ(P, [N, ...Ps]), univ(T, [N, ...Ts]), jrl_qargs(Ts, Ps)])
-fact(jrl_qargs([], []))
-implied_by(jrl_qargs([T, ...Ts], [P, ...Ps]), [jrl_qm(T, P), jrl_qargs(Ts, Ps)])
-fact(jrl_qcover([], _))
-implied_by(jrl_qcover([P, ...Ps], Ts), [jrl_qmember(T, Ts), jrl_qm(T, P), jrl_qcover(Ps, Ts)])
-fact(jrl_qcovered([], _))
-implied_by(jrl_qcovered([T, ...Ts], Ps), [once(and(jrl_qmember(P, Ps), jrl_qm(T, P))), jrl_qcovered(Ts, Ps)])
+// Explicit quote patterns match their triples in both directions. Local
+// blank nodes take distinct labels, and captures take closed values in
+// their standalone canonical form, even when they match a nested quote.
+export const JRL_GRAPH_TERMS = String.raw`implied_by(jrl_quoted(G, P, Ls), [is_nonvar(G), jrl_qm(G, G, P), jrl_qblanks(Ls), jrl_qdistinct(Ls)])
+implied_by(jrl_qm(_, T, P), [is_var(P), unify(T, P)])
+implied_by(jrl_qm(G, T, P), [is_nonvar(P), functor(P, N, A), once(or(and(unify(N, 'jrl_capture'), unify(A, 1), unify(K, 'capture')), or(and(unify(N, 'graph'), unify(A, 1), unify(K, 'graph')), unify(K, 'term')))), jrl_qm_(K, G, T, P)])
+implied_by(jrl_qm_('capture', G, T, jrl_capture(V)), jrl_qvalue(G, T, V))
+implied_by(jrl_qm_('graph', G, T, graph(Ps)), [is_nonvar(T), unify(T, graph(Ts)), jrl_qcover(G, Ps, Ts), jrl_qcovered(G, Ts, Ps)])
+implied_by(jrl_qm_('term', G, T, P), [is_nonvar(T), univ(P, [N, ...Ps]), univ(T, [N, ...Ts]), jrl_qargs(G, Ts, Ps)])
+fact(jrl_qargs(_, [], []))
+implied_by(jrl_qargs(G, [T, ...Ts], [P, ...Ps]), [jrl_qm(G, T, P), jrl_qargs(G, Ts, Ps)])
+fact(jrl_qcover(_, [], _))
+implied_by(jrl_qcover(G, [P, ...Ps], Ts), [jrl_qmember(T, Ts), jrl_qm(G, T, P), jrl_qcover(G, Ps, Ts)])
+fact(jrl_qcovered(_, [], _))
+implied_by(jrl_qcovered(G, [T, ...Ts], Ps), [once(and(jrl_qmember(P, Ps), jrl_qm(G, T, P))), jrl_qcovered(G, Ts, Ps)])
 implied_by(jrl_qmember(X, [X, ..._]), 'true')
 implied_by(jrl_qmember(X, [_, ...R]), jrl_qmember(X, R))
 fact(jrl_qblanks([]))
 implied_by(jrl_qblanks([V, ...Vs]), [is_nonvar(V), unify(V, qbnode(_)), jrl_qblanks(Vs)])
 fact(jrl_qdistinct([]))
 implied_by(jrl_qdistinct([X, ...R]), [not(jrl_qmember(X, R)), jrl_qdistinct(R)])
-fact(jrl_qfree([]))
-implied_by(jrl_qfree([V, ...Vs]), [jrl_qclosed(V), jrl_qfree(Vs)])
-implied_by(jrl_qclosed(V), is_var(V))
-implied_by(jrl_qclosed(V), [is_nonvar(V), functor(V, N, A), once(or(and(unify(N, 'qbnode'), unify(A, 1), unify(K, 'local')), or(and(unify(N, 'graph'), unify(A, 1), unify(K, 'closed')), unify(K, 'term')))), jrl_qclosed_(K, V)])
-fact(jrl_qclosed_('closed', _))
-implied_by(jrl_qclosed_('term', V), [univ(V, [_, ...As]), jrl_qfree(As)])
+implied_by(jrl_qvalue(_, T, V), [is_var(T), unify(T, V)])
+implied_by(jrl_qvalue(G, T, V), [is_nonvar(T), functor(T, N, A), once(or(and(unify(N, 'qbnode'), unify(A, 1), unify(K, 'local')), or(and(unify(N, 'graph'), unify(A, 1), unify(K, 'graph')), unify(K, 'term')))), jrl_qvalue_(K, G, T, V)])
+implied_by(jrl_qvalue_('graph', G, T, V), rdf_canonical_subgraph(G, T, V))
+implied_by(jrl_qvalue_('term', G, T, V), [univ(T, [N, ...Ts]), jrl_qvalues(G, Ts, Vs), univ(V, [N, ...Vs])])
+fact(jrl_qvalues(_, [], []))
+implied_by(jrl_qvalues(G, [T, ...Ts], [V, ...Vs]), [jrl_qvalue(G, T, V), jrl_qvalues(G, Ts, Vs)])
+// A free variable can still be returned by a universally quantified fact.
+implied_by(jrl_open_term(T), once(or(is_var(T), and(is_compound(T), univ(T, [_, ...As]), jrl_open_items(As)))))
+implied_by(jrl_open_items([T, ...Ts]), or(jrl_open_term(T), jrl_open_items(Ts)))
 // jrl_unquoted(G, S, P, O): a triple of the graph term G, unquoted. G's own
 // blank nodes become blank nodes of the data, one for each graph term and
 // blank node, labelled by the SHA-256 digest of their canonical text; graph
 // terms inside the triple stay graph terms.
-implied_by(jrl_unquoted(graph(Ts), S, P, O), [jrl_qmember(rdf(S0, P0, O0), Ts), jrl_qplace(graph(Ts), S0, S), jrl_qplace(graph(Ts), P0, P), jrl_qplace(graph(Ts), O0, O), jrl_subject(S), jrl_iri(P), jrl_object(O)])
+implied_by(jrl_unquoted(G, S, P, O), [is_ground(G), rdf_canonical_graph(G, graph(Ts)), jrl_qmember(rdf(S0, P0, O0), Ts), jrl_qassert(graph(Ts), S0, S), jrl_qassert(graph(Ts), P0, P), jrl_qassert(graph(Ts), O0, O), jrl_subject(S), jrl_iri(P), jrl_object(O)])
+implied_by(jrl_qassert(G, X, Y), [jrl_qplace(G, X, T), once(or(rdf_canonical_graph(T, Y), unify(T, Y)))])
 implied_by(jrl_qown(graph(Ts), L), [jrl_qmember(rdf(S, P, O), Ts), jrl_qmember(qbnode(L), [S, P, O])])
+implied_by(jrl_qown(graph(Ts), L), [findall(1, jrl_qchild(Ts, L), [_, _, ..._])])
+implied_by(jrl_qchild(Ts, L), [jrl_qmember(rdf(S, P, O), Ts), jrl_qmember(T, [S, P, O]), once(jrl_qcontains(T, L))])
+implied_by(jrl_qcontains(graph(Ts), L), [jrl_qmember(rdf(S, P, O), Ts), jrl_qmember(T, [S, P, O]), or(identical(T, qbnode(L)), jrl_qcontains(T, L))])
 implied_by(jrl_qplace(G, X, Y), [functor(X, N, A), once(or(and(unify(N, 'qbnode'), unify(A, 1), unify(K, 'local')), or(and(unify(A, 0), unify(K, 'atomic')), unify(K, 'term')))), jrl_qplace_(K, G, X, Y)])
 implied_by(jrl_qplace_('local', G, qbnode(L), Y), once(or(and(jrl_qown(G, L), term_text(f(G, L), T), digest('sha256', T, D), unify(Y, bnode('<JSON-LD Rules unquoted>', D))), unify(Y, qbnode(L)))))
 fact(jrl_qplace_('atomic', _, X, X))
@@ -153,6 +159,23 @@ function variables(terms) {
 
 const isQuad = (term) => term instanceof Struct && term.name === 'rdf' && term.args.length === 4;
 
+// JSON-LD's unordered graph contents give the same clauses even when a
+// control can observe which match the search finds first.
+export function orderedJrlDataset(quads) {
+  const { issued } = canonicalize(quads);
+  const rename = (term) => {
+    if (isBlank(term)) return new Struct('bnode', [term.args[0], issued.get(write(term))]);
+    if (term instanceof Struct && term.name === 'triple') return new Struct('triple', term.args.map(rename));
+    return term;
+  };
+  const ordered = new Map();
+  for (const quad of quads) {
+    const key = writeRdf([quad], { format: 'n-quads', blankLabel: (term) => issued.get(write(term)) });
+    ordered.set(key, quad.map(rename));
+  }
+  return [...ordered.keys()].sort(compareText).map((key) => ordered.get(key));
+}
+
 export function compileJsonLdRules(text, { filename, base, scope, loadDocument, patterns: first = 0 }) {
   const error = (message) => { throw new EyemindError(`${filename}: ${message}`); };
   const loader = (url) => {
@@ -162,13 +185,13 @@ export function compileJsonLdRules(text, { filename, base, scope, loadDocument, 
   };
   let quads;
   try {
-    ({ quads } = parseRdf(text, { format: 'json-ld', base, scope, loadDocument: loader }));
+    quads = orderedJrlDataset(parseRdf(text, { format: 'json-ld', base, scope, loadDocument: loader }).quads);
   } catch (cause) {
     error(cause.message);
   }
 
   // The fields of every node, per graph, and each graph's triples in the
-  // order the JSON-LD reader produced them.
+  // canonical N-Quads order.
   const graphs = new Map(), triples = new Map(), programs = [];
   const DEFAULT = identity(DEFAULT_GRAPH);
   for (const quad of quads) {
@@ -282,7 +305,7 @@ export function compileJsonLdRules(text, { filename, base, scope, loadDocument, 
   const patterned = new WeakSet();
   const checked = (term) => isQuad(term) && patterned.has(term);
   let generalized = false;
-  const claimed = new Set();
+  const claimed = new Set(), quoteTemplates = new WeakSet();
   const isGraphName = (term) => isBlank(term) && triples.has(identity(term));
   const lines = [], facts = [], library = new Set(), active = new Set();
   // Graph goals are numbered across files, blank nodes within a statement.
@@ -382,9 +405,8 @@ export function compileJsonLdRules(text, { filename, base, scope, loadDocument, 
   }
 
   // A graph term: the triples of the graphs a quote node holds, as the LS
-  // term graph([rdf(S, P, O), ...]). Its own blank nodes are local to it: in
-  // a premise, variables the match binds one to one; elsewhere the constants
-  // qbnode('b1'), qbnode('b2'), ..., numbered across the outermost term.
+  // A premise uses graph/1 patterns. Heads construct canonical graphs
+  // from their template and the values supplied by the premises.
   function quoted(node, g, at, role, form) {
     const key = `${g} ${identity(node)}`;
     if (form.terms.has(key)) return form.terms.get(key);
@@ -409,8 +431,7 @@ export function compileJsonLdRules(text, { filename, base, scope, loadDocument, 
       if (isQuote(field, q)) return quoted(field, q, at, role, form);
       if (!isLocal(field, q)) {
         const term = variable(field, at, role);
-        if (role === 'if') for (const name of variables([term])) form.free.add(name);
-        return term;
+        return role === 'if' && term instanceof Var ? new Struct('jrl_capture', [term]) : term;
       }
       const key = identity(field);
       if (!form.locals.has(key)) {
@@ -420,7 +441,8 @@ export function compileJsonLdRules(text, { filename, base, scope, loadDocument, 
       }
       return form.locals.get(key);
     }
-    const result = new Struct('graph', [listFromItems(items)]);
+    const result = new Struct(role === 'if' ? 'graph' : 'rdf_quote_template', [listFromItems(items)]);
+    if (role !== 'if') quoteTemplates.add(result);
     form.terms.set(key, result);
     return result;
   }
@@ -431,17 +453,60 @@ export function compileJsonLdRules(text, { filename, base, scope, loadDocument, 
   function graphTermOf(node, g, at, role, matches) {
     const key = `${g} ${identity(node)}`;
     if (statement.terms.has(key)) return statement.terms.get(key);
-    const form = { terms: new Map(), locals: new Map(), own: [], free: new Set() };
+    const form = { terms: new Map(), locals: new Map(), own: [] };
     const pattern = quoted(node, g, at, role, form);
     let result = pattern;
     if (role === 'if') {
       if (!matches) error(`${at} matches a graph term in a triple pattern, not as an argument of a goal`);
       graphTerms = true;
       result = new Var(`G_${++statement.graphTerms}`);
-      matches.push(new Struct('jrl_quoted', [result, pattern, listFromItems(form.own), listFromItems([...form.free].map((n) => new Var(n)))]));
+      matches.push(new Struct('jrl_quoted', [result, pattern, listFromItems(form.own)]));
+    } else if (isGround(pattern)) {
+      result = canonicalGraph(pattern);
     }
     statement.terms.set(key, result);
     return result;
+  }
+
+  // A backward head can receive a graph from its caller. Match that value
+  // before solving the premises that may require its bindings.
+  function graphValue(term, goals, inputs, at, bound = null) {
+    if (!(term instanceof Struct)) return term;
+    if (!quoteTemplates.has(term)) {
+      const args = term.args.map((arg) => graphValue(arg, goals, inputs, at, bound));
+      return args.every((arg, i) => arg === term.args[i]) ? term : new Struct(term.name, args);
+    }
+    if (bound && [...variables([term])].some((name) => !bound.has(name))) {
+      error(`${at} needs variables inside a graph term to occur in the premises`);
+    }
+    const value = new Var(`C_${++statement.graphTerms}`);
+    if (inputs) {
+      graphTerms = true;
+      const locals = new Map();
+      const pattern = (item) => {
+        if (item instanceof Var) return new Struct('jrl_capture', [item]);
+        if (!(item instanceof Struct)) return item;
+        if (item.name === 'qbnode') {
+          const label = item.args[0];
+          if (!locals.has(label)) locals.set(label, new Var(`Q_${++statement.locals}`));
+          return locals.get(label);
+        }
+        return new Struct(quoteTemplates.has(item) ? 'graph' : item.name, item.args.map(pattern));
+      };
+      const matched = pattern(term);
+      inputs.push(new Struct('or', [
+        new Struct('is_var', [value]),
+        new Struct('jrl_quoted', [value, matched, listFromItems([...locals.values()])]),
+      ]));
+    }
+    const canon = new Struct('rdf_canonical_graph', [term, value]);
+    // Only a universally quantified Fact can supply an open quote. Its
+    // template keeps the variables for callers that ask with them free.
+    const open = bound === null && inputs !== null;
+    goals.push(source(open ? new Struct('or', [canon, new Struct('and', [
+      new Struct('jrl_open_term', [term]), new Struct('unify', [value, canonicalGraph(term)]),
+    ])]) : canon));
+    return value;
   }
 
   // A graph passed to a call, such as not or findall, becomes a predicate
@@ -509,7 +574,7 @@ export function compileJsonLdRules(text, { filename, base, scope, loadDocument, 
   }
 
   const [program] = programs;
-  for (const [index, node] of list(program, 'statements', 'Program').entries()) {
+  for (const [index, node] of list(program, 'statements', 'Program', { empty: true }).entries()) {
     const at = `statement ${index + 1}`;
     statement = { blanks: new Map(), terms: new Map(), locals: 0, graphTerms: 0, label: `s${index + 1}` };
     const type = value(node, `${RDF}type`, at);
@@ -534,8 +599,14 @@ export function compileJsonLdRules(text, { filename, base, scope, loadDocument, 
       if (!heads.length) error(`${at} needs facts in then`);
       for (const head of heads) {
         generalized ||= isQuad(head) && !checked(head);
-        lines.push(`fact(${source(head)})`);
-        facts.push(head);
+        const quoteGoals = [], quoteInputs = [];
+        const projected = graphValue(head, quoteGoals, quoteInputs, `${at} then`);
+        if (quoteGoals.length) {
+          lines.push(`implied_by(${source(projected)}, [${[...quoteInputs.map(source), ...quoteGoals].join(', ')}])`);
+        } else {
+          lines.push(`fact(${source(head)})`);
+          facts.push(head);
+        }
       }
       continue;
     }
@@ -565,7 +636,9 @@ export function compileJsonLdRules(text, { filename, base, scope, loadDocument, 
       if (free.length) error(`${at} unquotes a graph term its premises do not bind`);
       graphTerms = rdfChecks = true;
       const triple = ['U_s', 'U_p', 'U_o'].map((n) => new Var(n));
-      lines.push(`implies([${[...goals, source(new Struct('jrl_unquoted', [quoted, ...triple]))].join(', ')}], [${source(new Struct('rdf', [...triple, name]))}])`);
+      const quoteGoals = [];
+      const value = graphValue(quoted, quoteGoals, null, `${at} then`, variables(premises));
+      lines.push(`implies([${[...goals, ...quoteGoals, source(new Struct('jrl_unquoted', [value, ...triple]))].join(', ')}], [${source(new Struct('rdf', [...triple, name]))}])`);
     }
     const heads = all.filter((head) => !unquoting(head));
     if (!heads.length) continue;
@@ -597,14 +670,16 @@ export function compileJsonLdRules(text, { filename, base, scope, loadDocument, 
     // Keep all heads of an existential rule in one LS clause, so they share
     // a witness and the head variables jointly identify its firing.
     for (const group of witnesses ? [heads] : heads.map((head) => [head])) {
+      const quoteGoals = [], quoteInputs = kind === 'BackwardRule' ? [] : null;
+      const projected = group.map((head) => graphValue(head, quoteGoals, quoteInputs, `${at} then`, bound));
       const body = (general) => {
         const known = general ? new Map() : places;
         const grounded = [...variables(group.filter(checked))].filter((name) => bound.has(name) && !known.has(name)).map((name) => `is_ground(${name})`);
         const checks = group.filter(checked).flatMap((quad) => headChecks(quad.args, known, bound));
         rdfChecks ||= checks.length > 0;
-        return `[${[...goals, ...grounded, ...checks].join(', ')}]`;
+        return `[${[...(quoteInputs ?? []).map(source), ...goals, ...grounded, ...checks, ...quoteGoals].join(', ')}]`;
       };
-      const [head] = group;
+      const [head] = projected;
       if (kind === 'Query') {
         const rdf = isQuad(head);
         rdfQueries ||= rdf;
@@ -614,18 +689,17 @@ export function compileJsonLdRules(text, { filename, base, scope, loadDocument, 
       } else if (kind === 'BackwardRule') {
         lines.push((general) => `implied_by(${source(head)}, ${body(general)})`);
       } else {
-        lines.push((general) => `${kind === 'Rule' ? 'implies' : 'restricted'}(${body(general)}, [${group.map(source).join(', ')}])`);
+        lines.push((general) => `${kind === 'Rule' ? 'implies' : 'restricted'}(${body(general)}, [${projected.map(source).join(', ')}])`);
       }
     }
   }
   // The library of the RDF functions states srl_ relations of its own.
-  if (library.size && named.size) error(`uses reserved predicate name ${[...named][0]} beside an RDF function`);
   for (const g of triples.keys()) {
     if (g !== DEFAULT && !claimed.has(g)) error('put patterns in a statement\'s if, and or then; a named graph of its own is no pattern');
   }
   // Generalized quads of any file of the run make every head check its terms.
   const render = (general) => `${lines.map((line) => typeof line === 'string' ? line : line(general)).join('\n')}\n`;
-  return { render, generalized, facts, library, patterns, get rdfChecks() { return rdfChecks; }, graphTerms, rdfQueries, termQueries };
+  return { render, generalized, facts, library, named, patterns, get rdfChecks() { return rdfChecks; }, graphTerms, rdfQueries, termQueries };
 }
 
 // A variable may move, for example from object to subject. Project only
@@ -649,13 +723,13 @@ export function graphTermWriter() {
     const place = (term, graph, owner) => {
       if (term instanceof Struct && term.name === 'qbnode' && term.args.length === 1) return new Struct('bnode', [scope, `${owner}.${term.args[0]}`]);
       if (!(term instanceof Struct && term.name === 'graph' && term.args.length === 1)) return term;
-      const key = `${identity(graph)} ${identity(term)}`;
+    const key = `${identity(graph)} ${identity(term)}`;
       if (known.has(key)) return known.get(key);
       const n = known.size + 1, node = new Struct('bnode', [scope, `t${n}`]), name = new Struct('bnode', [scope, `g${n}`]);
       known.set(key, node);
       added.push([node, new Struct('iri', [QUOTE]), name, graph]);
       for (const triple of properListItems(term.args[0]) ?? []) {
-        added.push([...triple.args.slice(0, 3).map((part) => place(part, name, `t${n}`)), name]);
+        added.push([...triple.args.slice(0, 3).map((part) => place(part, name, owner || `t${n}`)), name]);
       }
       return node;
     };
@@ -689,6 +763,10 @@ const writable = (iri) => typeof iri === 'string' && /^[A-Za-z][A-Za-z0-9+.-]*:[
 
 export function writeJsonLdRules(sources) {
   const statements = [];
+  const exportName = (name) => {
+    if (RDF_FUNCTIONS.has(name)) throw new EyemindError(`cannot export ${name} to JSON-LD Rules: that name denotes a JRL RDF function`);
+    return name;
+  };
   for (const statement of sources) {
     const names = new Map(), used = new Set();
     const collect = (term) => {
@@ -719,7 +797,7 @@ export function writeJsonLdRules(sources) {
         return t === EMPTY ? { list: items } : { list: items, tail: term(t) };
       }
       if (t.name === 'iri' && t.args.length === 1 && writable(t.args[0])) return { '@id': t.args[0] };
-      const name = t.name.startsWith('jrl_') || (t.name === 'result_rdf' && t.args.length === 4) ? EMULATED + t.name : t.name;
+      const name = t.name.startsWith('jrl_') || (t.name === 'result_rdf' && t.args.length === 4) ? EMULATED + t.name : exportName(t.name);
       return t.args.length ? { call: name, args: t.args.map(term) } : { call: name };
     };
     const node = (t) => {
@@ -743,7 +821,7 @@ export function writeJsonLdRules(sources) {
       return graph ? { '@id': graph, graph: triple } : triple;
     };
     const head = (t, fact = false) => {
-      if (typeof t === 'string') return { call: t };
+      if (typeof t === 'string') return { call: exportName(t) };
       if (fact && isQuad(t)) return pattern(t.args) ?? term(t);
       return term(t);
     };
@@ -758,16 +836,14 @@ export function writeJsonLdRules(sources) {
     const reported = statement.body[0];
     switch (statement.kind) {
       case 'fact': {
-        const last = statements.at(-1);
-        if (last?.['@type'] === 'Fact') last.then.push(...heads(statement.head, true));
-        else statements.push({ '@type': 'Fact', then: heads(statement.head, true) });
+        for (const item of heads(statement.head, true)) statements.push({ '@type': 'Fact', then: item });
         break;
       }
       case 'forward': statements.push({ '@type': 'Rule', and, then: heads(statement.head) }); break;
       case 'restricted': statements.push({ '@type': 'RestrictedRule', and, then: heads(statement.head) }); break;
       case 'backward': statements.push({ '@type': 'BackwardRule', and, then: heads(statement.head) }); break;
       case 'contradiction': statements.push({ '@type': 'Contradiction', and }); break;
-      case 'tabled': statements.push({ '@type': 'Tabled', call: statement.head.args[0], arity: Number(statement.head.args[1]) }); break;
+      case 'tabled': statements.push({ '@type': 'Tabled', call: exportName(statement.head.args[0]), arity: Number(statement.head.args[1]) }); break;
       case 'query':
         // A compiled program's reported quads or terms: a JRL query reports
         // the quad, or the term, its renamed relation holds.

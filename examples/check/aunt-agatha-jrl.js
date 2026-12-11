@@ -1,5 +1,5 @@
 // Checked answers: these follow from the input program and are every answer of its questions.
-jrl_result(witness(iri('http://example.org/dreadbury#agatha'), world(richer('no', 'yes', 'yes'), hates('yes', 'no', 'yes', 'yes', 'no', 'yes', 'no', 'yes', 'no'))))
+jrl_result(witness(iri('http://example.org/dreadbury#agatha'), world(richer('no', 'yes', 'yes'), hates('yes', 'no', 'yes', 'yes', 'no', 'yes', 'no', 'no', 'no'))))
 result_rdf(iri('http://example.org/dreadbury#agatha'), iri('http://example.org/dreadbury#models'), 4, 'default_graph')
 result_rdf(iri('http://example.org/dreadbury#butler'), iri('http://example.org/dreadbury#models'), 0, 'default_graph')
 result_rdf(iri('http://example.org/dreadbury#charles'), iri('http://example.org/dreadbury#models'), 0, 'default_graph')

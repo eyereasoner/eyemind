@@ -590,6 +590,8 @@ arguments. A primitive called outside its patterns raises an error.
 | `atom_lower`, `atom_upper` | `atom_lower(+A, ?L)`, `atom_upper(+A, ?U)` | `L` is `A` in lower case, `U` in upper case, by Unicode default case conversion: the full mappings, independent of locale, with the final sigma of a word lowered to `'ς'`, so `atom_upper('straße', 'STRASSE')` holds. |
 | `digest` | `digest(+H, +A, ?D)` | `D` is the digest of the UTF-8 encoding of the atom `A` by the hash function `H`, one of `'md5'`, `'sha1'`, `'sha256'`, `'sha384'` and `'sha512'`, as lowercase hexadecimal. A lone surrogate is encoded as U+FFFD. Another `H` raises an error. |
 | `term_text` | `term_text(+T, ?A)` | `A` is the canonical text of `T` ([Section 9.2](#92-canonical-atoms-numbers-variables-and-lists)), which MUST be ground: `term_text(f('a', [1, 2.0]), "f('a', [1, 2.0])")` holds. |
+| `rdf_canonical_graph` | `rdf_canonical_graph(@G, ?C)` | `C` is the canonical representation of a ground quoted graph, as defined below. A nonground input or an invalid graph shape fails. |
+| `rdf_canonical_subgraph` | `rdf_canonical_subgraph(@G, @S, ?C)` | Given ground quoted graphs `G` and `S`, take the canonical form `C` of `S` if each of its quoted blank node labels occurs equally often in `G` and in `S`. Otherwise the goal fails. |
 | `float64` | `float64(+Op, +A, +B, ?R)` | Explicit IEEE-754 binary64 computation, including exceptional values represented as atoms, as defined below. |
 | `regex_match` | `regex_match(+P, +T)` | Some part of the atom `T` matches the regular expression `P`. |
 | `regex_find` | `regex_find(+P, +T, ?G)` | One solution per match of `P` in `T`, from left to right: `G` is the list of the matched text followed by each capture group's text, `''` for a group that took no part in the match. |
@@ -598,6 +600,25 @@ arguments. A primitive called outside its patterns raises an error.
 
 A character is a Unicode code point. Every primitive except `atom_concat`
 and `regex_find` has at most one solution.
+
+`rdf_canonical_graph/2` accepts `graph(Ts)` or a JRL compiler template
+`rdf_quote_template(Ts)`, with `Ts` a proper list of `rdf(S, P, O)` terms. It
+encodes the graph as RDF in the default graph. The root is
+`<urn:eyemind:quote:root>` and nested graphs and triple records are
+blank nodes. A graph links to each of its triple records with
+`<urn:eyemind:quote:triple>`. The three links from a triple record use
+`subject`, `predicate` and `object` in the same namespace. A nested graph
+links to its own triple records. A `qbnode(Label)` is an encoding blank node,
+shared by all occurrences of its label. Each `graph/1` value inserted into
+a compiler template has its own label scope. Other terms encode as
+`xsd:string` literals containing their canonical LS texts. Within each
+graph, retain one triple of each shape, comparing nested shapes by their
+canonical RDF encodings. In these comparisons, quoted blank nodes also
+occurring outside a nested graph are fixed, represented by distinct IRIs
+for their labels. Use RDFC-1.0 with SHA-256 to name the encoding's blank
+nodes. Reconstruct the
+`graph/1` terms with canonical labels in `qbnode/1` and sort each list of
+distinct triples by canonical LS text in Unicode code point order.
 
 `float64/4` converts numeric operands explicitly to binary64, rounding an
 integer to nearest with ties to even. Exceptional values are the atoms

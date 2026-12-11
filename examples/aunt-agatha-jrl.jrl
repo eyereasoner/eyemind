@@ -109,7 +109,7 @@
     },
     {
       "@type": "BackwardRule",
-      "comment": "Labelling tries yes and then no for each answer still open.",
+      "comment": "Labelling tries both truth values for each answer still open.",
       "and": [
         { "call": "truth", "args": [{ "@id": "var:v" }] },
         { "call": "label", "args": [{ "@id": "var:vs" }] }

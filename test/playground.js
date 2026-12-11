@@ -1157,7 +1157,7 @@ query(or(q(X), r(X)))`);
     assert.equal(await page.evaluate("document.getElementById('suite-title').textContent"), 'JSON-LD Rules (JRL) conformance');
     assert.equal(await page.evaluate("document.querySelector('nav [aria-current=page]').textContent"), 'JSON-LD Rules');
     assert.ok(await page.evaluate("[...document.querySelectorAll('.spec')].every(node => node.textContent.startsWith('References: JRL-SPEC.'))"));
-    await runSample('witness', jrlCount);
+    await runSample('isomorphic quotes', jrlCount);
     await p.follow('nav a[href="./"]', base);
     await p.until("document.getElementById('input') && !document.getElementById('run').disabled", 'return to the playground');
   }],

@@ -15,8 +15,8 @@ step(reaches('Amsterdam', 'Paris'), clause(13), {V_from: 'Amsterdam', V_to: 'Par
 // Certificate: the derived facts and every answer of each call the questions make.
 called(jrl_result(A), [jrl_result(reaches('Amsterdam', 'Amsterdam')), jrl_result(reaches('Amsterdam', 'Brussels')), jrl_result(reaches('Amsterdam', 'Lyon')), jrl_result(reaches('Amsterdam', 'Paris')), jrl_result(unreachable('Amsterdam', 'London'))])
 called(reaches('Amsterdam', B), [reaches('Amsterdam', 'Amsterdam'), reaches('Amsterdam', 'Brussels'), reaches('Amsterdam', 'Lyon'), reaches('Amsterdam', 'Paris')])
-called(reaches('Amsterdam', 'Amsterdam'), [reaches('Amsterdam', 'Amsterdam')])
 called(reaches('Amsterdam', 'Brussels'), [reaches('Amsterdam', 'Brussels')])
+called(reaches('Amsterdam', 'Amsterdam'), [reaches('Amsterdam', 'Amsterdam')])
+called(reaches('Amsterdam', 'London'), [])
 called(reaches('Amsterdam', 'Paris'), [reaches('Amsterdam', 'Paris')])
 called(reaches('Amsterdam', 'Lyon'), [reaches('Amsterdam', 'Lyon')])
-called(reaches('Amsterdam', 'London'), [])

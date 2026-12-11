@@ -13,9 +13,6 @@
   },
   {
     "@id": "_:b4",
-    "@type": [
-      "http://example.org/people#Meeting"
-    ],
     "http://example.org/people#attendee": [
       {
         "@id": "http://example.org/people#ann"
@@ -23,6 +20,9 @@
       {
         "@id": "http://example.org/people#dora"
       }
+    ],
+    "@type": [
+      "http://example.org/people#Meeting"
     ]
   },
   {

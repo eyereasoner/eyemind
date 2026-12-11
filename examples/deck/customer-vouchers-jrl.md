@@ -36,7 +36,7 @@ the answer of the Prolog example. The voucher is a Skolem term named after
 the customer and total that made it.
 
 ```js
-rdf(iri('http://example.org/shop#ada'), iri('http://example.org/shop#voucher'), skolem(15, 'W_1', [15, iri('http://example.org/shop#ada')]), 'default_graph')
+rdf(iri('http://example.org/shop#ada'), iri('http://example.org/shop#voucher'), skolem(15, 'W_1', [iri('http://example.org/shop#ada'), 15]), 'default_graph')
 ```
 
 ## What the proof establishes

@@ -24,10 +24,10 @@
     "@id": "http://example.org/alice",
     "http://example.org/likes": [
       {
-        "@id": "http://example.org/pizza"
+        "@id": "http://example.org/pasta"
       },
       {
-        "@id": "http://example.org/pasta"
+        "@id": "http://example.org/pizza"
       },
       {
         "@id": "http://example.org/spaghetti"

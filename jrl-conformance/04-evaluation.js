@@ -982,3 +982,13 @@ conformance("JRL: an aggregate per group joins a collection to an outer match", 
   file("data.jsonld", ["{\"@context\": {\"ex\": \"http://example.org/\", \"p\": {\"@id\": \"ex:p\", \"@type\": \"@id\"}}, \"@graph\": [{\"@id\": \"ex:o1\", \"ex:line\": [{\"ex:amount\": 10}, {\"ex:amount\": 10}]}, {\"@id\": \"ex:o2\", \"ex:line\": [{\"ex:amount\": 5}]}]}"]),
   stdout(["// Answers: each instance of a query() that holds.", "result_rdf(iri('http://example.org/o1'), iri('http://example.org/total'), 20, 'default_graph')", "result_rdf(iri('http://example.org/o2'), iri('http://example.org/total'), 5, 'default_graph')"]),
 ])
+
+conformance("JRL: RDF function names are reserved across rule files", [
+  spec("JRL-SPEC.4.3"),
+  args("--to eyemind collisions.jrl functions.jrl"),
+  file("collisions.jrl", ["{ \"@context\": [\"https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld\",{\"ex\":\"http://example.org/\",\"p\":{\"@id\":\"ex:p\",\"@type\":\"@id\"},\"says\":{\"@id\":\"ex:says\",\"@type\":\"@id\"},\"likes\":{\"@id\":\"ex:likes\",\"@type\":\"@id\"}}], \"@type\": \"Program\", \"statements\": [","{\"@type\":\"Fact\",\"then\":{\"call\":\"srl_add\",\"args\":[1,2,99]}}","] }"]),
+  file("functions.jrl", ["{ \"@context\": [\"https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld\",{\"ex\":\"http://example.org/\",\"p\":{\"@id\":\"ex:p\",\"@type\":\"@id\"},\"says\":{\"@id\":\"ex:says\",\"@type\":\"@id\"},\"likes\":{\"@id\":\"ex:likes\",\"@type\":\"@id\"}}], \"@type\": \"Program\", \"statements\": [","{\"@type\":\"Query\",\"and\":[{\"call\":\"rdf_add\",\"args\":[1,2,{\"@id\":\"var:x\"}]}],\"then\":{\"call\":\"sum\",\"args\":[{\"@id\":\"var:x\"}]}}","] }"]),
+  exit(1),
+  stderr(prefix("eyemind: collisions.jrl: uses reserved predicate name srl_add beside an RDF function")),
+  stdout([]),
+])

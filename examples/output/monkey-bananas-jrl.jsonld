@@ -17,7 +17,7 @@
     ],
     "https://eyereasoner.github.io/eyemind/jsonld-rules#term": [
       {
-        "@value": "plan([go('loc1'), go('loc3'), push('loc1'), 'climb_on', 'grab'])"
+        "@value": "plan([go('loc3'), push('loc1'), 'climb_on', 'grab', 'climb_off'])"
       }
     ]
   },
@@ -28,7 +28,7 @@
     ],
     "https://eyereasoner.github.io/eyemind/jsonld-rules#term": [
       {
-        "@value": "plan([go('loc3'), push('loc1'), 'climb_on', 'grab', 'climb_off'])"
+        "@value": "plan([go('loc3'), push('loc2'), push('loc1'), 'climb_on', 'grab'])"
       }
     ]
   },
@@ -39,7 +39,7 @@
     ],
     "https://eyereasoner.github.io/eyemind/jsonld-rules#term": [
       {
-        "@value": "plan([go('loc3'), push('loc2'), push('loc1'), 'climb_on', 'grab'])"
+        "@value": "plan([go('loc1'), go('loc3'), push('loc1'), 'climb_on', 'grab'])"
       }
     ]
   }

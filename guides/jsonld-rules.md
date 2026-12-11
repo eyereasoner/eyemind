@@ -1,6 +1,6 @@
 # Writing JSON-LD Rules
 
-*Updated 11 December 2026*
+*Updated 12 December 2026*
 
 For a first look at JSON-LD and a rule with one condition, start with
 [Getting started with JSON-LD and JSON-LD Rules](https://eyereasoner.github.io/eyemind/guides/jsonld-intro).
@@ -145,10 +145,10 @@ for each firing. The orders example gives every order its own invoice:
 }
 ```
 
-Two orders by Alice for 25 get two invoices, not one shared invoice.
-SPARQL `CONSTRUCT` treats a blank node in its template the same way. In
-`if`, a node object without `@id` is a variable that is not projected,
-again as in SPARQL. [One invoice per order](https://eyereasoner.github.io/eyemind/examples/deck/orders-jrl)
+Two orders by Alice for 25 get two invoices because the orders have
+different identifiers. Each order gets one witness even if several
+premise matches reach it. In `if`, a node object without `@id` is a local
+variable, as in SPARQL. [One invoice per order](https://eyereasoner.github.io/eyemind/examples/deck/orders-jrl)
 
 `graph` places a pattern in a named graph. Its `@id` names the graph, with
 an IRI or a variable. This excerpt shows the `if` field of a statement.
@@ -181,7 +181,8 @@ something; it does not state that anyone leaked a memo:
 A graph term in a rule's `if` matches a graph term with the same triples,
 in any order, its own blank nodes renamed one to one. So `_:leaker` in a
 rule matches the tabloid's `_:someone`, while `var:who` does not: a
-variable never takes a blank node that belongs to the claim. A claim with
+variable never takes a blank node that belongs to the claim. Equivalent
+claims also join through an ordinary shared variable. A claim with
 more triples than the pattern does not match it either. To make a claim
 hold, unquote it: `"then": {"unquote": "var:claim"}` states the triples of
 the graph term `var:claim` is bound to, each of its own blank nodes a new
@@ -292,11 +293,11 @@ eyemind examples/orders-srl.srl
 Blank node labels and triple order can differ between the outputs. Follow
 each order's invoice link to compare its customer and total.
 
-## Write any program as JSON-LD Rules
+## Export a program as JSON-LD Rules
 
-Every eyemind input compiles to Logic Script, and every Logic Script
-statement has a JSON-LD Rules form. `--program --to jrl` writes the
-program of any input as a `.jrl` document, one statement per line.
+`--program --to jrl` exports supported compiled Logic Script clauses as
+a `.jrl` document, one statement per line. A user-defined LS relation
+with a JRL RDF function name, such as `rdf_add/3`, makes export fail.
 
 ```sh
 eyemind --program --to jrl examples/socrates.js > socrates-ls.jrl
@@ -312,10 +313,11 @@ Here is the generated program with each statement spread over several lines.
   "statements": [
     {
       "@type": "Fact",
-      "then": [
-        { "call": "type", "args": ["socrates", "human"] },
-        { "call": "subclass_of", "args": ["human", "mortal"] }
-      ]
+      "then": { "call": "type", "args": ["socrates", "human"] }
+    },
+    {
+      "@type": "Fact",
+      "then": { "call": "subclass_of", "args": ["human", "mortal"] }
     },
     {
       "@type": "Rule",
@@ -339,13 +341,13 @@ Here is the generated program with each statement spread over several lines.
 ```
 
 The `.jrl` program answers what `socrates.js` answers, inside `jrl_result`
-because a JRL query reports them. The same works for Notation3, SPARQL,
-Logical English, Prolog and the RDF profiles. A logical head follows the
+because a JRL query reports them. Export also accepts compiled clauses
+from other input formats. A logical head follows the
 Logic Script rules: a forward rule's variable that the premises leave free
 is a witness, and a `RestrictedRule` adds no witness where known values
 already satisfy its heads. A call to `rdf/4` states or matches a quad with
 any terms, including triple terms that JSON-LD cannot write.
-[Every program as JSON-LD Rules](https://eyereasoner.github.io/eyemind/JRL-SPEC#7-every-program-as-json-ld-rules)
+[Exporting a program as JSON-LD Rules](https://eyereasoner.github.io/eyemind/JRL-SPEC#7-exporting-a-program-as-json-ld-rules)
 
 ## Check the result
 
@@ -358,7 +360,9 @@ eyemind --proof socrates.jrl socrates.jsonld > proof.js
 eyemind --check-proof proof.js socrates.jrl socrates.jsonld
 ```
 
-The report ends with `verdict('checked')`. The checker verifies the
+This example's report ends with `verdict('checked')`. The checker verifies the
 subclass rule firing from the two facts in the data and confirms the
 reported conclusion. In the playground, use **Checked answers**
-to run both steps together. [Proofs you can check](proofs.md)
+to run both steps together. Proof requests fail when the LS proof format
+cannot establish the result, for example when it needs to certify a
+guarded restricted firing. [Proofs you can check](proofs.md)

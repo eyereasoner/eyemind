@@ -16,6 +16,7 @@ import {
   listFromItems, properListItems, unify,
 } from './terms.js';
 import { DIGESTS, utf8 } from './digest.js';
+import { canonicalGraph, closedGraph } from './jrl-graph.js';
 import { floatText, write } from './writer.js';
 import { isXmlContent } from './xml.js';
 
@@ -293,6 +294,16 @@ export const TESTS = new Map([
   ['atom_upper/2', caseConversion('atom_upper/2', (a) => a.toUpperCase())],
   ['digest/3', digest],
   ['term_text/2', termText],
+  ['rdf_canonical_graph/2', (args, resolved, env, bind) => {
+    if (!isGround(resolved[0], env)) return false;
+    const value = canonicalGraph(copyResolved(resolved[0], env));
+    return value !== null && bind(args[1], value);
+  }],
+  ['rdf_canonical_subgraph/3', (args, resolved, env, bind) => {
+    if (!isGround(resolved[0], env) || !isGround(resolved[1], env)) return false;
+    const value = closedGraph(copyResolved(resolved[1], env), copyResolved(resolved[0], env));
+    return value !== null && bind(args[2], value);
+  }],
   ['float64/4', float64],
   ['regex_match/2', regexMatch],
   ['xml_content/1', (args, resolved) => isXmlContent(text('xml_content/1', resolved[0]))],

@@ -45,8 +45,8 @@ stays on record. The missed consent is not compensated, so her status is
 with each violation a blank node instead of a compound term.
 
 ```js
-result_rdf(skolem(8, 'W_1', [iri('http://example.org/deontic#obtain_consent'), iri('http://example.org/deontic#alice')]), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/deontic#MissedObligation'), 'default_graph')
-result_rdf(skolem(9, 'W_1', [iri('http://example.org/deontic#share_record'), iri('http://example.org/deontic#alice')]), iri('http://example.org/deontic#compensation'), iri('http://example.org/deontic#notify_dpo'), 'default_graph')
+result_rdf(skolem(8, 'W_1', [iri('http://example.org/deontic#alice'), iri('http://example.org/deontic#obtain_consent')]), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/deontic#MissedObligation'), 'default_graph')
+result_rdf(skolem(9, 'W_1', [iri('http://example.org/deontic#alice'), iri('http://example.org/deontic#share_record')]), iri('http://example.org/deontic#compensation'), iri('http://example.org/deontic#notify_dpo'), 'default_graph')
 result_rdf(iri('http://example.org/deontic#alice'), iri('http://example.org/deontic#status'), iri('http://example.org/deontic#requires_review'), 'default_graph')
 ```
 

@@ -6,7 +6,7 @@
     ],
     "https://eyereasoner.github.io/eyemind/jsonld-rules#term": [
       {
-        "@value": "witness(iri('http://example.org/dreadbury#agatha'), world(richer('no', 'yes', 'yes'), hates('yes', 'no', 'yes', 'yes', 'no', 'yes', 'no', 'yes', 'no')))"
+        "@value": "witness(iri('http://example.org/dreadbury#agatha'), world(richer('no', 'yes', 'yes'), hates('yes', 'no', 'yes', 'yes', 'no', 'yes', 'no', 'no', 'no')))"
       }
     ]
   },

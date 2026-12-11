@@ -1,11 +1,11 @@
 // Checked answers: these follow from the input program and are every answer of its questions.
-rdf(iri('http://example.org/alice'), iri('http://example.org/likes'), iri('http://example.org/pizza'), 'default_graph')
 rdf(iri('http://example.org/alice'), iri('http://example.org/likes'), iri('http://example.org/pasta'), 'default_graph')
+rdf(iri('http://example.org/alice'), iri('http://example.org/likes'), iri('http://example.org/pizza'), 'default_graph')
 rdf(iri('http://example.org/bob'), iri('http://example.org/is'), iri('http://example.org/wise'), 'default_graph')
 rdf(iri('http://example.org/alice'), iri('http://example.org/likes'), iri('http://example.org/spaghetti'), 'default_graph')
-rdf(iri('http://example.org/tom'), iri('http://example.org/said'), graph([rdf(iri('http://example.org/tom'), iri('http://example.org/is'), iri('http://example.org/wise'))]), 'default_graph')
 rdf(iri('http://example.org/loisLane'), iri('http://example.org/knowsAbout'), iri('http://example.org/superman'), 'default_graph')
 rdf(iri('http://example.org/g1'), iri('http://example.org/isomorphicTo'), iri('http://example.org/g2'), 'default_graph')
+rdf(iri('http://example.org/tom'), iri('http://example.org/said'), graph([rdf(iri('http://example.org/tom'), iri('http://example.org/is'), iri('http://example.org/wise'))]), 'default_graph')
 
 // Proof check (LS-SPEC 11.2-11.6):
 // Questions: every claim is an answer, and every required answer is claimed.

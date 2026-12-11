@@ -1,24 +1,24 @@
 [
   {
     "@id": "_:b0",
-    "@type": [
-      "http://example.org/deontic#MissedObligation"
-    ],
     "http://example.org/deontic#action": [
       {
         "@id": "http://example.org/deontic#obtain_consent"
       }
+    ],
+    "@type": [
+      "http://example.org/deontic#MissedObligation"
     ]
   },
   {
     "@id": "_:b1",
-    "@type": [
-      "http://example.org/deontic#ProhibitedAction"
-    ],
     "http://example.org/deontic#action": [
       {
         "@id": "http://example.org/deontic#share_record"
       }
+    ],
+    "@type": [
+      "http://example.org/deontic#ProhibitedAction"
     ],
     "http://example.org/deontic#compensation": [
       {

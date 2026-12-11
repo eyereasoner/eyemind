@@ -31,8 +31,8 @@ and order `o2` each have an invoice for Alice with total 25. There are two
 distinct invoice nodes.
 
 ```js
-rdf(iri('http://example.org/orders#o1'), iri('http://example.org/orders#invoice'), skolem(5, 'W_1', [iri('http://example.org/orders#alice'), 25, iri('http://example.org/orders#o1')]), 'default_graph')
-rdf(iri('http://example.org/orders#o2'), iri('http://example.org/orders#invoice'), skolem(5, 'W_1', [iri('http://example.org/orders#alice'), 25, iri('http://example.org/orders#o2')]), 'default_graph')
+rdf(iri('http://example.org/orders#o1'), iri('http://example.org/orders#invoice'), skolem(5, 'W_1', [iri('http://example.org/orders#o1'), iri('http://example.org/orders#alice'), 25]), 'default_graph')
+rdf(iri('http://example.org/orders#o2'), iri('http://example.org/orders#invoice'), skolem(5, 'W_1', [iri('http://example.org/orders#o2'), iri('http://example.org/orders#alice'), 25]), 'default_graph')
 ```
 
 ## What the proof establishes

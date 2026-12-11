@@ -3,10 +3,10 @@
     "@id": "https://example.org/transport#activeModes",
     "http://www.w3.org/2004/02/skos/core#member": [
       {
-        "@id": "https://example.org/transport#cycling"
+        "@id": "https://example.org/transport#walking"
       },
       {
-        "@id": "https://example.org/transport#walking"
+        "@id": "https://example.org/transport#cycling"
       }
     ]
   },

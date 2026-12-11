@@ -49,7 +49,7 @@ A .ru SPARQL Update request updates the RDF input dataset and prints TriG.
                           eyemind otherwise or with --goal
       --all               With RDF or N3 output, write the given data too
       --program           Print the program the inputs compile to; with --to jrl,
-                          as the JSON-LD Rules program that states the same clauses
+                          export the supported clauses as JSON-LD Rules
       --odrl              Add ODRL validation and evaluation to one Turtle snapshot
       --owl2rl            Add OWL 2 RL inference, including RDFS, and conflict rules
       --qudt              Normalize QUDT quantities and CDT unit literals

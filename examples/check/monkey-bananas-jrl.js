@@ -1,8 +1,8 @@
 // Checked answers: these follow from the input program and are every answer of its questions.
 plan([go('loc3'), push('loc1'), 'climb_on', 'grab'])
-plan([go('loc1'), go('loc3'), push('loc1'), 'climb_on', 'grab'])
 plan([go('loc3'), push('loc1'), 'climb_on', 'grab', 'climb_off'])
 plan([go('loc3'), push('loc2'), push('loc1'), 'climb_on', 'grab'])
+plan([go('loc1'), go('loc3'), push('loc1'), 'climb_on', 'grab'])
 
 // Proof check (LS-SPEC 11.2-11.6):
 // Questions: every claim is an answer, and every required answer is claimed.

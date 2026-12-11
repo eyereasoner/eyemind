@@ -1,6 +1,6 @@
 // Checked answers: these follow from the input program and are every answer of its questions.
-result_rdf(iri('http://example.org/fibonacci#f10'), iri('http://example.org/fibonacci#value'), 55, 'default_graph')
 result_rdf(iri('http://example.org/fibonacci#f100'), iri('http://example.org/fibonacci#value'), 354224848179261915075, 'default_graph')
+result_rdf(iri('http://example.org/fibonacci#f10'), iri('http://example.org/fibonacci#value'), 55, 'default_graph')
 result_rdf(iri('http://example.org/fibonacci#f300'), iri('http://example.org/fibonacci#value'), 222232244629420445529739893461909967206666939096499764990979600, 'default_graph')
 result_rdf(iri('http://example.org/fibonacci#cassini300'), iri('http://example.org/fibonacci#holds'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'default_graph')
 

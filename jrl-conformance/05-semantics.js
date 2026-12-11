@@ -64,7 +64,7 @@ conformance("JRL: a rule makes one witness per frontier", [
   args("--to eyemind program.jrl data.jsonld"),
   file("program.jrl", ["{ \"@context\": [\"https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld\", {\"ex\": \"http://example.org/\", \"p\": {\"@id\": \"ex:p\", \"@type\": \"@id\"}, \"q\": {\"@id\": \"ex:q\", \"@type\": \"@id\"}, \"r\": {\"@id\": \"ex:r\", \"@type\": \"@id\"}, \"v\": {\"@id\": \"ex:v\"}}], \"@type\": \"Program\", \"statements\": [", "{\"@type\": \"Rule\", \"if\": {\"@id\": \"var:x\", \"p\": \"var:y\"}, \"then\": {\"@id\": \"var:x\", \"r\": {\"q\": \"var:x\"}}}", "] }"]),
   file("data.jsonld", ["{\"@context\": {\"ex\": \"http://example.org/\", \"p\": {\"@id\": \"ex:p\", \"@type\": \"@id\"}, \"q\": {\"@id\": \"ex:q\", \"@type\": \"@id\"}}, \"@graph\": [{\"@id\": \"ex:a\", \"p\": [\"ex:b\", \"ex:c\"]}]}"]),
-  stdout(["// Conclusions: the facts the program derives, in the order derived.", "rdf(skolem(3, 'W_1', [iri('http://example.org/a')]), iri('http://example.org/q'), iri('http://example.org/a'), 'default_graph')", "rdf(iri('http://example.org/a'), iri('http://example.org/r'), skolem(3, 'W_1', [iri('http://example.org/a')]), 'default_graph')"]),
+  stdout(["// Conclusions: the facts the program derives, in the order derived.", "rdf(iri('http://example.org/a'), iri('http://example.org/r'), skolem(3, 'W_1', [iri('http://example.org/a')]), 'default_graph')", "rdf(skolem(3, 'W_1', [iri('http://example.org/a')]), iri('http://example.org/q'), iri('http://example.org/a'), 'default_graph')"]),
 ])
 
 conformance("JRL: an ineligible head instance is left out", [
@@ -87,7 +87,7 @@ conformance("JRL: unquoting one graph term twice makes the same new node", [
   spec("JRL-SPEC.5.4"),
   args("--to eyemind program.jrl"),
   file("program.jrl", ["{ \"@context\": [\"https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld\", {\"ex\": \"http://example.org/\", \"says\": {\"@id\": \"ex:says\", \"@type\": \"@id\"}, \"likes\": {\"@id\": \"ex:likes\", \"@type\": \"@id\"}, \"p\": {\"@id\": \"ex:p\", \"@type\": \"@id\"}, \"q\": {\"@id\": \"ex:q\", \"@type\": \"@id\"}}], \"@type\": \"Program\", \"statements\": [", "{\"@type\": \"Fact\", \"then\": [{\"@id\": \"ex:bob\", \"says\": {\"quote\": {\"@id\": \"_:a\", \"likes\": \"ex:pizza\"}}}, {\"@id\": \"ex:ann\", \"says\": {\"quote\": {\"@id\": \"_:b\", \"likes\": \"ex:pizza\"}}}]},", "{\"@type\": \"Rule\", \"if\": {\"@id\": \"var:s\", \"says\": {\"@id\": \"var:claim\"}}, \"then\": {\"unquote\": \"var:claim\"}}", "] }"]),
-  stdout(["// Conclusions: the facts the program derives, in the order derived.", "rdf(bnode('<JSON-LD Rules unquoted>', '5e0147a2e73ada413cf2a16645ece77794670d355265a27ab2db371831170c89'), iri('http://example.org/likes'), iri('http://example.org/pizza'), 'default_graph')"]),
+  stdout(["// Conclusions: the facts the program derives, in the order derived.", "rdf(bnode('<JSON-LD Rules unquoted>', '04543e0584a5b0c78210d663bf9508268166b3b094cac969a379238823a7a6fb'), iri('http://example.org/likes'), iri('http://example.org/pizza'), 'default_graph')"]),
 ])
 
 // 5.5 Models.
@@ -120,4 +120,32 @@ conformance("JRL: the answers of two queries form their union", [
   file("program.jrl", ["{ \"@context\": [\"https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld\", {\"ex\": \"http://example.org/\", \"p\": {\"@id\": \"ex:p\", \"@type\": \"@id\"}, \"q\": {\"@id\": \"ex:q\", \"@type\": \"@id\"}, \"r\": {\"@id\": \"ex:r\", \"@type\": \"@id\"}, \"v\": {\"@id\": \"ex:v\"}}], \"@type\": \"Program\", \"statements\": [", "{\"@type\": \"Query\", \"if\": {\"@id\": \"var:x\", \"p\": \"var:y\"}, \"then\": {\"@id\": \"var:x\", \"r\": \"var:y\"}},", "{\"@type\": \"Query\", \"if\": {\"@id\": \"var:y\", \"@reverse\": {\"p\": \"var:x\"}}, \"then\": {\"@id\": \"var:x\", \"r\": \"var:y\"}},", "{\"@type\": \"Query\", \"if\": {\"@id\": \"var:x\", \"q\": \"var:y\"}, \"then\": {\"@id\": \"var:x\", \"r\": \"var:y\"}}", "] }"]),
   file("data.jsonld", ["{\"@context\": {\"ex\": \"http://example.org/\", \"p\": {\"@id\": \"ex:p\", \"@type\": \"@id\"}, \"q\": {\"@id\": \"ex:q\", \"@type\": \"@id\"}}, \"@graph\": [{\"@id\": \"ex:a\", \"p\": \"ex:b\", \"q\": \"ex:c\"}]}"]),
   stdout(["// Answers: each instance of a query() that holds.", "result_rdf(iri('http://example.org/a'), iri('http://example.org/r'), iri('http://example.org/b'), 'default_graph')", "result_rdf(iri('http://example.org/a'), iri('http://example.org/r'), iri('http://example.org/c'), 'default_graph')"]),
+])
+
+conformance("JRL: once and findall read a forward RDF value array in canonical order", [
+  spec("JRL-SPEC.5.1"),
+  args("--to eyemind program.jrl"),
+  file("program.jrl", ["{ \"@context\": [\"https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld\",{\"ex\":\"http://example.org/\",\"p\":{\"@id\":\"ex:p\",\"@type\":\"@id\"},\"says\":{\"@id\":\"ex:says\",\"@type\":\"@id\"},\"likes\":{\"@id\":\"ex:likes\",\"@type\":\"@id\"}}], \"@type\": \"Program\", \"statements\": [","{\"@type\":\"Fact\",\"then\":{\"@id\":\"ex:root\",\"p\":[\"ex:b\",\"ex:c\"]}},","{\"@type\":\"Query\",\"and\":[{\"call\":\"once\",\"args\":[{\"@graph\":{\"@id\":\"ex:root\",\"p\":\"var:x\"}}]}],\"then\":{\"call\":\"first\",\"args\":[{\"@id\":\"var:x\"}]}},","{\"@type\":\"Query\",\"and\":[{\"call\":\"findall\",\"args\":[{\"@id\":\"var:x\"},{\"@graph\":{\"@id\":\"ex:root\",\"p\":\"var:x\"}},{\"@id\":\"var:items\"}]}],\"then\":{\"call\":\"all\",\"args\":[{\"@id\":\"var:items\"}]}}","] }"]),
+  stdout(["// Answers: each instance of a query() that holds.","jrl_result(first(iri('http://example.org/b')))","jrl_result(all([iri('http://example.org/b'), iri('http://example.org/c')]))"]),
+])
+
+conformance("JRL: once and findall read a reversed RDF value array in canonical order", [
+  spec("JRL-SPEC.5.1"),
+  args("--to eyemind program.jrl"),
+  file("program.jrl", ["{ \"@context\": [\"https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld\",{\"ex\":\"http://example.org/\",\"p\":{\"@id\":\"ex:p\",\"@type\":\"@id\"},\"says\":{\"@id\":\"ex:says\",\"@type\":\"@id\"},\"likes\":{\"@id\":\"ex:likes\",\"@type\":\"@id\"}}], \"@type\": \"Program\", \"statements\": [","{\"@type\":\"Fact\",\"then\":{\"@id\":\"ex:root\",\"p\":[\"ex:c\",\"ex:b\"]}},","{\"@type\":\"Query\",\"and\":[{\"call\":\"once\",\"args\":[{\"@graph\":{\"@id\":\"ex:root\",\"p\":\"var:x\"}}]}],\"then\":{\"call\":\"first\",\"args\":[{\"@id\":\"var:x\"}]}},","{\"@type\":\"Query\",\"and\":[{\"call\":\"findall\",\"args\":[{\"@id\":\"var:x\"},{\"@graph\":{\"@id\":\"ex:root\",\"p\":\"var:x\"}},{\"@id\":\"var:items\"}]}],\"then\":{\"call\":\"all\",\"args\":[{\"@id\":\"var:items\"}]}}","] }"]),
+  stdout(["// Answers: each instance of a query() that holds.","jrl_result(first(iri('http://example.org/b')))","jrl_result(all([iri('http://example.org/b'), iri('http://example.org/c')]))"]),
+])
+
+conformance("JRL: isomorphic quotes in separate facts join through one variable", [
+  spec("JRL-SPEC.5.2"),
+  args("--to eyemind program.jrl"),
+  file("program.jrl", ["{ \"@context\": [\"https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld\",{\"ex\":\"http://example.org/\",\"p\":{\"@id\":\"ex:p\",\"@type\":\"@id\"},\"says\":{\"@id\":\"ex:says\",\"@type\":\"@id\"},\"likes\":{\"@id\":\"ex:likes\",\"@type\":\"@id\"}}], \"@type\": \"Program\", \"statements\": [","{\"@type\":\"Fact\",\"then\":{\"@id\":\"ex:alice\",\"says\":{\"quote\":{\"@id\":\"_:a\",\"likes\":[\"ex:tea\",\"ex:toast\"]}}}},","{\"@type\":\"Fact\",\"then\":{\"@id\":\"ex:bob\",\"says\":{\"quote\":{\"@id\":\"_:b\",\"likes\":[\"ex:toast\",\"ex:tea\"]}}}},","{\"@type\":\"Query\",\"if\":[{\"@id\":\"ex:alice\",\"says\":\"var:claim\"},{\"@id\":\"ex:bob\",\"says\":\"var:claim\"}],\"then\":{\"call\":\"same_claim\",\"args\":[]}}","] }"]),
+  stdout(["// Answers: each instance of a query() that holds.","jrl_result('same_claim')"]),
+])
+
+conformance("JRL: unquoting isomorphic quotes from separate facts shares their witness", [
+  spec("JRL-SPEC.5.4"),
+  args("--to eyemind program.jrl"),
+  file("program.jrl", ["{ \"@context\": [\"https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld\",{\"ex\":\"http://example.org/\",\"p\":{\"@id\":\"ex:p\",\"@type\":\"@id\"},\"says\":{\"@id\":\"ex:says\",\"@type\":\"@id\"},\"likes\":{\"@id\":\"ex:likes\",\"@type\":\"@id\"}}], \"@type\": \"Program\", \"statements\": [","{\"@type\":\"Fact\",\"then\":{\"@id\":\"ex:alice\",\"says\":{\"quote\":{\"@id\":\"_:a\",\"likes\":[\"ex:tea\",\"ex:toast\"]}}}},","{\"@type\":\"Fact\",\"then\":{\"@id\":\"ex:bob\",\"says\":{\"quote\":{\"@id\":\"_:b\",\"likes\":[\"ex:toast\",\"ex:tea\"]}}}},","{\"@type\":\"Rule\",\"if\":{\"@id\":\"var:who\",\"says\":\"var:claim\"},\"then\":{\"unquote\":\"var:claim\"}},","{\"@type\":\"Query\",\"and\":[{\"call\":\"findall_sorted\",\"args\":[{\"@id\":\"var:x\"},{\"@graph\":{\"@id\":\"var:x\",\"likes\":\"ex:tea\"}},{\"@id\":\"var:items\"}]},{\"call\":\"rdf_count\",\"args\":[{\"@id\":\"var:items\"},{\"@id\":\"var:count\"}]}],\"then\":{\"call\":\"tea_drinkers\",\"args\":[{\"@id\":\"var:count\"}]}}","] }"]),
+  stdout(["// Answers: each instance of a query() that holds.","jrl_result(tea_drinkers(1))"]),
 ])

@@ -311,13 +311,11 @@ conformance("JRL: a Program without statements is rejected", [
   stdout([]),
 ])
 
-conformance("JRL: an empty statements list is rejected", [
+conformance("JRL: an empty statements list is a program with no conclusions", [
   spec("JRL-SPEC.2.2"),
   args("--to eyemind program.jrl"),
   file("program.jrl", ["{ \"@context\": [\"https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld\", {\"ex\": \"http://example.org/\", \"p\": {\"@id\": \"ex:p\", \"@type\": \"@id\"}, \"q\": {\"@id\": \"ex:q\", \"@type\": \"@id\"}}], \"@type\": \"Program\", \"statements\": [] }"]),
-  exit(1),
-  stderr(prefix("eyemind:")),
-  stdout([]),
+  stdout(["// No conclusions: the program derives no facts."]),
 ])
 
 conformance("JRL: a Program with two statements lists is rejected", [
