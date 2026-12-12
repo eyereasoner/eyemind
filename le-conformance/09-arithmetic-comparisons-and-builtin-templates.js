@@ -1,5 +1,29 @@
 // LE-SPEC 9. Arithmetic, Comparisons and Built-in Templates. Arithmetic, comparisons, built-in templates, functions and the calendar.
 
+conformance("LE: a formula waits for a later condition to bind its terms", [
+  spec("LE-SPEC.9"),
+  args("program.le"),
+  file("program.le", ["the templates are: *a thing* costs *an amount*. *a thing* has total *an amount*.", "the knowledge base demo includes:", "tea costs 3.", "a thing has total a total if the total = an amount + 1 and the thing costs the amount.", "query q is: which thing has total which amount."]),
+  stderr("empty"),
+  stdout(["% query q", "tea has total 4."]),
+])
+
+conformance("LE: decimal arithmetic waits for a later condition to bind its terms", [
+  spec("LE-SPEC.9"),
+  args("program.le"),
+  file("program.le", ["the templates are: *a thing* costs *an amount*. *a thing* has total *an amount*.", "the knowledge base demo includes:", "tea costs 3.5.", "a thing has total a total if the total = an amount + 1.25 and the thing costs the amount.", "query q is: which thing has total which amount."]),
+  stderr("empty"),
+  stdout(["% query q", "tea has total 4.75."]),
+])
+
+conformance("LE: a comparison waits for a later condition to bind its terms", [
+  spec("LE-SPEC.9"),
+  args("program.le"),
+  file("program.le", ["the templates are: *a thing* costs *an amount*. *a thing* is dear.", "the knowledge base demo includes:", "tea costs 3.", "cake costs 7.", "a thing is dear if an amount > 5 and the thing costs the amount.", "query q is: which thing is dear."]),
+  stderr("empty"),
+  stdout(["% query q", "cake is dear."]),
+])
+
 conformance("LE: multiplication binds more tightly than addition", [
   spec("LE-SPEC.9"),
   args("program.le"),

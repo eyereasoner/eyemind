@@ -5,6 +5,9 @@ recently updated guides come first.*
 
 ## Guides
 
+- [Prolog with checked proofs](prolog.md) · updated 12 December 2026 ·
+  a pure Prolog with set semantics, disjunction, grammar rules and a list
+  library, puzzles and schedules, and tabled calls.
 - [Writing Logic Script](logic-script.md) · updated 12 December 2026 ·
   statements, terms and names, derived and inspected rules, how eyemind
   reasons, goals that wait, why negation is safe, and troubleshooting.
@@ -52,9 +55,6 @@ recently updated guides come first.*
   ask what each report says and verify where a recorded value comes from.
 - [From words to checked answers](reading-logic-programs.md) · updated 9 December 2026 ·
   parse an ambiguous note, follow a list tail and a running count, then test what a rewrite preserves.
-- [Prolog with checked proofs](prolog.md) · updated 9 December 2026 ·
-  a pure Prolog with set semantics, disjunction, grammar rules and a list
-  library, puzzles and schedules, and tabled calls.
 - [Walking every bridge once](eulerian-circuits.md) · updated 9 December 2026 ·
   Euler's bridges of Königsberg: count degrees, test reachability, and see one bridge break the circuit.
 - [Tracing a wrong answer to a Prolog rule](tracing-rule-errors.md) · updated 9 December 2026 ·

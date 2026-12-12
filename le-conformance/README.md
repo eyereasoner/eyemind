@@ -1,6 +1,6 @@
 # Logical English conformance suite
 
-These 673 black-box cases test the LE dialects described by the
+These 676 black-box cases test the LE dialects described by the
 [Logical English reference](https://eyereasoner.github.io/eyemind/LE-SPEC).
 Each case gives the adapter its LE input and compares the output and exit code
 with the expected result. The adapter may translate the command line to any
@@ -32,7 +32,7 @@ its own runner and manifest.
 | [06-functions.js](https://github.com/eyereasoner/eyemind/blob/main/le-conformance/06-functions.js) | LE-SPEC.6 | 4 | Functions |
 | [07-negation.js](https://github.com/eyereasoner/eyemind/blob/main/le-conformance/07-negation.js) | LE-SPEC.7 | 5 | Negation |
 | [08-embedded-prolog.js](https://github.com/eyereasoner/eyemind/blob/main/le-conformance/08-embedded-prolog.js) | LE-SPEC.8 | 1 | Embedded Prolog |
-| [09-arithmetic-comparisons-and-builtin-templates.js](https://github.com/eyereasoner/eyemind/blob/main/le-conformance/09-arithmetic-comparisons-and-builtin-templates.js) | LE-SPEC.9, LE-SPEC.17 | 347 | Arithmetic, comparisons, built-in templates, functions and the calendar |
+| [09-arithmetic-comparisons-and-builtin-templates.js](https://github.com/eyereasoner/eyemind/blob/main/le-conformance/09-arithmetic-comparisons-and-builtin-templates.js) | LE-SPEC.9, LE-SPEC.17 | 350 | Arithmetic, comparisons, built-in templates, functions and the calendar |
 | [10-scenarios-queries-and-expected-answers.js](https://github.com/eyereasoner/eyemind/blob/main/le-conformance/10-scenarios-queries-and-expected-answers.js) | LE-SPEC.10, LE-SPEC.14, LE-SPEC.15 | 4 | Scenarios, queries and expected answers |
 | [11-abduction.js](https://github.com/eyereasoner/eyemind/blob/main/le-conformance/11-abduction.js) | LE-SPEC.11 | 24 | Abduction and assumptions |
 | [12-flip-queries.js](https://github.com/eyereasoner/eyemind/blob/main/le-conformance/12-flip-queries.js) | LE-SPEC.12 | 18 | Flip queries and changes |

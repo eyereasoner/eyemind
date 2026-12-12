@@ -294,6 +294,14 @@ is not supported.
 
 A sequence of goals is read from left to right. The compiler uses the binding
 requirements below to select forward rules and to plan demand-driven calls.
+In a demand-driven rule ([Section 5.2](#52-evaluation)), arithmetic (`is` and the comparisons
+`<`, `=<`, `>`, `>=`, `=:=` and `=\=`) and negation (`\+`) **wait** for
+their needs: when the goals before them, with the bindings of the call, do
+not meet them, they are set aside, tried again after each later goal of the
+clause, and run as soon as their needs are met, as
+[LS-SPEC Section 8.1](https://eyereasoner.github.io/eyemind/LS-SPEC#81-goal-search) lets a goal wait. A goal that still waits at
+the end of its clause does not meet its needs. Any other goal MUST have its
+needs met where it is written.
 This is a conservative static analysis. For example, `X = Y` can link two
 unbound variables at run time, but the analysis treats that goal as binding
 both only after one of them is bound.
@@ -315,8 +323,9 @@ both only after one of them is bound.
 | `phrase(B, L)`, `phrase(B, L, R)` | as the goals of `B` | all its variables |
 | `fresh(W)` | nothing; `W` MUST NOT be bound | `W` |
 
-A rule is **range-restricted** when its body, read this way from no
-bindings, meets every goal's needs and binds every variable of its head.
+A rule is **range-restricted** when its body, read in written order from no
+bindings, with no goal waiting, meets every goal's needs and binds every
+variable of its head.
 
 ### 5.2 Evaluation
 
@@ -330,7 +339,8 @@ Every answer it gives MUST be ground, so an answer that leaves a variable of
 its head unbound is an error.
 
 Each ground fact and each distinct query answer counts once, however many
-derivations produce it. Goals run in source order, and the order of answers
+derivations produce it. Goals run in source order, except that arithmetic
+and negation wait for their needs ([Section 5.1](#51-binding-modes)), and the order of answers
 in the output reflects the search. Clause order can decide whether a search
 completes or reaches a resource bound. For example,
 `:- table p/1. p(X) :- p(f(X)). ?- p(a).` demands `p(a)`, `p(f(a))` and ever
@@ -503,7 +513,8 @@ integers, and `floor`, `ceiling`, `round`, `truncate`, `float_integer_part`
 and `float_fractional_part` need a real. So `round(3)` is an error, and
 `round(float(3))` is the way to write it. Evaluation is an error for:
 
-- an unbound variable;
+- an unbound variable that no later goal of its clause binds
+  ([Section 5.1](#51-binding-modes));
 - a term that is not a number;
 - a function that the tables do not list;
 - a division by zero;
@@ -644,7 +655,8 @@ Queries and goal checks are numbered together, from 1, in the order of the
 program. A bare `why` or `check` with no query before it is an error. A
 request is read with no variables bound. At run time, unification can link
 two unbound variables, and `X \= a` fails while `X` is unbound. Arithmetic
-expressions and negation require their input bindings. A proof of the run
+expressions and negation wait within their clause for their input bindings
+([Section 5.1](#51-binding-modes)), and are an error when no goal of the clause supplies them. A proof of the run
 covers every request. eyemind makes one with `--proof`, and makes and checks
 one with `--prove-and-check`.
 

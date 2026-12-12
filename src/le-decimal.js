@@ -1,7 +1,7 @@
 // LE and LN decimals share SRL's coefficient and scale arithmetic. The
 // adapters below are ordinary Logic Script, so proofs check their work.
 import { libraryText } from './srl-functions.js';
-import { EyemindError, Struct } from './terms.js';
+import { EyemindError, Struct, listFromItems, variables } from './terms.js';
 
 const st = (name, ...args) => new Struct(name, args);
 
@@ -58,6 +58,24 @@ export function decimalGoal(goal) {
   if ((name === 'not' || name === 'once') && args.length === 1) return st(name, decimalGoal(args[0]));
   if ((name === 'findall' || name === 'findall_sorted') && args.length === 3) return st(name, args[0], decimalGoal(args[1]), args[2]);
   return goal;
+}
+
+// A clause body with exact decimal arithmetic. Native arithmetic waits on
+// its own for inputs a later goal binds (LS-SPEC Section 8.1); the decimal
+// rules would raise an error instead, so arithmetic whose inputs no goal
+// before it binds becomes when_ground([Inputs], Goal), which waits for them.
+// Every other goal counts as binding its variables, and a backward rule's
+// head as bound by its caller.
+export function decimalBody(body, given = []) {
+  const bound = new Set(given);
+  return body.map((goal) => {
+    const exact = decimalGoal(goal);
+    const inputs = goal instanceof Struct && goal.args.length === 2 && (goal.name === 'is' || comparisons.has(goal.name))
+      ? [...variables(goal.name === 'is' ? goal.args[1] : goal).values()] : [];
+    if (inputs.some((variable) => !bound.has(variable.name))) return st('when_ground', listFromItems([listFromItems(inputs)]), exact);
+    for (const name of variables(goal).keys()) bound.add(name);
+    return exact;
+  });
 }
 
 export function leDecimalRules() {

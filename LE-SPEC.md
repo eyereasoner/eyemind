@@ -538,6 +538,11 @@ above, such as `the gain = the proceeds - the cost base`.
 
 `/` gives an integer when two integers divide exactly and a float when they
 do not. Dividing a decimal uses decimal arithmetic. `//` is floor division.
+A comparison or formula whose terms a later condition of its rule binds
+waits for that condition, as
+[LS-SPEC Section 8.1](https://eyereasoner.github.io/eyemind/LS-SPEC#81-goal-search) lets a goal wait: in `the total is the amount + 1
+and the thing costs the amount`, the total is computed once the amount is
+known. It is an error when no condition of the rule binds them.
 LE1's `A is B` equates or evaluates as `=` does when a side is a variable
 or a formula. It requires a matching template between two names.
 

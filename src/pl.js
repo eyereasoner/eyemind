@@ -1038,15 +1038,41 @@ function step(goal, bound) {
   }
 }
 
+// Arithmetic and negation wait until later goals of their clause bind their
+// inputs (LS-SPEC Section 8.1); any other goal must have them when reached.
+const ARITHMETIC = new Set(['is/2', '</2', '=</2', '>/2', '>=/2', '=:=/2', '=\\=/2']);
+const waits = (goal) => goal instanceof Struct && (ARITHMETIC.has(keyOf(goal)) || (goal.name === '\\+' && goal.args.length === 1));
+
 // Left to right from bound: the variables bound after the goals, or the
-// first goal whose needs are not met.
-function modes(goals, bound) {
+// first goal whose needs are not met. With wait, as a demand-driven rule
+// runs, a goal that waits is set aside and tried again after each goal, and
+// one that still waits at the end is the goal whose needs are not met; a
+// rule runs forward only when its goals meet their needs in written order.
+function modes(goals, bound, wait = false) {
+  let waiting = [];
+  const settle = () => {
+    for (let index = 0; index < waiting.length;) {
+      const next = step(waiting[index], bound);
+      if (next === null) {
+        index++;
+        continue;
+      }
+      bound = next;
+      waiting = waiting.filter((_, i) => i !== index);
+      index = 0;
+    }
+  };
   for (const goal of goals) {
     const next = step(goal, bound);
-    if (next === null) return { bound, failed: goal };
+    if (next === null) {
+      if (!wait || !waits(goal)) return { bound, failed: goal };
+      waiting = [...waiting, goal];
+      continue;
+    }
     bound = next;
+    settle();
   }
-  return { bound, failed: null };
+  return { bound, failed: waiting[0] ?? null };
 }
 
 // ---------------------------------------------------------------- Compiling
@@ -1185,7 +1211,7 @@ export function compilePl(inputs, io = null, { data = [], source = 'RDF data' } 
       const start = new Set(given.flatMap(varNames));
       const where = `${clause.file}: line ${clause.line}: Prolog: ${shownKey(key)}`;
       const called = adornment.includes('b') ? `called with argument${adornment.split('').filter((a) => a === 'b').length > 1 ? 's' : ''} ${[...adornment].flatMap((a, i) => a === 'b' ? [i + 1] : []).join(', ')} bound` : 'called with no argument bound';
-      const { bound, failed } = modes(clause.body, clause.restricted ? new Set() : start);
+      const { bound, failed } = modes(clause.body, clause.restricted ? new Set() : start, true);
       if (failed !== null) throw new EyemindError(`${where}, ${called}, cannot run ${writePlTerm(failed)}: it needs more of its variables bound`);
       if (clause.fresh) bound.add(clause.fresh.name);
       for (const name of start) bound.add(name);
@@ -1548,12 +1574,21 @@ const temp = (ctx) => new Var(`_${ctx.clause.counter.n++}`);
 // before them, which derive the demand of a recursive demand-driven call;
 // ctx.bound the variables bound before them; ctx.groups the variables an
 // aggregate may be grouped by beyond those.
+//
+// Arithmetic whose inputs no goal before it binds waits for them: its goals
+// become when_ground([Inputs], Goals), and its result counts as bound only
+// once a goal after it can be compiled. A negation waits in LS on its own.
 function compileGoals(goals, ctx) {
   const out = [];
   for (const goal of goals) {
     const compiled = compileGoal(goal, { ...ctx, prefix: ctx.prefix === null ? null : [...ctx.prefix, ...out] });
-    out.push(...compiled);
     const next = step(goal, ctx.bound);
+    if (next === null && goal instanceof Struct && ARITHMETIC.has(keyOf(goal))) {
+      const inputs = (goal.name === 'is' ? [goal.args[1]] : goal.args).flatMap(varNames);
+      out.push(new Struct('when_ground', [listFromItems([listFromItems([...new Set(inputs)].map((name) => new Var(name)))]), conjunction(compiled)]));
+      continue;
+    }
+    out.push(...compiled);
     for (const name of next ?? varNames(goal)) ctx.bound.add(name);
   }
   if (ctx.prefix !== null) ctx.prefix.push(...out);

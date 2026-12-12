@@ -1,6 +1,6 @@
 # Prolog conformance suite
 
-These 135 black-box cases test the Prolog subset described by the
+These 139 black-box cases test the Prolog subset described by the
 [Prolog reference](https://eyereasoner.github.io/eyemind/PL-SPEC). Each case
 gives the adapter its `.pl` input and compares the output and exit code with
 the expected result. The cases in the files named `iso` take their queries and
@@ -29,7 +29,7 @@ defines the manifest, settings and pass criteria.
 | [02-documents.js](https://github.com/eyereasoner/eyemind/blob/main/pl-conformance/02-documents.js) | PL-SPEC.2 | 6 | Documents: several files, directives and RDF data |
 | [03-syntax.js](https://github.com/eyereasoner/eyemind/blob/main/pl-conformance/03-syntax.js) | PL-SPEC.3, PL-SPEC.3.1, PL-SPEC.3.2, PL-SPEC.3.3, PL-SPEC.4, PL-SPEC.5 | 12 | Layout, comments, names, variables, quotes and operators |
 | [04-terms.js](https://github.com/eyereasoner/eyemind/blob/main/pl-conformance/04-terms.js) | PL-SPEC.4 | 4 | Terms |
-| [05-clauses-and-goals.js](https://github.com/eyereasoner/eyemind/blob/main/pl-conformance/05-clauses-and-goals.js) | PL-SPEC.5, PL-SPEC.5.1, PL-SPEC.5.2, PL-SPEC.5.3, PL-SPEC.6, PL-SPEC.8, PL-SPEC.10 | 12 | Clauses and goals, binding modes, evaluation and grammar rules |
+| [05-clauses-and-goals.js](https://github.com/eyereasoner/eyemind/blob/main/pl-conformance/05-clauses-and-goals.js) | PL-SPEC.5, PL-SPEC.5.1, PL-SPEC.5.2, PL-SPEC.5.3, PL-SPEC.6, PL-SPEC.8, PL-SPEC.10 | 16 | Clauses and goals, binding modes, evaluation and grammar rules |
 | [06-builtin-predicates.js](https://github.com/eyereasoner/eyemind/blob/main/pl-conformance/06-builtin-predicates.js) | PL-SPEC.5.1, PL-SPEC.6, PL-SPEC.6.1, PL-SPEC.12 | 13 | Built-in and library predicates |
 | [07-arithmetic.js](https://github.com/eyereasoner/eyemind/blob/main/pl-conformance/07-arithmetic.js) | PL-SPEC.7 | 44 | ISO arithmetic and its errors |
 | [08-negation.js](https://github.com/eyereasoner/eyemind/blob/main/pl-conformance/08-negation.js) | PL-SPEC.5.1, PL-SPEC.8 | 4 | Negation |

@@ -1,6 +1,6 @@
 # Prolog with checked proofs
 
-*Updated 9 December 2026*
+*Updated 12 December 2026*
 
 ![Quill hands Mind a Prolog card that asks who is mortal. Mind sends Checker a JavaScript proof, and Checker stamps it checked.](../assets/guides/prolog/01-prolog.svg)
 
@@ -68,6 +68,11 @@ A rule that binds its head from its body normally runs forward. Unit
 clauses with variables, rules that need the caller's bindings, and ordinary
 rules of predicates declared with `:- table name/arity.` run on demand.
 Recursive demand-driven calls generally share answers via demand facts.
+In a rule that runs on demand, arithmetic, a comparison or `\+` written
+before the goal that binds its input waits for it: `total(T) :- T is P + 1,
+price(tea, P).` answers `total(4)` for `price(tea, 3).`, where ISO Prolog
+would raise an instantiation error
+([PL-SPEC §5.1](https://eyereasoner.github.io/eyemind/PL-SPEC#51-binding-modes)).
 Several `.pl` files form one program, and companion RDF inputs supply
 `rdf(S, P, O, G)` facts.
 

@@ -15,13 +15,13 @@ import { ROUNDING_MODES, isArithmeticFunction, takes } from './arith.js';
 import { CONTROL_KEYS, Program, RESERVED_KEYS, Source } from './program.js';
 import { loadText } from './lang.js';
 import { compilePlResource, plHelpers } from './pl.js';
-import { decimalGoal, decimalTerm, decimalText, leDecimalRules, matchesDecimal, usesDecimals } from './le-decimal.js';
+import { decimalBody, decimalTerm, decimalText, leDecimalRules, matchesDecimal, usesDecimals } from './le-decimal.js';
 import { expandLeModel, isLeModel } from './le-model.js';
 import { DEFAULT_GRAPH, literalOf } from './rdf.js';
 import { cdtTerm, cdtValue } from './cdt.js';
 import { dutchOpener, leLanguage, leLanguages } from './le-languages.js';
 import { readTerm } from './reader.js';
-import { EMPTY, EyemindError, Struct, Var, conjunction, keyArity, keyName, listFromItems } from './terms.js';
+import { EMPTY, EyemindError, Struct, Var, conjunction, keyArity, keyName, listFromItems, variables } from './terms.js';
 import { write } from './writer.js';
 
 const st = (name, ...args) => new Struct(name, args);
@@ -2321,7 +2321,8 @@ function compile(inputs, io, { data = [], source = 'RDF data', tabling = false }
     }
   }
   const exactDecimals = pending.some((clause) => usesDecimals(clause.head) || clause.body?.some(usesDecimals));
-  for (const clause of pending) write(exactDecimals ? { ...clause, body: clause.body.map(decimalGoal) } : clause);
+  const decimal = (clause) => decimalBody(clause.body, clause.kind === 'backward' ? variables(clause.head).keys() : []);
+  for (const clause of pending) write(exactDecimals && clause.body ? { ...clause, body: decimal(clause) } : clause);
   // The helpers follow every stated clause.
   if (helpers.has('member')) {
     // An included Prolog resource can supply its own member/2.
@@ -2337,7 +2338,7 @@ function compile(inputs, io, { data = [], source = 'RDF data', tabling = false }
     if (exactDecimals) {
       for (const name of used.filter((n) => adapted.has(n))) {
         for (const source of loadText(HELPERS[name], `${language} helpers`).sources) {
-          write({ ...source, line: null, file: null, body: source.body.map(decimalGoal) });
+          write({ ...source, line: null, file: null, body: decimalBody(source.body, source.kind === 'backward' ? variables(source.head).keys() : []) });
         }
       }
     }

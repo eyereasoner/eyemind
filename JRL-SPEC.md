@@ -417,6 +417,20 @@ one of these:
   ([Section 4.2](#42-controls-and-primitives)).
 - A `list` term is a conjunction of its items.
 
+A goal that cannot run yet **waits**, and runs as soon as a later goal binds
+what it needs ([LS-SPEC Section 8.1](https://eyereasoner.github.io/eyemind/LS-SPEC#81-goal-search)):
+
+- arithmetic or a comparison with an unbound input;
+- `not` of a goal with an unbound variable;
+- an RDF function ([Section 4.3](#43-rdf-functions)) whose inputs, every argument but the result,
+  no goal before it binds.
+
+For example, `rdf_add` can come before the triple that binds the number it
+adds. A goal that still waits when every other goal has run raises its error.
+A triple pattern, a graph goal or another call counts as binding its
+variables, and the variables of a `BackwardRule`'s head count as bound by
+its caller.
+
 A graph object can also be an argument of a call. It is then a goal that
 holds when its pattern matches. Its blank nodes are scoped to it
 ([Section 3.2](#32-variables-and-blank-nodes)), so they are variables of

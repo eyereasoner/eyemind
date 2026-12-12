@@ -84,6 +84,38 @@ conformance("PL: a built-in predicate cannot be defined", [
 ])
 
 // 5.1 Binding modes.
+conformance("PL: arithmetic waits for a later goal of its clause to bind its expression", [
+  spec("PL-SPEC.5.1, PL-SPEC.5.2"),
+  args("program.pl"),
+  file("program.pl", ["price(tea, 3).", "total(T) :- T is P + 1, price(tea, P).", "?- total(T)."]),
+  stderr("empty"),
+  stdout(["% Answer 1", "total(4)."]),
+])
+
+conformance("PL: a comparison waits for later goals of its clause to bind both sides", [
+  spec("PL-SPEC.5.1, PL-SPEC.5.2"),
+  args("program.pl"),
+  file("program.pl", ["val(1).", "val(2).", "bigger(X) :- X > Y, val(Y), val(X).", "?- bigger(X)."]),
+  stderr("empty"),
+  stdout(["% Answer 1", "bigger(2)."]),
+])
+
+conformance("PL: a negation waits for a later goal of its clause to bind its variable", [
+  spec("PL-SPEC.5.1, PL-SPEC.5.2"),
+  args("program.pl"),
+  file("program.pl", ["person(ann).", "person(bob).", "married(ann).", "single(X) :- \\+ married(X), person(X).", "?- single(X)."]),
+  stderr("empty"),
+  stdout(["% Answer 1", "single(bob)."]),
+])
+
+conformance("PL: arithmetic whose expression no goal of its clause binds is an error", [
+  spec("PL-SPEC.5.1, PL-SPEC.5.2"),
+  args("program.pl"),
+  exit(1),
+  file("program.pl", ["next(X) :- X is Y + 1.", "?- next(X)."]),
+  stderr("nonempty"),
+])
+
 conformance("PL: \\= fails while its variable is unbound", [
   spec("PL-SPEC.5.1, PL-SPEC.6"),
   args("program.pl"),

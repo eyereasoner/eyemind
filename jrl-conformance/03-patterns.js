@@ -766,6 +766,29 @@ conformance("JRL: a graph node nested in a head is rejected", [
 ])
 
 // 3.4 Goals.
+conformance("JRL: an RDF function waits for a later goal to bind its inputs", [
+  spec("JRL-SPEC.3.4, JRL-SPEC.4.3"),
+  args("--to eyemind program.jrl"),
+  file("program.jrl", ["{ \"@context\": [\"https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld\", {\"ex\": \"http://example.org/\", \"v\": {\"@id\": \"ex:v\"}}], \"@type\": \"Program\", \"statements\": [", "{\"@type\": \"Fact\", \"then\": [{\"@id\": \"ex:tea\", \"v\": 3}, {\"@id\": \"ex:cake\", \"v\": 4}]},", "{\"@type\": \"Query\", \"and\": [{\"call\": \"rdf_add\", \"args\": [{\"@id\": \"var:p\"}, 1, {\"@id\": \"var:t\"}]}, {\"@graph\": {\"@id\": \"var:x\", \"v\": {\"@id\": \"var:p\"}}}], \"then\": {\"call\": \"total\", \"args\": [{\"@id\": \"var:x\"}, {\"@id\": \"var:t\"}]}}", "] }"]),
+  stdout(["// Answers: each instance of a query() that holds.", "jrl_result(total(iri('http://example.org/tea'), 4))", "jrl_result(total(iri('http://example.org/cake'), 5))"]),
+])
+
+conformance("JRL: arithmetic and a negation wait for a later goal to bind their variables", [
+  spec("JRL-SPEC.3.4, JRL-SPEC.4.3"),
+  args("--to eyemind program.jrl"),
+  file("program.jrl", ["{ \"@context\": [\"https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld\", {\"ex\": \"http://example.org/\", \"v\": {\"@id\": \"ex:v\"}}], \"@type\": \"Program\", \"statements\": [", "{\"@type\": \"Fact\", \"then\": [{\"@id\": \"ex:tea\", \"v\": 3}, {\"@id\": \"ex:cake\", \"v\": 4}, {\"@id\": \"ex:cake\", \"ex:sold\": true}]},", "{\"@type\": \"Query\", \"and\": [{\"call\": \"is\", \"args\": [{\"@id\": \"var:t\"}, {\"call\": \"mul\", \"args\": [{\"@id\": \"var:p\"}, 2]}]}, {\"call\": \"not\", \"args\": [{\"@graph\": {\"@id\": \"var:x\", \"ex:sold\": true}}]}, {\"@graph\": {\"@id\": \"var:x\", \"v\": {\"@id\": \"var:p\"}}}], \"then\": {\"call\": \"double\", \"args\": [{\"@id\": \"var:x\"}, {\"@id\": \"var:t\"}]}}", "] }"]),
+  stdout(["// Answers: each instance of a query() that holds.", "jrl_result(double(iri('http://example.org/tea'), 6))"]),
+])
+
+conformance("JRL: an RDF function whose inputs no goal binds is an error", [
+  spec("JRL-SPEC.3.4, JRL-SPEC.4.3"),
+  args("--to eyemind program.jrl"),
+  file("program.jrl", ["{ \"@context\": [\"https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld\", {\"ex\": \"http://example.org/\", \"v\": {\"@id\": \"ex:v\"}}], \"@type\": \"Program\", \"statements\": [", "{\"@type\": \"Query\", \"and\": [{\"call\": \"rdf_add\", \"args\": [{\"@id\": \"var:p\"}, 1, {\"@id\": \"var:t\"}]}], \"then\": {\"call\": \"total\", \"args\": [{\"@id\": \"var:t\"}]}}", "] }"]),
+  exit(1),
+  stderr(prefix("eyemind:")),
+  stdout([]),
+])
+
 conformance("JRL: a call in if is an error", [
   spec("JRL-SPEC.3.4"),
   args("--to eyemind program.jrl data.jsonld"),

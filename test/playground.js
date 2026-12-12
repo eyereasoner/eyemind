@@ -427,6 +427,15 @@ export const tests = [
     assert.match(await page.evaluate("document.querySelector('.output-card .t-comment').textContent"), /^\/\//);
   }],
 
+  ['the Logic Script editor colors controls, when_ground among them, as keywords', async (page, base) => {
+    const p = driver(page);
+    await p.open(`${base}#example=socrates`);
+    const source = "implied_by(total(T), [when_ground([P], is(T, add(P, 1))), once(price(P)), not(free(T))])\n";
+    await p.type('input', source);
+    const keywords = await page.evaluate("[...document.querySelectorAll('.input-card .highlight .t-keyword')].map((node) => node.textContent)");
+    for (const word of ['implied_by', 'when_ground', 'once', 'not']) assert.ok(keywords.includes(word), `${word} in ${keywords.join(' ')}`);
+    assert.ok(!keywords.includes('when'), keywords.join(' '));
+  }],
   ['the Prolog editor colors its comments, quotes, variables and operators', async (page, base) => {
     const p = driver(page);
     await p.open(`${base}#example=socrates-pl`);

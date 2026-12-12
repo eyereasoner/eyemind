@@ -159,6 +159,30 @@ function variables(terms) {
 
 const isQuad = (term) => term instanceof Struct && term.name === 'rdf' && term.args.length === 4;
 
+// The relation each RDF function compiles to, with the number of its inputs:
+// every argument but the result.
+const FUNCTION_INPUTS = new Map([...RDF_FUNCTIONS.values()].map(([name, arity]) => [name, arity - 1]));
+
+// A statement's premises as goals in written order. An RDF function whose
+// inputs no goal before it certainly binds waits for them: it becomes
+// when_ground([Inputs], Call), which runs once Inputs is ground, or when
+// nothing else of the premises is left (LS-SPEC Section 8.1). A triple
+// pattern, a graph goal and any other call count as binding their
+// variables, and a backward rule's head as bound by its caller, so that a
+// call with an unbound head fails rather than waiting on a recursive goal.
+function waiting(premises, given) {
+  const bound = new Set(given);
+  return premises.map((goal) => {
+    const count = goal instanceof Struct ? FUNCTION_INPUTS.get(goal.name) : undefined;
+    const inputs = count === goal.args?.length - 1 ? [...variables(goal.args.slice(0, count))] : [];
+    if (inputs.every((name) => bound.has(name))) {
+      for (const name of variables([goal])) bound.add(name);
+      return goal;
+    }
+    return new Struct('when_ground', [listFromItems([listFromItems(inputs.map((name) => new Var(name)))]), goal]);
+  });
+}
+
 // JSON-LD's unordered graph contents give the same clauses even when a
 // control can observe which match the search finds first.
 export function orderedJrlDataset(quads) {
@@ -618,15 +642,15 @@ export function compileJsonLdRules(text, { filename, base, scope, loadDocument, 
     });
     const premises = [...matched, ...ordered];
     if (!premises.length) error(`${at} needs a premise in if or and`);
-    const goals = premises.map(source);
     if (kind === 'Contradiction') {
       if (values(node, `${JRL}then`).length) error(`${at} a Contradiction has no then`);
-      lines.push(`contradiction([${goals.join(', ')}])`);
+      lines.push(`contradiction([${waiting(premises, []).map(source).join(', ')}])`);
       continue;
     }
     const forward = kind === 'Rule' || kind === 'RestrictedRule';
     const all = graphsOf('then').flatMap((name) => patternGraph(name, `${at} then`, forward ? 'then' : 'head'));
     if (!all.length) error(`${at} needs a head in then`);
+    const goals = waiting(premises, kind === 'BackwardRule' ? variables(all) : []).map(source);
     // An unquoting head states each triple of its graph term, in a clause of
     // its own: jrl_unquoted gives the triples, with new nodes for the graph
     // term's own blank nodes, and checks that each is RDF.

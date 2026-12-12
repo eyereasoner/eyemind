@@ -212,6 +212,10 @@ logical atoms, so a variable there is written `{"@id": "var:city"}`.
 ```
 
 The train program binds `var:city` to a known city before using this call.
+A goal written before the goal that binds what it needs waits for it:
+arithmetic, a comparison, `not`, or an RDF function such as `rdf_add`, which
+runs as soon as a later goal binds its inputs
+([JRL-SPEC §3.4](https://eyereasoner.github.io/eyemind/JRL-SPEC#34-goals)).
 It declares `reaches` as `Tabled`, so a recursive call can reuse answers
 while following cycles. Queries with call heads return `jrl:Answer` nodes
 whose `jrl:term` values carry the canonical Logic Script terms. A single
