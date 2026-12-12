@@ -299,47 +299,68 @@ function byValue(quad) {
 
 // A SPARQL query run by the command line over files given as text; the
 // RDF answer as quads.
-function construct(query, files) {
+function construct(query, files, scope = 'answer') {
   const out = [];
   const err = [];
   const names = Object.keys(files);
   const code = main([...names, 'query.rq'], { stdin: () => '', stdout: (text) => out.push(text), stderr: (text) => err.push(text),
     readFile: (path) => (path === 'query.rq' ? query : files[path]) });
   if (code !== 0) throw new Error(`the query failed: ${err.join('').trim()}\n${query}`);
-  return parseRdf(out.join(''), { format: 'turtle', scope: 'answer' }).quads;
+  return parseRdf(out.join(''), { format: 'turtle', scope }).quads;
 }
 
 // The rules of an evaluation test translated to CONSTRUCT queries, by the
 // note "Translation of SPARQL-RL to SPARQL", and run over the dataset of
 // the expected closure, the data with the inference graph, and the base
-// graph, the data, as the named graph <urn:srl:base-graph>. The closure is
-// a model of the rules: no query adds a triple to it. Every inferred triple
-// is a DATA triple or the answer of a query, unless a rule is not compared:
-// one with a blank node in its head, or one that makes terms or reads the
-// clock, whose answers differ from run to run.
+// graph, the data, as the named graph <urn:srl:base-graph>. The blank nodes
+// of the closure are written as IRIs, so a blank node of an answer is one
+// its query made. The closure is a model of the rules: no query adds a
+// triple without blank nodes to it. And the DATA triples with the answers
+// that are not data, those of a rule with a blank node in its head made
+// once more over the closure, are the inference graph, up to the renaming
+// of blank nodes. A rule that makes terms or reads the clock is compared by
+// its triples without blank nodes, since its values differ from run to run.
 export function runSrlTranslationCase(c) {
   const resolve = (iri) => { try { return srlRead(iri); } catch { return null; } };
   const ruleSet = readRuleSet(srlRead(c.ruleset), { base: c.ruleset, filename: c.ruleset, resolve });
   const data = c.data.flatMap((url) => parseRdf(srlRead(url), { format: 'turtle', base: url, scope: url }).quads);
   const inferred = parseRdf(srlRead(c.result), { format: 'turtle', base: c.result, scope: 'expected' }).quads;
+  const SKOLEM = 'urn:skolem:';
+  const skolemize = (kind) => (quad) => quad.map(function term(t) {
+    if (!(t instanceof Struct)) return t;
+    if (t.name === 'bnode') return new Struct('iri', [`${SKOLEM}${kind}:${encodeURIComponent(`${t.args[0]} ${t.args[1]}`)}`]);
+    return t.name === 'triple' ? new Struct('triple', t.args.map(term)) : t;
+  });
+  // An inferred blank node is a blank node again when the graphs are compared.
+  const deskolemize = (quad) => quad.map(function term(t) {
+    if (t instanceof Struct && t.name === 'iri' && t.args[0].startsWith(`${SKOLEM}i:`)) return new Struct('bnode', ['inferred', t.args[0]]);
+    return t instanceof Struct && t.name === 'triple' ? new Struct('triple', t.args.map(term)) : t;
+  });
+  const hasBlank = (t) => t instanceof Struct && (t.name === 'bnode' || (t.name === 'triple' && t.args.some(hasBlank)));
   const key = (quad) => quad.slice(0, 3).map((t) => write(t)).join(' ');
-  const closure = new Set([...data, ...inferred].map(key));
-  const answered = new Set(compileRuleSet(ruleSet).given.map((t) => key(t.args)));
-  const dataset = `${writeRdf([...data, ...inferred], { format: 'n-triples' })}GRAPH <${BASE_GRAPH}> {\n${writeRdf(data, { format: 'n-triples' })}}\n`;
-  let complete = true;
+  const [base, model] = [data.map(skolemize('d')), inferred.map(skolemize('i'))];
+  const given = new Set(base.map(key));
+  const closure = new Set([...given, ...model.map(key)]);
+  const dataset = `${writeRdf([...base, ...model], { format: 'n-triples' })}GRAPH <${BASE_GRAPH}> {\n${writeRdf(base, { format: 'n-triples' })}}\n`;
+  const answers = new Map(compileRuleSet(ruleSet).given.map((t) => [key(t.args), [...t.args, DEFAULT_GRAPH]]));
+  let exact = true;
   translateRuleSet(ruleSet).forEach((query, i) => {
-    const rule = ruleSet.rules[i];
-    if (rule.head.some((t) => t.s.type === 'blank' || t.o.type === 'blank') || /\b(NOW|UUID|STRUUID|BNODE|RAND)\(/.test(query)) {
-      complete = false;
-      return;
-    }
-    for (const k of construct(query, { 'closure.trig': dataset }).map(key)) {
+    const varying = /\b(NOW|UUID|STRUUID|BNODE|RAND)\(/.test(query);
+    if (varying) exact = false;
+    for (const quad of construct(query, { 'closure.trig': dataset }, `rule${i + 1}`)) {
+      if (quad.slice(0, 3).some(hasBlank)) {
+        if (!varying) answers.set(`rule${i + 1} ${key(quad)}`, quad);
+        continue;
+      }
+      const k = key(quad);
       if (!closure.has(k)) throw new Error(`the query of rule ${i + 1} adds ${k}\n${query}`);
-      answered.add(k);
+      if (!given.has(k)) answers.set(k, quad);
     }
   });
-  const missing = inferred.map(key).filter((k) => !answered.has(k));
-  if (complete && missing.length) throw new Error(`no query gives ${missing[0]}`);
+  if (exact && !isomorphic([...answers.values()].map(deskolemize).map(byValue), inferred.map(byValue))) {
+    const show = (qs) => qs.map((q) => q.slice(0, 3).map((t) => write(t)).join(' ')).sort().join('\n') || '(empty)';
+    throw new Error(`the queries do not give the inference graph\nexpected:\n${show(inferred)}\nactual:\n${show([...answers.values()].map(deskolemize))}`);
+  }
 }
 
 // The translation examples of the note, when the cache has them: each rule's
