@@ -1,6 +1,6 @@
 {
   "name": "eyemind",
-  "version": "0.9.106",
+  "version": "0.9.107",
   "description": "A dependency-free Logic Script (LS) reasoner with forward and backward reasoning and checkable proofs, for RDF 1.2, Notation3, SPARQL 1.2 (queries, Update and RL), JSON-LD Rules, SHACL 1.2, Logical English and Prolog.",
   "type": "module",
   "main": "./src/index.js",
