@@ -8,23 +8,28 @@ Author:     Jos De Roo (KNoWS, IDLab, Ghent University – imec)
 
 JSON-LD Rules lets you write rules and questions about linked data in the
 same JSON format as the data itself. A rule says "when the data looks like
-this, it also says that", and both halves are written as ordinary JSON-LD.
-Rules can build on each other, call themselves, count, compare and test what
-is absent, and they can talk about statements themselves, such as what
-someone claims, through graph terms. eyemind compiles `.jrl` documents to
-Logic Script (LS) and can produce independently checkable proofs for
-results that the LS proof format can establish.
+this, then this is also true". Both halves are written as ordinary JSON-LD.
+
+Rules can build on each other and call themselves. They can count, compare
+and test that something is absent. They can also talk *about* statements,
+such as what someone claims, by using graph terms.
+
+eyemind compiles `.jrl` documents to Logic Script (LS). For results that
+the LS proof format can establish, it also produces proofs that anyone can
+check independently.
 [Logic Script specification](https://eyereasoner.github.io/eyemind/LS-SPEC) ·
 [JSON-LD Rules guide](https://eyereasoner.github.io/eyemind/guides/jsonld-rules)
 
-**How to read this specification.** Each section opens with what it is
-about in plain words, usually with a small example, and then gives the
-precise rules. The precise rules are what a program must follow and what
-an implementation must do; the plain words and examples explain them.
-[Appendix C](#appendix-c-glossary) explains the terms the sections use,
-such as *triple*, *blank node* and *graph term*. You need no background in
-logic to follow Sections 1–4; Section 5 says exactly what a program means,
-and its formal parts are marked as such.
+**How to read this specification.** Each section starts in plain words,
+usually with a small example. Then it gives the precise rules. The precise
+rules say what a program must look like and what an implementation must do.
+The plain words and examples only explain them.
+
+- Sections 1–4 need no background in logic.
+- Section 5 says exactly what a program means. Its formal parts are marked.
+- Sections 6–8 are mainly for implementers.
+- [Appendix C](#appendix-c-glossary) explains the words used throughout,
+  such as *triple*, *blank node* and *graph term*.
 
 ## Table of Contents
 
@@ -62,51 +67,57 @@ and its formal parts are marked as such.
 
 ## 1. Scope
 
-A JRL document is JSON-LD: any JSON-LD tool can read it, and what it means
+A JRL document is JSON-LD. Any JSON-LD tool can read it. Its meaning
 depends only on the RDF it stands for, not on how the JSON is laid out.
 
-JRL is an RDF vocabulary defined by this specification. JSON-LD supplies the
-serialization, context expansion and conversion to RDF. A rule document is
-processed as JSON-LD data before its statements are interpreted, so any
-document that expands to the same RDF dataset describes the same program.
-Ordinary `.jsonld` input supplies RDF facts even when it uses this
+JRL is an RDF vocabulary, defined by this specification. JSON-LD does the
+rest: the syntax, the context and the conversion to RDF. A processor first
+reads a rule document as ordinary JSON-LD, and only then interprets its
+statements. So any two documents that expand to the same RDF dataset
+describe the same program.
+
+An ordinary `.jsonld` file is always data, even when it uses the JRL
 vocabulary.
 [JSON-LD 1.1](https://www.w3.org/TR/json-ld11/) ·
 [JSON-LD 1.1 Processing Algorithms and API](https://www.w3.org/TR/json-ld11-api/)
 
-The uppercase requirement terms follow [BCP 14](https://www.rfc-editor.org/info/bcp14)
-(RFC 2119 and RFC 8174). An error requires the processor to stop and report
-it before returning any result. Wording and presentation of errors are
-implementation choices.
+The words MUST, MUST NOT and the other uppercase requirement words have the
+meaning [BCP 14](https://www.rfc-editor.org/info/bcp14) (RFC 2119 and
+RFC 8174) gives them. When this specification calls something an *error*,
+the processor must stop and report it before it returns any result. How an
+error is worded and shown is up to the implementation.
 
 ## 2. Rule Documents
 
-A rule document is a JSON-LD file whose single program lists its
-statements in order: facts, rules, queries, constraints and table
-declarations.
+A rule document is a JSON-LD file with the extension `.jrl` and the media
+type `application/ld+json`. It holds one program: a list of statements, in
+order. The statements are facts, rules, queries, constraints and table
+declarations. A run takes one or more rule documents, and optionally RDF
+datasets with the data to reason about.
 
-`jrl:` denotes `https://eyereasoner.github.io/eyemind/jsonld-rules#`,
-`var:` denotes `https://eyereasoner.github.io/eyemind/jsonld-rules#var/` and
-`rdf:` denotes `http://www.w3.org/1999/02/22-rdf-syntax-ns#`. These are
-prefixes in this specification. Relative IRIs resolve under the JSON-LD
-processing options for the document.
+This specification writes IRIs with three prefixes:
 
-A rule document is a JSON-LD document with the file extension `.jrl`. Its
-media type is `application/ld+json`. A run takes one or more rule documents
-and any companion RDF datasets.
+| Prefix | IRI |
+| --- | --- |
+| `jrl:` | `https://eyereasoner.github.io/eyemind/jsonld-rules#` |
+| `var:` | `https://eyereasoner.github.io/eyemind/jsonld-rules#var/` |
+| `rdf:` | `http://www.w3.org/1999/02/22-rdf-syntax-ns#` |
+
+Relative IRIs resolve as the JSON-LD processing options for the document
+say.
 
 ### 2.1 The context
 
-The published context gives short names, such as `Rule`, `if` and `then`,
-to the vocabulary, so a document can write them as plain JSON keys.
+The published context gives the vocabulary short names, such as `Rule`,
+`if` and `then`. A document can then write them as plain JSON keys.
 
-The context published at
-`https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld` defines the
-terms this specification uses. It is a JSON-LD 1.1 context with
-`@protected` terms, so a document's own context can add terms but cannot
-redefine these. A processor MUST supply this context for that URL without
-retrieving it, so rule documents, and JSON-LD data that names the context,
-work offline.
+The context is published at
+`https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld` and defines the
+terms this specification uses. It is a JSON-LD 1.1 context whose terms are
+`@protected`: a document's own context can add terms, but cannot redefine
+these. A processor MUST supply this context for that URL without fetching
+it, so rule documents, and JSON-LD data that names the context, work
+offline.
 
 | Term | Expands to | Container |
 | --- | --- | --- |
@@ -120,8 +131,8 @@ work offline.
 | `comment` | `rdfs:comment` | |
 | `jrl`, `var`, `rdf`, `rdfs`, `xsd` | prefixes | |
 
-A document typically adds term definitions for its data, in an array after
-the published context:
+A document usually adds terms for its own data, in an array after the
+published context:
 
 ```json
 {
@@ -133,44 +144,74 @@ the published context:
 }
 ```
 
-A term with `"@type": "@id"` makes a string value an IRI, so a pattern
-such as `"parent": "var:y"` holds a variable. A JSON number or boolean
-under such a term stays a literal. A string literal under that term needs
-a value object, such as `{"@value": "Bob"}`.
+A term with `"@type": "@id"` reads a string value as an IRI. So in a
+pattern, `"parent": "var:y"` holds the variable `var:y`. Under such a term:
+
+- a JSON number or boolean stays a literal;
+- a string literal needs a value object, such as `{"@value": "Bob"}`.
 
 ### 2.2 Programs and statements
 
-There are seven kinds of statement. A `Fact` states something outright. A
-`Rule` adds conclusions whenever its premises hold. A `BackwardRule` answers
-questions on demand. A `Query` asks a question. A `Contradiction` names a
-situation that must never arise. A `RestrictedRule` adds new things only when
-nothing known already fits. A `Tabled` declaration lets recursive questions
-end.
+A program is a list of statements. There are seven kinds:
 
-The default graph of a rule document MUST have exactly one subject with
-`rdf:type jrl:Program`. That subject MUST have exactly one `jrl:statements`
-value, the head of an RDF list. An empty list describes an empty program.
-The list determines statement order.
+- a `Fact` states something outright;
+- a `Rule` adds conclusions whenever its premises hold;
+- a `RestrictedRule` adds new things only when nothing already known fits;
+- a `BackwardRule` answers questions on demand;
+- a `Query` asks a question;
+- a `Contradiction` names a situation that must never arise;
+- a `Tabled` declaration lets recursive questions end.
 
-Each statement has exactly one `rdf:type` and the fields for its type.
-`if` and `then` are graph patterns ([Section 3.1](#31-graph-patterns)).
-`and` is an ordered list of goals ([Section 3.4](#34-goals)).
+Here is a small program with one rule: whoever has a parent is a child.
+
+```json
+{
+  "@context": [
+    "https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld",
+    { "ex": "http://example.org/family#",
+      "parent": { "@id": "ex:parent", "@type": "@id" } }
+  ],
+  "@type": "Program",
+  "statements": [
+    {
+      "@type": "Rule",
+      "if": { "@id": "var:x", "parent": "var:y" },
+      "then": { "@id": "var:x", "@type": "ex:Child" }
+    }
+  ]
+}
+```
+
+Each statement has a type and the fields of that type. `if` and `then` are
+graph patterns ([Section 3.1](#31-graph-patterns)). `and` is an ordered
+list of goals ([Section 3.4](#34-goals)).
 
 | Type | Fields | Meaning |
 | --- | --- | --- |
 | `Fact` | `then` | State triples and logical facts |
 | `Rule` | `if`, `and`, `then` | Derive the heads forward |
 | `RestrictedRule` | `if`, `and`, `then` | Derive the heads forward, unless known values already satisfy them |
-| `BackwardRule` | `if`, `and`, `then` | Resolve calls to its one head from its premises |
-| `Query` | `if`, `and`, `then` | Project each eligible head from the matches of the premises |
+| `BackwardRule` | `if`, `and`, `then` | Answer calls to its one head from its premises |
+| `Query` | `if`, `and`, `then` | Report each eligible head for each match of the premises |
 | `Contradiction` | `if`, `and` | Halt with the LS conclusion `'false'` when the premises succeed |
 | `Tabled` | `call`, `arity` | Table backward calls with that name and nonnegative integer arity |
 
-A statement other than a `Fact` or `Tabled` declaration MUST have a premise:
-a triple in `if` or a goal in `and`. A `BackwardRule` has exactly one head.
-Every RDF list cell MUST have exactly one `rdf:first` and one `rdf:rest`,
-and the chain MUST end at `rdf:nil` without revisiting a cell. Other
-properties can annotate a statement, for example `comment`.
+The precise rules:
+
+- The default graph of a rule document MUST have exactly one subject with
+  `rdf:type jrl:Program`.
+- That subject MUST have exactly one `jrl:statements` value: the head of an
+  RDF list. The list gives the order of the statements. An empty list is an
+  empty program.
+- Each statement has exactly one `rdf:type`, and the fields of its type.
+- Every statement other than a `Fact` or a `Tabled` declaration MUST have a
+  premise: a triple in `if` or a goal in `and`.
+- A `BackwardRule` has exactly one head.
+- Every cell of an RDF list MUST have exactly one `rdf:first` and exactly
+  one `rdf:rest`. The chain MUST end at `rdf:nil` and MUST NOT visit a cell
+  twice.
+
+Other properties can annotate a statement, such as `comment`.
 
 ## 3. Patterns
 
@@ -179,23 +220,28 @@ may stand.
 
 ### 3.1 Graph patterns
 
-`if` and `then` hold JSON-LD node objects, written exactly as data is
-written; each property of a node is one triple of the pattern.
+You write `if` and `then` exactly as you would write data: as JSON-LD node
+objects. Each property of a node is one triple of the pattern.
 
-`if` and `then` hold a JSON-LD graph: a node object or an array of node
-objects. Its triples are the statement's triple patterns. They describe
-what to match or produce, and are not facts of the document.
-[Section 5.1](#51-documents-and-their-datasets) says where the dataset
-keeps them.
+The value of `if` or `then` is a JSON-LD graph: one node object, or an
+array of them. Its triples are the statement's *triple patterns*. They
+describe what to match or what to produce. They are not facts of the
+document. ([Section 5.1](#51-documents-and-their-datasets) says where the
+dataset keeps them.)
 
-Within a pattern, JSON-LD keeps its ordinary meaning. `@id` gives the
-subject, `@type` an `rdf:type` triple, a nested node object a triple whose
-object is that node, `@reverse` a triple in the other direction, and `@list`
-the cells of an RDF list. Literals, language tags and datatypes are written
-as in data. A pattern matches the RDF terms of the dataset by identity, as
-the RDF reader represents them.
+JSON-LD keeps its usual meaning inside a pattern:
 
-This excerpt shows the `if` field of a statement.
+- `@id` gives the subject;
+- `@type` gives an `rdf:type` triple;
+- a nested node object gives a triple whose object is that node;
+- `@reverse` gives a triple in the other direction;
+- `@list` gives the cells of an RDF list;
+- literals, language tags and datatypes are written as in data.
+
+A pattern matches the RDF terms of the dataset exactly as the RDF reader
+represents them.
+
+Here is the `if` field of a statement:
 
 ```json
 {
@@ -206,73 +252,132 @@ This excerpt shows the `if` field of a statement.
 }
 ```
 
-This `if` holds two triple patterns, `var:x ancestor var:y` and
-`var:y parent var:z`. The triples of `if` form a basic graph pattern.
-Its set of matches is independent of triple order. The search uses the
-order in [Section 5.1](#51-documents-and-their-datasets), which controls
-such as `once` can observe. To set the goal order within a statement, write
-the patterns as separate graph goals in `and`
-([Section 3.4](#34-goals)).
+It holds two triple patterns: `var:x ancestor var:y` and
+`var:y parent var:z`. Together, the triples of `if` form a *basic graph
+pattern*, as in SPARQL. The order in which you write them does not change
+which matches are found. It can change the order in which they are found
+([Section 5.1](#51-documents-and-their-datasets)), and a control such as
+`once` can see that order. To fix the order of the patterns, write them as
+separate graph goals in `and` ([Section 3.4](#34-goals)).
 
 A named graph with an `@id` of its own, outside `if`, `then` and the graph
-goals, is no pattern: its triples land in a dataset graph shared by the
-whole document. It is an error.
+goals, is not a pattern. JSON-LD would put its triples in a dataset graph
+shared by the whole document. It is an error.
 
 ### 3.2 Variables and blank nodes
 
-A `var:` name stands for any value and carries it from the premises to the
-conclusions. A blank node, a node without a name, means "something": in a
-premise it matches anything, and in a conclusion it makes a new node.
+In short: a `var:` name stands for any value and carries that value from
+the premises to the conclusions. A blank node is a node without a name. It
+means "something": in a premise it matches anything, and in a conclusion
+it makes a new node.
 
-An IRI `var:NAME` denotes a logical variable. `NAME` MUST match
-`[A-Za-z][A-Za-z0-9_]*`, be `_`, or be `_` followed by digits. A name has
-statement scope, and each occurrence of `var:_` is a new anonymous variable.
-`var:_1`, `var:_2`, ... are the LS variables `_1`, `_2`, ...: shared within
-the statement, and anonymous to a negation. A variable can occupy any
-position of a triple pattern, including the predicate, written as a key
-such as `"var:p"`, and the type, written as `"@type": "var:class"`.
+**Scope.** Every variable and every blank node has a *scope*: the part of
+the document in which its name means one and the same thing. Inside its
+scope, every occurrence of the name is the same variable or the same blank
+node. Outside its scope, the same name is a different variable or blank
+node. Scope settles all the questions of the kind "are these two the
+same?", so the rest of this specification describes variables and blank
+nodes by their scope.
 
-A blank node in a premise is a variable local to the statement, as in a
-SPARQL basic graph pattern. A node object without `@id` gives one. A blank
-node in the `then` of a forward rule is a fresh witness. The firing's heads
-share it, and firings that agree on their frontier use the same witness
-([Section 5.4](#54-statements-as-sentences)). A blank node MUST NOT appear in both the premises
-and the heads of a statement; a `var:` variable carries a binding from one
-to the other. The `then` of a `Query` or `BackwardRule` MUST NOT contain a
-blank node. In a `Fact`, a blank node is a constant. These rules concern the
-statement's own blank nodes; a blank node that belongs to a graph term
-follows [Section 3.6](#36-graph-terms).
+The scope of a **`var:` variable** is its statement:
 
-Heads of two kinds follow different rules; a third, unquoting, states the
-triples of a graph term ([Section 3.6](#36-graph-terms)).
+| Variable | Scope |
+| --- | --- |
+| `var:NAME`, and `var:_1`, `var:_2`, ... | The whole statement, including the graph terms, graph goals and call arguments inside it. |
+| `var:_` | That one occurrence. Every `var:_` is a new anonymous variable. |
 
-- A **triple pattern** in `then` writes RDF. In a forward rule, a variable
-  the premises do not bind is a fresh witness, as a blank node is, but not
-  in the predicate. In a `Query` or `BackwardRule`, every variable of the
-  triple MUST occur in the premises. A triple head MUST NOT contain `var:_`.
-  A head variable must be ground before a head is produced, and a triple is
-  produced only when its terms are eligible
-  ([Section 4.1](#41-rules-and-queries)). This also applies to a variable
-  introduced by a call nested inside a disjunction, negation or collection.
-- A **logical head**, a `call` node, follows LS. In a forward rule, a
-  variable the premises leave free is a witness
-  ([LS Section 7.2](https://eyereasoner.github.io/eyemind/LS-SPEC#72-variables-and-witnesses)).
-  A backward rule, a query or a fact can hold variables, and its answers can
-  be nonground.
+So `var:x` in `if` and `var:x` in `then` are one variable, and `var:x` in
+two statements are two unrelated variables.
+
+The scope of a **blank node** is given by the first row of this table that
+applies to it:
+
+| Blank node | Scope |
+| --- | --- |
+| In the data of an input | That input. Blank nodes of two inputs are never the same, even under the same label. |
+| In a graph argument of a call ([Section 3.4](#34-goals)) | That graph argument. The same label outside the argument is a different blank node. |
+| In a statement, with every occurrence of its label inside one graph term ([Section 3.6](#36-graph-terms)) | The innermost graph term that contains all those occurrences. |
+| In a statement, otherwise | The statement. |
+
+JSON-LD itself reads a blank node label as one node throughout the
+document. In a rule document, these scopes decide instead which occurrences
+of a label are one blank node:
+
+- the same label in two statements gives two blank nodes, one in each;
+- the same label in `if` and in a graph goal of `and` gives one blank node,
+  scoped to the statement;
+- the same label in an outer and an inner graph term of one statement gives
+  one blank node, scoped to the outer graph term;
+- the same label inside a graph term and outside every graph term gives one
+  blank node, scoped to the statement.
+
+Give different blank nodes different labels, and these cases never
+surprise you.
+
+**Variables.** An IRI `var:NAME` is a logical variable.
+
+- `NAME` MUST match `[A-Za-z][A-Za-z0-9_]*`, be `_`, or be `_` followed by
+  digits.
+- `var:_1`, `var:_2`, ... are the LS variables `_1`, `_2`, ...: scoped to
+  the statement, and anonymous to a negation.
+- A variable can stand in any position of a triple pattern. As a predicate
+  it is written as a key, such as `"var:p"`; as a class, as
+  `"@type": "var:class"`.
+
+**Blank nodes.** What a blank node means follows from its scope, and, for
+the statement scope, from where it is:
+
+| Scope | Where | Meaning |
+| --- | --- | --- |
+| An input | | A constant: one particular thing in the data. |
+| The statement | A premise | A variable of the statement, as in a SPARQL basic graph pattern. A node object without `@id` gives one. |
+| The statement | The `then` of a forward rule | A new node, called a *witness*. All heads of one firing share it, and firings that agree on their frontier use the same witness ([Section 5.4](#54-statements-as-sentences)). |
+| The statement | A `Fact` | A constant. |
+| A graph argument | | A variable of that goal only ([Section 3.4](#34-goals)). |
+| A graph term | | "Something" within the quoted claim only ([Section 3.6](#36-graph-terms)). |
+
+For a blank node scoped to a statement:
+
+- It MUST NOT appear both in the premises and in the heads. Use a `var:`
+  variable to carry a value from one to the other.
+- The `then` of a `Query` or `BackwardRule` MUST NOT contain one.
+
+**Heads.** A head is one conclusion in `then`. There are three kinds. The
+first two follow different rules:
+
+- A **triple pattern** in `then` writes RDF.
+  - In a forward rule, a variable that the premises do not bind is a fresh
+    witness, just like a blank node, except in the predicate position.
+  - In a `Query` or `BackwardRule`, every variable of the triple MUST occur
+    in the premises.
+  - A triple head MUST NOT contain `var:_`.
+  - Every variable of the head must have a value before the head is
+    produced, and the triple is produced only when its terms are eligible
+    ([Section 4.1](#41-rules-and-queries)). This also holds for a variable
+    introduced by a call nested inside a disjunction, a negation or a
+    collection.
+- A **logical head**, a `call` node, follows LS.
+  - In a forward rule, a variable that the premises leave free is a witness
+    ([LS Section 7.2](https://eyereasoner.github.io/eyemind/LS-SPEC#72-variables-and-witnesses)).
+  - A backward rule, a query or a fact can hold variables, and its answers
+    can contain variables.
+
+The third kind, an *unquoting head*, states the triples of a graph term
+([Section 3.6](#36-graph-terms)).
 
 A variable in a `Fact` stands for any value, as in LS.
 
 ### 3.3 Named graphs
 
-A dataset can hold named graphs, each a separate set of triples under its
+A dataset can hold named graphs: separate sets of triples, each under its
 own name. A `graph` node reads from or writes to one of them, as SPARQL's
 `GRAPH` does.
 
-Within a pattern, a node object with `graph` places its triples in a
-dataset graph. The node's `@id` names the graph, with an IRI or a variable.
+Within a pattern, a node object with `graph` puts its triples in a dataset
+graph. The node's `@id` names that graph, with an IRI or a variable.
 `graph` has the `@graph` container, so its value is again a graph pattern.
 
-This excerpt shows an `if` field that matches a named graph.
+This `if` field matches a triple in any named graph:
 
 ```json
 {
@@ -283,95 +388,114 @@ This excerpt shows an `if` field that matches a named graph.
 }
 ```
 
-Triples outside a `graph` node belong to the default graph. In a premise, a
-graph variable or blank node binds only to the name of a named graph, as in
-SPARQL's `GRAPH`. In a head, the bound name places the triple in that graph.
-`graph` nodes MUST NOT nest.
+- Triples outside a `graph` node belong to the default graph.
+- In a premise, a graph variable or blank node takes only the name of a
+  named graph, as in SPARQL's `GRAPH`.
+- In a head, the graph name places the triple in that graph.
+- `graph` nodes MUST NOT nest.
 
 A named graph is part of the data: its triples hold. A graph term
-([Section 3.6](#36-graph-terms)) is a value that only describes triples.
+([Section 3.6](#36-graph-terms)) is something else: a value that only
+describes triples.
 
 ### 3.4 Goals
 
-`and` lists further conditions in the order they are checked: more
-patterns, calls such as arithmetic or a test that something is absent.
+`and` lists further conditions, checked in the order written: more
+patterns, calls such as arithmetic, or a test that something is absent.
 
-`and` lists goals that run after the triples of `if` have matched, in their
-listed order. A goal is one of these.
+The goals of `and` run after the triples of `if` have matched. A goal is
+one of these:
 
-- A graph object, `{"@graph": ...}`, matches its triples at that point of
-  the order.
+- A graph object, `{"@graph": ...}`, matches its triples at that point.
 - A call, `{"call": NAME, "args": [...]}`, calls an LS predicate or control
   ([Section 4.2](#42-controls-and-primitives)).
 - A `list` term is a conjunction of its items.
 
-A graph object passed as an argument of a call is a goal that holds when its
-pattern matches. Its blank nodes are local to it. `not` of a graph
-argument succeeds when the pattern has no match. In `findall`, every match
-contributes, including matches with equal templates from different blank
-nodes:
+A graph object can also be an argument of a call. It is then a goal that
+holds when its pattern matches. Its blank nodes are scoped to it
+([Section 3.2](#32-variables-and-blank-nodes)), so they are variables of
+that goal only, while its `var:` variables are those of the statement. For
+example, `not` of a graph succeeds when the pattern has no match:
 
 ```json
 { "call": "not", "args": [{ "@graph": { "product": "var:p" } }] }
 ```
 
+In `findall`, every match of a graph argument counts, including matches
+that give the same template through different blank nodes.
+
 A call MUST NOT appear in `if`. In `then`, and in a `Fact`, a node object
-with `call` is a logical head instead of a triple pattern.
+with `call` is a logical head, not a triple pattern.
 
 ### 3.5 Logical terms
 
 Besides RDF, a program can use the terms of Logic Script: names, numbers,
 lists and compound terms such as `pair(1, 2)`. A `call` node writes a
-compound term or a goal, and a `list` node a list.
+compound term or a goal, and a `list` node writes a list.
 
-A node with `call` describes an LS call or compound. `call` is one
-`xsd:string` literal naming the predicate or functor. Its optional `args` is
-one RDF list of terms in argument order. An absent or empty argument list
-represents the atom of that name. Expressions such as `add` use the same
-form as calls such as `is`. The form constructs a term by name, including
-names that would be reserved words in JavaScript.
+**`call` nodes.** A node with `call` stands for an LS call or compound
+term.
 
-A node with `list` describes an LS list. Its value is one RDF list of items,
-possibly empty. An optional `tail` gives the tail term of a nonempty list.
-A syntax node MUST NOT combine `call` and `list`, or refer to itself
-through its terms.
+- `call` is one `xsd:string` literal: the name of the predicate or functor.
+- The optional `args` is one RDF list of terms, in argument order.
+- With no `args`, or an empty list, the node is the atom of that name.
 
-In logical term positions an `xsd:string` is an LS atom, an IRI is an RDF
-IRI term, a `var:` IRI is a variable, and a canonical `xsd:integer` is an
-exact LS integer. A variable in `args` is written `{"@id": "var:x"}`, since
-a string there is an atom. Other RDF literals keep their RDF term
-representation, including booleans, language-tagged literals and decimal
-values. A value with `@type` `Float` denotes an LS binary64 number, with a
-decimal or exponent lexical form that MUST yield a finite value. `String`
-denotes an RDF `xsd:string` literal in a logical term position. These two
-types are syntax markers in logical terms; patterns use RDF constants with
-their actual datatypes.
+Expressions such as `add` use the same form as calls such as `is`. The form
+builds a term by its name, even a name that is a reserved word in
+JavaScript.
 
-The name `.`, the relations `result_rdf/4` and `jrl_result/1`, and names
-beginning `jrl_` are reserved in calls; names beginning `srl_` are reserved
-when the program calls an RDF function. Properties in the `jrl:` namespace
-other than those of [Section 2.1](#21-the-context) are reserved in patterns.
-The RDF functions of [Section 4.3](#43-rdf-functions) are provided by the
-compiler and cannot serve as heads or table declarations.
+**`list` nodes.** A node with `list` stands for an LS list. Its value is
+one RDF list of items, possibly empty. An optional `tail` gives the tail of
+a nonempty list. A node MUST NOT have both `call` and `list`, and MUST NOT
+refer to itself through its terms.
 
-A call to `rdf/4`, with subject, predicate, object and graph, is the quad
-relation that triple patterns compile to. As a goal it matches a quad, with
-any terms, including those a JSON-LD graph cannot write: a literal with a
-variable datatype, or an RDF 1.2 triple term. As a head or fact it states
-the quad as written, as LS does, without the checks of a triple pattern:
-the quad may be generalized RDF, such as one with a literal subject, which
-later rules can match but an RDF format cannot write. In a program with such
-a head, every triple-pattern head checks all its terms. `Tabled` may name
-`rdf` at arity four to table the matching of quads.
+**Values in logical terms.** Inside a call or list:
+
+| Written | Means |
+| --- | --- |
+| an `xsd:string` | an LS atom |
+| an IRI | an RDF IRI term |
+| a `var:` IRI | a variable, written `{"@id": "var:x"}` since a plain string is an atom |
+| a canonical `xsd:integer` | an exact LS integer |
+| any other RDF literal | that RDF literal, such as a boolean, a language-tagged string or a decimal |
+| a value with `@type` `Float` | an LS binary64 number; its decimal or exponent form MUST give a finite value |
+| a value with `@type` `String` | an RDF `xsd:string` literal |
+
+`Float` and `String` are only markers for logical terms. Patterns use RDF
+constants with their real datatypes.
+
+**Reserved names.**
+
+- In calls: the name `.`, the relations `result_rdf/4` and `jrl_result/1`,
+  and names beginning with `jrl_`.
+- In calls, when the program calls an RDF function: names beginning with
+  `srl_`.
+- In patterns: properties in the `jrl:` namespace other than those of
+  [Section 2.1](#21-the-context).
+- The RDF functions of [Section 4.3](#43-rdf-functions) are provided by the
+  compiler. They cannot be heads or table declarations.
+
+**The quad relation.** A call to `rdf/4`, with subject, predicate, object
+and graph, is the relation that triple patterns compile to. You can use it
+to reach quads that a JSON-LD graph cannot write, such as a literal with a
+variable datatype, or an RDF 1.2 triple term.
+
+- As a goal, it matches a quad with any terms.
+- As a head or fact, it states the quad as written, as LS does, without the
+  checks of a triple pattern. The quad may be generalized RDF, such as one
+  with a literal subject. Later rules can match it, but an RDF format cannot
+  write it. In a program with such a head, every triple-pattern head checks
+  all its terms.
+- `Tabled` may name `rdf` with arity four, to table the matching of quads.
 
 ### 3.6 Graph terms
 
 A graph term is a small graph used as a value. It lets a program say
 something *about* statements without stating them: that Bob says someone
 likes pizza, that a document claims a fact, that a policy permits an
-action. The statements inside a graph term are quoted, not asserted, just
-as "the moon is made of cheese" in "Bob says the moon is made of cheese" is
-not a claim of the speaker.
+action. The statements inside a graph term are quoted, not asserted. When
+you say "Bob says the moon is made of cheese", you do not claim that the
+moon is made of cheese.
 
 ```json
 {
@@ -385,54 +509,61 @@ not a claim of the speaker.
 This states one triple, `ex:bob ex:says T`, where `T` is the graph term
 "someone likes pizza". It does not state that anyone likes pizza.
 
-A node object with a `quote` field is a **graph term**. `quote` has the
-`@graph` container, so its value is a JSON-LD graph, and the triples of all
-graphs it holds, one per item of an array, are the triples of the graph
-term. Its triples are written as any graph pattern's, with `@id`, `@type`,
-`@reverse`, `@list` and nested node objects. A graph term can be the object
-of a triple, or its subject when the node has other properties beside
-`quote`; it can also be an argument of a logical head or fact
-([Section 3.5](#35-logical-terms)). A node with `quote` MUST NOT also have
-`call` or `list`, and a graph term that is no subject, object or argument is
-an error. A graph term MUST NOT contain `graph` nodes or `call` and `list`
-nodes. A graph term can contain further graph terms, to any depth.
+**Writing a graph term.** A node object with a `quote` field is a graph
+term.
 
-The blank nodes of a graph term belong to it. A blank node belongs to the
-innermost graph term that holds all its occurrences within the statement;
-one that also occurs outside every graph term is the statement's own
-([Section 3.2](#32-variables-and-blank-nodes)). A blank node that belongs
-to a graph term means "something" inside that term only: it is neither a
-variable of the statement nor a witness, and it makes no new node in the
-data. JSON-LD blank node identifiers are document-wide, so the same label
-in two statements names a blank node of each, and the same label in an
-outer and an inner graph term of one statement names one blank node, which
-belongs to the outer graph term. Write different labels for different
-blank nodes.
+- `quote` has the `@graph` container, so its value is a JSON-LD graph. With
+  an array, the triples of all its items together are the graph term's
+  triples.
+- Its triples are written like any graph pattern's, with `@id`, `@type`,
+  `@reverse`, `@list` and nested node objects.
+- A graph term can be the object of a triple. It can be the subject of a
+  triple when its node has other properties besides `quote`. It can also be
+  an argument of a logical head or fact ([Section 3.5](#35-logical-terms)).
+  A graph term in no such position is an error.
+- A node with `quote` MUST NOT also have `call` or `list`.
+- A graph term MUST NOT contain `graph`, `call` or `list` nodes.
+- A graph term can contain further graph terms, to any depth.
 
-A `var:` variable inside a graph term is a variable of the statement.
-A `Fact` can state a quote for every value of its variables. In a rule or
-query head, each variable inside a quote MUST occur in the premises. A
-rule or query head constructs a quoted value when those variables have
-ground values. The quote's own blank nodes stay scoped to it.
+**Blank nodes in a graph term.** A blank node scoped to a graph term
+([Section 3.2](#32-variables-and-blank-nodes)) is part of that term. It
+means "something" within the quoted claim only. It is not a variable of the
+statement, it is not a witness, and it never makes a new node in the data.
+We call these the graph term's *own* blank nodes.
 
-Graph terms are compared as wholes, up to the names of their own blank
-nodes ([Section 5.2](#52-terms-and-interpretations)): a graph term in a
-premise matches a graph term that has the same triples, in any order, with
-its own blank nodes renamed one to one. It does not match a graph term with
-more or fewer triples. A statement's variables inside the pattern take only
-closed values, never a blank node that belongs to the matched graph term.
+**Variables in a graph term.** A `var:` variable inside a graph term is
+scoped to the statement, like every `var:` variable: it is the same
+variable as the same name outside the graph term.
 
-In a premise a graph term MUST appear in a triple pattern, not as an
-argument of a goal. A graph value constructed by a quote has the same
-identity in a variable join and when unquoted as it does in a quote
-pattern. A program that constructs the underlying LS `graph/1` term
-directly can canonicalize it with `rdf_canonical_graph/2`.
+- A `Fact` can state a graph term for every value of its variables.
+- In a rule or query head, each variable inside a graph term MUST occur in
+  the premises. The head builds the graph term once those variables have
+  values without variables in them. Its own blank nodes stay scoped to
+  it.
 
-**Unquoting** makes a quoted claim hold. A node object whose one field is
-`unquote` is an unquoting head: its value, a `var:` variable that the
-premises bind or a graph term, names a graph term, and the rule states that
-graph term's triples, in the default graph or, inside a `graph` node, in
-that node's graph. This rule makes everything Bob says hold:
+**Matching graph terms.** A graph term is compared as a whole, up to the
+names of its own blank nodes
+([Section 5.2](#52-terms-and-interpretations)). A graph term in a premise
+matches a graph term that has the same triples:
+
+- in any order;
+- with its own blank nodes renamed one to one;
+- with no more and no fewer triples.
+
+A statement's variables inside the pattern take only closed values. They
+never take a blank node scoped to the matched graph term.
+
+In a premise, a graph term MUST appear in a triple pattern, not as an
+argument of a goal. A graph term written with `quote` has the same
+identity everywhere: in a join on a variable, when unquoted, and in a
+pattern that matches it. A program that builds the underlying LS `graph/1` term itself
+can put it in that same form with `rdf_canonical_graph/2`.
+
+**Unquoting** makes a quoted claim hold. A node object whose only field is
+`unquote` is an *unquoting head*. Its value is a graph term, or a `var:`
+variable that the premises bind to one. The rule then states that graph
+term's triples: in the default graph, or, inside a `graph` node, in that
+node's graph. This rule makes everything Bob says hold:
 
 ```json
 {
@@ -442,25 +573,30 @@ that node's graph. This rule makes everything Bob says hold:
 }
 ```
 
-Each blank node that belongs to the unquoted graph term becomes a blank
-node of the data: one for each graph term and blank node, shared by all
-triples of that graph term, as "someone likes pizza" becomes a new someone
-who likes pizza. Graph terms inside the unquoted triples stay graph terms.
-An unquoted triple is stated only when it is eligible
-([Section 4.1](#41-rules-and-queries)); a value that is not a graph term
-states nothing. Only a forward rule's `then` can unquote. An unquoting node
-MUST have no other field, MUST NOT be the object of a triple, and its
-variable MUST occur in the premises.
+- Each blank node scoped to the unquoted graph term becomes a blank node
+  of the data. There is one for each graph term and blank node, shared
+  by all the triples of that graph term. So "someone likes pizza" gives a
+  new someone who likes pizza.
+- Graph terms inside the unquoted triples stay graph terms.
+- An unquoted triple is stated only when it is eligible
+  ([Section 4.1](#41-rules-and-queries)). A value that is not a graph term
+  states nothing.
+- Only the `then` of a forward rule can unquote.
+- An unquoting node MUST have no other field and MUST NOT be the object of
+  a triple. Its variable MUST occur in the premises.
 
-A graph term is not a named graph ([Section 3.3](#33-named-graphs)): a
-named graph is part of the dataset, and its triples hold; a graph term is a
-value, and its triples do not hold. A graph term is not an RDF 1.2 triple
-term either: it holds a whole graph, its blank nodes are its own, and it
-denotes itself, so equal resources do not make different graph terms equal
-([Section 5.7](#57-relation-to-other-languages)).
+**What a graph term is not.**
 
-Ordinary `.jsonld` input stays data: a `quote` node there is a blank node
-with a `jrl:quote` triple, not a graph term.
+- It is not a named graph ([Section 3.3](#33-named-graphs)). A named graph
+  is part of the dataset, and its triples hold. A graph term is a value, and
+  its triples do not hold.
+- It is not an RDF 1.2 triple term. A graph term holds a whole graph, its
+  blank nodes can be scoped to it, and it stands for itself, so two IRIs that name
+  the same thing still make different graph terms
+  ([Section 5.7](#57-relation-to-other-languages)).
+
+In ordinary `.jsonld` input, a `quote` node is just data: a blank node with
+a `jrl:quote` triple, not a graph term.
 
 ## 4. Evaluation
 
@@ -469,50 +605,63 @@ which values a rule can produce.
 
 ### 4.1 Rules and queries
 
-Facts begin with the supplied data and the program's `Fact` statements.
-Rules match their premises using one substitution: first the triples of
-`if`, then the goals of `and` in order. Forward rules produce facts
-according to LS stratification and forward rounds. Backward rules answer
-when called. A tabled predicate works under the LS rules for recursion and
-tables.
+A run starts from the supplied data and the program's `Fact` statements.
 
-In a triple head, an eligible subject is an IRI, a blank node or a graph
-term, a predicate is an IRI, an object is an RDF term or a graph term, and
-a graph is the default graph, an IRI or a blank node. A head of a call to
-`rdf/4` is not checked ([Section 3.5](#35-logical-terms)). A head without
-witnesses is considered independently for each match. When a rule
-introduces witnesses, its heads are emitted as a group when all heads are
-eligible. Derived witnesses can participate in later matches.
+- A rule matches its premises with one set of variable bindings: first the
+  triples of `if`, then the goals of `and`, in order.
+- Forward rules add facts in the forward rounds of LS, stratum by stratum.
+- Backward rules answer when they are called.
+- A tabled predicate follows the LS rules for recursion and tables.
 
-A query runs against the program after the rules needed by its goals are
-available. It returns the union of its eligible projected heads. These
-triples and logical terms are answers only. Rules and other queries see the
-facts and rule conclusions, never the answers of a query.
+**Eligible triples.** A triple head produces a triple only when its terms
+can form one:
+
+| Position | Eligible terms |
+| --- | --- |
+| subject | an IRI, a blank node or a graph term |
+| predicate | an IRI |
+| object | an RDF term or a graph term |
+| graph | the default graph, an IRI or a blank node |
+
+A head that is a call to `rdf/4` is not checked
+([Section 3.5](#35-logical-terms)).
+
+- A rule without witnesses considers each head separately, for each match.
+- A rule with witnesses produces its heads together, only when all of them
+  are eligible.
+- Witnesses that have been derived can take part in later matches.
+
+**Queries.** A query runs once the rules its goals need are available. It
+returns all its eligible heads, for all matches. These triples and terms
+are answers only: rules and other queries see the facts and the rule
+conclusions, never the answers of a query.
 
 ### 4.2 Controls and primitives
 
-Any ordinary LS goal can be written using the term forms of
-[Section 3.5](#35-logical-terms). `or` takes two goals, and either can
-itself be a `list` of goals or a graph object. `not` tests failure of a
-ground goal, with anonymous variables and the blank nodes of a graph
-argument permitted. `once` takes the first answer in search order and stops
-searching that goal. `findall` and
-`findall_sorted` collect the instances of a template from a goal into a
-list, preserving repeats. Primitive calls such as `is`, `gt`, `identical`
-and `regex_match` retain their LS argument and binding requirements.
+Any ordinary LS goal can be written with the term forms of
+[Section 3.5](#35-logical-terms).
+
+| Control | What it does |
+| --- | --- |
+| `or` | Takes two goals; each can itself be a `list` of goals or a graph object. |
+| `not` | Succeeds when its goal fails. The goal must be ground, apart from anonymous variables and the blank nodes of a graph argument. |
+| `once` | Takes the first answer in search order and stops searching that goal. |
+| `findall`, `findall_sorted` | Collect the instances of a template from a goal into a list, keeping repeats. |
+
+Primitive calls, such as `is`, `gt`, `identical` and `regex_match`, keep
+the argument and binding requirements they have in LS.
 [LS controls and primitives](https://eyereasoner.github.io/eyemind/LS-SPEC#4-goals-and-primitives)
 
 ### 4.3 RDF functions
 
-The RDF functions compute with the values of RDF literals: they add
-decimals exactly, compare numbers of different types, and count or sum
-what a collection found.
+The RDF functions compute with the values of RDF literals. They add
+decimals exactly, compare numbers of different types, and count or sum what
+a collection found.
 
-The RDF functions use the same LS implementations as SPARQL RL for their
-operations on RDF terms. Thus decimal addition, subtraction and
-multiplication are exact. Division uses the SPARQL arithmetic rules.
-Operands can be RDF terms matched by a pattern or passed as typed values in
-the argument list.
+They use the same LS implementations as SPARQL RL for their operations on
+RDF terms. Decimal addition, subtraction and multiplication are exact.
+Division follows the SPARQL arithmetic rules. An operand can be an RDF term
+matched by a pattern, or a typed value written in the argument list.
 
 | Function | Arguments | Result |
 | --- | --- | --- |
@@ -523,34 +672,34 @@ the argument list.
 | `rdf_sum` | List, result | Numeric sum, with integer zero for an empty list |
 | `rdf_min`, `rdf_max` | List, result | Least or greatest item in RDF result order, with no answer for an empty list |
 
-The collection goal decides which values contribute. Collecting over a
-graph argument whose record is a blank node keeps one value per record,
-so equal values from different records all count. Selecting distinct terms
-is an explicit aggregate operation.
+The collection goal decides which values count. When you collect over a
+graph argument whose record is a blank node, each record gives one value,
+so equal values from different records all count. To count distinct terms,
+use an explicit aggregate such as `rdf_count_distinct`.
 
 ## 5. Semantics
 
-[Section 4](#4-evaluation) says how a program runs. This section gives the
-model of relational programs and the role of search in the full language.
+[Section 4](#4-evaluation) says how a program runs. This section says what
+it means. In plain words:
 
 - a document stands for the RDF it expands to;
-- positive relational facts and rules describe a smallest world that makes
-  them all true;
+- positive facts and rules describe the smallest world that makes them all
+  true;
 - a premise that something is absent means absent from that world, not
-  false in the real one;
+  false in the real world;
 - a graph term is a quoted graph: it describes statements without making
-  them, and two graph terms are the same when they have the same triples up
+  them, and two graph terms are the same when they have the same triples, up
   to the names of their own blank nodes.
 
-JSON-LD gives the document's RDF dataset, and the dataset gives a program
-of statements. JRL follows
-[LS Section 7](https://eyereasoner.github.io/eyemind/LS-SPEC#7-semantics)
+Formally, JSON-LD gives the document's RDF dataset, and the dataset gives a
+program of statements. JRL follows
+[LS Section 7](https://eyereasoner.github.io/eyemind/LS-SPEC#7-semantics),
 over a Herbrand base of quads and logical atoms. For programs with
-operational controls or binding-sensitive goals, the compiled LS program
-of [Section 6](#6-compilation-and-proofs) determines the search and results.
-Graph terms follow the Notation3 semantics of graph terms, as the
-Notation3 Semantics of the W3C Notation 3 Community Group and Arndt and
-Champin's "Notation3: Graph Terms for RDF" define it.
+operational controls, or goals that depend on what is bound, the compiled LS
+program of [Section 6](#6-compilation-and-proofs) decides the search and the
+results. Graph terms follow the Notation3 semantics of graph terms, as
+defined by the Notation3 Semantics of the W3C Notation 3 Community Group
+and by Arndt and Champin's "Notation3: Graph Terms for RDF".
 [RDF 1.2 Semantics](https://www.w3.org/TR/rdf12-semantics/) ·
 [SPARQL 1.2 Query Language](https://www.w3.org/TR/sparql12-query/) ·
 [Notation3 Semantics](https://w3c-cg.github.io/N3/spec/semantics.html) ·
@@ -558,145 +707,179 @@ Champin's "Notation3: Graph Terms for RDF" define it.
 
 ### 5.1 Documents and their datasets
 
-Two documents that differ only in layout, in the names they give
-prefixes, or in the labels of blank nodes, are the same program.
+Two documents that differ only in layout, in their prefix names, or in the
+labels of their blank nodes, are the same program.
 
 The meaning of a rule document depends only on the RDF dataset that JSON-LD
-deserialization gives it. Contexts, compact or expanded form, the order of
-keys and of array items outside a `@list`, and blank node labels do not
-change it, so documents with isomorphic datasets describe the same program.
-An RDF list preserves the order of statements, goals, arguments and list
-items. For the contents of graphs, use the quad order of
-[RDFC-1.0 canonical N-Quads](https://www.w3.org/TR/rdf-canon/), with SHA-256
-and canonical blank node identifiers. Read the graphs referenced by a
-pattern in the order of their reference quads. Order the merged companion
-quads the same way, before compiling the rule files in input order. The LS
-search order then governs `once` and the order of items in `findall`.
+gives it. These do not change it:
 
-`if`, `then` and `graph` have the `@graph` container, and a graph goal is a
-graph object, so JSON-LD places their triples in named graphs whose names
-are blank nodes, apart from the default graph. An array value gives one
-such graph for each item. The triples of all the graphs of one field
-together form its pattern.
+- the contexts;
+- compact or expanded form;
+- the order of keys, and of array items outside a `@list`;
+- blank node labels.
 
-The dataset determines the program's **abstract syntax**. A program is the
-sequence of its statements. A statement other than `Tabled` is a tuple
-`⟨kind, P, G, H⟩`:
+So documents with isomorphic datasets describe the same program. An RDF
+list keeps the order of statements, goals, arguments and list items.
 
-- `P` is the **premise pattern**, the set of quad patterns of the anonymous
-  graphs of `if`. A triple of such a graph is in the default graph, and a
-  triple of a `graph` node is in the graph that node names
+**Search order.** A graph has no order, but a search needs one, and `once`
+and `findall` can observe it. An implementation therefore uses this order:
+
+- the quads of a graph in the order of
+  [RDFC-1.0 canonical N-Quads](https://www.w3.org/TR/rdf-canon/), with
+  SHA-256 and canonical blank node identifiers;
+- the graphs a pattern refers to, in the order of the quads that refer to
+  them;
+- the merged quads of the companion data in that same order, before the
+  rule files, which compile in input order.
+
+The LS search order then decides what `once` takes and the order of the
+items of `findall`.
+
+**Where patterns live.** `if`, `then` and `graph` have the `@graph`
+container, and a graph goal is a graph object. So JSON-LD puts their
+triples in named graphs whose names are blank nodes, apart from the default
+graph. An array value gives one such graph per item. The triples of all
+the graphs of one field together form its pattern.
+
+**Abstract syntax.** The dataset gives the program's abstract syntax. A
+program is the sequence of its statements. A statement other than `Tabled`
+is a tuple `⟨kind, P, G, H⟩`:
+
+- `P` is the **premise pattern**: the set of quad patterns of the anonymous
+  graphs of `if`. A triple there is in the default graph, and a triple of a
+  `graph` node is in the graph that node names
   ([Section 3.3](#33-named-graphs)). `P` is a set: it has no order and no
   repeats.
 - `G` is the sequence of goals of `and`.
 - `H` is the set of heads of `then`: quad patterns and logical heads.
 
-A `Fact` has only `H`, and a `Contradiction` no `H`. The variables of a
-statement are its `var:` names and its own blank nodes. A blank node of `P`
-or of a graph goal is a variable whose name does not matter, as in a SPARQL
-basic graph pattern; a blank node of `H` is a witness
+A `Fact` has only `H`, and a `Contradiction` has no `H`. The variables of a
+statement are its `var:` variables, and the blank nodes scoped to the
+statement or to a graph argument in it
+([Section 3.2](#32-variables-and-blank-nodes)). A blank node of `P`, or of
+a graph goal, is a variable whose name does not matter, as in a
+SPARQL basic graph pattern. A blank node of `H` is a witness
 ([Section 5.4](#54-statements-as-sentences)).
 
 A quad pattern's subject or object can be a **graph term pattern**
-`⟨F, E⟩`: `F` is the set of its triples, whose terms can again be graph
-term patterns, and `E` the set of its own blank nodes
-([Section 3.6](#36-graph-terms)). This is the graph `(U, E, F)` of the
-Notation3 abstract syntax with `U` empty: a JRL graph term has no
-universal variables of its own, and a `var:` variable in it belongs to the
-statement, as a `?x` variable belongs to the outermost graph in Notation3
-(Arndt and Champin, Definition 4.4 and Section 4.2).
+`⟨F, E⟩`. `F` is the set of its triples, whose terms can again be graph
+term patterns, and `E` is the set of the blank nodes scoped to it
+([Section 3.2](#32-variables-and-blank-nodes)). This is the graph `(U, E, F)` of the
+Notation3 abstract syntax with `U` empty. A JRL graph term has no universal
+variables of its own: a `var:` variable in it is scoped to the statement,
+as a `?x` variable belongs to the outermost graph in Notation3 (Arndt and
+Champin, Definition 4.4 and Section 4.2).
 
 ### 5.2 Terms and interpretations
 
-Values are compared as written, not by what they mean: `"01"` and `"1"`
-are two different integers here, and two graph terms are the same only when
-they have the same triples.
+Values are compared as written, not by what they mean. `"01"` and `"1"` are
+two different integer terms here, and two graph terms are the same only
+when they have the same triples.
 
-The terms of JRL are the RDF terms of the inputs and the heads, the ground
-LS terms of [LS Section 2](https://eyereasoner.github.io/eyemind/LS-SPEC#2-terms)
-that logical terms construct, and closed graph terms. Each RDF term has one
-representation ([Section 6](#6-compilation-and-proofs)), and two RDF terms
-are the same term exactly when they are equal as RDF terms. Matching
-compares terms, not values: `"01"^^xsd:integer` and `"1"^^xsd:integer` are
-different terms, as are `"1.0"^^xsd:decimal` and `1`, and a pattern holding
-one does not match the other. This is SPARQL's matching under simple
-entailment. The value of a literal enters only through an RDF function
+**Terms.** The terms of JRL are:
+
+- the RDF terms of the inputs and the heads;
+- the ground LS terms of
+  [LS Section 2](https://eyereasoner.github.io/eyemind/LS-SPEC#2-terms) that
+  logical terms build;
+- closed graph terms.
+
+Each RDF term has one representation
+([Section 6](#6-compilation-and-proofs)). Two RDF terms are the same term
+exactly when they are equal as RDF terms. Matching compares terms, not
+values. `"01"^^xsd:integer` and `"1"^^xsd:integer` are different terms, and
+so are `"1.0"^^xsd:decimal` and `1`; a pattern holding one does not match
+the other. This is SPARQL's matching under simple entailment. The value of
+a literal only matters to an RDF function
 ([Section 4.3](#43-rdf-functions)) or an LS primitive.
 
-**Graph terms.** A closed graph term `⟨F, E⟩` denotes itself, up to
+**Graph terms.** A closed graph term `⟨F, E⟩` stands for itself, up to
 isomorphism. Two closed graph terms `⟨F₁, E₁⟩` and `⟨F₂, E₂⟩` are
-**isomorphic** when a one-to-one mapping `M` from `E₁` onto `E₂`, extended
-to the nested graph terms in the same way, turns `F₁` into `F₂`. Terms
-other than a graph term's own blank nodes map to themselves. Isomorphic
-graph terms are the same term, and graph terms that are not isomorphic are
-different terms. This is the meaning Notation3 gives graph terms: an
-interpretation maps each ground graph term to an isomorphic copy of itself,
-the same copy for isomorphic graph terms, so "two non-isomorphic graph
-terms cannot have the same meaning" (Notation3 Semantics, Base Semantics;
-see also Arndt and Champin, Definitions 4.11 and 5.1). Isomorphism here keeps each
-blank node with the graph term it belongs to: a blank node of an outer
-term maps to one of the outer term, and one of an inner term to one of the
-inner term.
+**isomorphic** when some one-to-one mapping `M` from `E₁` onto `E₂` turns
+`F₁` into `F₂`. `M` applies in the same way to nested graph terms, and maps
+every other term to itself. It keeps each blank node with its own graph
+term: a blank node of an outer term maps to one of the outer term, and one
+of an inner term to one of the inner term.
 
-Graph terms are **opaque**: what a graph term denotes is fixed by its
-triples, not by what the resources in them denote. Even if the data said
+- Isomorphic graph terms are the same term.
+- Graph terms that are not isomorphic are different terms.
+
+This is the meaning Notation3 gives graph terms. An interpretation maps
+each ground graph term to an isomorphic copy of itself, the same copy for
+isomorphic graph terms, so "two non-isomorphic graph terms cannot have the
+same meaning" (Notation3 Semantics, Base Semantics; see also Arndt and
+Champin, Definitions 4.11 and 5.1).
+
+Graph terms are **opaque**: what a graph term stands for is fixed by its
+triples, not by what the resources in them stand for. Even if the data says
 that two IRIs name the same thing, a graph term holding one is not the
 graph term holding the other. Arndt and Champin explain why Notation3
-chooses opaque graph terms over transparent ones (Section 3), and the
-Notation3 Semantics obtains opacity by mapping a graph term to a copy of
-itself rather than interpreting its triples one by one. JRL has no equality
-reasoning of its own, so the point matters for programs that add it with
-rules.
+chooses opaque graph terms over transparent ones (Section 3). The
+Notation3 Semantics gets opacity by mapping a graph term to a copy of
+itself, rather than interpreting its triples one by one. JRL has no
+equality reasoning of its own, so this matters for programs that add it
+with rules.
 
-The **Herbrand base** holds the ground quad atoms `rdf(S, P, O, G)`, where
-`G` is the atom `'default_graph'` or a graph name and `S` and `O` can be
-closed graph terms, and the ground logical atoms of the program's
-predicates. An **interpretation** is a set of such atoms. A quad atom need
-not be an RDF quad: `rdf/4` heads can state generalized RDF
+**Interpretations.** The **Herbrand base** holds:
+
+- the ground quad atoms `rdf(S, P, O, G)`, where `G` is the atom
+  `'default_graph'` or a graph name, and `S` and `O` can be closed graph
+  terms;
+- the ground logical atoms of the program's predicates.
+
+An **interpretation** is a set of such atoms. A quad atom need not be an
+RDF quad: `rdf/4` heads can state generalized RDF
 ([Section 3.5](#35-logical-terms)). The triples inside a graph term are not
-atoms of the base: a quad holding a graph term asserts that quad, never the
+atoms of the base. A quad holding a graph term asserts that quad, never the
 triples it quotes.
 
-An input dataset is read as the set of its quad atoms. Each input keeps its
-own blank nodes, so blank nodes of two inputs are never the same node, even
-under the same label: the inputs are merged, not unioned, as RDF Semantics
-merges graphs. A blank node of the data is a constant of the reasoning: it
-matches only itself, and a variable can bind to it. This is the Skolemized
-reading of RDF Semantics, under which a graph and the graph with its blank
-nodes replaced by fresh constants entail the same graphs without those
-constants. A named graph of the dataset is a separate set of quads that
-patterns reach by name. JRL gives it no further meaning: no quad of one graph
-follows from those of another, and the default graph is not their union.
+**Input data.** An input dataset is read as the set of its quad atoms.
+
+- A blank node of the data is scoped to its input
+  ([Section 3.2](#32-variables-and-blank-nodes)). Blank nodes of two inputs
+  are never the same node, even under the same label: the inputs are merged, not
+  unioned, as RDF Semantics merges graphs.
+- A blank node of the data is a constant of the reasoning. It matches only
+  itself, and a variable can bind to it. This is the Skolemized reading of
+  RDF Semantics: a graph, and the same graph with its blank nodes replaced
+  by fresh constants, entail the same graphs without those constants.
+- A named graph of the dataset is a separate set of quads that patterns
+  reach by its name. JRL gives it no further meaning: no quad of one graph
+  follows from those of another, and the default graph is not their union.
 
 ### 5.3 Solutions
 
-A solution supplies bindings that make the premises hold. The relational
-account below describes ground instances. LS goal search can also return
-solutions with unbound variables and can distinguish different derivations
-of the same bindings.
+A solution gives the variables values that make the premises hold. The
+account below describes solutions without variables in them. LS goal
+search can also return solutions with unbound variables, and can tell
+apart different derivations of the same bindings.
 
 A **substitution** maps variables to ground terms. A substitution `σ` is a
 **solution** of a premise pattern `P` in an interpretation `I` when
-`σ(t)` is in `I` for every quad pattern `t` of `P`, where a graph variable
-or blank node must take the name of a named graph, never
-`'default_graph'`, and a graph term pattern `⟨F, E⟩` in `t` stands for a
-closed graph term isomorphic to `⟨σ(F), E⟩`. Because `P` is a set, its
-solutions do not depend on the order of its patterns, as the solutions of
-a SPARQL basic graph pattern do not.
+`σ(t)` is in `I` for every quad pattern `t` of `P`. Here:
 
-A substitution gives a statement's variables closed values only. Inside a
-graph term pattern, a `var:` variable therefore never takes a blank node
-that belongs to the matched graph term, nor a term holding one outside a
-graph term of its own. Notation3 reads variables the same way: an
+- a graph variable or blank node must take the name of a named graph, never
+  `'default_graph'`;
+- a graph term pattern `⟨F, E⟩` in `t` stands for a closed graph term
+  isomorphic to `⟨σ(F), E⟩`.
+
+Because `P` is a set, its solutions do not depend on the order of its
+patterns, just as for a SPARQL basic graph pattern.
+
+A substitution gives a statement's variables closed values only. So inside
+a graph term pattern, a `var:` variable never takes a blank node scoped to
+the matched graph term, nor a term holding such a blank node
+outside a graph term of its own. Notation3 reads variables the same way: an
 assignment maps them to ground terms (Arndt and Champin, Definition 5.3).
 The pattern's own blank nodes match the matched term's own blank nodes one
-to one, as the isomorphism of [Section 5.2](#52-terms-and-interpretations)
-requires.
+to one, as the isomorphism of
+[Section 5.2](#52-terms-and-interpretations) requires.
 
-The goals of `G` then extend each solution in their order:
+The goals of `G` then extend each solution, in their order:
 
 - a graph goal extends `σ` to the solutions of its pattern in `I`;
-- a call extends `σ` as [LS Section 7](https://eyereasoner.github.io/eyemind/LS-SPEC#7-semantics)
+- a call extends `σ` as
+  [LS Section 7](https://eyereasoner.github.io/eyemind/LS-SPEC#7-semantics)
   gives the meaning of that goal;
 - `not` of a goal keeps `σ` when no extension of `σ` solves the goal in `I`,
   and fails otherwise;
@@ -704,30 +887,32 @@ The goals of `G` then extend each solution in their order:
   template's instances under the solutions of their goal, and the RDF
   functions bind their result to a value computed from their arguments.
 
-`sol(P, G, I)` is the set of relational substitutions that result,
-restricted to the statement's variables. In operational evaluation the
-order of `G` can affect answers. For example, a primitive may require that
-an earlier goal has supplied its inputs, and `once` can select an answer
-before a later goal filters it
+`sol(P, G, I)` is the set of substitutions that result, restricted to the
+statement's variables. When a program runs, the order of `G` can affect
+the answers. For example, a primitive may need an earlier goal to supply
+its inputs, and `once` can pick an answer before a later goal rejects it
 ([LS Section 7.5](https://eyereasoner.github.io/eyemind/LS-SPEC#75-sets-and-operational-behavior)).
 
 Negation is **negation as failure**, relative to the program: `not` of a
-pattern holds when the model does not contain a match, not when the world
-is known to lack one. It is scoped to the pattern it names, as SPARQL's
-`NOT EXISTS` is and as Notation3's `log:notIncludes` is to a formula.
+pattern holds when the model contains no match, not when the world is
+known to lack one. It applies to the pattern it names only, as SPARQL's
+`NOT EXISTS` does, and as Notation3's `log:notIncludes` does to a formula.
 
 ### 5.4 Statements as sentences
 
-Each statement says something that is either true or false in a world: a
-fact that something holds, a rule that whenever its premises hold its
-conclusions do too.
+Each statement says something that is true or false in a world. A fact says
+that something holds. A rule says that whenever its premises hold, its
+conclusions hold too.
 
-A relational program has a reading as first-order sentences with Skolem functions. In
-each, `x̄` are the variables that `P` and `G` bind, `B(x̄)` holds when
-the restriction of a substitution to them is in `sol(P, G, I)`, and `ȳ` are
-the variables of a logical head that the premises leave free, which LS
-reads universally
-([LS Section 7.2](https://eyereasoner.github.io/eyemind/LS-SPEC#72-variables-and-witnesses)).
+*This subsection is formal.* A program without operational controls reads
+as first-order sentences with Skolem functions. In each sentence:
+
+- `x̄` are the variables that `P` and `G` bind;
+- `B(x̄)` holds when the restriction of a substitution to `x̄` is in
+  `sol(P, G, I)`;
+- `ȳ` are the variables of a logical head that the premises leave free,
+  which LS reads universally
+  ([LS Section 7.2](https://eyereasoner.github.io/eyemind/LS-SPEC#72-variables-and-witnesses)).
 
 | Statement | Sentence |
 | --- | --- |
@@ -737,132 +922,139 @@ reads universally
 | `BackwardRule` | `∀x̄ ∀ȳ (B(x̄) ∧ ok(H, x̄) → H(x̄, ȳ))` |
 | `Query` | no sentence; it defines answers ([Section 5.6](#56-answers-and-conclusions)) |
 | `Contradiction` | `∀x̄ ¬B(x̄)` |
-| `Tabled` | no sentence; it affects only termination ([LS Section 7.6](https://eyereasoner.github.io/eyemind/LS-SPEC#76-termination-and-proof-claims)) |
+| `Tabled` | no sentence; it only affects termination ([LS Section 7.6](https://eyereasoner.github.io/eyemind/LS-SPEC#76-termination-and-proof-claims)) |
 
-The blank nodes of a `Fact` are constants, so it states ground quads. The
-blank nodes that belong to a graph term are not quantified in these
+The blank nodes of a `Fact` are constants, so a fact states ground quads.
+The blank nodes scoped to a graph term are not quantified in these
 sentences: they are part of the term, which is a closed value.
 
-`w̄` are a forward rule's **witnesses**: the blank nodes of its heads and
-the head variables that `P` and `G` leave unbound. The sentence is read
-Skolemized: each witness `w` is the term `f_w(ā)`, where `f_w` is a function
-of the rule and the witness, and `ā` the values that the solution gives
-the heads' other variables, the **frontier**. Two solutions with the same
-frontier therefore share their witnesses, and all heads of one firing share
-them too. A head that is the same for two solutions holds once; a rule
-introduces one witness per frontier however many solutions reach it, and
-not, as a blank node of a SPARQL `CONSTRUCT` template does, one per
-solution. The witness is an ordinary term in later matches and is written as
-a blank node ([Section 8](#8-conclusions)).
+**Witnesses.** `w̄` are a forward rule's **witnesses**: the blank nodes of
+its heads, and the head variables that `P` and `G` leave unbound. The
+sentence is read Skolemized. Each witness `w` is the term `f_w(ā)`, where
+`f_w` is a function of the rule and the witness, and `ā` are the values the
+solution gives the heads' other variables, called the **frontier**. As a
+result:
 
-`ok(H, x̄)` holds when every triple-pattern head of `H` is eligible under
-`x̄` ([Section 4.1](#41-rules-and-queries)): its subject an IRI, a blank
-node or a graph term, its predicate an IRI, its object an RDF term or a
-graph term, its graph the default graph, an IRI or a blank node. A rule
-without witnesses states one sentence per head, each with the `ok` of its
-own head; a rule with witnesses states one sentence for all its heads
-together. An ineligible instance is left out, as SPARQL leaves an
-ill-formed triple out of a `CONSTRUCT` result. Heads that are calls to
-`rdf/4`, and logical heads, have `ok` true.
+- two solutions with the same frontier share their witnesses;
+- all heads of one firing share them too;
+- a rule makes one witness per frontier, however many solutions reach it,
+  unlike a blank node of a SPARQL `CONSTRUCT` template, which makes one per
+  solution.
 
-An unquoting head `{"unquote": g}` states the sentence
-`∀x̄ (B(x̄) → F′)`, where `σ(g)` is the graph term `⟨F, E⟩` and `F′` is
-`F` with each blank node `e` of `E` replaced by the term `f_e(⟨F, E⟩)`: a
-Skolem function, as for witnesses, but of the graph term rather than of a
-rule's frontier, so that unquoting the same graph term twice makes the same
-nodes. This is the unquoting of the Notation3 Semantics, where a rule
-`{ :simon :says ?x } => ?x` states the formula `?x` is bound to.
+A witness is an ordinary term in later matches, and is written as a blank
+node ([Section 8](#8-conclusions)).
 
-In the positive relational fragment, a `BackwardRule` and an equivalent
-single-head `Rule` without witnesses state the same implication. Their
-direction determines how search uses it.
+**Eligibility.** `ok(H, x̄)` holds when every triple-pattern head of `H` is
+eligible under `x̄` ([Section 4.1](#41-rules-and-queries)). A rule without
+witnesses states one sentence per head, each with the `ok` of its own head.
+A rule with witnesses states one sentence for all its heads together. An
+ineligible instance is left out, as SPARQL leaves an ill-formed triple out
+of a `CONSTRUCT` result. For heads that are calls to `rdf/4`, and for
+logical heads, `ok` is true.
+
+**Unquoting.** An unquoting head `{"unquote": g}` states the sentence
+`∀x̄ (B(x̄) → F′)`. Here `σ(g)` is the graph term `⟨F, E⟩`, and `F′` is `F`
+with each blank node `e` of `E` replaced by the term `f_e(⟨F, E⟩)`. This is
+a Skolem function, as for witnesses, but of the graph term rather than of a
+rule's frontier, so unquoting the same graph term twice makes the same
+nodes. It is the unquoting of the Notation3 Semantics, where a rule
+`{ :simon :says ?x } => ?x` states the formula that `?x` is bound to.
+
+Without negation and other controls, a `BackwardRule` and the same rule
+written as a single-head `Rule` without witnesses state the same
+implication. Their direction only decides how search uses it.
 
 These sentences give a rule the meaning Notation3 gives `log:implies`
 between graph terms: whenever the premises hold, the conclusions hold
 (Arndt and Champin, Definition 5.29). A JRL rule is a statement of the
-program, not a triple of the data, so the premises and conclusions are
-patterns rather than graph terms that the data could also mention.
+program, not a triple of the data, so its premises and conclusions are
+patterns, not graph terms that the data could also mention.
 
 ### 5.5 Models
 
-Let the **base program** be the input quads, the `Fact` statements and the
-rules. The relational fragments have a **model**, a set of atoms `M`.
+A program's *model* is the world its facts and rules describe: the set of
+everything that holds. Let the **base program** be the input quads, the
+`Fact` statements and the rules. The model `M` is a set of atoms:
 
-- In the positive relational fragment of LS Section 7.3, `M` is the **least
-  Herbrand model**: the least interpretation that contains the input quads
-  and the facts and satisfies every rule sentence. It is the least fixpoint
-  of the immediate-consequence operator: start from the quads and facts and
-  add each eligible head instance of a rule whose premises hold, until
-  nothing changes
+- **Without negation**, in the positive fragment of LS Section 7.3, `M` is
+  the **least Herbrand model**: the smallest interpretation that contains
+  the input quads and the facts and satisfies every rule sentence. You can
+  compute it by starting from the quads and facts and adding each eligible
+  head of each rule whose premises hold, until nothing changes
   ([LS Section 7.3](https://eyereasoner.github.io/eyemind/LS-SPEC#73-positive-least-model)).
   This fragment is monotonic: more input quads never remove a conclusion.
-- With stratified relational negation, the rules are ranked by their dependencies,
-  which compare the compiled goals with the compiled heads
+- **With negation**, the rules are ranked by their dependencies, which
+  compare the compiled goals with the compiled heads
   ([LS Section 6.1](https://eyereasoner.github.io/eyemind/LS-SPEC#61-dependencies-and-stratification)).
   A triple pattern depends only on heads it can match, so patterns with
   different constant properties or classes are different relations. `M` is
-  the iterated least model: each rank's least model over the model of the
-  ranks below, with every negation decided by those lower
-  ranks. A program whose negations lie on a dependency cycle has the one
-  stable model of
+  then built rank by rank: each rank's least model over the model of the
+  ranks below, with every negation decided by those lower ranks. When the
+  negations lie on a dependency cycle, `M` is the one stable model of
   [LS Section 7.4](https://eyereasoner.github.io/eyemind/LS-SPEC#74-negation-and-collection)
-  when it is chain-stratified, and is otherwise an error.
-- A `RestrictedRule` makes a witness only when no known values satisfy its
-  heads, as the restricted chase does. `M` is then the lean result of LS
-  Section 7.4, which the order of rule applications can decide.
+  if the program is chain-stratified; otherwise the program is an error.
+- **With a `RestrictedRule`**, a witness is made only when no known values
+  satisfy the rule's heads, as in the restricted chase. `M` is then the
+  lean result of LS Section 7.4, which the order of rule applications can
+  decide.
 
-Collections wait for their dependencies and collect LS search solutions,
-including repeated derivations. `once`, rule inspection and tests of
-current bindings also depend on LS goal search. Their results follow
+Collections wait for what they depend on, and collect LS search solutions,
+including repeated derivations. `once`, rule inspection and tests of current
+bindings also depend on LS goal search. Their results follow
 [LS Sections 7.4–8](https://eyereasoner.github.io/eyemind/LS-SPEC#74-negation-and-collection).
-For example, adding a new candidate can replace an answer selected by
-`once`.
+For example, adding a new candidate can change the answer that `once`
+picks.
 
 Negation makes a program nonmonotonic: an added input quad can remove a
-conclusion that rested on its absence. RDF and its entailment regimes are
-monotonic and assume an open world; JRL reasons about the quads its model
-holds, as SPARQL queries the dataset it is given.
+conclusion that relied on its absence. RDF and its entailment regimes are
+monotonic and assume an open world. JRL instead reasons about the quads its
+model holds, just as SPARQL queries the dataset it is given.
 
 `M` can be infinite, for example when witnesses or arithmetic keep making
-new terms; evaluation then does not end within its bounds
+new terms. Evaluation then does not end within its bounds
 ([LS Section 8.3](https://eyereasoner.github.io/eyemind/LS-SPEC#83-resource-bounds)).
 When a `Contradiction`'s premises succeed, the run halts with the
-conclusion `'false'` as LS specifies.
+conclusion `'false'`, as LS specifies.
 
-For example, given the data `ex:alice ex:parent ex:bob` and
-`ex:bob ex:parent ex:carol`, the rules `parent(x, y) → ancestor(x, y)` and
-`ancestor(x, y) ∧ parent(y, z) → ancestor(x, z)` have the model of the two
-input quads and three `ancestor` quads, whatever the order of the rules, of
-the patterns within `if` and of the input triples.
+**Example.** Take the data `ex:alice ex:parent ex:bob` and
+`ex:bob ex:parent ex:carol`, and the rules `parent(x, y) → ancestor(x, y)`
+and `ancestor(x, y) ∧ parent(y, z) → ancestor(x, z)`. The model holds the
+two input quads and three `ancestor` quads. That does not depend on the
+order of the rules, of the patterns within `if`, or of the input triples.
 
-Graph terms add values to the model, never triples: given
-`ex:bob ex:says ⟨{_:s ex:likes ex:pizza}⟩`, the model holds that one quad,
-and no quad says that anyone likes pizza. A rule can still make a quoted
-claim hold by unquoting it ([Section 3.6](#36-graph-terms)): the model then
-holds a quad that some new node likes pizza.
+**Example with a graph term.** Graph terms add values to the model, never
+triples. Given `ex:bob ex:says ⟨{_:s ex:likes ex:pizza}⟩`, the model holds
+that one quad, and no quad says that anyone likes pizza. A rule can still
+make the quoted claim hold by unquoting it
+([Section 3.6](#36-graph-terms)). The model then holds a quad saying that
+some new node likes pizza.
 
 ### 5.6 Answers and conclusions
 
-A query's answers are reported but not added to the model, and a program
+A query's answers are reported, but not added to the model. A program
 without queries reports what its rules added.
 
-A relational `Query` with premises `P`, goals `G` and heads `H` has the **answers**
-`{ σ(h) | σ ∈ sol(P, G, M), h ∈ H, σ(h) eligible }`. Its triple heads
-introduce no witnesses, so a triple answer is ground; a logical answer can
-hold variables when LS search returns a nonground solution. Answers are not in `M`: rules and
-other queries never see them, and the answers of all queries form their
-union.
+**Answers.** A `Query` with premises `P`, goals `G` and heads `H` has the
+answers `{ σ(h) | σ ∈ sol(P, G, M), h ∈ H, σ(h) eligible }`.
 
-The **conclusions** of a program ([Section 8](#8-conclusions)) are the
-answers of its queries when it has one, and otherwise the atoms that
-forward rules add to `M`: neither the input quads and facts, nor the
-consequences that only backward rules reach. Both are sets. Written as RDF,
-the witnesses become blank nodes, and two results are the same when their
-datasets are isomorphic: blank node labels and the order in which a
-serialization writes the quads carry no meaning.
+- Its triple heads make no witnesses, so a triple answer has no variables.
+- A logical answer can hold variables, when LS search returns a solution
+  with variables in it.
+- Answers are not in `M`: rules and other queries never see them.
+- The answers of all queries together form one set.
 
-Conclusions are sets of terms. Isomorphic graph values formed by quotes
-have one canonical representation and count as one value.
+**Conclusions.** The conclusions of a program
+([Section 8](#8-conclusions)) are:
+
+- the answers of its queries, when it has a query;
+- otherwise, the atoms that forward rules add to `M`. That excludes the
+  input quads and facts, and what only backward rules reach.
+
+Both are sets. Written as RDF, the witnesses become blank nodes, and two
+results are the same when their datasets are isomorphic: blank node labels
+and the order in which the quads are written carry no meaning. Isomorphic
+graph terms written with `quote` have one canonical form and count as one
+value.
 
 ### 5.7 Relation to other languages
 
@@ -879,97 +1071,125 @@ This section is informative.
 | Negation | `not` of a pattern | `not` | `log:notIncludes` | `NOT EXISTS` |
 | Constraint | `Contradiction` | `contradiction` | rule with conclusion `false` | |
 
-A JRL graph term is a Notation3 formula written in JSON-LD, with the
-meaning the Notation3 Semantics gives formulas: closed, opaque, compared up
-to isomorphism. Three differences remain. A JRL graph term has no
-universal variables of its own. Matching compares graph terms as wholes,
-where Notation3's `log:includes` asks whether one formula includes another.
-And in Notation3 text a blank node label belongs to the innermost formula
-it is written in, so `_:x :knows :p . :p :says { _:x a :Genius }` has two
-blank nodes (Arndt and Champin, Section 4.4); in JRL, whose blank node
-identifiers are JSON-LD's, the same label there is one blank node of the
-outer graph term, and the inner one needs a label of its own.
+**Notation3.** A JRL graph term is a Notation3 formula written in JSON-LD.
+It has the meaning the Notation3 Semantics gives formulas: closed, opaque,
+and compared up to isomorphism. Three differences remain:
 
-A JRL named graph is a graph of the dataset, which patterns query by name,
-as in SPARQL. Arndt and Champin note that "for named graphs, there is so
-far no agreement about their semantics"; their graph terms are values, not
-graphs of a dataset. An RDF 1.2 triple term is
-a single triple, only in the object position, with blank nodes shared with
-the rest of the graph and a transparent meaning; a graph term holds a whole
-graph, in any position, with blank nodes of its own and an opaque meaning
-("A singleton N3 graph term is not the same as a triple term in RDF 1.2",
-Arndt and Champin, Section 7).
+- A JRL graph term has no universal variables of its own.
+- Matching compares graph terms as wholes, while Notation3's
+  `log:includes` asks whether one formula includes another.
+- In Notation3 text, a blank node label is scoped to the innermost formula
+  it is written in, so `_:x :knows :p . :p :says { _:x a :Genius }` has two
+  blank nodes (Arndt and Champin, Section 4.4). In JRL the scope is the
+  innermost graph term that holds *all* occurrences of the label
+  ([Section 3.2](#32-variables-and-blank-nodes)), so the same label there is
+  one blank node of the outer graph term; the inner one needs a label of its
+  own.
 
-A JRL witness depends on the rule's frontier, so a closure is the same set
-however often a rule matched. SPARQL RL states rules as a template over a
-`WHERE` pattern, as a JRL `Rule` does over `if` and `and`, and both rank
-negation after what it depends on.
+**Named graphs and triple terms.** A JRL named graph is a graph of the
+dataset, which patterns query by name, as in SPARQL. Arndt and Champin note
+that "for named graphs, there is so far no agreement about their
+semantics"; their graph terms are values, not graphs of a dataset. An RDF
+1.2 triple term is different again:
+
+| | RDF 1.2 triple term | JRL graph term |
+| --- | --- | --- |
+| Holds | a single triple | a whole graph |
+| Position | object only | any |
+| Blank nodes | shared with the rest of the graph | its own |
+| Meaning | transparent | opaque |
+
+As Arndt and Champin put it, "A singleton N3 graph term is not the same as
+a triple term in RDF 1.2" (Section 7).
+
+**SPARQL RL.** A JRL witness depends on the rule's frontier, so a closure is
+the same set however often a rule matched. SPARQL RL states rules as a
+template over a `WHERE` pattern, as a JRL `Rule` does over `if` and `and`,
+and both rank negation after what it depends on.
 
 ## 6. Compilation and Proofs
 
-eyemind turns a JRL program into a Logic Script program and uses LS
-evaluation and proof checking.
+eyemind turns a JRL program into a Logic Script program, and uses LS
+evaluation and proof checking. This section says how, for implementers.
 
-RDF input quads become `rdf(S, P, O, G)` facts. IRIs use `iri(Iri)`, input
-blank nodes use `bnode(Scope, Label)`, and absent graph labels use the atom
-`'default_graph'`. Canonical `xsd:integer` values use LS integers. Other
-typed and language-tagged literals use `literal/2`.
+**Data.** RDF input quads become `rdf(S, P, O, G)` facts:
 
-Rule files compile in input order after the companion facts. The statement
-list governs the order of clauses, `and` the order of goals, and
-[Section 5.1](#51-documents-and-their-datasets) the order within unordered
-graph fields. A triple
-pattern compiles to an `rdf/4` goal or head; `var:x` becomes the LS variable
-`V_x`, and a blank node a variable numbered within its statement, by kind: `B_1`,
-`B_2`, ... in a premise and `W_1`, `W_2`, ... as a witness. A `Rule` generates an `implies` clause per head, or one multi-head
-clause if it introduces witnesses. `RestrictedRule` generates `restricted`
-in the same way. `BackwardRule` generates `implied_by`.
-`Query` generates an `implied_by` clause per head for `result_rdf/4` or
-`jrl_result/1`. Final `query` statements report the projections from those
-predicates. A graph argument of a call compiles to a backward predicate
-`jrl_patternN` over its variables, so a collection rests on that call's
-table. Generated clauses check groundness, and the RDF position of a head
-variable that no premise triple binds in a position of the same kind. The
-compiler emits supporting clauses for the RDF functions the program uses.
+- IRIs become `iri(Iri)`;
+- input blank nodes become `bnode(Scope, Label)`;
+- the default graph becomes the atom `'default_graph'`;
+- canonical `xsd:integer` values become LS integers;
+- other typed and language-tagged literals become `literal/2`.
 
-A graph value compiles to the LS term `graph([rdf(S, P, O), ...])` in the
-canonical form of `rdf_canonical_graph/2`
+**Order.** Rule files compile in input order, after the companion facts.
+The statement list gives the order of the clauses, `and` the order of the
+goals, and [Section 5.1](#51-documents-and-their-datasets) the order within
+unordered graph fields.
+
+**Statements.**
+
+- A triple pattern compiles to an `rdf/4` goal or head.
+- `var:x` becomes the LS variable `V_x`.
+- A blank node becomes a variable numbered within its statement, by kind:
+  `B_1`, `B_2`, ... in a premise, and `W_1`, `W_2`, ... as a witness.
+- A `Rule` gives an `implies` clause per head, or one clause with several
+  heads if it makes witnesses. A `RestrictedRule` gives `restricted` in the
+  same way.
+- A `BackwardRule` gives `implied_by`.
+- A `Query` gives an `implied_by` clause per head, for `result_rdf/4` or
+  `jrl_result/1`. Final `query` statements report the answers from those
+  predicates.
+- A graph argument of a call compiles to a backward predicate
+  `jrl_patternN` over its variables, so a collection rests on that call's
+  table.
+- Generated clauses check groundness. They also check the RDF position of a
+  head variable that no premise triple binds in a position of the same
+  kind.
+- The compiler adds supporting clauses for the RDF functions the program
+  uses.
+
+**Graph terms.** A graph value compiles to the LS term
+`graph([rdf(S, P, O), ...])`, in the canonical form of
+`rdf_canonical_graph/2`
 ([LS Section 4.3](https://eyereasoner.github.io/eyemind/LS-SPEC#43-primitives)).
-Ground quotes are canonicalized at compilation. A head with variables
-canonicalizes the quote with their bindings before producing it. A variable
-fact that constructs a quote uses a backward clause to apply the caller's
-bindings. In a premise, the graph term in
-the triple pattern is a variable `G_1`, `G_2`, ..., followed by the goal
-`jrl_quoted(G, Pattern, Locals)`: `Pattern` holds the pattern's own
-blank nodes as the variables `Q_1`, `Q_2`, ... listed in `Locals`, and wraps
-statement variables as captures. The goal holds when `G` and
-`Pattern` have the same triples as sets, at every level of nesting, the
-variables of `Locals` take distinct `qbnode` constants, and captures take
-closed values. A captured nested graph takes its standalone canonical form.
-The compiler emits the clauses of `jrl_quoted` when the
-program uses it. An unquoting head compiles to a clause of its own,
-`implies([Premises, jrl_unquoted(G, U_s, U_p, U_o)], [rdf(U_s, U_p, U_o, Graph)])`:
-`jrl_unquoted` gives each eligible triple of the graph term `G`, with each
-of its own blank nodes `qbnode(L)` as `bnode('<JSON-LD Rules unquoted>', D)`,
-where `D` is the lowercase hexadecimal SHA-256 digest of the canonical text
-of `f(G, L)`.
+
+- Graph terms without variables are put in canonical form at compilation.
+- A head with variables puts the graph term in canonical form with their
+  values before producing it.
+- A fact with variables that builds a graph term uses a backward clause, to
+  apply the caller's bindings.
+- In a premise, the graph term in the triple pattern becomes a variable
+  `G_1`, `G_2`, ..., followed by the goal
+  `jrl_quoted(G, Pattern, Locals)`. `Pattern` holds the pattern's own blank
+  nodes as the variables `Q_1`, `Q_2`, ... listed in `Locals`, and wraps the
+  statement's variables as captures. The goal holds when `G` and `Pattern`
+  have the same triples as sets at every level of nesting, the variables of
+  `Locals` take distinct `qbnode` constants, and captures take closed
+  values. A captured nested graph takes its standalone canonical form. The
+  compiler adds the clauses of `jrl_quoted` when the program uses it.
+- An unquoting head compiles to a clause of its own,
+  `implies([Premises, jrl_unquoted(G, U_s, U_p, U_o)], [rdf(U_s, U_p, U_o, Graph)])`.
+  `jrl_unquoted` gives each eligible triple of the graph term `G`, with each
+  of its own blank nodes `qbnode(L)` as `bnode('<JSON-LD Rules unquoted>', D)`,
+  where `D` is the lowercase hexadecimal SHA-256 digest of the canonical
+  text of `f(G, L)`.
 
 The [JSON-LD Rules conformance suite](https://github.com/eyereasoner/eyemind/tree/main/jrl-conformance)
 tests these rules as black-box cases.
 
-Proofs cite clauses of the compiled LS program. The LS checker verifies
-them against that program, including the queries and the rule firings
-needed to establish the reported claims. The limits of the LS proof format
-apply. For example, a run can derive a witness using a guarded
-`RestrictedRule`. A proof request fails if it needs to certify that firing.
+**Proofs.** Proofs cite clauses of the compiled LS program. The LS checker
+verifies them against that program, including the queries and the rule
+firings needed for the reported claims. The limits of the LS proof format
+apply. For example, a run can derive a witness with a guarded
+`RestrictedRule`; a proof request fails if it needs to certify that firing.
 `--program` prints the compiled LS source, and `--check-proof` checks a
-proof using the original inputs or the associated compiled LS source.
+proof against the original inputs or the compiled LS source.
 [LS proof documents and checking](https://eyereasoner.github.io/eyemind/LS-SPEC#10-proof-documents)
 
 ## 7. Exporting a Program as JSON-LD Rules
 
-Each LS statement form has a JRL counterpart. The exporter works on
-compiled LS clauses, including clauses compiled from other languages.
+Every LS statement form has a JRL counterpart. The exporter works on
+compiled LS clauses, so it also exports programs written in the other input
+languages.
 
 | LS statement | JRL statement |
 | --- | --- |
@@ -981,47 +1201,65 @@ compiled LS clauses, including clauses compiled from other languages.
 | `contradiction(Goals)` | `Contradiction` |
 | `tabled(Name, Arity)` | `Tabled` |
 
-An LS term becomes the term form of [Section 3.5](#35-logical-terms): a
-variable a `var:` IRI, an atom a string, an integer a number or an
-`xsd:integer` value, a float a `Float` value, a list a `list` node, an IRI
-term `iri(I)` an `@id`, and any other compound a `call` node. A
-compiler's own relations, such as `result_rdf/4`, are renamed, and a
+An LS term becomes the term form of [Section 3.5](#35-logical-terms):
+
+| LS term | JRL term |
+| --- | --- |
+| a variable | a `var:` IRI |
+| an atom | a string |
+| an integer | a number or an `xsd:integer` value |
+| a float | a `Float` value |
+| a list | a `list` node |
+| an IRI term `iri(I)` | an `@id` |
+| any other compound | a `call` node |
+
+A compiler's own relations, such as `result_rdf/4`, are renamed, and a
 compiled query of `result_rdf/4` becomes a `Query` with an `rdf/4` head.
 
-`eyemind --program --to jrl` writes the supported clauses one statement
-per line. Each fact has its own statement, preserving source fact order.
-Ground facts that a JSON-LD graph writes exactly are graph patterns. Other
-quads and rule quad heads are calls to `rdf/4`. Graph terms are written as
-`call` nodes of their LS terms. JRL output represents the compiled
-clauses, so the source input's result format and proof clause numbers can
-differ.
+`eyemind --program --to jrl` writes the supported clauses one statement per
+line. Each fact has its own statement, in source order.
 
-The command reports an error for LS compound names reserved for JRL RDF
-functions, such as a user-defined `rdf_add/3`, and for re-export of an LS
+- Ground facts that a JSON-LD graph can write exactly become graph
+  patterns.
+- Other quads, and rule heads that are quads, become calls to `rdf/4`.
+- Graph terms are written as `call` nodes of their LS terms.
+
+The output stands for the compiled clauses, so its result format and proof
+clause numbers can differ from those of the source input.
+
+The command reports an error for an LS compound name reserved for JRL RDF
+functions, such as a user-defined `rdf_add/3`, and for re-exporting an LS
 program with a JRL logical-result query. Streamed RDF Messages and SPARQL
 Update requests are outside the exporter.
 
 ## 8. Conclusions
 
-A run reports its conclusions as RDF, by default JSON-LD, or as Logic
+A run reports its conclusions as RDF, by default as JSON-LD, or as Logic
 Script terms.
 
-If the program contains a query, the result consists of exactly its
-projected triples and logical answers. Otherwise, it consists of the facts
-added by rules. Both forms use set semantics. RDF serialization order has
-no effect on a conclusion. eyemind defaults to expanded JSON-LD. To carry
-a logical answer in an RDF format, it writes a blank node typed as
-`jrl:Answer` with one `jrl:term` value containing the canonical LS data term
-as a string. A graph term in an RDF format is written as a rule document
-writes it: a blank node whose `jrl:quote` is a named graph holding the
-graph term's triples, with the graph term's own blank nodes as blank nodes
-of that graph. `--to eyemind` writes the LS conclusions directly, and
-`--all` includes the given facts when writing RDF. An RDF format's own
-limits still apply, for example to triple terms in JSON-LD.
+- With a query, the result is exactly the query's answers: its triples and
+  logical answers.
+- Without a query, the result is the facts that rules added.
+
+Both are sets: the order in which RDF is written does not change a
+conclusion.
+
+- eyemind writes expanded JSON-LD by default.
+- A logical answer in an RDF format is a blank node of type `jrl:Answer`,
+  with one `jrl:term` value: the canonical LS data term, as a string.
+- A graph term in an RDF format is written as a rule document writes it: a
+  blank node whose `jrl:quote` is a named graph holding the graph term's
+  triples, with the graph term's own blank nodes as blank nodes of that
+  graph.
+- `--to eyemind` writes the LS conclusions directly.
+- `--all` adds the given facts when writing RDF.
+
+An RDF format's own limits still apply, for example to triple terms in
+JSON-LD.
 
 ## Appendix A. Examples
 
-The Socrates rule joins a person's `@type` with an `rdfs:subClassOf` link
+The Socrates rule joins a person's `@type` with an `rdfs:subClassOf` link,
 and derives that Socrates is mortal:
 
 ```json
@@ -1045,10 +1283,10 @@ and derives that Socrates is mortal:
 ```
 
 A graph term records what someone said, and a rule recognizes a claim by
-its shape. Bob says that someone likes both pizza and pasta; the rule's
+its shape. Bob says that someone likes both pizza and pasta. The rule's
 blank node matches Bob's, whatever its label, so Bob is a gourmet. A
-pattern that used `var:who` instead would not match, since a variable never
-takes a blank node of the graph term it matches.
+pattern with `var:who` in its place would not match, because a variable
+never takes a blank node of the graph term it matches.
 
 ```json
 {
@@ -1076,8 +1314,8 @@ takes a blank node of the graph term it matches.
 The example catalog holds fifty-three JSON-LD Rules programs, each with its
 output, checked proof and deck, and most with JSON-LD data. Most are ported
 from examples in the other input languages, and together they show the
-kinds of rule pattern of this specification. Five of them can be compared directly with the
-examples they port.
+kinds of rule pattern of this specification. Five of them can be compared
+directly with the examples they port.
 [Examples](https://eyereasoner.github.io/eyemind/examples/)
 
 | JRL | Original | Comparison |
@@ -1098,35 +1336,41 @@ Notation3. He sketched rules as a graph of premises beside a graph of
 conclusions, written with `@container: @graph`
 ([public-n3-dev, March 2019](https://lists.w3.org/Archives/Public/public-n3-dev/2019Mar/0002.html);
 [September 2020](https://lists.w3.org/Archives/Public/public-n3-dev/2020Sep/0001.html)).
-JRL follows that design: a pattern reuses the data's own context, nesting,
+JRL follows that design. A pattern reuses the data's own context, nesting,
 `@type`, `@reverse` and `@list`, and so reads like the data it matches.
 
 **Variables are IRIs.** Those sketches wrote variables as `?x`. A standard
 JSON-LD processor resolves `"?x"` against the document base, and drops it
-as a key, so the variable would be lost. A `var:` compact IRI survives every
-JSON-LD algorithm in every position, keys and `@type` included. Blank nodes
-keep their RDF meaning: existential in a premise, new in a head.
+as a key, so the variable would be lost. A `var:` compact IRI survives
+every JSON-LD algorithm in every position, keys and `@type` included. Blank
+nodes keep their RDF meaning: "something" in a premise, a new node in a
+head.
 
 **Order where it matters.** A graph is a set, which suits a basic graph
 pattern. Negation, collection, arithmetic and recursion need an order, so
-they live in the `and` list, beside graph goals that join at a chosen point.
+they live in the `and` list, beside graph goals that join at a chosen
+point.
 
-**Rules are a program, not a graph of `log:implies`.** A `Program` names its
-statements in a list, so a document that holds both rules and data keeps
-them apart. Ordinary `.jsonld` input stays data even when it mentions this
-vocabulary, and a rule document is never mistaken for facts.
+**Rules are a program, not a graph of `log:implies`.** A `Program` lists its
+statements, so a document that holds both rules and data keeps them apart.
+Ordinary `.jsonld` input stays data even when it mentions this vocabulary,
+and a rule document is never mistaken for facts.
 
 **Graph terms are quoted.** A graph term needs a syntax of its own, since a
 `graph` node already names a graph of the dataset, whose triples hold. The
 `quote` container reuses the same JSON-LD graph syntax for a value that only
 describes triples. Its meaning is Notation3's, as Arndt and Champin give it:
-closed, so that a premise can be shown to hold; opaque, so that what someone
-said does not change when two names turn out to mean one thing; and
-compared up to isomorphism, so that the labels of blank nodes never matter.
 
-**Export uses logical terms.** Each LS statement form has a JRL counterpart,
-and a call to `rdf/4` reaches the quads a JSON-LD graph cannot write.
-[Section 7](#7-exporting-a-program-as-json-ld-rules) describes the exporter.
+- closed, so that a premise can be shown to hold;
+- opaque, so that what someone said does not change when two names turn out
+  to mean one thing;
+- compared up to isomorphism, so that the labels of blank nodes never
+  matter.
+
+**Export uses logical terms.** Each LS statement form has a JRL
+counterpart, and a call to `rdf/4` reaches the quads a JSON-LD graph cannot
+write. [Section 7](#7-exporting-a-program-as-json-ld-rules) describes the
+exporter.
 
 **The extension.** `.jrl` states a document's role, as `.rq` does for a
 SPARQL query and `.srl` for SPARQL RL. The content stays plain JSON-LD:
@@ -1139,20 +1383,29 @@ This appendix is informative.
 | Term | Meaning |
 | --- | --- |
 | Blank node | A node without a name. In data it is some particular thing; in a premise it matches anything; in a forward rule's conclusion it makes a new node ([Section 3.2](#32-variables-and-blank-nodes)). |
-| Closed | A graph term is closed when every blank node in it belongs to a graph term in it, so it has no loose ends ([Section 3.6](#36-graph-terms)). |
+| Closed | A graph term is closed when every blank node in it is scoped to it or to a graph term inside it, so it has no loose ends ([Section 3.6](#36-graph-terms)). |
 | Conclusion | What a run reports: the answers of its queries, or else the facts its rules added ([Section 8](#8-conclusions)). |
 | Dataset | The default graph and any named graphs of the data, as RDF defines it. |
+| Eligible | A triple head is eligible when its terms can form a triple: for example, its predicate is an IRI ([Section 4.1](#41-rules-and-queries)). |
+| Fact | A statement that something holds, with no conditions ([Section 2.2](#22-programs-and-statements)). |
+| Forward rule | A `Rule` or `RestrictedRule`: it adds its conclusions whenever its premises hold. A backward rule only answers when asked. |
+| Frontier | The values a rule's match gives the variables of its heads; firings with the same frontier share their witnesses ([Section 5.4](#54-statements-as-sentences)). |
 | Graph term | A graph used as a value, written with `quote`. Its triples are quoted, not asserted ([Section 3.6](#36-graph-terms)). |
+| Ground | Without variables. |
+| Head | One conclusion in `then`: a triple pattern, a logical head or an unquoting head ([Section 3.2](#32-variables-and-blank-nodes)). |
 | IRI | A global name for a thing, such as `http://example.org/bob`, often abbreviated as `ex:bob`. |
 | Isomorphic | Two graph terms are isomorphic when renaming the blank nodes of one, one to one, turns it into the other ([Section 5.2](#52-terms-and-interpretations)). |
 | Literal | A value such as a string, a number or a date. |
+| Logic Script (LS) | The rule language that eyemind compiles JRL to, and whose proofs it checks. |
 | Model | The smallest world in which the program's facts and rules hold ([Section 5.5](#55-models)). |
 | Named graph | A graph of the dataset under its own name; its triples hold ([Section 3.3](#33-named-graphs)). |
 | Pattern | Triples with variables, which match data ([Section 3.1](#31-graph-patterns)). |
 | Premise | A condition of a rule: the triples of `if` and the goals of `and`. |
 | Quad | A triple together with the graph it is in. |
+| Scope | The part of a document in which the name of a variable or blank node means one and the same thing: a statement, a graph term, a graph argument of a call or an input ([Section 3.2](#32-variables-and-blank-nodes)). |
 | Solution | Values for a rule's variables that make all its premises hold ([Section 5.3](#53-solutions)). |
-| Triple | One statement: a subject, a predicate and an object, such as `ex:bob ex:likes ex:pizza`. |
+| Statement | One item of a program: a fact, rule, query, constraint or table declaration ([Section 2.2](#22-programs-and-statements)). |
+| Triple | One statement of data: a subject, a predicate and an object, such as `ex:bob ex:likes ex:pizza`. |
 | Unquoting | Making the triples of a graph term hold, with `unquote` ([Section 3.6](#36-graph-terms)). |
 | Variable | A `var:` name in a statement, standing for any value ([Section 3.2](#32-variables-and-blank-nodes)). |
 | Witness | The new node a forward rule makes for a blank node or an unbound variable of its conclusion ([Section 5.4](#54-statements-as-sentences)). |
