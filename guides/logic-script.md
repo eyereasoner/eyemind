@@ -178,6 +178,19 @@ rule with a negation can make one of its negated goals true without also
 satisfying a `contradiction`. Its rules then run in ranks, the Datalog rules
 first, and a rule fires only while no lower-ranked rule has a firing left
 ([LS-SPEC §6.4](https://eyereasoner.github.io/eyemind/LS-SPEC#64-chain-stratification)).
+
+**Goals that wait.** A goal that cannot run yet waits instead of stopping the
+run: arithmetic or a comparison with an unbound input, `not(G)` with an
+unbound variable, or a variable called as a goal. Its body sets it aside,
+goes on, and runs it as soon as a later goal binds what it needs, so
+`implied_by(total(T), [is(T, add(P, 1)), price(P)])` works as written.
+`when_ground([X], G)` asks the same of any goal: `G` waits until `X` is
+ground, or until nothing else in its body is left. A goal that still waits
+when its body ends raises its error. A body in which no goal waits runs in
+written order, so waiting changes only programs that would otherwise stop
+with an error, and a proof lists each body's goals in written order
+([LS-SPEC §8.1](https://eyereasoner.github.io/eyemind/LS-SPEC#81-goal-search)).
+
 `--max-depth`, `--max-iterations` and `--max-inferences` bound a run, and
 exceeding one is an error, never a partial answer.
 [LS-SPEC §8](https://eyereasoner.github.io/eyemind/LS-SPEC#8-evaluation-and-conclusions)
@@ -198,7 +211,8 @@ nothing more can be derived:
   with no such ranking, such as `implies(not(q), p)` with `implies(p, q)`, is
   rejected.
 - **Negate only what is bound.** The variables of `not(G)` must be bound when
-  it runs; write `not(q(X, _))` for "no value at all".
+  it runs, so it waits until a later goal binds them; write `not(q(X, _))`
+  for "no value at all".
 - **Check the search, not just its result.** A proof ends with its
   certificate: `called(Call, Answers)` lists each call's answers and
   `derived(Pattern, Facts)` each consulted relation. The checker expands each
@@ -226,7 +240,7 @@ which is what makes a certificate meaningful. Undefined predicates fail.
 | `operators do not apply to terms` | Write `add(X, 1)` or `gt(X, 1)` instead of `X + 1` or `X > 1`, and `[g1, g2]` for a conjunction. |
 | `true is not a term` | JavaScript decided `1 < 2` itself; write `lt(1, 2)`. |
 | `fcat(...) on its own states nothing` | Wrap it in `fact(...)` or fix the spelling. |
-| `negation requires a goal whose variables are bound` | Bind the variables before `not(...)`, or use `_`. |
+| `negation requires a goal whose variables are bound` | No goal of its body binds the variable it names: bind it, or use `_`. |
 | `unstratified negation or collection dependency` | A negation or collection depends on its own conclusion; see [why negation and collection are safe](#why-negation-and-collection-are-safe). |
 | `exceeded max_depth` or another bound | A left-recursive backward rule can exhaust the depth bound. Use a forward rule, `tabled(Name, Arity)` in LS, `--tabling` for LE, or `:- table name/arity.` in Prolog. An otherwise finite run may need a higher bound. |
 | `the called variable p must be bound` | In goal text a bare name is a variable; write `p()` or `'p'`. |

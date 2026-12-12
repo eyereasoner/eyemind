@@ -36,7 +36,7 @@
   },
   {
     "file": "08-evaluation-and-conclusions.js",
-    "spec": "LS-SPEC.2.3, LS-SPEC.4.2, LS-SPEC.6.1, LS-SPEC.6.2, LS-SPEC.7.5, LS-SPEC.8.1, LS-SPEC.8.2, LS-SPEC.8.3, LS-SPEC.8.4, LS-SPEC.8.5, LS-SPEC.8.6, LS-SPEC.8.7, LS-SPEC.9.2, LS-SPEC.9.3, LS-SPEC.9.4, LS-SPEC.10.1, LS-SPEC.10.2, LS-SPEC.10.3, LS-SPEC.11.1, LS-SPEC.11.3, LS-SPEC.11.4, LS-SPEC.12, README.command-line, README.unused-clauses",
+    "spec": "LS-SPEC.2.3, LS-SPEC.4.1, LS-SPEC.4.2, LS-SPEC.5.1, LS-SPEC.6.1, LS-SPEC.6.2, LS-SPEC.7.5, LS-SPEC.8.1, LS-SPEC.8.2, LS-SPEC.8.3, LS-SPEC.8.4, LS-SPEC.8.5, LS-SPEC.8.6, LS-SPEC.8.7, LS-SPEC.9.2, LS-SPEC.9.3, LS-SPEC.9.4, LS-SPEC.10.1, LS-SPEC.10.2, LS-SPEC.10.3, LS-SPEC.11.1, LS-SPEC.11.3, LS-SPEC.11.4, LS-SPEC.12, README.command-line, README.unused-clauses",
     "topic": "Goal search, forward evaluation and witnesses, resource bounds, external goals, contradictions, reported conclusions and proof generation"
   },
   {

@@ -18,7 +18,7 @@
 // depend on themselves through it. Expansion then shows only that the tables
 // are closed; that each answer is derived without resting on itself, its
 // replay shows (fidelity.js).
-import { PRIMITIVE_KEYS, primitive } from './builtins.js';
+import { PRIMITIVE_KEYS, isWhenGround, primitive, waits } from './builtins.js';
 import { freshClause, sameVariant, text, variant } from './common.js';
 import { INSPECTION_KEYS } from './inspection.js';
 import { bucketEntries, positionIndexes } from './program.js';
@@ -309,12 +309,15 @@ export class Settler {
     const goalKey = key(goal);
     const mark = env.mark();
     if (goalKey === 'and/2') {
-      for (const _ of this.solve(goal.args[0], env, reliance)) yield* this.solve(goal.args[1], env, reliance); // eslint-disable-line no-unused-vars
+      yield* this.solveAll(flattenConjunction(goal), 0, env, reliance);
     } else if (goalKey === 'or/2') {
       yield* this.solve(goal.args[0], env, reliance);
       yield* this.solve(goal.args[1], env, reliance);
     } else if (goalKey === 'call/1') {
       yield* this.solve(goal.args[0], env, reliance);
+    } else if (goalKey === 'when_ground/2') {
+      // Its body decided when it runs (solveAll).
+      yield* this.solve(goal.args[1], env, reliance);
     } else if (goalKey === 'once/1' || goalKey === 'not/1') {
       const once = goalKey === 'once/1';
       if (!once && !isGroundButAnonymous(goal.args[0], env)) {
@@ -458,12 +461,30 @@ export class Settler {
     env.undo(mark);
   }
 
-  * solveAll(goals, index, env, reliance) {
-    if (index === goals.length) {
-      yield;
-      return;
+  // The goals of a body from index on, in the order of goal search (LS-SPEC
+  // Section 8.1): a goal that waits is set aside, and before each next goal
+  // the goals set aside are tried again in written order. When no written
+  // goal is left, a when_ground set aside runs even while it waits, and any
+  // other goal set aside raises its error.
+  * solveAll(goals, index, env, reliance, waiting = []) {
+    let position = waiting.find((p) => !waits(goals[p], env));
+    if (position === undefined) {
+      if (index < goals.length) {
+        if (waits(goals[index], env)) {
+          yield* this.solveAll(goals, index + 1, env, reliance, [...waiting, index]);
+          return;
+        }
+        for (const _ of this.solve(goals[index], env, reliance)) yield* this.solveAll(goals, index + 1, env, reliance, waiting); // eslint-disable-line no-unused-vars
+        return;
+      }
+      if (!waiting.length) {
+        yield;
+        return;
+      }
+      position = waiting.find((p) => isWhenGround(goals[p], env)) ?? waiting[0];
     }
-    for (const _ of this.solve(goals[index], env, reliance)) yield* this.solveAll(goals, index + 1, env, reliance); // eslint-disable-line no-unused-vars
+    const rest = waiting.filter((p) => p !== position);
+    for (const _ of this.solve(goals[position], env, reliance)) yield* this.solveAll(goals, index, env, reliance, rest); // eslint-disable-line no-unused-vars
   }
 
   listing(goalKey) {

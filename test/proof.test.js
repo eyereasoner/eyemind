@@ -138,7 +138,7 @@ export const tests = {
   },
 
   'a search with an unbound named negation or a name-dependent comparison is not established'() {
-    const negation = program("fact(s('a'))\nimplied_by(q(X), [not(s(X)), unify(X, 'b')])\nquery(q(X))");
+    const negation = program("fact(s('a'))\nimplied_by(q(Y), [not(s(X)), unify(Y, 'b')])\nquery(q(X))");
     invalid("q('b')\ncalled(q(A), [q('b')])\n", /negation has an unbound named variable/, negation);
     const comparison = program('implied_by(o(R), compare(R, X, Y))\nquery(o(R))');
     invalid("o('<')\ncalled(o(A), [o('<')])\n", /cannot establish/, comparison);
@@ -220,6 +220,22 @@ export const tests = {
     invalid(document.replaceAll("free('a')", "free('b')"), null, source);
     invalid(document.replaceAll("all(['a', 'b'])", "all(['b', 'a'])"), null, source);
     invalid(document.replace("called(p(B), [p('a'), p('b')])", "called(p(B), [p('b'), p('a')])"), /answers p\('a'\) where its table lists p\('b'\)/, source);
+  },
+
+  'a body whose goals wait replays in the order of goal search, its uses in written order'() {
+    const source = program([
+      "fact(price('tea', 3), price('cake', 4), cheap('cake'))",
+      'implies([is(T, add(P, 1)), not(cheap(I)), price(I, P)], total(I, T))',
+      "implies([when_ground([Q], unify(Flag, 'late')), total(I, Q)], seen(I, Flag))",
+    ].join('\n'));
+    const document = proof(source);
+    assert.ok(checkProof(source, document).valid, document);
+    assert.match(document, /\[is\(4, add\(3, 1\)\), not\(cheap\('tea'\)\), price\('tea', 3\)\]/);
+    // The uses in the order the search solved them are not the body.
+    invalid(document.replace("[is(4, add(3, 1)), not(cheap('tea')), price('tea', 3)]", "[price('tea', 3), is(4, add(3, 1)), not(cheap('tea'))]"), null, source);
+    // The negation, run once price/2 binds I, excludes the cheap cake.
+    invalid(document.replaceAll("'tea'", "'cake'").replaceAll('3', '4').replaceAll('total(\'cake\', 4)', "total('cake', 5)"), null, source);
+    invalid(document.replaceAll("'late'", "'early'").replace("unify('early', 'early')", "unify('early', 'late')"), null, source);
   },
 
   'a first answer or collection whose order rests on derived facts cannot be certified'() {

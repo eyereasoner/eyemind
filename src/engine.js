@@ -1,5 +1,5 @@
 // Backward resolution, forward fixpoints and proof recording.
-import { PRIMITIVE_KEYS, STATE_TESTS, primitive } from './builtins.js';
+import { PRIMITIVE_KEYS, STATE_TESTS, isWhenGround, primitive } from './builtins.js';
 import { Reliance, Settler, Unsettled, markUsed } from './closure.js';
 import { freshClause, matchHead, renaming, text, variant } from './common.js';
 import { goalTerm, subgoals } from './goals.js';
@@ -10,7 +10,7 @@ import { CONTROL_KEYS, Program } from './program.js';
 import {
   Env, EyemindError, Struct, Var, compareTerms, compareText, conjunction, copyResolved, deref, flattenConjunction, freshTerm,
   identity, indexKey, isAnonymous, isCallable, isGround, isGroundButAnonymous, isTerm, key, keyArity, listFromItems,
-  match, sortCollected, TermIds, unify, variables,
+  match, properListItems, sortCollected, TermIds, unify, variables,
 } from './terms.js';
 import { Lettering, SourceNaming, write } from './writer.js';
 
@@ -19,6 +19,13 @@ const CONTROL = 'control';
 const ABSENT = 'absent';
 const COLLECTED = 'collected';
 const TABLED = 'tabled';
+
+// A goal that waits (LS-SPEC Section 8.1) starts nothing: its body sets it
+// aside. A frame at PICK chooses its next goal, set aside or written, and a
+// search started to probe one goal reports WAITING when that goal waits.
+const WAIT = Symbol('wait');
+const WAITING = Symbol('waiting');
+const PICK = -1;
 
 // Programs compiled from RDF, N3 and SPARQL 1.2 RL run longer than eyemind's
 // defaults allow.
@@ -64,15 +71,24 @@ class Pending {
   }
 }
 
-// One body being worked through. Frames never change once made.
+// One body being worked through. Frames never change once made. Until a goal
+// of the body waits, index is the goal being solved and the goals before it
+// are done. After one waits, delay holds where the body stands, index is the
+// goal being solved, or PICK when the next one is to be chosen:
+//   next      the next written goal not yet started
+//   waiting   the goals set aside, in written order
+//   first     the first goal set aside, before which every goal is done
+//   base      how many proof nodes those goals before it recorded
+//   counts    how many each goal from first on recorded, once done
 class Frame {
-  constructor(goals, index, nodes, parent, pending, depth) {
+  constructor(goals, index, nodes, parent, pending, depth, delay = null) {
     this.goals = goals;
     this.index = index;
     this.nodes = nodes;
     this.parent = parent;
     this.pending = pending;
     this.depth = depth;
+    this.delay = delay;
   }
 }
 
@@ -351,16 +367,76 @@ export class Solver {
   // Proof nodes are recorded only when a proof is asked for. Without one,
   // frames share an empty array and a finished body has nothing to hand back.
   advance(frame, node) {
+    if (frame.delay !== null) return this.done(frame, this.recording ? [node] : NO_NODES);
     return new Frame(frame.goals, frame.index + 1,
       this.recording ? [...frame.nodes, node] : NO_NODES,
       frame.parent, frame.pending, frame.depth);
+  }
+
+  // A goal of a body with goals set aside is done: its proof nodes take the
+  // place of the goal as written, and the body's next goal is chosen.
+  done(frame, added) {
+    const delay = frame.delay;
+    if (!this.recording) return new Frame(frame.goals, PICK, NO_NODES, frame.parent, frame.pending, frame.depth, delay);
+    let at = delay.base;
+    for (let position = delay.first; position < frame.index; position++) at += delay.counts[position - delay.first] ?? 0;
+    const counts = delay.counts.slice();
+    counts[frame.index - delay.first] = added.length;
+    return new Frame(frame.goals, PICK, [...frame.nodes.slice(0, at), ...added, ...frame.nodes.slice(at)],
+      frame.parent, frame.pending, frame.depth, { ...delay, counts });
+  }
+
+  // The goal at frame.index waits: set it aside and choose the next goal.
+  setAside(frame) {
+    const delay = frame.delay ?? { next: frame.index + 1, waiting: [], first: frame.index, base: frame.nodes.length, counts: [] };
+    return new Frame(frame.goals, PICK, frame.nodes, frame.parent, frame.pending, frame.depth,
+      { ...delay, waiting: [...delay.waiting, frame.index] });
+  }
+
+  // The next goal of a body with goals set aside: the first set aside that no
+  // longer waits, in written order, else the next written goal, else, when
+  // none is left, the first when_ground set aside, which runs even while it
+  // waits. Any other goal still set aside then raises its error. Returns the
+  // frame to continue from, or null when the goal chosen has no solution.
+  pick(frame, env, choices) {
+    const { goals, delay } = frame;
+    const at = (position, waiting) => new Frame(goals, position, frame.nodes, frame.parent, frame.pending, frame.depth,
+      { ...delay, waiting });
+    for (const position of delay.waiting) {
+      const next = this.attempt(at(position, delay.waiting.filter((p) => p !== position)), env, choices, false);
+      if (next !== WAIT) return next;
+    }
+    if (delay.next < goals.length) {
+      return new Frame(goals, delay.next, frame.nodes, frame.parent, frame.pending, frame.depth, { ...delay, next: delay.next + 1 });
+    }
+    if (!delay.waiting.length) return new Frame(goals, goals.length, frame.nodes, frame.parent, frame.pending, frame.depth, delay);
+    const forced = delay.waiting.find((p) => isWhenGround(goals[p], env)) ?? delay.waiting[0];
+    return this.attempt(at(forced, delay.waiting.filter((p) => p !== forced)), env, choices, true);
+  }
+
+  // Start the goal at frame.index: the frame to continue from, null when it
+  // has no solution, or WAIT when it waits; with force, it runs or raises
+  // its error instead of waiting.
+  attempt(frame, env, choices, force) {
+    if (frame.depth > this.maxDepth) throw new EyemindError('backward reasoning exceeded max_depth');
+    this.stats.inferences++;
+    if (this.stats.inferences > this.maxInferences) throw new EyemindError('reasoning exceeded max_inferences');
+    const goal = deref(frame.goals[frame.index], env);
+    // A renamed-apart variable is named by what its clause or goal wrote.
+    if (goal instanceof Var) {
+      if (!force) return WAIT;
+      throw new EyemindError(`the called variable ${goal.name.split('#')[0]} must be bound`);
+    }
+    if (!isCallable(goal)) throw new EyemindError(`expected a callable goal, got ${text(goal)}`);
+    return this.step(goal, frame, env, choices, force);
   }
 
   childFrame(parent, goals, pending, depth) {
     // A last goal can return straight to its caller when there is no proof
     // step or control cut to finish. Choice points still retain their own
     // frames, so alternatives backtrack normally.
-    if (!this.recording && (pending === QUIET || pending === SPLICE) && parent.index + 1 === parent.goals.length) {
+    if (!this.recording && (pending === QUIET || pending === SPLICE) && parent.delay === null &&
+        parent.index + 1 === parent.goals.length) {
       return new Frame(goals, 0, NO_NODES, parent.parent, parent.pending, depth);
     }
     return new Frame(goals, 0, this.recording ? [] : NO_NODES, parent, pending, depth);
@@ -377,16 +453,18 @@ export class Solver {
   closeFrame(frame) {
     const parent = frame.parent;
     if (!this.recording) {
+      if (parent.delay !== null) return this.done(parent, NO_NODES);
       return new Frame(parent.goals, parent.index + 1, NO_NODES, parent.parent, parent.pending, parent.depth);
     }
-    let nodes;
+    let added;
     if (frame.pending === SPLICE) {
-      nodes = [...parent.nodes, ...frame.nodes];
+      added = frame.nodes;
     } else {
       const pending = frame.pending;
-      nodes = [...parent.nodes, new Node(pending.goal, pending.by, pending.bindings, [...pending.prefix, ...frame.nodes])];
+      added = [new Node(pending.goal, pending.by, pending.bindings, [...pending.prefix, ...frame.nodes])];
     }
-    return new Frame(parent.goals, parent.index + 1, nodes, parent.parent, parent.pending, parent.depth);
+    if (parent.delay !== null) return this.done(parent, added);
+    return new Frame(parent.goals, parent.index + 1, [...parent.nodes, ...added], parent.parent, parent.pending, parent.depth);
   }
 
   // Backward search as an explicit machine rather than nested generators. A
@@ -396,12 +474,14 @@ export class Solver {
   // through the whole search and restored by the trail, so an answer's
   // bindings are only valid until the next one is requested: every consumer
   // copies what it needs first.
-  *solve(goals, env = new Env(), depth = 0) {
+  //
+  // With probe, the search of a body of one goal reports WAITING and stops
+  // when that goal waits, instead of running or raising its error.
+  *solve(goals, env = new Env(), depth = 0, probe = false) {
     let frame = new Frame(goals, 0, this.recording ? [] : NO_NODES, null, null, depth);
     const choices = [];
     const entry = env.mark();
     let failed = false;
-    const stats = this.stats;
     try {
       while (true) {
         if (failed) {
@@ -417,6 +497,12 @@ export class Solver {
           failed = false;
           continue;
         }
+        if (frame.index === PICK) {
+          const next = this.pick(frame, env, choices);
+          if (next === null) failed = true;
+          else frame = next;
+          continue;
+        }
         if (frame.index >= frame.goals.length) {
           if (frame.parent === null) {
             yield [env, frame.nodes];
@@ -430,14 +516,15 @@ export class Solver {
           frame = this.closeFrame(frame);
           continue;
         }
-        if (frame.depth > this.maxDepth) throw new EyemindError('backward reasoning exceeded max_depth');
-        stats.inferences++;
-        if (stats.inferences > this.maxInferences) throw new EyemindError('reasoning exceeded max_inferences');
-        const goal = deref(frame.goals[frame.index], env);
-        // A renamed-apart variable is named by what its clause or goal wrote.
-        if (goal instanceof Var) throw new EyemindError(`the called variable ${goal.name.split('#')[0]} must be bound`);
-        if (!isCallable(goal)) throw new EyemindError(`expected a callable goal, got ${text(goal)}`);
-        const next = this.step(goal, frame, env, choices);
+        const next = this.attempt(frame, env, choices, false);
+        if (next === WAIT) {
+          if (probe && frame.parent === null && frame.delay === null) {
+            yield WAITING;
+            return;
+          }
+          frame = this.setAside(frame);
+          continue;
+        }
         if (next === null) {
           failed = true;
           continue;
@@ -449,8 +536,9 @@ export class Solver {
     }
   }
 
-  // Start one goal: the frame to continue from, or null when it has no solution.
-  step(goal, frame, env, choices) {
+  // Start one goal: the frame to continue from, null when it has no solution,
+  // or WAIT when it waits and force is not given (LS-SPEC Section 8.1).
+  step(goal, frame, env, choices, force = false) {
     const recording = this.recording;
     const goalKey = key(goal);
     const windowed = this.window !== null && frame.goals === this.windowGoals;
@@ -459,7 +547,10 @@ export class Solver {
     if (goalKey === 'not/1') {
       // Negation is a test, not a way to bind its variables; its anonymous
       // variables stand for any value.
-      if (!isGroundButAnonymous(goal.args[0], env)) throw unboundNegation(goal, env);
+      if (!isGroundButAnonymous(goal.args[0], env)) {
+        if (!force) return WAIT;
+        throw unboundNegation(goal, env);
+      }
       const mark = env.mark();
       const iterator = this.solve([goal.args[0]], env, frame.depth + 1);
       const base = this.base;
@@ -515,8 +606,27 @@ export class Solver {
     } else if (goalKey === 'call/1' || goalKey === 'once/1') {
       const cut = goalKey === 'once/1' ? choices.length : null;
       return this.childFrame(frame, [goal.args[0]], this.controlPending(goal, cut), frame.depth + 1);
+    } else if (goalKey === 'when_ground/2') {
+      const terms = properListItems(goal.args[0], env);
+      if (terms === null) throw new EyemindError(`when_ground/2 needs a proper list of terms, got ${text(copyResolved(goal.args[0], env))}`);
+      if (!force && !terms.some((term) => isGround(term, env))) return WAIT;
+      return this.childFrame(frame, [goal.args[1]], this.controlPending(goal, null), frame.depth + 1);
     } else if (PRIMITIVE_KEYS.has(goalKey)) {
-      point = new Point('primitive', frame, env.mark(), goal, { iterator: primitive(goal, env) });
+      // A primitive that would raise an error while it has an unbound
+      // variable waits; once it has none, or forced, it raises the error.
+      point = new Point('primitive', frame, env.mark(), goal);
+      let next;
+      try {
+        point.iterator = primitive(goal, env);
+        next = this.retry(point, env);
+      } catch (error) {
+        if (force || !(error instanceof EyemindError)) throw error;
+        env.undo(point.mark);
+        if (isGround(goal, env)) throw error;
+        return WAIT;
+      }
+      if (next !== null) choices.push(point);
+      return next;
     } else if (this.program.tabled.has(goalKey) && !this.expanding(goal)) {
       point = new Point('resolve', frame, env.mark(), goal, { facts: this.table(goal, env, frame.depth).nodes });
     } else if (windowed && this.window[frame.index] !== null) {
@@ -911,8 +1021,7 @@ export class Solver {
       if (!isCallable(item)) return false;
       const goalKey = key(item);
       if (CONTROL_KEYS.has(goalKey)) {
-        if (goalKey === 'findall/3' || goalKey === 'findall_sorted/3') pending.push(item.args[1]);
-        else for (const arg of item.args) pending.push(arg);
+        for (const inner of subgoals(item)) pending.push(inner);
         continue;
       }
       if (PRIMITIVE_KEYS.has(goalKey)) continue;
@@ -1076,13 +1185,44 @@ export class Solver {
         if ((this.window[delta][1] - this.window[delta][0]) * 4 <= older) sequence = [delta, ...[...goals.keys()].filter((position) => position !== delta)];
       }
     }
-    const at = (level) => sequence === null ? level : sequence[level];
+    const at = (index) => sequence === null ? index : sequence[index];
     const stats = this.stats;
     const levels = new Array(count);
     // When recording, the evidence of each goal by its written position: a
     // derived fact's node, a source fact's citation, or another goal's nodes.
     const evidence = this.recording ? new Array(count) : null;
     const entry = env.mark();
+    // Which goal each level solves, and where the body then stands for the
+    // next level: the next goal of the sequence and the goals set aside,
+    // which wait (LS-SPEC Section 8.1). A goal that is no fact lookup is
+    // started on its own; a probe reports when it waits.
+    const beginning = { next: 0, waiting: NO_NODES };
+    const started = (position, force = false) => {
+      const solutions = this.solve([goals[position]], env, 0, !force);
+      const first = solutions.next();
+      if (!first.done && first.value === WAITING) {
+        solutions.return();
+        return null;
+      }
+      return { position, solutions, pending: first, chosen: 0 };
+    };
+    const choose = (from) => {
+      for (const position of from.waiting) {
+        const state = started(position);
+        if (state !== null) return { ...state, then: { next: from.next, waiting: from.waiting.filter((p) => p !== position) } };
+      }
+      let next = from.next;
+      let waiting = from.waiting;
+      while (next < count) {
+        const position = at(next++);
+        if (keys[position] !== null) return { position, then: { next, waiting } };
+        const state = started(position);
+        if (state !== null) return { ...state, then: { next, waiting } };
+        waiting = [...waiting, position];
+      }
+      const forced = waiting.find((p) => isWhenGround(goals[p], env)) ?? waiting[0];
+      return { ...started(forced, true), then: { next, waiting: waiting.filter((p) => p !== forced) } };
+    };
     let level = 0;
     let entering = true;
     try {
@@ -1093,12 +1233,15 @@ export class Solver {
           entering = false;
           continue;
         }
-        const position = at(level);
+        let chosen = null;
+        if (entering) chosen = choose(level === 0 ? beginning : levels[level - 1].then);
+        const position = entering ? chosen.position : levels[level].position;
         const goal = goals[position];
         if (keys[position] === null) {
-          if (entering) levels[level] = { solutions: this.solve([goal], env, 0), chosen: 0 };
+          if (entering) levels[level] = chosen;
           const state = levels[level];
-          const next = state.solutions.next();
+          const next = state.pending ?? state.solutions.next();
+          state.pending = null;
           if (next.done) {
             levels[level] = null;
             level--;
@@ -1136,7 +1279,7 @@ export class Solver {
             start = bisectLeft(order, start);
             stop = stop === null ? order.length : bisectLeft(order, stop);
           }
-          state = levels[level] = { mark: env.mark(), facts, order, next: start, stop, clauses, clause: 0 };
+          state = levels[level] = { position, then: chosen.then, mark: env.mark(), facts, order, next: start, stop, clauses, clause: 0 };
         } else {
           state = levels[level];
           env.undo(state.mark);

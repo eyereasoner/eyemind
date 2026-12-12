@@ -1,6 +1,6 @@
 # Notation3 rules
 
-*Updated 9 December 2026*
+*Updated 12 December 2026*
 
 ![Quill holds an N3 rule card, braces around a human pattern and an arrow to a mortal pattern, and says: braces hold a graph. An arrow leads to Mind, who holds the implies rule it compiles to and says: a rule, with a proof.](../assets/guides/notation3/01-rule.svg)
 
@@ -29,6 +29,15 @@ contradiction. Backward rules and `log:query` work too, as in the family
 example, and `log:semantics` reads the documents a rule names before the
 program is compiled.
 [Family](https://eyereasoner.github.io/eyemind/examples/deck/family-n3)
+
+A built-in may be written before the triples that bind its inputs:
+`{ (?p 1) math:sum ?t. ?item :price ?p } => { ?item :total ?t }` adds once
+`?p` is known. The compiled rule wraps such a built-in in Logic Script's
+`when_ground`, which lets it wait for its inputs within the premise; one
+that also runs backward, such as `list:append` or `math:negation`, waits for
+either side. A backward rule's conclusion counts as bound by its caller, so
+a built-in on it runs where it is written, in the direction the call allows.
+[Goals that wait](logic-script.md#how-eyemind-reasons)
 
 ## Historical background
 

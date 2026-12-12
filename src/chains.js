@@ -133,6 +133,7 @@ function testKeys(clauses) {
     const goalKey = key(goal);
     if (goalKey === 'and/2' || goalKey === 'or/2') return calls(goal.args[0], primitive) && calls(goal.args[1], primitive);
     if (goalKey === 'once/1') return calls(goal.args[0], primitive);
+    if (goalKey === 'when_ground/2') return calls(goal.args[1], primitive);
     if (goalKey === 'not/1') return calls(goal.args[0], true);
     if (goalKey === 'findall/3' || goalKey === 'findall_sorted/3') return calls(goal.args[1], true);
     if (goal instanceof Struct && goal.name === '.' && goal.args.length === 2) return flattenConjunction(goal).every((inner) => calls(inner, primitive));
@@ -168,12 +169,12 @@ function ruleOf(clause, tests) {
       for (const inner of flattenConjunction(goalKey === 'not/1' ? goal.args[0] : goal.args[1])) {
         if (inner instanceof Var || !isCallable(inner)) return null;
         if (isTest(key(inner))) continue;
-        if (['not/1', 'findall/3', 'findall_sorted/3', 'or/2', 'once/1', 'call/1'].includes(key(inner))) return null;
+        if (['not/1', 'findall/3', 'findall_sorted/3', 'or/2', 'once/1', 'call/1', 'when_ground/2'].includes(key(inner))) return null;
         group.push(inner);
       }
       if (group.length) negated.push(group);
       pure = false;
-    } else if (['or/2', 'once/1', 'call/1'].includes(goalKey)) {
+    } else if (['or/2', 'once/1', 'call/1', 'when_ground/2'].includes(goalKey)) {
       return null;
     } else if (isTest(goalKey)) {
       pure = false;

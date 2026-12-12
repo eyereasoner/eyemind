@@ -48,6 +48,100 @@ conformance('a goal meets the derived instance before the universal program fact
   ]),
 ])
 
+conformance('an arithmetic goal waits until a later goal of its body binds its expression', [
+  spec('LS-SPEC.8.1, LS-SPEC.5.1'),
+  args("--goal 'total(T)' program.js"),
+  file('program.js', [
+    'fact(price(3))',
+    'implied_by(total(T), [is(T, add(P, 1)), price(P)])',
+  ]),
+  stdout([
+    '// Answers: each instance of a goal that holds.',
+    'total(4)',
+  ]),
+])
+
+conformance('goals set aside are tried again in written order before each next goal', [
+  spec('LS-SPEC.8.1'),
+  args("--goal 'r(A)' program.js"),
+  file('program.js', [
+    'implied_by(r(A), [is(A, add(B, 1)), is(B, add(C, 1)), unify(C, 1)])',
+  ]),
+  stdout([
+    '// Answers: each instance of a goal that holds.',
+    'r(3)',
+  ]),
+])
+
+conformance('a goal set aside runs as soon as it can, before the next written goal', [
+  spec('LS-SPEC.8.1, LS-SPEC.7.5'),
+  args("--goal 'o(A)' program.js"),
+  file('program.js', [
+    'implied_by(o(A), [is(A, add(B, 1)), unify(B, 1), is_nonvar(A)])',
+  ]),
+  stdout([
+    '// Answers: each instance of a goal that holds.',
+    'o(2)',
+  ]),
+])
+
+conformance('a called variable waits until a later goal binds it', [
+  spec('LS-SPEC.8.1, LS-SPEC.4.1'),
+  args("--goal 'r(X)' program.js"),
+  file('program.js', [
+    'fact(p(1))',
+    'implied_by(r(X), [G, unify(G, p(X))])',
+  ]),
+  stdout([
+    '// Answers: each instance of a goal that holds.',
+    'r(1)',
+  ]),
+])
+
+conformance('a goal that still waits when its body ends raises its error', [
+  spec('LS-SPEC.8.1, LS-SPEC.5.1'),
+  args("--goal 'stuck(T)' program.js"),
+  exit(1),
+  stderr(prefix('eyemind:')),
+  file('program.js', [
+    'implied_by(stuck(T), [is(T, add(P, 1)), unify(T, 5)])',
+  ]),
+])
+
+conformance('a goal set aside in an inner body does not wait for the body around it', [
+  spec('LS-SPEC.8.1, LS-SPEC.4.2'),
+  args("--goal 'inner(T)' program.js"),
+  exit(1),
+  stderr(prefix('eyemind:')),
+  file('program.js', [
+    'fact(price(3))',
+    'implied_by(inner(T), [call(is(T, add(P, 1))), price(P)])',
+  ]),
+])
+
+conformance('a forward rule body waits as a backward one does', [
+  spec('LS-SPEC.8.1, LS-SPEC.8.2'),
+  args("program.js"),
+  file('program.js', [
+    'fact(price(3))',
+    'implies([is(T, add(P, 1)), price(P)], total(T))',
+  ]),
+  stdout([
+    '// Conclusions: the facts the program derives, in the order derived.',
+    'total(4)',
+  ]),
+])
+
+conformance('a proof of a body whose goal waited checks', [
+  spec('LS-SPEC.8.1, LS-SPEC.10.2, LS-SPEC.11.4'),
+  args("--prove-and-check program.js"),
+  file('program.js', [
+    'fact(price(3))',
+    'implies([is(T, add(P, 1)), not(cheap(T)), price(P)], total(T))',
+    'query(total(T))',
+  ]),
+])
+
 conformance('derived facts are tried in the order they were derived', [
   spec('LS-SPEC.8.1, LS-SPEC.8.2'),
   args("--goal 'p(X)' program.js"),

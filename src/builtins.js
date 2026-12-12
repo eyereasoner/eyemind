@@ -12,8 +12,8 @@
 // solution before asking for the next.
 import * as arith from './arith.js';
 import {
-  EyemindError, Struct, Var, codePoints, compareTerms, copyResolved, deref, identical, isGround, key,
-  listFromItems, properListItems, unify,
+  EyemindError, Struct, Var, codePoints, compareTerms, copyResolved, deref, identical, isCallable, isGround,
+  isGroundButAnonymous, key, listFromItems, properListItems, unify,
 } from './terms.js';
 import { DIGESTS, utf8 } from './digest.js';
 import { canonicalGraph, closedGraph } from './jrl-graph.js';
@@ -362,3 +362,42 @@ export function* primitive(goal, env) {
   if (test(args, resolved, env, (a, b) => unify(a, b, env))) yield env;
   else env.undo(mark);
 }
+
+// Whether a goal waits (LS-SPEC Section 8.1): it cannot run yet, so its body
+// sets it aside and goes on with the goals after it. A called variable waits
+// while it is unbound; not(G) while G has a named unbound variable;
+// when_ground(Terms, G) while no term of Terms is ground; and a primitive
+// while it would raise an error and still has an unbound variable. A goal
+// that cannot run for another reason raises its error where it is.
+export function waits(goal, env) {
+  goal = deref(goal, env);
+  if (goal instanceof Var) return true;
+  if (!isCallable(goal)) return false;
+  const goalKey = key(goal);
+  if (goalKey === 'not/1') return !isGroundButAnonymous(goal.args[0], env);
+  if (goalKey === 'when_ground/2') {
+    const terms = properListItems(goal.args[0], env);
+    return terms !== null && !terms.some((term) => isGround(term, env));
+  }
+  if (!PRIMITIVE_KEYS.has(goalKey) || isGround(goal, env)) return false;
+  const mark = env.mark();
+  let solutions = null;
+  try {
+    solutions = primitive(goal, env);
+    solutions.next();
+    return false;
+  } catch (error) {
+    if (!(error instanceof EyemindError)) throw error;
+    return true;
+  } finally {
+    solutions?.return();
+    env.undo(mark);
+  }
+}
+
+// Whether a goal is when_ground(Terms, Goal), which runs when its body has
+// nothing else left to run, even while it waits.
+export const isWhenGround = (goal, env) => {
+  goal = deref(goal, env);
+  return isCallable(goal) && key(goal) === 'when_ground/2';
+};

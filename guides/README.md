@@ -5,6 +5,11 @@ recently updated guides come first.*
 
 ## Guides
 
+- [Writing Logic Script](logic-script.md) · updated 12 December 2026 ·
+  statements, terms and names, derived and inspected rules, how eyemind
+  reasons, goals that wait, why negation is safe, and troubleshooting.
+- [Notation3 rules](notation3.md) · updated 12 December 2026 ·
+  rules over graphs, built-ins that wait for their inputs, graph terms, scoped negation and Skolem witnesses.
 - [SPARQL queries, Update and RL](sparql.md) · updated 12 December 2026 ·
   queries with checked proofs, lists and maps, updates, rules in SPARQL and their translation to CONSTRUCT queries.
 - [Getting started with JSON-LD and JSON-LD Rules](jsonld-intro.md) · updated 12 December 2026 ·
@@ -13,9 +18,6 @@ recently updated guides come first.*
   write rules as JSON-LD graphs that read like the data they match, derive a new type for Socrates, make new nodes, record what sources say with graph terms, write tabled rules and aggregates, and compare the answers with N3, SRL and Logical English.
 - [Running eyemind from the command line](command-line.md) · updated 12 December 2026 ·
   input and output options, exit codes, JSON reports and resource limits.
-- [Writing Logic Script](logic-script.md) · updated 12 December 2026 ·
-  statements, terms and names, derived and inspected rules, how eyemind
-  reasons, why negation is safe, and troubleshooting.
 - [One message log, every rule language](message-languages.md) · updated 11 December 2026 ·
   replay a log of RDF Messages with a checked proof in Notation3, JSON-LD Rules, Prolog, Logical English, SPARQL RL and SPARQL, which all compile to Logic Script, or stream it one message at a time.
 - [RDF Messages and streaming](rdf-messages.md) · updated 11 December 2026 ·
@@ -63,8 +65,6 @@ recently updated guides come first.*
   the profile switches, units in SI, and standard validation reports.
 - [Policies with ODRL](odrl.md) · updated 9 December 2026 ·
   decisions and conflicts, DPV categories, duties and streamed requests.
-- [Notation3 rules](notation3.md) · updated 9 December 2026 ·
-  rules over graphs, graph terms, scoped negation and Skolem witnesses.
 - [Reviewing conflicting readings in a sliding window](message-windows.md) · updated 9 December 2026 ·
   trace entering and expiring readings, and report a verdict alongside any raw conflict.
 - [Choosing repairs that restore a service](recovery-plans.md) · updated 9 December 2026 ·

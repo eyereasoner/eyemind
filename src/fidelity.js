@@ -3,7 +3,7 @@
 // every derived fact those answers rest on replays the firing its steps
 // record. These searches start from the original calls, before any final
 // substitution, so they see the bindings a run saw.
-import { PRIMITIVE_KEYS, primitive } from './builtins.js';
+import { PRIMITIVE_KEYS, isWhenGround, primitive, waits } from './builtins.js';
 import { Settler, markUsed, plainGenerators } from './closure.js';
 import { freshClause, isInstance, sameVariant, text, variant } from './common.js';
 import { goalTerm } from './goals.js';
@@ -142,10 +142,31 @@ export function replayer(program, settler, stepOf, used) {
     }
     return false;
   }
+  // A body's goals, each against its use at the same written position, in
+  // the order of goal search (LS-SPEC Section 8.1): a goal that waits is set
+  // aside, the goals set aside are tried again before each next goal, and
+  // when no written goal is left, a when_ground set aside runs. Any other
+  // goal still set aside would have raised an error, which no proof records.
   function* all(goals, uses, env) {
     if (goals.length !== uses.length) return false;
-    for (let i = 0; i < goals.length; i++) if (!(yield one(goals[i], uses[i], env))) return false;
-    return true;
+    let next = 0;
+    let waiting = [];
+    while (true) {
+      let position = waiting.find((p) => !waits(goals[p], env));
+      if (position === undefined && next < goals.length) {
+        position = next++;
+        if (waits(goals[position], env)) {
+          waiting = [...waiting, position];
+          continue;
+        }
+      } else if (position === undefined) {
+        if (!waiting.length) return true;
+        position = waiting.find((p) => isWhenGround(goals[p], env));
+        if (position === undefined) return false;
+      }
+      waiting = waiting.filter((p) => p !== position);
+      if (!(yield one(goals[position], uses[position], env))) return false;
+    }
   }
   function* one(goal, use, env, direct = false) {
     goal = deref(goal, env);
@@ -177,11 +198,11 @@ export function replayer(program, settler, stepOf, used) {
     }
     const decided = answered(goal, use, env);
     if (decided !== null) return decided;
-    if (goalKey === 'call/1' || goalKey === 'or/2') {
+    if (goalKey === 'call/1' || goalKey === 'when_ground/2' || goalKey === 'or/2') {
       const step = stepOf(use);
       if (!step || step.by !== 'control' || step.bindings.length) return false;
       const used = step.uses.map((item) => text(item));
-      const sides = goalKey === 'call/1' ? [0] : [0, 1];
+      const sides = goalKey === 'call/1' ? [0] : goalKey === 'when_ground/2' ? [1] : [0, 1];
       const side = sides.find((i) => {
         const parts = flattenConjunction(use.args[i]);
         return parts.length === used.length && parts.every((part, j) => text(part) === used[j]);

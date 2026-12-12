@@ -494,15 +494,16 @@ goal denotes that goal: `[p(X)]` is `p(X)`. Arrays of several goals denote
 the left-nested `and` chain, also in goal text, so the goal text
 `once([p(X), q(X)])` is answered as `once(and(p(1), q(1)))`.
 
-A variable called as a goal MUST be bound when it runs: an unbound variable,
-or one bound to a number, MUST raise an error. A variable bound to an atom or
+A variable called as a goal MUST be bound when it runs: while it is unbound,
+it waits ([Section 8.1](#81-goal-search)), and one bound to a number MUST raise an error. A variable bound to an atom or
 compound calls that term as it is; a list bound at run time is the compound
 `'.'/2`, not a conjunction, and so has no solution.
 
 Array-to-conjunction notation applies in these positions:
 
 - a rule body and each argument of `query` or `contradiction`;
-- each argument of `and`, `or`, `not`, `call` and `once`;
+- each argument of `and`, `or`, `not`, `call` and `once`, and the second
+  argument of `when_ground`;
 - the second argument of `findall` and `findall_sorted`;
 - both arguments of a rule template or source inspection pattern.
 
@@ -528,9 +529,10 @@ primitive, inspection form nor any clause head has no solution.
 | --- | --- | --- |
 | `and(A, B)`, `[A, B]` | `and(A, B)` | Conjunction: solve `A`, then `B`. |
 | `or(A, B)` | `or(A, B)` | Disjunction: the solutions of `A`, then those of `B`. |
-| `not(G)` | `not(G)` | Negation: succeeds once, binding nothing, when `G` has no solution. When the negation is solved, every variable of `G` MUST be bound except anonymous ones, which stand for any value: `not(q(X, _))` succeeds when `q(X, Y)` has no solution for any `Y`. A named unbound variable is an error. |
+| `not(G)` | `not(G)` | Negation: succeeds once, binding nothing, when `G` has no solution. When the negation is solved, every variable of `G` MUST be bound except anonymous ones, which stand for any value: `not(q(X, _))` succeeds when `q(X, Y)` has no solution for any `Y`. While a named variable of `G` is unbound, the negation waits ([Section 8.1](#81-goal-search)). |
 | `call(G)` | `call(G)` | The solutions of `G`. |
 | `once(G)` | `once(G)` | The first solution of `G`. |
+| `when_ground(Ts, G)` | `when_ground(Ts, G)` | The solutions of `G`, where `Ts` MUST be a proper list of terms. While no term of `Ts` is ground, it waits; when nothing else in its body can run, it runs even so ([Section 8.1](#81-goal-search)). |
 | `findall(T, G, L)` | `findall(T, G, L)` | Unifies `L` with the list of instances of `T`, one per solution of `G`, in order, each renamed apart. |
 | `findall_sorted(T, G, L)` | `findall_sorted(T, G, L)` | As `findall`, with the list sorted in the standard order ([Section 2.4](#24-standard-order)), any two variables comparing equal. Items that compare equal keep their search order; repeated items are kept. |
 
@@ -547,6 +549,7 @@ scripts, the following constructors additionally accept goal sequences:
 | `not(G1, ..., Gn)` | `not` of the conjunction, using `'true'` when `n = 0`. |
 | `call(G1, ..., Gn)` | `call` of that conjunction. |
 | `once(G1, ..., Gn)` | `once` of that conjunction. |
+| `when_ground(Ts, G1, ..., Gn)` | `when_ground` of `Ts` and that conjunction. |
 
 For example, `and(A, B, C)` constructs `and(and(A, B), C)` and
 `not(A, B)` constructs `not(and(A, B))`. Document calls to `and` and `or`
@@ -560,7 +563,9 @@ In a flow pattern, `+` marks an argument that MUST be bound when the goal
 runs, `-` one that MUST be unbound, `?` either, and `@` one only inspected. A
 compound is bound at its outer level even when it contains variables.
 The primitive's description gives any additional requirements on its
-arguments. A primitive called outside its patterns raises an error.
+arguments. A primitive called outside its patterns raises an error; while
+the goal still has an unbound variable, it waits instead
+([Section 8.1](#81-goal-search)).
 
 | Primitive | Pattern | Meaning |
 | --- | --- | --- |
@@ -678,7 +683,9 @@ An arithmetic expression is a number, a variable bound to an expression,
 one of the atoms `'pi'`, `'e'`, `'tau'`, or a function term from [Section 5.2](#52-functions-and-arities).
 The constants denote binary64 approximations of pi, e and twice pi.
 Arguments of a function term are evaluated recursively. An unbound variable,
-an unknown function, an unsupported arity or any other atom is an error.
+an unknown function, an unsupported arity or any other atom is an error. A
+goal whose expression has an unbound variable waits ([Section 8.1](#81-goal-search)) until a later
+goal of its body binds it, and raises the error only if none does.
 
 Arithmetic is evaluated only where required by a primitive such as `is`,
 `eq` or `lt`. Elsewhere `add(1, 2)` is a compound term, not the number 3.
@@ -1141,7 +1148,8 @@ implied_by(p(X), [not_unify(X, 'a'), q(X)])
 The goal `p(X)` has no answer because the initial unbound `X` unifies with
 `'a'`, causing `not_unify` to fail. The goal `p('b')` succeeds. Forward
 rules calling such clauses can inherit their dependence on call bindings.
-[Section 8](#8-evaluation-and-conclusions) defines the observable goal, clause and result order.
+[Section 8](#8-evaluation-and-conclusions) defines the observable goal, clause and result order. Such tests never
+wait ([Section 8.1](#81-goal-search)): they see the bindings of the point at which they are written.
 
 ### 7.6 Termination and proof claims
 
@@ -1160,7 +1168,8 @@ The guarantees and limits of a checked proof are defined in
 
 ### 8.1 Goal search
 
-Goals are solved depth-first, left to right. A goal is solved, in order:
+Goals are solved depth-first, left to right, except that a goal that waits
+runs later in its body, as **Waiting goals** below says. A goal is solved, in order:
 
 1. by a control, primitive or source inspection (Sections [4](#4-goals-and-primitives) and [6.3](#63-source-rule-inspection)), when
    it is one;
@@ -1169,6 +1178,35 @@ Goals are solved depth-first, left to right. A goal is solved, in order:
 3. then against the program's facts and backward rules with the same name and
    arity, in clause order, each renamed apart before it is unified with the
    goal; a rule's body is then solved in its place.
+
+**Waiting goals.** The goals of a rule body, of an argument of `query` or
+`contradiction`, and of each goal position inside a control
+([Section 4.1](#41-goal-syntax)) form a **body**: a conjunction, read as a sequence of goals. A
+goal **waits** when it cannot run yet:
+
+- a variable called as a goal, while it is unbound;
+- `not(G)`, while `G` has a named unbound variable;
+- `when_ground(Ts, G)`, while no term of `Ts` is ground;
+- a primitive, while it has an unbound variable and running it would raise
+  an error.
+
+A goal that waits is **set aside**, and its body goes on with its next goal.
+Each time a body is to start a goal, it first tries the goals it has set
+aside, in written order, and starts the first that no longer waits;
+otherwise it starts its next written goal, which it sets aside in turn if
+that goal waits. When no written goal is left, the body starts the first
+`when_ground` goal it has set aside, even though that goal waits; when only
+other goals are set aside, the first of them raises the error that running
+it raises. A body finishes only when every one of its goals has run: a goal
+set aside in an inner body, such as the argument of `call` or `not`, never
+waits for the goals of the body around it. Backtracking into a body restores
+the goals it had set aside at that point.
+
+For example, with `fact(price(3))`, the rule
+`implied_by(total(T), [is(T, add(P, 1)), price(P)])` answers `total(4)`:
+the arithmetic waits until `price(P)` binds `P`. A goal waits only where
+running it would raise an error, or by `when_ground`, so a search in which no
+goal raises an error runs every body in written order.
 
 Each clause attempt MUST rename its variables apart before unification.
 An appended backward clause is eligible only through its derived instances,
@@ -1552,12 +1590,13 @@ A step records the firing behind a derived fact, and how its uses were
 solved where the call tables cannot show it. `Goal` is the derived goal as it
 stands once the whole solution is found: the goal with every variable the
 solution bound replaced by its value. `Uses` is the list of the goals that
-justify `Goal`, in order. `By` is one of:
+justify `Goal`, in the written order of the body, whatever order the search
+solved them in ([Section 8.1](#81-goal-search)). `By` is one of:
 
 | `By` | Meaning | `Bindings` | `Uses` |
 | --- | --- | --- | --- |
 | `clause(N)` | `Goal` is an instance of a head of rule `N`, whose body instance is `Uses`. For a rule appended by a template, the body is its full body, the generators' premises first ([Section 6.2](#62-inline-rule-templates)). | the rule's variables | the body instance |
-| `'control'` | `Goal` is `call(G)` or a disjunction, solved by `Uses`. | empty | the conjuncts of `G` or of the side that was solved, so `or(or(A, B), C)` solved by `A` uses `or(A, B)` |
+| `'control'` | `Goal` is `call(G)`, `when_ground(Ts, G)` or a disjunction, solved by `Uses`. | empty | the conjuncts of `G` or of the side that was solved, so `or(or(A, B), C)` solved by `A` uses `or(A, B)` |
 
 `Bindings` is an object from variable names of the cited rule, as the
 program wrote them, to their values in this step: `{X: 'socrates'}`. A key
@@ -1712,8 +1751,8 @@ with these changes:
 - An inspection goal is answered from the catalogue of [Section 6.3](#63-source-rule-inspection),
   in source order, each rule renamed apart; it needs no table.
 - Primitives run as [Section 4.3](#43-primitives) specifies, and `not`, `once` and the
-  collections keep their meanings of [Section 4.2](#42-controls), including the error for a
-  negation with an unbound named variable. A comparison `compare/3` with
+  collections keep their meanings of [Section 4.2](#42-controls), and a goal that waits is set
+  aside as [Section 8.1](#81-goal-search) says. A comparison `compare/3` with
   either compared term not ground cannot be established. A search that
   raises an error fails the check.
 
@@ -1819,8 +1858,12 @@ to the renaming of variables, as for a firing.
 A fact's step MUST cite a forward rule that has no guard and introduces no
 witnesses within a template's scope. For a rule appended by a template,
 every enclosing generator MUST belong to the program and have no guard or
-witnesses. Rename the rule apart and replay each body goal, in order and
-starting with no bindings, against the step's corresponding use:
+witnesses. Rename the rule apart and replay its body goals, starting with no
+bindings, in the order of goal search ([Section 8.1](#81-goal-search)), each against the use at
+its written position in the step. A goal that waits is set aside and tried
+again before each next goal, and a `when_ground` goal set aside replays when
+no written goal is left; a body that would end with another goal set aside
+does not replay. Each goal replays as follows:
 
 - A primitive runs on the bindings of that point. Its first solution under
   which the goal can still unify with the use is taken. `compare/3` with a
@@ -1846,8 +1889,8 @@ starting with no bindings, against the step's corresponding use:
   unified with the goal and its body replayed against the step's uses; for
   a backward rule appended by a template, the generator's part of the body
   replays first, before the head meets the goal, and the template's part
-  after. `call/1` and a disjunction replay the goals their `'control'` step
-  uses, for a disjunction from the side those uses form. A step whose replay
+  after. `call/1`, `when_ground/2` and a disjunction replay the goals their
+  `'control'` step uses, for a disjunction from the side those uses form. A step whose replay
   meets the same step again does not replay, so derived facts support each
   other only without a cycle.
 - After each goal, the goal MUST still unify with its use, since a step

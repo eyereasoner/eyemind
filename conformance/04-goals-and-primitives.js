@@ -1236,13 +1236,70 @@ conformance('a disjunction chain solved on its left has a step for each level', 
   ]),
 ])
 
+conformance('a negation waits until a later goal binds its variable', [
+  spec('LS-SPEC.4.2, LS-SPEC.8.1'),
+  args("--goal 'q(X)' program.js"),
+  file('program.js', [
+    'fact(p(\'a\'))',
+    'implied_by(q(X), [not(p(X)), unify(X, \'b\')])',
+  ]),
+  stdout([
+    '// Answers: each instance of a goal that holds.',
+    'q(\'b\')',
+  ]),
+])
+
+conformance('when_ground waits until one of its terms is ground', [
+  spec('LS-SPEC.4.2, LS-SPEC.8.1'),
+  args("--goal 'cost(I, T)' program.js"),
+  file('program.js', [
+    'fact(price(\'tea\', 3))',
+    'implied_by(cost(I, T), [when_ground([P], is(T, add(P, 1))), price(I, P)])',
+  ]),
+  stdout([
+    '// Answers: each instance of a goal that holds.',
+    'cost(\'tea\', 4)',
+  ]),
+])
+
+conformance('when_ground with a ground term runs where it is written', [
+  spec('LS-SPEC.4.2, LS-SPEC.8.1'),
+  args("--goal 'w(X, Y)' program.js"),
+  file('program.js', [
+    'implied_by(w(X, Y), [when_ground([X, 1], is_var(Y)), unify(Y, 2), unify(X, 3)])',
+  ]),
+  stdout([
+    '// Answers: each instance of a goal that holds.',
+    'w(3, 2)',
+  ]),
+])
+
+conformance('when_ground runs when nothing else in its body can run', [
+  spec('LS-SPEC.4.2, LS-SPEC.8.1'),
+  args("--goal 'late(X)' program.js"),
+  file('program.js', [
+    'implied_by(late(X), [when_ground([Y], [is_var(Y), unify(X, \'ran\')])])',
+  ]),
+  stdout([
+    '// Answers: each instance of a goal that holds.',
+    'late(\'ran\')',
+  ]),
+])
+
+conformance('when_ground needs a proper list of terms', [
+  spec('LS-SPEC.4.2'),
+  args("--goal 'when_ground(a, true)'"),
+  exit(1),
+  stderr(prefix('eyemind:')),
+])
+
 conformance('a negation with an unbound named variable fails the search', [
   spec('LS-SPEC.4.2, LS-SPEC.11, LS-SPEC.11.3'),
   args("--check-proof proof.js --goal 'q(X)' program.js"),
   exit(2),
   file('program.js', [
     "fact(p('a'))",
-    "implied_by(q(X), [not(p(X)), unify(X, 'b')])",
+    "implied_by(q(Y), [not(p(X)), unify(Y, 'b')])",
   ]),
   file('proof.js', [
     "q('b')",

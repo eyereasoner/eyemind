@@ -342,13 +342,13 @@ conformance('a primitive is solved once a backward caller supplies its input', [
   ]),
 ])
 
-conformance('a primitive reached before its input is bound is an error', [
-  spec('LS-SPEC.7.3, LS-SPEC.5.1'),
+conformance('a primitive whose input no goal of its body binds is an error', [
+  spec('LS-SPEC.7.3, LS-SPEC.5.1, LS-SPEC.8.1'),
   exit(1),
   stderr(prefix('eyemind:')),
   file('program.js', [
     'fact(n(1))',
-    'implies([is(Y, add(X, 1)), n(X)], m(Y))',
+    'implies([is(Y, add(X, 1)), n(Z)], m(Y))',
   ]),
   stdout([]),
 ])

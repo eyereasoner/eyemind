@@ -742,8 +742,43 @@ function compileRule(body, head, kind, needed, views = true, values = [], witnes
     return [ctx.rdf({ s: rewrite(x.s), p: x.p, o: rewrite(x.o) }), ...extra];
   }
 
-  // A backward rule's conclusion arrives bound from the goal that calls it.
-  const premise = conj(goals(reorder(bodyTriples, outside, kind === 'backward' ? headKeys : new Set()), false));
+  // The premise's goals in written order. A built-in waits for the goals
+  // that bind its inputs, when no goal before it certainly binds them: it
+  // is then when_ground(Inputs, Goals), which LS runs once Inputs is ground,
+  // or else when nothing more of the premise can run (LS-SPEC Section 8.1).
+  // Its inputs are a test's every variable, a collection's template and
+  // formula, and another built-in's subject, as far as the rest of the rule
+  // shares them; one that also runs backward waits for either side. A
+  // backward rule's conclusion counts as bound by the goal that calls it: a
+  // built-in on it runs where it is written, in the direction the call
+  // allows, so that a call with an unbound conclusion fails rather than
+  // waiting for a recursive goal that cannot end.
+  const inOrder = () => {
+    const bound = new Set(kind === 'backward' ? headKeys : []);
+    const known = (keys) => [...keys].every((key) => bound.has(key));
+    const named = (keys) => `[${[...keys].filter((key) => ctx.names.has(key)).map((key) => ctx.names.get(key)).join(', ')}]`;
+    return bodyTriples.flatMap((x) => {
+      const compiled = goal(x, false);
+      const p = x.p.t === 'iri' ? x.p.v : null;
+      if (isPlainTriple(x)) {
+        keysOfTriple(x, bound);
+        return compiled;
+      }
+      let alternatives = null;
+      if (REVERSIBLE.has(p)) {
+        if (known(keysOf(x.s))) keysOf(x.o, bound);
+        else if (known(keysOf(x.o))) keysOf(x.s, bound);
+        else alternatives = [keysOf(x.s), keysOf(x.o)];
+      } else if (known(builtinInputs(x, outside(x)))) {
+        builtinBinds(x, bound);
+      } else {
+        alternatives = [builtinInputs(x, outside(x))];
+      }
+      if (alternatives === null || !compiled.length) return compiled;
+      return [`when_ground([${alternatives.map(named).join(', ')}], ${conj(compiled)})`];
+    });
+  };
+  const premise = conj(inOrder());
 
   if (isFalse(head)) return [`contradiction(${premise})`];
   // { B } => ?G. asserts the formula B binds ?G to: unquoting.
@@ -908,87 +943,31 @@ const INLINE = new Set([`${LIST}map`]);
 const REVERSIBLE = new Set([`${LIST}firstRest`, `${LIST}append`, `${LOG}uri`, `${LOG}dtlit`, `${LOG}langlit`,
   ...['negation', 'sin', 'cos', 'tan', 'asin', 'acos', 'atan', 'sinh', 'cosh', 'tanh', 'degrees', 'radians'].map((n) => `${MATH}${n}`)]);
 
-// Body triples in evaluation order. A built-in waits for the goals after it
-// that bind its inputs (a test's every variable, another built-in's
-// subject): ordinary triples, and built-ins that compute their object, so
-// { ?a log:notEqualTo ?b. ?x :p ?a. ?y :p ?b } compares bound values and
-// { (?x 1) math:sum ?y. (1 2 3) list:iterate (?i ?x) } adds to a bound ?x.
-// Otherwise the written order stays.
-function reorder(triples, outside, given) {
-  const isPlain = (x) => x.p.t !== 'iri' || (!BUILTINS.has(x.p.v) && !INLINE.has(x.p.v) && !TESTS.has(x.p.v) && !SCOPED_SUBJECT.has(x.p.v) && !SCOPED_OBJECT.has(x.p.v));
-  const inputs = (x) => {
-    if (isPlain(x)) return new Set();
-    const p = x.p.v;
-    if (p === `${LOG}includes` || p === `${LOG}equalTo`) return new Set();
-    // Only variables shared with the rest of the rule are inputs; a
-    // collection's are those of its template and formula.
-    const out = outside(x);
-    const keys = TESTS.has(p) ? keysOfTriple(x) : p === `${LOG}collectAllIn` ? keysOf({ t: 'list', items: x.s.items?.slice(0, 2) ?? [] }) : keysOf(x.s);
-    return new Set([...keys].filter((k) => out.has(k)));
-  };
-  const order = [];
-  const bound = new Set(given);
-  // What binds a built-in's object, so that it runs backward: the premise,
-  // or a backward rule's caller, which binds the conclusion as the written
-  // order of { ((?x) ?r) list:append ?l. ... } <= relies on.
-  const placed = new Set(given);
-  const pending = [];
-  // What a goal binds: an ordinary triple its variables, a test nothing, a
-  // collection its list, and another built-in its object.
-  const binds = (x, keys) => {
-    if (isPlain(x)) return keysOfTriple(x, keys);
-    const p = x.p.v;
-    if (TESTS.has(p) || SCOPED_SUBJECT.has(p)) return keys;
-    if (p === `${LOG}collectAllIn`) return x.s.t === 'list' && x.s.items[2] ? keysOf(x.s.items[2], keys) : keys;
-    // One that also runs backward binds in the direction the premise
-    // supports: its object once its subject is bound, its subject once
-    // other goals of the premise bind its object, and otherwise nothing.
-    if (REVERSIBLE.has(p)) {
-      const others = later(0, x);
-      const known = (key) => bound.has(key) || others.has(key);
-      if ([...keysOf(x.s)].every(known)) return keysOf(x.o, keys);
-      if ([...keysOf(x.o)].every((key) => placed.has(key) || others.has(key))) return keysOf(x.s, keys);
-      return keys;
-    }
-    return keysOf(x.o, keys);
-  };
-  // What the goals from position i bind, leaving one out and leaving out
-  // those that also run backward, which keeps this from looping.
-  const later = (i, skip = null) => {
-    const keys = new Set();
-    for (let k = i; k < triples.length; k++) {
-      const y = triples[k];
-      if (y !== skip && !(REVERSIBLE.has(y.p.v ?? '') && !isPlain(y))) binds(y, keys);
-    }
-    return keys;
-  };
-  const place = (x) => {
-    order.push(x);
-    keysOfTriple(x, bound);
-    keysOfTriple(x, placed);
-  };
-  triples.forEach((x, i) => {
-    if (isPlain(x)) place(x);
-    else pending.push(x);
-    const rest = new Set();
-    for (let k = i + 1; k < triples.length; k++) binds(triples[k], rest);
-    for (let k = 0; k < pending.length;) {
-      const x = pending[k];
-      // It waits for later goals, and for pending ones, that bind its inputs.
-      const binders = new Set(rest);
-      for (const y of pending) if (y !== x) binds(y, binders);
-      const coming = (keys) => [...keys].some((key) => !bound.has(key) && binders.has(key));
-      // One that also runs backward is ready once either side is bound,
-      // and otherwise waits for whatever binds either side.
-      const reversible = REVERSIBLE.has(x.p.v);
-      const ready = reversible && ([...keysOf(x.s)].every((key) => bound.has(key)) || [...keysOf(x.o)].every((key) => placed.has(key)));
-      const waiting = !ready && (coming(inputs(x)) || (reversible && coming(keysOf(x.o))));
-      if (waiting) { k++; continue; }
-      place(pending.splice(k, 1)[0]);
-      k = 0;
-    }
-  });
-  return [...order, ...pending];
+// Whether a body triple is an ordinary triple rather than a built-in.
+const isPlainTriple = (x) => x.p.t !== 'iri' || (!BUILTINS.has(x.p.v) && !INLINE.has(x.p.v) && !TESTS.has(x.p.v) &&
+  !SCOPED_SUBJECT.has(x.p.v) && !SCOPED_OBJECT.has(x.p.v));
+
+// The variables a built-in needs bound, of those the rest of its rule
+// shares (out): a test's every variable, a collection's template and
+// formula, and another built-in's subject; log:includes and log:equalTo
+// need none.
+function builtinInputs(x, out) {
+  const p = x.p.v;
+  if (p === `${LOG}includes` || p === `${LOG}equalTo`) return new Set();
+  const keys = TESTS.has(p) ? keysOfTriple(x) : p === `${LOG}collectAllIn` ? keysOf({ t: 'list', items: x.s.items?.slice(0, 2) ?? [] }) : keysOf(x.s);
+  return new Set([...keys].filter((key) => out.has(key)));
+}
+
+// What a built-in run with its inputs bound binds: a test nothing, a
+// collection its list, and another built-in its object.
+function builtinBinds(x, bound) {
+  const p = x.p.v;
+  if (TESTS.has(p) || SCOPED_SUBJECT.has(p)) return;
+  if (p === `${LOG}collectAllIn`) {
+    if (x.s.t === 'list' && x.s.items[2]) keysOf(x.s.items[2], bound);
+    return;
+  }
+  keysOf(x.o, bound);
 }
 
 function scopeTerms(triples, given) {

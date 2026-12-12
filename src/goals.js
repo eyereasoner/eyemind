@@ -2,8 +2,8 @@
 //
 // An array in a goal position is the conjunction of its items: [p(X), q(X)]
 // is and(p(X), q(X)). A goal position is a statement's goal, an argument of
-// and, or, not, call or once, either part of a rule template, or the goal of
-// findall. Anywhere else an array is a list.
+// and, or, not, call or once, the goal of when_ground, either part of a rule
+// template, or the goal of findall. Anywhere else an array is a list.
 import { EMPTY, Env, EyemindError, Struct, Var, conjunction, properListItems } from './terms.js';
 import { readTerm } from './reader.js';
 
@@ -15,12 +15,13 @@ export const RULE_NAMES = new Set(['implies', 'implied_by', 'forward', 'backward
 
 // The goal positions directly inside a control goal, or null when the goal is
 // not a control: both sides of and and or, the argument of not, call and
-// once, and the goal of findall and findall_sorted.
+// once, and the goal of when_ground, findall and findall_sorted.
 export function subgoals(goal) {
   if (!(goal instanceof Struct)) return null;
   const { name, args } = goal;
   if ((name === 'and' || name === 'or') && args.length === 2) return args;
   if ((name === 'not' || name === 'call' || name === 'once') && args.length === 1) return args;
+  if (name === 'when_ground' && args.length === 2) return [args[1]];
   if ((name === 'findall' || name === 'findall_sorted') && args.length === 3) return [args[1]];
   return null;
 }
@@ -51,6 +52,7 @@ export function normalizeGoal(term) {
   if ((name === 'findall' || name === 'findall_sorted') && args.length === 3) {
     return rebuild(term, [args[0], normalizeGoal(args[1]), args[2]]);
   }
+  if (name === 'when_ground' && args.length === 2) return rebuild(term, [args[0], normalizeGoal(args[1])]);
   return term;
 }
 
