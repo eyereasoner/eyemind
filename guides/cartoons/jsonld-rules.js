@@ -42,3 +42,22 @@ writeFrame(OUT, '02-ancestry.svg', {
     bubble({ x: 16, y: 17, w: 271, h: 48, tx: 60, size: 17, lines: ['A second link reaches Carol.'] }) +
     bubble({ x: 341, y: 17, w: 281, h: 48, tx: 565, size: 17, lines: ['I can trace both parent facts.'] }),
 });
+
+writeFrame(OUT, '03-export.svg', {
+  title: 'Notation3, SPARQL, Prolog and Logical English programs flow into one JSON-LD Rules document, whose if, and and then make an RDF dataset. Quill says every language exports to it, and Mind says its rules are RDF data too.',
+  cast: ['quill', 'mind'],
+  body: GROUND + character('quill', 2, 95, 0.8) + character('mind', 480, 82, 0.9) +
+    ['N3', 'SPARQL', 'Prolog', 'LE'].map((name, i) =>
+      `        <rect class="${i % 2 ? 'skyf' : 'mintf'}" x="120" y="${88 + 30 * i}" width="86" height="24" rx="4"/>\n` +
+      `        <text class="mono" x="163" y="${105 + 30 * i}" font-size="13" text-anchor="middle">${name}</text>\n` +
+      `        <path class="ln thin" d="M208 ${100 + 30 * i} C236 ${100 + 30 * i} 236 150 260 150"/>\n`).join('') +
+    '        <path class="ln" d="M253 143 L261 150 L253 157"/>\n' +
+    '        <rect class="paperf" x="268" y="92" width="190" height="116" rx="6"/>\n' +
+    '        <text class="mono" x="280" y="120" font-size="14">{ "if": {...},</text>\n' +
+    '        <text class="mono" x="297" y="142" font-size="14">"and": [...],</text>\n' +
+    '        <text class="mono" x="297" y="164" font-size="14">"then": {...} }</text>\n' +
+    '        <rect class="hif" x="295" y="176" width="136" height="24" rx="4"/>\n' +
+    '        <text class="mono" x="363" y="193" font-size="14" text-anchor="middle">= RDF dataset</text>\n' +
+    bubble({ x: 16, y: 17, w: 280, h: 48, tx: 59, size: 17, lines: ['Every language exports to it.'] }) +
+    bubble({ x: 330, y: 17, w: 292, h: 48, tx: 540, size: 17, lines: ['And its rules are RDF data too.'] }),
+});

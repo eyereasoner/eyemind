@@ -299,6 +299,10 @@ each order's invoice link to compare its customer and total.
 a `.jrl` document, one statement per line. A user-defined LS relation
 with a JRL RDF function name, such as `rdf_add/3`, makes export fail.
 
+![Notation3, SPARQL, Prolog and Logical English programs flow into one JSON-LD Rules document, whose if, and and then make an RDF dataset. Quill says every language exports to it, and Mind says its rules are RDF data too.](../assets/guides/jsonld-rules/03-export.svg)
+
+<p aria-hidden="true"><em>Notation3, SPARQL, Prolog and Logical English programs flow into one JSON-LD Rules document, whose if, and and then make an RDF dataset. Quill says every language exports to it, and Mind says its rules are RDF data too.</em></p>
+
 ```sh
 eyemind --program --to jrl examples/socrates.js > socrates-ls.jrl
 eyemind --to eyemind socrates-ls.jrl

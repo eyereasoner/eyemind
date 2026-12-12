@@ -26,9 +26,20 @@ It runs on the command line, in JavaScript and in the browser.
   [Prolog](https://eyereasoner.github.io/eyemind/playground/conformance?suite=pl)
 - **Development** · [Testing and releases](https://eyereasoner.github.io/eyemind/guides/development)
 
-<img src="assets/guides/command-line/01-command.svg" width="520" alt="Quill sends a program to eyemind. Mind hands the saved proof to Checker, who confirms it.">
+Every input language compiles to Logic Script and gets the same checked proofs.
+Of these languages, [JSON-LD Rules](https://eyereasoner.github.io/eyemind/JRL-SPEC) has the most inherent potential:
 
-<p aria-hidden="true"><em>Quill sends a program to eyemind. Mind hands the saved proof to Checker, who confirms it.</em></p>
+- **Its rules are RDF.** A rule document is plain JSON-LD and means exactly its RDF dataset,
+  so rules are data in the same model as the facts they reason over.
+- **It joins what the others have separately:** SPARQL's graph patterns and named graphs,
+  Notation3's graph terms, and Logic Script's ordered goals, negation, aggregates and tabling.
+- **The others can be exported to it.** `eyemind --program --to jrl` writes the compiled clauses
+  of any input language as JSON-LD Rules.
+- **Its compiler is the smallest** of the rule languages, for what it covers.
+
+<img src="assets/guides/jsonld-rules/03-export.svg" width="520" alt="Notation3, SPARQL, Prolog and Logical English programs flow into one JSON-LD Rules document, whose if, and and then make an RDF dataset. Quill says every language exports to it, and Mind says its rules are RDF data too.">
+
+<p aria-hidden="true"><em>Notation3, SPARQL, Prolog and Logical English programs flow into one JSON-LD Rules document, whose if, and and then make an RDF dataset. Quill says every language exports to it, and Mind says its rules are RDF data too.</em></p>
 
 eyemind is authored and maintained by Jos De Roo. Codex and Claude Code
 are development tools used by the author. [MIT license](LICENSE.md)

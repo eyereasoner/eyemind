@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -12 664 284" width="664" height="284" role="img">
+<style>
+  .ln { fill: none; stroke: #1d2a44; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .thin { stroke-width: 2; }
+  .inkf { fill: #1d2a44; }
+  .paperf { fill: #ffffff; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .skyf { fill: #c7dbff; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .hif { fill: #ffd43b; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .peachf { fill: #f7c5a9; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .mintf { fill: #b8e3c9; stroke: #1d2a44; stroke-width: 3; stroke-linejoin: round; }
+  .okl { fill: none; stroke: #16a34a; stroke-width: 4; stroke-linejoin: round; }
+  .nol { fill: none; stroke: #dc2626; stroke-width: 4; stroke-linejoin: round; }
+  .hand { font-family: "Patrick Hand", "Comic Neue", "Comic Sans MS", "Chalkboard SE", cursive; fill: #1d2a44; }
+  .handok { font-family: "Patrick Hand", "Comic Neue", "Comic Sans MS", "Chalkboard SE", cursive; fill: #16a34a; }
+  .handno { font-family: "Patrick Hand", "Comic Neue", "Comic Sans MS", "Chalkboard SE", cursive; fill: #dc2626; }
+  .mono { font-family: "JetBrains Mono", Menlo, Consolas, monospace; fill: #1d2a44; }
+</style>
+<defs>
+    <symbol id="quill" viewBox="0 0 120 140">
+      <g transform="translate(0 14)">
+        <rect fill="#b8e3c9" stroke="#1d2a44" stroke-width="3" stroke-linejoin="round" x="40" y="8" width="40" height="80" rx="16"/>
+        <path class="ln thin" d="M40 32 L80 32 M74 12 L74 44"/>
+        <circle class="inkf" cx="52" cy="54" r="4"/><circle class="inkf" cx="68" cy="54" r="4"/>
+        <path class="ln thin" d="M52 68 Q60 75 68 68"/>
+        <path class="paperf" d="M44 88 L76 88 L60 118 Z"/>
+        <path class="ln thin" d="M60 96 L60 110"/><circle class="inkf" cx="60" cy="96" r="2.5"/>
+      </g>
+    </symbol>
+    <symbol id="mind" viewBox="0 0 120 140">
+      <path class="skyf" d="M18 70 C14 34 40 12 62 12 C88 12 106 34 102 70 C100 98 86 112 60 112 C34 112 20 98 18 70 Z"/>
+      <ellipse class="paperf" cx="60" cy="58" rx="24" ry="20"/>
+      <g class="blink"><circle class="inkf" cx="64" cy="58" r="9"/><circle fill="#ffffff" cx="67" cy="55" r="3"/></g>
+      <path class="ln thin" d="M50 90 Q60 97 72 90"/>
+      <path class="ln" d="M40 112 L36 132 M80 112 L84 132 M28 132 L44 132 M76 132 L92 132"/>
+      <path class="ln" d="M60 12 L60 2"/><circle class="hif" cx="60" cy="2" r="4"/>
+    </symbol>
+  </defs>
+<rect x="-10" y="-10" width="660" height="280" rx="6" fill="#ffffff" stroke="#1d2a44" stroke-width="2.5"/>
+        <title>Notation3, SPARQL, Prolog and Logical English programs flow into one JSON-LD Rules document, whose if, and and then make an RDF dataset. Quill says every language exports to it, and Mind says its rules are RDF data too.</title>
+        <path class="ln thin" d="M20 230 L620 230" stroke-dasharray="2 9"/>
+        <use href="#quill" x="2" y="95" width="112" height="130.4"/>
+        <use href="#mind" x="480" y="82" width="126" height="146.70000000000002"/>
+        <rect class="mintf" x="120" y="88" width="86" height="24" rx="4"/>
+        <text class="mono" x="163" y="105" font-size="13" text-anchor="middle">N3</text>
+        <path class="ln thin" d="M208 100 C236 100 236 150 260 150"/>
+        <rect class="skyf" x="120" y="118" width="86" height="24" rx="4"/>
+        <text class="mono" x="163" y="135" font-size="13" text-anchor="middle">SPARQL</text>
+        <path class="ln thin" d="M208 130 C236 130 236 150 260 150"/>
+        <rect class="mintf" x="120" y="148" width="86" height="24" rx="4"/>
+        <text class="mono" x="163" y="165" font-size="13" text-anchor="middle">Prolog</text>
+        <path class="ln thin" d="M208 160 C236 160 236 150 260 150"/>
+        <rect class="skyf" x="120" y="178" width="86" height="24" rx="4"/>
+        <text class="mono" x="163" y="195" font-size="13" text-anchor="middle">LE</text>
+        <path class="ln thin" d="M208 190 C236 190 236 150 260 150"/>
+        <path class="ln" d="M253 143 L261 150 L253 157"/>
+        <rect class="paperf" x="268" y="92" width="190" height="116" rx="6"/>
+        <text class="mono" x="280" y="120" font-size="14">{ "if": {...},</text>
+        <text class="mono" x="297" y="142" font-size="14">"and": [...],</text>
+        <text class="mono" x="297" y="164" font-size="14">"then": {...} }</text>
+        <rect class="hif" x="295" y="176" width="136" height="24" rx="4"/>
+        <text class="mono" x="363" y="193" font-size="14" text-anchor="middle">= RDF dataset</text>
+        <path class="paperf" d="M28 17 L284 17 Q296 17 296 29 L296 53 Q296 65 284 65 L69 65 L59 83 L53 65 L28 65 Q16 65 16 53 L16 29 Q16 17 28 17 Z"/>
+        <text class="hand" x="156" y="47" font-size="17" text-anchor="middle">Every language exports to it.</text>
+        <path class="paperf" d="M342 17 L610 17 Q622 17 622 29 L622 53 Q622 65 610 65 L550 65 L540 83 L534 65 L342 65 Q330 65 330 53 L330 29 Q330 17 342 17 Z"/>
+        <text class="hand" x="476" y="47" font-size="17" text-anchor="middle">And its rules are RDF data too.</text>
+      </svg>
