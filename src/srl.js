@@ -14,7 +14,7 @@
 //   DATA { T }                      fact(rdf(T), inf(T))
 //   base data T                     rdf(T) and base(T), by facts_from
 //   RULE { H } WHERE { B }          implies(B, [rdf(H), inf(H)])
-//   RULE { H } WHERE DATA { B }     B matches base(T) instead of rdf(T)
+//   RULE { H } WHERE GROUND { B }   B matches base(T) instead of rdf(T)
 //   NOT { P }                       not(srl_not_N(Bound...)), with
 //                                   implied_by(srl_not_N(Bound...), P)
 //   FILTER(E), SET(?v := E)         goals that bind E's value
@@ -47,7 +47,7 @@ import { CDT, cdtCall, mentionsCdt } from './cdt.js';
 export class SrlError extends Error {}
 
 // A rule set as data blocks and rules: { baseIRI, prefixes, imports, data,
-// rules }. The parser also accepts GROUND as the base-graph modifier.
+// rules }.
 export function parseRuleSet(text, { base = null, filename = '<input>' } = {}) {
   return new Parser(String(text), { baseIRI: base, filename, strictGrammar: true }).parseProgram();
 }
@@ -168,7 +168,7 @@ export function compileRuleSet(ruleSet, { data = [], source = '<input>', context
   return {
     get program() { return program ??= `${parts.map((part) => (typeof part === 'string' ? part : part.text())).join('\n')}\n`; },
     nativeProgram: nativeProgram(parts),
-    prefixes: ruleSet.prefixes, warnings, context, data, given,
+    prefixes: ruleSet.prefixes, ruleSet, warnings, context, data, given,
   };
 }
 

@@ -1,7 +1,7 @@
 // SPARQL 1.2 RL compiled to Logic Script: reading and analyzing rule sets, the
 // compiler, expressions and aggregates, proofs, the SRL examples and
 // the W3C SPARQL 1.2 RL test suite in .cache/w3c/sparql-rl.
-import { mkdtempSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { checkProof, loadText, run } from '../src/index.js';
@@ -11,7 +11,8 @@ import { parseRdf, rdfFormat, writeRdf } from '../src/rdf.js';
 import { SrlError, compileSrl, parseRuleSet, readRuleSet, reasonSrl, srlContextFromProof } from '../src/srl.js';
 import { loadInputs } from '../src/formats.js';
 import { assert, command } from './helpers.js';
-import { runSparqlRl } from './w3c.js';
+import { translateRule } from '../src/srl-construct.js';
+import { runSparqlRl, runSrlTranslationCase, sparqlRlCases, srlTranslationExamples } from './w3c.js';
 
 export const tests = {};
 const test = (name, fn) => {
@@ -195,9 +196,9 @@ test('all: the base graph is written too', () => {
   const r = srl(`${P}RULE { ?x :q ?y } WHERE { ?x :p ?y }`, { data: [[`${P}:b :p 2 .`, 'd.ttl']], all: true });
   assert.match(r.turtle, /:b :p 2 \.\n:b :q 2 \./);
 });
-test('WHERE and NOT with DATA or GROUND read only the base graph', () => {
+test('WHERE GROUND and NOT GROUND read only the base graph', () => {
   const data = [[`${P}:s :p :o .`, 'd.ttl']];
-  for (const modifier of ['DATA', 'ground']) {
+  for (const modifier of ['GROUND', 'ground']) {
     assert.deepEqual(derived(`DATA { :t :p :o } RULE { ?x :seen 1 } WHERE ${modifier} { ?x :p :o }`, { data }),
       [':t :p :o .', ':s :seen 1 .']);
     assert.deepEqual(derived(`DATA { :t :p :o } RULE { ?x :new 1 } WHERE { ?x :p :o NOT ${modifier} { ?x :p ?any } }`, { data }),
@@ -444,6 +445,100 @@ test('the eyemind options act on the compiled rule set', () => {
   assert.equal(bad.code, 1);
   assert.match(bad.stderr, /a SPARQL 1.2 RL run takes one .srl rule set/);
 });
+
+// A rule translated to a CONSTRUCT query, by the note "Translation of
+// SPARQL-RL to SPARQL", and the graph the query gives over a dataset.
+const translated = (text) => translateRule(readRuleSet(P + text).rules[0], readRuleSet(P + text).prefixes);
+const constructed = (query, trig) => {
+  const tmp = mkdtempSync(join(tmpdir(), 'eyemind-srl-rq-'));
+  writeFileSync(join(tmp, 'q.rq'), query);
+  writeFileSync(join(tmp, 'd.trig'), P + trig);
+  const r = command([join(tmp, 'q.rq'), join(tmp, 'd.trig')]);
+  assert.equal(r.code, 0, r.stderr);
+  return r.stdout.replace(/^PREFIX[^\n]*\n\n?/gm, '').split('\n').filter(Boolean).sort();
+};
+
+test('translation: triple patterns, filters and negations stay in place, NOT GROUND reaches the base graph', () => {
+  assert.equal(translated('RULE { ?x :km ?k } WHERE { ?x :miles ?m . NOT GROUND { ?x :km ?old } FILTER(?m > 0) SET(?k := xsd:integer(?m * 1.6)) }'),
+    `PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX : <http://example/>
+
+CONSTRUCT {
+    ?x :km ?k .
+}
+WHERE {
+    ?x :miles ?m .
+    FILTER NOT EXISTS {
+        GRAPH <urn:srl:base-graph> {
+            ?x :km ?old .
+        }
+    }
+    FILTER(?m > 0)
+    BIND(xsd:integer(?m * 1.6) AS ?k)
+    FILTER(BOUND(?k))
+}
+`);
+  // Inside WHERE GROUND the base graph is the active graph throughout.
+  assert.match(translated('RULE { ?x :km ?k } WHERE GROUND { ?x :miles ?m . NOT GROUND { ?x :km ?old } SET(?k := ?m) }'),
+    /WHERE \{\n {4}GRAPH <urn:srl:base-graph> \{\n {8}\?x :miles \?m \.\n {8}FILTER NOT EXISTS \{\n {12}\?x :km \?old \.\n/);
+});
+
+test('translation: a guard is closed in its own group only when a later element uses its variable', () => {
+  // An error leaves ?n unbound; the later pattern must not bind it again.
+  const query = translated('RULE { ?v :severityLabel ?l } WHERE { ?v :severity ?s . SET(?n := xsd:integer(?s)) ?c :level ?n ; :label ?l }');
+  assert.match(query, /WHERE \{\n {4}\{\n {8}\?v :severity \?s \.\n {8}BIND\(xsd:integer\(\?s\) AS \?n\)\n {8}FILTER\(BOUND\(\?n\)\)\n {4}\}\n {4}\?c :level \?n \.\n/);
+  assert.deepEqual(constructed(query, ':v1 :severity "high" . :v2 :severity "3" . :c :level "high" , 3 ; :label "L" .'), [':v2 :severityLabel "L" .']);
+  assert.deepEqual(derived('RULE { ?v :severityLabel ?l } WHERE { ?v :severity ?s . SET(?n := xsd:integer(?s)) ?c :level ?n ; :label ?l }',
+    { data: [[P + ':v1 :severity "high" . :v2 :severity "3" . :c :level "high" , 3 ; :label "L" .', 'd.ttl']] }), [':v2 :severityLabel "L" .']);
+});
+
+test('translation: a group element is a sub-SELECT, with a key sub-query for a key its pattern uses but does not bind', () => {
+  const rule = 'RULE { ?x :above ?n ; :top ?t } WHERE { ?x :limit [ :value ?lim ] . GROUP BY ?x ?lim { ?x :score ?s FILTER(?s > ?lim) } [ ?n := COUNT(*), ?t := MAX(?s) ] }';
+  const query = translated(rule);
+  // The copy of the preceding pattern has blank nodes of its own.
+  assert.match(query, /\{ SELECT DISTINCT \?x \?lim\n {12}WHERE \{\n {16}_:(\w+)_k1 :value \?lim \.\n {16}\?x :limit _:\1_k1 \.\n/);
+  assert.match(query, /GROUP BY \?x \?lim\n {4}\}\n {4}FILTER\(BOUND\(\?t\)\)\n\}\n$/);
+  const data = ':a :limit [ :value 5 ] ; :score 3 , 7 , 9 . :b :limit [ :value 8 ] ; :score 3 , 7 , 9 . :c :limit [ :value 10 ] ; :score 3 .';
+  assert.deepEqual(constructed(query, data), [':a :above 2 .', ':a :top 9 .', ':b :above 1 .', ':b :top 9 .']);
+  assert.deepEqual(derived(rule, { data: [[P + data, 'd.ttl']] }).sort(), [':a :above 2 .', ':a :top 9 .', ':b :above 1 .', ':b :top 9 .']);
+  // A keyless group is one group, even with no matches; [] with keys is SELECT DISTINCT.
+  assert.match(translated('RULE { :d :count ?n } WHERE { GROUP { ?x :exposedTo ?v } [ ?n := COUNT(*) ] }'), /\{ SELECT \(COUNT\(\*\) AS \?n\)\n {6}WHERE \{/);
+  assert.deepEqual(constructed(translated('RULE { :d :count ?n } WHERE { GROUP { ?x :exposedTo ?v } [ ?n := COUNT(*) ] }'), ''), [':d :count 0 .']);
+  assert.match(translated('RULE { ?t :exposed true } WHERE { ?t a :Team . GROUP BY ?t { ?t :owns ?x } [] }'), /\{ SELECT DISTINCT \?t\n/);
+});
+
+test('parser: the earlier drafts\' WHERE DATA and NOT DATA name the GROUND that replaced them', () => {
+  assert.throws(() => readRuleSet(`${P}RULE { ?x :q 1 } WHERE DATA { ?x :p 1 }`), /WHERE DATA is now WHERE GROUND in SPARQL 1.2 RL; write WHERE GROUND/);
+  assert.throws(() => readRuleSet(`${P}RULE { ?x :q 1 } WHERE { ?x :p 1 NOT DATA { ?x :r 1 } }`), /NOT DATA is now NOT GROUND in SPARQL 1.2 RL; write NOT GROUND/);
+  assert.equal(readRuleSet(`${P}RULE { ?x :q 1 } WHERE GROUND { ?x :p 1 NOT GROUND { ?x :r 1 } }`).rules[0].groundData, true);
+});
+
+test('translation: --program --to rq writes one CONSTRUCT query per rule of a .srl rule set', () => {
+  const r = command(['--program', '--to', 'rq', 'examples/family-srl.srl']);
+  assert.equal(r.code, 0, r.stderr);
+  const rules = readRuleSet(readFileSync('examples/family-srl.srl', 'utf8')).rules.length;
+  assert.equal(r.stdout.match(/^CONSTRUCT \{$/gm).length, rules);
+  assert.match(r.stdout, /^# Rule 1 of examples\/family-srl.srl\nPREFIX /);
+  assert.match(command(['--to', 'rq', 'examples/family-srl.srl']).stderr, /--to rq writes the rules of a .srl rule set as SPARQL CONSTRUCT queries; use it with --program/);
+  assert.match(command(['--program', '--to', 'rq', 'examples/socrates-n3.n3']).stderr, /--program --to rq translates a SPARQL 1.2 RL rule set/);
+});
+
+test('translation: over each W3C evaluation test\'s closure, the CONSTRUCT queries of its rules add nothing and give its inferences', () => {
+  const failures = [];
+  const cases = sparqlRlCases().filter((c) => c.type === 'RulesEvalTest');
+  for (const c of cases) {
+    try {
+      runSrlTranslationCase(c);
+    } catch (error) {
+      failures.push(`${c.name}: ${error.message.split('\n')[0]}`);
+    }
+  }
+  assert.deepEqual(failures, []);
+  assert.ok(cases.length > 0);
+});
+
+// The translation examples of the note, once the cached suite has them.
+for (const { name, run } of srlTranslationExamples()) tests[`translation example ${name}`] = run;
 
 // The W3C SPARQL 1.2 RL test suite, one test per section.
 for (const [section, run] of Object.entries(runSparqlRl())) tests[`W3C SPARQL 1.2 RL ${section}`] = run;

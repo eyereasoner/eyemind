@@ -12,6 +12,7 @@ import { EyemindError } from './terms.js';
 import { write } from './writer.js';
 import { VERSION } from './version.js';
 import { SrlError, srlContextFromProof } from './srl.js';
+import { translateRuleSet } from './srl-construct.js';
 import { SyntaxErrorWithLocation } from './srl-tokenizer.js';
 
 export const HELP = `Usage: eyemind [OPTION ...] [FILE ...]
@@ -49,7 +50,9 @@ A .ru SPARQL Update request updates the RDF input dataset and prints TriG.
                           eyemind otherwise or with --goal
       --all               With RDF or N3 output, write the given data too
       --program           Print the program the inputs compile to; with --to jrl,
-                          export the supported clauses as JSON-LD Rules
+                          export the supported clauses as JSON-LD Rules; with
+                          --to rq, translate each rule of a .srl rule set to a
+                          SPARQL CONSTRUCT query
       --odrl              Add ODRL validation and evaluation to one Turtle snapshot
       --owl2rl            Add OWL 2 RL inference, including RDFS, and conflict rules
       --qudt              Normalize QUDT quantities and CDT unit literals
@@ -69,6 +72,8 @@ Source defaults to stdin; multiple files form one program.
 Exit codes: 0 success, 1 error, 2 invalid proof, 65 contradiction.
 `;
 
+// --program also writes the program as JSON-LD Rules, or a rule set's rules as CONSTRUCT queries.
+const PROGRAM_FORMATS = ['jrl', 'rq'];
 const LIMITS = { '--max-depth': 'maxDepth', '--max-iterations': 'maxIterations', '--max-inferences': 'maxInferences' };
 const ALIASES = new Map([['-p', '--proof'], ['-c', '--prove-and-check'], ['-v', '--version'], ['-h', '--help']]);
 
@@ -153,7 +158,9 @@ export function main(argv, io) {
         if (arg === '--check-proof') {
           proofFile = value;
         } else if (arg === '--to') {
-          if (!OUTPUT_FORMATS.includes(value) && value !== 'jrl') throw new UsageError(`--to takes one of ${OUTPUT_FORMATS.join(', ')}, or jrl with --program, not ${value}`);
+          if (!OUTPUT_FORMATS.includes(value) && !PROGRAM_FORMATS.includes(value)) {
+            throw new UsageError(`--to takes one of ${OUTPUT_FORMATS.join(', ')}, or jrl or rq with --program, not ${value}`);
+          }
           format = value;
         } else if (arg === '--base') {
           base = value;
@@ -197,6 +204,7 @@ export function main(argv, io) {
     const shapes = Object.fromEntries(Object.entries(shapeFiles).map(([option, names]) =>
       [option, names.length ? names.map((name) => [readSource(name, io), name]) : null]));
     if (format === 'jrl' && (!printProgram || streamMessages)) throw new UsageError('--to jrl writes the program as JSON-LD Rules; use it with --program');
+    if (format === 'rq' && (!printProgram || streamMessages)) throw new UsageError('--to rq writes the rules of a .srl rule set as SPARQL CONSTRUCT queries; use it with --program');
     if (!files.length) files.push('-');
     if (files.filter((file) => file === '-').length > 1) throw new UsageError('stdin can only be read once');
     const updating = files.some((file) => inputKind(file) === 'sparql-update');
@@ -293,6 +301,11 @@ export function main(argv, io) {
                            'a Logic Script program states tabled(Name, Arity)');
     }
     if (printProgram) {
+      if (format === 'rq') {
+        if (loaded.kind !== 'srl') throw new UsageError('--program --to rq translates a SPARQL 1.2 RL rule set (.srl) to SPARQL CONSTRUCT queries');
+        stdout(translateRuleSet(loaded.compiled.ruleSet, { source: files.find((file) => inputKind(file) === 'srl') }).join('\n'));
+        return 0;
+      }
       stdout(format === 'jrl' ? writeJsonLdRules(program.sources) : loaded.text);
       return 0;
     }

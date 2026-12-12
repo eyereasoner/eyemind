@@ -14,7 +14,7 @@
 | `.cache/w3c/rdf-messages/` | [w3c-cg/rsp](https://github.com/w3c-cg/rsp), `spec/messages-tests.bs` |
 | `.cache/w3c/rdf-tests/` | [w3c/rdf-tests](https://github.com/w3c/rdf-tests), `rdf/` |
 | `.cache/w3c/shacl/` | [w3c/data-shapes](https://github.com/w3c/data-shapes), the SHACL 1.2 root manifest and its includes |
-| `.cache/w3c/sparql-rl/` | [w3c/data-shapes](https://github.com/w3c/data-shapes), `shacl12-test-suite/tests/sparql-rl` |
+| `.cache/w3c/sparql-rl/` | [w3c/data-shapes](https://github.com/w3c/data-shapes), `shacl12-test-suite/tests/sparql-rl`, and `sparql12-rl/example-translations` as `translations/` once published |
 | `.cache/w3c/sparql-tests/` | [w3c/rdf-tests](https://github.com/w3c/rdf-tests), the SPARQL 1.0, 1.1 and 1.2 query and Update test directories of `sparql/` |
 
 A normal run reuses the cache without checking upstream. If the cache is

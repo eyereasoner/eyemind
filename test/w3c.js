@@ -11,13 +11,15 @@
 // test decides whether its action entails its result, or with false for a
 // result whether its action is inconsistent, under its regime and recognized
 // datatypes: a positive test must, a negative one must not.
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import assert from 'node:assert/strict';
 import { Struct, loadText, write } from '../src/index.js';
 import { rdfEntails } from '../src/entailment.js';
 import { DEFAULT_GRAPH, parseRdf, rdfFormat, writeRdf } from '../src/rdf.js';
 import { compileRuleSet, parseRuleSet, readRuleSet, reasonSrl } from '../src/srl.js';
+import { BASE_GRAPH, translateRuleSet } from '../src/srl-construct.js';
+import { main } from '../src/cli.js';
 import { cachePaths } from '../tools/test-cache.js';
 
 export const W3C_BASE = 'https://w3c.github.io/rdf-tests/';
@@ -203,35 +205,38 @@ const SRL_MIRROR = cachePaths().srl;
 const SRLT = 'http://www.w3.org/ns/sparql-rl-tests#';
 const srlRead = (url) => readFileSync(join(SRL_MIRROR, ...url.slice(SRL_BASE.length).replace(/#.*$/, '').split('/')), 'utf8');
 
+// A manifest of the SPARQL 1.2 RL suite, indexed by subject and predicate.
+function manifestGraph(url, mirror) {
+  const path = join(mirror, ...url.slice(SRL_BASE.length).replace(/#.*$/, '').split('/'));
+  const { quads } = parseRdf(readFileSync(path, 'utf8'), { format: 'turtle', base: url });
+  const index = new Map();
+  for (const [s, p, o] of quads) {
+    const k = `${write(s)} ${p.args[0]}`;
+    if (!index.has(k)) index.set(k, []);
+    index.get(k).push(o);
+  }
+  const objects = (s, p) => index.get(`${write(s)} ${p}`) ?? [];
+  const list = (head) => {
+    const items = [];
+    for (let node = head; node && !(node.name === 'iri' && node.args[0] === `${RDF}nil`); node = objects(node, `${RDF}rest`)[0]) {
+      items.push(objects(node, `${RDF}first`)[0]);
+    }
+    return items;
+  };
+  const entries = () => quads.filter((q) => q[1].args[0] === `${MF}entries`).flatMap((q) => list(q[2]));
+  return { quads, objects, list, entries };
+}
+
 export function sparqlRlCases({ mirror = SRL_MIRROR } = {}) {
   const root = `${SRL_BASE}manifest-sparql-rl.ttl`;
-  const graph = (url) => {
-    const path = join(mirror, ...url.slice(SRL_BASE.length).replace(/#.*$/, '').split('/'));
-    const { quads } = parseRdf(readFileSync(path, 'utf8'), { format: 'turtle', base: url });
-    const index = new Map();
-    for (const [s, p, o] of quads) {
-      const k = `${write(s)} ${p.args[0]}`;
-      if (!index.has(k)) index.set(k, []);
-      index.get(k).push(o);
-    }
-    const objects = (s, p) => index.get(`${write(s)} ${p}`) ?? [];
-    const list = (head) => {
-      const items = [];
-      for (let node = head; node && !(node.name === 'iri' && node.args[0] === `${RDF}nil`); node = objects(node, `${RDF}rest`)[0]) {
-        items.push(objects(node, `${RDF}first`)[0]);
-      }
-      return items;
-    };
-    return { quads, objects, list };
-  };
+  const graph = (url) => manifestGraph(url, mirror);
   const top = graph(root);
   const includes = top.quads.filter((q) => q[1].args[0] === `${MF}include`).flatMap((q) => top.list(q[2])).map((t) => t.args[0]);
   const cases = [];
   for (const manifest of includes) {
     const g = graph(manifest);
     const section = manifest.split('/').slice(-2, -1)[0];
-    const entries = g.quads.filter((q) => q[1].args[0] === `${MF}entries`).flatMap((q) => g.list(q[2]));
-    for (const entry of entries) {
+    for (const entry of g.entries()) {
       const type = g.objects(entry, `${RDF}type`).map((t) => t.args[0]).find((t) => t.startsWith(SRLT));
       if (!type) continue;
       const action = g.objects(entry, `${MF}action`)[0];
@@ -289,6 +294,73 @@ function byValue(quad) {
     if (m[1] === 'integer' && /^[+-]?\d+$/.test(t.args[0])) return BigInt(t.args[0]);
     const n = Number(t.args[0]);
     return Number.isNaN(n) ? t : new Struct('literal', [String(n), t.args[1]]);
+  });
+}
+
+// A SPARQL query run by the command line over files given as text; the
+// RDF answer as quads.
+function construct(query, files) {
+  const out = [];
+  const err = [];
+  const names = Object.keys(files);
+  const code = main([...names, 'query.rq'], { stdin: () => '', stdout: (text) => out.push(text), stderr: (text) => err.push(text),
+    readFile: (path) => (path === 'query.rq' ? query : files[path]) });
+  if (code !== 0) throw new Error(`the query failed: ${err.join('').trim()}\n${query}`);
+  return parseRdf(out.join(''), { format: 'turtle', scope: 'answer' }).quads;
+}
+
+// The rules of an evaluation test translated to CONSTRUCT queries, by the
+// note "Translation of SPARQL-RL to SPARQL", and run over the dataset of
+// the expected closure, the data with the inference graph, and the base
+// graph, the data, as the named graph <urn:srl:base-graph>. The closure is
+// a model of the rules: no query adds a triple to it. Every inferred triple
+// is a DATA triple or the answer of a query, unless a rule is not compared:
+// one with a blank node in its head, or one that makes terms or reads the
+// clock, whose answers differ from run to run.
+export function runSrlTranslationCase(c) {
+  const resolve = (iri) => { try { return srlRead(iri); } catch { return null; } };
+  const ruleSet = readRuleSet(srlRead(c.ruleset), { base: c.ruleset, filename: c.ruleset, resolve });
+  const data = c.data.flatMap((url) => parseRdf(srlRead(url), { format: 'turtle', base: url, scope: url }).quads);
+  const inferred = parseRdf(srlRead(c.result), { format: 'turtle', base: c.result, scope: 'expected' }).quads;
+  const key = (quad) => quad.slice(0, 3).map((t) => write(t)).join(' ');
+  const closure = new Set([...data, ...inferred].map(key));
+  const answered = new Set(compileRuleSet(ruleSet).given.map((t) => key(t.args)));
+  const dataset = `${writeRdf([...data, ...inferred], { format: 'n-triples' })}GRAPH <${BASE_GRAPH}> {\n${writeRdf(data, { format: 'n-triples' })}}\n`;
+  let complete = true;
+  translateRuleSet(ruleSet).forEach((query, i) => {
+    const rule = ruleSet.rules[i];
+    if (rule.head.some((t) => t.s.type === 'blank' || t.o.type === 'blank') || /\b(NOW|UUID|STRUUID|BNODE|RAND)\(/.test(query)) {
+      complete = false;
+      return;
+    }
+    for (const k of construct(query, { 'closure.trig': dataset }).map(key)) {
+      if (!closure.has(k)) throw new Error(`the query of rule ${i + 1} adds ${k}\n${query}`);
+      answered.add(k);
+    }
+  });
+  const missing = inferred.map(key).filter((k) => !answered.has(k));
+  if (complete && missing.length) throw new Error(`no query gives ${missing[0]}`);
+}
+
+// The translation examples of the note, when the cache has them: each rule's
+// query gives the graph the published query gives over the example's data.
+export function srlTranslationExamples({ mirror = SRL_MIRROR } = {}) {
+  const directory = join(mirror, 'translations');
+  if (!existsSync(join(directory, 'manifest.ttl'))) return [];
+  const g = manifestGraph(`${SRL_BASE}translations/manifest.ttl`, mirror);
+  const read = (url) => readFileSync(join(mirror, ...url.slice(SRL_BASE.length).split('/')), 'utf8');
+  return g.entries().map((entry) => {
+    const action = g.objects(entry, `${MF}action`)[0].args[0];
+    const stem = action.replace(/\.srl$/, '');
+    const data = [`${stem}-data.ttl`, `${stem}-data.trig`].find((url) => existsSync(join(mirror, ...url.slice(SRL_BASE.length).split('/'))));
+    return { name: stem.slice(stem.lastIndexOf('/') + 1), run: () => {
+      const translated = translateRuleSet(readRuleSet(read(action), { base: action, filename: action }));
+      assert.equal(translated.length, 1, `${action} holds one rule`);
+      const files = { [`data.${data.slice(data.lastIndexOf('.') + 1)}`]: read(data) };
+      const expected = construct(read(g.objects(entry, `${MF}result`)[0].args[0]), files);
+      const actual = construct(translated[0], files);
+      if (!isomorphic(actual.map(byValue), expected.map(byValue))) throw new Error(`the translated query gives another graph\n${translated[0]}`);
+    } };
   });
 }
 

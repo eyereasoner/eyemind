@@ -30,14 +30,14 @@ made by the rule.
 # A route planner has distances in miles, some already converted. Kilometres
 # are computed only for routes whose base data has none, so a given value is
 # never overwritten. Shows SET with arithmetic, an xsd:integer cast, and
-# NOT DATA, which looks only at the base graph supplied with the rule set.
+# NOT GROUND, which looks only at the base graph supplied with the rule set.
 PREFIX : <http://example.org/routes#>
 PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 
 RULE { ?route :distanceKm ?km }
 WHERE {
   ?route :distanceMiles ?miles
-  NOT DATA { ?route :distanceKm ?given }
+  NOT GROUND { ?route :distanceKm ?given }
   SET(?km := xsd:integer(?miles * 1.609344))
 }
 ```
@@ -46,7 +46,7 @@ WHERE {
 
 ```ttl
 # Three routes have distances in miles; one already has a kilometre value.
-# The companion rules fill only missing values, showing NOT DATA and a cast.
+# The companion rules fill only missing values, showing NOT GROUND and a cast.
 PREFIX : <http://example.org/routes#>
 
 :ghent-bruges :distanceMiles 30 .
@@ -67,7 +67,7 @@ PREFIX : <http://example.org/routes#>
 :ghent-brussels :distanceKm 56 .
 ```
 
-NOT DATA excludes the Antwerp route because its base graph already supplies 60 kilometres. Arithmetic and an integer cast give 48 kilometres for Bruges and 56 for Brussels.
+NOT GROUND excludes the Antwerp route because its base graph already supplies 60 kilometres. Arithmetic and an integer cast give 48 kilometres for Bruges and 56 for Brussels.
 
 The check report records the corresponding claims as JavaScript expressions:
 
@@ -88,7 +88,7 @@ rule with its bindings, including the exact decimal product `48.28032`
 before the cast. The listings `derived(Pattern, Facts)` hold the inferred
 triples, and the call tables every answer of each call the question makes:
 the miles triples, the arithmetic helpers of the compiled rule set and the
-NOT DATA test, whose table is empty for the Bruges and Brussels routes:
+NOT GROUND test, whose table is empty for the Bruges and Brussels routes:
 
 ```js
 called(srl_not_1_1(iri('http://example.org/routes#ghent-bruges')), [])
@@ -96,7 +96,7 @@ called(srl_not_1_1(iri('http://example.org/routes#ghent-bruges')), [])
 
 The checker follows this certificate without calling the reasoning engine.
 It checks each call table by applying the compiled program one level, so an
-empty table for NOT DATA must agree with the base graph, requires the
+empty table for NOT GROUND must agree with the base graph, requires the
 listings to be closed under the rule, and replays each listed triple's
 firing, computing the arithmetic itself. The verdict establishes that the
 claims follow from the program and are every answer of its question.

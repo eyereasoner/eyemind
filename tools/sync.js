@@ -25,6 +25,9 @@ const ROOT = fileURLToPath(new URL('../', import.meta.url));
 const RDF_SOURCE = 'https://github.com/w3c/rdf-tests';
 const SRL_SOURCE = 'https://github.com/w3c/data-shapes';
 const SRL_PATH = 'shacl12-test-suite/tests/sparql-rl';
+// The translation examples of the note "Translation of SPARQL-RL to SPARQL",
+// beside the specification rather than in the suite's manifest.
+const SRL_TRANSLATIONS = 'sparql12-rl/example-translations';
 const SPARQL_TEST_MANIFESTS = [...new Set([...SPARQL_MANIFESTS, ...SPARQL_UPDATE_MANIFESTS])];
 const MOBIBENCH_SOURCE = 'https://github.com/william-vw/mobibench';
 const suiteNames = { notation3tests: 'Notation3', rdf: 'W3C RDF', srl: 'W3C SPARQL 1.2 RL',
@@ -216,8 +219,9 @@ export async function syncTestSuites({ root = ROOT, checkouts = {}, log = consol
 
     log('Syncing W3C SPARQL 1.2 RL...');
     const srl = join(temporary, 'sparql-rl');
-    const srlCheckout = checkout(SRL_SOURCE, checkouts['w3c-sparql-rl'] ?? checkouts['w3c-shacl'], join(temporary, 'srl-upstream'), [SHACL_PATH]);
+    const srlCheckout = checkout(SRL_SOURCE, checkouts['w3c-sparql-rl'] ?? checkouts['w3c-shacl'], join(temporary, 'srl-upstream'), [SHACL_PATH, SRL_TRANSLATIONS]);
     copy(join(srlCheckout, SRL_PATH), srl);
+    if (existsSync(join(srlCheckout, SRL_TRANSLATIONS))) copy(join(srlCheckout, SRL_TRANSLATIONS), join(srl, 'translations'));
     licenses(srlCheckout, srl);
     const srlCases = sparqlRlCases({ mirror: srl });
     validate(srlCases, SRL_BASE, srl);

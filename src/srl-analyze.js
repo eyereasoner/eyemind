@@ -48,7 +48,7 @@ function displayRuleName(name, prefixes = {}) { return /^https?:/.test(name) ? c
 
 function dependencyGraph(program, options = {}) {
   const rules = program.rules.map((rule, index) => {
-    // WHERE DATA and NOT DATA read the immutable base graph. Rule heads can
+    // WHERE GROUND and NOT GROUND read the immutable base graph. Rule heads can
     // never add triples to that graph, so those patterns do not create rule
     // dependencies (§4.3 dependency is about possible head/body matching in
     // the inference graph).

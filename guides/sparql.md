@@ -1,6 +1,6 @@
 # SPARQL queries, Update and RL
 
-*Updated 11 December 2026*
+*Updated 12 December 2026*
 
 ![Quill holds a SELECT query card asking who knows Rust. Mind hands back a table with two rows, ada on the platform team and linus on the tools team, and says: two rows, with a checked proof.](../assets/guides/sparql/01-select.svg)
 
@@ -153,9 +153,9 @@ Turtle (`--all` adds the base graph). Rules become `implies`, `NOT` becomes
 `not`, `GROUP` becomes `findall_sorted`, and a SPARQL error is a goal that
 fails. Local variable names in `NOT` and `GROUP` cannot be bound again
 elsewhere in the same rule. Decimals are exact (`0.1 + 0.2` is `0.3`) and
-floats are binary64. `WHERE DATA` and `NOT DATA` match only the supplied
-base graph. eyemind also accepts `GROUND` in those positions for W3C test
-suite compatibility. `NOW()` and `UUID()` use a clock and seed captured at
+floats are binary64. `WHERE GROUND` and `NOT GROUND` match only the supplied
+base graph; the earlier drafts' `WHERE DATA` and `NOT DATA` are an error
+that names the `GROUND` form. `NOW()` and `UUID()` use a clock and seed captured at
 compilation, which a saved proof retains.
 
 The base graph is one graph, the data in Turtle or N-Triples; a replayed
@@ -167,6 +167,21 @@ eyemind -c rules.srl facts.ttl                           # the inference graph, 
 ```
 
 [Socrates in SPARQL 1.2 RL](https://eyereasoner.github.io/eyemind/examples/deck/socrates-srl)
+
+`--program --to rq` translates each rule to a SPARQL `CONSTRUCT` query, by
+the algorithm of the Working Group's informative note
+[Translation of SPARQL-RL to SPARQL](https://github.com/w3c/data-shapes/pull/1496).
+Each query computes one application of its rule over a dataset whose default
+graph is the evaluation graph and whose named graph
+`<urn:srl:base-graph>` is the base graph, which `GROUND` reaches with
+`GRAPH`. `NOT` becomes `FILTER NOT EXISTS`, `SET` a `BIND` whose error removes
+the solution, and `GROUP` a sub-`SELECT` joined on its keys. The queries do
+not evaluate the rule set: its imports, DATA blocks, stratification and
+repeated rounds stay with the rule set evaluation that runs them.
+
+```sh
+eyemind --program --to rq examples/distances-srl.srl     # one CONSTRUCT query per rule
+```
 
 ## The test suites
 

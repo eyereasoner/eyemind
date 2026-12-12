@@ -99,7 +99,8 @@ goals, and keep error messages specific and user-facing text direct.
     with exact decimal rules and a captured clock/seed for execution functions, read
     by the SRL tokenizer, parser and analysis (`srl-tokenizer.js`,
     `srl-parser.js`, `srl-term.js`, `srl-assignments.js`, `srl-analyze.js`,
-    `srl-builtin-names.js`).
+    `srl-builtin-names.js`). `srl-construct.js` translates each rule to a SPARQL CONSTRUCT
+    query for `--program --to rq`, by the Working Group's note on translating SPARQL-RL to SPARQL.
     `sparql.js`: SPARQL 1.2 queries (`.rq`) compiled to a program over the dataset
     of the RDF inputs or of FROM and FROM NAMED, or over the working graph of the RDF
     logic profiles, with SELECT rows collected by `findall_sorted` so duplicates stay,

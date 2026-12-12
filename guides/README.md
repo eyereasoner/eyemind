@@ -5,6 +5,8 @@ recently updated guides come first.*
 
 ## Guides
 
+- [SPARQL queries, Update and RL](sparql.md) · updated 12 December 2026 ·
+  queries with checked proofs, lists and maps, updates, rules in SPARQL and their translation to CONSTRUCT queries.
 - [Getting started with JSON-LD and JSON-LD Rules](jsonld-intro.md) · updated 12 December 2026 ·
   read a link between two people, infer an ancestor link, and check family data with a list and a graph pattern.
 - [Writing JSON-LD Rules](jsonld-rules.md) · updated 12 December 2026 ·
@@ -19,8 +21,6 @@ recently updated guides come first.*
 - [RDF Messages and streaming](rdf-messages.md) · updated 11 December 2026 ·
   message logs with a checked proof in every rule language, one message at a time, rules specialized
   to a background and an output contract.
-- [SPARQL queries, Update and RL](sparql.md) · updated 11 December 2026 ·
-  queries with checked proofs, lists and maps, updates, and rules in SPARQL.
 - [Logical English in ten languages](logical-english.md) · updated 11 December 2026 ·
   one `.le` extension for ten languages, checked explanations, and quantity
   models with units, equations and scenario checks.
