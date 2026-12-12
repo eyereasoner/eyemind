@@ -289,30 +289,48 @@ The scope of a **`var:` variable** is its statement:
 So `var:x` in `if` and `var:x` in `then` are one variable, and `var:x` in
 two statements are two unrelated variables.
 
-The scope of a **blank node** is given by the first row of this table that
-applies to it:
+**Blank nodes and RDF.** A blank node label first has its RDF meaning.
+JSON-LD turns each document into an RDF dataset, in which one label is one
+blank node throughout that document, in all of its graphs. Two documents
+never share a blank node, even under the same label: RDF merges the graphs
+of different documents, keeping their blank nodes apart. JRL keeps this
+meaning for the blank nodes that are data: those of input data and those of
+`Fact` statements.
 
-| Blank node | Scope |
+A rule document also uses blank nodes in patterns, in heads and in graph
+terms. JRL reads these as SPARQL reads the blank nodes of a query: not as
+nodes of the data, but as names whose scope is one statement, or a part of
+one statement.
+
+**The scope of a blank node.** Look at the occurrences of the label within
+one statement, and take the first row of this table that applies:
+
+| The occurrences in the statement | Scope | Meaning |
+| --- | --- | --- |
+| Inside a graph argument of a call ([Section 3.4](#34-goals)) | That graph argument | A variable of that goal only. |
+| All inside one graph term ([Section 3.6](#36-graph-terms)) | The innermost graph term that contains all of them | "Something" within the quoted claim only. |
+| In a `Fact`, otherwise | The document, as in RDF | A node of the data: one particular thing. |
+| In the premises of any other statement | The statement | A variable of the statement, as in a SPARQL basic graph pattern. A node object without `@id` gives one. |
+| In the `then` of a forward rule | The statement | A new node, called a *witness*. All heads of one firing share it, and firings that agree on their frontier use the same witness ([Section 5.4](#54-statements-as-sentences)). |
+
+A blank node of input data has that input document as its scope.
+
+Some consequences, for the same label used in two places:
+
+| Where the label is used | Result |
 | --- | --- |
-| In the data of an input | That input. Blank nodes of two inputs are never the same, even under the same label. |
-| In a graph argument of a call ([Section 3.4](#34-goals)) | That graph argument. The same label outside the argument is a different blank node. |
-| In a statement, with every occurrence of its label inside one graph term ([Section 3.6](#36-graph-terms)) | The innermost graph term that contains all those occurrences. |
-| In a statement, otherwise | The statement. |
+| In two `Fact` statements of one document | One node, as in RDF. |
+| In a `Fact` and in input data, or in `Fact` statements of two rule documents | Two nodes, as when RDF merges two documents. |
+| In a `Fact` and in the premises of a rule | The rule's blank node is a variable. It can match any node, the `Fact`'s node included. |
+| In a `Fact` and in the head of a forward rule | The rule's blank node is a witness, a new node, never the `Fact`'s node. |
+| In the heads of two forward rules | Two witnesses, one of each rule. |
+| In `if` and in a graph goal of `and` of one statement | One variable of the statement. |
+| In a graph argument of a call and elsewhere in the statement | The one in the argument is a variable of that goal only. |
+| In an outer and an inner graph term of one statement | One blank node, scoped to the outer graph term. |
+| Inside a graph term and outside every graph term of one statement | One blank node, with the scope and meaning of the occurrence outside: in a `Fact`, a node of the data. |
 
-JSON-LD itself reads a blank node label as one node throughout the
-document. In a rule document, these scopes decide instead which occurrences
-of a label are one blank node:
-
-- the same label in two statements gives two blank nodes, one in each;
-- the same label in `if` and in a graph goal of `and` gives one blank node,
-  scoped to the statement;
-- the same label in an outer and an inner graph term of one statement gives
-  one blank node, scoped to the outer graph term;
-- the same label inside a graph term and outside every graph term gives one
-  blank node, scoped to the statement.
-
-Give different blank nodes different labels, and these cases never
-surprise you.
+Give blank nodes with different roles different labels, and none of these
+cases will surprise you.
 
 **Variables.** An IRI `var:NAME` is a logical variable.
 
@@ -324,19 +342,7 @@ surprise you.
   it is written as a key, such as `"var:p"`; as a class, as
   `"@type": "var:class"`.
 
-**Blank nodes.** What a blank node means follows from its scope, and, for
-the statement scope, from where it is:
-
-| Scope | Where | Meaning |
-| --- | --- | --- |
-| An input | | A constant: one particular thing in the data. |
-| The statement | A premise | A variable of the statement, as in a SPARQL basic graph pattern. A node object without `@id` gives one. |
-| The statement | The `then` of a forward rule | A new node, called a *witness*. All heads of one firing share it, and firings that agree on their frontier use the same witness ([Section 5.4](#54-statements-as-sentences)). |
-| The statement | A `Fact` | A constant. |
-| A graph argument | | A variable of that goal only ([Section 3.4](#34-goals)). |
-| A graph term | | "Something" within the quoted claim only ([Section 3.6](#36-graph-terms)). |
-
-For a blank node scoped to a statement:
+**Rules for blank nodes in rules.** For a blank node scoped to a statement:
 
 - It MUST NOT appear both in the premises and in the heads. Use a `var:`
   variable to carry a value from one to the other.
@@ -835,9 +841,9 @@ triples it quotes.
 
 **Input data.** An input dataset is read as the set of its quad atoms.
 
-- A blank node of the data is scoped to its input
-  ([Section 3.2](#32-variables-and-blank-nodes)). Blank nodes of two inputs
-  are never the same node, even under the same label: the inputs are merged, not
+- A blank node of the data is scoped to its input document
+  ([Section 3.2](#32-variables-and-blank-nodes)). Blank nodes of two
+  documents are never the same node, even under the same label: the inputs are merged, not
   unioned, as RDF Semantics merges graphs.
 - A blank node of the data is a constant of the reasoning. It matches only
   itself, and a variable can bind to it. This is the Skolemized reading of
@@ -925,6 +931,8 @@ as first-order sentences with Skolem functions. In each sentence:
 | `Tabled` | no sentence; it only affects termination ([LS Section 7.6](https://eyereasoner.github.io/eyemind/LS-SPEC#76-termination-and-proof-claims)) |
 
 The blank nodes of a `Fact` are constants, so a fact states ground quads.
+As in RDF, the same label in two `Fact` statements of one document is the
+same constant ([Section 3.2](#32-variables-and-blank-nodes)).
 The blank nodes scoped to a graph term are not quantified in these
 sentences: they are part of the term, which is a closed value.
 
@@ -1402,7 +1410,7 @@ This appendix is informative.
 | Pattern | Triples with variables, which match data ([Section 3.1](#31-graph-patterns)). |
 | Premise | A condition of a rule: the triples of `if` and the goals of `and`. |
 | Quad | A triple together with the graph it is in. |
-| Scope | The part of a document in which the name of a variable or blank node means one and the same thing: a statement, a graph term, a graph argument of a call or an input ([Section 3.2](#32-variables-and-blank-nodes)). |
+| Scope | The part of a document in which the name of a variable or blank node means one and the same thing: a document, as in RDF, for the blank nodes of data and of `Fact` statements; otherwise a statement, a graph term or a graph argument of a call ([Section 3.2](#32-variables-and-blank-nodes)). |
 | Solution | Values for a rule's variables that make all its premises hold ([Section 5.3](#53-solutions)). |
 | Statement | One item of a program: a fact, rule, query, constraint or table declaration ([Section 2.2](#22-programs-and-statements)). |
 | Triple | One statement of data: a subject, a predicate and an object, such as `ex:bob ex:likes ex:pizza`. |

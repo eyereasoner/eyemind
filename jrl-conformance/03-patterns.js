@@ -469,6 +469,36 @@ conformance("JRL: a blank node label in a Fact is one constant", [
   stdout(["// Answers: each instance of a query() that holds.", "jrl_result(answer('joined'))"]),
 ])
 
+conformance("JRL: a blank node label of a Fact in a rule premise is a variable that matches any node", [
+  spec("JRL-SPEC.3.2"),
+  args("--to eyemind program.jrl"),
+  file("program.jrl", ["{ \"@context\": [\"https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld\", {\"ex\": \"http://example.org/\", \"p\": {\"@id\": \"ex:p\", \"@type\": \"@id\"}, \"q\": {\"@id\": \"ex:q\", \"@type\": \"@id\"}, \"r\": {\"@id\": \"ex:r\", \"@type\": \"@id\"}, \"v\": {\"@id\": \"ex:v\"}}], \"@type\": \"Program\", \"statements\": [", "{\"@type\": \"Fact\", \"then\": [{\"@id\": \"_:k\", \"p\": \"ex:a\", \"v\": \"one\"}, {\"@id\": \"ex:c\", \"p\": \"ex:a\", \"v\": \"two\"}]},", "{\"@type\": \"Query\", \"if\": {\"@id\": \"_:k\", \"p\": \"ex:a\", \"v\": {\"@id\": \"var:w\"}}, \"then\": {\"call\": \"answer\", \"args\": [{\"@id\": \"var:w\"}]}}", "] }"]),
+  stdout(["// Answers: each instance of a query() that holds.", "jrl_result(answer(literal('two', datatype('http://www.w3.org/2001/XMLSchema#string'))))", "jrl_result(answer(literal('one', datatype('http://www.w3.org/2001/XMLSchema#string'))))"]),
+])
+
+conformance("JRL: a blank node label of a Fact in a forward rule head is a new node, not the Fact's", [
+  spec("JRL-SPEC.3.2"),
+  args("--to eyemind program.jrl"),
+  file("program.jrl", ["{ \"@context\": [\"https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld\", {\"ex\": \"http://example.org/\", \"p\": {\"@id\": \"ex:p\", \"@type\": \"@id\"}, \"q\": {\"@id\": \"ex:q\", \"@type\": \"@id\"}, \"r\": {\"@id\": \"ex:r\", \"@type\": \"@id\"}, \"v\": {\"@id\": \"ex:v\"}}], \"@type\": \"Program\", \"statements\": [", "{\"@type\": \"Fact\", \"then\": [{\"@id\": \"_:k\", \"p\": \"ex:a\"}, {\"@id\": \"ex:b\", \"v\": \"x\"}]},", "{\"@type\": \"Rule\", \"if\": {\"@id\": \"var:s\", \"v\": \"x\"}, \"then\": {\"@id\": \"_:k\", \"r\": \"var:s\"}},", "{\"@type\": \"Query\", \"and\": [{\"call\": \"findall\", \"args\": [{\"@id\": \"var:x\"}, {\"@graph\": {\"@id\": \"var:x\", \"p\": \"ex:a\", \"r\": \"ex:b\"}}, {\"@id\": \"var:l\"}]}, {\"call\": \"rdf_count\", \"args\": [{\"@id\": \"var:l\"}, {\"@id\": \"var:n\"}]}], \"then\": {\"call\": \"answer\", \"args\": [{\"@id\": \"var:n\"}]}}", "] }"]),
+  stdout(["// Answers: each instance of a query() that holds.", "jrl_result(answer(0))"]),
+])
+
+conformance("JRL: Facts of two rule documents never share a blank node, as when RDF merges documents", [
+  spec("JRL-SPEC.3.2"),
+  args("--to eyemind one.jrl two.jrl"),
+  file("one.jrl", ["{ \"@context\": [\"https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld\", {\"ex\": \"http://example.org/\", \"p\": {\"@id\": \"ex:p\", \"@type\": \"@id\"}, \"q\": {\"@id\": \"ex:q\", \"@type\": \"@id\"}, \"r\": {\"@id\": \"ex:r\", \"@type\": \"@id\"}, \"v\": {\"@id\": \"ex:v\"}}], \"@type\": \"Program\", \"statements\": [", "{\"@type\": \"Fact\", \"then\": {\"@id\": \"_:k\", \"p\": \"ex:a\"}}", "] }"]),
+  file("two.jrl", ["{ \"@context\": [\"https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld\", {\"ex\": \"http://example.org/\", \"p\": {\"@id\": \"ex:p\", \"@type\": \"@id\"}, \"q\": {\"@id\": \"ex:q\", \"@type\": \"@id\"}, \"r\": {\"@id\": \"ex:r\", \"@type\": \"@id\"}, \"v\": {\"@id\": \"ex:v\"}}], \"@type\": \"Program\", \"statements\": [", "{\"@type\": \"Fact\", \"then\": {\"@id\": \"_:k\", \"q\": \"ex:b\"}},", "{\"@type\": \"Query\", \"and\": [{\"call\": \"findall\", \"args\": [{\"@id\": \"var:x\"}, {\"@graph\": {\"@id\": \"var:x\", \"p\": \"ex:a\", \"q\": \"ex:b\"}}, {\"@id\": \"var:l\"}]}, {\"call\": \"rdf_count\", \"args\": [{\"@id\": \"var:l\"}, {\"@id\": \"var:n\"}]}], \"then\": {\"call\": \"answer\", \"args\": [{\"@id\": \"var:n\"}]}}", "] }"]),
+  stdout(["// Answers: each instance of a query() that holds.", "jrl_result(answer(0))"]),
+])
+
+conformance("JRL: a Fact and input data never share a blank node, as when RDF merges documents", [
+  spec("JRL-SPEC.3.2"),
+  args("--to eyemind program.jrl data.jsonld"),
+  file("program.jrl", ["{ \"@context\": [\"https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld\", {\"ex\": \"http://example.org/\", \"p\": {\"@id\": \"ex:p\", \"@type\": \"@id\"}, \"q\": {\"@id\": \"ex:q\", \"@type\": \"@id\"}, \"r\": {\"@id\": \"ex:r\", \"@type\": \"@id\"}, \"v\": {\"@id\": \"ex:v\"}}], \"@type\": \"Program\", \"statements\": [", "{\"@type\": \"Fact\", \"then\": {\"@id\": \"_:k\", \"p\": \"ex:a\"}},", "{\"@type\": \"Query\", \"and\": [{\"call\": \"findall\", \"args\": [{\"@id\": \"var:x\"}, {\"@graph\": {\"@id\": \"var:x\", \"p\": \"ex:a\", \"q\": \"ex:b\"}}, {\"@id\": \"var:l\"}]}, {\"call\": \"rdf_count\", \"args\": [{\"@id\": \"var:l\"}, {\"@id\": \"var:n\"}]}], \"then\": {\"call\": \"answer\", \"args\": [{\"@id\": \"var:n\"}]}}", "] }"]),
+  file("data.jsonld", ["{\"@context\": {\"ex\": \"http://example.org/\", \"q\": {\"@id\": \"ex:q\", \"@type\": \"@id\"}}, \"@id\": \"_:k\", \"q\": \"ex:b\"}"]),
+  stdout(["// Answers: each instance of a query() that holds.", "jrl_result(answer(0))"]),
+])
+
 conformance("JRL: nested node objects without @id in a Fact are distinct nodes", [
   spec("JRL-SPEC.3.2"),
   args("--to eyemind program.jrl"),
