@@ -371,6 +371,16 @@ test('a built-in waits for a later built-in that binds its input', () => {
   assert.match(out, /:r :is \(4 5\) \./);
   assert.match(out, /:s :is 0\.0 \./);
 });
+test('a backward rule runs a reversible built-in on the conclusion its caller binds, in the written order', () => {
+  const out = checkedReason(`${P}{ () :small true } <= { }.
+    { ?l :small true } <= { ((?x) ?rest) list:append ?l. ?x math:lessThan 5. ?rest :small true }.
+    :a :list (1 2). :b :list (1 9).
+    { ?c :list ?l. ?l :small true } => { ?c :small true }.
+    { ?c :list ?l. ?SCOPE log:notIncludes { ?l :small true } } => { ?c :small false }.`);
+  assert.match(out, /:a :small true \./);
+  assert.match(out, /:b :small false \./);
+  assert.doesNotMatch(out, /:a :small false|:b :small true/);
+});
 test('a built-in with nothing to compute holds, and its variables stay universal', () => {
   const out = reason(`${P}{ ?x math:sin ?y } => { { ?x math:sin 0.0 } => { :r :is ?x } }.`);
   assert.match(out, /\{ \?x <http:\/\/www.w3.org\/2000\/10\/swap\/math#sin> 0\.0 \} => \{ :r :is \?x \} \./);

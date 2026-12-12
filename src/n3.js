@@ -928,10 +928,10 @@ function reorder(triples, outside, given) {
   };
   const order = [];
   const bound = new Set(given);
-  // What the premise itself binds: a backward rule's conclusion is usually,
-  // but not always, bound by its caller, too weak a ground to run a
-  // built-in backward on.
-  const placed = new Set();
+  // What binds a built-in's object, so that it runs backward: the premise,
+  // or a backward rule's caller, which binds the conclusion as the written
+  // order of { ((?x) ?r) list:append ?l. ... } <= relies on.
+  const placed = new Set(given);
   const pending = [];
   // What a goal binds: an ordinary triple its variables, a test nothing, a
   // collection its list, and another built-in its object.
