@@ -517,3 +517,23 @@ conformance("JRL: a Tabled declaration with then is rejected", [
   stderr(prefix("eyemind:")),
   stdout([]),
 ])
+
+conformance("JRL: a required program is missing", [
+  spec("JRL-SPEC.2.2"),
+  args("--to eyemind client.jrl"),
+  file("client.jrl", ["{\"@context\": [\"https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld\", {\"ex\": \"http://example.org/\"}], \"@id\": \"ex:client\", \"@type\": \"Program\", \"jrl:requires\": {\"@id\": \"ex:policy\"}, \"statements\": []}"]),
+  exit(1),
+  stderr(prefix("eyemind:")),
+  stdout([]),
+])
+
+conformance("JRL: two programs with the required IRI are ambiguous", [
+  spec("JRL-SPEC.2.2"),
+  args("--to eyemind client.jrl a.jrl b.jrl"),
+  file("client.jrl", ["{\"@context\": [\"https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld\", {\"ex\": \"http://example.org/\"}], \"@id\": \"ex:client\", \"@type\": \"Program\", \"jrl:requires\": {\"@id\": \"ex:policy\"}, \"statements\": []}"]),
+  file("a.jrl", ["{\"@context\": [\"https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld\", {\"ex\": \"http://example.org/\"}], \"@id\": \"ex:policy\", \"@type\": \"Program\", \"statements\": []}"]),
+  file("b.jrl", ["{\"@context\": [\"https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld\", {\"ex\": \"http://example.org/\"}], \"@id\": \"ex:policy\", \"@type\": \"Program\", \"statements\": []}"]),
+  exit(1),
+  stderr(prefix("eyemind:")),
+  stdout([]),
+])

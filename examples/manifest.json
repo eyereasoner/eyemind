@@ -9,6 +9,11 @@
     "files": ["socrates-jrl.jrl", "data/socrates-jrl.jsonld"]
   },
   {
+    "name": "trusted-reports-jrl",
+    "description": "A reusable rail policy reads its own rule annotation to accept a quoted reopening report from the dispatcher",
+    "files": ["trusted-reports-jrl.jrl", "data/trusted-reports-jrl.jrl"]
+  },
+  {
     "name": "family-jrl",
     "description": "Recursive ancestry over JSON-LD data, with a query that projects Alice's descendants",
     "files": ["family-jrl.jrl", "data/family-jrl.jsonld"]

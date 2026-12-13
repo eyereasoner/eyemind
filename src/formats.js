@@ -33,7 +33,7 @@ import { readTerms } from './reader.js';
 import { DEFAULT_GRAPH, parseRdf, rdfDocument, rdfFormat, writeRdf } from './rdf.js';
 import { resultToN3, compileSources, readN3Data } from './n3.js';
 import { compileSrl, srlAnswers, srlQuads } from './srl.js';
-import { compileJsonLdRules, graphTermWriter, JRL_CONTEXT, JRL_CONTEXT_URL, JRL_GRAPH_TERMS, JRL_RDF_CHECKS, logicalAnswer, orderedJrlDataset } from './jsonld-rules.js';
+import { compileJsonLdRules, graphTermWriter, jrlCatalogue, JRL_CONTEXT, JRL_CONTEXT_URL, JRL_GRAPH_TERMS, JRL_RDF_CHECKS, logicalAnswer, orderedJrlDataset } from './jsonld-rules.js';
 import { libraryText } from './srl-functions.js';
 import { compileSparql, loadSparql, RESULT_FORMATS, writeSparql } from './sparql.js';
 import { sparqlUpdate } from './sparql-update.js';
@@ -240,7 +240,8 @@ function load(inputs, io, { base = null, messageInputs = null, srlContext = null
       throw new EyemindError('a JSON-LD Rules run takes .jrl files and RDF data, without RDF logic profiles or other program formats');
     }
     const data = graphs();
-    const sources = [[`facts_from({ text: ${JSON.stringify(rdfDocument(orderedJrlDataset(data.quads)))} })\n`, '<RDF data>']];
+    const ordered = orderedJrlDataset(data.quads);
+    const sources = [[`facts_from({ text: ${JSON.stringify(rdfDocument(ordered))} })\n`, '<RDF data>']];
     const facts = [], library = new Set(), files = [];
     let rdfQueries = false, termQueries = false;
     for (const [k, [text, name]] of inputs.entries()) {
@@ -258,13 +259,20 @@ function load(inputs, io, { base = null, messageInputs = null, srlContext = null
         if (file.named.size) throw new EyemindError(`${file.name}: uses reserved predicate name ${file.named.values().next().value} beside an RDF function`);
       }
     }
-    for (const file of files) sources.push([file.render(generalized), file.name]);
+    const catalogue = jrlCatalogue(files);
+    const origins = new Map();
+    let ordinal = ordered.length;
+    for (const file of files) {
+      sources.push([file.render(generalized), file.name]);
+      for (const info of file.origins) origins.set(++ordinal, { ...info, file: file.name });
+    }
+    if (catalogue) sources.push([catalogue, '<JSON-LD source catalogue>']);
     if (files.some((file) => file.rdfChecks)) sources.push([JRL_RDF_CHECKS, '<JSON-LD RDF positions>']);
     if (files.some((file) => file.graphTerms)) sources.push([JRL_GRAPH_TERMS, '<JSON-LD graph terms>']);
     if (library.size) sources.push([`${libraryText(library)}\n`, '<JSON-LD RDF functions>']);
     if (rdfQueries) sources.push(["query(result_rdf(S, P, O, G))\n", '<JSON-LD queries>']);
     if (termQueries) sources.push(["query(jrl_result(T))\n", '<JSON-LD queries>']);
-    return { kind: 'jrl', program: loadSources(sources, io), text: sources.map(([text]) => text).join('\n'), prefixes: data.prefixes, compiled: { facts } };
+    return { kind: 'jrl', program: loadSources(sources, io), text: sources.map(([text]) => text).join('\n'), prefixes: data.prefixes, compiled: { facts, origins } };
   }
   if (kinds.includes('sparql')) {
     if (kinds.filter((k) => k === 'sparql').length > 1 || kinds.some((k) => k !== 'sparql' && k !== 'rdf')) {

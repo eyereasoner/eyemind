@@ -35,7 +35,8 @@ Of these languages, [JSON-LD Rules](https://eyereasoner.github.io/eyemind/JRL-SP
   Notation3's graph terms, and Logic Script's ordered goals, negation, aggregates and tabling.
 - **The others can be exported to it.** `eyemind --program --to jrl` writes the compiled clauses
   of any input language as JSON-LD Rules.
-- **Its compiler is the smallest** of the rule languages, for what it covers.
+- **A policy can inspect its own rules.** [Trusted reopening reports](https://eyereasoner.github.io/eyemind/examples/deck/trusted-reports-jrl)
+  combines two named programs. Run it with `--explain` to trace the accepted claim to its issuer and policy.
 
 <img src="assets/guides/jsonld-rules/03-export.svg" width="520" alt="Notation3, SPARQL, Prolog and Logical English programs flow into one JSON-LD Rules document, whose if, and and then make an RDF dataset. Quill says every language exports to it, and Mind says its rules are RDF data too.">
 

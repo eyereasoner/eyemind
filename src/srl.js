@@ -720,7 +720,7 @@ class Scope {
   name(v) {
     if (this.names.has(v)) return this.names.get(v);
     if (this.parent && this.keys?.has(v)) return this.parent.name(v);
-    const name = this.compiler.fresh(v.startsWith('__b') ? `B${v.slice(3)}` : v);
+    const name = this.compiler.fresh(v.startsWith('@_b') ? `B${v.slice(3)}` : v);
     this.names.set(v, name);
     return name;
   }
@@ -755,7 +755,7 @@ class Scope {
       const goals = [];
       let from = s;
       path.parts.forEach((part, k) => {
-        const to = k === path.parts.length - 1 ? o : { type: 'var', value: `__path${this.compiler.helperCount++}` };
+        const to = k === path.parts.length - 1 ? o : { type: 'var', value: `@_path${this.compiler.helperCount++}` };
         goals.push(...this.path(from, part, to));
         from = to;
       });

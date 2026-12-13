@@ -306,7 +306,7 @@ class QueryCompiler extends RuleCompiler {
     const aggregates = [];
     const lift = (expr) => replaceAggregates(expr, (node) => {
       aggregates.push(node);
-      return { type: 'var', name: `__agg${aggregates.length}` };
+      return { type: 'var', name: `@_agg${aggregates.length}` };
     });
     const projection = query.projection?.map((p) => ({ variable: p.variable, expr: p.expr && lift(p.expr) })) ?? null;
     const having = query.having.map(lift);
@@ -325,7 +325,7 @@ class QueryCompiler extends RuleCompiler {
       goals.push(...g, `srl_true(${value})`);
     }
     if (query.values) this.values(query.values, local, goals);
-    const columns = projection ?? [...local.keys()].filter((v) => !v.startsWith('__')).map((variable) => ({ variable, expr: null }));
+    const columns = projection ?? [...local.keys()].filter((v) => !v.startsWith('@')).map((variable) => ({ variable, expr: null }));
     const seen = new Set();
     for (const { variable, expr } of columns) {
       if (seen.has(variable)) throw new SparqlError(`SELECT names ?${variable} twice`);
@@ -404,7 +404,7 @@ class QueryCompiler extends RuleCompiler {
     aggregates.forEach((a, i) => {
       const column = this.fresh('Values'), value = this.fresh('Aggregate');
       level.push(`srl_column(${rows}, ${i + 1}, ${column})`, `once(or(${branch(this.aggregate(a, column, value))}, unify(${value}, 'undef')))`);
-      local.set(`__agg${i + 1}`, entry(value, 'maybe', false));
+      local.set(`@_agg${i + 1}`, entry(value, 'maybe', false));
     });
     return { local, goals: level };
   }
@@ -634,7 +634,7 @@ class QueryCompiler extends RuleCompiler {
       if (!known) local.set(v, entry(e.name, 'certain', true));
       return e.name;
     }
-    const name = this.fresh(v.startsWith('__') ? `B${v.slice(3)}` : v);
+    const name = this.fresh(v.startsWith('@') ? `B${v.slice(3)}` : v);
     if (e) post.push(`sparql_compatible(${e.name}, ${name})`);
     local.set(v, entry(name, 'certain', known ? known.joined : Boolean(outer)));
     return name;
@@ -659,7 +659,7 @@ class QueryCompiler extends RuleCompiler {
       const triples = [];
       let from = s;
       path.parts.forEach((part, k) => {
-        const to = k === path.parts.length - 1 ? o : { type: 'var', value: `__path${++this.count}` };
+        const to = k === path.parts.length - 1 ? o : { type: 'var', value: `@_path${++this.count}` };
         triples.push(...this.path(from, part, to));
         from = to;
       });

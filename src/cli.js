@@ -1,6 +1,7 @@
 // The eyemind command line.
 import { COMPILED_LIMITS, run, unusedClauses } from './engine.js';
 import { OUTPUT_FORMATS, RDF_PROFILES, defaultFormat, inputKind, isLog, loadInputs, loadMessageReasoner, rdfMessageFormat, scopeOf, writeConclusions, writeUpdateDataset } from './formats.js';
+import { explainJrl } from './jrl-explain.js';
 import { explainLe } from './le-explain.js';
 import { RdfMessageReader, writeRdfMessages } from './messages.js';
 import { checkProof, checkReport, publicReport } from './proof.js';
@@ -30,8 +31,8 @@ A .ru SPARQL Update request updates the RDF input dataset and prints TriG.
       --goal GOAL         Ask a backward goal after forward reasoning; with
                           --check-proof, the goal the proof answers
       --unused            List the clauses that make no difference to the conclusions
-      --explain           Explain each Logical English answer
-                          in its own language, from its checked proof
+      --explain           Explain Logical English answers or trace JRL answers
+                          from the checked proof to their source statements
       --tabling           Table the calls of Logical English
                           recursive rules that run backward, so a call met again
                           waits for its answers instead of recurring
@@ -322,10 +323,10 @@ export function main(argv, io) {
       return 0;
     }
     if (explain) {
-      if (loaded.kind !== 'le') throw new UsageError('--explain explains the answers of Logical English (.le) inputs');
+      if (loaded.kind !== 'le' && loaded.kind !== 'jrl') throw new UsageError('--explain explains the answers of Logical English (.le) inputs and JSON-LD Rules (.jrl) inputs');
       // The explanations are read from the proof, which is checked first.
       const result = run(program, { ...options, proof: true });
-      stdout(explainLe(loaded, result.proof));
+      stdout(loaded.kind === 'jrl' ? explainJrl(loaded, result.proof) : explainLe(loaded, result.proof));
       if (stats) stderr(`${JSON.stringify(result.stats)}\n`);
       return result.haltCode || 0;
     }

@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld",
+    { "ex": "https://example.org/rail/", "prov": "http://www.w3.org/ns/prov#" }
+  ],
+  "@id": "ex:policy",
+  "@type": "Program",
+  "comment": "A reusable rail policy accepts a reopening report attributed to the dispatcher. It reads its own rule annotation and checks the quoted claim against the report's PROV-O attribution (W3C, 2013).",
+
+  "statements": [
+    {
+      "@id": "ex:reopening",
+      "@type": "Rule",
+      "ex:accepts": { "@id": "ex:dispatcher" },
+      "if": {
+        "@id": "var:report",
+        "prov:wasAttributedTo": { "@id": "var:issuer" },
+        "ex:claim": { "quote": { "@id": "var:station", "@type": "ex:Open" } }
+      },
+      "and": [
+        { "call": "jrl_statement", "args": [
+          { "@id": "ex:policy" }, { "@id": "var:index" }, { "@id": "ex:reopening" }, { "@id": "jrl:Rule" }
+        ] },
+        { "call": "jrl_source", "args": [
+          { "@id": "ex:policy" }, { "@id": "ex:reopening" }, { "@id": "ex:accepts" }, { "@id": "var:issuer" }, "default_graph"
+        ] }
+      ],
+      "then": { "@id": "var:station", "ex:acceptedReport": { "@id": "var:report" } }
+    }
+  ]
+}

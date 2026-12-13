@@ -89,7 +89,7 @@ export class QueryParser extends Parser {
       this.bodyBnodeLabels = new Map();
       const triples = this.parseTriplesBlock({ allowPath: false, context: 'body' });
       // The pattern's blank nodes are the template's: fresh for each solution.
-      const blank = (t) => (t.type === 'var' && t.value.startsWith('__b') ? { type: 'blank', value: t.value.slice(2) }
+      const blank = (t) => (t.type === 'var' && t.value.startsWith('@_b') ? { type: 'blank', value: t.value.slice(2) }
         : t.type === 'triple' ? { ...t, s: blank(t.s), p: blank(t.p), o: blank(t.o) } : t);
       query.template = triples.map((t) => ({ s: blank(t.s), p: blank(t.p), o: blank(t.o) }));
       query.where = { type: 'group', elements: triples.map((triple) => ({ type: 'triple', triple })) };

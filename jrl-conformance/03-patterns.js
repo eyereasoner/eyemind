@@ -632,7 +632,21 @@ conformance("JRL: var:_ in a forward triple head is rejected", [
   stdout([]),
 ])
 
+conformance("JRL: a blank node in a graph argument is independent of a head witness", [
+  spec("JRL-SPEC.3.2"),
+  args("--to eyemind program.jrl"),
+  file("program.jrl", ["{\"@context\": [\"https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld\", {\"ex\": \"http://example.org/\"}], \"@type\": \"Program\", \"statements\": [", "{\"@type\": \"Fact\", \"then\": [{\"@id\": \"ex:a\", \"ex:p\": 1}]},", "{\"@type\": \"Rule\", \"if\": {\"@id\": \"var:s\", \"ex:p\": 1}, \"and\": [{\"call\": \"not\", \"args\": [{\"@graph\": {\"@id\": \"_:n\", \"ex:blocked\": {\"@id\": \"var:s\"}}}]}], \"then\": {\"@id\": \"var:s\", \"ex:ticket\": {\"@id\": \"_:n\"}}},", "{\"@type\": \"Query\", \"if\": {\"@id\": \"var:s\", \"ex:ticket\": {\"@id\": \"var:_\"}}, \"then\": {\"call\": \"answer\", \"args\": [{\"@id\": \"var:s\"}]}}", "] }"]),
+  stdout(["// Answers: each instance of a query() that holds.", "jrl_result(answer(iri('http://example.org/a')))"]),
+])
+
 // 3.3 Named graphs.
+conformance("JRL: an anonymous graph name keeps all triples in one named graph", [
+  spec("JRL-SPEC.3.3"),
+  args("--to eyemind program.jrl"),
+  file("program.jrl", ["{\"@context\": [\"https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld\", {\"ex\": \"http://example.org/\"}], \"@type\": \"Program\", \"statements\": [", "{\"@type\": \"Fact\", \"then\": [{\"@id\": \"ex:default\", \"ex:p\": 1, \"ex:q\": 2}, {\"@id\": \"ex:g\", \"graph\": {\"@id\": \"ex:yes\", \"ex:p\": 1, \"ex:q\": 2}}, {\"@id\": \"ex:h\", \"graph\": {\"@id\": \"ex:split\", \"ex:p\": 1}}, {\"@id\": \"ex:k\", \"graph\": {\"@id\": \"ex:split\", \"ex:q\": 2}}]},", "{\"@type\": \"Query\", \"if\": {\"@id\": \"var:_\", \"graph\": {\"@id\": \"var:s\", \"ex:p\": 1, \"ex:q\": 2}}, \"then\": {\"call\": \"answer\", \"args\": [{\"@id\": \"var:s\"}]}}", "] }"]),
+  stdout(["// Answers: each instance of a query() that holds.", "jrl_result(answer(iri('http://example.org/yes')))"]),
+])
+
 conformance("JRL: a graph variable binds only named graphs", [
   spec("JRL-SPEC.3.3"),
   args("--to eyemind program.jrl data.jsonld"),
@@ -1198,6 +1212,23 @@ conformance("JRL: a Float that overflows binary64 is rejected", [
   spec("JRL-SPEC.3.5"),
   args("--to eyemind program.jrl"),
   file("program.jrl", ["{ \"@context\": [\"https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld\", {\"ex\": \"http://example.org/\", \"p\": {\"@id\": \"ex:p\", \"@type\": \"@id\"}, \"q\": {\"@id\": \"ex:q\", \"@type\": \"@id\"}, \"r\": {\"@id\": \"ex:r\", \"@type\": \"@id\"}, \"v\": {\"@id\": \"ex:v\"}}], \"@type\": \"Program\", \"statements\": [", "{\"@type\": \"Fact\", \"then\": {\"call\": \"f\", \"args\": [{\"@value\": \"1e400\", \"@type\": \"Float\"}]}}", "] }"]),
+  exit(1),
+  stderr(prefix("eyemind:")),
+  stdout([]),
+])
+
+conformance("JRL: a client inspects the head of a required rule without firing it", [
+  spec("JRL-SPEC.3.5"),
+  args("--to eyemind client.jrl policy.jrl"),
+  file("client.jrl", ["{\"@context\": [\"https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld\", {\"ex\": \"http://example.org/\"}], \"@id\": \"ex:client\", \"@type\": \"Program\", \"jrl:requires\": {\"@id\": \"ex:policy\"}, \"statements\": [{\"@type\": \"Query\", \"and\": [{\"call\": \"jrl_statement\", \"args\": [{\"@id\": \"ex:policy\"}, {\"@id\": \"var:n\"}, {\"@id\": \"var:r\"}, {\"@id\": \"jrl:Rule\"}]}, {\"call\": \"jrl_source\", \"args\": [{\"@id\": \"ex:policy\"}, {\"@id\": \"var:r\"}, {\"@id\": \"jrl:then\"}, {\"@id\": \"var:g\"}, \"default_graph\"]}, {\"call\": \"jrl_source\", \"args\": [{\"@id\": \"ex:policy\"}, {\"@id\": \"var:s\"}, {\"@id\": \"var:p\"}, 2, {\"@id\": \"var:g\"}]}], \"then\": {\"call\": \"answer\", \"args\": [{\"@id\": \"var:n\"}, {\"@id\": \"var:r\"}, {\"@id\": \"var:p\"}]}}]}"]),
+  file("policy.jrl", ["{\"@context\": [\"https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld\", {\"ex\": \"http://example.org/\"}], \"@id\": \"ex:policy\", \"@type\": \"Program\", \"statements\": [{\"@type\": \"Rule\", \"@id\": \"ex:r\", \"if\": {\"@id\": \"var:x\", \"ex:p\": 1}, \"then\": {\"@id\": \"var:x\", \"ex:q\": 2}}]}"]),
+  stdout(["// Answers: each instance of a query() that holds.", "jrl_result(answer(1, iri('http://example.org/r'), iri('http://example.org/q')))"]),
+])
+
+conformance("JRL: a fact cannot add a source statement", [
+  spec("JRL-SPEC.3.5"),
+  args("--to eyemind bad.jrl"),
+  file("bad.jrl", ["{\"@context\": [\"https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld\", {\"ex\": \"http://example.org/\"}], \"@id\": \"ex:bad\", \"@type\": \"Program\", \"statements\": [{\"@type\": \"Fact\", \"then\": {\"call\": \"jrl_statement\", \"args\": [{\"@id\": \"ex:policy\"}, 1, {\"@id\": \"ex:r\"}, {\"@id\": \"jrl:Rule\"}]}}]}"]),
   exit(1),
   stderr(prefix("eyemind:")),
   stdout([]),

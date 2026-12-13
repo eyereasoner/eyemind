@@ -248,17 +248,24 @@ export function compileJsonLdRules(text, { filename, base, scope, loadDocument, 
     quoteNodes.set(level, identity(graph));
   }
   const isQuote = (node, g) => quoteNodes.has(`${g} ${identity(node)}`);
-  // Blank nodes are scoped by statement: a pattern graph's statement is the
-  // one its default-graph references lead up to.
-  const referrers = new Map(), statementNodes = new Set();
+  // Follow named graphs to their enclosing pattern, then list cells to
+  // their statement. Each graph argument of a call has its own scope.
+  const referrers = new Map(), statementNodes = new Set(), calls = new Set(), containers = new Map();
   for (const [subject, predicate, object, graph] of quads) {
+    if (predicate.args[0] === `${JRL}graph`) containers.set(identity(object), identity(graph));
     if (identity(graph) !== DEFAULT) continue;
+    if (predicate.args[0] === `${JRL}call`) calls.add(identity(subject));
     if (!referrers.has(identity(object))) referrers.set(identity(object), identity(subject));
     if (predicate.args[0] === `${RDF}type` && isIri(object) && STATEMENTS.has(object.args[0].slice(JRL.length))) statementNodes.add(identity(subject));
   }
-  const statementOf = (g) => {
+  const scopeOf = (g) => {
     const seen = new Set();
+    while (containers.has(g) && !seen.has(g)) {
+      seen.add(g);
+      g = containers.get(g);
+    }
     for (let at = g; at !== undefined && !seen.has(at); at = referrers.get(at)) {
+      if (calls.has(at)) return g;
       if (statementNodes.has(at)) return at;
       seen.add(at);
     }
@@ -274,7 +281,7 @@ export function compileJsonLdRules(text, { filename, base, scope, loadDocument, 
       const outer = quoteNodes.get(at);
       at = levels.get(outer) ?? outer;
     }
-    chain.push(`statement ${statementOf(at)}`);
+    chain.push(`statement ${scopeOf(at)}`);
     return chain;
   };
   const homes = new Map();
@@ -339,16 +346,21 @@ export function compileJsonLdRules(text, { filename, base, scope, loadDocument, 
   // A call's name, checked once its arity is known. A call to rdf/4 matches
   // or states a quad of any terms, triple terms included, which a JSON-LD
   // graph cannot write.
-  const named = new Set();
+  const named = new Set(), inspection = new Set();
   function nameOf(term, at) {
     if (!datatype(term, `${XSD}string`) || !term.args[0] || term.args[0] === EMPTY) error(`${at} call needs a predicate name string`);
     return term.args[0];
   }
-  function checkName(name, arity, at, role) {
+  function checkName(name, arity, at, role, nested = false) {
     const key = `${name}/${arity}`;
     if (key === 'rdf/4') return;
+    if (key === 'jrl_statement/4' || key === 'jrl_source/5') {
+      if (role !== 'if') error(`${at} cannot define the read-only relation ${key}`);
+      inspection.add(name);
+      return;
+    }
     if (name === '.' || PRIVATE.has(key) || name.startsWith('jrl_')) error(`${at} uses reserved predicate name ${name}`);
-    if (RDF_FUNCTIONS.has(name) && role !== 'if' && role !== 'term') error(`${at} cannot use an RDF function as a head`);
+    if (RDF_FUNCTIONS.has(name) && role !== 'if' && !nested) error(`${at} cannot use an RDF function as a head`);
     if (name.startsWith('srl_')) named.add(name);
   }
 
@@ -404,7 +416,10 @@ export function compileJsonLdRules(text, { filename, base, scope, loadDocument, 
       if (property === `${JRL}graph`) {
         if (graphTerm !== DEFAULT_GRAPH) error(`${at} nests a graph inside a graph`);
         if (!isGraphName(object)) error(`${at} graph needs a JSON-LD graph`);
-        const label = variable(subject, at, role);
+        // One anonymous graph name covers every triple and the named
+        // graph test. Printing _ at each use would make fresh variables.
+        const label = role === 'if' && isIri(subject) && subject.args[0] === `${VARIABLE}_`
+          ? new Var(`G_${++statement.graphTerms}`) : variable(subject, at, role);
         if (role !== 'fact' && !(label instanceof Var) && !isIri(label)) error(`${at} graph needs an IRI or variable`);
         heads.push(...patternGraph(object, at, role, label));
         // As in SPARQL's GRAPH, a graph variable of a premise names a graph.
@@ -538,7 +553,10 @@ export function compileJsonLdRules(text, { filename, base, scope, loadDocument, 
   // and a collection rests on the call's table rather than on the order of
   // derived quads.
   function graphGoal(name, at) {
+    const outer = statement;
+    statement = { ...outer, blanks: new Map(), terms: new Map() };
     const goals = patternGraph(name, at, 'if');
+    statement = outer;
     const shared = [...variables(goals)].filter((n) => !/^[BGQ]_/.test(n) && n !== '_').sort();
     const head = shared.length ? new Struct(`jrl_pattern${++patterns}`, shared.map((n) => new Var(n))) : `jrl_pattern${++patterns}`;
     lines.push(`implied_by(${source(head)}, [${goals.map(source).join(', ')}])`);
@@ -570,7 +588,7 @@ export function compileJsonLdRules(text, { filename, base, scope, loadDocument, 
       } else {
         const name = nameOf(value(node, `${JRL}call`, at, false, g), at);
         const args = list(node, 'args', at, { empty: true, optional: true, g }).map((item) => term(item, at, { ...context, nested: true }));
-        checkName(name, args.length, at, context.nested ? 'term' : role);
+        checkName(name, args.length, at, role, context.nested);
         const builtin = RDF_FUNCTIONS.get(name);
         if (builtin) {
           if (args.length !== builtin[1]) error(`${at} ${name} needs ${builtin[1]} arguments`);
@@ -597,13 +615,16 @@ export function compileJsonLdRules(text, { filename, base, scope, loadDocument, 
     return variable(node, at, role, true);
   }
 
-  const [program] = programs;
+  const [program] = programs, statements = [];
+  const requires = values(program, `${JRL}requires`);
+  if (!requires.every(isIri)) error('jrl:requires needs a program IRI');
   for (const [index, node] of list(program, 'statements', 'Program', { empty: true }).entries()) {
     const at = `statement ${index + 1}`;
     statement = { blanks: new Map(), terms: new Map(), locals: 0, graphTerms: 0, label: `s${index + 1}` };
     const type = value(node, `${RDF}type`, at);
     const kind = isIri(type) && type.args[0].startsWith(JRL) ? type.args[0].slice(JRL.length) : null;
     if (!STATEMENTS.has(kind)) error(`${at} must be a Fact, Rule, RestrictedRule, BackwardRule, Query, Contradiction or Tabled declaration`);
+    statements.push({ node, type, kind, index: index + 1, start: lines.length });
     if (kind === 'Tabled') {
       const name = nameOf(value(node, `${JRL}call`, at), at);
       if (RDF_FUNCTIONS.has(name)) error(`${at} cannot table an RDF function`);
@@ -723,7 +744,38 @@ export function compileJsonLdRules(text, { filename, base, scope, loadDocument, 
   }
   // Generalized quads of any file of the run make every head check its terms.
   const render = (general) => `${lines.map((line) => typeof line === 'string' ? line : line(general)).join('\n')}\n`;
-  return { render, generalized, facts, library, named, patterns, get rdfChecks() { return rdfChecks; }, graphTerms, rdfQueries, termQueries };
+  // Each emitted line except a table declaration gives one source clause.
+  const origins = [];
+  for (const [i, info] of statements.entries()) {
+    if (info.kind === 'Tabled') continue;
+    const end = statements[i + 1]?.start ?? lines.length;
+    for (let j = info.start; j < end; j++) origins.push(info);
+  }
+  return { render, generalized, facts, library, named, patterns, program, requires, inspection, statements, quads, origins,
+    get rdfChecks() { return rdfChecks; }, graphTerms, rdfQueries, termQueries };
+}
+
+// A requirement checks the supplied documents only. The optional source
+// relations hold their syntax as data, separate from the working dataset.
+export function jrlCatalogue(files) {
+  const requested = new Set(files.flatMap((file) => [...file.inspection]));
+  for (const file of files) {
+    for (const iri of file.requires) {
+      const matches = files.filter((other) => identity(other.program) === identity(iri));
+      if (matches.length !== 1) throw new EyemindError(`${file.name}: requires exactly one JRL program <${iri.args[0]}>, found ${matches.length}`);
+    }
+  }
+  const lines = [];
+  for (const { program, statements, quads } of files) {
+    const add = (name, args) => lines.push(`fact(${source(new Struct(name, [program, ...args]))})`);
+    if (requested.has('jrl_statement')) {
+      for (const { index, node, type } of statements) add('jrl_statement', [BigInt(index), node, type]);
+    }
+    if (requested.has('jrl_source')) {
+      for (const quad of quads) add('jrl_source', quad);
+    }
+  }
+  return lines.length ? lines.join('\n') + '\n' : '';
 }
 
 // A variable may move, for example from object to subject. Project only

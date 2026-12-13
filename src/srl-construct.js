@@ -50,11 +50,11 @@ export function translateRule(rule, prefixes = {}) {
 }
 
 // The variables in scope after the elements: those of triple patterns
-// (a body blank node, the parser's __ variable, is not one), assignment
+// (a body blank node, the parser's @ variable, is not one), assignment
 // variables, group keys and aggregation variables.
 function bind(scope, element) {
   if (element.type === 'triple' || element.type === 'path') {
-    for (const name of tripleVariables(element.triple)) if (!name.startsWith('__')) scope.add(name);
+    for (const name of tripleVariables(element.triple)) if (!name.startsWith('@')) scope.add(name);
   } else if (element.type === 'set') {
     scope.add(element.variable);
   } else if (element.type === 'group') {
@@ -182,7 +182,7 @@ class Writer {
 
   term(t, position = null) {
     if (t.type === 'iri') return this.iri(t.value, position);
-    if (t.type === 'var') return t.value.startsWith('__') ? this.blank(t.value.slice(2)) : `?${t.value}`;
+    if (t.type === 'var') return t.value.startsWith('@') ? this.blank(t.value.slice(2)) : `?${t.value}`;
     if (t.type === 'blank') return this.blank(t.value);
     if (t.type === 'triple') return `<<( ${this.term(t.s, 'subject')} ${this.term(t.p, 'predicate')} ${this.term(t.o)} )>>`;
     if (t.type === 'literal') return this.literal(t);

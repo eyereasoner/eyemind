@@ -458,6 +458,13 @@ const constructed = (query, trig) => {
   return r.stdout.replace(/^PREFIX[^\n]*\n\n?/gm, '').split('\n').filter(Boolean).sort();
 };
 
+test('double underscores stay variables in SRL paths and translated CONSTRUCT queries', () => {
+  const rule = 'RULE { ?__b1 :result ?__path0 } WHERE { ?__b1 :p/:q ?__path0 }';
+  const data = ':a :p :middle . :middle :q 7 .';
+  assert.deepEqual(derived(rule, { data: [[P + data, 'data.ttl']] }), [':a :result 7 .']);
+  assert.deepEqual(constructed(translated(rule), data), [':a :result 7 .']);
+});
+
 test('translation: triple patterns, filters and negations stay in place, NOT GROUND reaches the base graph', () => {
   assert.equal(translated('RULE { ?x :km ?k } WHERE { ?x :miles ?m . NOT GROUND { ?x :km ?old } FILTER(?m > 0) SET(?k := xsd:integer(?m * 1.6)) }'),
     `PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>

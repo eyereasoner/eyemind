@@ -213,6 +213,14 @@ The precise rules:
 
 Other properties can annotate a statement, such as `comment`.
 
+**Combining programs.** A program can identify itself with an IRI in
+`@id`. Each `jrl:requires` value on a program MUST be an IRI identifying
+exactly one program among the supplied rule documents. The processor
+MUST reject a missing or ambiguous requirement. Requirements check
+membership only. They neither retrieve documents nor change their order.
+Mutual requirements are allowed. All documents share the same relations
+and working dataset.
+
 ## 3. Patterns
 
 A pattern looks like the data it matches, with variables where any value
@@ -389,7 +397,7 @@ This `if` field matches a triple in any named graph:
 {
   "if": {
     "@id": "var:g",
-    "graph": { "@id": "var:s", "ex:name": "var:n" }
+    "graph": { "@id": "var:s", "ex:name": { "@id": "var:n" } }
   }
 }
 ```
@@ -397,6 +405,8 @@ This `if` field matches a triple in any named graph:
 - Triples outside a `graph` node belong to the default graph.
 - In a premise, a graph variable or blank node takes only the name of a
   named graph, as in SPARQL's `GRAPH`.
+- An anonymous graph name `var:_` selects one named graph for all the
+  triples of that pattern. A separate occurrence can select another graph.
 - In a head, the graph name places the triple in that graph.
 - `graph` nodes MUST NOT nest.
 
@@ -487,13 +497,34 @@ constants with their real datatypes.
 **Reserved names.**
 
 - In calls: the name `.`, the relations `result_rdf/4` and `jrl_result/1`,
-  and names beginning with `jrl_`.
+  and names beginning with `jrl_`, except for the two source relations
+  below when used as goals.
 - In calls, when the program calls an RDF function: names beginning with
   `srl_`.
 - In patterns: properties in the `jrl:` namespace other than those of
   [Section 2.1](#21-the-context).
 - The RDF functions of [Section 4.3](#43-rdf-functions) are provided by the
   compiler. They cannot be heads or table declarations.
+
+**Source relations.** Two read-only goals inspect the supplied JRL
+documents. They MUST NOT be defined in heads or table declarations.
+
+- `jrl_statement(Program, Index, Statement, Type)` holds for each entry
+  in the program's statements list. The index is a one-based integer.
+  The program and statement are their RDF nodes, including document-scoped
+  blank nodes when unnamed. Type is the statement's type IRI.
+- `jrl_source(Program, S, P, O, G)` holds for each quad in the program's
+  JSON-LD dataset, including annotations, list cells and pattern graphs.
+  The default graph is the LS atom `default_graph`. A `var:` IRI in a
+  source quad is an IRI value. Join the object of `jrl:if` or `jrl:then`
+  to the graph argument of a second call to inspect its pattern.
+
+Both relations enumerate documents in input order. Within a document,
+the first uses list order and the second uses the canonical quad order
+of [Section 5.1](#51-documents-and-their-datasets). Neither includes
+companion RDF data, compiled helper clauses or conclusions. Source quads
+do not assert triples in the working dataset. A program IRI identifies a
+document in this run and carries no guarantee of authenticity.
 
 **The quad relation.** A call to `rdf/4`, with subject, predicate, object
 and graph, is the relation that triple patterns compile to. You can use it
@@ -1153,6 +1184,9 @@ unordered graph fields.
 - `var:x` becomes the LS variable `V_x`.
 - A blank node becomes a variable numbered within its statement, by kind:
   `B_1`, `B_2`, ... in a premise, and `W_1`, `W_2`, ... as a witness.
+- For each source relation called in the program, the compiler adds its
+  ground facts from all rule documents after their clauses, in document
+  order, statements before source quads within each document.
 - A `Rule` gives an `implies` clause per head, or one clause with several
   heads if it makes witnesses. A `RestrictedRule` gives `restricted` in the
   same way.

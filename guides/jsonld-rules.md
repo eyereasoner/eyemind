@@ -1,6 +1,6 @@
 # Writing JSON-LD Rules
 
-*Updated 12 December 2026*
+*Updated 13 December 2026*
 
 For a first look at JSON-LD and a rule with one condition, start with
 [Getting started with JSON-LD and JSON-LD Rules](https://eyereasoner.github.io/eyemind/guides/jsonld-intro).
@@ -157,14 +157,32 @@ an IRI or a variable. This excerpt shows the `if` field of a statement.
 {
   "if": {
     "@id": "var:g",
-    "graph": { "@id": "var:s", "ex:name": "var:n" }
+    "graph": { "@id": "var:s", "ex:name": { "@id": "var:n" } }
   }
 }
 ```
 
-As with SPARQL's `GRAPH`, a variable here matches only named graphs. Use
-the same `graph` node in `then` to write into the matched graph, and
+As with SPARQL's `GRAPH`, a variable here matches only named graphs.
+Use `var:g` again in `then` to write into the matched graph, and
 `--to trig` to see the graph names.
+
+When the graph name itself does not matter, use `var:_`. For example,
+this pattern requires one source to report both the name and the role.
+A name in one graph and a role in another do not suffice.
+
+```json
+{
+  "if": {
+    "@id": "var:_",
+    "graph": {
+      "@id": "var:s",
+      "ex:name": { "@id": "var:n" },
+      "ex:role": { "@id": "ex:Editor" }
+    }
+  }
+}
+```
+
 [Named graphs](https://eyereasoner.github.io/eyemind/JRL-SPEC#33-named-graphs)
 
 ## What someone said: graph terms
@@ -193,6 +211,47 @@ one Notation3 gives its graph terms.
 [Graph terms, ported from Notation3](https://eyereasoner.github.io/eyemind/examples/deck/graph-terms-jrl) ·
 [Graph terms](https://eyereasoner.github.io/eyemind/JRL-SPEC#36-graph-terms) ·
 [What graph terms mean](https://eyereasoner.github.io/eyemind/JRL-SPEC#52-terms-and-interpretations)
+
+## Share a policy and explain a decision
+
+[Trusted reopening reports](https://eyereasoner.github.io/eyemind/examples/deck/trusted-reports-jrl)
+uses two programs. A bulletin quotes two reports. A reusable policy
+accepts a report only if its issuer matches the rule's own annotation.
+
+```sh
+node bin/eyemind.js --explain examples/trusted-reports-jrl.jrl examples/data/trusted-reports-jrl.jrl
+```
+
+The bulletin declares `"jrl:requires": { "@id": "ex:policy" }`. Pass
+exactly one program with that IRI alongside it. eyemind checks the local
+inputs without fetching the IRI. The programs share predicates, so a
+policy can serve several bulletins. Supply only rule files you trust.
+
+The policy contains these goals in its `and` list.
+
+```json
+[
+  { "call": "jrl_statement", "args": [
+    { "@id": "ex:policy" }, { "@id": "var:index" }, { "@id": "ex:reopening" }, { "@id": "jrl:Rule" }
+  ] },
+  { "call": "jrl_source", "args": [
+    { "@id": "ex:policy" }, { "@id": "ex:reopening" }, { "@id": "ex:accepts" }, { "@id": "var:issuer" }, "default_graph"
+  ] }
+]
+```
+
+The first locates the rule in its program. The second matches the issuer
+against the rule's annotation. A triple in a companion RDF file cannot
+add to that annotation. The report's attribution still needs independent
+verification. A checked proof establishes the decision given those inputs.
+
+The explanation starts with North Station and its supporting notice.
+Follow the indentation to the query, rule, quoted claim and issuer.
+Numbers in brackets let later answers refer back to a shared premise.
+The trace gives one justification where the proof supplies it. Controls
+and library calls can appear as Logic Script terms. Use `--proof` for the
+complete certificate. Changing `ex:accepts` to `ex:traveller` in the
+policy changes the answer to South Station.
 
 ## Goals in order
 

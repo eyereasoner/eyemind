@@ -34,6 +34,16 @@ const answer = (query, { data = DATA, format = 'tsv', ordered = false } = {}) =>
 };
 
 export const tests = {
+  'double underscores name ordinary variables alongside blank nodes, paths and aggregates'() {
+    const data = P + ':a :p :middle . :middle :q 7 .';
+    const result = JSON.parse(answer('SELECT * { [] :p/:q ?__b1 VALUES ?__path1 { 42 } }', { data, format: 'sparql-json' }));
+    assert.deepEqual(result.head.vars, ['__b1', '__path1']);
+    assert.deepEqual(result.results.bindings.map((row) => [row.__b1.value, row.__path1.value]), [['7', '42']]);
+    assert.deepEqual(answer('SELECT ?__agg1 (COUNT(*) AS ?n) { ?s :p ?__agg1 } GROUP BY ?__agg1',
+      { data: P + ':a :p 9 . :b :p 9 .' }), ['9\t2']);
+    assert.match(answer('CONSTRUCT WHERE { ?__b1 :p 1 }', { format: 'turtle' }), /<http:\/\/example\/a> /);
+  },
+
   'the native SPARQL program preserves printed clauses, lines and proofs'() {
     const graph = `${P}:g { _:review :about <<( :station :temperature 9007199254740993 )>> . }`;
     const quads = () => parseRdf(graph, { format: 'trig', scope: 'data' }).quads;

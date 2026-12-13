@@ -1,0 +1,34 @@
+{
+  "@context": [
+    "https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld",
+    { "ex": "https://example.org/rail/", "prov": "http://www.w3.org/ns/prov#" }
+  ],
+  "@id": "ex:bulletin",
+  "@type": "Program",
+  "comment": "Two reports say that stations reopened. The bulletin accepts only the North report under the supplied policy. PROV-O (W3C, 2013) records who issued each report. A quoted claim stays separate from the station's status.",
+
+  "jrl:requires": { "@id": "ex:policy" },
+  "statements": [
+    {
+      "@type": "Fact",
+      "then": [
+        {
+          "@id": "ex:notice",
+          "prov:wasAttributedTo": { "@id": "ex:dispatcher" },
+          "ex:claim": { "quote": { "@id": "ex:North", "@type": "ex:Open" } }
+        },
+        {
+          "@id": "ex:post",
+          "prov:wasAttributedTo": { "@id": "ex:traveller" },
+          "ex:claim": { "quote": { "@id": "ex:South", "@type": "ex:Open" } }
+        }
+      ]
+    },
+    {
+      "@id": "ex:publish",
+      "@type": "Query",
+      "if": { "@id": "var:station", "ex:acceptedReport": { "@id": "var:report" } },
+      "then": { "@id": "var:station", "prov:wasDerivedFrom": { "@id": "var:report" } }
+    }
+  ]
+}

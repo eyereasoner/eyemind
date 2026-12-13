@@ -33,9 +33,6 @@ class Parser {
     this.usedBlankNodeLabels = new Set(this.tokens.filter((token) => token.type === 'word' && token.value.startsWith('_:'))
       .map((token) => token.value.slice(2)));
     this.bodyBnodeLabels = null;
-    // Body blank nodes must become variables not used anywhere in the rule,
-    // including in the head or in expressions that occur later in the body.
-    this.usedVariableNames = new Set(this.tokens.filter((token) => token.type === 'variable').map((token) => token.value));
     this.prefixes = {
       rdf: 'http://www.w3.org/1999/02/22-rdf-syntax-ns#',
       srl: 'http://www.w3.org/ns/sparql-rl#',
@@ -257,12 +254,11 @@ class Parser {
   freshGraphNode(options = {}) {
     do {
       this.bnodeCounter += 1;
-    } while (this.usedBlankNodeLabels.has(`b${this.bnodeCounter}`) ||
-      (options.context === 'body' && this.usedVariableNames.has(`__b${this.bnodeCounter}`)));
+    } while (this.usedBlankNodeLabels.has(`b${this.bnodeCounter}`));
     const id = `b${this.bnodeCounter}`;
-    if (options.context !== 'body') return blankNode(id);
-    this.usedVariableNames.add(`__${id}`);
-    return variable(`__${id}`);
+    // eyemind: @ cannot occur in a SPARQL variable name. Body blank nodes,
+    // path intermediates and aggregate results share this private prefix.
+    return options.context === 'body' ? variable(`@_${id}`) : blankNode(id);
   }
 
   parseAnnotationsForTriple(baseTriple, options = {}) {

@@ -4,6 +4,7 @@ import { isomorphic } from './w3c.js';
 import { checkProof, loadText, readTerm, run } from '../src/index.js';
 import { defaultFormat, loadInputs, writeConclusions } from '../src/formats.js';
 import { parseRdf, rdfDocument, writeRdf } from '../src/rdf.js';
+import { explainJrl } from '../src/jrl-explain.js';
 import { JRL_CONTEXT, JRL_CONTEXT_URL, writeJsonLdRules } from '../src/jsonld-rules.js';
 
 const JRL = 'https://eyereasoner.github.io/eyemind/jsonld-rules#';
@@ -20,6 +21,55 @@ const dataset = (text, format = 'json-ld') => rdfDocument(parseRdf(text, { forma
 const load = (text) => loadInputs([[text, 'rules.jrl']]);
 
 export const tests = {
+  'JRL reads policy annotations only from programs and explains the checked decision'() {
+    const files = ['examples/trusted-reports-jrl.jrl', 'examples/data/trusted-reports-jrl.jrl'];
+    const [client, policy] = files.map((name) => [readFileSync(name, 'utf8'), name]);
+    const data = ['PREFIX ex: <https://example.org/rail/> ex:reopening ex:accepts ex:traveller .', 'extra.ttl'];
+    const loaded = loadInputs([client, data, policy]);
+    const result = proven(loaded.program);
+    assert.deepEqual(result.answers, ["result_rdf(iri('https://example.org/rail/North'), iri('http://www.w3.org/ns/prov#wasDerivedFrom'), iri('https://example.org/rail/notice'), 'default_graph')"]);
+    assert.ok(checkProof(loadText(loaded.text), result.proof).valid);
+    const explanation = explainJrl(loaded, result.proof);
+    assert.match(explanation, /Query .*publish> .*statement 2/);
+    assert.match(explanation, /Rule .*reopening> .*statement 1/);
+    assert.match(explanation, /accepts> .*dispatcher> in program .*policy>/);
+    assert.match(explanation, /quote \{ .*North> .*Open>/);
+    assert.doesNotMatch(explanation, /South|traveller/);
+    assert.throws(() => explainJrl(loaded, result.proof.replace('rail/North', 'rail/South')), /invalid proof/);
+    const changed = loadInputs([[policy[0].replace('ex:dispatcher', 'ex:traveller'), policy[1]], client]);
+    assert.match(proven(changed.program).answers.join(''), /rail\/South.*rail\/post/);
+    assert.equal(checkProof(changed.program, result.proof).valid, false);
+    assert.throws(() => loadInputs([client, data]), /requires exactly one JRL program .*policy>, found 0/);
+    assert.throws(() => loadInputs([client, policy, [policy[0], 'other.jrl']]), /found 2/);
+    assert.throws(() => load(client[0].replace('{ "@id": "ex:policy" }', '42')), /needs a program IRI/);
+    assert.match(cli(['--explain', ...files]).stdout, /because .*wasAttributedTo> .*dispatcher>/);
+  },
+
+  'JRL source goals join unnamed nodes and keep source syntax out of the working graph'() {
+    const x = ref('var:x'), s = ref('var:s'), p = ref('var:p');
+    const data = program(fact({ '@id': 'ex:a', link: 'ex:b' }), ask({ and: [
+      call('jrl_statement', p, 1, s, ref('jrl:Fact')),
+      call('jrl_source', p, s, ref('jrl:then'), x, 'default_graph'),
+      call('jrl_source', p, ref('ex:a'), ref('ex:link'), ref('ex:b'), x),
+    ] }, call('found')), ask({ if: { '@id': 'var:s', '@type': 'jrl:Program' } }, call('leak')));
+    const loaded = load(data);
+    assert.deepEqual(proven(loaded.program).answers, ["jrl_result('found')"]);
+    assert.throws(() => load(program(fact(call('jrl_source', p, s, x, x, x)))), /read-only/);
+    const forged = call('and', call('jrl_source', p, s, x, x, x), call('other'));
+    assert.throws(() => load(program(rule({ and: [call('true')] }, forged))), /read-only/);
+    assert.throws(() => load(program({ '@type': 'Tabled', call: 'jrl_source', arity: 5 })), /read-only/);
+    assert.doesNotMatch(load(program(fact(call('ordinary')))).text, /jrl_source|jrl_statement/);
+  },
+
+  'JRL explains recursive answers, shared premises and empty results'() {
+    const result = cli(['--explain', 'examples/family-recursion-jrl.jrl', 'examples/data/family-recursion-jrl.jsonld']);
+    assert.equal(result.code, 0, result.stderr);
+    assert.match(result.stdout, /BackwardRule .*statement 2/);
+    assert.match(result.stdout, /because of \[\d+\]/);
+    const empty = load(program(ask({ and: [call('missing')] }, call('none'))));
+    assert.equal(explainJrl(empty, proven(empty.program).proof), 'No answers.\n');
+  },
+
   'JSON-LD Rules match graphs of node objects, bind graph variables to named graphs, and project without asserting query results'() {
     const data = `PREFIX ex: <${EX}>
       ex:a ex:link ex:b, "chat"@fr, [ ex:name "C" ] .
@@ -325,6 +375,23 @@ contradiction(edge(X, X))`;
     assert.deepEqual(result.answers, ["jrl_result('same')"]);
     assert.ok(checkProof(loadText(loaded.text), result.proof).valid);
     assert.equal(checkProof(loaded.program, result.proof.replace("jrl_result('same')", "jrl_result('different')")).valid, false);
+  },
+
+  'JRL quotes in named graphs and call arguments keep their own blank nodes across scopes'() {
+    const named = (graph) => ({ '@id': 'ex:g', graph });
+    const claim = (id) => ({ '@id': 'ex:bob', 'ex:says': { quote: { '@id': id, link: 'ex:tea' } } });
+    const other = { '@id': '_:n', link: 'ex:coffee' };
+    const text = program(
+      fact(named(claim('_:n')), claim('_:m')),
+      fact(named(other), other),
+      ask({ if: named(claim('_:who')) }, call('quoted')),
+      ask({ if: other, and: [call('not', { '@graph': claim('_:n') })] }, call('missing')),
+      ask({ if: { '@id': 'var:_', graph: claim('_:someone') } }, call('anywhere')),
+    );
+    const loaded = load(text);
+    const result = proven(loaded.program);
+    assert.deepEqual(result.answers, ["jrl_result('quoted')", "jrl_result('anywhere')"]);
+    assert.ok(checkProof(loadText(loaded.text), result.proof).valid);
   },
 
   'JRL nested quotes use sets and captured closed graphs have standalone identities'() {

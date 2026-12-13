@@ -5,6 +5,10 @@ recently updated guides come first.*
 
 ## Guides
 
+- [Writing JSON-LD Rules](jsonld-rules.md) · updated 13 December 2026 ·
+  write rules as JSON-LD graphs that read like the data they match, derive a new type for Socrates, make new nodes, record what sources say with graph terms, write tabled rules and aggregates, and compare the answers with N3, SRL and Logical English.
+- [Running eyemind from the command line](command-line.md) · updated 13 December 2026 ·
+  input and output options, exit codes, JSON reports and resource limits.
 - [Prolog with checked proofs](prolog.md) · updated 12 December 2026 ·
   a pure Prolog with set semantics, disjunction, grammar rules and a list
   library, puzzles and schedules, and tabled calls.
@@ -17,10 +21,6 @@ recently updated guides come first.*
   queries with checked proofs, lists and maps, updates, rules in SPARQL and their translation to CONSTRUCT queries.
 - [Getting started with JSON-LD and JSON-LD Rules](jsonld-intro.md) · updated 12 December 2026 ·
   read a link between two people, infer an ancestor link, and check family data with a list and a graph pattern.
-- [Writing JSON-LD Rules](jsonld-rules.md) · updated 12 December 2026 ·
-  write rules as JSON-LD graphs that read like the data they match, derive a new type for Socrates, make new nodes, record what sources say with graph terms, write tabled rules and aggregates, and compare the answers with N3, SRL and Logical English.
-- [Running eyemind from the command line](command-line.md) · updated 12 December 2026 ·
-  input and output options, exit codes, JSON reports and resource limits.
 - [One message log, every rule language](message-languages.md) · updated 11 December 2026 ·
   replay a log of RDF Messages with a checked proof in Notation3, JSON-LD Rules, Prolog, Logical English, SPARQL RL and SPARQL, which all compile to Logic Script, or stream it one message at a time.
 - [RDF Messages and streaming](rdf-messages.md) · updated 11 December 2026 ·

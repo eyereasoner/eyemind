@@ -299,6 +299,19 @@ export const tests = [
     assert.ok((await page.evaluate("[...document.querySelectorAll('.editor > .highlight .t-keyword')].map((node) => node.textContent)")).includes('"@id"'));
   }],
 
+  ['JRL explains the policy and the accepted report in separate files', async (page, base) => {
+    const p = driver(page);
+    await p.open(`${base}#example=trusted-reports-jrl`);
+    await p.select('mode', '--explain');
+    await p.run();
+    assert.match(await p.status(), /^Done · exit 0/);
+    const text = await p.output();
+    assert.match(text, /Answer <https:\/\/example.org\/rail\/North>/);
+    assert.match(text, /Rule .*reopening>.*statement 1/);
+    assert.match(text, /wasAttributedTo> .*dispatcher>/);
+    assert.doesNotMatch(text, /South|traveller/);
+  }],
+
   ['OWL 2 RL runs RDFS and OWL examples, checks proofs and survives shared links', async (page, base) => {
     const p = driver(page);
     for (const name of ['family-owl2rl', 'people-owl2rl']) {
