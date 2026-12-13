@@ -346,6 +346,20 @@ export const tests = {
     assert.ok(cost(lowered) < baseline);
   },
 
+  'the observing-windows-srl deck edit ends access just as the second window starts'() {
+    const name = 'observing-windows-srl';
+    const path = `examples/${name}.srl`;
+    const [, end, earlier] = section(deck(name), 'Try it').match(/from\s+`([^`]+)` to `([^`]+)`/) ?? [];
+    assert.ok(end && earlier);
+    const source = read(`${name}.srl`);
+    for (const [input, expected] of [[source, ['2000', '2100']], [source.replace(end, earlier), ['2000']]]) {
+      const { code, stdout, stderr } = deckCommand([path], new Map([[path, input]]));
+      assert.equal(code, 0, stderr);
+      assert.deepEqual([...stdout.matchAll(/^:at(\d+) :holds /gm)].map((match) => match[1]).sort(), expected);
+      assert.equal((stdout.match(/ :observeFrom /g) ?? []).length, expected.length);
+    }
+  },
+
   'the cold-chain deck edit leaves only batch B in the uncommitted tail'() {
     const text = section(deck('cold-chain-recall'), 'Try it');
     const [, next] = text.match(/checkpoint to (\d+)/) ?? [];

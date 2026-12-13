@@ -1,0 +1,65 @@
+# When can Mira observe through the Ridge telescope? Her project membership,
+# its booking and clear skies overlap twice. RDF 1.2 triple terms and reifiers
+# carry validity through two intersections, yielding 20:00–20:30 and 21:00–22:00 UTC.
+# A forecast that starts when her membership ends gives no observing time.
+
+PREFIX : <https://example.org/sky/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+DATA {
+  :membership rdf:reifies <<( :Mira :memberOf :Orion )>> ;
+    :from "2026-12-14T19:00:00Z"^^xsd:dateTime ; :until "2026-12-14T22:00:00Z"^^xsd:dateTime .
+  :booking rdf:reifies <<( :Orion :reserved :Ridge )>> ;
+    :from "2026-12-14T20:00:00Z"^^xsd:dateTime ; :until "2026-12-14T23:00:00Z"^^xsd:dateTime .
+
+  # Each clear-sky forecast has its own reifier, even though the triple is the same.
+  :early rdf:reifies <<( :Ridge :sky :clear )>> ;
+    :from "2026-12-14T19:30:00Z"^^xsd:dateTime ; :until "2026-12-14T20:30:00Z"^^xsd:dateTime .
+  :middle rdf:reifies <<( :Ridge :sky :clear )>> ;
+    :from "2026-12-14T21:00:00Z"^^xsd:dateTime ; :until "2026-12-14T22:30:00Z"^^xsd:dateTime .
+  :late rdf:reifies <<( :Ridge :sky :clear )>> ;
+    :from "2026-12-14T22:00:00Z"^^xsd:dateTime ; :until "2026-12-14T23:00:00Z"^^xsd:dateTime .
+
+  # Check both ends of each window and a time in the gap.
+  :at2000 :at "2026-12-14T20:00:00Z"^^xsd:dateTime .
+  :at2030 :at "2026-12-14T20:30:00Z"^^xsd:dateTime .
+  :at2045 :at "2026-12-14T20:45:00Z"^^xsd:dateTime .
+  :at2100 :at "2026-12-14T21:00:00Z"^^xsd:dateTime .
+  :at2200 :at "2026-12-14T22:00:00Z"^^xsd:dateTime .
+}
+
+# Access starts at the later start and ends at the earlier end.
+RULE {
+  [ rdf:reifies <<( ?person :hasAccessTo ?scope )>> ;
+    :accessFrom ?start ; :accessUntil ?end ; :basedOn ?membership, ?booking ] .
+}
+WHERE {
+  ?membership rdf:reifies <<( ?person :memberOf ?project )>> ; :from ?a ; :until ?b .
+  ?booking rdf:reifies <<( ?project :reserved ?scope )>> ; :from ?c ; :until ?d .
+  SET(?start := IF(?a > ?c, ?a, ?c))
+  SET(?end := IF(?b < ?d, ?b, ?d))
+  FILTER(?start < ?end)
+}
+
+# Carry the inferred access interval into the next intersection.
+RULE {
+  [ rdf:reifies <<( ?person :canObserveWith ?scope )>> ;
+    :observeFrom ?start ; :observeUntil ?end ; :basedOn ?access, ?weather ] .
+}
+WHERE {
+  ?access rdf:reifies <<( ?person :hasAccessTo ?scope )>> ; :accessFrom ?a ; :accessUntil ?b .
+  ?weather rdf:reifies <<( ?scope :sky :clear )>> ; :from ?c ; :until ?d .
+  SET(?start := IF(?a > ?c, ?a, ?c))
+  SET(?end := IF(?b < ?d, ?b, ?d))
+  FILTER(?start < ?end)
+}
+
+# Each interval includes its start and excludes its end.
+RULE { ?check :holds <<( ?person :canObserveWith ?scope )>> }
+WHERE {
+  ?check :at ?time .
+  ?window rdf:reifies <<( ?person :canObserveWith ?scope )>> ;
+    :observeFrom ?start ; :observeUntil ?end .
+  FILTER(?start <= ?time && ?time < ?end)
+}

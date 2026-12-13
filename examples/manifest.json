@@ -977,6 +977,11 @@
     "description": "Property paths read nested RDF lists and a blank node property"
   },
   {
+    "name": "observing-windows-srl",
+    "files": ["observing-windows-srl.srl"],
+    "description": "RDF 1.2 reifiers carry time intervals through two SPARQL rules to find when a telescope booking, project membership and clear skies overlap"
+  },
+  {
     "name": "annotation-evidence-srl",
     "files": [
       "annotation-evidence-srl.srl"

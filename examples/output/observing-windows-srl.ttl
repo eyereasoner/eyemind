@@ -1,0 +1,41 @@
+PREFIX : <https://example.org/sky/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+:membership rdf:reifies <<( :Mira :memberOf :Orion )>> .
+:membership :from "2026-12-14T19:00:00Z"^^xsd:dateTime .
+:membership :until "2026-12-14T22:00:00Z"^^xsd:dateTime .
+:booking rdf:reifies <<( :Orion :reserved :Ridge )>> .
+:booking :from "2026-12-14T20:00:00Z"^^xsd:dateTime .
+:booking :until "2026-12-14T23:00:00Z"^^xsd:dateTime .
+:early rdf:reifies <<( :Ridge :sky :clear )>> .
+:early :from "2026-12-14T19:30:00Z"^^xsd:dateTime .
+:early :until "2026-12-14T20:30:00Z"^^xsd:dateTime .
+:middle rdf:reifies <<( :Ridge :sky :clear )>> .
+:middle :from "2026-12-14T21:00:00Z"^^xsd:dateTime .
+:middle :until "2026-12-14T22:30:00Z"^^xsd:dateTime .
+:late rdf:reifies <<( :Ridge :sky :clear )>> .
+:late :from "2026-12-14T22:00:00Z"^^xsd:dateTime .
+:late :until "2026-12-14T23:00:00Z"^^xsd:dateTime .
+:at2000 :at "2026-12-14T20:00:00Z"^^xsd:dateTime .
+:at2030 :at "2026-12-14T20:30:00Z"^^xsd:dateTime .
+:at2045 :at "2026-12-14T20:45:00Z"^^xsd:dateTime .
+:at2100 :at "2026-12-14T21:00:00Z"^^xsd:dateTime .
+:at2200 :at "2026-12-14T22:00:00Z"^^xsd:dateTime .
+_:b0 rdf:reifies <<( :Mira :hasAccessTo :Ridge )>> .
+_:b0 :accessFrom "2026-12-14T20:00:00Z"^^xsd:dateTime .
+_:b0 :accessUntil "2026-12-14T22:00:00Z"^^xsd:dateTime .
+_:b0 :basedOn :membership .
+_:b0 :basedOn :booking .
+_:b1 rdf:reifies <<( :Mira :canObserveWith :Ridge )>> .
+_:b1 :observeFrom "2026-12-14T20:00:00Z"^^xsd:dateTime .
+_:b1 :observeUntil "2026-12-14T20:30:00Z"^^xsd:dateTime .
+_:b1 :basedOn _:b0 .
+_:b1 :basedOn :early .
+_:b2 rdf:reifies <<( :Mira :canObserveWith :Ridge )>> .
+_:b2 :observeFrom "2026-12-14T21:00:00Z"^^xsd:dateTime .
+_:b2 :observeUntil "2026-12-14T22:00:00Z"^^xsd:dateTime .
+_:b2 :basedOn _:b0 .
+_:b2 :basedOn :middle .
+:at2000 :holds <<( :Mira :canObserveWith :Ridge )>> .
+:at2100 :holds <<( :Mira :canObserveWith :Ridge )>> .
