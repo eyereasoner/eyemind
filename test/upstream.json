@@ -1,7 +1,7 @@
 {
   "notation3tests": {
     "source": "https://codeberg.org/phochste/notation3tests",
-    "revision": "eeb839965e546871b323cc3f469e631275db7dcc",
+    "revision": "dd5a82177c4ddb26392916d11c1473ff18e84f14",
     "cases": 1163
   },
   "rdf": {
@@ -49,7 +49,7 @@
   },
   "le": {
     "source": "https://github.com/LogicalContractsOrg/LogicalEnglish2",
-    "revision": "c7dbe858f8e0cc0e460226653263bd47d6e77f0e",
+    "revision": "c73c1842a0b5b1574e732e7c09ce88c482009b28",
     "path": "examples/moreExamples",
     "cases": 81
   },
