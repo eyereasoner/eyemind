@@ -1,6 +1,6 @@
 # Notation3 rules
 
-*Updated 12 December 2026*
+*Updated 13 December 2026*
 
 ![Quill holds an N3 rule card, braces around a human pattern and an arrow to a mortal pattern, and says: braces hold a graph. An arrow leads to Mind, who holds the implies rule it compiles to and says: a rule, with a proof.](../assets/guides/notation3/01-rule.svg)
 
@@ -57,6 +57,38 @@ the same way, as `graph:content` formulas, so N3 rules read who said what in
 which graph.
 [Graph terms](https://eyereasoner.github.io/eyemind/examples/deck/graph-terms-n3) ·
 [A TriG named graph](https://eyereasoner.github.io/eyemind/examples/deck/trig-named-graph-n3)
+
+## Applying a stored rule
+
+Patrick's example uses `?x` twice. Inside the stored rule it ranges over
+cats. In the outer premise it holds the whole rule formula.
+
+```text
+@prefix log: <http://www.w3.org/2000/10/swap/log#> .
+@prefix : <http://example.org/ns#> .
+
+:reading :rule { { ?x a :Cat } => { ?x a :Animal } }.
+
+{
+  :reading :rule ?x .
+  ( { :Koko a :Cat } ?x ) log:conjunction ?all .
+  ?all log:conclusion ?result .
+  ?result log:includes { :Koko a :Animal } .
+} => { :passed :my :test } .
+```
+
+`log:conjunction` combines the quoted fact and rule. `log:conclusion`
+applies the rule inside that combined formula. The outer rule finds
+`:Koko a :Animal` there and derives only `:passed :my :test`. Renaming
+the outer `?x` to `?rule` gives the same answer.
+
+eyemind also closes ground formulas produced by inference. During
+compilation it follows the program's reasoning, adds a source fact for
+each newly encountered closure and restarts the search with that fact
+available. A later rule can use the result to build another formula and
+close that one too. Goals supplied with `--goal` take part in this
+search. The proof checks the outer reasoning against the
+compiled program, which supplies the closures as facts.
 
 ## Scoped negation
 

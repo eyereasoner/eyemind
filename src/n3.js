@@ -25,7 +25,7 @@ import { COMPILED_LIMITS, run } from './engine.js';
 import { loadText } from './lang.js';
 import { Program, Source } from './program.js';
 import { readTerm } from './reader.js';
-import { Struct, Var, conjunction, isGround } from './terms.js';
+import { Struct, Var, conjunction, copyResolved, isGround, listFromItems, properListItems } from './terms.js';
 import { write } from './writer.js';
 import { N3SyntaxError, parseN3, typedLiteral, LOG, XSD } from './n3-parser.js';
 import { triplesFromEyemind, triplesFromTerms, termToEyemind, tripleToEyemind, writeN3 } from './n3-writer.js';
@@ -48,12 +48,12 @@ const RESERVED = new Set(['Math', 'JSON', 'BigInt', 'Infinity', 'NaN', 'undefine
 // Compile an N3 document. Options: base (IRI), source (a name for the
 // header). Returns { program, prefixes, queries } where queries counts the
 // log:query rules; with any, the program concludes their result/3 triples.
-export function compileN3(text, { base = '', source = 'input', documents } = {}) {
+export function compileN3(text, { base = '', source = 'input', documents, goals = [] } = {}) {
   const doc = parseN3(text, { base });
-  return compileN3Document(doc, { source, documents });
+  return compileN3Document(doc, { source, documents, goals });
 }
 
-function compileN3Document(doc, { source = 'input', documents = new Map() } = {}) {
+function compileN3Document(doc, { source = 'input', documents = new Map(), goals = [] } = {}) {
   const facts = [];
   const rules = [];
   const needed = new Set();
@@ -125,14 +125,15 @@ function compileN3Document(doc, { source = 'input', documents = new Map() } = {}
       facts.push(`fact(n3_document_error(${subject}, ${q(`error(parse_error,${error.message})`)}))`);
     }
   }
-  // log:conclusion reads the closure of a formula the document states, worked
-  // out now by running the formula as a program of its own.
-  // A fetched document's formula counts as stated, but a closure eyemind
-  // cannot work out, as for an unstratified document, is left out.
+  // Keep the closures of stated and fetched formulas in the source.
+  const known = new Set();
   if (usesPredicate(doc.triples, `${LOG}conclusion`)) {
+    const ctx = new Context(false);
     for (const formula of statedFormulas(doc.triples)) {
-      const ctx = new Context(false);
-      facts.push(`fact(n3_conclusion_of(${ctx.term(formula)}, ${ctx.term(closure(formula))}))`);
+      const key = ctx.term(formula);
+      if (known.has(key)) continue;
+      known.add(key);
+      facts.push(`fact(n3_conclusion_of(${key}, ${ctx.term(closure(formula))}))`);
     }
     for (const formula of fetchedFormulas) {
       let closed;
@@ -142,7 +143,6 @@ function compileN3Document(doc, { source = 'input', documents = new Map() } = {}
         if (error instanceof N3CompileError || error?.name === 'EyemindError') continue;
         throw error;
       }
-      const ctx = new Context(false);
       facts.push(`fact(n3_conclusion_of(${ctx.term(formula)}, ${ctx.term(closed)}))`);
     }
   }
@@ -171,24 +171,79 @@ function compileN3Document(doc, { source = 'input', documents = new Map() } = {}
   if (queries > 0) lines.push('query(result(S, P, O))');
   const library = libraryText(needed);
   if (library) lines.push('', '// N3 built-ins.', library);
-  return { program: `${lines.join('\n')}\n`, prefixes: doc.prefixes, queries };
+  const program = `${lines.join('\n')}\n`;
+  return { program: needed.has(`${LOG}conclusion`) ? completeClosures(program, goals) : program, prefixes: doc.prefixes, queries };
 }
 
 // The deductive closure of a formula: its own triples, rules included, and
 // those its rules derive, run as a program of its own.
 const CLOSURE_LIMITS = { maxDepth: 1000000, maxIterations: 100000, maxInferences: 100000000 };
 
-export function closure(formula) {
+function closeFormula(formula) {
   const { program } = compileN3Document({ triples: formula.triples, prefixes: new Map() }, { source: 'a formula' });
-  const result = run(loadText(program, 'formula.js'), CLOSURE_LIMITS);
+  return run(loadText(program, 'formula.js'), CLOSURE_LIMITS);
+}
+
+export function closure(formula) {
+  const result = closeFormula(formula);
   const derived = triplesFromEyemind(result.answers.join('\n')).triples;
   return { t: 'graph', triples: [...formula.triples, ...derived.map(([s, p, o]) => ({ s: fromEyemind(s), p: fromEyemind(p), o: fromEyemind(o) }))], scope: formula.scope };
+}
+
+// Discover the ground closure calls that the program actually reaches.
+// Stop at the first missing input, add its closure and replay from the
+// source. In particular, a missing closure must never make negation
+// succeed in a run that goes on to discover further calls.
+function completeClosures(source, goals) {
+  let program = source;
+  const missing = {};
+  let loaded = loadText(program, 'compiled.n3.js');
+  const known = new Set(loaded.sources.filter((s) => s.kind === 'fact' && s.head.name === 'n3_conclusion_of')
+    .map((s) => write(s.head.args[0])));
+  for (let count = 0; count <= CLOSURE_LIMITS.maxIterations; count++) {
+    let input;
+    try {
+      const observeGoal = {
+        key: 'n3_conclusion_of/2',
+        visit(goal, env) {
+          const value = copyResolved(goal.args[0], env);
+          if (!(value instanceof Struct) || value.name !== 'graph' || value.args.length !== 1 || !isGround(value)) return;
+          const id = write(value);
+          if (known.has(id)) return;
+          known.add(id);
+          input = value;
+          throw missing;
+        },
+      };
+      run(loaded, { ...CLOSURE_LIMITS, goals, observeGoal });
+      return program;
+    } catch (error) {
+      if (error !== missing) throw error;
+    }
+    const triples = properListItems(input.args[0]);
+    if (triples === null || !triples.every((t) => t instanceof Struct && t.name === 'rdf' && t.args.length === 3)) continue;
+    const formula = fromEyemind(input, { nextScope: 0 });
+    const derived = closeFormula(formula).conclusions.filter((t) => t instanceof Struct && t.name === 'rdf' && t.args.length === 3);
+    const closed = new Struct('graph', [listFromItems([...triples, ...derived])]);
+    program += `fact(n3_conclusion_of(${jsTerm(input)}, ${jsTerm(closed)}))\n`;
+    loaded = loadText(program, 'compiled.n3.js');
+  }
+  throw new N3CompileError('log:conclusion exceeded the limit on distinct formulas');
+}
+
+// Use the same numeric spelling as generated JavaScript elsewhere.
+function jsTerm(term) {
+  if (term instanceof Var) return `qvar(${q(term.name)})`;
+  if (typeof term === 'number') return `float(${Object.is(term, -0) ? '-0' : String(term)})`;
+  if (term instanceof Struct) return `struct(${[q(term.name), ...term.args.map(jsTerm)].join(', ')})`;
+  return write(term);
 }
 
 // An eyemind conclusion as the parsed term n3-to-eyemind wrote it from. A
 // blank node keeps its label, and a Skolem term becomes one labelled by its
 // text, the same for the same firing.
-function fromEyemind(t) {
+function fromEyemind(t, input = null, ruleScope = null) {
+  const convert = (term) => fromEyemind(term, input, ruleScope);
   if (typeof t === 'bigint') return { t: 'int', v: t };
   if (typeof t === 'number') return { t: 'float', v: t };
   if (t === '[]') return { t: 'list', items: [] };
@@ -196,16 +251,28 @@ function fromEyemind(t) {
   const [a, b, c] = t.args;
   switch (`${t.name}/${t.args.length}`) {
     case 'iri/1': return { t: 'iri', v: a };
-    case 'bnode/2': return { t: 'bnode', v: typeof b === 'string' ? b : write(t), scope: 0 };
-    case 'skolem/3': return { t: 'bnode', v: write(t), scope: 0 };
-    case 'qvar/1': return { t: 'var', v: a };
-    case 'qbnode/1': return { t: 'bnode', v: a, scope: 0 };
-    case 'triple/3': return { t: 'triple', s: fromEyemind(a), p: fromEyemind(b), o: fromEyemind(c) };
+    case 'bnode/2':
+      return input ? { t: 'compiled', text: jsTerm(t) } : { t: 'bnode', v: typeof b === 'string' ? b : write(t), scope: 0 };
+    case 'skolem/3':
+      return input ? { t: 'compiled', text: jsTerm(t) } : { t: 'bnode', v: write(t), scope: 0 };
+    case 'qvar/1': return { t: 'var', v: a, scope: input ? 0 : undefined };
+    case 'qbnode/1':
+      return input && ruleScope === null ? { t: 'compiled', text: jsTerm(t) } : { t: 'bnode', v: a, scope: ruleScope ?? 0 };
+    case 'triple/3': return { t: 'triple', s: convert(a), p: convert(b), o: convert(c) };
     case 'literal/2':
       if (b instanceof Struct && b.name === 'lang') return { t: 'literal', v: a, lang: b.args[0], dir: b.args[1] ?? null, dt: '' };
       return { t: 'literal', v: a, dt: b.args[0] };
-    case 'graph/1': return { t: 'graph', triples: listOf(a).map((x) => ({ s: fromEyemind(x.args[0]), p: fromEyemind(x.args[1]), o: fromEyemind(x.args[2]) })), scope: 0 };
-    case './2': return { t: 'list', items: listOf(t).map(fromEyemind) };
+    case 'graph/1': {
+      const scope = input ? ++input.nextScope : 0;
+      const triples = listOf(a).map((x) => {
+        const [s, p, o] = x.args;
+        const quotedRule = input && p instanceof Struct && p.name === 'iri' && RULE_IRIS.has(p.args[0]);
+        const arg = (term) => fromEyemind(term, input, quotedRule || ruleScope !== null ? scope : null);
+        return { s: arg(s), p: arg(p), o: arg(o) };
+      });
+      return { t: 'graph', scope, triples };
+    }
+    case './2': return { t: 'list', items: listOf(t).map(convert) };
     default: throw new N3CompileError(`a closure holds a term N3 cannot state: ${write(t)}`);
   }
 }
@@ -326,18 +393,30 @@ function libraryText(needed) {
 // rewriting any term of the document the same way.
 function withWitnesses(triples) {
   const isOwn = (t) => (t.t === 'bnode' || t.t === 'var') && t.scope === 0;
+  // A rule stored as data keeps its own quick variables. Preserve a
+  // document quantifier or a binding shared with the enclosing fact.
+  const quoted = new Map(), changed = new Set();
   const owns = triples.map((x) => {
-    const own = [];
-    const visit = (t) => {
-      if (isOwn(t)) own.push(t);
-      else if (t.t === 'list') t.items.forEach(visit);
-      else if (t.t === 'graph') t.triples.forEach((y) => [y.s, y.p, y.o].forEach(visit));
-      else if (t.t === 'triple') [t.s, t.p, t.o].forEach(visit);
+    const own = [], inner = [];
+    const visit = (t, scope = null) => {
+      if (scope !== null && t.t === 'var' && t.scope === 0 && !t.declared) inner.push([t, scope]);
+      else if (isOwn(t)) own.push(t);
+      else if (t.t === 'list') t.items.forEach((u) => visit(u, scope));
+      else if (t.t === 'graph') {
+        for (const y of t.triples) {
+          const local = !isRule(x) && isRule(y) ? t.scope : scope;
+          for (const u of [y.s, y.p, y.o]) visit(u, local);
+        }
+      } else if (t.t === 'triple') for (const u of [t.s, t.p, t.o]) visit(u, scope);
     };
-    [x.s, x.p, x.o].forEach(visit);
+    for (const u of [x.s, x.p, x.o]) visit(u);
+    if (own.length || inner.length) changed.add(x);
+    for (const [t, scope] of inner) {
+      if (!own.some((v) => v.t === 'var' && v.v === t.v)) quoted.set(t, scope);
+    }
     return own;
   });
-  if (!owns.some((own) => own.length)) return { triples, term: (t) => t };
+  if (!changed.size) return { triples, term: (t) => t };
   const parent = new Map();
   const find = (k) => {
     let root = k;
@@ -358,6 +437,7 @@ function withWitnesses(triples) {
     if (blanks.length) for (const t of own) if (t.t === 'var') universals.get(find(blanks[0])).set(t.v, t);
   }
   const term = (t) => {
+    if (quoted.has(t)) return { ...t, scope: quoted.get(t) };
     if (t.t === 'bnode' && t.scope === 0) {
       const deps = declared ? [...universals.get(find(bnodeKey(t))).values()] : [];
       return { t: 'witness', label: bnodeLabel(t), deps };
@@ -368,7 +448,7 @@ function withWitnesses(triples) {
     return t;
   };
   const triple = (x) => ({ ...x, s: term(x.s), p: term(x.p), o: term(x.o) });
-  return { triples: triples.map((x, i) => (owns[i].length ? triple(x) : x)), term };
+  return { triples: triples.map((x) => changed.has(x) ? triple(x) : x), term };
 }
 
 // Naming for one clause: variables for ?names and, in rules, blank nodes.
@@ -698,7 +778,9 @@ function compileRule(body, head, kind, needed, views = true, values = [], witnes
       // rule depend on every rule that concludes such triples, so there it
       // is left out.
       const viewGoals = [];
+      const captured = p === `${LOG}conjunction` ? outside(x) : null;
       const arg = (t, item = false) => {
+        if (captured && position === 's') t = conjunctionOperand(t, captured);
         // The items of a written list may be written-out lists too.
         if (t.t === 'list' && views && !item && !closed && takesList(p, position)) return `[${t.items.map((i) => arg(i, true)).join(', ')}]`;
         if (!views || closed || !takesList(p, position) || (t.t !== 'var' && t.t !== 'bnode')) return ctx.term(t);
@@ -843,6 +925,21 @@ function compileRule(body, head, kind, needed, views = true, values = [], witnes
     }
     return [ctx.rdf(quotedLocals(h), k === 'query' ? 'result' : 'rdf')];
   }
+}
+
+// A rule written directly as a conjunction operand can have its own
+// quick variables. Bindings shared with the surrounding rule stay live.
+function conjunctionOperand(term, captured) {
+  function quote(t, inRule = false) {
+    if (t.t === 'var' && inRule && t.scope === 0 && !t.declared && !captured.has(`v:${t.v}`)) {
+      return { t: 'local', kind: 'qvar', label: t.v };
+    }
+    if (t.t === 'list') return { ...t, items: t.items.map((item) => quote(item, inRule)) };
+    if (t.t === 'graph') return { ...t, triples: t.triples.map((x) => triple(x, inRule || isRule(x))) };
+    return t.t === 'triple' ? triple(t, inRule) : t;
+  }
+  const triple = (x, inRule) => ({ ...x, s: quote(x.s, inRule), p: quote(x.p, inRule), o: quote(x.o, inRule) });
+  return quote(term);
 }
 
 // The scopes of a quoted formula and the formulas inside it.
@@ -1057,12 +1154,12 @@ export function readN3Data(text, { base, source, scope }) {
 
 // A document's program: { program, documents }; readFile reads the
 // documents it names for log:semantics and log:content.
-export function compileSources(sources, { base = '', baseOf, readFile = null, readDocument = null, source, native = false } = {}) {
+export function compileSources(sources, { base = '', baseOf, readFile = null, readDocument = null, source, native = false, goals = [] } = {}) {
   const doc = readSources(sources, { base, baseOf });
   const documents = readDocuments(documentIris(doc.triples), readFile, readDocument);
   let program;
   const compiled = native && !documents.size ? plainProgram(doc) : null;
-  const display = () => compileN3Document(doc, { source: source ?? sourceNames(sources), documents }).program;
+  const display = () => compileN3Document(doc, { source: source ?? sourceNames(sources), documents, goals }).program;
   if (compiled === null) program = display();
   return { doc, nativeProgram: compiled, get program() { return program ??= display(); } };
 }
@@ -1143,7 +1240,7 @@ function conclusionsToN3(doc, { triples, contradiction }, { mode = 'new', string
 // result }; with proof, result.proof is eyemind's checked proof of the
 // compiled program.
 export function reasonN3(sources, { base = '', mode = 'new', strings = 'auto', limits = {}, proof = false, goals = [], readFile = null, readDocument = null } = {}) {
-  const compiled = compileSources(sources, { base, readFile, readDocument, native: true });
+  const compiled = compileSources(sources, { base, readFile, readDocument, native: true, goals });
   const result = run(compiled.nativeProgram ?? loadText(compiled.program, 'compiled.js'), { ...COMPILED_LIMITS, ...limits, proof, goals });
   return { ...resultToN3(compiled.doc, result, { mode, strings }), get program() { return compiled.program; }, result };
 }

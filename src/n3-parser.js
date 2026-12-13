@@ -363,7 +363,7 @@ export function parseN3(src, { base = '' } = {}) {
       let v = local;
       for (let k = 2; taken.has(`${kind}:${v}`); k++) v = `${local}_${k}`;
       taken.add(`${kind}:${v}`);
-      scope.bound.set(name, { t: kind, v, scope: scope.id });
+      scope.bound.set(name, { t: kind, v, scope: scope.id, declared: true });
       if (!isP(',')) break;
       next();
     }

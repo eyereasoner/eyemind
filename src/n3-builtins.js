@@ -559,10 +559,10 @@ implied_by(n3_log_skolem(S, O), [is_ground(S), term_text(S, T), digest('sha256',
   atom_concat('https://eyereasoner.github.io/.well-known/genid/', H, I), unify(O, iri(I))])`);
 
 // F log:conclusion C: C is the deductive closure of F, worked out while
-// compiling for every formula the document states (n3_conclusion_of facts);
+// compiling for stated formulas and ground inputs reached in inference;
 // a formula only built while reasoning has none.
 def(`${LOG}conclusion`, 'n3_log_conclusion', `
-implied_by(n3_log_conclusion(F, O), [is_nonvar(F), n3_conclusion_of(F, C), n3_conclusion_result(C, O)])`, ['n3_conclusion_result']);
+implied_by(n3_log_conclusion(F, O), [is_ground(F), n3_conclusion_of(F, C), n3_conclusion_result(C, O)])`, ['n3_conclusion_result']);
 
 // The documents a program names, read before compiling: their formula,
 // text, or the error that kept them from being read.

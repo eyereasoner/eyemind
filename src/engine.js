@@ -541,6 +541,7 @@ export class Solver {
   step(goal, frame, env, choices, force = false) {
     const recording = this.recording;
     const goalKey = key(goal);
+    if (goalKey === this.options.observeGoal?.key) this.options.observeGoal.visit(goal, env);
     const windowed = this.window !== null && frame.goals === this.windowGoals;
     if (windowed) this.chosen[frame.index] = [0, 0];
     if (goalKey === 'and/2') return this.childFrame(frame, flattenConjunction(goal), SPLICE, frame.depth);
@@ -1844,9 +1845,9 @@ export class Result {
 // the program's own query() rules answer, and without those every newly
 // derived fact is a conclusion.
 export function run(program, { goal = null, goals = null, proof = false, maxDepth = null,
-  maxIterations = null, maxInferences = null } = {}) {
+  maxIterations = null, maxInferences = null, observeGoal = null } = {}) {
   if (!(program instanceof Program)) throw new EyemindError('run() needs a Program; load one first');
-  const options = { proof, maxDepth, maxIterations, maxInferences };
+  const options = { proof, maxDepth, maxIterations, maxInferences, observeGoal };
   for (const name of ['maxDepth', 'maxIterations', 'maxInferences']) {
     const value = options[name];
     if (value !== null && (!Number.isSafeInteger(value) || value < 1)) {

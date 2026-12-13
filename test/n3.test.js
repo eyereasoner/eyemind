@@ -324,6 +324,94 @@ test('regular-expression built-ins', () => {
     => { :r :is (?r ?g) }.`);
   assert.match(out, /:r :is \("11\/2026" "42"\) \./);
 });
+test('a stored rule closes a conjunction even when its variable names the rule outside', () => {
+  // Patrick's example: ?x is both the cat in the quote and the graph outside.
+  const text = (name, type = 'Cat') => `${P}
+    :reading :rule { { ?x a :Cat } => { ?x a :Animal } }.
+    { :reading :rule ?${name}.
+      ({ :Koko a :${type} } ?${name}) log:conjunction ?all.
+      ?all log:conclusion ?result.
+      ?result log:includes { :Koko a :Animal }.
+    } => { :passed :my :test }.`;
+  for (const name of ['x', 'rule']) {
+    assert.equal(checkedReason(text(name)), '@prefix : <http://example.org/#> .\n\n:passed :my :test .\n');
+  }
+  assert.equal(checkedReason(text('x', 'Dog')), '');
+  const r = reasonN3(text('x'), { proof: true });
+  const forged = r.result.proof.replaceAll('http://example.org/#Koko', 'http://example.org/#Milo');
+  assert.notEqual(forged, r.result.proof);
+  assert.equal(checkProof(loadText(r.program), forged).valid, false);
+});
+test('conjoined quotes close only the selected set of triples and never assert its contents', () => {
+  const out = checkedReason(`${P}
+    :reading :rule { { ?x a :Cat } => { ?x a :Animal } }.
+    :other :rule { { ?x a :Dog } => { ?x a :Animal } }.
+    :reading :data { :Koko a :Cat }.
+    { ?source :rule ?rule. :reading :data ?data.
+      (?rule ?data ?data) log:conjunction ?all.
+      ?all log:conclusion ?result.
+      ?result log:includes { :Koko a :Animal }
+    } => { ?source :passed true }.
+    { :Koko a :Animal } => { :r :leaked true }.`);
+  assert.equal(out, '@prefix : <http://example.org/#> .\n\n:reading :passed true .\n');
+});
+test('log:conclusion closes formulas produced by later inference, including a previous closure', () => {
+  const out = checkedReason(`${P}
+    :Koko a :Cat.
+    { ?x a :Cat } => { :reading :data { ?x a :Cat } }.
+    :reading :rule { { ?x a :Cat } => { ?x a :Animal } }.
+    { :reading :data ?data; :rule ?rule.
+      (?data ?rule) log:conjunction ?all.
+      ?all log:conclusion ?result.
+      ?result log:includes { :Koko a :Animal }
+    } => { :reading :closed ?result }.
+    { :reading :closed ?closed.
+      (?closed { { ?x a :Animal } => { ?x a :Living } }) log:conjunction ?all.
+      ?all log:conclusion ?result.
+      ?result log:includes { :Koko a :Living }
+    } => { :passed :my :test }.
+    { :Koko a :Animal } => { :r :leaked true }.`);
+  assert.match(out, /:reading :closed .*:Koko a :Animal/);
+  assert.match(out, /:passed :my :test/);
+  assert.doesNotMatch(out, /:leaked/);
+});
+test('a derived formula keeps the same blank node in its facts and their consequences', () => {
+  const out = checkedReason(`${P}
+    :run :ready true.
+    { :run :ready true } => { :run :data { _:n a :Cat } }.
+    :run :rule { { ?x a :Cat } => { ?x a :Animal } }.
+    { :run :data ?data; :rule ?rule.
+      (?data ?rule) log:conjunction ?all.
+      ?all log:conclusion ?result.
+      ?result log:includes { _:m a :Cat, :Animal }
+    } => { :passed :my :test }.`);
+  assert.match(out, /:passed :my :test/);
+});
+test('an external goal reaches closures in backward rules', () => {
+  const text = `${P}
+    :Koko a :Cat.
+    { ?x a :Cat } => { :reading :data { ?x a :Cat } }.
+    { :reading :passed :test } <= {
+      :reading :data ?data.
+      (?data { { ?x a :Cat } => { ?x a :Animal } }) log:conjunction ?all.
+      ?all log:conclusion ?result.
+      ?result log:includes { :Koko a :Animal }
+    }.`;
+  const goals = ["rdf(iri('http://example.org/#reading'), iri('http://example.org/#passed'), X)"];
+  const loaded = loadInputs([[text, 'input.n3']], null, { goals });
+  const result = run(loaded.program, { goals, proof: true });
+  assert.equal(result.answers.length, 1);
+  assert.match(result.answers[0], /#test/);
+  assert.ok(checkProof(loadText(loaded.text), result.proof, { goals }).valid);
+});
+test('a quoted rule preserves variables shared with the fact and explicit document universals', () => {
+  for (const x of ['?x', ':x']) {
+    const out = checkedReason(`${P}${x === ':x' ? '@forAll :x.' : ''}
+      ${x} :rule { { ${x} a :Cat } => { ${x} a :Animal } }.
+      { :Koko :rule ?g } => { :r :found ?g }.`);
+    assert.match(out, /:Koko a :Cat .*:Koko a :Animal/);
+  }
+});
 test('digests, skolem IRIs, Unicode case and formula conjunction', () => {
   const out = reason(`${P}{ "abc" crypto:sha256 ?h. "abc" crypto:md5 ?m.
       (:a 1) log:skolem ?k1. (:a 1) log:skolem ?k2. (:a 2) log:skolem ?k3.

@@ -5,6 +5,8 @@ recently updated guides come first.*
 
 ## Guides
 
+- [Notation3 rules](notation3.md) · updated 13 December 2026 ·
+  rules over graphs, built-ins that wait for their inputs, graph terms, applying a stored rule, scoped negation and Skolem witnesses.
 - [Writing JSON-LD Rules](jsonld-rules.md) · updated 13 December 2026 ·
   write rules as JSON-LD graphs that read like the data they match, derive a new type for Socrates, make new nodes, record what sources say with graph terms, write tabled rules and aggregates, and compare the answers with N3, SRL and Logical English.
 - [Running eyemind from the command line](command-line.md) · updated 13 December 2026 ·
@@ -15,8 +17,6 @@ recently updated guides come first.*
 - [Writing Logic Script](logic-script.md) · updated 12 December 2026 ·
   statements, terms and names, derived and inspected rules, how eyemind
   reasons, goals that wait, why negation is safe, and troubleshooting.
-- [Notation3 rules](notation3.md) · updated 12 December 2026 ·
-  rules over graphs, built-ins that wait for their inputs, graph terms, scoped negation and Skolem witnesses.
 - [SPARQL queries, Update and RL](sparql.md) · updated 12 December 2026 ·
   queries with checked proofs, lists and maps, updates, rules in SPARQL and their translation to CONSTRUCT queries.
 - [Getting started with JSON-LD and JSON-LD Rules](jsonld-intro.md) · updated 12 December 2026 ·

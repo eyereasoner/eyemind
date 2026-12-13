@@ -290,7 +290,7 @@ export function main(argv, io) {
       return parseRdf(readSource(file, io), { format: rdfFormat(file), base: iri, scope: iri, preserveNamedGraphs: true });
     } } : io;
     const loaded = loadInputs(files.map((file) => [readSource(file, io), file === '-' ? '<stdin>' : file]), updateIO,
-      { base, messageInputs: io.messageInputs, odrl, tabling, ...rdfLogic, shaclOut: shapes.shaclOut,
+      { base, messageInputs: io.messageInputs, odrl, tabling, ...rdfLogic, shaclOut: shapes.shaclOut, goals,
         srlContext: document !== null && (rdfLogic.shacl || files.some((file) => ['srl', 'sparql'].includes(inputKind(file)))) ? srlContextFromProof(document) : null });
     if (loaded.kind === 'sparql-update') {
       stdout(writeUpdateDataset(loaded.update(options), { format: format ?? defaultFormat(loaded.kind), blankNodePrefix: io.blankNodePrefix }));

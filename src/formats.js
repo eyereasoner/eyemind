@@ -153,7 +153,7 @@ export function loadMessageReasoner(inputs, io = null, options = {}) {
   }
 }
 
-function load(inputs, io, { base = null, messageInputs = null, srlContext = null, odrl = false, owl2rl = false, qudt = false, skos = false, shacl = false, messages = false, shaclIn = null, shaclOut = null, limits = {}, tabling = false }) {
+function load(inputs, io, { base = null, messageInputs = null, srlContext = null, odrl = false, owl2rl = false, qudt = false, skos = false, shacl = false, messages = false, shaclIn = null, shaclOut = null, limits = {}, tabling = false, goals = [] }) {
   const oldDutchInput = inputs.find(([, name]) => /\.ln$/i.test(name));
   if (oldDutchInput) {
     throw new EyemindError(`${oldDutchInput[1]}: rename the file to .le and start it with "de doeltaal is: prolog."`);
@@ -360,7 +360,7 @@ function load(inputs, io, { base = null, messageInputs = null, srlContext = null
     if (kinds.includes('js')) throw new EyemindError('an N3 run takes .n3 documents and RDF data, not JavaScript programs');
     const sources = inputs.map(([t, n], k) => (kinds[k] === 'rdf' ? rdf(t, n, k) : [t, n]));
     const compiled = compileSources(sources, { base: base ?? '', baseOf: (n) => baseOf(n) ?? '', readFile: io?.readFile ?? null, readDocument: io?.readDocument ?? null,
-      source: inputs.map(([, n]) => n).join(', '), native: true });
+      source: inputs.map(([, n]) => n).join(', '), native: true, goals });
     return { kind: 'n3', program: compiled.nativeProgram ?? loadSources([[compiled.program, inputs[kinds.indexOf('n3')][1]]], io),
       get text() { return compiled.program; }, prefixes: compiled.doc.prefixes, compiled };
   }
