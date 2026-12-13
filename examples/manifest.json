@@ -2444,6 +2444,11 @@
     "translation_of": "named-graphs-en-le"
   },
   {
+    "name": "ai-tutor-en-le",
+    "description": "Audit an AI literature review, trace three papers to one cohort and uncover Simpson’s paradox in the pass rates",
+    "files": ["ai-tutor-en.le"]
+  },
+  {
     "name": "quoted-report-en-le",
     "files": [
       "quoted-report-en.le",

@@ -1,0 +1,79 @@
+% An AI review cites three papers about the same fictional class.
+% The tutor leads overall, but the workbook leads at both starting levels.
+% Two scenarios show Simpson’s paradox (E. H. Simpson, 1951) and what
+% happens when both methods have the same mix of starting scores.
+
+the templates are:
+    *a review* cites *a paper*,
+    *a paper* studies *a cohort*,
+    *a review* draws on *a cohort*,
+    *a review* claims that *a method* leads at both starting levels,
+    *a method* has *a count* passes among *a size* students in *a group*,
+    *a method* leads in *a group*,
+    *a review* overlooks a reversal.
+
+the knowledge base includes:
+    the AI review cites the preprint.
+    the AI review cites the journal article.
+    the AI review cites the follow-up.
+    the preprint studies class 2026.
+    the journal article studies class 2026.
+    the follow-up studies class 2026.
+
+    a review draws on a cohort
+        if the review cites a paper
+        and the paper studies the cohort.
+
+% The claim is a statement about the review. The counts decide who leads.
+    the AI review claims that the tutor leads at both starting levels.
+
+% Add the counts before comparing the two overall pass rates.
+    a method has P passes among N students in the whole class
+        if the method has A passes among B students in the higher group
+        and the method has C passes among D students in the lower group
+        and P = A + C
+        and N = B + D.
+
+% With positive group sizes, cross multiplication compares A/B and C/D exactly.
+    a method leads in a group
+        if the method has A passes among B students in the group
+        and another method has C passes among D students in the group
+        and A * D > C * B.
+
+    a review overlooks a reversal
+        if the review claims that a method leads at both starting levels
+        and the method leads in the whole class
+        and a rival leads in the higher group
+        and the rival leads in the lower group
+        and the rival is different from the method.
+
+scenario observed is:
+    the tutor has 72 passes among 90 students in the higher group.
+    the workbook has 9 passes among 10 students in the higher group.
+    the tutor has 2 passes among 10 students in the lower group.
+    the workbook has 27 passes among 90 students in the lower group.
+    reversal expects answers ["the AI review overlooks a reversal"].
+
+% Keep the four pass rates and give each starting level equal weight.
+scenario balanced is:
+    the tutor has 40 passes among 50 students in the higher group.
+    the workbook has 45 passes among 50 students in the higher group.
+    the tutor has 10 passes among 50 students in the lower group.
+    the workbook has 15 passes among 50 students in the lower group.
+    reversal expects answers [].
+
+query sources is:
+    the AI review cites which paper
+    and the paper studies which cohort.
+
+query evidence is:
+    the AI review draws on which cohort.
+
+query totals is:
+    which method has which count passes among which size students in the whole class.
+
+query winners is:
+    which method leads in which group.
+
+query reversal is:
+    the AI review overlooks a reversal.

@@ -1,0 +1,39 @@
+% query sources with scenario observed
+the AI review cites the preprint and the preprint studies class 2026.
+the AI review cites the journal article and the journal article studies class 2026.
+the AI review cites the follow-up and the follow-up studies class 2026.
+
+% query evidence with scenario observed
+the AI review draws on class 2026.
+
+% query totals with scenario observed
+the tutor has 74 passes among 100 students in the whole class.
+the workbook has 36 passes among 100 students in the whole class.
+
+% query winners with scenario observed
+the tutor leads in the whole class.
+the workbook leads in the higher group.
+the workbook leads in the lower group.
+
+% query reversal with scenario observed
+the AI review overlooks a reversal.
+
+% query sources with scenario balanced
+the AI review cites the preprint and the preprint studies class 2026.
+the AI review cites the journal article and the journal article studies class 2026.
+the AI review cites the follow-up and the follow-up studies class 2026.
+
+% query evidence with scenario balanced
+the AI review draws on class 2026.
+
+% query totals with scenario balanced
+the tutor has 50 passes among 100 students in the whole class.
+the workbook has 60 passes among 100 students in the whole class.
+
+% query winners with scenario balanced
+the workbook leads in the whole class.
+the workbook leads in the higher group.
+the workbook leads in the lower group.
+
+% query reversal with scenario balanced
+% no answers
