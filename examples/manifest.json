@@ -1858,6 +1858,13 @@
     "description": "Milo is a friend because he likes Luna, a cat, and the relation is not mutual"
   },
   {
+    "name": "fruit-puzzle-pl",
+    "files": [
+      "fruit-puzzle-pl.pl"
+    ],
+    "description": "A bounded search with exact integer arithmetic finds the four ordered triples that make the fruit fractions sum to four"
+  },
+  {
     "name": "grammar-pl",
     "files": [
       "grammar-pl.pl"

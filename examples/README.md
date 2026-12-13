@@ -200,6 +200,7 @@ links to every version's deck.
 - [The cheapest listed routes](https://eyereasoner.github.io/eyemind/examples/deck/dijkstra-srl) (SPARQL 1.2 RL) — Listed candidate routes receive total costs and the cheapest alternatives survive stratified negation
 - [The cheapest route](https://eyereasoner.github.io/eyemind/examples/deck/shortest-path-jrl) (JSON-LD Rules) — Routes as new nodes and a negation over cheaper routes find the cost-6 route from a to d
 - [The monkey and bananas](https://eyereasoner.github.io/eyemind/examples/deck/monkey-bananas-jrl) (JSON-LD Rules) — A forward rule over plan lengths drives a backward search that finds four plans for the monkey to reach the bananas
+- [The three-fruit puzzle](https://eyereasoner.github.io/eyemind/examples/deck/fruit-puzzle-pl) (Prolog) — A bounded search with exact integer arithmetic finds the four ordered triples that make the fruit fractions sum to four
 - [Tower of Hanoi](https://eyereasoner.github.io/eyemind/examples/deck/hanoi) (Logic Script) — Recursive construction of a disk-move sequence
 - [Tower of Hanoi](https://eyereasoner.github.io/eyemind/examples/deck/hanoi-jrl) (JSON-LD Rules) — Backward rules over list terms with tails find the seven moves that carry three disks from the left peg to the right
 - [Train network](https://eyereasoner.github.io/eyemind/examples/deck/train-network) (Logic Script) — Cities reached by trains around cycles, through a tabled left-recursive rule
