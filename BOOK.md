@@ -1,6 +1,10 @@
-# The Art of eyemind
+# <img src="assets/eye.png" alt="" width="48" height="48" align="absmiddle"> The Art of eyemind
 
-*Rules, answers and proofs anyone can check · updated 14 December 2026*
+```text
+Title:      The Art of eyemind: Rules, Answers and Proofs Anyone Can Check
+Version:    eyemind 0.10.4
+Author:     Jos De Roo (KNoWS, IDLab, Ghent University – imec)
+```
 
 ![Quill, Mind and Checker stand side by side. Quill says: I write the rules. Mind says: I find the answers. Checker says: and I check every one.](assets/book/cast/01-cast.svg)
 

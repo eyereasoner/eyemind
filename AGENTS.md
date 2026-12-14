@@ -249,9 +249,10 @@ goals, and keep error messages specific and user-facing text direct.
   `assets/book/TOPIC/` with `tools/cartoon.js` and its characters, Mind,
   Checker and Quill; use the SVG title as alt text and as a visible caption
   below the image. When a change makes the book wrong, update it with the
-  change, with the date in its second line. `test/book.test.js` checks the
-  cartoons, captions, chapter endings, contents and every link to an example,
-  deck or document.
+  change. Its title box, like those of the specifications, gives the title,
+  the version `tools/version.js` syncs and the author. `test/book.test.js`
+  checks the box, cartoons, captions, chapter endings, contents and every
+  link to an example, deck or document.
 - `release`, `.github/workflows/`, `.zenodo.json`: releases, CI, Pages,
   GitHub releases, npm publishing and Zenodo archiving.
 - `reports/`: RDF, SPARQL RL, SHACL 1.2 and SPARQL query EARL reports, refreshed
@@ -450,7 +451,7 @@ release. The script rejects empty and version-only messages before doing work.
 
 The script requires a clean working tree, switches to `main`, pulls with
 `--ff-only`, runs `npm test` under a memory cap, bumps the version with
-`npm version`, writes it into `src/version.js` and the specifications with
+`npm version`, writes it into `src/version.js`, the specifications and the book with
 `node tools/version.js`, commits, creates an annotated `v*` tag, and pushes
 the branch and tag atomically. A push to `main` runs CI and deploys GitHub
 Pages; a `v*` tag creates the GitHub release (which Zenodo archives) and

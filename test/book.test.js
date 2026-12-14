@@ -1,4 +1,4 @@
-// The book: each scene script draws cartoons the book shows, with alt text
+// The book: it opens with a title box; each scene script draws cartoons the book shows, with alt text
 // that is their SVG title and a visible caption; every chapter ends with its
 // historical background; and every link to an example, a deck, the
 // playground or a document of the site resolves, so the book notices when
@@ -25,6 +25,15 @@ function sitePage(path) {
 }
 
 export const tests = {
+  'the book opens with a title box like the specifications, at the package version'() {
+    const { version } = JSON.parse(read('package.json'));
+    const box = /^# .+\n\n```text\n([\s\S]*?)\n```\n/.exec(book())?.[1] ?? '';
+    assert.match(box, /^Title: {6}The Art of eyemind\b/m);
+    assert.match(box, new RegExp(`^Version: {4}eyemind ${version.replace(/\./g, '\\.')}$`, 'm'));
+    assert.match(box, /^Author: {5}Jos De Roo /m);
+    assert.equal(box.split('\n')[2], /^Author: .+$/m.exec(read('LS-SPEC.md'))[0], 'the author line of the specifications');
+  },
+
   'the book shows every cartoon of its scene scripts, with alt text and a visible caption'() {
     const text = book();
     const images = [...text.matchAll(/!\[([^\]]+)\]\(([^)]+\.svg)\)/g)];
