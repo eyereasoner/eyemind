@@ -9,22 +9,22 @@ It runs on the command line, in JavaScript and in the browser.
 
 - **Try it** · [Playground](https://eyereasoner.github.io/eyemind/playground/) ·
   [Examples](https://eyereasoner.github.io/eyemind/examples/)
-- **Install and run** · [Command line](https://eyereasoner.github.io/eyemind/guides/command-line) ·
-  [JavaScript library](https://eyereasoner.github.io/eyemind/guides/javascript)
-- **Learn** · [Illustrated guides](https://eyereasoner.github.io/eyemind/guides/) ·
-  [Writing Logic Script](https://eyereasoner.github.io/eyemind/guides/logic-script) ·
-  [Checkable proofs](https://eyereasoner.github.io/eyemind/guides/proofs)
+- **Install and run** · [Command line](https://eyereasoner.github.io/eyemind/BOOK#command-line) ·
+  [JavaScript library](https://eyereasoner.github.io/eyemind/BOOK#javascript-library)
+- **Learn** · [The Art of eyemind](https://eyereasoner.github.io/eyemind/BOOK), an illustrated book ·
+  [A program is a little theory](https://eyereasoner.github.io/eyemind/BOOK#1-a-program-is-a-little-theory) ·
+  [Proofs you can check](https://eyereasoner.github.io/eyemind/BOOK#3-proofs-you-can-check)
 - **Language references** · [Logic Script](https://eyereasoner.github.io/eyemind/LS-SPEC) ·
   [JSON-LD Rules](https://eyereasoner.github.io/eyemind/JRL-SPEC) ·
   [Logical English](https://eyereasoner.github.io/eyemind/LE-SPEC) ·
   [Prolog](https://eyereasoner.github.io/eyemind/PL-SPEC)
-- **RDF and interoperability** · [Standards and formats](https://eyereasoner.github.io/eyemind/guides/standards) ·
-  [RDF profiles](https://eyereasoner.github.io/eyemind/guides/rdf-profiles)
+- **RDF and interoperability** · [Data with names](https://eyereasoner.github.io/eyemind/BOOK#9-data-with-names) ·
+  [RDF profiles](https://eyereasoner.github.io/eyemind/BOOK#11-vocabularies-that-promise-more)
 - **Browser conformance** · [Logic Script](https://eyereasoner.github.io/eyemind/playground/conformance) ·
   [JSON-LD Rules](https://eyereasoner.github.io/eyemind/playground/conformance?suite=jrl) ·
   [Logical English](https://eyereasoner.github.io/eyemind/playground/conformance?suite=le) ·
   [Prolog](https://eyereasoner.github.io/eyemind/playground/conformance?suite=pl)
-- **Development** · [Testing and releases](https://eyereasoner.github.io/eyemind/guides/development)
+- **Development** · [Testing and releases](https://eyereasoner.github.io/eyemind/BOOK#testing-and-releasing)
 
 eyemind is authored and maintained by Jos De Roo. Codex and Claude Code
 are development tools used by the author. [MIT license](LICENSE.md)

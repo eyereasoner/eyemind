@@ -18,7 +18,7 @@ eyemind compiles `.jrl` documents to Logic Script (LS). For results that
 the LS proof format can establish, it also produces proofs that anyone can
 check independently.
 [Logic Script specification](https://eyereasoner.github.io/eyemind/LS-SPEC) ·
-[JSON-LD Rules guide](https://eyereasoner.github.io/eyemind/guides/jsonld-rules)
+[JSON-LD Rules in The Art of eyemind](https://eyereasoner.github.io/eyemind/BOOK#json-ld-rules)
 
 **How to read this specification.** Each section starts in plain words,
 usually with a small example. Then it gives the precise rules. The precise

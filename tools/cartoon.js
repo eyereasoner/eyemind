@@ -1,5 +1,5 @@
-// The guides share Mind, Checker and Quill as SVG symbols, speech bubbles,
-// and a frame writer for the scene scripts in guides/cartoons/.
+// The book's cartoons share Mind, Checker and Quill as SVG symbols, speech bubbles,
+// and a frame writer for the scene scripts in book/cartoons/.
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 

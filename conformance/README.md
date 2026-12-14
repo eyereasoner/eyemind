@@ -4,7 +4,7 @@ These black-box cases test Logic Script (LS) against its [language and proof
 specification](https://eyereasoner.github.io/eyemind/LS-SPEC).
 Each case creates files, runs the implementation's command line and compares
 its output and exit code with the expected result. The command adapter follows
-the [command-line guide](https://eyereasoner.github.io/eyemind/guides/command-line).
+the [command-line reference](https://eyereasoner.github.io/eyemind/BOOK#command-line).
 An implementation can provide an adapter for this harness. Cases tagged
 `README.` exercise interface features.
 
@@ -54,7 +54,7 @@ A `spec` tag names a numbered section of a specification: `LS-SPEC.9.1` of
 the Logic Script specification, and tags beginning `LE-SPEC.`, `PL-SPEC.` and
 `JRL-SPEC.` those of the Logical English, Prolog and JSON-LD Rules
 specifications. Tags beginning `README.` retain their original prefix and
-refer to headings in the command-line guide, such as `README.command-line`,
+refer to headings of the command-line reference in the book, such as `README.command-line`,
 `README.json-check-reports` and `README.unused-clauses`. These tags
 distinguish the implementation interface from the language and proof
 requirements.

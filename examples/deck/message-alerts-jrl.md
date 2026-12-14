@@ -31,7 +31,7 @@ sensor and the temperature come from the same payload. An
 `rdf_order` goal compares the temperature with 25, and the head writes the
 alert on the envelope.
 [Notation3 version](https://eyereasoner.github.io/eyemind/examples/deck/message-alerts-n3) ·
-[RDF Messages and streaming](https://eyereasoner.github.io/eyemind/guides/rdf-messages)
+[Messages that keep coming](https://eyereasoner.github.io/eyemind/BOOK#12-messages-that-keep-coming)
 
 ## What eyemind concludes
 

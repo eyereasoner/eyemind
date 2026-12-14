@@ -69,4 +69,4 @@ stretches give separate runs of length two.
 ?- runs([idle, idle, busy, idle, idle], Runs).
 ```
 
-[From words to checked answers](https://eyereasoner.github.io/eyemind/guides/reading-logic-programs#carry-through-what-the-next-call-needs)
+[Prolog, with sets](https://eyereasoner.github.io/eyemind/BOOK#6-prolog-with-sets)

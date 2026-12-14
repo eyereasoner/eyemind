@@ -68,4 +68,4 @@ first, so the outer product can become `lit(20)`.
 ?- fold(expr(mul, expr(add, lit(2), lit(3)), lit(4)), Reduced).
 ```
 
-[From words to checked answers](https://eyereasoner.github.io/eyemind/guides/reading-logic-programs#change-the-program-and-compare-answers)
+[Prolog, with sets](https://eyereasoner.github.io/eyemind/BOOK#6-prolog-with-sets)

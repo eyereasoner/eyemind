@@ -71,4 +71,4 @@ Supply a nonempty tail to a branch and check that `Whole` is
 ?- leaf_prefix(branch(leaf(pear), leaf(quince)), Whole, [packed]).
 ```
 
-[From words to checked answers](https://eyereasoner.github.io/eyemind/guides/reading-logic-programs#carry-through-what-the-next-call-needs)
+[Prolog, with sets](https://eyereasoner.github.io/eyemind/BOOK#6-prolog-with-sets)

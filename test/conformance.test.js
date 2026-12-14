@@ -30,10 +30,10 @@ export const tests = {
   'every behavioral specification subsection has an explicitly tagged case'() {
     const specification = readFileSync(join(ROOT, 'LS-SPEC.md'), 'utf8');
     const headings = [...specification.matchAll(/^#{2,3} (\d+(?:\.\d+)?)\.? /gm)].map((m) => m[1]);
-    const guideHeadings = headingSlugs('guides/command-line.md');
+    const bookHeadings = headingSlugs('BOOK.md');
     const tagged = tagsOf(loadCases());
     for (const tag of tagged) {
-      if (tag.startsWith('README.')) assert.ok(guideHeadings.has(tag.slice(7)), `unknown command-line guide heading ${tag}`);
+      if (tag.startsWith('README.')) assert.ok(bookHeadings.has(tag.slice(7)), `unknown heading of the book ${tag}`);
       else assert.ok(tag.startsWith('LS-SPEC.') && headings.includes(tag.slice(8)), `unknown LS-SPEC section ${tag}`);
     }
     for (const section of headings.filter((id) => id.includes('.') && Number(id.split('.')[0]) >= 2 && Number(id.split('.')[0]) <= 12)) {

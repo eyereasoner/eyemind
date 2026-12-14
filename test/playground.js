@@ -1097,7 +1097,7 @@ query(or(q(X), r(X)))`);
   ['the navigation opens conformance and a sample from each suite passes in the browser', async (page, base) => {
     const p = driver(page);
     await p.open(`${base}#example=socrates`);
-    const labels = ['Playground', 'Examples', 'Specification', 'Conformance', 'Guides', 'Repository ↗'];
+    const labels = ['Playground', 'Examples', 'Specification', 'Conformance', 'Book', 'Repository ↗'];
     const topLabels = "[...document.querySelectorAll('nav > a, nav > details > summary')].map(item => item.textContent)";
     assert.deepEqual(await page.evaluate(topLabels), labels);
 
@@ -1117,7 +1117,7 @@ query(or(q(X), r(X)))`);
     await page.command('Emulation.setDeviceMetricsOverride', { width: 1280, height: 1000, deviceScaleFactor: 1, mobile: false });
     assert.deepEqual(await page.evaluate("[...document.querySelectorAll('nav details:nth-of-type(1) a')].map(a => a.getAttribute('href'))"),
       ['../LS-SPEC', '../LE-SPEC', '../PL-SPEC', '../JRL-SPEC']);
-    assert.equal(await page.evaluate("[...document.querySelectorAll('nav > a')].find(a => a.textContent === 'Guides').getAttribute('href')"), '../guides/');
+    assert.equal(await page.evaluate("[...document.querySelectorAll('nav > a')].find(a => a.textContent === 'Book').getAttribute('href')"), '../BOOK');
 
     const ready = (count) => p.until(`document.querySelectorAll('.cases > li').length === ${count} && !document.getElementById('run').disabled`, 'conformance cases');
     const count = loadCases().length;
@@ -1125,8 +1125,8 @@ query(or(q(X), r(X)))`);
     await ready(count);
     assert.equal(await page.evaluate('location.pathname'), '/playground/conformance');
     assert.deepEqual(await page.evaluate(topLabels), labels);
-    assert.equal(await page.evaluate("[...document.querySelectorAll('header a')].find(a => a.textContent === 'command-line guide').getAttribute('href')"),
-      '../guides/command-line');
+    assert.equal(await page.evaluate("[...document.querySelectorAll('header a')].find(a => a.textContent === 'command-line reference').getAttribute('href')"),
+      '../BOOK#command-line');
     assert.equal(await page.evaluate("document.querySelector('nav [aria-current=page]').textContent"), 'Logic Script');
     assert.equal(await page.evaluate("document.querySelector('nav [aria-current=page]').closest('details').querySelector('summary').textContent"), 'Conformance');
     assert.equal(await page.evaluate("document.getElementById('suite-title').textContent"), 'Logic Script (LS) conformance');
@@ -1184,8 +1184,8 @@ query(or(q(X), r(X)))`);
     await p.until("document.getElementById('input') && !document.getElementById('run').disabled", 'return to the playground');
   }],
 
-  ['boxed labels in guide cartoons fit with default and wide fallback fonts', async (page, base) => {
-    const cartoonsDir = new URL('../assets/guides/', import.meta.url);
+  ['boxed labels in book cartoons fit with default and wide fallback fonts', async (page, base) => {
+    const cartoonsDir = new URL('../assets/book/', import.meta.url);
     const files = readdirSync(cartoonsDir, { withFileTypes: true })
       .filter((entry) => entry.isDirectory())
       .flatMap(({ name: day }) => readdirSync(new URL(`${day}/`, cartoonsDir))
@@ -1197,7 +1197,7 @@ query(or(q(X), r(X)))`);
       const style = document.head.appendChild(document.createElement('style'));
       try {
         for (const file of files) {
-          const response = await fetch('../assets/guides/' + file);
+          const response = await fetch('../assets/book/' + file);
           if (!response.ok) throw new Error(`Could not load ${file}`);
           const doc = new DOMParser().parseFromString(await response.text(), 'image/svg+xml');
           const svg = document.body.appendChild(document.importNode(doc.documentElement, true));

@@ -1,0 +1,1597 @@
+# The Art of eyemind
+
+*Rules, answers and proofs anyone can check · updated 14 December 2026*
+
+![Quill, Mind and Checker stand side by side. Quill says: I write the rules. Mind says: I find the answers. Checker says: and I check every one.](assets/book/cast/01-cast.svg)
+
+<p aria-hidden="true"><em>Quill, Mind and Checker stand side by side. Quill says: I write the rules. Mind says: I find the answers. Checker says: and I check every one.</em></p>
+
+Some programs give you an answer. eyemind gives you an answer and a reason,
+and the reason comes as a document that someone else can check without
+having to trust you, eyemind, or the machine it ran on.
+
+Three characters keep it company through this book. **Quill** writes the
+rules: a policy, a puzzle, a law, a family tree. **Mind** reasons: it reads
+Quill's rules and finds every answer they justify. **Checker** checks: it
+takes Mind's proof and confirms each step against Quill's rules, and never
+takes Mind's word for anything. Most of what follows comes down to keeping
+those three jobs apart.
+
+The rules can be written in several languages. Logic Script (LS) looks
+like JavaScript. Logical English reads like a careful memo, in ten European
+languages. There is also a pure Prolog, and the languages of the Web of
+data: Notation3, SPARQL, SHACL and JSON-LD Rules. All of them compile to
+the same Logic Script, so they all get the same kind of proof.
+
+Each chapter is short and ends with a historical background. The ideas
+here are older than the software: Euler's bridges, Alcuin's goat, Markov's
+vowels and Kowalski's statutes all turn up. The title is a nod to Sterling
+and Shapiro's *The Art of Prolog*, which taught a generation to read a rule
+first as a statement and only then as a computation.
+
+## Getting started
+
+Nothing to install: the [playground](https://eyereasoner.github.io/eyemind/playground/)
+runs eyemind in your browser, with every example of the
+[catalog](https://eyereasoner.github.io/eyemind/examples/) a click away. On
+the command line, with Node.js 22 or later:
+
+```sh
+npx --yes eyemind examples/socrates.js                  # run once, no install
+npm install --global eyemind                            # or keep the command
+eyemind -c examples/socrates.js                         # answers, with a checked proof
+```
+
+The examples live in the repository; clone it to run them as written. Part V
+is the reference: the command line, the JavaScript library and how eyemind
+itself is tested and released.
+
+## Contents
+
+- [Part I — Reasoning you can check](#part-i--reasoning-you-can-check)
+  - [1. A program is a little theory](#1-a-program-is-a-little-theory)
+  - [2. What is not there](#2-what-is-not-there)
+  - [3. Proofs you can check](#3-proofs-you-can-check)
+- [Part II — Rules in human words](#part-ii--rules-in-human-words)
+  - [4. Logical English](#4-logical-english)
+  - [5. The law as a program](#5-the-law-as-a-program)
+  - [6. Prolog, with sets](#6-prolog-with-sets)
+- [Part III — Puzzles and models](#part-iii--puzzles-and-models)
+  - [7. Crossings, plans and routes](#7-crossings-plans-and-routes)
+  - [8. Bridges, cases and chains](#8-bridges-cases-and-chains)
+- [Part IV — Reasoning on the Web](#part-iv--reasoning-on-the-web)
+  - [9. Data with names](#9-data-with-names)
+  - [10. Asking the data: SPARQL](#10-asking-the-data-sparql)
+  - [11. Vocabularies that promise more](#11-vocabularies-that-promise-more)
+  - [12. Messages that keep coming](#12-messages-that-keep-coming)
+  - [13. Policies, evidence and decisions](#13-policies-evidence-and-decisions)
+- [Part V — Reference](#part-v--reference)
+  - [Command line](#command-line)
+  - [JavaScript library](#javascript-library)
+  - [Format and profile APIs](#format-and-profile-apis)
+  - [RDF formats](#rdf-formats)
+  - [RDF profiles in detail](#rdf-profiles-in-detail)
+  - [ODRL in detail](#odrl-in-detail)
+  - [Troubleshooting](#troubleshooting)
+  - [Testing and releasing](#testing-and-releasing)
+
+# Part I — Reasoning you can check
+
+## 1. A program is a little theory
+
+A program in eyemind is a little theory about the world. It says what is
+true and how one truth leads to another, then asks a question. Here is the
+oldest example in logic, in Logic Script:
+
+```js
+fact(type('socrates', 'human'))
+fact(subclass_of('human', 'mortal'))
+implies([type(S, A), subclass_of(A, B)], type(S, B))
+query(type(X, Y))
+```
+
+Run it with `eyemind examples/socrates.js` and Mind answers
+`type('socrates', 'mortal')` and `type('socrates', 'human')`. Nothing was
+declared. A name that starts with a capital is a variable, any other name is
+a predicate, and an array is "and". The file is ordinary JavaScript, so a
+loop can write a hundred rules. Once a rule is stated, though, it is just a
+term. Reasoning never calls your code.
+[Socrates](https://eyereasoner.github.io/eyemind/examples/deck/socrates) ·
+[Logic Script specification](https://eyereasoner.github.io/eyemind/LS-SPEC)
+
+| Statement | Meaning |
+| --- | --- |
+| `fact(...)` | This holds. |
+| `implies(Premise, Conclusion)` | A forward rule: whenever the premise holds, so does the conclusion. |
+| `implied_by(Conclusion, Premise)` | A backward rule, decided when a question asks. |
+| `query(...)` | Report every instance that holds. |
+| `contradiction(...)` | Stop when this holds: an integrity constraint. |
+| `tabled(Name, Arity)` | Remember a relation's answers, so recursion through it ends. |
+
+### Forward and backward
+
+![Quill asks which way a rule runs. Between them, an implies card has an arrow forward, round after round, and an implied_by card an arrow back, when a goal asks. Mind says: the statement says which.](assets/book/logic-script/01-directions.svg)
+
+<p aria-hidden="true"><em>Quill asks which way a rule runs. Between them, an implies card has an arrow forward, round after round, and an implied_by card an arrow back, when a goal asks. Mind says: the statement says which.</em></p>
+
+Each rule says which way it runs. A **forward** rule fires from the facts,
+round after round, until a round adds nothing new. That suits closures and
+classifications, and it ends even on a cyclic graph. A **backward** rule
+waits for a question and works from it, depth first, in the order the rules
+are written. That suits computations driven by their inputs, such as
+arithmetic or taking a list apart. The two mix freely. A forward premise
+may call a backward definition, and a backward goal sees what the forward
+rules derived.
+
+A forward rule can also say that *something exists*:
+`implies(person(X), has_parent(X, P))` gives Ann a parent named by a
+Skolem term, `skolem(2, 'P', ['ann'])`, a stable name that means "the
+parent this firing promised".
+
+### Numbers that keep their word
+
+![Mind beside a board with three sums. Float: 0.1 + 0.2 = 0.30000000000000004. Decimal: 0.1 + 0.2 = 0.3. Integer: 10^20 + 1 = 100000000000000000001. Mind says: no surprises.](assets/book/logic-script/07-numbers.svg)
+
+<p aria-hidden="true"><em>Mind beside a board with three sums. Float: 0.1 + 0.2 = 0.30000000000000004. Decimal: 0.1 + 0.2 = 0.3. Integer: 10^20 + 1 = 100000000000000000001. Mind says: no surprises.</em></p>
+
+Operators never build terms. You write `is(Y, add(X, 1))` and `gt(X, 1)`,
+and `X + 1` stops the program with a message saying what to write
+instead. In return, integers are exact at any size, `float(N)` is a float
+only when you ask for one, and the two are never mixed up behind your back.
+Logical English and SPARQL decimals add 0.1 and 0.2 to exactly 0.3.
+
+### Rules that make rules
+
+A conclusion may itself be a rule. Here, a fact switches on two rules for
+the name it carries:
+
+```js
+fact(enabled('demo'), p('a'), q('a'))
+implies(enabled(Name), [
+  implies([p(X), q(X)], [r(Name, X), s(Name, X)]),
+  implied_by([known(Name, X), available(Name, X)], r(Name, X)),
+])
+query([known('demo', X), available('demo', X)])
+```
+
+This reports `and(known('demo', 'a'), available('demo', 'a'))`. `Name`
+comes from the rule that generated them, and `X` is fresh each time a
+derived rule is applied.
+[Derived rule](https://eyereasoner.github.io/eyemind/examples/deck/derived-rule)
+
+### Rules that read rules
+
+In a premise, the same calls match the program's own rules, as data:
+
+```js
+fact(a('b'))
+implies(a(X), c(X))
+implies(implies(X, Y), test(X, Y))
+query(test(X, Y))
+```
+
+The answer is `test(a(A), c(A))`, with the shared variable kept.
+[Rule inspection](https://eyereasoner.github.io/eyemind/examples/deck/rule-inspection)
+
+What Logic Script leaves out matters as much: no cut, no mutable database,
+no file or network access in the middle of a rule. Without them a
+derivation depends only on the program and its input, and that is what
+gives a proof its meaning.
+
+### Historical background
+
+Around 1972, Alain Colmerauer and Philippe Roussel created Prolog in
+Marseille. It rested on Robert Kowalski's *procedural interpretation* of
+Horn clauses: the same sentence, "if A then B", can be read as a statement
+about the world and run as a procedure that looks for B by looking for A.
+In 1979 Kowalski summed up the idea in a title, *Algorithm = Logic +
+Control*. The logic says which answers are right, and the control says how
+they are found. Logic Script makes that split visible: the statement you
+choose, `implies` or `implied_by`, is the control, and everything else is
+the logic.
+[Prolog, Wikipedia](https://en.wikipedia.org/wiki/Prolog) ·
+[Kowalski, *Algorithm = Logic + Control*](https://www.doc.ic.ac.uk/~rak/papers/algorithm%20%3D%20logic%20%2B%20control.pdf)
+
+## 2. What is not there
+
+Most rules talk about what is present. The interesting ones also talk about
+what is absent: ship the order *unless* there is a hold, grant citizenship
+*unless* the contrary is shown. In Logic Script that is `not(G)`, and
+gathering everything present is `findall(T, G, L)`.
+
+![Mind waits by an hourglass beside a card reading not(hold(X)) until the rules for hold are finished, and says: I ask what is absent only when it is final. Checker says: and I check that nothing was missing.](assets/book/logic-script/02-negation.svg)
+
+<p aria-hidden="true"><em>Mind waits by an hourglass beside a card reading not(hold(X)) until the rules for hold are finished, and says: I ask what is absent only when it is final. Checker says: and I check that nothing was missing.</em></p>
+
+Absence has a catch. Something absent now may be derived later, so "no
+hold" is only true once every hold is known. eyemind therefore ranks the
+rules so that whatever a negation or collection inspects is finished first.
+A program that cannot be ranked, such as `implies(not(q), p)` together with
+`implies(p, q)`, is turned away instead of being answered by luck. A
+negation also asks about something definite: its variables must be bound,
+and `not(q(X, _))` says "no value at all".
+
+When a goal cannot run yet, because its arithmetic has an unbound input or
+its negation an unbound variable, it **waits** instead of failing. The rule
+goes on, and the goal runs as soon as a later goal binds what it needs. So
+`implied_by(total(T), [is(T, add(P, 1)), price(P)])` works as written.
+
+### An empty field is not a no
+
+![Quill compares an absent decision with an empty rent field. Checker asks what the register actually confirms.](assets/book/incomplete-records/01-register.svg)
+
+<p aria-hidden="true"><em>Quill compares an absent decision with an empty rent field. Checker asks what the register actually confirms.</em></p>
+
+Real records have gaps. In the [unknown facts](https://eyereasoner.github.io/eyemind/examples/deck/unknown-facts-en-le)
+example, a register confirms that no decision has been made on an
+application, records a partner code, and says nothing about the rents. The
+rules keep the three cases apart. The decision is *absent*, because the
+register says so. The partner code is *known*. The rents are *unknown*.
+Treating an unknown rent as zero would be a quiet lie.
+
+![Mind uses a known false test to settle an AND question and a known true test to settle an OR question, with rent still unknown.](assets/book/incomplete-records/02-known-test.svg)
+
+<p aria-hidden="true"><em>Mind uses a known false test to settle an AND question and a known true test to settle an OR question, with rent still unknown.</em></p>
+
+Some questions can be settled anyway: "rent is high *and* this test fails"
+is false whatever the rent, and "rent is high *or* this test passes" is
+true. Everything else waits, and the example lists exactly the missing
+fields each calculation needs. Add the applicant's rent and one more answer
+falls into place. The partner's rent is still needed for the comparison.
+
+### Historical background
+
+In 1978 Raymond Reiter formalized the *closed-world assumption*: what is
+not known to be true is taken to be false. In the same year Keith Clark
+showed that *negation as failure*, the "not" of logic programs, is sound
+with respect to the *completion* of a program, the reading in which the
+rules for a relation are all the ways it can be true. eyemind's ranking of
+rules is how it makes the closed world safe to use. Where the world is
+known to be open, as in a register with gaps, the program says so
+explicitly.
+[Closed-world assumption, Wikipedia](https://en.wikipedia.org/wiki/Closed-world_assumption) ·
+[Negation as failure, Wikipedia](https://en.wikipedia.org/wiki/Negation_as_failure)
+
+## 3. Proofs you can check
+
+![Mind hands Checker a proof card. Checker compares it with the program card, not with anything Mind says, and says: I check it against the program, not against you.](assets/book/proofs/01-check.svg)
+
+<p aria-hidden="true"><em>Mind hands Checker a proof card. Checker compares it with the program card, not with anything Mind says, and says: I check it against the program, not against you.</em></p>
+
+Ask for a proof and Mind writes down how it found its answers. Checker then
+reads that proof against the program, and never against anything Mind
+says.
+
+```sh
+eyemind --proof examples/socrates.js > proof.js                 # the proof
+eyemind --check-proof proof.js examples/socrates.js             # its check
+eyemind -c examples/socrates.js                                 # both at once
+```
+
+### What a proof holds
+
+The proof of Socrates is a JavaScript document. Checker reads it as data,
+so checking someone else's proof runs none of their code:
+
+```js
+// Answers: each instance of a query() that holds.
+type('socrates', 'mortal')
+type('socrates', 'human')
+
+// Steps: each derived fact and what it rests on: the clause or control that
+// justifies it, the bindings and the goals it uses.
+step(type('socrates', 'mortal'), clause(3), {S: 'socrates', A: 'human', B: 'mortal'}, [type('socrates', 'human'), subclass_of('human', 'mortal')])
+step(type('socrates', 'human'), clause(1), {}, [])
+
+// Certificate: the derived facts and every answer of each call the questions make.
+derived(type(A, B), [type('socrates', 'mortal')])
+called(type(A, B), [type('socrates', 'mortal'), type('socrates', 'human')])
+```
+
+It has three parts. The **claims** are the answers. The **steps** record
+each derived fact: the clause that justifies it, by number, its bindings
+and the facts it used. The **certificate** lists every answer of each call
+the question makes (`called`) and every fact the forward rules derived for
+a relation the search consulted (`derived`).
+
+Checker answers the question again, one level at a time, taking every inner
+call from its table. It checks each table the same way, so a wrong table
+shows up as a disagreement. It requires each listing to be closed under the
+rules, so a missing fact shows up too, and it replays each recorded firing
+from scratch. The report is a document too:
+
+```js
+// Checked answers: these follow from the input program and are every answer of its questions.
+type('socrates', 'mortal')
+type('socrates', 'human')
+
+// Proof check (LS-SPEC 11.2-11.6):
+// Questions: every claim is an answer, and every required answer is claimed.
+// Call tables: every consulted table matches its one-level expansion against the program.
+// Derived listings: every consulted listing is closed under the forward rules.
+// Replay: every required firing replays from no bindings; primitives, controls and
+// Skolem witnesses are checked at the bindings where they run.
+// Evidence: every recorded step, call table and listing is used by the check.
+
+verdict('checked')
+```
+
+### A forged proof fails
+
+![Quill slips an extra line, plato is mortal, into a proof. Checker marks that line with a red cross and says: no step supports this claim, failed.](assets/book/proofs/02-forged.svg)
+
+<p aria-hidden="true"><em>Quill slips an extra line, plato is mortal, into a proof. Checker marks that line with a red cross and says: no step supports this claim, failed.</em></p>
+
+Add one claim, `type('plato', 'mortal')`, and check again:
+
+```js
+failure('the question does not return this answer: type(\'plato\', \'mortal\')')
+verdict(failed(1))
+```
+
+The check exits with code 2. Leaving out an answer fails the same way, and
+so does a step that cites the wrong clause, or a step that no part of the
+check uses. Checker never calls Mind to fill a gap. Every proof eyemind
+returns has been checked before you see it. When the format cannot certify
+a result, for instance an order that rests on derived facts, eyemind
+refuses to give a proof rather than hand you an unchecked one.
+[Proof checking in the specification](https://eyereasoner.github.io/eyemind/LS-SPEC#11-proof-checking)
+
+### Checking the translation
+
+![Quill asks which rules do nothing. Checker points at a program with three highlighted clauses and says: these three change no conclusion.](assets/book/proofs/03-unused.svg)
+
+<p aria-hidden="true"><em>Quill asks which rules do nothing. Checker points at a program with three highlighted clauses and says: these three change no conclusion.</em></p>
+
+A checked proof shows that the answers follow from the program. It does
+not show that the program says what the law or the textbook says. For that
+gap, `--unused` points at the clauses no conclusion needs, which is where a
+translation is most likely to be decorative, incomplete or untested:
+
+```js
+fact(p('a'))
+fact(q('b'))
+implied_by(s(X), q(X))
+fact(z('c'))
+implies([p('a'), not(s('a'))], ok)
+```
+
+```text
+$ eyemind --unused program.js
+unused(line(2), fact(q('b')))
+unused(line(3), implied_by(s(X), q(X)))
+unused(line(4), fact(z('c')))
+```
+
+A clause that only a negation consults, as `not(s('a'))` consults
+`q('b')`, is listed only if leaving it out changes no conclusion.
+[Unused clauses](#unused-clauses)
+
+### Historical background
+
+In 1996 George Necula and Peter Lee proposed *proof-carrying code*: a
+program arrives with a formal proof of its safety, and the host checks the
+proof, which is quick, instead of trusting the author, which is not.
+eyemind splits the work the same way. Searching for answers is hard and is
+Mind's job. Checking a proof is easy and is Checker's job, and a small
+checker that never searches is a checker you can afford to trust.
+[Proof-carrying code, Wikipedia](https://en.wikipedia.org/wiki/Proof-carrying_code)
+
+# Part II — Rules in human words
+
+## 4. Logical English
+
+![Quill shows ten slips that say Socrates is mortal. Mind checks the proofs.](assets/book/logical-english/01-languages.svg)
+
+<p aria-hidden="true"><em>Quill shows ten slips that say Socrates is mortal. Mind checks the proofs.</em></p>
+
+Logical English (LE) is Robert Kowalski's controlled natural language. You
+write sentences, with a small fixed grammar around words you choose:
+
+```text
+the templates are:
+    *a thing* is a type of *a class*,
+    *a class* is a subclass of *a class*.
+
+the knowledge base socrates includes:
+
+a thing is a type of another class
+    if the thing is a type of a class
+    and the class is a subclass of the other class.
+
+Socrates is a type of Human.
+Human is a subclass of Mortal.
+
+query mortal is:
+    which thing is a type of which class.
+```
+
+`eyemind examples/socrates-en.le` answers in sentences:
+`Socrates is a type of Mortal.` and `Socrates is a type of Human.`
+
+![A template card reads: the consumer withdrew from a contract on a date, with the two places highlighted in yellow. Arrows lead from each place to a sentence that fills it: the consumer withdrew from the jacket order on 2026-03-20. Mind says: fill in the blanks.](assets/book/consumer-withdrawal/03-templates.svg)
+
+<p aria-hidden="true"><em>A template card reads: the consumer withdrew from a contract on a date, with the two places highlighted in yellow. Arrows lead from each place to a sentence that fills it: the consumer withdrew from the jacket order on 2026-03-20. Mind says: fill in the blanks.</em></p>
+
+The **templates** declare the sentence shapes, with asterisks around the
+places a sentence fills. In a rule, `a thing` introduces a variable and
+`the thing` refers back to it. Conditions join with `and` and `or`, and
+deeper indentation binds tighter. `it is not the case that` negates. `the
+sum of each ... such that` adds things up, and dates, lists and arithmetic
+come with phrases of their own. A **scenario** can state the answers it
+expects, and eyemind points out any answer that differs.
+[LE specification](https://eyereasoner.github.io/eyemind/LE-SPEC)
+
+### One program, ten languages
+
+A document's first sentence picks its language: `de doeltaal is: prolog.`
+for Dutch, `die Zielsprache ist: prolog.` for German, and likewise for
+Portuguese, Spanish, French, Italian, Swedish, Danish and Polish. In German
+a condition puts its verb last, as German does (`wenn das Ding eine
+Instanz von einer Klasse ist`), and still matches its template. Each
+language reads its own numbers and dates, so `2,35` and `02.03.2026` mean
+what a German reader expects. Socrates, the invoice total, the river
+crossing and many more come in all ten.
+[Run Socrates in German](https://eyereasoner.github.io/eyemind/playground/#example=socrates-de-le) ·
+[The translated examples](https://eyereasoner.github.io/eyemind/examples/#logical-english-in-ten-languages)
+
+### Answers that explain themselves
+
+![Mind holds up an answer card that reads: Socrate est mortel, car Socrate est un être humain, and says: here is why, in French. Checker, with a green tick, says: and every reason is checked.](assets/book/logical-english/02-explain.svg)
+
+<p aria-hidden="true"><em>Mind holds up an answer card that reads: Socrate est mortel, car Socrate est un être humain, and says: here is why, in French. Checker, with a green tick, says: and every reason is checked.</em></p>
+
+`--explain` checks the proof first. It then fills the document's own
+templates with the values the proof records, so the reasons read in the
+language the rules were written in:
+
+```text
+% requête mortels
+Socrate est mortel
+    car Socrate est un être humain.
+```
+
+### A case in Dutch: mobiliteitsdossiers
+
+The [mobiliteitsdossiers](https://eyereasoner.github.io/eyemind/examples/deck/mobility-dossiers-nl-le)
+example assesses fictional dossiers for a reserved parking space and an EU
+disability card. A dossier is *incomplete* when a required score is
+unknown, *not eligible* when a known score falls short, and *eligible*
+otherwise. Milan has no score yet for using transport. The rule that finds
+a missing score is a negation, which holds only when no score at all is on
+record. A score of 0 would be a known fact.
+
+```text
+een dossier mist voor een voorziening de score voor een onderdeel
+    als het dossier beoordeeld wordt
+    en de voorziening voor het onderdeel minstens een grens punten vereist
+    en het dossier niet voor het onderdeel een score van een score heeft.
+```
+
+So Milan is eligible for the parking space and, at the same time,
+incomplete for the card. Asked why, eyemind answers in Dutch:
+
+```text
+dossier-Milan krijgt voor EU-handicaptenkaart het oordeel onvolledig
+    omdat dossier-Milan mist voor EU-handicaptenkaart de score voor gebruik van vervoer
+        omdat dossier-Milan wordt beoordeeld
+        en EU-handicaptenkaart vereist voor gebruik van vervoer minstens 2 punten
+        en het is niet zo dat dossier-Milan heeft voor gebruik van vervoer een score van een score.
+```
+
+### Someone exists
+
+In a fact, `a person likes cats.` says that *anyone* likes cats. `some
+person likes cats.` says instead that someone does, and `Ann has some
+parent as parent.` follows from a rule without naming the parent. Each
+language has its word for it: `iemand`, `alguém`, `quelqu'un`, `jemand`.
+Logical English 2 reads `some` in a fact as it reads `a`. eyemind departs
+from it here, and a program that names its individuals gets the same
+answers in both.
+[LogicalEnglish issue 45](https://github.com/LogicalContractsOrg/LogicalEnglish/issues/45)
+
+### Historical background
+
+Kowalski's procedural interpretation of Horn clauses underlies Prolog.
+Decades later he turned the same idea toward readers rather than machines:
+Logical English is a restricted syntax for logic programs that reads as
+ordinary English, so that a lawyer can review the rules as text while a
+machine runs them. eyemind reads the core that Logical English 1 and 2
+share, and scores itself against the Logical English 2 examples that state
+their expected answers, on every test run.
+[Robert Kowalski, Wikipedia](https://en.wikipedia.org/wiki/Robert_Kowalski) ·
+[LE2 language reference](https://le2.logicalcontracts.com/docs/user/reference/language#63-a-variable-in-a-fact-each-not-one)
+
+## 5. The law as a program
+
+![Quill reads a page of the British Nationality Act. Mind turns each subsection into a rule card, and one card has a grey corner marked unless shown otherwise.](assets/book/statutes/01-subsections.svg)
+
+<p aria-hidden="true"><em>Quill reads a page of the British Nationality Act. Mind turns each subsection into a rule card, and one card has a grey corner marked unless shown otherwise.</em></p>
+
+Legislation is already half a program. It has definitions, conditions and
+exceptions, and it is careful about "unless". The
+[British citizenship](https://eyereasoner.github.io/eyemind/examples/deck/british-citizenship-en-le)
+example writes section 1 of the British Nationality Act 1981 in Logical
+English, one rule per subsection, so that a reader can lay each rule beside
+the text it encodes. Section 1(2), the foundling rule, ends with a
+*rebuttable presumption*:
+
+```text
+a person is a British citizen
+    if the person is found as a new-born infant in the UK on a date
+    and the date is after commencement
+    and the contrary is not shown for the person.
+```
+
+The last line is a negation. The rule applies until a fact such as `the
+contrary is shown for Finn.` is recorded, and stops applying once it is.
+
+![Mind reads an explanation that branches down the page: Ben is a citizen because Anna qualifies as his parent, because Farid was settled before her birth.](assets/book/statutes/03-explain.svg)
+
+<p aria-hidden="true"><em>Mind reads an explanation that branches down the page: Ben is a citizen because Anna qualifies as his parent, because Farid was settled before her birth.</em></p>
+
+`--explain` turns the checked proof into reasons. Ben is a citizen because
+his mother Anna qualifies, and Anna because her father was settled before
+she was born. For Eve the explanation ends with `it is not the case that
+the contrary is shown for Eve`: the presumption held because nothing
+rebutted it.
+
+### Deadlines and exceptions
+
+![A calendar of March 2026. The 4th is circled in blue: delivered. The 18th is circled in green: the last day, 14 days later. The 20th is circled in red: Ben withdrew, too late. Mind says: 14 days after the 4th is the 18th.](assets/book/consumer-withdrawal/05-days.svg)
+
+<p aria-hidden="true"><em>A calendar of March 2026. The 4th is circled in blue: delivered. The 18th is circled in green: the last day, 14 days later. The 20th is circled in red: Ben withdrew, too late. Mind says: 14 days after the 4th is the 18th.</em></p>
+
+The [consumer withdrawal](https://eyereasoner.github.io/eyemind/examples/deck/consumer-withdrawal-en-le)
+example follows selected articles of the EU Consumer Rights Directive in
+a web shop. The jacket arrived on 4 March. `is 14 days after` finds 18
+March as the last day, so Ben's withdrawal on 20 March is late. The
+engraved ring is personalized, and an exception rule excludes it. A refund
+adds up every charge, delivery included. The proof establishes two things
+that are easy to get wrong by hand: that no exception applies, and that no
+charge was left out of the sum.
+
+### Test a change in the scenario
+
+![Quill stands beside a clipboard titled scenario web shop. Three lines carry green ticks: periods as expected, valid as expected, late as expected. A fourth line is red: withheld not as expected. Mind points at it and says: one answer changed, look here.](assets/book/consumer-withdrawal/06-scenarios.svg)
+
+<p aria-hidden="true"><em>Quill stands beside a clipboard titled scenario web shop. Three lines carry green ticks: periods as expected, valid as expected, late as expected. A fourth line is red: withheld not as expected. Mind points at it and says: one answer changed, look here.</em></p>
+
+The `web shop` scenario states the answers it expects. Add this fact
+inside it:
+
+```text
+the consumer sent back the goods of the coffee machine order on 2026-04-21.
+```
+
+The `withheld` query now has no answers, and eyemind reports that it is
+not as expected, while the withdrawal itself stays valid. Scenarios are to
+rules what tests are to code. When the law's outcome changes, they say so.
+
+### Historical background
+
+In 1986 Marek Sergot, Fariba Sadri, Robert Kowalski, Frank Kriwaczek,
+Peter Hammond and Therese Cory published *The British Nationality Act as a
+Logic Program* in the Communications of the ACM. It is one of the founding
+texts of computational law, and the citizenship example follows it for
+section 1. The consumer rules come from Directive 2011/83/EU, which
+replaced two older directives with one set of rules, applied from 13 June
+2014. Its 14-day right of withdrawal, the exceptions of Article 16 and the
+refund rules of Article 13 are the provisions the example writes as rules.
+[The British Nationality Act as a Logic Program](https://doi.org/10.1145/5689.5920) ·
+[Directive 2011/83/EU](https://www.legislation.gov.uk/eudr/2011/83/contents)
+
+## 6. Prolog, with sets
+
+![Quill hands Mind a Prolog card that asks who is mortal. Mind sends Checker a JavaScript proof, and Checker stamps it checked.](assets/book/prolog/01-prolog.svg)
+
+<p aria-hidden="true"><em>Quill hands Mind a Prolog card that asks who is mortal. Mind sends Checker a JavaScript proof, and Checker stamps it checked.</em></p>
+
+eyemind also reads a pure Prolog. A `.pl` file compiles to Logic Script,
+the answers come back as a Prolog document, and the proof is checked like
+any other.
+
+### Requests and answers
+
+```prolog
+human(socrates).
+mortal(Person) :- human(Person).
+
+?- mortal(Who).
+?- check(mortal(socrates)).
+```
+
+```text
+% Answer 1
+mortal(socrates).
+
+% Goal check 2
+check_result(2, true).
+```
+
+This Prolog's relations are **sets**. Two derivations of the same answer
+give one answer, and reordering the clauses changes how answers are found,
+never which answers are true. Cut, if-then-else and `assert` stay out,
+because their answers depend on the order of the search. What remains is
+plenty: lists and records, exact arithmetic, negation with `\+`,
+`aggregate_all/3`, `findall/3`, grammar rules with `-->`, and a library
+with `append/3`, `member/2`, `between/3` and friends.
+[Prolog reference](https://eyereasoner.github.io/eyemind/PL-SPEC) ·
+[Five queens](https://eyereasoner.github.io/eyemind/examples/deck/five-queens-pl) ·
+[Job shop scheduling](https://eyereasoner.github.io/eyemind/examples/deck/job-shop-scheduling-pl)
+
+### Reusing an answer
+
+![Two Fibonacci calls both point to the same F(298) card. Mind says to compute it once, and Checker follows the recorded links.](assets/book/prolog/03-fibonacci.svg)
+
+<p aria-hidden="true"><em>Two Fibonacci calls both point to the same F(298) card. Mind says to compute it once, and Checker follows the recorded links.</em></p>
+
+F(300) needs F(299) and F(298), and F(299) needs F(298) again. Without
+care, the work doubles at every level. With `:- table fibonacci/2.` each
+answer is computed once and shared, and the proof records each table once,
+so Checker follows the links instead of recomputing. Logic Script spells
+the same thing `tabled(Name, Arity)`, and Logical English has `--tabling`.
+[Fibonacci numbers](https://eyereasoner.github.io/eyemind/examples/deck/fibonacci-pl)
+
+### Words into trees
+
+![Mind draws two trees. In the first, the binoculars modify the child. In the second, the binoculars are the instrument used to spot the child.](assets/book/reading-logic-programs/01-attachments.svg)
+
+<p aria-hidden="true"><em>Mind draws two trees. In the first, the binoculars modify the child. In the second, the binoculars are the instrument used to spot the child.</em></p>
+
+"Spotted the child with binoculars": who has the binoculars? A grammar
+gives the sentence both readings, as two trees, and leaves the choice to
+whatever comes next. That is how Prolog began: as a way to read French.
+[Attachment grammar](https://eyereasoner.github.io/eyemind/examples/deck/attachment-grammar-pl)
+
+### When the answer is wrong
+
+![Quill expects the list rule to pick the tallest block. The rule hands back the shortest one.](assets/book/tracing-rule-errors/01-wrong-answer.svg)
+
+<p aria-hidden="true"><em>Quill expects the list rule to pick the tallest block. The rule hands back the shortest one.</em></p>
+
+A list rule meant to find the maximum returns 1 for `[1, 5, 3]`. Start with
+the smallest call. `[3]` gives 3, which is right. `[5, 3]` gives 3, which
+is wrong, so the fault is in the clause that handled that step, and not
+anywhere deeper. A checked proof will happily confirm a wrong answer that
+follows from wrong rules. Only the question of what the rule was meant to
+do exposes the bug.
+[Declarative fault localization](https://eyereasoner.github.io/eyemind/examples/deck/declarative-fault-localization-pl)
+
+### Historical background
+
+In 1972 an early Prolog system in Marseille was given a short French text
+about a psychiatrist called Jacques. Asked where he was, it answered
+Marseille. Asked whether he was ill, it said it did not know: the text
+said that the people Jacques analyzed were ill, and nothing about Jacques
+himself. Alain Colmerauer and Philippe Roussel tell the story in *The
+Birth of Prolog*. Ten years later Ehud Shapiro's thesis on *algorithmic
+program debugging* turned "check the smallest wrong call first" into a
+method. The debugger asks whether results are correct, and the answers lead
+it to the wrong clause. ISO standardized Prolog's core in 1995. eyemind
+reads a pure subset of it.
+[Colmerauer and Roussel, *The Birth of Prolog*](https://prolog.academy/DOCS/the%20birth%20of%20prolog%20-%20Colmerauer%20-%20nov%201992.pdf#page=6) ·
+[Algorithmic program debugging, Wikipedia](https://en.wikipedia.org/wiki/Algorithmic_program_debugging)
+
+# Part III — Puzzles and models
+
+## 7. Crossings, plans and routes
+
+![Quill stands on a riverbank with a wolf, a goat and a cabbage, a small boat waiting. Mind says: one passenger at a time, and nobody gets eaten.](assets/book/river-crossing/01-bank.svg)
+
+<p aria-hidden="true"><em>Quill stands on a riverbank with a wolf, a goat and a cabbage, a small boat waiting. Mind says: one passenger at a time, and nobody gets eaten.</em></p>
+
+A farmer must ferry a wolf, a goat and a cabbage across a river in a boat
+that holds the farmer and one passenger. Left alone, the wolf eats the
+goat and the goat eats the cabbage. In the
+[river crossing](https://eyereasoner.github.io/eyemind/examples/deck/river-crossing-en-le)
+example a state is a list of four banks, and a repeated variable says that
+two of them stand together. The farmer can take the wolf only from a state
+`[F, F, G, C]`:
+
+```text
+a state is safe
+    if the state = [F, W, G, C]
+    and F = G
+        or W is different from G
+            and G is different from C.
+```
+
+Delete the safety condition from the planning rule and the first plans
+start with the farmer rowing off alone, leaving the wolf with the goat. The
+safety rule is what makes the puzzle a puzzle.
+
+![Mind follows two paths of seven boat trips across the river. Both start and end with the goat, and they differ in whether the wolf or the cabbage goes over first.](assets/book/river-crossing/03-plans.svg)
+
+<p aria-hidden="true"><em>Mind follows two paths of seven boat trips across the river. Both start and end with the goat, and they differ in whether the wolf or the cabbage goes over first.</em></p>
+
+Ask for plans of at most seven crossings and there are two:
+
+```text
+[goat, nothing, wolf, goat, cabbage, nothing, goat] takes the crew from [right, right, right, right] to the left bank in at most 7 crossings.
+[goat, nothing, cabbage, goat, wolf, nothing, goat] takes the crew from [right, right, right, right] to the left bank in at most 7 crossings.
+```
+
+At a bound of six there are none, so seven is the least, and the proof
+says so for exactly the question asked.
+
+### Give each step a price
+
+![Checker compares three ways from the atrium to the harbor. The direct road takes fifteen minutes. The routes through the library and the garden each take ten.](assets/book/river-crossing/04-road-times.svg)
+
+<p aria-hidden="true"><em>Checker compares three ways from the atrium to the harbor. The direct road takes fifteen minutes. The routes through the library and the garden each take ten.</em></p>
+
+Now let a state be a place and a step a road with a travel time. The
+[shortest paths](https://eyereasoner.github.io/eyemind/examples/deck/shortest-path-en-le)
+example lists the routes within four roads, adds up their minutes and keeps
+those that tie for the least. The direct road takes 15 minutes, while the
+routes through the library and the garden take 10 each. Allow only one road
+and the direct route wins by default. Its time never changed, but the
+question did.
+
+### Historical background
+
+Problem 18 of the medieval collection *Propositiones ad acuendos juvenes*,
+attributed to Alcuin of York, is this very river. Its solution takes the
+goat back for a while, a step in the wrong direction that makes progress
+possible. In 1974 David H. D. Warren's WARPLAN, written in early Prolog,
+met the same twist with blocks: one block must come off another before the
+required stack can be built. Seen as a graph, a plan is a path through
+states, just as a route is a path through places. In 1959 Edsger Dijkstra
+gave the classic way to find the shortest one. The town example instead
+lists the routes within a bound and proves the minimum over that set.
+[Problem XVIII in Latin](https://la.wikisource.org/wiki/Propositiones_ad_juvenes_acuendos#XVIII._PROPOSITIO_DE_HOMINE_ET_CAPRA_ET_LUPO.) ·
+[Warren, *WARPLAN*](https://softwarepreservation.computerhistory.org/prolog/edinburgh/doc/Warren-WARPLAN_A_System_for_Generating_Plans-1974_06.pdf#page=7) ·
+[Dijkstra, *A Note on Two Problems in Connexion with Graphs*](https://ir.cwi.nl/pub/9256/9256D.pdf#page=2)
+
+## 8. Bridges, cases and chains
+
+![Mind stands on a riverbank in a city of islands and bridges, and asks: can I cross every bridge exactly once and come home?](assets/book/eulerian-circuits/01-bridges.svg)
+
+<p aria-hidden="true"><em>Mind stands on a riverbank in a city of islands and bridges, and asks: can I cross every bridge exactly once and come home?</em></p>
+
+Can you cross every bridge of a city exactly once and come home? Trying
+every walk soon gets out of hand. Two tests settle it: every place must
+touch an even number of bridges, and every place must be reachable. The
+[Eulerian circuit](https://eyereasoner.github.io/eyemind/examples/deck/eulerian-circuit-en-le)
+example counts the degrees, follows reachability recursively, and gives a
+verdict by negation, which waits until both are complete.
+
+![Quill adds a bridge between two vertices. Two degrees turn odd, and the verdict changes from circuit exists to odd degree.](assets/book/eulerian-circuits/03-one-more.svg)
+
+<p aria-hidden="true"><em>Quill adds a bridge between two vertices. Two degrees turn odd, and the verdict changes from circuit exists to odd degree.</em></p>
+
+Add one bridge and two degrees turn odd, and the verdict changes from
+*circuit exists* to *odd degree*.
+
+### Either way
+
+![Mind stands at a fork with a green road and a blue road. Both roads end at the same sign: beautiful.](assets/book/proof-by-cases/01-fork.svg)
+
+<p aria-hidden="true"><em>Mind stands at a fork with a green road and a blue road. Both roads end at the same sign: beautiful.</em></p>
+
+The Beetle is a car, and every car is green or blue. Nobody says which. If
+green makes it beautiful and blue does too, it is beautiful either way. The
+[Beetle](https://eyereasoner.github.io/eyemind/examples/deck/beetle-en-le)
+examples keep the alternatives together in one sentence, rule one out when
+it is impossible, and pass a guarantee up a tree of eight cases. Remove the
+beauty of a single leaf and the Beetle is no longer beautiful, because one
+case is left open.
+
+### Probabilities without rounding
+
+![Mind watches three jars labelled alpha, beta and gamma pass marbles to one another along arrows, and says: the totals always add up.](assets/book/markov-chains/01-jars.svg)
+
+<p aria-hidden="true"><em>Mind watches three jars labelled alpha, beta and gamma pass marbles to one another along arrows, and says: the totals always add up.</em></p>
+
+A [Markov chain](https://eyereasoner.github.io/eyemind/examples/deck/markov-chain-en-le)
+moves marbles between three jars with fixed percentages. Instead of
+floats, the example keeps integer weights over a growing total:
+
+```text
+at step 0 the probabilities have weights [60, 30, 10] out of 100.
+at step 1 the probabilities have weights [5350, 3250, 1400] out of 10000.
+at step 2 the probabilities have weights [495500, 342750, 161750] out of 1000000.
+```
+
+![Checker multiplies a row of three weights by a three-by-three matrix of percentages, and the denominator grows by a factor of 100 at each step.](assets/book/markov-chains/02-exact.svg)
+
+<p aria-hidden="true"><em>Checker multiplies a row of three weights by a three-by-three matrix of percentages, and the denominator grows by a factor of 100 at each step.</em></p>
+
+Nothing is rounded, however many steps you ask for. A row that sums to 99
+is caught as invalid before it can do any harm.
+
+### Historical background
+
+Leonhard Euler presented the problem of Königsberg's seven bridges to the
+St. Petersburg Academy on 26 August 1735. His observation was about
+parity: a closed walk leaves every land mass as often as it arrives. The
+paper is counted among the foundations of graph theory. Proof by cases is
+far older. Gerhard Gentzen made it one of the rules of natural deduction
+in 1933: from *A or B*, *A implies C* and *B implies C*, conclude *C*. On
+23 January 1913, Andrey Markov told the Academy in St. Petersburg about the
+vowels and consonants in the first 20,000 letters of Pushkin's *Eugene
+Onegin*, to show that chains of dependent events still obey the law of
+large numbers.
+[Euler's paper, E53](https://scholarlycommons.pacific.edu/euler-works/53/) ·
+[Natural deduction, Wikipedia](https://en.wikipedia.org/wiki/Natural_deduction) ·
+[Markov's 1913 study in English](https://www.cambridge.org/core/journals/science-in-context/article/abs/an-example-of-statistical-investigation-of-the-text-eugene-onegin-concerning-the-connection-of-samples-in-chains/EA1E005FA0BC4522399A4E9DA0304862)
+
+# Part IV — Reasoning on the Web
+
+## 9. Data with names
+
+![Mind juggles seven balls labelled RDF/XML, JSON-LD, Jelly, SPARQL, SPARQL Update, SHACL and CDTs, while Checker watches and a bubble says: not one dropped.](assets/book/standards/01-formats.svg)
+
+<p aria-hidden="true"><em>Mind juggles seven balls labelled RDF/XML, JSON-LD, Jelly, SPARQL, SPARQL Update, SHACL and CDTs, while Checker watches and a bubble says: not one dropped.</em></p>
+
+On the Web of data, things have names that are addresses,
+`https://example.org/bob`, and facts are triples: subject, property,
+object. eyemind reads RDF 1.2 in all its dresses (Turtle, TriG,
+N-Triples, N-Quads, RDF/XML, JSON-LD and the binary Jelly) as plain
+`rdf(S, P, O, G)` facts, and writes conclusions back in any of them. The
+data is only ever read, never run.
+[Linked data examples](https://eyereasoner.github.io/eyemind/examples/#linked-data-and-evidence)
+
+### Notation3
+
+![Quill holds an N3 rule card, braces around a human pattern and an arrow to a mortal pattern, and says: braces hold a graph. An arrow leads to Mind, who holds the implies rule it compiles to and says: a rule, with a proof.](assets/book/notation3/01-rule.svg)
+
+<p aria-hidden="true"><em>Quill holds an N3 rule card, braces around a human pattern and an arrow to a mortal pattern, and says: braces hold a graph. An arrow leads to Mind, who holds the implies rule it compiles to and says: a rule, with a proof.</em></p>
+
+[Notation3](https://w3c.github.io/N3/spec/) (N3) adds rules to Turtle. A
+graph between braces is a formula, and `=>` says that the second formula
+follows from the first:
+
+```text
+@prefix : <https://example.org/> .
+:socrates a :Human .
+{ ?x a :Human } => { ?x a :Mortal } .
+```
+
+A quoted formula is a *graph term*. It can be the subject of a statement
+without being asserted, which is how N3 records who said what.
+`log:notIncludes` asks what a formula does not contain, and waits until
+the formula is complete.
+[Graph terms](https://eyereasoner.github.io/eyemind/examples/deck/graph-terms-n3) ·
+[Scoped negation](https://eyereasoner.github.io/eyemind/examples/deck/scoped-negation-n3)
+
+![Jo's card points to Bob, a known father. Ann has none on record, so Mind writes a new name card for her father and says: a witness only where none is known.](assets/book/notation3/03-witness.svg)
+
+<p aria-hidden="true"><em>Jo's card points to Bob, a known father. Ann has none on record, so Mind writes a new name card for her father and says: a witness only where none is known.</em></p>
+
+A blank node in a conclusion says that something exists. eyemind makes a
+new witness only where no known node already does the job. Jo's father Bob
+is on record, so only Ann gets a new name for hers.
+[Restricted chase](https://eyereasoner.github.io/eyemind/examples/deck/restricted-chase-n3)
+
+### JSON-LD Rules
+
+![Quill sets out two RDF facts. Mind joins them on Human and concludes that Socrates is Mortal.](assets/book/jsonld-rules/01-socrates.svg)
+
+<p aria-hidden="true"><em>Quill sets out two RDF facts. Mind joins them on Human and concludes that Socrates is Mortal.</em></p>
+
+JSON-LD Rules write rules as JSON-LD graphs that look like the data they
+match, with variables where the data has names.
+
+### The facts and the rule
+
+The facts, `socrates.jsonld`:
+
+```json
+{
+  "@context": {
+    "ex": "http://example.org/socrates#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "subClassOf": { "@id": "rdfs:subClassOf", "@type": "@id" }
+  },
+  "@graph": [
+    { "@id": "ex:Socrates", "@type": "ex:Human" },
+    { "@id": "ex:Human", "subClassOf": "ex:Mortal" }
+  ]
+}
+```
+
+The rule, `socrates.jrl`:
+
+```json
+{
+  "@context": [
+    "https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld",
+    { "subClassOf": { "@id": "rdfs:subClassOf", "@type": "@id" } }
+  ],
+  "@type": "Program",
+  "statements": [
+    {
+      "@type": "Rule",
+      "if": [
+        { "@id": "var:person", "@type": "var:class" },
+        { "@id": "var:class", "subClassOf": "var:super" }
+      ],
+      "then": { "@id": "var:person", "@type": "var:super" }
+    }
+  ]
+}
+```
+
+`eyemind socrates.jrl socrates.jsonld` writes the conclusion as JSON-LD:
+
+```json
+[
+  {
+    "@id": "http://example.org/socrates#Socrates",
+    "@type": [
+      "http://example.org/socrates#Mortal"
+    ]
+  }
+]
+```
+
+`--program --to jrl` exports the compiled program of the other rule
+languages as JSON-LD Rules, so the rules themselves become data.
+[JSON-LD Rules specification](https://eyereasoner.github.io/eyemind/JRL-SPEC)
+
+### One canonical form
+
+![Two cards say the same thing with different blank node names, _:x and _:y on one, _:n and _:m on the other, and ask: different names, same data? Mind turns both into one card with _:c14n0 and _:c14n1, and a bubble says: one canonical form.](assets/book/standards/03-canonical.svg)
+
+<p aria-hidden="true"><em>Two cards say the same thing with different blank node names, _:x and _:y on one, _:n and _:m on the other, and ask: different names, same data? Mind turns both into one card with _:c14n0 and _:c14n1, and a bubble says: one canonical form.</em></p>
+
+Two datasets that differ only in the names of their blank nodes are the
+same data. RDF Dataset Canonicalization gives them the same canonical
+form and the same hash. A dataset crafted to make the hashing explode is
+stopped at a work limit.
+
+### Historical background
+
+The W3C published its first RDF specification in 1999. RDF 1.0 followed
+in 2004, RDF 1.1 in 2014, and RDF 1.2 in April 2026. Tim Berners-Lee and
+Dan Connolly submitted Notation3 to the W3C in January 2008, keeping
+alive the idea that rules belong on the Web next to the data. JSON-LD 1.0
+became a W3C Recommendation on 16 January 2014, edited by Manu Sporny,
+Gregg Kellogg and Markus Lanthaler. It let ordinary JSON carry linked
+data, and JSON-LD Rules let it carry rules.
+[Resource Description Framework, Wikipedia](https://en.wikipedia.org/wiki/Resource_Description_Framework) ·
+[Notation3 Team Submission](https://www.w3.org/TeamSubmission/n3/) ·
+[JSON-LD 1.0](https://www.w3.org/TR/2014/REC-json-ld-20140116/)
+
+## 10. Asking the data: SPARQL
+
+![Quill holds a SELECT query card asking who knows Rust. Mind hands back a table with two rows, ada on the platform team and linus on the tools team, and says: two rows, with a checked proof.](assets/book/sparql/01-select.svg)
+
+<p aria-hidden="true"><em>Quill holds a SELECT query card asking who knows Rust. Mind hands back a table with two rows, ada on the platform team and linus on the tools team, and says: two rows, with a checked proof.</em></p>
+
+SPARQL is the query language of RDF. eyemind compiles a query to Logic
+Script, so the answer table comes with a checked proof. The
+[staffing](https://eyereasoner.github.io/eyemind/examples/deck/staffing-rq)
+example asks who knows Rust at level 2 or above, with their manager if one
+is recorded, leaves out whoever is on leave, and picks a team:
+
+```text
+PREFIX : <https://example.org/staff#>
+SELECT ?person ?level ?manager ?team WHERE {
+  ?person :knows :rust ; :level ?level .
+  FILTER(?level >= 2)
+  OPTIONAL { ?person :reportsTo ?manager }
+  MINUS { ?person :onLeave true }
+  BIND(IF(?level >= 3, :platform, :tools) AS ?team)
+}
+```
+
+```sh
+eyemind -c query.rq data.ttl                             # the answer, with a checked proof
+eyemind --owl2rl query.rq ontology.ttl data.ttl          # on the OWL 2 RL entailments
+```
+
+The full algebra is there: OPTIONAL, UNION, property paths, aggregates and
+subqueries, with lists and maps as literals.
+
+![Mind moves a station reading of 19 degrees from the current graph to a history graph and puts the corrected 18 in its place, and says: one operation after another.](assets/book/sparql/02-update.svg)
+
+<p aria-hidden="true"><em>Mind moves a station reading of 19 degrees from the current graph to a history graph and puts the corrected 18 in its place, and says: one operation after another.</em></p>
+
+SPARQL Update changes a dataset one operation after another, and SPARQL
+1.2 RL writes *rules* in SPARQL syntax, which eyemind can also translate
+back into CONSTRUCT queries.
+
+### Historical background
+
+SPARQL 1.0 became a W3C Recommendation on 15 January 2008. SPARQL 1.1
+followed in March 2013 with updates, aggregates and property paths, and
+SPARQL 1.2 arrived in April 2026, together with RDF 1.2. The W3C's own test
+suites decide whether eyemind is right, and a full test run reports them
+all.
+[SPARQL, Wikipedia](https://en.wikipedia.org/wiki/SPARQL) ·
+[Test report](https://github.com/eyereasoner/eyemind/blob/main/REPORT.md)
+
+## 11. Vocabularies that promise more
+
+![Mind stands by a panel of four switches labelled owl2rl, skos, qudt and shacl, two of them on, and says: only the switches you turn on. Checker says: inference first, then validation.](assets/book/rdf-profiles/01-switches.svg)
+
+<p aria-hidden="true"><em>Mind stands by a panel of four switches labelled owl2rl, skos, qudt and shacl, two of them on, and says: only the switches you turn on. Checker says: inference first, then validation.</em></p>
+
+RDF data often comes with a vocabulary that promises more than the data
+states. An ontology says every researcher is an employee. A thesaurus says
+cycling is narrower than active travel. A unit catalog says 36 km/h is
+10 m/s. A shapes graph says what a valid record looks like. eyemind's
+profiles draw those conclusions, and each one is a switch: only the
+switch turns it on, never the data. Inference runs before validation.
+
+```sh
+eyemind --owl2rl examples/people-owl2rl.ttl              # the new triples, as Turtle
+eyemind --qudt --shacl examples/measurement-shacl.ttl    # profiles combine
+```
+
+**OWL 2 RL** draws class and property conclusions, and reports a
+contradiction as a conflict record instead of inferring everything from
+it. **SKOS** follows broader and narrower links.
+[People](https://eyereasoner.github.io/eyemind/examples/deck/people-owl2rl) ·
+[Thesaurus](https://eyereasoner.github.io/eyemind/examples/deck/thesaurus-skos)
+
+![Mind turns a card reading 36 km/h into a card reading 10.0 m/s and says: the same speed, in SI units.](assets/book/rdf-profiles/02-units.svg)
+
+<p aria-hidden="true"><em>Mind turns a card reading 36 km/h into a card reading 10.0 m/s and says: the same speed, in SI units.</em></p>
+
+**QUDT** turns quantities into SI units from an offline catalog, and a
+unit without a usable conversion is reported, never guessed.
+[Quantities](https://eyereasoner.github.io/eyemind/examples/deck/quantities-qudt)
+
+![Checker holds a validation report with two red results, supply one name and the directory requires adults, and says: two results, in a standard report.](assets/book/rdf-profiles/03-report.svg)
+
+<p aria-hidden="true"><em>Checker holds a validation report with two red results, supply one name and the directory requires adults, and says: two results, in a standard report.</em></p>
+
+**SHACL** validates the result against shapes and writes a standard
+validation report. In the people example one entry has no name and
+another is under age, and the report names both.
+[People with SHACL](https://eyereasoner.github.io/eyemind/examples/deck/people-shacl)
+
+### Historical background
+
+Each profile follows a W3C Recommendation. The SKOS Reference became one
+on 18 August 2009. The OWL 2 profiles, whose RL profile is meant for
+scalable rule-based reasoning, reached their second edition on
+11 December 2012. SHACL, for validating RDF graphs against shapes, became
+a Recommendation on 20 July 2017, and SHACL 1.2 adds node expressions and
+inference rules. Because each profile compiles to Logic Script, the
+conclusions of all of them carry the same kind of checked proof.
+[SKOS Reference](https://www.w3.org/TR/skos-reference/) ·
+[OWL 2 Profiles](https://www.w3.org/TR/owl2-profiles/) ·
+[SHACL](https://www.w3.org/TR/shacl/)
+
+## 12. Messages that keep coming
+
+![Three envelopes on a conveyor carry sensor readings of 21, 29 and 22 degrees. A bell rings above the middle one only, and Mind says: each message on its own.](assets/book/rdf-messages/01-stream.svg)
+
+<p aria-hidden="true"><em>Three envelopes on a conveyor carry sensor readings of 21, 29 and 22 degrees. A bell rings above the middle one only, and Mind says: each message on its own.</em></p>
+
+Sensors, logs and services rarely send one graph and stop. They send
+messages: a reading, then another, then a heartbeat with nothing in it. An
+RDF Message log is ordinary RDF with boundaries, each message its own
+scope. The same blank node label in three messages names three different
+readings.
+
+![On the left Checker ticks a whole scroll of envelopes and says: the whole log, with a proof. On the right Mind unwraps envelopes on a conveyor one at a time and says: one at a time, just the triples.](assets/book/message-languages/03-replay-or-stream.svg)
+
+<p aria-hidden="true"><em>On the left Checker ticks a whole scroll of envelopes and says: the whole log, with a proof. On the right Mind unwraps envelopes on a conveyor one at a time and says: one at a time, just the triples.</em></p>
+
+eyemind reads such a log in two ways. **Replayed**, the whole log is one
+graph of ordered envelopes, each payload describing its triples by triple
+terms, and the rules can compare and count messages, with a checked proof.
+Every rule language reads the same replay. **Streamed**, with
+`--stream-messages`, each message is answered on its own as soon as it is
+complete, so the cooler third reading does not inherit the alarm of the
+second:
+
+```sh
+eyemind --stream-messages alerts.n3 readings.nt                     # one answer per message
+tail -f readings.nt | eyemind --stream-messages alerts.n3 -         # from standard input
+```
+
+[Message alerts](https://eyereasoner.github.io/eyemind/examples/deck/message-alerts-n3)
+
+![Checker holds a contract card asking for sosa:madeBySensor, sosa:resultTime and a sosa:Observation type, and says: only what I ask for. Mind sets aside a card that would only add rdfs:Resource types and says: then I skip the other rules.](assets/book/rdf-messages/03-contract.svg)
+
+<p aria-hidden="true"><em>Checker holds a contract card asking for sosa:madeBySensor, sosa:resultTime and a sosa:Observation type, and says: only what I ask for. Mind sets aside a card that would only add rdfs:Resource types and says: then I skip the other rules.</em></p>
+
+For a long stream, eyemind closes a background graph, such as an ontology,
+once. It then specializes the rules to the shape of the messages that
+arrive, and prunes them to an *output contract*: only the triples the
+consumer asked for.
+
+![Mind reviews a window with both open and closed readings. The highest-priority readings tie, so the verdict is unresolved.](assets/book/message-windows/01-tie.svg)
+
+<p aria-hidden="true"><em>Mind reviews a window with both open and closed readings. The highest-priority readings tie, so the verdict is unresolved.</em></p>
+
+Streams also disagree with themselves. In the
+[sliding-window repair](https://eyereasoner.github.io/eyemind/examples/deck/sliding-window-repair-en-le)
+example, readings enter and leave a window of three messages, and the
+verdict says *unresolved* when the strongest readings tie, instead of
+picking a winner at random.
+
+### Historical background
+
+The W3C RDF Stream Processing Community Group started in August 2013,
+with the mission "to define a common model for producing, transmitting and
+continuously querying RDF Streams". Its RDF Messages specification,
+edited by Pieter Colpaert and Piotr Sowiński, is a living document that
+gives a stream of RDF a standard shape, and that shape is what eyemind
+reads, in every RDF syntax.
+[RDF Stream Processing Community Group](https://www.w3.org/community/rsp/) ·
+[RDF Messages](https://w3c-cg.github.io/rsp/spec/messages)
+
+## 13. Policies, evidence and decisions
+
+![Checker holds two request cards, Alice stamped Allowed in green and Bob stamped Prohibited in red, and says: allowed for Alice, a conflict for Bob. Mind says: every decision has its reason.](assets/book/odrl/01-decisions.svg)
+
+<p aria-hidden="true"><em>Checker holds two request cards, Alice stamped Allowed in green and Bob stamped Prohibited in red, and says: allowed for Alice, a conflict for Bob. Mind says: every decision has its reason.</em></p>
+
+The Open Digital Rights Language (ODRL) says who may do what with which
+asset: permissions, prohibitions, and the duties that come with them. With
+`--odrl`, eyemind evaluates a snapshot of policies against requests and
+writes a decision for each: `Allowed`, `Prohibited`, `NotApplicable` or
+`Undetermined`. In the
+[handicap card](https://eyereasoner.github.io/eyemind/examples/deck/handicap-card)
+example, Alice's request is allowed. Bob also has an administrative hold,
+so he meets a permission and a prohibition at once. Prohibitions win in
+this evaluation, and the report names the conflict and the rules behind
+it.
+
+![Three streamed requests arrive: ready is Allowed, pending is Undetermined and marketing is NotApplicable. Mind says: pending still waits for its duty evidence.](assets/book/odrl/02-duties.svg)
+
+<p aria-hidden="true"><em>Three streamed requests arrive: ready is Allowed, pending is Undetermined and marketing is NotApplicable. Mind says: pending still waits for its duty evidence.</em></p>
+
+A permission can carry a duty, such as crediting the source. A request
+with its duty fulfilled is allowed, and one still without the evidence is
+*undetermined*, which is not the same as refused.
+[Research requests](https://eyereasoner.github.io/eyemind/examples/deck/research-requests-odrl)
+
+### Decisions that can be revisited
+
+![Quill compares two reports. The corrected report changes from unclear to cooling, and Checker checks the new assessment.](assets/book/checked-decisions/01-review.svg)
+
+<p aria-hidden="true"><em>Quill compares two reports. The corrected report changes from unclear to cooling, and Checker checks the new assessment.</em></p>
+
+In a fictional review of reflective roofs, one study reports cooling and a
+replication is at first unclear. Then a corrected replication reports
+cooling too. The [research evidence](https://eyereasoner.github.io/eyemind/examples/deck/research-evidence-en-le)
+example gives an assessment as of each review date and names the exact
+report used for each study. Keep the inputs, the question and the proof
+together, and a colleague can check the decision without rerunning your
+reasoning.
+
+![Mind opens a quoted report to read its claim. The separate register stays on Checker's desk.](assets/book/quoted-claims/02-boundary.svg)
+
+<p aria-hidden="true"><em>Mind opens a quoted report to read its claim. The separate register stays on Checker's desk.</em></p>
+
+Keep what a report *says* apart from what the register *records*. In the
+[quoted report](https://eyereasoner.github.io/eyemind/examples/deck/quoted-report-en-le)
+example, each report is a quoted graph. Asking what a report claims opens
+the quotation, while asking for the recorded score never does.
+
+### Historical background
+
+ODRL grew out of the ODRL Initiative. Its Information Model 2.2 became a
+W3C Recommendation on 15 February 2018. The need for decisions that can be
+revisited has a sharper history. In the early 2010s researchers found that
+many published findings did not hold up when repeated, and in 2015 the
+Reproducibility Project: Psychology redid 100 studies. Of the 97 with
+significant original effects, 36% replicated. A decision that records
+which evidence it rested on, and when, can be looked at again when a
+correction arrives.
+[ODRL Information Model 2.2](https://www.w3.org/TR/odrl-model/) ·
+[Replication crisis, Wikipedia](https://en.wikipedia.org/wiki/Replication_crisis)
+
+# Part V — Reference
+
+![Quill pipes a program into eyemind. Mind hands Checker the saved proof and Checker reports checked.](assets/book/command-line/01-command.svg)
+
+<p aria-hidden="true"><em>Quill pipes a program into eyemind. Mind hands Checker the saved proof and Checker reports checked.</em></p>
+
+This part is for looking things up: every option of the command, the
+library and its format APIs, the RDF formats and profiles in detail, what
+to do when a program stops with an error, and how eyemind itself is tested
+and released.
+
+## Command line
+
+Install with `npm install --global eyemind` on Node.js 22 or later.
+From a checkout, use `node bin/eyemind.js` in place of `eyemind`.
+
+```text
+eyemind [OPTION ...] [FILE ...]
+```
+
+| Option | Meaning |
+| --- | --- |
+| (none) | Load the files, or standard input, as one program and print its conclusions. `.js` files and standard input are Logic Script, `.ttl`, `.trig`, `.nt`, `.nq`, `.rdf` (RDF/XML), `.jsonld` (JSON-LD), `.ndjson` (NDJSON-LD message log) and `.jelly` (Jelly) files RDF data, `.n3` Notation3, `.srl` a SPARQL 1.2 RL rule set, `.jrl` [JSON-LD Rules](https://eyereasoner.github.io/eyemind/JRL-SPEC), `.rq` a SPARQL 1.2 query, `.le` Logical English in its declared language and `.pl` Prolog. A `.ru` request updates its RDF inputs and prints the resulting dataset. |
+| `-p`, `--proof` | Print the proof instead. |
+| `-c`, `--prove-and-check` | Generate a proof, check it, and print the checked answers with the report. |
+| `--check-proof FILE` | Check a saved proof (`-` for standard input) against the program. |
+| `--json` | With a checking mode, print the report as JSON. |
+| `--goal GOAL` | Ask a question after forward reasoning. Repeat to ask several questions. |
+| `--unused` | List the clauses that make no difference to the conclusions. |
+| `--explain` | Explain LE answers in their own language or trace JRL answers to source statements and premises, from a checked proof. |
+| `--review-le` | Review Logical English rules without evaluating them. Print warnings with file and line numbers on standard error. |
+| `--tabling` | Table the calls of LE recursive rules that run backward (`tabled(Name, Arity)`), so a call met again waits for its answers instead of recurring. |
+| `--stream-messages` | Run the rules, a SPARQL query or a SPARQL Update separately for each RDF message. Node reads the log incrementally from files, stdin or HTTP(S). With an RDF logic profile, eyemind closes the background graph once and specializes the rules to the message shapes. Logical English and ODRL read each message alongside the other inputs. |
+| `--shacl-in FILE` | With `--stream-messages` and an RDF logic profile, trust the SHACL shapes in `FILE` to describe the messages: the rules are planned and specialized for them before the first message, and a closed shape drops triples of other properties. |
+| `--shacl-out FILE` | With an RDF logic profile, plan only the rules that conclude triples the SHACL shapes in `FILE` describe, or what those rules read, and write only those triples. |
+| `--stats` | Print reasoning statistics as JSON to standard error. |
+| `--max-depth N`, `--max-iterations N`, `--max-inferences N` | Bound backward depth, forward rounds per stratum and goals started. See [Resource limits](#resource-limits) for defaults. |
+| `--to FORMAT` | Write conclusions as `turtle`, `trig`, `n-triples`, `n-quads`, `rdf-xml`, `json-ld`, `jelly`, `n3` (N3 only), `le` (LE in the input language), `pl` (Prolog only) or `eyemind`. SELECT and ASK default to `sparql-json` and also accept `sparql-xml`. SELECT also accepts `csv` and `tsv`. SRL, ODRL, RDF profiles, CONSTRUCT and DESCRIBE default to Turtle. JSON-LD Rules default to `json-ld`. LE, Prolog and N3 default to their own formats. Other runs and `--goal` default to `eyemind`. |
+| `--all` | With RDF or N3 output, write the given data too. |
+| `--program` | Print the program the inputs compile to. With `--to jrl`, export the supported compiled clauses as JSON-LD Rules. With `--to rq`, translate each rule of a `.srl` rule set to a SPARQL `CONSTRUCT` query. |
+| `--odrl` | Validate and evaluate policies over the RDF inputs or over each message with the other inputs. The [ODRL guide](#13-policies-evidence-and-decisions) covers combining ODRL with other profiles. |
+| `--owl2rl` | Add the documented OWL 2 RL inference rules, including RDFS, and RDF conflict reports to RDF inputs. |
+| `--qudt` | Normalize supported QUDT/CDT quantities, with source provenance. |
+| `--skos` | Add positive SKOS Core entailments. |
+| `--shacl` | Compile supported SHACL Core shapes to LS and output RDF validation reports. |
+| `--base IRI` | Resolve relative IRIs of the inputs against `IRI` instead of each file's location. |
+| `--load-document FILE` | Make a local RDF document available under its file IRI to SPARQL Update `LOAD` and `USING`. Repeat for more documents. |
+| `-v`, `--version`, `-h`, `--help` | Print the version or the usage. |
+
+`--proof`, `--prove-and-check`, `--check-proof` and `--unused` are mutually
+exclusive. `--json` needs a checking mode. `--goal` reads
+each goal as a data document, with an array denoting conjunction. With
+`--check-proof`, supply the original goals the proof answers.
+Put each option's value immediately after it. Another option in that
+position produces a missing-value error. With `--goal`, answers default to
+eyemind terms. Use `--to` to request another output format.
+
+With `--prove-and-check`, reasoning bounds and `--stats` apply to proof
+generation. The command keeps the run's halt code when the proof checks.
+If you supply a proof document as a program, a line starting with `step(`
+or `called(` triggers an error that explains how to check the proof.
+
+`--stats` writes `inferences` (goals started), `rounds` (forward rounds over
+all strata), and `derived` (facts added during reasoning). `derived` excludes
+source facts, query answers and `'false'`. A run that exceeds a reasoning
+bound writes no conclusions to standard output, including answers found
+before exhaustion.
+
+| Exit code | Meaning |
+| --- | --- |
+| 0 | Success, including a valid proof check. |
+| 1 | An error, printed to standard error as `eyemind: message`. |
+| 2 | An invalid proof check. Standard output contains the check report. |
+| 65 | The run concluded `'false'` and halted. |
+
+### Reviewing Logical English rules
+
+Run `eyemind --review-le program.le` to check a rule before evaluating it.
+The review checks English rules for these patterns.
+
+| Wording or rule structure | What to check |
+| --- | --- |
+| `a method` and `another method`, `an other method`, `a different method`, `a distinct method` or `a second method` | Both variables can have the same value. If they must differ, add an explicit inequality after both are introduced. A direct inequality in the rule's main conjunction suppresses the warning. |
+| A conclusion variable absent from every condition | Check whether the conclusion uses the intended variable. A condition can refer to the variable if its value should be determined by the rule. |
+| A conclusion variable absent from a branch of `or` | Check whether each alternative should constrain that variable. A condition shared by all branches can provide the missing reference. |
+| A repeated introduction such as `a person` followed by `a person` | Both phrases use the same variable. Write `the person` for the same value or give the second variable a different name. |
+| A phrase such as `the custmoer` close to the spelling of an earlier variable | A phrase that fails to refer to a variable can be read as a name. The review suggests a correction when it finds one close match. |
+| `and` and `or` mixed at the same indentation | The connectives at that level combine from left to right. Use indentation or an explicit group to show how the conditions belong together. |
+| The same variable occurs only in separate negated conditions | Each negation looks for any matching value independently. Introduce the variable in a positive condition to test a shared value. |
+
+These warnings look at the rule as written. Other conditions can establish
+distinctness, and a variable's presence in a condition alone does not show
+that the condition determines its value. The review covers these patterns
+in rules. It does not assess the author's intent.
+
+The command exits successfully when compilation succeeds, including when it
+prints warnings. It does not evaluate queries or write answers.
+
+### JSON check reports
+
+With `--json`, checking modes write a JSON object with the fields
+`valid` (boolean), `claims` and `steps` (the numbers read), `answers` (the
+claims' canonical texts, including unverified claims when `valid` is false),
+`halted` (whether the claims contain `'false'`) and `failures` (a list of
+`{detail, subject?}`, where `subject` is the canonical text of the term
+concerned). Its variables keep the names the document gives them.
+
+### Resource limits
+
+The command defaults to a depth limit of 1000000. Logic Script inputs get
+1000000 inferences and 1000 forward rounds per stratum. Compiled inputs,
+including Logical English in every supported language, get 1000000000
+inferences and 100000 rounds per stratum. Use `--max-inferences N` to set the
+limit for the run.
+Each supplied bound must be a positive integer no greater than
+9007199254740991.
+
+Arithmetic also limits integer growth. `pow(A, B)` with integer `B > 0` and
+`abs(A) > 1` raises an error when `B` times the bit length of `A` exceeds
+2^26. An integer left shift `shl(A, B)` raises an error when `B` exceeds
+2^26. These limits protect the process from excessively large allocations.
+
+Making a proof's call tables is bounded per question by the smaller of the
+run's inference limit and 500,000 calls plus answers, and by 8,388,608 UTF-16
+code units of answer text. Completing a tabled call the run did not finish
+may spend as many extra inferences as the run itself did, at least 10,000
+and at most that count limit. If the certificate needs evidence
+beyond these bounds, `--proof` reports an error. A plain run can still
+give the answers.
+
+### Unused clauses
+
+eyemind marks clauses that no recorded derivation cites as unused. For
+clauses reachable from a negation or collection, eyemind omits each in turn
+and checks that the conclusions and halt code stay the same and that the
+run succeeds. Each omission preserves the numbering of the remaining
+clauses and therefore their Skolem witnesses.
+
+The report lists each unused clause in source order as
+`unused(line(L), Display)`. `L` is the line of the statement, of its
+`facts_from` call or of the rule that generated it. `Display` is the
+clause as it appears in the proof. The command exits with code 0 even
+when the program concludes `'false'`.
+
+The report describes one run and its recorded derivations. If a
+conclusion has two derivations, removing either may be harmless on its
+own, while removing both can change the answer.
+[Try it with a proof](#checking-the-translation) ·
+[Clause displays](https://eyereasoner.github.io/eyemind/LS-SPEC#102-steps)
+
+![Quill passes a program to run and hands the program and its proof to checkProof. Checker returns valid.](assets/book/javascript/01-library.svg)
+
+<p aria-hidden="true"><em>Quill passes a program to run and hands the program and its proof to checkProof. Checker returns valid.</em></p>
+
+## JavaScript library
+
+Install the package with `npm install eyemind`.
+
+```js
+import { checkProof, loadText, run } from 'eyemind';
+
+const socrates = loadText(`
+fact(human('socrates'))
+implies(human(X), mortal(X))
+`);
+const goals = ['mortal(X)'];
+const result = run(socrates, { goals, proof: true });
+console.log(result.answers);
+console.log(result.bindings);
+console.log(checkProof(socrates, result.proof, { goals }).valid);
+```
+
+`run(program, options)` accepts `goal`, `goals`, `proof`, `maxDepth`,
+`maxIterations` and `maxInferences`. The result exposes answer terms
+(`conclusions`), rendered `answers` and `bindings`, `inferred` facts,
+`stdout`, `proof`, `proofReport`, `stats` and `haltCode`. Exceeding a
+reasoning bound throws an `EyemindError`.
+
+Use `loadSources([[text, filename], ...], io)` for multiple Logic Script
+files. Pass `nodeIO` from `eyemind/node` to allow `facts_from(path)` to
+read files. `checkProof(program, document, { goals })` checks a proof.
+`checkReport` formats the report, and `readTerm`, `readTerms` and
+`write` read and write canonical terms.
+
+`compileLe([[text, filename], ...], io)` and
+`compilePl([[text, filename], ...])` return a Logic Script `program` and
+standalone JavaScript `text`. Pass the compiled result with the run's
+result to `writeLe(result, loaded)` or `writePl(result, loaded)`.
+`explainLe(loaded, proof)` checks a proof before explaining the answers
+in the document's language.
+
+## Format and profile APIs
+
+| Import | Gives |
+| --- | --- |
+| `eyemind/rdf` | `parseRdf(text, { format, base })` and `writeRdf(quads, { format, prefixes })`, RDF 1.2 to and from eyemind terms |
+| `eyemind/messages` | `parseRdfMessages(text)`, `RdfMessageReader` and `writeRdfMessages(messages)`, for RDF Message logs |
+| `eyemind/formats` | `loadInputs(inputs, io, options)` and `loadMessageReasoner(inputs, io, options)`, the command line's loading of `[text, name]` inputs with the options of the RDF profiles, such as `{ qudt: true, shaclIn, shaclOut }` |
+| `eyemind/cli` | `main(argv, io)`, the command line itself, with `io` as in `eyemind/node` |
+| `eyemind/qudt` | `unitConversion(from, to)` and `quantityKinds(unit)`, from the QUDT catalog of `--qudt` |
+| `eyemind/shacl` | `shaclRules(quads, shapes)`, the triples SHACL 1.2 inference rules infer, and `shaclOrder(shapes, { context, nodeShape, propertyShape, role })`, a SHACL 1.2 UI ordering: `'presentation'`, `'role'` or `'columns'` |
+| `eyemind/entailment` | `rdfEntails(premise, conclusion, { regime, datatypes })`, whether one graph entails another under `'simple'`, `'RDF'` or `'RDFS'` entailment with the recognized datatypes, as `{ entailed, inconsistent }` |
+| `eyemind/rdfc` | `canonicalize(quads, { hash })`, RDF Dataset Canonicalization (RDFC-1.0) with SHA-256 or SHA-384: the canonical N-Quads and the identifiers issued |
+| `eyemind/sparql` | `loadSparql(text, { data, base, load })`, a SPARQL 1.2 query compiled over RDF quads with its `nativeProgram`; `sparqlResult(loaded.query, run(loaded.nativeProgram))` gives its rows, boolean or triples, and `writeSparql(loaded.query, result, { format })` its results |
+
+To run JSON-LD Rules, pass the `.jrl` sources and their RDF data to
+`loadInputs`. Run `loaded.program`, and use
+`writeConclusions(loaded, result, { format: 'json-ld' })` from
+`eyemind/formats` to serialize the resulting dataset. `loaded.text` contains
+the generated Logic Script. [JSON-LD Rules](https://eyereasoner.github.io/eyemind/JRL-SPEC)
+
+`unitConversion` takes two QUDT unit IRIs and returns `{ scale, offset,
+dimensionVector, sharedQuantityKinds }`, where a value in the second unit is
+the value in the first times `scale` plus `offset`, or `null` when either unit
+is unknown or the dimensions differ. An empty `sharedQuantityKinds` marks a
+conversion between quantity kinds, such as from irradiance to radiance, that a
+caller may refuse.
+
+## RDF formats
+
+`.ttl`, `.trig`, `.nt`, `.nq`, `.rdf` (RDF/XML), `.jsonld` (JSON-LD) and
+`.jelly` (Jelly) files are read with the formats' own grammars, as data:
+their quads become `rdf(Subject, Predicate, Object, Graph)` facts.
+`--to turtle`, `trig`, `n-triples`, `n-quads`, `rdf-xml`, `json-ld` or `jelly`
+writes the conclusions back; Turtle, N-Triples and RDF/XML refuse named
+graphs, which they cannot hold, and JSON-LD refuses triple terms.
+[Jelly](https://w3id.org/jelly/) is a binary format of Protocol Buffers,
+read and written without a library: eyemind reads Jelly-RDF 1.2 (the column
+layout) and Jelly-RDF 1.0 and 1.1 (the row layout), and writes Jelly-RDF 1.2. JSON-LD follows the JSON-LD 1.2 draft of
+the Processing Algorithms and API, in the processing mode `json-ld-1.2`, or
+`json-ld-1.1` or `json-ld-1.0` through `parseRdf` of `eyemind/rdf`, which also
+takes `expandContext`, `rdfDirection` and `produceGeneralizedRdf`; a JSON-LD
+context that is not in the document is read from its file, or fetched as
+Notation3 documents are. JSON-LD keeps a base direction only with its
+`rdfDirection` option, as the specification has it. `writeRdf` writes
+expanded JSON-LD, with the `useNativeTypes`, `useRdfType` and
+`rdfDirection` options.
+
+| RDF 1.2 | eyemind term |
+| --- | --- |
+| IRI | `iri('https://example.org/bob')` |
+| Blank node | `bnode(Scope, Label)`, the scope naming the file |
+| `xsd:integer` with a canonical lexical form | an integer, `42`, exact at any size |
+| Other literal | `literal('1.50', datatype(Iri))`, or `literal('chat', lang('fr'))`, with an optional direction |
+| Triple term | `triple(S, P, O)` |
+| Default graph, named graph | `'default_graph'`, `iri(Name)` |
+
+RDF Message logs work in every one of these formats, NDJSON-LD included, and
+`--stream-messages` reasons over each message as it arrives, beside a
+background graph. Notation3 rules run over the same data.
+[RDF Messages and streaming](#12-messages-that-keep-coming) ·
+[Notation3 rules](#notation3)
+
+## RDF profiles in detail
+
+- `--owl2rl` adds the RDFS and [OWL 2 RL](https://www.w3.org/TR/owl2-profiles/#Reasoning_in_OWL_2_RL_and_RDF_Graphs)
+  rules, including the datatype map of its table 8: value equality and
+  difference, membership across lexical forms, and ill-typed literals for the
+  XSD numeric, string, temporal and binary types, `rdf:PlainLiteral` and
+  `rdf:XMLLiteral`. XML literal validation checks well-formed content and
+  namespaces. Equality and difference for XML literals use their lexical forms.
+  It reports contradictions as `ent:Conflict` records
+  instead of inferring everything from them, and passes all 273 cases of the
+  [MobiBench](https://github.com/william-vw/mobibench) OWL 2 RL suite.
+- `--qudt` normalizes QUDT quantity values and CDT literals to SI units from
+  an offline catalog adapted from [QUDT.org](https://qudt.org/) (CC BY 4.0):
+  `"36 km/h"^^cdt:speed` yields `"10.0 m/s"^^cdt:speed`. Input metadata adds
+  units: with `qudt:conversionMultiplier` and `qudt:hasDimensionVector`,
+  composed from QUDT units with `qudt:hasFactorUnit` and an optional
+  `qudt:factorUnitScalar`, derived from `qudt:prefix` and `qudt:scalingOf`,
+  or aligned with `owl:sameAs` or `skos:exactMatch`, which are symmetric and
+  read in either direction, or with `qconv:alignedQudtUnit` from the local
+  unit to the QUDT one; a local `qudt:symbol` or `qudt:ucumCode` then names
+  the unit in a CDT literal. The
+  other units of the QUDT unit vocabulary with a fixed conversion, such as
+  `unit:W-PER-M2`, come from an offline catalog that `tools/qudt-catalog.js`
+  generates from a QUDT release, also by the UCUM code of a CDT literal. A
+  unit of a dimension without a CDT datatype normalizes, as a `cdt:ucum`
+  literal, to a coherent SI unit of the catalog chosen from the unit alone, so
+  separate runs agree: one that shares a quantity kind with it (QUDT's, or
+  those the input states with `qudt:hasQuantityKind`), then one of SI base
+  units, then the one with the fewest UCUM factors. So kW/m² is W/m² in any
+  run, and a radiance stays W/(m²·sr). A property can choose another unit
+  with `qconv:normalizationProfile`. That profile supplies `qconv:targetUnit`,
+  `qconv:targetUcumCode` and `qconv:datatype`.
+  `qconv:unresolvedUnit` reports quantity values whose units lack a usable
+  conversion, including composed units whose multipliers are zero or
+  overflow binary64.
+- `--skos` adds positive [SKOS Core](https://www.w3.org/TR/skos-reference/)
+  entailments, without integrity checks or SKOS-XL.
+- `--shacl` compiles shapes to LS and writes a standard `sh:ValidationReport`.
+  It implements SHACL 1.2 Core, including list, reifier and targeting
+  constraints and `sh:condition`, SHACL 1.2 node expressions with the
+  `sparql:` functions and custom functions, and SHACL-SPARQL: `sh:sparql`
+  constraints, SPARQL-based constraint components with ASK and SELECT
+  validators, select and SPARQL expressions, and SPARQL calls of the
+  functions a shapes graph declares. The SPARQL query compiler turns each
+  query into goals over the working graph. A pre-bound variable such as
+  `$this` is replaced by its value in every group of the query, subqueries
+  included. A query with `MINUS`, with `VALUES` or `AS` for a pre-bound
+  variable, or with `SERVICE` is rejected. A solution that binds `?failure`
+  to true stops validation without a report. When the shapes graph names
+  `sh:RulesEntailment` or a rule set as its `sh:entailment`, the SHACL 1.2
+  inference rules run first and the data with their inferences is validated:
+  SPARQL rules, SPARQL rule templates and triple rules, by layer, order and
+  run-once rule, with expected predicates, temporary triples and the base
+  graph as the named graph `urn:graph:base`. Each group of rules of one order
+  is one LS run over the graph as it is when the group starts. All 609 cases
+  of the W3C SHACL 1.2 suite pass: Core, node expressions, SHACL-SPARQL,
+  inference rules and UI ordering. Recursive shapes are not supported.
+
+## ODRL in detail
+
+`--odrl` evaluates a snapshot of ODRL policies, candidate requests and their
+state of the world, selected by an `eval:Evaluation` resource: one Turtle
+file, or the union of several RDF inputs. The
+report gives each request's decision (`Allowed`, `Prohibited`,
+`NotApplicable` or `Undetermined`) and the permission/prohibition conflicts.
+Each rule has one assignee, action and target. The snapshot compares state
+properties with scalar or DPV category constraints and combines constraints
+with `odrl:and`, `odrl:or` or `odrl:xone`. Permissions can require duties,
+with fulfillment evidence attached to each request.
+
+With `--stream-messages`, each RDF Message of a log, such as a Jelly stream,
+joins the other inputs as a snapshot of its own and gets its own report: the
+policies can be a background file and each message a request with its
+evaluation and state of the world. See the
+[research requests](https://eyereasoner.github.io/eyemind/examples/deck/research-requests-odrl) deck.
+
+`--odrl` combines with `--owl2rl`, `--skos`, `--qudt` and `--shacl`, though
+then not with `--stream-messages`, `--shacl-in` or `--shacl-out`. The
+snapshot then reads the given triples, what the profiles entail about each
+request's state, such as an observation a property chain derives, and entailed
+SKOS links between categories, such as a `skos:broadMatch` to DPV. Other
+entailments, such as an `rdfs:Resource` type for every node, stay out of the
+snapshot, whose validation would reject them. The output is the ODRL report
+with the profiles' own reports, such as a SHACL validation report.
+
+## Troubleshooting
+
+| What you see | What to do |
+| --- | --- |
+| `operators do not apply to terms` | Write `add(X, 1)` or `gt(X, 1)` instead of `X + 1` or `X > 1`, and `[g1, g2]` for a conjunction. |
+| `true is not a term` | JavaScript decided `1 < 2` itself; write `lt(1, 2)`. |
+| `fcat(...) on its own states nothing` | Wrap it in `fact(...)` or fix the spelling. |
+| `negation requires a goal whose variables are bound` | No goal of its body binds the variable it names: bind it, or use `_`. |
+| `unstratified negation or collection dependency` | A negation or collection depends on its own conclusion; see [why negation and collection are safe](#2-what-is-not-there). |
+| `exceeded max_depth` or another bound | A left-recursive backward rule can exhaust the depth bound. Use a forward rule, `tabled(Name, Arity)` in LS, `--tabling` for LE, or `:- table name/arity.` in Prolog. An otherwise finite run may need a higher bound. |
+| `the called variable p must be bound` | In goal text a bare name is a variable; write `p()` or `'p'`. |
+| `this is a proof document, not a program` | Check it with `--check-proof PROOF PROGRAM`. |
+
+## Testing and releasing
+
+![Quill edits a program. Mind runs the saved examples and Checker compares the results and proofs.](assets/book/development/01-tests.svg)
+
+<p aria-hidden="true"><em>Quill edits a program. Mind runs the saved examples and Checker compares the results and proofs.</em></p>
+
+### Run the tests
+
+`npm test` runs the unit, example, conformance, command-line and
+playground tests, plus upstream suites. Set `CHROME` to the Chrome
+executable for browser tests. On a small machine, cap the full run:
+
+```sh
+systemd-run --user --scope -q -p MemoryMax=3G -p MemorySwapMax=0 -- npm test
+```
+
+Run `npm test -- -k skolem` to select by test name or
+`EYEMIND_PROPERTY_SCALE=20 npm test -- -k properties` for more generated
+cases; a `-k` run leaves out the upstream suites, so it answers in seconds.
+`npm test -- w3c` runs only the upstream suites and writes their EARL reports. To mutate every eligible saved proof, run
+`EYEMIND_PROOF_FORGERIES_ALL=1 npm test -- unit -k 'a forged proof of examples'`.
+`node test/browser.mjs` runs the extended browser workflows as well. A
+`-k` filter can select one of those workflows through `npm test`.
+
+Example tests compare saved conclusions and proofs and check each saved
+proof. After an intentional example change, regenerate its files with
+`node tools/update-examples.js [NAME ...]` and review the diff.
+
+### Upstream suites and benchmarks
+
+`npm run sync` refreshes the upstream suites in `.cache/`, the QUDT
+catalog and benchmark inputs, and records their revisions in
+`test/upstream.json`. GitHub Actions keeps the suites of `.cache/` between
+runs, keyed on that file, so a run fetches them again only after a sync
+changes it. A full test run writes `REPORT.md`. Every run
+without `-k`, and `npm test -- w3c`, refreshes the W3C EARL reports.
+CI runs `npm test` on Node.js 22 and 24, and on Node.js 24 it runs every
+command-line case through the `eyemind` command (`EYEMIND_CLI_ALL=1`). `npm run bench` runs the
+RDF reasoning and Jelly codec benchmarks.
+[Upstream test inputs](https://github.com/eyereasoner/eyemind/blob/main/test/UPSTREAM.md) ·
+[Test report](https://github.com/eyereasoner/eyemind/blob/main/REPORT.md) ·
+[Benchmarks](https://github.com/eyereasoner/eyemind/blob/main/bench/README.md)
+
+Each language suite accepts `--command` to test another implementation.
+[Logic Script](https://eyereasoner.github.io/eyemind/conformance/) ·
+[Logical English](https://eyereasoner.github.io/eyemind/le-conformance/) ·
+[Prolog](https://eyereasoner.github.io/eyemind/pl-conformance/)
+
+### Publish a release
+
+From a clean checkout, run `./release patch "Describe the changes"`.
+The script checks out and updates `main`, tests, bumps the version,
+refreshes the release reports, and pushes the release commit and its
+annotated tag. The workflows publish the site, GitHub release and npm
+package; the npm workflow installs the packed package and runs an example
+from it before publishing, since the release script and CI test the commit. Use `node tools/submit-reports.js --dry-run` to inspect the EARL
+submissions before opening the W3C pull requests.
+[EARL reports](https://github.com/eyereasoner/eyemind/blob/main/reports/README.md)
+
+To publish an existing tag, run the **Publish to npm** workflow manually with
+the release tag. Select **Verify the package without publishing** for a
+dry run. [npm publishing workflow](https://github.com/eyereasoner/eyemind/blob/main/.github/workflows/publish-npm.yml)
+

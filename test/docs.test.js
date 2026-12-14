@@ -10,8 +10,7 @@ import { sourceFiles } from '../tools/corpus.js';
 import { ROOT, assert, cli } from './helpers.js';
 
 const document = (path) => readFileSync(join(ROOT, path), 'utf8');
-const commandGuide = 'guides/command-line.md';
-const libraryGuide = 'guides/javascript.md';
+const book = 'BOOK.md';
 
 // The code blocks of one section, by language.
 function blocks(path, heading, language = 'js') {
@@ -38,21 +37,21 @@ export const tests = {
     assert.match(document('_layouts/default.html'), /eyemind · Logic Script with checked proofs/);
   },
 
-  async 'the package entry points give the functions the guide lists'() {
+  async 'the package entry points give the functions the book lists'() {
     const entries = { rdf: ['parseRdf', 'writeRdf'], messages: ['parseRdfMessages', 'RdfMessageReader'],
       formats: ['loadInputs', 'loadMessageReasoner'], cli: ['main'], qudt: ['unitConversion', 'quantityKinds'] };
-    const guide = document(libraryGuide);
+    const guide = document(book);
     for (const [entry, names] of Object.entries(entries)) {
       const module = await import(`eyemind/${entry}`);
       for (const name of names) {
         assert.equal(typeof module[name], 'function', `eyemind/${entry} ${name}`);
-        assert.ok(guide.includes(`\`${name}`), `the library guide lists ${name}`);
+        assert.ok(guide.includes(`\`${name}`), `the book lists ${name}`);
       }
     }
   },
 
-  'the guide and command help list the same options and aliases'() {
-    const guide = document(commandGuide).split('## Command line\n')[1].split('### Resource limits\n')[0];
+  'the book and command help list the same options and aliases'() {
+    const guide = document(book).split('## Command line\n')[1].split('### Resource limits\n')[0];
     const options = guide.split('\n').filter((line) => line.startsWith('| `')).map((line) => line.split('|')[1]).join('\n');
     const flags = (text) => [...new Set(text.match(/--[a-z0-9-]+|(?<![\w-])-[a-z]\b/g))].sort();
     assert.deepEqual(flags(options), flags(cli(['--help']).stdout));
@@ -63,7 +62,7 @@ export const tests = {
       const nav = document(path).match(/<nav\b[^>]*>([\s\S]*?)<\/nav>/)[1];
       const top = nav.replace(/<div>[\s\S]*?<\/div>/g, '');
       assert.deepEqual([...top.matchAll(/<(?:a\b[^>]*|summary)>([^<]+)<\/(?:a|summary)>/g)].map((m) => m[1]),
-        ['Playground', 'Examples', 'Specification', 'Conformance', 'Guides', 'Repository ↗'], path);
+        ['Playground', 'Examples', 'Specification', 'Conformance', 'Book', 'Repository ↗'], path);
       assert.match(top, /href="[^"]*examples\/[^"]*"/, path);
 
       // The language references and suites share the same navigation.
@@ -92,12 +91,12 @@ export const tests = {
     }
   },
 
-  'documents link the guide, the specification and the decks through GitHub Pages'() {
+  'documents link the book, the specification and the decks through GitHub Pages'() {
     for (const path of ['README.md', ...specifications, 'conformance/README.md', 'le-conformance/README.md', 'pl-conformance/README.md', 'examples/README.md']) {
       for (const [, target] of document(path).matchAll(/\]\(([^)#][^)]*)\)/g)) {
-        assert.doesNotMatch(target, /^(?!https?:)(?:.*\/)?(?:(?:LS|LE|PL|JRL)-SPEC|GUIDE)(?:\.md)?(?:#|$)|^(?!https?:).*\bdeck\//,
+        assert.doesNotMatch(target, /^(?!https?:)(?:.*\/)?(?:(?:LS|LE|PL|JRL)-SPEC|GUIDE|BOOK)(?:\.md)?(?:#|$)|^(?!https?:).*\bdeck\//,
           `${path}: ${target} should be a https://eyereasoner.github.io/eyemind/ link`);
-        assert.doesNotMatch(target, /^https:\/\/github\.com\/eyereasoner\/eyemind\/(?:blob|tree)\/main\/(?:(?:(?:LS|LE|PL|JRL)-SPEC|GUIDE)\.md|conformance\/?$)/, `${path}: ${target}`);
+        assert.doesNotMatch(target, /^https:\/\/github\.com\/eyereasoner\/eyemind\/(?:blob|tree)\/main\/(?:(?:(?:LS|LE|PL|JRL)-SPEC|GUIDE|BOOK)\.md|conformance\/?$)/, `${path}: ${target}`);
       }
     }
   },
@@ -113,8 +112,8 @@ export const tests = {
 
   'consecutive lines with inline comments align them in one column'() {
     // Every hand-written file: documents, sources, examples and the playground.
-    const sources = ['README.md', ...specifications, 'AGENTS.md',
-      ...['src', 'bin', 'tools', 'test', 'conformance', 'le-conformance', 'pl-conformance', 'bench', 'assets', 'playground', 'examples', 'examples/deck', 'guides', 'guides/cartoons']
+    const sources = ['README.md', 'BOOK.md', ...specifications, 'AGENTS.md',
+      ...['src', 'bin', 'tools', 'test', 'conformance', 'le-conformance', 'pl-conformance', 'bench', 'assets', 'playground', 'examples', 'examples/deck', 'book/cartoons']
         .flatMap((dir) => readdirSync(join(ROOT, dir)).filter((name) => /\.(m?js|md|html)$/.test(name)).map((name) => `${dir}/${name}`))
         .filter((path) => path !== 'src/qudt-catalog.js')];
     for (const path of sources) {
@@ -210,8 +209,8 @@ ${query.replace('NAME', 'total')} total ${result}.`;
     assert.equal(writeLe(run(loaded.program), loaded), expected);
   },
 
-  'the consumer withdrawal guide changes the expected answer with its new fact'() {
-    const [fact] = blocks('guides/consumer-withdrawal.md', '## Test a change in the scenario', 'text');
+  'the consumer withdrawal chapter changes the expected answer with its new fact'() {
+    const [fact] = blocks(book, '### Test a change in the scenario', 'text');
     const example = document('examples/consumer-withdrawal-en.le');
     const changed = example.replace('scenario web shop is:\n', `scenario web shop is:\n    ${fact}`);
     const loaded = compileLe([[changed, 'consumer-withdrawal-en.le']]);
@@ -220,16 +219,16 @@ ${query.replace('NAME', 'total')} total ${result}.`;
     assert.match(output, /\nthe withdrawal from the coffee machine order is valid\./);
   },
 
-  'the Dutch case of the Logical English guide quotes its rule and checked explanation'() {
+  'the Dutch case of the Logical English chapter quotes its rule and checked explanation'() {
     const demo = 'examples/mobility-dossiers-nl.le';
-    const [rule, explanation] = blocks('guides/logical-english.md', '## A case in Dutch: mobiliteitsdossiers', 'text');
+    const [rule, explanation] = blocks(book, '### A case in Dutch: mobiliteitsdossiers', 'text');
     assert.ok(document(demo).includes(rule));
     const explained = cli(['--explain', demo]);
     assert.equal(explained.code, 0, explained.stderr);
     assert.ok(explained.stdout.includes(explanation));
   },
 
-  'the specification keeps implementation interfaces in the guide'() {
+  'the specification keeps implementation interfaces in the book'() {
     const spec = document('LS-SPEC.md');
     const headings = [...spec.matchAll(/^#{2,3} (.+)$/gm)].map((match) => match[1]);
     assert.ok(headings.includes('13. Conformance'));
@@ -237,7 +236,7 @@ ${query.replace('NAME', 'total')} total ${result}.`;
     assert.ok(!headings.some((heading) => /Command.Line|JSON form|Unused clauses|Conformance test suite/.test(heading)));
     assert.doesNotMatch(spec, /`--[a-z]|halt code \d|50,000|8,388,608|2\^26|srl_execution|urn:eyemind:proof/);
     for (const heading of ['JSON check reports', 'Resource limits', 'Unused clauses']) {
-      assert.ok(document(commandGuide).includes(`### ${heading}\n`), heading);
+      assert.ok(document(book).includes(`### ${heading}\n`), heading);
     }
   },
 
@@ -269,10 +268,11 @@ ${query.replace('NAME', 'total')} total ${result}.`;
     assert.equal(checkReport(result.proofReport), report);
   },
 
-  'the README links the guides for each implementation interface'() {
+  'the README links the book for each implementation interface'() {
     const readme = document('README.md');
-    for (const guide of [commandGuide, libraryGuide, 'guides/development.md']) {
-      assert.ok(readme.includes(`https://eyereasoner.github.io/eyemind/${guide.slice(0, -3)}`), guide);
+    for (const heading of ['Command line', 'JavaScript library', 'Testing and releasing']) {
+      assert.ok(document(book).includes(`\n## ${heading}\n`), heading);
+      assert.ok(readme.includes(`https://eyereasoner.github.io/eyemind/BOOK#${slug(heading)}`), heading);
     }
   },
 
@@ -299,34 +299,34 @@ ${query.replace('NAME', 'total')} total ${result}.`;
     assert.doesNotMatch(prose, /\bSections?\s+\d|\bAppendix [A-Z]\b/);
   },
 
-  'the guide proof and report are the socrates proof and report'() {
-    const [proof, report] = blocks('guides/proofs.md', '## What a proof holds');
+  'the book proof and report are the socrates proof and report'() {
+    const [proof, report] = blocks(book, '### What a proof holds');
     assert.equal(proof, document('examples/proof/socrates.js'));
     assert.equal(report, document('examples/check/socrates.js'));
   },
 
-  'the guide unused clauses are what --unused lists'() {
-    const [source] = blocks('guides/proofs.md', '## Checking the translation');
-    const [listing] = blocks('guides/proofs.md', '## Checking the translation', 'text');
+  'the book unused clauses are what --unused lists'() {
+    const [source] = blocks(book, '### Checking the translation');
+    const [listing] = blocks(book, '### Checking the translation', 'text');
     assert.equal(cli(['--unused'], source).stdout, listing.split('\n').slice(1).join('\n'));
   },
 
-  'the guide derives conjunction templates with local variables'() {
-    const [source] = blocks('guides/logic-script.md', '## Deriving rules');
+  'the book derives conjunction templates with local variables'() {
+    const [source] = blocks(book, '### Rules that make rules');
     const result = run(loadText(source), { proof: true });
     assert.deepEqual(result.answers, ["and(known('demo', 'a'), available('demo', 'a'))"]);
     assert.ok(result.proofReport.valid);
   },
 
-  'the guide inspects a rule and preserves its shared variable'() {
-    const [source] = blocks('guides/logic-script.md', '## Inspecting rules');
+  'the book inspects a rule and preserves its shared variable'() {
+    const [source] = blocks(book, '### Rules that read rules');
     const result = run(loadText(source), { proof: true });
     assert.deepEqual(result.answers, ['test(a(A), c(A))']);
     assert.ok(result.proofReport.valid);
   },
 
-  async 'the guide library example runs with the documented results'() {
-    const [source] = blocks(libraryGuide, '## JavaScript library');
+  async 'the book library example runs with the documented results'() {
+    const [source] = blocks(book, '## JavaScript library');
     const logged = [];
     const saved = console.log;
     console.log = (value) => logged.push(value);
@@ -350,9 +350,9 @@ ${query.replace('NAME', 'total')} total ${result}.`;
     }
   },
 
-  'the published Prolog reference and guide run their first programs'() {
+  'the published Prolog reference and the book run their first programs'() {
     assert.ok(JSON.parse(document('package.json')).files.includes('PL-SPEC.md'));
-    for (const [file, section] of [['guides/prolog.md', '## Requests and answers'], ['PL-SPEC.md', '## Appendix A. Example']]) {
+    for (const [file, section] of [[book, '### Requests and answers'], ['PL-SPEC.md', '## Appendix A. Example']]) {
       const [source] = blocks(file, section, 'prolog');
       const [expected] = blocks(file, section, 'text');
       const loaded = compilePl([[source, 'socrates.pl']]);
@@ -362,9 +362,9 @@ ${query.replace('NAME', 'total')} total ${result}.`;
     }
   },
 
-  'the published JSON-LD Rules guide derives and checks the Socrates conclusion'() {
+  'the JSON-LD Rules chapter derives and checks the Socrates conclusion'() {
     assert.ok(JSON.parse(document('package.json')).files.includes('JRL-SPEC.md'));
-    const [data, source, expected] = blocks('guides/jsonld-rules.md', '## The facts and the rule', 'json');
+    const [data, source, expected] = blocks(book, '### The facts and the rule', 'json');
     const loaded = loadInputs([[source, 'socrates.jrl'], [data, 'socrates.jsonld']]);
     const result = run(loaded.program, { proof: true });
     assert.deepEqual(JSON.parse(writeConclusions(loaded, result, { format: 'json-ld' })), JSON.parse(expected));

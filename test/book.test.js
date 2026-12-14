@@ -1,0 +1,110 @@
+// The book: each scene script draws cartoons the book shows, with alt text
+// that is their SVG title and a visible caption; every chapter ends with its
+// historical background; and every link to an example, a deck, the
+// playground or a document of the site resolves, so the book notices when
+// what it names goes.
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { assert } from './helpers.js';
+
+const ROOT = fileURLToPath(new URL('../', import.meta.url));
+const SITE = 'https://eyereasoner.github.io/eyemind/';
+const read = (path) => readFileSync(join(ROOT, path), 'utf8');
+const book = () => read('BOOK.md');
+
+// The anchor GitHub and the site's kramdown give a heading.
+const slug = (title) => title.trim().toLowerCase().replace(/[^\p{L}\p{N}_\- ]/gu, '').replace(/ /g, '-');
+const anchors = (path) => new Set([...read(path).replace(/^```[\s\S]*?^```/gm, '').matchAll(/^#{1,6} (.+)$/gm)].map(([, title]) => slug(title)));
+
+// The file of the repository a page of the site is rendered from.
+function sitePage(path) {
+  if (path === '') return 'README.md';
+  if (path.endsWith('/')) return [`${path}README.md`, `${path}index.html`].find((file) => existsSync(join(ROOT, file))) ?? `${path}README.md`;
+  return [`${path}.md`, `${path}.html`, path].find((file) => existsSync(join(ROOT, file))) ?? `${path}.md`;
+}
+
+export const tests = {
+  'the book shows every cartoon of its scene scripts, with alt text and a visible caption'() {
+    const text = book();
+    const images = [...text.matchAll(/!\[([^\]]+)\]\(([^)]+\.svg)\)/g)];
+    assert.ok(images.length > 0);
+    for (const [markup, alt, src] of images) {
+      assert.match(src, /^assets\/book\/[a-z0-9-]+\/[a-z0-9-]+\.svg$/, src);
+      assert.ok(existsSync(join(ROOT, src)), src);
+      assert.equal(/<title>([^<]*)<\/title>/.exec(read(src))?.[1], alt, src);
+      const below = text.slice(text.indexOf(markup) + markup.length);
+      assert.match(below, /^\n\n<p aria-hidden="true"><em>[^\n]+<\/em><\/p>\n/, `caption for ${src}`);
+    }
+    // Every frame is shown, and drawn by the scene script of its directory.
+    const shown = new Set(images.map(([, , src]) => src));
+    const scripts = readdirSync(join(ROOT, 'book', 'cartoons')).map((name) => name.replace(/\.js$/, '')).sort();
+    assert.deepEqual(readdirSync(join(ROOT, 'assets', 'book')).sort(), scripts);
+    for (const topic of scripts) {
+      const script = read(`book/cartoons/${topic}.js`);
+      assert.ok(script.includes(`assets/book/${topic}/`), `book/cartoons/${topic}.js writes assets/book/${topic}/`);
+      for (const file of readdirSync(join(ROOT, 'assets', 'book', topic))) {
+        assert.ok(shown.has(`assets/book/${topic}/${file}`), `BOOK.md does not show assets/book/${topic}/${file}`);
+      }
+    }
+    assert.ok(!existsSync(join(ROOT, 'guides')) && !existsSync(join(ROOT, 'assets', 'guides')), 'the book replaces the guides');
+  },
+
+  'every chapter ends with its historical background and the contents list the chapters'() {
+    const text = book();
+    const chapters = text.split(/^(?=## \d+\. )/m).slice(1).map((chapter) => chapter.split(/^# /m)[0]);
+    assert.ok(chapters.length > 0);
+    for (const chapter of chapters) {
+      const title = /^## (.+)$/m.exec(chapter)[1];
+      const sections = [...chapter.matchAll(/^### (.+)$/gm)].map(([, heading]) => heading);
+      assert.equal(sections.at(-1), 'Historical background', `${title} ends with its historical background`);
+      assert.match(chapter.split('### Historical background\n')[1], /\]\(https:\/\//, `${title}: the background cites its sources`);
+    }
+    const contents = text.split('## Contents\n')[1].split(/\n# /)[0];
+    const listed = [...contents.matchAll(/^ *- \[(.+)\]\(#([^)]+)\)$/gm)];
+    const headings = [...text.matchAll(/^#{1,2} (Part .+|\d+\. .+)$/gm)].map(([, title]) => title);
+    assert.deepEqual(listed.map(([, title]) => title).filter((title) => /^(Part |\d+\. )/.test(title)), headings);
+    for (const [, title, anchor] of listed) assert.equal(anchor, slug(title), title);
+  },
+
+  'every link of the book to the site, an example or itself resolves'() {
+    const examples = new Set(JSON.parse(read('examples/manifest.json')).map(({ name }) => name));
+    const text = book().replace(/^```[\s\S]*?^```/gm, '');
+    for (const [, target] of text.matchAll(/\]\(([^)\s]+)\)/g)) {
+      if (target.endsWith('.svg')) continue;
+      const where = `BOOK.md: ${target}`;
+      let file, fragment;
+      if (target.startsWith(SITE)) {
+        const [path, hash = ''] = target.slice(SITE.length).split('#');
+        const page = path.split('?')[0];
+        if (page === 'playground/' && hash.startsWith('example=')) {
+          assert.ok(examples.has(hash.slice('example='.length)), `${where}: no such example`);
+          continue;
+        }
+        [file, fragment] = [sitePage(page), hash];
+      } else if (target.startsWith('https://github.com/eyereasoner/eyemind/blob/main/')) {
+        [file, fragment] = target.slice('https://github.com/eyereasoner/eyemind/blob/main/'.length).split('#');
+      } else if (target.startsWith('#')) {
+        [file, fragment] = ['BOOK.md', target.slice(1)];
+      } else {
+        assert.match(target, /^https:\/\//, `${where}: link examples, decks and documents through ${SITE}`);
+        continue;
+      }
+      assert.ok(existsSync(join(ROOT, file)), `${where}: ${file} does not exist`);
+      if (fragment && file.endsWith('.md')) assert.ok(anchors(file).has(fragment), `${where}: #${fragment} names no heading of ${file}`);
+      if (file.startsWith('examples/deck/')) assert.ok(examples.has(file.slice('examples/deck/'.length, -3)), `${where}: no such example`);
+    }
+  },
+
+  'links to the book from other documents name its headings'() {
+    const documents = ['README.md', 'LS-SPEC.md', 'LE-SPEC.md', 'PL-SPEC.md', 'JRL-SPEC.md', 'conformance/README.md',
+      ...readdirSync(join(ROOT, 'examples', 'deck')).map((name) => `examples/deck/${name}`)];
+    const headings = anchors('BOOK.md');
+    for (const path of documents) {
+      for (const [, hash] of read(path).matchAll(/\]\(https:\/\/eyereasoner\.github\.io\/eyemind\/BOOK(?:#([^)]+))?\)/g)) {
+        if (hash) assert.ok(headings.has(hash), `${path}: #${hash} names no heading of BOOK.md`);
+      }
+      assert.doesNotMatch(read(path), /eyemind\/guides\b/, `${path} links the guides`);
+    }
+  },
+};

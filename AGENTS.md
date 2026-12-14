@@ -122,7 +122,7 @@ goals, and keep error messages specific and user-facing text direct.
   `playground/conformance.html` and `conformance/worker.js` run the shared suite in a browser.
 - `_config.yml`, `_layouts/default.html`, `assets/docs.css`: GitHub Pages
   renders the Markdown documents with one masthead (Playground,
-  Examples, Specification, Conformance, Guides, Repository; the logo links home), the same nav the playground shows.
+  Examples, Specification, Conformance, Book, Repository; the logo links home), the same nav the playground shows.
   Specification and Conformance are menus for the language references and suites,
   styled by `assets/nav.css` and closed and kept on screen by `assets/nav.js`.
 - `examples/`: runnable examples, listed in `examples/manifest.json` with
@@ -167,7 +167,7 @@ goals, and keep error messages specific and user-facing text direct.
   `NAME-shacl-in.ttl` and `NAME-shacl-out.ttl` are given with `--shacl-in`
   and `--shacl-out`, also in the playground.
 - `conformance/`: black-box language and proof cases from LS-SPEC.md, plus
-  implementation interface checks tagged with their headings in the command-line guide.
+  implementation interface checks tagged `README.` with the headings of the book's command-line reference.
   Every suite has one case file per chapter of its specification, numbered as the
   chapter (`11-proof-checking.js`), holding each case in the chapter of its first
   `spec` tag (`LS-SPEC.11.3`); `99-command-line.js` holds the interface checks.
@@ -236,17 +236,22 @@ goals, and keep error messages specific and user-facing text direct.
   creating or refreshing it needs Git and network access. Never vendor the
   upstream suites into Git.
 - `README.md` (a quick start and links to the playground, examples,
-  language references and guides), served by Pages as the site root;
-  the rest of the guidance lives in `guides/`;
+  language references and the book), served by Pages as the site root;
+  the rest of the guidance lives in `BOOK.md`;
   `LS-SPEC.md` (RFC-style specification: terms, programs, arithmetic,
   reasoning, canonical text, proof documents and proof checking).
-- `guides/`: illustrated guides, one per topic, that describe eyemind as it is
-  now, listed in `guides/README.md` with the date of their last update, the
-  most recent first; it says how to write or update one. A guide's scene script
-  in `guides/cartoons/` draws its cartoons into `assets/guides/TOPIC/` with
-  `tools/cartoon.js` and its characters. When a change makes a
-  guide wrong, update it with the change, with its date. `test/guides.test.js`
-  checks the index, the images and every link to an example, deck or document.
+- `BOOK.md`: *The Art of eyemind*, an illustrated book for a wide audience
+  that describes eyemind as it is now: Parts I–IV are short chapters, each
+  ending with a `### Historical background` with checked sources, and Part V is
+  the reference (command line, library, RDF formats and profiles,
+  troubleshooting, testing and releasing). Keep it concise and a pleasure to
+  read. A scene script in `book/cartoons/` draws cartoons into
+  `assets/book/TOPIC/` with `tools/cartoon.js` and its characters, Mind,
+  Checker and Quill; use the SVG title as alt text and as a visible caption
+  below the image. When a change makes the book wrong, update it with the
+  change, with the date in its second line. `test/book.test.js` checks the
+  cartoons, captions, chapter endings, contents and every link to an example,
+  deck or document.
 - `release`, `.github/workflows/`, `.zenodo.json`: releases, CI, Pages,
   GitHub releases, npm publishing and Zenodo archiving.
 - `reports/`: RDF, SPARQL RL, SHACL 1.2 and SPARQL query EARL reports, refreshed
@@ -297,7 +302,7 @@ very large proofs; redirect them to a file and inspect focused parts.
 
 - Read the relevant section of `LS-SPEC.md` before changing language behavior,
   and Sections 10–12 before changing proofs. Keep the implementation, LS-SPEC,
-  README, guides, examples, conformance cases and tests consistent.
+  README, the book, examples, conformance cases and tests consistent.
 - Operators never build terms: `add(X, 1)`, `gt(X, 1)`, and an array for a
   conjunction. A term used with an operator must raise an error that says
   what to write instead.
@@ -320,7 +325,7 @@ very large proofs; redirect them to a file and inspect focused parts.
   `## Wat we eyemind vertellen`, `## Wat eyemind besluit`,
   `## Wat het bewijs vaststelt` and `## Probeer het`.
 - Give each cartoon a visible caption directly below the image in the
-  guide's or deck's language. When it repeats the alt text, mark the caption
+  book's or deck's language. When it repeats the alt text, mark the caption
   with `aria-hidden="true"` so screen readers read it once.
 - Every deck has a `## Historical background` section after the deck's
   question (`## Historische achtergrond` in a Dutch deck). Tell the documented
@@ -334,13 +339,13 @@ very large proofs; redirect them to a file and inspect focused parts.
   artifact should change unless intended.
 - Expected conformance outputs come from the specification, not from running
   eyemind. When a language or proof case and eyemind disagree, LS-SPEC.md decides
-  which is wrong. Interface compatibility cases cite the command-line guide.
+  which is wrong. Interface compatibility cases cite the book's command-line reference.
 
 ## Other formats
 
 RDF data, N3, SPARQL 1.2 RL, SPARQL 1.2 queries, JSON-LD Rules, Logical English in its ten languages
 and Prolog are inputs of the command line, compiled to ordinary LS programs.
-They are implementation extensions described in the guides,
+They are implementation extensions described in the book,
 outside the language and proof specification. For Logical English, the upstream
 implementations decide what is correct, and their examples that state
 `expects answers` show it: every `npm test` scores the cached Logical English 2
@@ -451,7 +456,7 @@ the branch and tag atomically. A push to `main` runs CI and deploys GitHub
 Pages; a `v*` tag creates the GitHub release (which Zenodo archives) and
 publishes the npm package `eyemind` through
 `.github/workflows/publish-npm.yml`, only through npm trusted publishing. See
-`guides/development.md` for existing-tag dispatch.
+the book's Testing and releasing section for existing-tag dispatch.
 
 After the bump and version sync, the script runs `npm test -- w3c`, which
 reruns all complete W3C suites, so the committed reports identify the

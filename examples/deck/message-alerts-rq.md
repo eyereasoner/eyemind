@@ -29,7 +29,7 @@ triple term. The `CONSTRUCT` query matches two triple terms of the same
 payload, so the sensor and the temperature come from one message. A `FILTER`
 keeps temperatures above 25.
 [Notation3 version](https://eyereasoner.github.io/eyemind/examples/deck/message-alerts-n3) ·
-[RDF Messages and streaming](https://eyereasoner.github.io/eyemind/guides/rdf-messages)
+[Messages that keep coming](https://eyereasoner.github.io/eyemind/BOOK#12-messages-that-keep-coming)
 
 ## What eyemind concludes
 

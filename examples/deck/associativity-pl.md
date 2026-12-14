@@ -67,4 +67,4 @@ node bin/eyemind.js --check-proof examples/proof/associativity-pl.js examples/as
 Remove `row(cyclic, b, [b, e, a]).` and rerun the example. There is now
 no associative table in the answers. `associative/1` requires all the
 products to be defined before it uses absence of counterexamples.
-[From words to checked answers](https://eyereasoner.github.io/eyemind/guides/reading-logic-programs#ask-for-a-counterexample)
+[Prolog, with sets](https://eyereasoner.github.io/eyemind/BOOK#6-prolog-with-sets)

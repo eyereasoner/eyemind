@@ -30,7 +30,7 @@ matches two triple terms of the same payload with standard SPARQL 1.2 RL
 patterns, so the sensor and the temperature come from one message, and a
 `FILTER` keeps temperatures above 25.
 [Notation3 version](https://eyereasoner.github.io/eyemind/examples/deck/message-alerts-n3) ·
-[RDF Messages and streaming](https://eyereasoner.github.io/eyemind/guides/rdf-messages)
+[Messages that keep coming](https://eyereasoner.github.io/eyemind/BOOK#12-messages-that-keep-coming)
 
 ## What eyemind concludes
 

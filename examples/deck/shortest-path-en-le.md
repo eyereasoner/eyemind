@@ -69,4 +69,4 @@ node bin/eyemind.js --explain examples/shortest-path-en.le
 Change the direct road's time from 15 to 5: it becomes the sole best route.
 Change both limits of 4 roads to 1: the direct fifteen-minute route is the only
 candidate.
-[From river crossings to shortest routes](https://eyereasoner.github.io/eyemind/guides/river-crossing#give-each-step-a-price)
+[Give each step a price](https://eyereasoner.github.io/eyemind/BOOK#give-each-step-a-price)

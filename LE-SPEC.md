@@ -1451,8 +1451,8 @@ vragen. eyemind leest `.le`-bestanden die beginnen met
 beschrijft de Nederlandse schrijfwijzen die eyemind ondersteunt. De
 betekenis van een gecompileerd programma ligt vast in de specificatie van
 Logic Script. Deze bijlage is informatief: waar ze afwijkt van de
-Engelstalige secties, gelden die secties. De Engelstalige gids
-[Logical English in ten languages](https://eyereasoner.github.io/eyemind/guides/logical-english)
+Engelstalige secties, gelden die secties. Het Engelstalige boek
+[The Art of eyemind](https://eyereasoner.github.io/eyemind/BOOK#4-logical-english)
 volgt ook een Nederlands voorbeeld, de mobiliteitsdossiers.
 
 ### A.1 Een eerste document
