@@ -24,35 +24,42 @@
       <path class="ln" d="M40 112 L36 132 M80 112 L84 132 M28 132 L44 132 M76 132 L92 132"/>
       <path class="ln" d="M60 12 L60 2"/><circle class="hif" cx="60" cy="2" r="4"/>
     </symbol>
-    <symbol id="checker" viewBox="0 0 120 140">
-      <rect fill="#f3d697" stroke="#1d2a44" stroke-width="3" stroke-linejoin="round" x="28" y="30" width="64" height="82" rx="6"/>
-      <path class="ln thin" d="M38 48 L82 48 M38 60 L82 60 M38 72 L70 72"/>
-      <path class="ln" d="M44 112 L40 132 M76 112 L80 132 M32 132 L48 132 M72 132 L88 132"/>
-      <circle class="inkf" cx="48" cy="88" r="4"/><circle class="inkf" cx="72" cy="88" r="4"/>
-      <path class="ln thin" d="M50 102 L70 102"/>
-      <path class="ln" d="M44 80 L54 78 M66 78 L76 80"/>
-    </symbol>
   </defs>
 <rect x="-10" y="-10" width="660" height="280" rx="6" fill="#ffffff" stroke="#1d2a44" stroke-width="2.5"/>
-        <title>Mind juggles seven balls labelled RDF/XML, JSON-LD, Jelly, SPARQL, SPARQL Update, SHACL and CDTs, while Checker watches and a bubble says: not one dropped.</title>
+        <title>Mind juggles eight balls labelled with the languages eyemind reads, LS, LE, Prolog, N3, SRL, JRL, SPARQL and SHACL, and says: every one gets a checked proof. Below, cards name the RDF syntaxes eyemind reads and writes: Turtle, TriG, N-Triples, N-Quads, RDF/XML, JSON-LD and Jelly.</title>
         <path class="ln thin" d="M20 230 L620 230" stroke-dasharray="2 9"/>
         <use href="#mind" x="250" y="70" width="140" height="163"/>
-        <circle cx="140" cy="150" r="36" fill="#c7dbff" stroke="#1d2a44" stroke-width="3"/>
-        <text class="hand" font-size="13" text-anchor="middle"><tspan x="140" y="155">RDF/XML</tspan></text>
-        <circle cx="168" cy="84" r="36" fill="#f7c5a9" stroke="#1d2a44" stroke-width="3"/>
-        <text class="hand" font-size="13" text-anchor="middle"><tspan x="168" y="89">JSON-LD</tspan></text>
-        <circle cx="240" cy="40" r="36" fill="#ffd43b" stroke="#1d2a44" stroke-width="3"/>
-        <text class="hand" font-size="16" text-anchor="middle"><tspan x="240" y="45">Jelly</tspan></text>
-        <circle cx="330" cy="26" r="36" fill="#b8e3c9" stroke="#1d2a44" stroke-width="3"/>
-        <text class="hand" font-size="13" text-anchor="middle"><tspan x="330" y="31">SPARQL</tspan></text>
-        <circle cx="420" cy="42" r="36" fill="#f3d697" stroke="#1d2a44" stroke-width="3"/>
-        <text class="hand" font-size="13" text-anchor="middle"><tspan x="420" y="39.5">SPARQL</tspan> <tspan x="420" y="54.5">Update</tspan></text>
-        <circle cx="492" cy="86" r="36" fill="#c7dbff" stroke="#1d2a44" stroke-width="3"/>
-        <text class="hand" font-size="16" text-anchor="middle"><tspan x="492" y="91">SHACL</tspan></text>
-        <circle cx="510" cy="152" r="36" fill="#f7c5a9" stroke="#1d2a44" stroke-width="3"/>
-        <text class="hand" font-size="16" text-anchor="middle"><tspan x="510" y="157">CDTs</tspan></text>
-        <path class="ln thin" d="M196 180 Q214 200 236 196 M444 196 Q466 200 486 182"/>
-        <use href="#checker" x="550" y="110" width="98" height="114.1"/>
-        <path class="paperf" d="M32 204 L114 204 L120 186 L130 204 L198 204 Q210 204 210 216 L210 232 Q210 244 198 244 L32 244 Q20 244 20 232 L20 216 Q20 204 32 204 Z"/>
-        <text class="hand" x="115" y="230" font-size="18" text-anchor="middle">Not one dropped.</text>
+        <circle cx="44" cy="148" r="28" fill="#c7dbff" stroke="#1d2a44" stroke-width="3"/>
+        <text class="hand" font-size="15" text-anchor="middle"><tspan x="44" y="153">LS</tspan></text>
+        <circle cx="83" cy="104" r="28" fill="#f7c5a9" stroke="#1d2a44" stroke-width="3"/>
+        <text class="hand" font-size="15" text-anchor="middle"><tspan x="83" y="109">LE</tspan></text>
+        <circle cx="140" cy="74" r="28" fill="#ffd43b" stroke="#1d2a44" stroke-width="3"/>
+        <text class="hand" font-size="11" text-anchor="middle"><tspan x="140" y="79">Prolog</tspan></text>
+        <circle cx="215" cy="54" r="28" fill="#b8e3c9" stroke="#1d2a44" stroke-width="3"/>
+        <text class="hand" font-size="15" text-anchor="middle"><tspan x="215" y="59">N3</tspan></text>
+        <circle cx="425" cy="54" r="28" fill="#f3d697" stroke="#1d2a44" stroke-width="3"/>
+        <text class="hand" font-size="15" text-anchor="middle"><tspan x="425" y="59">SRL</tspan></text>
+        <circle cx="500" cy="74" r="28" fill="#c7dbff" stroke="#1d2a44" stroke-width="3"/>
+        <text class="hand" font-size="15" text-anchor="middle"><tspan x="500" y="79">JRL</tspan></text>
+        <circle cx="557" cy="104" r="28" fill="#f7c5a9" stroke="#1d2a44" stroke-width="3"/>
+        <text class="hand" font-size="11" text-anchor="middle"><tspan x="557" y="109">SPARQL</tspan></text>
+        <circle cx="596" cy="148" r="28" fill="#b8e3c9" stroke="#1d2a44" stroke-width="3"/>
+        <text class="hand" font-size="13" text-anchor="middle"><tspan x="596" y="153">SHACL</tspan></text>
+        <rect class="paperf" x="22" y="240" width="82" height="24" rx="5"/>
+        <text class="hand" x="63" y="257" font-size="14" text-anchor="middle">Turtle</text>
+        <rect class="paperf" x="110" y="240" width="82" height="24" rx="5"/>
+        <text class="hand" x="151" y="257" font-size="14" text-anchor="middle">TriG</text>
+        <rect class="paperf" x="198" y="240" width="82" height="24" rx="5"/>
+        <text class="hand" x="239" y="257" font-size="14" text-anchor="middle">N-Triples</text>
+        <rect class="paperf" x="286" y="240" width="82" height="24" rx="5"/>
+        <text class="hand" x="327" y="257" font-size="14" text-anchor="middle">N-Quads</text>
+        <rect class="paperf" x="374" y="240" width="82" height="24" rx="5"/>
+        <text class="hand" x="415" y="257" font-size="14" text-anchor="middle">RDF/XML</text>
+        <rect class="paperf" x="462" y="240" width="82" height="24" rx="5"/>
+        <text class="hand" x="503" y="257" font-size="14" text-anchor="middle">JSON-LD</text>
+        <rect class="paperf" x="550" y="240" width="82" height="24" rx="5"/>
+        <text class="hand" x="591" y="257" font-size="14" text-anchor="middle">Jelly</text>
+        <path class="paperf" d="M266 4 L374 4 Q386 4 386 16 L386 40 Q386 52 374 52 L330 52 L320 70 L314 52 L266 52 Q254 52 254 40 L254 16 Q254 4 266 4 Z"/>
+        <text class="hand" x="320" y="24" font-size="14" text-anchor="middle">Every one gets</text>
+        <text class="hand" x="320" y="42" font-size="14" text-anchor="middle">a checked proof.</text>
       </svg>
