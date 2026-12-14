@@ -5,6 +5,8 @@ recently updated guides come first.*
 
 ## Guides
 
+- [Testing and releasing eyemind](development.md) · updated 14 December 2026 ·
+  run the tests and benchmarks, refresh the upstream data and publish a release.
 - [Running eyemind from the command line](command-line.md) · updated 14 December 2026 ·
   input and output options, Logical English rule review, exit codes, JSON reports and resource limits.
 - [Notation3 rules](notation3.md) · updated 13 December 2026 ·
@@ -29,8 +31,6 @@ recently updated guides come first.*
 - [Logical English in ten languages](logical-english.md) · updated 11 December 2026 ·
   one `.le` extension for ten languages, checked explanations, and quantity
   models with units, equations and scenario checks.
-- [Testing and releasing eyemind](development.md) · updated 10 December 2026 ·
-  run the tests and benchmarks, refresh the upstream data and publish a release.
 - [Standards and formats](standards.md) · updated 9 December 2026 ·
   RDF in every syntax, JSON-LD Rules, SPARQL, SHACL, the profiles and canonical RDF.
 - [Using eyemind from JavaScript](javascript.md) · updated 9 December 2026 ·

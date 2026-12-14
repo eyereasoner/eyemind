@@ -16,7 +16,7 @@ const quads = (text) => parseRdf(text, { format: 'turtle' }).quads;
 const values = (data, predicate) => data.filter((q) => q[1].args[0] === predicate).map((q) => q[2]);
 
 // Check the reports this invocation wrote against the complete manifests.
-// The runner calls this after the W3C sweep, including on filtered runs.
+// The runner calls this after the W3C sweep, also of a section run or w3c alone.
 export function checkCompleteEarlReports(directory) {
   for (const [name, cases] of [
     ['w3c-rdf-earl.ttl', RDF_MANIFESTS.flatMap(manifestCases)],

@@ -8,7 +8,7 @@
 
 ## Command line
 
-Install with `npm install --global eyemind` on Node.js 18 or later.
+Install with `npm install --global eyemind` on Node.js 22 or later.
 From a checkout, use `node bin/eyemind.js` in place of `eyemind`.
 
 ```text

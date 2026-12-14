@@ -52,9 +52,9 @@ VERSION="v$(npm version "$RELEASE_TYPE" --no-git-tag-version | sed 's/^v//')"
 node tools/version.js
 node tools/version.js --check
 
-# Refresh and verify the EARL reports with the version being released. The
-# filtered test run still scores every case in the four W3C EARL reports.
-test_release -- unit -k earl
+# Refresh and verify the EARL reports with the version being released: the
+# w3c run scores only the upstream suites, every case of the four reports.
+test_release -- w3c
 
 git add -A
 git commit -m "$MESSAGE"

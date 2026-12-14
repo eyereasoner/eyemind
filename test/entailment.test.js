@@ -51,4 +51,17 @@ export const tests = {
     const clique = Array.from({ length: 8 }, (_, i) => Array.from({ length: 8 }, (_, j) => (i === j ? '' : `_:n${i} :p _:n${j} .`)).join(' ')).join('\n');
     assert.throws(() => canonicalize(graph(clique)), /work limit/);
   },
+
+  'RDFC-1.0 tries each distinct permutation once when a blank graph name relates every quad'() {
+    // Each node relates the graph name once per quad, ten times; trying all
+    // 10! orders of those identical names took more than a minute.
+    const ring = (prefix) => parseRdf(`PREFIX : <http://e/>\n_:${prefix}g { ${Array.from({ length: 4 }, (_, i) =>
+      `_:${prefix}${i} :next _:${prefix}${(i + 1) % 4} ; ${Array.from({ length: 8 }, (_, j) => `:v${j} "x"`).join(' ; ')} .`).join('\n')} }`,
+    { format: 'trig', scope: prefix }).quads;
+    const started = performance.now();
+    const a = canonicalize(ring('a'));
+    assert.ok(performance.now() - started < 5000, 'canonicalizing the ring took more than five seconds');
+    assert.equal(a.nquads, canonicalize(ring('b')).nquads);
+    assert.deepEqual([...a.issued.values()].sort(), ['c14n0', 'c14n1', 'c14n2', 'c14n3', 'c14n4']);
+  },
 };

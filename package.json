@@ -37,7 +37,7 @@
     "bench": "node bench/run.js"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=22"
   },
   "keywords": [
     "reasoner",

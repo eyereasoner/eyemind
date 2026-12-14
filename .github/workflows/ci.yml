@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        node: [18, 22, 24]
+        node: [22, 24]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v5
@@ -37,9 +37,10 @@ jobs:
             .cache/jelly
             .cache/sparql-cdts
           key: upstream-${{ hashFiles('test/upstream.json') }}
-      # Unit tests, the example corpus, the conformance suite in process and
-      # all its cases through the command, and the playground in the runner's
-      # Chrome (skipped on a Node.js without WebSocket).
+      # Unit tests, the example corpus, the conformance suite in process, the
+      # playground in the runner's Chrome and the upstream suites. Every case
+      # also runs through the command once, on Node.js 24; Node.js 22 runs the
+      # default selection, since the cases have already run in process.
       - run: npm test
         env:
-          EYEMIND_CLI_ALL: '1'
+          EYEMIND_CLI_ALL: ${{ matrix.node == 24 && '1' || '0' }}

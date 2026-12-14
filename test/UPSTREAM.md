@@ -69,8 +69,8 @@ families reachable from `tests/manifest.ttl`; the separate `sparql-rl` tree
 stays in its existing cache.
 
 `node tools/shacltests.js [--json] [--strict] [SUITE_DIRECTORY]` scores
-every entry of the SHACL root manifest and writes `reports/w3c-shacl-earl.ttl`. Every `npm test`,
-including a filtered run, scores it too. Complete validation reports are
+every entry of the SHACL root manifest and writes `reports/w3c-shacl-earl.ttl`. Every `npm test`
+without `-k` scores it too, and so does `npm test -- w3c`. Complete validation reports are
 compared according to the upstream full-compliance procedure, retaining
 required messages, input blank-node identities and result multiplicity while
 normalizing path structure and generated result IDs. An inference case
@@ -109,7 +109,7 @@ SERVICE queries through eyemind's SPARQL JSON results. Unsupported cases
 are counted as coverage, and incorrect results fail the run. They have no
 EARL report.
 
-Every `npm test`, including a filtered run, also scores the Logical English 2
+Every `npm test` without `-k`, and `npm test -- w3c`, also scores the Logical English 2
 examples that state the answers their queries must give, with `expects
 answers`. Each such file is a case, run through `.le` input as LE-SPEC.md
 describes: it passes when every expected answer set it compares matches.

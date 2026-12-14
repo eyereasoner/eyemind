@@ -30,7 +30,7 @@ function simulatedRelease(failEarl = false) {
     for (const [name, body] of Object.entries({
       git: 'exit 0\n',
       npm: 'if [ "$1" = version ]; then printf "v9.9.9\\n"; fi\n' +
-        'if [ "$*" = "test -- unit -k earl" ] && [ "$RELEASE_TEST_FAIL_EARL" = 1 ]; then exit 23; fi\n',
+        'if [ "$*" = "test -- w3c" ] && [ "$RELEASE_TEST_FAIL_EARL" = 1 ]; then exit 23; fi\n',
       node: 'exit 0\n',
       'systemd-run': 'exit 1\n',
     })) {
@@ -78,7 +78,7 @@ export const tests = {
     const full = calls.indexOf('npm test');
     const bump = calls.indexOf('npm version patch --no-git-tag-version');
     const synced = calls.indexOf('node tools/version.js --check');
-    const earl = calls.indexOf('npm test -- unit -k earl');
+    const earl = calls.indexOf('npm test -- w3c');
     const commit = calls.findIndex((line) => line.startsWith('git commit '));
     const push = calls.indexOf('git push --atomic origin main v9.9.9');
     assert.ok(full >= 0 && bump > full && synced > bump && earl > synced && commit > earl && push > commit);
@@ -86,7 +86,7 @@ export const tests = {
   'a failed release EARL check prevents the release commit, tag and push'() {
     const result = simulatedRelease(true);
     assert.equal(result.status, 23, result.stderr);
-    assert.ok(result.calls.includes('npm test -- unit -k earl'));
+    assert.ok(result.calls.includes('npm test -- w3c'));
     assert.ok(!result.calls.some((line) => /^git (commit|tag|push) /.test(line)));
   },
 };

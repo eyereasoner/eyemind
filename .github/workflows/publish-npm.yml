@@ -51,21 +51,27 @@ jobs:
           '
           node tools/version.js --check
 
-      # The upstream test suites, kept between runs so that a run needs no
-      # network: the key changes when npm run sync records new revisions.
-      - uses: actions/cache@v4
-        with:
-          path: |
-            .cache/w3c
-            .cache/notation3tests
-            .cache/mobibench
-            .cache/logical-english
-            .cache/jelly
-            .cache/sparql-cdts
-          key: upstream-${{ hashFiles('test/upstream.json') }}
-
-      - name: Test
-        run: npm test
+      # The release script ran npm test on this commit before tagging it, and
+      # CI tests it on every supported Node.js. What publishing adds is the
+      # package itself: install the packed tarball in an empty project, run
+      # an example from it, check its proof and import the library.
+      - name: Test the packed package
+        run: |
+          workspace="$PWD"
+          directory="$(mktemp -d)"
+          npm pack --silent --pack-destination "$directory"
+          cd "$directory"
+          npm init -y > /dev/null
+          npm install --no-audit --no-fund ./eyemind-*.tgz
+          npx eyemind "$workspace/examples/socrates.js" | diff - "$workspace/examples/output/socrates.js"
+          npx eyemind --proof "$workspace/examples/socrates.js" > proof.js
+          npx eyemind --check-proof proof.js "$workspace/examples/socrates.js"
+          node --input-type=module -e "
+            import { VERSION } from 'eyemind';
+            import { readFileSync } from 'node:fs';
+            const { version } = JSON.parse(readFileSync('$workspace/package.json', 'utf8'));
+            if (VERSION !== version) throw new Error('the packed library reports ' + VERSION + ', not ' + version);
+          "
 
       - name: Verify packaged files
         run: npm publish --dry-run

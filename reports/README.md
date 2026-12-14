@@ -18,8 +18,9 @@ Every `npm test` invocation runs the cached W3C suites and writes:
 The [EARL](https://www.w3.org/TR/EARL10-Schema/) assertions use the original
 manifest test identifiers and record the actual result, its diagnostic,
 automatic test mode and the run date. Negative syntax
-cases pass when the input is rejected. Filtered runs refresh complete
-reports too; they do not reuse results from an earlier run.
+cases pass when the input is rejected. Every `npm test` without `-k`, and
+`npm test -- w3c`, refreshes complete reports; a run never reuses results
+from an earlier one. A `-k` run leaves the reports alone.
 
 Each report can be submitted to an implementation report as it is. The
 document names its topic and maker and when it was issued. The tested

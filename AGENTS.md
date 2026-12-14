@@ -250,7 +250,7 @@ goals, and keep error messages specific and user-facing text direct.
 - `release`, `.github/workflows/`, `.zenodo.json`: releases, CI, Pages,
   GitHub releases, npm publishing and Zenodo archiving.
 - `reports/`: RDF, SPARQL RL, SHACL 1.2 and SPARQL query EARL reports, refreshed
-  from complete cached W3C runs on every `npm test`, including filtered runs. RDF,
+  from complete cached W3C runs on every `npm test` without `-k`, and by `npm test -- w3c`. RDF,
   SRL and SPARQL query failures fail the run; SHACL missing support is scored
   coverage, with unsupported processors untested and incorrect reports failed,
   and a SPARQL query using what eyemind does not support yet is untested.
@@ -268,8 +268,9 @@ node bin/eyemind.js --check-proof /tmp/proof.js examples/socrates.js
 node bin/eyemind.js --unused examples/graphs.js
 node bin/eyemind.js --explain examples/british-citizenship-en.le
 npm test                                              # unit, examples, conformance, MobiBench, command line, playground
-npm test -- unit conformance                          # these sections, plus W3C EARL
-npm test -- -k skolem                                 # only tests whose line contains "skolem"
+npm test -- unit conformance                          # these sections, plus the upstream suites and W3C EARL
+npm test -- -k skolem                                 # only tests whose line contains "skolem", no upstream suites
+npm test -- w3c                                       # only the upstream suites and W3C EARL
 npm test -- playground                                # the playground in a headless Chrome
 EYEMIND_PROPERTY_SCALE=20 npm test -- -k properties   # deeper generated tests
 EYEMIND_CLI_ALL=1 npm test -- cli                     # every case through the command, as CI runs it
@@ -452,6 +453,6 @@ publishes the npm package `eyemind` through
 `.github/workflows/publish-npm.yml`, only through npm trusted publishing. See
 `guides/development.md` for existing-tag dispatch.
 
-After the bump and version sync, the script runs the filtered EARL tests,
-which rerun all complete W3C suites, so the committed reports identify the
+After the bump and version sync, the script runs `npm test -- w3c`, which
+reruns all complete W3C suites, so the committed reports identify the
 release version. A failure stops before the release commit, tag and push.

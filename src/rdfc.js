@@ -25,8 +25,53 @@ class Issuer {
     return this.issued.get(id);
   }
 
+  has(id) {
+    return this.issued.has(id);
+  }
+
+  get(id) {
+    return this.issued.get(id);
+  }
+}
+
+// The temporary issuers of the N-degree hashing, over blank nodes numbered
+// 0 to n - 1: copying one, which every permutation tried does, copies two
+// typed arrays rather than a Map keyed by text.
+class NumberedIssuer {
+  constructor(prefix, number, labels = new Int32Array(number.size).fill(-1), order = new Int32Array(number.size), size = 0) {
+    this.prefix = prefix;
+    this.number = number;
+    this.labels = labels;
+    this.order = order;
+    this.size = size;
+  }
+
+  has(id) {
+    return this.labels[this.number.get(id)] >= 0;
+  }
+
+  get(id) {
+    const label = this.labels[this.number.get(id)];
+    return label >= 0 ? `${this.prefix}${label}` : undefined;
+  }
+
+  issue(id) {
+    const n = this.number.get(id);
+    if (this.labels[n] < 0) {
+      this.labels[n] = this.size;
+      this.order[this.size++] = n;
+    }
+    return `${this.prefix}${this.labels[n]}`;
+  }
+
+  // The blank nodes issued, in order.
+  ids() {
+    const names = [...this.number.keys()];
+    return Array.from(this.order.subarray(0, this.size), (n) => names[n]);
+  }
+
   copy() {
-    return new Issuer(this.prefix, new Map(this.issued));
+    return new NumberedIssuer(this.prefix, this.number, this.labels.slice(), this.order.slice(), this.size);
   }
 }
 
@@ -39,6 +84,13 @@ export function canonicalize(quads, { hash = 'sha256', workFactor = 2 } = {}) {
   const digest = DIGESTS.get(hash);
   if (!digest || !['sha256', 'sha384'].includes(hash)) throw new EyemindError(`RDFC-1.0 hashes with sha256 or sha384, not ${hash}`);
   const h = (text) => digest(utf8(text));
+  // The related hashes of the N-degree hashing repeat the same short texts.
+  const hashes = new Map();
+  const hashOnce = (text) => {
+    let value = hashes.get(text);
+    if (value === undefined) hashes.set(text, value = h(text));
+    return value;
+  };
   quads = [...new Map(quads.map((q) => [q.map((t) => (t === DEFAULT_GRAPH ? '' : write(t))).join(' '), q])).values()];
   // The blank node identifiers of a term, also inside a triple term.
   const ids = (t, out = []) => {
@@ -56,6 +108,7 @@ export function canonicalize(quads, { hash = 'sha256', workFactor = 2 } = {}) {
   // A quad as canonical N-Quads, each blank node named by label(id).
   const nquad = (q, label) => writeRdf([q], { format: 'n-quads', blankLabel: (t) => label(write(t)) });
   const canonical = new Issuer('c14n');
+  const number = new Map([...quadsOf.keys()].map((id, n) => [id, n]));
   const firstDegree = new Map();
   const hashFirstDegree = (id) => {
     if (!firstDegree.has(id)) {
@@ -64,11 +117,14 @@ export function canonicalize(quads, { hash = 'sha256', workFactor = 2 } = {}) {
     return firstDegree.get(id);
   };
   const hashRelated = (related, q, issuer, position) => {
-    const id = canonical.issued.get(related) ?? issuer.issued.get(related) ?? hashFirstDegree(related);
-    return h(`${position}${position === 'g' ? '' : `<${q[1].args[0]}>`}${canonical.issued.has(related) || issuer.issued.has(related) ? `_:${id}` : id}`);
+    const id = canonical.get(related) ?? issuer.get(related) ?? hashFirstDegree(related);
+    return hashOnce(`${position}${position === 'g' ? '' : `<${q[1].args[0]}>`}${canonical.has(related) || issuer.has(related) ? `_:${id}` : id}`);
   };
   const limit = Math.max(1, quadsOf.size) ** workFactor;
   const calls = new Map();
+  // The issuer a call receives is its own: the caller reads back only labels
+  // it issued before the call. A group with a single distinct permutation
+  // therefore extends that issuer in place rather than a copy.
   const hashNDegree = (id, issuer) => {
     calls.set(id, (calls.get(id) ?? 0) + 1);
     if (calls.get(id) > limit) throw new EyemindError(`RDFC-1.0 stopped: the blank nodes need more N-degree hashing than the work limit of ${limit} per node allows`);
@@ -86,15 +142,16 @@ export function canonicalize(quads, { hash = 'sha256', workFactor = 2 } = {}) {
     for (const key of [...byHash.keys()].sort()) {
       data += key;
       let chosenPath = '', chosenIssuer = null;
+      const only = byHash.get(key).every((related) => related === byHash.get(key)[0]);
       for (const permutation of permutations(byHash.get(key))) {
-        let issuerCopy = issuer.copy(), path = '';
+        let issuerCopy = only ? issuer : issuer.copy(), path = '';
         const recursion = [];
         const worse = () => chosenPath !== '' && path.length >= chosenPath.length && path > chosenPath;
         let skip = false;
         for (const related of permutation) {
-          if (canonical.issued.has(related)) path += `_:${canonical.issued.get(related)}`;
+          if (canonical.has(related)) path += `_:${canonical.get(related)}`;
           else {
-            if (!issuerCopy.issued.has(related)) recursion.push(related);
+            if (!issuerCopy.has(related)) recursion.push(related);
             path += `_:${issuerCopy.issue(related)}`;
           }
           if (worse()) {
@@ -140,13 +197,13 @@ export function canonicalize(quads, { hash = 'sha256', workFactor = 2 } = {}) {
   for (const nodes of shared) {
     const results = [];
     for (const id of nodes) {
-      if (canonical.issued.has(id)) continue;
-      const issuer = new Issuer('b');
+      if (canonical.has(id)) continue;
+      const issuer = new NumberedIssuer('b', number);
       issuer.issue(id);
       results.push(hashNDegree(id, issuer));
     }
     results.sort((a, b) => (a.hash < b.hash ? -1 : a.hash > b.hash ? 1 : 0));
-    for (const { issuer } of results) for (const id of issuer.issued.keys()) canonical.issue(id);
+    for (const { issuer } of results) for (const id of issuer.ids()) canonical.issue(id);
   }
   const nquads = quads.map((q) => nquad(q, (id) => canonical.issued.get(id))).sort(codePointOrder).join('');
   return { nquads, issued: canonical.issued };
@@ -164,13 +221,17 @@ function codePointOrder(a, b) {
   return a.length - b.length;
 }
 
-// The permutations of a list, each once.
+// The distinct permutations of a list, each where it first comes in the
+// order of all of them. A blank node related by several quads, such as the
+// name of the graph they are in, is listed once per quad; a repeated
+// permutation would give the same path and issuer, and never be chosen.
 function* permutations(items) {
   if (items.length <= 1) {
     yield items;
     return;
   }
   for (let i = 0; i < items.length; i++) {
+    if (items.indexOf(items[i]) < i) continue;
     for (const rest of permutations([...items.slice(0, i), ...items.slice(i + 1)])) yield [items[i], ...rest];
   }
 }

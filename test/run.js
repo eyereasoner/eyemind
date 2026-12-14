@@ -5,16 +5,19 @@
 //                                    a selection of its cases through the command
 //                                    (EYEMIND_CLI_ALL=1: all of them, as in CI),
 //                                    and the playground in a headless Chrome
-//     npm test -- unit examples      these sections, plus the W3C format suites
+//     npm test -- unit examples      these sections, plus the upstream suites
 //     npm test -- -k skolem          only tests whose line contains "skolem"
+//     npm test -- w3c                only the upstream suites and EARL reports
 //
 // Sections: unit, examples, conformance, cli, playground. The playground
 // section needs Chrome (CHROME names it when it is not on the PATH); without
 // one it says so and runs nothing. Each test prints OK or FAIL, its
 // number, what it tests and how long it took; each section and the whole run
-// end with a total. Every invocation runs the W3C format suites and writes
-// their EARL reports. A whole run also reports Notation3 progress and prints
-// the combined table and writes it to REPORT.md.
+// end with a total. A run without -k, or with w3c, also runs the upstream
+// suites (W3C, SPARQL CDTs, Jelly, Logical English 2, RDF Messages) and writes
+// the EARL reports; a -k run leaves them out, to answer in seconds. A whole run
+// also reports Notation3 progress and prints the combined table and writes
+// it to REPORT.md.
 //
 // When the unit tests run, the examples and then the playground run beside
 // them in child processes, one at a time, and their results are reported in
@@ -378,19 +381,34 @@ const CHILD_SECTIONS = ['examples', 'playground'];
 
 async function main(argv) {
   if (argv[0] === '--child') return child(argv[1], argv[2], argv[3] === '-k' ? argv[4] : null);
-  let pattern = null;
+  let pattern = null, w3cAsked = false;
   const sections = [];
   for (let i = 0; i < argv.length; i++) {
     if (argv[i] === '-k') pattern = argv[++i];
+    else if (argv[i] === 'w3c') w3cAsked = true;
     else if (SECTIONS.includes(argv[i])) sections.push(argv[i]);
     else {
-      console.error(`unknown argument ${argv[i]}; sections are ${SECTIONS.join(', ')}`);
+      console.error(`unknown argument ${argv[i]}; sections are ${SECTIONS.join(', ')}, and w3c for the upstream suites`);
       return 1;
     }
   }
   const reporter = new Reporter(pattern);
   console.log(paint('2', `eyemind ${VERSION} on Node.js ${process.versions.node}`));
   await ensureTestCache();
+  // w3c alone runs only the upstream suites; -k leaves them out unless w3c asks.
+  const mainTests = sections.length > 0 || !w3cAsked;
+  const upstream = w3cAsked || pattern === null;
+  const full = mainTests && !w3cAsked && !sections.length && pattern === null;
+  const code = mainTests ? await runSections(reporter, sections, pattern, full) : 0;
+  if (!upstream) {
+    console.log(paint('2', '\nThe upstream suites and EARL reports were left out of this -k run; npm test -- w3c runs them.'));
+    return code;
+  }
+  return upstreamSuites(reporter, full, code);
+}
+
+// The sections asked for, or all of them: the exit code of their tests.
+async function runSections(reporter, sections, pattern, full) {
   const tests = await moduleTests();
   const included = (section) => !sections.length || sections.includes(section);
   // Beside the unit tests, the examples and the playground run in turn in a
@@ -425,10 +443,13 @@ async function main(argv) {
     else await runTests(reporter, tests.filter(([name]) => name === section));
     reporter.endSection(section);
   }
-  const full = !sections.length && pattern === null;
-  const code = reporter.finish(full ? 'Main test total' : 'Total');
-  // Even a filtered run refreshes complete W3C reports. A
-  // report never presents a skipped case or an old result as a fresh pass.
+  return reporter.finish(full ? 'Main test total' : 'Total');
+}
+
+// The upstream suites, scored completely, and the EARL reports written from
+// them: a report never presents a skipped case or an old result as a fresh
+// pass. A whole run adds Notation3 and QUDT and writes REPORT.md.
+async function upstreamSuites(reporter, full, code) {
   console.log(`\n${paint('33', '== W3C RDF and SPARQL 1.2 RL suites')}`);
   const started = performance.now();
   const w3c = w3cRows();
