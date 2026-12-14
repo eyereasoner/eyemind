@@ -29,6 +29,113 @@ export const tests = {
       "// Answers: each instance of a goal that holds.\ntype('socrates', 'mortal')\ntype('plato', 'mortal')\n", result.stderr);
   },
 
+  'LE review locates an ambiguous variable and recognizes an explicit inequality'() {
+    const source = readFileSync(join(ROOT, 'examples', 'ai-tutor-en.le'), 'utf8');
+    const guard = '        and the other method is different from the method';
+    const ambiguous = source.replace(guard + '\n', '');
+    const review = (input) => executeMemory({ files: { 'tutor.le': input }, args: '--review-le tutor.le' });
+    const [code, stdout, stderr] = review(ambiguous);
+    const line = ambiguous.split('\n').findIndex((line) => line.includes('and another method')) + 1;
+    assert.equal(code, 0);
+    assert.equal(stdout, '');
+    assert.equal(stderr.trim().split('\n').length, 1);
+    assert.ok(stderr.startsWith(`eyemind: warning: tutor.le:${line}: `), stderr);
+    assert.match(stderr, /“another method” can refer to the same value as “the method”/);
+    assert.ok(stderr.includes(guard.trim()), stderr);
+    assert.deepEqual(review(source), [0, '', '']);
+    assert.deepEqual(review(source.replace(guard, '        and the method is different from the other method')), [0, '', '']);
+    assert.equal(executeMemory({ files: { 'tutor.le': ambiguous }, args: 'tutor.le' })[2], '');
+    assert.match(cli(['--review-le', 'examples/socrates.js']).stderr, /needs a Logical English/);
+    assert.match(cli(['--review-le', '--proof', 'examples/ai-tutor-en.le']).stderr, /cannot be combined/);
+  },
+
+  'LE review covers qualified variables and missing conditions in alternatives'() {
+    const review = (head, conditions) => executeMemory({
+      files: { 'contacts.le': `the templates are:
+    *a person* can contact *a person*,
+    *a person* is registered,
+    *a person* is a member.
+
+the knowledge base includes:
+    ${head}
+        if ${conditions}.
+` },
+      args: '--review-le contacts.le',
+    });
+
+    for (const [first, other] of [['person', 'different person'], ['person', 'distinct person'],
+      ['person', 'other person'], ['first person', 'second person']]) {
+      const head = `a ${first} can contact a ${other}`;
+      const conditions = `the ${first} is registered and the ${other} is registered`;
+      const [code, stdout, stderr] = review(head, conditions);
+      assert.equal(code, 0, stderr);
+      assert.equal(stdout, '');
+      assert.ok(stderr.includes(`“a ${other}” can refer to the same value as “the ${first}”`), stderr);
+      const guard = `and the ${other} is different from the ${first}`;
+      assert.ok(stderr.includes(guard), stderr);
+      assert.deepEqual(review(head, `${conditions} ${guard}`), [0, '', '']);
+    }
+
+    const contacts = 'a person can contact a colleague';
+    const [code, stdout, stderr] = review(contacts, 'the person is registered');
+    assert.equal(code, 0, stderr);
+    assert.equal(stdout, '');
+    assert.match(stderr, /contacts\.le:7: “a colleague” .* never appears in the conditions/);
+    const alternatives = 'the person is registered and the colleague is registered or the person is a member';
+    const [altCode, , altWarning] = review(contacts, alternatives);
+    assert.equal(altCode, 0, altWarning);
+    assert.match(altWarning, /“a colleague” .* missing from at least one alternative/);
+    assert.doesNotMatch(altWarning, /“a person”/);
+    const complete = `the person is registered
+            and the colleague is registered
+        or the person is a member
+            and the colleague is a member`;
+    assert.deepEqual(review(contacts, complete), [0, '', '']);
+  },
+
+  'LE review points out variable reuse, likely misspellings, grouping and independent negations'() {
+    const review = (body) => executeMemory({
+      files: { 'contacts.le': `the templates are:
+    *a person* can contact *a person*,
+    *a person* is registered,
+    *a person* is a member.
+
+the knowledge base includes:
+${body}
+` },
+      args: '--review-le contacts.le',
+    });
+    const [code, stdout, stderr] = review(`    a person can contact a person
+        if the person is registered.
+    a customer can contact Ada
+        if the custmoer is registered.
+    Ada can contact Ben
+        if Ada is registered
+        or Ben is registered
+        and Ada is a member.
+    Ada can contact Ben
+        if it is not the case that a visitor is registered
+        and it is not the case that the visitor is a member.`);
+    assert.equal(code, 0, stderr);
+    assert.equal(stdout, '');
+    assert.match(stderr, /“a person” reuses the earlier variable/);
+    assert.match(stderr, /“the custmoer” is read as a name.*“the customer”/);
+    assert.match(stderr, /“and” and “or” are mixed at the same indentation/);
+    assert.match(stderr, /“a visitor” occurs only in separate negated conditions/);
+
+    assert.deepEqual(review(`    a person can contact the person
+        if the person is registered.
+    a customer can contact Ada
+        if the customer is registered.
+    Ada can contact Ben
+        if Ada is registered
+        or Ben is registered
+            and Ada is a member.
+    Ada can contact Ben
+        if a visitor is registered
+        and it is not the case that the visitor is a member.`), [0, '', '']);
+  },
+
   'output written by main goes through the io it is given'() {
     const out = [];
     assert.equal(main(['--help'], { stdout: (text) => out.push(text), stderr: () => {}, stdin: () => '', readFile: () => '' }), 0);
@@ -84,7 +191,7 @@ export const tests = {
     assert.equal(help.code, 0);
     assert.equal(help.stderr, '');
     assert.deepEqual([...help.stdout.matchAll(/^(?:  -[a-z], |      )(--[a-z0-9-]+)/gm)].map((match) => match[1]), [
-      '--proof', '--prove-and-check', '--check-proof', '--json', '--goal', '--unused', '--explain', '--tabling', '--stats',
+      '--proof', '--prove-and-check', '--check-proof', '--json', '--goal', '--unused', '--explain', '--review-le', '--tabling', '--stats',
       '--max-depth', '--max-iterations', '--max-inferences', '--to', '--all', '--program', '--odrl', '--owl2rl', '--qudt', '--skos', '--shacl', '--base', '--load-document', '--stream-messages', '--shacl-in', '--shacl-out', '--version', '--help',
     ]);
     for (const [short, long] of [['-p', '--proof'], ['-c', '--prove-and-check'], ['-v', '--version'], ['-h', '--help']]) {

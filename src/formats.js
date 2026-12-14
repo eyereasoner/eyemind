@@ -153,7 +153,7 @@ export function loadMessageReasoner(inputs, io = null, options = {}) {
   }
 }
 
-function load(inputs, io, { base = null, messageInputs = null, srlContext = null, odrl = false, owl2rl = false, qudt = false, skos = false, shacl = false, messages = false, shaclIn = null, shaclOut = null, limits = {}, tabling = false, goals = [] }) {
+function load(inputs, io, { base = null, messageInputs = null, srlContext = null, odrl = false, owl2rl = false, qudt = false, skos = false, shacl = false, messages = false, shaclIn = null, shaclOut = null, limits = {}, tabling = false, reviewLe = false, goals = [] }) {
   const oldDutchInput = inputs.find(([, name]) => /\.ln$/i.test(name));
   if (oldDutchInput) {
     throw new EyemindError(`${oldDutchInput[1]}: rename the file to .le and start it with "de doeltaal is: prolog."`);
@@ -225,7 +225,7 @@ function load(inputs, io, { base = null, messageInputs = null, srlContext = null
     if (model) throw new EyemindError(`${model[1]}: a Logical English model is a standalone .le document`);
     const data = graphs(true);
     const source = inputs.filter((_, k) => kinds[k] !== 'le').map(([, name]) => name).join(', ');
-    return compileLe(le, io, { data: data.quads, source, tabling });
+    return compileLe(le, io, { data: data.quads, source, tabling, reviewLe });
   }
   if (kinds.includes('pl')) {
     if (kinds.some((kind) => kind !== 'pl' && kind !== 'rdf') || odrl || profiles.length) {

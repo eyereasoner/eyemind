@@ -5,12 +5,12 @@ recently updated guides come first.*
 
 ## Guides
 
+- [Running eyemind from the command line](command-line.md) · updated 14 December 2026 ·
+  input and output options, Logical English rule review, exit codes, JSON reports and resource limits.
 - [Notation3 rules](notation3.md) · updated 13 December 2026 ·
   rules over graphs, built-ins that wait for their inputs, graph terms, applying a stored rule, scoped negation and Skolem witnesses.
 - [Writing JSON-LD Rules](jsonld-rules.md) · updated 13 December 2026 ·
   write rules as JSON-LD graphs that read like the data they match, derive a new type for Socrates, make new nodes, record what sources say with graph terms, write tabled rules and aggregates, and compare the answers with N3, SRL and Logical English.
-- [Running eyemind from the command line](command-line.md) · updated 13 December 2026 ·
-  input and output options, exit codes, JSON reports and resource limits.
 - [Prolog with checked proofs](prolog.md) · updated 12 December 2026 ·
   a pure Prolog with set semantics, disjunction, grammar rules and a list
   library, puzzles and schedules, and tabled calls.

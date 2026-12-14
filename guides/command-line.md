@@ -1,6 +1,6 @@
 # Running eyemind from the command line
 
-*Updated 13 December 2026*
+*Updated 14 December 2026*
 
 ![Quill pipes a program into eyemind. Mind hands Checker the saved proof and Checker reports checked.](../assets/guides/command-line/01-command.svg)
 
@@ -25,6 +25,7 @@ eyemind [OPTION ...] [FILE ...]
 | `--goal GOAL` | Ask a question after forward reasoning. Repeat to ask several questions. |
 | `--unused` | List the clauses that make no difference to the conclusions. |
 | `--explain` | Explain LE answers in their own language or trace JRL answers to source statements and premises, from a checked proof. |
+| `--review-le` | Review Logical English rules without evaluating them. Print warnings with file and line numbers on standard error. |
 | `--tabling` | Table the calls of LE recursive rules that run backward (`tabled(Name, Arity)`), so a call met again waits for its answers instead of recurring. |
 | `--stream-messages` | Run the rules, a SPARQL query or a SPARQL Update separately for each RDF message. Node reads the log incrementally from files, stdin or HTTP(S). With an RDF logic profile, eyemind closes the background graph once and specializes the rules to the message shapes. Logical English and ODRL read each message alongside the other inputs. |
 | `--shacl-in FILE` | With `--stream-messages` and an RDF logic profile, trust the SHACL shapes in `FILE` to describe the messages: the rules are planned and specialized for them before the first message, and a closed shape drops triples of other properties. |
@@ -68,6 +69,29 @@ before exhaustion.
 | 1 | An error, printed to standard error as `eyemind: message`. |
 | 2 | An invalid proof check. Standard output contains the check report. |
 | 65 | The run concluded `'false'` and halted. |
+
+### Reviewing Logical English rules
+
+Run `eyemind --review-le program.le` to check a rule before evaluating it.
+The review checks English rules for these patterns.
+
+| Wording or rule structure | What to check |
+| --- | --- |
+| `a method` and `another method`, `an other method`, `a different method`, `a distinct method` or `a second method` | Both variables can have the same value. If they must differ, add an explicit inequality after both are introduced. A direct inequality in the rule's main conjunction suppresses the warning. |
+| A conclusion variable absent from every condition | Check whether the conclusion uses the intended variable. A condition can refer to the variable if its value should be determined by the rule. |
+| A conclusion variable absent from a branch of `or` | Check whether each alternative should constrain that variable. A condition shared by all branches can provide the missing reference. |
+| A repeated introduction such as `a person` followed by `a person` | Both phrases use the same variable. Write `the person` for the same value or give the second variable a different name. |
+| A phrase such as `the custmoer` close to the spelling of an earlier variable | A phrase that fails to refer to a variable can be read as a name. The review suggests a correction when it finds one close match. |
+| `and` and `or` mixed at the same indentation | The connectives at that level combine from left to right. Use indentation or an explicit group to show how the conditions belong together. |
+| The same variable occurs only in separate negated conditions | Each negation looks for any matching value independently. Introduce the variable in a positive condition to test a shared value. |
+
+These warnings look at the rule as written. Other conditions can establish
+distinctness, and a variable's presence in a condition alone does not show
+that the condition determines its value. The review covers these patterns
+in rules. It does not assess the author's intent.
+
+The command exits successfully when compilation succeeds, including when it
+prints warnings. It does not evaluate queries or write answers.
 
 ### JSON check reports
 

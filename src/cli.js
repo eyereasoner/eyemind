@@ -32,6 +32,7 @@ A .ru SPARQL Update request updates the RDF input dataset and prints TriG.
                           --check-proof, the goal the proof answers
       --unused            List the clauses that make no difference to the conclusions
       --explain           Explain Logical English answers or trace JRL answers
+      --review-le         Warn about ambiguous English variable wording without running the rules
                           from the checked proof to their source statements
       --tabling           Table the calls of Logical English
                           recursive rules that run backward, so a call met again
@@ -100,6 +101,7 @@ export function main(argv, io) {
     let asJson = false;
     let unused = false;
     let explain = false;
+    let reviewLe = false;
     let proveAndCheck = false;
     let format = null;
     let all = false;
@@ -134,6 +136,8 @@ export function main(argv, io) {
         unused = true;
       } else if (arg === '--explain') {
         explain = true;
+      } else if (arg === '--review-le') {
+        reviewLe = true;
       } else if (arg === '--all') {
         all = true;
       } else if (arg === '--program') {
@@ -208,6 +212,13 @@ export function main(argv, io) {
     if (format === 'rq' && (!printProgram || streamMessages)) throw new UsageError('--to rq writes the rules of a .srl rule set as SPARQL CONSTRUCT queries; use it with --program');
     if (!files.length) files.push('-');
     if (files.filter((file) => file === '-').length > 1) throw new UsageError('stdin can only be read once');
+    if (reviewLe) {
+      if (!files.some((file) => inputKind(file) === 'le')) throw new UsageError('--review-le needs a Logical English (.le) input');
+      if (options.proof || proofFile !== null || proveAndCheck || printProgram || unused || goals.length ||
+          explain || format !== null || streamMessages || stats || all) {
+        throw new UsageError('--review-le reviews the rules without running them and cannot be combined with reasoning or output options');
+      }
+    }
     const updating = files.some((file) => inputKind(file) === 'sparql-update');
     if (updating) {
       if (options.proof || proofFile !== null || proveAndCheck || printProgram || unused || goals.length || explain || stats || all) {
@@ -290,8 +301,12 @@ export function main(argv, io) {
       return parseRdf(readSource(file, io), { format: rdfFormat(file), base: iri, scope: iri, preserveNamedGraphs: true });
     } } : io;
     const loaded = loadInputs(files.map((file) => [readSource(file, io), file === '-' ? '<stdin>' : file]), updateIO,
-      { base, messageInputs: io.messageInputs, odrl, tabling, ...rdfLogic, shaclOut: shapes.shaclOut, goals,
+      { base, messageInputs: io.messageInputs, odrl, tabling, reviewLe, ...rdfLogic, shaclOut: shapes.shaclOut, goals,
         srlContext: document !== null && (rdfLogic.shacl || files.some((file) => ['srl', 'sparql'].includes(inputKind(file)))) ? srlContextFromProof(document) : null });
+    if (reviewLe) {
+      for (const { file, line, message } of loaded.warnings) stderr(`eyemind: warning: ${file}:${line}: ${message}\n`);
+      return 0;
+    }
     if (loaded.kind === 'sparql-update') {
       stdout(writeUpdateDataset(loaded.update(options), { format: format ?? defaultFormat(loaded.kind), blankNodePrefix: io.blankNodePrefix }));
       return 0;
