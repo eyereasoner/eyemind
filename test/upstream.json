@@ -29,13 +29,13 @@
   },
   "srl": {
     "source": "https://github.com/w3c/data-shapes",
-    "revision": "f8f2489a46b16bb4ea799b40c4c9b09acbdfff60",
+    "revision": "c18b56970ca300dd2475211ef57ded240e46413e",
     "path": "shacl12-test-suite/tests/sparql-rl",
     "cases": 394
   },
   "shacl": {
     "source": "https://github.com/w3c/data-shapes",
-    "revision": "f8f2489a46b16bb4ea799b40c4c9b09acbdfff60",
+    "revision": "c18b56970ca300dd2475211ef57ded240e46413e",
     "path": "shacl12-test-suite/tests",
     "manifest": "https://w3c.github.io/data-shapes/shacl12-test-suite/tests/manifest.ttl",
     "cases": 609
