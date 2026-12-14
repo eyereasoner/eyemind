@@ -24,7 +24,7 @@ message's sensor with another's temperature.
 
 Replayed without `--stream-messages`, the log is the query's RDF data: each
 message's envelope, in eyemind's `eymsg:` vocabulary, links its payload, and
-each non-empty payload describes each triple of its message by an RDF 1.2
+each non-empty payload describes each triple of its message by an RDF
 triple term. The `CONSTRUCT` query matches two triple terms of the same
 payload, so the sensor and the temperature come from one message. A `FILTER`
 keeps temperatures above 25.

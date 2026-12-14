@@ -6,7 +6,7 @@
 
 ## Pytanie
 
-Sokrates jest człowiekiem, a klasa ludzi jest podklasą istot śmiertelnych. Do jakich klas należy Sokrates? Wersje w Logic Script, Notation3 i SPARQL 1.2 RL zadają to samo pytanie w tej samej strukturze: jedna ogólna reguła podąża za hierarchią klas.
+Sokrates jest człowiekiem, a klasa ludzi jest podklasą istot śmiertelnych. Do jakich klas należy Sokrates? Wersje w Logic Script, Notation3 i SPARQL RL zadają to samo pytanie w tej samej strukturze: jedna ogólna reguła podąża za hierarchią klas.
 
 ## Tło historyczne
 

@@ -6,7 +6,7 @@
 
 ## Spørgsmålet
 
-Sokrates er et menneske, og klassen af mennesker er en underklasse af de dødelige. Hvilke klasser tilhører Sokrates? Versionerne i Logic Script, Notation3 og SPARQL 1.2 RL stiller det samme spørgsmål med den samme struktur: en generel regel følger klassehierarkiet.
+Sokrates er et menneske, og klassen af mennesker er en underklasse af de dødelige. Hvilke klasser tilhører Sokrates? Versionerne i Logic Script, Notation3 og SPARQL RL stiller det samme spørgsmål med den samme struktur: en generel regel følger klassehierarkiet.
 
 ## Historisk baggrund
 

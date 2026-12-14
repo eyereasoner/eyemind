@@ -1,6 +1,6 @@
 % Sócrates é um ser humano, e a classe dos humanos é uma subclasse dos mortais.
 % Uma regra que segue a hierarquia de classes conclui que Sócrates é mortal,
-% como as versões em Logic Script, Notation3 e SPARQL 1.2 RL. Mostra modelos,
+% como as versões em Logic Script, Notation3 e SPARQL RL. Mostra modelos,
 % uma regra geral, factos e uma consulta em Português Lógico.
 % Aristóteles
 

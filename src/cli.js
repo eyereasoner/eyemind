@@ -19,9 +19,9 @@ import { SyntaxErrorWithLocation } from './srl-tokenizer.js';
 export const HELP = `Usage: eyemind [OPTION ...] [FILE ...]
 Logic Script (LS) programs use JavaScript syntax. Forward rules run to a fixpoint.
 Files are read by extension: .js as LS, .ttl, .trig, .nt, .nq, .rdf (RDF/XML),
-.jsonld (JSON-LD), .ndjson (NDJSON-LD log) and .jelly (Jelly) as RDF 1.2 data,
-.n3 as Notation3, .srl as SPARQL 1.2 RL, .jrl as JSON-LD Rules, .rq as a SPARQL
-1.2 query, .le as Logical English in its declared language, and .pl as Prolog.
+.jsonld (JSON-LD), .ndjson (NDJSON-LD log) and .jelly (Jelly) as RDF data,
+.n3 as Notation3, .srl as SPARQL RL, .jrl as JSON-LD Rules, .rq as a SPARQL
+query, .le as Logical English in its declared language, and .pl as Prolog.
 These programs and queries compile to LS.
 A .ru SPARQL Update request updates the RDF input dataset and prints TriG.
   -p, --proof             Print a proof of the conclusions
@@ -318,7 +318,7 @@ export function main(argv, io) {
     }
     if (printProgram) {
       if (format === 'rq') {
-        if (loaded.kind !== 'srl') throw new UsageError('--program --to rq translates a SPARQL 1.2 RL rule set (.srl) to SPARQL CONSTRUCT queries');
+        if (loaded.kind !== 'srl') throw new UsageError('--program --to rq translates a SPARQL RL rule set (.srl) to SPARQL CONSTRUCT queries');
         stdout(translateRuleSet(loaded.compiled.ruleSet, { source: files.find((file) => inputKind(file) === 'srl') }).join('\n'));
         return 0;
       }

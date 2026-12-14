@@ -6,7 +6,7 @@
 
 ## La question
 
-Socrate est un être humain, et la classe des humains est une sous-classe des mortels. À quelles classes Socrate appartient-il ? Les versions en Logic Script, Notation3 et SPARQL 1.2 RL posent la même question avec la même structure : une règle générale suit la hiérarchie des classes.
+Socrate est un être humain, et la classe des humains est une sous-classe des mortels. À quelles classes Socrate appartient-il ? Les versions en Logic Script, Notation3 et SPARQL RL posent la même question avec la même structure : une règle générale suit la hiérarchie des classes.
 
 ## Contexte historique
 

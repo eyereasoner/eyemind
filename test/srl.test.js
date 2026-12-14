@@ -527,7 +527,7 @@ test('translation: --program --to rq writes one CONSTRUCT query per rule of a .s
   assert.equal(r.stdout.match(/^CONSTRUCT \{$/gm).length, rules);
   assert.match(r.stdout, /^# Rule 1 of examples\/family-srl.srl\nPREFIX /);
   assert.match(command(['--to', 'rq', 'examples/family-srl.srl']).stderr, /--to rq writes the rules of a .srl rule set as SPARQL CONSTRUCT queries; use it with --program/);
-  assert.match(command(['--program', '--to', 'rq', 'examples/socrates-n3.n3']).stderr, /--program --to rq translates a SPARQL 1.2 RL rule set/);
+  assert.match(command(['--program', '--to', 'rq', 'examples/socrates-n3.n3']).stderr, /--program --to rq translates a SPARQL RL rule set/);
 });
 
 test('symmetric RDF: a literal subject is derived and matched; its CONSTRUCT query leaves it out, JSON-LD and RDF/XML refuse it', () => {

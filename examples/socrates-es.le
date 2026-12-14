@@ -1,6 +1,6 @@
 % Sócrates es un ser humano, y la clase de los humanos es una subclase de los
 % mortales. Una regla que sigue la jerarquía de clases concluye que Sócrates es
-% mortal, como las versiones en Logic Script, Notation3 y SPARQL 1.2 RL.
+% mortal, como las versiones en Logic Script, Notation3 y SPARQL RL.
 % Muestra plantillas, una regla general, hechos y una consulta en Español Lógico.
 % Aristóteles
 

@@ -1,6 +1,6 @@
 # Staffing a project with a SPARQL query
 
-*A SPARQL 1.2 query finds the Rust developers available for a project, with their manager when recorded and their team.*
+*A SPARQL query finds the Rust developers available for a project, with their manager when recorded and their team.*
 
 [staffing-rq.rq](https://github.com/eyereasoner/eyemind/blob/main/examples/staffing-rq.rq) · [data/staffing-rq.ttl](https://github.com/eyereasoner/eyemind/blob/main/examples/data/staffing-rq.ttl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/staffing-rq.srj) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/staffing-rq.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/staffing-rq.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=staffing-rq)
 
@@ -38,7 +38,7 @@ assigns the team with BIND, and removes members on leave with MINUS.
 :alan :knows :rust ; :level 4 ; :onLeave true .
 ```
 
-`staffing-rq.rq` is an ordinary SPARQL 1.2 query:
+`staffing-rq.rq` is an ordinary SPARQL query:
 
 ```sparql
 SELECT ?person ?level ?manager ?team WHERE {
@@ -83,7 +83,7 @@ so SPARQL's duplicate solutions would be kept. OPTIONAL is a choice: the manager
 pattern finds, or `'undef'` when a helper, `sparql_1(Person, Level)`, has no
 solution. MINUS is a negation of another helper, `sparql_2(Person)`, which
 looks for the member's leave. FILTER and BIND become goals over the same
-function library as SPARQL 1.2 RL; `--program` prints the whole program.
+function library as SPARQL RL; `--program` prints the whole program.
 
 ---
 

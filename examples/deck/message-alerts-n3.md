@@ -90,7 +90,7 @@ rdf(iri('urn:eyemind:message-log:message-alerts-n3.nt#message2'), iri('https://e
 
 ## Why these conclusions follow
 
-The N-Triples log keeps every observation in its own message and blank-node scope. The rule reads two triple terms of one payload and compares its temperature with 25. The payload describes each triple of its message by an RDF 1.2 triple term, which states nothing by itself, the same replay that every rule language reads.
+The N-Triples log keeps every observation in its own message and blank-node scope. The rule reads two triple terms of one payload and compares its temperature with 25. The payload describes each triple of its message by an RDF triple term, which states nothing by itself, the same replay that every rule language reads.
 
 The replay vocabulary describes the stream; its envelope links do not assert
 the payload triples in the outer graph. Rules can inspect and deliberately

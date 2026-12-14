@@ -1,6 +1,6 @@
 # A station log records temperatures and reviews of individual readings.
 # ASK confirms that an accepted review covers a recorded reading at the
-# north station. Shows a join on an RDF 1.2 triple term.
+# north station. Shows a join on an RDF triple term.
 
 PREFIX : <https://example.org/stations#>
 

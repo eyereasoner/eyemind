@@ -1,6 +1,6 @@
 # Counting species with a query over OWL 2 RL
 
-*A SPARQL 1.2 query counts the animals of each class on the graph OWL 2 RL entails from a small taxonomy.*
+*A SPARQL query counts the animals of each class on the graph OWL 2 RL entails from a small taxonomy.*
 
 [species-rq.rq](https://github.com/eyereasoner/eyemind/blob/main/examples/species-rq.rq) · [data/species-rq.ttl](https://github.com/eyereasoner/eyemind/blob/main/examples/data/species-rq.ttl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/species-rq.srj) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/species-rq.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/species-rq.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=species-rq)
 

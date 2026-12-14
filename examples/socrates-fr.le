@@ -1,6 +1,6 @@
 % Socrate est un être humain, et la classe des humains est une sous-classe des
 % mortels. Une règle qui suit la hiérarchie des classes conclut que Socrate est
-% mortel, comme les versions en Logic Script, Notation3 et SPARQL 1.2 RL.
+% mortel, comme les versions en Logic Script, Notation3 et SPARQL RL.
 % Montre des modèles, une règle générale, des faits et une requête en Français
 % Logique.
 % Aristote

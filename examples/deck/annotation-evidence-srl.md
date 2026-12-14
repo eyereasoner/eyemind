@@ -28,7 +28,7 @@ original statement.
 
 ```srl
 # A named statement records who supplied Alice's name and on which date.
-# Rules recover the reifier, its author and its date, showing RDF 1.2
+# Rules recover the reifier, its author and its date, showing RDF
 # annotations and triple-term patterns alongside the asserted statement.
 
 PREFIX : <http://example.org/annotation-evidence#>

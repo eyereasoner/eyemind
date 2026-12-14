@@ -10,7 +10,7 @@
 
 Socrates is a human, and the class of humans is a subclass of the mortals.
 To which classes does Socrates belong? The Logic Script, Notation3 and
-SPARQL 1.2 RL versions ask the same question with the same structure: one
+SPARQL RL versions ask the same question with the same structure: one
 general rule follows the class hierarchy.
 
 ## Historical background

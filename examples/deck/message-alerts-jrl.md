@@ -24,7 +24,7 @@ message's sensor with another's temperature.
 
 Replayed without `--stream-messages`, the log is one RDF graph: each
 message's envelope, in eyemind's `eymsg:` vocabulary, links its payload, and
-each non-empty payload describes each triple of its message by an RDF 1.2
+each non-empty payload describes each triple of its message by an RDF
 triple term. JSON-LD cannot write a triple term, so the `Query` matches two
 with calls of `rdf`, the quad relation, whose object is a `triple` term: the
 sensor and the temperature come from the same payload. An

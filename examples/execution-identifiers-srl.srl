@@ -1,6 +1,6 @@
 # Two orders receive a recording time, a UUID IRI and a UUID string.
 # Both orders share one NOW value and have distinct identifiers. Shows
-# SPARQL 1.2 RL execution functions and their reproducible proof context.
+# SPARQL RL execution functions and their reproducible proof context.
 
 PREFIX : <https://example.org/orders/>
 

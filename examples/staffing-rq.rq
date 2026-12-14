@@ -1,6 +1,6 @@
 # A project needs Rust developers. Which team members know Rust well enough
 # and are not on leave, who is their manager where one is recorded, and
-# which team would each join? eyemind compiles the SPARQL 1.2 query to Logic
+# which team would each join? eyemind compiles the SPARQL query to Logic
 # Script and answers it with a checkable proof. Shows SELECT with FILTER,
 # OPTIONAL, MINUS and BIND.
 

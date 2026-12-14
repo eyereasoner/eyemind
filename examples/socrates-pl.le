@@ -1,6 +1,6 @@
 % Sokrates jest człowiekiem, a klasa ludzi jest podklasą klasy istot
 % śmiertelnych. Reguła podążająca za hierarchią klas wnioskuje, że Sokrates
-% jest śmiertelny, tak jak wersje w Logic Script, Notation3 i SPARQL 1.2 RL.
+% jest śmiertelny, tak jak wersje w Logic Script, Notation3 i SPARQL RL.
 % Pokazuje szablony, ogólną regułę z dwoma warunkami, fakty i zapytanie
 % w Logicznym Polskim.
 % Arystoteles

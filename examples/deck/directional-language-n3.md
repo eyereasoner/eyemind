@@ -1,6 +1,6 @@
 # Labels that keep their direction
 
-*RDF 1.2 directional language strings keep their base direction through a display rule.*
+*RDF directional language strings keep their base direction through a display rule.*
 
 [data/directional-language-n3.ttl](https://github.com/eyereasoner/eyemind/blob/main/examples/data/directional-language-n3.ttl) · [directional-language-n3.n3](https://github.com/eyereasoner/eyemind/blob/main/examples/directional-language-n3.n3) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/directional-language-n3.n3) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/directional-language-n3.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/directional-language-n3.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=directional-language-n3)
 

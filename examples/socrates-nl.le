@@ -1,6 +1,6 @@
 % Socrates is een mens, en de klasse van de mensen is een deelklasse van de
 % sterfelijken. Een regel die de klassenhiërarchie volgt, besluit dat Socrates
-% sterfelijk is, zoals de versies in Logic Script, Notation3 en SPARQL 1.2 RL.
+% sterfelijk is, zoals de versies in Logic Script, Notation3 en SPARQL RL.
 % Toont sjablonen, één algemene regel met een voorwaarde waarvan het werkwoord
 % achteraan staat, feiten en een vraag in Logisch Nederlands.
 % Aristoteles

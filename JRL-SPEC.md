@@ -529,7 +529,7 @@ document in this run and carries no guarantee of authenticity.
 **The quad relation.** A call to `rdf/4`, with subject, predicate, object
 and graph, is the relation that triple patterns compile to. You can use it
 to reach quads that a JSON-LD graph cannot write, such as a literal with a
-variable datatype, or an RDF 1.2 triple term.
+variable datatype, or an RDF triple term.
 
 - As a goal, it matches a quad with any terms.
 - As a head or fact, it states the quad as written, as LS does, without the
@@ -641,7 +641,7 @@ node's graph. This rule makes everything Bob says hold:
 - It is not a named graph ([Section 3.3](#33-named-graphs)). A named graph
   is part of the dataset, and its triples hold. A graph term is a value, and
   its triples do not hold.
-- It is not an RDF 1.2 triple term. A graph term holds a whole graph, its
+- It is not an RDF triple term. A graph term holds a whole graph, its
   blank nodes can be scoped to it, and it stands for itself, so two IRIs that name
   the same thing still make different graph terms
   ([Section 5.7](#57-relation-to-other-languages)).
@@ -1113,7 +1113,7 @@ value.
 
 This section is informative.
 
-| Notion | JRL | LS | Notation3 | SPARQL 1.2 and SPARQL RL |
+| Notion | JRL | LS | Notation3 | SPARQL and SPARQL RL |
 | --- | --- | --- | --- | --- |
 | Universal variable | `var:x` | `X` | `?x` | `?x` |
 | Variable of a premise only | blank node | a body-only variable | blank node | blank node of a pattern |
@@ -1143,9 +1143,9 @@ and compared up to isomorphism. Three differences remain:
 dataset, which patterns query by name, as in SPARQL. Arndt and Champin note
 that "for named graphs, there is so far no agreement about their
 semantics"; their graph terms are values, not graphs of a dataset. An RDF
-1.2 triple term is different again:
+triple term is different again:
 
-| | RDF 1.2 triple term | JRL graph term |
+| | RDF triple term | JRL graph term |
 | --- | --- | --- |
 | Holds | a single triple | a whole graph |
 | Position | object only | any |

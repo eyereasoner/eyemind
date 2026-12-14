@@ -25,8 +25,8 @@ message's sensor with another's temperature.
 The replayed log, without `--stream-messages`, is one graph, as it is for
 every rule language: each message's envelope, in eyemind's `eymsg:`
 vocabulary, links its payload, and the payload describes each triple of its
-message by an RDF 1.2 triple term, which states nothing by itself. The rule
-matches two triple terms of the same payload with standard SPARQL 1.2 RL
+message by an RDF triple term, which states nothing by itself. The rule
+matches two triple terms of the same payload with standard SPARQL RL
 patterns, so the sensor and the temperature come from one message, and a
 `FILTER` keeps temperatures above 25.
 [Notation3 version](https://eyereasoner.github.io/eyemind/examples/deck/message-alerts-n3) ·

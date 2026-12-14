@@ -1,7 +1,7 @@
 % Sokrates ist ein Mensch, und die Klasse der Menschen ist eine Unterklasse der
 % Sterblichen. Eine Regel, die der Klassenhierarchie folgt, schließt, dass
 % Sokrates sterblich ist, wie die Fassungen in Logic Script, Notation3 und
-% SPARQL 1.2 RL. Zeigt Vorlagen, eine allgemeine Regel mit einer Bedingung, deren
+% SPARQL RL. Zeigt Vorlagen, eine allgemeine Regel mit einer Bedingung, deren
 % Verb am Ende steht, Fakten und eine Abfrage in Logischem Deutsch.
 % Aristoteles
 

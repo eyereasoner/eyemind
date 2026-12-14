@@ -536,7 +536,7 @@
       "data/triple-term-n3.ttl",
       "triple-term-n3.n3"
     ],
-    "description": "An RDF 1.2 triple term: a claim names a triple without asserting it, and accepting the claim asserts it"
+    "description": "An RDF triple term: a claim names a triple without asserting it, and accepting the claim asserts it"
   },
   {
     "name": "nested-triple-term-n3",
@@ -544,7 +544,7 @@
       "data/nested-triple-term-n3.ttl",
       "nested-triple-term-n3.n3"
     ],
-    "description": "Nested RDF 1.2 triple terms: one pattern reaches the triple inside a claim inside a review"
+    "description": "Nested RDF triple terms: one pattern reaches the triple inside a claim inside a review"
   },
   {
     "name": "annotation-n3",
@@ -552,7 +552,7 @@
       "data/annotation-n3.ttl",
       "annotation-n3.n3"
     ],
-    "description": "An RDF 1.2 annotation: an asserted triple recovered with the reifier that records who stated it and when"
+    "description": "An RDF annotation: an asserted triple recovered with the reifier that records who stated it and when"
   },
   {
     "name": "library-n3",
@@ -569,7 +569,7 @@
       "data/annotated-claims-n3.ttl",
       "annotated-claims-n3.n3"
     ],
-    "description": "Conflicting RDF 1.2 annotated claims ranked by confidence and trust, with typed literals read as numbers"
+    "description": "Conflicting RDF annotated claims ranked by confidence and trust, with typed literals read as numbers"
   },
   {
     "name": "directional-language-n3",
@@ -577,7 +577,7 @@
       "data/directional-language-n3.ttl",
       "directional-language-n3.n3"
     ],
-    "description": "RDF 1.2 directional language strings keep their base direction through a display rule"
+    "description": "RDF directional language strings keep their base direction through a display rule"
   },
   {
     "name": "trig-named-graph-n3",
@@ -855,7 +855,7 @@
       "data/staffing-rq.ttl"
     ],
     "output": "srj",
-    "description": "A SPARQL 1.2 query finds the Rust developers available for a project, with their manager when recorded and their team"
+    "description": "A SPARQL query finds the Rust developers available for a project, with their manager when recorded and their team"
   },
   {
     "name": "org-chart-rq",
@@ -864,7 +864,7 @@
       "data/org-chart-rq.ttl"
     ],
     "output": "srj",
-    "description": "A SPARQL 1.2 query counts the people under each manager through the reporting line and ranks the top three"
+    "description": "A SPARQL query counts the people under each manager through the reporting line and ranks the top three"
   },
   {
     "name": "species-rq",
@@ -874,7 +874,7 @@
     ],
     "output": "srj",
     "owl2rl": true,
-    "description": "A SPARQL 1.2 query counts the animals of each class on the graph OWL 2 RL entails from a small taxonomy"
+    "description": "A SPARQL query counts the animals of each class on the graph OWL 2 RL entails from a small taxonomy"
   },
   {
     "name": "public-catalog-rq",
@@ -892,7 +892,7 @@
       "data/reviewed-measurement-rq.ttl"
     ],
     "output": "srj",
-    "description": "ASK checks whether an accepted review names a recorded temperature using an RDF 1.2 triple term"
+    "description": "ASK checks whether an accepted review names a recorded temperature using an RDF triple term"
   },
   {
     "name": "correct-reading-ru",
@@ -953,7 +953,7 @@
     "files": [
       "socrates-srl.srl"
     ],
-    "description": "Class membership follows the subclass hierarchy in SPARQL 1.2 RL"
+    "description": "Class membership follows the subclass hierarchy in SPARQL RL"
   },
   {
     "name": "strings-srl",
@@ -979,7 +979,7 @@
   {
     "name": "observing-windows-srl",
     "files": ["observing-windows-srl.srl"],
-    "description": "RDF 1.2 reifiers carry time intervals through two SPARQL rules to find when a telescope booking, project membership and clear skies overlap"
+    "description": "RDF reifiers carry time intervals through two SPARQL rules to find when a telescope booking, project membership and clear skies overlap"
   },
   {
     "name": "annotation-evidence-srl",

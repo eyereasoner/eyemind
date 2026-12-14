@@ -1,6 +1,6 @@
 # Socrates in SPARQL rules
 
-*Class membership follows the subclass hierarchy in SPARQL 1.2 RL.*
+*Class membership follows the subclass hierarchy in SPARQL RL.*
 
 [socrates-srl.srl](https://github.com/eyereasoner/eyemind/blob/main/examples/socrates-srl.srl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/socrates-srl.ttl) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/socrates-srl.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/socrates-srl.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=socrates-srl)
 

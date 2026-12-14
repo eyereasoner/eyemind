@@ -219,7 +219,7 @@ export const tests = [
     assert.ok(groups['Logisch Nederlands'].includes('socrates-nl-le'));
     assert.ok(groups['Logiczny Polski'].includes('socrates-pl-le'));
     assert.ok(groups.Prolog.includes('socrates-pl') && !groups.Prolog.includes('socrates-pl-le'));
-    assert.ok(groups['SPARQL 1.2 RL'].includes('socrates-srl'));
+    assert.ok(groups['SPARQL RL'].includes('socrates-srl'));
     assert.ok(groups['JSON-LD Rules'].includes('family-jrl'));
     // The format filter lists Logic Script, then the inputs compiled to it.
     const formats = await page.evaluate(`[...document.getElementById('example-format').children]

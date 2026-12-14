@@ -2,7 +2,7 @@
 
 Every example runs as Logic Script (LS), eyemind's own language: written
 in it directly, or in a language that compiles to it, namely Logical English
-in ten languages, Prolog, Notation3, SPARQL 1.2 queries, SPARQL 1.2 RL,
+in ten languages, Prolog, Notation3, SPARQL queries, SPARQL RL,
 SPARQL Update and JSON-LD Rules, or as RDF data with the RDF profiles.
 Browse them below, or [run Socrates in the Playground](https://eyereasoner.github.io/eyemind/playground/#example=socrates-en-le).
 Each deck explains the result and links to the source and Playground.
@@ -82,13 +82,13 @@ links to every version's deck.
 - [Socrates](https://eyereasoner.github.io/eyemind/examples/deck/socrates-en-le) (Logical English) — Class membership follows the subclass hierarchy in Logical English
 - [Socrates](https://eyereasoner.github.io/eyemind/examples/deck/socrates-pl) (Prolog) — Class membership follows the subclass hierarchy in Prolog, with a goal check
 - [Socrates](https://eyereasoner.github.io/eyemind/examples/deck/socrates-jrl) (JSON-LD Rules) — A JSON-LD rule derives that Socrates is mortal from class membership and a subclass link
-- [Socrates in SPARQL rules](https://eyereasoner.github.io/eyemind/examples/deck/socrates-srl) (SPARQL 1.2 RL) — Class membership follows the subclass hierarchy in SPARQL 1.2 RL
+- [Socrates in SPARQL rules](https://eyereasoner.github.io/eyemind/examples/deck/socrates-srl) (SPARQL RL) — Class membership follows the subclass hierarchy in SPARQL RL
 - [Summarizing player scores](https://eyereasoner.github.io/eyemind/examples/deck/aggregation-pl) (Prolog) — aggregate_all counts, sums and takes the minimum and maximum of player scores, where a repeated fact counts once and equal scores of different players count apart
 - [Supplied and minted fathers](https://eyereasoner.github.io/eyemind/examples/deck/restricted-chase-jrl) (JSON-LD Rules) — A father IRI minted from a SHA-256 digest only for a human without a supplied father keeps Bob and gives Ann one father
 - [Terms](https://eyereasoner.github.io/eyemind/examples/deck/terms) (Logic Script) — Quoted graphs, triple terms and residual witnesses
 - [The Nixon diamond](https://eyereasoner.github.io/eyemind/examples/deck/nixon-diamond-jrl) (JSON-LD Rules) — A pacifist default guarded by negation yields to the Republican rule, accepted by chain stratification
 - [Two derived backward rules](https://eyereasoner.github.io/eyemind/examples/deck/derived-backward-rule-2) (Logic Script) — A conjunction of backward templates supplies premises for forward reasoning
-- [Two rules, two fresh witnesses](https://eyereasoner.github.io/eyemind/examples/deck/cat-koko-srl) (SPARQL 1.2 RL) — Separate head blank nodes create distinct witnesses that pass an identity filter
+- [Two rules, two fresh witnesses](https://eyereasoner.github.io/eyemind/examples/deck/cat-koko-srl) (SPARQL RL) — Separate head blank nodes create distinct witnesses that pass an identity filter
 - [Unification](https://eyereasoner.github.io/eyemind/examples/deck/unification) (Logic Script) — Open lists and repeated-variable constraints
 - [Universal instances](https://eyereasoner.github.io/eyemind/examples/deck/universal-instances-n3) (Notation3) — @forAll statements hold of every individual, and @forSome inside them gives each its own witness
 - [Variable Predicates](https://eyereasoner.github.io/eyemind/examples/deck/variable-predicates) (Logic Script) — Relations selected and renamed through data bindings
@@ -105,14 +105,14 @@ links to every version's deck.
 - [A voucher of one's own](https://eyereasoner.github.io/eyemind/examples/deck/customer-vouchers-jrl) (JSON-LD Rules) — A sum over nested purchase lines, a negation and a node without @id give Ada a voucher of her own
 - [Adding invoice lines](https://eyereasoner.github.io/eyemind/examples/deck/invoice-totals-n3) (Notation3) — Collected line amounts produce invoice totals and a large-invoice classification
 - [Adding invoice lines](https://eyereasoner.github.io/eyemind/examples/deck/invoice-totals-jrl) (JSON-LD Rules) — A sorted collection over blank-node invoice lines sums each invoice exactly and marks the one above 200 as large
-- [Can this component deploy?](https://eyereasoner.github.io/eyemind/examples/deck/deployment-srl) (SPARQL 1.2 RL) — Service dependencies propagate severe vulnerabilities and safe deployment decisions
+- [Can this component deploy?](https://eyereasoner.github.io/eyemind/examples/deck/deployment-srl) (SPARQL RL) — Service dependencies propagate severe vulnerabilities and safe deployment decisions
 - [Checking a canary release](https://eyereasoner.github.io/eyemind/examples/deck/canary-release-pl) (Prolog) — A canary release whose 1.5 percent error rate exceeds its budget is rolled back while its latency passes, with float arithmetic and comparisons
 - [Choosing an electric-vehicle charger](https://eyereasoner.github.io/eyemind/examples/deck/explainable-ev-depot-configuration-pl) (Prolog) — Blockers explain why three electric-vehicle chargers do not fit a depot, and the cheapest compatible one is recommended with an aggregate minimum
 - [Collecting order items into lists](https://eyereasoner.github.io/eyemind/examples/deck/list-collection-pl) (Prolog) — aggregate_all(list(...)) collects each order's items into a pick list, keeping distinct lines apart and giving an order without lines the empty list
 - [Course prerequisites](https://eyereasoner.github.io/eyemind/examples/deck/course-prerequisites-jrl) (JSON-LD Rules) — Transitive prerequisites and a nested negation over graph patterns find the courses each student may take next, and a query reports a prerequisite cycle instead of halting
 - [Customer vouchers](https://eyereasoner.github.io/eyemind/examples/deck/customer-vouchers-pl) (Prolog) — An aggregate, a negation and a fresh witness give each eligible customer a voucher of their own
-- [Does every machine have a passing inspection?](https://eyereasoner.github.io/eyemind/examples/deck/complete-inspections-rq) (SPARQL 1.2) — ASK finds that the workshop records lack a passing inspection for one machine
-- [Exact invoice totals and floating measurements](https://eyereasoner.github.io/eyemind/examples/deck/exact-decimals-srl) (SPARQL 1.2 RL) — Exact decimal invoice totals and division alongside binary64 double arithmetic
+- [Does every machine have a passing inspection?](https://eyereasoner.github.io/eyemind/examples/deck/complete-inspections-rq) (SPARQL) — ASK finds that the workshop records lack a passing inspection for one machine
+- [Exact invoice totals and floating measurements](https://eyereasoner.github.io/eyemind/examples/deck/exact-decimals-srl) (SPARQL RL) — Exact decimal invoice totals and division alongside binary64 double arithmetic
 - [Incomplete inspection records](https://eyereasoner.github.io/eyemind/examples/deck/complete-inspections-jrl) (JSON-LD Rules) — Nested negations with a shared anonymous variable find the lift without a passing inspection
 - [Inventory Invoice](https://eyereasoner.github.io/eyemind/examples/deck/inventory) (Logic Script) — An invoice from collected line totals
 - [Invoice line total](https://eyereasoner.github.io/eyemind/examples/deck/invoice-line-total-en-le) (Logical English) — Three lines, two with the same amount, total exactly 5.8 euros.
@@ -123,7 +123,7 @@ links to every version's deck.
 - [N3 invoice collection](https://eyereasoner.github.io/eyemind/examples/deck/invoice-n3) (Notation3) — Notation3 collection totals invoices, including an empty invoice
 - [N3 scoped negation](https://eyereasoner.github.io/eyemind/examples/deck/scoped-negation-n3) (Notation3) — Notation3 scoped negation waits for a derived order hold
 - [Network latency agreement](https://eyereasoner.github.io/eyemind/examples/deck/network-sla-pl) (Prolog) — A tabled list recursion totals a path's link delays and finds its 47 ms latency below a strict 50 ms limit
-- [One invoice per order](https://eyereasoner.github.io/eyemind/examples/deck/orders-srl) (SPARQL 1.2 RL) — Each order gets its own invoice with a customer and total
+- [One invoice per order](https://eyereasoner.github.io/eyemind/examples/deck/orders-srl) (SPARQL RL) — Each order gets its own invoice with a customer and total
 - [One invoice per order](https://eyereasoner.github.io/eyemind/examples/deck/orders-jrl) (JSON-LD Rules) — A node object without @id gives each of two identical orders its own invoice, as in the SRL rule
 - [Responding to vulnerabilities in a software bill of materials](https://eyereasoner.github.io/eyemind/examples/deck/sbom-vulnerability-response-pl) (Prolog) — Unwaived vulnerabilities on its dependency paths block a deployment, and the cheapest upgrade plan that fixes them is a platform rollup at cost 4
 - [Restoring checkout after an outage](https://eyereasoner.github.io/eyemind/examples/deck/service-outage-recovery) (Logic Script) — Least-cost repairs that restore checkout through redundant providers and a dependency cycle
@@ -131,7 +131,7 @@ links to every version's deck.
 - [Spacecraft battery diagnosis](https://eyereasoner.github.io/eyemind/examples/deck/spacecraft-battery-diagnosis-pl) (Prolog) — Battery telemetry over its limits combines into a thermal runaway precursor and, with a redundant sensor, an isolate-and-cool recommendation
 - [Staffing a Rust project](https://eyereasoner.github.io/eyemind/examples/deck/staffing-jrl) (JSON-LD Rules) — A comparison, a negation, a disjunction and a second query stand for SPARQL's FILTER, MINUS, BIND and OPTIONAL
 - [State transitions](https://eyereasoner.github.io/eyemind/examples/deck/state-transitions) (Logic Script) — Account balances from an ordered event log
-- [Stock across locations](https://eyereasoner.github.io/eyemind/examples/deck/inventory-srl) (SPARQL 1.2 RL) — Grouped stock records yield location counts, totals, minimums and maximums
+- [Stock across locations](https://eyereasoner.github.io/eyemind/examples/deck/inventory-srl) (SPARQL RL) — Grouped stock records yield location counts, totals, minimums and maximums
 - [Stock across locations](https://eyereasoner.github.io/eyemind/examples/deck/inventory-jrl) (JSON-LD Rules) — Collections over graph patterns reproduce the SRL totals, distinct location counts and quantity bounds
 - [The critical path of a release](https://eyereasoner.github.io/eyemind/examples/deck/critical-path-pl) (Prolog) — Tabled recursion over task dependencies finds a 23-day release schedule and its seven critical tasks
 - [Three out of five](https://eyereasoner.github.io/eyemind/examples/deck/three-out-of-five-en-le) (Logical English) — A checklist qualifies submissions that meet at least three of its five criteria and ignores extra criteria in the record
@@ -197,7 +197,7 @@ links to every version's deck.
 - [River crossing](https://eyereasoner.github.io/eyemind/examples/deck/river-crossing-en-le) (Logical English) — States as lists and a safety rule find both seven-crossing wolf, goat and cabbage plans
 - [Shortest Path](https://eyereasoner.github.io/eyemind/examples/deck/shortest-path) (Logic Script) — Weighted paths and stratified minimum selection
 - [Shortest paths](https://eyereasoner.github.io/eyemind/examples/deck/shortest-path-en-le) (Logical English) — Recursive routes over lists, bounded in length, keep both cheapest routes through a graph containing a cycle
-- [The cheapest listed routes](https://eyereasoner.github.io/eyemind/examples/deck/dijkstra-srl) (SPARQL 1.2 RL) — Listed candidate routes receive total costs and the cheapest alternatives survive stratified negation
+- [The cheapest listed routes](https://eyereasoner.github.io/eyemind/examples/deck/dijkstra-srl) (SPARQL RL) — Listed candidate routes receive total costs and the cheapest alternatives survive stratified negation
 - [The cheapest route](https://eyereasoner.github.io/eyemind/examples/deck/shortest-path-jrl) (JSON-LD Rules) — Routes as new nodes and a negation over cheaper routes find the cost-6 route from a to d
 - [The monkey and bananas](https://eyereasoner.github.io/eyemind/examples/deck/monkey-bananas-jrl) (JSON-LD Rules) — A forward rule over plan lengths drives a backward search that finds four plans for the monkey to reach the bananas
 - [The three-fruit puzzle](https://eyereasoner.github.io/eyemind/examples/deck/fruit-puzzle-pl) (Prolog) — A bounded search with exact integer arithmetic finds the four ordered triples that make the fruit fractions sum to four
@@ -288,25 +288,25 @@ links to every version's deck.
 - [A family with OWL 2 RL](https://eyereasoner.github.io/eyemind/examples/deck/family-owl2rl) (RDF) — OWL 2 RL chains infer grandparents and functional properties expose a sameAs/differentFrom conflict
 - [A name directory](https://eyereasoner.github.io/eyemind/examples/deck/strings-jrl) (JSON-LD Rules) — String primitives and a fact with variables build directory listings, initials and a name's language
 - [A Skolem mother for each person](https://eyereasoner.github.io/eyemind/examples/deck/existential-n3) (Notation3) — Skolem mother IRIs and reciprocal child relations for each person
-- [A trade inside a list](https://eyereasoner.github.io/eyemind/examples/deck/good-cobbler-srl) (SPARQL 1.2 RL) — RDF list patterns extract a trade from a structured description
-- [A Unicode directory](https://eyereasoner.github.io/eyemind/examples/deck/strings-srl) (SPARQL 1.2 RL) — Directory listings, initials and language information from Unicode names
+- [A trade inside a list](https://eyereasoner.github.io/eyemind/examples/deck/good-cobbler-srl) (SPARQL RL) — RDF list patterns extract a trade from a structured description
+- [A Unicode directory](https://eyereasoner.github.io/eyemind/examples/deck/strings-srl) (SPARQL RL) — Directory listings, initials and language information from Unicode names
 - [Age](https://eyereasoner.github.io/eyemind/examples/deck/age) (Logic Script) — Calendar-year and elapsed-day age checks at an explicit reference date
-- [Ancestry by forward closure](https://eyereasoner.github.io/eyemind/examples/deck/family-srl) (SPARQL 1.2 RL) — Recursive forward ancestry over a three-generation family tree
+- [Ancestry by forward closure](https://eyereasoner.github.io/eyemind/examples/deck/family-srl) (SPARQL RL) — Recursive forward ancestry over a three-generation family tree
 - [Ancestry in JSON-LD](https://eyereasoner.github.io/eyemind/examples/deck/family-jrl) (JSON-LD Rules) — Recursive ancestry over JSON-LD data, with a query that projects Alice's descendants
 - [Ancestry on demand](https://eyereasoner.github.io/eyemind/examples/deck/family-recursion-n3) (Notation3) — Recursive backward ancestry selected by a query
 - [Ancestry on demand](https://eyereasoner.github.io/eyemind/examples/deck/family-recursion-jrl) (JSON-LD Rules) — Backward rules over JSON-LD graph patterns return Ann's three descendants, matching the Notation3 query
-- [Completing route distances](https://eyereasoner.github.io/eyemind/examples/deck/distances-srl) (SPARQL 1.2 RL) — Missing kilometre distances are converted from miles without replacing base data
-- [Counting airports with scheduled service](https://eyereasoner.github.io/eyemind/examples/deck/scheduled-airports-rq) (SPARQL 1.2) — California airports with scheduled service are counted by size in a public OurAirports dataset of more than 100,000 triples
+- [Completing route distances](https://eyereasoner.github.io/eyemind/examples/deck/distances-srl) (SPARQL RL) — Missing kilometre distances are converted from miles without replacing base data
+- [Counting airports with scheduled service](https://eyereasoner.github.io/eyemind/examples/deck/scheduled-airports-rq) (SPARQL) — California airports with scheduled service are counted by size in a public OurAirports dataset of more than 100,000 triples
 - [Counting the people under each manager](https://eyereasoner.github.io/eyemind/examples/deck/org-chart-jrl) (JSON-LD Rules) — Recursive rules follow the reporting line, and sorted collections count and name the people under each manager
-- [Cousins across family branches](https://eyereasoner.github.io/eyemind/examples/deck/family-cousins-srl) (SPARQL 1.2 RL) — Bounded generations and inherited branch labels identify cousins across a family tree
+- [Cousins across family branches](https://eyereasoner.github.io/eyemind/examples/deck/family-cousins-srl) (SPARQL RL) — Bounded generations and inherited branch labels identify cousins across a family tree
 - [Easter](https://eyereasoner.github.io/eyemind/examples/deck/easter) (Logic Script) — Easter Sunday by the anonymous Gregorian algorithm, 2021 to 2050
 - [Family cousins](https://eyereasoner.github.io/eyemind/examples/deck/family-cousins) (Logic Script) — Generations, family branches and cousin relationships
 - [French cities](https://eyereasoner.github.io/eyemind/examples/deck/french-cities-n3) (Notation3) — French cities that can reach Nantes through one-way links and explicit schema rules
-- [Grandparents and reverse links](https://eyereasoner.github.io/eyemind/examples/deck/property-paths-srl) (SPARQL 1.2 RL) — Sequential and inverse property paths derive grandparent and child-to-parent links
+- [Grandparents and reverse links](https://eyereasoner.github.io/eyemind/examples/deck/property-paths-srl) (SPARQL RL) — Sequential and inverse property paths derive grandparent and child-to-parent links
 - [N3 family queries](https://eyereasoner.github.io/eyemind/examples/deck/family-n3) (Notation3) — Notation3 backward ancestry and log:query compiled to Logic Script
 - [People with OWL 2 RL](https://eyereasoner.github.io/eyemind/examples/deck/people-owl2rl) (RDF) — OWL 2 RL includes RDFS class and property rules to infer people's types and a broader contact relation
-- [Ranking managers with a SPARQL query](https://eyereasoner.github.io/eyemind/examples/deck/org-chart-rq) (SPARQL 1.2) — A SPARQL 1.2 query counts the people under each manager through the reporting line and ranks the top three
-- [Staffing a project with a SPARQL query](https://eyereasoner.github.io/eyemind/examples/deck/staffing-rq) (SPARQL 1.2) — A SPARQL 1.2 query finds the Rust developers available for a project, with their manager when recorded and their team
+- [Ranking managers with a SPARQL query](https://eyereasoner.github.io/eyemind/examples/deck/org-chart-rq) (SPARQL) — A SPARQL query counts the people under each manager through the reporting line and ranks the top three
+- [Staffing a project with a SPARQL query](https://eyereasoner.github.io/eyemind/examples/deck/staffing-rq) (SPARQL) — A SPARQL query finds the Rust developers available for a project, with their manager when recorded and their team
 - [The Good Cobbler](https://eyereasoner.github.io/eyemind/examples/deck/good-cobbler) (Logic Script) — Trade-specific classification from structured descriptions
 - [Validate a directory](https://eyereasoner.github.io/eyemind/examples/deck/people-shacl) (RDF) — SHACL reports a missing name and an underage directory entry with standard validation results
 
@@ -315,41 +315,41 @@ links to every version's deck.
 - [A good cobbler](https://eyereasoner.github.io/eyemind/examples/deck/good-cobbler-jrl) (JSON-LD Rules) — An @list pattern with a variable reads Joe's trade from the RDF list (good Cobbler)
 - [A named graph inside a message](https://eyereasoner.github.io/eyemind/examples/deck/message-provenance-n3) (Notation3) — Reporters and named-graph readings join within each message without crossing its boundary
 - [A provenance chain](https://eyereasoner.github.io/eyemind/examples/deck/provenance-chain-jrl) (JSON-LD Rules) — Tabled closure of prov:wasDerivedFrom passes a restrictive licence down a PROV-O chain to two published datasets and names who answers for them
-- [A reviewed claim](https://eyereasoner.github.io/eyemind/examples/deck/nested-triple-term-n3) (Notation3) — Nested RDF 1.2 triple terms: one pattern reaches the triple inside a claim inside a review
-- [A time and identifiers for each order](https://eyereasoner.github.io/eyemind/examples/deck/execution-identifiers-srl) (SPARQL 1.2 RL) — Orders share one execution time and receive distinct UUID IRIs and strings
+- [A reviewed claim](https://eyereasoner.github.io/eyemind/examples/deck/nested-triple-term-n3) (Notation3) — Nested RDF triple terms: one pattern reaches the triple inside a claim inside a review
+- [A time and identifiers for each order](https://eyereasoner.github.io/eyemind/examples/deck/execution-identifiers-srl) (SPARQL RL) — Orders share one execution time and receive distinct UUID IRIs and strings
 - [A transport thesaurus](https://eyereasoner.github.io/eyemind/examples/deck/thesaurus-skos) (RDF) — SKOS closes concept hierarchies, exact mappings and ordered collection membership
-- [Accepting a claim](https://eyereasoner.github.io/eyemind/examples/deck/triple-term-n3) (Notation3) — An RDF 1.2 triple term: a claim names a triple without asserting it, and accepting the claim asserts it
+- [Accepting a claim](https://eyereasoner.github.io/eyemind/examples/deck/triple-term-n3) (Notation3) — An RDF triple term: a claim names a triple without asserting it, and accepting the claim asserts it
 - [Accepting a named-graph claim](https://eyereasoner.github.io/eyemind/examples/deck/trig-triple-term-n3) (Notation3) — A triple term inside a named graph, asserted in a formula named for the graph that holds the claim
 - [Ancestors in a named graph](https://eyereasoner.github.io/eyemind/examples/deck/trig-named-graph-n3) (Notation3) — Ancestors derived within a TriG named graph, each conclusion kept in its named-graph formula
 - [Ancestry inside a named graph](https://eyereasoner.github.io/eyemind/examples/deck/named-graph-jrl) (JSON-LD Rules) — Graph nodes match parent links in a named JSON-LD graph and write ancestry into the same graph
 - [Auditing customer and order records](https://eyereasoner.github.io/eyemind/examples/deck/data-quality-audit-pl) (Prolog) — Seven problems in a batch of customer and order records, found with =.., negation over the completed batch, the standard order and a count
 - [Can an AI tutor win overall and lose in every group?](https://eyereasoner.github.io/eyemind/examples/deck/ai-tutor-en-le) (Logical English) — Audit an AI literature review, trace three papers to one cohort and uncover Simpson’s paradox in the pass rates
-- [Choosing between reports](https://eyereasoner.github.io/eyemind/examples/deck/annotated-claims-n3) (Notation3) — Conflicting RDF 1.2 annotated claims ranked by confidence and trust, with typed literals read as numbers
-- [Counting species with a query over OWL 2 RL](https://eyereasoner.github.io/eyemind/examples/deck/species-rq) (SPARQL 1.2) — A SPARQL 1.2 query counts the animals of each class on the graph OWL 2 RL entails from a small taxonomy
-- [Describing quoted graphs with lists](https://eyereasoner.github.io/eyemind/examples/deck/graph-term-emulation-srl) (SPARQL 1.2 RL) — Closed lists of quoted triples yield graph metadata through recursive list traversal
+- [Choosing between reports](https://eyereasoner.github.io/eyemind/examples/deck/annotated-claims-n3) (Notation3) — Conflicting RDF annotated claims ranked by confidence and trust, with typed literals read as numbers
+- [Counting species with a query over OWL 2 RL](https://eyereasoner.github.io/eyemind/examples/deck/species-rq) (SPARQL) — A SPARQL query counts the animals of each class on the graph OWL 2 RL entails from a small taxonomy
+- [Describing quoted graphs with lists](https://eyereasoner.github.io/eyemind/examples/deck/graph-term-emulation-srl) (SPARQL RL) — Closed lists of quoted triples yield graph metadata through recursive list traversal
 - [Exact OWL numeric values](https://eyereasoner.github.io/eyemind/examples/deck/datatypes-owl2rl) (RDF) — OWL exact numeric values substitute across lexical forms and an invalid byte range yields a conflict
 - [Joining a graph and its reporter](https://eyereasoner.github.io/eyemind/examples/deck/trig-graph-join-n3) (Notation3) — Data about a named graph in the default graph joined with data inside that graph
-- [Labels that keep their direction](https://eyereasoner.github.io/eyemind/examples/deck/directional-language-n3) (Notation3) — RDF 1.2 directional language strings keep their base direction through a display rule
+- [Labels that keep their direction](https://eyereasoner.github.io/eyemind/examples/deck/directional-language-n3) (Notation3) — RDF directional language strings keep their base direction through a display rule
 - [Library loans](https://eyereasoner.github.io/eyemind/examples/deck/library-loans-jrl) (JSON-LD Rules) — RDF date ordering and a negation over a return date find the overdue loan and remind Ann by name
 - [Messages keep their boundaries](https://eyereasoner.github.io/eyemind/examples/deck/message-boundaries-n3) (Notation3) — Ordered RDF Messages preserve an empty heartbeat and distinguish reused blank-node labels
 - [Ontology competency questions](https://eyereasoner.github.io/eyemind/examples/deck/ontology-questions-en-le) (Logical English) — Class and property declarations in RDF generate structured competency questions and expected answer shapes
 - [OWL 2 RL family rules](https://eyereasoner.github.io/eyemind/examples/deck/family-owl-jrl) (JSON-LD Rules) — Named OWL 2 RL rules infer grandparents through a property chain and report a sameAs conflict
 - [OWL Property Chain](https://eyereasoner.github.io/eyemind/examples/deck/owl-property-chain) (Logic Script) — A property chain declared as data, followed by one general rule
-- [Preparing a public library catalog](https://eyereasoner.github.io/eyemind/examples/deck/public-catalog-rq) (SPARQL 1.2) — CONSTRUCT publishes public library records as RDF and includes online copies where available
+- [Preparing a public library catalog](https://eyereasoner.github.io/eyemind/examples/deck/public-catalog-rq) (SPARQL) — CONSTRUCT publishes public library records as RDF and includes online copies where available
 - [Property paths](https://eyereasoner.github.io/eyemind/examples/deck/property-paths-jrl) (JSON-LD Rules) — A nested node without @id and @reverse express SPARQL's sequence and inverse property paths
 - [RDF-shaped triples](https://eyereasoner.github.io/eyemind/examples/deck/rdf-pl) (Prolog) — Socrates is of type Mortal by a subclass rule over RDF-shaped triples with full IRIs
-- [Reading a nested collection](https://eyereasoner.github.io/eyemind/examples/deck/collection-nesting-srl) (SPARQL 1.2 RL) — Property paths read nested RDF lists and a blank node property
+- [Reading a nested collection](https://eyereasoner.github.io/eyemind/examples/deck/collection-nesting-srl) (SPARQL RL) — Property paths read nested RDF lists and a blank node property
 - [SKOS thesaurus rules](https://eyereasoner.github.io/eyemind/examples/deck/thesaurus-jrl) (JSON-LD Rules) — Numbered SKOS entailments close broader links and exact matches and read an ordered collection's members
 - [Sliding-window message repair](https://eyereasoner.github.io/eyemind/examples/deck/sliding-window-repair-en-le) (Logical English) — Three-message windows track entry and expiry, retain a priority tie as unresolved and resolve a later conflict
-- [Strong links and their sources](https://eyereasoner.github.io/eyemind/examples/deck/provenance-srl) (SPARQL 1.2 RL) — Strong annotated links yield connections and source-attributed triple terms
+- [Strong links and their sources](https://eyereasoner.github.io/eyemind/examples/deck/provenance-srl) (SPARQL RL) — Strong annotated links yield connections and source-attributed triple terms
 - [Trusted reopening reports](https://eyereasoner.github.io/eyemind/examples/deck/trusted-reports-jrl) (JSON-LD Rules) — A reusable rail policy reads its own rule annotation to accept a quoted reopening report from the dispatcher
 - [Validating a directory with SHACL shapes](https://eyereasoner.github.io/eyemind/examples/deck/people-validation-jrl) (JSON-LD Rules) — Rules for SHACL Core constraints report Bob's missing name and underage age as validation results
 - [What does the report claim?](https://eyereasoner.github.io/eyemind/examples/deck/quoted-report-en-le) (Logical English) — Logical English finds a claim inside a quoted report and reads the recorded score from the outer data
-- [When can Mira use the telescope?](https://eyereasoner.github.io/eyemind/examples/deck/observing-windows-srl) (SPARQL 1.2 RL) — RDF 1.2 reifiers carry time intervals through two SPARQL rules to find when a telescope booking, project membership and clear skies overlap
+- [When can Mira use the telescope?](https://eyereasoner.github.io/eyemind/examples/deck/observing-windows-srl) (SPARQL RL) — RDF reifiers carry time intervals through two SPARQL rules to find when a telescope booking, project membership and clear skies overlap
 - [Which graph reported Milan's score?](https://eyereasoner.github.io/eyemind/examples/deck/named-graphs-en-le) (Logical English) — Logical English reads the original and corrected walking scores with their TriG graph names attached
 - [Who borrowed which book?](https://eyereasoner.github.io/eyemind/examples/deck/library-n3) (Notation3) — A catalog in RDF/XML and loans in JSON-LD joined by N3 rules into who borrowed which title and which loans are overdue
-- [Who stated it, and when?](https://eyereasoner.github.io/eyemind/examples/deck/annotation-n3) (Notation3) — An RDF 1.2 annotation: an asserted triple recovered with the reifier that records who stated it and when
-- [Who supplied a statement?](https://eyereasoner.github.io/eyemind/examples/deck/annotation-evidence-srl) (SPARQL 1.2 RL) — A named reifier links an asserted statement to its author and recording date
+- [Who stated it, and when?](https://eyereasoner.github.io/eyemind/examples/deck/annotation-n3) (Notation3) — An RDF annotation: an asserted triple recovered with the reifier that records who stated it and when
+- [Who supplied a statement?](https://eyereasoner.github.io/eyemind/examples/deck/annotation-evidence-srl) (SPARQL RL) — A named reifier links an asserted statement to its author and recording date
 
 ## Science and measurements
 
@@ -358,13 +358,13 @@ links to every version's deck.
 - [Activity after radioactive decay](https://eyereasoner.github.io/eyemind/examples/deck/radioactive-decay-pl) (Prolog) — A sample at 80 becquerels keeps 20.0 after two half-lives, with float arithmetic and a power
 - [An alert belongs to one observation](https://eyereasoner.github.io/eyemind/examples/deck/message-alerts-jrl) (JSON-LD Rules) — Calls of rdf/4 with triple terms read each observation inside its message's payload when a whole log replays, so only the 29-degree message raises an alert
 - [An alert belongs to one observation](https://eyereasoner.github.io/eyemind/examples/deck/message-alerts-n3) (Notation3) — Independent sensor messages raise an alert only for the observation above the temperature threshold
-- [An alert belongs to one observation in SPARQL](https://eyereasoner.github.io/eyemind/examples/deck/message-alerts-rq) (SPARQL 1.2) — CONSTRUCT with triple-term patterns reads each observation inside its message's payload of a replayed log, so only the 29-degree message raises an alert
-- [An alert belongs to one observation in SPARQL RL](https://eyereasoner.github.io/eyemind/examples/deck/message-alerts-srl) (SPARQL 1.2 RL) — Standard triple-term patterns read each observation inside its message's payload of a replayed log, so only the 29-degree message raises an alert
+- [An alert belongs to one observation](https://eyereasoner.github.io/eyemind/examples/deck/message-alerts-rq) (SPARQL) — CONSTRUCT with triple-term patterns reads each observation inside its message's payload of a replayed log, so only the 29-degree message raises an alert
+- [An alert belongs to one observation](https://eyereasoner.github.io/eyemind/examples/deck/message-alerts-srl) (SPARQL RL) — Standard triple-term patterns read each observation inside its message's payload of a replayed log, so only the 29-degree message raises an alert
 - [Bayes Diagnosis](https://eyereasoner.github.io/eyemind/examples/deck/bayes-diagnosis) (Logic Script) — Normalized probabilities for illustrative printer faults
 - [Beam bending](https://eyereasoner.github.io/eyemind/examples/deck/beam-bending-en-le) (Logical English) — Four illustrative beams compare bending stresses with a limit using exact cross-multiplication
 - [Beam deflection](https://eyereasoner.github.io/eyemind/examples/deck/beam-deflection-pl) (Prolog) — A cantilever under an end load bends 3.90625 mm, within its 5 mm limit, by the formula F L^3 / (3 E I) in float arithmetic
 - [Buck converter design](https://eyereasoner.github.io/eyemind/examples/deck/buck-converter-design-pl) (Prolog) — Duty cycle, current ripple and voltage ripple of an ideal buck converter computed with floats and checked against design limits
-- [Checking for a reviewed temperature](https://eyereasoner.github.io/eyemind/examples/deck/reviewed-measurement-rq) (SPARQL 1.2) — ASK checks whether an accepted review names a recorded temperature using an RDF 1.2 triple term
+- [Checking for a reviewed temperature](https://eyereasoner.github.io/eyemind/examples/deck/reviewed-measurement-rq) (SPARQL) — ASK checks whether an accepted review names a recorded temperature using an RDF triple term
 - [Competitive enzyme inhibition](https://eyereasoner.github.io/eyemind/examples/deck/competitive-enzyme-kinetics-pl) (Prolog) — Michaelis-Menten rates with and without a competitive inhibitor show a significant decrease of 3/7, with float arithmetic
 - [Composed QUDT units](https://eyereasoner.github.io/eyemind/examples/deck/composed-units-qudt) (RDF) — QUDT composes units from factor units, prefixes and prefixed names, normalizes any dimension to SI and reports a currency
 - [Control System](https://eyereasoner.github.io/eyemind/examples/deck/control-system) (Logic Script) — Feedforward and nonlinear feedback commands for two actuators

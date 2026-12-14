@@ -130,7 +130,7 @@ streams of 10,000 RDF Messages each, in the row layout of Jelly-RDF 1.0.
 | `linked-spending` | 158,342 | Many non-ASCII literals and blank nodes. |
 | `muziekweb` | 51,721 | Long non-ASCII literals. |
 | `nanopubs` | 340,000 | Quads in named graphs, mostly unique IRIs. |
-| `yago-annotated-facts` | 45,960 | Triple terms as objects (RDF 1.2). |
+| `yago-annotated-facts` | 45,960 | Triple terms as objects. |
 
 ```sh
 npm run bench -- --suite jelly                        # every workload

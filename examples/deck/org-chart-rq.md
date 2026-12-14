@@ -1,6 +1,6 @@
 # Ranking managers with a SPARQL query
 
-*A SPARQL 1.2 query counts the people under each manager through the reporting line and ranks the top three.*
+*A SPARQL query counts the people under each manager through the reporting line and ranks the top three.*
 
 [org-chart-rq.rq](https://github.com/eyereasoner/eyemind/blob/main/examples/org-chart-rq.rq) · [data/org-chart-rq.ttl](https://github.com/eyereasoner/eyemind/blob/main/examples/data/org-chart-rq.ttl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/org-chart-rq.srj) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/org-chart-rq.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/org-chart-rq.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=org-chart-rq)
 

@@ -27,7 +27,7 @@ distinction to carry a source across a rule that accepts strong links.
 `provenance-srl.srl`:
 
 ```srl
-# Statements carry their source as RDF 1.2 annotations: who said that a link
+# Statements carry their source as RDF annotations: who said that a link
 # exists and how strong it is. Only strong links connect places, and
 # connection is transitive. Shows reifiers, annotation syntax and triple terms.
 PREFIX : <http://example.org/links#>
@@ -73,7 +73,7 @@ PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 :survey :reported <<( :b :link :d )>> .
 ```
 
-Only links with weight greater than 5 create connections. Transitivity connects a to d through b. A separate rule reports every source’s original link as an RDF 1.2 triple term, including the weak rumour.
+Only links with weight greater than 5 create connections. Transitivity connects a to d through b. A separate rule reports every source’s original link as an RDF triple term, including the weak rumour.
 
 The check report records the corresponding claims as JavaScript expressions:
 

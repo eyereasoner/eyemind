@@ -1,7 +1,7 @@
 % Socrates is a human, and the class of humans is a subclass of the mortals.
 %
 % A rule that follows the class hierarchy concludes that Socrates is mortal,
-% as the Logic Script, Notation3 and SPARQL 1.2 RL versions conclude. Shows
+% as the Logic Script, Notation3 and SPARQL RL versions conclude. Shows
 % templates, one general rule, facts and a query in Logical English.
 
 the templates are:

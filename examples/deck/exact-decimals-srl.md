@@ -45,7 +45,7 @@ RULE {
 }
 ```
 
-These functions and numeric promotions follow [SPARQL 1.2 RL](https://www.w3.org/TR/sparql12-rl/), with the expression functions defined by SPARQL.
+These functions and numeric promotions follow [SPARQL RL](https://www.w3.org/TR/sparql12-rl/), with the expression functions defined by SPARQL.
 
 ---
 

@@ -96,7 +96,7 @@ rdf(iri('urn:eyemind:message-log:message-provenance-n3.trig#message2'), iri('htt
 
 ## Why these conclusions follow
 
-The payload describes each triple of its message’s default graph by an RDF 1.2 triple term, and the message’s own named graph is an `eymsg:namedGraph` node of the payload, with its `eymsg:graphName` and the triple terms of its triples. The rule joins the station of the payload with the temperature of its named graph node, so both stay within the same envelope. A triple term states nothing, so neither station nor reading holds in the replay itself.
+The payload describes each triple of its message’s default graph by an RDF triple term, and the message’s own named graph is an `eymsg:namedGraph` node of the payload, with its `eymsg:graphName` and the triple terms of its triples. The rule joins the station of the payload with the temperature of its named graph node, so both stay within the same envelope. A triple term states nothing, so neither station nor reading holds in the replay itself.
 
 The replay vocabulary describes the stream; its envelope links do not assert
 the payload triples in the outer graph. Rules can inspect and deliberately

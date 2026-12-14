@@ -1,6 +1,6 @@
 # Checking for a reviewed temperature
 
-*ASK checks whether an accepted review names a recorded temperature using an RDF 1.2 triple term.*
+*ASK checks whether an accepted review names a recorded temperature using an RDF triple term.*
 
 [reviewed-measurement-rq.rq](https://github.com/eyereasoner/eyemind/blob/main/examples/reviewed-measurement-rq.rq) · [data/reviewed-measurement-rq.ttl](https://github.com/eyereasoner/eyemind/blob/main/examples/data/reviewed-measurement-rq.ttl) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/reviewed-measurement-rq.srj) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/reviewed-measurement-rq.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/reviewed-measurement-rq.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=reviewed-measurement-rq)
 

@@ -6,7 +6,7 @@
 
 ## La pregunta
 
-Sócrates es un ser humano, y la clase de los humanos es una subclase de los mortales. ¿A qué clases pertenece Sócrates? Las versiones en Logic Script, Notation3 y SPARQL 1.2 RL hacen la misma pregunta con la misma estructura: una regla general sigue la jerarquía de clases.
+Sócrates es un ser humano, y la clase de los humanos es una subclase de los mortales. ¿A qué clases pertenece Sócrates? Las versiones en Logic Script, Notation3 y SPARQL RL hacen la misma pregunta con la misma estructura: una regla general sigue la jerarquía de clases.
 
 ## Contexto histórico
 

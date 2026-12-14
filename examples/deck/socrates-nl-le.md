@@ -6,7 +6,7 @@
 
 ## De vraag
 
-Socrates is een mens, en de klasse van de mensen is een deelklasse van de sterfelijken. Tot welke klassen behoort Socrates? De versies in Logic Script, Notation3 en SPARQL 1.2 RL stellen dezelfde vraag met dezelfde structuur: één algemene regel volgt de klassenhiërarchie.
+Socrates is een mens, en de klasse van de mensen is een deelklasse van de sterfelijken. Tot welke klassen behoort Socrates? De versies in Logic Script, Notation3 en SPARQL RL stellen dezelfde vraag met dezelfde structuur: één algemene regel volgt de klassenhiërarchie.
 
 ## Historische achtergrond
 
