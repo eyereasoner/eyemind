@@ -5,6 +5,8 @@ recently updated guides come first.*
 
 ## Guides
 
+- [SPARQL queries, Update and RL](sparql.md) · updated 14 December 2026 ·
+  queries with checked proofs, lists and maps, updates, rules in SPARQL and their translation to CONSTRUCT queries.
 - [Testing and releasing eyemind](development.md) · updated 14 December 2026 ·
   run the tests and benchmarks, refresh the upstream data and publish a release.
 - [Running eyemind from the command line](command-line.md) · updated 14 December 2026 ·
@@ -19,8 +21,6 @@ recently updated guides come first.*
 - [Writing Logic Script](logic-script.md) · updated 12 December 2026 ·
   statements, terms and names, derived and inspected rules, how eyemind
   reasons, goals that wait, why negation is safe, and troubleshooting.
-- [SPARQL queries, Update and RL](sparql.md) · updated 12 December 2026 ·
-  queries with checked proofs, lists and maps, updates, rules in SPARQL and their translation to CONSTRUCT queries.
 - [Getting started with JSON-LD and JSON-LD Rules](jsonld-intro.md) · updated 12 December 2026 ·
   read a link between two people, infer an ancestor link, and check family data with a list and a graph pattern.
 - [One message log, every rule language](message-languages.md) · updated 11 December 2026 ·

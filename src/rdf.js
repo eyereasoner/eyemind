@@ -20,7 +20,7 @@ import { lex } from './rdf-lexer.js';
 import { checkRdfSyntax } from './rdf-syntax.js';
 import { Parser } from './rdf-parser.js';
 import { parseRdfXml, parseRdfXmlMessages, writeRdfXml } from './rdf-xml.js';
-import { jsonLdToRdf, rdfToJsonLd } from './jsonld.js';
+import { JsonLdError, jsonLdToRdf, rdfToJsonLd } from './jsonld.js';
 import { readJelly, writeJelly } from './jelly.js';
 import { Blank, GraphTerm, Iri, ListTerm, Literal, RDF_NS, clearParserCaches, literalParts } from './rdf-prelude.js';
 import { EyemindError, Struct } from './terms.js';
@@ -192,7 +192,7 @@ function neutralWrite(write) {
   try {
     return write();
   } catch (error) {
-    throw error instanceof SyntaxError ? new EyemindError(error.message) : error;
+    throw error instanceof SyntaxError || error instanceof JsonLdError ? new EyemindError(error.message) : error;
   }
 }
 
@@ -487,7 +487,7 @@ function assertLineSyntax(text) {
 // N-Triples tests keep a document's labels and RDFC-1.0 gives its own.
 export function writeRdf(quads, { format = 'turtle', prefixes = {}, blankNodePrefix = '', emptyGraphs = [], blankLabel = null, ...jsonld } = {}) {
   if (emptyGraphs.length && format !== 'trig') throw new EyemindError(`${format} cannot represent empty named graphs; write trig`);
-  if (format === 'json-ld') return `${JSON.stringify(rdfToJsonLd(neutralQuads(quads, blankNodePrefix), jsonld), null, 2)}\n`;
+  if (format === 'json-ld') return neutralWrite(() => `${JSON.stringify(rdfToJsonLd(neutralQuads(quads, blankNodePrefix), jsonld), null, 2)}\n`);
   // Jelly is bytes.
   if (format === 'jelly') return neutralWrite(() => writeJelly(neutralQuads(quads, blankNodePrefix), { namespaces: prefixes, ...jsonld }));
   if (format === 'rdf-xml') return neutralWrite(() => writeRdfXml(neutralQuads(quads, blankNodePrefix), prefixes));

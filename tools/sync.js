@@ -4,7 +4,7 @@ import { execFileSync } from 'node:child_process';
 import { cpSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, readlinkSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join, resolve, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { manifestCases, RDF_MANIFESTS, sparqlRlCases, SRL_BASE, W3C_BASE } from '../test/w3c.js';
+import { manifestCases, RDF_MANIFESTS, sparqlRlCases, SRL_BASE, srlLocal, W3C_BASE } from '../test/w3c.js';
 import { shaclCases, SHACL_BASE, SHACL_PATH } from '../test/shacl.js';
 import { mobibenchCases, MOBIBENCH_ARCHIVE, MOBIBENCH_SUBSUITE } from '../test/mobibench.js';
 import { leCases, leIncludedAddresses, LE_DOCUMENTS, LE_PATH, LE_SOURCE } from '../test/logical-english.js';
@@ -146,9 +146,9 @@ function licenses(source, target) {
 
 // In particular, a missing negative-syntax input must not count as a test
 // rejection. Check the files before publishing the manifests that name them.
-function validate(cases, base, mirror) {
+function validate(cases, base, mirror, local = (iri) => iri) {
   if (!cases.length) throw new Error(`no cases found for ${base}`);
-  for (const c of cases) for (const iri of [c.manifest, c.action, c.query, c.result, c.ruleset, ...(c.data ?? []), ...(c.graphData ?? []), ...(c.shapes ?? [])].filter(Boolean)) {
+  for (const c of cases) for (const iri of [c.manifest, c.action, c.query, c.result, c.ruleset, ...(c.data ?? []), ...(c.graphData ?? []), ...(c.shapes ?? [])].filter(Boolean).map(local)) {
     if (!iri.startsWith(base)) throw new Error(`${c.id}: resource outside the mirrored suite: ${iri}`);
     const path = resolve(mirror, decodeURIComponent(iri.slice(base.length).replace(/#.*$/, '')));
     if (!path.startsWith(`${resolve(mirror)}${sep}`) || !existsSync(path) || !statSync(path).isFile()) {
@@ -224,7 +224,7 @@ export async function syncTestSuites({ root = ROOT, checkouts = {}, log = consol
     if (existsSync(join(srlCheckout, SRL_TRANSLATIONS))) copy(join(srlCheckout, SRL_TRANSLATIONS), join(srl, 'translations'));
     licenses(srlCheckout, srl);
     const srlCases = sparqlRlCases({ mirror: srl });
-    validate(srlCases, SRL_BASE, srl);
+    validate(srlCases, SRL_BASE, srl, srlLocal);
     const srlInfo = { source: SRL_SOURCE, revision: revision(srlCheckout), path: SRL_PATH, cases: srlCases.length };
     metadata(srl, srlInfo);
 

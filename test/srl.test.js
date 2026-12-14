@@ -12,7 +12,7 @@ import { SrlError, compileSrl, parseRuleSet, readRuleSet, reasonSrl, srlContextF
 import { loadInputs } from '../src/formats.js';
 import { assert, command } from './helpers.js';
 import { translateRule } from '../src/srl-construct.js';
-import { runSparqlRl, runSrlTranslationCase, sparqlRlCases, srlTranslationExamples } from './w3c.js';
+import { runSparqlRl, runSrlTranslationCase, sparqlRlCases } from './w3c.js';
 
 export const tests = {};
 const test = (name, fn) => {
@@ -530,6 +530,31 @@ test('translation: --program --to rq writes one CONSTRUCT query per rule of a .s
   assert.match(command(['--program', '--to', 'rq', 'examples/socrates-n3.n3']).stderr, /--program --to rq translates a SPARQL 1.2 RL rule set/);
 });
 
+test('symmetric RDF: a literal subject is derived and matched; its CONSTRUCT query leaves it out, JSON-LD and RDF/XML refuse it', () => {
+  // SPARQL 1.2 RL reasons over symmetric RDF, as SPARQL patterns do; only a
+  // CONSTRUCT template keeps to RDF, so the translated query drops 5 :inv :a.
+  const rules = 'RULE { ?o :inv ?s } WHERE { ?s :p ?o }\nRULE { ?x :back ?y } WHERE { ?x :inv ?y FILTER(isLiteral(?x)) }';
+  const data = [[`${P}:a :p 5 . :a :p :b .`, 'data.ttl']];
+  assert.deepEqual(derived(rules, { data }).sort(), ['5 :back :a .', '5 :inv :a .', ':b :inv :a .']);
+  const directory = mkdtempSync(join(tmpdir(), 'eyemind-symmetric-'));
+  writeFileSync(join(directory, 'rules.srl'), `${P}${rules}`);
+  writeFileSync(join(directory, 'data.ttl'), data[0][0]);
+  const translated = command(['--program', '--to', 'rq', join(directory, 'rules.srl')]);
+  assert.equal(translated.code, 0, translated.stderr);
+  writeFileSync(join(directory, 'rule1-rq.rq'), translated.stdout.split(/^# Rule 2/m)[0]);
+  const constructed = command([join(directory, 'rule1-rq.rq'), join(directory, 'data.ttl')]);
+  assert.equal(constructed.code, 0, constructed.stderr);
+  assert.match(constructed.stdout, /^:b :inv :a \.$/m);
+  assert.doesNotMatch(constructed.stdout, /^5 /m);
+  // A format whose subject cannot be a literal refuses the triple rather
+  // than write another one.
+  for (const format of ['json-ld', 'rdf-xml']) {
+    const r = command(['--to', format, join(directory, 'rules.srl'), join(directory, 'data.ttl')]);
+    assert.equal(r.code, 1, r.stdout);
+    assert.match(r.stderr, /cannot write a triple whose subject is the literal "5"; write it as Turtle, TriG or N-Triples/);
+  }
+});
+
 test('translation: over each W3C evaluation test\'s closure, the CONSTRUCT queries of its rules add nothing and give its inferences', () => {
   const failures = [];
   const cases = sparqlRlCases().filter((c) => c.type === 'RulesEvalTest');
@@ -543,9 +568,6 @@ test('translation: over each W3C evaluation test\'s closure, the CONSTRUCT queri
   assert.deepEqual(failures, []);
   assert.ok(cases.length > 0);
 });
-
-// The translation examples of the note, once the cached suite has them.
-for (const { name, run } of srlTranslationExamples()) tests[`translation example ${name}`] = run;
 
 // The W3C SPARQL 1.2 RL test suite, one test per section.
 for (const [section, run] of Object.entries(runSparqlRl())) tests[`W3C SPARQL 1.2 RL ${section}`] = run;

@@ -323,7 +323,12 @@ export function writeRdfXml(quads, prefixes = {}) {
     namespaces.set(name, m[1]);
     return `${name}:${m[2]}`;
   };
-  const subjectAttribute = (t) => (t.termType === 'blank' ? `rdf:nodeID="${escape(t.value, true)}"` : `rdf:about="${escape(t.value, true)}"`);
+  const subjectAttribute = (t) => {
+    // A SPARQL 1.2 RL or N3 conclusion can have a literal subject, which
+    // rdf:about would turn into an IRI.
+    if (t.termType === 'literal') throw new SyntaxError(`RDF/XML cannot write a triple whose subject is the literal ${JSON.stringify(t.value)}; write it as Turtle, TriG or N-Triples`);
+    return t.termType === 'blank' ? `rdf:nodeID="${escape(t.value, true)}"` : `rdf:about="${escape(t.value, true)}"`;
+  };
   const property = (p, o, indent) => {
     const name = qname(p.value);
     if (o.termType === 'iri') return `${indent}<${name} rdf:resource="${escape(o.value, true)}"/>`;

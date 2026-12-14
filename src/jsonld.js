@@ -17,7 +17,7 @@ const CONTAINERS = ['@graph', '@id', '@index', '@language', '@list', '@set', '@t
 const TERM_KEYS = new Set(['@id', '@reverse', '@container', '@context', '@direction', '@index', '@language', '@nest', '@prefix', '@protected', '@type']);
 const MAX_REMOTE = 32;
 
-class JsonLdError extends Error {
+export class JsonLdError extends Error {
   constructor(code, message = code) {
     super(message === code ? code : `${code}: ${message}`);
     this.code = code;
@@ -774,6 +774,9 @@ export function rdfToJsonLd(quads, { useNativeTypes = false, useRdfType = false,
   const once = new Map(), compound = new Map(), nil = new Map();
   for (const [s, p, o, g] of quads) {
     if (s.termType === 'triple' || o.termType === 'triple') fail('invalid RDF term', 'JSON-LD has no triple terms');
+    // A SPARQL 1.2 RL or N3 conclusion can have a literal subject, which a
+    // node's @id would turn into an IRI.
+    if (s.termType === 'literal') fail('invalid RDF term', `JSON-LD cannot write a triple whose subject is the literal ${JSON.stringify(s.value)}; write it as Turtle, TriG or N-Triples`);
     const name = g ? id(g) : '@default';
     if (!graphs.has(name)) graphs.set(name, new Map());
     if (name !== '@default' && !graphs.get('@default').has(name)) graphs.get('@default').set(name, { '@id': name });

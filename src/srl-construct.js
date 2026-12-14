@@ -3,7 +3,10 @@
 // Shapes, issue 1303): executing a rule's query over the dataset whose
 // default graph is the evaluation graph and whose named graph
 // <urn:srl:base-graph> is the base graph gives the rule's evalRule result,
-// up to the identity of the blank nodes the head creates.
+// up to the identity of the blank nodes the head creates, and except for
+// triples whose subject is a literal: a rule set, like a SPARQL pattern,
+// works over symmetric RDF, where a literal can be a subject, while a
+// CONSTRUCT template keeps only RDF triples and leaves such a triple out.
 //
 //   triple pattern, path            unchanged
 //   FILTER(E)                       FILTER(E), in place

@@ -1,6 +1,6 @@
 # SPARQL queries, Update and RL
 
-*Updated 12 December 2026*
+*Updated 14 December 2026*
 
 ![Quill holds a SELECT query card asking who knows Rust. Mind hands back a table with two rows, ada on the platform team and linus on the tools team, and says: two rows, with a checked proof.](../assets/guides/sparql/01-select.svg)
 
@@ -178,6 +178,14 @@ graph is the evaluation graph and whose named graph
 the solution, and `GROUP` a sub-`SELECT` joined on its keys. The queries do
 not evaluate the rule set: its imports, DATA blocks, stratification and
 repeated rounds stay with the rule set evaluation that runs them.
+
+A rule set works over symmetric RDF, as SPARQL patterns do: a literal can be
+a subject. `RULE { ?o :inv ?s } WHERE { ?s :p ?o }` over `:a :p 5` derives
+`5 :inv :a`, and later rules match it. A `CONSTRUCT` template keeps only RDF
+triples, so the rule's translated query leaves that triple out. eyemind
+writes such a triple in Turtle, TriG and N-Triples with the literal as its
+subject, which those syntaxes do not allow for RDF; JSON-LD, RDF/XML and
+Jelly cannot express it, and refuse it.
 
 ```sh
 eyemind --program --to rq examples/distances-srl.srl     # one CONSTRUCT query per rule

@@ -203,11 +203,17 @@ export function runManifests(manifests = RDF_MANIFESTS) {
 export const SRL_BASE = 'https://w3c.github.io/data-shapes/shacl12-test-suite/tests/sparql-rl/';
 const SRL_MIRROR = cachePaths().srl;
 const SRLT = 'http://www.w3.org/ns/sparql-rl-tests#';
-const srlRead = (url) => readFileSync(join(SRL_MIRROR, ...url.slice(SRL_BASE.length).replace(/#.*$/, '').split('/')), 'utf8');
+// The translation examples of the note "Translation of SPARQL-RL to SPARQL"
+// are published beside the suite, not in it, and the root manifest does not
+// include them; the cache keeps them in translations/. Their tests keep the
+// IRIs of where they are published.
+export const SRL_TRANSLATIONS_BASE = 'https://w3c.github.io/data-shapes/sparql12-rl/example-translations/';
+export const srlLocal = (url) => (url.startsWith(SRL_TRANSLATIONS_BASE) ? `${SRL_BASE}translations/${url.slice(SRL_TRANSLATIONS_BASE.length)}` : url);
+const srlRead = (url) => readFileSync(join(SRL_MIRROR, ...srlLocal(url).slice(SRL_BASE.length).replace(/#.*$/, '').split('/')), 'utf8');
 
 // A manifest of the SPARQL 1.2 RL suite, indexed by subject and predicate.
 function manifestGraph(url, mirror) {
-  const path = join(mirror, ...url.slice(SRL_BASE.length).replace(/#.*$/, '').split('/'));
+  const path = join(mirror, ...srlLocal(url).slice(SRL_BASE.length).replace(/#.*$/, '').split('/'));
   const { quads } = parseRdf(readFileSync(path, 'utf8'), { format: 'turtle', base: url });
   const index = new Map();
   for (const [s, p, o] of quads) {
@@ -232,10 +238,12 @@ export function sparqlRlCases({ mirror = SRL_MIRROR } = {}) {
   const graph = (url) => manifestGraph(url, mirror);
   const top = graph(root);
   const includes = top.quads.filter((q) => q[1].args[0] === `${MF}include`).flatMap((q) => top.list(q[2])).map((t) => t.args[0]);
+  const translations = `${SRL_TRANSLATIONS_BASE}manifest.ttl`;
+  if (existsSync(join(mirror, 'translations', 'manifest.ttl'))) includes.push(translations);
   const cases = [];
   for (const manifest of includes) {
     const g = graph(manifest);
-    const section = manifest.split('/').slice(-2, -1)[0];
+    const section = manifest === translations ? 'translations' : manifest.split('/').slice(-2, -1)[0];
     for (const entry of g.entries()) {
       const type = g.objects(entry, `${RDF}type`).map((t) => t.args[0]).find((t) => t.startsWith(SRLT));
       if (!type) continue;
@@ -245,6 +253,12 @@ export function sparqlRlCases({ mirror = SRL_MIRROR } = {}) {
         c.ruleset = g.objects(action, `${SRLT}ruleset`)[0].args[0];
         c.data = g.objects(action, `${SRLT}data`).map((t) => t.args[0]);
         c.result = g.objects(entry, `${MF}result`)[0].args[0];
+      } else if (c.type === 'RulesPositiveTranslationTest') {
+        // The data to compare the queries over shares the rule file's stem.
+        c.action = action.args[0];
+        c.result = g.objects(entry, `${MF}result`)[0].args[0];
+        const stem = c.action.replace(/\.srl$/, '');
+        c.data = [`${stem}-data.ttl`, `${stem}-data.trig`].filter((url) => existsSync(join(mirror, ...srlLocal(url).slice(SRL_BASE.length).split('/'))));
       } else c.action = action.args[0];
       cases.push(c);
     }
@@ -253,6 +267,18 @@ export function sparqlRlCases({ mirror = SRL_MIRROR } = {}) {
 }
 
 export function runSparqlRlCase(c) {
+  if (c.type === 'RulesPositiveTranslationTest') {
+    // The rule's query gives the graph the published query gives over the
+    // example's data; the text of the queries may differ.
+    const translated = translateRuleSet(readRuleSet(srlRead(c.action), { base: c.action, filename: c.action }));
+    if (translated.length !== 1) throw new Error(`${c.action} holds ${translated.length} rules, not one`);
+    if (c.data.length !== 1) throw new Error(`${c.action} has no example data`);
+    const files = { [`data.${c.data[0].slice(c.data[0].lastIndexOf('.') + 1)}`]: srlRead(c.data[0]) };
+    const expected = construct(srlRead(c.result), files);
+    const actual = construct(translated[0], files);
+    if (!isomorphic(actual.map(byValue), expected.map(byValue))) throw new Error(`the translated query gives another graph\n${translated[0]}`);
+    return;
+  }
   if (c.type === 'RulesEvalTest') {
     const data = c.data.flatMap((url) => parseRdf(srlRead(url), { format: 'turtle', base: url, scope: url }).quads);
     const expected = parseRdf(srlRead(c.result), { format: 'turtle', base: c.result, scope: 'expected' }).quads.map(byValue);
@@ -361,28 +387,6 @@ export function runSrlTranslationCase(c) {
     const show = (qs) => qs.map((q) => q.slice(0, 3).map((t) => write(t)).join(' ')).sort().join('\n') || '(empty)';
     throw new Error(`the queries do not give the inference graph\nexpected:\n${show(inferred)}\nactual:\n${show([...answers.values()].map(deskolemize))}`);
   }
-}
-
-// The translation examples of the note, when the cache has them: each rule's
-// query gives the graph the published query gives over the example's data.
-export function srlTranslationExamples({ mirror = SRL_MIRROR } = {}) {
-  const directory = join(mirror, 'translations');
-  if (!existsSync(join(directory, 'manifest.ttl'))) return [];
-  const g = manifestGraph(`${SRL_BASE}translations/manifest.ttl`, mirror);
-  const read = (url) => readFileSync(join(mirror, ...url.slice(SRL_BASE.length).split('/')), 'utf8');
-  return g.entries().map((entry) => {
-    const action = g.objects(entry, `${MF}action`)[0].args[0];
-    const stem = action.replace(/\.srl$/, '');
-    const data = [`${stem}-data.ttl`, `${stem}-data.trig`].find((url) => existsSync(join(mirror, ...url.slice(SRL_BASE.length).split('/'))));
-    return { name: stem.slice(stem.lastIndexOf('/') + 1), run: () => {
-      const translated = translateRuleSet(readRuleSet(read(action), { base: action, filename: action }));
-      assert.equal(translated.length, 1, `${action} holds one rule`);
-      const files = { [`data.${data.slice(data.lastIndexOf('.') + 1)}`]: read(data) };
-      const expected = construct(read(g.objects(entry, `${MF}result`)[0].args[0]), files);
-      const actual = construct(translated[0], files);
-      if (!isomorphic(actual.map(byValue), expected.map(byValue))) throw new Error(`the translated query gives another graph\n${translated[0]}`);
-    } };
-  });
 }
 
 // One test function per section of the suite.

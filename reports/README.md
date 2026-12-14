@@ -7,7 +7,9 @@ Every `npm test` invocation runs the cached W3C suites and writes:
   N-Triples and N-Quads canonicalization cases, and the RDF 1.1 and 1.2
   entailment cases.
 - [w3c-sparql-rl-earl.ttl](w3c-sparql-rl-earl.ttl): SPARQL 1.2 RL syntax,
-  well-formedness, stratification and evaluation cases.
+  well-formedness, stratification and evaluation cases, and the translation
+  examples of the note "Translation of SPARQL-RL to SPARQL", under the IRIs
+  of `sparql12-rl/example-translations/`, where they are published.
 - [w3c-shacl-earl.ttl](w3c-shacl-earl.ttl): every SHACL 1.2 case, with
   complete validation reports compared; a case that needs what eyemind does
   not implement is untested.
@@ -44,7 +46,10 @@ without forking or pushing; `--ref TAG` picks another release.
 
 The RDF report is split by syntax into the RDF 1.2 tests of Turtle, TriG,
 N-Triples, N-Quads and RDF/XML, and the SPARQL 1.2 report holds the tests
-under `sparql/sparql12/`, as the reports of those folders do.
+under `sparql/sparql12/`, as the reports of those folders do. The submitted
+SPARQL 1.2 RL report holds the tests of the suite's root manifest, which the
+Working Group's report page counts; the translation examples are not among
+them.
 
 The [upstream suites](../test/UPSTREAM.md) are downloaded into `.cache/` when
 missing and reused on subsequent runs. `npm run sync` refreshes them.
