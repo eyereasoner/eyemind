@@ -2,7 +2,7 @@
 
 ```text
 Title:      The Logic Script (LS) Language and Proof Format
-Version:    eyemind 0.10.0
+Version:    eyemind 0.10.1
 Author:     Jos De Roo (KNoWS, IDLab, Ghent University – imec)
 ```
 
