@@ -2,7 +2,8 @@
 
 eyemind is a dependency-free reasoner for Logic Script (LS), a rule language
 with JavaScript syntax, forward and backward reasoning, and checkable proofs.
-It interoperates with RDF 1.2, Notation3 (N3), SPARQL 1.2 queries, SPARQL 1.2 RL (SRL) and SHACL 1.2.
+It reads and writes RDF in every common syntax, and reads Notation3 (N3),
+SPARQL queries and updates, SPARQL RL (SRL), JSON-LD Rules (JRL) and SHACL.
 LS programs are JavaScript scripts, saved as `.js` files;
 LS conclusions, proofs and check reports are JavaScript expressions that a
 reader turns back into terms without running them. N3, SRL and SPARQL query

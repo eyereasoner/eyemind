@@ -3,8 +3,9 @@
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.23824021-blue.svg)](https://doi.org/10.5281/zenodo.23824021)
 [![npm](https://img.shields.io/npm/v/eyemind.svg)](https://www.npmjs.com/package/eyemind)
 
-eyemind is a dependency-free Logic Script (LS) reasoner with forward and backward reasoning and checkable proofs,
-for RDF 1.2, Notation3, SPARQL 1.2 (queries, Update and RL), JSON-LD Rules, SHACL 1.2, Logical English and Prolog.
+eyemind is a dependency-free Logic Script (LS) reasoner with checkable proofs.
+It reads LS, Logical English (LE), Prolog, Notation3 (N3), SPARQL RL (SRL), JSON-LD Rules (JRL), SPARQL and SHACL,
+and reads and writes RDF as Turtle, TriG, N-Triples, N-Quads, RDF/XML, JSON-LD and Jelly.
 It runs on the command line, in JavaScript and in the browser.
 
 - **Try it** · [Playground](https://eyereasoner.github.io/eyemind/playground/) ·
