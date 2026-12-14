@@ -2,7 +2,7 @@
 
 ```text
 Title:      Logical English Input for Logic Script
-Version:    eyemind 0.10.8
+Version:    eyemind 0.10.9
 Author:     Jos De Roo (KNoWS, IDLab, Ghent University – imec)
 ```
 
