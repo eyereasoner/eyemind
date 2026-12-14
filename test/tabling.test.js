@@ -205,6 +205,9 @@ export const tests = {
     // Its table is established by the replay of its one answer, not expanded.
     assert.match(result.proof, /^called\(r\(3\), \[r\(3\)\]\)$/m);
     assert.doesNotMatch(result.proof, /^called\(r\(A\)/m);
+    // Making the proof tries the open table r(A) for no more extra inferences
+    // than the run made, at least 10,000, not for 500,000.
+    assert.ok(result.stats.inferences <= 10100, JSON.stringify(result.stats));
     // An open question has every natural number as an answer, and does not end.
     throwsMatching(() => run(program("tabled('r', 1)\nfact(r(0))\nimplied_by(r(N), [r(M), is(N, add(M, 1))])\nquery(r(X))"),
       { maxInferences: 100000 }), /exceeded max_inferences/);

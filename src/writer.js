@@ -46,13 +46,14 @@ function validVariableName(name) {
 // letters and digits stay, an underscore doubles and any other character
 // becomes _hex_. Names already starting with the prefix are encoded too.
 function encodeName(name) {
-  const out = ['VAR_'];
+  let out = 'VAR_';
   for (const ch of name) {
-    if (/^[A-Za-z0-9]$/.test(ch)) out.push(ch);
-    else if (ch === '_') out.push('__');
-    else out.push(`_${ch.codePointAt(0).toString(16)}_`);
+    const code = ch.codePointAt(0);
+    if ((code >= 48 && code <= 57) || (code >= 65 && code <= 90) || (code >= 97 && code <= 122)) out += ch;
+    else if (code === 95) out += '__';
+    else out += `_${code.toString(16)}_`;
   }
-  return out.join('');
+  return out;
 }
 
 const ENCODED = /([A-Za-z0-9])|__|_([0-9a-f]+)_/y;

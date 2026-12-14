@@ -1662,7 +1662,12 @@ function certify(solver, questions, firings) {
   let volume = 0;
   const runLimit = solver.maxInferences;
   const limit = Math.min(runLimit, 500000);
-  let tableLimit = Math.min(runLimit, solver.stats.inferences + limit);
+  // Completing a tabled call the run did not finish costs at most what the
+  // run itself did, and no less than 10,000 inferences: an open table that
+  // never ends, such as one a ground tabled call stopped early, then gives
+  // up soon rather than after the whole limit.
+  const tableExtra = Math.min(limit, Math.max(10000, solver.stats.inferences));
+  let tableLimit = Math.min(runLimit, solver.stats.inferences + tableExtra);
   const callKeyOf = (call) => variant(call, true);
   let recorded = null;
   // The nodes of the answers of tabled calls, whose steps their replays follow.
@@ -1790,7 +1795,7 @@ function certify(solver, questions, firings) {
   for (const question of questions) {
     budget = 0;
     volume = 0;
-    tableLimit = Math.min(runLimit, solver.stats.inferences + limit);
+    tableLimit = Math.min(runLimit, solver.stats.inferences + tableExtra);
     const outcome = attempt(() => settler.answers(question));
     if (outcome === null || outcome.status === 'unsettled') continue;
     if (outcome.status === 'failed') {

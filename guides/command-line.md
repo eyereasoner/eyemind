@@ -119,8 +119,9 @@ Arithmetic also limits integer growth. `pow(A, B)` with integer `B > 0` and
 
 Making a proof's call tables is bounded per question by the smaller of the
 run's inference limit and 500,000 calls plus answers, and by 8,388,608 UTF-16
-code units of answer text. The same count limit caps the extra inferences
-spent completing missing tabled calls. If the certificate needs evidence
+code units of answer text. Completing a tabled call the run did not finish
+may spend as many extra inferences as the run itself did, at least 10,000
+and at most that count limit. If the certificate needs evidence
 beyond these bounds, `--proof` reports an error. A plain run can still
 give the answers.
 
