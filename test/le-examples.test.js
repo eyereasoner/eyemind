@@ -42,6 +42,17 @@ function messageAnswers(entry) {
 }
 
 export const tests = {
+  'the AI tutor example compares distinct methods even with two rows for one method'() {
+    const output = answers('ai-tutor', (source) => source.split('scenario observed is:')[0] + `
+    the tutor has 8 passes among 10 students in the higher group.
+    the tutor has 2 passes among 10 students in the higher group.
+
+query winners is:
+    which method leads in the higher group.
+`);
+    assert.equal(output.trim(), '% query winners\n% no answers');
+  },
+
   'LE example names end in the declared language code'() {
     for (const { name, files } of readManifest()) {
       const source = files?.find((file) => file.endsWith('.le'));

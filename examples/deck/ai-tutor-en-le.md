@@ -52,10 +52,14 @@ compares pass rates in each group and in the whole class.
 a method leads in a group
     if the method has A passes among B students in the group
     and another method has C passes among D students in the group
+    and the other method is different from the method
     and A * D > C * B.
 ```
 
-The last line compares two fractions without rounding. For the higher
+In Logical English, “another method” introduces a second variable. The
+explicit inequality requires it to refer to a different method, even if
+the same method has two rows in a group. The last line compares two
+fractions without rounding. For the higher
 group, the workbook wins because 9 × 90 is greater than 72 × 10.
 
 ## What eyemind concludes

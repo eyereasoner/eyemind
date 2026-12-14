@@ -38,6 +38,7 @@ the knowledge base includes:
     a method leads in a group
         if the method has A passes among B students in the group
         and another method has C passes among D students in the group
+        and the other method is different from the method
         and A * D > C * B.
 
     a review overlooks a reversal
