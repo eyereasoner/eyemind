@@ -2,7 +2,7 @@
 
 ```text
 Title:      JSON-LD Rules (JRL)
-Version:    eyemind 0.10.5
+Version:    eyemind 0.10.6
 Author:     Jos De Roo (KNoWS, IDLab, Ghent University – imec)
 ```
 
