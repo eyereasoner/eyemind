@@ -64,8 +64,8 @@ the report completed.
 
 ```sh
 node bin/eyemind.js --owl2rl examples/family-owl2rl.ttl
-node bin/eyemind.js --owl2rl --program examples/family-owl2rl.ttl > /tmp/family-owl2rl.js
-node bin/eyemind.js --to turtle /tmp/family-owl2rl.js
+node bin/eyemind.js --owl2rl --program --to jrl examples/family-owl2rl.ttl > /tmp/family-owl2rl.jsonld
+node bin/eyemind.js --to turtle /tmp/family-owl2rl.jsonld
 node bin/eyemind.js --owl2rl --proof examples/family-owl2rl.ttl
 node bin/eyemind.js --owl2rl --check-proof examples/proof/family-owl2rl.js examples/family-owl2rl.ttl
 ```

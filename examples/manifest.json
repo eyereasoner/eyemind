@@ -390,9 +390,13 @@
     "description": "Package holiday cancellations under the tour operator's ODRL terms and the 2015 and revised EU Package Travel Directive"
   },
   {
+    "name": "delfour-phone",
+    "description": "A phone turns a household's diabetes into a neutral low-sugar need, the only thing it shares"
+  },
+  {
     "name": "delfour",
-    "description": "A store scanner gives low-sugar advice from a signed, scoped insight, without learning the household's diabetes",
-    "files": ["delfour.js"]
+    "documents": ["output/delfour-phone.jsonld"],
+    "description": "A store scanner gives low-sugar advice from a signed, scoped insight, without learning the household's diabetes"
   },
   {
     "name": "queens",
@@ -443,9 +447,13 @@
     "description": "Quantum teleportation in discrete quantum theory, checked for every state and outcome"
   },
   {
+    "name": "grant-policy",
+    "description": "An energy grant policy grants, tops up and refuses applications, and its proof becomes the input of an audit"
+  },
+  {
     "name": "audited-grants",
-    "description": "A grant policy whose own proof and check report are read back as facts and audited, in the same language",
-    "files": ["audited-grants.js"]
+    "documents": ["proof/grant-policy.js", "check/grant-policy.js"],
+    "description": "A grant policy's proof and check report are read back as facts and audited, in the same language"
   },
   {
     "name": "data-value-right",

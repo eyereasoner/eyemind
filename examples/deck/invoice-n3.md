@@ -131,8 +131,8 @@ node bin/eyemind.js --check-proof examples/proof/invoice-n3.js examples/invoice-
 Compile and inspect the included built-in definitions:
 
 ```sh
-node bin/eyemind.js --program examples/invoice-n3.n3 > /tmp/invoice.js
-node bin/eyemind.js --proof /tmp/invoice.js
+node bin/eyemind.js --program --to jrl examples/invoice-n3.n3 > /tmp/invoice.jsonld
+node bin/eyemind.js --to eyemind /tmp/invoice.jsonld
 ```
 
 Add a line of amount 201 to invoice 3 in a copy of the N3 source, then

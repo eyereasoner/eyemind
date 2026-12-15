@@ -1,0 +1,245 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Program",
+  "comment": [
+    "One language for everything. The grant policy of grant-policy was proved and checked; this program reads that proof and its check report back as ordinary facts, in the same language, to answer audit questions about the reasoning itself: which data each decision rests on, which absences it assumes, and which decisions are at risk if self-declared data is wrong. There is no export format, no schema and no second tool: rules, data, conclusions, proofs and reports are all terms.",
+    "The checker confirmed the policy's decisions. The decisions for cara and dan are at risk, because their incomes are self-declared. It shows a proof and a check report read back as data with FactsFrom."
+  ],
+  "statements": [
+    {
+      "@type": "FactsFrom",
+      "comment": "The policy's proof and its check report, as facts: the proof's claims, and each of its records as proof_record(Record); the report's answers and its verdict.",
+      "document": "proof/grant-policy.js"
+    },
+    { "@type": "FactsFrom", "document": "check/grant-policy.js" },
+    {
+      "@type": "Fact",
+      "comment": "Where each income figure came from.",
+      "then": {
+        "call": "evidence_of",
+        "args": [{ "call": "income", "args": ["ann", 2100] }, "payslip"]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "evidence_of",
+        "args": [{ "call": "income", "args": ["bob", 2900] }, "payslip"]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "evidence_of",
+        "args": [{ "call": "income", "args": ["cara", 1800] }, "self_declared"]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "evidence_of",
+        "args": [{ "call": "income", "args": ["dan", 2400] }, "self_declared"]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "evidence_of",
+        "args": [{ "call": "income", "args": ["eve", 2000] }, "payslip"]
+      }
+    },
+    {
+      "@type": "Rule",
+      "comment": "Each step of the proof, read as proof_record(step(Goal, Justification, Bindings, Uses)), says what a decision used; each fact it derives is a decision.",
+      "and": [
+        {
+          "call": "proof_record",
+          "args": [
+            {
+              "call": "step",
+              "args": [
+                { "@id": "var:G" },
+                { "@id": "var:By" },
+                { "@id": "var:_0" },
+                { "@id": "var:Uses" }
+              ]
+            }
+          ]
+        }
+      ],
+      "then": {
+        "call": "step_of",
+        "args": [{ "@id": "var:G" }, { "@id": "var:By" }, { "@id": "var:Uses" }]
+      }
+    },
+    {
+      "@type": "Rule",
+      "and": [
+        {
+          "call": "proof_record",
+          "args": [
+            {
+              "call": "step",
+              "args": [
+                { "@id": "var:G" },
+                { "@id": "var:_0" },
+                { "@id": "var:_1" },
+                { "@id": "var:_2" }
+              ]
+            }
+          ]
+        }
+      ],
+      "then": { "call": "decision", "args": [{ "@id": "var:G" }] }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "member",
+        "args": [{ "@id": "var:X" }, { "list": [{ "@id": "var:X" }], "tail": { "@id": "var:_0" } }]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [{ "call": "member", "args": [{ "@id": "var:X" }, { "@id": "var:T" }] }],
+      "then": {
+        "call": "member",
+        "args": [{ "@id": "var:X" }, { "list": [{ "@id": "var:_0" }], "tail": { "@id": "var:T" } }]
+      }
+    },
+    {
+      "@type": "Rule",
+      "comment": "A goal depends on the goals its step used, and on everything they used.",
+      "and": [
+        {
+          "call": "step_of",
+          "args": [{ "@id": "var:G" }, { "@id": "var:By" }, { "@id": "var:Uses" }]
+        },
+        { "call": "member", "args": [{ "@id": "var:U" }, { "@id": "var:Uses" }] }
+      ],
+      "then": { "call": "depends", "args": [{ "@id": "var:G" }, { "@id": "var:U" }] }
+    },
+    {
+      "@type": "Rule",
+      "and": [
+        { "call": "depends", "args": [{ "@id": "var:G" }, { "@id": "var:U" }] },
+        { "call": "depends", "args": [{ "@id": "var:U" }, { "@id": "var:W" }] }
+      ],
+      "then": { "call": "depends", "args": [{ "@id": "var:G" }, { "@id": "var:W" }] }
+    },
+    {
+      "@type": "Fact",
+      "comment": "The data a decision rests on are the policy's facts in its support: the goals its steps used that no step derives and that are neither a test nor an assumption. Its assumptions are the negations its steps used.",
+      "then": {
+        "call": "test",
+        "args": [{ "call": "lt", "args": [{ "@id": "var:_0" }, { "@id": "var:_1" }] }]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "test",
+        "args": [{ "call": "ge", "args": [{ "@id": "var:_0" }, { "@id": "var:_1" }] }]
+      }
+    },
+    {
+      "@type": "Rule",
+      "and": [
+        { "call": "decision", "args": [{ "@id": "var:D" }] },
+        { "call": "depends", "args": [{ "@id": "var:D" }, { "@id": "var:F" }] },
+        {
+          "call": "not",
+          "args": [
+            {
+              "call": "step_of",
+              "args": [{ "@id": "var:F" }, { "@id": "var:_0" }, { "@id": "var:_1" }]
+            }
+          ]
+        },
+        { "call": "not", "args": [{ "call": "test", "args": [{ "@id": "var:F" }] }] },
+        {
+          "call": "not",
+          "args": [
+            {
+              "call": "unify",
+              "args": [{ "@id": "var:F" }, { "call": "not", "args": [{ "@id": "var:_2" }] }]
+            }
+          ]
+        }
+      ],
+      "then": { "call": "rests_on", "args": [{ "@id": "var:D" }, { "@id": "var:F" }] }
+    },
+    {
+      "@type": "Rule",
+      "and": [
+        { "call": "decision", "args": [{ "@id": "var:D" }] },
+        { "call": "depends", "args": [{ "@id": "var:D" }, { "@id": "var:A" }] },
+        {
+          "call": "unify",
+          "args": [{ "@id": "var:A" }, { "call": "not", "args": [{ "@id": "var:_0" }] }]
+        }
+      ],
+      "then": { "call": "assumes", "args": [{ "@id": "var:D" }, { "@id": "var:A" }] }
+    },
+    {
+      "@type": "Query",
+      "comment": "Was the policy's own reasoning certified?",
+      "and": [{ "call": "verdict", "args": [{ "@id": "var:V" }] }],
+      "then": { "call": "verdict", "args": [{ "@id": "var:V" }] }
+    },
+    {
+      "@type": "Rule",
+      "comment": "A decision is at risk when it rests on an income nobody has verified.",
+      "and": [
+        { "call": "rests_on", "args": [{ "@id": "var:D" }, { "@id": "var:F" }] },
+        { "call": "evidence_of", "args": [{ "@id": "var:F" }, "self_declared"] }
+      ],
+      "then": { "call": "at_risk", "args": [{ "@id": "var:D" }, { "@id": "var:F" }] }
+    },
+    {
+      "@type": "Query",
+      "and": [{ "call": "at_risk", "args": [{ "@id": "var:D" }, { "@id": "var:F" }] }],
+      "then": { "call": "at_risk", "args": [{ "@id": "var:D" }, { "@id": "var:F" }] }
+    },
+    {
+      "@type": "Rule",
+      "comment": "For each decision: the data it rests on and the assumptions it makes.",
+      "and": [
+        { "call": "decision", "args": [{ "@id": "var:D" }] },
+        {
+          "call": "findall_sorted",
+          "args": [
+            { "@id": "var:F" },
+            { "call": "rests_on", "args": [{ "@id": "var:D" }, { "@id": "var:F" }] },
+            { "@id": "var:Data" }
+          ]
+        },
+        {
+          "call": "findall_sorted",
+          "args": [
+            { "@id": "var:A" },
+            { "call": "assumes", "args": [{ "@id": "var:D" }, { "@id": "var:A" }] },
+            { "@id": "var:Assumptions" }
+          ]
+        }
+      ],
+      "then": {
+        "call": "explanation",
+        "args": [{ "@id": "var:D" }, { "@id": "var:Data" }, { "@id": "var:Assumptions" }]
+      }
+    },
+    {
+      "@type": "Query",
+      "and": [
+        {
+          "call": "explanation",
+          "args": [{ "@id": "var:D" }, { "@id": "var:Data" }, { "@id": "var:Assumptions" }]
+        }
+      ],
+      "then": {
+        "call": "explanation",
+        "args": [{ "@id": "var:D" }, { "@id": "var:Data" }, { "@id": "var:Assumptions" }]
+      }
+    }
+  ]
+}

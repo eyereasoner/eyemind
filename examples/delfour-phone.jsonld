@@ -1,0 +1,34 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Program",
+  "comment": [
+    "The phone's side of the Delfour scenario, run privately on the phone: it knows that someone in the household has diabetes, and turns that into a neutral low-sugar need for the insight it shares. Only that need leaves the phone: the scanner in delfour reads this program's answers and never sees the condition, which appears neither in its facts nor in any proof of its conclusions. It concludes derived_need('sugar_insight', 'low_sugar'). It shows a program whose answers are the input of another.",
+    "This is the scenario of \"Inside the insight economy\" by Ruben Verborgh: https://ruben.verborgh.org/blog/2025/08/12/inside-the-insight-economy/"
+  ],
+  "statements": [
+    { "@type": "Fact", "then": { "call": "household", "args": ["delfour", "household_profile"] } },
+    { "@type": "Fact", "then": { "call": "condition", "args": ["household_profile", "Diabetes"] } },
+    { "@type": "Fact", "then": { "call": "shares", "args": ["delfour", "sugar_insight"] } },
+    {
+      "@type": "Rule",
+      "and": [
+        { "call": "household", "args": [{ "@id": "var:Case" }, { "@id": "var:Household" }] },
+        { "call": "condition", "args": [{ "@id": "var:Household" }, "Diabetes"] }
+      ],
+      "then": { "call": "low_sugar_case", "args": [{ "@id": "var:Case" }] }
+    },
+    {
+      "@type": "Rule",
+      "and": [
+        { "call": "low_sugar_case", "args": [{ "@id": "var:Case" }] },
+        { "call": "shares", "args": [{ "@id": "var:Case" }, { "@id": "var:Insight" }] }
+      ],
+      "then": { "call": "derived_need", "args": [{ "@id": "var:Insight" }, "low_sugar"] }
+    },
+    {
+      "@type": "Query",
+      "and": [{ "call": "derived_need", "args": [{ "@id": "var:Insight" }, { "@id": "var:Need" }] }],
+      "then": { "call": "derived_need", "args": [{ "@id": "var:Insight" }, { "@id": "var:Need" }] }
+    }
+  ]
+}

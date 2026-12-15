@@ -8,7 +8,8 @@
 // read on its own and written again before the statement is put together,
 // so no text inside a term can change the shape of a statement. A check
 // report holds the fields of the LS check report and its EARL outcome.
-import { JRL_CONTEXT_URL } from './jsonld-rules.js';
+import { JRL, JRL_CONTEXT_URL } from './jsonld-rules.js';
+import { checkReport } from './proof.js';
 import { readTerm, readTerms } from './reader.js';
 import { Env, EyemindError, isTerm, properListItems } from './terms.js';
 import { quote, write } from './writer.js';
@@ -128,4 +129,42 @@ function termText(text, where) {
 export function reportToJrl(report) {
   const { failureTerms, ...fields } = report; // eslint-disable-line no-unused-vars
   return { '@context': JRL_CONTEXT_URL, '@type': 'CheckReport', outcome: report.valid ? 'earl:passed' : 'earl:failed', ...fields };
+}
+
+// The Logic Script text of a JSON-LD document eyemind writes, so that
+// facts_from states the same facts as from its text form: a proof gives the
+// proof it holds, a check report its report, and conclusions the terms of
+// their answers.
+export function documentTerms(source) {
+  let document;
+  try {
+    document = JSON.parse(source);
+  } catch (error) {
+    throw new EyemindError(`not a JSON document: ${error.message}`);
+  }
+  const type = document?.['@type'];
+  if (type === 'Proof') return jrlToProof(source);
+  if (type === 'CheckReport') {
+    const strings = (value, field) => {
+      if (!Array.isArray(value) || !value.every((item) => typeof item === 'string')) throw new EyemindError(`a check report needs ${field} as strings`);
+      return value;
+    };
+    const answers = strings(document.answers ?? [], 'answers');
+    const entries = document.failures ?? [];
+    if (!Array.isArray(entries)) throw new EyemindError('a check report needs an array of failures');
+    const failures = strings(entries.map((failure) => failure?.detail), 'failure details').map((detail) => ({ detail }));
+    for (const answer of answers) readTerm(answer);
+    return checkReport({ valid: document.valid === true, halted: document.halted === true, answers, failures });
+  }
+  const nodes = Array.isArray(document) ? document : document?.['@graph'];
+  if (!Array.isArray(nodes)) throw new EyemindError('expected a JSON-LD proof, check report or the conclusions eyemind writes');
+  const terms = [];
+  for (const node of nodes) {
+    if (!(node?.['@type'] ?? []).includes(`${JRL}Answer`)) continue;
+    for (const value of node[`${JRL}term`] ?? []) {
+      if (typeof value?.['@value'] !== 'string') throw new EyemindError('an answer needs its term as a string');
+      terms.push(write(readTerm(value['@value'])));
+    }
+  }
+  return `${terms.join('\n')}\n`;
 }

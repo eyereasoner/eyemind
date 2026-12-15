@@ -8,6 +8,11 @@ It reads LS, Logical English (LE), Prolog, Notation3 (N3), SPARQL RL (SRL), JSON
 and reads and writes RDF as Turtle, TriG, N-Triples, N-Quads, RDF/XML, JSON-LD and Jelly.
 It runs on the command line, in JavaScript and in the browser.
 
+Write Logic Script programs as JSON-LD documents of type `Program`. The
+command accepts `.jsonld` files or standard input. JavaScript callers can
+also state rules through the library's program builders. For a first run,
+open [Socrates in the Playground](https://eyereasoner.github.io/eyemind/playground/#example=socrates).
+
 - **Try it** · [Playground](https://eyereasoner.github.io/eyemind/playground/) ·
   [Examples](https://eyereasoner.github.io/eyemind/examples/)
 - **Install and run** · [Command line](https://eyereasoner.github.io/eyemind/BOOK#command-line) ·

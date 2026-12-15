@@ -1,6 +1,6 @@
 // Run the real command line with one case's files in memory. Each invocation
 // gets a new host, so cases cannot supply files to one another.
-import { main } from '../src/cli.js';
+import { main } from './script-cli.js';
 import { shellSplit } from './cases.js';
 
 export function executeMemory(item) {

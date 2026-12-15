@@ -11,7 +11,7 @@ import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSyn
 import { tmpdir } from 'node:os';
 import { basename, dirname, isAbsolute, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { main as cliMain } from '../src/cli.js';
+import { main as cliMain } from './script-cli.js';
 import { check, parseCases, shellSplit, uniqueNames } from './cases.js';
 import { nodeIO } from '../src/node.js';
 

@@ -92,7 +92,7 @@ export const outputText = (loaded, result) => writeConclusions(loaded, result, {
 
 // The bounds a run of an example has, as on the command line: compiled
 // inputs other than Logical English have larger ones.
-export const exampleLimits = (loaded) => (['js', 'le'].includes(loaded.kind) ? {} : COMPILED_LIMITS);
+export const exampleLimits = (loaded) => (['rdf', 'le'].includes(loaded.kind) ? {} : COMPILED_LIMITS);
 
 // A certified run holds a proof that checks and agrees with the plain run.
 export function certify(entry, program, output, limits = {}) {

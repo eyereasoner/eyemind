@@ -196,7 +196,7 @@
             <span id="example-matches" class="wide status" role="status" hidden></span>
           </div>
           <form id="input-url-form" class="row url-row">
-            <input id="input-url" type="url" placeholder="https://example.org/program.js" aria-label="Input URL" autocomplete="url" autocapitalize="off" spellcheck="false" required />
+            <input id="input-url" type="url" placeholder="https://example.org/program.jsonld" aria-label="Input URL" autocomplete="url" autocapitalize="off" spellcheck="false" required />
             <button id="load-url" class="secondary" type="submit">Load URL</button>
           </form>
           <p id="input-source" class="input-source" hidden></p>
@@ -560,6 +560,7 @@
         // A companion named NAME-shacl-in.ttl or NAME-shacl-out.ttl holds
         // SHACL shapes the run takes as a contract, as the examples do.
         return args.concat(source.name.trim() || '-', (source.companions ?? []).flatMap((file) => {
+          if (file.document) return [];
           const role = file.name.match(/-shacl-(in|out)\.ttl$/)?.[1];
           return role ? [`--shacl-${role}`, file.name] : [file.name];
         }));
@@ -641,7 +642,7 @@
         }
         if (raw.proof !== undefined && (!raw.proof || typeof raw.proof.name !== 'string' || typeof raw.proof.text !== 'string')) throw new Error('Invalid shared proof.');
         const source = { name: raw.source.name, text: raw.source.text };
-        if (companions?.length) source.companions = companions.map(({ name, text }) => ({ name, text }));
+        if (companions?.length) source.companions = companions.map(({ name, text, document }) => ({ name, text, ...(document === true && { document }) }));
         return { v: 1, source, mode, goal: raw.goal ?? '',
           json: raw.json ?? false, stats: raw.stats ?? false,
           ...Object.fromEntries(logicFlags.map((id) => [id, raw[id] ?? false])),
@@ -798,21 +799,7 @@
         const code = `
           import { main } from ${JSON.stringify(moduleUrl('./src/cli.js'))};
           import { VERSION } from ${JSON.stringify(moduleUrl('./src/version.js'))};
-          // The line of a syntax error in a program, which a browser gives only
-          // for a script it loads: the program, wrapped in a function that is
-          // never called, as a worker of its own. null when none is found.
-          function syntaxLine(text) {
-            if (typeof Worker === 'undefined') return Promise.resolve(null);
-            return new Promise((resolve) => {
-              const url = URL.createObjectURL(new Blob(['(function () {\\n' + text + '\\n});\\npostMessage(0);'], { type: 'text/javascript' }));
-              const checker = new Worker(url);
-              const done = (line) => { clearTimeout(timer); checker.terminate(); URL.revokeObjectURL(url); resolve(line); };
-              const timer = setTimeout(() => done(null), 3000);
-              checker.onerror = (event) => { event.preventDefault(); done(event.lineno > 1 ? event.lineno - 1 : null); };
-              checker.onmessage = () => done(null);
-            });
-          }
-          self.onmessage = async (event) => {
+          self.onmessage = (event) => {
             const files = new Map(event.data.files);
             let stderr = '';
             try {
@@ -820,19 +807,17 @@
                 stdout: (text) => self.postMessage({ type: 'output', text }),
                 stderr: (text) => { stderr += text; },
                 stdin: () => files.get('-') ?? '',
+                ...(event.data.hasDocuments && {
+                  fileIri: (name) => new URL(name, 'file:///').href,
+                }),
                 readFile: (path) => {
+                  if (event.data.hasDocuments && path.startsWith('/')) path = path.slice(1);
                   if (files.has(path)) return files.get(path);
                   const error = new Error('no such file in the playground: ' + path);
                   error.code = 'ENOENT';
                   throw error;
                 },
               });
-              // A syntax error is reported with its line, as the command does.
-              const syntax = stderr.match(/^eyemind: (?!line \\d+:)[^\\n]*?SyntaxError: ([^\\n]*)$/m);
-              if (syntax && event.data.files.length) {
-                const line = await syntaxLine(event.data.files[0][1]);
-                if (line !== null) stderr = stderr.replace(syntax[0], 'eyemind: line ' + line + ': ' + syntax[1]);
-              }
               self.postMessage({ type: 'done', report: { exitCode, stderr } });
             } catch (error) { self.postMessage({ type: 'error', message: String(error.message || error) }); }
           };
@@ -901,7 +886,7 @@
         try {
           await ensureWorker();
           const files = [[name, source.text], ...(source.companions ?? []).map((file) => [file.name, file.text]), [proofName, proof.getValue()]];
-          const report = await new Promise((resolve, reject) => { finishRun = resolve; failRun = reject; worker.postMessage({ args, files }); });
+          const report = await new Promise((resolve, reject) => { finishRun = resolve; failRun = reject; worker.postMessage({ args, files, hasDocuments: source.companions?.some((file) => file.document) }); });
           if ((logicFlags.some((id) => byId(id).checked) || /\.(ttl|srl)$/i.test(name)) && /^PREFIX /m.test(output.getValue())) outputName = 'output.ttl';
           if (answerFormat) outputName = `output.${answerFormat}`;
           // A SPARQL query writes its results as SPARQL JSON, or Turtle for CONSTRUCT.
@@ -912,7 +897,10 @@
           messages.hidden = !report.stderr;
           // An error in the program names its line: mark it in the input.
           const failedLine = report.stderr.replace(`eyemind: ${name}: `, 'eyemind: ').match(/^eyemind: line (\d+):/m);
-          if (failedLine && report.exitCode !== 0) input.markLine(Number(failedLine[1]));
+          const jsonError = report.stderr.match(/the JSON is malformed:[^\n]*? (?:at position (\d+)|line (\d+) column \d+)/);
+          const line = failedLine?.[1] ?? jsonError?.[2] ??
+            (jsonError?.[1] === undefined ? null : source.text.slice(0, Number(jsonError[1])).split('\n').length);
+          if (line && report.exitCode !== 0) input.markLine(Number(line));
           const verdict = report.exitCode === 0 ? 'Done' : report.exitCode === 65 ? 'Contradiction' :
             report.exitCode === 2 ? 'Proof not valid' : 'Failed';
           setStatus(`${verdict} · exit ${report.exitCode} · ${((performance.now() - started) / 1000).toFixed(2)} s`, report.exitCode === 0 ? 'ok' : 'error');
@@ -950,6 +938,10 @@
         const files = entry.files ?? [`${entry.name}.jsonld`];
         const [primary, ...companions] = await Promise.all(files.map((file) =>
           fetchSource(`../examples/${file}`, `examples/${file}`, signal)));
+        for (const file of entry.documents ?? []) {
+          const document = await fetchSource(`../examples/${file}`, `examples/${file}`, signal);
+          companions.push({ ...document, document: true });
+        }
         if (companions.length) primary.companions = companions;
         return primary;
       }
@@ -1029,8 +1021,8 @@
         const code = entry.name.match(/-([a-z]{2})-le$/)?.[1];
         if (code) return leGroups[code] ?? 'Logical English';
         const program = !profiles.some((flag) => entry[flag]);
-        const native = entry.files?.find((file) => /\.(?:js|pl|n3|srl|rq|ru)$/.test(file) || (program && /^[^/]+\.jsonld$/.test(file)));
-        return entry.files ? formatGroups[native?.split('.').at(-1)] ?? (native?.endsWith('.js') ? 'Logic Script' : 'RDF') : formatGroups.jsonld;
+        const native = entry.files?.find((file) => /\.(?:pl|n3|srl|rq|ru)$/.test(file) || (program && /^[^/]+\.jsonld$/.test(file)));
+        return entry.files ? formatGroups[native?.split('.').at(-1)] ?? 'RDF' : formatGroups.jsonld;
       };
       const order = ['Logic Script', ...Object.values(leGroups), ...Object.values(formatGroups).slice(1), 'RDF'];
       const normalizeExample = (text) => text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/-/g, ' ');

@@ -21,6 +21,10 @@ The [Logical English suite](https://eyereasoner.github.io/eyemind/le-conformance
 and the [Prolog suite](https://eyereasoner.github.io/eyemind/pl-conformance/)
 have their own runners and manifests.
 
+The Logic Script specification cases exercise the JavaScript library notation
+through a suite runner. The released command reads JSON-LD programs as
+described in the [book](https://eyereasoner.github.io/eyemind/BOOK#command-line).
+
 ## Coverage
 
 | File | Reference | Cases | What it tests |

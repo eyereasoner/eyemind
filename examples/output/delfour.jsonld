@@ -1,0 +1,288 @@
+[
+  {
+    "@id": "_:answer1",
+    "@type": [
+      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
+    ],
+    "https://eyereasoner.github.io/eyemind/logic-script#term": [
+      {
+        "@value": "case_name('delfour', 'delfour')"
+      }
+    ]
+  },
+  {
+    "@id": "_:answer10",
+    "@type": [
+      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
+    ],
+    "https://eyereasoner.github.io/eyemind/logic-script#term": [
+      {
+        "@value": "retailer('sugar_insight', 'Delfour')"
+      }
+    ]
+  },
+  {
+    "@id": "_:answer11",
+    "@type": [
+      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
+    ],
+    "https://eyereasoner.github.io/eyemind/logic-script#term": [
+      {
+        "@value": "expires('sugar_insight', '2025-10-05T22:33:48.907185+00:00')"
+      }
+    ]
+  },
+  {
+    "@id": "_:answer12",
+    "@type": [
+      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
+    ],
+    "https://eyereasoner.github.io/eyemind/logic-script#term": [
+      {
+        "@value": "algorithm('scanner_signature', 'HMAC-SHA256')"
+      }
+    ]
+  },
+  {
+    "@id": "_:answer13",
+    "@type": [
+      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
+    ],
+    "https://eyereasoner.github.io/eyemind/logic-script#term": [
+      {
+        "@value": "audit_entries('delfour', 1)"
+      }
+    ]
+  },
+  {
+    "@id": "_:answer14",
+    "@type": [
+      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
+    ],
+    "https://eyereasoner.github.io/eyemind/logic-script#term": [
+      {
+        "@value": "files_written('delfour', 6)"
+      }
+    ]
+  },
+  {
+    "@id": "_:answer15",
+    "@type": [
+      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
+    ],
+    "https://eyereasoner.github.io/eyemind/logic-script#term": [
+      {
+        "@value": "banner_alternative('delfour', 'Low-Sugar Tea Biscuits', 'aisle 7')"
+      }
+    ]
+  },
+  {
+    "@id": "_:answer16",
+    "@type": [
+      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
+    ],
+    "https://eyereasoner.github.io/eyemind/logic-script#term": [
+      {
+        "@value": "passed('delfour', 'trusted_signature')"
+      }
+    ]
+  },
+  {
+    "@id": "_:answer17",
+    "@type": [
+      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
+    ],
+    "https://eyereasoner.github.io/eyemind/logic-script#term": [
+      {
+        "@value": "passed('delfour', 'matching_hash')"
+      }
+    ]
+  },
+  {
+    "@id": "_:answer18",
+    "@type": [
+      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
+    ],
+    "https://eyereasoner.github.io/eyemind/logic-script#term": [
+      {
+        "@value": "passed('delfour', 'complete_scope')"
+      }
+    ]
+  },
+  {
+    "@id": "_:answer19",
+    "@type": [
+      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
+    ],
+    "https://eyereasoner.github.io/eyemind/logic-script#term": [
+      {
+        "@value": "passed('delfour', 'authorization')"
+      }
+    ]
+  },
+  {
+    "@id": "_:answer2",
+    "@type": [
+      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
+    ],
+    "https://eyereasoner.github.io/eyemind/logic-script#term": [
+      {
+        "@value": "derived_need('sugar_insight', 'low_sugar')"
+      }
+    ]
+  },
+  {
+    "@id": "_:answer20",
+    "@type": [
+      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
+    ],
+    "https://eyereasoner.github.io/eyemind/logic-script#term": [
+      {
+        "@value": "passed('delfour', 'high_sugar')"
+      }
+    ]
+  },
+  {
+    "@id": "_:answer21",
+    "@type": [
+      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
+    ],
+    "https://eyereasoner.github.io/eyemind/logic-script#term": [
+      {
+        "@value": "passed('delfour', 'duty_timing')"
+      }
+    ]
+  },
+  {
+    "@id": "_:answer22",
+    "@type": [
+      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
+    ],
+    "https://eyereasoner.github.io/eyemind/logic-script#term": [
+      {
+        "@value": "passed('delfour', 'marketing_prohibited')"
+      }
+    ]
+  },
+  {
+    "@id": "_:answer23",
+    "@type": [
+      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
+    ],
+    "https://eyereasoner.github.io/eyemind/logic-script#term": [
+      {
+        "@value": "passed('delfour', 'expected_file_count')"
+      }
+    ]
+  },
+  {
+    "@id": "_:answer24",
+    "@type": [
+      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
+    ],
+    "https://eyereasoner.github.io/eyemind/logic-script#term": [
+      {
+        "@value": "passed('delfour', 'minimal_payload')"
+      }
+    ]
+  },
+  {
+    "@id": "_:answer25",
+    "@type": [
+      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
+    ],
+    "https://eyereasoner.github.io/eyemind/logic-script#term": [
+      {
+        "@value": "passed('delfour', 'lower_sugar')"
+      }
+    ]
+  },
+  {
+    "@id": "_:answer26",
+    "@type": [
+      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
+    ],
+    "https://eyereasoner.github.io/eyemind/logic-script#term": [
+      {
+        "@value": "all_checks_pass('delfour')"
+      }
+    ]
+  },
+  {
+    "@id": "_:answer3",
+    "@type": [
+      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
+    ],
+    "https://eyereasoner.github.io/eyemind/logic-script#term": [
+      {
+        "@value": "decision('delfour', 'Allowed', 'sugar_insight')"
+      }
+    ]
+  },
+  {
+    "@id": "_:answer4",
+    "@type": [
+      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
+    ],
+    "https://eyereasoner.github.io/eyemind/logic-script#term": [
+      {
+        "@value": "headline('delfour', 'Track sugar per serving while you scan')"
+      }
+    ]
+  },
+  {
+    "@id": "_:answer5",
+    "@type": [
+      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
+    ],
+    "https://eyereasoner.github.io/eyemind/logic-script#term": [
+      {
+        "@value": "banner('delfour', 'Classic Tea Biscuits', 12.0)"
+      }
+    ]
+  },
+  {
+    "@id": "_:answer6",
+    "@type": [
+      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
+    ],
+    "https://eyereasoner.github.io/eyemind/logic-script#term": [
+      {
+        "@value": "note('delfour', 'High sugar')"
+      }
+    ]
+  },
+  {
+    "@id": "_:answer7",
+    "@type": [
+      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
+    ],
+    "https://eyereasoner.github.io/eyemind/logic-script#term": [
+      {
+        "@value": "metric('sugar_insight', 'sugar_g_per_serving')"
+      }
+    ]
+  },
+  {
+    "@id": "_:answer8",
+    "@type": [
+      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
+    ],
+    "https://eyereasoner.github.io/eyemind/logic-script#term": [
+      {
+        "@value": "threshold_display('sugar_insight', '10.0')"
+      }
+    ]
+  },
+  {
+    "@id": "_:answer9",
+    "@type": [
+      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
+    ],
+    "https://eyereasoner.github.io/eyemind/logic-script#term": [
+      {
+        "@value": "scope('sugar_insight', ['self-scanner', 'pick_up_scanner'])"
+      }
+    ]
+  }
+]

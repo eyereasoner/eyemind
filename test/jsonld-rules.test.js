@@ -1,4 +1,6 @@
-import { readFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { assert, cli, proven } from './helpers.js';
 import { isomorphic } from './w3c.js';
 import { checkProof, loadText, readTerm, run } from '../src/index.js';
@@ -114,6 +116,8 @@ export const tests = {
     const result = proven(compact.program);
     assert.deepEqual(result.answers, [`rdf(iri('${EX}x'), iri('${EX}q'), 42, 'default_graph')`]);
     assert.ok(checkProof(equivalent.program, result.proof).valid);
+    const expandedJsonLd = loadInputs([[expanded, 'rules.jsonld'], data]);
+    assert.ok(checkProof(expandedJsonLd.program, result.proof).valid);
     assert.doesNotMatch(compact.text, /ls_subject|ls_resource|is_ground/);
     // As .jsonld the same document is a program too: its top object is of
     // type Program, and its published context is supplied without a host
@@ -501,6 +505,34 @@ contradiction(edge(X, X))`;
     const exact = { '@value': '9007199254740993', '@type': 'xsd:integer' };
     assert.deepEqual(run(load(square(JSON.stringify(exact))).program).answers, ["ls_result(square(81129638414606699710187514626049))"]);
     assert.deepEqual(run(load(square('9007199254740991')).program).answers, ["ls_result(square(81129638414606663681390495662081))"]);
+  },
+
+  'FactsFrom reads proofs, check reports and conclusions, as text and as JSON-LD'() {
+    const dir = mkdtempSync(join(tmpdir(), 'eyemind-facts-from-'));
+    const save = (name, text) => { writeFileSync(join(dir, name), text); return name; };
+    const policy = 'test/programs/socrates.jsonld';
+    const files = {
+      proof: save('proof.js', cli(['--proof', policy]).stdout),
+      jrlProof: save('proof.jsonld', cli(['--proof', '--to', 'jrl', policy]).stdout),
+      report: save('report.jsonld', cli(['-c', '--to', 'jrl', policy]).stdout),
+      answers: save('answers.jsonld', cli([policy]).stdout),
+    };
+    const reader = (document, ...statements) => save('reader.jsonld', JSON.stringify({ '@context': JRL_CONTEXT_URL, '@type': 'Program',
+      statements: [{ '@type': 'FactsFrom', document }, ...statements] }));
+    const ask = (goal) => cli(['--goal', goal, join(dir, 'reader.jsonld')]).stdout.split('\n').slice(1).filter(Boolean);
+    // A proof's records are proof_record facts, beside its claims.
+    for (const proof of [files.proof, files.jrlProof]) {
+      reader(proof);
+      assert.deepEqual(ask("type('socrates', X)"), ["type('socrates', 'mortal')", "type('socrates', 'human')"]);
+      assert.equal(ask("proof_record(step(G, By, B, U))").length, 2);
+    }
+    reader(files.report);
+    assert.deepEqual(ask('verdict(V)'), ["verdict('checked')"]);
+    reader(files.answers);
+    assert.deepEqual(ask('type(S, C)'), ["type('socrates', 'mortal')", "type('socrates', 'human')"]);
+    save('other.jsonld', '{"x": 1}');
+    reader('other.jsonld');
+    assert.match(cli([join(dir, 'reader.jsonld')]).stderr, /expected a JSON-LD proof, check report or the conclusions eyemind writes/);
   },
 
   'a JSON-LD program is an output contract of the RDF profiles'() {

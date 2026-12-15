@@ -114,8 +114,8 @@ node bin/eyemind.js --check-proof examples/proof/scoped-negation-n3.js examples/
 To inspect a fresh compilation:
 
 ```sh
-node bin/eyemind.js --program examples/scoped-negation-n3.n3 > /tmp/scoped-negation.js
-node bin/eyemind.js --proof /tmp/scoped-negation.js
+node bin/eyemind.js --program --to jrl examples/scoped-negation-n3.n3 > /tmp/scoped-negation.jsonld
+node bin/eyemind.js --to eyemind /tmp/scoped-negation.jsonld
 ```
 
 Remove the unverified-address fact in a copy of the N3 source and recompile:

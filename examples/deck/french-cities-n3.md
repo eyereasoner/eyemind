@@ -144,8 +144,8 @@ node bin/eyemind.js --check-proof examples/proof/french-cities-n3.js examples/fr
 To inspect the compilation:
 
 ```sh
-node bin/eyemind.js --program examples/french-cities-n3.n3 > /tmp/french-cities.js
-node bin/eyemind.js --proof /tmp/french-cities.js
+node bin/eyemind.js --program --to jrl examples/french-cities-n3.n3 > /tmp/french-cities.jsonld
+node bin/eyemind.js --to eyemind /tmp/french-cities.jsonld
 ```
 
 Add `:tours :oneway :nantes .` to a copy of the N3 source and recompile.

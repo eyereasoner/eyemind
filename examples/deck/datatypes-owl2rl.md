@@ -40,8 +40,8 @@ conflict reports are conclusions too; exit code 0 means evaluation completed.
 
 ```sh
 node bin/eyemind.js --owl2rl examples/datatypes-owl2rl.ttl
-node bin/eyemind.js --owl2rl --program examples/datatypes-owl2rl.ttl > /tmp/datatypes-owl2rl.js
-node bin/eyemind.js --to turtle /tmp/datatypes-owl2rl.js
+node bin/eyemind.js --owl2rl --program --to jrl examples/datatypes-owl2rl.ttl > /tmp/datatypes-owl2rl.jsonld
+node bin/eyemind.js --to turtle /tmp/datatypes-owl2rl.jsonld
 node bin/eyemind.js --owl2rl --check-proof examples/proof/datatypes-owl2rl.js examples/datatypes-owl2rl.ttl
 ```
 

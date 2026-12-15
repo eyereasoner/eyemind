@@ -1,0 +1,606 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Program",
+  "comment": [
+    "A shopper's phone knows that someone in the household has diabetes. The Delfour supermarket's self-scanner should show the sugar per serving of every product scanned, and for a high-sugar one suggest where to pick up a lower-sugar alternative, without ever learning the medical fact. The phone shares a neutral insight instead: a low-sugar need, restricted to Delfour and to the self-scanner picked up at the entrance, expiring two hours later. The scanner reasons only from that insight, which travels in a signed envelope together with a usage policy.",
+    "The program concludes that the scanner may use the insight for shopping assistance, shows 12.0 g of sugar per serving for the scanned Classic Tea Biscuits, flags them against the 10 g threshold, suggests the Low-Sugar Tea Biscuits in aisle 7, and confirms ten checks: the payload hash, the signature, that the shared text names no condition, the scope, the authorization, the high-sugar flag, the alternative, the deletion duty, the marketing prohibition and the audit's file count. It shows a private run on the phone whose result alone reaches the scanner (the answers of delfour-phone, read back with FactsFrom), policy reasoning with permissions, prohibitions and duties, a search for words in text with atom_concat, timestamps compared as text, and a best choice found through negation.",
+    "The signature is accepted because the input says it was verified upstream; the rules do not recompute the HMAC (the keyed hash that serves as the signature). Sugar is counted in tenths of a gram, so every comparison is exact. Timestamps share one UTC format, so their text order is their time order.",
+    "This is the scenario of \"Inside the insight economy\" by Ruben Verborgh: https://ruben.verborgh.org/blog/2025/08/12/inside-the-insight-economy/"
+  ],
+  "statements": [
+    {
+      "@type": "Fact",
+      "comment": "The shopping case.",
+      "then": { "call": "case_name", "args": ["delfour", "delfour"] }
+    },
+    {
+      "@type": "Fact",
+      "then": { "call": "request_purpose", "args": ["delfour", "shopping_assist"] }
+    },
+    { "@type": "Fact", "then": { "call": "request_action", "args": ["delfour", "use"] } },
+    {
+      "@type": "Fact",
+      "then": { "call": "phone_created", "args": ["delfour", "2025-10-05T20:33:48.907163+00:00"] }
+    },
+    {
+      "@type": "Fact",
+      "then": { "call": "phone_expires", "args": ["delfour", "2025-10-05T22:33:48.907185+00:00"] }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "authorization_time",
+        "args": ["delfour", "2025-10-05T20:35:48.907163+00:00"]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": { "call": "duty_time", "args": ["delfour", "2025-10-05T20:37:48.907163+00:00"] }
+    },
+    { "@type": "Fact", "then": { "call": "files_written", "args": ["delfour", 6] } },
+    { "@type": "Fact", "then": { "call": "audit_entries", "args": ["delfour", 1] } },
+    { "@type": "Fact", "then": { "call": "store", "args": ["delfour", "Delfour"] } },
+    { "@type": "Fact", "then": { "call": "scanning_device", "args": ["delfour", "self-scanner"] } },
+    { "@type": "Fact", "then": { "call": "scanned_product", "args": ["delfour", "prod_BIS_001"] } },
+    { "@type": "Fact", "then": { "call": "envelope", "args": ["delfour", "shopping_envelope"] } },
+    {
+      "@type": "Fact",
+      "comment": "The catalog: id, name, sugar per serving in tenths of a gram, shelf.",
+      "then": { "call": "signature", "args": ["delfour", "scanner_signature"] }
+    },
+    {
+      "@type": "Fact",
+      "then": { "call": "product_name", "args": ["prod_BIS_001", "Classic Tea Biscuits"] }
+    },
+    { "@type": "Fact", "then": { "call": "sugar", "args": ["prod_BIS_001", 120] } },
+    { "@type": "Fact", "then": { "call": "category", "args": ["prod_BIS_001", "biscuits"] } },
+    {
+      "@type": "Fact",
+      "then": { "call": "product_name", "args": ["prod_BIS_101", "Low-Sugar Tea Biscuits"] }
+    },
+    { "@type": "Fact", "then": { "call": "sugar", "args": ["prod_BIS_101", 30] } },
+    { "@type": "Fact", "then": { "call": "category", "args": ["prod_BIS_101", "biscuits"] } },
+    {
+      "@type": "Fact",
+      "then": { "call": "product_name", "args": ["prod_CHOC_050", "Milk Chocolate Bar"] }
+    },
+    { "@type": "Fact", "then": { "call": "sugar", "args": ["prod_CHOC_050", 150] } },
+    { "@type": "Fact", "then": { "call": "category", "args": ["prod_CHOC_050", "chocolate"] } },
+    {
+      "@type": "Fact",
+      "then": { "call": "product_name", "args": ["prod_CHOC_150", "85% Dark Chocolate"] }
+    },
+    { "@type": "Fact", "then": { "call": "sugar", "args": ["prod_CHOC_150", 60] } },
+    { "@type": "Fact", "then": { "call": "category", "args": ["prod_CHOC_150", "chocolate"] } },
+    { "@type": "Fact", "then": { "call": "aisle", "args": ["biscuits", "aisle 7"] } },
+    { "@type": "Fact", "then": { "call": "aisle", "args": ["chocolate", "aisle 9"] } },
+    {
+      "@type": "Fact",
+      "comment": "The insight the phone shares: no condition, only a need and its scope.",
+      "then": { "call": "metric", "args": ["sugar_insight", "sugar_g_per_serving"] }
+    },
+    { "@type": "Fact", "then": { "call": "threshold", "args": ["sugar_insight", 100] } },
+    { "@type": "Fact", "then": { "call": "threshold_display", "args": ["sugar_insight", "10.0"] } },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "suggestion_policy",
+        "args": ["sugar_insight", "lower_metric_first_higher_price_ok"]
+      }
+    },
+    { "@type": "Fact", "then": { "call": "device", "args": ["sugar_insight", "self-scanner"] } },
+    {
+      "@type": "Fact",
+      "then": { "call": "scope_event", "args": ["sugar_insight", "pick_up_scanner"] }
+    },
+    { "@type": "Fact", "then": { "call": "retailer", "args": ["sugar_insight", "Delfour"] } },
+    {
+      "@type": "Fact",
+      "then": { "call": "created", "args": ["sugar_insight", "2025-10-05T20:33:48.907163+00:00"] }
+    },
+    {
+      "@type": "Fact",
+      "then": { "call": "expires", "args": ["sugar_insight", "2025-10-05T22:33:48.907185+00:00"] }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "payload_text",
+        "args": [
+          "sugar_insight",
+          "createdat expiresat insight metric sugar_g_per_serving retailer delfour scopedevice self-scanner scopeevent pick_up_scanner"
+        ]
+      }
+    },
+    {
+      "@type": "Fact",
+      "comment": "The policy, in the terms of ODRL, a standard vocabulary for usage policies: a permission, a prohibition and a duty to delete.",
+      "then": {
+        "call": "permission",
+        "args": ["shopping_policy", "use", "sugar_insight", "shopping_assist"]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "prohibition",
+        "args": ["shopping_policy", "distribute", "sugar_insight", "marketing"]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "deletion_deadline",
+        "args": ["shopping_policy", "2025-10-05T22:33:48.907185+00:00"]
+      }
+    },
+    {
+      "@type": "Fact",
+      "comment": "The signed envelope that carries insight and policy.",
+      "then": { "call": "insight", "args": ["shopping_envelope", "sugar_insight"] }
+    },
+    {
+      "@type": "Fact",
+      "then": { "call": "policy", "args": ["shopping_envelope", "shopping_policy"] }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "hash",
+        "args": [
+          "shopping_envelope",
+          "34ad35638dfd7c67d031eeca8abb235ec24280740f863f3f31cd9d7b6517f098"
+        ]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": { "call": "algorithm", "args": ["scanner_signature", "HMAC-SHA256"] }
+    },
+    {
+      "@type": "Fact",
+      "then": { "call": "key_id", "args": ["scanner_signature", "demo-shared-secret"] }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "created",
+        "args": ["scanner_signature", "2025-10-05T20:33:48.907163+00:00"]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "payload_hash",
+        "args": [
+          "scanner_signature",
+          "34ad35638dfd7c67d031eeca8abb235ec24280740f863f3f31cd9d7b6517f098"
+        ]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "hmac",
+        "args": [
+          "scanner_signature",
+          "b21d0072d90112a9f820aced0286889f4b6ef92b145e6fdef1011f3bfa4608c2"
+        ]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "verification_mode",
+        "args": ["scanner_signature", "trusted_precomputed_input"]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "Text and time: contains finds Part anywhere in Text by splitting Text twice; not_after compares two timestamps as text.",
+      "and": [
+        {
+          "call": "atom_concat",
+          "args": [{ "@id": "var:_0" }, { "@id": "var:Rest" }, { "@id": "var:Text" }]
+        },
+        {
+          "call": "atom_concat",
+          "args": [{ "@id": "var:Part" }, { "@id": "var:_1" }, { "@id": "var:Rest" }]
+        }
+      ],
+      "then": { "call": "contains", "args": [{ "@id": "var:Text" }, { "@id": "var:Part" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        {
+          "call": "compare",
+          "args": [{ "@id": "var:Order" }, { "@id": "var:Time" }, { "@id": "var:Limit" }]
+        },
+        { "call": "not_identical", "args": [{ "@id": "var:Order" }, ">"] }
+      ],
+      "then": { "call": "not_after", "args": [{ "@id": "var:Time" }, { "@id": "var:Limit" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "envelope", "args": [{ "@id": "var:Case" }, { "@id": "var:Envelope" }] },
+        { "call": "insight", "args": [{ "@id": "var:Envelope" }, { "@id": "var:Insight" }] }
+      ],
+      "then": { "call": "case_insight", "args": [{ "@id": "var:Case" }, { "@id": "var:Insight" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "envelope", "args": [{ "@id": "var:Case" }, { "@id": "var:Envelope" }] },
+        { "call": "policy", "args": [{ "@id": "var:Envelope" }, { "@id": "var:Policy" }] }
+      ],
+      "then": { "call": "case_policy", "args": [{ "@id": "var:Case" }, { "@id": "var:Policy" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "scanned_product", "args": [{ "@id": "var:Case" }, { "@id": "var:Product" }] },
+        { "call": "sugar", "args": [{ "@id": "var:Product" }, { "@id": "var:Sugar" }] }
+      ],
+      "then": { "call": "scanned_sugar", "args": [{ "@id": "var:Case" }, { "@id": "var:Sugar" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "device", "args": [{ "@id": "var:Insight" }, { "@id": "var:Device" }] },
+        { "call": "scope_event", "args": [{ "@id": "var:Insight" }, { "@id": "var:Event" }] }
+      ],
+      "then": {
+        "call": "scope",
+        "args": [
+          { "@id": "var:Insight" },
+          { "list": [{ "@id": "var:Device" }, { "@id": "var:Event" }] }
+        ]
+      }
+    },
+    {
+      "@type": "FactsFrom",
+      "comment": "The phone's side runs privately, as a program of its own, delfour-phone: the household's diabetes becomes a neutral low-sugar need for the insight the phone shares. Only that need leaves the phone, as the answers this statement reads, so neither the scanner's facts nor any proof of its conclusions contain the medical condition.",
+      "document": "output/delfour-phone.jsonld"
+    },
+    {
+      "@type": "Rule",
+      "comment": "The scanner's checks.",
+      "and": [
+        { "call": "signature", "args": [{ "@id": "var:Case" }, { "@id": "var:Signature" }] },
+        {
+          "call": "verification_mode",
+          "args": [{ "@id": "var:Signature" }, "trusted_precomputed_input"]
+        }
+      ],
+      "then": { "call": "passed", "args": [{ "@id": "var:Case" }, "trusted_signature"] }
+    },
+    {
+      "@type": "Rule",
+      "and": [
+        { "call": "envelope", "args": [{ "@id": "var:Case" }, { "@id": "var:Envelope" }] },
+        { "call": "signature", "args": [{ "@id": "var:Case" }, { "@id": "var:Signature" }] },
+        { "call": "hash", "args": [{ "@id": "var:Envelope" }, { "@id": "var:Hash" }] },
+        { "call": "payload_hash", "args": [{ "@id": "var:Signature" }, { "@id": "var:Hash" }] }
+      ],
+      "then": { "call": "passed", "args": [{ "@id": "var:Case" }, "matching_hash"] }
+    },
+    {
+      "@type": "Rule",
+      "and": [
+        { "call": "case_insight", "args": [{ "@id": "var:Case" }, { "@id": "var:Insight" }] },
+        { "call": "payload_text", "args": [{ "@id": "var:Insight" }, { "@id": "var:Payload" }] },
+        {
+          "call": "not",
+          "args": [{ "call": "contains", "args": [{ "@id": "var:Payload" }, "diabetes"] }]
+        },
+        {
+          "call": "not",
+          "args": [{ "call": "contains", "args": [{ "@id": "var:Payload" }, "medical"] }]
+        }
+      ],
+      "then": { "call": "passed", "args": [{ "@id": "var:Case" }, "minimal_payload"] }
+    },
+    {
+      "@type": "Rule",
+      "and": [
+        { "call": "case_insight", "args": [{ "@id": "var:Case" }, { "@id": "var:Insight" }] },
+        { "call": "device", "args": [{ "@id": "var:Insight" }, { "@id": "var:_0" }] },
+        { "call": "scope_event", "args": [{ "@id": "var:Insight" }, { "@id": "var:_1" }] },
+        { "call": "expires", "args": [{ "@id": "var:Insight" }, { "@id": "var:_2" }] }
+      ],
+      "then": { "call": "passed", "args": [{ "@id": "var:Case" }, "complete_scope"] }
+    },
+    {
+      "@type": "Rule",
+      "and": [
+        { "call": "case_insight", "args": [{ "@id": "var:Case" }, { "@id": "var:Insight" }] },
+        { "call": "case_policy", "args": [{ "@id": "var:Case" }, { "@id": "var:Policy" }] },
+        { "call": "store", "args": [{ "@id": "var:Case" }, { "@id": "var:Store" }] },
+        { "call": "retailer", "args": [{ "@id": "var:Insight" }, { "@id": "var:Store" }] },
+        { "call": "scanning_device", "args": [{ "@id": "var:Case" }, { "@id": "var:Device" }] },
+        { "call": "device", "args": [{ "@id": "var:Insight" }, { "@id": "var:Device" }] },
+        { "call": "request_action", "args": [{ "@id": "var:Case" }, { "@id": "var:Action" }] },
+        { "call": "request_purpose", "args": [{ "@id": "var:Case" }, { "@id": "var:Purpose" }] },
+        {
+          "call": "permission",
+          "args": [
+            { "@id": "var:Policy" },
+            { "@id": "var:Action" },
+            { "@id": "var:Insight" },
+            { "@id": "var:Purpose" }
+          ]
+        },
+        { "call": "authorization_time", "args": [{ "@id": "var:Case" }, { "@id": "var:Time" }] },
+        { "call": "expires", "args": [{ "@id": "var:Insight" }, { "@id": "var:Expires" }] },
+        { "call": "not_after", "args": [{ "@id": "var:Time" }, { "@id": "var:Expires" }] }
+      ],
+      "then": { "call": "passed", "args": [{ "@id": "var:Case" }, "authorization"] }
+    },
+    {
+      "@type": "Rule",
+      "and": [
+        { "call": "passed", "args": [{ "@id": "var:Case" }, "authorization"] },
+        { "call": "case_insight", "args": [{ "@id": "var:Case" }, { "@id": "var:Insight" }] }
+      ],
+      "then": {
+        "call": "decision",
+        "args": [{ "@id": "var:Case" }, "Allowed", { "@id": "var:Insight" }]
+      }
+    },
+    {
+      "@type": "Rule",
+      "and": [
+        { "call": "passed", "args": [{ "@id": "var:Case" }, "authorization"] },
+        { "call": "scanned_sugar", "args": [{ "@id": "var:Case" }, { "@id": "var:Sugar" }] },
+        { "call": "case_insight", "args": [{ "@id": "var:Case" }, { "@id": "var:Insight" }] },
+        { "call": "threshold", "args": [{ "@id": "var:Insight" }, { "@id": "var:Threshold" }] },
+        { "call": "ge", "args": [{ "@id": "var:Sugar" }, { "@id": "var:Threshold" }] }
+      ],
+      "then": { "call": "passed", "args": [{ "@id": "var:Case" }, "high_sugar"] }
+    },
+    {
+      "@type": "Rule",
+      "comment": "The banner: the sugar per serving of every product scanned, and for a high-sugar one a note and where to find the alternative.",
+      "and": [
+        { "call": "passed", "args": [{ "@id": "var:Case" }, "authorization"] },
+        { "call": "scanned_product", "args": [{ "@id": "var:Case" }, { "@id": "var:Product" }] },
+        { "call": "product_name", "args": [{ "@id": "var:Product" }, { "@id": "var:Label" }] },
+        { "call": "sugar", "args": [{ "@id": "var:Product" }, { "@id": "var:Tenths" }] },
+        {
+          "call": "is",
+          "args": [{ "@id": "var:Grams" }, { "call": "div", "args": [{ "@id": "var:Tenths" }, 10] }]
+        }
+      ],
+      "then": {
+        "call": "and",
+        "args": [
+          {
+            "call": "headline",
+            "args": [{ "@id": "var:Case" }, "Track sugar per serving while you scan"]
+          },
+          {
+            "call": "banner",
+            "args": [{ "@id": "var:Case" }, { "@id": "var:Label" }, { "@id": "var:Grams" }]
+          }
+        ]
+      }
+    },
+    {
+      "@type": "Rule",
+      "and": [{ "call": "passed", "args": [{ "@id": "var:Case" }, "high_sugar"] }],
+      "then": { "call": "note", "args": [{ "@id": "var:Case" }, "High sugar"] }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "The alternative: a product on the same shelf with less sugar, and none on that shelf with less still.",
+      "and": [
+        { "call": "scanned_product", "args": [{ "@id": "var:Case" }, { "@id": "var:Scanned" }] },
+        { "call": "category", "args": [{ "@id": "var:Scanned" }, { "@id": "var:Shelf" }] },
+        { "call": "sugar", "args": [{ "@id": "var:Scanned" }, { "@id": "var:Most" }] },
+        { "call": "category", "args": [{ "@id": "var:Product" }, { "@id": "var:Shelf" }] },
+        { "call": "sugar", "args": [{ "@id": "var:Product" }, { "@id": "var:Sugar" }] },
+        { "call": "lt", "args": [{ "@id": "var:Sugar" }, { "@id": "var:Most" }] }
+      ],
+      "then": { "call": "considers", "args": [{ "@id": "var:Case" }, { "@id": "var:Product" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "considers", "args": [{ "@id": "var:Case" }, { "@id": "var:Other" }] },
+        { "call": "sugar", "args": [{ "@id": "var:Other" }, { "@id": "var:Less" }] },
+        { "call": "sugar", "args": [{ "@id": "var:Product" }, { "@id": "var:Sugar" }] },
+        { "call": "lt", "args": [{ "@id": "var:Less" }, { "@id": "var:Sugar" }] }
+      ],
+      "then": { "call": "beaten", "args": [{ "@id": "var:Case" }, { "@id": "var:Product" }] }
+    },
+    {
+      "@type": "Rule",
+      "and": [
+        { "call": "considers", "args": [{ "@id": "var:Case" }, { "@id": "var:Product" }] },
+        {
+          "call": "not",
+          "args": [{ "call": "beaten", "args": [{ "@id": "var:Case" }, { "@id": "var:Product" }] }]
+        }
+      ],
+      "then": { "call": "alternative", "args": [{ "@id": "var:Case" }, { "@id": "var:Product" }] }
+    },
+    {
+      "@type": "Rule",
+      "and": [
+        { "call": "passed", "args": [{ "@id": "var:Case" }, "high_sugar"] },
+        { "call": "alternative", "args": [{ "@id": "var:Case" }, { "@id": "var:Product" }] },
+        { "call": "product_name", "args": [{ "@id": "var:Product" }, { "@id": "var:Label" }] },
+        { "call": "category", "args": [{ "@id": "var:Product" }, { "@id": "var:Shelf" }] },
+        { "call": "aisle", "args": [{ "@id": "var:Shelf" }, { "@id": "var:Aisle" }] }
+      ],
+      "then": {
+        "call": "banner_alternative",
+        "args": [{ "@id": "var:Case" }, { "@id": "var:Label" }, { "@id": "var:Aisle" }]
+      }
+    },
+    {
+      "@type": "Rule",
+      "and": [
+        { "call": "scanned_sugar", "args": [{ "@id": "var:Case" }, { "@id": "var:Most" }] },
+        { "call": "alternative", "args": [{ "@id": "var:Case" }, { "@id": "var:Product" }] },
+        { "call": "sugar", "args": [{ "@id": "var:Product" }, { "@id": "var:Sugar" }] },
+        { "call": "lt", "args": [{ "@id": "var:Sugar" }, { "@id": "var:Most" }] }
+      ],
+      "then": { "call": "passed", "args": [{ "@id": "var:Case" }, "lower_sugar"] }
+    },
+    {
+      "@type": "Rule",
+      "and": [
+        { "call": "case_policy", "args": [{ "@id": "var:Case" }, { "@id": "var:Policy" }] },
+        { "call": "duty_time", "args": [{ "@id": "var:Case" }, { "@id": "var:Time" }] },
+        {
+          "call": "deletion_deadline",
+          "args": [{ "@id": "var:Policy" }, { "@id": "var:Deadline" }]
+        },
+        { "call": "not_after", "args": [{ "@id": "var:Time" }, { "@id": "var:Deadline" }] }
+      ],
+      "then": { "call": "passed", "args": [{ "@id": "var:Case" }, "duty_timing"] }
+    },
+    {
+      "@type": "Rule",
+      "and": [
+        { "call": "case_policy", "args": [{ "@id": "var:Case" }, { "@id": "var:Policy" }] },
+        { "call": "case_insight", "args": [{ "@id": "var:Case" }, { "@id": "var:Insight" }] },
+        {
+          "call": "prohibition",
+          "args": [{ "@id": "var:Policy" }, "distribute", { "@id": "var:Insight" }, "marketing"]
+        }
+      ],
+      "then": { "call": "passed", "args": [{ "@id": "var:Case" }, "marketing_prohibited"] }
+    },
+    {
+      "@type": "Rule",
+      "and": [{ "call": "files_written", "args": [{ "@id": "var:Case" }, 6] }],
+      "then": { "call": "passed", "args": [{ "@id": "var:Case" }, "expected_file_count"] }
+    },
+    {
+      "@type": "Rule",
+      "and": [
+        { "call": "passed", "args": [{ "@id": "var:Case" }, "trusted_signature"] },
+        { "call": "passed", "args": [{ "@id": "var:Case" }, "matching_hash"] },
+        { "call": "passed", "args": [{ "@id": "var:Case" }, "minimal_payload"] },
+        { "call": "passed", "args": [{ "@id": "var:Case" }, "complete_scope"] },
+        { "call": "passed", "args": [{ "@id": "var:Case" }, "authorization"] },
+        { "call": "passed", "args": [{ "@id": "var:Case" }, "high_sugar"] },
+        { "call": "passed", "args": [{ "@id": "var:Case" }, "lower_sugar"] },
+        { "call": "passed", "args": [{ "@id": "var:Case" }, "duty_timing"] },
+        { "call": "passed", "args": [{ "@id": "var:Case" }, "marketing_prohibited"] },
+        { "call": "passed", "args": [{ "@id": "var:Case" }, "expected_file_count"] }
+      ],
+      "then": { "call": "all_checks_pass", "args": [{ "@id": "var:Case" }] }
+    },
+    {
+      "@type": "Query",
+      "and": [{ "call": "case_name", "args": ["delfour", { "@id": "var:Name" }] }],
+      "then": { "call": "case_name", "args": ["delfour", { "@id": "var:Name" }] }
+    },
+    {
+      "@type": "Query",
+      "and": [{ "call": "derived_need", "args": [{ "@id": "var:Insight" }, { "@id": "var:Need" }] }],
+      "then": { "call": "derived_need", "args": [{ "@id": "var:Insight" }, { "@id": "var:Need" }] }
+    },
+    {
+      "@type": "Query",
+      "and": [
+        {
+          "call": "decision",
+          "args": ["delfour", { "@id": "var:Outcome" }, { "@id": "var:Target" }]
+        }
+      ],
+      "then": {
+        "call": "decision",
+        "args": ["delfour", { "@id": "var:Outcome" }, { "@id": "var:Target" }]
+      }
+    },
+    {
+      "@type": "Query",
+      "and": [{ "call": "headline", "args": ["delfour", { "@id": "var:Headline" }] }],
+      "then": { "call": "headline", "args": ["delfour", { "@id": "var:Headline" }] }
+    },
+    {
+      "@type": "Query",
+      "and": [
+        { "call": "banner", "args": ["delfour", { "@id": "var:Label" }, { "@id": "var:Grams" }] }
+      ],
+      "then": {
+        "call": "banner",
+        "args": ["delfour", { "@id": "var:Label" }, { "@id": "var:Grams" }]
+      }
+    },
+    {
+      "@type": "Query",
+      "and": [{ "call": "note", "args": ["delfour", { "@id": "var:Note" }] }],
+      "then": { "call": "note", "args": ["delfour", { "@id": "var:Note" }] }
+    },
+    {
+      "@type": "Query",
+      "and": [
+        {
+          "call": "banner_alternative",
+          "args": ["delfour", { "@id": "var:Label" }, { "@id": "var:Aisle" }]
+        }
+      ],
+      "then": {
+        "call": "banner_alternative",
+        "args": ["delfour", { "@id": "var:Label" }, { "@id": "var:Aisle" }]
+      }
+    },
+    {
+      "@type": "Query",
+      "and": [{ "call": "metric", "args": ["sugar_insight", { "@id": "var:Metric" }] }],
+      "then": { "call": "metric", "args": ["sugar_insight", { "@id": "var:Metric" }] }
+    },
+    {
+      "@type": "Query",
+      "and": [{ "call": "threshold_display", "args": ["sugar_insight", { "@id": "var:Grams" }] }],
+      "then": { "call": "threshold_display", "args": ["sugar_insight", { "@id": "var:Grams" }] }
+    },
+    {
+      "@type": "Query",
+      "and": [{ "call": "scope", "args": ["sugar_insight", { "@id": "var:Scope" }] }],
+      "then": { "call": "scope", "args": ["sugar_insight", { "@id": "var:Scope" }] }
+    },
+    {
+      "@type": "Query",
+      "and": [{ "call": "retailer", "args": ["sugar_insight", { "@id": "var:Retailer" }] }],
+      "then": { "call": "retailer", "args": ["sugar_insight", { "@id": "var:Retailer" }] }
+    },
+    {
+      "@type": "Query",
+      "and": [{ "call": "expires", "args": ["sugar_insight", { "@id": "var:Expires" }] }],
+      "then": { "call": "expires", "args": ["sugar_insight", { "@id": "var:Expires" }] }
+    },
+    {
+      "@type": "Query",
+      "and": [{ "call": "algorithm", "args": ["scanner_signature", { "@id": "var:Algorithm" }] }],
+      "then": { "call": "algorithm", "args": ["scanner_signature", { "@id": "var:Algorithm" }] }
+    },
+    {
+      "@type": "Query",
+      "and": [{ "call": "audit_entries", "args": ["delfour", { "@id": "var:Entries" }] }],
+      "then": { "call": "audit_entries", "args": ["delfour", { "@id": "var:Entries" }] }
+    },
+    {
+      "@type": "Query",
+      "and": [{ "call": "files_written", "args": ["delfour", { "@id": "var:Files" }] }],
+      "then": { "call": "files_written", "args": ["delfour", { "@id": "var:Files" }] }
+    },
+    {
+      "@type": "Query",
+      "and": [{ "call": "passed", "args": ["delfour", { "@id": "var:Check" }] }],
+      "then": { "call": "passed", "args": ["delfour", { "@id": "var:Check" }] }
+    },
+    {
+      "@type": "Query",
+      "and": [{ "call": "all_checks_pass", "args": ["delfour"] }],
+      "then": { "call": "all_checks_pass", "args": ["delfour"] }
+    }
+  ]
+}

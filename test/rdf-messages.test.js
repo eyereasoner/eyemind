@@ -13,6 +13,7 @@ import { isRdfMessageLog, MESSAGE_NS, parseRdfMessages, RdfMessageReader, writeR
 import { messageReasoner, shaclIn, shaclOut } from '../src/rdf-logic.js';
 import { Specializer, generalize } from '../src/specialize.js';
 import { Struct, Var, identity } from '../src/terms.js';
+import { writeJsonLdRules } from '../src/jsonld-rules.js';
 import { loadText } from '../src/lang.js';
 import { ROOT, assert, cli, command } from './helpers.js';
 
@@ -177,9 +178,9 @@ export const tests = {
     assert.ok(checkProof(loaded.program, result.proof).valid);
   },
 
-  'replay loads ordinary JavaScript facts'() {
+  'replay loads ordinary RDF facts into a JSON-LD program'() {
     const js = `query(rdf(S, iri('${MESSAGE_NS}offset'), N, 'default_graph'))`;
-    const loaded = loadInputs([[js, 'rules.js'], [V + A + 'MESSAGE\n' + A, 'data.trig']]);
+    const loaded = loadInputs([[writeJsonLdRules(loadText(js).sources), 'rules.jsonld'], [V + A + 'MESSAGE\n' + A, 'data.trig']]);
     assert.equal(run(loaded.program).answers.length, 2);
   },
 
@@ -216,10 +217,10 @@ export const tests = {
     // patterns and with triple/3.
     const srl = [`PREFIX : <http://example.org/> PREFIX m: ${m}
       RULE { ?o :q ?s . ?o :in ?n } WHERE { ?e m:offset ?n ; m:payload ?g . ?g m:triple <<( ?s :p ?o )>> }`, 'q.srl'];
-    const ls = ['implies([rdf(E, iri(\'https://eyereasoner.github.io/eyemind/vocab/message#offset\'), N, default_graph), ' +
+    const ls = writeJsonLdRules(loadText('implies([rdf(E, iri(\'https://eyereasoner.github.io/eyemind/vocab/message#offset\'), N, default_graph), ' +
       'rdf(E, iri(\'https://eyereasoner.github.io/eyemind/vocab/message#payload\'), G, default_graph), ' +
-      'rdf(G, iri(\'https://eyereasoner.github.io/eyemind/vocab/message#triple\'), triple(S, iri(\'http://example.org/p\'), O), default_graph)], seen(O, N))\nquery(seen(O, N))\n', 'q.js'];
-    for (const [rules, count] of [[srl, (as) => as.filter((a) => a.includes("/in'")).length], [ls, (as) => as.length]]) {
+      'rdf(G, iri(\'https://eyereasoner.github.io/eyemind/vocab/message#triple\'), triple(S, iri(\'http://example.org/p\'), O), default_graph)], seen(O, N))\nquery(seen(O, N))\n').sources);
+    for (const [rules, count] of [[srl, (as) => as.filter((a) => a.includes("/in'")).length], [[ls, 'q.jsonld'], (as) => as.length]]) {
       const loaded = loadInputs([rules, log]);
       const result = run(loaded.program, { proof: true });
       assert.equal(count(result.answers), 2, rules[1]);
@@ -426,10 +427,14 @@ export const tests = {
   'an output contract keeps only the rules that can contribute to what it asks for'() {
     const files = ['examples/observations-owl2rl.ttl', 'examples/data/observations-owl2rl.trig'];
     const tmp = mkdtempSync(join(tmpdir(), 'eyemind-contract-'));
-    const contract = join(tmp, 'contract.js');
-    writeFileSync(contract, `const sosa = (name) => iri('http://www.w3.org/ns/sosa/' + name);
-      query(rdf(O, sosa('madeBySensor'), S));
-      query(rdf(S, iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), sosa('Sensor')));`);
+    const contract = join(tmp, 'contract.jsonld');
+    const sensor = { '@id': 'var:S' };
+    const made = { '@id': 'var:O', 'http://www.w3.org/ns/sosa/madeBySensor': sensor };
+    const typed = { ...sensor, '@type': 'http://www.w3.org/ns/sosa/Sensor' };
+    const program = (statements) => JSON.stringify({
+      '@context': 'https://eyereasoner.github.io/eyemind/logic-script.jsonld', '@type': 'Program', statements,
+    });
+    writeFileSync(contract, program([made, typed].map((pattern) => ({ '@type': 'Query', if: pattern, then: pattern }))));
     const rules = (extra) => cli(['--owl2rl', '--stream-messages', '--program', files[0], ...extra, files[1]]).stdout.match(/^implies\(/gm).length;
     // Triples with IRI values need a handful of rules; literal values keep
     // OWL 2 RL's datatype rules, as equal literals are owl:sameAs.
@@ -445,8 +450,8 @@ export const tests = {
     assert.equal(checked.code, 0, checked.stderr);
     assert.match(checked.stdout, /verdict\('checked'\)/);
     assert.equal((checked.stdout.match(/^result_rdf\(/gm) ?? []).length, 2);
-    writeFileSync(contract, 'query(rdf(S, P, O), rdf(O, P, S));');
-    assert.match(cli(['--owl2rl', files[0], contract, data]).stderr, /an output contract states only query/);
+    writeFileSync(contract, program([{ '@type': 'BackwardRule', and: [{ call: 'p' }], then: { call: 'q' } }]));
+    assert.match(cli(['--owl2rl', files[0], contract, data]).stderr, /an output contract states only queries/);
   },
 
   'SHACL input and output shapes specialize the rules before the first message and project its triples'() {
@@ -561,7 +566,10 @@ export const tests = {
       'PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> ';
     const shaclIn = [[prefixes + ':S sh:property [sh:path skos:broader], [sh:path skos:member].', 'in.ttl']];
     const message = parseRdf(prefixes + ':a skos:broader :b. :c skos:member :a.').quads;
-    const any = loadMessageReasoner([['query(rdf(S, P, O));', 'out.js']], null, { skos: true, shaclIn });
+    const triple = { '@id': 'var:S', 'var:P': { '@id': 'var:O' } };
+    const contract = JSON.stringify({ '@context': 'https://eyereasoner.github.io/eyemind/logic-script.jsonld', '@type': 'Program',
+      statements: [{ '@type': 'Query', if: triple, then: triple }] });
+    const any = loadMessageReasoner([[contract, 'out.jsonld']], null, { skos: true, shaclIn });
     const vocabulary = (rows, position) => new Set(rows.map((q) => q[position].args[0].split('#').at(-1)));
     assert.ok(vocabulary(any.infer(message).quads, 1).has('narrower'));
 

@@ -18,10 +18,11 @@ import { translateRuleSet } from './srl-construct.js';
 import { SyntaxErrorWithLocation } from './srl-tokenizer.js';
 
 export const HELP = `Usage: eyemind [OPTION ...] [FILE-OR-URL ...]
-Logic Script (LS) programs use JavaScript syntax. Forward rules run to a fixpoint.
+Logic Script (LS) programs are JSON-LD documents of type Program.
+Forward rules run to a fixpoint.
 Files and URLs are read by extension, a URL without one by its media type:
-.js as LS, .ttl, .trig, .nt, .nq, .rdf (RDF/XML),
-.jsonld (JSON-LD), .ndjson (NDJSON-LD log) and .jelly (Jelly) as RDF data,
+.jsonld as LS (type Program) or RDF data, .ttl, .trig, .nt, .nq,
+.rdf (RDF/XML), .ndjson (NDJSON-LD log) and .jelly (Jelly) as RDF data,
 .n3 as Notation3, .srl as SPARQL RL, .jrl as JSON-LD Rules, .rq as a SPARQL
 query, .le as Logical English in its declared language, and .pl as Prolog.
 These programs and queries compile to LS.
@@ -97,7 +98,7 @@ function readSource(path, io) {
 // Run the command line; returns the exit code. io writes and reads: stdout,
 // stderr, stdin and readFile, which may also read HTTP(S) URLs, and may check
 // syntax (see node.js).
-export function main(argv, io) {
+export function main(argv, io, { load = loadInputs } = {}) {
   const stdout = (text) => io.stdout(text);
   const stderr = (text) => io.stderr(text);
   try {
@@ -327,7 +328,7 @@ export function main(argv, io) {
       if (!file) throw new EyemindError(`supply <${iri}> with --load-document`);
       return parseRdf(readSource(file, io), { format: rdfFormat(file), base: iri, scope: iri, preserveNamedGraphs: true });
     } } : io;
-    const loaded = loadInputs(files.map((file) => [readSource(file, io), file === '-' ? '<stdin>' : file]), updateIO,
+    const loaded = load(files.map((file) => [readSource(file, io), file === '-' ? '<stdin>' : file]), updateIO,
       { base, messageInputs: io.messageInputs, odrl, tabling, reviewLe, ...rdfLogic, shaclOut: shapes.shaclOut, goals,
         srlContext: document !== null && (rdfLogic.shacl || files.some((file) => ['srl', 'sparql'].includes(inputKind(file)))) ? srlContextFromProof(document) : null });
     if (reviewLe) {
@@ -353,7 +354,7 @@ export function main(argv, io) {
       return 0;
     }
     // Compiled inputs have larger default bounds.
-    if (loaded.kind !== 'js') for (const [name, value] of Object.entries(COMPILED_LIMITS)) options[name] ??= value;
+    if (loaded.kind !== 'rdf') for (const [name, value] of Object.entries(COMPILED_LIMITS)) options[name] ??= value;
     if (proofFile !== null) {
       const checked = unreadable === null ? checkProof(program, document, { goals })
         : { valid: false, claims: 0, steps: 0, answers: [], halted: false, failures: [{ detail: unreadable }], failureTerms: [null] };

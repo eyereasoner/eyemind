@@ -774,7 +774,7 @@ query two is: which thing is an employee.`;
     assert.equal(cli(['--to', 'eyemind', 'examples/socrates-en.le']).stdout,
       "// Answers: each instance of a query() that holds.\nstruct('le:answer', 'mortal', 'Socrates', 'Mortal')\nstruct('le:answer', 'mortal', 'Socrates', 'Human')\n");
     assert.match(cli(['--to', 'le', 'test/programs/socrates.jsonld']).stderr, /answers of a Logical English run/);
-    assert.match(errorOf(() => loadInputs([['the templates are: *a thing* is human.', 'x.le'], ['fact(p)', 'x.js']])), /takes .le files/);
+    assert.match(errorOf(() => loadInputs([['the templates are: *a thing* is human.', 'x.le'], ['fact(p)', 'x.js']])), /JSON-LD document of type Program/);
     assert.match(cli(['--owl2rl', 'examples/socrates-en.le']).stderr, /without RDF logic switches/);
   },
 

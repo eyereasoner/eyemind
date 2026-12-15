@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// The eyemind command: reason over JavaScript rule programs.
+// The eyemind command: run rule programs and check their proofs.
 import { readFileSync, writeSync } from 'node:fs';
 import { main } from '../src/cli.js';
 import { nodeIO } from '../src/node.js';

@@ -8,12 +8,15 @@ import { loadCases } from '../conformance/run.js';
 import { loadCases as loadLeCases } from '../le-conformance/run.js';
 import { loadCases as loadPlCases } from '../pl-conformance/run.js';
 import { loadCases as loadJrlCases } from '../jrl-conformance/run.js';
+import { writeJsonLdRules } from '../src/jsonld-rules.js';
+import { loadText } from '../src/lang.js';
 import { artifactPath, readManifest, sourceFiles } from '../tools/corpus.js';
 import { dutchLe, localizedCases } from './le-languages.test.js';
 
 const expected = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).version;
 const socrates = readFileSync(new URL('../examples/output/socrates.jsonld', import.meta.url), 'utf8');
 const manifest = readManifest();
+const jsonProgram = (source) => writeJsonLdRules(loadText(source).sources);
 
 // Render the catalogue's headings and lists for the browser harness, which
 // serves repository files without running Jekyll.
@@ -443,14 +446,20 @@ export const tests = [
     assert.match(await page.evaluate("document.querySelector('.output-card .t-comment').textContent"), /^\/\//);
   }],
 
-  ['the Logic Script editor colors controls, when_ground among them, as keywords', async (page, base) => {
+  ['Logic Script examples run with their referenced documents', async (page, base) => {
     const p = driver(page);
-    await p.open(`${base}#example=audited-grants`); // an example in LS JavaScript, edited below
-    const source = "implied_by(total(T), [when_ground([P], is(T, add(P, 1))), once(price(P)), not(free(T))])\n";
-    await p.type('input', source);
-    const keywords = await page.evaluate("[...document.querySelectorAll('.input-card .highlight .t-keyword')].map((node) => node.textContent)");
-    for (const word of ['implied_by', 'when_ground', 'once', 'not']) assert.ok(keywords.includes(word), `${word} in ${keywords.join(' ')}`);
-    assert.ok(!keywords.includes('when'), keywords.join(' '));
+    for (const name of ['audited-grants', 'delfour']) {
+      const entry = manifest.find((example) => example.name === name);
+      await p.open(`${base}#example=${name}`);
+      const keys = await page.evaluate("[...document.querySelectorAll('.input-card .highlight .t-keyword')].map((node) => JSON.parse(node.textContent))");
+      for (const key of ['@context', '@type', 'statements', 'document']) assert.ok(keys.includes(key), key);
+      await p.run();
+      assert.match(await p.status(), /^Done · exit 0/, await p.messages());
+      assert.equal(await p.output(), readFileSync(artifactPath('output', entry), 'utf8'));
+      await p.select('mode', '--prove-and-check');
+      await p.run();
+      assert.equal(await p.output(), readFileSync(artifactPath('check', entry), 'utf8'));
+    }
   }],
   ['the Prolog editor colors its comments, quotes, variables and operators', async (page, base) => {
     const p = driver(page);
@@ -930,25 +939,28 @@ vraag scores is:
 
   ['a restricted rule runs and is colored as a statement in the playground', async (page, base) => {
     const p = driver(page);
-    await p.open(`${base}#example=audited-grants`); // an example in LS JavaScript, edited below
-    await p.type('input', `fact(human('jo'), father('jo', 'bob'), human('ann'))
+    await p.open(`${base}#example=audited-grants`);
+    await p.type('input', jsonProgram(`fact(human('jo'), father('jo', 'bob'), human('ann'))
 restricted(human(X), [father(X, F), man(F)])
 implies(father(X, Y), man(Y))
-`);
+`));
+    await p.select('goal', 'man(X)');
     await p.run();
-    assert.equal(await p.output(), "// Conclusions: the facts the program derives, in the order derived.\nman('bob')\nfather('ann', skolem(4, 'F', ['ann']))\nman(skolem(4, 'F', ['ann']))\n");
-    assert.ok(await page.evaluate("[...document.querySelectorAll('.editor > .highlight .t-keyword')].some((node) => node.textContent === 'restricted')"));
+    assert.match(await p.status(), /^Done · exit 0/, await p.messages());
+    assert.match(await p.output(), /man\('bob'\)/);
+    assert.match(await p.output(), /man\(skolem\(\d+, 'F', \['ann'\]\)\)/);
+    assert.ok(await page.evaluate(`[...document.querySelectorAll('.input-card .highlight .t-string')].some((node) => JSON.parse(node.textContent) === 'RestrictedRule')`));
   }],
 
   ['nested rule calls in the playground require their generator', async (page, base) => {
     const p = driver(page);
-    await p.open(`${base}#example=audited-grants`); // an example in LS JavaScript, edited below
-    await p.type('input', `fact(p('a'))
+    await p.open(`${base}#example=audited-grants`);
+    await p.type('input', jsonProgram(`fact(p('a'))
 implies(enabled('yes'), [implies(p(X), q(X)), implied_by(r(X), p(X))])
-query(or(q(X), r(X)))`);
+query(or(q(X), r(X)))`));
     await p.run();
     assert.match(await p.status(), /^Done · exit 0/);
-    assert.equal(await p.output(), '// No answers: no query() instance holds.\n');
+    assert.deepEqual(JSON.parse(await p.output()), []);
     await p.select('mode', '--prove-and-check');
     await p.run();
     // The generator never holds, so neither derived rule has an instance, and
@@ -994,8 +1006,8 @@ query(or(q(X), r(X)))`);
     await p.run();
     assert.match(await p.status(), /^Done · exit 0/);
     assert.match(await p.output(), /every answer of its questions/);
-    await p.open(`${base}#example=audited-grants`); // an example in LS JavaScript, edited below
-    await p.type('input', "fact(p('a'), p('b'))\nimplied_by(q(X), once(p(X)))\nquery(q(X))");
+    await p.open(`${base}#example=audited-grants`);
+    await p.type('input', jsonProgram("fact(p('a'), p('b'))\nimplied_by(q(X), once(p(X)))\nquery(q(X))"));
     await p.type('proof-input', "q('b')\ncalled(q(A), [q('a')])\n");
     await p.select('mode', '--check-proof');
     await p.run();
@@ -1038,36 +1050,26 @@ query(or(q(X), r(X)))`);
     }
   }],
 
-  ['syntax and execution errors mark their lines and editing clears them', async (page, base) => {
+  ['JSON syntax errors mark their lines and editing clears them', async (page, base) => {
     const p = driver(page);
-    await p.open(`${base}#example=audited-grants`); // an example in LS JavaScript, edited below
-    await p.type('input', "fact(p(1))\nfact(q(2)\nquery(p(X))\n");
+    await p.open(`${base}#example=audited-grants`);
+    await p.type('input', '{\n  ]\n}');
     await p.run();
     assert.match(await p.status(), /^Failed · exit 1/);
-    assert.match(await p.messages(), /^eyemind: line 2: missing \) after argument list/);
-    assert.equal(await p.marked(), 'fact(q(2)');
-    // Editing the input clears the mark.
-    await p.type('input', "fact(p(1))\nfact(q(2))\nquery(p(X))\n");
+    assert.match(await p.messages(), /the JSON is malformed/);
+    assert.equal(await p.marked(), '  ]');
+    await p.type('input', jsonProgram('fact(p(1))\nquery(p(X))'));
     assert.equal(await p.marked(), null);
     await p.run();
-    assert.equal(await p.output(), '// Answers: each instance of a query() that holds.\np(1)\n');
+    assert.match(await p.status(), /^Done · exit 0/);
     assert.equal(await p.marked(), null);
-    await p.type('input', "fact(p(1))\n\nfcat(q(2))\n");
-    await p.run();
-    assert.match(await p.messages(), /^eyemind: line 3: fcat\(\.\.\.\) on its own states nothing/);
-    assert.equal(await p.marked(), 'fcat(q(2))');
-    // A line holding nothing but the stray token is marked as well.
-    await p.type('input', "fact(p(1))\n\n)\n");
-    await p.run();
-    assert.match(await p.messages(), /^eyemind: line 3: /);
-    assert.equal(await p.marked(), ')');
   }],
 
   ['a run that would not end can be stopped', async (page, base) => {
     const p = driver(page);
-    await p.open(`${base}#example=audited-grants`); // an example in LS JavaScript, edited below
+    await p.open(`${base}#example=audited-grants`);
     // Bounds high enough that no machine reaches them before Stop is pressed.
-    await p.type('input', 'implied_by(p(X), p(s(X)))\nquery(p(z))\n');
+    await p.type('input', jsonProgram('implied_by(p(X), p(s(X)))\nquery(p(z))\n'));
     await p.select('max-depth', '100000000');
     await p.select('max-inferences', '1000000000000');
     await page.evaluate("document.getElementById('run').click()");

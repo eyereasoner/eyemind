@@ -33,7 +33,7 @@ export const tests = {
       assert.match(metadata.description, /reasoner/, path);
     }
     assert.equal(JSON.parse(document('package.json')).name, 'eyemind');
-    assert.match(cli(['--help']).stdout, /Logic Script \(LS\) programs use JavaScript syntax/);
+    assert.match(cli(['--help']).stdout, /Logic Script \(LS\) programs are JSON-LD documents of type Program/);
     assert.match(document('_layouts/default.html'), /eyemind · Logic Script with checked proofs/);
   },
 
@@ -306,9 +306,11 @@ ${query.replace('NAME', 'total')} total ${result}.`;
   },
 
   'the book unused clauses are what --unused lists'() {
-    const [source] = blocks(book, '### Checking the translation');
+    const [source] = blocks(book, '### Checking the translation', 'json');
     const [listing] = blocks(book, '### Checking the translation', 'text');
-    assert.equal(cli(['--unused'], source).stdout, listing.split('\n').slice(1).join('\n'));
+    const result = cli(['--unused'], source);
+    assert.equal(result.code, 0, result.stderr);
+    assert.equal(result.stdout, listing.split('\n').slice(1).join('\n'));
   },
 
   'the book derives conjunction templates with local variables'() {

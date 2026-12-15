@@ -272,7 +272,9 @@ function throughCommand(cases) {
 async function runThroughCommandLine(reporter) {
   const { mkdtempSync, mkdirSync, rmSync, writeFileSync } = await import('node:fs');
   const { tmpdir } = await import('node:os');
-  const all = casesFor(reporter, [...loadCases(), ...loadLeCases(), ...loadPlCases()]);
+  const scriptCases = loadCases();
+  const script = new Set(scriptCases);
+  const all = casesFor(reporter, [...scriptCases, ...loadLeCases(), ...loadPlCases()]);
   const cases = throughCommand(all);
   if (cases.length < all.length) {
     reporter.note(`${cases.length} of ${all.length} cases, every command-line case and the first of each kind. EYEMIND_CLI_ALL=1 runs them all.`);
@@ -290,7 +292,8 @@ async function runThroughCommandLine(reporter) {
       writeFileSync(join(directory, name), text);
     }
     const started = performance.now();
-    const child = spawn(process.execPath, [join(ROOT, 'bin', 'eyemind.js'), ...shellSplit(item.args)], { cwd: directory, env });
+    const entry = script.has(item) ? 'conformance/script-process.js' : 'bin/eyemind.js';
+    const child = spawn(process.execPath, [join(ROOT, entry), ...shellSplit(item.args)], { cwd: directory, env });
     const out = [];
     const err = [];
     child.stdout.on('data', (chunk) => out.push(chunk));

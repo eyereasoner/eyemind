@@ -14,7 +14,8 @@ Rules can build on each other and call themselves. They can count, compare
 and test that something is absent. They can also talk *about* statements,
 such as what someone claims, by using graph terms.
 
-eyemind compiles `.jrl` documents to Logic Script (LS). For results that
+eyemind reads a JSON-LD document of type `Program` from a `.jsonld` file,
+standard input or a `.jrl` file, and compiles it to Logic Script (LS). For results that
 the LS proof format can establish, it also produces proofs that anyone can
 check independently.
 [Logic Script specification](https://eyereasoner.github.io/eyemind/LS-SPEC) ·
@@ -93,7 +94,7 @@ error is worded and shown is up to the implementation.
 
 ## 2. Rule Documents
 
-A rule document is a JSON-LD file with the extension `.jrl` and the media
+A rule document is a JSON-LD file with the extension `.jsonld` or `.jrl` and the media
 type `application/ld+json`. It holds one program: a list of statements, in
 order. The statements are facts, rules, queries, constraints and table
 declarations. A run takes one or more rule documents, and optionally RDF
@@ -125,7 +126,7 @@ offline.
 
 | Term | Expands to | Container |
 | --- | --- | --- |
-| `Program`, `Fact`, `Rule`, `RestrictedRule`, `BackwardRule`, `Query`, `Contradiction`, `Tabled` | `ls:` + the term | |
+| `Program`, `Fact`, `Rule`, `RestrictedRule`, `BackwardRule`, `Query`, `Contradiction`, `Tabled`, `FactsFrom` | `ls:` + the term | |
 | `statements` | `ls:statements` | `@list` |
 | `if`, `then`, `graph`, `quote` | `ls:if`, `ls:then`, `ls:graph`, `ls:quote` | `@graph` |
 | `and`, `args`, `list` | `ls:and`, `ls:args`, `ls:list` | `@list` |
@@ -157,7 +158,7 @@ pattern, `"parent": "var:y"` holds the variable `var:y`. Under such a term:
 
 ### 2.2 Programs and statements
 
-A program is a list of statements. There are seven kinds:
+A program is a list of statements. It can contain eight kinds.
 
 - a `Fact` states something outright;
 - a `Rule` adds conclusions whenever its premises hold;
@@ -165,7 +166,8 @@ A program is a list of statements. There are seven kinds:
 - a `BackwardRule` answers questions on demand;
 - a `Query` asks a question;
 - a `Contradiction` names a situation that must never arise;
-- a `Tabled` declaration lets recursive questions end.
+- a `Tabled` declaration lets recursive questions end;
+- a `FactsFrom` statement reads terms from a saved document and states them as facts.
 
 Here is a small program with one rule: whoever has a parent is a child.
 
@@ -200,6 +202,7 @@ list of goals ([Section 3.4](#34-goals)).
 | `Query` | `if`, `and`, `then` | Report each eligible head for each match of the premises |
 | `Contradiction` | `if`, `and` | Halt with the LS conclusion `'false'` when the premises succeed |
 | `Tabled` | `call`, `arity` | Table backward calls with that name and nonnegative integer arity |
+| `FactsFrom` | `document` | Read a saved term document as facts |
 
 The precise rules:
 
@@ -209,7 +212,7 @@ The precise rules:
   RDF list. The list gives the order of the statements. An empty list is an
   empty program.
 - Each statement has exactly one `rdf:type`, and the fields of its type.
-- Every statement other than a `Fact` or a `Tabled` declaration MUST have a
+- Every statement other than a `Fact`, `Tabled` declaration or `FactsFrom` MUST have a
   premise: a triple in `if` or a goal in `and`.
 - A `BackwardRule` has exactly one head.
 - Every cell of an RDF list MUST have exactly one `rdf:first` and exactly
@@ -217,6 +220,14 @@ The precise rules:
   twice.
 
 Other properties can annotate a statement, such as `comment`.
+
+A `FactsFrom` statement names a document by IRI. A relative IRI is resolved
+against the program’s base. eyemind accepts the Logic Script term documents
+and the JSON-LD proofs, check reports and logical conclusions it writes.
+The imported terms are stated as facts in order. Each proof record is
+wrapped as `proof_record(Record)`, as in [Logic Script Section 3.4](https://eyereasoner.github.io/eyemind/LS-SPEC#34-statements).
+Use `--check-proof` to establish whether a proof checks against its source
+program.
 
 **Combining programs.** A program can identify itself with an IRI in
 `@id`. Each `ls:requires` value on a program MUST be an IRI identifying

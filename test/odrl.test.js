@@ -196,9 +196,8 @@ export const tests = {
 
   'duplicate RDF statements are one fact and ordinary RDF inputs keep their behavior'() {
     assert.deepEqual(decisions(evaluated(INPUT + '\n:mayIssue odrl:assignee :CivicOffice .')), BASELINE);
-    assert.equal(loadInputs([['<http://e/s> <http://e/p> <http://e/o> .', 'plain.ttl']]).kind, 'js');
-    assert.equal(loadInputs([['query(rdf(S, P, O, G))', 'rules.js'], [INPUT, 'snapshot.ttl']]).kind, 'js');
-    assert.equal(loadInputs([[INPUT, 'snapshot.ttl']]).kind, 'js');
+    assert.equal(loadInputs([['<http://e/s> <http://e/p> <http://e/o> .', 'plain.ttl']]).kind, 'rdf');
+    assert.equal(loadInputs([[INPUT, 'snapshot.ttl']]).kind, 'rdf');
     const ordinary = cli(['examples/handicap-card.ttl']);
     assert.equal(ordinary.code, 0, ordinary.stderr);
     assert.doesNotMatch(ordinary.stdout, /canHappen|EvaluationReport/);

@@ -41,8 +41,8 @@ conflict reports are conclusions too; exit code 0 means evaluation completed.
 
 ```sh
 node bin/eyemind.js --qudt --shacl examples/measurement-shacl.ttl
-node bin/eyemind.js --qudt --shacl --program examples/measurement-shacl.ttl > /tmp/measurement-shacl.js
-node bin/eyemind.js --to turtle /tmp/measurement-shacl.js
+node bin/eyemind.js --qudt --shacl --program --to jrl examples/measurement-shacl.ttl > /tmp/measurement-shacl.jsonld
+node bin/eyemind.js --to turtle /tmp/measurement-shacl.jsonld
 node bin/eyemind.js --qudt --shacl --check-proof examples/proof/measurement-shacl.js examples/measurement-shacl.ttl
 ```
 

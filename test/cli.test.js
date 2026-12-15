@@ -3,13 +3,16 @@ import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { executeMemory } from '../conformance/memory.js';
-import { EyemindError, VERSION, readTerm } from '../src/index.js';
+import { EyemindError, VERSION, loadText, readTerm } from '../src/index.js';
 import { main } from '../src/cli.js';
+import { writeJsonLdRules } from '../src/jsonld-rules.js';
 import { parseRdf } from '../src/rdf.js';
 import { ROOT, assert, cli, command } from './helpers.js';
 import { isomorphic } from './w3c.js';
 
 const SOCRATES = "// Answers: each instance of a query() that holds.\ntype('socrates', 'mortal')\ntype('socrates', 'human')\n";
+
+const jsonProgram = (source) => writeJsonLdRules(loadText(source).sources);
 
 export const tests = {
   'the package exposes the eyemind command and error'() {
@@ -23,7 +26,7 @@ export const tests = {
 
   'runs files stdin multiple sources and goals'() {
     assert.equal(cli(['--to', 'eyemind', 'test/programs/socrates.jsonld']).stdout, SOCRATES);
-    assert.equal(cli([], "fact(p('a'))\nimplies(p(X), q(X))\n").stdout,
+    assert.equal(cli(['--to', 'eyemind'], jsonProgram("fact(p('a'))\nimplies(p(X), q(X))\n")).stdout,
       "// Conclusions: the facts the program derives, in the order derived.\nq('a')\n");
     const plato = JSON.stringify({ '@context': 'https://eyereasoner.github.io/eyemind/logic-script.jsonld', '@type': 'Program',
       statements: [{ '@type': 'Fact', then: { call: 'type', args: ['plato', 'human'] } }] });
@@ -164,7 +167,7 @@ ${body}
     const proof = readFileSync(join(ROOT, 'test/programs/socrates-proof.js'), 'utf8');
     for (const [args, stdin] of [
       [['test/programs/socrates.jsonld'], ''],
-      [[], "fact(p('a'))\nquery(p(X))"],
+      [[], jsonProgram("fact(p('a'))\nquery(p(X))")],
       [['test/programs/socrates.jsonld', '--json'], ''],
       [['test/programs/socrates.jsonld', '--goal', "type(X, 'mortal')"], ''],
       [['examples/witnesses-n3.n3'], ''],
@@ -175,12 +178,12 @@ ${body}
     // The check report shows the same answers under its own heading.
     assert.equal(cli(['-c', 'test/programs/socrates.jsonld']).stdout.split('\n').slice(1, 3).join('\n') + '\n',
       SOCRATES.slice(SOCRATES.indexOf('\n') + 1));
-    assert.equal(cli(['-c'], "fact(p('a'))\nquery(p(X))").code, 0);
+    assert.equal(cli(['-c'], jsonProgram("fact(p('a'))\nquery(p(X))")).code, 0);
     assert.deepEqual(JSON.parse(cli(['-c', '--json', 'test/programs/socrates.jsonld']).stdout).answers,
       ["type('socrates', 'mortal')", "type('socrates', 'human')"]);
     assert.equal(cli(['-c', 'examples/witnesses-n3.n3']).code, 0);
     // A restricted firing cannot be certified, so no proof is made.
-    assert.equal(cli(['-c'], "fact(p('a'))\nrestricted(p(X), q(X, W))").code, 1);
+    assert.equal(cli(['-c'], jsonProgram("fact(p('a'))\nrestricted(p(X), q(X, W))")).code, 1);
     assert.equal(cli(['-c', 'examples/integrity.jsonld', 'examples/data/integrity.jsonld']).code, 65);
     assert.equal(JSON.parse(cli(['-c', '--stats', 'test/programs/socrates.jsonld']).stderr).derived, 1);
     for (const args of [['-p'], ['--check-proof', 'test/programs/socrates-proof.js'], ['--unused']]) {
@@ -229,11 +232,11 @@ ${body}
     assert.match(missing.stdout, /failure\('the certificate cannot establish the answers of type\(X, Y\)'\)/);
   },
 
-  'a proof document given as a program says how to check it'() {
+  'JavaScript documents given as programs get a format error'() {
     const ran = cli(['test/programs/socrates-proof.js']);
     assert.equal(ran.code, 1);
-    assert.ok(ran.stderr.includes('this is a proof document, not a program: check it with --check-proof PROOF PROGRAM'), ran.stderr);
-    assert.ok(cli([], "fact(struct('derived', 'a', 'b'))\n").stderr.includes('reserved head derived/2'));
+    assert.match(ran.stderr, /a Logic Script program is a JSON-LD document of type Program/);
+    assert.match(cli([], "fact(p('a'))\n").stderr, /standard input:.*JSON-LD document of type Program/);
   },
 
   'an option written where a value belongs says the value is missing'() {
@@ -290,7 +293,7 @@ ${body}
 
   'lists the clauses that make no difference'() {
     const source = "fact(p('a'))\nfact(q('b'))\nimplied_by(s(X), q(X))\nfact(z('c'))\nimplies([p('a'), not(s('a'))], ok)\n";
-    const result = cli(['--unused'], source);
+    const result = cli(['--unused'], jsonProgram(source));
     assert.equal(result.code, 0, result.stderr);
     assert.equal(result.stdout, "unused(line(2), fact(q('b')))\nunused(line(3), implied_by(s(X), q(X)))\n" +
       "unused(line(4), fact(z('c')))\n");
@@ -303,7 +306,7 @@ ${body}
     assert.equal(cli(['--unknown']).code, 1);
     assert.equal(cli(['--max-depth', '0']).code, 1);
     assert.equal(cli(['--check-proof', '-']).code, 1);
-    assert.equal(cli([], "fact('p')\ncontradiction('p')\n").code, 65);
+    assert.equal(cli([], jsonProgram("fact('p')\ncontradiction('p')\n")).code, 65);
     const result = cli(['--stats', '--to', 'eyemind', 'test/programs/socrates.jsonld']);
     assert.equal(result.code, 0, result.stderr);
     assert.equal(result.stdout, SOCRATES);

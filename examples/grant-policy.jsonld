@@ -1,0 +1,56 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Program",
+  "comment": "An energy grant policy. An applicant with a monthly income below 2500 gets a grant, unless they already received one; a household of three or more gets a top-up besides; an income of 2500 or more is refused. ann, cara and dan get a grant, ann and dan also a top-up, bob is refused for his income, and eve gets nothing because she already received a grant. Its proof and check report are what audited-grants reads back as facts, to audit the reasoning behind each decision. It shows a negation as the absence of an earlier grant, and a program whose proof is the input of another.",
+  "statements": [
+    {
+      "@type": "Fact",
+      "comment": "The applications: name, monthly income and household size.",
+      "then": { "call": "applicant", "args": ["ann"] }
+    },
+    { "@type": "Fact", "then": { "call": "income", "args": ["ann", 2100] } },
+    { "@type": "Fact", "then": { "call": "household", "args": ["ann", 4] } },
+    { "@type": "Fact", "then": { "call": "applicant", "args": ["bob"] } },
+    { "@type": "Fact", "then": { "call": "income", "args": ["bob", 2900] } },
+    { "@type": "Fact", "then": { "call": "household", "args": ["bob", 2] } },
+    { "@type": "Fact", "then": { "call": "applicant", "args": ["cara"] } },
+    { "@type": "Fact", "then": { "call": "income", "args": ["cara", 1800] } },
+    { "@type": "Fact", "then": { "call": "household", "args": ["cara", 1] } },
+    { "@type": "Fact", "then": { "call": "applicant", "args": ["dan"] } },
+    { "@type": "Fact", "then": { "call": "income", "args": ["dan", 2400] } },
+    { "@type": "Fact", "then": { "call": "household", "args": ["dan", 3] } },
+    { "@type": "Fact", "then": { "call": "applicant", "args": ["eve"] } },
+    { "@type": "Fact", "then": { "call": "income", "args": ["eve", 2000] } },
+    { "@type": "Fact", "then": { "call": "household", "args": ["eve", 2] } },
+    { "@type": "Fact", "then": { "call": "already_received", "args": ["eve"] } },
+    {
+      "@type": "Rule",
+      "comment": "The policy: a grant below 2500 without an earlier grant, a top-up for a household of three or more, and a refusal from 2500 on.",
+      "and": [
+        { "call": "applicant", "args": [{ "@id": "var:P" }] },
+        { "call": "income", "args": [{ "@id": "var:P" }, { "@id": "var:I" }] },
+        { "call": "lt", "args": [{ "@id": "var:I" }, 2500] },
+        { "call": "not", "args": [{ "call": "already_received", "args": [{ "@id": "var:P" }] }] }
+      ],
+      "then": { "call": "grant", "args": [{ "@id": "var:P" }] }
+    },
+    {
+      "@type": "Rule",
+      "and": [
+        { "call": "grant", "args": [{ "@id": "var:P" }] },
+        { "call": "household", "args": [{ "@id": "var:P" }, { "@id": "var:N" }] },
+        { "call": "ge", "args": [{ "@id": "var:N" }, 3] }
+      ],
+      "then": { "call": "top_up", "args": [{ "@id": "var:P" }] }
+    },
+    {
+      "@type": "Rule",
+      "and": [
+        { "call": "applicant", "args": [{ "@id": "var:P" }] },
+        { "call": "income", "args": [{ "@id": "var:P" }, { "@id": "var:I" }] },
+        { "call": "ge", "args": [{ "@id": "var:I" }, 2500] }
+      ],
+      "then": { "call": "refused", "args": [{ "@id": "var:P" }, "income above 2500"] }
+    }
+  ]
+}

@@ -203,7 +203,7 @@ export const tests = {
     const loaded = loadInputs([['name(S, N) :- rdf(S, iri(\'http://e/name\'), literal(N, _), default_graph).\n?- name(S, N).\n', 'names.pl'],
       ['<http://e/a> <http://e/name> "Ada" .\n', 'names.ttl']]);
     assert.equal(writePl(run(loaded.program), loaded), "% Answer 1\nname(iri('http://e/a'), 'Ada').\n");
-    assert.match(errorOf(() => loadInputs([['p.', 'x.pl'], ['fact(p)', 'x.js']])), /a Prolog run takes \.pl files/);
+    assert.match(errorOf(() => loadInputs([['p.', 'x.pl'], ['fact(p)', 'x.js']])), /JSON-LD document of type Program/);
     assert.match(cli(['--to', 'pl', 'test/programs/socrates.jsonld']).stderr, /answers of a Prolog run/);
   },
 

@@ -123,7 +123,7 @@ export const tests = {
 
   'OWL 2 RL: the switch is explicit, input files merge and named graphs stay separate'() {
     const data = PREFIX + ':A rdfs:subClassOf :B. :x a :A.';
-    assert.equal(loadInputs([[data, 'input.ttl']]).kind, 'js');
+    assert.equal(loadInputs([[data, 'input.ttl']]).kind, 'rdf');
     const result = cli(['--owl2rl'], data);
     assert.equal(result.code, 0, result.stderr);
     assert.match(result.stdout, /:x a :B/);

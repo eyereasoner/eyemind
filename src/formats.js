@@ -27,13 +27,13 @@
 // The compiled program is ordinary LS: proofs, checking and --unused
 // apply to it. SRL execution functions capture a context that a saved proof
 // retains; compiling with that context reproduces the same program later.
-import { EyemindError, Struct, Var, identity, isGround } from './terms.js';
+import { EyemindError, Struct, identity, isGround } from './terms.js';
 import { loadSources } from './lang.js';
 import { readTerms } from './reader.js';
 import { DEFAULT_GRAPH, extensionOf, parseRdf, rdfDocument, rdfFormat, writeRdf } from './rdf.js';
 import { resultToN3, compileSources, readN3Data } from './n3.js';
 import { compileSrl, srlAnswers, srlQuads } from './srl.js';
-import { compileJsonLdRules, graphTermWriter, programJson, jrlCatalogue, JRL_CONTEXT, JRL_CONTEXT_URL, JRL_GRAPH_TERMS, JRL_RDF_CHECKS, logicalAnswer, orderedJrlDataset } from './jsonld-rules.js';
+import { compileJsonLdRules, graphTermWriter, programJson, jrlCatalogue, JRL, JRL_CONTEXT, JRL_CONTEXT_URL, JRL_GRAPH_TERMS, JRL_RDF_CHECKS, logicalAnswer, orderedJrlDataset } from './jsonld-rules.js';
 import { libraryText } from './srl-functions.js';
 import { compileSparql, loadSparql, RESULT_FORMATS, writeSparql } from './sparql.js';
 import { sparqlUpdate } from './sparql-update.js';
@@ -49,18 +49,30 @@ import { isJellyMessages } from './jelly.js';
 export const OUTPUT_FORMATS = ['eyemind', 'turtle', 'trig', 'n-triples', 'n-quads', 'rdf-xml', 'json-ld', 'jelly', 'n3', 'le', 'pl', ...RESULT_FORMATS];
 export { RDF_PROFILES };
 
-// Whether a text is a Logic Script program: a JSON-LD document whose top
-// object is of type Program. A .jsonld file and standard input can hold one.
+// A compact program has a Program type. An expanded program can be one
+// node of the default graph and uses the full IRI for the type.
 export function isProgramDocument(text) {
-  if (!/^\s*\{/.test(text)) return false;
-  const type = programJson(text)?.['@type'];
-  return type === 'Program' || (Array.isArray(type) && type.includes('Program'));
+  if (!/^\s*[[{]/.test(text)) return false;
+  const document = programJson(text);
+  const hasType = (node, type) => [node?.['@type']].flat().includes(type);
+  if (hasType(document, 'Program') || hasType(document, `${JRL}Program`)) return true;
+  const graph = Array.isArray(document) ? document : document?.['@id'] === undefined ? document?.['@graph'] : null;
+  return Array.isArray(graph) && graph.some((node) => hasType(node, `${JRL}Program`));
+}
+
+// An input that is no program eyemind reads: a JavaScript file, or text
+// that is not a JSON-LD document of type Program.
+function notAProgram(name) {
+  const where = name === '<stdin>' ? 'standard input' : name;
+  return new EyemindError(/\.js$/i.test(name)
+    ? `${where}: a Logic Script program is a JSON-LD document of type Program, such as a .jsonld file; JavaScript programs are not read`
+    : `${where}: not an input eyemind reads; a Logic Script program is a JSON-LD document of type Program`);
 }
 
 // What a file holds, including a SPARQL Update request in a .ru file.
 export function inputKind(name) {
   if (rdfFormat(name)) return 'rdf';
-  return { n3: 'n3', srl: 'srl', jrl: 'jrl', rq: 'sparql', ru: 'sparql-update', le: 'le', pl: 'pl' }[extensionOf(name)] ?? 'js';
+  return { n3: 'n3', srl: 'srl', jrl: 'jrl', rq: 'sparql', ru: 'sparql-update', le: 'le', pl: 'pl' }[extensionOf(name)] ?? null;
 }
 
 export function rdfMessageFormat(name) {
@@ -86,13 +98,13 @@ export function loadInputs(inputs, io = null, options = {}) {
 // The RDF inputs of the logic profiles as one graph, and the output contract
 // a Logic Script input states, if any.
 function profileGraph(inputs, kinds, rdf, baseOf, switches, io) {
-  const contract = (k, name) => (kinds[k] === 'js' || kinds[k] === 'jrl') && name !== '<stdin>';
+  const contract = (k, name) => kinds[k] === 'jrl' && name !== '<stdin>';
   if (inputs.some(([, name], k) => kinds[k] !== 'rdf' && !contract(k, name) && name !== '<stdin>')) {
     throw new EyemindError(`${switches} takes RDF inputs, and a Logic Script output contract; standard input is Turtle`);
   }
-  const contracts = inputs.filter(([, name], k) => contract(k, name)).map(([text, name]) => [text, name, kinds[inputs.findIndex(([, n]) => n === name)]]);
-  const wanted = contracts.length ? contracts.flatMap(([text, name, kind]) => outputContract(text, name, io, kind === 'jrl' ? baseOf(name) : null)) : null;
-  if (contracts.length && !wanted.length) throw new EyemindError(`${switches} needs a query(rdf(S, P, O)) in its output contract`);
+  const contracts = inputs.filter(([, name], k) => contract(k, name));
+  const wanted = contracts.length ? contracts.flatMap(([text, name]) => outputContract(text, name, io, baseOf(name))) : null;
+  if (contracts.length && !wanted.length) throw new EyemindError(`${switches} needs a query of a triple pattern in its output contract`);
   const prefixes = {}, quads = [];
   inputs.forEach(([text, name], k) => {
     if (contract(k, name)) return;
@@ -104,30 +116,17 @@ function profileGraph(inputs, kinds, rdf, baseOf, switches, io) {
   return { quads, prefixes, wanted };
 }
 
-// The triple patterns an output contract asks for: a Logic Script program
-// whose statements are queries of triples, query(rdf(S, P, O)) or
-// query(rdf(S, P, O, G)), or in JSON-LD queries of triple patterns. A JSON-LD
-// contract is read through the clauses it compiles to; base is its base IRI.
-function outputContract(text, name, io, base = null) {
-  const jsonld = base !== null || isProgramDocument(text);
-  const ls = jsonld ? compileJsonLdRules(text, { filename: name, base, loadDocument: documentLoader(io) }).render(false) : text;
-  const program = loadSources([[ls, name]], io);
-  // A JSON-LD query of a triple pattern compiles to a backward clause of
-  // result_rdf and a query that reports it: the pattern is the clause's head.
-  if (jsonld) {
-    return program.clauses.flatMap((clause) => {
-      if (clause.forward) return [];
-      if (clause.head instanceof Struct && clause.head.name === 'result_rdf' && clause.head.args.length === 4) return [new Struct('rdf', clause.head.args)];
-      throw new EyemindError(`${name}: an output contract states only queries of triple patterns${clause.line ? `, not statement ${clause.line}` : ''}`);
-    });
-  }
-  return program.clauses.map((clause) => {
-    const goal = clause.forward && clause.heads.length === 1 && clause.heads[0] === 'true' && clause.statedBody.length === 1
-      ? clause.statedBody[0] : null;
-    if (!(goal instanceof Struct) || goal.name !== 'rdf' || ![3, 4].includes(goal.args.length)) {
-      throw new EyemindError(`${name}: an output contract states only query(rdf(S, P, O)) or query(rdf(S, P, O, G))${clause.line ? `, not line ${clause.line}` : ''}`);
-    }
-    return goal.args.length === 4 ? goal : new Struct('rdf', [...goal.args, new Var(`G#contract${clause.id}`)]);
+// A JSON-LD query of a triple pattern compiles to a backward clause of
+// result_rdf and a query that reports it. The pattern is the clause's head.
+function outputContract(text, name, io, base) {
+  const compiled = compileJsonLdRules(text, { filename: name, base, loadDocument: documentLoader(io) });
+  const other = compiled.statements.find(({ kind }) => kind !== 'Query');
+  if (other) throw new EyemindError(`${name}: an output contract states only queries of triple patterns, not statement ${other.index}`);
+  const program = loadSources([compiled.stated ? [null, name, compiled.stated] : [compiled.render(false), name]], io);
+  return program.clauses.flatMap((clause) => {
+    if (clause.forward) return [];
+    if (clause.head instanceof Struct && clause.head.name === 'result_rdf' && clause.head.args.length === 4) return [new Struct('rdf', clause.head.args)];
+    throw new EyemindError(`${name}: an output contract states only queries of triple patterns${clause.line ? `, not statement ${clause.line}` : ''}`);
   });
 }
 
@@ -159,12 +158,7 @@ function documentLoader(io) {
 // The reasoner the logic profiles run each RDF Message with, given the
 // background inputs as [text, name] pairs (rdf-logic.js).
 export function loadMessageReasoner(inputs, io = null, options = {}) {
-  try {
-    return load(inputs, io, { ...options, messages: true });
-  } catch (error) {
-    if (error instanceof EyemindError || !(error instanceof Error) || error instanceof TypeError || error instanceof ReferenceError) throw error;
-    throw new EyemindError(error.message);
-  }
+  return loadInputs(inputs, io, { ...options, messages: true });
 }
 
 function load(inputs, io, { base = null, messageInputs = null, srlContext = null, odrl = false, owl2rl = false, qudt = false, skos = false, shacl = false, messages = false, shaclIn = null, shaclOut = null, limits = {}, tabling = false, reviewLe = false, goals = [] }) {
@@ -177,6 +171,8 @@ function load(inputs, io, { base = null, messageInputs = null, srlContext = null
   const kinds = inputs.map(([text, name]) => messageInputs?.has(name) ||
     (inputKind(name) === 'n3' && isRdfMessageLog(text)) ? 'rdf'
     : (rdfFormat(name) === 'json-ld' || name === '<stdin>') && isProgramDocument(text) ? 'jrl' : inputKind(name));
+  const unsupported = kinds.findIndex((kind, k) => kind === null && !((odrl || profiles.length) && inputs[k][1] === '<stdin>'));
+  if (unsupported !== -1) throw notAProgram(inputs[unsupported][1]);
   const baseOf = (name) => base ?? io?.fileIri?.(name) ?? null;
   const rdf = (text, name, k, preserveNamedGraphs = false) => messageInputs?.get(name) ??
     (isLog(text, name) ? parseRdfMessages : parseRdf)(text, {
@@ -381,24 +377,22 @@ function load(inputs, io, { base = null, messageInputs = null, srlContext = null
       get text() { return compiled.program; }, prefixes: compiled.prefixes, compiled };
   }
   if (kinds.includes('n3')) {
-    if (kinds.includes('js')) throw new EyemindError('an N3 run takes .n3 documents and RDF data, not JavaScript programs');
     const sources = inputs.map(([t, n], k) => (kinds[k] === 'rdf' ? rdf(t, n, k) : [t, n]));
     const compiled = compileSources(sources, { base: base ?? '', baseOf: (n) => baseOf(n) ?? '', readFile: io?.readFile ?? null, readDocument: io?.readDocument ?? null,
       source: inputs.map(([, n]) => n).join(', '), native: true, goals });
     return { kind: 'n3', program: compiled.nativeProgram ?? loadSources([[compiled.program, inputs[kinds.indexOf('n3')][1]]], io),
       get text() { return compiled.program; }, prefixes: compiled.doc.prefixes, compiled };
   }
-  // RDF data joins a program as rdf/4 facts, read without running anything;
-  // a replayed log as the dataset the other rule languages read.
+  // RDF data alone runs as rdf/4 facts, read without running anything; a
+  // replayed log as the dataset the other rule languages read.
   const prefixes = {};
   const sources = inputs.map(([t, n], k) => {
-    if (kinds[k] !== 'rdf') return [t, n];
     const parsed = dataset(t, n, k);
     Object.assign(prefixes, parsed.prefixes);
     return [`facts_from({ text: ${JSON.stringify(rdfDocument(parsed.quads))} })\n`, n];
   });
   const text = sources.map(([t]) => t).join('\n');
-  return { kind: 'js', program: loadSources(sources, io), text, prefixes, compiled: null };
+  return { kind: 'rdf', program: loadSources(sources, io), text, prefixes, compiled: null };
 }
 
 // A blank-node scope per data file: its name, numbered when names repeat.

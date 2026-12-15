@@ -46,9 +46,9 @@ with one click. To use eyemind on the command line, you need Node.js 22 or
 later:
 
 ```sh
-npx --yes eyemind examples/socrates.js                  # run once, no install
-npm install --global eyemind                            # or keep the command
-eyemind -c examples/socrates.js                         # answers, with a checked proof
+npx --yes eyemind examples/socrates.jsonld examples/data/socrates.jsonld
+npm install --global eyemind
+eyemind -c examples/socrates.jsonld examples/data/socrates.jsonld
 ```
 
 In the playground you can pick an example or write your own program, then
@@ -97,26 +97,39 @@ is tested and released.
 
 ## 1. A program is a little theory
 
-A program in eyemind is a small theory about the world. It states facts,
-gives rules for what follows from them, and asks a question. Here is the
-familiar syllogism about Socrates, written in Logic Script:
+A program states facts, rules and questions. On the command line and in the
+playground, a Logic Script program is a JSON-LD document of type `Program`.
+Here is the Socrates syllogism using logical terms.
 
-```js
-fact(type('socrates', 'human'))
-fact(subclass_of('human', 'mortal'))
-implies([type(S, A), subclass_of(A, B)], type(S, B))
-query(type(X, Y))
+```json
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Program",
+  "statements": [
+    { "@type": "Fact", "then": { "call": "human", "args": ["socrates"] } },
+    {
+      "@type": "Rule",
+      "and": [{ "call": "human", "args": [{ "@id": "var:X" }] }],
+      "then": { "call": "mortal", "args": [{ "@id": "var:X" }] }
+    },
+    {
+      "@type": "Query",
+      "and": [{ "call": "mortal", "args": [{ "@id": "var:X" }] }],
+      "then": { "call": "mortal", "args": [{ "@id": "var:X" }] }
+    }
+  ]
+}
 ```
 
-Run it with `eyemind examples/socrates.js`, and Mind answers
-`type('socrates', 'mortal')` and `type('socrates', 'human')`. You don't
-declare anything in advance. A name that starts with a capital letter,
-such as `S` or `X`, is a variable; any other name, such as `type`, is a
-predicate; and an array, `[...]`, means "and". Because the file is
-ordinary JavaScript, you can use a loop to write a hundred similar rules.
-Once a rule has been stated, however, eyemind treats it as data: while
-reasoning it never runs your JavaScript, so the answers depend only on the
-rules themselves.
+Save it as `socrates.jsonld` and run `eyemind --to eyemind socrates.jsonld`
+to see the answer `mortal('socrates')`. A `call` names a predicate and its
+arguments. An identifier beginning with `var:` names a variable, and
+`and` lists the goals that must hold together.
+
+The JavaScript library also offers a program builder. The following
+chapters use its notation to show how the statements work. In that
+notation, `fact(human('socrates'))` states the fact, and
+`implies(human(X), mortal(X))` states the rule.
 [Socrates](https://eyereasoner.github.io/eyemind/examples/deck/socrates) ·
 [Logic Script specification](https://eyereasoner.github.io/eyemind/LS-SPEC)
 
@@ -195,8 +208,9 @@ and `term_text`, which writes a term as its canonical text.
 `once` keeps only the first answer.
 
 Data that you don't trust can be read without being run. `facts_from`
-reads a document of terms as facts and never executes it as code, so one
-run can even read another run's proof as data and reason about it.
+and its JSON-LD spelling `FactsFrom` read terms as facts. Use them to read
+another run's logical conclusions, proof or check report. Proof records
+are wrapped as `proof_record(Record)` facts so rules can inspect them.
 [Audited grants](https://eyereasoner.github.io/eyemind/examples/deck/audited-grants) ·
 [Goals and primitives](https://eyereasoner.github.io/eyemind/LS-SPEC#4-goals-and-primitives)
 
@@ -377,12 +391,12 @@ a confirmed absence.
 
 When you ask for a proof, Mind writes down its answers together with the
 evidence behind them. The proof refers to the program's clauses by number,
-so Checker needs the original program to verify it:
+so Checker needs the original program to verify it. Run this from a
+repository checkout to reproduce the logical Socrates proof below.
 
 ```sh
-eyemind --proof examples/socrates.js > proof.js                 # the proof
-eyemind --check-proof proof.js examples/socrates.js             # its check
-eyemind -c examples/socrates.js                                 # both at once
+eyemind --proof test/programs/socrates.jsonld > proof.js
+eyemind --check-proof proof.js test/programs/socrates.jsonld
 ```
 
 ### What a proof holds
@@ -511,16 +525,33 @@ with that, `--unused` lists the clauses that no conclusion needs. Those
 are the places where a translation is most likely to be incomplete,
 untested or simply unnecessary:
 
-```js
-fact(p('a'))
-fact(q('b'))
-implied_by(s(X), q(X))
-fact(z('c'))
-implies([p('a'), not(s('a'))], ok)
+```json
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Program",
+  "statements": [
+    { "@type": "Fact", "then": { "call": "p", "args": ["a"] } },
+    { "@type": "Fact", "then": { "call": "q", "args": ["b"] } },
+    {
+      "@type": "BackwardRule",
+      "and": [{ "call": "q", "args": [{ "@id": "var:X" }] }],
+      "then": { "call": "s", "args": [{ "@id": "var:X" }] }
+    },
+    { "@type": "Fact", "then": { "call": "z", "args": ["c"] } },
+    {
+      "@type": "Rule",
+      "and": [
+        { "call": "p", "args": ["a"] },
+        { "call": "not", "args": [{ "call": "s", "args": ["a"] }] }
+      ],
+      "then": { "call": "ok" }
+    }
+  ]
+}
 ```
 
 ```text
-$ eyemind --unused program.js
+$ eyemind --unused program.jsonld
 unused(line(2), fact(q('b')))
 unused(line(3), implied_by(s(X), q(X)))
 unused(line(4), fact(z('c')))
@@ -1744,9 +1775,19 @@ this book writes `eyemind`.
 eyemind [OPTION ...] [FILE-OR-URL ...]
 ```
 
+To migrate a trusted JavaScript program from 0.10, use the 0.10 command to
+export the clauses it states, then run that JSON-LD file with 1.0.
+Regenerate the proof against the exported program so its clause numbers
+refer to the new input.
+
+```sh
+npx --yes eyemind@0.10.15 --program --to jrl program.js > program.jsonld
+eyemind --prove-and-check program.jsonld
+```
+
 | Option | Meaning |
 | --- | --- |
-| (none) | Reads the files and URLs, or standard input when none is given, as one program, and prints its conclusions. The extension says how a file or URL is read, and a URL whose path has no extension is read by the media type it is served as, such as `text/turtle`: `.js` files and standard input are Logic Script; `.ttl`, `.trig`, `.nt`, `.nq`, `.rdf` (RDF/XML), `.jsonld` (JSON-LD), `.ndjson` (an NDJSON-LD message log) and `.jelly` (Jelly) are RDF data; `.n3` is Notation3; `.srl` is a SPARQL RL rule set; `.jrl` is [JSON-LD Rules](https://eyereasoner.github.io/eyemind/JRL-SPEC); `.rq` is a SPARQL query; `.le` is Logical English in the language its first sentence declares; and `.pl` is Prolog. A `.ru` file is a SPARQL Update request: it updates the RDF inputs and prints the resulting dataset. |
+| (none) | Reads the files and URLs, or standard input when none is given, as one program, and prints its conclusions. The extension says how a file or URL is read. An extensionless URL is read by its media type. A `.jsonld` document of type `Program` is Logic Script, including on standard input. Other `.jsonld` documents, `.ttl`, `.trig`, `.nt`, `.nq`, `.rdf` (RDF/XML), `.ndjson` (an NDJSON-LD message log) and `.jelly` (Jelly) are RDF data; `.n3` is Notation3; `.srl` is a SPARQL RL rule set; `.jrl` is [JSON-LD Rules](https://eyereasoner.github.io/eyemind/JRL-SPEC); `.rq` is a SPARQL query; `.le` is Logical English in the language its first sentence declares; and `.pl` is Prolog. A `.ru` file is a SPARQL Update request: it updates the RDF inputs and prints the resulting dataset. |
 | `-p`, `--proof` | Prints a proof of the conclusions instead of the conclusions themselves: a Logic Script proof, or with `--to jrl` a JRL proof. |
 | `-c`, `--prove-and-check` | Makes a proof, checks it, and prints the checked answers together with the check report. |
 | `--check-proof FILE` | Checks a saved proof, a Logic Script proof or a JRL proof, against the program given by the other files. Use `-` to read the proof from standard input. |
@@ -1763,7 +1804,7 @@ eyemind [OPTION ...] [FILE-OR-URL ...]
 | `--max-depth N`, `--max-iterations N`, `--max-inferences N` | Limit the depth of backward search, the number of forward rounds per stratum, and the number of goals started. [Resource limits](#resource-limits) gives the defaults. |
 | `--to FORMAT` | Chooses the output format: `turtle`, `trig`, `n-triples`, `n-quads`, `rdf-xml`, `json-ld`, `jelly`, `n3` (for N3 input only), `le` (Logical English, in the input's language), `pl` (for Prolog input only) or `eyemind`. SELECT and ASK queries write `sparql-json` by default and also accept `sparql-xml`; SELECT also accepts `csv` and `tsv`. SPARQL RL, ODRL, the RDF profiles, CONSTRUCT and DESCRIBE write Turtle by default, and JSON-LD Rules write `json-ld`. Logical English, Prolog and N3 write their own formats by default. Everything else, and any run with `--goal`, writes `eyemind` terms. With `--proof`, `--prove-and-check` or `--check-proof`, `jrl` writes the proof or the check report as JSON-LD Rules. |
 | `--all` | With RDF or N3 output, writes the input data as well as the conclusions. |
-| `--program` | Prints the Logic Script program that the inputs compile to. With `--to jrl`, it exports the clauses that JSON-LD Rules can express as a JRL document. With `--to rq`, it translates each rule of a `.srl` rule set into a SPARQL `CONSTRUCT` query. |
+| `--program` | Prints the compiled program in the JavaScript library’s notation. With `--to jrl`, it exports the clauses JSON-LD Rules can express as a runnable JSON-LD program. With `--to rq`, it translates each rule of a `.srl` rule set into a SPARQL `CONSTRUCT` query. |
 | `--odrl` | Validates and evaluates ODRL policies, over the RDF inputs or over each message together with the other inputs. [Chapter 13](#13-policies-evidence-and-decisions) explains how ODRL combines with the other profiles. |
 | `--owl2rl` | Adds the OWL 2 RL inference rules, including those of RDFS, and reports conflicts in the RDF inputs. |
 | `--qudt` | Converts the supported QUDT and CDT quantities to SI units, recording the source of each value. |
@@ -1918,8 +1959,9 @@ answer terms (`conclusions`), the rendered `answers` and `bindings`, the
 the `stats` and the `haltCode`. A run that exceeds a reasoning limit
 throws an `EyemindError`.
 
-For several Logic Script files, use `loadSources([[text, filename], ...],
-io)`, and pass `nodeIO` from `eyemind/node` to let `facts_from(path)` read
+For JSON-LD programs, use `loadInputs` from `eyemind/formats`.
+For JavaScript program sources, use `loadSources([[text, filename], ...],
+io)` with trusted scripts, and pass `nodeIO` from `eyemind/node` to let `facts_from(path)` read
 files. `checkProof(program, document, { goals })` checks a proof and
 `checkReport` formats its report, while `readTerm`, `readTerms` and
 `write` read and write terms in their canonical text.
@@ -2163,8 +2205,9 @@ catalog and the benchmark inputs, and records their revisions in
 runs, keyed on that file, so CI fetches them again only after a sync has
 changed it. A full test run writes `REPORT.md`, and every run without
 `-k`, like `npm test -- w3c`, refreshes the W3C EARL reports. CI runs `npm
-test` on Node.js 22 and 24; on Node.js 24 it also runs every command-line
-case through the `eyemind` command (`EYEMIND_CLI_ALL=1`). `npm run bench`
+test` on Node.js 22 and 24. With `EYEMIND_CLI_ALL=1` on Node.js 24, every
+command-line case runs in a separate process. The Logic Script specification
+suite uses the library’s JavaScript program reader. `npm run bench`
 runs the RDF reasoning and Jelly codec benchmarks.
 [Upstream test inputs](https://github.com/eyereasoner/eyemind/blob/main/test/UPSTREAM.md) ·
 [Test report](https://github.com/eyereasoner/eyemind/blob/main/REPORT.md) ·

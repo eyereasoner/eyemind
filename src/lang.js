@@ -24,6 +24,7 @@ import { normalizeGoal } from './goals.js';
 import { CONTROL_KEYS, Program, RESERVED_KEYS, Source } from './program.js';
 import { checkProof, checkReport, verdictText } from './proof.js';
 import { readTerm, readTerms } from './reader.js';
+import { documentTerms } from './jrl-proofs.js';
 import { EMPTY, EyemindError, Struct, Tail, Var, conjunction, keyName } from './terms.js';
 import { RESERVED_CALLS, RESERVED_WORDS, write } from './writer.js';
 
@@ -290,6 +291,10 @@ function template(name, args) {
   return new Struct(name, args.map(goalOf));
 }
 
+const PROOF_RECORDS = new Set(['step/4', 'derived/2', 'called/2', 'activated/2']);
+const proofRecord = (term) => term instanceof Struct && PROOF_RECORDS.has(`${term.name}/${term.args.length}`)
+  ? new Struct('proof_record', [term]) : term;
+
 function exportsFor(io) {
   const builder = {
     add: (...args) => active().add(...args),
@@ -323,6 +328,8 @@ function exportsFor(io) {
       }
       let terms;
       try {
+        // A JSON document is one eyemind writes: its answers, proof or report.
+        if (/^\s*(?:\{|\[\s*(?:\{|\]\s*$))/.test(documentText)) documentText = documentTerms(documentText);
         terms = readTerms(documentText);
       } catch (error) {
         // The document's own line, named so it is not taken for the program's.
@@ -331,7 +338,9 @@ function exportsFor(io) {
       }
       // Each fact is stated by this call, so it records the call's line, as
       // every clause records the line of the statement that states it.
-      for (const [term] of terms) builder.add('fact', term, [], line, false);
+      // A proof's records are stated as proof_record(Record): their names
+      // are reserved for proofs, and a fact must not claim to be one.
+      for (const [term] of terms) builder.add('fact', proofRecord(term), [], line, false);
     },
     struct: (name, ...args) => {
       if (typeof name !== 'string') throw new EyemindError('struct() needs a name string first');

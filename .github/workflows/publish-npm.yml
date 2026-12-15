@@ -63,9 +63,10 @@ jobs:
           cd "$directory"
           npm init -y > /dev/null
           npm install --no-audit --no-fund ./eyemind-*.tgz
-          npx eyemind "$workspace/examples/socrates.js" | diff - "$workspace/examples/output/socrates.js"
-          npx eyemind --proof "$workspace/examples/socrates.js" > proof.js
-          npx eyemind --check-proof proof.js "$workspace/examples/socrates.js"
+          inputs=("$workspace/examples/socrates.jsonld" "$workspace/examples/data/socrates.jsonld")
+          npx eyemind "${inputs[@]}" | diff - "$workspace/examples/output/socrates.jsonld"
+          npx eyemind --proof "${inputs[@]}" > proof.js
+          npx eyemind --check-proof proof.js "${inputs[@]}"
           node --input-type=module -e "
             import { VERSION } from 'eyemind';
             import { readFileSync } from 'node:fs';

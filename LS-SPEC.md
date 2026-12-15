@@ -96,7 +96,9 @@ data documents whose expressions MUST be read without execution.
 The requirements apply to any conforming implementation. JavaScript is the
 program notation; it does not prescribe the implementation language, data
 structures or execution architecture. Observable behavior is specified
-independently of those choices.
+independently of those choices. eyemind also accepts the JSON-LD program
+notation described in the JSON-LD Rules specification on its command line
+and in the playground.
 
 Command-line options, exit codes, library APIs, browser interfaces,
 additional input formats, installation and release
@@ -448,6 +450,14 @@ as [Section 6](#6-rule-structure) specifies, instead of a separate clause.
 
 `facts_from` input MUST be read using [Section 9.1](#91-accepted-document-syntax) and MUST NOT be executed.
 It only states facts. A path requires file access; a text string does not.
+A term that is a proof record, `step/4`, `derived/2`, `called/2` or
+`activated/2`, is stated as the fact `proof_record(Record)`, since those
+names are reserved for proofs ([Section 3.5](#35-clause-constraints-and-numbering)); every other term is stated as
+it is. So a proof or a check report read with `facts_from` gives its claims,
+its records and its verdict as facts. An input that is a JSON document is
+one an implementation writes: a proof or a check report in JSON-LD, read as
+the document it holds, or JSON-LD conclusions, read as the terms of their
+answers.
 
 `tabled(Name, Arity)` states no clause; it declares that every call to the
 relation with that name and arity is a **tabled call**. `Name` MUST be an atom
