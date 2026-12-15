@@ -1,6 +1,6 @@
 # JSON-LD Rules conformance suite
 
-These 395 black-box cases test JSON-LD Rules as the
+These 401 black-box cases test JSON-LD Rules as the
 [JSON-LD Rules specification](https://eyereasoner.github.io/eyemind/JRL-SPEC)
 describes it. Each case gives the adapter a `.jrl` rule document, and most a
 JSON-LD data file, and compares the Logic Script conclusions written with
@@ -30,3 +30,4 @@ defines the manifest, settings and pass criteria.
 | [05-semantics.js](https://github.com/eyereasoner/eyemind/blob/main/jrl-conformance/05-semantics.js) | JRL-SPEC.5.1, JRL-SPEC.5.2, JRL-SPEC.5.3, JRL-SPEC.5.4, JRL-SPEC.5.5, JRL-SPEC.5.6 | 19 | Datasets, term identity, opaque graph terms, merged inputs, solutions, negation, witnesses per frontier, eligibility, models, quoted triples and answers |
 | [06-compilation-and-proofs.js](https://github.com/eyereasoner/eyemind/blob/main/jrl-conformance/06-compilation-and-proofs.js) | JRL-SPEC.6 | 3 | Compilation: the order of goals and of rule documents |
 | [08-conclusions.js](https://github.com/eyereasoner/eyemind/blob/main/jrl-conformance/08-conclusions.js) | JRL-SPEC.8 | 5 | Conclusions: set semantics and what a run reports |
+| [09-proofs-and-check-reports.js](https://github.com/eyereasoner/eyemind/blob/main/jrl-conformance/09-proofs-and-check-reports.js) | JRL-SPEC.9.1, JRL-SPEC.9.2, JRL-SPEC.9.3 | 6 | Proofs and check reports: JRL proof documents, reading them back as LS proofs, and check reports |

@@ -335,7 +335,7 @@ contradiction(edge(X, X))`;
     assert.ok(checkProof(loadText(emulated.text), result.proof).valid);
     const written = cli(['--program', '--to', 'jrl', 'examples/socrates.js']);
     assert.equal(written.code, 0, written.stderr);
-    assert.deepEqual(cli(['--to', 'jrl', 'examples/socrates.js']).stderr, 'eyemind: --to jrl writes the program as JSON-LD Rules; use it with --program\n');
+    assert.deepEqual(cli(['--to', 'jrl', 'examples/socrates.js']).stderr, 'eyemind: --to jrl writes a program, a proof or a check report as JSON-LD Rules; use it with --program, --proof, --prove-and-check or --check-proof\n');
   },
 
   'JRL export preserves empty programs and the fact order observed by once'() {

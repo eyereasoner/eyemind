@@ -1,0 +1,131 @@
+// Proofs and check reports as JSON-LD Rules (JRL) documents.
+//
+// A JRL proof holds the statements of an LS proof document, in their order:
+// claims, steps, listings of derived facts and call tables, each term in its
+// canonical text with the variable names the document gives it. Reading a
+// JRL proof gives back that LS proof document, which the LS checker checks,
+// so a JRL proof establishes exactly what its LS proof does. Each term is
+// read on its own and written again before the statement is put together,
+// so no text inside a term can change the shape of a statement. A check
+// report holds the fields of the LS check report and its EARL outcome.
+import { JRL_CONTEXT_URL } from './jsonld-rules.js';
+import { readTerm, readTerms } from './reader.js';
+import { Env, EyemindError, isTerm, properListItems } from './terms.js';
+import { quote, write } from './writer.js';
+
+const PLAIN_KEY = /^[A-Za-z_][A-Za-z0-9_]*$/;
+const EMPTY = new Env();
+
+// The keys each kind of statement has, besides @type.
+const FIELDS = {
+  Claim: ['term'],
+  Statement: ['term'],
+  Step: ['fact', 'by', 'bindings', 'uses'],
+  Listing: ['pattern', 'facts'],
+  CallTable: ['goal', 'answers'],
+};
+
+// The JRL proof of an LS proof document.
+export function proofToJrl(document) {
+  const statements = readTerms(document).map(([term]) => statementOf(term));
+  return { '@context': JRL_CONTEXT_URL, '@type': 'Proof', statements };
+}
+
+function statementOf(term) {
+  if (isTerm(term, 'step', 4)) {
+    const [goal, by, bindingList, useList] = term.args;
+    const bindings = properListItems(bindingList, EMPTY);
+    const uses = properListItems(useList, EMPTY);
+    if (bindings !== null && uses !== null && bindings.every((pair) => isTerm(pair, '=', 2) && typeof pair.args[0] === 'string')) {
+      return {
+        '@type': 'Step', fact: write(goal), by: write(by),
+        bindings: bindings.map(({ args: [name, value] }) => ({ variable: name, value: write(value) })),
+        uses: uses.map((use) => write(use)),
+      };
+    }
+  } else if (isTerm(term, 'derived', 2) || isTerm(term, 'called', 2)) {
+    const items = properListItems(term.args[1], EMPTY);
+    if (items !== null) {
+      return term.name === 'derived'
+        ? { '@type': 'Listing', pattern: write(term.args[0]), facts: items.map((item) => write(item)) }
+        : { '@type': 'CallTable', goal: write(term.args[0]), answers: items.map((item) => write(item)) };
+    }
+  }
+  // A claim, and any statement a proof holds that has no other form here,
+  // such as a malformed step, stays whole and reads back as itself.
+  const kind = isTerm(term, 'step', 4) || isTerm(term, 'derived', 2) || isTerm(term, 'called', 2) ? 'Statement' : 'Claim';
+  return { '@type': kind, term: write(term) };
+}
+
+// Whether a text is a JRL proof: a JSON object of type Proof.
+export function isJrlProof(text) {
+  if (!/^\s*\{/.test(text)) return false;
+  try {
+    return JSON.parse(text)?.['@type'] === 'Proof';
+  } catch {
+    return false;
+  }
+}
+
+// The LS proof document a JRL proof holds.
+export function jrlToProof(source) {
+  let document;
+  try {
+    document = typeof source === 'string' ? JSON.parse(source) : source;
+  } catch (error) {
+    throw new EyemindError(`a JRL proof must be JSON: ${error.message}`);
+  }
+  if (document === null || typeof document !== 'object' || Array.isArray(document)) throw new EyemindError('a JRL proof must be a JSON object');
+  const extra = Object.keys(document).filter((name) => !['@context', '@type', 'statements'].includes(name));
+  if (extra.length) throw new EyemindError(`a JRL proof has no field ${extra[0]}`);
+  if (document['@context'] !== JRL_CONTEXT_URL) throw new EyemindError(`a JRL proof's @context must be ${JRL_CONTEXT_URL}`);
+  if (document['@type'] !== 'Proof') throw new EyemindError('a JRL proof must have the @type Proof');
+  if (!Array.isArray(document.statements)) throw new EyemindError('a JRL proof must have an array of statements');
+  return document.statements.map((statement, index) => statementText(statement, index + 1)).join('\n') + '\n';
+}
+
+function statementText(statement, number) {
+  const where = `statement ${number} of a JRL proof`;
+  if (statement === null || typeof statement !== 'object' || Array.isArray(statement)) throw new EyemindError(`${where} must be an object`);
+  const kind = statement['@type'];
+  const fields = FIELDS[kind];
+  if (!fields) throw new EyemindError(`${where} must have the @type Claim, Step, Listing, CallTable or Statement`);
+  const names = Object.keys(statement).filter((name) => name !== '@type');
+  const odd = names.find((name) => !fields.includes(name)) ?? fields.find((name) => !names.includes(name));
+  if (odd !== undefined) throw new EyemindError(`${where}, a ${kind}, must have exactly the fields ${fields.join(', ')}`);
+  const term = (text) => termText(text, where);
+  const terms = (list, name) => {
+    if (!Array.isArray(list)) throw new EyemindError(`${where}: ${name} must be an array`);
+    return list.map(term).join(', ');
+  };
+  if (kind === 'Claim' || kind === 'Statement') return term(statement.term);
+  if (kind === 'Listing') return `derived(${term(statement.pattern)}, [${terms(statement.facts, 'facts')}])`;
+  if (kind === 'CallTable') return `called(${term(statement.goal)}, [${terms(statement.answers, 'answers')}])`;
+  if (!Array.isArray(statement.bindings)) throw new EyemindError(`${where}: bindings must be an array`);
+  const bindings = statement.bindings.map((binding) => {
+    const keys = binding !== null && typeof binding === 'object' ? Object.keys(binding).sort().join() : '';
+    if (keys !== 'value,variable' || typeof binding.variable !== 'string') {
+      throw new EyemindError(`${where}: each binding must be an object with a variable name and a value`);
+    }
+    return `${PLAIN_KEY.test(binding.variable) ? binding.variable : quote(binding.variable)}: ${term(binding.value)}`;
+  });
+  return `step(${term(statement.fact)}, ${term(statement.by)}, {${bindings.join(', ')}}, [${terms(statement.uses, 'uses')}])`;
+}
+
+// One term's canonical text, read and written again, so that it stands for
+// one term whatever the text holds.
+function termText(text, where) {
+  if (typeof text !== 'string') throw new EyemindError(`${where}: a term must be a string of its canonical text`);
+  try {
+    return write(readTerm(text));
+  } catch (error) {
+    throw new EyemindError(`${where}: ${error.message}`);
+  }
+}
+
+// The JRL check report of an LS check report: its fields, and the EARL
+// outcome of the check.
+export function reportToJrl(report) {
+  const { failureTerms, ...fields } = report; // eslint-disable-line no-unused-vars
+  return { '@context': JRL_CONTEXT_URL, '@type': 'CheckReport', outcome: report.valid ? 'earl:passed' : 'earl:failed', ...fields };
+}

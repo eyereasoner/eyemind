@@ -26,7 +26,7 @@
 // and a failure names the seed that reproduces it. EYEMIND_PROPERTY_SCALE
 // multiplies the number of cases for a deeper search.
 import { readFileSync } from 'node:fs';
-import { EyemindError, Program, Struct, Var, checkProof, readGoal, readTerm, readTerms, run, write } from '../src/index.js';
+import { EyemindError, Program, Struct, Var, checkProof, jrlToProof, proofToJrl, readGoal, readTerm, readTerms, run, write } from '../src/index.js';
 import { apply } from '../src/arith.js';
 import { compareText, identity } from '../src/terms.js';
 import { artifactKinds, artifactPath, loadExample, readManifest, sourceFiles } from '../tools/corpus.js';
@@ -259,6 +259,15 @@ function forgeExample(entry, text, count) {
     if (seen.has(document)) return;
     seen.add(document);
     tried++;
+    // The same forgery as a JRL proof must check exactly as it does here.
+    let viaJrl;
+    try {
+      viaJrl = checkProof(example.program, jrlToProof(proofToJrl(document))).valid;
+    } catch (error) {
+      if (error instanceof assert.AssertionError) throw error;
+      assert.ok(error instanceof EyemindError, `${error.stack}\n${document}`);
+      viaJrl = false;
+    }
     let report;
     try {
       report = checkProof(example.program, document);
@@ -266,9 +275,11 @@ function forgeExample(entry, text, count) {
       // A checker error is a rejection too, but it must be one of eyemind's.
       if (error instanceof assert.AssertionError) throw error;
       assert.ok(error instanceof EyemindError, `${error.stack}\n${document}`);
+      assert.equal(viaJrl, false, `its JRL proof was checked\n${document}`);
       rejected++;
       return;
     }
+    assert.equal(viaJrl, report.valid, `its JRL proof checks differently\n${document}`);
     if (!report.valid) {
       rejected++;
       return;

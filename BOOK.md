@@ -483,6 +483,22 @@ refused. A check report can also be written as JSON, with `--json`.
 [JSON check reports](#json-check-reports) ·
 [Resource limits](#resource-limits)
 
+### Proofs as JSON-LD
+
+A proof can also be written as a JSON-LD document, with `--proof --to jrl`.
+This *JRL proof* holds the same statements in the same order, each term
+written as its canonical text, so it proves exactly what the Logic Script
+proof proves. Because it is JSON-LD, it is also RDF: it can be stored next
+to the data it justifies, queried with SPARQL, or canonicalized and
+hashed. `--check-proof` reads a JRL proof as readily as a Logic Script
+one. It turns the JRL proof back into the Logic Script proof, reading
+every term on its own, so that no text hidden inside a term can change
+the shape of a statement, and then checks that proof as usual. With
+`--to jrl`, `--prove-and-check` and `--check-proof` write their check
+report as JSON-LD too, with an EARL outcome: `earl:passed` or
+`earl:failed`.
+[Proofs and check reports in JSON-LD Rules](https://eyereasoner.github.io/eyemind/JRL-SPEC#9-proofs-and-check-reports)
+
 ### Checking the translation
 
 ![Quill asks which rules do nothing. Checker points at a program with three highlighted clauses and says: these three change no conclusion.](assets/book/proofs/03-unused.svg)
@@ -1295,8 +1311,10 @@ decision came about.
 [Trusted reports](https://eyereasoner.github.io/eyemind/examples/deck/trusted-reports-jrl)
 
 `--program --to jrl` exports a program written in another rule language as
-JSON-LD Rules, as far as JRL can express its clauses. The JSON-LD Rules
-conformance suite runs in the browser too.
+JSON-LD Rules, as far as JRL can express its clauses, and `--proof --to
+jrl` writes the proof of any run as a JRL proof
+([chapter 3](#proofs-as-json-ld)). The JSON-LD Rules conformance suite
+runs in the browser too.
 [JSON-LD Rules specification](https://eyereasoner.github.io/eyemind/JRL-SPEC)
 
 ### One canonical form
@@ -1729,9 +1747,9 @@ eyemind [OPTION ...] [FILE-OR-URL ...]
 | Option | Meaning |
 | --- | --- |
 | (none) | Reads the files and URLs, or standard input when none is given, as one program, and prints its conclusions. The extension says how a file or URL is read, and a URL whose path has no extension is read by the media type it is served as, such as `text/turtle`: `.js` files and standard input are Logic Script; `.ttl`, `.trig`, `.nt`, `.nq`, `.rdf` (RDF/XML), `.jsonld` (JSON-LD), `.ndjson` (an NDJSON-LD message log) and `.jelly` (Jelly) are RDF data; `.n3` is Notation3; `.srl` is a SPARQL RL rule set; `.jrl` is [JSON-LD Rules](https://eyereasoner.github.io/eyemind/JRL-SPEC); `.rq` is a SPARQL query; `.le` is Logical English in the language its first sentence declares; and `.pl` is Prolog. A `.ru` file is a SPARQL Update request: it updates the RDF inputs and prints the resulting dataset. |
-| `-p`, `--proof` | Prints a proof of the conclusions instead of the conclusions themselves. |
+| `-p`, `--proof` | Prints a proof of the conclusions instead of the conclusions themselves: a Logic Script proof, or with `--to jrl` a JRL proof. |
 | `-c`, `--prove-and-check` | Makes a proof, checks it, and prints the checked answers together with the check report. |
-| `--check-proof FILE` | Checks a saved proof against the program given by the other files. Use `-` to read the proof from standard input. |
+| `--check-proof FILE` | Checks a saved proof, a Logic Script proof or a JRL proof, against the program given by the other files. Use `-` to read the proof from standard input. |
 | `--json` | Prints the check report as JSON. It works only together with a mode that checks a proof. |
 | `--goal GOAL` | Asks a question after forward reasoning has finished. Repeat the option to ask several questions. |
 | `--unused` | Lists the clauses that make no difference to the conclusions. |
@@ -1743,7 +1761,7 @@ eyemind [OPTION ...] [FILE-OR-URL ...]
 | `--shacl-out FILE` | With an RDF logic profile, keeps only the rules that can conclude the triples that the SHACL shapes in `FILE` describe, together with the rules those depend on, and writes only those triples. |
 | `--stats` | Prints reasoning statistics, as JSON, on standard error. |
 | `--max-depth N`, `--max-iterations N`, `--max-inferences N` | Limit the depth of backward search, the number of forward rounds per stratum, and the number of goals started. [Resource limits](#resource-limits) gives the defaults. |
-| `--to FORMAT` | Chooses the output format: `turtle`, `trig`, `n-triples`, `n-quads`, `rdf-xml`, `json-ld`, `jelly`, `n3` (for N3 input only), `le` (Logical English, in the input's language), `pl` (for Prolog input only) or `eyemind`. SELECT and ASK queries write `sparql-json` by default and also accept `sparql-xml`; SELECT also accepts `csv` and `tsv`. SPARQL RL, ODRL, the RDF profiles, CONSTRUCT and DESCRIBE write Turtle by default, and JSON-LD Rules write `json-ld`. Logical English, Prolog and N3 write their own formats by default. Everything else, and any run with `--goal`, writes `eyemind` terms. |
+| `--to FORMAT` | Chooses the output format: `turtle`, `trig`, `n-triples`, `n-quads`, `rdf-xml`, `json-ld`, `jelly`, `n3` (for N3 input only), `le` (Logical English, in the input's language), `pl` (for Prolog input only) or `eyemind`. SELECT and ASK queries write `sparql-json` by default and also accept `sparql-xml`; SELECT also accepts `csv` and `tsv`. SPARQL RL, ODRL, the RDF profiles, CONSTRUCT and DESCRIBE write Turtle by default, and JSON-LD Rules write `json-ld`. Logical English, Prolog and N3 write their own formats by default. Everything else, and any run with `--goal`, writes `eyemind` terms. With `--proof`, `--prove-and-check` or `--check-proof`, `jrl` writes the proof or the check report as JSON-LD Rules. |
 | `--all` | With RDF or N3 output, writes the input data as well as the conclusions. |
 | `--program` | Prints the Logic Script program that the inputs compile to. With `--to jrl`, it exports the clauses that JSON-LD Rules can express as a JRL document. With `--to rq`, it translates each rule of a `.srl` rule set into a SPARQL `CONSTRUCT` query. |
 | `--odrl` | Validates and evaluates ODRL policies, over the RDF inputs or over each message together with the other inputs. [Chapter 13](#13-policies-evidence-and-decisions) explains how ODRL combines with the other profiles. |
@@ -1823,7 +1841,8 @@ With `--json`, the checking modes write a JSON object with these fields:
 when `valid` is false; `halted`, whether the claims contain `'false'`; and
 `failures`, a list of `{detail, subject?}` objects, where `subject` is the
 canonical text of the term concerned. Variables keep the names that the
-proof document gives them.
+proof document gives them. With `--to jrl` instead, the same fields form a
+JSON-LD check report of type `CheckReport`, with its EARL `outcome`.
 
 ### Resource limits
 
@@ -1913,7 +1932,11 @@ the source language, pass the run's result and the compiled document to
 proof)` checks a proof and then explains the answers in the document's
 language. `sparqlUpdate(request, { quads, namedGraphs, load })` applies a
 SPARQL Update request to a dataset, calling `load` to resolve the
-documents that the request loads.
+documents that the request loads. `proofToJrl(document)` gives the JRL
+proof of a Logic Script proof document, `jrlToProof(text)` the Logic
+Script proof that a JRL proof holds, `isJrlProof(text)` whether a text is
+a JRL proof, and `reportToJrl(report)` the JRL check report of a report
+from `checkProof`.
 
 ## Format and profile APIs
 

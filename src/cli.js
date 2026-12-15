@@ -5,6 +5,7 @@ import { explainJrl } from './jrl-explain.js';
 import { explainLe } from './le-explain.js';
 import { RdfMessageReader, writeRdfMessages } from './messages.js';
 import { checkProof, checkReport, publicReport } from './proof.js';
+import { isJrlProof, jrlToProof, proofToJrl, reportToJrl } from './jrl-proofs.js';
 import { parseRdf, rdfFormat, writeRdf } from './rdf.js';
 import { programText } from './specialize.js';
 import { writeJsonLdRules } from './jsonld-rules.js';
@@ -27,7 +28,8 @@ These programs and queries compile to LS.
 A .ru SPARQL Update request updates the RDF input dataset and prints TriG.
   -p, --proof             Print a proof of the conclusions
   -c, --prove-and-check   Generate a proof and check it against the input program
-      --check-proof FILE  Check a proof and print its answers and verdict (- for stdin)
+      --check-proof FILE  Check a proof, an LS or a JRL proof, and print its answers and
+                          verdict (- for stdin)
       --json              Print the check report as JSON instead
       --goal GOAL         Ask a backward goal after forward reasoning; with
                           --check-proof, the goal the proof answers
@@ -50,7 +52,9 @@ A .ru SPARQL Update request updates the RDF input dataset and prints TriG.
                           The defaults are le for LE, pl for Prolog, n3 for N3, sparql-json for SELECT and ASK,
                           turtle for SRL, ODRL, RDF logic profiles, CONSTRUCT and DESCRIBE,
                           json-ld for JSON-LD Rules,
-                          eyemind otherwise or with --goal
+                          eyemind otherwise or with --goal. With --proof, --prove-and-check
+                          or --check-proof, --to jrl writes the proof or the check
+                          report as JSON-LD Rules
       --all               With RDF or N3 output, write the given data too
       --program           Print the program the inputs compile to; with --to jrl,
                           export the supported clauses as JSON-LD Rules; with
@@ -212,7 +216,10 @@ export function main(argv, io) {
     // The shapes are contracts for the run, not inputs of the program.
     const shapes = Object.fromEntries(Object.entries(shapeFiles).map(([option, names]) =>
       [option, names.length ? names.map((name) => [readSource(name, io), name]) : null]));
-    if (format === 'jrl' && (!printProgram || streamMessages)) throw new UsageError('--to jrl writes the program as JSON-LD Rules; use it with --program');
+    if (format === 'jrl' && (!(printProgram || options.proof || proveAndCheck || proofFile !== null) || streamMessages)) {
+      throw new UsageError('--to jrl writes a program, a proof or a check report as JSON-LD Rules; use it with --program, --proof, --prove-and-check or --check-proof');
+    }
+    if (format === 'jrl' && asJson) throw new UsageError('--json and --to jrl both choose the format of the check report; use one of them');
     if (format === 'rq' && (!printProgram || streamMessages)) throw new UsageError('--to rq writes the rules of a .srl rule set as SPARQL CONSTRUCT queries; use it with --program');
     if (!files.length) files.push('-');
     if (files.filter((file) => file === '-').length > 1) throw new UsageError('stdin can only be read once');
@@ -300,7 +307,20 @@ export function main(argv, io) {
       }
       return 0;
     }
-    const document = proofFile === null ? null : readSource(proofFile, io);
+    let document = proofFile === null ? null : readSource(proofFile, io);
+    // A JRL proof is read as the LS proof document it holds; one that cannot
+    // be read fails its check, as a malformed LS proof does.
+    let unreadable = null;
+    if (document !== null && isJrlProof(document)) {
+      try {
+        document = jrlToProof(document);
+      } catch (error) {
+        if (!(error instanceof EyemindError)) throw error;
+        [document, unreadable] = ['', error.message];
+      }
+    }
+    const report = (checked) => (format === 'jrl' ? `${JSON.stringify(reportToJrl(checked), null, 2)}\n`
+      : asJson ? `${JSON.stringify(publicReport(checked), null, 2)}\n` : checkReport(checked));
     const sources = new Map(updateDocuments.map((file) => [io.fileIri?.(file), file]));
     const updateIO = sources.size ? { ...io, loadUpdateDocument(iri) {
       const file = sources.get(iri);
@@ -335,10 +355,11 @@ export function main(argv, io) {
     // Compiled inputs have larger default bounds.
     if (loaded.kind !== 'js') for (const [name, value] of Object.entries(COMPILED_LIMITS)) options[name] ??= value;
     if (proofFile !== null) {
-      const report = checkProof(program, document, { goals });
-      stdout(asJson ? `${JSON.stringify(publicReport(report), null, 2)}\n` : checkReport(report));
+      const checked = unreadable === null ? checkProof(program, document, { goals })
+        : { valid: false, claims: 0, steps: 0, answers: [], halted: false, failures: [{ detail: unreadable }], failureTerms: [null] };
+      stdout(report(checked));
       // An invalid proof is a result, not an error: it has its own exit code.
-      return report.valid ? 0 : 2;
+      return checked.valid ? 0 : 2;
     }
     if (unused) {
       stdout(unusedClauses(program, { goals, ...options }));
@@ -356,10 +377,10 @@ export function main(argv, io) {
     if (proveAndCheck) {
       // Check the rendered certificate against the input, just as a saved
       // proof is checked; no second reasoning run supplies missing evidence.
-      const report = checkProof(program, result.proof, { goals });
-      stdout(asJson ? `${JSON.stringify(publicReport(report), null, 2)}\n` : checkReport(report));
+      const checked = checkProof(program, result.proof, { goals });
+      stdout(report(checked));
       if (stats) stderr(`${JSON.stringify(result.stats)}\n`);
-      return report.valid ? result.haltCode || 0 : 2;
+      return checked.valid ? result.haltCode || 0 : 2;
     }
     // A SHACL-SPARQL solution with ?failure true stops validation without a report.
     const failure = rdfLogic.shacl && result.haltCode !== null ? result.answers.find((a) => a.startsWith('sh_failure(')) : undefined;
@@ -368,7 +389,7 @@ export function main(argv, io) {
       throw new EyemindError(`--shacl: validation failed: a SPARQL solution of the shape ${shape} binds ?failure to true for the focus node ${focus}`);
     }
     // Answers to goals are eyemind terms unless an output format is asked.
-    const written = options.proof ? result.proof : writeConclusions(loaded, result, {
+    const written = options.proof ? (format === 'jrl' ? `${JSON.stringify(proofToJrl(result.proof), null, 2)}\n` : result.proof) : writeConclusions(loaded, result, {
       format: format ?? (goals.length ? 'eyemind' : defaultFormat(loaded.kind)), all, blankNodePrefix: io.blankNodePrefix,
     });
     // The answers of each streamed message say which message they are of.

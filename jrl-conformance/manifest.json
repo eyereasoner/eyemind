@@ -33,5 +33,10 @@
     "file": "08-conclusions.js",
     "spec": "JRL-SPEC.8",
     "topic": "Conclusions: set semantics and what a run reports"
+  },
+  {
+    "file": "09-proofs-and-check-reports.js",
+    "spec": "JRL-SPEC.9.1, JRL-SPEC.9.2, JRL-SPEC.9.3",
+    "topic": "Proofs and check reports: JRL proof documents, reading them back as LS proofs, and check reports"
   }
 ]

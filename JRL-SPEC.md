@@ -59,6 +59,10 @@ The plain words and examples only explain them.
 - [6. Compilation and Proofs](#6-compilation-and-proofs)
 - [7. Exporting a Program as JSON-LD Rules](#7-exporting-a-program-as-json-ld-rules)
 - [8. Conclusions](#8-conclusions)
+- [9. Proofs and Check Reports](#9-proofs-and-check-reports)
+  - [9.1 Proof documents](#91-proof-documents)
+  - [9.2 Reading a proof](#92-reading-a-proof)
+  - [9.3 Check reports](#93-check-reports)
 - [Appendix A. Examples](#appendix-a-examples)
 - [Appendix B. Design notes](#appendix-b-design-notes)
 - [Appendix C. Glossary](#appendix-c-glossary)
@@ -129,6 +133,7 @@ offline.
 | `unquote` | `jrl:unquote`, with IRI values | |
 | `Float`, `String` | `jrl:Float`, `jrl:String` | |
 | `comment` | `rdfs:comment` | |
+| `Proof`, `CheckReport` | `jrl:Proof`, `jrl:CheckReport`, each with the terms of [Section 9](#9-proofs-and-check-reports) in a type-scoped context | |
 | `jrl`, `var`, `rdf`, `rdfs`, `xsd` | prefixes | |
 
 A document usually adds terms for its own data, in an array after the
@@ -1241,6 +1246,9 @@ apply. For example, a run can derive a witness with a guarded
 proof against the original inputs or the compiled LS source.
 [LS proof documents and checking](https://eyereasoner.github.io/eyemind/LS-SPEC#10-proof-documents)
 
+A proof can also be written as a JRL proof document, and a check report as
+a JRL check report ([Section 9](#9-proofs-and-check-reports)).
+
 ## 7. Exporting a Program as JSON-LD Rules
 
 Every LS statement form has a JRL counterpart. The exporter works on
@@ -1312,6 +1320,100 @@ conclusion.
 
 An RDF format's own limits still apply, for example to triple terms in
 JSON-LD.
+
+## 9. Proofs and Check Reports
+
+A JRL proof is the LS proof of a run written as a JSON-LD document. It
+holds the statements of the LS proof document in the same order, so it
+establishes exactly what that proof establishes:
+[LS Section 10](https://eyereasoner.github.io/eyemind/LS-SPEC#10-proof-documents) defines a proof document and
+[LS Section 11](https://eyereasoner.github.io/eyemind/LS-SPEC#11-proof-checking) how it is checked. A check report
+can be written as a JSON-LD document too.
+
+### 9.1 Proof documents
+
+A proof document is a JSON object with exactly three fields: `@context`,
+the URL of the published context; `@type`, the string `Proof`; and
+`statements`, an array of the statements of the LS proof document in their
+order. Each statement is a JSON object with `@type` and exactly the fields
+of its type:
+
+| `@type` | LS statement | Fields |
+| --- | --- | --- |
+| `Claim` | a claim `T` | `term`: `T` |
+| `Step` | `step(Goal, By, Bindings, Uses)` | `fact`: `Goal`; `by`: `By`; `bindings`: an array with an object `{"variable": N, "value": V}` for each pair `N: V` of `Bindings`, in order; `uses`: an array of the goals of `Uses` |
+| `Listing` | `derived(Pattern, Facts)` | `pattern`: `Pattern`; `facts`: an array of the facts of `Facts` |
+| `CallTable` | `called(Goal, Answers)` | `goal`: `Goal`; `answers`: an array of the answers of `Answers` |
+| `Statement` | any other `step/4`, `derived/2` or `called/2` statement, such as a step whose bindings are no object | `term`: the whole statement |
+
+A variable name `N` is a JSON string. Every term is a JSON string: its
+canonical text ([LS Section 9](https://eyereasoner.github.io/eyemind/LS-SPEC#9-document-syntax-and-canonical-text)),
+with the variable names the LS document gives it. As in the LS document, a
+variable name is local to its statement, so one name in two fields of a
+statement is one variable. The proof of the Socrates program of LS Appendix B is:
+
+```json
+{
+  "@context": "https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld",
+  "@type": "Proof",
+  "statements": [
+    { "@type": "Claim", "term": "type('socrates', 'mortal')" },
+    { "@type": "Claim", "term": "type('socrates', 'human')" },
+    { "@type": "Step", "fact": "type('socrates', 'mortal')", "by": "clause(3)",
+      "bindings": [{ "variable": "S", "value": "'socrates'" }, { "variable": "A", "value": "'human'" },
+                   { "variable": "B", "value": "'mortal'" }],
+      "uses": ["type('socrates', 'human')", "subclass_of('human', 'mortal')"] },
+    { "@type": "Step", "fact": "type('socrates', 'human')", "by": "clause(1)", "bindings": [], "uses": [] },
+    { "@type": "Listing", "pattern": "type(A, B)", "facts": ["type('socrates', 'mortal')"] },
+    { "@type": "CallTable", "goal": "type(A, B)", "answers": ["type('socrates', 'mortal')", "type('socrates', 'human')"] }
+  ]
+}
+```
+
+The published context gives the names of this section only within a node
+of type `Proof` or `CheckReport`, in type-scoped contexts that propagate to
+the nodes inside it, so they never constrain a program's own context. As
+RDF, a proof is a `jrl:Proof` node whose `jrl:statements` list holds typed
+nodes, and every term is a string literal.
+
+A processor writes the JRL proof of an LS proof document by this table, so
+that reading it back ([Section 9.2](#92-reading-a-proof)) gives the same
+statements. The comments of the LS document are not kept.
+
+### 9.2 Reading a proof
+
+A processor reads a proof document as the LS proof document whose
+statements are, in order:
+
+- for a `Claim` or a `Statement`, its term;
+- for a `Step`, `step(F, B, {N1: V1, ...}, [U1, ...])`, where a name that
+  is not a plain name is written quoted;
+- for a `Listing`, `derived(P, [F1, ...])`;
+- for a `CallTable`, `called(G, [A1, ...])`.
+
+It MUST read each term string on its own, as one term of the document
+syntax of [LS Section 9.1](https://eyereasoner.github.io/eyemind/LS-SPEC#91-accepted-document-syntax), and write it
+again in canonical text before it puts the statement together, so that no
+string can change the shape of a statement. A string that is not exactly
+one term is an error. It then checks that LS document against the program,
+as LS Section 11 requires.
+
+A proof document that is not JSON, has a field, a type or a context other
+than those of [Section 9.1](#91-proof-documents), or holds a term that
+cannot be read, fails its check: the report has a failure that says what
+is wrong, and no claim is certified.
+
+### 9.3 Check reports
+
+A check report is a JSON object with `@context`, the URL of the published
+context; `@type`, the string `CheckReport`; `outcome`, `earl:passed` when
+the check succeeds and `earl:failed` otherwise; and the fields of the LS
+check report in JSON: `valid`, `claims`, `steps`, `answers`, `halted`, and
+`failures`, an array of objects with a `detail` and, when a term is
+concerned, its `subject`
+([LS Section 12](https://eyereasoner.github.io/eyemind/LS-SPEC#12-check-reports)). The outcome is a term of the
+W3C Evaluation and Report Language, so a report states its result as
+other test reports do.
 
 ## Appendix A. Examples
 

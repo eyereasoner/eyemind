@@ -86,7 +86,7 @@ goals, and keep error messages specific and user-facing text direct.
     compiles `.jrl` facts, rules and queries, whose patterns are JSON-LD graphs and whose ordered goals
     call logical relations, to LS, with `quote` graph terms matched up to isomorphism as Notation3 defines them, as described in `JRL-SPEC.md`; it holds the published context that
     `jsonld-rules.jsonld` repeats for Pages, and `jsonld-rules.html` sends the `jrl:` namespace to the
-    specification; `jelly.js` reads and
+    specification; `jrl-proofs.js` writes proofs and check reports as JSON-LD Rules and reads a JRL proof back as the LS proof it holds, term by term, for the LS checker; `jelly.js` reads and
     writes Jelly, with its own Protocol Buffers wire format, and reads its
     files as one character per byte. `rdfc.js` canonicalizes RDF datasets with
     RDFC-1.0, and `entailment.js` decides simple, RDF and RDFS entailment between
