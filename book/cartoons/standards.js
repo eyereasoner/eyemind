@@ -5,11 +5,10 @@ import { bubble, character, GROUND, writeFrame } from '../../tools/cartoon.js';
 
 const OUT = fileURLToPath(new URL('../../assets/book/standards/', import.meta.url));
 
-// Mind juggles the languages eyemind compiles to Logic Script, and cards
-// below name the RDF syntaxes it reads and writes with --to. The balls lie
-// on an arc around Mind, with a gap at the top for the bubble.
-const languages = [['LS', 170, '#c7dbff'], ['LE', 148, '#f7c5a9'], ['Prolog', 130, '#ffd43b'], ['N3', 112, '#b8e3c9'],
-  ['SRL', 68, '#f3d697'], ['JRL', 50, '#c7dbff'], ['SPARQL', 32, '#f7c5a9'], ['SHACL', 10, '#b8e3c9']];
+// The balls name program inputs. The cards below name the RDF syntaxes
+// eyemind reads and writes. The ball arc leaves room for the bubble.
+const languages = [['LS JSON-LD', 170, '#c7dbff'], ['LE', 148, '#f7c5a9'], ['Prolog', 130, '#ffd43b'], ['N3', 112, '#b8e3c9'],
+  ['SRL', 68, '#f3d697'], ['SPARQL', 42, '#f7c5a9'], ['SHACL', 10, '#b8e3c9']];
 const syntaxes = ['Turtle', 'TriG', 'N-Triples', 'N-Quads', 'RDF/XML', 'JSON-LD', 'Jelly'];
 const ball = ([label, angle, fill]) => {
   const x = Math.round(320 + 280 * Math.cos(angle * Math.PI / 180)), y = Math.round(170 - 125 * Math.sin(angle * Math.PI / 180));
@@ -21,10 +20,10 @@ const ball = ([label, angle, fill]) => {
 const card = (label, i) => `        <rect class="paperf" x="${22 + i * 88}" y="240" width="82" height="24" rx="5"/>\n` +
   `        <text class="hand" x="${63 + i * 88}" y="257" font-size="14" text-anchor="middle">${label}</text>\n`;
 writeFrame(OUT, '01-formats.svg', {
-  title: 'Mind juggles eight balls labelled with the languages eyemind reads, LS, LE, Prolog, N3, SRL, JRL, SPARQL and SHACL, and says: every one gets a checked proof. Below, cards name the RDF syntaxes eyemind reads and writes: Turtle, TriG, N-Triples, N-Quads, RDF/XML, JSON-LD and Jelly.',
+  title: 'Mind juggles seven balls for Logic Script in JSON-LD, Logical English, Prolog, N3, SPARQL RL, SPARQL and SHACL. The cards below list the RDF formats eyemind reads and writes: Turtle, TriG, N-Triples, N-Quads, RDF/XML, JSON-LD and Jelly.',
   cast: ['mind'],
   body: GROUND + character('mind', 250, 70) + languages.map(ball).join('') + syntaxes.map(card).join('') +
-    bubble({ x: 254, y: 4, w: 132, h: 48, tx: 320, lines: ['Every one gets', 'a checked proof.'], size: 14 }),
+    bubble({ x: 254, y: 4, w: 132, h: 48, tx: 320, lines: ['Rules, queries', 'and shapes.'], size: 14 }),
 });
 
 // Two namings of one dataset become one canonical card.
