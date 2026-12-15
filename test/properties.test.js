@@ -1238,7 +1238,7 @@ implies(implied_by(H, B), backward_rule(H, B))`);
 const proofSamples = new Set([
   'socrates', 'graphs', 'witnesses', 'integrity',
   'family-recursion-n3', 'report-n3', 'distances-srl', 'inventory-srl',
-  'family-ld', 'derived-rule-ld', 'named-graph-ld', 'nixon-diamond-ld',
+  'family', 'derived-rule', 'named-graph', 'nixon-diamond',
   'staffing-rq', 'unknown-facts-en-le', 'train-network-en-le', 'socrates-pl',
   'people-shacl', 'handicap-card',
 ]);

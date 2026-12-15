@@ -1,23 +1,13 @@
 # Existential rules
 
-*Saying that something exists, without knowing what it is, and without mixing it up with anything else.*
-
-[existential-rules.js](https://github.com/eyereasoner/eyemind/blob/main/examples/existential-rules.js) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/existential-rules.js) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/existential-rules.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/existential-rules.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=existential-rules)
-
----
+[Rules](https://github.com/eyereasoner/eyemind/blob/main/examples/existential-rules.jsonld) · [Data](https://github.com/eyereasoner/eyemind/blob/main/examples/data/existential-rules.jsonld) · [Output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/existential-rules.jsonld) · [Proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/existential-rules.js) · [Check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/existential-rules.js) · [Playground](https://eyereasoner.github.io/eyemind/playground/#example=existential-rules)
 
 ## The question
 
-Some rules conclude that something exists without saying what it is:
-
-- every person has a parent, even when nobody knows who;
-- every customer who ordered something has an invoice, not yet numbered;
-- two colleagues meet, at some meeting.
-
-**How can a reasoner keep track of such unknowns** without confusing one
-with another, or with anything it already knows?
-
----
+Every person has a parent, every customer who ordered has an invoice, and
+colleagues meet, even when nobody names the parent, the invoice or the
+meeting. How do rules state that such things exist without inventing too
+many of them, or merging ones that should stay apart?
 
 ## Historical background
 
@@ -28,255 +18,41 @@ constructive reading: applying the rule supplies a witness, as with the
 parents and invoices here.
 [Maier, Mendelzon and Sagiv, Testing Implications of Data Dependencies](https://research.ibm.com/publications/testing-implications-of-data-dependencies)
 
----
-
 ## What we tell eyemind
 
-```js
-fact(person('ann'), person('bob'))                                    // clauses 1, 2
-implies(person(X), has_parent(X, P))                                  // clause 3
-
-fact(has_parent('dan', 'eve'), has_parent('fay', 'eve'))                           // clauses 4, 5
-implies([has_parent(X, P), has_parent(Y, P), not_identical(X, Y)], sibling(X, Y))  // clause 6
-
-fact(ordered('carl', 'lamp'), ordered('carl', 'desk'), ordered('dora', 'chair'))  // clauses 7, 8, 9
-implies(ordered(C, Item), invoice_for(C, I))                                      // clause 10
-implies(invoice_for(C, I), sent(I))                                               // clause 11
-
-fact(colleagues('ann', 'dora'))                                       // clause 12
-implies(colleagues(X, Y), [meeting(M), attends(M, X), attends(M, Y)]) // clause 13
-```
-
-- `fact(...)` states things true outright; one `fact` line with several
-  items gives one numbered **clause** per item.
-- `implies(premise, conclusion)` is a **forward rule**: whenever the premise
-  holds, eyemind adds the conclusion. A premise or conclusion in square
-  brackets is a list of parts that go together.
-- Capitalized names are **variables**: they stand for whatever value makes
-  the rule fit.
-- `not_identical(X, Y)` is a **built-in test**: eyemind decides it itself
-  (are X and Y different?) instead of looking it up in facts.
-
-A variable that appears in a rule's conclusion but not in its premise is an
-unknown: an *existential*. In rule 3, `P` is *some* parent of `X`; in rule
-10, `I` is *some* invoice for `C`; in rule 13, `M` is *some* meeting of `X`
-and `Y`. In rule 11, by contrast, `I` comes from the premise, so it is not
-an unknown.
-
----
+The JSON-LD data names two people, two children of Eve, three orders and
+one pair of colleagues. A blank node in a head, written `{"@id":
+"_:parent"}`, is a new node for each firing, named by a Skolem term built
+from the rule and the bound values of its head. Ann and Bob each get a
+parent of their own. Carl ordered twice, but the invoice rule's head binds
+only the customer, so the same invoice comes back. The meeting is one node
+shared by the three triples of its head. The sibling rule reads the
+parent's other child with `@reverse` and keeps two different children with
+`not_identical`.
+[Logic Script version](https://eyereasoner.github.io/eyemind/examples/deck/existential-rules)
 
 ## What eyemind concludes
 
-```js
-// Conclusions: the facts the program derives, in the order derived.
-has_parent('ann', skolem(3, 'P', ['ann']))
-has_parent('bob', skolem(3, 'P', ['bob']))
-sibling('dan', 'fay')
-sibling('fay', 'dan')
-invoice_for('carl', skolem(10, 'I', ['carl']))
-invoice_for('dora', skolem(10, 'I', ['dora']))
-sent(skolem(10, 'I', ['carl']))
-sent(skolem(10, 'I', ['dora']))
-meeting(skolem(13, 'M', ['ann', 'dora']))
-attends(skolem(13, 'M', ['ann', 'dora']), 'ann')
-attends(skolem(13, 'M', ['ann', 'dora']), 'dora')
-```
-
-Each unknown became a **Skolem term**, a made-up name for "the one that
-exists here", written `skolem(Rule, Variable, Values)`.
-`skolem(3, 'P', ['ann'])` reads *the `P` of rule 3, for Ann*. The values
-are those of the conclusion's other variables when the rule fired: for rule
-10 only `C` (Carl), not the item he ordered; for rule 13 both `X` and `Y`.
-Such an invented name is also called a *witness*: it stands witness for the
-thing that exists.
-
----
-
-## One witness per firing
-
-Each time a rule applies to particular values is called a *firing*.
-
-- **Ann and Bob each get a parent of their own**, the `P` of rule 3 for Ann
-  and for Bob. Had they shared one, the sibling rule would have made them
-  siblings by accident. Only Dan and Fay, whose parent the data names, are
-  siblings.
-- **Carl ordered twice, and gets one invoice.** The invoice depends on Carl
-  alone, not on what he ordered, so both orders give the same term.
-- **The meeting is one meeting.** The three conclusions of one firing
-  share their witness, the `M` of rule 13 for Ann and Dora.
-- **Invented values are values.** The `sent` rule uses the invoices like any
-  other value. Whenever a rule meets the same values again, it gives back
-  the same term, so reasoning comes to an end.
-
----
-
-## Never a clash
-
-A Skolem term names the rule and the unknown it stands for, and the values it
-depends on, so it cannot be mistaken for anything else:
-
-- not for a name in your data, which says nothing of rule 3's `P`;
-- not for another unknown, which belongs to another rule, another variable or
-  other values.
-
-And it is the same in every run: run the program twice, or read one run's
-output into another, and the same unknown has the same name.
-
----
-
-## The proof, line by line
-
-`eyemind --proof` writes down how it reached each conclusion. This is the
-complete proof:
+The eleven conclusions of the Logic Script example, as RDF: two unnamed
+parents, Dan and Fay as siblings both ways, one invoice each for Carl and
+Dora, both sent, and one meeting with Ann and Dora as attendees.
 
 ```js
-// Conclusions: the facts the program derives, in the order derived.
-has_parent('ann', skolem(3, 'P', ['ann']))
-has_parent('bob', skolem(3, 'P', ['bob']))
-sibling('dan', 'fay')
-sibling('fay', 'dan')
-invoice_for('carl', skolem(10, 'I', ['carl']))
-invoice_for('dora', skolem(10, 'I', ['dora']))
-sent(skolem(10, 'I', ['carl']))
-sent(skolem(10, 'I', ['dora']))
-meeting(skolem(13, 'M', ['ann', 'dora']))
-attends(skolem(13, 'M', ['ann', 'dora']), 'ann')
-attends(skolem(13, 'M', ['ann', 'dora']), 'dora')
-
-// Steps: each derived fact and what it rests on: the clause or control that
-// justifies it, the bindings and the goals it uses.
-step(has_parent('ann', skolem(3, 'P', ['ann'])), clause(3), {X: 'ann', P: skolem(3, 'P', ['ann'])}, [person('ann')])
-step(has_parent('bob', skolem(3, 'P', ['bob'])), clause(3), {X: 'bob', P: skolem(3, 'P', ['bob'])}, [person('bob')])
-step(sibling('dan', 'fay'), clause(6), {X: 'dan', P: 'eve', Y: 'fay'}, [has_parent('dan', 'eve'), has_parent('fay', 'eve'), not_identical('dan', 'fay')])
-step(has_parent('dan', 'eve'), clause(4), {}, [])
-step(has_parent('fay', 'eve'), clause(5), {}, [])
-step(sibling('fay', 'dan'), clause(6), {X: 'fay', P: 'eve', Y: 'dan'}, [has_parent('fay', 'eve'), has_parent('dan', 'eve'), not_identical('fay', 'dan')])
-step(invoice_for('carl', skolem(10, 'I', ['carl'])), clause(10), {C: 'carl', Item: 'lamp', I: skolem(10, 'I', ['carl'])}, [ordered('carl', 'lamp')])
-step(invoice_for('dora', skolem(10, 'I', ['dora'])), clause(10), {C: 'dora', Item: 'chair', I: skolem(10, 'I', ['dora'])}, [ordered('dora', 'chair')])
-step(sent(skolem(10, 'I', ['carl'])), clause(11), {C: 'carl', I: skolem(10, 'I', ['carl'])}, [invoice_for('carl', skolem(10, 'I', ['carl']))])
-step(sent(skolem(10, 'I', ['dora'])), clause(11), {C: 'dora', I: skolem(10, 'I', ['dora'])}, [invoice_for('dora', skolem(10, 'I', ['dora']))])
-step(meeting(skolem(13, 'M', ['ann', 'dora'])), clause(13), {X: 'ann', Y: 'dora', M: skolem(13, 'M', ['ann', 'dora'])}, [colleagues('ann', 'dora')])
-step(attends(skolem(13, 'M', ['ann', 'dora']), 'ann'), clause(13), {X: 'ann', Y: 'dora', M: skolem(13, 'M', ['ann', 'dora'])}, [colleagues('ann', 'dora')])
-step(attends(skolem(13, 'M', ['ann', 'dora']), 'dora'), clause(13), {X: 'ann', Y: 'dora', M: skolem(13, 'M', ['ann', 'dora'])}, [colleagues('ann', 'dora')])
-
-// Certificate: the derived facts and every answer of each call the questions make.
-derived(has_parent(A, B), [has_parent('ann', skolem(3, 'P', ['ann'])), has_parent('bob', skolem(3, 'P', ['bob']))])
-derived(sibling(A, B), [sibling('dan', 'fay'), sibling('fay', 'dan')])
-derived(invoice_for(A, B), [invoice_for('carl', skolem(10, 'I', ['carl'])), invoice_for('dora', skolem(10, 'I', ['dora']))])
-derived(sent(A), [sent(skolem(10, 'I', ['carl'])), sent(skolem(10, 'I', ['dora']))])
-derived(meeting(A), [meeting(skolem(13, 'M', ['ann', 'dora']))])
-derived(attends(A, B), [attends(skolem(13, 'M', ['ann', 'dora']), 'ann'), attends(skolem(13, 'M', ['ann', 'dora']), 'dora')])
-called(has_parent(A, B), [has_parent('ann', skolem(3, 'P', ['ann'])), has_parent('bob', skolem(3, 'P', ['bob'])), has_parent('dan', 'eve'), has_parent('fay', 'eve')])
-called(sibling(C, D), [sibling('dan', 'fay'), sibling('fay', 'dan')])
-called(has_parent(E, skolem(3, 'P', ['ann'])), [has_parent('ann', skolem(3, 'P', ['ann']))])
-called(has_parent(E, skolem(3, 'P', ['bob'])), [has_parent('bob', skolem(3, 'P', ['bob']))])
-called(has_parent(E, 'eve'), [has_parent('dan', 'eve'), has_parent('fay', 'eve')])
-called(invoice_for(F, G), [invoice_for('carl', skolem(10, 'I', ['carl'])), invoice_for('dora', skolem(10, 'I', ['dora']))])
-called(sent(H), [sent(skolem(10, 'I', ['carl'])), sent(skolem(10, 'I', ['dora']))])
-called(meeting(I), [meeting(skolem(13, 'M', ['ann', 'dora']))])
-called(attends(J, K), [attends(skolem(13, 'M', ['ann', 'dora']), 'ann'), attends(skolem(13, 'M', ['ann', 'dora']), 'dora')])
+rdf(iri('http://example.org/people#ann'), iri('http://example.org/people#hasParent'), skolem(9, 'W_1', [iri('http://example.org/people#ann')]), 'default_graph')
+rdf(iri('http://example.org/people#carl'), iri('http://example.org/people#invoice'), skolem(11, 'W_1', [iri('http://example.org/people#carl')]), 'default_graph')
+rdf(skolem(13, 'W_1', [iri('http://example.org/people#ann'), iri('http://example.org/people#dora')]), iri('http://example.org/people#attendee'), iri('http://example.org/people#dora'), 'default_graph')
 ```
 
-It has three parts:
+## What the proof establishes
 
-- **The claims**: the 11 conclusions the proof is about.
-- **The steps**: the firing behind each derived fact. A step reads
-  `step(what, by which clause, with which values, using what)`, citing
-  clauses by their place in the program. In the values, an invented thing is
-  an ordinary value: `P: skolem(3, 'P', ['ann'])`. Clause 8, Carl's desk
-  order, is cited nowhere: it would only give Carl the same invoice again
-  (`eyemind --unused` reports it).
-- **The certificate**: the **listings** `derived(Pattern, Facts)` hold every
-  fact the forward rules derived for each relation, and the **call tables**
-  `called(Call, Answers)` every answer of each call made while answering the
-  questions, here the heads of the forward rules.
-
-Read the steps as sentences:
-
-1. *Ann has the parent `skolem(3, 'P', ['ann'])`*: by rule 3, with `X` =
-   Ann and `P` that invented name, because Ann is a person.
-2. *Bob has the parent `skolem(3, 'P', ['bob'])`*: by rule 3, because Bob
-   is a person.
-3. *Dan and Fay are siblings*: by rule 6, with `P` = Eve, because both have
-   Eve as parent and Dan and Fay are different.
-4. *Dan's parent is Eve*: fact 4.
-5. *Fay's parent is Eve*: fact 5.
-6. *Fay and Dan are siblings*: by rule 6 the other way round, reusing steps
-   5 and 4.
-7. *Carl has the invoice `skolem(10, 'I', ['carl'])`*: by rule 10, with
-   `Item` = lamp, because Carl ordered a lamp.
-8. *Dora has the invoice `skolem(10, 'I', ['dora'])`*: by rule 10, because
-   Dora ordered a chair.
-9. *Carl's invoice is sent*: by rule 11, because of step 7.
-10. *Dora's invoice is sent*: by rule 11, because of step 8.
-11. *There is the meeting `skolem(13, 'M', ['ann', 'dora'])`*: by rule 13,
-    because Ann and Dora are colleagues.
-12. *Ann attends that meeting*: by rule 13, the same firing.
-13. *Dora attends that meeting*: by rule 13, the same firing.
-
-Steps 4 and 5 cite facts: `has_parent` is also a relation rule 3 concludes,
-so the sibling rule's calls on it rest on derived facts, and the proof shows
-which clause gave each parent. The persons, orders and colleagues are stated
-facts the checker reads from the program, and `not_identical` is a test it
-decides itself.
-
----
-
-## Checked: what the report says
-
-A proof is only worth something if someone else can check it. `eyemind -c`
-generates the proof and checks it against the program; `--check-proof` checks
-a saved proof. The checker never reasons by itself. It checks each call table
-by applying the program one level, requires each listing to be closed under
-the forward rules, and replays each listed fact's step from its rule. On
-replay, each invented name is **recomputed**: the checker builds the Skolem
-term from the rule, the variable and the values it depends on, and requires
-the step to use exactly that name. A proof cannot slip in a real name, or
-another firing's witness, where an unknown belongs. Finally the claims must
-be exactly the answers of the questions, and a step, table or listing the
-check does not use fails it. This is the complete report:
-
-```js
-// Checked answers: these follow from the input program and are every answer of its questions.
-has_parent('ann', skolem(3, 'P', ['ann']))
-has_parent('bob', skolem(3, 'P', ['bob']))
-sibling('dan', 'fay')
-sibling('fay', 'dan')
-invoice_for('carl', skolem(10, 'I', ['carl']))
-invoice_for('dora', skolem(10, 'I', ['dora']))
-sent(skolem(10, 'I', ['carl']))
-sent(skolem(10, 'I', ['dora']))
-meeting(skolem(13, 'M', ['ann', 'dora']))
-attends(skolem(13, 'M', ['ann', 'dora']), 'ann')
-attends(skolem(13, 'M', ['ann', 'dora']), 'dora')
-
-verdict('checked')
-```
-
-The verdict is **checked**: all 11 conclusions follow from the program, and
-they are every answer of the original questions.
-
----
+The checker recomputes every witness from its rule and bindings, so each
+invented node is the one its firing names. The report ends with
+`verdict('checked')`.
 
 ## Try it
 
 ```sh
-eyemind examples/existential-rules.js            # the conclusions
-eyemind --proof examples/existential-rules.js    # with the proof
+node bin/eyemind.js examples/existential-rules.jsonld examples/data/existential-rules.jsonld
+node bin/eyemind.js --proof examples/existential-rules.jsonld examples/data/existential-rules.jsonld
+node bin/eyemind.js --check-proof examples/proof/existential-rules.js examples/existential-rules.jsonld examples/data/existential-rules.jsonld
 ```
-
-Or open it in the [playground](https://eyereasoner.github.io/eyemind/playground/#example=existential-rules).
-Add `person('dan')` to the first `fact` line and run again: Dan gets a
-parent witness of his own as well, beside Eve, because the rule says only
-that some parent exists. Every later clause moves up one number, so the
-names change too: Dan's parent is `skolem(4, 'P', ['dan'])`, and Carl's
-invoice becomes `skolem(11, 'I', ['carl'])`.
-
----
-
-## Takeaway
-
-An existential rule says that something exists. eyemind names each such
-something by a Skolem function of what the rule knew: the same activation
-always gives the same name, and the name can never be mistaken for anything
-else.

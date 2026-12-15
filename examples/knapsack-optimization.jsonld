@@ -1,0 +1,243 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Program",
+  "comment": [
+    "Choosing the most valuable pack within a weight limit, the 0/1 knapsack problem. Eight items for an expedition each have a weight and a value, and the pack may weigh at most 15; each item is either taken once or left behind. Weights and values are illustrative scores in unspecified units.",
+    "The program concludes that 113 of the 256 possible packs stay within the limit, and that the most valuable of them takes the atlas, battery, camera, medkit and sensor, weighing exactly 15 and worth 40. No other pack is worth as much.",
+    "The example shows exhaustive search with a collection: a backward rule enumerates every subset of the items, a forward rule keeps the packs that fit, and findall_sorted gathers their values so that one list gives both how many packs fit and the highest value. Arithmetic with is(...) adds up weights and values, exactly, as integers."
+  ],
+  "statements": [
+    { "@type": "Fact", "then": { "call": "capacity", "args": [15] } },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "items",
+        "args": [
+          {
+            "list": [
+              "atlas",
+              "battery",
+              "camera",
+              "drone",
+              "emergency_radio",
+              "field_laptop",
+              "medkit",
+              "sensor"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "@type": "Fact",
+      "comment": "item(Name, Weight, Value)",
+      "then": { "call": "item", "args": ["atlas", 2, 6] }
+    },
+    { "@type": "Fact", "then": { "call": "item", "args": ["battery", 4, 10] } },
+    { "@type": "Fact", "then": { "call": "item", "args": ["camera", 3, 8] } },
+    { "@type": "Fact", "then": { "call": "item", "args": ["drone", 6, 13] } },
+    { "@type": "Fact", "then": { "call": "item", "args": ["emergency_radio", 5, 11] } },
+    { "@type": "Fact", "then": { "call": "item", "args": ["field_laptop", 7, 16] } },
+    { "@type": "Fact", "then": { "call": "item", "args": ["medkit", 4, 9] } },
+    { "@type": "Fact", "then": { "call": "item", "args": ["sensor", 2, 7] } },
+    {
+      "@type": "Fact",
+      "comment": "subset(Items, Chosen): each item is taken or left out, so the solutions are all 2^8 = 256 subsets, each once.",
+      "then": { "call": "subset", "args": ["[]", "[]"] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [{ "call": "subset", "args": [{ "@id": "var:Rest" }, { "@id": "var:Chosen" }] }],
+      "then": {
+        "call": "subset",
+        "args": [
+          { "list": [{ "@id": "var:Item" }], "tail": { "@id": "var:Rest" } },
+          { "list": [{ "@id": "var:Item" }], "tail": { "@id": "var:Chosen" } }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [{ "call": "subset", "args": [{ "@id": "var:Rest" }, { "@id": "var:Chosen" }] }],
+      "then": {
+        "call": "subset",
+        "args": [
+          { "list": [{ "@id": "var:_0" }], "tail": { "@id": "var:Rest" } },
+          { "@id": "var:Chosen" }
+        ]
+      }
+    },
+    { "@type": "Fact", "then": { "call": "totals", "args": ["[]", 0, 0] } },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        {
+          "call": "item",
+          "args": [{ "@id": "var:Item" }, { "@id": "var:OwnWeight" }, { "@id": "var:OwnValue" }]
+        },
+        {
+          "call": "totals",
+          "args": [{ "@id": "var:Rest" }, { "@id": "var:RestWeight" }, { "@id": "var:RestValue" }]
+        },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:Weight" },
+            { "call": "add", "args": [{ "@id": "var:OwnWeight" }, { "@id": "var:RestWeight" }] }
+          ]
+        },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:Value" },
+            { "call": "add", "args": [{ "@id": "var:OwnValue" }, { "@id": "var:RestValue" }] }
+          ]
+        }
+      ],
+      "then": {
+        "call": "totals",
+        "args": [
+          { "list": [{ "@id": "var:Item" }], "tail": { "@id": "var:Rest" } },
+          { "@id": "var:Weight" },
+          { "@id": "var:Value" }
+        ]
+      }
+    },
+    {
+      "@type": "Rule",
+      "comment": "A pack is feasible when its weight is within the capacity.",
+      "and": [
+        { "call": "items", "args": [{ "@id": "var:All" }] },
+        { "call": "subset", "args": [{ "@id": "var:All" }, { "@id": "var:Pack" }] },
+        {
+          "call": "totals",
+          "args": [{ "@id": "var:Pack" }, { "@id": "var:Weight" }, { "@id": "var:Value" }]
+        },
+        { "call": "capacity", "args": [{ "@id": "var:Capacity" }] },
+        { "call": "le", "args": [{ "@id": "var:Weight" }, { "@id": "var:Capacity" }] }
+      ],
+      "then": {
+        "call": "feasible_pack",
+        "args": [{ "@id": "var:Pack" }, { "@id": "var:Weight" }, { "@id": "var:Value" }]
+      }
+    },
+    { "@type": "Fact", "then": { "call": "count", "args": ["[]", 0] } },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "count", "args": [{ "@id": "var:Rest" }, { "@id": "var:Before" }] },
+        {
+          "call": "is",
+          "args": [{ "@id": "var:N" }, { "call": "add", "args": [{ "@id": "var:Before" }, 1] }]
+        }
+      ],
+      "then": {
+        "call": "count",
+        "args": [
+          { "list": [{ "@id": "var:_0" }], "tail": { "@id": "var:Rest" } },
+          { "@id": "var:N" }
+        ]
+      }
+    },
+    { "@type": "Fact", "then": { "call": "maximum", "args": ["[]", 0] } },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "maximum", "args": [{ "@id": "var:Rest" }, { "@id": "var:Before" }] },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:Max" },
+            { "call": "max", "args": [{ "@id": "var:X" }, { "@id": "var:Before" }] }
+          ]
+        }
+      ],
+      "then": {
+        "call": "maximum",
+        "args": [
+          { "list": [{ "@id": "var:X" }], "tail": { "@id": "var:Rest" } },
+          { "@id": "var:Max" }
+        ]
+      }
+    },
+    {
+      "@type": "Rule",
+      "comment": "The values of all feasible packs, collected once all of them are known: their number is the count of feasible packs, and their maximum the best value. The empty pack is feasible, so the list is never empty.",
+      "and": [
+        {
+          "call": "findall_sorted",
+          "args": [
+            { "@id": "var:Value" },
+            {
+              "call": "feasible_pack",
+              "args": [{ "@id": "var:_0" }, { "@id": "var:_1" }, { "@id": "var:Value" }]
+            },
+            { "@id": "var:Values" }
+          ]
+        },
+        { "call": "count", "args": [{ "@id": "var:Values" }, { "@id": "var:Count" }] },
+        { "call": "maximum", "args": [{ "@id": "var:Values" }, { "@id": "var:Best" }] }
+      ],
+      "then": { "call": "summary", "args": [{ "@id": "var:Count" }, { "@id": "var:Best" }] }
+    },
+    {
+      "@type": "Rule",
+      "and": [
+        { "call": "summary", "args": [{ "@id": "var:_0" }, { "@id": "var:Best" }] },
+        {
+          "call": "feasible_pack",
+          "args": [{ "@id": "var:Pack" }, { "@id": "var:Weight" }, { "@id": "var:Best" }]
+        }
+      ],
+      "then": {
+        "call": "best_pack",
+        "args": [{ "@id": "var:Pack" }, { "@id": "var:Weight" }, { "@id": "var:Best" }]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        {
+          "call": "best_pack",
+          "args": [{ "@id": "var:Pack" }, { "@id": "var:_0" }, { "@id": "var:_1" }]
+        }
+      ],
+      "then": { "call": "knapsack_answer", "args": ["best_pack", { "@id": "var:Pack" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        {
+          "call": "best_pack",
+          "args": [{ "@id": "var:_0" }, { "@id": "var:Weight" }, { "@id": "var:_1" }]
+        }
+      ],
+      "then": { "call": "knapsack_answer", "args": ["total_weight", { "@id": "var:Weight" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        {
+          "call": "best_pack",
+          "args": [{ "@id": "var:_0" }, { "@id": "var:_1" }, { "@id": "var:Value" }]
+        }
+      ],
+      "then": { "call": "knapsack_answer", "args": ["total_value", { "@id": "var:Value" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [{ "call": "summary", "args": [{ "@id": "var:Count" }, { "@id": "var:_0" }] }],
+      "then": { "call": "knapsack_answer", "args": ["feasible_pack_count", { "@id": "var:Count" }] }
+    },
+    {
+      "@type": "Query",
+      "and": [
+        { "call": "knapsack_answer", "args": [{ "@id": "var:Kind" }, { "@id": "var:Answer" }] }
+      ],
+      "then": {
+        "call": "knapsack_answer",
+        "args": [{ "@id": "var:Kind" }, { "@id": "var:Answer" }]
+      }
+    }
+  ]
+}

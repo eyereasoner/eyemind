@@ -2,7 +2,7 @@
 
 *Exact interval arithmetic proves that the first three zeros of zeta have real part ½.*
 
-[zeta-zeros.js](https://github.com/eyereasoner/eyemind/blob/main/examples/zeta-zeros.js) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/zeta-zeros.js) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/zeta-zeros.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/zeta-zeros.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=zeta-zeros)
+[zeta-zeros.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/zeta-zeros.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/zeta-zeros.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/zeta-zeros.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/zeta-zeros.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=zeta-zeros)
 
 ---
 
@@ -37,20 +37,60 @@ intermediate value theorem, so ζ has a zero with real part exactly ½ there.
 meaning [L/2⁹⁶, H/2⁹⁶]. Every operation rounds outward, with `floordiv` for
 lower bounds and the ceiling for upper ones, so the true value always lies
 inside. A product takes the least and greatest of the four endpoint
-products:
+products. In the program, a JSON-LD document of `statements`, this is a
+`BackwardRule`: its `then` holds whenever all the goals of its `and` hold,
+and each `is` goal sets a variable, such as `{ "@id": "var:P1" }`, to the
+value of a calculation written as nested `call`s:
 
-```js
-implied_by(
-  i_mul(iv(A, B), iv(C, D), iv(L, H)),
-  [
-    scale(S),
-    is(P1, mul(A, C)),
-    ...
-    is(L, floordiv(min(P1, P2, P3, P4), S)),
-    is(H, neg(floordiv(neg(max(P1, P2, P3, P4)), S))),
+```json
+{
+  "@type": "BackwardRule",
+  "and": [
+    { "call": "scale", "args": [{ "@id": "var:S" }] },
+    {
+      "call": "is",
+      "args": [
+        { "@id": "var:P1" },
+        { "call": "mul", "args": [{ "@id": "var:A" }, { "@id": "var:C" }] }
+      ]
+    },
+    …
+    {
+      "call": "is",
+      "args": [
+        { "@id": "var:L" },
+        {
+          "call": "floordiv",
+          "args": [
+            {
+              "call": "min",
+              "args": [
+                { "@id": "var:P1" },
+                { "@id": "var:P2" },
+                { "@id": "var:P3" },
+                { "@id": "var:P4" }
+              ]
+            },
+            { "@id": "var:S" }
+          ]
+        }
+      ]
+    },
+    …
   ],
-)
+  "then": {
+    "call": "i_mul",
+    "args": [
+      { "call": "iv", "args": [{ "@id": "var:A" }, { "@id": "var:B" }] },
+      { "call": "iv", "args": [{ "@id": "var:C" }, { "@id": "var:D" }] },
+      { "call": "iv", "args": [{ "@id": "var:L" }, { "@id": "var:H" }] }
+    ]
+  }
+},
 ```
+
+The `…` leave out the three other endpoint products and the upper bound
+`H`, which rounds the greatest product up.
 
 **Functions with proven bounds.** Each series stops where its rest is below
 one unit of the scale, and the enclosure is widened by that unit:
@@ -75,6 +115,10 @@ The heights are exact fractions: 14 and 57/4, 209/10 and 211/10, 249/10 and
 ---
 
 ## What eyemind concludes
+
+eyemind writes its conclusions as JSON-LD: one `ls:Answer` for each answer,
+whose `ls:term` is the answer written as a term. The signs and the
+brackets:
 
 ```js
 z_sign('h14', 'negative')
@@ -122,9 +166,10 @@ a height, to show none lies off the line, and that is beyond this example.
 ## Try it
 
 ```sh
-node bin/eyemind.js examples/zeta-zeros.js
-node bin/eyemind.js --check-proof examples/proof/zeta-zeros.js examples/zeta-zeros.js
+node bin/eyemind.js examples/zeta-zeros.jsonld
+node bin/eyemind.js --check-proof examples/proof/zeta-zeros.js examples/zeta-zeros.jsonld
 ```
 
-Move the second height of the first bracket to `141/10`: Z(14.1) is
+Move the second height of the first bracket to 141/10, by changing the
+`args` of the `height` fact for `"h14_25"` to `["h14_25", 141, 10]`: Z(14.1) is
 negative, like Z(14), so the first zero is no longer certified between them.

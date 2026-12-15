@@ -1,0 +1,64 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Program",
+  "comment": [
+    "Finding cousins in a labelled family tree. Adam has two children, Bob and Carol; their children carry a branch label, 'b' for Bob's line and 'c' for Carol's. In this model two people are cousins when they are in the same generation and belong to different branches. This is a classification for the given tree, not a general calculation of cousin degree.",
+    "Forward rules pass generation numbers and branch labels down the tree, and a third rule compares them, with not_unify to require different branches. The program concludes that Dave and Eve are cousins of Frank and Grace, and that Heidi and Ivan are cousins of Judy, each pair in both directions."
+  ],
+  "statements": [
+    {
+      "@type": "Fact",
+      "comment": "parent(Parent, Child)",
+      "then": { "call": "parent", "args": ["adam", "bob"] }
+    },
+    { "@type": "Fact", "then": { "call": "parent", "args": ["adam", "carol"] } },
+    { "@type": "Fact", "then": { "call": "parent", "args": ["bob", "dave"] } },
+    { "@type": "Fact", "then": { "call": "parent", "args": ["bob", "eve"] } },
+    { "@type": "Fact", "then": { "call": "parent", "args": ["carol", "frank"] } },
+    { "@type": "Fact", "then": { "call": "parent", "args": ["carol", "grace"] } },
+    { "@type": "Fact", "then": { "call": "parent", "args": ["dave", "heidi"] } },
+    { "@type": "Fact", "then": { "call": "parent", "args": ["eve", "ivan"] } },
+    { "@type": "Fact", "then": { "call": "parent", "args": ["frank", "judy"] } },
+    {
+      "@type": "Fact",
+      "comment": "Adam is generation 0; the branch labels start with the grandchildren.",
+      "then": { "call": "generation", "args": ["adam", 0] }
+    },
+    { "@type": "Fact", "then": { "call": "branch", "args": ["dave", "b"] } },
+    { "@type": "Fact", "then": { "call": "branch", "args": ["eve", "b"] } },
+    { "@type": "Fact", "then": { "call": "branch", "args": ["frank", "c"] } },
+    { "@type": "Fact", "then": { "call": "branch", "args": ["grace", "c"] } },
+    {
+      "@type": "Rule",
+      "comment": "A child is one generation below its parent and inherits its branch.",
+      "and": [
+        { "call": "parent", "args": [{ "@id": "var:Parent" }, { "@id": "var:Child" }] },
+        { "call": "generation", "args": [{ "@id": "var:Parent" }, { "@id": "var:N" }] },
+        {
+          "call": "is",
+          "args": [{ "@id": "var:Next" }, { "call": "add", "args": [{ "@id": "var:N" }, 1] }]
+        }
+      ],
+      "then": { "call": "generation", "args": [{ "@id": "var:Child" }, { "@id": "var:Next" }] }
+    },
+    {
+      "@type": "Rule",
+      "and": [
+        { "call": "parent", "args": [{ "@id": "var:Parent" }, { "@id": "var:Child" }] },
+        { "call": "branch", "args": [{ "@id": "var:Parent" }, { "@id": "var:Branch" }] }
+      ],
+      "then": { "call": "branch", "args": [{ "@id": "var:Child" }, { "@id": "var:Branch" }] }
+    },
+    {
+      "@type": "Rule",
+      "and": [
+        { "call": "generation", "args": [{ "@id": "var:X" }, { "@id": "var:N" }] },
+        { "call": "generation", "args": [{ "@id": "var:Y" }, { "@id": "var:N" }] },
+        { "call": "branch", "args": [{ "@id": "var:X" }, { "@id": "var:A" }] },
+        { "call": "branch", "args": [{ "@id": "var:Y" }, { "@id": "var:B" }] },
+        { "call": "not_unify", "args": [{ "@id": "var:A" }, { "@id": "var:B" }] }
+      ],
+      "then": { "call": "cousin", "args": [{ "@id": "var:X" }, { "@id": "var:Y" }] }
+    }
+  ]
+}

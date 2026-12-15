@@ -2,7 +2,7 @@
 
 *Exact statistics first; approximate ratios at the end.*
 
-[program](https://github.com/eyereasoner/eyemind/blob/main/examples/least-squares-regression.js) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/least-squares-regression.js) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/least-squares-regression.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/least-squares-regression.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=least-squares-regression)
+[program](https://github.com/eyereasoner/eyemind/blob/main/examples/least-squares-regression.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/least-squares-regression.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/least-squares-regression.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/least-squares-regression.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=least-squares-regression)
 
 ---
 
@@ -37,60 +37,218 @@ them, the same criterion used here to fit a line.
 
 ## What we tell eyemind
 
-Five datasets, facts 1 to 5:
+A program is a JSON-LD document: a list of `statements`, each with a
+`@type` that says what kind of statement it is. Five datasets come first,
+facts 1 to 5:
 
-```js
-fact(dataset('demo', [point(1, 2), point(2, 3), point(3, 5), point(4, 4)]))
-fact(dataset('declining', [point(0, 3), point(1, 1), point(2, -1)]))
-fact(dataset('vertical', [point(1, 2), point(1, 3)]))
-fact(dataset('constant', [point(0, 2), point(1, 2)]))
-fact(dataset('single', [point(1, 2)]))
+```json
+{
+  "@type": "Fact",
+  "then": {
+    "call": "dataset",
+    "args": [
+      "demo",
+      {
+        "list": [
+          { "call": "point", "args": [1, 2] },
+          { "call": "point", "args": [2, 3] },
+          { "call": "point", "args": [3, 5] },
+          { "call": "point", "args": [4, 4] }
+        ]
+      }
+    ]
+  }
+},
+…
+{
+  "@type": "Fact",
+  "then": {
+    "call": "dataset",
+    "args": ["single", { "list": [{ "call": "point", "args": [1, 2] }] }]
+  }
+},
 ```
 
-Then the method, as clauses 6 to 12 (shortened here):
+A `Fact` states its `then` as true. A `call` names a term and its `args`
+are its parts, so `point` with `[1, 2]` is the point (1, 2), and a `list`
+holds the points in order. The other datasets are `declining`, (0, 3),
+(1, 1) and (2, −1); `vertical`, (1, 2) and (1, 3); and `constant`, (0, 2)
+and (1, 2).
 
-```js
-fact(stats([], 0, 0, 0, 0, 0, 0))
-implied_by(stats([point(X, Y), ...Rest], N, SX, SY, SXX, SXY, SYY), [
-  stats(Rest, N0, X0, Y0, XX0, XY0, YY0),
-  is(N, add(N0, 1)), is(SX, add(X0, X)), // … and the other four sums
-])
-implies([dataset(Name, Points), stats(Points, N, SX, SY, SXX, SXY, SYY), …],
-  moments(Name, N, SX, SY, DX, DY, Cross))
-implies([moments(Name, N, SX, SY, DX, DY, Cross), ge(N, 2), gt(DX, 0), gt(DY, 0), …],
-  fit(Name, Slope, Intercept, R2))
-implies([moments(Name, N, _, _, _, _, _), lt(N, 2)], rejected(Name, 'too_few_points'))
-implies([moments(Name, N, _, _, DX, _, _), ge(N, 2), le(DX, 0)], rejected(Name, 'no_x_variation'))
-implies([moments(Name, N, _, _, _, DY, _), ge(N, 2), le(DY, 0)], rejected(Name, 'no_y_variation'))
+Then the method, as clauses 6 to 12, shortened here with `…`:
+
+```json
+{
+  "@type": "Fact",
+  "comment": "stats(Points, N, SX, SY, SXX, SXY, SYY): the number of points and the sums of X, Y, X*X, X*Y and Y*Y over them.",
+  "then": { "call": "stats", "args": ["[]", 0, 0, 0, 0, 0, 0] }
+},
+{
+  "@type": "BackwardRule",
+  "and": [
+    {
+      "call": "stats",
+      "args": [
+        { "@id": "var:Rest" },
+        { "@id": "var:N0" },
+        { "@id": "var:X0" },
+        { "@id": "var:Y0" },
+        { "@id": "var:XX0" },
+        { "@id": "var:XY0" },
+        { "@id": "var:YY0" }
+      ]
+    },
+    {
+      "call": "is",
+      "args": [{ "@id": "var:N" }, { "call": "add", "args": [{ "@id": "var:N0" }, 1] }]
+    },
+    …
+  ],
+  "then": {
+    "call": "stats",
+    "args": [
+      {
+        "list": [{ "call": "point", "args": [{ "@id": "var:X" }, { "@id": "var:Y" }] }],
+        "tail": { "@id": "var:Rest" }
+      },
+      { "@id": "var:N" },
+      { "@id": "var:SX" },
+      { "@id": "var:SY" },
+      { "@id": "var:SXX" },
+      { "@id": "var:SXY" },
+      { "@id": "var:SYY" }
+    ]
+  }
+},
+{
+  "@type": "Rule",
+  "comment": "DX and DY measure the spread of X and of Y, and Cross how X and Y vary together. Each is N times a sum of squared or multiplied deviations from the mean; scaling by N avoids dividing, so they stay integers.",
+  "and": [
+    { "call": "dataset", "args": [{ "@id": "var:Name" }, { "@id": "var:Points" }] },
+    {
+      "call": "stats",
+      "args": [
+        { "@id": "var:Points" },
+        { "@id": "var:N" },
+        { "@id": "var:SX" },
+        { "@id": "var:SY" },
+        { "@id": "var:SXX" },
+        { "@id": "var:SXY" },
+        { "@id": "var:SYY" }
+      ]
+    },
+    …
+  ],
+  "then": {
+    "call": "moments",
+    "args": [
+      { "@id": "var:Name" },
+      { "@id": "var:N" },
+      { "@id": "var:SX" },
+      { "@id": "var:SY" },
+      { "@id": "var:DX" },
+      { "@id": "var:DY" },
+      { "@id": "var:Cross" }
+    ]
+  }
+},
+{
+  "@type": "Rule",
+  "comment": "A fit needs at least two points and some spread in both X and Y.",
+  "and": [
+    {
+      "call": "moments",
+      "args": [
+        { "@id": "var:Name" },
+        { "@id": "var:N" },
+        { "@id": "var:SX" },
+        { "@id": "var:SY" },
+        { "@id": "var:DX" },
+        { "@id": "var:DY" },
+        { "@id": "var:Cross" }
+      ]
+    },
+    { "call": "ge", "args": [{ "@id": "var:N" }, 2] },
+    { "call": "gt", "args": [{ "@id": "var:DX" }, 0] },
+    { "call": "gt", "args": [{ "@id": "var:DY" }, 0] },
+    {
+      "call": "is",
+      "args": [
+        { "@id": "var:Slope" },
+        { "call": "div", "args": [{ "@id": "var:Cross" }, { "@id": "var:DX" }] }
+      ]
+    },
+    …
+  ],
+  "then": {
+    "call": "fit",
+    "args": [
+      { "@id": "var:Name" },
+      { "@id": "var:Slope" },
+      { "@id": "var:Intercept" },
+      { "@id": "var:R2" }
+    ]
+  }
+},
+{
+  "@type": "Rule",
+  "comment": "Each dataset that cannot be fitted gets the reason why.",
+  "and": [
+    {
+      "call": "moments",
+      "args": [
+        { "@id": "var:Name" },
+        { "@id": "var:N" },
+        { "@id": "var:_0" },
+        { "@id": "var:_1" },
+        { "@id": "var:_2" },
+        { "@id": "var:_3" },
+        { "@id": "var:_4" }
+      ]
+    },
+    { "call": "lt", "args": [{ "@id": "var:N" }, 2] }
+  ],
+  "then": { "call": "rejected", "args": [{ "@id": "var:Name" }, "too_few_points"] }
+},
+…
 ```
 
-Capitalized names are **variables**, blanks to be filled; a lone `_` is a
-blank nobody cares about. `[point(X, Y), ...Rest]` is a list whose first
-item is `point(X, Y)` and whose remaining items form `Rest`.
+Terms such as `{ "@id": "var:N" }` are **variables**, blanks to be filled,
+the same value wherever a statement repeats them; `var:_0`, `var:_1`, … are
+blanks nobody cares about. A `list` with a `tail` is a list whose first
+item is the one listed and whose remaining items form the tail, so the
+`then` of clause 7 matches a list starting with `point(X, Y)` followed by
+`Rest`. `"[]"` is the empty list.
 
 - `stats` (fact 6 and backward rule 7) walks along the list of points and
   adds up six numbers: the count N and the sums of X, Y, X×X, X×Y and Y×Y.
-  `implied_by(conclusion, conditions)` is a **backward rule**: to get the
-  sums for a list, get them for the rest, then add the first point.
-  `is(N, add(N0, 1))` is eyemind's arithmetic.
-- Rule 8, a **forward rule** `implies(premise, conclusion)`, turns the sums
-  into three spreads: DX for X, DY for Y, and Cross for how X and Y move
-  together. Each is N times the sum of squared or multiplied distances from
-  the average, so it stays a whole number.
+  A `BackwardRule` holds its `then` when all the goals of its `and` hold:
+  to get the sums for a list, get them for the rest, then add the first
+  point. An `is` goal is eyemind's arithmetic: it sets its first argument to
+  the value of its second, here `add(N0, 1)`.
+- Rule 8, a **forward rule** (a `Rule`, which adds its `then` whenever its
+  `and` holds), turns the sums into three spreads: DX for X, DY for Y, and
+  Cross for how X and Y move together. Each is N times the sum of squared or
+  multiplied distances from the average, so it stays a whole number.
 - Rule 9 fits a line when there are at least two points (`ge`, "at least")
   and both spreads are above 0 (`gt`): slope = Cross ÷ DX, and
   R² = Cross² ÷ (DX × DY).
-- Rules 10 to 12 give a reason for each dataset that cannot be fitted.
+- Rules 10 to 12 give a reason for each dataset that cannot be fitted: too
+  few points (`lt`, "less than"), or no spread in X or in Y (`le`, "at
+  most").
 
-All the sums are exact whole numbers. Only the final divisions, `div`, give
-decimal numbers (*floats*), such as `0.8`.
+Two `Query` statements ask for every `fit(Name, Slope, Intercept, R2)` and
+every `rejected(Name, Reason)`. All the sums are exact whole numbers. Only
+the final divisions, `div`, give decimal numbers (*floats*), such as `0.8`.
 
 ---
 
 ## What eyemind concludes
 
+eyemind writes its conclusions as JSON-LD: one `ls:Answer` for each answer,
+whose `ls:term` is the answer written as a term. The fits come first:
+
 ```js
-// Answers: each instance of a query() that holds.
 fit('demo', 0.8, 1.5, 0.64)
 fit('declining', -2.0, 3.0, 1.0)
 ```
@@ -175,8 +333,8 @@ It has three parts:
   `step(what, by which clause, with which values, using what)`. Clauses are
   numbered by their place in the program: the five datasets are clauses 1
   to 5, the empty sums clause 6, the `stats` rule clause 7, the spreads rule
-  8, the fit rule 9 and the three rejection rules 10 to 12. The `_` blanks
-  are shown as `_0`, `_1`, ... so a step can name them.
+  8, the fit rule 9 and the three rejection rules 10 to 12. The blanks
+  `_0`, `_1`, … keep their names in the steps.
 - **The certificate**: *listings*, `derived(...)`, of every `fit`,
   `moments` and `rejected` fact the forward rules derived, and *call
   tables*, `called(...)`, of every answer of each call: the two questions
@@ -249,15 +407,16 @@ straight line is a suitable explanation or predictor for the data.
 ## Try it
 
 ```sh
-eyemind examples/least-squares-regression.js
-eyemind --proof examples/least-squares-regression.js
-eyemind -c examples/least-squares-regression.js
-eyemind --check-proof examples/proof/least-squares-regression.js examples/least-squares-regression.js
+eyemind examples/least-squares-regression.jsonld
+eyemind --proof examples/least-squares-regression.jsonld
+eyemind -c examples/least-squares-regression.jsonld
+eyemind --check-proof examples/proof/least-squares-regression.js examples/least-squares-regression.jsonld
 ```
 
-Change the demo's last point from (4, 4) to (4, 6): the fit becomes
-`fit('demo', 1.4, 0.5, 0.98)`, a steeper line that explains almost all the
-variation. Or give the `'single'` dataset a second point, (3, 6): its
+Change the `args` of the demo's last point from (4, 4) to (4, 6), that is
+from `[4, 4]` to `[4, 6]`: the fit becomes `fit('demo', 1.4, 0.5, 0.98)`, a
+steeper line that explains almost all the variation. Or give the `single`
+dataset's `list` a second point, `{ "call": "point", "args": [3, 6] }`: its
 rejection disappears, and eyemind fits `fit('single', 2.0, 0.0, 1.0)`, the
 line Y = 2X through both points.
 

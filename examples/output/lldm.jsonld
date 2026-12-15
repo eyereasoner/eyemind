@@ -1,0 +1,68 @@
+[
+  {
+    "@id": "_:answer1",
+    "@type": [
+      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
+    ],
+    "https://eyereasoner.github.io/eyemind/logic-script#term": [
+      {
+        "@value": "type('meas47', 'lld_alarm')"
+      }
+    ]
+  },
+  {
+    "@id": "_:answer2",
+    "@type": [
+      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
+    ],
+    "https://eyereasoner.github.io/eyemind/logic-script#term": [
+      {
+        "@value": "lld_left_length_cm('meas47', 21.548900464617255)"
+      }
+    ]
+  },
+  {
+    "@id": "_:answer3",
+    "@type": [
+      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
+    ],
+    "https://eyereasoner.github.io/eyemind/logic-script#term": [
+      {
+        "@value": "lld_right_length_cm('meas47', 23.45713444515475)"
+      }
+    ]
+  },
+  {
+    "@id": "_:answer4",
+    "@type": [
+      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
+    ],
+    "https://eyereasoner.github.io/eyemind/logic-script#term": [
+      {
+        "@value": "lld_discrepancy_cm('meas47', -1.9082339805374957)"
+      }
+    ]
+  },
+  {
+    "@id": "_:answer5",
+    "@type": [
+      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
+    ],
+    "https://eyereasoner.github.io/eyemind/logic-script#term": [
+      {
+        "@value": "lld_threshold_cm('meas47', 1.25)"
+      }
+    ]
+  },
+  {
+    "@id": "_:answer6",
+    "@type": [
+      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
+    ],
+    "https://eyereasoner.github.io/eyemind/logic-script#term": [
+      {
+        "@value": "lld_reason('meas47', 'discrepancy below negative threshold')"
+      }
+    ]
+  }
+]

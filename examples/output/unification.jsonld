@@ -1,0 +1,57 @@
+[
+  {
+    "@id": "_:answer1",
+    "@type": [
+      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
+    ],
+    "https://eyereasoner.github.io/eyemind/logic-script#term": [
+      {
+        "@value": "append([], ['a', 'b'], ['a', 'b'])"
+      }
+    ]
+  },
+  {
+    "@id": "_:answer2",
+    "@type": [
+      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
+    ],
+    "https://eyereasoner.github.io/eyemind/logic-script#term": [
+      {
+        "@value": "append(['a'], ['b'], ['a', 'b'])"
+      }
+    ]
+  },
+  {
+    "@id": "_:answer3",
+    "@type": [
+      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
+    ],
+    "https://eyereasoner.github.io/eyemind/logic-script#term": [
+      {
+        "@value": "append(['a', 'b'], [], ['a', 'b'])"
+      }
+    ]
+  },
+  {
+    "@id": "_:answer4",
+    "@type": [
+      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
+    ],
+    "https://eyereasoner.github.io/eyemind/logic-script#term": [
+      {
+        "@value": "matching_pair(pair('same', 'same'))"
+      }
+    ]
+  },
+  {
+    "@id": "_:answer5",
+    "@type": [
+      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
+    ],
+    "https://eyereasoner.github.io/eyemind/logic-script#term": [
+      {
+        "@value": "head_tail(['a', 'b', 'c'], 'a', ['b', 'c'])"
+      }
+    ]
+  }
+]

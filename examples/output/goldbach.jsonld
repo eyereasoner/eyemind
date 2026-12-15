@@ -1,0 +1,266 @@
+[
+  {
+    "@id": "_:answer1",
+    "@type": [
+      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
+    ],
+    "https://eyereasoner.github.io/eyemind/logic-script#term": [
+      {
+        "@value": "goldbach(4, [2, 2])"
+      }
+    ]
+  },
+  {
+    "@id": "_:answer10",
+    "@type": [
+      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
+    ],
+    "https://eyereasoner.github.io/eyemind/logic-script#term": [
+      {
+        "@value": "goldbach(2048, [19, 2029])"
+      }
+    ]
+  },
+  {
+    "@id": "_:answer11",
+    "@type": [
+      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
+    ],
+    "https://eyereasoner.github.io/eyemind/logic-script#term": [
+      {
+        "@value": "goldbach(4096, [3, 4093])"
+      }
+    ]
+  },
+  {
+    "@id": "_:answer12",
+    "@type": [
+      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
+    ],
+    "https://eyereasoner.github.io/eyemind/logic-script#term": [
+      {
+        "@value": "goldbach(8192, [13, 8179])"
+      }
+    ]
+  },
+  {
+    "@id": "_:answer13",
+    "@type": [
+      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
+    ],
+    "https://eyereasoner.github.io/eyemind/logic-script#term": [
+      {
+        "@value": "goldbach(16384, [3, 16381])"
+      }
+    ]
+  },
+  {
+    "@id": "_:answer14",
+    "@type": [
+      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
+    ],
+    "https://eyereasoner.github.io/eyemind/logic-script#term": [
+      {
+        "@value": "goldbach(32768, [19, 32749])"
+      }
+    ]
+  },
+  {
+    "@id": "_:answer15",
+    "@type": [
+      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
+    ],
+    "https://eyereasoner.github.io/eyemind/logic-script#term": [
+      {
+        "@value": "goldbach(65536, [17, 65519])"
+      }
+    ]
+  },
+  {
+    "@id": "_:answer16",
+    "@type": [
+      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
+    ],
+    "https://eyereasoner.github.io/eyemind/logic-script#term": [
+      {
+        "@value": "goldbach(131072, [13, 131059])"
+      }
+    ]
+  },
+  {
+    "@id": "_:answer17",
+    "@type": [
+      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
+    ],
+    "https://eyereasoner.github.io/eyemind/logic-script#term": [
+      {
+        "@value": "goldbach(262144, [5, 262139])"
+      }
+    ]
+  },
+  {
+    "@id": "_:answer18",
+    "@type": [
+      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
+    ],
+    "https://eyereasoner.github.io/eyemind/logic-script#term": [
+      {
+        "@value": "goldbach(524288, [19, 524269])"
+      }
+    ]
+  },
+  {
+    "@id": "_:answer19",
+    "@type": [
+      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
+    ],
+    "https://eyereasoner.github.io/eyemind/logic-script#term": [
+      {
+        "@value": "goldbach(1048576, [3, 1048573])"
+      }
+    ]
+  },
+  {
+    "@id": "_:answer2",
+    "@type": [
+      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
+    ],
+    "https://eyereasoner.github.io/eyemind/logic-script#term": [
+      {
+        "@value": "goldbach(8, [3, 5])"
+      }
+    ]
+  },
+  {
+    "@id": "_:answer20",
+    "@type": [
+      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
+    ],
+    "https://eyereasoner.github.io/eyemind/logic-script#term": [
+      {
+        "@value": "goldbach(2097152, [19, 2097133])"
+      }
+    ]
+  },
+  {
+    "@id": "_:answer21",
+    "@type": [
+      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
+    ],
+    "https://eyereasoner.github.io/eyemind/logic-script#term": [
+      {
+        "@value": "goldbach(4194304, [3, 4194301])"
+      }
+    ]
+  },
+  {
+    "@id": "_:answer22",
+    "@type": [
+      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
+    ],
+    "https://eyereasoner.github.io/eyemind/logic-script#term": [
+      {
+        "@value": "goldbach(8388608, [37, 8388571])"
+      }
+    ]
+  },
+  {
+    "@id": "_:answer23",
+    "@type": [
+      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
+    ],
+    "https://eyereasoner.github.io/eyemind/logic-script#term": [
+      {
+        "@value": "goldbach(16777216, [3, 16777213])"
+      }
+    ]
+  },
+  {
+    "@id": "_:answer24",
+    "@type": [
+      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
+    ],
+    "https://eyereasoner.github.io/eyemind/logic-script#term": [
+      {
+        "@value": "goldbach(33554432, [61, 33554371])"
+      }
+    ]
+  },
+  {
+    "@id": "_:answer3",
+    "@type": [
+      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
+    ],
+    "https://eyereasoner.github.io/eyemind/logic-script#term": [
+      {
+        "@value": "goldbach(16, [3, 13])"
+      }
+    ]
+  },
+  {
+    "@id": "_:answer4",
+    "@type": [
+      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
+    ],
+    "https://eyereasoner.github.io/eyemind/logic-script#term": [
+      {
+        "@value": "goldbach(32, [3, 29])"
+      }
+    ]
+  },
+  {
+    "@id": "_:answer5",
+    "@type": [
+      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
+    ],
+    "https://eyereasoner.github.io/eyemind/logic-script#term": [
+      {
+        "@value": "goldbach(64, [3, 61])"
+      }
+    ]
+  },
+  {
+    "@id": "_:answer6",
+    "@type": [
+      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
+    ],
+    "https://eyereasoner.github.io/eyemind/logic-script#term": [
+      {
+        "@value": "goldbach(128, [19, 109])"
+      }
+    ]
+  },
+  {
+    "@id": "_:answer7",
+    "@type": [
+      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
+    ],
+    "https://eyereasoner.github.io/eyemind/logic-script#term": [
+      {
+        "@value": "goldbach(256, [5, 251])"
+      }
+    ]
+  },
+  {
+    "@id": "_:answer8",
+    "@type": [
+      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
+    ],
+    "https://eyereasoner.github.io/eyemind/logic-script#term": [
+      {
+        "@value": "goldbach(512, [3, 509])"
+      }
+    ]
+  },
+  {
+    "@id": "_:answer9",
+    "@type": [
+      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
+    ],
+    "https://eyereasoner.github.io/eyemind/logic-script#term": [
+      {
+        "@value": "goldbach(1024, [3, 1021])"
+      }
+    ]
+  }
+]

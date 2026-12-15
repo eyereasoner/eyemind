@@ -2,7 +2,7 @@
 
 *Multiplying huge numbers with nothing but halving, doubling and adding — the way ancient scribes did.*
 
-[peasant.js](https://github.com/eyereasoner/eyemind/blob/main/examples/peasant.js) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/peasant.js) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/peasant.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/peasant.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=peasant)
+[peasant.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/peasant.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/peasant.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/peasant.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/peasant.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=peasant)
 
 ---
 
@@ -49,78 +49,126 @@ which of the doubled multiples to add.
 
 ## What we tell eyemind
 
-```js
-// prod([X, Y], Z) means X * Y = Z. Halve X and double Y; when X is odd, the
-// row's Y is added to the product of the halved row.
-fact(prod([0, _], 0))
-implied_by(
-  prod([X, Y], Z),
-  [ne(X, 0), eq(0, mod(X, 2)), is(S, floordiv(X, 2)), is(T, add(Y, Y)), prod([S, T], Z)],
-)
-implied_by(
-  prod([X, Y], Z),
-  [
-    ne(X, 0),
-    eq(1, mod(X, 2)),
-    is(S, floordiv(X, 2)),
-    is(T, add(Y, Y)),
-    prod([S, T], R),
-    is(Z, add(R, Y)),
-  ],
-)
+A program is a JSON-LD document: a list of `statements`, each with a
+`@type` that says what kind of statement it is. The first three define
+multiplication:
 
-// pow([X, Y], Z) means X^Y = Z. Square X and halve Y; when Y is odd, the
-// result of the halved row is multiplied by X once more.
-fact(pow([_, 0], 1))
-implied_by(
-  pow([X, Y], Z),
-  [ne(Y, 0), eq(0, mod(Y, 2)), is(S, mul(X, X)), is(T, floordiv(Y, 2)), pow([S, T], Z)],
-)
-implied_by(
-  pow([X, Y], Z),
-  [
-    ne(Y, 0),
-    eq(1, mod(Y, 2)),
-    is(S, mul(X, X)),
-    is(T, floordiv(Y, 2)),
-    pow([S, T], R),
-    is(Z, mul(R, X)),
+```json
+{
+  "@type": "Fact",
+  "comment": "prod([X, Y], Z) means X * Y = Z. Halve X and double Y; when X is odd, the row's Y is added to the product of the halved row.",
+  "then": { "call": "prod", "args": [{ "list": [0, { "@id": "var:_0" }] }, 0] }
+},
+{
+  "@type": "BackwardRule",
+  "and": [
+    { "call": "ne", "args": [{ "@id": "var:X" }, 0] },
+    { "call": "eq", "args": [0, { "call": "mod", "args": [{ "@id": "var:X" }, 2] }] },
+    {
+      "call": "is",
+      "args": [{ "@id": "var:S" }, { "call": "floordiv", "args": [{ "@id": "var:X" }, 2] }]
+    },
+    {
+      "call": "is",
+      "args": [
+        { "@id": "var:T" },
+        { "call": "add", "args": [{ "@id": "var:Y" }, { "@id": "var:Y" }] }
+      ]
+    },
+    {
+      "call": "prod",
+      "args": [{ "list": [{ "@id": "var:S" }, { "@id": "var:T" }] }, { "@id": "var:Z" }]
+    }
   ],
-)
-
-query(prod([238, 13], _))
-// … nine more questions
+  "then": {
+    "call": "prod",
+    "args": [{ "list": [{ "@id": "var:X" }, { "@id": "var:Y" }] }, { "@id": "var:Z" }]
+  }
+},
+{
+  "@type": "BackwardRule",
+  "and": [
+    { "call": "ne", "args": [{ "@id": "var:X" }, 0] },
+    { "call": "eq", "args": [1, { "call": "mod", "args": [{ "@id": "var:X" }, 2] }] },
+    {
+      "call": "is",
+      "args": [{ "@id": "var:S" }, { "call": "floordiv", "args": [{ "@id": "var:X" }, 2] }]
+    },
+    {
+      "call": "is",
+      "args": [
+        { "@id": "var:T" },
+        { "call": "add", "args": [{ "@id": "var:Y" }, { "@id": "var:Y" }] }
+      ]
+    },
+    {
+      "call": "prod",
+      "args": [{ "list": [{ "@id": "var:S" }, { "@id": "var:T" }] }, { "@id": "var:R" }]
+    },
+    {
+      "call": "is",
+      "args": [
+        { "@id": "var:Z" },
+        { "call": "add", "args": [{ "@id": "var:R" }, { "@id": "var:Y" }] }
+      ]
+    }
+  ],
+  "then": {
+    "call": "prod",
+    "args": [{ "list": [{ "@id": "var:X" }, { "@id": "var:Y" }] }, { "@id": "var:Z" }]
+  }
+},
+…
 ```
 
-`fact(...)` states something true outright: *0 times anything is 0*, and
-*anything to the power 0 is 1*. The `_` means "any value, we don't care
-which".
+A `Fact` states its `then` as true outright: *0 times anything is 0*. A
+`call` names a relation and its `args` are its arguments; `{ "list": [0, …] }`
+is a list, here the pair of numbers to multiply. `{ "@id": "var:X" }` is a
+variable, a placeholder that gets a value as the statement is used;
+`var:_0`, which the statement uses only once, means "any value, we don't
+care which".
 
-`implied_by(conclusion, conditions)` is a **backward rule**: to establish the
-conclusion, eyemind establishes each condition in the list, in order.
-Capitalized names (`X`, `Y`, `Z`, `S`, `T`, `R`) are variables: placeholders
-that get a value as the rule is used. `[X, Y]` is a list of two numbers.
+A `BackwardRule` is used on demand: to establish its `then`, eyemind
+establishes each goal of its `and`, in order. Read the first `prod` rule as:
+*if X is not 0 and X is even, halve X, double Y, and the answer is the
+answer for that next row*. The second one is the odd row: the same, then add
+this row's Y.
 
-Read the first `prod` rule as: *if X is not 0 and X is even, halve X, double
-Y, and the answer is the answer for that next row*. The second one is the odd
-row: the same, then add this row's Y. The `pow` rules do the same with
-squaring and multiplying.
+Arithmetic is written as calls: `ne` is "not equal", `eq` "equal", `mod`
+the remainder after dividing by 2, `floordiv` whole-number halving, `add`
+and `mul` + and ×. A goal `is` sets its first argument, such as `var:S`, to
+the value of the calculation in its second.
 
-Arithmetic is written as words: `ne` is "not equal", `eq` "equal", `mod(X, 2)`
-the remainder after dividing by 2, `floordiv(X, 2)` whole-number halving,
-`add` and `mul` + and ×. `is(S, ...)` sets S to the value of a calculation.
+The next three statements, a fact and two backward rules, define `pow` in
+the same way, with squaring and multiplying: *anything to the power 0 is 1*,
+and each even or odd row squares X and halves Y. Ten queries follow, such as
 
-`query(...)` lists the questions; `_` marks the answer eyemind fills in.
-Numbers too large for an ordinary JavaScript number (beyond 2^53), such as
-`62713345408367238n`, are written in the program with an `n` suffix, so that
-JavaScript does not round them before eyemind sees them.
+```json
+…
+{
+  "@type": "Query",
+  "and": [{ "call": "prod", "args": [{ "list": [238, 13] }, { "@id": "var:_0" }] }],
+  "then": { "call": "prod", "args": [{ "list": [238, 13] }, { "@id": "var:_0" }] }
+},
+…
+```
+
+Each `Query` asks one question, and reports each answer as its `then` term,
+with `var:_0` filled in. Numbers beyond 2^53, too large for a JSON number to
+keep exactly, are written as `xsd:integer` values that keep every digit:
+
+```json
+{ "@value": "62713345408367238", "@type": "xsd:integer" },
+```
 
 ---
 
 ## What eyemind concludes
 
+eyemind writes its conclusions as JSON-LD: one `ls:Answer` for each answer,
+whose `ls:term` is the answer written as a term:
+
 ```js
-// Answers: each instance of a query() that holds.
 prod([5, 6], 30)
 prod([238, 13], 3094)
 prod([8367238, 27133], 227028268654)
@@ -176,7 +224,8 @@ It has two parts:
 - **The certificate**: *call tables*. A table `called(Call, Answers)` lists
   every answer of one call, in order, with the call as it stood when the
   search made it. The unknown product is a variable, renamed `I`, `J`, ...
-  in the order variables first occur, or `_7` where the program wrote `_`.
+  in the order variables first occur, or `_7` for the query's don't-care
+  variable `var:_0`.
 
 There are no steps: the program has only facts and backward rules, so no
 answer rests on a fact a forward rule derived, and the tables alone record
@@ -248,16 +297,17 @@ works for *every* pair of numbers: it confirms these ten calculations.
 ## Try it
 
 ```sh
-eyemind examples/peasant.js            # the answers
-eyemind --proof examples/peasant.js    # every row of every table
-eyemind -c examples/peasant.js
+eyemind examples/peasant.jsonld            # the answers
+eyemind --proof examples/peasant.jsonld    # every row of every table
+eyemind -c examples/peasant.jsonld
 ```
 
 Or open it in the [playground](https://eyereasoner.github.io/eyemind/playground/#example=peasant).
 
-- Add `query(pow([2, 100], _))` at the end and run again: a new line
+- Add a `Query` at the end that asks for `pow([2, 100], Z)`, with
+  `{ "list": [2, 100] }` in its `args`, and run again: a new answer
   appears, `pow([2, 100], 1267650600228229401496703205376)`.
-- Add `query(prod([13, 238], _))`: the answer is again 3094, but the table
+- Add one for `prod([13, 238], Z)`: the answer is again 3094, but the table
   is shorter, because 13 halves to 0 in four rows (13, 6, 3, 1) instead of
   eight.
 

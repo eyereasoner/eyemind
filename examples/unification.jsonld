@@ -1,0 +1,78 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Program",
+  "comment": "Matching by shape. Unification, the matching that makes two terms equal by binding their variables, answers three small questions here. Asked which two lists append to ['a', 'b'], append runs backwards and gives all three splits: [] and ['a', 'b'], ['a'] and ['b'], ['a', 'b'] and []. The pattern pair(X, X) uses one variable twice, so it only matches a pair of equal values, such as pair('same', 'same'). The open list [Head, ...Tail] splits ['a', 'b', 'c'] into its first item 'a' and the rest ['b', 'c'].",
+  "statements": [
+    {
+      "@type": "Fact",
+      "then": { "call": "append", "args": ["[]", { "@id": "var:Ys" }, { "@id": "var:Ys" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        {
+          "call": "append",
+          "args": [{ "@id": "var:Xs" }, { "@id": "var:Ys" }, { "@id": "var:Zs" }]
+        }
+      ],
+      "then": {
+        "call": "append",
+        "args": [
+          { "list": [{ "@id": "var:X" }], "tail": { "@id": "var:Xs" } },
+          { "@id": "var:Ys" },
+          { "list": [{ "@id": "var:X" }], "tail": { "@id": "var:Zs" } }
+        ]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "matching_pair",
+        "args": [{ "call": "pair", "args": [{ "@id": "var:X" }, { "@id": "var:X" }] }]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "head_tail",
+        "args": [
+          { "list": [{ "@id": "var:Head" }], "tail": { "@id": "var:Tail" } },
+          { "@id": "var:Head" },
+          { "@id": "var:Tail" }
+        ]
+      }
+    },
+    {
+      "@type": "Query",
+      "comment": "With the joined list fixed, append enumerates all possible prefix and suffix pairs.",
+      "and": [
+        {
+          "call": "append",
+          "args": [{ "@id": "var:Prefix" }, { "@id": "var:Suffix" }, { "list": ["a", "b"] }]
+        }
+      ],
+      "then": {
+        "call": "append",
+        "args": [{ "@id": "var:Prefix" }, { "@id": "var:Suffix" }, { "list": ["a", "b"] }]
+      }
+    },
+    {
+      "@type": "Query",
+      "and": [{ "call": "matching_pair", "args": [{ "call": "pair", "args": ["same", "same"] }] }],
+      "then": { "call": "matching_pair", "args": [{ "call": "pair", "args": ["same", "same"] }] }
+    },
+    {
+      "@type": "Query",
+      "and": [
+        {
+          "call": "head_tail",
+          "args": [{ "list": ["a", "b", "c"] }, { "@id": "var:Head" }, { "@id": "var:Tail" }]
+        }
+      ],
+      "then": {
+        "call": "head_tail",
+        "args": [{ "list": ["a", "b", "c"] }, { "@id": "var:Head" }, { "@id": "var:Tail" }]
+      }
+    }
+  ]
+}

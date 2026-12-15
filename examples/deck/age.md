@@ -2,7 +2,7 @@
 
 *Is someone over 80? A calendar question, answered with every day counted.*
 
-[age.js](https://github.com/eyereasoner/eyemind/blob/main/examples/age.js) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/age.js) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/age.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/age.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=age)
+[age.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/age.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/age.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/age.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/age.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=age)
 
 ---
 
@@ -32,31 +32,63 @@ numbers.
 
 ## What we tell eyemind
 
-Two facts: a birth date, and the date we ask about. Writing the date down
-(instead of reading the computer's clock) means the answer and its proof are
-the same tomorrow.
+A program is a JSON-LD document: a list of `statements`, each with a
+`@type` that says what kind of statement it is. It starts with two facts: a
+birth date, and the date we ask about. Writing the date down (instead of
+reading the computer's clock) means the answer and its proof are the same
+tomorrow.
 
-```js
-fact(birth_date('pat_h', date(1944, 8, 21)))
-fact(as_of(date(2026, 10, 1)))
-
-// Without an explicit date, the reference date as_of/1 is used.
-implied_by(age_above(Person, Duration), [as_of(Date), age_above(Person, Duration, Date)])
-
-query(age_above(Person, years(80)))
+```json
+{
+  "@type": "Fact",
+  "then": { "call": "birth_date", "args": ["pat_h", { "call": "date", "args": [1944, 8, 21] }] }
+},
+{
+  "@type": "Fact",
+  "then": { "call": "as_of", "args": [{ "call": "date", "args": [2026, 10, 1] }] }
+},
 ```
 
-A `fact(...)` is something we state as true; `date(1944, 8, 21)` is a date
-written as year, month, day. Capitalized names such as `Person` and `Date`
-are variables: placeholders for any value.
+A `Fact` states its `then` as true. A `call` names a relation and its
+`args` are its arguments, so the first fact reads *Pat's birth date is
+1944-08-21*, where the date is itself a term, `date` with three numbers.
+A plain string such as `"pat_h"` is a name.
 
-`implied_by(conclusion, premise)` is a backward rule, used on demand when a
-question needs it: *a person's age is above a duration if, on the `as_of`
-date, it is above that duration.* A premise in square brackets needs all of
-its parts.
+```json
+{
+  "@type": "BackwardRule",
+  "comment": "Without an explicit date, the reference date as_of/1 is used.",
+  "and": [
+    { "call": "as_of", "args": [{ "@id": "var:Date" }] },
+    {
+      "call": "age_above",
+      "args": [{ "@id": "var:Person" }, { "@id": "var:Duration" }, { "@id": "var:Date" }]
+    }
+  ],
+  "then": { "call": "age_above", "args": [{ "@id": "var:Person" }, { "@id": "var:Duration" }] }
+},
+```
 
-The last line is the question: *find every `Person` whose age is above 80
-years.*
+A `BackwardRule` is used on demand, when a question needs its `then`: *a
+person's age is above a duration if, on the `as_of` date, it is above that
+duration.* Its `and` lists the conditions, all of which must hold, in the
+order written. `{ "@id": "var:Person" }` is a variable: a placeholder that
+can stand for any value, the same value wherever the statement repeats it.
+
+The question comes last:
+
+```json
+{
+  "@type": "Query",
+  "and": [
+    { "call": "age_above", "args": [{ "@id": "var:Person" }, { "call": "years", "args": [80] }] }
+  ],
+  "then": { "call": "age_above", "args": [{ "@id": "var:Person" }, { "call": "years", "args": [80] }] }
+}
+```
+
+*Find every `Person` whose age is above 80 years*, and report each answer as
+the `then` term.
 
 ---
 
@@ -64,21 +96,32 @@ years.*
 
 The rule for "older than N years on a date", quoted from the program:
 
-```js
-implied_by(
-  age_above(Person, years(Years), Date),
-  [
-    is_int(Years),
-    ge(Years, 0),
-    birth_date(Person, Birth),
-    date_day(Birth, Born),
-    date_day(Date, Today),
-    ge(Today, Born),
-    anniversary(Birth, Years, Anniversary),
-    date_day(Anniversary, Threshold),
-    gt(Today, Threshold),
+```json
+{
+  "@type": "BackwardRule",
+  "and": [
+    { "call": "is_int", "args": [{ "@id": "var:Years" }] },
+    { "call": "ge", "args": [{ "@id": "var:Years" }, 0] },
+    { "call": "birth_date", "args": [{ "@id": "var:Person" }, { "@id": "var:Birth" }] },
+    { "call": "date_day", "args": [{ "@id": "var:Birth" }, { "@id": "var:Born" }] },
+    { "call": "date_day", "args": [{ "@id": "var:Date" }, { "@id": "var:Today" }] },
+    { "call": "ge", "args": [{ "@id": "var:Today" }, { "@id": "var:Born" }] },
+    {
+      "call": "anniversary",
+      "args": [{ "@id": "var:Birth" }, { "@id": "var:Years" }, { "@id": "var:Anniversary" }]
+    },
+    { "call": "date_day", "args": [{ "@id": "var:Anniversary" }, { "@id": "var:Threshold" }] },
+    { "call": "gt", "args": [{ "@id": "var:Today" }, { "@id": "var:Threshold" }] }
   ],
-)
+  "then": {
+    "call": "age_above",
+    "args": [
+      { "@id": "var:Person" },
+      { "call": "years", "args": [{ "@id": "var:Years" }] },
+      { "@id": "var:Date" }
+    ]
+  }
+}
 ```
 
 In words: the number of years must be a whole number, 0 or more; turn the
@@ -103,8 +146,8 @@ it.
 month's length (`month_days`), so a 29 February birthday falls on
 28 February in a common year. All arithmetic is exact whole-number
 arithmetic, written as terms such as `add`, `sub`, `mul`, `floordiv`
-(division rounded down), `mod` (remainder) and `min`, and worked out by
-`is(Result, calculation)`.
+(division rounded down), `mod` (remainder) and `min`, and worked out by an
+`is` call, whose first argument receives the result of its second.
 
 An invalid date, a reference date before the birth, an unknown person, or a
 negative or noninteger threshold gives no answer. The program takes reference
@@ -114,8 +157,11 @@ dates from the input, so the same proof checks on any day.
 
 ## What eyemind concludes
 
+eyemind writes its conclusions as JSON-LD: one `ls:Answer` for each answer,
+whose `ls:term` is the answer written as a term, `age_above` applied to
+`'pat_h'` and `years(80)`:
+
 ```js
-// Answers: each instance of a query() that holds.
 age_above('pat_h', years(80))
 ```
 
@@ -230,9 +276,9 @@ proof claimed a wrong answer, or left one out, the report would list each
 ## Try it
 
 ```sh
-eyemind examples/age.js
-eyemind --goal "age_above('pat_h', years(80), date(2024, 8, 22))" examples/age.js
-eyemind --goal "age_days('pat_h', date(2026, 10, 1), Days)" examples/age.js
+eyemind examples/age.jsonld
+eyemind --goal "age_above('pat_h', years(80), date(2024, 8, 22))" examples/age.jsonld
+eyemind --goal "age_days('pat_h', date(2026, 10, 1), Days)" examples/age.jsonld
 ```
 
 The second asks about 22 August 2024, the day after the 80th birthday: it
@@ -240,9 +286,10 @@ holds. The last one counts days and answers
 `age_days('pat_h', date(2026, 10, 1), 29991)`: 739890 − 709899.
 
 Or open it in the [playground](https://eyereasoner.github.io/eyemind/playground/#example=age).
-Change `as_of` to `date(2024, 8, 21)`, the 80th birthday itself: there is no
-answer, because on that day Pat is exactly 80, not *above* 80. Change it to
-`date(2024, 8, 22)`, one day later, and the answer comes back.
+Change the `args` of the `as_of` date to `[2024, 8, 21]`, the 80th birthday
+itself: there is no answer, because on that day Pat is exactly 80, not
+*above* 80. Change them to `[2024, 8, 22]`, one day later, and the answer
+comes back.
 
 ---
 

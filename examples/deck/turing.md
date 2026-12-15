@@ -2,7 +2,7 @@
 
 *The simplest model of a computer, adding one to a binary number, step by step.*
 
-[turing.js](https://github.com/eyereasoner/eyemind/blob/main/examples/turing.js) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/turing.js) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/turing.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/turing.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=turing)
+[turing.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/turing.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/turing.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/turing.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/turing.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=turing)
 
 ---
 
@@ -30,82 +30,176 @@ the model. The binary incrementer demonstrates a small instruction table.
 
 ## What we tell eyemind: the machine
 
-```js
-// t([State, Read, Write, Move], NextState). State 0 scans right over the
-// digits; state 1 adds one: a 1 becomes 0 and the carry moves left, a 0 or a
-// blank becomes 1 and the machine halts.
-fact(start('add1', 0))
-fact(t([0, 0, 0, 'r'], 0))
-fact(t([0, 1, 1, 'r'], 0))
-fact(t([0, '#', '#', 'l'], 1))
-fact(t([1, 0, 1, 's'], 'halt'))
-fact(t([1, 1, 0, 'l'], 1))
-fact(t([1, '#', 1, 's'], 'halt'))
+A program is a JSON-LD document: a list of `statements`, each with a
+`@type` that says what kind of statement it is. The machine is seven facts,
+and the questions are four queries; the first:
 
-query(compute([1, 0, 1, 0, 0, 1], _))
-// … three more questions
+```json
+{
+  "@type": "Fact",
+  "comment": "The machine: scan right to the end, then carry leftwards. t([State, Read, Write, Move], NextState). State 0 scans right over the digits; state 1 adds one: a 1 becomes 0 and the carry moves left, a 0 or a blank becomes 1 and the machine halts.",
+  "then": { "call": "start", "args": ["add1", 0] }
+},
+{ "@type": "Fact", "then": { "call": "t", "args": [{ "list": [0, 0, 0, "r"] }, 0] } },
+{ "@type": "Fact", "then": { "call": "t", "args": [{ "list": [0, 1, 1, "r"] }, 0] } },
+{ "@type": "Fact", "then": { "call": "t", "args": [{ "list": [0, "#", "#", "l"] }, 1] } },
+{ "@type": "Fact", "then": { "call": "t", "args": [{ "list": [1, 0, 1, "s"] }, "halt"] } },
+{ "@type": "Fact", "then": { "call": "t", "args": [{ "list": [1, 1, 0, "l"] }, 1] } },
+{ "@type": "Fact", "then": { "call": "t", "args": [{ "list": [1, "#", 1, "s"] }, "halt"] } },
+{
+  "@type": "Query",
+  "and": [{ "call": "compute", "args": [{ "list": [1, 0, 1, 0, 0, 1] }, { "@id": "var:_0" }] }],
+  "then": { "call": "compute", "args": [{ "list": [1, 0, 1, 0, 0, 1] }, { "@id": "var:_0" }] }
+},
 ```
 
-`fact(...)` states something true outright. Each `t` line is one instruction:
-*in state S, seeing symbol X, write Y, move (l)eft, (r)ight or (s)tay, and go
-to the next state.* `'#'` is a blank cell. `start('add1', 0)` says the machine
-called add1 starts in state 0.
+A `Fact` states its `then` as true. A `call` names a relation and its `args`
+are its arguments; `{ "list": [...] }` is a list. Each `t` fact is one
+instruction: *in state S, seeing symbol X, write Y, move (l)eft, (r)ight or
+(s)tay, and go to the next state.* `"#"` is a blank cell. The `start` fact
+says the machine called add1 starts in state 0.
 
 State 0 runs right to the end of the number. State 1 walks back, turning
 1s into 0s until it can turn a 0 (or a blank) into a 1: the carry, exactly as
 in adding one by hand.
 
-`query(compute([1, 0, 1, 0, 0, 1], _))` asks: run the machine on the tape
-1 0 1 0 0 1; what tape comes out? The `_` marks the answer to fill in.
+The `Query` asks: run the machine on the tape 1 0 1 0 0 1; what tape comes
+out? `{ "@id": "var:_0" }` is a variable, the answer to fill in, and the
+query reports its `then` term with it filled in.
 
 ---
 
 ## What we tell eyemind: the interpreter
 
-```js
-// One step: look up the transition, write and move, then continue.
-implied_by(
-  find(State, Left, Cell, Right, OutTape),
-  [
-    t([State, Cell, Write, Move], Next),
-    move(Move, Left, Write, Right, A, B, C),
-    struct('continue', Next, A, B, C, OutTape),
+```json
+{
+  "@type": "BackwardRule",
+  "comment": "One step: look up the transition, write and move, then continue.",
+  "and": [
+    {
+      "call": "t",
+      "args": [
+        {
+          "list": [
+            { "@id": "var:State" },
+            { "@id": "var:Cell" },
+            { "@id": "var:Write" },
+            { "@id": "var:Move" }
+          ]
+        },
+        { "@id": "var:Next" }
+      ]
+    },
+    {
+      "call": "move",
+      "args": [
+        { "@id": "var:Move" },
+        { "@id": "var:Left" },
+        { "@id": "var:Write" },
+        { "@id": "var:Right" },
+        { "@id": "var:A" },
+        { "@id": "var:B" },
+        { "@id": "var:C" }
+      ]
+    },
+    {
+      "call": "continue",
+      "args": [
+        { "@id": "var:Next" },
+        { "@id": "var:A" },
+        { "@id": "var:B" },
+        { "@id": "var:C" },
+        { "@id": "var:OutTape" }
+      ]
+    }
   ],
-)
-
-// In state halt, put the tape back together; in any other state, take
-// another step.
-implied_by(
-  struct('continue', 'halt', Left, Cell, Right, OutTape),
-  [reverse(Left, R), append(R, [Cell, ...Right], OutTape)],
-)
-implied_by(
-  struct('continue', State, Left, Cell, Right, OutTape),
-  [not_unify(State, 'halt'), find(State, Left, Cell, Right, OutTape)],
-)
+  "then": {
+    "call": "find",
+    "args": [
+      { "@id": "var:State" },
+      { "@id": "var:Left" },
+      { "@id": "var:Cell" },
+      { "@id": "var:Right" },
+      { "@id": "var:OutTape" }
+    ]
+  }
+},
+{
+  "@type": "BackwardRule",
+  "comment": "In state halt, put the tape back together; in any other state, take another step.",
+  "and": [
+    { "call": "reverse", "args": [{ "@id": "var:Left" }, { "@id": "var:R" }] },
+    {
+      "call": "append",
+      "args": [
+        { "@id": "var:R" },
+        { "list": [{ "@id": "var:Cell" }], "tail": { "@id": "var:Right" } },
+        { "@id": "var:OutTape" }
+      ]
+    }
+  ],
+  "then": {
+    "call": "continue",
+    "args": [
+      "halt",
+      { "@id": "var:Left" },
+      { "@id": "var:Cell" },
+      { "@id": "var:Right" },
+      { "@id": "var:OutTape" }
+    ]
+  }
+},
+{
+  "@type": "BackwardRule",
+  "and": [
+    { "call": "not_unify", "args": [{ "@id": "var:State" }, "halt"] },
+    {
+      "call": "find",
+      "args": [
+        { "@id": "var:State" },
+        { "@id": "var:Left" },
+        { "@id": "var:Cell" },
+        { "@id": "var:Right" },
+        { "@id": "var:OutTape" }
+      ]
+    }
+  ],
+  "then": {
+    "call": "continue",
+    "args": [
+      { "@id": "var:State" },
+      { "@id": "var:Left" },
+      { "@id": "var:Cell" },
+      { "@id": "var:Right" },
+      { "@id": "var:OutTape" }
+    ]
+  }
+},
 ```
 
 An **interpreter** is a program that runs another program. This one looks
-up the instruction, moves the head, and repeats until the state is `'halt'`.
+up the instruction, moves the head, and repeats until the state is `"halt"`.
 
-`implied_by(conclusion, conditions)` is a **backward rule**: to establish the
-conclusion, eyemind establishes each condition in the list, in order.
-Capitalized names (`State`, `Left`, `Cell`, …) are variables: placeholders
-that get a value as the rule is used.
+A `BackwardRule` is used on demand: to establish its `then`, eyemind
+establishes each goal its `and` lists, in order. `{ "@id": "var:State" }`
+and the like are variables: placeholders that get a value as the rule is
+used, the same value wherever the rule repeats them.
 
 The tape is held in three parts: `Left`, the cells to the left of the head
 (in reverse order, nearest first), `Cell`, the cell under the head, and
-`Right`, the cells to the right. `[Cell, ...Right]` is the list whose first
-element is `Cell`, followed by the elements of `Right`.
+`Right`, the cells to the right. `{ "list": [{ "@id": "var:Cell" }], "tail":
+{ "@id": "var:Right" } }` is the list whose first element is `Cell`, followed
+by the elements of `Right`, and the string `"[]"` is the empty list.
 
 - `find` takes one step: look up the instruction `t`, then `move` the head.
   Five `move` facts (not shown) describe moving left, right or staying;
   moving off either end of the tape reaches a fresh blank cell.
-- `struct('continue', ...)` decides what happens next. (`continue` is a
-  reserved word in JavaScript, so the step is written with `struct`.) In
-  state `'halt'`, `reverse` and `append` (not shown) put the tape back
-  together in reading order. In any other state, it takes another step.
-  `not_unify(State, 'halt')` means "the state is not `'halt'`".
+- `continue` decides what happens next. In state `"halt"`, `reverse` and
+  `append` (not shown) put the tape back together in reading order. In any
+  other state, it takes another step. The `not_unify` goal means "the state
+  is not `"halt"`". Proofs write a `continue` term as
+  `struct('continue', ...)`, because `continue` is a reserved word in their
+  term text.
 - `compute` (not shown) starts the machine in its start state with the head
   on the first cell.
 
@@ -115,8 +209,10 @@ These interpreter rules work for any instruction table, not just this one.
 
 ## What eyemind concludes
 
+eyemind writes its conclusions as JSON-LD: one `ls:Answer` for each answer,
+whose `ls:term` is the answer written as a term:
+
 ```js
-// Answers: each instance of a query() that holds.
 compute([1, 0, 1, 0, 0, 1], [1, 0, 1, 0, 1, 0, '#'])
 compute([1, 0, 1, 1, 1, 1], [1, 1, 0, 0, 0, 0, '#'])
 compute([1, 1, 1, 1, 1, 1], [1, 0, 0, 0, 0, 0, 0, '#'])
@@ -195,7 +291,7 @@ Read the tables as the machine's moves. The tape is shown with the head's
 cell in brackets:
 
 1. *Running on 101001 gives 101010 and a blank* — the question
-   `compute([1, 0, 1, 0, 0, 1], _)` has exactly that one answer. Rule 2
+   `compute([1, 0, 1, 0, 0, 1], _0)` has exactly that one answer. Rule 2
    starts the machine in state 0 (fact 16) on the first cell.
 2. **[1]01001, state 0** — the `find(0, [], 1, …)` table: instruction 18
    (read 1: write 1, go right) and fact 10 move the head right, and the
@@ -254,17 +350,18 @@ are every answer of the original questions.
 ## Try it
 
 ```sh
-eyemind examples/turing.js            # the answers
-eyemind --proof examples/turing.js    # answers with their proof
-eyemind -c examples/turing.js
-eyemind --check-proof examples/proof/turing.js examples/turing.js
+eyemind examples/turing.jsonld            # the answers
+eyemind --proof examples/turing.jsonld    # answers with their proof
+eyemind -c examples/turing.jsonld
+eyemind --check-proof examples/proof/turing.js examples/turing.jsonld
 ```
 
 Or open it in the [playground](https://eyereasoner.github.io/eyemind/playground/#example=turing).
 
-- Add `query(compute([1, 0, 1, 1], _))` and run again: you get
+- Copy the first `Query` with the tape `{ "list": [1, 0, 1, 1] }` in both
+  its `and` and its `then`, and run again: you get
   `compute([1, 0, 1, 1], [1, 1, 0, 0, '#'])`, that is 11 + 1 = 12.
-- Delete the instruction `t([1, '#', 1, 's'], 'halt')`: 111111 and the empty
+- Delete the instruction fact `t([1, '#', 1, 's'], 'halt')`: 111111 and the empty
   tape now get no answer, because the carry runs off the left end onto a
   blank and the machine has no instruction for it. The first two answers stay.
 

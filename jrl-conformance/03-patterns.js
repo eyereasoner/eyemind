@@ -888,11 +888,13 @@ conformance("JRL: a string argument is an atom", [
   stdout(["// Answers: each instance of a query() that holds.", "ls_result(answer('hello'))"]),
 ])
 
-conformance("JRL: a JSON integer argument is an exact integer", [
+conformance("JRL: a JSON integer beyond 2^53 is rejected, since JSON may have rounded it", [
   spec("JRL-SPEC.3.5"),
   args("--to eyemind program.jrl"),
   file("program.jrl", ["{ \"@context\": [\"https://eyereasoner.github.io/eyemind/logic-script.jsonld\", {\"ex\": \"http://example.org/\", \"p\": {\"@id\": \"ex:p\", \"@type\": \"@id\"}, \"q\": {\"@id\": \"ex:q\", \"@type\": \"@id\"}, \"v\": {\"@id\": \"ex:v\"}}], \"@type\": \"Program\", \"statements\": [", "{\"@type\": \"Query\", \"and\": [{\"call\": \"is\", \"args\": [{\"@id\": \"var:x\"}, {\"call\": \"add\", \"args\": [9007199254740993, 1]}]}], \"then\": {\"call\": \"answer\", \"args\": [{\"@id\": \"var:x\"}]}}", "] }"]),
-  stdout(["// Answers: each instance of a query() that holds.", "ls_result(answer(9007199254740993))"]),
+  exit(1),
+  stderr(prefix("eyemind: program.jrl: the JSON number 9007199254740992 is an integer beyond 2^53")),
+  stdout([]),
 ])
 
 conformance("JRL: an xsd:integer value keeps every digit", [

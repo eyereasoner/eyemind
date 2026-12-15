@@ -1,0 +1,35 @@
+[
+  {
+    "@id": "_:answer1",
+    "@type": [
+      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
+    ],
+    "https://eyereasoner.github.io/eyemind/logic-script#term": [
+      {
+        "@value": "append(['a', 'b'], ['c', 'd'], ['a', 'b', 'c', 'd'])"
+      }
+    ]
+  },
+  {
+    "@id": "_:answer2",
+    "@type": [
+      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
+    ],
+    "https://eyereasoner.github.io/eyemind/logic-script#term": [
+      {
+        "@value": "squares([1, 2, 3, 4], [1, 4, 9, 16])"
+      }
+    ]
+  },
+  {
+    "@id": "_:answer3",
+    "@type": [
+      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
+    ],
+    "https://eyereasoner.github.io/eyemind/logic-script#term": [
+      {
+        "@value": "sum([1, 2, 3, 4], 10)"
+      }
+    ]
+  }
+]

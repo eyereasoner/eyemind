@@ -24,7 +24,7 @@ const load = (text) => loadInputs([[text, 'rules.jrl']]);
 
 export const tests = {
   'JRL reads policy annotations only from programs and explains the checked decision'() {
-    const files = ['examples/trusted-reports-ld.jsonld', 'examples/data/trusted-reports-ld.jsonld'];
+    const files = ['examples/trusted-reports.jsonld', 'examples/data/trusted-reports.jsonld'];
     const [client, policy] = files.map((name) => [readFileSync(name, 'utf8'), name]);
     const data = ['PREFIX ex: <https://example.org/rail/> ex:reopening ex:accepts ex:traveller .', 'extra.ttl'];
     const loaded = loadInputs([client, data, policy]);
@@ -64,7 +64,7 @@ export const tests = {
   },
 
   'JRL explains recursive answers, shared premises and empty results'() {
-    const result = cli(['--explain', 'examples/family-recursion-ld.jsonld', 'examples/data/family-recursion-ld.jsonld']);
+    const result = cli(['--explain', 'examples/family-recursion.jsonld', 'examples/data/family-recursion.jsonld']);
     assert.equal(result.code, 0, result.stderr);
     assert.match(result.stdout, /BackwardRule .*statement 2/);
     assert.match(result.stdout, /because of \[\d+\]/);
@@ -146,7 +146,7 @@ export const tests = {
     assert.throws(() => load('{'), /rules\.jrl:/);
     assert.throws(() => load(program({ '@type': 'Tabled', call: 'ls_pattern1', arity: 1 })), /reserved predicate name ls_pattern1/);
     assert.throws(() => load(program(rule({ if: triple }, call('rdf_add', 1, 2, 3)))), /cannot use an RDF function as a head/);
-    assert.throws(() => loadInputs([[program(rule({ if: triple }, triple)), 'rules.jrl'], ['', 'rules.n3']]), /takes \.jrl files and RDF data/);
+    assert.throws(() => loadInputs([[program(rule({ if: triple }, triple)), 'rules.jrl'], ['', 'rules.n3']]), /runs with other JSON-LD programs and RDF data/);
   },
 
   'JSON-LD Rules table a backward cycle and collect only the reachable answers'() {
@@ -266,7 +266,7 @@ export const tests = {
       ['family-recursion', 'n3'], ['inventory', 'srl', true], ['orders', 'srl', true],
       ['property-paths', 'srl', true], ['good-cobbler', 'srl', true],
     ]) {
-      const inputs = [`examples/${name}-ld.jsonld`, `examples/data/${name}-ld.jsonld`];
+      const inputs = [`examples/${name}.jsonld`, `examples/data/${name}.jsonld`];
       const translated = cli(data ? ['--all', ...inputs] : inputs);
       const native = cli([`examples/${name}-${original}.${original}`]);
       assert.equal(translated.code, 0, translated.stderr);
@@ -278,7 +278,7 @@ export const tests = {
     // Graph terms and unquoting: the same triples, a graph term among them.
     const conclusions = (args, pattern) => cli(['--to', 'eyemind', ...args]).stdout.split('\n')
       .filter((line) => line.startsWith('rdf(')).map((line) => line.replace(pattern, ')')).sort();
-    const quoted = conclusions(['examples/graph-terms-ld.jsonld'], /, 'default_graph'\)$/);
+    const quoted = conclusions(['examples/graph-terms.jsonld'], /, 'default_graph'\)$/);
     assert.equal(quoted.length, 7);
     assert.deepEqual(quoted, conclusions(['examples/graph-terms-n3.n3'], /\)$/));
   },
@@ -335,9 +335,9 @@ contradiction(edge(X, X))`;
     const plain = (answer) => answer.replace(/^ls_result\((.*)\)$/, '$1').replace(/skolem\([^[]*/g, 'skolem(');
     assert.deepEqual(result.answers.map(plain).sort(), run(original).answers.map(plain).sort());
     assert.ok(checkProof(loadText(emulated.text), result.proof).valid);
-    const written = cli(['--program', '--to', 'jrl', 'examples/socrates.js']);
+    const written = cli(['--program', '--to', 'jrl', 'test/programs/socrates.jsonld']);
     assert.equal(written.code, 0, written.stderr);
-    assert.deepEqual(cli(['--to', 'jrl', 'examples/socrates.js']).stderr, 'eyemind: --to jrl writes a program, a proof or a check report as JSON-LD Rules; use it with --program, --proof, --prove-and-check or --check-proof\n');
+    assert.deepEqual(cli(['--to', 'jrl', 'test/programs/socrates.jsonld']).stderr, 'eyemind: --to jrl writes a program, a proof or a check report as JSON-LD Rules; use it with --program, --proof, --prove-and-check or --check-proof\n');
   },
 
   'JRL export preserves empty programs and the fact order observed by once'() {
@@ -493,6 +493,16 @@ contradiction(edge(X, X))`;
     assert.deepEqual(direct.quads.length, rdf.quads.length);
   },
 
+  'an integer JSON number beyond 2^53 is rejected, and an xsd:integer value keeps every digit'() {
+    const square = (n) => `{"@context": "${JRL_CONTEXT_URL}", "@type": "Program", "statements": [{"@type": "Query", ` +
+      `"and": [{"call": "is", "args": [{"@id": "var:S"}, {"call": "mul", "args": [${n}, ${n}]}]}], "then": {"call": "square", "args": [{"@id": "var:S"}]}}]}`;
+    assert.throws(() => load(square('9007199254740993')), /rules\.jrl: the JSON number 9007199254740992 is an integer beyond 2\^53/);
+    assert.throws(() => load(square('-9007199254740992')), /beyond 2\^53/);
+    const exact = { '@value': '9007199254740993', '@type': 'xsd:integer' };
+    assert.deepEqual(run(load(square(JSON.stringify(exact))).program).answers, ["ls_result(square(81129638414606699710187514626049))"]);
+    assert.deepEqual(run(load(square('9007199254740991')).program).answers, ["ls_result(square(81129638414606663681390495662081))"]);
+  },
+
   'a JSON-LD program is an output contract of the RDF profiles'() {
     const contract = JSON.stringify({ '@context': [JRL_CONTEXT_URL, { ex: EX }], '@type': 'Program', statements: [
       { '@type': 'Query', if: { '@id': 'var:x', '@type': 'ex:B' }, then: { '@id': 'var:x', '@type': 'ex:B' } }] });
@@ -506,7 +516,7 @@ contradiction(edge(X, X))`;
   },
 
   'the train network returns the same answers in JSON-LD Rules and Logical English'() {
-    const translated = cli(['examples/train-network-ld.jsonld']);
+    const translated = cli(['examples/train-network.jsonld']);
     const native = cli(['examples/train-network-en.le']);
     assert.equal(translated.code, 0, translated.stderr);
     assert.equal(native.code, 0, native.stderr);

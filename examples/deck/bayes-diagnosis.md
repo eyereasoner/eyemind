@@ -2,7 +2,7 @@
 
 *A printer shows two symptoms. Which fault is most likely, and by how much?*
 
-[bayes-diagnosis.js](https://github.com/eyereasoner/eyemind/blob/main/examples/bayes-diagnosis.js) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/bayes-diagnosis.js) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/bayes-diagnosis.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/bayes-diagnosis.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=bayes-diagnosis)
+[bayes-diagnosis.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/bayes-diagnosis.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/bayes-diagnosis.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/bayes-diagnosis.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/bayes-diagnosis.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=bayes-diagnosis)
 
 ---
 
@@ -46,57 +46,169 @@ assumes these three faults are the only possible causes.
 
 ## What we tell eyemind
 
-```js
-// fault(Name, Prior, P(jam | fault), P(offline | fault)), all in percent.
-fact(fault('paper_jam', 20, 90, 10))
-fact(fault('network_loss', 30, 5, 95))
-fact(fault('power_loss', 50, 1, 99))
-implies(
-  [fault(Fault, Prior, Jam, Offline), is(Weight, mul(mul(Prior, Jam), Offline))],
-  weight(Fault, Weight),
-)
-// The total weight of all faults normalizes the posteriors.
-fact(sum_weights([], 0))
-implied_by(sum_weights([W, ...Ws], Sum), [sum_weights(Ws, Rest), is(Sum, add(W, Rest))])
-implies([findall_sorted(W, weight(Fault, W), Weights), sum_weights(Weights, Total)], total(Total))
-implies(
-  [
-    weight(Fault, Numerator),
-    total(Denominator),
-    gt(Denominator, 0),
-    is(Probability, div(Numerator, Denominator)),
+The program is a JSON-LD document: a list of `statements`, each with a
+`@type` that says what kind of statement it is. First the faults and their
+weights:
+
+```json
+{
+  "@type": "Fact",
+  "comment": "fault(Name, Prior, P(jam | fault), P(offline | fault)), all in percent.",
+  "then": { "call": "fault", "args": ["paper_jam", 20, 90, 10] }
+},
+{ "@type": "Fact", "then": { "call": "fault", "args": ["network_loss", 30, 5, 95] } },
+{ "@type": "Fact", "then": { "call": "fault", "args": ["power_loss", 50, 1, 99] } },
+{
+  "@type": "Rule",
+  "and": [
+    {
+      "call": "fault",
+      "args": [
+        { "@id": "var:Fault" },
+        { "@id": "var:Prior" },
+        { "@id": "var:Jam" },
+        { "@id": "var:Offline" }
+      ]
+    },
+    {
+      "call": "is",
+      "args": [
+        { "@id": "var:Weight" },
+        {
+          "call": "mul",
+          "args": [
+            { "call": "mul", "args": [{ "@id": "var:Prior" }, { "@id": "var:Jam" }] },
+            { "@id": "var:Offline" }
+          ]
+        }
+      ]
+    }
   ],
-  posterior(Fault, Numerator, Denominator, Probability),
-)
-query(posterior(Fault, Numerator, Denominator, Probability))
+  "then": { "call": "weight", "args": [{ "@id": "var:Fault" }, { "@id": "var:Weight" }] }
+},
 ```
 
-- Each `fault` line reads: name, prior, chance of a jam, chance of being
+- A `Fact` states its `then` as true. Its `call` names a relation and `args`
+  lists the arguments: name, prior, chance of a jam, chance of being
   offline, all in whole percentages. A paper jam happens 20% of the time and
   shows a jam 90% of the time.
-- Capitalized names such as `Fault` and `Weight` are variables, placeholders
-  for any value.
-- `implies(premise, conclusion)` is a forward rule: whenever the premise
-  holds, conclude the conclusion. A premise in square brackets needs all its
-  parts.
+- `{ "@id": "var:Fault" }` and `{ "@id": "var:Weight" }` are variables,
+  placeholders for any value.
+- A `Rule` is a forward rule: whenever all the goals of its `and` hold,
+  conclude its `then`.
 - Arithmetic is written as terms and worked out by **built-in
-  calculations**: `is(Weight, mul(...))` multiplies, `add` adds, `div`
-  divides, and `gt(Denominator, 0)` tests "greater than 0".
-- `sum_weights` adds up a list: the empty list sums to 0, and the
-  `implied_by(conclusion, premise)` line, a backward rule used on demand,
-  adds the first number `W` to the sum of the rest `Ws`.
-- `findall_sorted(W, weight(Fault, W), Weights)` **collects** every weight
-  into one list, sorted in the standard order of terms (for numbers,
-  smallest first). eyemind runs this rule only after all weights exist.
-- The last rule divides each weight by the total; the `query` asks for every
-  posterior.
+  calculations**: the `is` goal gives `Weight` the value of the `mul`
+  (multiply) term; `add` adds and `div` divides.
+
+Then the total and the posteriors:
+
+```json
+{
+  "@type": "Fact",
+  "comment": "The total weight of all faults normalizes the posteriors.",
+  "then": { "call": "sum_weights", "args": ["[]", 0] }
+},
+{
+  "@type": "BackwardRule",
+  "and": [
+    { "call": "sum_weights", "args": [{ "@id": "var:Ws" }, { "@id": "var:Rest" }] },
+    {
+      "call": "is",
+      "args": [
+        { "@id": "var:Sum" },
+        { "call": "add", "args": [{ "@id": "var:W" }, { "@id": "var:Rest" }] }
+      ]
+    }
+  ],
+  "then": {
+    "call": "sum_weights",
+    "args": [
+      { "list": [{ "@id": "var:W" }], "tail": { "@id": "var:Ws" } },
+      { "@id": "var:Sum" }
+    ]
+  }
+},
+{
+  "@type": "Rule",
+  "and": [
+    {
+      "call": "findall_sorted",
+      "args": [
+        { "@id": "var:W" },
+        { "call": "weight", "args": [{ "@id": "var:Fault" }, { "@id": "var:W" }] },
+        { "@id": "var:Weights" }
+      ]
+    },
+    { "call": "sum_weights", "args": [{ "@id": "var:Weights" }, { "@id": "var:Total" }] }
+  ],
+  "then": { "call": "total", "args": [{ "@id": "var:Total" }] }
+},
+{
+  "@type": "Rule",
+  "and": [
+    { "call": "weight", "args": [{ "@id": "var:Fault" }, { "@id": "var:Numerator" }] },
+    { "call": "total", "args": [{ "@id": "var:Denominator" }] },
+    { "call": "gt", "args": [{ "@id": "var:Denominator" }, 0] },
+    {
+      "call": "is",
+      "args": [
+        { "@id": "var:Probability" },
+        { "call": "div", "args": [{ "@id": "var:Numerator" }, { "@id": "var:Denominator" }] }
+      ]
+    }
+  ],
+  "then": {
+    "call": "posterior",
+    "args": [
+      { "@id": "var:Fault" },
+      { "@id": "var:Numerator" },
+      { "@id": "var:Denominator" },
+      { "@id": "var:Probability" }
+    ]
+  }
+},
+{
+  "@type": "Query",
+  "and": [
+    {
+      "call": "posterior",
+      "args": [
+        { "@id": "var:Fault" },
+        { "@id": "var:Numerator" },
+        { "@id": "var:Denominator" },
+        { "@id": "var:Probability" }
+      ]
+    }
+  ],
+  "then": {
+    "call": "posterior",
+    "args": [
+      { "@id": "var:Fault" },
+      { "@id": "var:Numerator" },
+      { "@id": "var:Denominator" },
+      { "@id": "var:Probability" }
+    ]
+  }
+}
+```
+
+- `sum_weights` adds up a list: the empty list, written `"[]"`, sums to 0,
+  and the `BackwardRule`, used on demand, adds the first number `W` of a
+  list to the sum of the rest `Ws`. The list is written with `list` for its
+  first items and `tail` for the rest.
+- The `findall_sorted` goal **collects** every weight into one list,
+  sorted in the standard order of terms (for numbers, smallest first).
+  eyemind runs this rule only after all weights exist.
+- The last rule divides each weight by the total, provided the total is
+  greater than 0 (`gt`); the `Query` asks for every posterior.
 
 ---
 
 ## What eyemind concludes
 
+eyemind writes its conclusions as JSON-LD answers, whose terms are these:
+
 ```js
-// Answers: each instance of a query() that holds.
 posterior('paper_jam', 18000, 37200, 0.4838709677419355)
 posterior('network_loss', 14250, 37200, 0.38306451612903225)
 posterior('power_loss', 4950, 37200, 0.13306451612903225)
@@ -232,12 +344,13 @@ invented numbers describe real printers.
 ## Try it
 
 ```sh
-eyemind examples/bayes-diagnosis.js            # the answers
-eyemind --proof examples/bayes-diagnosis.js    # answers with their proof
+eyemind examples/bayes-diagnosis.jsonld            # the answers
+eyemind --proof examples/bayes-diagnosis.jsonld    # answers with their proof
 ```
 
 Or open it in the [playground](https://eyereasoner.github.io/eyemind/playground/#example=bayes-diagnosis).
-Make paper jams twice as common: change its prior from `20` to `40`. Its
+Make paper jams twice as common: change the `args` of its `fault` fact to
+`["paper_jam", 40, 90, 10]`. Its
 weight doubles to 36000, the total becomes 55200, and the paper jam rises to
 about 65% (0.6521739130434783), while network loss falls to about 26% and
 power loss to about 9%.

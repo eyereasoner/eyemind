@@ -2,7 +2,7 @@
 
 *When the facts disagree, say so, instead of pretending they don't.*
 
-[paraconsistent-animals.js](https://github.com/eyereasoner/eyemind/blob/main/examples/paraconsistent-animals.js) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/paraconsistent-animals.js) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/paraconsistent-animals.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/paraconsistent-animals.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=paraconsistent-animals)
+[paraconsistent-animals.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/paraconsistent-animals.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/paraconsistent-animals.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/paraconsistent-animals.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/paraconsistent-animals.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=paraconsistent-animals)
 
 ---
 
@@ -37,32 +37,59 @@ two pieces of evidence separate, even when they arrive together.
 
 ## What we tell eyemind: animals and rules
 
-```js
-fact(bird('tweety'))
-fact(penguin('tweety'))
-fact(bird('falco'))
-fact(penguin('opus'))
-fact(mammal('batsy'))
-fact(bat('batsy'))
-fact(fish('nemo'))
-fact(bird('mythic'))
-// An explicit observation that contradicts the rule for birds.
-fact(observed('mythic', 'flies', 'false'))
-implies(bird(X), flies(X, 'true'))
-implies(bird(X), wings(X, 'true'))
-implies(penguin(X), flies(X, 'false'))
-implies(mammal(X), wings(X, 'false'))
-implies(bat(X), [flies(X, 'true'), wings(X, 'true')])
-// …
+A program is a JSON-LD document: a list of `statements`, each with a
+`@type` that says what kind of statement it is. It starts with the animals:
+
+```json
+{ "@type": "Fact", "then": { "call": "bird", "args": ["tweety"] } },
+{ "@type": "Fact", "then": { "call": "penguin", "args": ["tweety"] } },
+{ "@type": "Fact", "then": { "call": "bird", "args": ["falco"] } },
+…
+{ "@type": "Fact", "then": { "call": "bird", "args": ["mythic"] } },
+{
+  "@type": "Fact",
+  "comment": "An explicit observation that contradicts the rule for birds.",
+  "then": { "call": "observed", "args": ["mythic", "flies", "false"] }
+},
 ```
 
-- `fact(…)` states something plainly true: Tweety is a bird, and so on.
-- `implies(condition, conclusion)` is a **forward rule**: whenever the
-  condition holds, eyemind adds the conclusion. `X` is a variable, a
-  placeholder for whichever animal fits. A list in square brackets means
-  "all of these".
-- Two more rules say fish swim and have no wings, and that an observation
-  counts as a conclusion.
+A `Fact` states its `then` as plainly true: a `call` names a relation and
+its `args` are its arguments, so the first fact reads *Tweety is a bird*.
+Then come the animal rules:
+
+```json
+{
+  "@type": "Rule",
+  "comment": "Domain rules that may conflict with one another.",
+  "and": [{ "call": "bird", "args": [{ "@id": "var:X" }] }],
+  "then": { "call": "flies", "args": [{ "@id": "var:X" }, "true"] }
+},
+…
+{
+  "@type": "Rule",
+  "and": [{ "call": "penguin", "args": [{ "@id": "var:X" }] }],
+  "then": { "call": "flies", "args": [{ "@id": "var:X" }, "false"] }
+},
+…
+{
+  "@type": "Rule",
+  "and": [{ "call": "bat", "args": [{ "@id": "var:X" }] }],
+  "then": {
+    "call": "and",
+    "args": [
+      { "call": "flies", "args": [{ "@id": "var:X" }, "true"] },
+      { "call": "wings", "args": [{ "@id": "var:X" }, "true"] }
+    ]
+  }
+},
+```
+
+- A `Rule` is a **forward rule**: whenever all the goals of its `and` hold,
+  eyemind adds its `then`. `{ "@id": "var:X" }` is a variable, a
+  placeholder for whichever animal fits. A `then` that is an `and` call
+  concludes all of its `args`: a bat flies and has wings.
+- Further rules say birds have wings, mammals have none, fish swim and have
+  no wings, and that an observation counts as a conclusion.
 
 Conclusions are written as `flies(X, 'true')` or `flies(X, 'false')`, so both
 can be recorded side by side without the program falling over.
@@ -74,21 +101,45 @@ can be recorded side by side without the program falling over.
 Each property gets a local summary per animal: *true only*, *false only*, or
 *both*.
 
-```js
-// Local summaries. These inspect the rule conclusions, so they run only after
-// the stratum above has reached its fixpoint.
-implies([flies(X, 'true'), flies(X, 'false')], flight_status(X, 'both'))
-implies([flies(X, 'true'), not(flies(X, 'false'))], flight_status(X, 'true_only'))
-// …
-implies(flight_status(X, 'true_only'), flies_safely(X, 'true'))
-implies(flight_status(X, 'both'), flies_safely(X, 'undecided'))
+```json
+{
+  "@type": "Rule",
+  "comment": "Local summaries. These inspect the rule conclusions, so they run only after the stratum above has reached its fixpoint.",
+  "and": [
+    { "call": "flies", "args": [{ "@id": "var:X" }, "true"] },
+    { "call": "flies", "args": [{ "@id": "var:X" }, "false"] }
+  ],
+  "then": { "call": "flight_status", "args": [{ "@id": "var:X" }, "both"] }
+},
+{
+  "@type": "Rule",
+  "and": [
+    { "call": "flies", "args": [{ "@id": "var:X" }, "true"] },
+    { "call": "not", "args": [{ "call": "flies", "args": [{ "@id": "var:X" }, "false"] }] }
+  ],
+  "then": { "call": "flight_status", "args": [{ "@id": "var:X" }, "true_only"] }
+},
+…
+{
+  "@type": "Rule",
+  "comment": "Decisions read the summary, so a contradiction yields undecided instead of both answers at once.",
+  "and": [{ "call": "flight_status", "args": [{ "@id": "var:X" }, "true_only"] }],
+  "then": { "call": "flies_safely", "args": [{ "@id": "var:X" }, "true"] }
+},
+…
+{
+  "@type": "Rule",
+  "and": [{ "call": "flight_status", "args": [{ "@id": "var:X" }, "both"] }],
+  "then": { "call": "flies_safely", "args": [{ "@id": "var:X" }, "undecided"] }
+},
 ```
 
-`not(…)` means "not found": nothing eyemind knows says so. Because the
-summaries look at what the animal rules concluded, eyemind runs them only
-after those rules have finished. The program is cut into layers, called
-*strata*, and each layer waits until the one before it is complete; this is
-*stratified negation*. So a "not found" is never premature.
+A `not` call means "not found": nothing eyemind knows says what is inside
+it. Because the summaries look at what the animal rules concluded, eyemind
+runs them only after those rules have finished. The program is cut into
+layers, called *strata*, and each layer waits until the one before it is
+complete; this is *stratified negation*. So a "not found" is never
+premature.
 
 Further rules turn a `'both'` summary into `inconsistent` and `needs_review`
 flags. Decisions such as `flies_safely`, `wings_safely`, `moves_by` and
@@ -99,10 +150,11 @@ to both answers.
 
 ## What eyemind concludes
 
-50 conclusions in all. The interesting ones:
+The program has no query, so eyemind reports every fact its rules derive:
+50 conclusions in all, written as JSON-LD, one `ls:Answer` for each, whose
+`ls:term` is the conclusion written as a term. The interesting ones:
 
 ```js
-// Conclusions: the facts the program derives, in the order derived.
 inconsistent('tweety', 'flies')
 needs_review('tweety', 'flies')
 inconsistent('mythic', 'flies')
@@ -297,12 +349,12 @@ these are every answer of its questions.
 ## Try it
 
 ```sh
-eyemind examples/paraconsistent-animals.js            # the answers
-eyemind --proof examples/paraconsistent-animals.js    # answers with their proof
+eyemind examples/paraconsistent-animals.jsonld            # the answers
+eyemind --proof examples/paraconsistent-animals.jsonld    # answers with their proof
 ```
 
 Or open it in the [playground](https://eyereasoner.github.io/eyemind/playground/#example=paraconsistent-animals).
-Delete the line `fact(observed('mythic', 'flies', 'false'))` and run again:
+Delete the `Fact` statement whose `then` is the `observed` call and run again:
 the conflict disappears, and you get `flies_safely('mythic', 'true')` and
 `moves_by('mythic', 'flying')`. The proof then settles eight negations
 instead of seven: the new one is `not(flies('mythic', 'false'))`, decided by

@@ -2,7 +2,7 @@
 
 *The rule itself can be evidence.*
 
-[rule-inspection.js](https://github.com/eyereasoner/eyemind/blob/main/examples/rule-inspection.js) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/rule-inspection.js) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/rule-inspection.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/rule-inspection.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=rule-inspection)
+[rule-inspection.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/rule-inspection.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/rule-inspection.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/rule-inspection.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/rule-inspection.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=rule-inspection)
 
 ---
 
@@ -33,45 +33,62 @@ another rule of its own program as data.
 
 ## What we tell eyemind
 
-```js
-fact(a('b'))
-implies(a(X), c(X))
+The program is a JSON-LD document; these are all its `statements`:
 
-implies(implies(X, Y), test(X, Y))
-query(test(X, Y))
+```json
+{ "@type": "Fact", "then": { "call": "a", "args": ["b"] } },
+{
+  "@type": "Rule",
+  "and": [{ "call": "a", "args": [{ "@id": "var:X" }] }],
+  "then": { "call": "c", "args": [{ "@id": "var:X" }] }
+},
+{
+  "@type": "Rule",
+  "comment": "Inspect the source rule while preserving the variable shared by its two sides.",
+  "and": [{ "call": "implies", "args": [{ "@id": "var:X" }, { "@id": "var:Y" }] }],
+  "then": { "call": "test", "args": [{ "@id": "var:X" }, { "@id": "var:Y" }] }
+},
+{
+  "@type": "Query",
+  "and": [{ "call": "test", "args": [{ "@id": "var:X" }, { "@id": "var:Y" }] }],
+  "then": { "call": "test", "args": [{ "@id": "var:X" }, { "@id": "var:Y" }] }
+}
 ```
 
-`fact(...)` states something true: `b` is `a`. `implies(premise,
-conclusion)` is a forward rule: whenever the premise holds, eyemind concludes
-the conclusion. Capitalized names such as `X` are variables, placeholders
-that stand for any value. So line 2 reads *"whatever `X` is, if `X` is `a`
-then `X` is `c`."*
+A `Fact` states its `then` as true: `b` is `a`. A `call` names a relation
+and its `args` are its arguments. A `Rule` is a forward rule: whenever
+every goal of its `and` holds, eyemind concludes its `then`.
+`{ "@id": "var:X" }` is a variable, a placeholder that stands for any
+value. So statement 2 reads *"whatever `X` is, if `X` is `a` then `X` is
+`c`."*
 
-The third line is the unusual one. Its premise is itself `implies(X, Y)`.
-Inside a premise, `implies` does not prove anything: it **looks up** the
-forward rules written in the program, and sets `X` to a rule's premise and
-`Y` to its conclusion. This is called *rule inspection*. (`implied_by(Head,
-Body)` does the same for backward rules.)
+The third statement is the unusual one. Its goal is itself a call of
+`implies`, with arguments `X` and `Y`. As a goal, `implies` does not prove
+anything: it **looks up** the forward rules written in the program, and sets
+`X` to a rule's premise and `Y` to its conclusion. This is called *rule
+inspection*. (An `implied_by` goal does the same for backward rules, with
+the conclusion first.)
 
-`query(test(X, Y))` asks eyemind to report every `test(...)` it can
-establish.
+The `Query` asks eyemind to report every `test` term it can establish, as
+its `then`.
 
 ---
 
 ## What eyemind concludes
 
+eyemind writes its conclusions as JSON-LD: one `ls:Answer` for each answer,
+whose `ls:term` is the answer written as a term:
+
 ```js
-// Answers: each instance of a query() that holds.
 test(a(A), c(A))
 ```
 
-The first line is a comment saying what follows. The answer is the rule from
-line 2 written as data: its premise `a(A)` and its conclusion `c(A)`. The
+The answer is the rule of statement 2 written as data: its premise `a(A)` and its conclusion `c(A)`. The
 same `A` appears in both halves, so the answer still says *"the same thing"*
 on both sides: the link between premise and conclusion is kept. The `A` is a
 fresh variable, a copy of the rule's own `X`.
 
-Forward reasoning also derives `c('b')` from the first two lines, but the
+Forward reasoning also derives `c('b')` from the first two statements, but the
 query only asks for `test(...)`. Inspection does not need the fact `a('b')`:
 it reads the rule, not the facts.
 
@@ -83,7 +100,7 @@ The inspecting rule could in principle find itself, which would make no
 sense. To avoid that, eyemind only offers a fixed list of ordinary rules
 written in the program. Facts, queries, constraints, rules that eyemind
 generates internally, and rules that themselves inspect rules are left out.
-So here the only rule the third line can find is line 2. Each time a rule is
+So here the only rule the third statement can find is statement 2. Each time a rule is
 inspected its variables are copied fresh, so two inspections never get
 tangled up.
 
@@ -122,8 +139,8 @@ It has three parts:
   c(A))` and `test(a(B), c(B))` are the same answer.
 
 Read the step as a sentence: *`test(a(B), c(B))` holds* — by clause 3, with
-`X` being `a(B)` and `Y` being `c(B)`, because the program contains the rule
-`implies(a(B), c(B))`. That use needs no step of its own: it is not a fact
+`X` being `a(B)` and `Y` being `c(B)`, because the inspection goal
+`implies(a(B), c(B))` matches the program's ordinary rule. That use needs no step of its own: it is not a fact
 or a calculation but a quotation of clause 2 of the program itself, which
 the checker reads from the program.
 
@@ -166,17 +183,18 @@ answer follows from it, and it is every answer of the query.
 ## Try it
 
 ```sh
-eyemind examples/rule-inspection.js
-eyemind --proof examples/rule-inspection.js
-eyemind -c examples/rule-inspection.js
-eyemind --check-proof examples/proof/rule-inspection.js examples/rule-inspection.js
+eyemind examples/rule-inspection.jsonld
+eyemind --proof examples/rule-inspection.jsonld
+eyemind -c examples/rule-inspection.jsonld
+eyemind --check-proof examples/proof/rule-inspection.js examples/rule-inspection.jsonld
 ```
 
-Replace `c(X)` with `d(X)` in the ordinary rule: the answer becomes
-`test(a(A), d(A))`, following the rule as written. Delete the fact `a('b')`:
-the answer stays `test(a(A), c(A))`, because inspection reads the rule, not
-the facts. Add a second rule `implies(b(X), d(X))`: the query then reports
-both rules, `test(a(A), c(A))` and `test(b(B), d(B))`.
+Change the `call` of the ordinary rule's `then` from `"c"` to `"d"`: the
+answer becomes `test(a(A), d(A))`, following the rule as written. Delete
+the fact: the answer stays `test(a(A), c(A))`, because inspection reads the
+rule, not the facts. Add a second `Rule` whose `and` is a `b` goal and
+whose `then` is a `d` term, both with argument `var:X`: the query then
+reports both rules, `test(a(A), c(A))` and `test(b(B), d(B))`.
 
 ---
 

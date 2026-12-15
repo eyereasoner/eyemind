@@ -1,273 +1,269 @@
 [
   {
     "name": "socrates",
-    "description": "Class membership derived through a subclass rule"
-  },
-  {
-    "name": "socrates-ld",
     "description": "A JSON-LD rule derives that Socrates is mortal from class membership and a subclass link",
-    "files": ["socrates-ld.jsonld", "data/socrates-ld.jsonld"]
+    "files": ["socrates.jsonld", "data/socrates.jsonld"]
   },
   {
-    "name": "trusted-reports-ld",
+    "name": "trusted-reports",
     "description": "A reusable rail policy reads its own rule annotation to accept a quoted reopening report from the dispatcher",
-    "files": ["trusted-reports-ld.jsonld", "data/trusted-reports-ld.jsonld"]
+    "files": ["trusted-reports.jsonld", "data/trusted-reports.jsonld"]
   },
   {
-    "name": "family-ld",
+    "name": "family",
     "description": "Recursive ancestry over JSON-LD data, with a query that projects Alice's descendants",
-    "files": ["family-ld.jsonld", "data/family-ld.jsonld"]
+    "files": ["family.jsonld", "data/family.jsonld"]
   },
   {
-    "name": "family-recursion-ld",
+    "name": "family-recursion",
     "description": "Backward rules over JSON-LD graph patterns return Ann's three descendants, matching the Notation3 query",
-    "files": ["family-recursion-ld.jsonld", "data/family-recursion-ld.jsonld"]
+    "files": ["family-recursion.jsonld", "data/family-recursion.jsonld"]
   },
   {
-    "name": "inventory-ld",
+    "name": "inventory",
     "description": "Collections over graph patterns reproduce the SRL totals, distinct location counts and quantity bounds",
-    "files": ["inventory-ld.jsonld", "data/inventory-ld.jsonld"]
+    "files": ["inventory.jsonld", "data/inventory.jsonld"]
   },
   {
-    "name": "orders-ld",
+    "name": "orders",
     "description": "A node object without @id gives each of two identical orders its own invoice, as in the SRL rule",
-    "files": ["orders-ld.jsonld", "data/orders-ld.jsonld"]
+    "files": ["orders.jsonld", "data/orders.jsonld"]
   },
   {
-    "name": "train-network-ld",
+    "name": "train-network",
     "description": "Tabled recursion and negation reproduce the Logical English answers for the Amsterdam railway network",
-    "files": ["train-network-ld.jsonld"]
+    "files": ["train-network.jsonld"]
   },
   {
-    "name": "schema-inference-ld",
+    "name": "schema-inference",
     "description": "Variable predicates read an RDF Schema in JSON-LD to type Koko, relate Alice to Bob and classify both as people",
-    "files": ["schema-inference-ld.jsonld", "data/schema-inference-ld.jsonld"]
+    "files": ["schema-inference.jsonld", "data/schema-inference.jsonld"]
   },
   {
-    "name": "graphs-ld",
+    "name": "graphs",
     "description": "A negation over a graph pattern allows only the unblocked child, and a collection lists Alice's children",
-    "files": ["graphs-ld.jsonld", "data/graphs-ld.jsonld"]
+    "files": ["graphs.jsonld", "data/graphs.jsonld"]
   },
   {
-    "name": "nixon-diamond-ld",
+    "name": "nixon-diamond",
     "description": "A pacifist default guarded by negation yields to the Republican rule, accepted by chain stratification",
-    "files": ["nixon-diamond-ld.jsonld", "data/nixon-diamond-ld.jsonld"]
+    "files": ["nixon-diamond.jsonld", "data/nixon-diamond.jsonld"]
   },
   {
-    "name": "chain-stratification-ld",
+    "name": "chain-stratification",
     "description": "Rules L1-L7 with three contradictions make Tim, not Ann, the examiner, though the rules have no strata",
-    "files": ["chain-stratification-ld.jsonld", "data/chain-stratification-ld.jsonld"]
+    "files": ["chain-stratification.jsonld", "data/chain-stratification.jsonld"]
   },
   {
-    "name": "integrity-ld",
+    "name": "integrity",
     "description": "A contradiction over a negative JSON-LD balance halts the run with 'false'",
-    "files": ["integrity-ld.jsonld", "data/integrity-ld.jsonld"],
+    "files": ["integrity.jsonld", "data/integrity.jsonld"],
     "halt_code": 65
   },
   {
-    "name": "existential-rules-ld",
+    "name": "existential-rules",
     "description": "Blank nodes in heads give each person a parent, each customer one invoice and colleagues one shared meeting",
-    "files": ["existential-rules-ld.jsonld", "data/existential-rules-ld.jsonld"]
+    "files": ["existential-rules.jsonld", "data/existential-rules.jsonld"]
   },
   {
-    "name": "witnesses-ld",
+    "name": "witnesses",
     "description": "A record IRI minted from each person's IRI names the witness both head triples share",
-    "files": ["witnesses-ld.jsonld", "data/witnesses-ld.jsonld"]
+    "files": ["witnesses.jsonld", "data/witnesses.jsonld"]
   },
   {
-    "name": "derived-rule-ld",
+    "name": "derived-rule",
     "description": "A rule whose head is an implies term switches on a rule that waits for a dog",
-    "files": ["derived-rule-ld.jsonld", "data/derived-rule-ld.jsonld"]
+    "files": ["derived-rule.jsonld", "data/derived-rule.jsonld"]
   },
   {
-    "name": "critical-path-ld",
+    "name": "critical-path",
     "description": "Tabled recursion over RDF lists of predecessors finds the 23-day release schedule and its seven critical tasks",
-    "files": ["critical-path-ld.jsonld", "data/critical-path-ld.jsonld"]
+    "files": ["critical-path.jsonld", "data/critical-path.jsonld"]
   },
   {
-    "name": "complete-inspections-ld",
+    "name": "complete-inspections",
     "description": "Nested negations with a shared anonymous variable find the lift without a passing inspection",
-    "files": ["complete-inspections-ld.jsonld", "data/complete-inspections-ld.jsonld"]
+    "files": ["complete-inspections.jsonld", "data/complete-inspections.jsonld"]
   },
   {
-    "name": "customer-vouchers-ld",
+    "name": "customer-vouchers",
     "description": "A sum over nested purchase lines, a negation and a node without @id give Ada a voucher of her own",
-    "files": ["customer-vouchers-ld.jsonld", "data/customer-vouchers-ld.jsonld"]
+    "files": ["customer-vouchers.jsonld", "data/customer-vouchers.jsonld"]
   },
   {
-    "name": "staffing-ld",
+    "name": "staffing",
     "description": "A comparison, a negation, a disjunction and a second query stand for SPARQL's FILTER, MINUS, BIND and OPTIONAL",
-    "files": ["staffing-ld.jsonld", "data/staffing-ld.jsonld"]
+    "files": ["staffing.jsonld", "data/staffing.jsonld"]
   },
   {
-    "name": "state-transitions-ld",
+    "name": "state-transitions",
     "description": "Backward rules fold an account's balance over the RDF list of its events",
-    "files": ["state-transitions-ld.jsonld", "data/state-transitions-ld.jsonld"]
+    "files": ["state-transitions.jsonld", "data/state-transitions.jsonld"]
   },
   {
-    "name": "shortest-path-ld",
+    "name": "shortest-path",
     "description": "Routes as new nodes and a negation over cheaper routes find the cost-6 route from a to d",
-    "files": ["shortest-path-ld.jsonld", "data/shortest-path-ld.jsonld"]
+    "files": ["shortest-path.jsonld", "data/shortest-path.jsonld"]
   },
   {
-    "name": "fibonacci-ld",
+    "name": "fibonacci",
     "description": "A tabled logical relation answers RDF questions for F(10), F(100) and F(300) exactly and checks Cassini's identity",
-    "files": ["fibonacci-ld.jsonld", "data/fibonacci-ld.jsonld"]
+    "files": ["fibonacci.jsonld", "data/fibonacci.jsonld"]
   },
   {
-    "name": "exact-decimals-ld",
+    "name": "exact-decimals",
     "description": "Typed decimals add exactly, JSON numbers add as doubles, and integer ratios divide to decimals",
-    "files": ["exact-decimals-ld.jsonld", "data/exact-decimals-ld.jsonld"]
+    "files": ["exact-decimals.jsonld", "data/exact-decimals.jsonld"]
   },
   {
-    "name": "org-chart-ld",
+    "name": "org-chart",
     "description": "Recursive rules follow the reporting line, and sorted collections count and name the people under each manager",
-    "files": ["org-chart-ld.jsonld", "data/org-chart-ld.jsonld"]
+    "files": ["org-chart.jsonld", "data/org-chart.jsonld"]
   },
   {
-    "name": "strings-ld",
+    "name": "strings",
     "description": "String primitives and a fact with variables build directory listings, initials and a name's language",
-    "files": ["strings-ld.jsonld", "data/strings-ld.jsonld"]
+    "files": ["strings.jsonld", "data/strings.jsonld"]
   },
   {
-    "name": "property-paths-ld",
+    "name": "property-paths",
     "description": "A nested node without @id and @reverse express SPARQL's sequence and inverse property paths",
-    "files": ["property-paths-ld.jsonld", "data/property-paths-ld.jsonld"]
+    "files": ["property-paths.jsonld", "data/property-paths.jsonld"]
   },
   {
-    "name": "named-graph-ld",
+    "name": "named-graph",
     "description": "Graph nodes match parent links in a named JSON-LD graph and write ancestry into the same graph",
-    "files": ["named-graph-ld.jsonld", "data/named-graph-ld.jsonld"]
+    "files": ["named-graph.jsonld", "data/named-graph.jsonld"]
   },
   {
-    "name": "reported-claims-ld",
+    "name": "reported-claims",
     "description": "Graph terms record what sources say: a trusted claim is unquoted, an anonymous leaker matches by shape, and quoted names stay opaque",
-    "files": ["reported-claims-ld.jsonld"]
+    "files": ["reported-claims.jsonld"]
   },
   {
-    "name": "graph-terms-ld",
+    "name": "graph-terms",
     "description": "Graph terms quoted and unquoted: what Bob says holds, Lois Lane's knowledge stays about Superman, and renaming a graph term's own blank nodes keeps it the same",
-    "files": ["graph-terms-ld.jsonld"]
+    "files": ["graph-terms.jsonld"]
   },
   {
-    "name": "good-cobbler-ld",
+    "name": "good-cobbler",
     "description": "An @list pattern with a variable reads Joe's trade from the RDF list (good Cobbler)",
-    "files": ["good-cobbler-ld.jsonld", "data/good-cobbler-ld.jsonld"]
+    "files": ["good-cobbler.jsonld", "data/good-cobbler.jsonld"]
   },
   {
-    "name": "family-owl-ld",
+    "name": "family-owl",
     "description": "Named OWL 2 RL rules infer grandparents through a property chain and report a sameAs conflict",
-    "files": ["family-owl-ld.jsonld", "data/family-owl-ld.jsonld"]
+    "files": ["family-owl.jsonld", "data/family-owl.jsonld"]
   },
   {
-    "name": "thesaurus-ld",
+    "name": "thesaurus",
     "description": "Numbered SKOS entailments close broader links and exact matches and read an ordered collection's members",
-    "files": ["thesaurus-ld.jsonld", "data/thesaurus-ld.jsonld"]
+    "files": ["thesaurus.jsonld", "data/thesaurus.jsonld"]
   },
   {
-    "name": "people-validation-ld",
+    "name": "people-validation",
     "description": "Rules for SHACL Core constraints report Bob's missing name and underage age as validation results",
-    "files": ["people-validation-ld.jsonld", "data/people-validation-ld.jsonld"]
+    "files": ["people-validation.jsonld", "data/people-validation.jsonld"]
   },
   {
-    "name": "restricted-chase-ld",
+    "name": "restricted-chase",
     "description": "A father IRI minted from a SHA-256 digest only for a human without a supplied father keeps Bob and gives Ann one father",
-    "files": ["restricted-chase-ld.jsonld", "data/restricted-chase-ld.jsonld"]
+    "files": ["restricted-chase.jsonld", "data/restricted-chase.jsonld"]
   },
   {
-    "name": "unknown-facts-ld",
+    "name": "unknown-facts",
     "description": "Negations over named-graph patterns separate unknown fields from confirmed absences and show which outcomes the register can already decide",
-    "files": ["unknown-facts-ld.jsonld", "data/unknown-facts-ld.jsonld"]
+    "files": ["unknown-facts.jsonld", "data/unknown-facts.jsonld"]
   },
   {
-    "name": "deontic-logic-ld",
+    "name": "deontic-logic",
     "description": "Blank-node violations and a negation over compensation leave Alice's missed consent uncompensated, so her case requires review",
-    "files": ["deontic-logic-ld.jsonld", "data/deontic-logic-ld.jsonld"]
+    "files": ["deontic-logic.jsonld", "data/deontic-logic.jsonld"]
   },
   {
-    "name": "aunt-agatha-ld",
+    "name": "aunt-agatha",
     "description": "All four models of Pelletier's clues make Agatha the killer, counted per resident with findall and rdf_count",
-    "files": ["aunt-agatha-ld.jsonld", "data/aunt-agatha-ld.jsonld"]
+    "files": ["aunt-agatha.jsonld", "data/aunt-agatha.jsonld"]
   },
   {
-    "name": "bill-of-materials-ld",
+    "name": "bill-of-materials",
     "description": "Tabled paths explode a bicycle's structure to 64 spokes and 9 bolts and roll up its exact decimal parts cost of 625.30",
-    "files": ["bill-of-materials-ld.jsonld", "data/bill-of-materials-ld.jsonld"]
+    "files": ["bill-of-materials.jsonld", "data/bill-of-materials.jsonld"]
   },
   {
-    "name": "hanoi-ld",
+    "name": "hanoi",
     "description": "Backward rules over list terms with tails find the seven moves that carry three disks from the left peg to the right",
-    "files": ["hanoi-ld.jsonld"]
+    "files": ["hanoi.jsonld"]
   },
   {
-    "name": "wolf-goat-cabbage-ld",
+    "name": "wolf-goat-cabbage",
     "description": "A negation over every shorter search shows the river crossing needs seven trips and lists both seven-trip plans",
-    "files": ["wolf-goat-cabbage-ld.jsonld"]
+    "files": ["wolf-goat-cabbage.jsonld"]
   },
   {
-    "name": "monkey-bananas-ld",
+    "name": "monkey-bananas",
     "description": "A forward rule over plan lengths drives a backward search that finds four plans for the monkey to reach the bananas",
-    "files": ["monkey-bananas-ld.jsonld"]
+    "files": ["monkey-bananas.jsonld"]
   },
   {
-    "name": "collatz-ld",
+    "name": "collatz",
     "description": "A tabled relation builds the Collatz sequence of each starting value from 1 to 20, and 18 and 19 take 21 values",
-    "files": ["collatz-ld.jsonld"]
+    "files": ["collatz.jsonld"]
   },
   {
-    "name": "tournament-standings-ld",
+    "name": "tournament-standings",
     "description": "Collections over each club's matches total three points per win and goal difference, and a negation finds the league leader",
-    "files": ["tournament-standings-ld.jsonld", "data/tournament-standings-ld.jsonld"]
+    "files": ["tournament-standings.jsonld", "data/tournament-standings.jsonld"]
   },
   {
-    "name": "four-color-ld",
+    "name": "four-color",
     "description": "Backward rules walk RDF lists of countries and colours and test neighbour triples under once and not, colouring the EU map as four-color does",
-    "files": ["four-color-ld.jsonld", "data/four-color-ld.jsonld"]
+    "files": ["four-color.jsonld", "data/four-color.jsonld"]
   },
   {
-    "name": "eulerian-circuit-ld",
+    "name": "eulerian-circuit",
     "description": "Rules confined to each named graph test Euler's degree and connectivity criterion on three networks, matching the Logical English verdicts",
-    "files": ["eulerian-circuit-ld.jsonld", "data/eulerian-circuit-ld.jsonld"]
+    "files": ["eulerian-circuit.jsonld", "data/eulerian-circuit.jsonld"]
   },
   {
-    "name": "euclid-ld",
+    "name": "euclid",
     "description": "A tabled gcd relation gives three JSON-LD pairs their divisors and multiples and four fractions their lowest terms, as the Logical English example does",
-    "files": ["euclid-ld.jsonld", "data/euclid-ld.jsonld"]
+    "files": ["euclid.jsonld", "data/euclid.jsonld"]
   },
   {
-    "name": "sieve-ld",
+    "name": "sieve",
     "description": "Backward rules over logical lists, written as list nodes with a tail, sift the 25 primes up to 100 as sieve does",
-    "files": ["sieve-ld.jsonld"]
+    "files": ["sieve.jsonld"]
   },
   {
-    "name": "course-prerequisites-ld",
+    "name": "course-prerequisites",
     "description": "Transitive prerequisites and a nested negation over graph patterns find the courses each student may take next, and a query reports a prerequisite cycle instead of halting",
-    "files": ["course-prerequisites-ld.jsonld", "data/course-prerequisites-ld.jsonld"]
+    "files": ["course-prerequisites.jsonld", "data/course-prerequisites.jsonld"]
   },
   {
-    "name": "access-control-policy-ld",
+    "name": "access-control-policy",
     "description": "Negations over graph patterns and helper relations accept PolicyX's request, and a count confirms its three passing tests",
-    "files": ["access-control-policy-ld.jsonld", "data/access-control-policy-ld.jsonld"]
+    "files": ["access-control-policy.jsonld", "data/access-control-policy.jsonld"]
   },
   {
-    "name": "three-out-of-five-ld",
+    "name": "three-out-of-five",
     "description": "A count over the criteria on an RDF-list checklist scores four submissions and qualifies the two that meet at least three",
-    "files": ["three-out-of-five-ld.jsonld", "data/three-out-of-five-ld.jsonld"]
+    "files": ["three-out-of-five.jsonld", "data/three-out-of-five.jsonld"]
   },
   {
-    "name": "library-loans-ld",
+    "name": "library-loans",
     "description": "RDF date ordering and a negation over a return date find the overdue loan and remind Ann by name",
-    "files": ["library-loans-ld.jsonld", "data/library-loans-ld.jsonld"]
+    "files": ["library-loans.jsonld", "data/library-loans.jsonld"]
   },
   {
-    "name": "invoice-totals-ld",
+    "name": "invoice-totals",
     "description": "A sorted collection over blank-node invoice lines sums each invoice exactly and marks the one above 200 as large",
-    "files": ["invoice-totals-ld.jsonld", "data/invoice-totals-ld.jsonld"]
+    "files": ["invoice-totals.jsonld", "data/invoice-totals.jsonld"]
   },
   {
-    "name": "provenance-chain-ld",
+    "name": "provenance-chain",
     "description": "Tabled closure of prov:wasDerivedFrom passes a restrictive licence down a PROV-O chain to two published datasets and names who answers for them",
-    "files": ["provenance-chain-ld.jsonld", "data/provenance-chain-ld.jsonld"]
+    "files": ["provenance-chain.jsonld", "data/provenance-chain.jsonld"]
   },
   {
     "name": "deep-taxonomy-10",
@@ -294,32 +290,12 @@
     "description": "Backward definitions inside forward bodies"
   },
   {
-    "name": "fibonacci",
-    "description": "Fast doubling for exact Fibonacci numbers, and the golden ratio"
-  },
-  {
-    "name": "graphs",
-    "description": "Base data, negation and collection"
-  },
-  {
-    "name": "train-network",
-    "description": "Cities reached by trains around cycles, through a tabled left-recursive rule"
-  },
-  {
     "name": "terms",
     "description": "Quoted graphs, triple terms and residual witnesses"
   },
   {
-    "name": "existential-rules",
-    "description": "Existential rules: a fresh witness per activation, never a clash"
-  },
-  {
     "name": "reachability",
     "description": "Finite closure in a graph containing a cycle"
-  },
-  {
-    "name": "shortest-path",
-    "description": "Weighted paths and stratified minimum selection"
   },
   {
     "name": "path-discovery",
@@ -330,29 +306,8 @@
     "description": "Concatenation, mapping and summation"
   },
   {
-    "name": "strings",
-    "description": "Text construction and Unicode inspection"
-  },
-  {
-    "name": "inventory",
-    "description": "An invoice from collected line totals"
-  },
-  {
     "name": "permissions",
     "description": "Role permissions with exclusions"
-  },
-  {
-    "name": "witnesses",
-    "description": "Structured witnesses and shared multi-head conclusions"
-  },
-  {
-    "name": "state-transitions",
-    "description": "Account balances from an ordered event log"
-  },
-  {
-    "name": "integrity",
-    "description": "A provable integrity violation",
-    "halt_code": 65
   },
   {
     "name": "alternatives",
@@ -363,24 +318,12 @@
     "description": "Open lists and repeated-variable constraints"
   },
   {
-    "name": "schema-inference",
-    "description": "Subclasses, subproperties, domains and ranges"
-  },
-  {
     "name": "family-cousins",
     "description": "Generations, family branches and cousin relationships"
   },
   {
     "name": "dog-license",
     "description": "A licensing threshold based on collected dog counts"
-  },
-  {
-    "name": "hanoi",
-    "description": "Recursive construction of a disk-move sequence"
-  },
-  {
-    "name": "collatz",
-    "description": "Parity-based recursive trajectories over a range of starts"
   },
   {
     "name": "flat-map",
@@ -405,10 +348,6 @@
   {
     "name": "variable-predicates",
     "description": "Relations selected and renamed through data bindings"
-  },
-  {
-    "name": "good-cobbler",
-    "description": "Trade-specific classification from structured descriptions"
   },
   {
     "name": "peano",
@@ -452,7 +391,8 @@
   },
   {
     "name": "delfour",
-    "description": "A store scanner gives low-sugar advice from a signed, scoped insight, without learning the household's diabetes"
+    "description": "A store scanner gives low-sugar advice from a signed, scoped insight, without learning the household's diabetes",
+    "files": ["delfour.js"]
   },
   {
     "name": "queens",
@@ -469,10 +409,6 @@
   {
     "name": "peasant",
     "description": "Peasant multiplication and exponentiation by halving and doubling"
-  },
-  {
-    "name": "sieve",
-    "description": "The sieve of Eratosthenes over an explicit list of integers"
   },
   {
     "name": "goldbach",
@@ -495,22 +431,6 @@
     "description": "The zebra puzzle solved by narrowing five partially known houses"
   },
   {
-    "name": "aunt-agatha",
-    "description": "Who killed Aunt Agatha? A conclusion entailed by holding in every model of the premises"
-  },
-  {
-    "name": "four-color",
-    "description": "Four-colouring the map of the European Union"
-  },
-  {
-    "name": "wolf-goat-cabbage",
-    "description": "The river crossing, with seven crossings shown to be minimal"
-  },
-  {
-    "name": "monkey-bananas",
-    "description": "Every plan of up to five moves that gets the monkey the bananas"
-  },
-  {
     "name": "gps",
     "description": "Goal-driven parallel sequences: routes to a goal state within duration, cost, belief and comfort limits"
   },
@@ -524,7 +444,8 @@
   },
   {
     "name": "audited-grants",
-    "description": "A grant policy whose own proof and check report are read back as facts and audited, in the same language"
+    "description": "A grant policy whose own proof and check report are read back as facts and audited, in the same language",
+    "files": ["audited-grants.js"]
   },
   {
     "name": "data-value-right",
@@ -655,14 +576,6 @@
     "description": "Typing rules for a small expression language, run as a checker"
   },
   {
-    "name": "deontic-logic",
-    "description": "Obligations, prohibitions and compensation that does not erase a violation"
-  },
-  {
-    "name": "nixon-diamond",
-    "description": "A default guarded by negation, so a contrary rule takes priority"
-  },
-  {
     "name": "symbolic-derivative",
     "description": "Symbolic differentiation of structured formulas by the sum, product, quotient, power and chain rules"
   },
@@ -709,10 +622,6 @@
   {
     "name": "hamming-code",
     "description": "Parity syndromes and correction of a single flipped bit in Hamming(7,4)"
-  },
-  {
-    "name": "derived-rule",
-    "description": "An inline forward rule enabled by a cat and applied to a dog"
   },
   {
     "name": "derived-backward-rule",
@@ -1040,9 +949,9 @@
     "description": "Independent sensor messages raise an alert only for the observation above the temperature threshold"
   },
   {
-    "name": "message-alerts-ld",
+    "name": "message-alerts",
     "description": "Calls of rdf/4 with triple terms read each observation inside its message's payload when a whole log replays, so only the 29-degree message raises an alert",
-    "files": ["message-alerts-ld.jsonld", "data/message-alerts-ld.nt"]
+    "files": ["message-alerts.jsonld", "data/message-alerts.nt"]
   },
   {
     "name": "message-alerts-rq",
@@ -1067,7 +976,7 @@
     "name": "observations-owl2rl",
     "files": [
       "observations-owl2rl.ttl",
-      "observations-owl2rl.js",
+      "observations-owl2rl.jsonld",
       "data/observations-owl2rl.trig"
     ],
     "output": "ttl",

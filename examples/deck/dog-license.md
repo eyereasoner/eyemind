@@ -2,7 +2,7 @@
 
 *A rule that depends on counting, and an honest note about the count.*
 
-[dog-license.js](https://github.com/eyereasoner/eyemind/blob/main/examples/dog-license.js) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/dog-license.js) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/dog-license.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/dog-license.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=dog-license)
+[dog-license.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/dog-license.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/dog-license.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/dog-license.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/dog-license.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=dog-license)
 
 ---
 
@@ -34,54 +34,94 @@ see all of an owner's dogs before it can count them.
 
 ## What we tell eyemind
 
-```js
-fact(owns('alice', 'dog1'))
-fact(owns('alice', 'dog2'))
-fact(owns('alice', 'dog3'))
-fact(owns('alice', 'dog4'))
-fact(owns('alice', 'dog5'))
-fact(owns('bob', 'dog6'))
-fact(owns('bob', 'dog7'))
-fact(owner('alice'))
-fact(owner('bob'))
-// The length of a list, counted recursively.
-fact(length([], 0))
-implied_by(length([_, ...Xs], N), [length(Xs, Before), is(N, add(Before, 1))])
-implies(
-  [owner(Owner), findall(Dog, owns(Owner, Dog), Dogs), length(Dogs, N)],
-  dog_count(Owner, N),
-)
-implies([dog_count(Owner, N), gt(N, 4)], requires(Owner, 'dog_license'))
+The program is a JSON-LD document; these are all its `statements`:
+
+```json
+{ "@type": "Fact", "then": { "call": "owns", "args": ["alice", "dog1"] } },
+{ "@type": "Fact", "then": { "call": "owns", "args": ["alice", "dog2"] } },
+{ "@type": "Fact", "then": { "call": "owns", "args": ["alice", "dog3"] } },
+{ "@type": "Fact", "then": { "call": "owns", "args": ["alice", "dog4"] } },
+{ "@type": "Fact", "then": { "call": "owns", "args": ["alice", "dog5"] } },
+{ "@type": "Fact", "then": { "call": "owns", "args": ["bob", "dog6"] } },
+{ "@type": "Fact", "then": { "call": "owns", "args": ["bob", "dog7"] } },
+{ "@type": "Fact", "then": { "call": "owner", "args": ["alice"] } },
+{ "@type": "Fact", "then": { "call": "owner", "args": ["bob"] } },
+{
+  "@type": "Fact",
+  "comment": "The length of a list, counted recursively.",
+  "then": { "call": "length", "args": ["[]", 0] }
+},
+{
+  "@type": "BackwardRule",
+  "and": [
+    { "call": "length", "args": [{ "@id": "var:Xs" }, { "@id": "var:Before" }] },
+    {
+      "call": "is",
+      "args": [{ "@id": "var:N" }, { "call": "add", "args": [{ "@id": "var:Before" }, 1] }]
+    }
+  ],
+  "then": {
+    "call": "length",
+    "args": [{ "list": [{ "@id": "var:_0" }], "tail": { "@id": "var:Xs" } }, { "@id": "var:N" }]
+  }
+},
+{
+  "@type": "Rule",
+  "and": [
+    { "call": "owner", "args": [{ "@id": "var:Owner" }] },
+    {
+      "call": "findall",
+      "args": [
+        { "@id": "var:Dog" },
+        { "call": "owns", "args": [{ "@id": "var:Owner" }, { "@id": "var:Dog" }] },
+        { "@id": "var:Dogs" }
+      ]
+    },
+    { "call": "length", "args": [{ "@id": "var:Dogs" }, { "@id": "var:N" }] }
+  ],
+  "then": { "call": "dog_count", "args": [{ "@id": "var:Owner" }, { "@id": "var:N" }] }
+},
+{
+  "@type": "Rule",
+  "and": [
+    { "call": "dog_count", "args": [{ "@id": "var:Owner" }, { "@id": "var:N" }] },
+    { "call": "gt", "args": [{ "@id": "var:N" }, 4] }
+  ],
+  "then": { "call": "requires", "args": [{ "@id": "var:Owner" }, "dog_license"] }
+}
 ```
 
-- The `fact` lines say who owns which dog, and who the owners are.
-  Capitalized names such as `Owner`, `Dog` and `N` are variables:
-  placeholders for any value.
-- `length` counts a list. The empty list `[]` has length 0. The
-  `implied_by(conclusion, premise)` line is a backward rule, used on demand: a
-  list made of a first item (`_`, "any item, we don't care which") followed by
-  the rest `Xs` is one longer than the rest. `is(N, add(Before, 1))` is a
-  **built-in calculation**: eyemind adds 1.
-- `implies(premise, conclusion)` is a forward rule: whenever the premise
-  holds, conclude the conclusion; a premise in square brackets needs all its
-  parts. The first one uses `findall(Dog, owns(Owner, Dog), Dogs)`: it
-  **collects** every dog of that owner into one list, `Dogs`, whose length is
-  the count.
-- The last rule applies the threshold: `gt(N, 4)` is another built-in test,
-  "N is greater than 4".
+- The `Fact` statements say who owns which dog, and who the owners are. A
+  `call` names a relation and its `args` are its arguments, so the first
+  fact reads *Alice owns `dog1`*.
+- `length` counts a list. The empty list `"[]"` has length 0. The
+  `BackwardRule` is used on demand: a list made of a first item followed
+  by the rest `Xs` (a `list` with a `tail`) is one longer than the rest.
+  `{ "@id": "var:Xs" }` is a variable, a placeholder for any value;
+  `var:_0` is "any item, we don't care which". The `is` goal is a
+  **built-in calculation**: eyemind adds 1 to `Before` and gives the result
+  to `N`.
+- A `Rule` is a forward rule: whenever every goal of its `and` holds,
+  eyemind concludes its `then`. The first one uses `findall`, with
+  arguments `Dog`, an `owns` goal and `Dogs`: it **collects** every dog of
+  that owner into one list, `Dogs`, whose length is the count.
+- The last rule applies the threshold: `gt` with `N` and 4 is another
+  built-in test, "N is greater than 4".
 
 ---
 
 ## What eyemind concludes
 
+eyemind writes its conclusions as JSON-LD: one `ls:Answer` for each, whose
+`ls:term` is the fact written as a term:
+
 ```js
-// Conclusions: the facts the program derives, in the order derived.
 dog_count('alice', 5)
 dog_count('bob', 2)
 requires('alice', 'dog_license')
 ```
 
-The program has no query, so eyemind lists every fact it derived. Alice has
+The program has no `Query`, so eyemind lists every fact it derived. Alice has
 5 dogs and needs a license. Bob has 2 and does not: since 2 is not more than
 4, no license conclusion is drawn for him.
 
@@ -125,8 +165,8 @@ It has three parts:
 - **The steps**: one per derived fact, recording the firing behind it. A
   step reads `step(what, by which rule, with which values, using what)`.
   Rules are cited by their place in the program: the seven `owns` facts are
-  lines 1 to 7, the owners 8 and 9, the `length` lines 10 and 11, and the two
-  forward rules 12 and 13. The values in curly braces say what each variable
+  statements 1 to 7, the owners 8 and 9, the `length` statements 10 and 11,
+  and the two forward rules 12 and 13. The values in curly braces say what each variable
   of the rule stood for. The `A` in the collections is not a value: it is the
   open placeholder, "any dog".
 - **The certificate**: the **listings** `derived(Pattern, Facts)` hold every
@@ -187,18 +227,19 @@ questions.
 ## Try it
 
 ```sh
-eyemind examples/dog-license.js
-eyemind --check-proof examples/proof/dog-license.js examples/dog-license.js
+eyemind examples/dog-license.jsonld
+eyemind --check-proof examples/proof/dog-license.js examples/dog-license.jsonld
 ```
 
 The second command checks the saved proof and prints the report above,
 ending with `verdict('checked')`.
 
 Or open it in the [playground](https://eyereasoner.github.io/eyemind/playground/#example=dog-license).
-Add `fact(owns('bob', 'dog8'))`, `fact(owns('bob', 'dog9'))` and
-`fact(owns('bob', 'dog10'))`, and run again: Bob's count becomes 5 and he
-needs a license too. Or lower the threshold by changing `gt(N, 4)` to
-`gt(N, 1)`: Bob's two dogs are then enough.
+Add three facts such as
+`{ "@type": "Fact", "then": { "call": "owns", "args": ["bob", "dog8"] } }`,
+for `dog8`, `dog9` and `dog10`, and run again: Bob's count becomes 5 and he
+needs a license too. Or lower the threshold by changing the 4 in the `gt`
+goal to 1: Bob's two dogs are then enough.
 
 ---
 

@@ -2,7 +2,7 @@
 
 *Working out (2 × 3) + (10 − 4), and showing every intermediate result.*
 
-[expression-eval.js](https://github.com/eyereasoner/eyemind/blob/main/examples/expression-eval.js) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/expression-eval.js) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/expression-eval.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/expression-eval.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=expression-eval)
+[expression-eval.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/expression-eval.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/expression-eval.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/expression-eval.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/expression-eval.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=expression-eval)
 
 ---
 
@@ -40,60 +40,135 @@ by first evaluating its children.
 
 ## What we tell eyemind
 
-Every part of the formula gets a name, called a **node**. These are the
-facts, numbered 1 to 8:
+A program is a JSON-LD document with a list of `statements`, each with a
+`@type` that says what kind of statement it is. Every part of the formula
+gets a name, called a **node**. These are the facts, numbered 1 to 8:
 
-```js
-// the leaves: literal(Node, Number)
-fact(literal('n2', 2))
-fact(literal('n3', 3))
-fact(literal('n10', 10))
-fact(literal('n4', 4))
-// the inner nodes: expression(Node, Operation, Left, Right)
-fact(expression('product', 'mul', 'n2', 'n3'))
-fact(expression('difference', 'sub', 'n10', 'n4'))
-fact(expression('total', 'add', 'product', 'difference'))
-fact(root('example', 'total'))
+```json
+{
+  "@type": "Fact",
+  "comment": "the leaves: literal(Node, Number)",
+  "then": { "call": "literal", "args": ["n2", 2] }
+},
+{ "@type": "Fact", "then": { "call": "literal", "args": ["n3", 3] } },
+{ "@type": "Fact", "then": { "call": "literal", "args": ["n10", 10] } },
+{ "@type": "Fact", "then": { "call": "literal", "args": ["n4", 4] } },
+{
+  "@type": "Fact",
+  "comment": "the inner nodes: expression(Node, Operation, Left, Right)",
+  "then": { "call": "expression", "args": ["product", "mul", "n2", "n3"] }
+},
+{
+  "@type": "Fact",
+  "then": { "call": "expression", "args": ["difference", "sub", "n10", "n4"] }
+},
+{
+  "@type": "Fact",
+  "then": { "call": "expression", "args": ["total", "add", "product", "difference"] }
+},
+{ "@type": "Fact", "then": { "call": "root", "args": ["example", "total"] } },
 ```
 
-`product` multiplies `n2` and `n3`; `difference` subtracts `n4` from `n10`;
-`total` adds those two. The formula called `example` starts at `total`.
+A `Fact` states its `then` as true: a `call` names a relation and its `args`
+are its arguments. `product` multiplies `n2` and `n3`; `difference`
+subtracts `n4` from `n10`; `total` adds those two. The formula called
+`example` starts at `total`.
 
-Then the rules, numbered 9 to 14, and the question:
+Then the rules, numbered 9 to 14. The first two say how to find a node's
+value:
 
-```js
-// A node's value is its literal, or its operation applied to its children's values.
-implied_by(value(Node, Value), literal(Node, Value))
-implied_by(
-  value(Node, Value),
-  [
-    expression(Node, Operation, Left, Right),
-    value(Left, L),
-    value(Right, R),
-    calculate(Operation, L, R, Value),
+```json
+{
+  "@type": "BackwardRule",
+  "comment": "A node's value is its literal, or its operation applied to its children's values.",
+  "and": [{ "call": "literal", "args": [{ "@id": "var:Node" }, { "@id": "var:Value" }] }],
+  "then": { "call": "value", "args": [{ "@id": "var:Node" }, { "@id": "var:Value" }] }
+},
+{
+  "@type": "BackwardRule",
+  "and": [
+    {
+      "call": "expression",
+      "args": [
+        { "@id": "var:Node" },
+        { "@id": "var:Operation" },
+        { "@id": "var:Left" },
+        { "@id": "var:Right" }
+      ]
+    },
+    { "call": "value", "args": [{ "@id": "var:Left" }, { "@id": "var:L" }] },
+    { "call": "value", "args": [{ "@id": "var:Right" }, { "@id": "var:R" }] },
+    {
+      "call": "calculate",
+      "args": [
+        { "@id": "var:Operation" },
+        { "@id": "var:L" },
+        { "@id": "var:R" },
+        { "@id": "var:Value" }
+      ]
+    }
   ],
-)
-// One clause per operation name.
-implied_by(calculate('add', L, R, Value), is(Value, add(L, R)))
-implied_by(calculate('sub', L, R, Value), is(Value, sub(L, R)))
-implied_by(calculate('mul', L, R, Value), is(Value, mul(L, R)))
-implies([root(Name, Node), value(Node, Value)], result(Name, Value))
-query(result(Name, Value))
+  "then": { "call": "value", "args": [{ "@id": "var:Node" }, { "@id": "var:Value" }] }
+},
 ```
 
-Capitalized names (`Node`, `Value`, `L`, ...) are **variables**: blanks that
-stand for whatever fits. Square brackets around several conditions mean *all
-of these*.
+`{ "@id": "var:Node" }`, `var:Value`, `var:L` and the like are
+**variables**: blanks that stand for whatever fits, the same value wherever a
+statement repeats them. A `BackwardRule` is used on demand: when eyemind
+needs its `then`, it tries to show every goal of its `and`, in order. Rule
+9: a number node's value is its number. Rule 10: an expression node's value
+is found by evaluating its left and right children, then calculating.
 
-- `implied_by(conclusion, condition)` is a **backward rule**: when eyemind
-  needs the conclusion, it tries to show the condition. Rule 9: a number
-  node's value is its number. Rule 10: an expression node's value is found by
-  evaluating its left and right children, then calculating.
-- Rules 11 to 13 say what each operation name means.
-  `is(Value, add(L, R))` is eyemind's arithmetic: it computes L + R and
-  makes `Value` the answer. `sub` subtracts and `mul` multiplies.
-- Rule 14 is a **forward rule**, `implies(premise, conclusion)`: once the root
-  node of a formula has a value, it records that as the formula's result.
+The next three rules, one per operation name, say what each operation
+means; the one for `add` reads:
+
+```json
+{
+  "@type": "BackwardRule",
+  "comment": "One clause per operation name.",
+  "and": [
+    {
+      "call": "is",
+      "args": [
+        { "@id": "var:Value" },
+        { "call": "add", "args": [{ "@id": "var:L" }, { "@id": "var:R" }] }
+      ]
+    }
+  ],
+  "then": {
+    "call": "calculate",
+    "args": ["add", { "@id": "var:L" }, { "@id": "var:R" }, { "@id": "var:Value" }]
+  }
+},
+…
+```
+
+An `is` call is eyemind's arithmetic: it computes its second argument, here
+the term `add` of L and R, and makes its first, `var:Value`, the result.
+Rules 12 and 13 do the same with `sub`, which subtracts, and `mul`, which
+multiplies.
+
+The last rule and the question:
+
+```json
+{
+  "@type": "Rule",
+  "and": [
+    { "call": "root", "args": [{ "@id": "var:Name" }, { "@id": "var:Node" }] },
+    { "call": "value", "args": [{ "@id": "var:Node" }, { "@id": "var:Value" }] }
+  ],
+  "then": { "call": "result", "args": [{ "@id": "var:Name" }, { "@id": "var:Value" }] }
+},
+{
+  "@type": "Query",
+  "and": [{ "call": "result", "args": [{ "@id": "var:Name" }, { "@id": "var:Value" }] }],
+  "then": { "call": "result", "args": [{ "@id": "var:Name" }, { "@id": "var:Value" }] }
+}
+```
+
+Rule 14 is a **forward rule**, a `Rule`: once the root node of a formula has
+a value, it records that as the formula's result. The `Query` asks for every
+`result` and reports each answer as its `then` term.
 
 Rule 10 uses itself on the children. This is **recursion**: the same rule
 applied to smaller and smaller pieces until it reaches plain numbers.
@@ -102,8 +177,10 @@ applied to smaller and smaller pieces until it reaches plain numbers.
 
 ## What eyemind concludes
 
+eyemind writes its conclusions as JSON-LD: one `ls:Answer` for each answer,
+whose `ls:term` is the answer written as a term:
+
 ```js
-// Answers: each instance of a query() that holds.
 result('example', 12)
 ```
 
@@ -200,19 +277,19 @@ and it is every answer of the question. Had the proof claimed
 ## Try it
 
 ```sh
-eyemind examples/expression-eval.js
-eyemind --proof examples/expression-eval.js
-eyemind -c examples/expression-eval.js
-eyemind --check-proof examples/proof/expression-eval.js examples/expression-eval.js
+eyemind examples/expression-eval.jsonld
+eyemind --proof examples/expression-eval.jsonld
+eyemind -c examples/expression-eval.jsonld
+eyemind --check-proof examples/proof/expression-eval.js examples/expression-eval.jsonld
 ```
 
 Or open it in the [playground](https://eyereasoner.github.io/eyemind/playground/#example=expression-eval).
 
-Change `fact(literal('n4', 4))` to `fact(literal('n4', 1))` and run again:
-the difference becomes 9 and the answer `result('example', 15)`. Change
-`'add'` to `'mul'` in the `total` node: the answer becomes
-`result('example', 36)`. Change it to `'div'` instead: no rule says what
-`'div'` means, so eyemind reports no answers.
+Change the `args` of the `literal` fact for `n4` from `["n4", 4]` to
+`["n4", 1]` and run again: the difference becomes 9 and the answer
+`result('example', 15)`. Change `"add"` to `"mul"` in the `total` node: the answer becomes
+`result('example', 36)`. Change it to `"div"` instead: no rule says what
+`div` means, so eyemind reports no answers.
 
 ---
 

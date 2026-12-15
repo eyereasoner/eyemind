@@ -1,0 +1,317 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Program",
+  "comment": "Detecting and repairing a transmission error. A seven-bit Hamming(7,4) code word carries four data bits and three parity bits, extra bits that make certain groups of bits add up to an even number. Recomputing the three parity checks on arrival gives the syndrome, a number from 0 to 7: 0 means no error was found, any other value is the position of the one flipped bit, which is then corrected. The program decodes three packets: the damaged one has bit 5 flipped, the intact one has syndrome 0, and in the last one bit 7 is flipped back to give all zeros; it reports each corrected word and its four data bits. Backward list recursion rebuilds the corrected word, and the proof checker recomputes every parity calculation. Correction assumes at most one flipped bit: multiple errors can be miscorrected.",
+  "statements": [
+    {
+      "@type": "Fact",
+      "then": { "call": "received", "args": ["damaged", { "list": [1, 0, 1, 1, 1, 1, 0] }] }
+    },
+    {
+      "@type": "Fact",
+      "then": { "call": "received", "args": ["intact", { "list": [1, 0, 1, 1, 0, 1, 0] }] }
+    },
+    {
+      "@type": "Fact",
+      "then": { "call": "received", "args": ["last_bit", { "list": [0, 0, 0, 0, 0, 0, 1] }] }
+    },
+    {
+      "@type": "Fact",
+      "comment": "bits(Word): every item of Word is 0 or 1.",
+      "then": { "call": "bit", "args": [0] }
+    },
+    { "@type": "Fact", "then": { "call": "bit", "args": [1] } },
+    { "@type": "Fact", "then": { "call": "bits", "args": ["[]"] } },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "bit", "args": [{ "@id": "var:B" }] },
+        { "call": "bits", "args": [{ "@id": "var:Rest" }] }
+      ],
+      "then": {
+        "call": "bits",
+        "args": [{ "list": [{ "@id": "var:B" }], "tail": { "@id": "var:Rest" } }]
+      }
+    },
+    {
+      "@type": "Fact",
+      "comment": "correct(Word, Position, Syndrome, Fixed): flip the bit whose position equals the syndrome and copy every other bit.",
+      "then": { "call": "correct", "args": ["[]", { "@id": "var:_0" }, { "@id": "var:_1" }, "[]"] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        {
+          "call": "correct_bit",
+          "args": [
+            { "@id": "var:Position" },
+            { "@id": "var:Syndrome" },
+            { "@id": "var:Bit" },
+            { "@id": "var:Fixed" }
+          ]
+        },
+        {
+          "call": "is",
+          "args": [{ "@id": "var:Next" }, { "call": "add", "args": [{ "@id": "var:Position" }, 1] }]
+        },
+        {
+          "call": "correct",
+          "args": [
+            { "@id": "var:Rest" },
+            { "@id": "var:Next" },
+            { "@id": "var:Syndrome" },
+            { "@id": "var:Tail" }
+          ]
+        }
+      ],
+      "then": {
+        "call": "correct",
+        "args": [
+          { "list": [{ "@id": "var:Bit" }], "tail": { "@id": "var:Rest" } },
+          { "@id": "var:Position" },
+          { "@id": "var:Syndrome" },
+          { "list": [{ "@id": "var:Fixed" }], "tail": { "@id": "var:Tail" } }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "eq", "args": [{ "@id": "var:Position" }, { "@id": "var:Syndrome" }] },
+        {
+          "call": "is",
+          "args": [{ "@id": "var:Fixed" }, { "call": "sub", "args": [1, { "@id": "var:Bit" }] }]
+        }
+      ],
+      "then": {
+        "call": "correct_bit",
+        "args": [
+          { "@id": "var:Position" },
+          { "@id": "var:Syndrome" },
+          { "@id": "var:Bit" },
+          { "@id": "var:Fixed" }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [{ "call": "ne", "args": [{ "@id": "var:Position" }, { "@id": "var:Syndrome" }] }],
+      "then": {
+        "call": "correct_bit",
+        "args": [
+          { "@id": "var:Position" },
+          { "@id": "var:Syndrome" },
+          { "@id": "var:Bit" },
+          { "@id": "var:Bit" }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "Parity bits sit at positions 1, 2 and 4; data bits at 3, 5, 6 and 7.",
+      "and": [
+        {
+          "call": "bits",
+          "args": [
+            {
+              "list": [
+                { "@id": "var:B1" },
+                { "@id": "var:B2" },
+                { "@id": "var:B3" },
+                { "@id": "var:B4" },
+                { "@id": "var:B5" },
+                { "@id": "var:B6" },
+                { "@id": "var:B7" }
+              ]
+            }
+          ]
+        },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:S1" },
+            {
+              "call": "mod",
+              "args": [
+                {
+                  "call": "add",
+                  "args": [
+                    { "call": "add", "args": [{ "@id": "var:B1" }, { "@id": "var:B3" }] },
+                    { "call": "add", "args": [{ "@id": "var:B5" }, { "@id": "var:B7" }] }
+                  ]
+                },
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:S2" },
+            {
+              "call": "mod",
+              "args": [
+                {
+                  "call": "add",
+                  "args": [
+                    { "call": "add", "args": [{ "@id": "var:B2" }, { "@id": "var:B3" }] },
+                    { "call": "add", "args": [{ "@id": "var:B6" }, { "@id": "var:B7" }] }
+                  ]
+                },
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:S4" },
+            {
+              "call": "mod",
+              "args": [
+                {
+                  "call": "add",
+                  "args": [
+                    { "call": "add", "args": [{ "@id": "var:B4" }, { "@id": "var:B5" }] },
+                    { "call": "add", "args": [{ "@id": "var:B6" }, { "@id": "var:B7" }] }
+                  ]
+                },
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:Syndrome" },
+            {
+              "call": "add",
+              "args": [
+                { "@id": "var:S1" },
+                {
+                  "call": "add",
+                  "args": [
+                    { "call": "mul", "args": [2, { "@id": "var:S2" }] },
+                    { "call": "mul", "args": [4, { "@id": "var:S4" }] }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "call": "correct",
+          "args": [
+            {
+              "list": [
+                { "@id": "var:B1" },
+                { "@id": "var:B2" },
+                { "@id": "var:B3" },
+                { "@id": "var:B4" },
+                { "@id": "var:B5" },
+                { "@id": "var:B6" },
+                { "@id": "var:B7" }
+              ]
+            },
+            1,
+            { "@id": "var:Syndrome" },
+            { "@id": "var:Corrected" }
+          ]
+        },
+        {
+          "call": "unify",
+          "args": [
+            { "@id": "var:Corrected" },
+            {
+              "list": [
+                { "@id": "var:_0" },
+                { "@id": "var:_1" },
+                { "@id": "var:D1" },
+                { "@id": "var:_2" },
+                { "@id": "var:D2" },
+                { "@id": "var:D3" },
+                { "@id": "var:D4" }
+              ]
+            }
+          ]
+        }
+      ],
+      "then": {
+        "call": "decode",
+        "args": [
+          {
+            "list": [
+              { "@id": "var:B1" },
+              { "@id": "var:B2" },
+              { "@id": "var:B3" },
+              { "@id": "var:B4" },
+              { "@id": "var:B5" },
+              { "@id": "var:B6" },
+              { "@id": "var:B7" }
+            ]
+          },
+          { "@id": "var:Syndrome" },
+          { "@id": "var:Corrected" },
+          {
+            "list": [
+              { "@id": "var:D1" },
+              { "@id": "var:D2" },
+              { "@id": "var:D3" },
+              { "@id": "var:D4" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "@type": "Rule",
+      "and": [
+        { "call": "received", "args": [{ "@id": "var:Name" }, { "@id": "var:Word" }] },
+        {
+          "call": "decode",
+          "args": [
+            { "@id": "var:Word" },
+            { "@id": "var:Syndrome" },
+            { "@id": "var:Corrected" },
+            { "@id": "var:Payload" }
+          ]
+        }
+      ],
+      "then": {
+        "call": "decoded",
+        "args": [
+          { "@id": "var:Name" },
+          { "@id": "var:Syndrome" },
+          { "@id": "var:Corrected" },
+          { "@id": "var:Payload" }
+        ]
+      }
+    },
+    {
+      "@type": "Query",
+      "and": [
+        {
+          "call": "decoded",
+          "args": [
+            { "@id": "var:Name" },
+            { "@id": "var:Syndrome" },
+            { "@id": "var:Corrected" },
+            { "@id": "var:Payload" }
+          ]
+        }
+      ],
+      "then": {
+        "call": "decoded",
+        "args": [
+          { "@id": "var:Name" },
+          { "@id": "var:Syndrome" },
+          { "@id": "var:Corrected" },
+          { "@id": "var:Payload" }
+        ]
+      }
+    }
+  ]
+}

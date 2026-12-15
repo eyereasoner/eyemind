@@ -2,7 +2,7 @@
 
 *Reviewing a contract's clauses: what is risky, how risky, and what to fix.*
 
-[policy-risk.js](https://github.com/eyereasoner/eyemind/blob/main/examples/policy-risk.js) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/policy-risk.js) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/policy-risk.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/policy-risk.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=policy-risk)
+[policy-risk.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/policy-risk.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/policy-risk.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/policy-risk.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/policy-risk.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=policy-risk)
 
 ---
 
@@ -35,32 +35,45 @@ with its own illustrative weights.
 
 ## What we tell eyemind: the clauses
 
-```js
-fact(permission('c1', 'remove_account'))
-fact(permission('c2', 'change_terms'))
-fact(permission('c3', 'share_data'))
-fact(prohibition('c4', 'export_data'))
-fact(notice_days('c2', 3))
-fact(permission('c5', 'share_data'))
-fact(safeguard('c5', 'consent'))
-fact(permission('c6', 'change_terms'))
-fact(notice_days('c6', 14))
-// Weights added to the base score of each kind of finding.
-fact(importance('consent', 12))
-// … and three more importance weights
-// Days of notice required before the terms change.
-fact(required_notice(14))
+The program is a JSON-LD document whose `statements` start with the clauses:
+
+```json
+{
+  "@type": "Fact",
+  "comment": "The clauses of the policy and their safeguards.",
+  "then": { "call": "permission", "args": ["c1", "remove_account"] }
+},
+{ "@type": "Fact", "then": { "call": "permission", "args": ["c2", "change_terms"] } },
+{ "@type": "Fact", "then": { "call": "permission", "args": ["c3", "share_data"] } },
+{ "@type": "Fact", "then": { "call": "prohibition", "args": ["c4", "export_data"] } },
+{ "@type": "Fact", "then": { "call": "notice_days", "args": ["c2", 3] } },
+{ "@type": "Fact", "then": { "call": "permission", "args": ["c5", "share_data"] } },
+{ "@type": "Fact", "then": { "call": "safeguard", "args": ["c5", "consent"] } },
+{ "@type": "Fact", "then": { "call": "permission", "args": ["c6", "change_terms"] } },
+{ "@type": "Fact", "then": { "call": "notice_days", "args": ["c6", 14] } },
+{
+  "@type": "Fact",
+  "comment": "Weights added to the base score of each kind of finding.",
+  "then": { "call": "importance", "args": ["retention", 20] }
+},
+…
+{
+  "@type": "Fact",
+  "comment": "Days of notice required before the terms change.",
+  "then": { "call": "required_notice", "args": [14] }
+},
 ```
 
-`fact(…)` states something plainly true. `permission('c1',
-'remove_account')` reads *clause c1 allows the provider to remove your
-account*; `prohibition('c4', 'export_data')` reads *clause c4 forbids you to
-export your data*.
+A `Fact` states its `then` plainly true. Its `call` names a relation and
+`args` lists the arguments, plain strings being names: `permission` with
+`"c1"` and `"remove_account"` reads *clause c1 allows the provider to remove
+your account*; `prohibition` with `"c4"` and `"export_data"` reads *clause
+c4 forbids you to export your data*.
 
 c3 and c5 both allow sharing data, but only c5 asks for consent. c2 and c6
 both let the provider change the terms, but c2 gives only 3 days' notice
 where 14 are required. The four weights are retention 20, prior notice 15,
-consent 12 and portability 10.
+consent 12 and portability 10; the `…` stands for the last three.
 
 ---
 
@@ -68,27 +81,42 @@ consent 12 and portability 10.
 
 Each kind of risk has a rule. This one flags sharing without consent:
 
-```js
-implies(
-  [
-    permission(Clause, 'share_data'),
-    not(safeguard(Clause, 'consent')),
-    importance('consent', Weight),
-    is(Raw, add(85, Weight)),
+```json
+{
+  "@type": "Rule",
+  "and": [
+    { "call": "permission", "args": [{ "@id": "var:Clause" }, "share_data"] },
+    {
+      "call": "not",
+      "args": [{ "call": "safeguard", "args": [{ "@id": "var:Clause" }, "consent"] }]
+    },
+    { "call": "importance", "args": ["consent", { "@id": "var:Weight" }] },
+    {
+      "call": "is",
+      "args": [{ "@id": "var:Raw" }, { "call": "add", "args": [85, { "@id": "var:Weight" }] }]
+    }
   ],
-  finding(Clause, Raw, 'sharing_without_consent', 'require_consent'),
-)
+  "then": {
+    "call": "finding",
+    "args": [
+      { "@id": "var:Clause" },
+      { "@id": "var:Raw" },
+      "sharing_without_consent",
+      "require_consent"
+    ]
+  }
+},
 ```
 
-- `implies(conditions, conclusion)` is a **forward rule**: whenever all the
-  conditions in the square brackets hold, eyemind adds the conclusion.
-  `Clause`, `Weight` and `Raw` are variables: placeholders that take
-  whatever values make the rule fit.
-- `not(…)` means **"not found"**: the rule fires only if no consent
+- A `Rule` is a **forward rule**: whenever all the goals of its `and` hold,
+  eyemind adds its `then`. `{ "@id": "var:Clause" }`, `var:Weight` and
+  `var:Raw` are variables: placeholders that take whatever values make the
+  rule fit.
+- A `not` goal means **"not found"**: the rule fires only if no consent
   safeguard is known for that clause.
-- `is(Raw, add(85, Weight))` is a **built-in** calculation: it computes the
-  raw score, a base score for this kind of risk plus the weight of the
-  concern.
+- `is` is a **built-in** calculation: it gives `Raw` the value of
+  `add(85, Weight)`, a base score for this kind of risk plus the weight of
+  the concern.
 
 The four kinds of risk have base scores 90 (account removal without notice
 or an "inform" safeguard), 70 (too little notice before changing the terms),
@@ -96,10 +124,23 @@ or an "inform" safeguard), 70 (too little notice before changing the terms),
 
 Further rules cap scores at 100, label them high (80 or more), moderate (50
 to 79) or low, and give each finding a **rank**: 1 plus the number of
-findings that score higher.
-`findall_sorted(Other, higher(Score, Other), Higher)` *collects* into one
-list `Higher` every score that is higher than this one, sorted from low to
-high, and a small `count` definition counts that list one item at a time.
+findings that score higher:
+
+```json
+{
+  "call": "findall_sorted",
+  "args": [
+    { "@id": "var:Other" },
+    { "call": "higher", "args": [{ "@id": "var:Score" }, { "@id": "var:Other" }] },
+    { "@id": "var:Higher" }
+  ]
+},
+{ "call": "count", "args": [{ "@id": "var:Higher" }, { "@id": "var:Count" }] },
+```
+
+The `findall_sorted` goal *collects* into one list `Higher` every score that
+is higher than this one, sorted from low to high, and a small `count`
+definition counts that list one item at a time.
 Sorting makes the list independent of the order in which the scores were
 derived, which lets the checker confirm it (see below).
 
@@ -107,8 +148,9 @@ derived, which lets the checker confirm it (see below).
 
 ## What eyemind concludes
 
+eyemind writes its conclusions as JSON-LD answers, whose terms are these:
+
 ```js
-// Answers: each instance of a query() that holds.
 report(1, 'c1', 100, 'high', 'no_removal_safeguards', 'add_notice_and_inform')
 report(2, 'c3', 97, 'high', 'sharing_without_consent', 'require_consent')
 report(3, 'c2', 85, 'high', short_notice(3, 14), increase_notice(14))
@@ -289,15 +331,15 @@ they are every answer of its question.
 ## Try it
 
 ```sh
-eyemind examples/policy-risk.js                                              # the report
-eyemind --check-proof examples/proof/policy-risk.js examples/policy-risk.js  # the check
+eyemind examples/policy-risk.jsonld                                              # the report
+eyemind --check-proof examples/proof/policy-risk.js examples/policy-risk.jsonld  # the check
 ```
 
 Or open it in the [playground](https://eyereasoner.github.io/eyemind/playground/#example=policy-risk).
-Add `fact(safeguard('c3', 'consent'))` and run again: the c3 finding
-disappears, and c2 and c4 move up to ranks 2 and 3. Or change c2's notice to
-`fact(notice_days('c2', 14))`: c2 now gives enough notice, its finding
-disappears, and c4 moves up to rank 3.
+Add a fact whose `then` is `{ "call": "safeguard", "args": ["c3", "consent"] }`
+and run again: the c3 finding disappears, and c2 and c4 move up to ranks 2
+and 3. Or change the `args` of c2's `notice_days` fact to `["c2", 14]`: c2
+now gives enough notice, its finding disappears, and c4 moves up to rank 3.
 
 ---
 

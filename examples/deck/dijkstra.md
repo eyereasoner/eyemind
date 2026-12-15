@@ -2,7 +2,7 @@
 
 *The shortest road from a to f, found the way a route planner finds it.*
 
-[dijkstra.js](https://github.com/eyereasoner/eyemind/blob/main/examples/dijkstra.js) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/dijkstra.js) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/dijkstra.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/dijkstra.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=dijkstra)
+[dijkstra.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/dijkstra.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/dijkstra.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/dijkstra.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/dijkstra.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=dijkstra)
 
 ---
 
@@ -40,29 +40,69 @@ its distance so that the proof can reconstruct the settled paths.
 
 ## What we tell eyemind: the map
 
-```js
-fact(
-  network([
-    edge('a', 'b', 4),
-    edge('a', 'c', 2),
-    // … seven more roads
-  ]),
-)
+The program is a JSON-LD document whose `statements` start with the map:
 
-// Every length is nonnegative, which Dijkstra's algorithm relies on.
-fact(valid_edges([]))
-implied_by(valid_edges([edge(_, _, Length), ...Rest]), [ge(Length, 0), valid_edges(Rest)])
+```json
+{
+  "@type": "Fact",
+  "comment": "The road map, as one list of edge(From, To, Length) terms, so that dijkstra can be given any list of edges.",
+  "then": {
+    "call": "network",
+    "args": [
+      {
+        "list": [
+          { "call": "edge", "args": ["a", "b", 4] },
+          { "call": "edge", "args": ["a", "c", 2] },
+          { "call": "edge", "args": ["b", "c", 1] },
+          { "call": "edge", "args": ["b", "d", 5] },
+          { "call": "edge", "args": ["c", "d", 8] },
+          { "call": "edge", "args": ["c", "e", 10] },
+          { "call": "edge", "args": ["d", "e", 2] },
+          { "call": "edge", "args": ["d", "f", 6] },
+          { "call": "edge", "args": ["e", "f", 3] }
+        ]
+      }
+    ]
+  }
+},
+{
+  "@type": "Fact",
+  "comment": "Every length is nonnegative, which Dijkstra's algorithm relies on.",
+  "then": { "call": "valid_edges", "args": ["[]"] }
+},
+{
+  "@type": "BackwardRule",
+  "and": [
+    { "call": "ge", "args": [{ "@id": "var:Length" }, 0] },
+    { "call": "valid_edges", "args": [{ "@id": "var:Rest" }] }
+  ],
+  "then": {
+    "call": "valid_edges",
+    "args": [
+      {
+        "list": [
+          {
+            "call": "edge",
+            "args": [{ "@id": "var:_0" }, { "@id": "var:_1" }, { "@id": "var:Length" }]
+          }
+        ],
+        "tail": { "@id": "var:Rest" }
+      }
+    ]
+  }
+},
 ```
 
-`fact(...)` states something true: here, the map is one list of roads,
-`edge(From, To, Length)`. `implied_by(head, body)` is a backward rule: *"the
-head holds if every part of the body holds"*. Capitalized names are
-variables, placeholders for any value, and `_` is one whose value does not
-matter. `[First, ...Rest]` is a list taken apart into its first item and the
-rest; `[]` is the empty list.
+A `Fact` states its `then` as true: here, the map is one list of roads, each
+an `edge` with a start, an end and a length. A `list` holds the items of a
+list; `"[]"` is the empty list. A `BackwardRule` says *"its `then` holds if
+every goal of its `and` holds"*. `{ "@id": "var:Length" }` and the like are
+variables, placeholders for any value; one that occurs only once, such as
+`var:_0`, is one whose value does not matter. A `list` with a `tail` takes a
+list apart into its first items and the rest, so the head of the rule
+matches a list whose first road has length `Length`, followed by `Rest`.
 
-So `valid_edges` walks the list and checks with `ge(Length, 0)` (*at least
-0*) that no length is negative; a map with a negative length fails and gets
+So `valid_edges` walks the list and checks with `ge` (*at least 0*) that no length is negative; a map with a negative length fails and gets
 no route at all. A similar helper, `undirected`, turns each road into two
 one-way *arcs*, since the roads are two-way.
 
@@ -70,25 +110,86 @@ one-way *arcs*, since the roads are two-way.
 
 ## What we tell eyemind: the search
 
-```js
-implied_by(search([entry(Cost, Goal, Path), ..._], Goal, Settled, _, Path, Cost), unseen(Goal, Settled))
-implied_by(
-  search([entry(_, Node, _), ...Queue], Goal, Settled, Edges, Path, Cost),
-  [seen(Node, Settled), search(Queue, Goal, Settled, Edges, Path, Cost)],
-)
-implied_by(
-  search([entry(Cost, Node, Path), ...Queue], Goal, Settled, Edges, Result, Total),
-  [
-    not_unify(Node, Goal),
-    unseen(Node, Settled),
-    expand(Edges, Node, Cost, Path, [Node, ...Settled], Queue, Next),
-    search(Next, Goal, [Node, ...Settled], Edges, Result, Total),
+```json
+{
+  "@type": "BackwardRule",
+  "comment": "search(Queue, Goal, Settled, Edges, Path, Cost), one clause per case for the cheapest entry: it reaches the goal, it reaches a place already settled more cheaply and is dropped, or it settles a new place and adds the routes one road further on. An empty queue matches no clause, so an unreachable goal gives no route.",
+  "and": [{ "call": "unseen", "args": [{ "@id": "var:Goal" }, { "@id": "var:Settled" }] }],
+  "then": {
+    "call": "search",
+    "args": [
+      {
+        "list": [
+          {
+            "call": "entry",
+            "args": [{ "@id": "var:Cost" }, { "@id": "var:Goal" }, { "@id": "var:Path" }]
+          }
+        ],
+        "tail": { "@id": "var:_0" }
+      },
+      { "@id": "var:Goal" },
+      { "@id": "var:Settled" },
+      { "@id": "var:_1" },
+      { "@id": "var:Path" },
+      { "@id": "var:Cost" }
+    ]
+  }
+},
+…
+{
+  "@type": "BackwardRule",
+  "and": [
+    { "call": "not_unify", "args": [{ "@id": "var:Node" }, { "@id": "var:Goal" }] },
+    { "call": "unseen", "args": [{ "@id": "var:Node" }, { "@id": "var:Settled" }] },
+    {
+      "call": "expand",
+      "args": [
+        { "@id": "var:Edges" },
+        { "@id": "var:Node" },
+        { "@id": "var:Cost" },
+        { "@id": "var:Path" },
+        { "list": [{ "@id": "var:Node" }], "tail": { "@id": "var:Settled" } },
+        { "@id": "var:Queue" },
+        { "@id": "var:Next" }
+      ]
+    },
+    {
+      "call": "search",
+      "args": [
+        { "@id": "var:Next" },
+        { "@id": "var:Goal" },
+        { "list": [{ "@id": "var:Node" }], "tail": { "@id": "var:Settled" } },
+        { "@id": "var:Edges" },
+        { "@id": "var:Result" },
+        { "@id": "var:Total" }
+      ]
+    }
   ],
-)
+  "then": {
+    "call": "search",
+    "args": [
+      {
+        "list": [
+          {
+            "call": "entry",
+            "args": [{ "@id": "var:Cost" }, { "@id": "var:Node" }, { "@id": "var:Path" }]
+          }
+        ],
+        "tail": { "@id": "var:Queue" }
+      },
+      { "@id": "var:Goal" },
+      { "@id": "var:Settled" },
+      { "@id": "var:Edges" },
+      { "@id": "var:Result" },
+      { "@id": "var:Total" }
+    ]
+  }
+},
 ```
 
 A queue entry `entry(Cost, Node, Path)` is a route to `Node` costing `Cost`,
-with the path written backwards. Three rules cover the cheapest entry:
+with the path written backwards. Three rules cover the cheapest entry, the first item of the queue; the `…`
+stands for the second:
 
 1. It reaches the goal, which is not settled yet: done.
 2. It reaches a place already settled: drop it and carry on.
@@ -100,25 +201,26 @@ with the path written backwards. Three rules cover the cheapest entry:
 settled list, walking it item by item. `not_unify(A, B)` is a **builtin**,
 an operation built into eyemind, that holds when `A` and `B` differ. The
 cases exclude each other this way, with checks that succeed, rather than
-with `not(...)`, which would conclude something from failing to find it.
+with a `not` goal, which would conclude something from failing to find it.
 That choice matters for the proof.
 
 A top rule, `route(Start, Goal, Path, Cost)`, takes the map, makes it
 two-way, runs the search from `Start`, and turns the backward path around
-with `reverse`. Three queries ask for a→f, f→a and a→a.
+with `reverse`. Three `Query` statements ask for a→f, f→a and a→a.
 
 ---
 
 ## What eyemind concludes
 
+eyemind writes its conclusions as JSON-LD answers, whose terms are these:
+
 ```js
-// Answers: each instance of a query() that holds.
 route('a', 'f', ['a', 'c', 'b', 'd', 'e', 'f'], 13)
 route('f', 'a', ['f', 'e', 'd', 'b', 'c', 'a'], 13)
 route('a', 'a', ['a'], 0)
 ```
 
-The first line is a comment saying what follows. The shortest way from a to
+The shortest way from a to
 f goes through c, b, d and e and is 2 + 1 + 5 + 2 + 3 = 13 long. The way
 back is the same route reversed, and the route from a to itself is just a,
 with length 0.
@@ -212,14 +314,14 @@ the program, and they are every answer of the original questions.
 ## Try it
 
 ```sh
-eyemind examples/dijkstra.js            # the routes
-eyemind --proof examples/dijkstra.js    # with their proof
+eyemind examples/dijkstra.jsonld            # the routes
+eyemind --proof examples/dijkstra.jsonld    # with their proof
 ```
 
-Add a road `edge('c', 'f', 9)` to the list: the shortest route becomes
+Add a road `{ "call": "edge", "args": ["c", "f", 9] }` to the list: the shortest route becomes
 `['a', 'c', 'f']` with length 11, both ways. Ask
 `--goal "route('a', 'z', P, C)"` for a place not on the map: there is no
-answer. Change `edge('d', 'e', 2)` to `edge('d', 'e', -2)`: the map is
+answer. Change the `args` of the road from d to e to `["d", "e", -2]`: the map is
 rejected, and no route is reported at all.
 
 ---

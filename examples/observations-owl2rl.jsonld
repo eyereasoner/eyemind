@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+    { "sosa": "http://www.w3.org/ns/sosa/", "madeBySensor": { "@id": "sosa:madeBySensor", "@type": "@id" },
+      "hasFeatureOfInterest": { "@id": "sosa:hasFeatureOfInterest", "@type": "@id" },
+      "resultTime": { "@id": "sosa:resultTime", "@type": "@id" }, "hasSimpleResult": { "@id": "sosa:hasSimpleResult", "@type": "@id" } }
+  ],
+  "@type": "Program",
+  "comment": "The output contract of the sensor observations example: the SOSA triples each message should yield, and nothing else. eyemind keeps only the rules that can contribute to these patterns, and writes only matching triples. Shows a Logic Script output contract in place of SHACL output shapes.",
+  "statements": [
+    { "@type": "Query", "comment": "The observation and what it relates.",
+      "if": { "@id": "var:O", "madeBySensor": "var:S" }, "then": { "@id": "var:O", "madeBySensor": "var:S" } },
+    { "@type": "Query", "if": { "@id": "var:O", "resultTime": "var:T" }, "then": { "@id": "var:O", "resultTime": "var:T" } },
+    { "@type": "Query", "if": { "@id": "var:O", "hasSimpleResult": "var:R" }, "then": { "@id": "var:O", "hasSimpleResult": "var:R" } },
+    { "@type": "Query", "if": { "@id": "var:O", "hasFeatureOfInterest": "var:F" }, "then": { "@id": "var:O", "hasFeatureOfInterest": "var:F" } },
+    { "@type": "Query", "comment": "The types those relations give.",
+      "if": { "@id": "var:O", "@type": "sosa:Observation" }, "then": { "@id": "var:O", "@type": "sosa:Observation" } },
+    { "@type": "Query", "if": { "@id": "var:S", "@type": "sosa:Sensor" }, "then": { "@id": "var:S", "@type": "sosa:Sensor" } },
+    { "@type": "Query", "if": { "@id": "var:F", "@type": "sosa:FeatureOfInterest" }, "then": { "@id": "var:F", "@type": "sosa:FeatureOfInterest" } }
+  ]
+}

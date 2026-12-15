@@ -1,0 +1,173 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Program",
+  "comment": [
+    "Goldbach's conjecture: every even number greater than 2 is the sum of two primes. For each power of two from 4 to 2^25, find the split whose smaller prime is the least, testing primality by trial division.",
+    "The program concludes 24 goldbach(N, [P, Q]) facts, from goldbach(4, [2, 2]) to goldbach(33554432, [61, 33554371]). These finite results illustrate the conjecture; they do not prove it. Backward rules stop at the first split, next prime and divisor found. not(has_factor(...)) states primality, and exact integer arithmetic handles the large numbers.",
+    "See https://en.wikipedia.org/wiki/Goldbach%27s_conjecture"
+  ],
+  "statements": [
+    { "@type": "Fact", "then": { "call": "split", "args": [4, { "list": [2, 2] }] } },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "eq", "args": [0, { "call": "mod", "args": [{ "@id": "var:N" }, 2] }] },
+        { "call": "gt", "args": [{ "@id": "var:N" }, 4] },
+        { "call": "split_from", "args": [{ "@id": "var:N" }, { "@id": "var:Pair" }, 3] }
+      ],
+      "then": { "call": "split", "args": [{ "@id": "var:N" }, { "@id": "var:Pair" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "Try P = 3, 5, 7, 11, ... in turn, each the next prime, until N - P is prime.",
+      "and": [
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:Q" },
+            { "call": "sub", "args": [{ "@id": "var:N" }, { "@id": "var:P" }] }
+          ]
+        },
+        { "call": "is_prime", "args": [{ "@id": "var:Q" }] }
+      ],
+      "then": {
+        "call": "split_from",
+        "args": [
+          { "@id": "var:N" },
+          { "list": [{ "@id": "var:P" }, { "@id": "var:Q" }] },
+          { "@id": "var:P" }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "lt", "args": [{ "@id": "var:P" }, { "@id": "var:N" }] },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:Q" },
+            { "call": "sub", "args": [{ "@id": "var:N" }, { "@id": "var:P" }] }
+          ]
+        },
+        { "call": "not", "args": [{ "call": "is_prime", "args": [{ "@id": "var:Q" }] }] },
+        { "call": "next_prime", "args": [{ "@id": "var:P" }, { "@id": "var:Next" }] },
+        {
+          "call": "split_from",
+          "args": [{ "@id": "var:N" }, { "@id": "var:Pair" }, { "@id": "var:Next" }]
+        }
+      ],
+      "then": {
+        "call": "split_from",
+        "args": [{ "@id": "var:N" }, { "@id": "var:Pair" }, { "@id": "var:P" }]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "the next prime after the odd number P",
+      "and": [
+        {
+          "call": "is",
+          "args": [{ "@id": "var:Next" }, { "call": "add", "args": [{ "@id": "var:P" }, 2] }]
+        },
+        { "call": "is_prime", "args": [{ "@id": "var:Next" }] }
+      ],
+      "then": { "call": "next_prime", "args": [{ "@id": "var:P" }, { "@id": "var:Next" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        {
+          "call": "is",
+          "args": [{ "@id": "var:Q" }, { "call": "add", "args": [{ "@id": "var:P" }, 2] }]
+        },
+        { "call": "not", "args": [{ "call": "is_prime", "args": [{ "@id": "var:Q" }] }] },
+        { "call": "next_prime", "args": [{ "@id": "var:Q" }, { "@id": "var:Next" }] }
+      ],
+      "then": { "call": "next_prime", "args": [{ "@id": "var:P" }, { "@id": "var:Next" }] }
+    },
+    { "@type": "Fact", "then": { "call": "is_prime", "args": [2] } },
+    { "@type": "Fact", "then": { "call": "is_prime", "args": [3] } },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "gt", "args": [{ "@id": "var:P" }, 3] },
+        { "call": "eq", "args": [1, { "call": "mod", "args": [{ "@id": "var:P" }, 2] }] },
+        { "call": "not", "args": [{ "call": "has_factor", "args": [{ "@id": "var:P" }, 3] }] }
+      ],
+      "then": { "call": "is_prime", "args": [{ "@id": "var:P" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "has_factor(N, L): N is divisible by L or by a later odd number, trying divisors only until their square reaches N, and stopping at the first factor.",
+      "and": [
+        {
+          "call": "eq",
+          "args": [0, { "call": "mod", "args": [{ "@id": "var:N" }, { "@id": "var:L" }] }]
+        }
+      ],
+      "then": { "call": "has_factor", "args": [{ "@id": "var:N" }, { "@id": "var:L" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        {
+          "call": "ne",
+          "args": [0, { "call": "mod", "args": [{ "@id": "var:N" }, { "@id": "var:L" }] }]
+        },
+        {
+          "call": "lt",
+          "args": [
+            { "call": "mul", "args": [{ "@id": "var:L" }, { "@id": "var:L" }] },
+            { "@id": "var:N" }
+          ]
+        },
+        {
+          "call": "is",
+          "args": [{ "@id": "var:M" }, { "call": "add", "args": [{ "@id": "var:L" }, 2] }]
+        },
+        { "call": "has_factor", "args": [{ "@id": "var:N" }, { "@id": "var:M" }] }
+      ],
+      "then": { "call": "has_factor", "args": [{ "@id": "var:N" }, { "@id": "var:L" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "in_range(Low, High, N) gives each integer N from Low through High.",
+      "and": [{ "call": "le", "args": [{ "@id": "var:Low" }, { "@id": "var:High" }] }],
+      "then": {
+        "call": "in_range",
+        "args": [{ "@id": "var:Low" }, { "@id": "var:High" }, { "@id": "var:Low" }]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "lt", "args": [{ "@id": "var:Low" }, { "@id": "var:High" }] },
+        {
+          "call": "is",
+          "args": [{ "@id": "var:Next" }, { "call": "add", "args": [{ "@id": "var:Low" }, 1] }]
+        },
+        {
+          "call": "in_range",
+          "args": [{ "@id": "var:Next" }, { "@id": "var:High" }, { "@id": "var:N" }]
+        }
+      ],
+      "then": {
+        "call": "in_range",
+        "args": [{ "@id": "var:Low" }, { "@id": "var:High" }, { "@id": "var:N" }]
+      }
+    },
+    {
+      "@type": "Rule",
+      "and": [
+        { "call": "in_range", "args": [2, 25, { "@id": "var:I" }] },
+        {
+          "call": "is",
+          "args": [{ "@id": "var:N" }, { "call": "pow", "args": [2, { "@id": "var:I" }] }]
+        },
+        { "call": "split", "args": [{ "@id": "var:N" }, { "@id": "var:Pair" }] }
+      ],
+      "then": { "call": "goldbach", "args": [{ "@id": "var:N" }, { "@id": "var:Pair" }] }
+    }
+  ]
+}

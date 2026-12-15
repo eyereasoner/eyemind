@@ -2,7 +2,7 @@
 
 *One rule that creates two others, and a proof that shows all three at work.*
 
-[derived-backward-rule-2.js](https://github.com/eyereasoner/eyemind/blob/main/examples/derived-backward-rule-2.js) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/derived-backward-rule-2.js) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/derived-backward-rule-2.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/derived-backward-rule-2.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=derived-backward-rule-2)
+[derived-backward-rule-2.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/derived-backward-rule-2.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/derived-backward-rule-2.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/derived-backward-rule-2.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/derived-backward-rule-2.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=derived-backward-rule-2)
 
 ---
 
@@ -33,62 +33,86 @@ that another rule creates.
 
 ## What we tell eyemind
 
-```js
-implies('true', [
-  implied_by(type('Socrates', 'Human'), 'true'),
-  implied_by(subclass_of('Human', 'Mortal'), 'true'),
-])
+A program is a JSON-LD document: a list of `statements`, each with a
+`@type` that says what kind of statement it is. This one has three rules:
 
-// A member of a class is also a member of its superclasses.
-implies([type(S, A), subclass_of(A, B)], type(S, B))
-implies(type('Socrates', 'Mortal'), t('test', 'is', 'true'))
+```json
+{
+  "@type": "Rule",
+  "and": ["true"],
+  "then": {
+    "call": "and",
+    "args": [
+      {
+        "call": "implied_by",
+        "args": [{ "call": "type", "args": ["Socrates", "Human"] }, "true"]
+      },
+      {
+        "call": "implied_by",
+        "args": [{ "call": "subclass_of", "args": ["Human", "Mortal"] }, "true"]
+      }
+    ]
+  }
+},
+{
+  "@type": "Rule",
+  "comment": "A member of a class is also a member of its superclasses.",
+  "and": [
+    { "call": "type", "args": [{ "@id": "var:S" }, { "@id": "var:A" }] },
+    { "call": "subclass_of", "args": [{ "@id": "var:A" }, { "@id": "var:B" }] }
+  ],
+  "then": { "call": "type", "args": [{ "@id": "var:S" }, { "@id": "var:B" }] }
+},
+{
+  "@type": "Rule",
+  "and": [{ "call": "type", "args": ["Socrates", "Mortal"] }],
+  "then": { "call": "t", "args": ["test", "is", "true"] }
+}
 ```
 
-There are two kinds of rule here:
+A `Rule` is a **forward rule**: whenever all the goals of its `and` hold,
+eyemind concludes its `then` and adds it to what it knows. A `call` names a
+relation and its `args` are its arguments.
 
-- `implies(premise, conclusion)` is a **forward rule**: whenever the premise
-  holds, eyemind concludes the conclusion and adds it to what it knows.
-- `implied_by(conclusion, condition)` is a **backward rule**: it is used on
-  demand. When eyemind needs to know whether the conclusion holds, it tries
-  to show the condition.
+The first rule's `and` is `"true"`, which always holds, so it always fires.
+Its `then` is not a fact but an `and` of two `implied_by` calls, each a
+**backward rule** written as a term: its first argument is the conclusion,
+its second the condition. A backward rule is used on demand: when eyemind
+needs to know whether the conclusion holds, it tries to show the condition.
+So the first rule adds two rules to the program. Each has the condition
+`"true"`, so once added it simply answers yes: "Socrates is human", and
+"Human is a subclass of Mortal".
 
-The first rule's premise is `'true'`, which always holds, so it always fires.
-Its conclusion is not a fact but a list of two backward rules; square
-brackets around several items mean *all of these*. So the first rule adds
-two rules to the program. Each has the condition `'true'`, so once added it
-simply answers yes: "Socrates is human", and "Human is a subclass of Mortal".
-
-Capitalized names are **variables**, blanks that stand for whatever fits. The
-second forward rule says: if `S` is of kind `A`, and `A` is a subclass of
-`B`, then `S` is also of kind `B`. The last rule turns "Socrates is mortal"
-into a test fact, `t('test', 'is', 'true')`.
+`{ "@id": "var:S" }`, `var:A` and `var:B` are **variables**, blanks that
+stand for whatever fits. The second forward rule says: if `S` is of kind
+`A`, and `A` is a subclass of `B`, then `S` is also of kind `B`. The last
+rule turns "Socrates is mortal" into a test fact, `t('test', 'is', 'true')`.
 
 ---
 
 ## What eyemind concludes
 
+The program has no query, so eyemind reports every fact its rules derive,
+written as JSON-LD: one `ls:Answer` for each, whose `ls:term` is the
+conclusion written as a term:
+
 ```js
-// Conclusions: the facts the program derives, in the order derived.
 type('Socrates', 'Mortal')
 t('test', 'is', 'true')
 ```
 
-The first line is a comment saying what follows. Socrates is mortal, and so
-the test fact holds. Neither was typed in: both came from the rules the first
-rule created.
+Socrates is mortal, and so the test fact holds. Neither was typed in: both
+came from the rules the first rule created.
 
 ---
 
 ## How eyemind reads a rule that creates rules
 
 Before reasoning starts, eyemind compiles both potential backward rules,
-numbered 4 and 5 after the three stated rules:
+numbered 4 and 5 after the three stated rules. Rule 1 is their generator;
+written as terms, the two rules it can create are:
 
 ```js
-implies('true', [
-  implied_by(type('Socrates', 'Human'), 'true'),
-  implied_by(subclass_of('Human', 'Mortal'), 'true'),
-])                                                           // rule 1
 implied_by(type('Socrates', 'Human'), ['true', 'true'])      // rule 4
 implied_by(subclass_of('Human', 'Mortal'), ['true', 'true']) // rule 5
 ```
@@ -183,15 +207,16 @@ generating premise.
 ## Try it
 
 ```sh
-eyemind examples/derived-backward-rule-2.js
-eyemind --proof examples/derived-backward-rule-2.js
-eyemind -c examples/derived-backward-rule-2.js
-eyemind --check-proof examples/proof/derived-backward-rule-2.js examples/derived-backward-rule-2.js
+eyemind examples/derived-backward-rule-2.jsonld
+eyemind --proof examples/derived-backward-rule-2.jsonld
+eyemind -c examples/derived-backward-rule-2.jsonld
+eyemind --check-proof examples/proof/derived-backward-rule-2.js examples/derived-backward-rule-2.jsonld
 ```
 
-Remove either of the two created rules, for instance the `subclass_of` one:
+Remove either of the two `implied_by` calls from the first rule's `then`,
+for instance the `subclass_of` one:
 the class rule then has nothing to combine, and eyemind reports no
-conclusions at all. Change `'Mortal'` to `'Philosopher'` in that created
+conclusions at all. Change `"Mortal"` to `"Philosopher"` in that created
 rule instead: eyemind concludes `type('Socrates', 'Philosopher')`, but the
 test fact no longer follows, because it asks for a mortal Socrates.
 

@@ -2,7 +2,7 @@
 
 *Where can you get to from here — even when the roads go in circles?*
 
-[reachability.js](https://github.com/eyereasoner/eyemind/blob/main/examples/reachability.js) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/reachability.js) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/reachability.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/reachability.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=reachability)
+[reachability.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/reachability.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/reachability.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/reachability.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/reachability.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=reachability)
 
 ---
 
@@ -39,39 +39,57 @@ with two rules, applied in rounds until nothing new is derived.
 
 ## What we tell eyemind
 
-```js
-// One-way edges; c -> a closes the cycle a -> b -> c -> a.
-fact(edge('a', 'b'))
-fact(edge('b', 'c'))
-fact(edge('c', 'a'))
-fact(edge('c', 'd'))
-implies(edge(X, Y), reachable(X, Y))
-implies([reachable(X, Y), edge(Y, Z)], reachable(X, Z))
+A program is a JSON-LD document with a list of `statements`, each with a
+`@type` that says what kind of statement it is:
+
+```json
+{
+  "@type": "Fact",
+  "comment": "One-way edges; c -> a closes the cycle a -> b -> c -> a.",
+  "then": { "call": "edge", "args": ["a", "b"] }
+},
+{ "@type": "Fact", "then": { "call": "edge", "args": ["b", "c"] } },
+{ "@type": "Fact", "then": { "call": "edge", "args": ["c", "a"] } },
+{ "@type": "Fact", "then": { "call": "edge", "args": ["c", "d"] } },
+{
+  "@type": "Rule",
+  "and": [{ "call": "edge", "args": [{ "@id": "var:X" }, { "@id": "var:Y" }] }],
+  "then": { "call": "reachable", "args": [{ "@id": "var:X" }, { "@id": "var:Y" }] }
+},
+{
+  "@type": "Rule",
+  "and": [
+    { "call": "reachable", "args": [{ "@id": "var:X" }, { "@id": "var:Y" }] },
+    { "call": "edge", "args": [{ "@id": "var:Y" }, { "@id": "var:Z" }] }
+  ],
+  "then": { "call": "reachable", "args": [{ "@id": "var:X" }, { "@id": "var:Z" }] }
+}
 ```
 
-Lines starting with `//` are comments for the reader. The four `fact(...)`
-lines are the roads, facts 1 to 4. The two `implies(premise, conclusion)`
-lines are **forward rules**, numbered 5 and 6: whenever the premise holds,
-eyemind concludes the conclusion and adds it to what it knows. Capitalized
-names (`X`, `Y`, `Z`) are **variables**, blanks that stand for whatever
-place fits.
+A `comment` is for the reader. The four `Fact` statements are the roads,
+facts 1 to 4: each states its `then`, a `call` of `edge` whose `args` are
+the two places. The two `Rule` statements are **forward rules**, numbered 5
+and 6: whenever all the goals in a rule's `and` hold, eyemind concludes its
+`then` and adds it to what it knows. `{ "@id": "var:X" }`, `var:Y` and
+`var:Z` are **variables**, blanks that stand for whatever place fits, the
+same place wherever a statement repeats them.
 
 - Rule 5: if there is a road from X to Y, you can reach Y from X.
 - Rule 6: if you can reach Y from X, *and* there is a road from Y to Z, you
-  can reach Z from X. Square brackets around several conditions mean *all of
-  these*.
+  can reach Z from X.
 
 eyemind applies forward rules in **rounds**. Each round uses everything known
 so far to find new facts; when a round finds nothing new, reasoning stops.
-The program has no question (`query`), so eyemind lists every fact it
-derived.
+The program has no `Query`, so eyemind lists every fact it derived.
 
 ---
 
 ## What eyemind concludes
 
+eyemind writes its conclusions as JSON-LD: one `ls:Answer` for each derived
+fact, whose `ls:term` is the fact written as a term:
+
 ```js
-// Conclusions: the facts the program derives, in the order derived.
 reachable('a', 'b')
 reachable('b', 'c')
 reachable('c', 'a')
@@ -232,17 +250,17 @@ roads, and these are every reachable pair.
 ## Try it
 
 ```sh
-eyemind examples/reachability.js            # the answers
-eyemind --proof examples/reachability.js    # with their proof
-eyemind -c examples/reachability.js
-eyemind --check-proof examples/proof/reachability.js examples/reachability.js
+eyemind examples/reachability.jsonld            # the answers
+eyemind --proof examples/reachability.jsonld    # with their proof
+eyemind -c examples/reachability.jsonld
+eyemind --check-proof examples/proof/reachability.js examples/reachability.jsonld
 ```
 
 Or open it in the [playground](https://eyereasoner.github.io/eyemind/playground/#example=reachability).
 
-Add a road `fact(edge('d', 'e'))` and run again: there are now 16
-conclusions, because a, b, c and d can all reach e. Delete the road
-`fact(edge('c', 'a'))` instead: the loop is gone, and only 6 pairs remain,
+Add a road, a `Fact` of `edge` with `args` `["d", "e"]`, and run again: there
+are now 16 conclusions, because a, b, c and d can all reach e. Delete the
+road `edge` with `["c", "a"]` instead: the loop is gone, and only 6 pairs remain,
 each going forward along a → b → c → d.
 
 ---

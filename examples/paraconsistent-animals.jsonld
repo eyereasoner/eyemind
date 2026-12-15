@@ -1,0 +1,208 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Program",
+  "comment": [
+    "Reasoning about animals whose facts conflict: tweety is both a bird and a penguin, batsy is a mammal and a bat, and mythic is a bird observed not to fly. Conflicting conclusions are kept as data rather than repaired. Each property is summarized per animal as true only, false only or both, and only an unconflicted summary is allowed to drive a decision.",
+    "The result: tweety's and mythic's flight and batsy's wings are flagged as inconsistent and need review, and the decisions for them are 'undecided'; falco and batsy move by flying, opus walks. Nothing is concluded about properties with no evidence, such as whether nemo flies.",
+    "It shows stratified negation: the summaries use not(...) over conclusions of earlier rules, so eyemind derives them only after those rules are complete."
+  ],
+  "statements": [
+    { "@type": "Fact", "then": { "call": "bird", "args": ["tweety"] } },
+    { "@type": "Fact", "then": { "call": "penguin", "args": ["tweety"] } },
+    { "@type": "Fact", "then": { "call": "bird", "args": ["falco"] } },
+    { "@type": "Fact", "then": { "call": "penguin", "args": ["opus"] } },
+    { "@type": "Fact", "then": { "call": "mammal", "args": ["batsy"] } },
+    { "@type": "Fact", "then": { "call": "bat", "args": ["batsy"] } },
+    { "@type": "Fact", "then": { "call": "fish", "args": ["nemo"] } },
+    { "@type": "Fact", "then": { "call": "bird", "args": ["mythic"] } },
+    {
+      "@type": "Fact",
+      "comment": "An explicit observation that contradicts the rule for birds.",
+      "then": { "call": "observed", "args": ["mythic", "flies", "false"] }
+    },
+    {
+      "@type": "Rule",
+      "comment": "Domain rules that may conflict with one another.",
+      "and": [{ "call": "bird", "args": [{ "@id": "var:X" }] }],
+      "then": { "call": "flies", "args": [{ "@id": "var:X" }, "true"] }
+    },
+    {
+      "@type": "Rule",
+      "and": [{ "call": "bird", "args": [{ "@id": "var:X" }] }],
+      "then": { "call": "wings", "args": [{ "@id": "var:X" }, "true"] }
+    },
+    {
+      "@type": "Rule",
+      "and": [{ "call": "penguin", "args": [{ "@id": "var:X" }] }],
+      "then": { "call": "flies", "args": [{ "@id": "var:X" }, "false"] }
+    },
+    {
+      "@type": "Rule",
+      "and": [{ "call": "mammal", "args": [{ "@id": "var:X" }] }],
+      "then": { "call": "wings", "args": [{ "@id": "var:X" }, "false"] }
+    },
+    {
+      "@type": "Rule",
+      "and": [{ "call": "bat", "args": [{ "@id": "var:X" }] }],
+      "then": {
+        "call": "and",
+        "args": [
+          { "call": "flies", "args": [{ "@id": "var:X" }, "true"] },
+          { "call": "wings", "args": [{ "@id": "var:X" }, "true"] }
+        ]
+      }
+    },
+    {
+      "@type": "Rule",
+      "and": [{ "call": "fish", "args": [{ "@id": "var:X" }] }],
+      "then": {
+        "call": "and",
+        "args": [
+          { "call": "swims", "args": [{ "@id": "var:X" }, "true"] },
+          { "call": "wings", "args": [{ "@id": "var:X" }, "false"] }
+        ]
+      }
+    },
+    {
+      "@type": "Rule",
+      "and": [{ "call": "observed", "args": [{ "@id": "var:X" }, "flies", { "@id": "var:Value" }] }],
+      "then": { "call": "flies", "args": [{ "@id": "var:X" }, { "@id": "var:Value" }] }
+    },
+    {
+      "@type": "Rule",
+      "comment": "Local summaries. These inspect the rule conclusions, so they run only after the stratum above has reached its fixpoint.",
+      "and": [
+        { "call": "flies", "args": [{ "@id": "var:X" }, "true"] },
+        { "call": "flies", "args": [{ "@id": "var:X" }, "false"] }
+      ],
+      "then": { "call": "flight_status", "args": [{ "@id": "var:X" }, "both"] }
+    },
+    {
+      "@type": "Rule",
+      "and": [
+        { "call": "flies", "args": [{ "@id": "var:X" }, "true"] },
+        { "call": "not", "args": [{ "call": "flies", "args": [{ "@id": "var:X" }, "false"] }] }
+      ],
+      "then": { "call": "flight_status", "args": [{ "@id": "var:X" }, "true_only"] }
+    },
+    {
+      "@type": "Rule",
+      "and": [
+        { "call": "flies", "args": [{ "@id": "var:X" }, "false"] },
+        { "call": "not", "args": [{ "call": "flies", "args": [{ "@id": "var:X" }, "true"] }] }
+      ],
+      "then": { "call": "flight_status", "args": [{ "@id": "var:X" }, "false_only"] }
+    },
+    {
+      "@type": "Rule",
+      "and": [
+        { "call": "wings", "args": [{ "@id": "var:X" }, "true"] },
+        { "call": "wings", "args": [{ "@id": "var:X" }, "false"] }
+      ],
+      "then": { "call": "wing_status", "args": [{ "@id": "var:X" }, "both"] }
+    },
+    {
+      "@type": "Rule",
+      "and": [
+        { "call": "wings", "args": [{ "@id": "var:X" }, "true"] },
+        { "call": "not", "args": [{ "call": "wings", "args": [{ "@id": "var:X" }, "false"] }] }
+      ],
+      "then": { "call": "wing_status", "args": [{ "@id": "var:X" }, "true_only"] }
+    },
+    {
+      "@type": "Rule",
+      "and": [
+        { "call": "wings", "args": [{ "@id": "var:X" }, "false"] },
+        { "call": "not", "args": [{ "call": "wings", "args": [{ "@id": "var:X" }, "true"] }] }
+      ],
+      "then": { "call": "wing_status", "args": [{ "@id": "var:X" }, "false_only"] }
+    },
+    {
+      "@type": "Rule",
+      "comment": "A conflicting summary is reported rather than silently resolved.",
+      "and": [{ "call": "flight_status", "args": [{ "@id": "var:X" }, "both"] }],
+      "then": {
+        "call": "and",
+        "args": [
+          { "call": "inconsistent", "args": [{ "@id": "var:X" }, "flies"] },
+          { "call": "needs_review", "args": [{ "@id": "var:X" }, "flies"] }
+        ]
+      }
+    },
+    {
+      "@type": "Rule",
+      "and": [{ "call": "wing_status", "args": [{ "@id": "var:X" }, "both"] }],
+      "then": {
+        "call": "and",
+        "args": [
+          { "call": "inconsistent", "args": [{ "@id": "var:X" }, "wings"] },
+          { "call": "needs_review", "args": [{ "@id": "var:X" }, "wings"] }
+        ]
+      }
+    },
+    {
+      "@type": "Rule",
+      "comment": "Decisions read the summary, so a contradiction yields undecided instead of both answers at once.",
+      "and": [{ "call": "flight_status", "args": [{ "@id": "var:X" }, "true_only"] }],
+      "then": { "call": "flies_safely", "args": [{ "@id": "var:X" }, "true"] }
+    },
+    {
+      "@type": "Rule",
+      "and": [{ "call": "flight_status", "args": [{ "@id": "var:X" }, "false_only"] }],
+      "then": { "call": "flies_safely", "args": [{ "@id": "var:X" }, "false"] }
+    },
+    {
+      "@type": "Rule",
+      "and": [{ "call": "flight_status", "args": [{ "@id": "var:X" }, "both"] }],
+      "then": { "call": "flies_safely", "args": [{ "@id": "var:X" }, "undecided"] }
+    },
+    {
+      "@type": "Rule",
+      "and": [{ "call": "wing_status", "args": [{ "@id": "var:X" }, "true_only"] }],
+      "then": { "call": "wings_safely", "args": [{ "@id": "var:X" }, "true"] }
+    },
+    {
+      "@type": "Rule",
+      "and": [{ "call": "wing_status", "args": [{ "@id": "var:X" }, "false_only"] }],
+      "then": { "call": "wings_safely", "args": [{ "@id": "var:X" }, "false"] }
+    },
+    {
+      "@type": "Rule",
+      "and": [{ "call": "wing_status", "args": [{ "@id": "var:X" }, "both"] }],
+      "then": { "call": "wings_safely", "args": [{ "@id": "var:X" }, "undecided"] }
+    },
+    {
+      "@type": "Rule",
+      "and": [{ "call": "flight_status", "args": [{ "@id": "var:X" }, "true_only"] }],
+      "then": {
+        "call": "and",
+        "args": [
+          { "call": "moves_by", "args": [{ "@id": "var:X" }, "flying"] },
+          { "call": "migrates", "args": [{ "@id": "var:X" }, "true"] }
+        ]
+      }
+    },
+    {
+      "@type": "Rule",
+      "and": [{ "call": "flight_status", "args": [{ "@id": "var:X" }, "false_only"] }],
+      "then": {
+        "call": "and",
+        "args": [
+          { "call": "moves_by", "args": [{ "@id": "var:X" }, "walking"] },
+          { "call": "migrates", "args": [{ "@id": "var:X" }, "false"] }
+        ]
+      }
+    },
+    {
+      "@type": "Rule",
+      "and": [{ "call": "flight_status", "args": [{ "@id": "var:X" }, "both"] }],
+      "then": {
+        "call": "and",
+        "args": [
+          { "call": "moves_by", "args": [{ "@id": "var:X" }, "unknown"] },
+          { "call": "migrates", "args": [{ "@id": "var:X" }, "undecided"] }
+        ]
+      }
+    }
+  ]
+}

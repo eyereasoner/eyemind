@@ -2,7 +2,7 @@
 
 *Gather every matching value from a list of things, and be honest about what "every" means.*
 
-[flat-map.js](https://github.com/eyereasoner/eyemind/blob/main/examples/flat-map.js) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/flat-map.js) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/flat-map.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/flat-map.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=flat-map)
+[flat-map.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/flat-map.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/flat-map.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/flat-map.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/flat-map.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=flat-map)
 
 ---
 
@@ -35,47 +35,118 @@ join the lists in order.
 
 ## What we tell eyemind
 
-```js
-fact(t('s1', 'p1', 'o1'))
-fact(t('s2', 'p1', 'o2'))
-fact(t('s3', 'p1', 'o3'))
-fact(t('s3', 'p1', 'o4'))
-// append(Xs, Ys, Zs): Zs is Xs followed by Ys.
-fact(append([], Ys, Ys))
-implied_by(append([X, ...Xs], Ys, [X, ...Zs]), append(Xs, Ys, Zs))
-// flat_map(Subjects, Predicate, Objects)
-fact(flat_map([], _, []))
-implied_by(
-  flat_map([S, ...Subjects], P, Objects),
-  [findall(O, t(S, P, O), Here), flat_map(Subjects, P, Rest), append(Here, Rest, Objects)],
-)
-query(flat_map(['s1', 's2', 's3'], 'p1', Objects))
-query(flat_map(['missing'], 'p1', Objects))
-query(flat_map(['s1'], 'p2', Objects))
+A program is a JSON-LD document: a list of `statements`, each with a
+`@type` that says what kind of statement it is. These are its facts, its
+rules and the first of its three questions:
+
+```json
+{ "@type": "Fact", "then": { "call": "t", "args": ["s1", "p1", "o1"] } },
+{ "@type": "Fact", "then": { "call": "t", "args": ["s2", "p1", "o2"] } },
+{ "@type": "Fact", "then": { "call": "t", "args": ["s3", "p1", "o3"] } },
+{ "@type": "Fact", "then": { "call": "t", "args": ["s3", "p1", "o4"] } },
+{
+  "@type": "Fact",
+  "comment": "append(Xs, Ys, Zs): Zs is Xs followed by Ys.",
+  "then": { "call": "append", "args": ["[]", { "@id": "var:Ys" }, { "@id": "var:Ys" }] }
+},
+{
+  "@type": "BackwardRule",
+  "and": [
+    {
+      "call": "append",
+      "args": [{ "@id": "var:Xs" }, { "@id": "var:Ys" }, { "@id": "var:Zs" }]
+    }
+  ],
+  "then": {
+    "call": "append",
+    "args": [
+      { "list": [{ "@id": "var:X" }], "tail": { "@id": "var:Xs" } },
+      { "@id": "var:Ys" },
+      { "list": [{ "@id": "var:X" }], "tail": { "@id": "var:Zs" } }
+    ]
+  }
+},
+{
+  "@type": "Fact",
+  "comment": "flat_map(Subjects, Predicate, Objects)",
+  "then": { "call": "flat_map", "args": ["[]", { "@id": "var:_0" }, "[]"] }
+},
+{
+  "@type": "BackwardRule",
+  "and": [
+    {
+      "call": "findall",
+      "args": [
+        { "@id": "var:O" },
+        { "call": "t", "args": [{ "@id": "var:S" }, { "@id": "var:P" }, { "@id": "var:O" }] },
+        { "@id": "var:Here" }
+      ]
+    },
+    {
+      "call": "flat_map",
+      "args": [{ "@id": "var:Subjects" }, { "@id": "var:P" }, { "@id": "var:Rest" }]
+    },
+    {
+      "call": "append",
+      "args": [{ "@id": "var:Here" }, { "@id": "var:Rest" }, { "@id": "var:Objects" }]
+    }
+  ],
+  "then": {
+    "call": "flat_map",
+    "args": [
+      { "list": [{ "@id": "var:S" }], "tail": { "@id": "var:Subjects" } },
+      { "@id": "var:P" },
+      { "@id": "var:Objects" }
+    ]
+  }
+},
+{
+  "@type": "Query",
+  "and": [
+    {
+      "call": "flat_map",
+      "args": [{ "list": ["s1", "s2", "s3"] }, "p1", { "@id": "var:Objects" }]
+    }
+  ],
+  "then": {
+    "call": "flat_map",
+    "args": [{ "list": ["s1", "s2", "s3"] }, "p1", { "@id": "var:Objects" }]
+  }
+},
+…
 ```
 
-- The four `t(Subject, Property, Value)` facts are the table; `s3` has two
-  values for `p1`. Capitalized names such as `S`, `P` and `Objects` are
-  variables, placeholders for any value; `_` means "anything, we don't care
-  what".
-- `append` joins two lists end to end. Joining the empty list `[]` to a list
-  gives that list. The `implied_by(conclusion, premise)` line is a backward
-  rule, used on demand: to put a list starting with `X` in front of `Ys`, keep
-  `X` first and join the rest. `[X, ...Xs]` means "a list whose first item is
-  `X` and whose remaining items are `Xs`".
-- `flat_map` walks the list of subjects. For no subjects the result is `[]`.
-  Otherwise, for the first subject `S`, `findall(O, t(S, P, O), Here)`
-  **collects** every value `O` it has for property `P` into a list `Here`
-  (possibly empty); the rest of the subjects give `Rest`; and `Here` followed
-  by `Rest` is the answer.
-- The three `query` lines ask the three questions.
+- The four `t` facts are the table, each `t(Subject, Property, Value)`; `s3`
+  has two values for `p1`. A `Fact` states its `then` as true; a `call`
+  names a relation and its `args` are its arguments. A plain string such as
+  `"s1"` is a name, and `"[]"` is the empty list. `{ "@id": "var:S" }` is a
+  variable, a placeholder for any value; `var:_0` is one that appears only
+  once, so it means "anything, we don't care what".
+- `append` joins two lists end to end. Joining the empty list to a list
+  gives that list. The `BackwardRule` after that fact is used on demand: its
+  `then` holds whenever the goals of its `and` hold. To put a list starting
+  with `X` in front of `Ys`, keep `X` first and join the rest.
+  `{ "list": [{ "@id": "var:X" }], "tail": { "@id": "var:Xs" } }` means "a
+  list whose first item is `X` and whose remaining items are `Xs`".
+- `flat_map` walks the list of subjects. For no subjects the result is the
+  empty list. Otherwise, for the first subject `S`, the `findall` goal
+  **collects** every value `O` that `S` has for property `P` into a list
+  `Here` (possibly empty); the rest of the subjects give `Rest`; and `Here`
+  followed by `Rest` is the answer. The goals of an `and` are worked out in
+  the order written.
+- The `Query` asks the first question, for the subjects
+  `{ "list": ["s1", "s2", "s3"] }`, and reports each answer as its `then`
+  term. The `…` stands for the other two queries, for `["missing"]` with
+  `p1` and `["s1"]` with `p2`.
 
 ---
 
 ## What eyemind concludes
 
+eyemind writes its conclusions as JSON-LD: one `ls:Answer` for each answer,
+whose `ls:term` is the answer written as a term:
+
 ```js
-// Answers: each instance of a query() that holds.
 flat_map(['s1', 's2', 's3'], 'p1', ['o1', 'o2', 'o3', 'o4'])
 flat_map(['missing'], 'p1', [])
 flat_map(['s1'], 'p2', [])
@@ -180,14 +251,16 @@ change.
 ## Try it
 
 ```sh
-eyemind examples/flat-map.js
-eyemind --goal "flat_map(['s3', 's1'], 'p1', Objects)" examples/flat-map.js
+eyemind examples/flat-map.jsonld
+eyemind --goal "flat_map(['s3', 's1'], 'p1', Objects)" examples/flat-map.jsonld
 ```
 
 The second gives `['o3', 'o4', 'o1']`: the order follows the subject list.
 Or open it in the [playground](https://eyereasoner.github.io/eyemind/playground/#example=flat-map).
 
-Add the fact `fact(t('s2', 'p1', 'o5'))` and run again: the first answer
+Add the fact
+`{ "@type": "Fact", "then": { "call": "t", "args": ["s2", "p1", "o5"] } }`
+and run again: the first answer
 becomes `['o1', 'o2', 'o5', 'o3', 'o4']`.
 
 ---

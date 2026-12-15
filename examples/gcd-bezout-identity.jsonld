@@ -1,0 +1,269 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Program",
+  "comment": [
+    "The greatest common divisor G of two whole numbers A and B can always be written as A*S + B*T = G for some whole numbers S and T (Bezout's identity). For seven pairs, including coprime numbers (whose gcd is 1), a negative number and a zero on either side, the program finds G, S and T with the extended Euclidean algorithm, for example 6 = 48*(-1) + 18*3, and then checks with separate arithmetic that the identity holds and that G is the gcd.",
+    "It shows backward recursion that carries extra values along, and exact integer arithmetic. The results cover these seven pairs, each with at least one nonzero number; they are not a proof for every pair."
+  ],
+  "statements": [
+    { "@type": "Fact", "then": { "call": "pair", "args": ["common_factor", 48, 18] } },
+    { "@type": "Fact", "then": { "call": "pair", "args": ["coprime", 101, 462] } },
+    { "@type": "Fact", "then": { "call": "pair", "args": ["zero_left", 0, 5] } },
+    { "@type": "Fact", "then": { "call": "pair", "args": ["zero_right", 5, 0] } },
+    { "@type": "Fact", "then": { "call": "pair", "args": ["larger", 270, 192] } },
+    { "@type": "Fact", "then": { "call": "pair", "args": ["negative", -27, 36] } },
+    { "@type": "Fact", "then": { "call": "pair", "args": ["large", 123456, 7890] } },
+    {
+      "@type": "BackwardRule",
+      "comment": "sign(N, S): S is 1, 0 or -1 as N is positive, zero or negative.",
+      "and": [{ "call": "gt", "args": [{ "@id": "var:N" }, 0] }],
+      "then": { "call": "sign", "args": [{ "@id": "var:N" }, 1] }
+    },
+    { "@type": "Fact", "then": { "call": "sign", "args": [0, 0] } },
+    {
+      "@type": "BackwardRule",
+      "and": [{ "call": "lt", "args": [{ "@id": "var:N" }, 0] }],
+      "then": { "call": "sign", "args": [{ "@id": "var:N" }, -1] }
+    },
+    {
+      "@type": "Fact",
+      "comment": "euclid divides repeatedly, keeping each remainder written as a combination of the two inputs; when the remainder reaches 0, the one before it is the gcd, and its coefficients S and T are the answer.",
+      "then": {
+        "call": "euclid",
+        "args": [
+          { "@id": "var:R0" },
+          0,
+          { "@id": "var:S0" },
+          { "@id": "var:_0" },
+          { "@id": "var:T0" },
+          { "@id": "var:_1" },
+          { "@id": "var:R0" },
+          { "@id": "var:S0" },
+          { "@id": "var:T0" }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "gt", "args": [{ "@id": "var:R1" }, 0] },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:Q" },
+            { "call": "floordiv", "args": [{ "@id": "var:R0" }, { "@id": "var:R1" }] }
+          ]
+        },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:R2" },
+            {
+              "call": "sub",
+              "args": [
+                { "@id": "var:R0" },
+                { "call": "mul", "args": [{ "@id": "var:Q" }, { "@id": "var:R1" }] }
+              ]
+            }
+          ]
+        },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:S2" },
+            {
+              "call": "sub",
+              "args": [
+                { "@id": "var:S0" },
+                { "call": "mul", "args": [{ "@id": "var:Q" }, { "@id": "var:S1" }] }
+              ]
+            }
+          ]
+        },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:T2" },
+            {
+              "call": "sub",
+              "args": [
+                { "@id": "var:T0" },
+                { "call": "mul", "args": [{ "@id": "var:Q" }, { "@id": "var:T1" }] }
+              ]
+            }
+          ]
+        },
+        {
+          "call": "euclid",
+          "args": [
+            { "@id": "var:R1" },
+            { "@id": "var:R2" },
+            { "@id": "var:S1" },
+            { "@id": "var:S2" },
+            { "@id": "var:T1" },
+            { "@id": "var:T2" },
+            { "@id": "var:G" },
+            { "@id": "var:S" },
+            { "@id": "var:T" }
+          ]
+        }
+      ],
+      "then": {
+        "call": "euclid",
+        "args": [
+          { "@id": "var:R0" },
+          { "@id": "var:R1" },
+          { "@id": "var:S0" },
+          { "@id": "var:S1" },
+          { "@id": "var:T0" },
+          { "@id": "var:T1" },
+          { "@id": "var:G" },
+          { "@id": "var:S" },
+          { "@id": "var:T" }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "Run the algorithm on the absolute values, then restore the signs.",
+      "and": [
+        {
+          "call": "is",
+          "args": [{ "@id": "var:R0" }, { "call": "abs", "args": [{ "@id": "var:A" }] }]
+        },
+        {
+          "call": "is",
+          "args": [{ "@id": "var:R1" }, { "call": "abs", "args": [{ "@id": "var:B" }] }]
+        },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:Total" },
+            { "call": "add", "args": [{ "@id": "var:R0" }, { "@id": "var:R1" }] }
+          ]
+        },
+        { "call": "gt", "args": [{ "@id": "var:Total" }, 0] },
+        {
+          "call": "euclid",
+          "args": [
+            { "@id": "var:R0" },
+            { "@id": "var:R1" },
+            1,
+            0,
+            0,
+            1,
+            { "@id": "var:G" },
+            { "@id": "var:U" },
+            { "@id": "var:V" }
+          ]
+        },
+        { "call": "sign", "args": [{ "@id": "var:A" }, { "@id": "var:AS" }] },
+        { "call": "sign", "args": [{ "@id": "var:B" }, { "@id": "var:BS" }] },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:S" },
+            { "call": "mul", "args": [{ "@id": "var:AS" }, { "@id": "var:U" }] }
+          ]
+        },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:T" },
+            { "call": "mul", "args": [{ "@id": "var:BS" }, { "@id": "var:V" }] }
+          ]
+        }
+      ],
+      "then": {
+        "call": "bezout",
+        "args": [
+          { "@id": "var:A" },
+          { "@id": "var:B" },
+          { "@id": "var:G" },
+          { "@id": "var:S" },
+          { "@id": "var:T" }
+        ]
+      }
+    },
+    {
+      "@type": "Rule",
+      "and": [
+        { "call": "pair", "args": [{ "@id": "var:Name" }, { "@id": "var:A" }, { "@id": "var:B" }] },
+        {
+          "call": "bezout",
+          "args": [
+            { "@id": "var:A" },
+            { "@id": "var:B" },
+            { "@id": "var:G" },
+            { "@id": "var:S" },
+            { "@id": "var:T" }
+          ]
+        }
+      ],
+      "then": {
+        "call": "certificate",
+        "args": [{ "@id": "var:Name" }, { "@id": "var:G" }, { "@id": "var:S" }, { "@id": "var:T" }]
+      }
+    },
+    {
+      "@type": "Rule",
+      "comment": "An independent check: the identity, and gcd computed by the built-in.",
+      "and": [
+        { "call": "pair", "args": [{ "@id": "var:Name" }, { "@id": "var:A" }, { "@id": "var:B" }] },
+        {
+          "call": "certificate",
+          "args": [
+            { "@id": "var:Name" },
+            { "@id": "var:G" },
+            { "@id": "var:S" },
+            { "@id": "var:T" }
+          ]
+        },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:G" },
+            {
+              "call": "add",
+              "args": [
+                { "call": "mul", "args": [{ "@id": "var:A" }, { "@id": "var:S" }] },
+                { "call": "mul", "args": [{ "@id": "var:B" }, { "@id": "var:T" }] }
+              ]
+            }
+          ]
+        },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:G" },
+            { "call": "gcd", "args": [{ "@id": "var:A" }, { "@id": "var:B" }] }
+          ]
+        }
+      ],
+      "then": { "call": "identity_holds", "args": [{ "@id": "var:Name" }] }
+    },
+    {
+      "@type": "Query",
+      "and": [
+        {
+          "call": "certificate",
+          "args": [
+            { "@id": "var:Name" },
+            { "@id": "var:G" },
+            { "@id": "var:S" },
+            { "@id": "var:T" }
+          ]
+        }
+      ],
+      "then": {
+        "call": "certificate",
+        "args": [{ "@id": "var:Name" }, { "@id": "var:G" }, { "@id": "var:S" }, { "@id": "var:T" }]
+      }
+    },
+    {
+      "@type": "Query",
+      "and": [{ "call": "identity_holds", "args": [{ "@id": "var:Name" }] }],
+      "then": { "call": "identity_holds", "args": [{ "@id": "var:Name" }] }
+    }
+  ]
+}

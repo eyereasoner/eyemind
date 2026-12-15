@@ -2,7 +2,7 @@
 
 *From four dots on an X-ray to an alarm, with the reason it fired, and every calculation rechecked.*
 
-[lldm.js](https://github.com/eyereasoner/eyemind/blob/main/examples/lldm.js) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/lldm.js) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/lldm.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/lldm.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=lldm)
+[lldm.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/lldm.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/lldm.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/lldm.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/lldm.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=lldm)
 
 ---
 
@@ -48,77 +48,145 @@ and illustrates the geometry of comparing them.
 
 ## What we tell eyemind
 
-The measured coordinates, in centimetres, and the threshold:
+The program is a JSON-LD document whose `statements` start with the
+measured coordinates, in centimetres, and the threshold:
 
-```js
-fact(measurement('meas47'))
-fact(val('meas47', 'p1xCm', 10.1))
-fact(val('meas47', 'p1yCm', 7.8))
-// … landmarks 2, 3 and 4 the same way
-fact(threshold('meas47', 'lld_alarm_threshold_cm', 1.25))
+```json
+{
+  "@type": "Fact",
+  "comment": "val(Measurement, Name, Value) holds every number of a measurement under a name: the landmark coordinates, the differences between them, the line slopes, the projected points, the lengths and the discrepancy.",
+  "then": { "call": "measurement", "args": ["meas47"] }
+},
+{
+  "@type": "Fact",
+  "comment": "measured landmark coordinates, in centimetres",
+  "then": { "call": "val", "args": ["meas47", "p1xCm", { "@value": "10.1", "@type": "Float" }] }
+},
+{
+  "@type": "Fact",
+  "then": { "call": "val", "args": ["meas47", "p1yCm", { "@value": "7.8", "@type": "Float" }] }
+},
+…
+{
+  "@type": "Fact",
+  "comment": "threshold used by the alarm rule, in centimetres",
+  "then": {
+    "call": "threshold",
+    "args": ["meas47", "lld_alarm_threshold_cm", { "@value": "1.25", "@type": "Float" }]
+  }
+},
 ```
 
-`fact(...)` states something true: `val(Measurement, Name, Value)` holds a
-number under a name, so `'p1xCm'` is the x of landmark 1 in cm. The numbers
-have a decimal point, so they are *floating-point* numbers, which a computer
-stores to about 16 digits.
+A `Fact` states its `then` as true. Its `call` names a relation and `args`
+lists the arguments: `val` with a measurement, a name and a value holds a
+number under a name, so `"p1xCm"` is the x of landmark 1 in cm. The `…`
+stands for landmarks 2, 3 and 4, stated the same way. Each coordinate is
+written `{ "@value": "10.1", "@type": "Float" }`, a *floating-point* number,
+which a computer stores to about 16 digits.
 
 Then one backward rule per intermediate value, 37 in all, such as the left
 leg length and the difference:
 
-```js
-// leg lengths by Pythagoras, pow(X, 0.5) being the square root
-// …
-implied_by(val(M, 'd53Cm', Z), [measurement(M), val(M, 'ssd53Cm2', X), is(Z, pow(X, 0.5))])
-// …
-// discrepancy: left length minus right length
-implied_by(
-  val(M, 'dCm', Z),
-  [measurement(M), val(M, 'd53Cm', X), val(M, 'd64Cm', Y), is(Z, sub(X, Y))],
-)
+```json
+{
+  "@type": "BackwardRule",
+  "and": [
+    { "call": "measurement", "args": [{ "@id": "var:M" }] },
+    { "call": "val", "args": [{ "@id": "var:M" }, "ssd53Cm2", { "@id": "var:X" }] },
+    {
+      "call": "is",
+      "args": [
+        { "@id": "var:Z" },
+        { "call": "pow", "args": [{ "@id": "var:X" }, { "@value": "0.5", "@type": "Float" }] }
+      ]
+    }
+  ],
+  "then": { "call": "val", "args": [{ "@id": "var:M" }, "d53Cm", { "@id": "var:Z" }] }
+},
+…
+{
+  "@type": "BackwardRule",
+  "comment": "discrepancy: left length minus right length",
+  "and": [
+    { "call": "measurement", "args": [{ "@id": "var:M" }] },
+    { "call": "val", "args": [{ "@id": "var:M" }, "d53Cm", { "@id": "var:X" }] },
+    { "call": "val", "args": [{ "@id": "var:M" }, "d64Cm", { "@id": "var:Y" }] },
+    {
+      "call": "is",
+      "args": [
+        { "@id": "var:Z" },
+        { "call": "sub", "args": [{ "@id": "var:X" }, { "@id": "var:Y" }] }
+      ]
+    }
+  ],
+  "then": { "call": "val", "args": [{ "@id": "var:M" }, "dCm", { "@id": "var:Z" }] }
+},
 ```
 
-`implied_by(head, body)` is a backward rule: *"the head holds if every part
-of the body holds"*. It is worked out only when something asks for it.
-Capitalized names are variables, placeholders for any value. `is(Z, Expr)`
-computes: `sub`, `add`, `mul`, `div` and `pow` are minus, plus, times,
+A `BackwardRule` says *"its `then` holds if every goal of its `and`
+holds"*. It is worked out only when something asks for it.
+`{ "@id": "var:M" }` and the like are variables, placeholders for any value.
+An `is` goal computes: its first argument receives the value of its second,
+in which `sub`, `add`, `mul`, `div` and `pow` are minus, plus, times,
 divided by and power. `lt` and `gt` compare (less than, greater than). These
 are **builtins**, operations built into eyemind. So the first rule reads:
-*the left length `d53Cm` is the square root of the sum of squares
-`ssd53Cm2`*.
+*the left length `d53Cm` is the square root (the power 0.5) of the sum of
+squares `ssd53Cm2`*.
 
 ---
 
 ## The alarm and its reason
 
-```js
-implied_by(
-  alarm(M, 'discrepancy below negative threshold'),
-  [
-    measurement(M),
-    val(M, 'dCm', D),
-    threshold(M, 'lld_alarm_threshold_cm', T),
-    is(Negt, sub(0, T)),
-    lt(D, Negt),
+```json
+{
+  "@type": "BackwardRule",
+  "comment": "The report. The alarm fires on either side of the threshold, and the reason says which; the lld_ relations give the values behind it.",
+  "and": [
+    { "call": "measurement", "args": [{ "@id": "var:M" }] },
+    { "call": "val", "args": [{ "@id": "var:M" }, "dCm", { "@id": "var:D" }] },
+    {
+      "call": "threshold",
+      "args": [{ "@id": "var:M" }, "lld_alarm_threshold_cm", { "@id": "var:T" }]
+    },
+    {
+      "call": "is",
+      "args": [{ "@id": "var:Negt" }, { "call": "sub", "args": [0, { "@id": "var:T" }] }]
+    },
+    { "call": "lt", "args": [{ "@id": "var:D" }, { "@id": "var:Negt" }] }
   ],
-)
-implied_by(
-  alarm(M, 'discrepancy above threshold'),
-  [measurement(M), val(M, 'dCm', D), threshold(M, 'lld_alarm_threshold_cm', T), gt(D, T)],
-)
+  "then": {
+    "call": "alarm",
+    "args": [{ "@id": "var:M" }, "discrepancy below negative threshold"]
+  }
+},
+{
+  "@type": "BackwardRule",
+  "and": [
+    { "call": "measurement", "args": [{ "@id": "var:M" }] },
+    { "call": "val", "args": [{ "@id": "var:M" }, "dCm", { "@id": "var:D" }] },
+    {
+      "call": "threshold",
+      "args": [{ "@id": "var:M" }, "lld_alarm_threshold_cm", { "@id": "var:T" }]
+    },
+    { "call": "gt", "args": [{ "@id": "var:D" }, { "@id": "var:T" }] }
+  ],
+  "then": { "call": "alarm", "args": [{ "@id": "var:M" }, "discrepancy above threshold"] }
+},
 ```
 
 Two rules, one per side. Each carries its own reason, so the output says
 which side of the threshold was crossed. Further rules turn an alarm into
 `type(M, 'lld_alarm')` and report the values behind it
-(`lld_left_length_cm`, …, `lld_reason`); six queries ask for them.
+(`lld_left_length_cm`, …, `lld_reason`); six `Query` statements ask for
+them.
 
 ---
 
 ## What eyemind concludes
 
+eyemind writes its conclusions as JSON-LD answers, whose terms are these:
+
 ```js
-// Answers: each instance of a query() that holds.
 type('meas47', 'lld_alarm')
 lld_left_length_cm('meas47', 21.548900464617255)
 lld_right_length_cm('meas47', 23.45713444515475)
@@ -127,7 +195,7 @@ lld_threshold_cm('meas47', 1.25)
 lld_reason('meas47', 'discrepancy below negative threshold')
 ```
 
-The first line is a comment saying what follows. The left leg measures
+The left leg measures
 about 21.55 cm, the right about 23.46 cm. The left is 1.91 cm shorter, past
 the 1.25 cm limit, so the alarm is raised, with its reason: the discrepancy
 is below the negative threshold, −1.25.
@@ -296,13 +364,15 @@ clinically right.
 ## Try it
 
 ```sh
-eyemind examples/lldm.js            # the alarm and its reason
-eyemind --proof examples/lldm.js    # with every calculation
+eyemind examples/lldm.jsonld            # the alarm and its reason
+eyemind --proof examples/lldm.jsonld    # with every calculation
 ```
 
-Change the threshold from `1.25` to `2.0`: there are no answers. A 1.91 cm
+Change the `@value` of the threshold from `"1.25"` to `"2.0"`: there are no
+answers. A 1.91 cm
 difference is within that limit, so no alarm, and nothing to report. Move
-landmark 4 up by changing `'p4yCm', 28.5` to `23.0`: the right leg becomes
+landmark 4 up by changing the `@value` of `"p4yCm"` from `"28.5"` to
+`"23.0"`: the right leg becomes
 about 17.97 cm, the discrepancy +3.58 cm, and the alarm fires with the other
 reason, `'discrepancy above threshold'`.
 

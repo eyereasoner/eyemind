@@ -1,0 +1,302 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Program",
+  "comment": [
+    "Checking school placements against the walk children actually face. Each child has candidate schools, each with a straight-line map distance, a walking distance and the family's preference rank (1 is the first choice). The provisional placement is the school nearest on the map, with ties broken by preference. The audit instead recommends the school with the best route score, the walking distance plus 600 m for each step down the family's preference list, among schools within the 2500 m walking limit.",
+    "Ada, Bjorn and Davi are flagged: each was placed at centrum, more than 2500 m away on foot, and the audit recommends another school. Clara's placement at haga agrees with the audit. The output also gives each placement's hidden detour, walking minus map distance. The figures are illustrative, and schools have unlimited places: each child's options are judged alone, rather than seats being shared out between children.",
+    "It shows choosing the best option with stratified negation: an option is best when no better one is found, so options that tie for best are all kept."
+  ],
+  "statements": [
+    { "@type": "Fact", "then": { "call": "max_walking_meters", "args": [2500] } },
+    { "@type": "Fact", "then": { "call": "preference_penalty_meters", "args": [600] } },
+    {
+      "@type": "Fact",
+      "comment": "candidate(Student, School, StraightMeters, WalkingMeters, PreferenceRank)",
+      "then": { "call": "candidate", "args": ["ada", "centrum", 600, 3600, 2] }
+    },
+    {
+      "@type": "Fact",
+      "then": { "call": "candidate", "args": ["ada", "lindholmen", 1200, 1800, 1] }
+    },
+    { "@type": "Fact", "then": { "call": "candidate", "args": ["ada", "haga", 1800, 2200, 3] } },
+    {
+      "@type": "Fact",
+      "then": { "call": "candidate", "args": ["bjorn", "centrum", 1100, 3100, 1] }
+    },
+    { "@type": "Fact", "then": { "call": "candidate", "args": ["bjorn", "backa", 1400, 2000, 2] } },
+    { "@type": "Fact", "then": { "call": "candidate", "args": ["clara", "haga", 650, 800, 1] } },
+    { "@type": "Fact", "then": { "call": "candidate", "args": ["clara", "centrum", 900, 1400, 2] } },
+    { "@type": "Fact", "then": { "call": "candidate", "args": ["davi", "centrum", 1000, 2800, 2] } },
+    { "@type": "Fact", "then": { "call": "candidate", "args": ["davi", "haga", 1300, 1600, 1] } },
+    {
+      "@type": "Rule",
+      "comment": "The map choice: no other school is nearer on the map, or equally near and higher on the family's list.",
+      "and": [
+        {
+          "call": "candidate",
+          "args": [
+            { "@id": "var:Student" },
+            { "@id": "var:School" },
+            { "@id": "var:Straight" },
+            { "@id": "var:_0" },
+            { "@id": "var:_1" }
+          ]
+        },
+        {
+          "call": "candidate",
+          "args": [
+            { "@id": "var:Student" },
+            { "@id": "var:_2" },
+            { "@id": "var:Other" },
+            { "@id": "var:_3" },
+            { "@id": "var:_4" }
+          ]
+        },
+        { "call": "lt", "args": [{ "@id": "var:Other" }, { "@id": "var:Straight" }] }
+      ],
+      "then": {
+        "call": "better_map_option",
+        "args": [{ "@id": "var:Student" }, { "@id": "var:School" }]
+      }
+    },
+    {
+      "@type": "Rule",
+      "and": [
+        {
+          "call": "candidate",
+          "args": [
+            { "@id": "var:Student" },
+            { "@id": "var:School" },
+            { "@id": "var:Straight" },
+            { "@id": "var:_0" },
+            { "@id": "var:Rank" }
+          ]
+        },
+        {
+          "call": "candidate",
+          "args": [
+            { "@id": "var:Student" },
+            { "@id": "var:_1" },
+            { "@id": "var:Straight" },
+            { "@id": "var:_2" },
+            { "@id": "var:OtherRank" }
+          ]
+        },
+        { "call": "lt", "args": [{ "@id": "var:OtherRank" }, { "@id": "var:Rank" }] }
+      ],
+      "then": {
+        "call": "better_map_option",
+        "args": [{ "@id": "var:Student" }, { "@id": "var:School" }]
+      }
+    },
+    {
+      "@type": "Rule",
+      "and": [
+        {
+          "call": "candidate",
+          "args": [
+            { "@id": "var:Student" },
+            { "@id": "var:School" },
+            { "@id": "var:_0" },
+            { "@id": "var:_1" },
+            { "@id": "var:_2" }
+          ]
+        },
+        {
+          "call": "not",
+          "args": [
+            {
+              "call": "better_map_option",
+              "args": [{ "@id": "var:Student" }, { "@id": "var:School" }]
+            }
+          ]
+        }
+      ],
+      "then": { "call": "provisional", "args": [{ "@id": "var:Student" }, { "@id": "var:School" }] }
+    },
+    {
+      "@type": "Rule",
+      "comment": "The audit's choice: the lowest route score among walkable schools.",
+      "and": [
+        {
+          "call": "candidate",
+          "args": [
+            { "@id": "var:Student" },
+            { "@id": "var:School" },
+            { "@id": "var:_0" },
+            { "@id": "var:Walking" },
+            { "@id": "var:Rank" }
+          ]
+        },
+        { "call": "max_walking_meters", "args": [{ "@id": "var:Limit" }] },
+        { "call": "le", "args": [{ "@id": "var:Walking" }, { "@id": "var:Limit" }] },
+        { "call": "preference_penalty_meters", "args": [{ "@id": "var:Penalty" }] },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:Score" },
+            {
+              "call": "add",
+              "args": [
+                { "@id": "var:Walking" },
+                {
+                  "call": "mul",
+                  "args": [
+                    { "@id": "var:Penalty" },
+                    { "call": "sub", "args": [{ "@id": "var:Rank" }, 1] }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "then": {
+        "call": "route_score",
+        "args": [{ "@id": "var:Student" }, { "@id": "var:School" }, { "@id": "var:Score" }]
+      }
+    },
+    {
+      "@type": "Rule",
+      "and": [
+        {
+          "call": "route_score",
+          "args": [{ "@id": "var:Student" }, { "@id": "var:School" }, { "@id": "var:Score" }]
+        },
+        {
+          "call": "route_score",
+          "args": [{ "@id": "var:Student" }, { "@id": "var:_0" }, { "@id": "var:Other" }]
+        },
+        { "call": "lt", "args": [{ "@id": "var:Other" }, { "@id": "var:Score" }] }
+      ],
+      "then": {
+        "call": "better_route_option",
+        "args": [{ "@id": "var:Student" }, { "@id": "var:School" }]
+      }
+    },
+    {
+      "@type": "Rule",
+      "and": [
+        {
+          "call": "route_score",
+          "args": [{ "@id": "var:Student" }, { "@id": "var:School" }, { "@id": "var:Score" }]
+        },
+        {
+          "call": "not",
+          "args": [
+            {
+              "call": "better_route_option",
+              "args": [{ "@id": "var:Student" }, { "@id": "var:School" }]
+            }
+          ]
+        }
+      ],
+      "then": {
+        "call": "recommended",
+        "args": [{ "@id": "var:Student" }, { "@id": "var:School" }, { "@id": "var:Score" }]
+      }
+    },
+    {
+      "@type": "Rule",
+      "comment": "A placement is flagged when its walk exceeds the limit or the audit recommends a different school; its hidden detour is the walk beyond the map distance.",
+      "and": [
+        { "call": "provisional", "args": [{ "@id": "var:Student" }, { "@id": "var:School" }] },
+        {
+          "call": "candidate",
+          "args": [
+            { "@id": "var:Student" },
+            { "@id": "var:School" },
+            { "@id": "var:_0" },
+            { "@id": "var:Walking" },
+            { "@id": "var:_1" }
+          ]
+        },
+        { "call": "max_walking_meters", "args": [{ "@id": "var:Limit" }] },
+        { "call": "gt", "args": [{ "@id": "var:Walking" }, { "@id": "var:Limit" }] }
+      ],
+      "then": { "call": "audit_flag", "args": [{ "@id": "var:Student" }, "walking_limit_exceeded"] }
+    },
+    {
+      "@type": "Rule",
+      "and": [
+        { "call": "provisional", "args": [{ "@id": "var:Student" }, { "@id": "var:School" }] },
+        {
+          "call": "recommended",
+          "args": [{ "@id": "var:Student" }, { "@id": "var:_0" }, { "@id": "var:_1" }]
+        },
+        {
+          "call": "not",
+          "args": [
+            {
+              "call": "recommended",
+              "args": [{ "@id": "var:Student" }, { "@id": "var:School" }, { "@id": "var:_2" }]
+            }
+          ]
+        }
+      ],
+      "then": { "call": "audit_flag", "args": [{ "@id": "var:Student" }, "assignment_differs"] }
+    },
+    {
+      "@type": "Rule",
+      "and": [
+        { "call": "provisional", "args": [{ "@id": "var:Student" }, { "@id": "var:School" }] },
+        {
+          "call": "candidate",
+          "args": [
+            { "@id": "var:Student" },
+            { "@id": "var:School" },
+            { "@id": "var:Straight" },
+            { "@id": "var:Walking" },
+            { "@id": "var:_0" }
+          ]
+        },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:Detour" },
+            { "call": "sub", "args": [{ "@id": "var:Walking" }, { "@id": "var:Straight" }] }
+          ]
+        }
+      ],
+      "then": {
+        "call": "hidden_detour",
+        "args": [{ "@id": "var:Student" }, { "@id": "var:Detour" }]
+      }
+    },
+    {
+      "@type": "Query",
+      "and": [
+        { "call": "provisional", "args": [{ "@id": "var:Student" }, { "@id": "var:School" }] }
+      ],
+      "then": { "call": "provisional", "args": [{ "@id": "var:Student" }, { "@id": "var:School" }] }
+    },
+    {
+      "@type": "Query",
+      "and": [
+        {
+          "call": "recommended",
+          "args": [{ "@id": "var:Student" }, { "@id": "var:School" }, { "@id": "var:Score" }]
+        }
+      ],
+      "then": {
+        "call": "recommended",
+        "args": [{ "@id": "var:Student" }, { "@id": "var:School" }, { "@id": "var:Score" }]
+      }
+    },
+    {
+      "@type": "Query",
+      "and": [{ "call": "audit_flag", "args": [{ "@id": "var:Student" }, { "@id": "var:Reason" }] }],
+      "then": { "call": "audit_flag", "args": [{ "@id": "var:Student" }, { "@id": "var:Reason" }] }
+    },
+    {
+      "@type": "Query",
+      "and": [
+        { "call": "hidden_detour", "args": [{ "@id": "var:Student" }, { "@id": "var:Meters" }] }
+      ],
+      "then": {
+        "call": "hidden_detour",
+        "args": [{ "@id": "var:Student" }, { "@id": "var:Meters" }]
+      }
+    }
+  ]
+}

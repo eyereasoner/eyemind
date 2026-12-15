@@ -2,7 +2,7 @@
 
 *Place eight queens on a chessboard so that none can attack another.*
 
-[queens.js](https://github.com/eyereasoner/eyemind/blob/main/examples/queens.js) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/queens.js) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/queens.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/queens.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=queens)
+[queens.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/queens.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/queens.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/queens.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/queens.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=queens)
 
 ---
 
@@ -42,70 +42,134 @@ exactly `d`.
 
 ## What we tell eyemind
 
-```js
-implied_by(
-  queens(N, Columns),
-  [is_int(N), ge(N, 0), columns(1, N, Available), place(Available, [], Columns)],
-)
-// columns(1, N, Available) lists the columns 1 to N.
-implied_by(columns(I, N, []), gt(I, N))
-implied_by(columns(I, N, [I, ...Rest]), [le(I, N), is(Next, add(I, 1)), columns(Next, N, Rest)])
-// select(X, List, Rest) picks one element X of List, leaving Rest.
-fact(select(X, [X, ...Rest], Rest))
-implied_by(select(X, [Y, ...Rest], [Y, ...Remaining]), select(X, Rest, Remaining))
-// Each row takes a column not used yet, so columns never repeat; safe checks
-// the diagonals against the queens placed so far, nearest row first.
-fact(place([], _, []))
-implied_by(
-  place(Available, Placed, [Column, ...Rest]),
-  [
-    select(Column, Available, Remaining),
-    safe(Column, Placed, 1),
-    place(Remaining, [Column, ...Placed], Rest),
+The program is a JSON-LD document: a list of `statements`, each with a
+`@type` that says what kind of statement it is. Leaving out the rules for
+`columns` and `select` (the `…`), it reads:
+
+```json
+{
+  "@type": "BackwardRule",
+  "and": [
+    { "call": "is_int", "args": [{ "@id": "var:N" }] },
+    { "call": "ge", "args": [{ "@id": "var:N" }, 0] },
+    { "call": "columns", "args": [1, { "@id": "var:N" }, { "@id": "var:Available" }] },
+    { "call": "place", "args": [{ "@id": "var:Available" }, "[]", { "@id": "var:Columns" }] }
   ],
-)
-// A queen Distance rows away attacks along a diagonal when the columns
-// differ by exactly Distance.
-fact(safe(_, [], _))
-implied_by(
-  safe(Column, [Other, ...Rest], Distance),
-  [
-    ne(Column, add(Other, Distance)),
-    ne(Column, sub(Other, Distance)),
-    is(Next, add(Distance, 1)),
-    safe(Column, Rest, Next),
+  "then": { "call": "queens", "args": [{ "@id": "var:N" }, { "@id": "var:Columns" }] }
+},
+…
+{
+  "@type": "Fact",
+  "comment": "Each row takes a column not used yet, so columns never repeat; safe checks the diagonals against the queens placed so far, nearest row first.",
+  "then": { "call": "place", "args": ["[]", { "@id": "var:_0" }, "[]"] }
+},
+{
+  "@type": "BackwardRule",
+  "and": [
+    {
+      "call": "select",
+      "args": [{ "@id": "var:Column" }, { "@id": "var:Available" }, { "@id": "var:Remaining" }]
+    },
+    { "call": "safe", "args": [{ "@id": "var:Column" }, { "@id": "var:Placed" }, 1] },
+    {
+      "call": "place",
+      "args": [
+        { "@id": "var:Remaining" },
+        { "list": [{ "@id": "var:Column" }], "tail": { "@id": "var:Placed" } },
+        { "@id": "var:Rest" }
+      ]
+    }
   ],
-)
-query(once(queens(8, Columns)))
+  "then": {
+    "call": "place",
+    "args": [
+      { "@id": "var:Available" },
+      { "@id": "var:Placed" },
+      { "list": [{ "@id": "var:Column" }], "tail": { "@id": "var:Rest" } }
+    ]
+  }
+},
+{
+  "@type": "Fact",
+  "comment": "A queen Distance rows away attacks along a diagonal when the columns differ by exactly Distance.",
+  "then": { "call": "safe", "args": [{ "@id": "var:_0" }, "[]", { "@id": "var:_1" }] }
+},
+{
+  "@type": "BackwardRule",
+  "and": [
+    {
+      "call": "ne",
+      "args": [
+        { "@id": "var:Column" },
+        { "call": "add", "args": [{ "@id": "var:Other" }, { "@id": "var:Distance" }] }
+      ]
+    },
+    {
+      "call": "ne",
+      "args": [
+        { "@id": "var:Column" },
+        { "call": "sub", "args": [{ "@id": "var:Other" }, { "@id": "var:Distance" }] }
+      ]
+    },
+    {
+      "call": "is",
+      "args": [{ "@id": "var:Next" }, { "call": "add", "args": [{ "@id": "var:Distance" }, 1] }]
+    },
+    {
+      "call": "safe",
+      "args": [{ "@id": "var:Column" }, { "@id": "var:Rest" }, { "@id": "var:Next" }]
+    }
+  ],
+  "then": {
+    "call": "safe",
+    "args": [
+      { "@id": "var:Column" },
+      { "list": [{ "@id": "var:Other" }], "tail": { "@id": "var:Rest" } },
+      { "@id": "var:Distance" }
+    ]
+  }
+},
+{
+  "@type": "Query",
+  "and": [
+    { "call": "once", "args": [{ "call": "queens", "args": [8, { "@id": "var:Columns" }] }] }
+  ],
+  "then": {
+    "call": "once",
+    "args": [{ "call": "queens", "args": [8, { "@id": "var:Columns" }] }]
+  }
+}
 ```
 
-- Capitalized names such as `N`, `Column` and `Rest` are variables,
-  placeholders for any value; `_` means "anything, we don't care what".
-  `[I, ...Rest]` is a list whose first item is `I`, followed by the items
-  `Rest`.
-- `implied_by(conclusion, premise)` is a backward rule, used on demand. A
-  premise in square brackets needs all its parts, in order.
-- `queens(N, Columns)`: `N` must be a whole number, 0 or more; list the
-  columns 1 to `N`; then place a queen in each row.
+- `{ "@id": "var:N" }`, `var:Column` and `var:Rest` are variables,
+  placeholders for any value; one that occurs only once, such as `var:_0`,
+  means "anything, we don't care what". A `list` with a `tail` is a list
+  whose first item is the one listed, followed by the items of the `tail`;
+  `"[]"` is the empty list.
+- A `BackwardRule` is used on demand: its `then` holds if all the goals of
+  its `and` hold, tried in order. A `Fact` states its `then` as true.
+- `queens` with `N` and `Columns`: `N` must be a whole number, 0 or more;
+  list the columns 1 to `N` (`columns`); then place a queen in each row.
 - `select` picks one column from those still available.
 - `place` gives each row a column not used yet, checks it is `safe` against
   the queens already placed, and continues with the next row.
 - `safe` compares the new column with each earlier queen, the nearest row
   first (distance 1, then 2, …): it must differ from that queen's column
   plus the distance and minus the distance. `ne` ("not equal"), `le`, `gt`,
-  `ge` and `is_int` are **built-in tests**, and `is(Next, add(...))` a
+  `ge` and `is_int` are **built-in tests**, and `is` with an `add` term a
   built-in calculation.
 - If no column works for a row, eyemind backs up and tries another column
   for an earlier row: a *backtracking search*.
-- `once(...)` is a **control**: it stops at the first answer of the goal
-  inside it, so the query asks for the first solution only.
+- `once` is a **control**: it stops at the first answer of the goal inside
+  it, so the `Query` asks for the first solution only.
 
 ---
 
 ## What eyemind concludes
 
+eyemind writes its conclusions as JSON-LD answers, whose term is this:
+
 ```js
-// Answers: each instance of a query() that holds.
 once(queens(8, [1, 5, 8, 6, 3, 7, 2, 4]))
 ```
 
@@ -224,8 +288,8 @@ which is why the proof records every branch, not just the winning one.
 ## Try it
 
 ```sh
-eyemind examples/queens.js
-eyemind --goal "queens(4, Columns)" examples/queens.js
+eyemind examples/queens.jsonld
+eyemind --goal "queens(4, Columns)" examples/queens.jsonld
 ```
 
 The 4×4 board has two solutions, `[2, 4, 1, 3]` and `[3, 1, 4, 2]`. Without

@@ -1,0 +1,39 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Program",
+  "comment": [
+    "Access control from roles: alice and carol are editors, who may read and write, and bob is a viewer, who may only read. carol is suspended. The program first derives the candidate permissions each role suggests, then keeps only those of users who are not suspended: alice may read and write, bob may read, and carol gets nothing.",
+    "It shows negation as failure under the closed-world assumption: a user counts as unsuspended when no suspended fact for that user exists."
+  ],
+  "statements": [
+    { "@type": "Fact", "then": { "call": "role", "args": ["alice", "editor"] } },
+    { "@type": "Fact", "then": { "call": "role", "args": ["bob", "viewer"] } },
+    { "@type": "Fact", "then": { "call": "role", "args": ["carol", "editor"] } },
+    { "@type": "Fact", "then": { "call": "permits", "args": ["editor", "read"] } },
+    { "@type": "Fact", "then": { "call": "permits", "args": ["editor", "write"] } },
+    { "@type": "Fact", "then": { "call": "permits", "args": ["viewer", "read"] } },
+    { "@type": "Fact", "then": { "call": "suspended", "args": ["carol"] } },
+    {
+      "@type": "Rule",
+      "comment": "Expand the roles first, then remove the permissions of suspended users.",
+      "and": [
+        { "call": "role", "args": [{ "@id": "var:User" }, { "@id": "var:Role" }] },
+        { "call": "permits", "args": [{ "@id": "var:Role" }, { "@id": "var:Action" }] }
+      ],
+      "then": { "call": "candidate", "args": [{ "@id": "var:User" }, { "@id": "var:Action" }] }
+    },
+    {
+      "@type": "Rule",
+      "and": [
+        { "call": "candidate", "args": [{ "@id": "var:User" }, { "@id": "var:Action" }] },
+        { "call": "not", "args": [{ "call": "suspended", "args": [{ "@id": "var:User" }] }] }
+      ],
+      "then": { "call": "allowed", "args": [{ "@id": "var:User" }, { "@id": "var:Action" }] }
+    },
+    {
+      "@type": "Query",
+      "and": [{ "call": "allowed", "args": [{ "@id": "var:User" }, { "@id": "var:Action" }] }],
+      "then": { "call": "allowed", "args": [{ "@id": "var:User" }, { "@id": "var:Action" }] }
+    }
+  ]
+}

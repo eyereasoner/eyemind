@@ -1,8 +1,8 @@
 // Checked answers: these follow from the input program and are every answer of its questions.
-has_record('alice', record('person_rule', 'alice'))
-record_owner(record('person_rule', 'alice'), 'alice')
-has_record('bob', record('person_rule', 'bob'))
-record_owner(record('person_rule', 'bob'), 'bob')
+rdf(iri('http://example.org/people/alice'), iri('http://example.org/people/record'), iri('http://example.org/people/alice/record'), 'default_graph')
+rdf(iri('http://example.org/people/bob'), iri('http://example.org/people/record'), iri('http://example.org/people/bob/record'), 'default_graph')
+rdf(iri('http://example.org/people/alice/record'), iri('http://example.org/people/owner'), iri('http://example.org/people/alice'), 'default_graph')
+rdf(iri('http://example.org/people/bob/record'), iri('http://example.org/people/owner'), iri('http://example.org/people/bob'), 'default_graph')
 
 // Proof check (LS-SPEC 11.2-11.6):
 // Questions: every claim is an answer, and every required answer is claimed.

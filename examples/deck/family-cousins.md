@@ -2,7 +2,7 @@
 
 *Work out who belongs to which generation, and who counts as a cousin.*
 
-[family-cousins.js](https://github.com/eyereasoner/eyemind/blob/main/examples/family-cousins.js) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/family-cousins.js) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/family-cousins.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/family-cousins.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=family-cousins)
+[family-cousins.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/family-cousins.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/family-cousins.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/family-cousins.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/family-cousins.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=family-cousins)
 
 ---
 
@@ -48,51 +48,86 @@ common ancestor Adam, and compares those numbers.
 Who is whose parent, where generation 0 starts, and which branch four of the
 grandchildren belong to:
 
-```js
-// parent(Parent, Child)
-fact(parent('adam', 'bob'))
-fact(parent('adam', 'carol'))
-fact(parent('bob', 'dave'))
-// … 6 more parent facts …
-// Adam is generation 0; the branch labels start with the grandchildren.
-fact(generation('adam', 0))
-fact(branch('dave', 'b'))
-fact(branch('frank', 'c'))
-// … 2 more branch facts …
+The program is a JSON-LD document: a list of `statements`, each with a
+`@type` that says what kind of statement it is.
+
+```json
+{
+  "@type": "Fact",
+  "comment": "parent(Parent, Child)",
+  "then": { "call": "parent", "args": ["adam", "bob"] }
+},
+{ "@type": "Fact", "then": { "call": "parent", "args": ["adam", "carol"] } },
+{ "@type": "Fact", "then": { "call": "parent", "args": ["bob", "dave"] } },
+…
+{
+  "@type": "Fact",
+  "comment": "Adam is generation 0; the branch labels start with the grandchildren.",
+  "then": { "call": "generation", "args": ["adam", 0] }
+},
+{ "@type": "Fact", "then": { "call": "branch", "args": ["dave", "b"] } },
+{ "@type": "Fact", "then": { "call": "branch", "args": ["eve", "b"] } },
+…
 ```
 
-`fact(…)` states something plainly true. `parent('adam', 'bob')` reads *Adam
-is a parent of Bob*; `generation('adam', 0)` puts Adam in generation 0;
-`branch('dave', 'b')` puts Dave in branch `'b'`. The program has 14 facts in
-all.
+A `Fact` states its `then` as plainly true. A `call` names a relation and
+its `args` are its arguments, so the first fact, `parent('adam', 'bob')`
+written as a term, reads *Adam is a parent of Bob*. A plain string such as
+`"adam"` is a name. `generation('adam', 0)` puts Adam in generation 0;
+`branch('dave', 'b')` puts Dave in branch `'b'`. The left-out facts are six
+more `parent` facts and two more `branch` facts: the program has 14 facts
+in all, numbered 1 to 14 in order.
 
 ---
 
 ## The three rules
 
-```js
-// A child is one generation below its parent and inherits its branch.
-implies(
-  [parent(Parent, Child), generation(Parent, N), is(Next, add(N, 1))],
-  generation(Child, Next),
-)
-implies([parent(Parent, Child), branch(Parent, Branch)], branch(Child, Branch))
-implies(
-  [generation(X, N), generation(Y, N), branch(X, A), branch(Y, B), not_unify(A, B)],
-  cousin(X, Y),
-)
+```json
+{
+  "@type": "Rule",
+  "comment": "A child is one generation below its parent and inherits its branch.",
+  "and": [
+    { "call": "parent", "args": [{ "@id": "var:Parent" }, { "@id": "var:Child" }] },
+    { "call": "generation", "args": [{ "@id": "var:Parent" }, { "@id": "var:N" }] },
+    {
+      "call": "is",
+      "args": [{ "@id": "var:Next" }, { "call": "add", "args": [{ "@id": "var:N" }, 1] }]
+    }
+  ],
+  "then": { "call": "generation", "args": [{ "@id": "var:Child" }, { "@id": "var:Next" }] }
+},
+{
+  "@type": "Rule",
+  "and": [
+    { "call": "parent", "args": [{ "@id": "var:Parent" }, { "@id": "var:Child" }] },
+    { "call": "branch", "args": [{ "@id": "var:Parent" }, { "@id": "var:Branch" }] }
+  ],
+  "then": { "call": "branch", "args": [{ "@id": "var:Child" }, { "@id": "var:Branch" }] }
+},
+{
+  "@type": "Rule",
+  "and": [
+    { "call": "generation", "args": [{ "@id": "var:X" }, { "@id": "var:N" }] },
+    { "call": "generation", "args": [{ "@id": "var:Y" }, { "@id": "var:N" }] },
+    { "call": "branch", "args": [{ "@id": "var:X" }, { "@id": "var:A" }] },
+    { "call": "branch", "args": [{ "@id": "var:Y" }, { "@id": "var:B" }] },
+    { "call": "not_unify", "args": [{ "@id": "var:A" }, { "@id": "var:B" }] }
+  ],
+  "then": { "call": "cousin", "args": [{ "@id": "var:X" }, { "@id": "var:Y" }] }
+}
 ```
 
-`implies(conditions, conclusion)` is a **forward rule**: whenever all the
-conditions in the square brackets hold, eyemind adds the conclusion.
-Capitalized names such as `Parent`, `N` or `X` are variables: placeholders
-that take whatever values make the rule fit.
+A `Rule` is a **forward rule**: whenever all the goals of its `and` hold,
+eyemind adds its `then`. `{ "@id": "var:Parent" }` is a variable: a
+placeholder that takes whatever value makes the rule fit, the same value
+wherever the rule repeats it.
 
-- A child is one generation below its parent. `is(Next, add(N, 1))` is a
-  calculation: it computes N + 1 and calls the result `Next`.
+- A child is one generation below its parent. The `is` call is a
+  calculation, `is(Next, add(N, 1))`: it computes N + 1 and calls the
+  result `Next`.
 - A child belongs to its parent's branch.
 - X and Y are cousins if they share a generation `N` but their branches `A`
-  and `B` differ. `not_unify(A, B)` is a built-in test meaning "A and B
+  and `B` differ. The `not_unify` call is a built-in test meaning "A and B
   cannot be made the same".
 
 This classifies people in this one labelled tree; it is not a general
@@ -102,10 +137,11 @@ calculation of how closely two people are related.
 
 ## What eyemind concludes
 
-24 new facts. An excerpt:
+24 new facts. eyemind writes its conclusions as JSON-LD: one `ls:Answer`
+for each derived fact, whose `ls:term` is the fact written as a term. An
+excerpt:
 
 ```js
-// Conclusions: the facts the program derives, in the order derived.
 generation('dave', 2)
 generation('frank', 2)
 branch('judy', 'c')
@@ -115,7 +151,7 @@ cousin('heidi', 'judy')
 // … and 18 more
 ```
 
-The first line is a comment saying what follows. All 24 conclusions are:
+All 24 conclusions are:
 
 - **generations**: Bob and Carol are 1; Dave, Eve, Frank and Grace are 2;
   Heidi, Ivan and Judy are 3;
@@ -239,8 +275,8 @@ It has three parts:
 - **The claims**: the 24 conclusions the proof is about.
 - **The steps**: 29 of them, one for each derived fact the check needs. A
   step reads `step(what, by which clause, with which values, using what)`.
-  Clauses are numbered in the order they appear in the program: the 14 facts
-  first, then rules 15, 16 and 17. The values in curly braces say what each
+  Clauses are numbered in the order their statements appear in the program:
+  the 14 facts first, then rules 15, 16 and 17. The values in curly braces say what each
   variable stood for.
 - **The certificate**: three **listings**, `derived(Pattern, Facts)`, give
   every `generation`, `branch` and `cousin` fact the rules derived, and the
@@ -338,14 +374,15 @@ program's definition of cousin is the right one.
 ## Try it
 
 ```sh
-eyemind examples/family-cousins.js
-eyemind --proof examples/family-cousins.js
+eyemind examples/family-cousins.jsonld
+eyemind --proof examples/family-cousins.jsonld
 ```
 
 Or open it in the [playground](https://eyereasoner.github.io/eyemind/playground/#example=family-cousins).
-Add `fact(parent('grace', 'kim'))` and run again: Kim joins generation 3 and
+Add a `Fact` whose `then` is `{ "call": "parent", "args": ["grace", "kim"] }`
+and run again: Kim joins generation 3 and
 branch `'c'`, and becomes a cousin of Heidi and Ivan, both ways round. Or
-change Eve's branch fact to `fact(branch('eve', 'e'))`: Eve's line becomes a
+change the `args` of Eve's `branch` fact to `["eve", "e"]`: Eve's line becomes a
 branch of its own, so Dave and Eve, and Heidi and Ivan, now count as cousins
 too, and there are 16 cousin facts instead of 12.
 

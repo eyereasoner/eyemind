@@ -1,0 +1,300 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Program",
+  "comment": [
+    "Differentiating formulas symbolically, the way a computer algebra system does. A formula is a structured term rather than text: num(3) is a number, sym('x') a variable, and add, sub, mul, divide, pow and log combine them, so x * x is mul(sym('x'), sym('x')). One rule per form says how to differentiate it with respect to x: the sum, product, quotient, power and chain rules of calculus.",
+    "Four named formulas are differentiated. x * x gives add(mul(num(1), sym('x')), mul(sym('x'), num(1))), that is 1*x + x*1; x + 3 gives 1 + 0; log(log(x)) gives (1/x) / log(x); and a product of three factors gives the full product-rule expansion. Results are left unsimplified, so every rule application stays visible, and they are formulas, never evaluated at a number. A last query differentiates y / (x - 1), where y is a variable other than x and counts as a constant. The example shows backward rules that follow the shape of a term, building a new term as they go."
+  ],
+  "statements": [
+    {
+      "@type": "Fact",
+      "comment": "the formulas: expr(Name, Formula)",
+      "then": {
+        "call": "expr",
+        "args": [
+          "square",
+          {
+            "call": "mul",
+            "args": [{ "call": "sym", "args": ["x"] }, { "call": "sym", "args": ["x"] }]
+          }
+        ]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "expr",
+        "args": [
+          "linear_plus_const",
+          {
+            "call": "add",
+            "args": [{ "call": "sym", "args": ["x"] }, { "call": "num", "args": [3] }]
+          }
+        ]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "expr",
+        "args": [
+          "product",
+          {
+            "call": "mul",
+            "args": [
+              {
+                "call": "add",
+                "args": [{ "call": "sym", "args": ["x"] }, { "call": "num", "args": [1] }]
+              },
+              {
+                "call": "mul",
+                "args": [
+                  {
+                    "call": "add",
+                    "args": [
+                      { "call": "pow", "args": [{ "call": "sym", "args": ["x"] }, 2] },
+                      { "call": "num", "args": [2] }
+                    ]
+                  },
+                  {
+                    "call": "add",
+                    "args": [
+                      { "call": "pow", "args": [{ "call": "sym", "args": ["x"] }, 3] },
+                      { "call": "num", "args": [3] }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "expr",
+        "args": [
+          "nested_log",
+          { "call": "log", "args": [{ "call": "log", "args": [{ "call": "sym", "args": ["x"] }] }] }
+        ]
+      }
+    },
+    {
+      "@type": "Fact",
+      "comment": "d(U, X, Du): Du is the derivative of U with respect to the variable X. A number has derivative 0; X itself 1; any other variable 0.",
+      "then": {
+        "call": "d",
+        "args": [
+          { "call": "num", "args": [{ "@id": "var:_0" }] },
+          { "@id": "var:_1" },
+          { "call": "num", "args": [0] }
+        ]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "d",
+        "args": [
+          { "call": "sym", "args": [{ "@id": "var:X" }] },
+          { "@id": "var:X" },
+          { "call": "num", "args": [1] }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [{ "call": "not_identical", "args": [{ "@id": "var:X" }, { "@id": "var:Y" }] }],
+      "then": {
+        "call": "d",
+        "args": [
+          { "call": "sym", "args": [{ "@id": "var:Y" }] },
+          { "@id": "var:X" },
+          { "call": "num", "args": [0] }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "(u + v)' = u' + v', and (u - v)' = u' - v'",
+      "and": [
+        { "call": "d", "args": [{ "@id": "var:U" }, { "@id": "var:X" }, { "@id": "var:Du" }] },
+        { "call": "d", "args": [{ "@id": "var:V" }, { "@id": "var:X" }, { "@id": "var:Dv" }] }
+      ],
+      "then": {
+        "call": "d",
+        "args": [
+          { "call": "add", "args": [{ "@id": "var:U" }, { "@id": "var:V" }] },
+          { "@id": "var:X" },
+          { "call": "add", "args": [{ "@id": "var:Du" }, { "@id": "var:Dv" }] }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "d", "args": [{ "@id": "var:U" }, { "@id": "var:X" }, { "@id": "var:Du" }] },
+        { "call": "d", "args": [{ "@id": "var:V" }, { "@id": "var:X" }, { "@id": "var:Dv" }] }
+      ],
+      "then": {
+        "call": "d",
+        "args": [
+          { "call": "sub", "args": [{ "@id": "var:U" }, { "@id": "var:V" }] },
+          { "@id": "var:X" },
+          { "call": "sub", "args": [{ "@id": "var:Du" }, { "@id": "var:Dv" }] }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "(u * v)' = u' * v + u * v'",
+      "and": [
+        { "call": "d", "args": [{ "@id": "var:U" }, { "@id": "var:X" }, { "@id": "var:Du" }] },
+        { "call": "d", "args": [{ "@id": "var:V" }, { "@id": "var:X" }, { "@id": "var:Dv" }] }
+      ],
+      "then": {
+        "call": "d",
+        "args": [
+          { "call": "mul", "args": [{ "@id": "var:U" }, { "@id": "var:V" }] },
+          { "@id": "var:X" },
+          {
+            "call": "add",
+            "args": [
+              { "call": "mul", "args": [{ "@id": "var:Du" }, { "@id": "var:V" }] },
+              { "call": "mul", "args": [{ "@id": "var:U" }, { "@id": "var:Dv" }] }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "(u / v)' = (u' * v - u * v') / v^2",
+      "and": [
+        { "call": "d", "args": [{ "@id": "var:U" }, { "@id": "var:X" }, { "@id": "var:Du" }] },
+        { "call": "d", "args": [{ "@id": "var:V" }, { "@id": "var:X" }, { "@id": "var:Dv" }] }
+      ],
+      "then": {
+        "call": "d",
+        "args": [
+          { "call": "divide", "args": [{ "@id": "var:U" }, { "@id": "var:V" }] },
+          { "@id": "var:X" },
+          {
+            "call": "divide",
+            "args": [
+              {
+                "call": "sub",
+                "args": [
+                  { "call": "mul", "args": [{ "@id": "var:Du" }, { "@id": "var:V" }] },
+                  { "call": "mul", "args": [{ "@id": "var:U" }, { "@id": "var:Dv" }] }
+                ]
+              },
+              { "call": "pow", "args": [{ "@id": "var:V" }, 2] }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "(u^n)' = n * u^(n-1) * u', for a whole number n; the exponent n - 1 is computed, so x^2 becomes 2 * x^1 * 1.",
+      "and": [
+        {
+          "call": "is",
+          "args": [{ "@id": "var:N1" }, { "call": "sub", "args": [{ "@id": "var:N" }, 1] }]
+        },
+        { "call": "d", "args": [{ "@id": "var:U" }, { "@id": "var:X" }, { "@id": "var:Du" }] }
+      ],
+      "then": {
+        "call": "d",
+        "args": [
+          { "call": "pow", "args": [{ "@id": "var:U" }, { "@id": "var:N" }] },
+          { "@id": "var:X" },
+          {
+            "call": "mul",
+            "args": [
+              {
+                "call": "mul",
+                "args": [
+                  { "call": "num", "args": [{ "@id": "var:N" }] },
+                  { "call": "pow", "args": [{ "@id": "var:U" }, { "@id": "var:N1" }] }
+                ]
+              },
+              { "@id": "var:Du" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "(log u)' = u' / u",
+      "and": [
+        { "call": "d", "args": [{ "@id": "var:U" }, { "@id": "var:X" }, { "@id": "var:Du" }] }
+      ],
+      "then": {
+        "call": "d",
+        "args": [
+          { "call": "log", "args": [{ "@id": "var:U" }] },
+          { "@id": "var:X" },
+          { "call": "divide", "args": [{ "@id": "var:Du" }, { "@id": "var:U" }] }
+        ]
+      }
+    },
+    {
+      "@type": "Rule",
+      "and": [
+        { "call": "expr", "args": [{ "@id": "var:Name" }, { "@id": "var:Formula" }] },
+        { "call": "d", "args": [{ "@id": "var:Formula" }, "x", { "@id": "var:Derivative" }] }
+      ],
+      "then": { "call": "derivative", "args": [{ "@id": "var:Name" }, { "@id": "var:Derivative" }] }
+    },
+    {
+      "@type": "Query",
+      "and": [
+        { "call": "derivative", "args": [{ "@id": "var:Name" }, { "@id": "var:Derivative" }] }
+      ],
+      "then": { "call": "derivative", "args": [{ "@id": "var:Name" }, { "@id": "var:Derivative" }] }
+    },
+    {
+      "@type": "Query",
+      "and": [
+        {
+          "call": "d",
+          "args": [
+            {
+              "call": "divide",
+              "args": [
+                { "call": "sym", "args": ["y"] },
+                {
+                  "call": "sub",
+                  "args": [{ "call": "sym", "args": ["x"] }, { "call": "num", "args": [1] }]
+                }
+              ]
+            },
+            "x",
+            { "@id": "var:Derivative" }
+          ]
+        }
+      ],
+      "then": {
+        "call": "d",
+        "args": [
+          {
+            "call": "divide",
+            "args": [
+              { "call": "sym", "args": ["y"] },
+              {
+                "call": "sub",
+                "args": [{ "call": "sym", "args": ["x"] }, { "call": "num", "args": [1] }]
+              }
+            ]
+          },
+          "x",
+          { "@id": "var:Derivative" }
+        ]
+      }
+    }
+  ]
+}

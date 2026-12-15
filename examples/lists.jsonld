@@ -1,0 +1,101 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Program",
+  "comment": "Building and processing lists: join two lists, square each number in a list, and add up a list's numbers. Each operation has a clause for the empty list and a recursive clause for the first item and the rest, written [X, ...Xs]. The queries give ['a', 'b', 'c', 'd'], [1, 4, 9, 16] and 10.",
+  "statements": [
+    {
+      "@type": "Fact",
+      "then": { "call": "append", "args": ["[]", { "@id": "var:Ys" }, { "@id": "var:Ys" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        {
+          "call": "append",
+          "args": [{ "@id": "var:Xs" }, { "@id": "var:Ys" }, { "@id": "var:Zs" }]
+        }
+      ],
+      "then": {
+        "call": "append",
+        "args": [
+          { "list": [{ "@id": "var:X" }], "tail": { "@id": "var:Xs" } },
+          { "@id": "var:Ys" },
+          { "list": [{ "@id": "var:X" }], "tail": { "@id": "var:Zs" } }
+        ]
+      }
+    },
+    {
+      "@type": "Fact",
+      "comment": "Squaring preserves the list shape while computing one new value per item.",
+      "then": { "call": "squares", "args": ["[]", "[]"] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:Y" },
+            { "call": "mul", "args": [{ "@id": "var:X" }, { "@id": "var:X" }] }
+          ]
+        },
+        { "call": "squares", "args": [{ "@id": "var:Xs" }, { "@id": "var:Ys" }] }
+      ],
+      "then": {
+        "call": "squares",
+        "args": [
+          { "list": [{ "@id": "var:X" }], "tail": { "@id": "var:Xs" } },
+          { "list": [{ "@id": "var:Y" }], "tail": { "@id": "var:Ys" } }
+        ]
+      }
+    },
+    {
+      "@type": "Fact",
+      "comment": "The empty list supplies zero; each recursive step adds one item.",
+      "then": { "call": "sum", "args": ["[]", 0] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "sum", "args": [{ "@id": "var:Xs" }, { "@id": "var:Rest" }] },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:Total" },
+            { "call": "add", "args": [{ "@id": "var:X" }, { "@id": "var:Rest" }] }
+          ]
+        }
+      ],
+      "then": {
+        "call": "sum",
+        "args": [
+          { "list": [{ "@id": "var:X" }], "tail": { "@id": "var:Xs" } },
+          { "@id": "var:Total" }
+        ]
+      }
+    },
+    {
+      "@type": "Query",
+      "and": [
+        {
+          "call": "append",
+          "args": [{ "list": ["a", "b"] }, { "list": ["c", "d"] }, { "@id": "var:Joined" }]
+        }
+      ],
+      "then": {
+        "call": "append",
+        "args": [{ "list": ["a", "b"] }, { "list": ["c", "d"] }, { "@id": "var:Joined" }]
+      }
+    },
+    {
+      "@type": "Query",
+      "and": [{ "call": "squares", "args": [{ "list": [1, 2, 3, 4] }, { "@id": "var:Squared" }] }],
+      "then": { "call": "squares", "args": [{ "list": [1, 2, 3, 4] }, { "@id": "var:Squared" }] }
+    },
+    {
+      "@type": "Query",
+      "and": [{ "call": "sum", "args": [{ "list": [1, 2, 3, 4] }, { "@id": "var:Total" }] }],
+      "then": { "call": "sum", "args": [{ "list": [1, 2, 3, 4] }, { "@id": "var:Total" }] }
+    }
+  ]
+}

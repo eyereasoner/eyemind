@@ -2,7 +2,7 @@
 
 *Two bits through one qubit — a quantum protocol, reasoned out by counting paths.*
 
-[superdense-coding.js](https://github.com/eyereasoner/eyemind/blob/main/examples/superdense-coding.js) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/superdense-coding.js) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/superdense-coding.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/superdense-coding.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=superdense-coding)
+[superdense-coding.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/superdense-coding.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/superdense-coding.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/superdense-coding.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/superdense-coding.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=superdense-coding)
 
 ---
 
@@ -49,77 +49,149 @@ So computing in this theory is ordinary rule-following plus counting.
 
 ## What we tell eyemind
 
-The program starts with small tables of facts, numbered 1 to 17 (most are
-left out here):
+A program is a JSON-LD document: a list of `statements`, each with a
+`@type` that says what kind of statement it is. This one starts with small
+tables of facts, statements 1 to 17 (most are left out here):
 
-```js
-// |R) = |0, 0) + |1, 1)
-fact(r('false', 'false'))
-fact(r('true', 'true'))
-// … the states S, U and V (facts 3–10)
-
-// G |0) = |1)
-fact(g('false', 'true'))
-// G |1) = |0)
-fact(g('true', 'false'))
-// … the operations ID and K (facts 11, 12 and 15–17)
+```json
+{
+  "@type": "Fact",
+  "comment": "A two-qubit state |a, b) is written as the set of its terms, one fact per term, with false for 0 and true for 1; a state with several terms is a superposition. |R) = |0, 0) + |1, 1)",
+  "then": { "call": "r", "args": ["false", "false"] }
+},
+{ "@type": "Fact", "then": { "call": "r", "args": ["true", "true"] } },
+…
+{
+  "@type": "Fact",
+  "comment": "G |0) = |1)",
+  "then": { "call": "g", "args": ["false", "true"] }
+},
+{
+  "@type": "Fact",
+  "comment": "G |1) = |0)",
+  "then": { "call": "g", "args": ["true", "false"] }
+},
+…
 ```
 
-`'false'` and `'true'` stand for the qubit values 0 and 1. A state with
-several terms is a *superposition*: the shared pair `r` is "both 0, plus both
-1", one fact per term. The operations are written as tables from input to
-output: `g` flips a qubit; `id` leaves it alone; `k` maps 1 to "0 plus 1".
+A `Fact` states its `then` as true; a `call` names a relation and its
+`args` are its arguments. `"false"` and `"true"` stand for the qubit values
+0 and 1. A state with several terms is a *superposition*: the shared pair
+`r` is "both 0, plus both 1", one fact per term. The operations are written
+as tables from input to output: `g` flips a qubit; `id` leaves it alone; `k`
+maps 1 to "0 plus 1". A `comment` explains a statement, here in the
+bra-ket notation of quantum mechanics.
 
-Then the protocol, as rules 18 to 35:
+Then the protocol, as statements 18 to 36:
 
-```js
-// … the combined operations KG and GK (rules 18–19)
-// Alice's encoding: message 0, 1, 2 or 3 applies ID, G, K or KG to her qubit.
-implied_by(alice(0, [X, Y]), id(X, Y))
-// … alice for messages 1–3 (rules 21–23), Bob's four readings (24–27)
-
-implied_by(path(N, M, [X, Y, B]), [r(X, Y), alice(N, [X, B]), bob([B, Y], M)])
-
-fact(message(0))
-fact(message(1))
-fact(message(2))
-fact(message(3))
-
-// odd(List): the list has an odd number of elements.
-fact(odd([_]))
-implied_by(odd([_, _, ...T]), odd(T))
-
-implies(
-  [message(N), message(M), findall(Path, path(N, M, Path), Paths), odd(Paths)],
-  sdcoding(N, M),
-)
-
-// which messages arrive as which
-query(sdcoding(_, _))
+```json
+…
+{
+  "@type": "BackwardRule",
+  "comment": "Alice's encoding: message 0, 1, 2 or 3 applies ID, G, K or KG to her qubit.",
+  "and": [{ "call": "id", "args": [{ "@id": "var:X" }, { "@id": "var:Y" }] }],
+  "then": { "call": "alice", "args": [0, { "list": [{ "@id": "var:X" }, { "@id": "var:Y" }] }] }
+},
+…
+{
+  "@type": "BackwardRule",
+  "comment": "One way for Alice's message N to arrive as Bob's M: the shared pair |R), her operation on her half, and his measurement of both halves.",
+  "and": [
+    { "call": "r", "args": [{ "@id": "var:X" }, { "@id": "var:Y" }] },
+    {
+      "call": "alice",
+      "args": [{ "@id": "var:N" }, { "list": [{ "@id": "var:X" }, { "@id": "var:B" }] }]
+    },
+    {
+      "call": "bob",
+      "args": [{ "list": [{ "@id": "var:B" }, { "@id": "var:Y" }] }, { "@id": "var:M" }]
+    }
+  ],
+  "then": {
+    "call": "path",
+    "args": [
+      { "@id": "var:N" },
+      { "@id": "var:M" },
+      { "list": [{ "@id": "var:X" }, { "@id": "var:Y" }, { "@id": "var:B" }] }
+    ]
+  }
+},
+{ "@type": "Fact", "then": { "call": "message", "args": [0] } },
+{ "@type": "Fact", "then": { "call": "message", "args": [1] } },
+{ "@type": "Fact", "then": { "call": "message", "args": [2] } },
+{ "@type": "Fact", "then": { "call": "message", "args": [3] } },
+{
+  "@type": "Fact",
+  "comment": "odd(List): the list has an odd number of elements.",
+  "then": { "call": "odd", "args": [{ "list": [{ "@id": "var:_0" }] }] }
+},
+{
+  "@type": "BackwardRule",
+  "and": [{ "call": "odd", "args": [{ "@id": "var:T" }] }],
+  "then": {
+    "call": "odd",
+    "args": [{ "list": [{ "@id": "var:_0" }, { "@id": "var:_1" }], "tail": { "@id": "var:T" } }]
+  }
+},
+{
+  "@type": "Rule",
+  "comment": "superdense coding: the pairs (N, M) reached an odd number of ways",
+  "and": [
+    { "call": "message", "args": [{ "@id": "var:N" }] },
+    { "call": "message", "args": [{ "@id": "var:M" }] },
+    {
+      "call": "findall",
+      "args": [
+        { "@id": "var:Path" },
+        {
+          "call": "path",
+          "args": [{ "@id": "var:N" }, { "@id": "var:M" }, { "@id": "var:Path" }]
+        },
+        { "@id": "var:Paths" }
+      ]
+    },
+    { "call": "odd", "args": [{ "@id": "var:Paths" }] }
+  ],
+  "then": { "call": "sdcoding", "args": [{ "@id": "var:N" }, { "@id": "var:M" }] }
+},
+{
+  "@type": "Query",
+  "comment": "which messages arrive as which",
+  "and": [{ "call": "sdcoding", "args": [{ "@id": "var:_0" }, { "@id": "var:_1" }] }],
+  "then": { "call": "sdcoding", "args": [{ "@id": "var:_0" }, { "@id": "var:_1" }] }
+}
 ```
 
-Capitalized names are **variables**, blanks that stand for whatever fits; a
-lone `_` is a blank nobody cares about. Square brackets hold a list, or, as
-the condition of a rule, several conditions that must *all* hold.
+`{ "@id": "var:X" }` is a **variable**, a blank that stands for whatever
+fits; `var:_0` and `var:_1`, each used once, are blanks nobody cares about.
+`{ "list": [...] }` is a list, and `"tail"` holds the rest of a list after
+its first items. The goals of an `and` must *all* hold, in the order
+written.
 
-- `implied_by(conclusion, condition)` is a **backward rule**, used on demand.
-  Rule 28 says what one `path` is: one way for Alice's message `N` to reach
-  Bob as reading `M`. It goes through a term `X, Y` of the shared pair, her
-  operation turning her half `X` into `B`, and his reading of `B` and `Y`.
-  The way is recorded as the list `[X, Y, B]`.
-- `odd` (facts 33 and rule 34): a list of one item is odd; dropping two items
+- Statements 18 and 19 combine `k` and `g` into `kg` and `gk`; statements
+  20 to 23 are Alice's four encodings, of which the first is shown, and 24
+  to 27 Bob's four readings.
+- A `BackwardRule` is used on demand. Rule 28 says what one `path` is: one
+  way for Alice's message `N` to reach Bob as reading `M`. It goes through a
+  term `X, Y` of the shared pair, her operation turning her half `X` into
+  `B`, and his reading of `B` and `Y`. The way is recorded as the list
+  `[X, Y, B]`.
+- `odd` (fact 33 and rule 34): a list of one item is odd; dropping two items
   keeps a list odd.
-- `implies(premise, conclusion)` is a **forward rule** (rule 35). Its
-  premise uses `findall(Path, path(N, M, Path), Paths)`: *collect every
-  `Path` that is a way from `N` to `M` into the list `Paths`*. If that list
-  has an odd length, message `N` arrives as `M`.
+- A `Rule` is a **forward rule** (rule 35). Its `findall` goal collects
+  every `Path` that is a way from `N` to `M` into the list `Paths`. If that
+  list has an odd length, message `N` arrives as `M`.
+- The `Query` asks which messages arrive as which, and reports each answer
+  as its `then` term.
 
 ---
 
 ## What eyemind concludes
 
+eyemind writes its conclusions as JSON-LD: one `ls:Answer` for each answer,
+whose `ls:term` is the answer written as a term:
+
 ```js
-// Answers: each instance of a query() that holds.
 sdcoding(0, 0)
 sdcoding(1, 1)
 sdcoding(2, 2)
@@ -222,7 +294,7 @@ It has three parts:
 - **The certificate**: a **listing**, `derived(...)`, of every `sdcoding`
   fact rule 35 derived, and **call tables**, `called(call, answers)`, each
   giving every answer of one call, in the order the calls were first met.
-  The question's `_` blanks are written `_0` and `_1`.
+  The question's blanks `var:_0` and `var:_1` are written `_0` and `_1`.
 
 Read the step for message 0 as a sentence: *message 0 arrives as 0*, by rule
 35 with `N` = 0, `M` = 0 and `Paths` = a list of one way,
@@ -291,23 +363,25 @@ answers are every answer of the question, so no message arrives as a
 ## Try it
 
 ```sh
-eyemind examples/superdense-coding.js                          # the answers
-eyemind --proof examples/superdense-coding.js                  # answers with their proof
-eyemind --goal "path(0, M, P)" examples/superdense-coding.js   # every way for message 0
+eyemind examples/superdense-coding.jsonld                          # the answers
+eyemind --proof examples/superdense-coding.jsonld                  # answers with their proof
+eyemind --goal "path(0, M, P)" examples/superdense-coding.jsonld   # every way for message 0
 ```
 
 The last lists every way message 0 can travel: one to reading 0, two to
 reading 1, two to reading 3. Or open it in the
 [playground](https://eyereasoner.github.io/eyemind/playground/#example=superdense-coding).
 
-Switch off interference: replace `odd(Paths)` in rule 35 with
-`not_identical(Paths, [])`, so any way at all counts. Now 14 of the 16
+Switch off interference: in rule 35, replace the last goal, `odd` of
+`var:Paths`, with
+`{ "call": "not_identical", "args": [{ "@id": "var:Paths" }, "[]"] }`, so any
+way at all counts. Now 14 of the 16
 message-reading pairs come out, and Bob can no longer tell the messages
-apart. Or delete the fact `r('true', 'true')`, so the two qubits are no
+apart. Or delete the second fact, `r` with `"true"` and `"true"`, so the two qubits are no
 longer entangled: the four correct pairs give way to ten mixed-up ones, and
 1 → 1 and 3 → 3 are the only messages still read as themselves.
 
-Its sibling, [teleportation.js](https://github.com/eyereasoner/eyemind/blob/main/examples/teleportation.js), runs the companion
+Its sibling, [teleportation.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/teleportation.jsonld), runs the companion
 protocol, quantum teleportation, in the same theory with the same relations.
 
 ---

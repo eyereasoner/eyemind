@@ -2,7 +2,7 @@
 
 *Two ways out of Paris, and three ways of asking about them.*
 
-[alternatives.js](https://github.com/eyereasoner/eyemind/blob/main/examples/alternatives.js) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/alternatives.js) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/alternatives.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/alternatives.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=alternatives)
+[alternatives.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/alternatives.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/alternatives.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/alternatives.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/alternatives.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=alternatives)
 
 ---
 
@@ -36,32 +36,79 @@ tries the next. Two clauses for `route/2` are such alternatives, and
 
 ## What we tell eyemind
 
-```js
-fact(train('paris', 'brussels'))
-fact(bus('paris', 'lille'))
-// Two alternative clauses: a route is a train or a bus connection.
-implied_by(route(From, To), train(From, To))
-implied_by(route(From, To), bus(From, To))
-query(route('paris', To))
-query(or(train('paris', 'brussels'), bus('paris', 'lille')))
-query(once(route('paris', To)))
+A program is a JSON-LD document: a list of `statements`, each with a
+`@type` that says what kind of statement it is. It starts with two facts and
+two rules:
+
+```json
+{ "@type": "Fact", "then": { "call": "train", "args": ["paris", "brussels"] } },
+{ "@type": "Fact", "then": { "call": "bus", "args": ["paris", "lille"] } },
+{
+  "@type": "BackwardRule",
+  "comment": "Two alternative clauses: a route is a train or a bus connection.",
+  "and": [{ "call": "train", "args": [{ "@id": "var:From" }, { "@id": "var:To" }] }],
+  "then": { "call": "route", "args": [{ "@id": "var:From" }, { "@id": "var:To" }] }
+},
+{
+  "@type": "BackwardRule",
+  "and": [{ "call": "bus", "args": [{ "@id": "var:From" }, { "@id": "var:To" }] }],
+  "then": { "call": "route", "args": [{ "@id": "var:From" }, { "@id": "var:To" }] }
+},
 ```
 
-The first two lines are **facts**: things we simply state as true. There is a
-train from Paris to Brussels and a bus from Paris to Lille.
+The two `Fact` statements are things we simply state as true: their `then`
+says there is a train from Paris to Brussels and a bus from Paris to Lille.
+A `call` names a relation, and its `args` are its arguments.
 
-The next two lines are **rules**. `implied_by(conclusion, condition)` reads
-*"the conclusion holds if the condition holds"*. eyemind uses this kind of
-rule on demand: only when someone asks about a route does it go looking for a
-train or a bus. Capitalized names such as `From` and `To` are **variables**:
+The two `BackwardRule` statements read *"the `then` holds if the goals of
+the `and` hold"*. eyemind uses this kind of rule on demand: only when
+someone asks about a route does it go looking for a train or a bus.
+`{ "@id": "var:From" }` and `{ "@id": "var:To" }` are **variables**:
 placeholders that stand for any place.
 
-Two rules with the same conclusion are **alternatives**: a route is a train
+Two rules with the same `then` are **alternatives**: a route is a train
 connection, *or* it is a bus connection. eyemind tries them in the order they
 are written, train first.
 
-The last three lines are the **questions**. `query(Question)` asks eyemind to
-report every way the question holds:
+Then come three `Query` statements, the **questions**. Each asks eyemind to
+report its `then` term for every way its `and` holds:
+
+```json
+{
+  "@type": "Query",
+  "and": [{ "call": "route", "args": ["paris", { "@id": "var:To" }] }],
+  "then": { "call": "route", "args": ["paris", { "@id": "var:To" }] }
+},
+{
+  "@type": "Query",
+  "and": [
+    {
+      "call": "or",
+      "args": [
+        { "call": "train", "args": ["paris", "brussels"] },
+        { "call": "bus", "args": ["paris", "lille"] }
+      ]
+    }
+  ],
+  "then": {
+    "call": "or",
+    "args": [
+      { "call": "train", "args": ["paris", "brussels"] },
+      { "call": "bus", "args": ["paris", "lille"] }
+    ]
+  }
+},
+{
+  "@type": "Query",
+  "and": [
+    { "call": "once", "args": [{ "call": "route", "args": ["paris", { "@id": "var:To" }] }] }
+  ],
+  "then": {
+    "call": "once",
+    "args": [{ "call": "route", "args": ["paris", { "@id": "var:To" }] }]
+  }
+}
+```
 
 1. `route('paris', To)`: every place `To` you can reach from Paris.
 2. `or(A, B)`: does `A` hold, or `B`, or both? One true side is enough.
@@ -74,16 +121,17 @@ built-in ways of combining or limiting other questions.
 
 ## What eyemind concludes
 
+eyemind writes its conclusions as JSON-LD: one `ls:Answer` for each answer,
+whose `ls:term` is the answer written as a term:
+
 ```js
-// Answers: each instance of a query() that holds.
 route('paris', 'brussels')
 route('paris', 'lille')
 or(train('paris', 'brussels'), bus('paris', 'lille'))
 once(route('paris', 'brussels'))
 ```
 
-The first line is a comment saying what follows: for each question, the
-filled-in versions of it that are true.
+For each question, these are the filled-in versions of it that are true.
 
 - **Where can I go?** Two answers, one from each alternative rule: Brussels
   (by train) and Lille (by bus).
@@ -162,15 +210,17 @@ check.
 ## Try it
 
 ```sh
-eyemind examples/alternatives.js            # the answers
-eyemind --proof examples/alternatives.js    # answers with their proof
-eyemind -c examples/alternatives.js
-eyemind --check-proof examples/proof/alternatives.js examples/alternatives.js
+eyemind examples/alternatives.jsonld            # the answers
+eyemind --proof examples/alternatives.jsonld    # answers with their proof
+eyemind -c examples/alternatives.jsonld
+eyemind --check-proof examples/proof/alternatives.js examples/alternatives.jsonld
 ```
 
 Or open it in the [playground](https://eyereasoner.github.io/eyemind/playground/#example=alternatives).
 
-Add `fact(train('paris', 'amsterdam'))` after the bus line and run again: a
+Add the statement
+`{ "@type": "Fact", "then": { "call": "train", "args": ["paris", "amsterdam"] } }`
+after the bus fact and run again: a
 third route, `route('paris', 'amsterdam')`, appears, listed before Lille
 because the train rule is tried first. `once` still answers Brussels,
 because that train fact still comes first.

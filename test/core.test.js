@@ -1,16 +1,19 @@
 import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { Program, Struct, checkProof, loadText, readTerm, run } from '../src/index.js';
 import { Node, Solver, clausesBehindBoundaries, clausesUsed } from '../src/engine.js';
 import { Env, Var } from '../src/terms.js';
 import { Lettering, SourceNaming, write } from '../src/writer.js';
 import { nodeIO } from '../src/node.js';
+import { loadInputs } from '../src/formats.js';
 import { ROOT, assert, program, proven, throwsMatching } from './helpers.js';
 
+// An example program, or a test program of the same name in test/programs.
 function example(name) {
-  const path = join(ROOT, 'examples', `${name}.js`);
-  return loadText(readFileSync(path, 'utf8'), path, nodeIO);
+  const fixture = join(ROOT, 'test', 'programs', `${name}.jsonld`);
+  const path = existsSync(fixture) ? fixture : join(ROOT, 'examples', `${name}.jsonld`);
+  return loadInputs([[readFileSync(path, 'utf8'), path]], nodeIO).program;
 }
 
 // A small deterministic random generator, so every run tests the same graphs.

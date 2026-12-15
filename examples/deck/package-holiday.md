@@ -2,7 +2,7 @@
 
 *One tour operator, eight cancellations, and EU holiday rules about to change: who pays, who gets their money back, and what would change?*
 
-[package-holiday.js](https://github.com/eyereasoner/eyemind/blob/main/examples/package-holiday.js) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/package-holiday.js) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/package-holiday.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/package-holiday.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=package-holiday)
+[package-holiday.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/package-holiday.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/package-holiday.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/package-holiday.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/package-holiday.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=package-holiday)
 
 ---
 
@@ -46,7 +46,8 @@ The picture already shows every result; the rest of this deck explains why.
 
 ## What we tell eyemind
 
-The program has four parts:
+The program is a JSON-LD document with a list of `statements`, each with a
+`@type` that says what kind of statement it is. It has four parts:
 
 - **The operator's terms**, as 15 small statements, *triples* (facts 3–17).
 - **Eight bookings and eight requests** (facts 18–33): who booked, the
@@ -56,15 +57,17 @@ The program has four parts:
   where the two differ.
 - **Two complaints** and the comparison of the two rulebooks (clauses 71–76).
 
-Clauses are numbered in program order; facts 1 and 2 name the two rulebooks,
-`'directive_2015'` and `'revised_2026'`.
+Clauses are numbered in program order, one per statement; facts 1 and 2
+name the two rulebooks, `"directive_2015"` and `"revised_2026"`.
 
-Rules come in two kinds. `implied_by(conclusion, conditions)` is a
-**backward rule**: when eyemind needs the conclusion, it tries to show all
-the conditions in the list. `implies(premise, conclusion)` is a **forward
-rule**: whenever the premise holds, eyemind adds the conclusion to what it
-knows. Capitalized names are **variables**, blanks to be filled; a lone `_`
-is a blank nobody cares about.
+A `Fact` states its `then` as true: a `call` names a relation and its `args`
+are its arguments. Rules come in two kinds. A `BackwardRule` is used on
+demand: when eyemind needs its `then`, it tries to show all the goals of its
+`and`, in order. A `Rule` is a **forward rule**: whenever all the goals of
+its `and` hold, eyemind adds its `then` to what it knows.
+`{ "@id": "var:C" }` and the like are **variables**, blanks to be filled;
+`var:_0`, `var:_1` and so on are blanks nobody cares about. The program has
+no `Query`, so eyemind reports every fact its forward rules derive.
 
 ---
 
@@ -80,14 +83,41 @@ The terms are written in **ODRL**, the W3C language for machine-readable
 | 30 to 59 | 50 % |
 | 1 to 29 | 100 % |
 
-Each statement is a triple `t(Subject, Predicate, Object)`, for example:
+Each statement is a triple, a `t` whose three `args` are a subject, a
+predicate and an object, for example:
 
-```js
-fact(t('ex:cancellation', 'odrl:constraint', 'ex:conditions'))
-fact(t('ex:conditions', 'odrl:and', ['ex:byLeadTraveller', 'ex:beforeDeparture']))
-fact(t('ex:beforeDeparture', 'odrl:leftOperand', 'ex:daysBeforeDeparture'))
-fact(t('ex:beforeDeparture', 'odrl:operator', 'odrl:gt'))
-fact(t('ex:beforeDeparture', 'odrl:rightOperand', 0))
+```json
+{
+  "@type": "Fact",
+  "then": { "call": "t", "args": ["ex:cancellation", "odrl:constraint", "ex:conditions"] }
+},
+{
+  "@type": "Fact",
+  "then": {
+    "call": "t",
+    "args": [
+      "ex:conditions",
+      "odrl:and",
+      { "list": ["ex:byLeadTraveller", "ex:beforeDeparture"] }
+    ]
+  }
+},
+…
+{
+  "@type": "Fact",
+  "then": {
+    "call": "t",
+    "args": ["ex:beforeDeparture", "odrl:leftOperand", "ex:daysBeforeDeparture"]
+  }
+},
+{
+  "@type": "Fact",
+  "then": { "call": "t", "args": ["ex:beforeDeparture", "odrl:operator", "odrl:gt"] }
+},
+{
+  "@type": "Fact",
+  "then": { "call": "t", "args": ["ex:beforeDeparture", "odrl:rightOperand", 0] }
+},
 ```
 
 Read: the cancellation permission has a condition, which is *both* "by the
@@ -96,7 +126,7 @@ before departure are greater than (`odrl:gt`) 0.
 
 The rules read these triples to decide: the policy is data, not a comment.
 For each condition, a rule looks up the request's value, compares it, and
-records `'met'` or an `unmet(...)` reason. Each comparison is decided both
+records `'met'` or an `unmet` reason. Each comparison is decided both
 ways, true or false, so no step ever rests on "nothing says otherwise".
 `eyemind --unused` finds no unused clause: every one of the 15 triples plays
 a part in some answer.
@@ -114,15 +144,38 @@ a part in some answer.
 
 "Beyond anyone's control" is the plain-words version of the law's
 *unavoidable and extraordinary circumstances*. In the program, each line of
-this table is a fact per rulebook, for instance:
+this table is a fact per rulebook, for instance, for trouble at the point of
+departure:
 
-```js
-fact(free_cancellation('directive_2015', at('departure', _), 'no', 'PTD Art. 12(1)'))
-// … and, for the revision:
-//   free_cancellation('revised_2026', at('departure', _), 'yes', 'revised PTD: point of departure')
+```json
+{
+  "@type": "Fact",
+  "then": {
+    "call": "free_cancellation",
+    "args": [
+      "directive_2015",
+      { "call": "at", "args": ["departure", { "@id": "var:_0" }] },
+      "no",
+      "PTD Art. 12(1)"
+    ]
+  }
+},
+…
+{
+  "@type": "Fact",
+  "then": {
+    "call": "free_cancellation",
+    "args": [
+      "revised_2026",
+      { "call": "at", "args": ["departure", { "@id": "var:_0" }] },
+      "yes",
+      "revised PTD: point of departure"
+    ]
+  }
+},
 ```
 
-Every outcome carries a `basis([...])` list naming the provisions it rests on.
+Every outcome carries a `basis` list naming the provisions it rests on.
 
 ---
 
@@ -150,8 +203,38 @@ than 0.
 
 ## What the revision changes
 
-The output starts with `// Conclusions: the facts the program derives, in
-the order derived.` and ends with what changes:
+A last pair of forward rules compares the two rulebooks, one for
+cancellations and one for complaints. The first is rule 75:
+
+```json
+{
+  "@type": "Rule",
+  "comment": "Compare final outcomes, rather than provision labels.",
+  "and": [
+    {
+      "call": "assessment",
+      "args": ["directive_2015", { "@id": "var:C" }, { "@id": "var:Old" }, { "@id": "var:_0" }]
+    },
+    {
+      "call": "assessment",
+      "args": ["revised_2026", { "@id": "var:C" }, { "@id": "var:New" }, { "@id": "var:_1" }]
+    },
+    { "call": "not_identical", "args": [{ "@id": "var:Old" }, { "@id": "var:New" }] }
+  ],
+  "then": {
+    "call": "changed",
+    "args": [
+      { "call": "cancellation", "args": [{ "@id": "var:C" }] },
+      { "call": "from", "args": [{ "@id": "var:Old" }] },
+      { "call": "to", "args": [{ "@id": "var:New" }] }
+    ]
+  }
+},
+```
+
+eyemind writes its conclusions as JSON-LD: one `ls:Answer` for each derived
+fact, whose `ls:term` is the fact written as a term. Among them are the two
+changed cancellations:
 
 ```js
 changed(cancellation('r4'), from(pay_fee(percent(100), fee(2100), refund(0), within_days(14))), to(refund(2100, within_days(14))))
@@ -209,8 +292,8 @@ It has three parts:
 - **The claims**: the 24 conclusions; two are shown.
 - **The steps**: one per derived fact. A step reads
   `step(what, by which clause, with which values, using what)`, citing a
-  clause of the program by its number. Each `_` blank is shown as `_0`,
-  `_1`, ... so a step can name it.
+  clause of the program by its number. The program's blanks `var:_0`,
+  `var:_1`, ... appear as `_0`, `_1`, ... so a step can name them.
 - **The certificate**: *listings*, `derived(...)`, of every `assessment`,
   `complaint_plan` and `changed` fact the forward rules derived, and *call
   tables*, `called(...)`, of every answer of each call the questions make,
@@ -309,19 +392,21 @@ they are all the outcomes these rules and facts give.
 ## Try it
 
 ```sh
-eyemind examples/package-holiday.js            # the answers
-eyemind --proof examples/package-holiday.js    # answers with their proof
-eyemind --proof examples/package-holiday.js > /tmp/holiday-proof.js
-eyemind --check-proof /tmp/holiday-proof.js examples/package-holiday.js
+eyemind examples/package-holiday.jsonld            # the answers
+eyemind --proof examples/package-holiday.jsonld    # answers with their proof
+eyemind --proof examples/package-holiday.jsonld > /tmp/holiday-proof.js
+eyemind --check-proof /tmp/holiday-proof.js examples/package-holiday.jsonld
 ```
 
 Or open it in the [playground](https://eyereasoner.github.io/eyemind/playground/#example=package-holiday).
 Two experiments, one at each gate:
 
-- let Ivy ask instead of Hugo (`by('hugo')` → `by('ivy')` in r8): the terms
+- let Ivy ask instead of Hugo (`"hugo"` → `"ivy"` in the `by` of request
+  r8): the terms
   now permit it, and at 40 days the fee is 50 %, €650 of €1,300, under both
   rulebooks;
-- move r1's request to 45 days (`days(90)` → `days(45)`): the fee rises
+- move r1's request to 45 days (the `args` of its `days` from `[90]` to
+  `[45]`): the fee rises
   from 25 % to 50 %, €1,200 of €2,400.
 
 ---

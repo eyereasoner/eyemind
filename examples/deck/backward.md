@@ -2,7 +2,7 @@
 
 *Two ways of reasoning in one tiny program: pushing facts forward, and asking questions backward.*
 
-[backward.js](https://github.com/eyereasoner/eyemind/blob/main/examples/backward.js) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/backward.js) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/backward.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/backward.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=backward)
+[backward.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/backward.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/backward.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/backward.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/backward.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=backward)
 
 ---
 
@@ -35,24 +35,35 @@ rule.
 
 ## What we tell eyemind
 
-One definition and one rule:
+A program is a JSON-LD document: a list of `statements`, each with a
+`@type` that says what kind of statement it is. This one has one definition
+and one rule:
 
-```js
-implied_by(more_interesting(X, Y), gt(X, Y))
-implies(more_interesting(5, 3), indeed_more_interesting(5, 3))
+```json
+{
+  "@type": "BackwardRule",
+  "and": [{ "call": "gt", "args": [{ "@id": "var:X" }, { "@id": "var:Y" }] }],
+  "then": { "call": "more_interesting", "args": [{ "@id": "var:X" }, { "@id": "var:Y" }] }
+},
+{
+  "@type": "Rule",
+  "and": [{ "call": "more_interesting", "args": [5, 3] }],
+  "then": { "call": "indeed_more_interesting", "args": [5, 3] }
+}
 ```
 
-- `implied_by(conclusion, condition)` is a **backward rule**, a definition
-  that eyemind only consults when a question needs it. It reads: *X is more
-  interesting than Y if X is greater than Y*. `gt(X, Y)` means "X > Y".
-- `implies(condition, conclusion)` is a **forward rule**: whenever the
-  condition holds, eyemind adds the conclusion to what it knows. It reads:
-  *if 5 is more interesting than 3, record that it is indeed more
-  interesting*.
+- A `BackwardRule` is a definition that eyemind only consults when a
+  question needs it: its `then` holds if all the goals of its `and` hold. It
+  reads: *X is more interesting than Y if X is greater than Y*. A `call`
+  names a relation and its `args` are its arguments; the `gt` call means
+  "X > Y".
+- A `Rule` is a **forward rule**: whenever the goals of its `and` hold,
+  eyemind adds its `then` to what it knows. It reads: *if 5 is more
+  interesting than 3, record that it is indeed more interesting*.
 
-Capitalized names such as `X` and `Y` are variables: placeholders that stand
-for whatever values make the rule fit. There are no stored facts at all; the
-only knowledge is in the two rules and in arithmetic.
+`{ "@id": "var:X" }` and `{ "@id": "var:Y" }` are variables: placeholders
+that stand for whatever values make the rule fit. There are no stored facts
+at all; the only knowledge is in the two rules and in arithmetic.
 
 ---
 
@@ -70,12 +81,15 @@ comparison of two numbers, rather than something looked up in the program.
 
 ## What eyemind concludes
 
+The program has no query, so eyemind reports every fact its rules derive,
+written as JSON-LD: one `ls:Answer` for each, whose `ls:term` is the
+conclusion written as a term:
+
 ```js
-// Conclusions: the facts the program derives, in the order derived.
 indeed_more_interesting(5, 3)
 ```
 
-The first line is a comment saying what follows. There is one new fact,
+There is one new fact,
 produced by the forward rule. The backward definition did its work behind the
 scenes: it is not itself listed as a conclusion, but its answer appears in
 the proof.
@@ -160,15 +174,15 @@ and end with `verdict(failed(N))`.
 ## Try it
 
 ```sh
-eyemind examples/backward.js
-eyemind --proof examples/backward.js
+eyemind examples/backward.jsonld
+eyemind --proof examples/backward.jsonld
 ```
 
 Or open it in the [playground](https://eyereasoner.github.io/eyemind/playground/#example=backward).
-In the last line, change both `(5, 3)` to `(3, 5)`: since 3 > 5 is false,
-eyemind concludes nothing and says so: `// No conclusions: the program
-derives no facts.` Then change `gt` to `ge` ("greater than or equal") in the
-first line and both pairs to `(5, 5)`: now the rule fires and concludes
+In the forward rule, change both `"args": [5, 3]` to `"args": [3, 5]`:
+since 3 > 5 is false, eyemind concludes nothing and writes an empty list of
+answers, `[]`. Then change `"gt"` to `"ge"` ("greater than or equal") in the
+backward rule and both pairs to `[5, 5]`: now the rule fires and concludes
 `indeed_more_interesting(5, 5)`.
 
 ---

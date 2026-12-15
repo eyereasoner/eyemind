@@ -204,7 +204,7 @@ export const tests = {
       ['<http://e/a> <http://e/name> "Ada" .\n', 'names.ttl']]);
     assert.equal(writePl(run(loaded.program), loaded), "% Answer 1\nname(iri('http://e/a'), 'Ada').\n");
     assert.match(errorOf(() => loadInputs([['p.', 'x.pl'], ['fact(p)', 'x.js']])), /a Prolog run takes \.pl files/);
-    assert.match(cli(['--to', 'pl', 'examples/socrates.js']).stderr, /answers of a Prolog run/);
+    assert.match(cli(['--to', 'pl', 'test/programs/socrates.jsonld']).stderr, /answers of a Prolog run/);
   },
 
   'a Prolog witness rule reuses a matching fact from companion RDF data'() {

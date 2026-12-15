@@ -46,7 +46,7 @@ export function readManifest() {
   return manifest;
 }
 
-export const sourceFiles = (entry) => entry.files ?? [`${entry.name}.js`];
+export const sourceFiles = (entry) => entry.files ?? [`${entry.name}.jsonld`];
 // A streamed example's SHACL input and output shapes, NAME-shacl-in.ttl and
 // NAME-shacl-out.ttl, are given with --shacl-in and --shacl-out.
 export const shapeOption = (entry, file) => ['in', 'out'].map((role) => `--shacl-${role}`)

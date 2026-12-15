@@ -2,7 +2,7 @@
 
 *Calculus rules applied to formulas, not numbers, with every rule shown.*
 
-[symbolic-derivative.js](https://github.com/eyereasoner/eyemind/blob/main/examples/symbolic-derivative.js) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/symbolic-derivative.js) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/symbolic-derivative.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/symbolic-derivative.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=symbolic-derivative)
+[symbolic-derivative.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/symbolic-derivative.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/symbolic-derivative.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/symbolic-derivative.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/symbolic-derivative.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=symbolic-derivative)
 
 ---
 
@@ -34,68 +34,180 @@ logarithm, then differentiates its parts with the corresponding rules.
 
 ## What we tell eyemind: the formulas
 
-A formula is a structured term, not text to be parsed:
+A formula is a structured term, not text to be parsed. The program is a
+JSON-LD document whose `statements` start with four named formulas; the
+first and the last are:
 
-```js
-fact(expr('square', mul(sym('x'), sym('x'))))
-fact(expr('linear_plus_const', add(sym('x'), num(3))))
-fact(
-  expr(
-    'product',
-    mul(add(sym('x'), num(1)), mul(add(pow(sym('x'), 2), num(2)), add(pow(sym('x'), 3), num(3)))),
-  ),
-)
-fact(expr('nested_log', log(log(sym('x')))))
+```json
+{
+  "@type": "Fact",
+  "comment": "the formulas: expr(Name, Formula)",
+  "then": {
+    "call": "expr",
+    "args": [
+      "square",
+      {
+        "call": "mul",
+        "args": [{ "call": "sym", "args": ["x"] }, { "call": "sym", "args": ["x"] }]
+      }
+    ]
+  }
+},
+…
+{
+  "@type": "Fact",
+  "then": {
+    "call": "expr",
+    "args": [
+      "nested_log",
+      { "call": "log", "args": [{ "call": "log", "args": [{ "call": "sym", "args": ["x"] }] }] }
+    ]
+  }
+},
 ```
 
-`fact(…)` states something plainly true: here, that a formula has a name.
-`num(3)` is the number 3 and `sym('x')` the variable x; `add`, `mul`, `pow`
-and `log` combine them, so `mul(sym('x'), sym('x'))` is x × x. Here they are
-just names of the parts of a formula: nothing is calculated.
+A `Fact` states its `then` plainly true: here, that a formula has a name. A
+`call` names a term and `args` lists its arguments, a plain string being a
+name. `num` with `[3]` is the number 3 and `sym` with `["x"]` the variable x;
+`add`, `mul`, `pow` and `log` combine them, so the first fact names x × x,
+`mul(sym('x'), sym('x'))` in term notation, `square`. Here they are just
+names of the parts of a formula: nothing is calculated.
 
 ---
 
 ## What we tell eyemind: the rules of calculus
 
-```js
-// A number has derivative 0; X itself 1; any other variable 0.
-fact(d(num(_), _, num(0)))
-fact(d(sym(X), X, num(1)))
-implied_by(d(sym(Y), X, num(0)), not_identical(X, Y))
-// (u + v)' = u' + v', and (u - v)' = u' - v'
-implied_by(d(add(U, V), X, add(Du, Dv)), [d(U, X, Du), d(V, X, Dv)])
-implied_by(d(sub(U, V), X, sub(Du, Dv)), [d(U, X, Du), d(V, X, Dv)])
-// (u * v)' = u' * v + u * v'
-implied_by(d(mul(U, V), X, add(mul(Du, V), mul(U, Dv))), [d(U, X, Du), d(V, X, Dv)])
-// (u^n)' = n * u^(n-1) * u', for a whole number n
-implied_by(d(pow(U, N), X, mul(mul(num(N), pow(U, N1)), Du)), [is(N1, sub(N, 1)), d(U, X, Du)])
-// (log u)' = u' / u
-implied_by(d(log(U), X, divide(Du, U)), d(U, X, Du))
+```json
+{
+  "@type": "Fact",
+  "comment": "d(U, X, Du): Du is the derivative of U with respect to the variable X. A number has derivative 0; X itself 1; any other variable 0.",
+  "then": {
+    "call": "d",
+    "args": [
+      { "call": "num", "args": [{ "@id": "var:_0" }] },
+      { "@id": "var:_1" },
+      { "call": "num", "args": [0] }
+    ]
+  }
+},
+{
+  "@type": "Fact",
+  "then": {
+    "call": "d",
+    "args": [
+      { "call": "sym", "args": [{ "@id": "var:X" }] },
+      { "@id": "var:X" },
+      { "call": "num", "args": [1] }
+    ]
+  }
+},
+{
+  "@type": "BackwardRule",
+  "and": [{ "call": "not_identical", "args": [{ "@id": "var:X" }, { "@id": "var:Y" }] }],
+  "then": {
+    "call": "d",
+    "args": [
+      { "call": "sym", "args": [{ "@id": "var:Y" }] },
+      { "@id": "var:X" },
+      { "call": "num", "args": [0] }
+    ]
+  }
+},
+…
+{
+  "@type": "BackwardRule",
+  "comment": "(u * v)' = u' * v + u * v'",
+  "and": [
+    { "call": "d", "args": [{ "@id": "var:U" }, { "@id": "var:X" }, { "@id": "var:Du" }] },
+    { "call": "d", "args": [{ "@id": "var:V" }, { "@id": "var:X" }, { "@id": "var:Dv" }] }
+  ],
+  "then": {
+    "call": "d",
+    "args": [
+      { "call": "mul", "args": [{ "@id": "var:U" }, { "@id": "var:V" }] },
+      { "@id": "var:X" },
+      {
+        "call": "add",
+        "args": [
+          { "call": "mul", "args": [{ "@id": "var:Du" }, { "@id": "var:V" }] },
+          { "call": "mul", "args": [{ "@id": "var:U" }, { "@id": "var:Dv" }] }
+        ]
+      }
+    ]
+  }
+},
+…
+{
+  "@type": "BackwardRule",
+  "comment": "(u^n)' = n * u^(n-1) * u', for a whole number n; the exponent n - 1 is computed, so x^2 becomes 2 * x^1 * 1.",
+  "and": [
+    {
+      "call": "is",
+      "args": [{ "@id": "var:N1" }, { "call": "sub", "args": [{ "@id": "var:N" }, 1] }]
+    },
+    { "call": "d", "args": [{ "@id": "var:U" }, { "@id": "var:X" }, { "@id": "var:Du" }] }
+  ],
+  "then": {
+    "call": "d",
+    "args": [
+      { "call": "pow", "args": [{ "@id": "var:U" }, { "@id": "var:N" }] },
+      { "@id": "var:X" },
+      {
+        "call": "mul",
+        "args": [
+          {
+            "call": "mul",
+            "args": [
+              { "call": "num", "args": [{ "@id": "var:N" }] },
+              { "call": "pow", "args": [{ "@id": "var:U" }, { "@id": "var:N1" }] }
+            ]
+          },
+          { "@id": "var:Du" }
+        ]
+      }
+    ]
+  }
+},
 ```
 
 `d(U, X, Du)` reads "the derivative of U with respect to X is Du".
 
-- Capitalized names such as `U`, `V` and `Du` are variables: placeholders
-  that take whatever values make the rule fit. A bare `_` matches anything.
-- `implied_by(conclusion, conditions)` is a **backward rule**: a definition
-  eyemind consults when a question needs it. A list in square brackets means
-  "all of these".
-- `not_identical(X, Y)` is a **built-in** test: "X and Y are different".
-  `is(N1, sub(N, 1))` is a built-in calculation: the exponent n − 1, the only
-  real arithmetic in the program.
+- `{ "@id": "var:U" }`, `var:V` and `var:Du` are variables: placeholders
+  that take whatever values make the rule fit, the same value wherever a
+  statement repeats them. A variable that occurs only once, such as
+  `var:_0`, matches anything.
+- A `BackwardRule` is a definition eyemind consults when a question needs
+  its `then`. Its `and` lists the conditions, all of which must hold.
+- `not_identical` is a **built-in** test: "X and Y are different". The `is`
+  goal is a built-in calculation that gives `N1` the value of
+  `sub(N, 1)`: the exponent n − 1, the only real arithmetic in the program.
 
 Each rule takes a formula apart, differentiates the pieces, and puts the
-answer together. The program also has a rule for quotients, `divide`. A
-forward rule, `implies([expr(Name, Formula), d(Formula, 'x', Derivative)],
-derivative(Name, Derivative))`, differentiates every named formula, and two
-`query` lines ask for the results and for the derivative of y / (x − 1).
+answer together. The `…` stand for the rules for sums and differences, for
+quotients (`divide`) and for logarithms, which follow the same pattern. A
+forward `Rule` differentiates every named formula:
+
+```json
+{
+  "@type": "Rule",
+  "and": [
+    { "call": "expr", "args": [{ "@id": "var:Name" }, { "@id": "var:Formula" }] },
+    { "call": "d", "args": [{ "@id": "var:Formula" }, "x", { "@id": "var:Derivative" }] }
+  ],
+  "then": { "call": "derivative", "args": [{ "@id": "var:Name" }, { "@id": "var:Derivative" }] }
+},
+```
+
+and two `Query` statements ask for the results and for the derivative of
+y / (x − 1).
 
 ---
 
 ## What eyemind concludes
 
+eyemind writes its conclusions as JSON-LD answers, whose terms are these:
+
 ```js
-// Answers: each instance of a query() that holds.
 derivative('square', add(mul(num(1), sym('x')), mul(sym('x'), num(1))))
 derivative('linear_plus_const', add(num(1), num(0)))
 derivative('product', add(mul(add(num(1), num(0)), …), …))
@@ -103,8 +215,7 @@ derivative('nested_log', divide(divide(num(1), sym('x')), log(sym('x'))))
 d(divide(sym('y'), sub(sym('x'), num(1))), 'x', divide(…, pow(sub(sym('x'), num(1)), 2)))
 ```
 
-The first line is a comment saying what follows; `…` marks parts left out
-here. x × x gives **1·x + x·1**, x + 3 gives **1 + 0**, and log(log(x))
+`…` marks parts left out here. x × x gives **1·x + x·1**, x + 3 gives **1 + 0**, and log(log(x))
 gives **(1/x) / log(x)**. The product's derivative is one long line with all
 three product-rule terms. Nothing is simplified, so every rule application
 stays visible. The last line differentiates y / (x − 1), where y is a
@@ -235,15 +346,16 @@ does not judge whether the calculus rules themselves are written correctly.
 ## Try it
 
 ```sh
-eyemind examples/symbolic-derivative.js
-eyemind --proof examples/symbolic-derivative.js
-eyemind --goal "d(mul(num(5), sym('x')), 'x', D)" examples/symbolic-derivative.js
+eyemind examples/symbolic-derivative.jsonld
+eyemind --proof examples/symbolic-derivative.jsonld
+eyemind --goal "d(mul(num(5), sym('x')), 'x', D)" examples/symbolic-derivative.jsonld
 ```
 
 The `--goal` line asks for the derivative of 5x and gets
 `add(mul(num(0), sym('x')), mul(num(5), num(1)))`, that is 0·x + 5·1.
 Or open it in the [playground](https://eyereasoner.github.io/eyemind/playground/#example=symbolic-derivative).
-Change the `square` formula to `pow(sym('x'), 2)` and run again: the power
+Change the `square` formula to `{ "call": "pow", "args": [{ "call": "sym", "args": ["x"] }, 2] }`,
+that is `pow(sym('x'), 2)`, and run again: the power
 rule answers `mul(mul(num(2), pow(sym('x'), 1)), num(1))`, that is 2·x¹·1.
 
 ---

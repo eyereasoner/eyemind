@@ -1,0 +1,738 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Program",
+  "comment": [
+    "Leg length discrepancy measurement (LLD): do a patient's legs differ in length by more than a threshold?",
+    "Four landmarks, points marked on an X-ray image, are measured. Landmarks 1 and 2 fix a reference line; each leg's length is the distance from landmark 3 or 4 to its perpendicular projection, 5 or 6, on that line: the point on the line straight across from it. An alarm fires when the left and right lengths differ by more than the threshold. The queries at the end report the alarm with the few values that explain why it fired.",
+    "For measurement meas47 the left leg (landmarks 3 to 5) is about 21.55 cm and the right leg (4 to 6) about 23.46 cm. Their difference, left minus right, is about -1.91 cm, beyond the 1.25 cm threshold, so the program classifies meas47 as an lld_alarm with the reason 'discrepancy below negative threshold'. The example shows float arithmetic in backward rules: each geometric step is one rule, computed only when a later step needs it."
+  ],
+  "statements": [
+    {
+      "@type": "Fact",
+      "comment": "val(Measurement, Name, Value) holds every number of a measurement under a name: the landmark coordinates, the differences between them, the line slopes, the projected points, the lengths and the discrepancy.",
+      "then": { "call": "measurement", "args": ["meas47"] }
+    },
+    {
+      "@type": "Fact",
+      "comment": "measured landmark coordinates, in centimetres",
+      "then": { "call": "val", "args": ["meas47", "p1xCm", { "@value": "10.1", "@type": "Float" }] }
+    },
+    {
+      "@type": "Fact",
+      "then": { "call": "val", "args": ["meas47", "p1yCm", { "@value": "7.8", "@type": "Float" }] }
+    },
+    {
+      "@type": "Fact",
+      "then": { "call": "val", "args": ["meas47", "p2xCm", { "@value": "45.1", "@type": "Float" }] }
+    },
+    {
+      "@type": "Fact",
+      "then": { "call": "val", "args": ["meas47", "p2yCm", { "@value": "5.6", "@type": "Float" }] }
+    },
+    {
+      "@type": "Fact",
+      "then": { "call": "val", "args": ["meas47", "p3xCm", { "@value": "3.6", "@type": "Float" }] }
+    },
+    {
+      "@type": "Fact",
+      "then": { "call": "val", "args": ["meas47", "p3yCm", { "@value": "29.8", "@type": "Float" }] }
+    },
+    {
+      "@type": "Fact",
+      "then": { "call": "val", "args": ["meas47", "p4xCm", { "@value": "54.7", "@type": "Float" }] }
+    },
+    {
+      "@type": "Fact",
+      "then": { "call": "val", "args": ["meas47", "p4yCm", { "@value": "28.5", "@type": "Float" }] }
+    },
+    {
+      "@type": "Fact",
+      "comment": "threshold used by the alarm rule, in centimetres",
+      "then": {
+        "call": "threshold",
+        "args": ["meas47", "lld_alarm_threshold_cm", { "@value": "1.25", "@type": "Float" }]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "Intermediate geometry. The rules build from coordinate differences to the projected points 5 and 6, then compute the left and right leg lengths and their discrepancy. Names say what they hold: dx12Cm is the x of landmark 1 minus the x of landmark 2, dy53Cm the y of 5 minus the y of 3, and so on.",
+      "and": [
+        { "call": "measurement", "args": [{ "@id": "var:M" }] },
+        { "call": "val", "args": [{ "@id": "var:M" }, "p1xCm", { "@id": "var:X" }] },
+        { "call": "val", "args": [{ "@id": "var:M" }, "p2xCm", { "@id": "var:Y" }] },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:Z" },
+            { "call": "sub", "args": [{ "@id": "var:X" }, { "@id": "var:Y" }] }
+          ]
+        }
+      ],
+      "then": { "call": "val", "args": [{ "@id": "var:M" }, "dx12Cm", { "@id": "var:Z" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "measurement", "args": [{ "@id": "var:M" }] },
+        { "call": "val", "args": [{ "@id": "var:M" }, "p5xCm", { "@id": "var:X" }] },
+        { "call": "val", "args": [{ "@id": "var:M" }, "p1xCm", { "@id": "var:Y" }] },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:Z" },
+            { "call": "sub", "args": [{ "@id": "var:X" }, { "@id": "var:Y" }] }
+          ]
+        }
+      ],
+      "then": { "call": "val", "args": [{ "@id": "var:M" }, "dx51Cm", { "@id": "var:Z" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "measurement", "args": [{ "@id": "var:M" }] },
+        { "call": "val", "args": [{ "@id": "var:M" }, "p5xCm", { "@id": "var:X" }] },
+        { "call": "val", "args": [{ "@id": "var:M" }, "p3xCm", { "@id": "var:Y" }] },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:Z" },
+            { "call": "sub", "args": [{ "@id": "var:X" }, { "@id": "var:Y" }] }
+          ]
+        }
+      ],
+      "then": { "call": "val", "args": [{ "@id": "var:M" }, "dx53Cm", { "@id": "var:Z" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "measurement", "args": [{ "@id": "var:M" }] },
+        { "call": "val", "args": [{ "@id": "var:M" }, "p6xCm", { "@id": "var:X" }] },
+        { "call": "val", "args": [{ "@id": "var:M" }, "p2xCm", { "@id": "var:Y" }] },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:Z" },
+            { "call": "sub", "args": [{ "@id": "var:X" }, { "@id": "var:Y" }] }
+          ]
+        }
+      ],
+      "then": { "call": "val", "args": [{ "@id": "var:M" }, "dx62Cm", { "@id": "var:Z" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "measurement", "args": [{ "@id": "var:M" }] },
+        { "call": "val", "args": [{ "@id": "var:M" }, "p6xCm", { "@id": "var:X" }] },
+        { "call": "val", "args": [{ "@id": "var:M" }, "p4xCm", { "@id": "var:Y" }] },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:Z" },
+            { "call": "sub", "args": [{ "@id": "var:X" }, { "@id": "var:Y" }] }
+          ]
+        }
+      ],
+      "then": { "call": "val", "args": [{ "@id": "var:M" }, "dx64Cm", { "@id": "var:Z" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "measurement", "args": [{ "@id": "var:M" }] },
+        { "call": "val", "args": [{ "@id": "var:M" }, "p1yCm", { "@id": "var:X" }] },
+        { "call": "val", "args": [{ "@id": "var:M" }, "p2yCm", { "@id": "var:Y" }] },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:Z" },
+            { "call": "sub", "args": [{ "@id": "var:X" }, { "@id": "var:Y" }] }
+          ]
+        }
+      ],
+      "then": { "call": "val", "args": [{ "@id": "var:M" }, "dy12Cm", { "@id": "var:Z" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "measurement", "args": [{ "@id": "var:M" }] },
+        { "call": "val", "args": [{ "@id": "var:M" }, "p1yCm", { "@id": "var:X" }] },
+        { "call": "val", "args": [{ "@id": "var:M" }, "p3yCm", { "@id": "var:Y" }] },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:Z" },
+            { "call": "sub", "args": [{ "@id": "var:X" }, { "@id": "var:Y" }] }
+          ]
+        }
+      ],
+      "then": { "call": "val", "args": [{ "@id": "var:M" }, "dy13Cm", { "@id": "var:Z" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "measurement", "args": [{ "@id": "var:M" }] },
+        { "call": "val", "args": [{ "@id": "var:M" }, "p2yCm", { "@id": "var:X" }] },
+        { "call": "val", "args": [{ "@id": "var:M" }, "p4yCm", { "@id": "var:Y" }] },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:Z" },
+            { "call": "sub", "args": [{ "@id": "var:X" }, { "@id": "var:Y" }] }
+          ]
+        }
+      ],
+      "then": { "call": "val", "args": [{ "@id": "var:M" }, "dy24Cm", { "@id": "var:Z" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "measurement", "args": [{ "@id": "var:M" }] },
+        { "call": "val", "args": [{ "@id": "var:M" }, "p5yCm", { "@id": "var:X" }] },
+        { "call": "val", "args": [{ "@id": "var:M" }, "p3yCm", { "@id": "var:Y" }] },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:Z" },
+            { "call": "sub", "args": [{ "@id": "var:X" }, { "@id": "var:Y" }] }
+          ]
+        }
+      ],
+      "then": { "call": "val", "args": [{ "@id": "var:M" }, "dy53Cm", { "@id": "var:Z" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "measurement", "args": [{ "@id": "var:M" }] },
+        { "call": "val", "args": [{ "@id": "var:M" }, "p6yCm", { "@id": "var:X" }] },
+        { "call": "val", "args": [{ "@id": "var:M" }, "p4yCm", { "@id": "var:Y" }] },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:Z" },
+            { "call": "sub", "args": [{ "@id": "var:X" }, { "@id": "var:Y" }] }
+          ]
+        }
+      ],
+      "then": { "call": "val", "args": [{ "@id": "var:M" }, "dy64Cm", { "@id": "var:Z" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "slope of the reference line through landmarks 1 and 2",
+      "and": [
+        { "call": "measurement", "args": [{ "@id": "var:M" }] },
+        { "call": "val", "args": [{ "@id": "var:M" }, "dy12Cm", { "@id": "var:Y" }] },
+        { "call": "val", "args": [{ "@id": "var:M" }, "dx12Cm", { "@id": "var:X" }] },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:Z" },
+            { "call": "div", "args": [{ "@id": "var:Y" }, { "@id": "var:X" }] }
+          ]
+        }
+      ],
+      "then": { "call": "val", "args": [{ "@id": "var:M" }, "cL1", { "@id": "var:Z" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "measurement", "args": [{ "@id": "var:M" }] },
+        { "call": "val", "args": [{ "@id": "var:M" }, "cL1", { "@id": "var:X" }] },
+        {
+          "call": "is",
+          "args": [{ "@id": "var:Z" }, { "call": "div", "args": [1, { "@id": "var:X" }] }]
+        }
+      ],
+      "then": { "call": "val", "args": [{ "@id": "var:M" }, "dL3m", { "@id": "var:Z" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "slope of the perpendicular lines through landmarks 3 and 4: -1 / cL1",
+      "and": [
+        { "call": "measurement", "args": [{ "@id": "var:M" }] },
+        { "call": "val", "args": [{ "@id": "var:M" }, "dL3m", { "@id": "var:X" }] },
+        {
+          "call": "is",
+          "args": [{ "@id": "var:Z" }, { "call": "sub", "args": [0, { "@id": "var:X" }] }]
+        }
+      ],
+      "then": { "call": "val", "args": [{ "@id": "var:M" }, "cL3", { "@id": "var:Z" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "measurement", "args": [{ "@id": "var:M" }] },
+        { "call": "val", "args": [{ "@id": "var:M" }, "cL1", { "@id": "var:X" }] },
+        { "call": "val", "args": [{ "@id": "var:M" }, "p1xCm", { "@id": "var:Y" }] },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:Z" },
+            { "call": "mul", "args": [{ "@id": "var:X" }, { "@id": "var:Y" }] }
+          ]
+        }
+      ],
+      "then": { "call": "val", "args": [{ "@id": "var:M" }, "pL1x1Cm", { "@id": "var:Z" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "measurement", "args": [{ "@id": "var:M" }] },
+        { "call": "val", "args": [{ "@id": "var:M" }, "cL1", { "@id": "var:X" }] },
+        { "call": "val", "args": [{ "@id": "var:M" }, "p2xCm", { "@id": "var:Y" }] },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:Z" },
+            { "call": "mul", "args": [{ "@id": "var:X" }, { "@id": "var:Y" }] }
+          ]
+        }
+      ],
+      "then": { "call": "val", "args": [{ "@id": "var:M" }, "pL1x2Cm", { "@id": "var:Z" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "measurement", "args": [{ "@id": "var:M" }] },
+        { "call": "val", "args": [{ "@id": "var:M" }, "cL3", { "@id": "var:X" }] },
+        { "call": "val", "args": [{ "@id": "var:M" }, "p3xCm", { "@id": "var:Y" }] },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:Z" },
+            { "call": "mul", "args": [{ "@id": "var:X" }, { "@id": "var:Y" }] }
+          ]
+        }
+      ],
+      "then": { "call": "val", "args": [{ "@id": "var:M" }, "pL3x3Cm", { "@id": "var:Z" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "measurement", "args": [{ "@id": "var:M" }] },
+        { "call": "val", "args": [{ "@id": "var:M" }, "cL3", { "@id": "var:X" }] },
+        { "call": "val", "args": [{ "@id": "var:M" }, "p4xCm", { "@id": "var:Y" }] },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:Z" },
+            { "call": "mul", "args": [{ "@id": "var:X" }, { "@id": "var:Y" }] }
+          ]
+        }
+      ],
+      "then": { "call": "val", "args": [{ "@id": "var:M" }, "pL3x4Cm", { "@id": "var:Z" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "measurement", "args": [{ "@id": "var:M" }] },
+        { "call": "val", "args": [{ "@id": "var:M" }, "pL1x1Cm", { "@id": "var:X" }] },
+        { "call": "val", "args": [{ "@id": "var:M" }, "pL3x3Cm", { "@id": "var:Y" }] },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:Z" },
+            { "call": "sub", "args": [{ "@id": "var:X" }, { "@id": "var:Y" }] }
+          ]
+        }
+      ],
+      "then": { "call": "val", "args": [{ "@id": "var:M" }, "dd13Cm", { "@id": "var:Z" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "measurement", "args": [{ "@id": "var:M" }] },
+        { "call": "val", "args": [{ "@id": "var:M" }, "dd13Cm", { "@id": "var:X" }] },
+        { "call": "val", "args": [{ "@id": "var:M" }, "dy13Cm", { "@id": "var:Y" }] },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:Z" },
+            { "call": "sub", "args": [{ "@id": "var:X" }, { "@id": "var:Y" }] }
+          ]
+        }
+      ],
+      "then": { "call": "val", "args": [{ "@id": "var:M" }, "ddy13Cm", { "@id": "var:Z" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "measurement", "args": [{ "@id": "var:M" }] },
+        { "call": "val", "args": [{ "@id": "var:M" }, "pL1x2Cm", { "@id": "var:X" }] },
+        { "call": "val", "args": [{ "@id": "var:M" }, "pL3x4Cm", { "@id": "var:Y" }] },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:Z" },
+            { "call": "sub", "args": [{ "@id": "var:X" }, { "@id": "var:Y" }] }
+          ]
+        }
+      ],
+      "then": { "call": "val", "args": [{ "@id": "var:M" }, "dd24Cm", { "@id": "var:Z" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "measurement", "args": [{ "@id": "var:M" }] },
+        { "call": "val", "args": [{ "@id": "var:M" }, "dd24Cm", { "@id": "var:X" }] },
+        { "call": "val", "args": [{ "@id": "var:M" }, "dy24Cm", { "@id": "var:Y" }] },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:Z" },
+            { "call": "sub", "args": [{ "@id": "var:X" }, { "@id": "var:Y" }] }
+          ]
+        }
+      ],
+      "then": { "call": "val", "args": [{ "@id": "var:M" }, "ddy24Cm", { "@id": "var:Z" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "measurement", "args": [{ "@id": "var:M" }] },
+        { "call": "val", "args": [{ "@id": "var:M" }, "cL1", { "@id": "var:X" }] },
+        { "call": "val", "args": [{ "@id": "var:M" }, "cL3", { "@id": "var:Y" }] },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:Z" },
+            { "call": "sub", "args": [{ "@id": "var:X" }, { "@id": "var:Y" }] }
+          ]
+        }
+      ],
+      "then": { "call": "val", "args": [{ "@id": "var:M" }, "ddL13", { "@id": "var:Z" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "measurement", "args": [{ "@id": "var:M" }] },
+        { "call": "val", "args": [{ "@id": "var:M" }, "cL1", { "@id": "var:X" }] },
+        { "call": "val", "args": [{ "@id": "var:M" }, "dx51Cm", { "@id": "var:Y" }] },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:Z" },
+            { "call": "mul", "args": [{ "@id": "var:X" }, { "@id": "var:Y" }] }
+          ]
+        }
+      ],
+      "then": { "call": "val", "args": [{ "@id": "var:M" }, "pL1dx51Cm", { "@id": "var:Z" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "measurement", "args": [{ "@id": "var:M" }] },
+        { "call": "val", "args": [{ "@id": "var:M" }, "cL1", { "@id": "var:X" }] },
+        { "call": "val", "args": [{ "@id": "var:M" }, "dx62Cm", { "@id": "var:Y" }] },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:Z" },
+            { "call": "mul", "args": [{ "@id": "var:X" }, { "@id": "var:Y" }] }
+          ]
+        }
+      ],
+      "then": { "call": "val", "args": [{ "@id": "var:M" }, "pL1dx62Cm", { "@id": "var:Z" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "Projections 5 and 6: where each perpendicular crosses the reference line.",
+      "and": [
+        { "call": "measurement", "args": [{ "@id": "var:M" }] },
+        { "call": "val", "args": [{ "@id": "var:M" }, "ddy13Cm", { "@id": "var:X" }] },
+        { "call": "val", "args": [{ "@id": "var:M" }, "ddL13", { "@id": "var:Y" }] },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:Z" },
+            { "call": "div", "args": [{ "@id": "var:X" }, { "@id": "var:Y" }] }
+          ]
+        }
+      ],
+      "then": { "call": "val", "args": [{ "@id": "var:M" }, "p5xCm", { "@id": "var:Z" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "measurement", "args": [{ "@id": "var:M" }] },
+        { "call": "val", "args": [{ "@id": "var:M" }, "pL1dx51Cm", { "@id": "var:X" }] },
+        { "call": "val", "args": [{ "@id": "var:M" }, "p1yCm", { "@id": "var:Y" }] },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:Z" },
+            { "call": "add", "args": [{ "@id": "var:X" }, { "@id": "var:Y" }] }
+          ]
+        }
+      ],
+      "then": { "call": "val", "args": [{ "@id": "var:M" }, "p5yCm", { "@id": "var:Z" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "measurement", "args": [{ "@id": "var:M" }] },
+        { "call": "val", "args": [{ "@id": "var:M" }, "ddy24Cm", { "@id": "var:X" }] },
+        { "call": "val", "args": [{ "@id": "var:M" }, "ddL13", { "@id": "var:Y" }] },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:Z" },
+            { "call": "div", "args": [{ "@id": "var:X" }, { "@id": "var:Y" }] }
+          ]
+        }
+      ],
+      "then": { "call": "val", "args": [{ "@id": "var:M" }, "p6xCm", { "@id": "var:Z" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "measurement", "args": [{ "@id": "var:M" }] },
+        { "call": "val", "args": [{ "@id": "var:M" }, "pL1dx62Cm", { "@id": "var:X" }] },
+        { "call": "val", "args": [{ "@id": "var:M" }, "p2yCm", { "@id": "var:Y" }] },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:Z" },
+            { "call": "add", "args": [{ "@id": "var:X" }, { "@id": "var:Y" }] }
+          ]
+        }
+      ],
+      "then": { "call": "val", "args": [{ "@id": "var:M" }, "p6yCm", { "@id": "var:Z" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "leg lengths by Pythagoras, pow(X, 0.5) being the square root",
+      "and": [
+        { "call": "measurement", "args": [{ "@id": "var:M" }] },
+        { "call": "val", "args": [{ "@id": "var:M" }, "dx53Cm", { "@id": "var:X" }] },
+        {
+          "call": "is",
+          "args": [{ "@id": "var:Z" }, { "call": "pow", "args": [{ "@id": "var:X" }, 2] }]
+        }
+      ],
+      "then": { "call": "val", "args": [{ "@id": "var:M" }, "sdx53Cm2", { "@id": "var:Z" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "measurement", "args": [{ "@id": "var:M" }] },
+        { "call": "val", "args": [{ "@id": "var:M" }, "dx64Cm", { "@id": "var:X" }] },
+        {
+          "call": "is",
+          "args": [{ "@id": "var:Z" }, { "call": "pow", "args": [{ "@id": "var:X" }, 2] }]
+        }
+      ],
+      "then": { "call": "val", "args": [{ "@id": "var:M" }, "sdx64Cm2", { "@id": "var:Z" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "measurement", "args": [{ "@id": "var:M" }] },
+        { "call": "val", "args": [{ "@id": "var:M" }, "dy53Cm", { "@id": "var:X" }] },
+        {
+          "call": "is",
+          "args": [{ "@id": "var:Z" }, { "call": "pow", "args": [{ "@id": "var:X" }, 2] }]
+        }
+      ],
+      "then": { "call": "val", "args": [{ "@id": "var:M" }, "sdy53Cm2", { "@id": "var:Z" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "measurement", "args": [{ "@id": "var:M" }] },
+        { "call": "val", "args": [{ "@id": "var:M" }, "dy64Cm", { "@id": "var:X" }] },
+        {
+          "call": "is",
+          "args": [{ "@id": "var:Z" }, { "call": "pow", "args": [{ "@id": "var:X" }, 2] }]
+        }
+      ],
+      "then": { "call": "val", "args": [{ "@id": "var:M" }, "sdy64Cm2", { "@id": "var:Z" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "measurement", "args": [{ "@id": "var:M" }] },
+        { "call": "val", "args": [{ "@id": "var:M" }, "sdx53Cm2", { "@id": "var:X" }] },
+        { "call": "val", "args": [{ "@id": "var:M" }, "sdy53Cm2", { "@id": "var:Y" }] },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:Z" },
+            { "call": "add", "args": [{ "@id": "var:X" }, { "@id": "var:Y" }] }
+          ]
+        }
+      ],
+      "then": { "call": "val", "args": [{ "@id": "var:M" }, "ssd53Cm2", { "@id": "var:Z" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "measurement", "args": [{ "@id": "var:M" }] },
+        { "call": "val", "args": [{ "@id": "var:M" }, "sdx64Cm2", { "@id": "var:X" }] },
+        { "call": "val", "args": [{ "@id": "var:M" }, "sdy64Cm2", { "@id": "var:Y" }] },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:Z" },
+            { "call": "add", "args": [{ "@id": "var:X" }, { "@id": "var:Y" }] }
+          ]
+        }
+      ],
+      "then": { "call": "val", "args": [{ "@id": "var:M" }, "ssd64Cm2", { "@id": "var:Z" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "measurement", "args": [{ "@id": "var:M" }] },
+        { "call": "val", "args": [{ "@id": "var:M" }, "ssd53Cm2", { "@id": "var:X" }] },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:Z" },
+            { "call": "pow", "args": [{ "@id": "var:X" }, { "@value": "0.5", "@type": "Float" }] }
+          ]
+        }
+      ],
+      "then": { "call": "val", "args": [{ "@id": "var:M" }, "d53Cm", { "@id": "var:Z" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "measurement", "args": [{ "@id": "var:M" }] },
+        { "call": "val", "args": [{ "@id": "var:M" }, "ssd64Cm2", { "@id": "var:X" }] },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:Z" },
+            { "call": "pow", "args": [{ "@id": "var:X" }, { "@value": "0.5", "@type": "Float" }] }
+          ]
+        }
+      ],
+      "then": { "call": "val", "args": [{ "@id": "var:M" }, "d64Cm", { "@id": "var:Z" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "discrepancy: left length minus right length",
+      "and": [
+        { "call": "measurement", "args": [{ "@id": "var:M" }] },
+        { "call": "val", "args": [{ "@id": "var:M" }, "d53Cm", { "@id": "var:X" }] },
+        { "call": "val", "args": [{ "@id": "var:M" }, "d64Cm", { "@id": "var:Y" }] },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:Z" },
+            { "call": "sub", "args": [{ "@id": "var:X" }, { "@id": "var:Y" }] }
+          ]
+        }
+      ],
+      "then": { "call": "val", "args": [{ "@id": "var:M" }, "dCm", { "@id": "var:Z" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "The report. The alarm fires on either side of the threshold, and the reason says which; the lld_ relations give the values behind it.",
+      "and": [
+        { "call": "measurement", "args": [{ "@id": "var:M" }] },
+        { "call": "val", "args": [{ "@id": "var:M" }, "dCm", { "@id": "var:D" }] },
+        {
+          "call": "threshold",
+          "args": [{ "@id": "var:M" }, "lld_alarm_threshold_cm", { "@id": "var:T" }]
+        },
+        {
+          "call": "is",
+          "args": [{ "@id": "var:Negt" }, { "call": "sub", "args": [0, { "@id": "var:T" }] }]
+        },
+        { "call": "lt", "args": [{ "@id": "var:D" }, { "@id": "var:Negt" }] }
+      ],
+      "then": {
+        "call": "alarm",
+        "args": [{ "@id": "var:M" }, "discrepancy below negative threshold"]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "measurement", "args": [{ "@id": "var:M" }] },
+        { "call": "val", "args": [{ "@id": "var:M" }, "dCm", { "@id": "var:D" }] },
+        {
+          "call": "threshold",
+          "args": [{ "@id": "var:M" }, "lld_alarm_threshold_cm", { "@id": "var:T" }]
+        },
+        { "call": "gt", "args": [{ "@id": "var:D" }, { "@id": "var:T" }] }
+      ],
+      "then": { "call": "alarm", "args": [{ "@id": "var:M" }, "discrepancy above threshold"] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [{ "call": "alarm", "args": [{ "@id": "var:M" }, { "@id": "var:_0" }] }],
+      "then": { "call": "type", "args": [{ "@id": "var:M" }, "lld_alarm"] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "type", "args": [{ "@id": "var:M" }, "lld_alarm"] },
+        { "call": "val", "args": [{ "@id": "var:M" }, "d53Cm", { "@id": "var:L" }] }
+      ],
+      "then": { "call": "lld_left_length_cm", "args": [{ "@id": "var:M" }, { "@id": "var:L" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "type", "args": [{ "@id": "var:M" }, "lld_alarm"] },
+        { "call": "val", "args": [{ "@id": "var:M" }, "d64Cm", { "@id": "var:R" }] }
+      ],
+      "then": { "call": "lld_right_length_cm", "args": [{ "@id": "var:M" }, { "@id": "var:R" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "type", "args": [{ "@id": "var:M" }, "lld_alarm"] },
+        { "call": "val", "args": [{ "@id": "var:M" }, "dCm", { "@id": "var:D" }] }
+      ],
+      "then": { "call": "lld_discrepancy_cm", "args": [{ "@id": "var:M" }, { "@id": "var:D" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "type", "args": [{ "@id": "var:M" }, "lld_alarm"] },
+        {
+          "call": "threshold",
+          "args": [{ "@id": "var:M" }, "lld_alarm_threshold_cm", { "@id": "var:T" }]
+        }
+      ],
+      "then": { "call": "lld_threshold_cm", "args": [{ "@id": "var:M" }, { "@id": "var:T" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [{ "call": "alarm", "args": [{ "@id": "var:M" }, { "@id": "var:Reason" }] }],
+      "then": { "call": "lld_reason", "args": [{ "@id": "var:M" }, { "@id": "var:Reason" }] }
+    },
+    {
+      "@type": "Query",
+      "and": [{ "call": "type", "args": [{ "@id": "var:_0" }, { "@id": "var:_1" }] }],
+      "then": { "call": "type", "args": [{ "@id": "var:_0" }, { "@id": "var:_1" }] }
+    },
+    {
+      "@type": "Query",
+      "and": [{ "call": "lld_left_length_cm", "args": [{ "@id": "var:_0" }, { "@id": "var:_1" }] }],
+      "then": { "call": "lld_left_length_cm", "args": [{ "@id": "var:_0" }, { "@id": "var:_1" }] }
+    },
+    {
+      "@type": "Query",
+      "and": [{ "call": "lld_right_length_cm", "args": [{ "@id": "var:_0" }, { "@id": "var:_1" }] }],
+      "then": { "call": "lld_right_length_cm", "args": [{ "@id": "var:_0" }, { "@id": "var:_1" }] }
+    },
+    {
+      "@type": "Query",
+      "and": [{ "call": "lld_discrepancy_cm", "args": [{ "@id": "var:_0" }, { "@id": "var:_1" }] }],
+      "then": { "call": "lld_discrepancy_cm", "args": [{ "@id": "var:_0" }, { "@id": "var:_1" }] }
+    },
+    {
+      "@type": "Query",
+      "and": [{ "call": "lld_threshold_cm", "args": [{ "@id": "var:_0" }, { "@id": "var:_1" }] }],
+      "then": { "call": "lld_threshold_cm", "args": [{ "@id": "var:_0" }, { "@id": "var:_1" }] }
+    },
+    {
+      "@type": "Query",
+      "and": [{ "call": "lld_reason", "args": [{ "@id": "var:_0" }, { "@id": "var:_1" }] }],
+      "then": { "call": "lld_reason", "args": [{ "@id": "var:_0" }, { "@id": "var:_1" }] }
+    }
+  ]
+}

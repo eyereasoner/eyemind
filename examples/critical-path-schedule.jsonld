@@ -1,0 +1,199 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Program",
+  "comment": [
+    "Scheduling a software launch: eleven tasks, each with a duration and the tasks that must finish before it can start. With unlimited staff, every task starts as soon as its last prerequisite finishes, so the launch is done at time 23. Seven tasks form the critical path: the chain of tasks where any delay would delay the launch.",
+    "Backward rules walk each list of prerequisites to find its latest finish; forward rules then trace back from the launch through every prerequisite that finishes exactly then, including ties. Durations are in arbitrary time units, and no task depends on itself, directly or through others."
+  ],
+  "statements": [
+    { "@type": "Fact", "then": { "call": "task", "args": ["requirements", 2, "[]"] } },
+    {
+      "@type": "Fact",
+      "then": { "call": "task", "args": ["architecture", 3, { "list": ["requirements"] }] }
+    },
+    {
+      "@type": "Fact",
+      "then": { "call": "task", "args": ["api_design", 2, { "list": ["requirements"] }] }
+    },
+    {
+      "@type": "Fact",
+      "then": { "call": "task", "args": ["database", 4, { "list": ["architecture"] }] }
+    },
+    {
+      "@type": "Fact",
+      "then": { "call": "task", "args": ["backend", 6, { "list": ["api_design", "database"] }] }
+    },
+    {
+      "@type": "Fact",
+      "then": { "call": "task", "args": ["frontend", 5, { "list": ["api_design"] }] }
+    },
+    {
+      "@type": "Fact",
+      "then": { "call": "task", "args": ["auth", 3, { "list": ["architecture"] }] }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "task",
+        "args": ["integration", 4, { "list": ["backend", "frontend", "auth"] }]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": { "call": "task", "args": ["security_review", 3, { "list": ["integration"] }] }
+    },
+    {
+      "@type": "Fact",
+      "then": { "call": "task", "args": ["load_test", 2, { "list": ["integration"] }] }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "task",
+        "args": ["launch", 1, { "list": ["security_review", "load_test"] }]
+      }
+    },
+    { "@type": "Fact", "then": { "call": "project_end", "args": ["launch"] } },
+    {
+      "@type": "Fact",
+      "comment": "member(X, List): X is an element of List.",
+      "then": {
+        "call": "member",
+        "args": [{ "@id": "var:X" }, { "list": [{ "@id": "var:X" }], "tail": { "@id": "var:_0" } }]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [{ "call": "member", "args": [{ "@id": "var:X" }, { "@id": "var:Rest" }] }],
+      "then": {
+        "call": "member",
+        "args": [
+          { "@id": "var:X" },
+          { "list": [{ "@id": "var:_0" }], "tail": { "@id": "var:Rest" } }
+        ]
+      }
+    },
+    {
+      "@type": "Fact",
+      "comment": "latest_finish(Tasks, Latest): the latest finish among Tasks, 0 for none.",
+      "then": { "call": "latest_finish", "args": ["[]", 0] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        {
+          "call": "schedule",
+          "args": [{ "@id": "var:Task" }, { "@id": "var:_0" }, { "@id": "var:Finish" }]
+        },
+        { "call": "latest_finish", "args": [{ "@id": "var:Rest" }, { "@id": "var:Remaining" }] },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:Latest" },
+            { "call": "max", "args": [{ "@id": "var:Finish" }, { "@id": "var:Remaining" }] }
+          ]
+        }
+      ],
+      "then": {
+        "call": "latest_finish",
+        "args": [
+          { "list": [{ "@id": "var:Task" }], "tail": { "@id": "var:Rest" } },
+          { "@id": "var:Latest" }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "A task starts when its prerequisites have all finished.",
+      "and": [
+        {
+          "call": "task",
+          "args": [{ "@id": "var:Task" }, { "@id": "var:Duration" }, { "@id": "var:Parents" }]
+        },
+        { "call": "latest_finish", "args": [{ "@id": "var:Parents" }, { "@id": "var:Start" }] },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:Finish" },
+            { "call": "add", "args": [{ "@id": "var:Start" }, { "@id": "var:Duration" }] }
+          ]
+        }
+      ],
+      "then": {
+        "call": "schedule",
+        "args": [{ "@id": "var:Task" }, { "@id": "var:Start" }, { "@id": "var:Finish" }]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "A critical predecessor of a task finishes exactly when that task starts.",
+      "and": [
+        {
+          "call": "task",
+          "args": [{ "@id": "var:Task" }, { "@id": "var:_0" }, { "@id": "var:Parents" }]
+        },
+        { "call": "member", "args": [{ "@id": "var:Parent" }, { "@id": "var:Parents" }] },
+        {
+          "call": "schedule",
+          "args": [{ "@id": "var:Parent" }, { "@id": "var:_1" }, { "@id": "var:Finish" }]
+        },
+        {
+          "call": "schedule",
+          "args": [{ "@id": "var:Task" }, { "@id": "var:Finish" }, { "@id": "var:_2" }]
+        }
+      ],
+      "then": {
+        "call": "critical_predecessor",
+        "args": [{ "@id": "var:Task" }, { "@id": "var:Parent" }]
+      }
+    },
+    {
+      "@type": "Rule",
+      "and": [
+        { "call": "project_end", "args": [{ "@id": "var:Task" }] },
+        {
+          "call": "schedule",
+          "args": [{ "@id": "var:Task" }, { "@id": "var:_0" }, { "@id": "var:Finish" }]
+        }
+      ],
+      "then": { "call": "project_finish", "args": [{ "@id": "var:Finish" }] }
+    },
+    {
+      "@type": "Rule",
+      "comment": "The last task is critical, and so is every critical predecessor of a critical task.",
+      "and": [{ "call": "project_end", "args": [{ "@id": "var:Task" }] }],
+      "then": { "call": "critical_task", "args": [{ "@id": "var:Task" }] }
+    },
+    {
+      "@type": "Rule",
+      "and": [
+        { "call": "critical_task", "args": [{ "@id": "var:Task" }] },
+        { "call": "critical_predecessor", "args": [{ "@id": "var:Task" }, { "@id": "var:Parent" }] }
+      ],
+      "then": { "call": "critical_task", "args": [{ "@id": "var:Parent" }] }
+    },
+    {
+      "@type": "Query",
+      "and": [
+        {
+          "call": "schedule",
+          "args": [{ "@id": "var:Task" }, { "@id": "var:Start" }, { "@id": "var:Finish" }]
+        }
+      ],
+      "then": {
+        "call": "schedule",
+        "args": [{ "@id": "var:Task" }, { "@id": "var:Start" }, { "@id": "var:Finish" }]
+      }
+    },
+    {
+      "@type": "Query",
+      "and": [{ "call": "project_finish", "args": [{ "@id": "var:Finish" }] }],
+      "then": { "call": "project_finish", "args": [{ "@id": "var:Finish" }] }
+    },
+    {
+      "@type": "Query",
+      "and": [{ "call": "critical_task", "args": [{ "@id": "var:Task" }] }],
+      "then": { "call": "critical_task", "args": [{ "@id": "var:Task" }] }
+    }
+  ]
+}

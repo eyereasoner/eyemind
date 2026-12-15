@@ -1,0 +1,557 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Program",
+  "comment": [
+    "Goal-driven planning: find sequences of actions that lead from the current state to a goal state within limits on duration, cost, belief (how likely the plan is to work), comfort and the number of stages (a stage is a run of steps in the same map). The state is a list of fluents, facts that actions can change, such as where someone is. Each description is a transition from one fluent to a new one, with the action that makes it and what that action costs; belief and comfort multiply along a path, duration and cost add.",
+    "The test data is a partial map of Belgium with one-way drives between Gent, Kortrijk, Brugge and Oostende; durations are in seconds, and cost, belief and comfort are illustrative scores. Starting in Gent with the goal of being in Oostende, the program finds two routes within the limits: Gent - Brugge - Oostende (2400 s, cost 0.01, belief 0.9408, comfort 0.99) and Gent - Kortrijk - Brugge - Oostende (4100 s, cost about 0.018, belief 0.903168, comfort 0.9801). It reports both; it does not weigh the criteria against each other.",
+    "The example shows a search written as backward rules with float arithmetic. The state is passed along the search, and a transition replaces its From fluent by its To fluent. Each step checks the running totals against the limits, so a path is cut off as soon as it exceeds one.",
+    "Goal driven Parallel Sequences -- Jos De Roo See background paper https://www.sciencedirect.com/science/article/pii/S1532046421000794"
+  ],
+  "statements": [
+    {
+      "@type": "BackwardRule",
+      "comment": "Find paths from the current state to a goal state within the limits, starting with no steps, zero duration and cost, and belief and comfort 1.",
+      "and": [
+        { "call": "current_state", "args": [{ "@id": "var:State" }] },
+        {
+          "call": "findpaths",
+          "args": [
+            { "@id": "var:State" },
+            "[]",
+            { "@id": "var:Goal" },
+            "[]",
+            { "@value": "0.0", "@type": "Float" },
+            { "@value": "0.0", "@type": "Float" },
+            { "@value": "1.0", "@type": "Float" },
+            { "@value": "1.0", "@type": "Float" },
+            { "@id": "var:Path" },
+            { "@id": "var:Duration" },
+            { "@id": "var:Cost" },
+            { "@id": "var:Belief" },
+            { "@id": "var:Comfort" },
+            { "@id": "var:Limits" }
+          ]
+        }
+      ],
+      "then": {
+        "call": "findpath",
+        "args": [
+          { "@id": "var:V1_Scope" },
+          {
+            "list": [
+              { "@id": "var:Goal" },
+              { "@id": "var:Path" },
+              { "@id": "var:Duration" },
+              { "@id": "var:Cost" },
+              { "@id": "var:Belief" },
+              { "@id": "var:Comfort" },
+              { "@id": "var:Limits" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "A path ends as soon as the goal holds; otherwise it takes one more step.",
+      "and": [
+        {
+          "call": "holds",
+          "args": [{ "@id": "var:Goal" }, { "@id": "var:State" }, { "@id": "var:Holds" }]
+        },
+        {
+          "call": "continue",
+          "args": [
+            { "@id": "var:Holds" },
+            { "@id": "var:State" },
+            { "@id": "var:Maps" },
+            { "@id": "var:Goal" },
+            { "@id": "var:Path_s" },
+            { "@id": "var:Duration_s" },
+            { "@id": "var:Cost_s" },
+            { "@id": "var:Belief_s" },
+            { "@id": "var:Comfort_s" },
+            { "@id": "var:Path" },
+            { "@id": "var:Duration" },
+            { "@id": "var:Cost" },
+            { "@id": "var:Belief" },
+            { "@id": "var:Comfort" },
+            { "@id": "var:Limits" }
+          ]
+        }
+      ],
+      "then": {
+        "call": "findpaths",
+        "args": [
+          { "@id": "var:State" },
+          { "@id": "var:Maps" },
+          { "@id": "var:Goal" },
+          { "@id": "var:Path_s" },
+          { "@id": "var:Duration_s" },
+          { "@id": "var:Cost_s" },
+          { "@id": "var:Belief_s" },
+          { "@id": "var:Comfort_s" },
+          { "@id": "var:Path" },
+          { "@id": "var:Duration" },
+          { "@id": "var:Cost" },
+          { "@id": "var:Belief" },
+          { "@id": "var:Comfort" },
+          { "@id": "var:Limits" }
+        ]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "continue",
+        "args": [
+          "yes",
+          { "@id": "var:V1_State" },
+          { "@id": "var:V2_Maps" },
+          { "@id": "var:V3_Goal" },
+          { "@id": "var:Path" },
+          { "@id": "var:Duration" },
+          { "@id": "var:Cost" },
+          { "@id": "var:Belief" },
+          { "@id": "var:Comfort" },
+          { "@id": "var:Path" },
+          { "@id": "var:Duration" },
+          { "@id": "var:Cost" },
+          { "@id": "var:Belief" },
+          { "@id": "var:Comfort" },
+          { "@id": "var:V4_Limits" }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "continue decides by whether the goal holds: 'yes' ends the path (the fact above), 'no' takes one more step (this rule), with a transition whose From fluent is in the state. Each step commits, with once, to the first way of finishing from it.",
+      "and": [
+        {
+          "call": "unify",
+          "args": [
+            { "@id": "var:Limits" },
+            {
+              "list": [
+                { "@id": "var:MaxDuration" },
+                { "@id": "var:MaxCost" },
+                { "@id": "var:MinBelief" },
+                { "@id": "var:MinComfort" },
+                { "@id": "var:MaxStagecount" }
+              ]
+            }
+          ]
+        },
+        {
+          "call": "description",
+          "args": [
+            { "@id": "var:Map" },
+            {
+              "list": [
+                { "@id": "var:From" },
+                { "@id": "var:V1_Transition" },
+                { "@id": "var:To" },
+                { "@id": "var:Action" },
+                { "@id": "var:Duration_n" },
+                { "@id": "var:Cost_n" },
+                { "@id": "var:Belief_n" },
+                { "@id": "var:Comfort_n" }
+              ]
+            }
+          ]
+        },
+        {
+          "call": "becomes",
+          "args": [
+            { "@id": "var:From" },
+            { "@id": "var:To" },
+            { "@id": "var:State" },
+            { "@id": "var:State_t" }
+          ]
+        },
+        {
+          "call": "append",
+          "args": [
+            { "@id": "var:Maps_s" },
+            { "list": [{ "@id": "var:Map" }] },
+            { "@id": "var:Maps_t" }
+          ]
+        },
+        { "call": "stagecount", "args": [{ "@id": "var:Maps_t" }, { "@id": "var:Stagecount" }] },
+        { "call": "le", "args": [{ "@id": "var:Stagecount" }, { "@id": "var:MaxStagecount" }] },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:Duration_t" },
+            { "call": "add", "args": [{ "@id": "var:Duration_s" }, { "@id": "var:Duration_n" }] }
+          ]
+        },
+        { "call": "le", "args": [{ "@id": "var:Duration_t" }, { "@id": "var:MaxDuration" }] },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:Cost_t" },
+            { "call": "add", "args": [{ "@id": "var:Cost_s" }, { "@id": "var:Cost_n" }] }
+          ]
+        },
+        { "call": "le", "args": [{ "@id": "var:Cost_t" }, { "@id": "var:MaxCost" }] },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:Belief_t" },
+            { "call": "mul", "args": [{ "@id": "var:Belief_s" }, { "@id": "var:Belief_n" }] }
+          ]
+        },
+        { "call": "ge", "args": [{ "@id": "var:Belief_t" }, { "@id": "var:MinBelief" }] },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:Comfort_t" },
+            { "call": "mul", "args": [{ "@id": "var:Comfort_s" }, { "@id": "var:Comfort_n" }] }
+          ]
+        },
+        { "call": "ge", "args": [{ "@id": "var:Comfort_t" }, { "@id": "var:MinComfort" }] },
+        {
+          "call": "append",
+          "args": [
+            { "@id": "var:Path_s" },
+            { "list": [{ "@id": "var:Action" }] },
+            { "@id": "var:Path_t" }
+          ]
+        },
+        {
+          "call": "once",
+          "args": [
+            {
+              "call": "findpaths",
+              "args": [
+                { "@id": "var:State_t" },
+                { "@id": "var:Maps_t" },
+                { "@id": "var:Goal" },
+                { "@id": "var:Path_t" },
+                { "@id": "var:Duration_t" },
+                { "@id": "var:Cost_t" },
+                { "@id": "var:Belief_t" },
+                { "@id": "var:Comfort_t" },
+                { "@id": "var:Path" },
+                { "@id": "var:Duration" },
+                { "@id": "var:Cost" },
+                { "@id": "var:Belief" },
+                { "@id": "var:Comfort" },
+                { "@id": "var:Limits" }
+              ]
+            }
+          ]
+        }
+      ],
+      "then": {
+        "call": "continue",
+        "args": [
+          "no",
+          { "@id": "var:State" },
+          { "@id": "var:Maps_s" },
+          { "@id": "var:Goal" },
+          { "@id": "var:Path_s" },
+          { "@id": "var:Duration_s" },
+          { "@id": "var:Cost_s" },
+          { "@id": "var:Belief_s" },
+          { "@id": "var:Comfort_s" },
+          { "@id": "var:Path" },
+          { "@id": "var:Duration" },
+          { "@id": "var:Cost" },
+          { "@id": "var:Belief" },
+          { "@id": "var:Comfort" },
+          { "@id": "var:Limits" }
+        ]
+      }
+    },
+    {
+      "@type": "Fact",
+      "comment": "Whether a fluent of the state matches the goal, binding it to the first that does.",
+      "then": { "call": "holds", "args": [{ "@id": "var:V1_Goal" }, "[]", "no"] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [{ "call": "unify", "args": [{ "@id": "var:Fluent" }, { "@id": "var:Goal" }] }],
+      "then": {
+        "call": "holds",
+        "args": [
+          { "@id": "var:Goal" },
+          { "list": [{ "@id": "var:Fluent" }], "tail": { "@id": "var:_0" } },
+          "yes"
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "not_unify", "args": [{ "@id": "var:Fluent" }, { "@id": "var:Goal" }] },
+        {
+          "call": "holds",
+          "args": [{ "@id": "var:Goal" }, { "@id": "var:Fluents" }, { "@id": "var:Holds" }]
+        }
+      ],
+      "then": {
+        "call": "holds",
+        "args": [
+          { "@id": "var:Goal" },
+          { "list": [{ "@id": "var:Fluent" }], "tail": { "@id": "var:Fluents" } },
+          { "@id": "var:Holds" }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "A transition applies to a fluent of the state and replaces it.",
+      "and": [{ "call": "unify", "args": [{ "@id": "var:Fluent" }, { "@id": "var:From" }] }],
+      "then": {
+        "call": "becomes",
+        "args": [
+          { "@id": "var:From" },
+          { "@id": "var:To" },
+          { "list": [{ "@id": "var:Fluent" }], "tail": { "@id": "var:Fluents" } },
+          { "list": [{ "@id": "var:To" }], "tail": { "@id": "var:Fluents" } }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        {
+          "call": "becomes",
+          "args": [
+            { "@id": "var:From" },
+            { "@id": "var:To" },
+            { "@id": "var:Fluents" },
+            { "@id": "var:Rest" }
+          ]
+        }
+      ],
+      "then": {
+        "call": "becomes",
+        "args": [
+          { "@id": "var:From" },
+          { "@id": "var:To" },
+          { "list": [{ "@id": "var:Fluent" }], "tail": { "@id": "var:Fluents" } },
+          { "list": [{ "@id": "var:Fluent" }], "tail": { "@id": "var:Rest" } }
+        ]
+      }
+    },
+    {
+      "@type": "Fact",
+      "comment": "Count the stages: a new stage starts whenever the map changes.",
+      "then": { "call": "stagecount", "args": [{ "list": [{ "@id": "var:_0" }] }, 1] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "identical", "args": [{ "@id": "var:Map" }, { "@id": "var:Next" }] },
+        {
+          "call": "stagecount",
+          "args": [
+            { "list": [{ "@id": "var:Next" }], "tail": { "@id": "var:Maps" } },
+            { "@id": "var:Count" }
+          ]
+        }
+      ],
+      "then": {
+        "call": "stagecount",
+        "args": [
+          { "list": [{ "@id": "var:Map" }, { "@id": "var:Next" }], "tail": { "@id": "var:Maps" } },
+          { "@id": "var:Count" }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "not_identical", "args": [{ "@id": "var:Map" }, { "@id": "var:Next" }] },
+        {
+          "call": "stagecount",
+          "args": [
+            { "list": [{ "@id": "var:Next" }], "tail": { "@id": "var:Maps" } },
+            { "@id": "var:Rest" }
+          ]
+        },
+        {
+          "call": "is",
+          "args": [{ "@id": "var:Count" }, { "call": "add", "args": [{ "@id": "var:Rest" }, 1] }]
+        }
+      ],
+      "then": {
+        "call": "stagecount",
+        "args": [
+          { "list": [{ "@id": "var:Map" }, { "@id": "var:Next" }], "tail": { "@id": "var:Maps" } },
+          { "@id": "var:Count" }
+        ]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": { "call": "append", "args": ["[]", { "@id": "var:L" }, { "@id": "var:L" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "append", "args": [{ "@id": "var:Xs" }, { "@id": "var:L" }, { "@id": "var:Ys" }] }
+      ],
+      "then": {
+        "call": "append",
+        "args": [
+          { "list": [{ "@id": "var:X" }], "tail": { "@id": "var:Xs" } },
+          { "@id": "var:L" },
+          { "list": [{ "@id": "var:X" }], "tail": { "@id": "var:Ys" } }
+        ]
+      }
+    },
+    {
+      "@type": "Fact",
+      "comment": "test data: partial map of Belgium description(Map, [From, Transition, To, Action, Duration, Cost, Belief, Comfort]); the search does not use the Transition field",
+      "then": {
+        "call": "description",
+        "args": [
+          "map_be",
+          {
+            "list": [
+              { "call": "location", "args": [{ "@id": "var:S" }, "gent"] },
+              "true",
+              { "call": "location", "args": [{ "@id": "var:S" }, "brugge"] },
+              "drive_gent_brugge",
+              { "@value": "1500.0", "@type": "Float" },
+              { "@value": "0.006", "@type": "Float" },
+              { "@value": "0.96", "@type": "Float" },
+              { "@value": "0.99", "@type": "Float" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "description",
+        "args": [
+          "map_be",
+          {
+            "list": [
+              { "call": "location", "args": [{ "@id": "var:S" }, "gent"] },
+              "true",
+              { "call": "location", "args": [{ "@id": "var:S" }, "kortrijk"] },
+              "drive_gent_kortrijk",
+              { "@value": "1600.0", "@type": "Float" },
+              { "@value": "0.007", "@type": "Float" },
+              { "@value": "0.96", "@type": "Float" },
+              { "@value": "0.99", "@type": "Float" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "description",
+        "args": [
+          "map_be",
+          {
+            "list": [
+              { "call": "location", "args": [{ "@id": "var:S" }, "kortrijk"] },
+              "true",
+              { "call": "location", "args": [{ "@id": "var:S" }, "brugge"] },
+              "drive_kortrijk_brugge",
+              { "@value": "1600.0", "@type": "Float" },
+              { "@value": "0.007", "@type": "Float" },
+              { "@value": "0.96", "@type": "Float" },
+              { "@value": "0.99", "@type": "Float" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "description",
+        "args": [
+          "map_be",
+          {
+            "list": [
+              { "call": "location", "args": [{ "@id": "var:S" }, "brugge"] },
+              "true",
+              { "call": "location", "args": [{ "@id": "var:S" }, "oostende"] },
+              "drive_brugge_oostende",
+              { "@value": "900.0", "@type": "Float" },
+              { "@value": "0.004", "@type": "Float" },
+              { "@value": "0.98", "@type": "Float" },
+              { "@value": "1.0", "@type": "Float" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "@type": "Fact",
+      "comment": "current state",
+      "then": {
+        "call": "current_state",
+        "args": [{ "list": [{ "call": "location", "args": ["i1", "gent"] }] }]
+      }
+    },
+    {
+      "@type": "Query",
+      "comment": "query: be in Oostende, within 5000 s, cost 5, belief at least 0.2, comfort at least 0.4, and one stage",
+      "and": [
+        {
+          "call": "findpath",
+          "args": [
+            "map_be",
+            {
+              "list": [
+                { "call": "location", "args": [{ "@id": "var:V1_SUBJECT" }, "oostende"] },
+                { "@id": "var:V2_PATH" },
+                { "@id": "var:V3_DURATION" },
+                { "@id": "var:V4_COST" },
+                { "@id": "var:V5_BELIEF" },
+                { "@id": "var:V6_COMFORT" },
+                {
+                  "list": [
+                    { "@value": "5000.0", "@type": "Float" },
+                    { "@value": "5.0", "@type": "Float" },
+                    { "@value": "0.2", "@type": "Float" },
+                    { "@value": "0.4", "@type": "Float" },
+                    1
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "then": {
+        "call": "findpath",
+        "args": [
+          "map_be",
+          {
+            "list": [
+              { "call": "location", "args": [{ "@id": "var:V1_SUBJECT" }, "oostende"] },
+              { "@id": "var:V2_PATH" },
+              { "@id": "var:V3_DURATION" },
+              { "@id": "var:V4_COST" },
+              { "@id": "var:V5_BELIEF" },
+              { "@id": "var:V6_COMFORT" },
+              {
+                "list": [
+                  { "@value": "5000.0", "@type": "Float" },
+                  { "@value": "5.0", "@type": "Float" },
+                  { "@value": "0.2", "@type": "Float" },
+                  { "@value": "0.4", "@type": "Float" },
+                  1
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

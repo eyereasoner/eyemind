@@ -1,0 +1,249 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Program",
+  "comment": [
+    "A building decides, hour by hour, whether to charge its battery, draw on the stored energy, or leave it alone. Four one-hour slots each have their own demand (load), solar supply and grid price. The battery starts with 2 kWh and must end with at least that, must keep a 1 kWh reserve, holds at most 4 kWh, and charges or discharges at most 2 kW; the grid supplies at most 3 kW, nothing is sold back to it, and the battery loses no energy. The program concludes that the cheapest schedule costs 28 cents.",
+    "It shows search with optimization: backward rules try each of five power settings in every slot, and a forward rule keeps a schedule only when not(...) finds no feasible schedule that costs less."
+  ],
+  "statements": [
+    { "@type": "Fact", "then": { "call": "capacity_kwh", "args": [4] } },
+    { "@type": "Fact", "then": { "call": "reserve_kwh", "args": [1] } },
+    { "@type": "Fact", "then": { "call": "power_limit_kw", "args": [2] } },
+    { "@type": "Fact", "then": { "call": "grid_limit_kw", "args": [3] } },
+    { "@type": "Fact", "then": { "call": "initial_charge_kwh", "args": [2] } },
+    { "@type": "Fact", "then": { "call": "final_charge_kwh", "args": [2] } },
+    {
+      "@type": "Fact",
+      "comment": "Battery power choices in kW: negative discharges, positive charges.",
+      "then": { "call": "actions", "args": [{ "list": [-2, -1, 0, 1, 2] }] }
+    },
+    {
+      "@type": "Fact",
+      "comment": "slot(Index, LoadKw, SolarKw, TariffCentsPerKwh, Hours)",
+      "then": { "call": "slot", "args": [1, 2, 0, 2, 1] }
+    },
+    { "@type": "Fact", "then": { "call": "slot", "args": [2, 4, 1, 8, 1] } },
+    { "@type": "Fact", "then": { "call": "slot", "args": [3, 1, 3, 2, 1] } },
+    { "@type": "Fact", "then": { "call": "slot", "args": [4, 3, 0, 7, 1] } },
+    { "@type": "Fact", "then": { "call": "terminal_slot", "args": [5] } },
+    {
+      "@type": "Fact",
+      "comment": "member(X, List): X is an element of List.",
+      "then": {
+        "call": "member",
+        "args": [{ "@id": "var:X" }, { "list": [{ "@id": "var:X" }], "tail": { "@id": "var:_0" } }]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [{ "call": "member", "args": [{ "@id": "var:X" }, { "@id": "var:Rest" }] }],
+      "then": {
+        "call": "member",
+        "args": [
+          { "@id": "var:X" },
+          { "list": [{ "@id": "var:_0" }], "tail": { "@id": "var:Rest" } }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "One slot with a chosen battery power: the grid covers the load that solar does not, plus any charging, and the step is allowed only within every limit.",
+      "and": [
+        {
+          "call": "slot",
+          "args": [
+            { "@id": "var:Time" },
+            { "@id": "var:Load" },
+            { "@id": "var:Solar" },
+            { "@id": "var:Tariff" },
+            { "@id": "var:Hours" }
+          ]
+        },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:NextCharge" },
+            {
+              "call": "add",
+              "args": [
+                { "@id": "var:Charge" },
+                { "call": "mul", "args": [{ "@id": "var:Power" }, { "@id": "var:Hours" }] }
+              ]
+            }
+          ]
+        },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:Grid" },
+            {
+              "call": "add",
+              "args": [
+                { "call": "sub", "args": [{ "@id": "var:Load" }, { "@id": "var:Solar" }] },
+                { "@id": "var:Power" }
+              ]
+            }
+          ]
+        },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:Cost" },
+            {
+              "call": "mul",
+              "args": [
+                { "call": "mul", "args": [{ "@id": "var:Grid" }, { "@id": "var:Hours" }] },
+                { "@id": "var:Tariff" }
+              ]
+            }
+          ]
+        },
+        { "call": "reserve_kwh", "args": [{ "@id": "var:Reserve" }] },
+        { "call": "capacity_kwh", "args": [{ "@id": "var:Capacity" }] },
+        { "call": "grid_limit_kw", "args": [{ "@id": "var:GridLimit" }] },
+        { "call": "power_limit_kw", "args": [{ "@id": "var:PowerLimit" }] },
+        { "call": "ge", "args": [{ "@id": "var:NextCharge" }, { "@id": "var:Reserve" }] },
+        { "call": "le", "args": [{ "@id": "var:NextCharge" }, { "@id": "var:Capacity" }] },
+        { "call": "ge", "args": [{ "@id": "var:Grid" }, 0] },
+        { "call": "le", "args": [{ "@id": "var:Grid" }, { "@id": "var:GridLimit" }] },
+        {
+          "call": "is",
+          "args": [{ "@id": "var:Magnitude" }, { "call": "abs", "args": [{ "@id": "var:Power" }] }]
+        },
+        { "call": "le", "args": [{ "@id": "var:Magnitude" }, { "@id": "var:PowerLimit" }] }
+      ],
+      "then": {
+        "call": "transition",
+        "args": [
+          { "@id": "var:Time" },
+          { "@id": "var:Charge" },
+          { "@id": "var:Power" },
+          { "@id": "var:NextCharge" },
+          { "@id": "var:Grid" },
+          { "@id": "var:Cost" }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "dispatch_from(Time, Charge, Plan, Cost): a schedule from slot Time onwards, starting with Charge kWh stored. After the last slot the battery must hold at least the required final charge.",
+      "and": [
+        { "call": "terminal_slot", "args": [{ "@id": "var:Time" }] },
+        { "call": "final_charge_kwh", "args": [{ "@id": "var:Final" }] },
+        { "call": "capacity_kwh", "args": [{ "@id": "var:Capacity" }] },
+        { "call": "ge", "args": [{ "@id": "var:Charge" }, { "@id": "var:Final" }] },
+        { "call": "le", "args": [{ "@id": "var:Charge" }, { "@id": "var:Capacity" }] }
+      ],
+      "then": {
+        "call": "dispatch_from",
+        "args": [{ "@id": "var:Time" }, { "@id": "var:Charge" }, "[]", 0]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        {
+          "call": "slot",
+          "args": [
+            { "@id": "var:Time" },
+            { "@id": "var:_0" },
+            { "@id": "var:_1" },
+            { "@id": "var:_2" },
+            { "@id": "var:_3" }
+          ]
+        },
+        { "call": "actions", "args": [{ "@id": "var:Actions" }] },
+        { "call": "member", "args": [{ "@id": "var:Power" }, { "@id": "var:Actions" }] },
+        {
+          "call": "transition",
+          "args": [
+            { "@id": "var:Time" },
+            { "@id": "var:Charge" },
+            { "@id": "var:Power" },
+            { "@id": "var:NextCharge" },
+            { "@id": "var:Grid" },
+            { "@id": "var:Own" }
+          ]
+        },
+        {
+          "call": "is",
+          "args": [{ "@id": "var:NextTime" }, { "call": "add", "args": [{ "@id": "var:Time" }, 1] }]
+        },
+        {
+          "call": "dispatch_from",
+          "args": [
+            { "@id": "var:NextTime" },
+            { "@id": "var:NextCharge" },
+            { "@id": "var:Rest" },
+            { "@id": "var:Future" }
+          ]
+        },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:Cost" },
+            { "call": "add", "args": [{ "@id": "var:Own" }, { "@id": "var:Future" }] }
+          ]
+        }
+      ],
+      "then": {
+        "call": "dispatch_from",
+        "args": [
+          { "@id": "var:Time" },
+          { "@id": "var:Charge" },
+          {
+            "list": [
+              {
+                "call": "dispatch",
+                "args": [
+                  { "@id": "var:Time" },
+                  { "@id": "var:Power" },
+                  { "@id": "var:Grid" },
+                  { "@id": "var:NextCharge" }
+                ]
+              }
+            ],
+            "tail": { "@id": "var:Rest" }
+          },
+          { "@id": "var:Cost" }
+        ]
+      }
+    },
+    {
+      "@type": "Rule",
+      "and": [
+        { "call": "initial_charge_kwh", "args": [{ "@id": "var:Charge" }] },
+        {
+          "call": "dispatch_from",
+          "args": [1, { "@id": "var:Charge" }, { "@id": "var:Plan" }, { "@id": "var:Cost" }]
+        }
+      ],
+      "then": {
+        "call": "feasible_dispatch",
+        "args": [{ "@id": "var:Plan" }, { "@id": "var:Cost" }]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "A feasible schedule is the best when no feasible schedule costs less.",
+      "and": [
+        { "call": "feasible_dispatch", "args": [{ "@id": "var:_0" }, { "@id": "var:Other" }] },
+        { "call": "lt", "args": [{ "@id": "var:Other" }, { "@id": "var:Cost" }] }
+      ],
+      "then": { "call": "cheaper_dispatch", "args": [{ "@id": "var:Cost" }] }
+    },
+    {
+      "@type": "Rule",
+      "and": [
+        { "call": "feasible_dispatch", "args": [{ "@id": "var:Plan" }, { "@id": "var:Cost" }] },
+        { "call": "not", "args": [{ "call": "cheaper_dispatch", "args": [{ "@id": "var:Cost" }] }] }
+      ],
+      "then": { "call": "best_dispatch", "args": [{ "@id": "var:Plan" }, { "@id": "var:Cost" }] }
+    },
+    {
+      "@type": "Query",
+      "and": [{ "call": "best_dispatch", "args": [{ "@id": "var:Plan" }, { "@id": "var:Cost" }] }],
+      "then": { "call": "best_dispatch", "args": [{ "@id": "var:Plan" }, { "@id": "var:Cost" }] }
+    }
+  ]
+}

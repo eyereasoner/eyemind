@@ -1,0 +1,964 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Program",
+  "comment": [
+    "The Riemann zeta function, zeta(s) = 1 + 1/2^s + 1/3^s + ..., continued to the whole complex plane. Its values at the negative integers and at the positive even integers are exact rationals, the latter times a power of pi, given by the Bernoulli numbers. Its other zeros, the nontrivial ones, lie in the strip between real parts 0 and 1; the Riemann hypothesis says they all have real part 1/2.",
+    "The program derives the Bernoulli numbers B0 to B12 as exact fractions; from them zeta(0) = -1/2, zeta(-1) = -1/12 and zeta(-3) = 1/120, the trivial zeros at -2, -4, ..., -10, and Euler's zeta(2) = pi^2/6, zeta(4) = pi^4/90 and zeta(6) = pi^6/945. It then evaluates zeta on the critical line with Borwein's alternating series over complex(Re, Im) terms, as in the complex example, and finds it vanishes, to within 1e-12, at the first three nontrivial zeros, and not at 1/2 + 20i.",
+    "It shows exact big integers next to binary64 floats, forward rules that tabulate factorials and Borwein's weights once, and backward rules that sum series by recursion. This checks known zeros numerically; it is evidence for the hypothesis at three points, not a proof; the zeta-zeros example proves them with exact interval arithmetic.",
+    "Sources: B. Riemann, Ueber die Anzahl der Primzahlen unter einer gegebenen Groesse (1859); L. Euler, De summis serierum reciprocarum (1740); P. Borwein, An efficient algorithm for the Riemann zeta function (2000); the zeros from A. Odlyzko's tables."
+  ],
+  "statements": [
+    {
+      "@type": "Fact",
+      "comment": "Factorials up to 80, exactly, derived once.",
+      "then": { "call": "factorial", "args": [0, 1] }
+    },
+    {
+      "@type": "Rule",
+      "and": [
+        { "call": "factorial", "args": [{ "@id": "var:N" }, { "@id": "var:F" }] },
+        { "call": "lt", "args": [{ "@id": "var:N" }, 80] },
+        {
+          "call": "is",
+          "args": [{ "@id": "var:M" }, { "call": "add", "args": [{ "@id": "var:N" }, 1] }]
+        },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:G" },
+            { "call": "mul", "args": [{ "@id": "var:F" }, { "@id": "var:M" }] }
+          ]
+        }
+      ],
+      "then": { "call": "factorial", "args": [{ "@id": "var:M" }, { "@id": "var:G" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "factorial", "args": [{ "@id": "var:N" }, { "@id": "var:A" }] },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:D" },
+            { "call": "sub", "args": [{ "@id": "var:N" }, { "@id": "var:K" }] }
+          ]
+        },
+        { "call": "factorial", "args": [{ "@id": "var:K" }, { "@id": "var:B" }] },
+        { "call": "factorial", "args": [{ "@id": "var:D" }, { "@id": "var:E" }] },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:C" },
+            {
+              "call": "floordiv",
+              "args": [
+                { "@id": "var:A" },
+                { "call": "mul", "args": [{ "@id": "var:B" }, { "@id": "var:E" }] }
+              ]
+            }
+          ]
+        }
+      ],
+      "then": {
+        "call": "binomial",
+        "args": [{ "@id": "var:N" }, { "@id": "var:K" }, { "@id": "var:C" }]
+      }
+    },
+    {
+      "@type": "Fact",
+      "comment": "lcm(1, ..., N).",
+      "then": { "call": "lcm_up_to", "args": [1, 1] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "gt", "args": [{ "@id": "var:N" }, 1] },
+        {
+          "call": "is",
+          "args": [{ "@id": "var:M" }, { "call": "sub", "args": [{ "@id": "var:N" }, 1] }]
+        },
+        { "call": "lcm_up_to", "args": [{ "@id": "var:M" }, { "@id": "var:K" }] },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:L" },
+            { "call": "lcm", "args": [{ "@id": "var:K" }, { "@id": "var:N" }] }
+          ]
+        }
+      ],
+      "then": { "call": "lcm_up_to", "args": [{ "@id": "var:N" }, { "@id": "var:L" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "Bernoulli numbers, with B1 = 1/2, from Bm = sum over k of (sum over j of (-1)^j C(k, j) (j + 1)^m) / (k + 1): every inner sum is an integer, so the outer one is an integer over lcm(1, ..., m + 1), reduced by their gcd.",
+      "and": [{ "call": "gt", "args": [{ "@id": "var:J" }, { "@id": "var:K" }] }],
+      "then": {
+        "call": "inner_sum",
+        "args": [{ "@id": "var:M" }, { "@id": "var:K" }, { "@id": "var:J" }, 0]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "le", "args": [{ "@id": "var:J" }, { "@id": "var:K" }] },
+        { "call": "binomial", "args": [{ "@id": "var:K" }, { "@id": "var:J" }, { "@id": "var:C" }] },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:T" },
+            {
+              "call": "mul",
+              "args": [
+                {
+                  "call": "mul",
+                  "args": [{ "call": "pow", "args": [-1, { "@id": "var:J" }] }, { "@id": "var:C" }]
+                },
+                {
+                  "call": "pow",
+                  "args": [{ "call": "add", "args": [{ "@id": "var:J" }, 1] }, { "@id": "var:M" }]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "call": "is",
+          "args": [{ "@id": "var:J1" }, { "call": "add", "args": [{ "@id": "var:J" }, 1] }]
+        },
+        {
+          "call": "inner_sum",
+          "args": [{ "@id": "var:M" }, { "@id": "var:K" }, { "@id": "var:J1" }, { "@id": "var:R" }]
+        },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:S" },
+            { "call": "add", "args": [{ "@id": "var:T" }, { "@id": "var:R" }] }
+          ]
+        }
+      ],
+      "then": {
+        "call": "inner_sum",
+        "args": [{ "@id": "var:M" }, { "@id": "var:K" }, { "@id": "var:J" }, { "@id": "var:S" }]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [{ "call": "gt", "args": [{ "@id": "var:K" }, { "@id": "var:M" }] }],
+      "then": {
+        "call": "outer_sum",
+        "args": [{ "@id": "var:M" }, { "@id": "var:K" }, { "@id": "var:L" }, 0]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "le", "args": [{ "@id": "var:K" }, { "@id": "var:M" }] },
+        {
+          "call": "inner_sum",
+          "args": [{ "@id": "var:M" }, { "@id": "var:K" }, 0, { "@id": "var:A" }]
+        },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:T" },
+            {
+              "call": "mul",
+              "args": [
+                { "@id": "var:A" },
+                {
+                  "call": "floordiv",
+                  "args": [{ "@id": "var:L" }, { "call": "add", "args": [{ "@id": "var:K" }, 1] }]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "call": "is",
+          "args": [{ "@id": "var:K1" }, { "call": "add", "args": [{ "@id": "var:K" }, 1] }]
+        },
+        {
+          "call": "outer_sum",
+          "args": [{ "@id": "var:M" }, { "@id": "var:K1" }, { "@id": "var:L" }, { "@id": "var:R" }]
+        },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:S" },
+            { "call": "add", "args": [{ "@id": "var:T" }, { "@id": "var:R" }] }
+          ]
+        }
+      ],
+      "then": {
+        "call": "outer_sum",
+        "args": [{ "@id": "var:M" }, { "@id": "var:K" }, { "@id": "var:L" }, { "@id": "var:S" }]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        {
+          "call": "is",
+          "args": [{ "@id": "var:M1" }, { "call": "add", "args": [{ "@id": "var:M" }, 1] }]
+        },
+        { "call": "lcm_up_to", "args": [{ "@id": "var:M1" }, { "@id": "var:L" }] },
+        {
+          "call": "outer_sum",
+          "args": [{ "@id": "var:M" }, 0, { "@id": "var:L" }, { "@id": "var:N" }]
+        },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:G" },
+            { "call": "gcd", "args": [{ "@id": "var:N" }, { "@id": "var:L" }] }
+          ]
+        },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:P" },
+            { "call": "floordiv", "args": [{ "@id": "var:N" }, { "@id": "var:G" }] }
+          ]
+        },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:Q" },
+            { "call": "floordiv", "args": [{ "@id": "var:L" }, { "@id": "var:G" }] }
+          ]
+        }
+      ],
+      "then": {
+        "call": "bernoulli_fraction",
+        "args": [{ "@id": "var:M" }, { "@id": "var:P" }, { "@id": "var:Q" }]
+      }
+    },
+    { "@type": "Fact", "then": { "call": "index", "args": [0] } },
+    {
+      "@type": "Rule",
+      "and": [
+        { "call": "index", "args": [{ "@id": "var:N" }] },
+        { "call": "lt", "args": [{ "@id": "var:N" }, 12] },
+        {
+          "call": "is",
+          "args": [{ "@id": "var:M" }, { "call": "add", "args": [{ "@id": "var:N" }, 1] }]
+        }
+      ],
+      "then": { "call": "index", "args": [{ "@id": "var:M" }] }
+    },
+    {
+      "@type": "Rule",
+      "and": [
+        { "call": "index", "args": [{ "@id": "var:M" }] },
+        {
+          "call": "bernoulli_fraction",
+          "args": [{ "@id": "var:M" }, { "@id": "var:P" }, { "@id": "var:Q" }]
+        }
+      ],
+      "then": {
+        "call": "bernoulli",
+        "args": [{ "@id": "var:M" }, { "@id": "var:P" }, { "@id": "var:Q" }]
+      }
+    },
+    {
+      "@type": "Rule",
+      "comment": "zeta(-n) = -B(n+1) / (n + 1), and the trivial zeros where it is 0.",
+      "and": [
+        {
+          "call": "bernoulli",
+          "args": [{ "@id": "var:M" }, { "@id": "var:P" }, { "@id": "var:Q" }]
+        },
+        { "call": "gt", "args": [{ "@id": "var:M" }, 0] },
+        { "call": "lt", "args": [{ "@id": "var:M" }, 12] },
+        {
+          "call": "is",
+          "args": [{ "@id": "var:N" }, { "call": "sub", "args": [{ "@id": "var:M" }, 1] }]
+        },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:G" },
+            {
+              "call": "gcd",
+              "args": [
+                { "@id": "var:P" },
+                { "call": "mul", "args": [{ "@id": "var:Q" }, { "@id": "var:M" }] }
+              ]
+            }
+          ]
+        },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:X" },
+            {
+              "call": "floordiv",
+              "args": [{ "call": "neg", "args": [{ "@id": "var:P" }] }, { "@id": "var:G" }]
+            }
+          ]
+        },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:Y" },
+            {
+              "call": "floordiv",
+              "args": [
+                { "call": "mul", "args": [{ "@id": "var:Q" }, { "@id": "var:M" }] },
+                { "@id": "var:G" }
+              ]
+            }
+          ]
+        }
+      ],
+      "then": {
+        "call": "zeta_at_negative",
+        "args": [{ "@id": "var:N" }, { "@id": "var:X" }, { "@id": "var:Y" }]
+      }
+    },
+    {
+      "@type": "Rule",
+      "and": [
+        { "call": "zeta_at_negative", "args": [{ "@id": "var:N" }, 0, 1] },
+        {
+          "call": "is",
+          "args": [{ "@id": "var:Z" }, { "call": "neg", "args": [{ "@id": "var:N" }] }]
+        }
+      ],
+      "then": { "call": "trivial_zero", "args": [{ "@id": "var:Z" }] }
+    },
+    {
+      "@type": "Rule",
+      "comment": "zeta(2n) = (-1)^(n+1) B(2n) 2^(2n-1) / (2n)! times pi^(2n).",
+      "and": [
+        { "call": "index", "args": [{ "@id": "var:M" }] },
+        { "call": "gt", "args": [{ "@id": "var:M" }, 0] },
+        { "call": "le", "args": [{ "@id": "var:M" }, 6] },
+        {
+          "call": "is",
+          "args": [{ "@id": "var:N" }, { "call": "mul", "args": [2, { "@id": "var:M" }] }]
+        },
+        {
+          "call": "bernoulli",
+          "args": [{ "@id": "var:N" }, { "@id": "var:P" }, { "@id": "var:Q" }]
+        },
+        { "call": "factorial", "args": [{ "@id": "var:N" }, { "@id": "var:F" }] },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:A" },
+            {
+              "call": "mul",
+              "args": [
+                {
+                  "call": "mul",
+                  "args": [
+                    {
+                      "call": "pow",
+                      "args": [-1, { "call": "add", "args": [{ "@id": "var:M" }, 1] }]
+                    },
+                    { "@id": "var:P" }
+                  ]
+                },
+                { "call": "pow", "args": [2, { "call": "sub", "args": [{ "@id": "var:N" }, 1] }] }
+              ]
+            }
+          ]
+        },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:B" },
+            { "call": "mul", "args": [{ "@id": "var:Q" }, { "@id": "var:F" }] }
+          ]
+        },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:G" },
+            { "call": "gcd", "args": [{ "@id": "var:A" }, { "@id": "var:B" }] }
+          ]
+        },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:X" },
+            { "call": "floordiv", "args": [{ "@id": "var:A" }, { "@id": "var:G" }] }
+          ]
+        },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:Y" },
+            { "call": "floordiv", "args": [{ "@id": "var:B" }, { "@id": "var:G" }] }
+          ]
+        }
+      ],
+      "then": {
+        "call": "zeta_at_even",
+        "args": [{ "@id": "var:N" }, { "@id": "var:X" }, { "@id": "var:Y" }]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "Borwein's series for eta(s) = (1 - 2^(1-s)) zeta(s) with n = 40 terms: exact integers d0, ..., d40, derived once, give the float weights (d40 - dk) / d40.",
+      "and": [
+        {
+          "call": "is",
+          "args": [{ "@id": "var:P" }, { "call": "add", "args": [39, { "@id": "var:I" }] }]
+        },
+        { "call": "factorial", "args": [{ "@id": "var:P" }, { "@id": "var:A" }] },
+        {
+          "call": "is",
+          "args": [{ "@id": "var:Q" }, { "call": "sub", "args": [40, { "@id": "var:I" }] }]
+        },
+        { "call": "factorial", "args": [{ "@id": "var:Q" }, { "@id": "var:B" }] },
+        {
+          "call": "is",
+          "args": [{ "@id": "var:R" }, { "call": "mul", "args": [2, { "@id": "var:I" }] }]
+        },
+        { "call": "factorial", "args": [{ "@id": "var:R" }, { "@id": "var:C" }] },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:T" },
+            {
+              "call": "floordiv",
+              "args": [
+                {
+                  "call": "mul",
+                  "args": [
+                    { "call": "mul", "args": [40, { "@id": "var:A" }] },
+                    { "call": "pow", "args": [4, { "@id": "var:I" }] }
+                  ]
+                },
+                { "call": "mul", "args": [{ "@id": "var:B" }, { "@id": "var:C" }] }
+              ]
+            }
+          ]
+        }
+      ],
+      "then": { "call": "borwein_term", "args": [{ "@id": "var:I" }, { "@id": "var:T" }] }
+    },
+    {
+      "@type": "Rule",
+      "and": [{ "call": "borwein_term", "args": [0, { "@id": "var:T" }] }],
+      "then": { "call": "borwein_sum", "args": [0, { "@id": "var:T" }] }
+    },
+    {
+      "@type": "Rule",
+      "and": [
+        { "call": "borwein_sum", "args": [{ "@id": "var:K" }, { "@id": "var:D" }] },
+        { "call": "lt", "args": [{ "@id": "var:K" }, 40] },
+        {
+          "call": "is",
+          "args": [{ "@id": "var:K1" }, { "call": "add", "args": [{ "@id": "var:K" }, 1] }]
+        },
+        { "call": "borwein_term", "args": [{ "@id": "var:K1" }, { "@id": "var:T" }] },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:D1" },
+            { "call": "add", "args": [{ "@id": "var:D" }, { "@id": "var:T" }] }
+          ]
+        }
+      ],
+      "then": { "call": "borwein_sum", "args": [{ "@id": "var:K1" }, { "@id": "var:D1" }] }
+    },
+    {
+      "@type": "Rule",
+      "and": [
+        { "call": "borwein_sum", "args": [{ "@id": "var:K" }, { "@id": "var:D" }] },
+        { "call": "lt", "args": [{ "@id": "var:K" }, 40] },
+        { "call": "borwein_sum", "args": [40, { "@id": "var:N" }] },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:W" },
+            {
+              "call": "div",
+              "args": [
+                { "call": "sub", "args": [{ "@id": "var:N" }, { "@id": "var:D" }] },
+                { "@id": "var:N" }
+              ]
+            }
+          ]
+        }
+      ],
+      "then": { "call": "borwein_weight", "args": [{ "@id": "var:K" }, { "@id": "var:W" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "Each term of eta(s) is (-1)^k w(k) (k + 1)^(-s), and (k + 1)^(-s) = e^(-sigma L) (cos(t L) - i sin(t L)) with L = log(k + 1).",
+      "and": ["true"],
+      "then": {
+        "call": "eta_from",
+        "args": [
+          { "@id": "var:Sigma" },
+          { "@id": "var:T" },
+          40,
+          {
+            "call": "complex",
+            "args": [{ "@value": "0.0", "@type": "Float" }, { "@value": "0.0", "@type": "Float" }]
+          }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "lt", "args": [{ "@id": "var:K" }, 40] },
+        { "call": "borwein_weight", "args": [{ "@id": "var:K" }, { "@id": "var:W" }] },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:L" },
+            { "call": "log", "args": [{ "call": "add", "args": [{ "@id": "var:K" }, 1] }] }
+          ]
+        },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:M" },
+            {
+              "call": "mul",
+              "args": [
+                {
+                  "call": "mul",
+                  "args": [{ "call": "pow", "args": [-1, { "@id": "var:K" }] }, { "@id": "var:W" }]
+                },
+                {
+                  "call": "exp",
+                  "args": [
+                    {
+                      "call": "neg",
+                      "args": [
+                        { "call": "mul", "args": [{ "@id": "var:Sigma" }, { "@id": "var:L" }] }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "call": "is",
+          "args": [{ "@id": "var:K1" }, { "call": "add", "args": [{ "@id": "var:K" }, 1] }]
+        },
+        {
+          "call": "eta_from",
+          "args": [
+            { "@id": "var:Sigma" },
+            { "@id": "var:T" },
+            { "@id": "var:K1" },
+            { "call": "complex", "args": [{ "@id": "var:R0" }, { "@id": "var:I0" }] }
+          ]
+        },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:R" },
+            {
+              "call": "add",
+              "args": [
+                { "@id": "var:R0" },
+                {
+                  "call": "mul",
+                  "args": [
+                    { "@id": "var:M" },
+                    {
+                      "call": "cos",
+                      "args": [{ "call": "mul", "args": [{ "@id": "var:T" }, { "@id": "var:L" }] }]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:I" },
+            {
+              "call": "sub",
+              "args": [
+                { "@id": "var:I0" },
+                {
+                  "call": "mul",
+                  "args": [
+                    { "@id": "var:M" },
+                    {
+                      "call": "sin",
+                      "args": [{ "call": "mul", "args": [{ "@id": "var:T" }, { "@id": "var:L" }] }]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "then": {
+        "call": "eta_from",
+        "args": [
+          { "@id": "var:Sigma" },
+          { "@id": "var:T" },
+          { "@id": "var:K" },
+          { "call": "complex", "args": [{ "@id": "var:R" }, { "@id": "var:I" }] }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "zeta(s) = eta(s) / (1 - 2^(1-s)), a complex division.",
+      "and": [
+        {
+          "call": "eta_from",
+          "args": [
+            { "@id": "var:Sigma" },
+            { "@id": "var:T" },
+            0,
+            { "call": "complex", "args": [{ "@id": "var:R" }, { "@id": "var:I" }] }
+          ]
+        },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:A" },
+            { "call": "pow", "args": [2, { "call": "sub", "args": [1, { "@id": "var:Sigma" }] }] }
+          ]
+        },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:C" },
+            {
+              "call": "sub",
+              "args": [
+                1,
+                {
+                  "call": "mul",
+                  "args": [
+                    { "@id": "var:A" },
+                    {
+                      "call": "cos",
+                      "args": [
+                        {
+                          "call": "mul",
+                          "args": [{ "@id": "var:T" }, { "call": "log", "args": [2] }]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:E" },
+            {
+              "call": "mul",
+              "args": [
+                { "@id": "var:A" },
+                {
+                  "call": "sin",
+                  "args": [
+                    { "call": "mul", "args": [{ "@id": "var:T" }, { "call": "log", "args": [2] }] }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:N" },
+            {
+              "call": "add",
+              "args": [
+                { "call": "mul", "args": [{ "@id": "var:C" }, { "@id": "var:C" }] },
+                { "call": "mul", "args": [{ "@id": "var:E" }, { "@id": "var:E" }] }
+              ]
+            }
+          ]
+        },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:X" },
+            {
+              "call": "div",
+              "args": [
+                {
+                  "call": "add",
+                  "args": [
+                    { "call": "mul", "args": [{ "@id": "var:R" }, { "@id": "var:C" }] },
+                    { "call": "mul", "args": [{ "@id": "var:I" }, { "@id": "var:E" }] }
+                  ]
+                },
+                { "@id": "var:N" }
+              ]
+            }
+          ]
+        },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:Y" },
+            {
+              "call": "div",
+              "args": [
+                {
+                  "call": "sub",
+                  "args": [
+                    { "call": "mul", "args": [{ "@id": "var:I" }, { "@id": "var:C" }] },
+                    { "call": "mul", "args": [{ "@id": "var:R" }, { "@id": "var:E" }] }
+                  ]
+                },
+                { "@id": "var:N" }
+              ]
+            }
+          ]
+        }
+      ],
+      "then": {
+        "call": "zeta",
+        "args": [
+          { "@id": "var:Sigma" },
+          { "@id": "var:T" },
+          { "call": "complex", "args": [{ "@id": "var:X" }, { "@id": "var:Y" }] }
+        ]
+      }
+    },
+    {
+      "@type": "Fact",
+      "comment": "The points: the first three nontrivial zeros, a point on the critical line that is not a zero, and s = 2.",
+      "then": {
+        "call": "point",
+        "args": [
+          "first_zero",
+          { "@value": "0.5", "@type": "Float" },
+          { "@value": "14.134725141734693", "@type": "Float" }
+        ]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "point",
+        "args": [
+          "second_zero",
+          { "@value": "0.5", "@type": "Float" },
+          { "@value": "21.022039638771556", "@type": "Float" }
+        ]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "point",
+        "args": [
+          "third_zero",
+          { "@value": "0.5", "@type": "Float" },
+          { "@value": "25.01085758014569", "@type": "Float" }
+        ]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "point",
+        "args": [
+          "not_a_zero",
+          { "@value": "0.5", "@type": "Float" },
+          { "@value": "20.0", "@type": "Float" }
+        ]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "point",
+        "args": [
+          "two",
+          { "@value": "2.0", "@type": "Float" },
+          { "@value": "0.0", "@type": "Float" }
+        ]
+      }
+    },
+    {
+      "@type": "Rule",
+      "and": [
+        {
+          "call": "point",
+          "args": [{ "@id": "var:S" }, { "@id": "var:Sigma" }, { "@id": "var:T" }]
+        },
+        { "call": "zeta", "args": [{ "@id": "var:Sigma" }, { "@id": "var:T" }, { "@id": "var:Z" }] }
+      ],
+      "then": { "call": "zeta_value", "args": [{ "@id": "var:S" }, { "@id": "var:Z" }] }
+    },
+    {
+      "@type": "Rule",
+      "comment": "A zero on the critical line, to within 1e-12.",
+      "and": [
+        {
+          "call": "point",
+          "args": [{ "@id": "var:S" }, { "@value": "0.5", "@type": "Float" }, { "@id": "var:T" }]
+        },
+        {
+          "call": "zeta_value",
+          "args": [
+            { "@id": "var:S" },
+            { "call": "complex", "args": [{ "@id": "var:X" }, { "@id": "var:Y" }] }
+          ]
+        },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:A" },
+            { "call": "hypot", "args": [{ "@id": "var:X" }, { "@id": "var:Y" }] }
+          ]
+        },
+        { "call": "lt", "args": [{ "@id": "var:A" }, { "@value": "1e-12", "@type": "Float" }] }
+      ],
+      "then": { "call": "critical_line_zero", "args": [{ "@id": "var:S" }] }
+    },
+    {
+      "@type": "Rule",
+      "and": [
+        {
+          "call": "point",
+          "args": [{ "@id": "var:S" }, { "@value": "0.5", "@type": "Float" }, { "@id": "var:T" }]
+        },
+        {
+          "call": "zeta_value",
+          "args": [
+            { "@id": "var:S" },
+            { "call": "complex", "args": [{ "@id": "var:X" }, { "@id": "var:Y" }] }
+          ]
+        },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:A" },
+            { "call": "hypot", "args": [{ "@id": "var:X" }, { "@id": "var:Y" }] }
+          ]
+        },
+        { "call": "ge", "args": [{ "@id": "var:A" }, { "@value": "1e-12", "@type": "Float" }] }
+      ],
+      "then": { "call": "nonzero_point", "args": [{ "@id": "var:S" }, { "@id": "var:A" }] }
+    },
+    {
+      "@type": "Rule",
+      "comment": "zeta(2) from the series agrees with pi^2/6 from the Bernoulli numbers.",
+      "and": [
+        { "call": "zeta_at_even", "args": [2, { "@id": "var:X" }, { "@id": "var:Y" }] },
+        {
+          "call": "zeta_value",
+          "args": ["two", { "call": "complex", "args": [{ "@id": "var:Z" }, { "@id": "var:I" }] }]
+        },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:V" },
+            {
+              "call": "div",
+              "args": [
+                {
+                  "call": "mul",
+                  "args": [{ "call": "mul", "args": [{ "@id": "var:X" }, "pi"] }, "pi"]
+                },
+                { "@id": "var:Y" }
+              ]
+            }
+          ]
+        },
+        {
+          "call": "lt",
+          "args": [
+            {
+              "call": "abs",
+              "args": [{ "call": "sub", "args": [{ "@id": "var:Z" }, { "@id": "var:V" }] }]
+            },
+            { "@value": "1e-12", "@type": "Float" }
+          ]
+        }
+      ],
+      "then": { "call": "euler_agrees", "args": [2, { "@id": "var:V" }, { "@id": "var:Z" }] }
+    },
+    {
+      "@type": "Query",
+      "and": [
+        {
+          "call": "bernoulli",
+          "args": [{ "@id": "var:M" }, { "@id": "var:P" }, { "@id": "var:Q" }]
+        }
+      ],
+      "then": {
+        "call": "bernoulli",
+        "args": [{ "@id": "var:M" }, { "@id": "var:P" }, { "@id": "var:Q" }]
+      }
+    },
+    {
+      "@type": "Query",
+      "and": [
+        {
+          "call": "zeta_at_negative",
+          "args": [{ "@id": "var:N" }, { "@id": "var:X" }, { "@id": "var:Y" }]
+        }
+      ],
+      "then": {
+        "call": "zeta_at_negative",
+        "args": [{ "@id": "var:N" }, { "@id": "var:X" }, { "@id": "var:Y" }]
+      }
+    },
+    {
+      "@type": "Query",
+      "and": [{ "call": "trivial_zero", "args": [{ "@id": "var:Z" }] }],
+      "then": { "call": "trivial_zero", "args": [{ "@id": "var:Z" }] }
+    },
+    {
+      "@type": "Query",
+      "and": [
+        {
+          "call": "zeta_at_even",
+          "args": [{ "@id": "var:N" }, { "@id": "var:X" }, { "@id": "var:Y" }]
+        }
+      ],
+      "then": {
+        "call": "zeta_at_even",
+        "args": [{ "@id": "var:N" }, { "@id": "var:X" }, { "@id": "var:Y" }]
+      }
+    },
+    {
+      "@type": "Query",
+      "and": [{ "call": "critical_line_zero", "args": [{ "@id": "var:S" }] }],
+      "then": { "call": "critical_line_zero", "args": [{ "@id": "var:S" }] }
+    },
+    {
+      "@type": "Query",
+      "and": [{ "call": "nonzero_point", "args": [{ "@id": "var:S" }, { "@id": "var:A" }] }],
+      "then": { "call": "nonzero_point", "args": [{ "@id": "var:S" }, { "@id": "var:A" }] }
+    },
+    {
+      "@type": "Query",
+      "and": [
+        {
+          "call": "euler_agrees",
+          "args": [{ "@id": "var:N" }, { "@id": "var:V" }, { "@id": "var:Z" }]
+        }
+      ],
+      "then": {
+        "call": "euler_agrees",
+        "args": [{ "@id": "var:N" }, { "@id": "var:V" }, { "@id": "var:Z" }]
+      }
+    }
+  ]
+}

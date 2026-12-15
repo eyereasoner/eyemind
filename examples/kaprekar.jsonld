@@ -1,0 +1,321 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Program",
+  "comment": [
+    "Kaprekar's routine: take a four-digit number whose digits are not all equal, subtract its digits in ascending order from its digits in descending order, and repeat. Every such number reaches 6174 within seven steps. The first step depends only on which digits occur, so it is enough to check each of the 705 nontrivial multisets of four digits once rather than all 10,000 numbers.",
+    "The program concludes kaprekar_verified(6174, 7). It does so by negation: the claim holds when no counterexample can be found, and not(...) runs that finite search to the end. Backward rules do the digit arithmetic, a small insertion sort, and the bounded walk to 6174."
+  ],
+  "statements": [
+    {
+      "@type": "BackwardRule",
+      "comment": "One step: the largest number the digits make minus the smallest.",
+      "and": [
+        { "call": "digits", "args": [{ "@id": "var:A" }, { "@id": "var:Ds" }] },
+        { "call": "sort4", "args": [{ "@id": "var:Ds" }, { "@id": "var:Asc" }] },
+        { "call": "reverse", "args": [{ "@id": "var:Asc" }, { "@id": "var:Desc" }] },
+        { "call": "number_of", "args": [{ "@id": "var:Asc" }, { "@id": "var:Low" }] },
+        { "call": "number_of", "args": [{ "@id": "var:Desc" }, { "@id": "var:High" }] },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:B" },
+            { "call": "sub", "args": [{ "@id": "var:High" }, { "@id": "var:Low" }] }
+          ]
+        }
+      ],
+      "then": { "call": "kaprekar_step", "args": [{ "@id": "var:A" }, { "@id": "var:B" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "The four decimal digits of A, leading zeros included, and back.",
+      "and": [
+        {
+          "call": "is",
+          "args": [{ "@id": "var:B" }, { "call": "floordiv", "args": [{ "@id": "var:A" }, 1000] }]
+        },
+        {
+          "call": "is",
+          "args": [{ "@id": "var:F" }, { "call": "mod", "args": [{ "@id": "var:A" }, 1000] }]
+        },
+        {
+          "call": "is",
+          "args": [{ "@id": "var:C" }, { "call": "floordiv", "args": [{ "@id": "var:F" }, 100] }]
+        },
+        {
+          "call": "is",
+          "args": [{ "@id": "var:G" }, { "call": "mod", "args": [{ "@id": "var:F" }, 100] }]
+        },
+        {
+          "call": "is",
+          "args": [{ "@id": "var:D" }, { "call": "floordiv", "args": [{ "@id": "var:G" }, 10] }]
+        },
+        {
+          "call": "is",
+          "args": [{ "@id": "var:E" }, { "call": "mod", "args": [{ "@id": "var:G" }, 10] }]
+        }
+      ],
+      "then": {
+        "call": "digits",
+        "args": [
+          { "@id": "var:A" },
+          {
+            "list": [{ "@id": "var:B" }, { "@id": "var:C" }, { "@id": "var:D" }, { "@id": "var:E" }]
+          }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:N" },
+            {
+              "call": "add",
+              "args": [
+                {
+                  "call": "add",
+                  "args": [
+                    {
+                      "call": "add",
+                      "args": [
+                        { "call": "mul", "args": [{ "@id": "var:A" }, 1000] },
+                        { "call": "mul", "args": [{ "@id": "var:B" }, 100] }
+                      ]
+                    },
+                    { "call": "mul", "args": [{ "@id": "var:C" }, 10] }
+                  ]
+                },
+                { "@id": "var:D" }
+              ]
+            }
+          ]
+        }
+      ],
+      "then": {
+        "call": "number_of",
+        "args": [
+          {
+            "list": [{ "@id": "var:A" }, { "@id": "var:B" }, { "@id": "var:C" }, { "@id": "var:D" }]
+          },
+          { "@id": "var:N" }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "Insertion sort, ascending.",
+      "and": [{ "call": "insertion", "args": [{ "@id": "var:Xs" }, "[]", { "@id": "var:Ys" }] }],
+      "then": { "call": "sort4", "args": [{ "@id": "var:Xs" }, { "@id": "var:Ys" }] }
+    },
+    {
+      "@type": "Fact",
+      "then": { "call": "insertion", "args": ["[]", { "@id": "var:Ys" }, { "@id": "var:Ys" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        {
+          "call": "insert",
+          "args": [{ "@id": "var:X" }, { "@id": "var:Acc" }, { "@id": "var:Next" }]
+        },
+        {
+          "call": "insertion",
+          "args": [{ "@id": "var:Xs" }, { "@id": "var:Next" }, { "@id": "var:Ys" }]
+        }
+      ],
+      "then": {
+        "call": "insertion",
+        "args": [
+          { "list": [{ "@id": "var:X" }], "tail": { "@id": "var:Xs" } },
+          { "@id": "var:Acc" },
+          { "@id": "var:Ys" }
+        ]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "insert",
+        "args": [{ "@id": "var:X" }, "[]", { "list": [{ "@id": "var:X" }] }]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [{ "call": "le", "args": [{ "@id": "var:X" }, { "@id": "var:Y" }] }],
+      "then": {
+        "call": "insert",
+        "args": [
+          { "@id": "var:X" },
+          { "list": [{ "@id": "var:Y" }], "tail": { "@id": "var:Ys" } },
+          { "list": [{ "@id": "var:X" }, { "@id": "var:Y" }], "tail": { "@id": "var:Ys" } }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "gt", "args": [{ "@id": "var:X" }, { "@id": "var:Y" }] },
+        { "call": "insert", "args": [{ "@id": "var:X" }, { "@id": "var:Ys" }, { "@id": "var:Zs" }] }
+      ],
+      "then": {
+        "call": "insert",
+        "args": [
+          { "@id": "var:X" },
+          { "list": [{ "@id": "var:Y" }], "tail": { "@id": "var:Ys" } },
+          { "list": [{ "@id": "var:Y" }], "tail": { "@id": "var:Zs" } }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [{ "call": "reverse", "args": [{ "@id": "var:Xs" }, "[]", { "@id": "var:Ys" }] }],
+      "then": { "call": "reverse", "args": [{ "@id": "var:Xs" }, { "@id": "var:Ys" }] }
+    },
+    {
+      "@type": "Fact",
+      "then": { "call": "reverse", "args": ["[]", { "@id": "var:Ys" }, { "@id": "var:Ys" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        {
+          "call": "reverse",
+          "args": [
+            { "@id": "var:Xs" },
+            { "list": [{ "@id": "var:X" }], "tail": { "@id": "var:Acc" } },
+            { "@id": "var:Ys" }
+          ]
+        }
+      ],
+      "then": {
+        "call": "reverse",
+        "args": [
+          { "list": [{ "@id": "var:X" }], "tail": { "@id": "var:Xs" } },
+          { "@id": "var:Acc" },
+          { "@id": "var:Ys" }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "in_range(Low, High, N): N is an integer from Low up to High.",
+      "and": [{ "call": "le", "args": [{ "@id": "var:Low" }, { "@id": "var:High" }] }],
+      "then": {
+        "call": "in_range",
+        "args": [{ "@id": "var:Low" }, { "@id": "var:High" }, { "@id": "var:Low" }]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "lt", "args": [{ "@id": "var:Low" }, { "@id": "var:High" }] },
+        {
+          "call": "is",
+          "args": [{ "@id": "var:Next" }, { "call": "add", "args": [{ "@id": "var:Low" }, 1] }]
+        },
+        {
+          "call": "in_range",
+          "args": [{ "@id": "var:Next" }, { "@id": "var:High" }, { "@id": "var:N" }]
+        }
+      ],
+      "then": {
+        "call": "in_range",
+        "args": [{ "@id": "var:Low" }, { "@id": "var:High" }, { "@id": "var:N" }]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "One representative for every multiset of four decimal digits, nondecreasing.",
+      "and": [
+        { "call": "in_range", "args": [0, 9, { "@id": "var:A" }] },
+        { "call": "in_range", "args": [{ "@id": "var:A" }, 9, { "@id": "var:B" }] },
+        { "call": "in_range", "args": [{ "@id": "var:B" }, 9, { "@id": "var:C" }] },
+        { "call": "in_range", "args": [{ "@id": "var:C" }, 9, { "@id": "var:D" }] },
+        {
+          "call": "not",
+          "args": [
+            {
+              "call": "and",
+              "args": [
+                {
+                  "call": "and",
+                  "args": [
+                    { "call": "eq", "args": [{ "@id": "var:A" }, { "@id": "var:B" }] },
+                    { "call": "eq", "args": [{ "@id": "var:B" }, { "@id": "var:C" }] }
+                  ]
+                },
+                { "call": "eq", "args": [{ "@id": "var:C" }, { "@id": "var:D" }] }
+              ]
+            }
+          ]
+        },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:N" },
+            {
+              "call": "add",
+              "args": [
+                {
+                  "call": "add",
+                  "args": [
+                    {
+                      "call": "add",
+                      "args": [
+                        { "call": "mul", "args": [{ "@id": "var:A" }, 1000] },
+                        { "call": "mul", "args": [{ "@id": "var:B" }, 100] }
+                      ]
+                    },
+                    { "call": "mul", "args": [{ "@id": "var:C" }, 10] }
+                  ]
+                },
+                { "@id": "var:D" }
+              ]
+            }
+          ]
+        }
+      ],
+      "then": { "call": "digit_multiset", "args": [{ "@id": "var:N" }] }
+    },
+    {
+      "@type": "Fact",
+      "comment": "reaches_6174(A, Steps): A was reached after Steps steps, and 6174 follows before the total number of steps exceeds seven.",
+      "then": { "call": "reaches_6174", "args": [6174, { "@id": "var:_0" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "ne", "args": [{ "@id": "var:A" }, 6174] },
+        { "call": "lt", "args": [{ "@id": "var:Steps" }, 7] },
+        { "call": "kaprekar_step", "args": [{ "@id": "var:A" }, { "@id": "var:B" }] },
+        {
+          "call": "is",
+          "args": [{ "@id": "var:Next" }, { "call": "add", "args": [{ "@id": "var:Steps" }, 1] }]
+        },
+        { "call": "reaches_6174", "args": [{ "@id": "var:B" }, { "@id": "var:Next" }] }
+      ],
+      "then": { "call": "reaches_6174", "args": [{ "@id": "var:A" }, { "@id": "var:Steps" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "The claim holds when no multiset is a counterexample; not(...) checks every one.",
+      "and": [
+        { "call": "digit_multiset", "args": [{ "@id": "var:A" }] },
+        { "call": "not", "args": [{ "call": "reaches_6174", "args": [{ "@id": "var:A" }, 0] }] }
+      ],
+      "then": { "call": "counterexample" }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [{ "call": "not", "args": ["counterexample"] }],
+      "then": { "call": "kaprekar_verified", "args": [6174, 7] }
+    },
+    {
+      "@type": "Query",
+      "and": [{ "call": "kaprekar_verified", "args": [6174, 7] }],
+      "then": { "call": "kaprekar_verified", "args": [6174, 7] }
+    }
+  ]
+}

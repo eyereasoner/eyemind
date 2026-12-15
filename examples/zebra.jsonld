@@ -1,0 +1,486 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Program",
+  "comment": [
+    "The zebra puzzle, also called Einstein's riddle. Five houses in a row, each with one colour, nationality, pet, drink and brand of cigarette. Fourteen clues relate them. Who drinks water, and who owns the zebra? Each constraint narrows a list of five partially known houses; unification does the rest. The answer: the Norwegian drinks water and the Japanese owns the zebra. Fixed-position clues come first to narrow the search. The clues form one backward rule, and backtracking tries the ways each clue can fit. A last check accepts only a fully known street in which no two houses share a colour, nationality, pet, drink or brand.",
+    "This version of the puzzle was printed in Life International on 17 December 1962."
+  ],
+  "statements": [
+    {
+      "@type": "BackwardRule",
+      "comment": "house(Colour, Nationality, Pet, Drink, Cigarettes); Houses lists them from left to right. Milk is drunk in the middle house; the Norwegian lives in the first. The Norwegian lives next to the blue house. The green house is immediately right of the ivory house. The puzzle takes for granted that the street is fully known and that no two houses share a colour, nationality, pet, drink or brand.",
+      "and": [
+        {
+          "call": "unify",
+          "args": [
+            { "@id": "var:Houses" },
+            {
+              "list": [
+                { "@id": "var:_0" },
+                { "@id": "var:_1" },
+                { "@id": "var:_2" },
+                { "@id": "var:_3" },
+                { "@id": "var:_4" }
+              ]
+            }
+          ]
+        },
+        {
+          "call": "unify",
+          "args": [
+            { "@id": "var:Houses" },
+            {
+              "list": [
+                { "@id": "var:_5" },
+                { "@id": "var:_6" },
+                {
+                  "call": "house",
+                  "args": [
+                    { "@id": "var:_7" },
+                    { "@id": "var:_8" },
+                    { "@id": "var:_9" },
+                    "milk",
+                    { "@id": "var:_10" }
+                  ]
+                },
+                { "@id": "var:_11" },
+                { "@id": "var:_12" }
+              ]
+            }
+          ]
+        },
+        {
+          "call": "unify",
+          "args": [
+            { "@id": "var:Houses" },
+            {
+              "list": [
+                {
+                  "call": "house",
+                  "args": [
+                    { "@id": "var:_13" },
+                    "norwegian",
+                    { "@id": "var:_14" },
+                    { "@id": "var:_15" },
+                    { "@id": "var:_16" }
+                  ]
+                }
+              ],
+              "tail": { "@id": "var:_17" }
+            }
+          ]
+        },
+        {
+          "call": "adjacent",
+          "args": [
+            {
+              "call": "house",
+              "args": [
+                { "@id": "var:_18" },
+                "norwegian",
+                { "@id": "var:_19" },
+                { "@id": "var:_20" },
+                { "@id": "var:_21" }
+              ]
+            },
+            {
+              "call": "house",
+              "args": [
+                "blue",
+                { "@id": "var:_22" },
+                { "@id": "var:_23" },
+                { "@id": "var:_24" },
+                { "@id": "var:_25" }
+              ]
+            },
+            { "@id": "var:Houses" }
+          ]
+        },
+        {
+          "call": "member",
+          "args": [
+            {
+              "call": "house",
+              "args": [
+                "red",
+                "english",
+                { "@id": "var:_26" },
+                { "@id": "var:_27" },
+                { "@id": "var:_28" }
+              ]
+            },
+            { "@id": "var:Houses" }
+          ]
+        },
+        {
+          "call": "member",
+          "args": [
+            {
+              "call": "house",
+              "args": [
+                { "@id": "var:_29" },
+                "spanish",
+                "dog",
+                { "@id": "var:_30" },
+                { "@id": "var:_31" }
+              ]
+            },
+            { "@id": "var:Houses" }
+          ]
+        },
+        {
+          "call": "member",
+          "args": [
+            {
+              "call": "house",
+              "args": [
+                "green",
+                { "@id": "var:_32" },
+                { "@id": "var:_33" },
+                "coffee",
+                { "@id": "var:_34" }
+              ]
+            },
+            { "@id": "var:Houses" }
+          ]
+        },
+        {
+          "call": "member",
+          "args": [
+            {
+              "call": "house",
+              "args": [
+                { "@id": "var:_35" },
+                "ukrainian",
+                { "@id": "var:_36" },
+                "tea",
+                { "@id": "var:_37" }
+              ]
+            },
+            { "@id": "var:Houses" }
+          ]
+        },
+        {
+          "call": "next_to",
+          "args": [
+            {
+              "call": "house",
+              "args": [
+                "ivory",
+                { "@id": "var:_38" },
+                { "@id": "var:_39" },
+                { "@id": "var:_40" },
+                { "@id": "var:_41" }
+              ]
+            },
+            {
+              "call": "house",
+              "args": [
+                "green",
+                { "@id": "var:_42" },
+                { "@id": "var:_43" },
+                { "@id": "var:_44" },
+                { "@id": "var:_45" }
+              ]
+            },
+            { "@id": "var:Houses" }
+          ]
+        },
+        {
+          "call": "member",
+          "args": [
+            {
+              "call": "house",
+              "args": [
+                { "@id": "var:_46" },
+                { "@id": "var:_47" },
+                "snail",
+                { "@id": "var:_48" },
+                "old_gold"
+              ]
+            },
+            { "@id": "var:Houses" }
+          ]
+        },
+        {
+          "call": "member",
+          "args": [
+            {
+              "call": "house",
+              "args": [
+                "yellow",
+                { "@id": "var:_49" },
+                { "@id": "var:_50" },
+                { "@id": "var:_51" },
+                "kools"
+              ]
+            },
+            { "@id": "var:Houses" }
+          ]
+        },
+        {
+          "call": "adjacent",
+          "args": [
+            {
+              "call": "house",
+              "args": [
+                { "@id": "var:_52" },
+                { "@id": "var:_53" },
+                { "@id": "var:_54" },
+                { "@id": "var:_55" },
+                "chesterfields"
+              ]
+            },
+            {
+              "call": "house",
+              "args": [
+                { "@id": "var:_56" },
+                { "@id": "var:_57" },
+                "fox",
+                { "@id": "var:_58" },
+                { "@id": "var:_59" }
+              ]
+            },
+            { "@id": "var:Houses" }
+          ]
+        },
+        {
+          "call": "adjacent",
+          "args": [
+            {
+              "call": "house",
+              "args": [
+                { "@id": "var:_60" },
+                { "@id": "var:_61" },
+                { "@id": "var:_62" },
+                { "@id": "var:_63" },
+                "kools"
+              ]
+            },
+            {
+              "call": "house",
+              "args": [
+                { "@id": "var:_64" },
+                { "@id": "var:_65" },
+                "horse",
+                { "@id": "var:_66" },
+                { "@id": "var:_67" }
+              ]
+            },
+            { "@id": "var:Houses" }
+          ]
+        },
+        {
+          "call": "member",
+          "args": [
+            {
+              "call": "house",
+              "args": [
+                { "@id": "var:_68" },
+                { "@id": "var:_69" },
+                { "@id": "var:_70" },
+                "orange_juice",
+                "lucky_strike"
+              ]
+            },
+            { "@id": "var:Houses" }
+          ]
+        },
+        {
+          "call": "member",
+          "args": [
+            {
+              "call": "house",
+              "args": [
+                { "@id": "var:_71" },
+                "japanese",
+                { "@id": "var:_72" },
+                { "@id": "var:_73" },
+                "parliaments"
+              ]
+            },
+            { "@id": "var:Houses" }
+          ]
+        },
+        {
+          "call": "member",
+          "args": [
+            {
+              "call": "house",
+              "args": [
+                { "@id": "var:_74" },
+                { "@id": "var:WaterDrinker" },
+                { "@id": "var:_75" },
+                "water",
+                { "@id": "var:_76" }
+              ]
+            },
+            { "@id": "var:Houses" }
+          ]
+        },
+        {
+          "call": "member",
+          "args": [
+            {
+              "call": "house",
+              "args": [
+                { "@id": "var:_77" },
+                { "@id": "var:ZebraOwner" },
+                "zebra",
+                { "@id": "var:_78" },
+                { "@id": "var:_79" }
+              ]
+            },
+            { "@id": "var:Houses" }
+          ]
+        },
+        { "call": "is_ground", "args": [{ "@id": "var:Houses" }] },
+        { "call": "all_different", "args": [{ "@id": "var:Houses" }] }
+      ],
+      "then": {
+        "call": "zebra",
+        "args": [{ "@id": "var:WaterDrinker" }, { "@id": "var:ZebraOwner" }]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "member",
+        "args": [{ "@id": "var:X" }, { "list": [{ "@id": "var:X" }], "tail": { "@id": "var:_0" } }]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [{ "call": "member", "args": [{ "@id": "var:X" }, { "@id": "var:Rest" }] }],
+      "then": {
+        "call": "member",
+        "args": [
+          { "@id": "var:X" },
+          { "list": [{ "@id": "var:_0" }], "tail": { "@id": "var:Rest" } }
+        ]
+      }
+    },
+    {
+      "@type": "Fact",
+      "comment": "next_to(X, Y, Houses): X is immediately left of Y; adjacent: either way round.",
+      "then": {
+        "call": "next_to",
+        "args": [
+          { "@id": "var:X" },
+          { "@id": "var:Y" },
+          { "list": [{ "@id": "var:X" }, { "@id": "var:Y" }], "tail": { "@id": "var:_0" } }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        {
+          "call": "next_to",
+          "args": [{ "@id": "var:X" }, { "@id": "var:Y" }, { "@id": "var:Rest" }]
+        }
+      ],
+      "then": {
+        "call": "next_to",
+        "args": [
+          { "@id": "var:X" },
+          { "@id": "var:Y" },
+          { "list": [{ "@id": "var:_0" }], "tail": { "@id": "var:Rest" } }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        {
+          "call": "or",
+          "args": [
+            {
+              "call": "next_to",
+              "args": [{ "@id": "var:A" }, { "@id": "var:B" }, { "@id": "var:Houses" }]
+            },
+            {
+              "call": "next_to",
+              "args": [{ "@id": "var:B" }, { "@id": "var:A" }, { "@id": "var:Houses" }]
+            }
+          ]
+        }
+      ],
+      "then": {
+        "call": "adjacent",
+        "args": [{ "@id": "var:A" }, { "@id": "var:B" }, { "@id": "var:Houses" }]
+      }
+    },
+    {
+      "@type": "Fact",
+      "comment": "all_different(Houses): every house differs from every later one in each of its five values.",
+      "then": { "call": "all_different", "args": ["[]"] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "differs_from_all", "args": [{ "@id": "var:House" }, { "@id": "var:Rest" }] },
+        { "call": "all_different", "args": [{ "@id": "var:Rest" }] }
+      ],
+      "then": {
+        "call": "all_different",
+        "args": [{ "list": [{ "@id": "var:House" }], "tail": { "@id": "var:Rest" } }]
+      }
+    },
+    { "@type": "Fact", "then": { "call": "differs_from_all", "args": [{ "@id": "var:_0" }, "[]"] } },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "differs", "args": [{ "@id": "var:House" }, { "@id": "var:Other" }] },
+        { "call": "differs_from_all", "args": [{ "@id": "var:House" }, { "@id": "var:Rest" }] }
+      ],
+      "then": {
+        "call": "differs_from_all",
+        "args": [
+          { "@id": "var:House" },
+          { "list": [{ "@id": "var:Other" }], "tail": { "@id": "var:Rest" } }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "not_identical", "args": [{ "@id": "var:C1" }, { "@id": "var:C2" }] },
+        { "call": "not_identical", "args": [{ "@id": "var:N1" }, { "@id": "var:N2" }] },
+        { "call": "not_identical", "args": [{ "@id": "var:P1" }, { "@id": "var:P2" }] },
+        { "call": "not_identical", "args": [{ "@id": "var:D1" }, { "@id": "var:D2" }] },
+        { "call": "not_identical", "args": [{ "@id": "var:S1" }, { "@id": "var:S2" }] }
+      ],
+      "then": {
+        "call": "differs",
+        "args": [
+          {
+            "call": "house",
+            "args": [
+              { "@id": "var:C1" },
+              { "@id": "var:N1" },
+              { "@id": "var:P1" },
+              { "@id": "var:D1" },
+              { "@id": "var:S1" }
+            ]
+          },
+          {
+            "call": "house",
+            "args": [
+              { "@id": "var:C2" },
+              { "@id": "var:N2" },
+              { "@id": "var:P2" },
+              { "@id": "var:D2" },
+              { "@id": "var:S2" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "@type": "Query",
+      "and": [{ "call": "zebra", "args": [{ "@id": "var:_0" }, { "@id": "var:_1" }] }],
+      "then": { "call": "zebra", "args": [{ "@id": "var:_0" }, { "@id": "var:_1" }] }
+    }
+  ]
+}

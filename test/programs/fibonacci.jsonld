@@ -1,0 +1,198 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Program",
+  "comment": [
+    "Fibonacci numbers: start with 0 and 1, and make each next number the sum of the previous two. The program answers queries for F(0), F(1), F(10) = 55, F(100), F(1000) and F(10000), a number of 2090 digits, and shows the ratio F(N+1) / F(N) approaching the golden ratio 1.618033988749895.",
+    "Rather than adding up all the numbers before it, fast doubling computes F(N) and F(N+1) together from F(K) and F(K+1) with K = N // 2, so the recursion is only about log2(N) calls deep: F(2K) = F(K)*(2*F(K+1)-F(K)); F(2K+1) = F(K)^2+F(K+1)^2. Integers are exact however large they get; div gives a float."
+  ],
+  "statements": [
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "ge", "args": [{ "@id": "var:N" }, 0] },
+        {
+          "call": "fib_pair",
+          "args": [{ "@id": "var:N" }, { "@id": "var:F" }, { "@id": "var:_0" }]
+        }
+      ],
+      "then": { "call": "fib", "args": [{ "@id": "var:N" }, { "@id": "var:F" }] }
+    },
+    {
+      "@type": "Fact",
+      "comment": "fib_pair(N, F(N), F(N+1))",
+      "then": { "call": "fib_pair", "args": [0, 0, 1] }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "F(2K) F(2K+1)",
+      "and": [
+        { "call": "gt", "args": [{ "@id": "var:N" }, 0] },
+        {
+          "call": "is",
+          "args": [{ "@id": "var:Half" }, { "call": "floordiv", "args": [{ "@id": "var:N" }, 2] }]
+        },
+        {
+          "call": "fib_pair",
+          "args": [{ "@id": "var:Half" }, { "@id": "var:X" }, { "@id": "var:Y" }]
+        },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:C" },
+            {
+              "call": "mul",
+              "args": [
+                { "@id": "var:X" },
+                {
+                  "call": "sub",
+                  "args": [{ "call": "mul", "args": [2, { "@id": "var:Y" }] }, { "@id": "var:X" }]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:D" },
+            {
+              "call": "add",
+              "args": [
+                { "call": "mul", "args": [{ "@id": "var:X" }, { "@id": "var:X" }] },
+                { "call": "mul", "args": [{ "@id": "var:Y" }, { "@id": "var:Y" }] }
+              ]
+            }
+          ]
+        },
+        {
+          "call": "parity_pair",
+          "args": [
+            { "@id": "var:N" },
+            { "@id": "var:C" },
+            { "@id": "var:D" },
+            { "@id": "var:A" },
+            { "@id": "var:B" }
+          ]
+        }
+      ],
+      "then": {
+        "call": "fib_pair",
+        "args": [{ "@id": "var:N" }, { "@id": "var:A" }, { "@id": "var:B" }]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "For even N the pair is (F(2K), F(2K+1)); for odd N it moves one step on, to (F(2K+1), F(2K) + F(2K+1)).",
+      "and": [
+        { "call": "eq", "args": [0, { "call": "mod", "args": [{ "@id": "var:N" }, 2] }] },
+        { "call": "unify", "args": [{ "@id": "var:A" }, { "@id": "var:C" }] },
+        { "call": "unify", "args": [{ "@id": "var:B" }, { "@id": "var:D" }] }
+      ],
+      "then": {
+        "call": "parity_pair",
+        "args": [
+          { "@id": "var:N" },
+          { "@id": "var:C" },
+          { "@id": "var:D" },
+          { "@id": "var:A" },
+          { "@id": "var:B" }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "eq", "args": [1, { "call": "mod", "args": [{ "@id": "var:N" }, 2] }] },
+        { "call": "unify", "args": [{ "@id": "var:A" }, { "@id": "var:D" }] },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:B" },
+            { "call": "add", "args": [{ "@id": "var:C" }, { "@id": "var:D" }] }
+          ]
+        }
+      ],
+      "then": {
+        "call": "parity_pair",
+        "args": [
+          { "@id": "var:N" },
+          { "@id": "var:C" },
+          { "@id": "var:D" },
+          { "@id": "var:A" },
+          { "@id": "var:B" }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "The ratio of successive Fibonacci numbers converges on the golden ratio.",
+      "and": [
+        { "call": "fib", "args": [{ "@id": "var:N" }, { "@id": "var:A" }] },
+        { "call": "gt", "args": [{ "@id": "var:A" }, 0] },
+        {
+          "call": "is",
+          "args": [{ "@id": "var:Next" }, { "call": "add", "args": [{ "@id": "var:N" }, 1] }]
+        },
+        { "call": "fib", "args": [{ "@id": "var:Next" }, { "@id": "var:B" }] },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:Ratio" },
+            { "call": "div", "args": [{ "@id": "var:B" }, { "@id": "var:A" }] }
+          ]
+        }
+      ],
+      "then": { "call": "golden_ratio", "args": [{ "@id": "var:N" }, { "@id": "var:Ratio" }] }
+    },
+    {
+      "@type": "Query",
+      "and": [{ "call": "fib", "args": [0, { "@id": "var:F" }] }],
+      "then": { "call": "fib", "args": [0, { "@id": "var:F" }] }
+    },
+    {
+      "@type": "Query",
+      "and": [{ "call": "fib", "args": [1, { "@id": "var:F" }] }],
+      "then": { "call": "fib", "args": [1, { "@id": "var:F" }] }
+    },
+    {
+      "@type": "Query",
+      "and": [{ "call": "fib", "args": [10, { "@id": "var:F" }] }],
+      "then": { "call": "fib", "args": [10, { "@id": "var:F" }] }
+    },
+    {
+      "@type": "Query",
+      "and": [{ "call": "fib", "args": [100, { "@id": "var:F" }] }],
+      "then": { "call": "fib", "args": [100, { "@id": "var:F" }] }
+    },
+    {
+      "@type": "Query",
+      "and": [{ "call": "fib", "args": [1000, { "@id": "var:F" }] }],
+      "then": { "call": "fib", "args": [1000, { "@id": "var:F" }] }
+    },
+    {
+      "@type": "Query",
+      "and": [{ "call": "fib", "args": [10000, { "@id": "var:F" }] }],
+      "then": { "call": "fib", "args": [10000, { "@id": "var:F" }] }
+    },
+    {
+      "@type": "Query",
+      "and": [{ "call": "golden_ratio", "args": [1, { "@id": "var:Ratio" }] }],
+      "then": { "call": "golden_ratio", "args": [1, { "@id": "var:Ratio" }] }
+    },
+    {
+      "@type": "Query",
+      "and": [{ "call": "golden_ratio", "args": [10, { "@id": "var:Ratio" }] }],
+      "then": { "call": "golden_ratio", "args": [10, { "@id": "var:Ratio" }] }
+    },
+    {
+      "@type": "Query",
+      "and": [{ "call": "golden_ratio", "args": [100, { "@id": "var:Ratio" }] }],
+      "then": { "call": "golden_ratio", "args": [100, { "@id": "var:Ratio" }] }
+    },
+    {
+      "@type": "Query",
+      "and": [{ "call": "golden_ratio", "args": [1000, { "@id": "var:Ratio" }] }],
+      "then": { "call": "golden_ratio", "args": [1000, { "@id": "var:Ratio" }] }
+    }
+  ]
+}

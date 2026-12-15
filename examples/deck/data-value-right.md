@@ -2,7 +2,7 @@
 
 *How such a right fits existing EU law, and how it could become a right of its own.*
 
-[data-value-right.js](https://github.com/eyereasoner/eyemind/blob/main/examples/data-value-right.js) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/data-value-right.js) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/data-value-right.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/data-value-right.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=data-value-right)
+[data-value-right.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/data-value-right.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/data-value-right.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/data-value-right.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/data-value-right.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=data-value-right)
 
 ---
 
@@ -60,107 +60,188 @@ components.
 | `individual_enforcement` | enforcing the right oneself, before a court |
 | `value_share` | receiving a share of the value one's data creates |
 
-Nine existing provisions are recorded with the component each anchors, how
-far (`'full'` or `'partial'`), and why. Four of them:
+A program is a JSON-LD document: a list of `statements`, each with a
+`@type` that says what kind of statement it is. Seven `Fact` statements name
+the components, each with its meaning. Nine more record an existing provision
+with the component it anchors, how far (`"full"` or `"partial"`), and why.
+Two of them:
 
-```js
-['GDPR art. 13-15', 'value_transparency', 'partial',
-  'information on purposes and recipients, not on the value created'],
-['AI Act art. 53(1)(d)', 'value_transparency', 'partial',
-  'a public summary of the content used to train general-purpose AI models, not per data subject'],
-['Directive 2019/770 art. 3(1)', 'value_recognition', 'full',
-  'personal data recognized as what a consumer may provide in exchange for digital content'],
-['GDPR art. 79 and 82', 'individual_enforcement', 'full',
-  'a judicial remedy and compensation for the data subject'],
+```json
+{
+  "@type": "Fact",
+  "then": {
+    "call": "anchor",
+    "args": [
+      "GDPR art. 13-15",
+      "value_transparency",
+      "partial",
+      "information on purposes and recipients, not on the value created"
+    ]
+  }
+},
+…
+{
+  "@type": "Fact",
+  "then": {
+    "call": "anchor",
+    "args": [
+      "Directive 2019/770 art. 3(1)",
+      "value_recognition",
+      "full",
+      "personal data recognized as what a consumer may provide in exchange for digital content"
+    ]
+  }
+},
 ```
 
-Five options for developing the right are listed with the components each
-delivers and how it frames the right: extending portability (a *right*), a
-data dividend (a *levy*), data ownership (*property*), and an autonomous,
-*inalienable right* that delivers all seven. The fifth, interpreting existing
-law, is given no components: a rule derives them from the analysis, because
-interpretation can only strengthen what the law already anchors.
+A `Fact` states its `then` as true. A `call` names a relation and its `args`
+are its arguments; a plain string such as `"GDPR art. 13-15"` is a name.
 
-These tables are plain JavaScript; a short loop turns every row into a fact
-such as `fact(anchor('GDPR art. 20', 'value_mobility', 'partial', '…'))`.
-Two more facts say which framings give the data subject a claim of their own
-(`right`, `inalienable_right`, `property`) and which treat data as a
-commodity (`property`).
+Five options for developing the right are stated as `option` facts, each with
+how it frames the right, and `delivers` facts for the components it delivers:
+extending portability (a *right*), a data dividend (a *levy*), data ownership
+(*property*), and an autonomous, *inalienable right* that delivers all seven.
+The fifth, interpreting existing law, has no `delivers` facts: a rule derives
+them from the analysis, because interpretation can only strengthen what the
+law already anchors. Four more facts say which framings give the data subject
+a claim of their own (`right`, `inalienable_right`, `property`) and which
+treat data as a commodity (`property`).
 
 ### The legal analysis, as rules
 
-```js
-implies(anchor(P, C, D, W), anchored(C))
-implies(anchor(P, C, 'full', W), fully_anchored(C))
-implies([component(C, Description), not(anchored(C))], gap(C))
-
-implies(fully_anchored(C), fit(C, 'in existing law'))
-implies([anchored(C), not(fully_anchored(C))], fit(C, 'by interpretation'))
-implies(gap(C), fit(C, 'needs an autonomous right'))
-
-implies(
-  [component(C, Meaning), fit(C, How), findall_sorted(P, anchor(P, C, D, W), Provisions)],
-  analysis(C, Meaning, How, Provisions),
-)
+```json
+{
+  "@type": "Rule",
+  "comment": "----- Legal analysis: how a right would fit existing law ----------------",
+  "and": [
+    {
+      "call": "anchor",
+      "args": [{ "@id": "var:P" }, { "@id": "var:C" }, { "@id": "var:D" }, { "@id": "var:W" }]
+    }
+  ],
+  "then": { "call": "anchored", "args": [{ "@id": "var:C" }] }
+},
+{
+  "@type": "Rule",
+  "and": [
+    {
+      "call": "anchor",
+      "args": [{ "@id": "var:P" }, { "@id": "var:C" }, "full", { "@id": "var:W" }]
+    }
+  ],
+  "then": { "call": "fully_anchored", "args": [{ "@id": "var:C" }] }
+},
+{
+  "@type": "Rule",
+  "and": [
+    { "call": "component", "args": [{ "@id": "var:C" }, { "@id": "var:Description" }] },
+    { "call": "not", "args": [{ "call": "anchored", "args": [{ "@id": "var:C" }] }] }
+  ],
+  "then": { "call": "gap", "args": [{ "@id": "var:C" }] }
+},
+…
+{
+  "@type": "Rule",
+  "comment": "Each component, what it means, how it fits, and the provisions it rests on.",
+  "and": [
+    { "call": "component", "args": [{ "@id": "var:C" }, { "@id": "var:Meaning" }] },
+    { "call": "fit", "args": [{ "@id": "var:C" }, { "@id": "var:How" }] },
+    {
+      "call": "findall_sorted",
+      "args": [
+        { "@id": "var:P" },
+        {
+          "call": "anchor",
+          "args": [
+            { "@id": "var:P" },
+            { "@id": "var:C" },
+            { "@id": "var:D" },
+            { "@id": "var:W" }
+          ]
+        },
+        { "@id": "var:Provisions" }
+      ]
+    }
+  ],
+  "then": {
+    "call": "analysis",
+    "args": [
+      { "@id": "var:C" },
+      { "@id": "var:Meaning" },
+      { "@id": "var:How" },
+      { "@id": "var:Provisions" }
+    ]
+  }
+},
 ```
 
-`implies(conditions, conclusion)` is a rule: when the conditions hold, the
-conclusion holds. Capitalized letters are variables, placeholders each use of
-a rule fills in: `C` a component, `P` a provision, `D` a degree, `W` a
-reason. In words: a component with any anchoring provision is *anchored*;
-with a `'full'` one, *fully anchored*. A component with no anchor at all is a
-**gap**. Fully anchored means it is already *in existing law*; anchored only
-in part, it can be developed *by interpretation*; a gap *needs an autonomous
-right*.
+A `Rule` is a forward rule: when all the goals its `and` lists hold, its
+`then` holds. `{ "@id": "var:C" }` is a variable, a placeholder each use of
+the rule fills in, the same value wherever the rule repeats it: `C` a
+component, `P` a provision, `D` a degree, `W` a reason. In words: a component
+with any anchoring provision is *anchored*; with a `"full"` one, *fully
+anchored*. A component with no anchor at all is a **gap**. Three rules left
+out above give each component its `fit`: fully anchored means it is already
+*in existing law*; anchored only in part, it can be developed *by
+interpretation*; a gap *needs an autonomous right*.
 
 Two features do the work:
 
-- `not(...)` holds when eyemind cannot find what is inside it: "no provision
+- A `not` call holds when eyemind cannot find its argument: "no provision
   anchors this component". eyemind only asks such a question after it has
   derived everything that could answer it.
-- `findall_sorted(P, anchor(P, C, D, W), Provisions)` **collects** into the
-  list `Provisions` every provision `P` that anchors component `C`, sorted
-  in the standard order of terms. Names are compared character by character
-  by code point, so `'GDPR art. 21'` comes before `'GDPR art. 7(3)'`.
+- A `findall_sorted` call **collects** into the list `Provisions` every
+  provision `P` that anchors component `C`, sorted in the standard order of
+  terms. Names are compared character by character by code point, so
+  `'GDPR art. 21'` comes before `'GDPR art. 7(3)'`.
 
 ### The policy evaluation, as rules
 
-```js
-implies(anchored(C), delivers('interpret_existing_law', C))
-
-implies([component(C, Meaning), not(fully_anchored(C))], needs_development(C))
-implies([option(O, F), needs_development(C), not(delivers(O, C))], objection(O, unaddressed(C)))
-implies([option(O, F), commodifies(F)], objection(O, 'treats personal data as a commodity'))
-implies(
-  [option(O, F), not(own_claim(F))],
-  objection(O, 'gives the data subject no claim of their own'),
-)
-
-implies(objection(O, Why), objectionable(O))
-implies([option(O, F), not(objectionable(O))], recommended(O))
-implies(
-  [
-    option(O, F),
-    findall_sorted(C, delivers(O, C), Delivered),
-    findall_sorted(Why, objection(O, Why), Objections),
+```json
+{
+  "@type": "Rule",
+  "and": [
+    { "call": "option", "args": [{ "@id": "var:O" }, { "@id": "var:F" }] },
+    { "call": "needs_development", "args": [{ "@id": "var:C" }] },
+    {
+      "call": "not",
+      "args": [{ "call": "delivers", "args": [{ "@id": "var:O" }, { "@id": "var:C" }] }]
+    }
   ],
-  evaluation(O, Delivered, Objections),
-)
+  "then": {
+    "call": "objection",
+    "args": [{ "@id": "var:O" }, { "call": "unaddressed", "args": [{ "@id": "var:C" }] }]
+  }
+},
+…
+{
+  "@type": "Rule",
+  "and": [
+    { "call": "option", "args": [{ "@id": "var:O" }, { "@id": "var:F" }] },
+    { "call": "not", "args": [{ "call": "objectionable", "args": [{ "@id": "var:O" }] }] }
+  ],
+  "then": { "call": "recommended", "args": [{ "@id": "var:O" }] }
+},
 ```
 
 A component *needs development* unless the law anchors it fully. An option
 `O` with framing `F` meets an **objection** for each such component it leaves
-undelivered, when its framing treats data as a commodity, or when its framing
-gives the data subject no claim of their own. An option with no objection at
-all is **recommended**. Each evaluation collects what an option delivers and
-the objections it meets, each list sorted.
+undelivered, as the rule above says; two more rules add an objection when its
+framing treats data as a commodity, or gives the data subject no claim of its
+own. An option with an objection is *objectionable*, and an option with no
+objection at all is **recommended**. An `evaluation` rule collects, with two
+`findall_sorted` calls, what an option delivers and the objections it meets,
+each list sorted. Three `Query` statements ask for the analyses, the
+evaluations and the recommendations.
 
 ---
 
 ## What eyemind concludes
 
+eyemind writes its conclusions as JSON-LD: one `ls:Answer` for each answer,
+whose `ls:term` is the answer written as a term:
+
 ```js
-// Answers: each instance of a query() that holds.
 analysis('value_transparency', 'knowing that and how one\'s data creates value, including in AI training', 'by interpretation', ['AI Act art. 53(1)(d)', 'GDPR art. 13-15'])
 analysis('use_control', 'deciding on the uses through which one\'s data creates value', 'by interpretation', ['GDPR art. 21', 'GDPR art. 7(3)'])
 analysis('value_mobility', 'taking one\'s data elsewhere, to have value created there', 'by interpretation', ['DMA art. 6(9)', 'GDPR art. 20'])
@@ -290,8 +371,8 @@ It has three parts:
 - **The claims**: the 13 conclusions the proof is about.
 - **The steps**: one per fact the forward rules derived, as the listings
   show it. A step reads `step(what, by which rule, with which values, using
-  what)`; `clause(N)` is program clause N, numbered in program order (the
-  loops' facts come first, then the rules; the queries count too). The
+  what)`; `clause(N)` is program clause N, numbered in the order of the program's
+  statements (the facts come first, then the rules; the queries count too). The
   provision and component facts get no step: the checker reads them from
   the program.
 - **The certificate**: the listings and call tables explained in the
@@ -389,19 +470,20 @@ claims are every answer of the three queries.
 ## Try it
 
 ```sh
-eyemind examples/data-value-right.js            # the analysis and the evaluation
-eyemind --proof examples/data-value-right.js    # with the proof
-eyemind --unused examples/data-value-right.js   # nothing is decoration
+eyemind examples/data-value-right.jsonld            # the analysis and the evaluation
+eyemind --proof examples/data-value-right.jsonld    # with the proof
+eyemind --unused examples/data-value-right.jsonld   # nothing is decoration
 ```
 
 Or open it in the [playground](https://eyereasoner.github.io/eyemind/playground/#example=data-value-right).
 
-Add a provision that anchors `value_share`, even only in part, to the
-`ANCHORS` table and run again: the value share now fits "by interpretation",
+Add an `anchor` fact for a provision that anchors `"value_share"`, even
+only in part, and run again: the value share now fits "by interpretation",
 interpreting existing law delivers all seven components and meets no
 objection, and it is recommended next to the autonomous right.
 
-Change `data_ownership`'s framing from `'property'` to `'inalienable_right'`:
+Change the `args` of `data_ownership`'s `option` fact to
+`["data_ownership", "inalienable_right"]`:
 the objection "treats personal data as a commodity" disappears, but data
 ownership still leaves transparency and collective exercise unaddressed, so
 the autonomous right remains the only recommendation.

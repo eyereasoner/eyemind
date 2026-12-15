@@ -1,0 +1,303 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Program",
+  "comment": [
+    "A Turing machine interpreter, and a machine that adds one to a binary number. A Turing machine reads and writes one cell of a tape at a time, following a table of transitions: in this state, reading this symbol, write that symbol, move left (l), right (r) or stay (s), and enter that state. The interpreter rules work for any table; the table given here adds one, so 101001 becomes 101010, 101111 becomes 110000, 111111 becomes 1000000, and an empty tape becomes 1. Each result ends with the blank cell the machine moved onto, which is not a digit. The tape is held as the cells to the left (reversed), the cell under the head, and the cells to the right; # is a blank cell. The whole run is a chain of backward rules over lists.",
+    "See https://en.wikipedia.org/wiki/Universal_Turing_machine"
+  ],
+  "statements": [
+    {
+      "@type": "BackwardRule",
+      "comment": "compute(InTape, OutTape): run from the start state with the head on the first cell; an empty tape starts on a blank.",
+      "and": [
+        { "call": "start", "args": [{ "@id": "var:_0" }, { "@id": "var:I" }] },
+        { "call": "find", "args": [{ "@id": "var:I" }, "[]", "#", "[]", { "@id": "var:OutTape" }] }
+      ],
+      "then": { "call": "compute", "args": ["[]", { "@id": "var:OutTape" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "start", "args": [{ "@id": "var:_0" }, { "@id": "var:I" }] },
+        {
+          "call": "find",
+          "args": [
+            { "@id": "var:I" },
+            "[]",
+            { "@id": "var:Head" },
+            { "@id": "var:Tail" },
+            { "@id": "var:OutTape" }
+          ]
+        }
+      ],
+      "then": {
+        "call": "compute",
+        "args": [
+          { "list": [{ "@id": "var:Head" }], "tail": { "@id": "var:Tail" } },
+          { "@id": "var:OutTape" }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "One step: look up the transition, write and move, then continue.",
+      "and": [
+        {
+          "call": "t",
+          "args": [
+            {
+              "list": [
+                { "@id": "var:State" },
+                { "@id": "var:Cell" },
+                { "@id": "var:Write" },
+                { "@id": "var:Move" }
+              ]
+            },
+            { "@id": "var:Next" }
+          ]
+        },
+        {
+          "call": "move",
+          "args": [
+            { "@id": "var:Move" },
+            { "@id": "var:Left" },
+            { "@id": "var:Write" },
+            { "@id": "var:Right" },
+            { "@id": "var:A" },
+            { "@id": "var:B" },
+            { "@id": "var:C" }
+          ]
+        },
+        {
+          "call": "continue",
+          "args": [
+            { "@id": "var:Next" },
+            { "@id": "var:A" },
+            { "@id": "var:B" },
+            { "@id": "var:C" },
+            { "@id": "var:OutTape" }
+          ]
+        }
+      ],
+      "then": {
+        "call": "find",
+        "args": [
+          { "@id": "var:State" },
+          { "@id": "var:Left" },
+          { "@id": "var:Cell" },
+          { "@id": "var:Right" },
+          { "@id": "var:OutTape" }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "In state halt, put the tape back together; in any other state, take another step.",
+      "and": [
+        { "call": "reverse", "args": [{ "@id": "var:Left" }, { "@id": "var:R" }] },
+        {
+          "call": "append",
+          "args": [
+            { "@id": "var:R" },
+            { "list": [{ "@id": "var:Cell" }], "tail": { "@id": "var:Right" } },
+            { "@id": "var:OutTape" }
+          ]
+        }
+      ],
+      "then": {
+        "call": "continue",
+        "args": [
+          "halt",
+          { "@id": "var:Left" },
+          { "@id": "var:Cell" },
+          { "@id": "var:Right" },
+          { "@id": "var:OutTape" }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "not_unify", "args": [{ "@id": "var:State" }, "halt"] },
+        {
+          "call": "find",
+          "args": [
+            { "@id": "var:State" },
+            { "@id": "var:Left" },
+            { "@id": "var:Cell" },
+            { "@id": "var:Right" },
+            { "@id": "var:OutTape" }
+          ]
+        }
+      ],
+      "then": {
+        "call": "continue",
+        "args": [
+          { "@id": "var:State" },
+          { "@id": "var:Left" },
+          { "@id": "var:Cell" },
+          { "@id": "var:Right" },
+          { "@id": "var:OutTape" }
+        ]
+      }
+    },
+    {
+      "@type": "Fact",
+      "comment": "move(Direction, Left, Written, Right, NewLeft, NewCell, NewRight); moving off either end of the tape reaches a fresh blank cell.",
+      "then": {
+        "call": "move",
+        "args": [
+          "l",
+          "[]",
+          { "@id": "var:Cell" },
+          { "@id": "var:Right" },
+          "[]",
+          "#",
+          { "list": [{ "@id": "var:Cell" }], "tail": { "@id": "var:Right" } }
+        ]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "move",
+        "args": [
+          "l",
+          { "list": [{ "@id": "var:Head" }], "tail": { "@id": "var:Tail" } },
+          { "@id": "var:Cell" },
+          { "@id": "var:Right" },
+          { "@id": "var:Tail" },
+          { "@id": "var:Head" },
+          { "list": [{ "@id": "var:Cell" }], "tail": { "@id": "var:Right" } }
+        ]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "move",
+        "args": [
+          "s",
+          { "@id": "var:Left" },
+          { "@id": "var:Cell" },
+          { "@id": "var:Right" },
+          { "@id": "var:Left" },
+          { "@id": "var:Cell" },
+          { "@id": "var:Right" }
+        ]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "move",
+        "args": [
+          "r",
+          { "@id": "var:Left" },
+          { "@id": "var:Cell" },
+          "[]",
+          { "list": [{ "@id": "var:Cell" }], "tail": { "@id": "var:Left" } },
+          "#",
+          "[]"
+        ]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "move",
+        "args": [
+          "r",
+          { "@id": "var:Left" },
+          { "@id": "var:Cell" },
+          { "list": [{ "@id": "var:Head" }], "tail": { "@id": "var:Tail" } },
+          { "list": [{ "@id": "var:Cell" }], "tail": { "@id": "var:Left" } },
+          { "@id": "var:Head" },
+          { "@id": "var:Tail" }
+        ]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": { "call": "append", "args": ["[]", { "@id": "var:Ys" }, { "@id": "var:Ys" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        {
+          "call": "append",
+          "args": [{ "@id": "var:Xs" }, { "@id": "var:Ys" }, { "@id": "var:Zs" }]
+        }
+      ],
+      "then": {
+        "call": "append",
+        "args": [
+          { "list": [{ "@id": "var:X" }], "tail": { "@id": "var:Xs" } },
+          { "@id": "var:Ys" },
+          { "list": [{ "@id": "var:X" }], "tail": { "@id": "var:Zs" } }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [{ "call": "reverse", "args": [{ "@id": "var:Xs" }, "[]", { "@id": "var:Ys" }] }],
+      "then": { "call": "reverse", "args": [{ "@id": "var:Xs" }, { "@id": "var:Ys" }] }
+    },
+    {
+      "@type": "Fact",
+      "then": { "call": "reverse", "args": ["[]", { "@id": "var:Ys" }, { "@id": "var:Ys" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        {
+          "call": "reverse",
+          "args": [
+            { "@id": "var:Xs" },
+            { "list": [{ "@id": "var:X" }], "tail": { "@id": "var:Acc" } },
+            { "@id": "var:Ys" }
+          ]
+        }
+      ],
+      "then": {
+        "call": "reverse",
+        "args": [
+          { "list": [{ "@id": "var:X" }], "tail": { "@id": "var:Xs" } },
+          { "@id": "var:Acc" },
+          { "@id": "var:Ys" }
+        ]
+      }
+    },
+    {
+      "@type": "Fact",
+      "comment": "The machine: scan right to the end, then carry leftwards. t([State, Read, Write, Move], NextState). State 0 scans right over the digits; state 1 adds one: a 1 becomes 0 and the carry moves left, a 0 or a blank becomes 1 and the machine halts.",
+      "then": { "call": "start", "args": ["add1", 0] }
+    },
+    { "@type": "Fact", "then": { "call": "t", "args": [{ "list": [0, 0, 0, "r"] }, 0] } },
+    { "@type": "Fact", "then": { "call": "t", "args": [{ "list": [0, 1, 1, "r"] }, 0] } },
+    { "@type": "Fact", "then": { "call": "t", "args": [{ "list": [0, "#", "#", "l"] }, 1] } },
+    { "@type": "Fact", "then": { "call": "t", "args": [{ "list": [1, 0, 1, "s"] }, "halt"] } },
+    { "@type": "Fact", "then": { "call": "t", "args": [{ "list": [1, 1, 0, "l"] }, 1] } },
+    { "@type": "Fact", "then": { "call": "t", "args": [{ "list": [1, "#", 1, "s"] }, "halt"] } },
+    {
+      "@type": "Query",
+      "and": [{ "call": "compute", "args": [{ "list": [1, 0, 1, 0, 0, 1] }, { "@id": "var:_0" }] }],
+      "then": { "call": "compute", "args": [{ "list": [1, 0, 1, 0, 0, 1] }, { "@id": "var:_0" }] }
+    },
+    {
+      "@type": "Query",
+      "and": [{ "call": "compute", "args": [{ "list": [1, 0, 1, 1, 1, 1] }, { "@id": "var:_0" }] }],
+      "then": { "call": "compute", "args": [{ "list": [1, 0, 1, 1, 1, 1] }, { "@id": "var:_0" }] }
+    },
+    {
+      "@type": "Query",
+      "and": [{ "call": "compute", "args": [{ "list": [1, 1, 1, 1, 1, 1] }, { "@id": "var:_0" }] }],
+      "then": { "call": "compute", "args": [{ "list": [1, 1, 1, 1, 1, 1] }, { "@id": "var:_0" }] }
+    },
+    {
+      "@type": "Query",
+      "and": [{ "call": "compute", "args": ["[]", { "@id": "var:_0" }] }],
+      "then": { "call": "compute", "args": ["[]", { "@id": "var:_0" }] }
+    }
+  ]
+}

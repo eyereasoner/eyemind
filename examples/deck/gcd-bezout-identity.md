@@ -2,7 +2,7 @@
 
 *An integer answer comes with an identity you can substitute into.*
 
-[program](https://github.com/eyereasoner/eyemind/blob/main/examples/gcd-bezout-identity.js) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/gcd-bezout-identity.js) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/gcd-bezout-identity.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/gcd-bezout-identity.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=gcd-bezout-identity)
+[program](https://github.com/eyereasoner/eyemind/blob/main/examples/gcd-bezout-identity.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/gcd-bezout-identity.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/gcd-bezout-identity.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/gcd-bezout-identity.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=gcd-bezout-identity)
 
 ---
 
@@ -38,71 +38,177 @@ equations.
 
 ## What we tell eyemind
 
-```js
-fact(pair('common_factor', 48, 18), pair('coprime', 101, 462))
-fact(pair('zero_left', 0, 5), pair('zero_right', 5, 0))
-fact(pair('larger', 270, 192), pair('negative', -27, 36), pair('large', 123456, 7890))
-// sign(N, S): S is 1, 0 or -1 as N is positive, zero or negative.
-implied_by(sign(N, 1), gt(N, 0))
-fact(sign(0, 0))
-implied_by(sign(N, -1), lt(N, 0))
+The program is a JSON-LD document: a list of `statements`, each with a
+`@type` that says what kind of statement it is. It starts with the seven
+pairs and the sign of a number:
 
-// euclid divides repeatedly, keeping each remainder written as a combination
-// of the two inputs; when the remainder reaches 0, the one before it is the
-// gcd, and its coefficients S and T are the answer.
-fact(euclid(R0, 0, S0, _, T0, _, R0, S0, T0))
-implied_by(euclid(R0, R1, S0, S1, T0, T1, G, S, T), [
-  gt(R1, 0), is(Q, floordiv(R0, R1)), is(R2, sub(R0, mul(Q, R1))),
-  is(S2, sub(S0, mul(Q, S1))), is(T2, sub(T0, mul(Q, T1))),
-  euclid(R1, R2, S1, S2, T1, T2, G, S, T),
-])
-// Run the algorithm on the absolute values, then restore the signs.
-implied_by(bezout(A, B, G, S, T), [
-  is(R0, abs(A)), is(R1, abs(B)), is(Total, add(R0, R1)), gt(Total, 0),
-  euclid(R0, R1, 1, 0, 0, 1, G, U, V), sign(A, AS), sign(B, BS),
-  is(S, mul(AS, U)), is(T, mul(BS, V)),
-])
-implies([pair(Name, A, B), bezout(A, B, G, S, T)], certificate(Name, G, S, T))
-// An independent check: the identity, and gcd computed by the built-in.
-implies([pair(Name, A, B), certificate(Name, G, S, T), is(G, add(mul(A, S), mul(B, T))), is(G, gcd(A, B))],
-  identity_holds(Name))
-query(certificate(Name, G, S, T))
-query(identity_holds(Name))
+```json
+{ "@type": "Fact", "then": { "call": "pair", "args": ["common_factor", 48, 18] } },
+{ "@type": "Fact", "then": { "call": "pair", "args": ["coprime", 101, 462] } },
+{ "@type": "Fact", "then": { "call": "pair", "args": ["zero_left", 0, 5] } },
+{ "@type": "Fact", "then": { "call": "pair", "args": ["zero_right", 5, 0] } },
+{ "@type": "Fact", "then": { "call": "pair", "args": ["larger", 270, 192] } },
+{ "@type": "Fact", "then": { "call": "pair", "args": ["negative", -27, 36] } },
+{ "@type": "Fact", "then": { "call": "pair", "args": ["large", 123456, 7890] } },
+{
+  "@type": "BackwardRule",
+  "comment": "sign(N, S): S is 1, 0 or -1 as N is positive, zero or negative.",
+  "and": [{ "call": "gt", "args": [{ "@id": "var:N" }, 0] }],
+  "then": { "call": "sign", "args": [{ "@id": "var:N" }, 1] }
+},
+{ "@type": "Fact", "then": { "call": "sign", "args": [0, 0] } },
+{
+  "@type": "BackwardRule",
+  "and": [{ "call": "lt", "args": [{ "@id": "var:N" }, 0] }],
+  "then": { "call": "sign", "args": [{ "@id": "var:N" }, -1] }
+},
+{
+  "@type": "Fact",
+  "comment": "euclid divides repeatedly, keeping each remainder written as a combination of the two inputs; when the remainder reaches 0, the one before it is the gcd, and its coefficients S and T are the answer.",
+  "then": {
+    "call": "euclid",
+    "args": [
+      { "@id": "var:R0" },
+      0,
+      { "@id": "var:S0" },
+      { "@id": "var:_0" },
+      { "@id": "var:T0" },
+      { "@id": "var:_1" },
+      { "@id": "var:R0" },
+      { "@id": "var:S0" },
+      { "@id": "var:T0" }
+    ]
+  }
+},
+…
 ```
 
-- `fact(...)` states things true outright: the seven named pairs (clauses
-  1 to 7), including shared factors, coprime numbers (gcd 1), a negative
-  input and zero on either side. Both inputs cannot be zero in this example.
-- `implied_by(conclusion, conditions)` is a **backward rule**: the
-  conclusion holds whenever all the conditions hold. `implies(premise,
-  conclusion)` is a **forward rule**: whenever the premise holds, eyemind
-  adds the conclusion.
-- Capitalized names are **variables**: they stand for whatever value makes
-  the clause fit. `_` is a variable we do not care about.
-- `is(X, Expression)` calculates the expression and makes X its value;
-  `add`, `sub`, `mul`, `floordiv` (division rounded down), `abs` (value
-  without its sign) and `gcd` are arithmetic, and `gt`, `lt` compare
-  (greater than, less than). These are **built-in operations**: eyemind
-  calculates them itself, exactly, on whole numbers of any size.
-- `sign` (clauses 8 to 10) gives 1, 0 or −1 for a positive, zero or
+- A `Fact` states its `then` as true outright: the seven named pairs
+  (statements 1 to 7), including shared factors, coprime numbers (gcd 1), a
+  negative input and zero on either side. Both inputs cannot be zero in
+  this example. A `call` names a relation and its `args` are its arguments;
+  a plain string such as `"coprime"` is a name, a JSON number a whole number.
+- A `BackwardRule` holds its `then` whenever all the goals of its `and`
+  hold, and is used on demand. A `Rule` is a **forward rule**: whenever the
+  goals of its `and` hold, eyemind adds its `then`.
+- `{ "@id": "var:N" }` is a **variable**: it stands for whatever value makes
+  the statement fit. `var:_0` and `var:_1` are variables we do not care
+  about.
+- An `is` call calculates the expression in its second argument and makes
+  its first argument that value; `add`, `sub`, `mul`, `floordiv` (division
+  rounded down), `abs` (value without its sign) and `gcd` are arithmetic,
+  and `gt`, `lt` compare (greater than, less than). These are **built-in
+  operations**: eyemind calculates them itself, exactly, on whole numbers of
+  any size.
+- `sign` (statements 8 to 10) gives 1, 0 or −1 for a positive, zero or
   negative number.
-- `euclid` (clauses 11 and 12) is the *extended Euclidean algorithm*. It
+- `euclid` (statements 11 and 12) is the *extended Euclidean algorithm*. It
   repeatedly divides: the quotient Q and remainder R2 of R0 divided by R1.
   Alongside each remainder it carries the coefficients that write it as a
-  combination of the two inputs. When the remainder reaches 0 (clause 11),
-  the one before it is the gcd, and its coefficients are S and T. Clause 12
+  combination of the two inputs. When the remainder reaches 0 (fact 11),
+  the one before it is the gcd, and its coefficients are S and T. Rule 12
   calls itself on smaller numbers each time, which is called *recursion*.
-- `bezout` (clause 13) runs the algorithm on the absolute values, then
+- `bezout` (rule 13) runs the algorithm on the absolute values, then
   restores the signs. Rule 14 records a `certificate` for each pair.
 - Rule 15 is an independent check: it substitutes the certificate into
   A × S + B × T, and computes the gcd with the built-in `gcd`, separately.
+
+The two forward rules, and the two questions:
+
+```json
+{
+  "@type": "Rule",
+  "and": [
+    { "call": "pair", "args": [{ "@id": "var:Name" }, { "@id": "var:A" }, { "@id": "var:B" }] },
+    {
+      "call": "bezout",
+      "args": [
+        { "@id": "var:A" },
+        { "@id": "var:B" },
+        { "@id": "var:G" },
+        { "@id": "var:S" },
+        { "@id": "var:T" }
+      ]
+    }
+  ],
+  "then": {
+    "call": "certificate",
+    "args": [{ "@id": "var:Name" }, { "@id": "var:G" }, { "@id": "var:S" }, { "@id": "var:T" }]
+  }
+},
+{
+  "@type": "Rule",
+  "comment": "An independent check: the identity, and gcd computed by the built-in.",
+  "and": [
+    { "call": "pair", "args": [{ "@id": "var:Name" }, { "@id": "var:A" }, { "@id": "var:B" }] },
+    {
+      "call": "certificate",
+      "args": [
+        { "@id": "var:Name" },
+        { "@id": "var:G" },
+        { "@id": "var:S" },
+        { "@id": "var:T" }
+      ]
+    },
+    {
+      "call": "is",
+      "args": [
+        { "@id": "var:G" },
+        {
+          "call": "add",
+          "args": [
+            { "call": "mul", "args": [{ "@id": "var:A" }, { "@id": "var:S" }] },
+            { "call": "mul", "args": [{ "@id": "var:B" }, { "@id": "var:T" }] }
+          ]
+        }
+      ]
+    },
+    {
+      "call": "is",
+      "args": [
+        { "@id": "var:G" },
+        { "call": "gcd", "args": [{ "@id": "var:A" }, { "@id": "var:B" }] }
+      ]
+    }
+  ],
+  "then": { "call": "identity_holds", "args": [{ "@id": "var:Name" }] }
+},
+{
+  "@type": "Query",
+  "and": [
+    {
+      "call": "certificate",
+      "args": [
+        { "@id": "var:Name" },
+        { "@id": "var:G" },
+        { "@id": "var:S" },
+        { "@id": "var:T" }
+      ]
+    }
+  ],
+  "then": {
+    "call": "certificate",
+    "args": [{ "@id": "var:Name" }, { "@id": "var:G" }, { "@id": "var:S" }, { "@id": "var:T" }]
+  }
+},
+{
+  "@type": "Query",
+  "and": [{ "call": "identity_holds", "args": [{ "@id": "var:Name" }] }],
+  "then": { "call": "identity_holds", "args": [{ "@id": "var:Name" }] }
+}
+```
+
+Each `Query` asks for every solution of its `and`, and reports it as its
+`then` term.
 
 ---
 
 ## What eyemind concludes
 
+eyemind writes its conclusions as JSON-LD: one `ls:Answer` for each answer,
+whose `ls:term` is the answer written as a term:
+
 ```js
-// Answers: each instance of a query() that holds.
 certificate('common_factor', 6, -1, 3)
 certificate('coprime', 1, 215, -47)
 certificate('zero_left', 5, 0, 1)
@@ -185,7 +291,7 @@ It has three parts:
 - **The claims**: the 14 answers the proof is about.
 - **The steps**: one for each fact the two forward rules derived. A step
   reads `step(what, by which clause, with which values, using what)`.
-  Clauses are numbered in program order: the seven `pair` facts are 1 to 7,
+  Clauses are numbered as the program's statements: the seven `pair` facts are 1 to 7,
   rules 14 and 15 make the certificates and the identity checks.
 - **The certificate**: two **listings**, `derived(Pattern, Facts)`, give
   every `certificate` and `identity_holds` fact the rules derived, and the
@@ -262,14 +368,14 @@ general induction proof of the extended Euclidean algorithm.
 ## Try it
 
 ```sh
-eyemind examples/gcd-bezout-identity.js
-eyemind --goal "bezout(35, 64, G, S, T)" examples/gcd-bezout-identity.js
+eyemind examples/gcd-bezout-identity.jsonld
+eyemind --goal "bezout(35, 64, G, S, T)" examples/gcd-bezout-identity.jsonld
 ```
 
 The second command gives G = 1, S = 11 and T = −6: 35 × 11 − 64 × 6 = 1.
 
-Ask for `bezout(0, 0, G, S, T)`: there is no answer, because the condition
-`gt(Total, 0)` in rule 13 requires at least one nonzero number (every whole
+Ask for `bezout(0, 0, G, S, T)`: there is no answer, because the `gt` goal of
+rule 13, `gt(Total, 0)`, requires at least one nonzero number (every whole
 number divides 0, so there is no greatest common divisor).
 
 ---

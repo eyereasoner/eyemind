@@ -1,0 +1,108 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Program",
+  "comment": "An audit of editors' consent, where each statement is only true within the record it comes from. Two records are kept as quoted graphs, lists of triples held as data rather than asserted as facts: the 'approved' record says Alice is an editor and has consented; the 'incomplete' record says Bob is an editor and says nothing about consent. The program concludes that Alice consented within 'approved' and that Bob needs review within 'incomplete': a fact in one record never fills a gap in another. The review rule uses negation as failure, not(...), scoped to one graph: it asks whether that graph lacks a consent triple, not whether any is known anywhere.",
+  "statements": [
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "context",
+        "args": [
+          "approved",
+          {
+            "call": "graph",
+            "args": [
+              {
+                "list": [
+                  { "call": "triple", "args": ["alice", "role", "editor"] },
+                  { "call": "triple", "args": ["alice", "consent", "yes"] }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "context",
+        "args": [
+          "incomplete",
+          {
+            "call": "graph",
+            "args": [{ "list": [{ "call": "triple", "args": ["bob", "role", "editor"] }] }]
+          }
+        ]
+      }
+    },
+    {
+      "@type": "Fact",
+      "comment": "List membership, and a triple's membership of a graph.",
+      "then": {
+        "call": "member",
+        "args": [{ "@id": "var:X" }, { "list": [{ "@id": "var:X" }], "tail": { "@id": "var:_0" } }]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [{ "call": "member", "args": [{ "@id": "var:X" }, { "@id": "var:Xs" }] }],
+      "then": {
+        "call": "member",
+        "args": [{ "@id": "var:X" }, { "list": [{ "@id": "var:_0" }], "tail": { "@id": "var:Xs" } }]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [{ "call": "member", "args": [{ "@id": "var:Triple" }, { "@id": "var:Triples" }] }],
+      "then": {
+        "call": "includes",
+        "args": [{ "call": "graph", "args": [{ "@id": "var:Triples" }] }, { "@id": "var:Triple" }]
+      }
+    },
+    {
+      "@type": "Rule",
+      "and": [
+        { "call": "context", "args": [{ "@id": "var:Context" }, { "@id": "var:Graph" }] },
+        {
+          "call": "includes",
+          "args": [
+            { "@id": "var:Graph" },
+            { "call": "triple", "args": [{ "@id": "var:Person" }, "consent", "yes"] }
+          ]
+        }
+      ],
+      "then": { "call": "consented", "args": [{ "@id": "var:Context" }, { "@id": "var:Person" }] }
+    },
+    {
+      "@type": "Rule",
+      "comment": "An editor whose own graph records no consent needs review.",
+      "and": [
+        { "call": "context", "args": [{ "@id": "var:Context" }, { "@id": "var:Graph" }] },
+        {
+          "call": "includes",
+          "args": [
+            { "@id": "var:Graph" },
+            { "call": "triple", "args": [{ "@id": "var:Person" }, "role", "editor"] }
+          ]
+        },
+        {
+          "call": "not",
+          "args": [
+            {
+              "call": "includes",
+              "args": [
+                { "@id": "var:Graph" },
+                { "call": "triple", "args": [{ "@id": "var:Person" }, "consent", "yes"] }
+              ]
+            }
+          ]
+        }
+      ],
+      "then": {
+        "call": "needs_review",
+        "args": [{ "@id": "var:Context" }, { "@id": "var:Person" }]
+      }
+    }
+  ]
+}

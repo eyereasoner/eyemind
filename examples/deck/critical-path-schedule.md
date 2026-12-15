@@ -2,7 +2,7 @@
 
 *Follow the longest prerequisite chain, including ties.*
 
-[program](https://github.com/eyereasoner/eyemind/blob/main/examples/critical-path-schedule.js) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/critical-path-schedule.js) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/critical-path-schedule.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/critical-path-schedule.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=critical-path-schedule)
+[program](https://github.com/eyereasoner/eyemind/blob/main/examples/critical-path-schedule.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/critical-path-schedule.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/critical-path-schedule.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/critical-path-schedule.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=critical-path-schedule)
 
 ---
 
@@ -33,77 +33,204 @@ there is a tie for what fixes the finishing date.
 
 ## What we tell eyemind: the tasks
 
-```js
-fact(task('requirements', 2, []))
-fact(task('architecture', 3, ['requirements']))
-fact(task('api_design', 2, ['requirements']))
-fact(task('database', 4, ['architecture']))
-fact(task('backend', 6, ['api_design', 'database']))
-fact(task('frontend', 5, ['api_design']))
-fact(task('auth', 3, ['architecture']))
-fact(task('integration', 4, ['backend', 'frontend', 'auth']))
-fact(task('security_review', 3, ['integration']))
-fact(task('load_test', 2, ['integration']))
-fact(task('launch', 1, ['security_review', 'load_test']))
-fact(project_end('launch'))
+The program is a JSON-LD document: a list of `statements`, each with a
+`@type` that says what kind of statement it is. It starts with the tasks:
+
+```json
+{ "@type": "Fact", "then": { "call": "task", "args": ["requirements", 2, "[]"] } },
+{
+  "@type": "Fact",
+  "then": { "call": "task", "args": ["architecture", 3, { "list": ["requirements"] }] }
+},
+{
+  "@type": "Fact",
+  "then": { "call": "task", "args": ["api_design", 2, { "list": ["requirements"] }] }
+},
+{
+  "@type": "Fact",
+  "then": { "call": "task", "args": ["database", 4, { "list": ["architecture"] }] }
+},
+{
+  "@type": "Fact",
+  "then": { "call": "task", "args": ["backend", 6, { "list": ["api_design", "database"] }] }
+},
+{
+  "@type": "Fact",
+  "then": { "call": "task", "args": ["frontend", 5, { "list": ["api_design"] }] }
+},
+{
+  "@type": "Fact",
+  "then": { "call": "task", "args": ["auth", 3, { "list": ["architecture"] }] }
+},
+{
+  "@type": "Fact",
+  "then": {
+    "call": "task",
+    "args": ["integration", 4, { "list": ["backend", "frontend", "auth"] }]
+  }
+},
+{
+  "@type": "Fact",
+  "then": { "call": "task", "args": ["security_review", 3, { "list": ["integration"] }] }
+},
+{
+  "@type": "Fact",
+  "then": { "call": "task", "args": ["load_test", 2, { "list": ["integration"] }] }
+},
+{
+  "@type": "Fact",
+  "then": {
+    "call": "task",
+    "args": ["launch", 1, { "list": ["security_review", "load_test"] }]
+  }
+},
+{ "@type": "Fact", "then": { "call": "project_end", "args": ["launch"] } },
 ```
 
-Each `task` fact gives a name, a duration, and the list of tasks that must
-finish first (its *prerequisites*). The launch is the last task.
+A `Fact` states its `then` as true. A `call` names a relation and its
+`args` are its arguments, so each `task` fact gives a name, a duration, and
+the list of tasks that must finish first (its *prerequisites*):
+`{ "list": [...] }` is a list and `"[]"` the empty list. A plain string
+such as `"launch"` is a name. The launch is the last task.
 
 ---
 
 ## What we tell eyemind: the rules
 
-```js
-// member(X, List): X is an element of List.
-fact(member(X, [X, ..._]))
-implied_by(member(X, [_, ...Rest]), member(X, Rest))
-// latest_finish(Tasks, Latest): the latest finish among Tasks, 0 for none.
-fact(latest_finish([], 0))
-implied_by(latest_finish([Task, ...Rest], Latest),
-  [schedule(Task, _, Finish), latest_finish(Rest, Remaining), is(Latest, max(Finish, Remaining))])
-// A task starts when its prerequisites have all finished.
-implied_by(schedule(Task, Start, Finish),
-  [task(Task, Duration, Parents), latest_finish(Parents, Start), is(Finish, add(Start, Duration))])
-// A critical predecessor of a task finishes exactly when that task starts.
-implied_by(critical_predecessor(Task, Parent),
-  [task(Task, _, Parents), member(Parent, Parents), schedule(Parent, _, Finish), schedule(Task, Finish, _)])
+A task's schedule and its critical predecessors are worked out by backward
+rules:
 
-implies([project_end(Task), schedule(Task, _, Finish)], project_finish(Finish))
-// The last task is critical, and so is every critical predecessor of a
-// critical task.
-implies(project_end(Task), critical_task(Task))
-implies([critical_task(Task), critical_predecessor(Task, Parent)], critical_task(Parent))
-query(schedule(Task, Start, Finish))
-query(project_finish(Finish))
-query(critical_task(Task))
+```json
+{
+  "@type": "BackwardRule",
+  "comment": "A task starts when its prerequisites have all finished.",
+  "and": [
+    {
+      "call": "task",
+      "args": [{ "@id": "var:Task" }, { "@id": "var:Duration" }, { "@id": "var:Parents" }]
+    },
+    { "call": "latest_finish", "args": [{ "@id": "var:Parents" }, { "@id": "var:Start" }] },
+    {
+      "call": "is",
+      "args": [
+        { "@id": "var:Finish" },
+        { "call": "add", "args": [{ "@id": "var:Start" }, { "@id": "var:Duration" }] }
+      ]
+    }
+  ],
+  "then": {
+    "call": "schedule",
+    "args": [{ "@id": "var:Task" }, { "@id": "var:Start" }, { "@id": "var:Finish" }]
+  }
+},
+{
+  "@type": "BackwardRule",
+  "comment": "A critical predecessor of a task finishes exactly when that task starts.",
+  "and": [
+    {
+      "call": "task",
+      "args": [{ "@id": "var:Task" }, { "@id": "var:_0" }, { "@id": "var:Parents" }]
+    },
+    { "call": "member", "args": [{ "@id": "var:Parent" }, { "@id": "var:Parents" }] },
+    {
+      "call": "schedule",
+      "args": [{ "@id": "var:Parent" }, { "@id": "var:_1" }, { "@id": "var:Finish" }]
+    },
+    {
+      "call": "schedule",
+      "args": [{ "@id": "var:Task" }, { "@id": "var:Finish" }, { "@id": "var:_2" }]
+    }
+  ],
+  "then": {
+    "call": "critical_predecessor",
+    "args": [{ "@id": "var:Task" }, { "@id": "var:Parent" }]
+  }
+},
 ```
 
-- Capitalized names such as `Task` and `Finish` are variables, placeholders
-  for any value; `_` means "anything, we don't care what". `[Task, ...Rest]`
-  is a list whose first item is `Task`, followed by the items `Rest`.
-- `implied_by(conclusion, premise)` is a backward rule, used on demand. A
-  premise in square brackets needs all its parts.
+- A `BackwardRule` is used on demand, when a question needs its `then`. Its
+  `and` lists the goals, all of which must hold, in the order written.
+- `{ "@id": "var:Task" }` is a variable, a placeholder for any value, the
+  same value wherever the statement repeats it; `var:_0`, `var:_1` and
+  `var:_2` mean "anything, we don't care what".
 - `schedule(Task, Start, Finish)`: a task starts at the latest finish of its
-  prerequisites, and finishes its duration later. `latest_finish` walks the
-  list of prerequisites, keeping the largest finish time (0 for none).
-  `max` and `add` are **built-in calculations**, worked out by `is`.
+  prerequisites, and finishes its duration later. `latest_finish`, two
+  statements before, walks the list of prerequisites, keeping the largest
+  finish time (0 for `"[]"`, no prerequisites). `max` and `add` are
+  **built-in calculations**, worked out by an `is` call, whose first
+  argument receives the result of its second.
 - A *critical predecessor* of a task is a prerequisite that finishes exactly
-  when the task starts: delay it, and the task is delayed too.
-- `implies(premise, conclusion)` is a forward rule: whenever the premise
-  holds, conclude the conclusion. The project finishes when the launch
-  does. The launch is critical, and every critical predecessor of a critical
-  task is critical too, ties included.
-- The three `query` lines ask for every schedule, the finish time and every
-  critical task.
+  when the task starts: delay it, and the task is delayed too. `member`
+  picks each prerequisite from the list in turn.
+
+Then the forward rules and the questions:
+
+```json
+{
+  "@type": "Rule",
+  "and": [
+    { "call": "project_end", "args": [{ "@id": "var:Task" }] },
+    {
+      "call": "schedule",
+      "args": [{ "@id": "var:Task" }, { "@id": "var:_0" }, { "@id": "var:Finish" }]
+    }
+  ],
+  "then": { "call": "project_finish", "args": [{ "@id": "var:Finish" }] }
+},
+{
+  "@type": "Rule",
+  "comment": "The last task is critical, and so is every critical predecessor of a critical task.",
+  "and": [{ "call": "project_end", "args": [{ "@id": "var:Task" }] }],
+  "then": { "call": "critical_task", "args": [{ "@id": "var:Task" }] }
+},
+{
+  "@type": "Rule",
+  "and": [
+    { "call": "critical_task", "args": [{ "@id": "var:Task" }] },
+    { "call": "critical_predecessor", "args": [{ "@id": "var:Task" }, { "@id": "var:Parent" }] }
+  ],
+  "then": { "call": "critical_task", "args": [{ "@id": "var:Parent" }] }
+},
+{
+  "@type": "Query",
+  "and": [
+    {
+      "call": "schedule",
+      "args": [{ "@id": "var:Task" }, { "@id": "var:Start" }, { "@id": "var:Finish" }]
+    }
+  ],
+  "then": {
+    "call": "schedule",
+    "args": [{ "@id": "var:Task" }, { "@id": "var:Start" }, { "@id": "var:Finish" }]
+  }
+},
+{
+  "@type": "Query",
+  "and": [{ "call": "project_finish", "args": [{ "@id": "var:Finish" }] }],
+  "then": { "call": "project_finish", "args": [{ "@id": "var:Finish" }] }
+},
+{
+  "@type": "Query",
+  "and": [{ "call": "critical_task", "args": [{ "@id": "var:Task" }] }],
+  "then": { "call": "critical_task", "args": [{ "@id": "var:Task" }] }
+}
+```
+
+- A `Rule` is a forward rule: whenever all the goals of its `and` hold,
+  eyemind adds its `then`. The project finishes when the launch does. The
+  launch is critical, and every critical predecessor of a critical task is
+  critical too, ties included.
+- The three `Query` statements ask for every schedule, the finish time and
+  every critical task, and report each answer as their `then` term.
 
 ---
 
 ## What eyemind concludes
 
+eyemind writes its conclusions as JSON-LD: one `ls:Answer` for each answer,
+whose `ls:term` is the answer written as a term:
+
 ```js
-// Answers: each instance of a query() that holds.
 schedule('requirements', 0, 2)
 schedule('architecture', 2, 5)
 schedule('api_design', 2, 4)
@@ -206,8 +333,8 @@ It has three parts:
 - **The steps**: one per fact a forward rule derived, here the finish time
   and the seven critical tasks. A step reads
   `step(what, by which rule, with which values, using what)`; `clause(N)`
-  means "by line N of the program", and the values in curly braces say what
-  each variable of that line stood for.
+  means "by statement N of the program", and the values in curly braces say
+  what each variable of that statement stood for.
 - **The certificate**: the `derived(Pattern, Facts)` **listings** give every
   fact the forward rules derived, and the `called(Call, Answers)` **call
   tables** give every answer of each call made while answering the queries.
@@ -288,12 +415,13 @@ outside this model.
 ## Try it
 
 ```sh
-eyemind examples/critical-path-schedule.js
-eyemind --proof examples/critical-path-schedule.js
+eyemind examples/critical-path-schedule.jsonld
+eyemind --proof examples/critical-path-schedule.jsonld
 ```
 
 Or open it in the [playground](https://eyereasoner.github.io/eyemind/playground/#example=critical-path-schedule).
-Change frontend's duration from 5 to 11. It then finishes at 15, tying backend.
+Change frontend's duration from 5 to 11, the second of the `args` of its
+`task` fact. It then finishes at 15, tying backend.
 Both branches become critical, and the program reports nine critical tasks
 while the finish time remains 23: frontend and API design join the seven. Make
 it 12 instead, and frontend alone sets the pace: the finish moves to 24, and

@@ -2,7 +2,7 @@
 
 *One hospital, one research policy, two sets of device rules: which research sessions may go ahead, and what would change?*
 
-[research-portal.js](https://github.com/eyereasoner/eyemind/blob/main/examples/research-portal.js) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/research-portal.js) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/research-portal.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/research-portal.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=research-portal)
+[research-portal.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/research-portal.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/research-portal.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/research-portal.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/research-portal.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=research-portal)
 
 ---
 
@@ -57,34 +57,60 @@ results **for research**, only with the patient's **consent**, only
 things are forbidden outright: passing the data on for **marketing**, and
 any use by the **US partner**.
 
-The policy is stored as data: 24 small sentences of the form
-`t(subject, predicate, object)`, such as
+The program is a JSON-LD document: a list of `statements`, each with a
+`@type` that says what kind of statement it is. The policy is stored as
+data: 24 small sentences `t(subject, predicate, object)`, each a `Fact`
+whose `then` `call`s `t` with three `args`, and the conditions of its rules
+as `constraint` facts, such as
 
-```js
-fact(t('ex:policy', 'odrl:permission', 'ex:research'))
-fact(t('ex:research', 'odrl:constraint', 'ex:underConsent'))
-fact(constraint('ex:underConsent', 'ex:legalBasis', 'odrl:eq', 'dpv:Consent'))
+```json
+…
+{
+  "@type": "Fact",
+  "then": { "call": "t", "args": ["ex:policy", "odrl:permission", "ex:research"] }
+},
+…
+{
+  "@type": "Fact",
+  "then": { "call": "t", "args": ["ex:research", "odrl:constraint", "ex:underConsent"] }
+},
+…
+{
+  "@type": "Fact",
+  "then": {
+    "call": "constraint",
+    "args": ["ex:underConsent", "ex:legalBasis", "odrl:eq", "dpv:Consent"]
+  }
+},
+…
 ```
 
 which read *the policy contains a permission called research*, *that
 permission has a condition called underConsent*, and *underConsent requires
-the legal basis to equal Consent*. Each session is one `fact`:
+the legal basis to equal Consent*. Each session is one `Fact` too:
 
-```js
-fact(
-  process(
-    'ex:r1',
-    'ex:hospital',
-    'ex:partnerBE',
-    'dpv:Use',
-    'ex:labResults',
-    'dpv:AcademicResearch',
-    'dpv:Consent',
-    'dpv:ConsentGiven',
-    'dpv:Pseudonymisation',
-    20261115,
-  ),
-)
+```json
+…
+{
+  "@type": "Fact",
+  "comment": "The requests, as DPV processes.",
+  "then": {
+    "call": "process",
+    "args": [
+      "ex:r1",
+      "ex:hospital",
+      "ex:partnerBE",
+      "dpv:Use",
+      "ex:labResults",
+      "dpv:AcademicResearch",
+      "dpv:Consent",
+      "dpv:ConsentGiven",
+      "dpv:Pseudonymisation",
+      20261115
+    ]
+  }
+},
+…
 ```
 
 This is session r1: for the hospital, the data controller, the Belgian
@@ -92,27 +118,66 @@ partner wants to use the lab results for academic research, on consent
 (given), pseudonymised, on 15 November 2026. DPV knows that academic
 research *is* research, so the purpose fits.
 
-The rules that read the policy are **backward rules**, written
-`implied_by(conclusion, conditions)`: definitions eyemind consults when a
-question needs them. For example, a permission *applies* to a session when
-it addresses that session and the list of its unmet conditions is empty:
+The rules that read the policy are **backward rules**, statements of type
+`BackwardRule`: definitions eyemind consults when a question needs them. A
+backward rule's `then` holds whenever all the goals of its `and` hold. For
+example, a permission *applies* to a session when it addresses that session
+and the list of its unmet conditions is empty:
 
-```js
-implied_by(applies(P, Rule), [addresses(P, Rule), findall(Why, unmet(P, Rule, Why), [])])
+```json
+…
+{
+  "@type": "BackwardRule",
+  "comment": "A rule applies when it addresses the process and no constraint is unmet.",
+  "and": [
+    { "call": "addresses", "args": [{ "@id": "var:P" }, { "@id": "var:Rule" }] },
+    {
+      "call": "findall",
+      "args": [
+        { "@id": "var:Why" },
+        {
+          "call": "unmet",
+          "args": [{ "@id": "var:P" }, { "@id": "var:Rule" }, { "@id": "var:Why" }]
+        },
+        "[]"
+      ]
+    }
+  ],
+  "then": { "call": "applies", "args": [{ "@id": "var:P" }, { "@id": "var:Rule" }] }
+},
+…
 ```
 
-Capitalized names such as `P` and `Rule` are variables: placeholders that
-take whatever values fit. `findall(Why, unmet(P, Rule, Why), List)` gathers
-*every* unmet condition into one list; requiring that list to be `[]` says
-"no condition is unmet". The policy is data the program reads, not a
-comment: change one of its sentences and the decisions change with it.
+`{ "@id": "var:P" }` and `{ "@id": "var:Rule" }` are variables: placeholders
+that take whatever values fit. The `findall` goal gathers *every* unmet
+condition `Why` into one list; requiring that list to be `"[]"`, the empty
+list, says "no condition is unmet". The policy is data the program reads,
+not a comment: change one of its sentences and the decisions change with
+it.
 
 ---
 
 ## What we tell eyemind: gate 2, the device rules
 
 Each session also names its kind of tracker and what the visitor did before,
-such as `fact(session('ex:r8', 'advertising', refused(completed_months(5))))`:
+such as
+
+```json
+…
+{
+  "@type": "Fact",
+  "then": {
+    "call": "session",
+    "args": [
+      "ex:r8",
+      "advertising",
+      { "call": "refused", "args": [{ "call": "completed_months", "args": [5] }] }
+    ]
+  }
+},
+…
+```
+
 r8 uses an advertising tracker, and the visitor refused five months ago. Two
 small tables, one row per rulebook, say what each kind needs:
 
@@ -123,7 +188,7 @@ small tables, one row per rulebook, say what each kind needs:
 | The visitor refused earlier | may ask again | **not again within 6 months** |
 | Strictly needed to run the requested service | no consent needed | no consent needed |
 
-Finally, **forward rules**, written `implies(conditions, conclusion)`, combine
+Finally, **forward rules**, statements of type `Rule`, combine
 both gates into an `assessment` for each rulebook and session, citing the
 articles they rest on. The device question is separate from the research
 question: a tracker that needs no consent does **not** stand in for the
@@ -133,10 +198,11 @@ patient's consent to research.
 
 ## What eyemind concludes
 
-37 conclusions. A selection:
+eyemind writes its conclusions as JSON-LD: one `ls:Answer` for each
+conclusion, whose `ls:term` is the conclusion written as a term. There are
+37; a selection:
 
 ```js
-// Conclusions: the facts the program derives, in the order derived.
 assessment('in_force', 'ex:r4', deny_policy(not_permitted([unmet('ex:consentGiven', 'ex:consentStatus', 'dpv:ConsentWithdrawn', 'odrl:eq', 'dpv:ConsentGiven')])), basis(['ex:policy']))
 assessment('in_force', 'ex:r6', deny_policy(prohibited_by('ex:noTransferUS')), basis(['ex:policy']))
 assessment('in_force', 'ex:r10', permit('ex:research'), basis(['ex:policy', 'ePrivacy Art. 5(3)']))
@@ -148,7 +214,7 @@ policy_conflict('ex:r6', resolved_by('odrl:prohibit', 'ex:noTransferUS', overrid
 // … 29 more
 ```
 
-The first line is a comment saying what follows. An `assessment` names the
+An `assessment` names the
 rulebook (`'in_force'` for today, `'omnibus_proposal'` for the proposal), the
 session, the result, and the basis it rests on. A refusal lists its reasons:
 r4 is refused because its consent status is "withdrawn" where "given" is
@@ -189,9 +255,6 @@ changed(session('ex:r1'), from(await_device_consent('ex:research')), to(permit('
 changed(session('ex:r7'), from(await_device_consent('ex:research')), to(deny_device('refused_by_signal')))
 changed(session('ex:r8'), from(await_device_consent('ex:research')), to(deny_device('do_not_ask_again')))
 ```
-
-(The program spells the "from" part `struct('from', Old)`; it is the same
-term, and eyemind writes it back as `from(...)`.)
 
 - **r1** may now go ahead: the portal's own statistics need no consent.
 - **r7** is blocked: the browser's "no" now has to be respected.
@@ -266,8 +329,9 @@ It has three parts:
 - **The claims**: the 37 conclusions the proof is about.
 - **The steps**: one per derived fact, here one per conclusion. A step reads
   `step(what, by which clause, with which values, using what)`, with clauses
-  numbered in the order they appear in the program. A nameless `_` in the
-  program is written `_0`, `_1`, … so the step can say what it matched.
+  numbered in the order the statements appear in the program. A variable
+  the program leaves unnamed, such as `var:_0` in rule 118, keeps its name
+  `_0` in the step, so the step can say what it matched.
 - **The certificate**: five *listings*, `derived(...)`, of every
   `assessment`, `policy_conflict`, `planned_duty`, `breach_plan` and
   `changed` fact the forward rules derived, and the *call tables*,
@@ -394,8 +458,8 @@ follow from these rules and these facts.
 ## Try it
 
 ```sh
-eyemind examples/research-portal.js
-eyemind --goal "policy_result('ex:r4', Result)" examples/research-portal.js
+eyemind examples/research-portal.jsonld
+eyemind --goal "policy_result('ex:r4', Result)" examples/research-portal.jsonld
 ```
 
 Or open it in the [playground](https://eyereasoner.github.io/eyemind/playground/#example=research-portal).
@@ -403,11 +467,13 @@ The question asks gate 1 about r4 alone, and answers that r4 is refused,
 listing the one unmet condition: consent withdrawn. Two experiments, one at
 each gate:
 
-- give r4 consent again (`'dpv:ConsentWithdrawn'` → `'dpv:ConsentGiven'`):
+- give r4 consent again (`"dpv:ConsentWithdrawn"` → `"dpv:ConsentGiven"` in
+  its `process` fact):
   it now passes gate 1; today it waits for device consent, the proposal lets
   it go ahead with the 90-day deletion duty, and a fourth session change
   appears;
-- change r7's tracker from `'advertising'` to `'requested_service'`: gate 2
+- change r7's tracker in its `session` fact from `"advertising"` to
+  `"requested_service"`: gate 2
   no longer needs consent, so r7 goes ahead under both rulebooks.
 
 ---

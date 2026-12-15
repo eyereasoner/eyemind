@@ -392,7 +392,7 @@ export const tests = {
   },
 
   'RDF logic profiles stream messages with rules specialized once per message shape'() {
-    const args = ['--owl2rl', '--stream-messages', 'examples/observations-owl2rl.ttl', 'examples/observations-owl2rl.js', 'examples/data/observations-owl2rl.trig'];
+    const args = ['--owl2rl', '--stream-messages', 'examples/observations-owl2rl.ttl', 'examples/observations-owl2rl.jsonld', 'examples/data/observations-owl2rl.trig'];
     const saved = readFileSync(join(ROOT, 'examples/output/observations-owl2rl.ttl'), 'utf8');
     // Node reads the log incrementally; the same rules give the same triples.
     const streamed = command([...args, '--stats']);
@@ -408,7 +408,7 @@ export const tests = {
     assert.doesNotMatch(saved, /rdfs:Resource|owl#sameAs|debugOnly/);
     // Without the contract, each message adds RDFS and equality triples, but
     // never the ontology's own consequences.
-    const all = cli(args.filter((arg) => !arg.endsWith('.js')));
+    const all = cli(args.filter((arg) => !arg.endsWith('.jsonld')));
     assert.equal(all.code, 0, all.stderr);
     assert.match(all.stdout, /ex:obs1 a rdfs:Resource/);
     assert.doesNotMatch(all.stdout, /sosa:Observation a rdfs:Class/);
@@ -434,7 +434,7 @@ export const tests = {
     // Triples with IRI values need a handful of rules; literal values keep
     // OWL 2 RL's datatype rules, as equal literals are owl:sameAs.
     assert.ok(rules([contract]) < 30);
-    assert.ok(rules(['examples/observations-owl2rl.js']) < rules([]));
+    assert.ok(rules(['examples/observations-owl2rl.jsonld']) < rules([]));
     const ran = cli(['--owl2rl', '--stream-messages', files[0], contract, files[1]]);
     assert.equal(ran.code, 0, ran.stderr);
     assert.equal(ran.stdout.split('\n').filter((line) => line.startsWith('ex:')).length, 40);
@@ -463,7 +463,7 @@ export const tests = {
     assert.ok(stats.every((line) => line.specialized && line.conforms && line.dropped === 1));
     const triples = (text) => text.split('\n').filter((line) => line.startsWith('ex:')).sort();
     // The same triples as the Logic Script contract of the same example.
-    const contract = cli(['--owl2rl', '--stream-messages', 'examples/observations-owl2rl.ttl', 'examples/observations-owl2rl.js', log]);
+    const contract = cli(['--owl2rl', '--stream-messages', 'examples/observations-owl2rl.ttl', 'examples/observations-owl2rl.jsonld', log]);
     assert.deepEqual(triples(ran.stdout), triples(contract.stdout));
     // The program for the shape is printed once, before any message has
     // been seen to have it.

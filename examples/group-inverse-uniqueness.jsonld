@@ -1,0 +1,93 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Program",
+  "comment": [
+    "In a group, an element has only one inverse. A group is a set with an operation, written here as a product a · b, that is associative, (a · b) · c = a · (b · c), has an identity e with e · a = a · e = a, and gives every element an inverse: y is an inverse of x when x · y = y · x = e. The program takes an element x with two inverses, i and j, and the group laws; nowhere does it say that i and j are equal.",
+    "The program concludes same_inverse('x', 'i', 'j') and same_inverse('x', 'j', 'i'): the two inverses are one and the same element. The checked proof is the textbook argument, i = (j · x) · i = j · (x · i) = j · e = j, as one use of associativity on products that the identity and inverse laws supply.",
+    "Products are a relation, product(A, B, AB) meaning A · B = AB, so the laws are forward rules over a finite set of names and the reasoning stops by itself. The example shows forward rules with several conclusions, and an equation derived rather than assumed."
+  ],
+  "statements": [
+    {
+      "@type": "Fact",
+      "comment": "the elements named; the proof needs the identity law only for i and j",
+      "then": { "call": "element", "args": ["e"] }
+    },
+    { "@type": "Fact", "then": { "call": "element", "args": ["x"] } },
+    { "@type": "Fact", "then": { "call": "element", "args": ["i"] } },
+    { "@type": "Fact", "then": { "call": "element", "args": ["j"] } },
+    {
+      "@type": "Fact",
+      "comment": "the hypothesis: i and j are both inverses of x",
+      "then": { "call": "inverse_of", "args": ["i", "x"] }
+    },
+    { "@type": "Fact", "then": { "call": "inverse_of", "args": ["j", "x"] } },
+    {
+      "@type": "Rule",
+      "comment": "identity: e · a = a and a · e = a",
+      "and": [{ "call": "element", "args": [{ "@id": "var:A" }] }],
+      "then": {
+        "call": "and",
+        "args": [
+          { "call": "product", "args": ["e", { "@id": "var:A" }, { "@id": "var:A" }] },
+          { "call": "product", "args": [{ "@id": "var:A" }, "e", { "@id": "var:A" }] }
+        ]
+      }
+    },
+    {
+      "@type": "Rule",
+      "comment": "inverse: when y is an inverse of x, x · y = e and y · x = e",
+      "and": [{ "call": "inverse_of", "args": [{ "@id": "var:Y" }, { "@id": "var:X" }] }],
+      "then": {
+        "call": "and",
+        "args": [
+          { "call": "product", "args": [{ "@id": "var:X" }, { "@id": "var:Y" }, "e"] },
+          { "call": "product", "args": [{ "@id": "var:Y" }, { "@id": "var:X" }, "e"] }
+        ]
+      }
+    },
+    {
+      "@type": "Rule",
+      "comment": "associativity: when (a · b) · c works out to Left and a · (b · c) to Right, Left and Right are equal",
+      "and": [
+        { "call": "product", "args": [{ "@id": "var:A" }, { "@id": "var:B" }, { "@id": "var:AB" }] },
+        {
+          "call": "product",
+          "args": [{ "@id": "var:AB" }, { "@id": "var:C" }, { "@id": "var:Left" }]
+        },
+        { "call": "product", "args": [{ "@id": "var:B" }, { "@id": "var:C" }, { "@id": "var:BC" }] },
+        {
+          "call": "product",
+          "args": [{ "@id": "var:A" }, { "@id": "var:BC" }, { "@id": "var:Right" }]
+        }
+      ],
+      "then": { "call": "equal", "args": [{ "@id": "var:Left" }, { "@id": "var:Right" }] }
+    },
+    {
+      "@type": "Rule",
+      "comment": "Two different names for inverses of the same element that are equal.",
+      "and": [
+        { "call": "inverse_of", "args": [{ "@id": "var:Y" }, { "@id": "var:X" }] },
+        { "call": "inverse_of", "args": [{ "@id": "var:Z" }, { "@id": "var:X" }] },
+        { "call": "not_identical", "args": [{ "@id": "var:Y" }, { "@id": "var:Z" }] },
+        { "call": "equal", "args": [{ "@id": "var:Y" }, { "@id": "var:Z" }] }
+      ],
+      "then": {
+        "call": "same_inverse",
+        "args": [{ "@id": "var:X" }, { "@id": "var:Y" }, { "@id": "var:Z" }]
+      }
+    },
+    {
+      "@type": "Query",
+      "and": [
+        {
+          "call": "same_inverse",
+          "args": [{ "@id": "var:X" }, { "@id": "var:Y" }, { "@id": "var:Z" }]
+        }
+      ],
+      "then": {
+        "call": "same_inverse",
+        "args": [{ "@id": "var:X" }, { "@id": "var:Y" }, { "@id": "var:Z" }]
+      }
+    }
+  ]
+}

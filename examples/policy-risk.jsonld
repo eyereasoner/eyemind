@@ -1,0 +1,283 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Program",
+  "comment": [
+    "Reviewing the clauses of a terms-of-service policy for risks. Six clauses permit or prohibit actions such as removing an account, changing the terms or sharing data. Rules flag risky clauses, score each finding, and rank the findings with a reason and a suggested change for each.",
+    "Four findings result: c1 (account removal with no notice or safeguard, score 100, rank 1), c3 (data sharing without consent, 97), c2 (terms changed on 3 days' notice where 14 are required, 85), and c4 (data export prohibited, 70, moderate). c5 and c6 have their safeguards and are not reported. The rank of a finding is one more than the number of findings that score higher, counted with findall_sorted.",
+    "This is a small illustrative policy model: the base scores, weights and thresholds are supplied choices, not a legal assessment."
+  ],
+  "statements": [
+    {
+      "@type": "Fact",
+      "comment": "The clauses of the policy and their safeguards.",
+      "then": { "call": "permission", "args": ["c1", "remove_account"] }
+    },
+    { "@type": "Fact", "then": { "call": "permission", "args": ["c2", "change_terms"] } },
+    { "@type": "Fact", "then": { "call": "permission", "args": ["c3", "share_data"] } },
+    { "@type": "Fact", "then": { "call": "prohibition", "args": ["c4", "export_data"] } },
+    { "@type": "Fact", "then": { "call": "notice_days", "args": ["c2", 3] } },
+    { "@type": "Fact", "then": { "call": "permission", "args": ["c5", "share_data"] } },
+    { "@type": "Fact", "then": { "call": "safeguard", "args": ["c5", "consent"] } },
+    { "@type": "Fact", "then": { "call": "permission", "args": ["c6", "change_terms"] } },
+    { "@type": "Fact", "then": { "call": "notice_days", "args": ["c6", 14] } },
+    {
+      "@type": "Fact",
+      "comment": "Weights added to the base score of each kind of finding.",
+      "then": { "call": "importance", "args": ["retention", 20] }
+    },
+    { "@type": "Fact", "then": { "call": "importance", "args": ["prior_notice", 15] } },
+    { "@type": "Fact", "then": { "call": "importance", "args": ["consent", 12] } },
+    { "@type": "Fact", "then": { "call": "importance", "args": ["portability", 10] } },
+    {
+      "@type": "Fact",
+      "comment": "Days of notice required before the terms change.",
+      "then": { "call": "required_notice", "args": [14] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "notice_days", "args": [{ "@id": "var:Clause" }, { "@id": "var:Days" }] },
+        { "call": "ge", "args": [{ "@id": "var:Days" }, 0] }
+      ],
+      "then": { "call": "has_notice", "args": [{ "@id": "var:Clause" }] }
+    },
+    {
+      "@type": "Rule",
+      "comment": "One rule per kind of risk; each finding's raw score is a base score (90, 70, 85, 60) plus the weight of the concern.",
+      "and": [
+        { "call": "permission", "args": [{ "@id": "var:Clause" }, "remove_account"] },
+        { "call": "importance", "args": ["retention", { "@id": "var:Weight" }] },
+        { "call": "not", "args": [{ "call": "has_notice", "args": [{ "@id": "var:Clause" }] }] },
+        {
+          "call": "not",
+          "args": [{ "call": "safeguard", "args": [{ "@id": "var:Clause" }, "inform"] }]
+        },
+        {
+          "call": "is",
+          "args": [{ "@id": "var:Raw" }, { "call": "add", "args": [90, { "@id": "var:Weight" }] }]
+        }
+      ],
+      "then": {
+        "call": "finding",
+        "args": [
+          { "@id": "var:Clause" },
+          { "@id": "var:Raw" },
+          "no_removal_safeguards",
+          "add_notice_and_inform"
+        ]
+      }
+    },
+    {
+      "@type": "Rule",
+      "and": [
+        { "call": "permission", "args": [{ "@id": "var:Clause" }, "change_terms"] },
+        { "call": "notice_days", "args": [{ "@id": "var:Clause" }, { "@id": "var:Days" }] },
+        { "call": "required_notice", "args": [{ "@id": "var:Required" }] },
+        { "call": "lt", "args": [{ "@id": "var:Days" }, { "@id": "var:Required" }] },
+        { "call": "importance", "args": ["prior_notice", { "@id": "var:Weight" }] },
+        {
+          "call": "is",
+          "args": [{ "@id": "var:Raw" }, { "call": "add", "args": [70, { "@id": "var:Weight" }] }]
+        }
+      ],
+      "then": {
+        "call": "finding",
+        "args": [
+          { "@id": "var:Clause" },
+          { "@id": "var:Raw" },
+          { "call": "short_notice", "args": [{ "@id": "var:Days" }, { "@id": "var:Required" }] },
+          { "call": "increase_notice", "args": [{ "@id": "var:Required" }] }
+        ]
+      }
+    },
+    {
+      "@type": "Rule",
+      "and": [
+        { "call": "permission", "args": [{ "@id": "var:Clause" }, "share_data"] },
+        {
+          "call": "not",
+          "args": [{ "call": "safeguard", "args": [{ "@id": "var:Clause" }, "consent"] }]
+        },
+        { "call": "importance", "args": ["consent", { "@id": "var:Weight" }] },
+        {
+          "call": "is",
+          "args": [{ "@id": "var:Raw" }, { "call": "add", "args": [85, { "@id": "var:Weight" }] }]
+        }
+      ],
+      "then": {
+        "call": "finding",
+        "args": [
+          { "@id": "var:Clause" },
+          { "@id": "var:Raw" },
+          "sharing_without_consent",
+          "require_consent"
+        ]
+      }
+    },
+    {
+      "@type": "Rule",
+      "and": [
+        { "call": "prohibition", "args": [{ "@id": "var:Clause" }, "export_data"] },
+        { "call": "importance", "args": ["portability", { "@id": "var:Weight" }] },
+        {
+          "call": "is",
+          "args": [{ "@id": "var:Raw" }, { "call": "add", "args": [60, { "@id": "var:Weight" }] }]
+        }
+      ],
+      "then": {
+        "call": "finding",
+        "args": [
+          { "@id": "var:Clause" },
+          { "@id": "var:Raw" },
+          "export_prohibited",
+          "permit_export"
+        ]
+      }
+    },
+    {
+      "@type": "Rule",
+      "comment": "Scores are capped at 100.",
+      "and": [
+        {
+          "call": "finding",
+          "args": [
+            { "@id": "var:Clause" },
+            { "@id": "var:Raw" },
+            { "@id": "var:Why" },
+            { "@id": "var:Fix" }
+          ]
+        },
+        { "call": "gt", "args": [{ "@id": "var:Raw" }, 100] }
+      ],
+      "then": { "call": "score", "args": [{ "@id": "var:Clause" }, 100] }
+    },
+    {
+      "@type": "Rule",
+      "and": [
+        {
+          "call": "finding",
+          "args": [
+            { "@id": "var:Clause" },
+            { "@id": "var:Raw" },
+            { "@id": "var:Why" },
+            { "@id": "var:Fix" }
+          ]
+        },
+        { "call": "le", "args": [{ "@id": "var:Raw" }, 100] }
+      ],
+      "then": { "call": "score", "args": [{ "@id": "var:Clause" }, { "@id": "var:Raw" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [{ "call": "ge", "args": [{ "@id": "var:Score" }, 80] }],
+      "then": { "call": "severity", "args": [{ "@id": "var:Score" }, "high"] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "ge", "args": [{ "@id": "var:Score" }, 50] },
+        { "call": "lt", "args": [{ "@id": "var:Score" }, 80] }
+      ],
+      "then": { "call": "severity", "args": [{ "@id": "var:Score" }, "moderate"] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [{ "call": "lt", "args": [{ "@id": "var:Score" }, 50] }],
+      "then": { "call": "severity", "args": [{ "@id": "var:Score" }, "low"] }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "Other is the score of a clause that scores higher than Score.",
+      "and": [
+        { "call": "score", "args": [{ "@id": "var:Clause" }, { "@id": "var:Other" }] },
+        { "call": "gt", "args": [{ "@id": "var:Other" }, { "@id": "var:Score" }] }
+      ],
+      "then": { "call": "higher", "args": [{ "@id": "var:Score" }, { "@id": "var:Other" }] }
+    },
+    { "@type": "Fact", "then": { "call": "count", "args": ["[]", 0] } },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "count", "args": [{ "@id": "var:Rest" }, { "@id": "var:Before" }] },
+        {
+          "call": "is",
+          "args": [{ "@id": "var:N" }, { "call": "add", "args": [{ "@id": "var:Before" }, 1] }]
+        }
+      ],
+      "then": {
+        "call": "count",
+        "args": [
+          { "list": [{ "@id": "var:_0" }], "tail": { "@id": "var:Rest" } },
+          { "@id": "var:N" }
+        ]
+      }
+    },
+    {
+      "@type": "Rule",
+      "and": [
+        { "call": "score", "args": [{ "@id": "var:Clause" }, { "@id": "var:Score" }] },
+        {
+          "call": "finding",
+          "args": [
+            { "@id": "var:Clause" },
+            { "@id": "var:Raw" },
+            { "@id": "var:Why" },
+            { "@id": "var:Fix" }
+          ]
+        },
+        { "call": "severity", "args": [{ "@id": "var:Score" }, { "@id": "var:Severity" }] },
+        {
+          "call": "findall_sorted",
+          "args": [
+            { "@id": "var:Other" },
+            { "call": "higher", "args": [{ "@id": "var:Score" }, { "@id": "var:Other" }] },
+            { "@id": "var:Higher" }
+          ]
+        },
+        { "call": "count", "args": [{ "@id": "var:Higher" }, { "@id": "var:Count" }] },
+        {
+          "call": "is",
+          "args": [{ "@id": "var:Rank" }, { "call": "add", "args": [{ "@id": "var:Count" }, 1] }]
+        }
+      ],
+      "then": {
+        "call": "report",
+        "args": [
+          { "@id": "var:Rank" },
+          { "@id": "var:Clause" },
+          { "@id": "var:Score" },
+          { "@id": "var:Severity" },
+          { "@id": "var:Why" },
+          { "@id": "var:Fix" }
+        ]
+      }
+    },
+    {
+      "@type": "Query",
+      "and": [
+        {
+          "call": "report",
+          "args": [
+            { "@id": "var:Rank" },
+            { "@id": "var:Clause" },
+            { "@id": "var:Score" },
+            { "@id": "var:Severity" },
+            { "@id": "var:Why" },
+            { "@id": "var:Fix" }
+          ]
+        }
+      ],
+      "then": {
+        "call": "report",
+        "args": [
+          { "@id": "var:Rank" },
+          { "@id": "var:Clause" },
+          { "@id": "var:Score" },
+          { "@id": "var:Severity" },
+          { "@id": "var:Why" },
+          { "@id": "var:Fix" }
+        ]
+      }
+    }
+  ]
+}

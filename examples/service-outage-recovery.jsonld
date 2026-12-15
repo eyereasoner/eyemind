@@ -1,0 +1,268 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Program",
+  "comment": [
+    "An online shop's website and mobile app both need checkout, which needs the product catalog and payment; payment needs the bank and a risk check. Both catalog servers and both bank connections are down. Which repairs restore checkout at the lowest cost? Of the 16 possible repair plans, the cheapest that works repairs the catalog replica and the bank backup, at cost 3, and restores ordering on both the website and the app.",
+    "Forward rules work out what runs under each plan, where any one of several providers will do and a dependency cycle (payment needs the risk check, which can use payment) must not keep itself running; backward rules over lists build the plans and check every requirement, and a negation picks the cheapest. Costs are illustrative; repairs are proposed, not carried out."
+  ],
+  "statements": [
+    {
+      "@type": "Fact",
+      "comment": "node(Name, HardwareState, RequiredProviderGroups): a node needs, for each group it requires, one provider of that group to be operating.",
+      "then": { "call": "node", "args": ["catalog_primary", "down", "[]"] }
+    },
+    { "@type": "Fact", "then": { "call": "node", "args": ["catalog_replica", "down", "[]"] } },
+    { "@type": "Fact", "then": { "call": "node", "args": ["bank_primary", "down", "[]"] } },
+    { "@type": "Fact", "then": { "call": "node", "args": ["bank_backup", "down", "[]"] } },
+    { "@type": "Fact", "then": { "call": "node", "args": ["risk_cache", "up", "[]"] } },
+    {
+      "@type": "Fact",
+      "then": { "call": "node", "args": ["risk_engine", "up", { "list": ["risk_signal"] }] }
+    },
+    {
+      "@type": "Fact",
+      "then": { "call": "node", "args": ["payment_service", "up", { "list": ["bank", "risk"] }] }
+    },
+    {
+      "@type": "Fact",
+      "then": { "call": "node", "args": ["checkout_api", "up", { "list": ["catalog", "payment"] }] }
+    },
+    {
+      "@type": "Fact",
+      "then": { "call": "node", "args": ["web_store", "up", { "list": ["checkout"] }] }
+    },
+    {
+      "@type": "Fact",
+      "then": { "call": "node", "args": ["mobile_app", "up", { "list": ["checkout"] }] }
+    },
+    { "@type": "Fact", "then": { "call": "provider", "args": ["catalog", "catalog_primary"] } },
+    { "@type": "Fact", "then": { "call": "provider", "args": ["catalog", "catalog_replica"] } },
+    { "@type": "Fact", "then": { "call": "provider", "args": ["bank", "bank_primary"] } },
+    { "@type": "Fact", "then": { "call": "provider", "args": ["bank", "bank_backup"] } },
+    { "@type": "Fact", "then": { "call": "provider", "args": ["risk", "risk_engine"] } },
+    { "@type": "Fact", "then": { "call": "provider", "args": ["risk_signal", "risk_cache"] } },
+    { "@type": "Fact", "then": { "call": "provider", "args": ["risk_signal", "payment_service"] } },
+    { "@type": "Fact", "then": { "call": "provider", "args": ["payment", "payment_service"] } },
+    { "@type": "Fact", "then": { "call": "provider", "args": ["checkout", "checkout_api"] } },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "repair_candidates",
+        "args": [{ "list": ["catalog_primary", "catalog_replica", "bank_primary", "bank_backup"] }]
+      }
+    },
+    { "@type": "Fact", "then": { "call": "repair_price", "args": ["catalog_primary", 3] } },
+    { "@type": "Fact", "then": { "call": "repair_price", "args": ["catalog_replica", 2] } },
+    { "@type": "Fact", "then": { "call": "repair_price", "args": ["bank_primary", 4] } },
+    { "@type": "Fact", "then": { "call": "repair_price", "args": ["bank_backup", 1] } },
+    {
+      "@type": "Fact",
+      "then": { "call": "critical_services", "args": [{ "list": ["web_store", "mobile_app"] }] }
+    },
+    {
+      "@type": "Fact",
+      "then": { "call": "business_function", "args": ["place_order", "web_store"] }
+    },
+    {
+      "@type": "Fact",
+      "then": { "call": "business_function", "args": ["mobile_checkout", "mobile_app"] }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "member",
+        "args": [{ "@id": "var:X" }, { "list": [{ "@id": "var:X" }], "tail": { "@id": "var:_0" } }]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [{ "call": "member", "args": [{ "@id": "var:X" }, { "@id": "var:Rest" }] }],
+      "then": {
+        "call": "member",
+        "args": [
+          { "@id": "var:X" },
+          { "list": [{ "@id": "var:_0" }], "tail": { "@id": "var:Rest" } }
+        ]
+      }
+    },
+    {
+      "@type": "Fact",
+      "comment": "Every subset of the repair candidates is a plan, costing the sum of its repair prices.",
+      "then": { "call": "subset", "args": ["[]", "[]"] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [{ "call": "subset", "args": [{ "@id": "var:Rest" }, { "@id": "var:Chosen" }] }],
+      "then": {
+        "call": "subset",
+        "args": [
+          { "list": [{ "@id": "var:X" }], "tail": { "@id": "var:Rest" } },
+          { "list": [{ "@id": "var:X" }], "tail": { "@id": "var:Chosen" } }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [{ "call": "subset", "args": [{ "@id": "var:Rest" }, { "@id": "var:Chosen" }] }],
+      "then": {
+        "call": "subset",
+        "args": [
+          { "list": [{ "@id": "var:_0" }], "tail": { "@id": "var:Rest" } },
+          { "@id": "var:Chosen" }
+        ]
+      }
+    },
+    { "@type": "Fact", "then": { "call": "repair_cost", "args": ["[]", 0] } },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "repair_price", "args": [{ "@id": "var:Node" }, { "@id": "var:Own" }] },
+        { "call": "repair_cost", "args": [{ "@id": "var:Rest" }, { "@id": "var:Tail" }] },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:Cost" },
+            { "call": "add", "args": [{ "@id": "var:Own" }, { "@id": "var:Tail" }] }
+          ]
+        }
+      ],
+      "then": {
+        "call": "repair_cost",
+        "args": [
+          { "list": [{ "@id": "var:Node" }], "tail": { "@id": "var:Rest" } },
+          { "@id": "var:Cost" }
+        ]
+      }
+    },
+    {
+      "@type": "Rule",
+      "and": [
+        { "call": "repair_candidates", "args": [{ "@id": "var:All" }] },
+        { "call": "subset", "args": [{ "@id": "var:All" }, { "@id": "var:Plan" }] },
+        { "call": "repair_cost", "args": [{ "@id": "var:Plan" }, { "@id": "var:Cost" }] }
+      ],
+      "then": { "call": "repair_plan", "args": [{ "@id": "var:Plan" }, { "@id": "var:Cost" }] }
+    },
+    {
+      "@type": "Rule",
+      "comment": "Under a plan, a node's hardware works when it is up or the plan repairs it.",
+      "and": [
+        { "call": "repair_plan", "args": [{ "@id": "var:Plan" }, { "@id": "var:_0" }] },
+        { "call": "node", "args": [{ "@id": "var:Node" }, "up", { "@id": "var:_1" }] }
+      ],
+      "then": { "call": "hardware_ready", "args": [{ "@id": "var:Plan" }, { "@id": "var:Node" }] }
+    },
+    {
+      "@type": "Rule",
+      "and": [
+        { "call": "repair_plan", "args": [{ "@id": "var:Plan" }, { "@id": "var:_0" }] },
+        { "call": "node", "args": [{ "@id": "var:Node" }, "down", { "@id": "var:_1" }] },
+        { "call": "member", "args": [{ "@id": "var:Node" }, { "@id": "var:Plan" }] }
+      ],
+      "then": { "call": "hardware_ready", "args": [{ "@id": "var:Plan" }, { "@id": "var:Node" }] }
+    },
+    { "@type": "Fact", "then": { "call": "all_groups", "args": ["[]", { "@id": "var:_0" }] } },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "provider", "args": [{ "@id": "var:Group" }, { "@id": "var:Node" }] },
+        { "call": "operating", "args": [{ "@id": "var:Plan" }, { "@id": "var:Node" }] },
+        { "call": "all_groups", "args": [{ "@id": "var:Rest" }, { "@id": "var:Plan" }] }
+      ],
+      "then": {
+        "call": "all_groups",
+        "args": [
+          { "list": [{ "@id": "var:Group" }], "tail": { "@id": "var:Rest" } },
+          { "@id": "var:Plan" }
+        ]
+      }
+    },
+    {
+      "@type": "Rule",
+      "comment": "A node operates when its hardware works and each group it needs has a provider operating. Forward rules derive only what is supported, so a cycle cannot start itself: the risk check needs the risk cache.",
+      "and": [
+        { "call": "hardware_ready", "args": [{ "@id": "var:Plan" }, { "@id": "var:Node" }] },
+        {
+          "call": "node",
+          "args": [{ "@id": "var:Node" }, { "@id": "var:_0" }, { "@id": "var:Groups" }]
+        },
+        { "call": "all_groups", "args": [{ "@id": "var:Groups" }, { "@id": "var:Plan" }] }
+      ],
+      "then": { "call": "operating", "args": [{ "@id": "var:Plan" }, { "@id": "var:Node" }] }
+    },
+    { "@type": "Fact", "then": { "call": "all_operating", "args": ["[]", { "@id": "var:_0" }] } },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "operating", "args": [{ "@id": "var:Plan" }, { "@id": "var:Node" }] },
+        { "call": "all_operating", "args": [{ "@id": "var:Rest" }, { "@id": "var:Plan" }] }
+      ],
+      "then": {
+        "call": "all_operating",
+        "args": [
+          { "list": [{ "@id": "var:Node" }], "tail": { "@id": "var:Rest" } },
+          { "@id": "var:Plan" }
+        ]
+      }
+    },
+    {
+      "@type": "Rule",
+      "comment": "A plan is feasible when every critical service operates, and best when no feasible plan is cheaper.",
+      "and": [
+        { "call": "repair_plan", "args": [{ "@id": "var:Plan" }, { "@id": "var:Cost" }] },
+        { "call": "critical_services", "args": [{ "@id": "var:Required" }] },
+        { "call": "all_operating", "args": [{ "@id": "var:Required" }, { "@id": "var:Plan" }] }
+      ],
+      "then": { "call": "feasible_repair", "args": [{ "@id": "var:Plan" }, { "@id": "var:Cost" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "feasible_repair", "args": [{ "@id": "var:_0" }, { "@id": "var:Other" }] },
+        { "call": "lt", "args": [{ "@id": "var:Other" }, { "@id": "var:Cost" }] }
+      ],
+      "then": { "call": "cheaper_repair", "args": [{ "@id": "var:Cost" }] }
+    },
+    {
+      "@type": "Rule",
+      "and": [
+        { "call": "feasible_repair", "args": [{ "@id": "var:Plan" }, { "@id": "var:Cost" }] },
+        { "call": "not", "args": [{ "call": "cheaper_repair", "args": [{ "@id": "var:Cost" }] }] }
+      ],
+      "then": { "call": "best_repair", "args": [{ "@id": "var:Plan" }, { "@id": "var:Cost" }] }
+    },
+    {
+      "@type": "Rule",
+      "comment": "A function is affected when its node does not operate without repairs, and restored when it operates under the best plan.",
+      "and": [
+        { "call": "business_function", "args": [{ "@id": "var:Function" }, { "@id": "var:Node" }] },
+        { "call": "not", "args": [{ "call": "operating", "args": ["[]", { "@id": "var:Node" }] }] }
+      ],
+      "then": { "call": "affected_function", "args": [{ "@id": "var:Function" }] }
+    },
+    {
+      "@type": "Rule",
+      "and": [
+        { "call": "best_repair", "args": [{ "@id": "var:Plan" }, { "@id": "var:_0" }] },
+        { "call": "business_function", "args": [{ "@id": "var:Function" }, { "@id": "var:Node" }] },
+        { "call": "operating", "args": [{ "@id": "var:Plan" }, { "@id": "var:Node" }] }
+      ],
+      "then": { "call": "restored_function", "args": [{ "@id": "var:Function" }] }
+    },
+    {
+      "@type": "Query",
+      "and": [{ "call": "affected_function", "args": [{ "@id": "var:Function" }] }],
+      "then": { "call": "affected_function", "args": [{ "@id": "var:Function" }] }
+    },
+    {
+      "@type": "Query",
+      "and": [{ "call": "best_repair", "args": [{ "@id": "var:Plan" }, { "@id": "var:Cost" }] }],
+      "then": { "call": "best_repair", "args": [{ "@id": "var:Plan" }, { "@id": "var:Cost" }] }
+    },
+    {
+      "@type": "Query",
+      "and": [{ "call": "restored_function", "args": [{ "@id": "var:Function" }] }],
+      "then": { "call": "restored_function", "args": [{ "@id": "var:Function" }] }
+    }
+  ]
+}

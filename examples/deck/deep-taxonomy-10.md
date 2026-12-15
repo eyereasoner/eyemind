@@ -2,7 +2,7 @@
 
 *Ten levels down a family tree of categories, ignoring every dead end on the way.*
 
-[deep-taxonomy-10.js](https://github.com/eyereasoner/eyemind/blob/main/examples/deep-taxonomy-10.js) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/deep-taxonomy-10.js) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/deep-taxonomy-10.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/deep-taxonomy-10.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=deep-taxonomy-10)
+[deep-taxonomy-10.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/deep-taxonomy-10.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/deep-taxonomy-10.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/deep-taxonomy-10.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/deep-taxonomy-10.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=deep-taxonomy-10)
 
 ---
 
@@ -32,44 +32,66 @@ to follow by hand.
 
 ## What we tell eyemind
 
-One fact, and three rules per level, which a loop states. The program is
-JavaScript, so it can compute its own rules:
+A program is a JSON-LD document: a list of `statements`, each with a
+`@type` that says what kind of statement it is. This one has one fact, three
+rules per level, and a question:
 
-```js
-fact(type('ind', 'n0'))
-for (let level = 1; level <= 10; level++) {
-  implied_by(type(X, `n${level}`), type(X, `n${level - 1}`))
-  implied_by(type(X, `i${level}`), type(X, `n${level - 1}`))
-  implied_by(type(X, `j${level}`), type(X, `n${level - 1}`))
+```json
+{ "@type": "Fact", "then": { "call": "type", "args": ["ind", "n0"] } },
+{
+  "@type": "BackwardRule",
+  "and": [{ "call": "type", "args": [{ "@id": "var:X" }, "n0"] }],
+  "then": { "call": "type", "args": [{ "@id": "var:X" }, "n1"] }
+},
+{
+  "@type": "BackwardRule",
+  "and": [{ "call": "type", "args": [{ "@id": "var:X" }, "n0"] }],
+  "then": { "call": "type", "args": [{ "@id": "var:X" }, "i1"] }
+},
+{
+  "@type": "BackwardRule",
+  "and": [{ "call": "type", "args": [{ "@id": "var:X" }, "n0"] }],
+  "then": { "call": "type", "args": [{ "@id": "var:X" }, "j1"] }
+},
+…
+{
+  "@type": "Query",
+  "and": [{ "call": "type", "args": [{ "@id": "var:X" }, "n10"] }],
+  "then": { "call": "type", "args": [{ "@id": "var:X" }, "n10"] }
 }
-query(type(X, 'n10'))
 ```
 
-- `fact(...)` states something true outright: `ind` is of type `n0`.
-- `implied_by(conclusion, condition)` is a **backward rule**: *the conclusion
-  holds whenever the condition holds*. The first rule of level 1 reads
-  *"X is an `n1` if X is an `n0`"*.
-- `X` is a **variable**: capitalized names stand for whatever value makes
-  the rule fit. Each rule gets its own fresh `X`.
-- The `n` rules are the real chain; `i` and `j` are the side branches. In
-  all, the loop states 30 rules, so with the fact the program has 31
-  numbered **clauses** (a clause is one fact or one rule): the fact is
-  clause 1, and level K's three rules are clauses 3K−1, 3K and 3K+1.
-- `query(...)` is the question: *"which X are of type `n10`?"* eyemind works
-  backward from it: to show `n10` it looks for a rule that concludes `n10`,
-  then tries to show that rule's condition, and so on.
+- A `Fact` states its `then` as true outright: `ind` is of type `n0`. A
+  `call` names a relation and its `args` are its arguments; a plain string
+  such as `"ind"` is a name.
+- A `BackwardRule` is used on demand: *its `then` holds whenever every goal
+  of its `and` holds*. The first rule of level 1 reads *"X is an `n1` if X
+  is an `n0`"*.
+- `{ "@id": "var:X" }` is a **variable**: it stands for whatever value makes
+  the rule fit. Each statement gets its own fresh `X`.
+- The `n` rules are the real chain; `i` and `j` are the side branches. The
+  `…` stands for levels 2 to 10, stated the same way, three statements
+  each. In all, the program has 30 rules, so with the fact it has 31
+  numbered **clauses** (a clause is one fact or one rule, one statement
+  each): the fact is clause 1, and level K's three rules are clauses 3K−1,
+  3K and 3K+1.
+- The `Query` is the question: *"which X are of type `n10`?"*, reporting
+  each answer as its `then` term. eyemind works backward from it: to show
+  `n10` it looks for a rule that concludes `n10`, then tries to show that
+  rule's condition, and so on.
 
 ---
 
 ## What eyemind concludes
 
+eyemind writes its conclusions as JSON-LD: one `ls:Answer` for each answer,
+whose `ls:term` is the answer written as a term:
+
 ```js
-// Answers: each instance of a query() that holds.
 type('ind', 'n10')
 ```
 
-The comment line says what follows: every answer to the query. There is
-one: `ind` is an `n10`. The side categories are never needed, so they never
+There is one answer: `ind` is an `n10`. The side categories are never needed, so they never
 appear in the answer.
 
 ---
@@ -166,16 +188,16 @@ more, but never disproportionately more.
 ## Try it
 
 ```sh
-eyemind examples/deep-taxonomy-10.js
-eyemind --stats examples/deep-taxonomy-10.js
-eyemind --proof examples/deep-taxonomy-10.js
-eyemind -c examples/deep-taxonomy-10.js
-eyemind --check-proof examples/proof/deep-taxonomy-10.js examples/deep-taxonomy-10.js
+eyemind examples/deep-taxonomy-10.jsonld
+eyemind --stats examples/deep-taxonomy-10.jsonld
+eyemind --proof examples/deep-taxonomy-10.jsonld
+eyemind -c examples/deep-taxonomy-10.jsonld
+eyemind --check-proof examples/proof/deep-taxonomy-10.js examples/deep-taxonomy-10.jsonld
 ```
 
 `--stats` adds a line counting the work: 11 inferences, one per step of the
 ladder. In the [playground](https://eyereasoner.github.io/eyemind/playground/#example=deep-taxonomy-10),
-change the last line to `query(type(X, 'j7'))` and the answer becomes
+change `"n10"` in the `Query`'s `and` and `then` to `"j7"`, and the answer becomes
 `type('ind', 'j7')`: a side branch, reached by climbing six levels first. Its
 proof has 8 call tables: for `j7`, and for `n6` down to `n0`.
 

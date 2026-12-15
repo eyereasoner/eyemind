@@ -2,7 +2,7 @@
 
 *Solving equations up to x⁴ with formulas from the 1500s and 1700s.*
 
-[polynomial.js](https://github.com/eyereasoner/eyemind/blob/main/examples/polynomial.js) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/polynomial.js) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/polynomial.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/polynomial.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=polynomial)
+[polynomial.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/polynomial.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/polynomial.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/polynomial.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/polynomial.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=polynomial)
 
 ---
 
@@ -36,64 +36,180 @@ front of each power of x, highest power first. Each number is a **complex
 number**: an ordinary part plus a multiple of *i*. It is written
 `[Real, Imaginary]`; for ordinary numbers the second part is 0.
 
-```js
-// x^4 - 10x^3 + 35x^2 - 50x + 24, and
-// x^4 + (-9-5i)x^3 + (14+33i)x^2 + (24-44i)x - 26.
-query(roots([[1, 0], [-10, 0], [35, 0], [-50, 0], [24, 0]], _))
-query(roots([[1, 0], [-9, -5], [14, 33], [24, -44], [-26, 0]], _))
+A program is a JSON-LD document: a list of `statements`, each with a
+`@type` that says what kind of statement it is. It ends with two queries;
+the first:
+
+```json
+{
+  "@type": "Query",
+  "comment": "query x^4 - 10x^3 + 35x^2 - 50x + 24, and x^4 + (-9-5i)x^3 + (14+33i)x^2 + (24-44i)x - 26.",
+  "and": [
+    {
+      "call": "roots",
+      "args": [
+        {
+          "list": [
+            { "list": [1, 0] },
+            { "list": [-10, 0] },
+            { "list": [35, 0] },
+            { "list": [-50, 0] },
+            { "list": [24, 0] }
+          ]
+        },
+        { "@id": "var:_0" }
+      ]
+    }
+  ],
+  "then": {
+    "call": "roots",
+    "args": [
+      {
+        "list": [
+          { "list": [1, 0] },
+          { "list": [-10, 0] },
+          { "list": [35, 0] },
+          { "list": [-50, 0] },
+          { "list": [24, 0] }
+        ]
+      },
+      { "@id": "var:_0" }
+    ]
+  }
+},
 ```
 
-So `[[1, 0], [-10, 0], [35, 0], [-50, 0], [24, 0]]` is
-1·x⁴ − 10·x³ + 35·x² − 50·x + 24. Each `query(...)` asks eyemind for the
-list of roots; `_` is a placeholder to be filled in. The second polynomial
-has complex coefficients; its roots are 3+2i, 5+i, i and 1+i.
+In a `call`, `args` are the arguments, and `{ "list": [...] }` is a list, so
+the polynomial is the list of lists `[[1, 0], [-10, 0], [35, 0], [-50, 0],
+[24, 0]]`, which is 1·x⁴ − 10·x³ + 35·x² − 50·x + 24. Each `Query` asks
+eyemind for the list of roots, `{ "@id": "var:_0" }`, a variable to be filled
+in, and reports its `then` term with the roots in place. The second
+polynomial has complex coefficients; its roots are 3+2i, 5+i, i and 1+i.
 
 ---
 
 ## What we tell eyemind: the method
 
 The program is the solver of Alain Colmerauer, one of the creators of
-Prolog, adapted for eyemind. It is about 150 lines, and his names and
-comments are kept in French. This is its heart:
+Prolog, adapted for eyemind. It has 62 statements, and his names and comments are kept in French,
+with English translations. This is its heart:
 
-```js
-implied_by(roots(P, L), findall(Z, racine(P, Z), L))
-// …
-implied_by(racine([A, B, C, D], Z), racine_cubique([A, B, C, D], Z))
-// Degree 4: substituting x = z + T with T = -B/4A removes the cubic term and
-// leaves z^4 + P z^2 + Q z + R = 0, solved by Lagrange's method.
-implied_by(
-  racine([A, B, C, D, E], Zp),
-  [
-    est(T, floordiv(B, fois([-4, 0], A))),
-    // …
-    solutionLagrange(P, Q, R, Z),
-    est(Zp, add(Z, T)),
+```json
+{
+  "@type": "BackwardRule",
+  "comment": "Liste des racines dun polynome: the list of a polynomial's roots.",
+  "and": [
+    {
+      "call": "findall",
+      "args": [
+        { "@id": "var:Z" },
+        { "call": "racine", "args": [{ "@id": "var:P" }, { "@id": "var:Z" }] },
+        { "@id": "var:L" }
+      ]
+    }
   ],
-)
+  "then": { "call": "roots", "args": [{ "@id": "var:P" }, { "@id": "var:L" }] }
+},
+…
+{
+  "@type": "BackwardRule",
+  "and": [
+    {
+      "call": "racine_cubique",
+      "args": [
+        {
+          "list": [
+            { "@id": "var:A" },
+            { "@id": "var:B" },
+            { "@id": "var:C" },
+            { "@id": "var:D" }
+          ]
+        },
+        { "@id": "var:Z" }
+      ]
+    }
+  ],
+  "then": {
+    "call": "racine",
+    "args": [
+      {
+        "list": [{ "@id": "var:A" }, { "@id": "var:B" }, { "@id": "var:C" }, { "@id": "var:D" }]
+      },
+      { "@id": "var:Z" }
+    ]
+  }
+},
+{
+  "@type": "BackwardRule",
+  "comment": "Degree 4: substituting x = z + T with T = -B/4A removes the cubic term and leaves z^4 + P z^2 + Q z + R = 0, solved by Lagrange's method.",
+  "and": [
+    {
+      "call": "est",
+      "args": [
+        { "@id": "var:T" },
+        {
+          "call": "floordiv",
+          "args": [
+            { "@id": "var:B" },
+            { "call": "fois", "args": [{ "list": [-4, 0] }, { "@id": "var:A" }] }
+          ]
+        }
+      ]
+    },
+    …
+    {
+      "call": "solutionLagrange",
+      "args": [{ "@id": "var:P" }, { "@id": "var:Q" }, { "@id": "var:R" }, { "@id": "var:Z" }]
+    },
+    {
+      "call": "est",
+      "args": [
+        { "@id": "var:Zp" },
+        { "call": "add", "args": [{ "@id": "var:Z" }, { "@id": "var:T" }] }
+      ]
+    }
+  ],
+  "then": {
+    "call": "racine",
+    "args": [
+      {
+        "list": [
+          { "@id": "var:A" },
+          { "@id": "var:B" },
+          { "@id": "var:C" },
+          { "@id": "var:D" },
+          { "@id": "var:E" }
+        ]
+      },
+      { "@id": "var:Zp" }
+    ]
+  }
+},
 ```
 
-`implied_by(head, body)` is a backward rule: *"the head holds if the body
-holds"*, where an array body means all its parts must hold. Capitalized names
-are variables, placeholders for any value; `[A, B, C, D, E]` is a list of
-five coefficients, which is how the rule recognises a degree-4 polynomial.
+A `BackwardRule` is used on demand: *its `then` holds if all the goals its
+`and` lists hold*, in the order written. `{ "@id": "var:Z" }` and the like
+are variables, placeholders for any value, the same value wherever a
+statement repeats them. A `then` whose first argument is a list of five
+coefficients, `A` to `E`, is how the rule recognises a degree-4 polynomial.
 
 `racine` ("root") finds one root at a time, with one rule per degree.
-`findall(Z, racine(P, Z), L)` is a built-in **collector**: it runs `racine`
-as many times as it can succeed and gathers every `Z` into the list `L`. So
-the first line reads: *"the roots of `P` are the list of everything `racine`
-finds for `P`."*
+`findall` is a built-in **collector**: it runs its second argument,
+`racine(P, Z)`, as many times as it can succeed and gathers every `Z` into
+the list `L`. So the first rule reads: *"the roots of `P` are the list of
+everything `racine` finds for `P`."*
 
 Lagrange's quartic rule collects the roots of its auxiliary cubic through a
-separate predicate, so that collection depends only on a lower degree.
-Colmerauer's Prolog version builds arithmetic calls with `=..` and uses cuts
-after zero tests. Here each operation has its own clause, and the branches
-use numeric comparisons to make their zero and nonzero cases exclusive.
+separate predicate, `racine_cubique`, so that collection depends only on a
+lower degree. Colmerauer's Prolog version builds arithmetic calls with `=..`
+and uses cuts after zero tests. Here each operation has its own statement,
+and the branches use numeric comparisons to make their zero and nonzero
+cases exclusive.
 
-`est(Z, Expr)` ("is") evaluates a complex expression, written out as
-ordinary rules: `fois` is times, `add` plus, `moins` minus, `floordiv` here
+An `est` call ("is") evaluates the complex expression of its second
+argument into its first, by ordinary backward rules: `fois` is times, `add` plus, `moins` minus, `floordiv` here
 complex division, `carre`, `cube` and `pquatre` the second, third and fourth
-powers. `racine(N, X)` inside `est` is an N-th root; it gives one root, and
+powers. `racine` with two arguments inside an `est` expression is an N-th root; it gives one root, and
 the others come from multiplying it by each root of one (`racarreeun`,
 `racubiqueun`). Underneath, everything comes down to floating-point
 arithmetic on the two parts of each number.
@@ -102,14 +218,16 @@ arithmetic on the two parts of each number.
 
 ## What eyemind concludes
 
+eyemind writes its conclusions as JSON-LD: one `ls:Answer` for each answer,
+whose `ls:term` is the answer written as a term:
+
 ```js
-// Answers: each instance of a query() that holds.
 roots([[1, 0], [-10, 0], [35, 0], [-50, 0], [24, 0]], [[4.000000007450581, 0.0], [2.9999999925494194, 0.0], [1.9999999925494194, 0.0], [1.0000000074505806, 0.0]])
 roots([[1, 0], [-9, -5], [14, 33], [24, -44], [-26, 0]], [[3.000000000000004, 2.0000000000000013], [5.000000000000006, 0.9999999999999931], [-6.217248937900877e-15, 1.0000000000000022], [0.999999999999996, 1.0000000000000033]])
 ```
 
-The first line is a comment saying what follows. Then one answer per query:
-the polynomial again, followed by its list of roots.
+There is one answer per query: the polynomial again, followed by its list
+of roots.
 
 | Polynomial | Roots found | Exact roots |
 |---|---|---|
@@ -216,14 +334,14 @@ rounded roots are exact.
 ## Try it
 
 ```sh
-eyemind examples/polynomial.js
-eyemind --proof --goal "racine([[1, 0], [-6, 0], [11, 0], [-6, 0]], Z)" examples/polynomial.js > /tmp/cubic.js
+eyemind examples/polynomial.jsonld
+eyemind --proof --goal "racine([[1, 0], [-6, 0], [11, 0], [-6, 0]], Z)" examples/polynomial.jsonld > /tmp/cubic.js
 ```
 
 The second command solves the cubic x³ − 6x² + 11x − 6 one root at a time,
 with no collection: about 3, 1 and 2, each with a rounding error near 10⁻¹⁶.
 To check that proof, pass the same goal again:
-`eyemind --goal "racine([[1, 0], [-6, 0], [11, 0], [-6, 0]], Z)" --check-proof /tmp/cubic.js examples/polynomial.js`.
+`eyemind --goal "racine([[1, 0], [-6, 0], [11, 0], [-6, 0]], Z)" --check-proof /tmp/cubic.js examples/polynomial.jsonld`.
 The checker answers the goal from the proof's call tables and computes every
 calculation itself. Its verdict is `'checked'`, and its report lists the
 three `racine` answers.

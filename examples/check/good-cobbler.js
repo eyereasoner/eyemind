@@ -1,9 +1,6 @@
 // Checked answers: these follow from the input program and are every answer of its questions.
-good_at('joe', 'cobbler')
-good_at('jane', 'carpenter')
-classified_as('joe', 'cobbler')
-classified_as('jane', 'carpenter')
-classified_as('sam', 'cobbler')
+rdf(iri('http://example.org/good-cobbler#test'), iri('http://example.org/good-cobbler#goodAt'), iri('http://example.org/good-cobbler#Cobbler'), 'default_graph')
+rdf(iri('http://example.org/good-cobbler#joe'), iri('http://example.org/good-cobbler#classifiedAs'), iri('http://example.org/good-cobbler#Cobbler'), 'default_graph')
 
 // Proof check (LS-SPEC 11.2-11.6):
 // Questions: every claim is an answer, and every required answer is claimed.

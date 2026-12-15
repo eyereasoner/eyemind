@@ -2,7 +2,7 @@
 
 *A number trick that always lands on 6174 — checked for every case, with one honest caveat.*
 
-[kaprekar.js](https://github.com/eyereasoner/eyemind/blob/main/examples/kaprekar.js) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/kaprekar.js) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/kaprekar.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/kaprekar.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=kaprekar)
+[kaprekar.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/kaprekar.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/kaprekar.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/kaprekar.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/kaprekar.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=kaprekar)
 
 ---
 
@@ -49,76 +49,104 @@ order ignored) once. Leaving out the ten where all digits are equal (0000,
 
 ## What we tell eyemind
 
-One step of the routine, written as a backward rule:
+A program is a JSON-LD document: a list of `statements`, each with a
+`@type` that says what kind of statement it is. One step of the routine is
+a backward rule:
 
-```js
-// One step: the largest number the digits make minus the smallest.
-implied_by(
-  kaprekar_step(A, B),
-  [
-    digits(A, Ds),
-    sort4(Ds, Asc),
-    reverse(Asc, Desc),
-    number_of(Asc, Low),
-    number_of(Desc, High),
-    is(B, sub(High, Low)),
+```json
+{
+  "@type": "BackwardRule",
+  "comment": "One step: the largest number the digits make minus the smallest.",
+  "and": [
+    { "call": "digits", "args": [{ "@id": "var:A" }, { "@id": "var:Ds" }] },
+    { "call": "sort4", "args": [{ "@id": "var:Ds" }, { "@id": "var:Asc" }] },
+    { "call": "reverse", "args": [{ "@id": "var:Asc" }, { "@id": "var:Desc" }] },
+    { "call": "number_of", "args": [{ "@id": "var:Asc" }, { "@id": "var:Low" }] },
+    { "call": "number_of", "args": [{ "@id": "var:Desc" }, { "@id": "var:High" }] },
+    {
+      "call": "is",
+      "args": [
+        { "@id": "var:B" },
+        { "call": "sub", "args": [{ "@id": "var:High" }, { "@id": "var:Low" }] }
+      ]
+    }
   ],
-)
+  "then": { "call": "kaprekar_step", "args": [{ "@id": "var:A" }, { "@id": "var:B" }] }
+},
 ```
 
-`implied_by(conclusion, conditions)` is a **backward rule**: the conclusion
-holds when all the conditions in the list hold, and eyemind uses it only
-when it needs it. Capitalized names are **variables**, placeholders for
-values. Read it as: *one step takes A to B if A's digits, sorted low to high,
-make the number Low, sorted high to low make High, and B is High − Low.*
-Other rules, not shown, split a number into its four digits, sort them, turn
-digits back into a number, and list one representative number per multiset.
+A `BackwardRule` is used only when eyemind needs it: its `then` holds when
+all the goals its `and` lists hold, in order. A `call` names a relation and
+its `args` are its arguments; `{ "@id": "var:A" }` is a **variable**, a
+placeholder for a value, the same wherever the rule repeats it. Read it as:
+*one step takes A to B if A's digits, sorted low to high, make the number
+Low, sorted high to low make High, and B is High − Low.* Other rules, not
+shown, split a number into its four digits, sort them, turn digits back
+into a number, and list one representative number per multiset.
 
 And the claim to test:
 
-```js
-// reaches_6174(A, Steps): A was reached after Steps steps, and 6174 follows
-// before the total number of steps exceeds seven.
-fact(reaches_6174(6174, _))
-implied_by(
-  reaches_6174(A, Steps),
-  [
-    ne(A, 6174),
-    lt(Steps, 7),
-    kaprekar_step(A, B),
-    is(Next, add(Steps, 1)),
-    reaches_6174(B, Next),
+```json
+{
+  "@type": "Fact",
+  "comment": "reaches_6174(A, Steps): A was reached after Steps steps, and 6174 follows before the total number of steps exceeds seven.",
+  "then": { "call": "reaches_6174", "args": [6174, { "@id": "var:_0" }] }
+},
+{
+  "@type": "BackwardRule",
+  "and": [
+    { "call": "ne", "args": [{ "@id": "var:A" }, 6174] },
+    { "call": "lt", "args": [{ "@id": "var:Steps" }, 7] },
+    { "call": "kaprekar_step", "args": [{ "@id": "var:A" }, { "@id": "var:B" }] },
+    {
+      "call": "is",
+      "args": [{ "@id": "var:Next" }, { "call": "add", "args": [{ "@id": "var:Steps" }, 1] }]
+    },
+    { "call": "reaches_6174", "args": [{ "@id": "var:B" }, { "@id": "var:Next" }] }
   ],
-)
-
-// The claim holds when no multiset is a counterexample; not(...) checks
-// every one.
-implied_by('counterexample', [digit_multiset(A), not(reaches_6174(A, 0))])
-implied_by(kaprekar_verified(6174, 7), not('counterexample'))
+  "then": { "call": "reaches_6174", "args": [{ "@id": "var:A" }, { "@id": "var:Steps" }] }
+},
+{
+  "@type": "BackwardRule",
+  "comment": "The claim holds when no multiset is a counterexample; not(...) checks every one.",
+  "and": [
+    { "call": "digit_multiset", "args": [{ "@id": "var:A" }] },
+    { "call": "not", "args": [{ "call": "reaches_6174", "args": [{ "@id": "var:A" }, 0] }] }
+  ],
+  "then": { "call": "counterexample" }
+},
+{
+  "@type": "BackwardRule",
+  "and": [{ "call": "not", "args": ["counterexample"] }],
+  "then": { "call": "kaprekar_verified", "args": [6174, 7] }
+},
 ```
 
-- 6174 itself has arrived, however many steps it took (`_` means "any value,
-  we don't care").
+- 6174 itself has arrived, however many steps it took: the fact's variable
+  `var:_0` occurs nowhere else, so any value fits.
 - Any other number A, reached after `Steps` steps with fewer than 7 used,
   arrives if one more step leads to a number that arrives.
 - A **counterexample** is a multiset that does *not* reach 6174 within
-  seven steps starting from step 0.
+  seven steps starting from step 0. The `then` `{ "call": "counterexample" }`
+  is a call without arguments, and the plain string `"counterexample"` in
+  the last rule names the same thing.
 - The claim `kaprekar_verified(6174, 7)` holds if there is no counterexample.
 
-`not(...)` means "cannot be shown". To decide it, eyemind tries to show the
-thing inside and concludes the opposite if it fails. That works here because
+A `not` call means "cannot be shown". To decide it, eyemind tries to show
+its argument and concludes the opposite if it fails. That works here because
 the search is finite: 705 multisets, at most seven steps each.
 
 ---
 
 ## What eyemind concludes
 
+eyemind writes its conclusions as JSON-LD: one `ls:Answer` for each answer,
+whose `ls:term` is the answer written as a term:
+
 ```js
-// Answers: each instance of a query() that holds.
 kaprekar_verified(6174, 7)
 ```
 
-The comment line says what follows: the answers to the program's question.
 eyemind searched all 705 multisets and found no counterexample, so the claim
 holds. `--stats` reports 152,940 inferences for that search.
 
@@ -238,16 +266,17 @@ small check: one level of search, with every inner call looked up.
 ## Try it
 
 ```sh
-eyemind examples/kaprekar.js            # the answers
-eyemind --proof examples/kaprekar.js    # answers with their proof
-eyemind --goal "kaprekar_step(3524, B)" examples/kaprekar.js
+eyemind examples/kaprekar.jsonld            # the answers
+eyemind --proof examples/kaprekar.jsonld    # answers with their proof
+eyemind --goal "kaprekar_step(3524, B)" examples/kaprekar.jsonld
 ```
 
 Or open it in the [playground](https://eyereasoner.github.io/eyemind/playground/#example=kaprekar).
 The `--goal` line asks for one step of the routine: it answers
 `kaprekar_step(3524, 3087)`, the first line of the example above.
 
-- On a copy, change `lt(Steps, 7)` to `lt(Steps, 6)`: the conclusion
+- On a copy, change the `args` of the `lt` goal from
+  `[{ "@id": "var:Steps" }, 7]` to `[{ "@id": "var:Steps" }, 6]`: the conclusion
   disappears, because some numbers really do need all seven steps.
 - Ask for `kaprekar_step(1000, B)`: the answer is 999, because 1000 is
   treated as the digits 1, 0, 0, 0, and 1000 − 0001 = 999. The next step

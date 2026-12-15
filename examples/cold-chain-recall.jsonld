@@ -1,0 +1,237 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Program",
+  "comment": [
+    "A chilled-food distributor receives temperature readings taken when its batches change hands, and two sensors disagree about batch A. Only messages numbered after the checkpoint, the last message already processed, count. When two sensors read the same sample, the calibrated logger outranks the handheld thermometer. The program concludes that batch A, read at 9.4 degrees, is quarantined, that its two destinations must be notified, and that an inspection task exists for it; batch B, at 7.5 degrees, passes.",
+    "It shows forward rules that select evidence, a negation (not) that the proof records as an absence a checker can verify, and a conclusion with a variable only the conclusion mentions: the task, which eyemind names with a new placeholder term (a Skolem term). Temperatures are integer tenths of a degree Celsius; the 8-degree limit is illustrative. Nothing is actually notified or quarantined."
+  ],
+  "statements": [
+    { "@type": "Fact", "then": { "call": "checkpoint", "args": [42] } },
+    { "@type": "Fact", "then": { "call": "temperature_limit", "args": [80] } },
+    { "@type": "Fact", "then": { "call": "sensor_priority", "args": ["handheld", 1] } },
+    { "@type": "Fact", "then": { "call": "sensor_priority", "args": ["calibrated_logger", 2] } },
+    {
+      "@type": "Fact",
+      "comment": "observation(Id, Sample, Batch, Sequence, Sensor, TemperatureTenthC)",
+      "then": {
+        "call": "observation",
+        "args": ["old_b", "old_handover", "batch_b", 41, "calibrated_logger", 120]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "observation",
+        "args": ["handheld_a", "handover_a", "batch_a", 43, "handheld", 72]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "observation",
+        "args": ["logger_a", "handover_a", "batch_a", 44, "calibrated_logger", 94]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "observation",
+        "args": ["logger_b", "handover_b", "batch_b", 45, "calibrated_logger", 75]
+      }
+    },
+    { "@type": "Fact", "then": { "call": "destination", "args": ["batch_a", "north_depot"] } },
+    { "@type": "Fact", "then": { "call": "destination", "args": ["batch_a", "station_shop"] } },
+    { "@type": "Fact", "then": { "call": "destination", "args": ["batch_b", "south_depot"] } },
+    {
+      "@type": "Rule",
+      "comment": "Only messages after the checkpoint are current.",
+      "and": [
+        {
+          "call": "observation",
+          "args": [
+            { "@id": "var:Id" },
+            { "@id": "var:Sample" },
+            { "@id": "var:Batch" },
+            { "@id": "var:Sequence" },
+            { "@id": "var:Sensor" },
+            { "@id": "var:Temperature" }
+          ]
+        },
+        { "call": "checkpoint", "args": [{ "@id": "var:Committed" }] },
+        { "call": "gt", "args": [{ "@id": "var:Sequence" }, { "@id": "var:Committed" }] }
+      ],
+      "then": {
+        "call": "current_reading",
+        "args": [
+          { "@id": "var:Id" },
+          { "@id": "var:Sample" },
+          { "@id": "var:Batch" },
+          { "@id": "var:Sensor" },
+          { "@id": "var:Temperature" }
+        ]
+      }
+    },
+    {
+      "@type": "Rule",
+      "comment": "A sample conflicts when one current reading is within the limit and another is above it.",
+      "and": [
+        {
+          "call": "current_reading",
+          "args": [
+            { "@id": "var:_0" },
+            { "@id": "var:Sample" },
+            { "@id": "var:Batch" },
+            { "@id": "var:_1" },
+            { "@id": "var:Low" }
+          ]
+        },
+        {
+          "call": "current_reading",
+          "args": [
+            { "@id": "var:_2" },
+            { "@id": "var:Sample" },
+            { "@id": "var:Batch" },
+            { "@id": "var:_3" },
+            { "@id": "var:High" }
+          ]
+        },
+        { "call": "temperature_limit", "args": [{ "@id": "var:Limit" }] },
+        { "call": "le", "args": [{ "@id": "var:Low" }, { "@id": "var:Limit" }] },
+        { "call": "gt", "args": [{ "@id": "var:High" }, { "@id": "var:Limit" }] }
+      ],
+      "then": {
+        "call": "conflicting_sample",
+        "args": [{ "@id": "var:Sample" }, { "@id": "var:Batch" }]
+      }
+    },
+    {
+      "@type": "Rule",
+      "comment": "A reading is superseded when a higher-priority sensor read the same sample.",
+      "and": [
+        {
+          "call": "current_reading",
+          "args": [
+            { "@id": "var:Id" },
+            { "@id": "var:Sample" },
+            { "@id": "var:Batch" },
+            { "@id": "var:Sensor" },
+            { "@id": "var:_0" }
+          ]
+        },
+        {
+          "call": "current_reading",
+          "args": [
+            { "@id": "var:_1" },
+            { "@id": "var:Sample" },
+            { "@id": "var:Batch" },
+            { "@id": "var:OtherSensor" },
+            { "@id": "var:_2" }
+          ]
+        },
+        { "call": "sensor_priority", "args": [{ "@id": "var:Sensor" }, { "@id": "var:Priority" }] },
+        {
+          "call": "sensor_priority",
+          "args": [{ "@id": "var:OtherSensor" }, { "@id": "var:OtherPriority" }]
+        },
+        { "call": "gt", "args": [{ "@id": "var:OtherPriority" }, { "@id": "var:Priority" }] }
+      ],
+      "then": { "call": "superseded", "args": [{ "@id": "var:Id" }] }
+    },
+    {
+      "@type": "Rule",
+      "comment": "The readings that count are those nothing supersedes.",
+      "and": [
+        {
+          "call": "current_reading",
+          "args": [
+            { "@id": "var:Id" },
+            { "@id": "var:_0" },
+            { "@id": "var:Batch" },
+            { "@id": "var:_1" },
+            { "@id": "var:Temperature" }
+          ]
+        },
+        { "call": "not", "args": [{ "call": "superseded", "args": [{ "@id": "var:Id" }] }] }
+      ],
+      "then": {
+        "call": "selected_reading",
+        "args": [{ "@id": "var:Id" }, { "@id": "var:Batch" }, { "@id": "var:Temperature" }]
+      }
+    },
+    {
+      "@type": "Rule",
+      "comment": "A selected reading above the limit quarantines its batch, every destination of that batch is notified, and each quarantine gets an inspection task: Task appears only in the conclusion, so the task is a new named term.",
+      "and": [
+        {
+          "call": "selected_reading",
+          "args": [{ "@id": "var:Id" }, { "@id": "var:Batch" }, { "@id": "var:Temperature" }]
+        },
+        { "call": "temperature_limit", "args": [{ "@id": "var:Limit" }] },
+        { "call": "gt", "args": [{ "@id": "var:Temperature" }, { "@id": "var:Limit" }] }
+      ],
+      "then": { "call": "quarantine", "args": [{ "@id": "var:Batch" }, { "@id": "var:Id" }] }
+    },
+    {
+      "@type": "Rule",
+      "and": [
+        { "call": "quarantine", "args": [{ "@id": "var:Batch" }, { "@id": "var:_0" }] },
+        { "call": "destination", "args": [{ "@id": "var:Batch" }, { "@id": "var:Site" }] }
+      ],
+      "then": { "call": "notify", "args": [{ "@id": "var:Site" }, { "@id": "var:Batch" }] }
+    },
+    {
+      "@type": "Rule",
+      "and": [{ "call": "quarantine", "args": [{ "@id": "var:Batch" }, { "@id": "var:Evidence" }] }],
+      "then": {
+        "call": "inspection_task",
+        "args": [{ "@id": "var:Batch" }, { "@id": "var:Evidence" }, { "@id": "var:Task" }]
+      }
+    },
+    {
+      "@type": "Query",
+      "and": [
+        {
+          "call": "selected_reading",
+          "args": [{ "@id": "var:Id" }, { "@id": "var:Batch" }, { "@id": "var:Temperature" }]
+        }
+      ],
+      "then": {
+        "call": "selected_reading",
+        "args": [{ "@id": "var:Id" }, { "@id": "var:Batch" }, { "@id": "var:Temperature" }]
+      }
+    },
+    {
+      "@type": "Query",
+      "and": [
+        { "call": "conflicting_sample", "args": [{ "@id": "var:Sample" }, { "@id": "var:Batch" }] }
+      ],
+      "then": {
+        "call": "conflicting_sample",
+        "args": [{ "@id": "var:Sample" }, { "@id": "var:Batch" }]
+      }
+    },
+    {
+      "@type": "Query",
+      "and": [{ "call": "quarantine", "args": [{ "@id": "var:Batch" }, { "@id": "var:Evidence" }] }],
+      "then": { "call": "quarantine", "args": [{ "@id": "var:Batch" }, { "@id": "var:Evidence" }] }
+    },
+    {
+      "@type": "Query",
+      "and": [{ "call": "notify", "args": [{ "@id": "var:Site" }, { "@id": "var:Batch" }] }],
+      "then": { "call": "notify", "args": [{ "@id": "var:Site" }, { "@id": "var:Batch" }] }
+    },
+    {
+      "@type": "Query",
+      "and": [
+        {
+          "call": "inspection_task",
+          "args": [{ "@id": "var:Batch" }, { "@id": "var:Evidence" }, { "@id": "var:Task" }]
+        }
+      ],
+      "then": {
+        "call": "inspection_task",
+        "args": [{ "@id": "var:Batch" }, { "@id": "var:Evidence" }, { "@id": "var:Task" }]
+      }
+    }
+  ]
+}

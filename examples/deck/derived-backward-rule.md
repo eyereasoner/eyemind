@@ -2,7 +2,7 @@
 
 *An inverse relation becomes a rule that answers questions.*
 
-[derived-backward-rule.js](https://github.com/eyereasoner/eyemind/blob/main/examples/derived-backward-rule.js) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/derived-backward-rule.js) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/derived-backward-rule.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/derived-backward-rule.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=derived-backward-rule)
+[derived-backward-rule.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/derived-backward-rule.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/derived-backward-rule.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/derived-backward-rule.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/derived-backward-rule.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=derived-backward-rule)
 
 ---
 
@@ -32,29 +32,45 @@ that answers `childOf` questions by reversing `parentOf` facts.
 
 ## What we tell eyemind
 
-```js
-fact(inv_of('parentOf', 'childOf'))
-fact(t('alice', 'parentOf', 'bob'))
+The program is a JSON-LD document: a list of `statements`, each with a
+`@type` that says what kind of statement it is. This is all of it:
 
-// For each pair of inverse relations, a rule that reverses one into the other.
-implies(inv_of(P, Q),
-  implied_by(t(X, Q, Y), t(Y, P, X)))
-
-// A child has its parent as a parent.
-implies(t(X, 'childOf', Y), t(X, 'hasParent', Y))
+```json
+{ "@type": "Fact", "then": { "call": "inv_of", "args": ["parentOf", "childOf"] } },
+{ "@type": "Fact", "then": { "call": "t", "args": ["alice", "parentOf", "bob"] } },
+{
+  "@type": "Rule",
+  "comment": "For each pair of inverse relations, a rule that reverses one into the other.",
+  "and": [{ "call": "inv_of", "args": [{ "@id": "var:P" }, { "@id": "var:Q" }] }],
+  "then": {
+    "call": "implied_by",
+    "args": [
+      { "call": "t", "args": [{ "@id": "var:X" }, { "@id": "var:Q" }, { "@id": "var:Y" }] },
+      { "call": "t", "args": [{ "@id": "var:Y" }, { "@id": "var:P" }, { "@id": "var:X" }] }
+    ]
+  }
+},
+{
+  "@type": "Rule",
+  "comment": "A child has its parent as a parent.",
+  "and": [{ "call": "t", "args": [{ "@id": "var:X" }, "childOf", { "@id": "var:Y" }] }],
+  "then": { "call": "t", "args": [{ "@id": "var:X" }, "hasParent", { "@id": "var:Y" }] }
+}
 ```
 
-- `fact(…)` states something plainly true. `t(subject, relation, object)` is
-  a simple sentence: `t('alice', 'parentOf', 'bob')` reads *Alice is parent
-  of Bob*.
-- Capitalized names such as `P`, `Q`, `X` and `Y` are variables: placeholders
-  that take whatever values make the rule fit.
-- `implies(condition, conclusion)` is a **forward rule**: whenever the
-  condition holds, eyemind adds the conclusion.
-- `implied_by(conclusion, condition)` is a **backward rule**: a definition
-  that eyemind consults only when a question needs it.
+- A `Fact` states its `then` as plainly true. A `call` names a relation and
+  its `args` are its arguments, so `t` with `["alice", "parentOf", "bob"]`
+  is a simple sentence, `t('alice', 'parentOf', 'bob')`: *Alice is parent of
+  Bob*. A plain string such as `"alice"` is a name.
+- `{ "@id": "var:P" }`, `var:Q`, `var:X` and `var:Y` are variables:
+  placeholders that take whatever values make the rule fit.
+- A `Rule` is a **forward rule**: whenever the goals of its `and` hold,
+  eyemind adds its `then`.
+- A call of `implied_by`, with a conclusion and a condition as its `args`,
+  is a **backward rule**: a definition that eyemind consults only when a
+  question needs it.
 
-The first rule is special: its conclusion is itself a backward rule. It reads
+The first rule is special: its `then` is itself a backward rule. It reads
 *for every inverse pair P and Q, X stands in relation Q to Y whenever Y
 stands in relation P to X*. `P` and `Q` are filled in from the inverse pair
 when the outer rule fires; `X` and `Y` appear only inside the new rule, so
@@ -68,11 +84,11 @@ The last rule says: *if X is a child of Y, then X has Y as a parent*.
 ## What eyemind concludes
 
 ```js
-// Conclusions: the facts the program derives, in the order derived.
 t('bob', 'hasParent', 'alice')
 ```
 
-The first line is a comment saying what follows. The one conclusion is that
+eyemind writes its conclusions as JSON-LD: one `ls:Answer` for each derived
+fact, whose `ls:term` is the fact written as a term. The one conclusion is that
 Bob has Alice as a parent. To reach it, the last rule had to ask *is Bob a
 child of anyone?* No fact says so; the backward rule made from the inverse
 pair answered it by turning *Alice is parent of Bob* around.
@@ -83,7 +99,8 @@ pair answered it by turning *Alice is parent of Bob* around.
 
 Before reasoning starts, eyemind compiles the potential backward rule as
 rule 5 and checks all its dependencies. Its certificate body includes the
-outer premise:
+outer premise. Written as terms, the way proofs write clauses, rule 3 and
+the rule it generates read:
 
 ```js
 implies(inv_of(P, Q), implied_by(t(X, Q, Y), t(Y, P, X))) // rule 3
@@ -128,7 +145,7 @@ It has three parts:
   found. A step reads `step(what, by which clause, with which values, using
   what)`, citing clauses by their number in the program: the two facts are
   clauses 1 and 2, the rule inside a rule is 3, the `hasParent` rule 4 and
-  the derived backward rule 5.
+  the derived backward rule 5, which follows the program's four statements.
 - **The certificate**: the **listing** `derived(t(A, B, C), [...])` holds
   every `t` fact forward rules derived, and each **call table**
   `called(Call, Answers)` every answer of a call made while answering the
@@ -175,15 +192,15 @@ generating premise, the inverse-pair fact.
 ## Try it
 
 ```sh
-eyemind examples/derived-backward-rule.js
-eyemind --proof examples/derived-backward-rule.js
-eyemind -c examples/derived-backward-rule.js
-eyemind --check-proof examples/proof/derived-backward-rule.js examples/derived-backward-rule.js
+eyemind examples/derived-backward-rule.jsonld
+eyemind --proof examples/derived-backward-rule.jsonld
+eyemind -c examples/derived-backward-rule.jsonld
+eyemind --check-proof examples/proof/derived-backward-rule.js examples/derived-backward-rule.jsonld
 ```
 
 Remove the inverse-pair fact: rule 5 is never switched on, nobody is known to
-be anyone's child, and eyemind reports no conclusions. Add
-`fact(t('alice', 'parentOf', 'carol'))` instead: the same derived rule now
+be anyone's child, and eyemind reports no conclusions. Add a `Fact` whose `then` is
+`{ "call": "t", "args": ["alice", "parentOf", "carol"] }` instead: the same derived rule now
 also concludes `t('carol', 'hasParent', 'alice')`.
 
 ---

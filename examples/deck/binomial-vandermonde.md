@@ -2,7 +2,7 @@
 
 *Exact binomial coefficients and a finite check of Vandermonde's identity.*
 
-[program](https://github.com/eyereasoner/eyemind/blob/main/examples/binomial-vandermonde.js) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/binomial-vandermonde.js) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/binomial-vandermonde.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/binomial-vandermonde.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=binomial-vandermonde)
+[program](https://github.com/eyereasoner/eyemind/blob/main/examples/binomial-vandermonde.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/binomial-vandermonde.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/binomial-vandermonde.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/binomial-vandermonde.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=binomial-vandermonde)
 
 ---
 
@@ -39,41 +39,121 @@ delegation example gives a counting interpretation of the relationship.
 
 ## What we tell eyemind
 
-The essential rules:
+A program is a JSON-LD document: a list of `statements`, each with a
+`@type` that says what kind of statement it is. The essential ones count
+selections:
 
-```js
-// choose(N, K, C): C = C(N, K), built one factor at a time
-implied_by(choose(N, K, C),
-  [ge(N, 0), ge(K, 0), le(K, N), is(Steps, min(K, sub(N, K))), choose_step(N, Steps, 0, 1, C)])
-fact(choose_step(_, K, K, Accumulator, Accumulator))
-implied_by(choose_step(N, K, I, Accumulator, C), [
-  lt(I, K), is(Next, add(I, 1)), is(Numerator, mul(Accumulator, sub(N, I))),
-  is(Updated, floordiv(Numerator, Next)), choose_step(N, K, Next, Updated, C),
-])
-
-// Both sides must give the same Sum
-implied_by(vandermonde(N, M, R, Sum), [
-  ge(N, 0), ge(M, 0), ge(R, 0), is(Total, add(N, M)), choose(Total, R, Sum),
-  is(Lower, max(0, sub(R, M))), is(Upper, min(N, R)), split_sum(N, M, R, Lower, Upper, Sum),
-])
-
-query(choose(24, 12, C))
-query(choose(100, 50, C))
-query(vandermonde(12, 10, 8, Sum))
-query(row_sum(12, 0, Sum))
+```json
+{
+  "@type": "BackwardRule",
+  "comment": "choose(N, K, C): C = C(N, K), built one factor at a time; every intermediate value is itself a binomial coefficient, so the division is exact.",
+  "and": [
+    { "call": "ge", "args": [{ "@id": "var:N" }, 0] },
+    { "call": "ge", "args": [{ "@id": "var:K" }, 0] },
+    { "call": "le", "args": [{ "@id": "var:K" }, { "@id": "var:N" }] },
+    {
+      "call": "is",
+      "args": [
+        { "@id": "var:Steps" },
+        {
+          "call": "min",
+          "args": [
+            { "@id": "var:K" },
+            { "call": "sub", "args": [{ "@id": "var:N" }, { "@id": "var:K" }] }
+          ]
+        }
+      ]
+    },
+    {
+      "call": "choose_step",
+      "args": [{ "@id": "var:N" }, { "@id": "var:Steps" }, 0, 1, { "@id": "var:C" }]
+    }
+  ],
+  "then": {
+    "call": "choose",
+    "args": [{ "@id": "var:N" }, { "@id": "var:K" }, { "@id": "var:C" }]
+  }
+},
+{
+  "@type": "Fact",
+  "then": {
+    "call": "choose_step",
+    "args": [
+      { "@id": "var:_0" },
+      { "@id": "var:K" },
+      { "@id": "var:K" },
+      { "@id": "var:Accumulator" },
+      { "@id": "var:Accumulator" }
+    ]
+  }
+},
+{
+  "@type": "BackwardRule",
+  "and": [
+    { "call": "lt", "args": [{ "@id": "var:I" }, { "@id": "var:K" }] },
+    {
+      "call": "is",
+      "args": [{ "@id": "var:Next" }, { "call": "add", "args": [{ "@id": "var:I" }, 1] }]
+    },
+    {
+      "call": "is",
+      "args": [
+        { "@id": "var:Numerator" },
+        {
+          "call": "mul",
+          "args": [
+            { "@id": "var:Accumulator" },
+            { "call": "sub", "args": [{ "@id": "var:N" }, { "@id": "var:I" }] }
+          ]
+        }
+      ]
+    },
+    {
+      "call": "is",
+      "args": [
+        { "@id": "var:Updated" },
+        { "call": "floordiv", "args": [{ "@id": "var:Numerator" }, { "@id": "var:Next" }] }
+      ]
+    },
+    {
+      "call": "choose_step",
+      "args": [
+        { "@id": "var:N" },
+        { "@id": "var:K" },
+        { "@id": "var:Next" },
+        { "@id": "var:Updated" },
+        { "@id": "var:C" }
+      ]
+    }
+  ],
+  "then": {
+    "call": "choose_step",
+    "args": [
+      { "@id": "var:N" },
+      { "@id": "var:K" },
+      { "@id": "var:I" },
+      { "@id": "var:Accumulator" },
+      { "@id": "var:C" }
+    ]
+  }
+},
+…
 ```
 
-`implied_by(conclusion, conditions)` is a backward rule: to establish the
-conclusion, eyemind establishes each condition in the list, in order.
-Capitalized names such as `N`, `K` and `Sum` are variables: placeholders that
-take a value when the rule is used. A `_` is a placeholder whose value nobody
-needs.
+A `BackwardRule` is used on demand: to establish its `then`, eyemind
+establishes each goal of its `and`, in order. A `call` names a relation and
+its `args` are its arguments; `{ "@id": "var:N" }` is a variable, a
+placeholder that takes a value when the rule is used, the same wherever the
+statement repeats it. `var:_0` is a variable whose value nobody needs. The
+`Fact` in the middle has variables too: it holds for any values that fit its
+pattern.
 
-Arithmetic is written as words: `add`, `sub`, `mul`, `floordiv` (whole-number
-division), `min`, `max`. `is(Steps, …)` computes a value and names it;
-`ge`, `le`, `lt` and `gt` compare (greater or equal, less or equal, less than,
-greater than). All numbers are exact whole numbers of any size, so nothing is
-rounded, even at 30 digits.
+Arithmetic is written as calls: `add`, `sub`, `mul`, `floordiv`
+(whole-number division), `min`, `max`. An `is` call gives its first argument
+the value of the calculation in its second; `ge`, `le`, `lt` and `gt`
+compare (greater or equal, less or equal, less than, greater than). All
+numbers are exact whole numbers of any size, so nothing is rounded, even at
+30 digits.
 
 - **`choose`** counts selections like a pocket calculator would: start at 1
   and, K times, multiply by the next factor from the top (24, 23, 22, …) and
@@ -81,25 +161,96 @@ rounded, even at 30 digits.
   value is itself a count of selections, so every division comes out even.
   Picking K of N is the same as leaving N − K out, so it uses whichever of K
   and N − K is smaller.
-- **`choose_step`** is that loop. `I` is how many factors are done and
-  `Accumulator` the running value. The fact says: once `I` reaches `K`, the
-  running value is the answer.
+- **`choose_step`** is that loop, a rule that calls itself with the next
+  count. `I` is how many factors are done and `Accumulator` the running
+  value. The fact says: once `I` reaches `K`, the running value is the
+  answer.
 - **`split_sum`** (not shown) walks over every split, adding
   C(N, K) × C(M, R − K) for each one. **`row_sum`** (not shown) adds a row of
   Pascal's triangle the same way.
+
+Both sides of the identity meet in one rule:
+
+```json
+{
+  "@type": "BackwardRule",
+  "comment": "Both sides must give the same Sum; K runs only over splits both groups can supply.",
+  "and": [
+    { "call": "ge", "args": [{ "@id": "var:N" }, 0] },
+    { "call": "ge", "args": [{ "@id": "var:M" }, 0] },
+    { "call": "ge", "args": [{ "@id": "var:R" }, 0] },
+    {
+      "call": "is",
+      "args": [
+        { "@id": "var:Total" },
+        { "call": "add", "args": [{ "@id": "var:N" }, { "@id": "var:M" }] }
+      ]
+    },
+    {
+      "call": "choose",
+      "args": [{ "@id": "var:Total" }, { "@id": "var:R" }, { "@id": "var:Sum" }]
+    },
+    {
+      "call": "is",
+      "args": [
+        { "@id": "var:Lower" },
+        {
+          "call": "max",
+          "args": [0, { "call": "sub", "args": [{ "@id": "var:R" }, { "@id": "var:M" }] }]
+        }
+      ]
+    },
+    {
+      "call": "is",
+      "args": [
+        { "@id": "var:Upper" },
+        { "call": "min", "args": [{ "@id": "var:N" }, { "@id": "var:R" }] }
+      ]
+    },
+    {
+      "call": "split_sum",
+      "args": [
+        { "@id": "var:N" },
+        { "@id": "var:M" },
+        { "@id": "var:R" },
+        { "@id": "var:Lower" },
+        { "@id": "var:Upper" },
+        { "@id": "var:Sum" }
+      ]
+    }
+  ],
+  "then": {
+    "call": "vandermonde",
+    "args": [{ "@id": "var:N" }, { "@id": "var:M" }, { "@id": "var:R" }, { "@id": "var:Sum" }]
+  }
+},
+```
+
 - **`vandermonde`** computes both sides into the *same* variable `Sum`. It
   only succeeds if the direct count and the split-by-split total are equal.
   The splits run from max(0, R − M) to min(N, R): only splits both groups can
   actually supply.
 
-`query(...)` lists the questions to answer.
+Four `Query` statements list the questions to answer; the first asks for
+C(24, 12):
+
+```json
+{
+  "@type": "Query",
+  "and": [{ "call": "choose", "args": [24, 12, { "@id": "var:C" }] }],
+  "then": { "call": "choose", "args": [24, 12, { "@id": "var:C" }] }
+},
+…
+```
 
 ---
 
 ## What eyemind concludes
 
+eyemind writes its conclusions as JSON-LD: one `ls:Answer` for each answer,
+whose `ls:term` is the answer written as a term:
+
 ```js
-// Answers: each instance of a query() that holds.
 choose(24, 12, 2704156)
 choose(100, 50, 100891344545564193334812497256)
 vandermonde(12, 10, 8, 319770)
@@ -224,7 +375,7 @@ pattern, for every N, M and R.
 ## Try it
 
 ```sh
-eyemind --goal "vandermonde(2, 1, 2, Sum)" examples/binomial-vandermonde.js
+eyemind --goal "vandermonde(2, 1, 2, Sum)" examples/binomial-vandermonde.jsonld
 ```
 
 The sum is 3. Picture 2 students and 1 teacher choosing 2 people. Only the

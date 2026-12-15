@@ -1,0 +1,446 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Program",
+  "comment": [
+    "A right to the value of personal data, in the age of AI.",
+    "A model of a research design in two parts. The legal analysis asks how such a right would fit existing EU law: it breaks the right into components and finds, for each, the provisions that already anchor it, fully or only in part, and the components no provision anchors at all. The policy evaluation then weighs ways of developing the right, from interpreting existing law to an autonomous right of data subjects, against what the analysis found: does an option close the gaps, does it treat personal data as a commodity, in tension with data protection as a fundamental right (art. 8 of the EU Charter of Fundamental Rights), and does the data subject, the person the data is about, get a claim of their own?",
+    "The program concludes how each component fits existing law (only the share of value has no anchor at all), what objections each option meets, and that only the autonomous right meets none and is recommended. It shows not(...) to find what is missing, and findall_sorted to collect provisions and objections into lists.",
+    "The provisions are summarized for illustration, and the decomposition is one working hypothesis among others: this models a research design, it is not legal advice."
+  ],
+  "statements": [
+    {
+      "@type": "Fact",
+      "comment": "What a right to the value of personal data would involve. Existing provisions, the component each anchors, how far, and why. GDPR is the General Data Protection Regulation, DMA the Digital Markets Act, DGA the Data Governance Act, and Directive 2019/770 covers digital content supplied to consumers. Ways of developing the right: the components an option delivers, and how it frames the right. Interpreting existing law can only strengthen what is already anchored, so its components follow from the analysis below.",
+      "then": {
+        "call": "component",
+        "args": [
+          "value_transparency",
+          "knowing that and how one's data creates value, including in AI training"
+        ]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "component",
+        "args": ["use_control", "deciding on the uses through which one's data creates value"]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "component",
+        "args": ["value_mobility", "taking one's data elsewhere, to have value created there"]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "component",
+        "args": ["value_recognition", "the law acknowledging that personal data has economic value"]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "component",
+        "args": ["collective_exercise", "exercising the right together, through an intermediary"]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "component",
+        "args": ["individual_enforcement", "enforcing the right oneself, before a court"]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "component",
+        "args": ["value_share", "receiving a share of the value one's data creates"]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "anchor",
+        "args": [
+          "GDPR art. 13-15",
+          "value_transparency",
+          "partial",
+          "information on purposes and recipients, not on the value created"
+        ]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "anchor",
+        "args": [
+          "AI Act art. 53(1)(d)",
+          "value_transparency",
+          "partial",
+          "a public summary of the content used to train general-purpose AI models, not per data subject"
+        ]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "anchor",
+        "args": [
+          "GDPR art. 7(3)",
+          "use_control",
+          "partial",
+          "consent can be withdrawn at any time, where processing rests on consent"
+        ]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "anchor",
+        "args": [
+          "GDPR art. 21",
+          "use_control",
+          "partial",
+          "a right to object, weighed against the controller's legitimate interests"
+        ]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "anchor",
+        "args": [
+          "GDPR art. 20",
+          "value_mobility",
+          "partial",
+          "portability of data the data subject provided, on consent or contract"
+        ]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "anchor",
+        "args": [
+          "DMA art. 6(9)",
+          "value_mobility",
+          "partial",
+          "continuous, real-time portability, but only from gatekeepers"
+        ]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "anchor",
+        "args": [
+          "Directive 2019/770 art. 3(1)",
+          "value_recognition",
+          "full",
+          "personal data recognized as what a consumer may provide in exchange for digital content"
+        ]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "anchor",
+        "args": [
+          "DGA ch. III",
+          "collective_exercise",
+          "partial",
+          "data intermediation services, without bargaining over value"
+        ]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "anchor",
+        "args": [
+          "GDPR art. 79 and 82",
+          "individual_enforcement",
+          "full",
+          "a judicial remedy and compensation for the data subject"
+        ]
+      }
+    },
+    { "@type": "Fact", "then": { "call": "option", "args": ["interpret_existing_law", "right"] } },
+    { "@type": "Fact", "then": { "call": "option", "args": ["extend_portability", "right"] } },
+    {
+      "@type": "Fact",
+      "then": { "call": "delivers", "args": ["extend_portability", "value_mobility"] }
+    },
+    {
+      "@type": "Fact",
+      "then": { "call": "delivers", "args": ["extend_portability", "value_transparency"] }
+    },
+    { "@type": "Fact", "then": { "call": "option", "args": ["data_dividend", "levy"] } },
+    { "@type": "Fact", "then": { "call": "delivers", "args": ["data_dividend", "value_share"] } },
+    {
+      "@type": "Fact",
+      "then": { "call": "delivers", "args": ["data_dividend", "collective_exercise"] }
+    },
+    { "@type": "Fact", "then": { "call": "option", "args": ["data_ownership", "property"] } },
+    { "@type": "Fact", "then": { "call": "delivers", "args": ["data_ownership", "value_share"] } },
+    { "@type": "Fact", "then": { "call": "delivers", "args": ["data_ownership", "use_control"] } },
+    {
+      "@type": "Fact",
+      "then": { "call": "delivers", "args": ["data_ownership", "value_mobility"] }
+    },
+    {
+      "@type": "Fact",
+      "then": { "call": "delivers", "args": ["data_ownership", "individual_enforcement"] }
+    },
+    {
+      "@type": "Fact",
+      "then": { "call": "option", "args": ["autonomous_right", "inalienable_right"] }
+    },
+    {
+      "@type": "Fact",
+      "then": { "call": "delivers", "args": ["autonomous_right", "value_transparency"] }
+    },
+    { "@type": "Fact", "then": { "call": "delivers", "args": ["autonomous_right", "use_control"] } },
+    {
+      "@type": "Fact",
+      "then": { "call": "delivers", "args": ["autonomous_right", "value_mobility"] }
+    },
+    {
+      "@type": "Fact",
+      "then": { "call": "delivers", "args": ["autonomous_right", "value_recognition"] }
+    },
+    {
+      "@type": "Fact",
+      "then": { "call": "delivers", "args": ["autonomous_right", "collective_exercise"] }
+    },
+    {
+      "@type": "Fact",
+      "then": { "call": "delivers", "args": ["autonomous_right", "individual_enforcement"] }
+    },
+    { "@type": "Fact", "then": { "call": "delivers", "args": ["autonomous_right", "value_share"] } },
+    {
+      "@type": "Fact",
+      "comment": "A framing gives the data subject a claim of their own, or treats personal data as a commodity that can be traded away.",
+      "then": { "call": "own_claim", "args": ["right"] }
+    },
+    { "@type": "Fact", "then": { "call": "own_claim", "args": ["inalienable_right"] } },
+    { "@type": "Fact", "then": { "call": "own_claim", "args": ["property"] } },
+    { "@type": "Fact", "then": { "call": "commodifies", "args": ["property"] } },
+    {
+      "@type": "Rule",
+      "comment": "----- Legal analysis: how a right would fit existing law ----------------",
+      "and": [
+        {
+          "call": "anchor",
+          "args": [{ "@id": "var:P" }, { "@id": "var:C" }, { "@id": "var:D" }, { "@id": "var:W" }]
+        }
+      ],
+      "then": { "call": "anchored", "args": [{ "@id": "var:C" }] }
+    },
+    {
+      "@type": "Rule",
+      "and": [
+        {
+          "call": "anchor",
+          "args": [{ "@id": "var:P" }, { "@id": "var:C" }, "full", { "@id": "var:W" }]
+        }
+      ],
+      "then": { "call": "fully_anchored", "args": [{ "@id": "var:C" }] }
+    },
+    {
+      "@type": "Rule",
+      "and": [
+        { "call": "component", "args": [{ "@id": "var:C" }, { "@id": "var:Description" }] },
+        { "call": "not", "args": [{ "call": "anchored", "args": [{ "@id": "var:C" }] }] }
+      ],
+      "then": { "call": "gap", "args": [{ "@id": "var:C" }] }
+    },
+    {
+      "@type": "Rule",
+      "and": [{ "call": "fully_anchored", "args": [{ "@id": "var:C" }] }],
+      "then": { "call": "fit", "args": [{ "@id": "var:C" }, "in existing law"] }
+    },
+    {
+      "@type": "Rule",
+      "and": [
+        { "call": "anchored", "args": [{ "@id": "var:C" }] },
+        { "call": "not", "args": [{ "call": "fully_anchored", "args": [{ "@id": "var:C" }] }] }
+      ],
+      "then": { "call": "fit", "args": [{ "@id": "var:C" }, "by interpretation"] }
+    },
+    {
+      "@type": "Rule",
+      "and": [{ "call": "gap", "args": [{ "@id": "var:C" }] }],
+      "then": { "call": "fit", "args": [{ "@id": "var:C" }, "needs an autonomous right"] }
+    },
+    {
+      "@type": "Rule",
+      "comment": "Each component, what it means, how it fits, and the provisions it rests on.",
+      "and": [
+        { "call": "component", "args": [{ "@id": "var:C" }, { "@id": "var:Meaning" }] },
+        { "call": "fit", "args": [{ "@id": "var:C" }, { "@id": "var:How" }] },
+        {
+          "call": "findall_sorted",
+          "args": [
+            { "@id": "var:P" },
+            {
+              "call": "anchor",
+              "args": [
+                { "@id": "var:P" },
+                { "@id": "var:C" },
+                { "@id": "var:D" },
+                { "@id": "var:W" }
+              ]
+            },
+            { "@id": "var:Provisions" }
+          ]
+        }
+      ],
+      "then": {
+        "call": "analysis",
+        "args": [
+          { "@id": "var:C" },
+          { "@id": "var:Meaning" },
+          { "@id": "var:How" },
+          { "@id": "var:Provisions" }
+        ]
+      }
+    },
+    {
+      "@type": "Query",
+      "and": [
+        {
+          "call": "analysis",
+          "args": [
+            { "@id": "var:C" },
+            { "@id": "var:Meaning" },
+            { "@id": "var:How" },
+            { "@id": "var:Provisions" }
+          ]
+        }
+      ],
+      "then": {
+        "call": "analysis",
+        "args": [
+          { "@id": "var:C" },
+          { "@id": "var:Meaning" },
+          { "@id": "var:How" },
+          { "@id": "var:Provisions" }
+        ]
+      }
+    },
+    {
+      "@type": "Rule",
+      "comment": "----- Policy evaluation: how to develop the right -----------------------",
+      "and": [{ "call": "anchored", "args": [{ "@id": "var:C" }] }],
+      "then": { "call": "delivers", "args": ["interpret_existing_law", { "@id": "var:C" }] }
+    },
+    {
+      "@type": "Rule",
+      "comment": "A component needs developing unless existing law anchors it fully, and an option that leaves such a component undelivered leaves the right incomplete.",
+      "and": [
+        { "call": "component", "args": [{ "@id": "var:C" }, { "@id": "var:Meaning" }] },
+        { "call": "not", "args": [{ "call": "fully_anchored", "args": [{ "@id": "var:C" }] }] }
+      ],
+      "then": { "call": "needs_development", "args": [{ "@id": "var:C" }] }
+    },
+    {
+      "@type": "Rule",
+      "and": [
+        { "call": "option", "args": [{ "@id": "var:O" }, { "@id": "var:F" }] },
+        { "call": "needs_development", "args": [{ "@id": "var:C" }] },
+        {
+          "call": "not",
+          "args": [{ "call": "delivers", "args": [{ "@id": "var:O" }, { "@id": "var:C" }] }]
+        }
+      ],
+      "then": {
+        "call": "objection",
+        "args": [{ "@id": "var:O" }, { "call": "unaddressed", "args": [{ "@id": "var:C" }] }]
+      }
+    },
+    {
+      "@type": "Rule",
+      "and": [
+        { "call": "option", "args": [{ "@id": "var:O" }, { "@id": "var:F" }] },
+        { "call": "commodifies", "args": [{ "@id": "var:F" }] }
+      ],
+      "then": {
+        "call": "objection",
+        "args": [{ "@id": "var:O" }, "treats personal data as a commodity"]
+      }
+    },
+    {
+      "@type": "Rule",
+      "and": [
+        { "call": "option", "args": [{ "@id": "var:O" }, { "@id": "var:F" }] },
+        { "call": "not", "args": [{ "call": "own_claim", "args": [{ "@id": "var:F" }] }] }
+      ],
+      "then": {
+        "call": "objection",
+        "args": [{ "@id": "var:O" }, "gives the data subject no claim of their own"]
+      }
+    },
+    {
+      "@type": "Rule",
+      "and": [{ "call": "objection", "args": [{ "@id": "var:O" }, { "@id": "var:Why" }] }],
+      "then": { "call": "objectionable", "args": [{ "@id": "var:O" }] }
+    },
+    {
+      "@type": "Rule",
+      "and": [
+        { "call": "option", "args": [{ "@id": "var:O" }, { "@id": "var:F" }] },
+        { "call": "not", "args": [{ "call": "objectionable", "args": [{ "@id": "var:O" }] }] }
+      ],
+      "then": { "call": "recommended", "args": [{ "@id": "var:O" }] }
+    },
+    {
+      "@type": "Rule",
+      "and": [
+        { "call": "option", "args": [{ "@id": "var:O" }, { "@id": "var:F" }] },
+        {
+          "call": "findall_sorted",
+          "args": [
+            { "@id": "var:C" },
+            { "call": "delivers", "args": [{ "@id": "var:O" }, { "@id": "var:C" }] },
+            { "@id": "var:Delivered" }
+          ]
+        },
+        {
+          "call": "findall_sorted",
+          "args": [
+            { "@id": "var:Why" },
+            { "call": "objection", "args": [{ "@id": "var:O" }, { "@id": "var:Why" }] },
+            { "@id": "var:Objections" }
+          ]
+        }
+      ],
+      "then": {
+        "call": "evaluation",
+        "args": [{ "@id": "var:O" }, { "@id": "var:Delivered" }, { "@id": "var:Objections" }]
+      }
+    },
+    {
+      "@type": "Query",
+      "and": [
+        {
+          "call": "evaluation",
+          "args": [{ "@id": "var:O" }, { "@id": "var:Delivered" }, { "@id": "var:Objections" }]
+        }
+      ],
+      "then": {
+        "call": "evaluation",
+        "args": [{ "@id": "var:O" }, { "@id": "var:Delivered" }, { "@id": "var:Objections" }]
+      }
+    },
+    {
+      "@type": "Query",
+      "and": [{ "call": "recommended", "args": [{ "@id": "var:O" }] }],
+      "then": { "call": "recommended", "args": [{ "@id": "var:O" }] }
+    }
+  ]
+}

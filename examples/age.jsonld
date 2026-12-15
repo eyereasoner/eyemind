@@ -1,0 +1,313 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Program",
+  "comment": [
+    "Is a person older than a given age? This age checker uses an explicit reference date instead of the clock, so its answers and proofs stay reproducible. Pat was born on 21 August 1944, and the program concludes that on 1 October 2026 Pat is older than 80 years.",
+    "Change as_of/1 or query age_above(Person, years(N), date(Y, M, D)). Thresholds are strictly exceeded: on the birthday that reaches the age, the person is exactly that age, not above it. A leap-day anniversary falls on February 28 in a non-leap year. days(N) instead measures exact elapsed whole days. The calendar is worked out by backward rules that turn each date into a day number, with exact integer arithmetic, so dates compare as numbers."
+  ],
+  "statements": [
+    {
+      "@type": "Fact",
+      "then": { "call": "birth_date", "args": ["pat_h", { "call": "date", "args": [1944, 8, 21] }] }
+    },
+    {
+      "@type": "Fact",
+      "then": { "call": "as_of", "args": [{ "call": "date", "args": [2026, 10, 1] }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "Without an explicit date, the reference date as_of/1 is used.",
+      "and": [
+        { "call": "as_of", "args": [{ "@id": "var:Date" }] },
+        {
+          "call": "age_above",
+          "args": [{ "@id": "var:Person" }, { "@id": "var:Duration" }, { "@id": "var:Date" }]
+        }
+      ],
+      "then": { "call": "age_above", "args": [{ "@id": "var:Person" }, { "@id": "var:Duration" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "is_int", "args": [{ "@id": "var:Years" }] },
+        { "call": "ge", "args": [{ "@id": "var:Years" }, 0] },
+        { "call": "birth_date", "args": [{ "@id": "var:Person" }, { "@id": "var:Birth" }] },
+        { "call": "date_day", "args": [{ "@id": "var:Birth" }, { "@id": "var:Born" }] },
+        { "call": "date_day", "args": [{ "@id": "var:Date" }, { "@id": "var:Today" }] },
+        { "call": "ge", "args": [{ "@id": "var:Today" }, { "@id": "var:Born" }] },
+        {
+          "call": "anniversary",
+          "args": [{ "@id": "var:Birth" }, { "@id": "var:Years" }, { "@id": "var:Anniversary" }]
+        },
+        { "call": "date_day", "args": [{ "@id": "var:Anniversary" }, { "@id": "var:Threshold" }] },
+        { "call": "gt", "args": [{ "@id": "var:Today" }, { "@id": "var:Threshold" }] }
+      ],
+      "then": {
+        "call": "age_above",
+        "args": [
+          { "@id": "var:Person" },
+          { "call": "years", "args": [{ "@id": "var:Years" }] },
+          { "@id": "var:Date" }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "is_int", "args": [{ "@id": "var:Days" }] },
+        { "call": "ge", "args": [{ "@id": "var:Days" }, 0] },
+        {
+          "call": "age_days",
+          "args": [{ "@id": "var:Person" }, { "@id": "var:Date" }, { "@id": "var:Age" }]
+        },
+        { "call": "gt", "args": [{ "@id": "var:Age" }, { "@id": "var:Days" }] }
+      ],
+      "then": {
+        "call": "age_above",
+        "args": [
+          { "@id": "var:Person" },
+          { "call": "days", "args": [{ "@id": "var:Days" }] },
+          { "@id": "var:Date" }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "birth_date", "args": [{ "@id": "var:Person" }, { "@id": "var:Birth" }] },
+        { "call": "date_day", "args": [{ "@id": "var:Birth" }, { "@id": "var:Born" }] },
+        { "call": "date_day", "args": [{ "@id": "var:Date" }, { "@id": "var:Today" }] },
+        { "call": "ge", "args": [{ "@id": "var:Today" }, { "@id": "var:Born" }] },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:Days" },
+            { "call": "sub", "args": [{ "@id": "var:Today" }, { "@id": "var:Born" }] }
+          ]
+        }
+      ],
+      "then": {
+        "call": "age_days",
+        "args": [{ "@id": "var:Person" }, { "@id": "var:Date" }, { "@id": "var:Days" }]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "The date Years after a birth date, with the day clipped to the month's length.",
+      "and": [
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:Year" },
+            { "call": "add", "args": [{ "@id": "var:Y" }, { "@id": "var:Years" }] }
+          ]
+        },
+        {
+          "call": "month_days",
+          "args": [{ "@id": "var:Year" }, { "@id": "var:M" }, { "@id": "var:Maximum" }]
+        },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:Day" },
+            { "call": "min", "args": [{ "@id": "var:D" }, { "@id": "var:Maximum" }] }
+          ]
+        }
+      ],
+      "then": {
+        "call": "anniversary",
+        "args": [
+          { "call": "date", "args": [{ "@id": "var:Y" }, { "@id": "var:M" }, { "@id": "var:D" }] },
+          { "@id": "var:Years" },
+          {
+            "call": "date",
+            "args": [{ "@id": "var:Year" }, { "@id": "var:M" }, { "@id": "var:Day" }]
+          }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "The Gregorian calendar, extended back before its introduction (the proleptic Gregorian calendar); dates have integer years from 1 on. date_day numbers the days from 1 January of year 1, which is day 1: the days of all earlier years (365 each, plus one per leap year), then the days of earlier months this year, one more after February in a leap year, and D.",
+      "and": [
+        { "call": "is_int", "args": [{ "@id": "var:Y" }] },
+        { "call": "is_int", "args": [{ "@id": "var:M" }] },
+        { "call": "is_int", "args": [{ "@id": "var:D" }] },
+        { "call": "ge", "args": [{ "@id": "var:Y" }, 1] },
+        {
+          "call": "month_days",
+          "args": [{ "@id": "var:Y" }, { "@id": "var:M" }, { "@id": "var:Maximum" }]
+        },
+        { "call": "ge", "args": [{ "@id": "var:D" }, 1] },
+        { "call": "le", "args": [{ "@id": "var:D" }, { "@id": "var:Maximum" }] },
+        { "call": "month_offset", "args": [{ "@id": "var:M" }, { "@id": "var:Offset" }] },
+        {
+          "call": "leap_extra",
+          "args": [{ "@id": "var:Y" }, { "@id": "var:M" }, { "@id": "var:Extra" }]
+        },
+        {
+          "call": "is",
+          "args": [{ "@id": "var:Previous" }, { "call": "sub", "args": [{ "@id": "var:Y" }, 1] }]
+        },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:Ordinal" },
+            {
+              "call": "add",
+              "args": [
+                {
+                  "call": "add",
+                  "args": [
+                    {
+                      "call": "add",
+                      "args": [
+                        {
+                          "call": "add",
+                          "args": [
+                            {
+                              "call": "sub",
+                              "args": [
+                                {
+                                  "call": "add",
+                                  "args": [
+                                    { "call": "mul", "args": [365, { "@id": "var:Previous" }] },
+                                    { "call": "floordiv", "args": [{ "@id": "var:Previous" }, 4] }
+                                  ]
+                                },
+                                { "call": "floordiv", "args": [{ "@id": "var:Previous" }, 100] }
+                              ]
+                            },
+                            { "call": "floordiv", "args": [{ "@id": "var:Previous" }, 400] }
+                          ]
+                        },
+                        { "@id": "var:Offset" }
+                      ]
+                    },
+                    { "@id": "var:Extra" }
+                  ]
+                },
+                { "@id": "var:D" }
+              ]
+            }
+          ]
+        }
+      ],
+      "then": {
+        "call": "date_day",
+        "args": [
+          { "call": "date", "args": [{ "@id": "var:Y" }, { "@id": "var:M" }, { "@id": "var:D" }] },
+          { "@id": "var:Ordinal" }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "Days in each month; February depends on the year.",
+      "and": [{ "call": "leap_year", "args": [{ "@id": "var:Y" }] }],
+      "then": { "call": "month_days", "args": [{ "@id": "var:Y" }, 2, 29] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [{ "call": "common_year", "args": [{ "@id": "var:Y" }] }],
+      "then": { "call": "month_days", "args": [{ "@id": "var:Y" }, 2, 28] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [{ "call": "ordinary_month", "args": [{ "@id": "var:M" }, { "@id": "var:Days" }] }],
+      "then": {
+        "call": "month_days",
+        "args": [{ "@id": "var:_0" }, { "@id": "var:M" }, { "@id": "var:Days" }]
+      }
+    },
+    { "@type": "Fact", "then": { "call": "ordinary_month", "args": [1, 31] } },
+    { "@type": "Fact", "then": { "call": "ordinary_month", "args": [3, 31] } },
+    { "@type": "Fact", "then": { "call": "ordinary_month", "args": [4, 30] } },
+    { "@type": "Fact", "then": { "call": "ordinary_month", "args": [5, 31] } },
+    { "@type": "Fact", "then": { "call": "ordinary_month", "args": [6, 30] } },
+    { "@type": "Fact", "then": { "call": "ordinary_month", "args": [7, 31] } },
+    { "@type": "Fact", "then": { "call": "ordinary_month", "args": [8, 31] } },
+    { "@type": "Fact", "then": { "call": "ordinary_month", "args": [9, 30] } },
+    { "@type": "Fact", "then": { "call": "ordinary_month", "args": [10, 31] } },
+    { "@type": "Fact", "then": { "call": "ordinary_month", "args": [11, 30] } },
+    { "@type": "Fact", "then": { "call": "ordinary_month", "args": [12, 31] } },
+    {
+      "@type": "BackwardRule",
+      "comment": "A leap year is divisible by 4, but not by 100 unless also by 400.",
+      "and": [{ "call": "eq", "args": [0, { "call": "mod", "args": [{ "@id": "var:Y" }, 400] }] }],
+      "then": { "call": "leap_year", "args": [{ "@id": "var:Y" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "eq", "args": [0, { "call": "mod", "args": [{ "@id": "var:Y" }, 4] }] },
+        { "call": "ne", "args": [0, { "call": "mod", "args": [{ "@id": "var:Y" }, 100] }] }
+      ],
+      "then": { "call": "leap_year", "args": [{ "@id": "var:Y" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [{ "call": "ne", "args": [0, { "call": "mod", "args": [{ "@id": "var:Y" }, 4] }] }],
+      "then": { "call": "common_year", "args": [{ "@id": "var:Y" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "eq", "args": [0, { "call": "mod", "args": [{ "@id": "var:Y" }, 100] }] },
+        { "call": "ne", "args": [0, { "call": "mod", "args": [{ "@id": "var:Y" }, 400] }] }
+      ],
+      "then": { "call": "common_year", "args": [{ "@id": "var:Y" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "The leap day counts only for dates after February.",
+      "and": [{ "call": "le", "args": [{ "@id": "var:M" }, 2] }],
+      "then": { "call": "leap_extra", "args": [{ "@id": "var:_0" }, { "@id": "var:M" }, 0] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "gt", "args": [{ "@id": "var:M" }, 2] },
+        { "call": "leap_year", "args": [{ "@id": "var:Y" }] }
+      ],
+      "then": { "call": "leap_extra", "args": [{ "@id": "var:Y" }, { "@id": "var:M" }, 1] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "gt", "args": [{ "@id": "var:M" }, 2] },
+        { "call": "common_year", "args": [{ "@id": "var:Y" }] }
+      ],
+      "then": { "call": "leap_extra", "args": [{ "@id": "var:Y" }, { "@id": "var:M" }, 0] }
+    },
+    {
+      "@type": "Fact",
+      "comment": "Days before the first of each month in a common year.",
+      "then": { "call": "month_offset", "args": [1, 0] }
+    },
+    { "@type": "Fact", "then": { "call": "month_offset", "args": [2, 31] } },
+    { "@type": "Fact", "then": { "call": "month_offset", "args": [3, 59] } },
+    { "@type": "Fact", "then": { "call": "month_offset", "args": [4, 90] } },
+    { "@type": "Fact", "then": { "call": "month_offset", "args": [5, 120] } },
+    { "@type": "Fact", "then": { "call": "month_offset", "args": [6, 151] } },
+    { "@type": "Fact", "then": { "call": "month_offset", "args": [7, 181] } },
+    { "@type": "Fact", "then": { "call": "month_offset", "args": [8, 212] } },
+    { "@type": "Fact", "then": { "call": "month_offset", "args": [9, 243] } },
+    { "@type": "Fact", "then": { "call": "month_offset", "args": [10, 273] } },
+    { "@type": "Fact", "then": { "call": "month_offset", "args": [11, 304] } },
+    { "@type": "Fact", "then": { "call": "month_offset", "args": [12, 334] } },
+    {
+      "@type": "Query",
+      "and": [
+        {
+          "call": "age_above",
+          "args": [{ "@id": "var:Person" }, { "call": "years", "args": [80] }]
+        }
+      ],
+      "then": {
+        "call": "age_above",
+        "args": [{ "@id": "var:Person" }, { "call": "years", "args": [80] }]
+      }
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 
 *A thousand-step chain of reasoning, every step written down and checked.*
 
-[deep-taxonomy-1000.js](https://github.com/eyereasoner/eyemind/blob/main/examples/deep-taxonomy-1000.js) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/deep-taxonomy-1000.js) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/deep-taxonomy-1000.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/deep-taxonomy-1000.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=deep-taxonomy-1000)
+[deep-taxonomy-1000.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/deep-taxonomy-1000.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/deep-taxonomy-1000.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/deep-taxonomy-1000.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/deep-taxonomy-1000.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=deep-taxonomy-1000)
 
 ---
 
@@ -49,39 +49,68 @@ Same shape each time; only the length of the chain changes.
 
 ## What we tell eyemind
 
-One fact, then three rules per level, 3000 rules in all, written by a loop:
+A program is a JSON-LD document: a list of `statements`, each with a
+`@type` that says what kind of statement it is. This one has one fact, then
+three rules per level, 3000 rules in all, and a question:
 
-```js
-fact(type('ind', 'n0'))
-for (let level = 1; level <= 1000; level++) {
-  implied_by(type(X, `n${level}`), type(X, `n${level - 1}`))
-  implied_by(type(X, `i${level}`), type(X, `n${level - 1}`))
-  implied_by(type(X, `j${level}`), type(X, `n${level - 1}`))
+```json
+{ "@type": "Fact", "then": { "call": "type", "args": ["ind", "n0"] } },
+{
+  "@type": "BackwardRule",
+  "and": [{ "call": "type", "args": [{ "@id": "var:X" }, "n0"] }],
+  "then": { "call": "type", "args": [{ "@id": "var:X" }, "n1"] }
+},
+{
+  "@type": "BackwardRule",
+  "and": [{ "call": "type", "args": [{ "@id": "var:X" }, "n0"] }],
+  "then": { "call": "type", "args": [{ "@id": "var:X" }, "i1"] }
+},
+{
+  "@type": "BackwardRule",
+  "and": [{ "call": "type", "args": [{ "@id": "var:X" }, "n0"] }],
+  "then": { "call": "type", "args": [{ "@id": "var:X" }, "j1"] }
+},
+…
+{
+  "@type": "BackwardRule",
+  "and": [{ "call": "type", "args": [{ "@id": "var:X" }, "n999"] }],
+  "then": { "call": "type", "args": [{ "@id": "var:X" }, "n1000"] }
+},
+…
+{
+  "@type": "Query",
+  "and": [{ "call": "type", "args": [{ "@id": "var:X" }, "n1000"] }],
+  "then": { "call": "type", "args": [{ "@id": "var:X" }, "n1000"] }
 }
-query(type(X, 'n1000'))
 ```
 
-- `fact(type('ind', 'n0'))` states that `ind` is in category `n0`.
-- `implied_by(conclusion, condition)` is a **backward rule**: a definition
-  eyemind consults when a question needs it. For level 2 the loop writes
-  `implied_by(type(X, 'n2'), type(X, 'n1'))`: *anything in n1 is also in n2*.
-  The `i` and `j` rules are the side branches.
-- `X` is a variable: a placeholder for whichever individual fits.
-- The `for` loop is ordinary JavaScript that writes the 3000 rules, so the
-  program stays a few lines long.
-- `query(…)` asks the question: *who is in n1000?*
+- The `Fact` states that `ind` is in category `n0`: a `call` names the
+  relation `type`, and its `args` are its two arguments. A plain string such
+  as `"ind"` is a name.
+- A `BackwardRule` is a definition eyemind consults when a question needs
+  its `then`: it then tries to show the goals of its `and`. The first rule
+  reads: *anything in n0 is also in n1*. The `i` and `j` rules are the side
+  branches.
+- `{ "@id": "var:X" }` is a variable: a placeholder for whichever
+  individual fits; each statement has its own.
+- The `…` stand for the other levels, stated the same way, three statements
+  each. Each statement is one numbered clause: the fact is clause 1, level 1
+  gives clauses 2, 3 and 4, and level 1000 clauses 2999, 3000 and 3001.
+- The `Query` asks the question: *who is in n1000?* Each answer is reported
+  as its `then` term.
 
 ---
 
 ## What eyemind concludes
 
+eyemind writes its conclusions as JSON-LD: one `ls:Answer` for each answer,
+whose `ls:term` is the answer written as a term. There is one:
+
 ```js
-// Answers: each instance of a query() that holds.
 type('ind', 'n1000')
 ```
 
-The first line is a comment saying what follows: the answers to the query.
-There is one: yes, `ind` is in `n1000`.
+Yes, `ind` is in `n1000`.
 
 eyemind works backward from the question: to be in `n1000`, be in `n999`; to
 be in `n999`, be in `n998`; … all the way up to the fact we gave.
@@ -164,15 +193,15 @@ that it is every answer of the original question.
 ## Try it
 
 ```sh
-eyemind examples/deep-taxonomy-1000.js            # the answer
-eyemind --stats examples/deep-taxonomy-1000.js    # and its cost
+eyemind examples/deep-taxonomy-1000.jsonld            # the answer
+eyemind --stats examples/deep-taxonomy-1000.jsonld    # and its cost
 ```
 
 `--stats` reports `"inferences":1001`: one step per level, plus the fact.
 Or open it in the [playground](https://eyereasoner.github.io/eyemind/playground/#example=deep-taxonomy-1000).
 
-Change the last line to `query(type(X, 'i500'))` and run with `--stats`
-again: the answer is `type('ind', 'i500')`, reached in 501 inferences, and
+Change `"n1000"` in the `Query`'s `and` and `then` to `"i500"` and run
+with `--stats` again: the answer is `type('ind', 'i500')`, reached in 501 inferences, and
 its proof has 501 call tables: one for the side branch i500, then 500 for
 the categories n499, n498, … n0 above it.
 

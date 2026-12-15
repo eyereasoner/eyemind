@@ -2,7 +2,7 @@
 
 *Matching shapes: how eyemind fills in the blanks by fitting patterns together.*
 
-[unification.js](https://github.com/eyereasoner/eyemind/blob/main/examples/unification.js) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/unification.js) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/unification.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/unification.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=unification)
+[unification.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/unification.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/unification.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/unification.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/unification.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=unification)
 
 ---
 
@@ -38,54 +38,121 @@ same operation to fill variables or detect that no substitution can fit.
 
 ## What we tell eyemind
 
-```js
-fact(append([], Ys, Ys))
-implied_by(append([X, ...Xs], Ys, [X, ...Zs]), append(Xs, Ys, Zs))
-fact(matching_pair(pair(X, X)))
-fact(head_tail([Head, ...Tail], Head, Tail))
+A program is a JSON-LD document: a list of `statements`, each with a
+`@type` that says what kind of statement it is. The first two define
+`append`:
 
-query(append(Prefix, Suffix, ['a', 'b']))
-query(matching_pair(pair('same', 'same')))
-query(head_tail(['a', 'b', 'c'], Head, Tail))
+```json
+{
+  "@type": "Fact",
+  "then": { "call": "append", "args": ["[]", { "@id": "var:Ys" }, { "@id": "var:Ys" }] }
+},
+{
+  "@type": "BackwardRule",
+  "and": [
+    {
+      "call": "append",
+      "args": [{ "@id": "var:Xs" }, { "@id": "var:Ys" }, { "@id": "var:Zs" }]
+    }
+  ],
+  "then": {
+    "call": "append",
+    "args": [
+      { "list": [{ "@id": "var:X" }], "tail": { "@id": "var:Xs" } },
+      { "@id": "var:Ys" },
+      { "list": [{ "@id": "var:X" }], "tail": { "@id": "var:Zs" } }
+    ]
+  }
+},
 ```
 
-Capitalized names (`Ys`, `X`, `Prefix`, ...) are **variables**: blanks that
-eyemind fills in. Quoted names such as `'a'` are fixed values. Lists are
-written in square brackets, and `[X, ...Xs]` means "a list whose first item
-is `X` and whose remaining items form the list `Xs`".
+A `call` names a relation and its `args` are its arguments. Terms such as
+`{ "@id": "var:Ys" }` are **variables**: blanks that eyemind fills in, the
+same value wherever a statement repeats them. Plain strings such as `"a"`
+are fixed values, and `"[]"` is the empty list. A `list` holds a list's
+items; with a `tail`, the items come first and the tail holds the remaining
+items, so `{ "list": [X], "tail": Xs }` is "a list whose first item is `X`
+and whose remaining items form the list `Xs`", written `[X, ...Xs]` as a
+term.
 
 - `append(A, B, C)` says: list `C` is list `A` followed by list `B`. The
-  first line, a **fact**, says that nothing followed by any list `Ys` is
-  `Ys` itself.
-- The second line is a **backward rule**, `implied_by(conclusion,
-  condition)`: the conclusion holds whenever the condition can be shown. It
-  says: a list starting with `X` followed by `Ys` is `X` put in front of
-  `Zs`, provided the rest `Xs` followed by `Ys` is `Zs`. Each use peels off
-  one item.
+  first statement, a `Fact`, states its `then` as true: nothing followed by
+  any list `Ys` is `Ys` itself.
+- The second is a `BackwardRule`: its `then` holds whenever all the goals
+  of its `and` can be shown, and it is used on demand, when a question
+  needs it. It says: a list starting with `X` followed by `Ys` is `X` put in
+  front of `Zs`, provided the rest `Xs` followed by `Ys` is `Zs`. Each use
+  peels off one item.
+
+Two more facts use the same blank twice, or split a list:
+
+```json
+{
+  "@type": "Fact",
+  "then": {
+    "call": "matching_pair",
+    "args": [{ "call": "pair", "args": [{ "@id": "var:X" }, { "@id": "var:X" }] }]
+  }
+},
+{
+  "@type": "Fact",
+  "then": {
+    "call": "head_tail",
+    "args": [
+      { "list": [{ "@id": "var:Head" }], "tail": { "@id": "var:Tail" } },
+      { "@id": "var:Head" },
+      { "@id": "var:Tail" }
+    ]
+  }
+},
+```
+
 - `pair(X, X)` uses the same blank twice, so it only fits a pair whose two
   halves are equal.
 - `head_tail` fits any list with at least one item, and names its first item
   and the rest.
 
-Each `query(...)` is a question. In the first, both the front and the back
-are blanks; only the whole list is given. `append` is usually used to join
-two lists; here it runs backwards and takes one apart.
+Each `Query` is a question: it reports its `then` for every way its `and`
+holds. The first:
+
+```json
+{
+  "@type": "Query",
+  "comment": "With the joined list fixed, append enumerates all possible prefix and suffix pairs.",
+  "and": [
+    {
+      "call": "append",
+      "args": [{ "@id": "var:Prefix" }, { "@id": "var:Suffix" }, { "list": ["a", "b"] }]
+    }
+  ],
+  "then": {
+    "call": "append",
+    "args": [{ "@id": "var:Prefix" }, { "@id": "var:Suffix" }, { "list": ["a", "b"] }]
+  }
+},
+…
+```
+
+Both the front and the back are blanks; only the whole list is given.
+`append` is usually used to join two lists; here it runs backwards and
+takes one apart. The other two queries ask for
+`matching_pair(pair('same', 'same'))` and
+`head_tail(['a', 'b', 'c'], Head, Tail)`.
 
 ---
 
 ## What eyemind concludes
 
+eyemind writes its conclusions as JSON-LD: one `ls:Answer` for each answer,
+whose `ls:term` is the filled-in question written as a term:
+
 ```js
-// Answers: each instance of a query() that holds.
 append([], ['a', 'b'], ['a', 'b'])
 append(['a'], ['b'], ['a', 'b'])
 append(['a', 'b'], [], ['a', 'b'])
 matching_pair(pair('same', 'same'))
 head_tail(['a', 'b', 'c'], 'a', ['b', 'c'])
 ```
-
-The first line is a comment: what follows are the filled-in questions that
-hold.
 
 - `['a', 'b']` splits three ways: nothing then `['a', 'b']`; `['a']` then
   `['b']`; `['a', 'b']` then nothing.
@@ -123,7 +190,8 @@ It has two parts:
   how the call's blanks were filled: that record *is* the unification.
 
 No forward rule derives anything, so there are no steps. And the program's
-four lines (fact 1, rule 2, facts 3 and 4, numbered in program order) are
+first four statements (fact 1, rule 2, facts 3 and 4, numbered in program
+order) are
 all the checker needs to answer `matching_pair` and `head_tail`: they come
 from facts alone, so the program itself answers them and they need no table.
 
@@ -180,19 +248,20 @@ of `['a', 'b']`.
 ## Try it
 
 ```sh
-eyemind examples/unification.js            # the answers
-eyemind --proof examples/unification.js    # answers with their proof
-eyemind -c examples/unification.js
-eyemind --check-proof examples/proof/unification.js examples/unification.js
+eyemind examples/unification.jsonld            # the answers
+eyemind --proof examples/unification.jsonld    # answers with their proof
+eyemind -c examples/unification.jsonld
+eyemind --check-proof examples/proof/unification.js examples/unification.jsonld
 ```
 
 Or open it in the [playground](https://eyereasoner.github.io/eyemind/playground/#example=unification).
 
-Add `query(append(X, ['c'], ['a', 'b', 'c']))` and run again: eyemind works
-out what comes before `['c']` and adds
-`append(['a', 'b'], ['c'], ['a', 'b', 'c'])`. Add
-`query(matching_pair(pair('same', 'other')))` instead: the two halves differ,
-so the pattern cannot match and no new answer appears.
+Add a `Query` whose `and` and `then` are both
+`{ "call": "append", "args": [{ "@id": "var:X" }, { "list": ["c"] }, { "list": ["a", "b", "c"] }] }`
+and run again: eyemind works out what comes before `['c']` and adds
+`append(['a', 'b'], ['c'], ['a', 'b', 'c'])`. Change the second query's
+`pair` to `"args": ["same", "other"]` instead, in its `and` and its `then`:
+the two halves differ, so the pattern cannot match and that answer goes.
 
 ---
 

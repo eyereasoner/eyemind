@@ -12,7 +12,7 @@ import { artifactPath, readManifest, sourceFiles } from '../tools/corpus.js';
 import { dutchLe, localizedCases } from './le-languages.test.js';
 
 const expected = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).version;
-const socrates = readFileSync(new URL('../examples/output/socrates.js', import.meta.url), 'utf8');
+const socrates = readFileSync(new URL('../examples/output/socrates.jsonld', import.meta.url), 'utf8');
 const manifest = readManifest();
 
 // Render the catalogue's headings and lists for the browser harness, which
@@ -188,7 +188,7 @@ export const tests = [
       await p.select('example-format', 'Logiczny Polski');
       assert.deepEqual(await page.evaluate("[...document.getElementById('examples').options].map(option => option.value)"),
         ['', 'unknown-facts-pl-le']);
-      assert.equal(await page.evaluate("document.getElementById('input-source').textContent"), 'examples/socrates.js');
+      assert.equal(await page.evaluate("document.getElementById('input-source').textContent"), 'examples/socrates.jsonld + examples/data/socrates.jsonld');
       await p.select('examples', 'unknown-facts-pl-le');
       await p.until("document.getElementById('input-source').textContent === 'examples/unknown-facts-pl.le'", 'the chosen Polish example');
       await p.type('example-search', 'no such example');
@@ -203,7 +203,7 @@ export const tests = [
     await p.open(`${base}#example=socrates`);
     assert.equal(await page.evaluate('document.title'), 'The eyemind Playground');
     assert.equal(await page.evaluate("document.querySelector('h1').textContent"), 'The eyemind Playground');
-    assert.match(await page.evaluate("document.querySelector('header p').textContent"), /Logic Script \(LS\).*JavaScript syntax/);
+    assert.match(await page.evaluate("document.querySelector('header p').textContent"), /Logic Script \(LS\) as JSON-LD/);
     assert.equal(await page.evaluate("document.querySelector('a[href=\"https://github.com/eyereasoner/eyemind\"]').textContent"), 'Repository ↗');
     assert.equal(await page.evaluate("document.getElementById('version').textContent"), expected);
     assert.equal(await page.evaluate("document.getElementById('examples').value"), 'socrates');
@@ -220,21 +220,24 @@ export const tests = [
     assert.ok(groups['Logiczny Polski'].includes('socrates-pl-le'));
     assert.ok(groups.Prolog.includes('socrates-pl') && !groups.Prolog.includes('socrates-pl-le'));
     assert.ok(groups['SPARQL RL'].includes('socrates-srl'));
-    assert.ok(groups['JSON-LD Rules'].includes('family-ld'));
+    assert.ok(groups['Logic Script'].includes('family') && groups['Logic Script'].includes('age'));
+    assert.ok(!('JSON-LD Rules' in groups));
     // The format filter lists Logic Script, then the inputs compiled to it.
     const formats = await page.evaluate(`[...document.getElementById('example-format').children]
       .map((child) => child.tagName === 'OPTGROUP' ? [child.label, [...child.children].map((o) => o.value)] : child.value)`);
     assert.deepEqual(formats.slice(0, 2), ['', 'Logic Script']);
     assert.equal(formats[2][0], 'Compiled to Logic Script');
-    assert.ok(['Prolog', 'Notation3', 'JSON-LD Rules', 'Logical English', 'RDF'].every((label) => formats[2][1].includes(label)));
-    assert.match(await page.evaluate("document.querySelector('header p').textContent"), /a language that compiles to it:.*JSON-LD Rules/);
-    assert.ok(groups['JSON-LD Rules'].includes('train-network-ld'));
+    assert.ok(['Prolog', 'Notation3', 'Logical English', 'RDF'].every((label) => formats[2][1].includes(label)));
+    assert.match(await page.evaluate("document.querySelector('header p').textContent"), /a language that compiles to it:.*Prolog/);
+    assert.ok(groups['Logic Script'].includes('train-network'));
     await p.run();
     assert.match(await p.status(), /^Done · exit 0/);
     assert.equal(await p.output(), socrates);
-    await p.select('goal', "type(X, 'mortal')");
+    const mortal = "rdf(X, iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/socrates#Mortal'), G)";
+    await p.select('goal', mortal);
     await p.run();
-    assert.equal(await p.output(), "// Answers: each instance of a goal that holds.\ntype('socrates', 'mortal')\n");
+    assert.equal(await p.output(), "// Answers: each instance of a goal that holds.\n" +
+      "rdf(iri('http://example.org/socrates#Socrates'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/socrates#Mortal'), 'default_graph')\n");
     await p.select('goal', '');
     await p.select('mode', '--proof');
     await p.run();
@@ -244,7 +247,7 @@ export const tests = [
     await p.type('proof-input', proof);
     await p.run();
     assert.match(await p.output(), /verdict\('checked'\)/);
-    assert.match(await page.evaluate("document.getElementById('command').textContent"), /^eyemind --check-proof proof\.js examples\/socrates\.js$/);
+    assert.match(await page.evaluate("document.getElementById('command').textContent"), /^eyemind --check-proof proof\.js examples\/socrates\.jsonld examples\/data\/socrates\.jsonld$/);
     await p.select('mode', '');
   }],
 
@@ -289,7 +292,7 @@ export const tests = [
 
   ['JSON-LD Rules and their JSON-LD output are colored as JSON', async (page, base) => {
     const p = driver(page);
-    await p.open(`${base}#example=critical-path-ld`);
+    await p.open(`${base}#example=critical-path`);
     const colored = (selector, kind) => page.evaluate(`[...document.querySelectorAll('${selector} .highlight .${kind}')].map((node) => node.textContent)`);
     const keys = await colored('.input-card', 't-keyword');
     assert.ok(keys.includes('"@context"') && keys.includes('"statements"'), keys.slice(0, 5).join(' '));
@@ -301,7 +304,7 @@ export const tests = [
 
   ['JRL explains the policy and the accepted report in separate files', async (page, base) => {
     const p = driver(page);
-    await p.open(`${base}#example=trusted-reports-ld`);
+    await p.open(`${base}#example=trusted-reports`);
     await p.select('mode', '--explain');
     await p.run();
     assert.match(await p.status(), /^Done · exit 0/);
@@ -442,7 +445,7 @@ export const tests = [
 
   ['the Logic Script editor colors controls, when_ground among them, as keywords', async (page, base) => {
     const p = driver(page);
-    await p.open(`${base}#example=socrates`);
+    await p.open(`${base}#example=audited-grants`); // an example in LS JavaScript, edited below
     const source = "implied_by(total(T), [when_ground([P], is(T, add(P, 1))), once(price(P)), not(free(T))])\n";
     await p.type('input', source);
     const keywords = await page.evaluate("[...document.querySelectorAll('.input-card .highlight .t-keyword')].map((node) => node.textContent)");
@@ -686,10 +689,10 @@ vraag scores is:
       box.checked = true;
       box.dispatchEvent(new Event('input'));
     })()`);
-    assert.match(await page.evaluate("document.getElementById('command').textContent"), /^eyemind examples\/train-network\.js$/);
+    assert.match(await page.evaluate("document.getElementById('command').textContent"), /^eyemind examples\/train-network\.jsonld$/);
     await p.run();
     assert.match(await p.status(), /^Done · exit 0/);
-    assert.equal(await p.output(), readFileSync(new URL('../examples/output/train-network.js', import.meta.url), 'utf8'));
+    assert.equal(await p.output(), readFileSync(new URL('../examples/output/train-network.jsonld', import.meta.url), 'utf8'));
   }, { extended: true }],
 
   ['Logisch Nederlands dossiers run, save Dutch answers and show Dutch explanations', async (page, base) => {
@@ -775,7 +778,7 @@ vraag scores is:
     // Cover each loading path, including a contradiction and message replay.
     // The example corpus checks the remaining programs outside the browser.
     for (const example of [
-      'trig-named-graph-n3', 'distances-srl', 'family-ld', 'staffing-rq',
+      'trig-named-graph-n3', 'distances-srl', 'family', 'staffing-rq',
       'public-catalog-rq', 'fuse-n3', 'message-boundaries-n3', 'library-n3', 'named-graphs-nl-le',
     ]) {
       const entry = manifest.find(({ name }) => name === example);
@@ -789,7 +792,7 @@ vraag scores is:
       const status = entry.halt_code === 65 ? 'Contradiction' : 'Done';
       assert.match(await p.status(), new RegExp(`^${status} · exit ${entry.halt_code ?? 0}`), name);
       assert.equal(await p.output(), readFileSync(artifactPath('output', entry), 'utf8'), name);
-      if (name === 'family-ld') {
+      if (name === 'family') {
         await page.evaluate(`(() => {
           HTMLAnchorElement.prototype.click = function () { window.savedFilename = this.download; };
           document.getElementById('save-output').click();
@@ -897,7 +900,7 @@ vraag scores is:
     for (const name of ['derived-rule', 'derived-backward-rule', 'derived-backward-rule-2']) {
       await p.open(`${base}#example=${name}`);
       await p.run();
-      assert.equal(await p.output(), readFileSync(new URL(`../examples/output/${name}.js`, import.meta.url), 'utf8'));
+      assert.equal(await p.output(), readFileSync(new URL(`../examples/output/${name}.jsonld`, import.meta.url), 'utf8'));
       await p.select('mode', '--proof');
       await p.run();
       const proof = await p.output();
@@ -914,7 +917,7 @@ vraag scores is:
     const p = driver(page);
     await p.open(`${base}#example=rule-inspection`);
     await p.run();
-    assert.equal(await p.output(), '// Answers: each instance of a query() that holds.\ntest(a(A), c(A))\n');
+    assert.equal(await p.output(), readFileSync(new URL('../examples/output/rule-inspection.jsonld', import.meta.url), 'utf8'));
     await p.select('mode', '--proof');
     await p.run();
     assert.match(await p.output(), /\[implies\(a\(B\), c\(B\)\)\]/);
@@ -927,7 +930,7 @@ vraag scores is:
 
   ['a restricted rule runs and is colored as a statement in the playground', async (page, base) => {
     const p = driver(page);
-    await p.open(`${base}#example=derived-rule`);
+    await p.open(`${base}#example=audited-grants`); // an example in LS JavaScript, edited below
     await p.type('input', `fact(human('jo'), father('jo', 'bob'), human('ann'))
 restricted(human(X), [father(X, F), man(F)])
 implies(father(X, Y), man(Y))
@@ -939,7 +942,7 @@ implies(father(X, Y), man(Y))
 
   ['nested rule calls in the playground require their generator', async (page, base) => {
     const p = driver(page);
-    await p.open(`${base}#example=derived-rule`);
+    await p.open(`${base}#example=audited-grants`); // an example in LS JavaScript, edited below
     await p.type('input', `fact(p('a'))
 implies(enabled('yes'), [implies(p(X), q(X)), implied_by(r(X), p(X))])
 query(or(q(X), r(X)))`);
@@ -965,10 +968,11 @@ query(or(q(X), r(X)))`);
     assert.match(await p.output(), /Proof check \(LS-SPEC 11\.2-11\.6\):/);
     assert.match(await p.output(), /Call tables: every consulted table matches its one-level expansion/);
     assert.match(await p.output(), /Evidence: every recorded step, call table and listing is used/);
-    assert.match(await page.evaluate("document.getElementById('command').textContent"), /^eyemind --prove-and-check examples\/socrates.js$/);
+    assert.match(await page.evaluate("document.getElementById('command').textContent"), /^eyemind --prove-and-check examples\/socrates\.jsonld examples\/data\/socrates\.jsonld$/);
     await page.evaluate("document.getElementById('json').click()");
     await p.run();
-    assert.deepEqual(JSON.parse(await p.output()).answers, ["type('socrates', 'mortal')", "type('socrates', 'human')"]);
+    assert.deepEqual(JSON.parse(await p.output()).answers,
+      ["rdf(iri('http://example.org/socrates#Socrates'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/socrates#Mortal'), 'default_graph')"]);
     await page.evaluate("document.getElementById('json').click()");
     await p.open(`${base}#example=witnesses-n3`);
     await p.select('mode', '--prove-and-check');
@@ -990,6 +994,7 @@ query(or(q(X), r(X)))`);
     await p.run();
     assert.match(await p.status(), /^Done · exit 0/);
     assert.match(await p.output(), /every answer of its questions/);
+    await p.open(`${base}#example=audited-grants`); // an example in LS JavaScript, edited below
     await p.type('input', "fact(p('a'), p('b'))\nimplied_by(q(X), once(p(X)))\nquery(q(X))");
     await p.type('proof-input', "q('b')\ncalled(q(A), [q('a')])\n");
     await p.select('mode', '--check-proof');
@@ -1035,7 +1040,7 @@ query(or(q(X), r(X)))`);
 
   ['syntax and execution errors mark their lines and editing clears them', async (page, base) => {
     const p = driver(page);
-    await p.open(`${base}#example=socrates`);
+    await p.open(`${base}#example=audited-grants`); // an example in LS JavaScript, edited below
     await p.type('input', "fact(p(1))\nfact(q(2)\nquery(p(X))\n");
     await p.run();
     assert.match(await p.status(), /^Failed · exit 1/);
@@ -1060,7 +1065,7 @@ query(or(q(X), r(X)))`);
 
   ['a run that would not end can be stopped', async (page, base) => {
     const p = driver(page);
-    await p.open(`${base}#example=socrates`);
+    await p.open(`${base}#example=audited-grants`); // an example in LS JavaScript, edited below
     // Bounds high enough that no machine reaches them before Stop is pressed.
     await p.type('input', 'implied_by(p(X), p(s(X)))\nquery(p(z))\n');
     await p.select('max-depth', '100000000');
@@ -1091,7 +1096,7 @@ query(or(q(X), r(X)))`);
     assert.equal(await page.evaluate('location.search + location.hash'), '?probe=1#example=graphs');
     assert.equal(await page.evaluate("document.getElementById('examples').value"), 'graphs');
     await p.run();
-    assert.equal(await p.output(), readFileSync(new URL('../examples/output/graphs.js', import.meta.url), 'utf8'));
+    assert.equal(await p.output(), readFileSync(new URL('../examples/output/graphs.jsonld', import.meta.url), 'utf8'));
   }],
 
   ['the navigation opens conformance and a sample from each suite passes in the browser', async (page, base) => {

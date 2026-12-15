@@ -2,7 +2,7 @@
 
 *A hundred thousand steps of reasoning, every one written down and checked.*
 
-[deep-taxonomy-100000.js](https://github.com/eyereasoner/eyemind/blob/main/examples/deep-taxonomy-100000.js) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/deep-taxonomy-100000.js) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/deep-taxonomy-100000.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/deep-taxonomy-100000.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=deep-taxonomy-100000)
+[deep-taxonomy-100000.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/deep-taxonomy-100000.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/deep-taxonomy-100000.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/deep-taxonomy-100000.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/deep-taxonomy-100000.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=deep-taxonomy-100000)
 
 ---
 
@@ -48,41 +48,50 @@ Same shape each time; only the length of the chain changes.
 
 ## What we tell eyemind
 
-One fact, then three rules per level: 300,000 rules in all. Listed one by
-one they would make a program of several megabytes, so a loop states them:
+A program is a JSON-LD document: a list of `statements`, each with a
+`@type` that says what kind of statement it is. This one has one fact, then
+three rules per level, 300,000 rules in all, and a question. Each statement
+takes one line, so the program is about 44 MB; here are its first and last
+statements:
 
-```js
-fact(type('ind', 'n0'))
-for (let level = 1; level <= 100000; level++) {
-  implied_by(type(X, `n${level}`), type(X, `n${level - 1}`))
-  implied_by(type(X, `i${level}`), type(X, `n${level - 1}`))
-  implied_by(type(X, `j${level}`), type(X, `n${level - 1}`))
-}
-query(type(X, 'n100000'))
+```json
+{"@type":"Fact","then":{"call":"type","args":["ind","n0"]}},
+{"@type":"BackwardRule","and":[{"call":"type","args":[{"@id":"var:X"},"n0"]}],"then":{"call":"type","args":[{"@id":"var:X"},"n1"]}},
+{"@type":"BackwardRule","and":[{"call":"type","args":[{"@id":"var:X"},"n0"]}],"then":{"call":"type","args":[{"@id":"var:X"},"i1"]}},
+{"@type":"BackwardRule","and":[{"call":"type","args":[{"@id":"var:X"},"n0"]}],"then":{"call":"type","args":[{"@id":"var:X"},"j1"]}},
+…
+{"@type":"BackwardRule","and":[{"call":"type","args":[{"@id":"var:X"},"n99999"]}],"then":{"call":"type","args":[{"@id":"var:X"},"n100000"]}},
+{"@type":"BackwardRule","and":[{"call":"type","args":[{"@id":"var:X"},"n99999"]}],"then":{"call":"type","args":[{"@id":"var:X"},"i100000"]}},
+{"@type":"BackwardRule","and":[{"call":"type","args":[{"@id":"var:X"},"n99999"]}],"then":{"call":"type","args":[{"@id":"var:X"},"j100000"]}},
+{"@type":"Query","and":[{"call":"type","args":[{"@id":"var:X"},"n100000"]}],"then":{"call":"type","args":[{"@id":"var:X"},"n100000"]}}
 ```
 
-- `fact(type('ind', 'n0'))` says `'ind'` is of type, or in category, `'n0'`.
-- `implied_by(conclusion, premise)` is a backward rule, used on demand. `X`
-  is a variable, a placeholder for anything. So
-  `implied_by(type(X, 'n2'), type(X, 'n1'))` reads *anything in n1 is also in
-  n2*.
-- The program is JavaScript, so it can compute its own rules: the `for` loop
-  counts `level` from 1 to 100000, and `` `n${level}` `` spells the category
-  name, such as `'n2'`. The loop states exactly the same rules a long list
-  would, in the same order. The `i` and `j` rules are the dead-end side
+- The `Fact` says `'ind'` is of type, or in category, `'n0'`: a `call`
+  names the relation `type`, and its `args` are its two arguments.
+- A `BackwardRule` is used on demand: when eyemind needs its `then`, it
+  tries to show the goals of its `and`. `{"@id":"var:X"}` is a variable, a
+  placeholder for anything. So the first rule reads *anything in n0 is also
+  in n1*.
+- The `…` stands for levels 2 to 99999, stated the same way, three
+  statements each. Each statement is one numbered clause: the fact is
+  clause 1, level 1 gives clauses 2, 3 and 4, and level 100000 clauses
+  299999, 300000 and 300001. The `i` and `j` rules are the dead-end side
   branches.
-- `query(...)` asks for everything in `'n100000'`.
+- The `Query` asks for everything in `'n100000'`, and reports each answer
+  as its `then` term.
 
 ---
 
 ## What eyemind concludes
 
+eyemind writes its conclusions as JSON-LD: one `ls:Answer` for each answer,
+whose `ls:term` is the answer written as a term. There is one:
+
 ```js
-// Answers: each instance of a query() that holds.
 type('ind', 'n100000')
 ```
 
-One answer: yes. eyemind works backward from the question: to be in
+Yes. eyemind works backward from the question: to be in
 `n100000`, be in `n99999`; to be in `n99999`, be in `n99998`; and so on, all
 the way up to the fact we gave. The search runs as an explicit machine inside
 eyemind rather than as nested function calls, so a hundred thousand levels
@@ -163,7 +172,7 @@ verdict('checked')
 ```
 
 The verdict is **checked**: `'ind'` is in `'n100000'`, and it is every
-answer of the original question. The program is a few lines; its proof
+answer of the original question. The program states each rule; its proof
 records each call table the answer rests on.
 
 ---
@@ -171,15 +180,15 @@ records each call table the answer rests on.
 ## Try it
 
 ```sh
-eyemind examples/deep-taxonomy-100000.js            # the answer
-eyemind --stats examples/deep-taxonomy-100000.js    # and its cost
+eyemind examples/deep-taxonomy-100000.jsonld            # the answer
+eyemind --stats examples/deep-taxonomy-100000.jsonld    # and its cost
 ```
 
 `--stats` reports `"inferences":100001`: one step per level, plus the fact.
 Or open it in the [playground](https://eyereasoner.github.io/eyemind/playground/#example=deep-taxonomy-100000).
 
-Change the last line to `query(type(X, 'j50000'))` and run with `--stats`
-again: the answer is `type('ind', 'j50000')`, a side branch halfway down,
+Change `"n100000"` in the last line, the `Query`'s `and` and `then`, to
+`"j50000"` and run with `--stats` again: the answer is `type('ind', 'j50000')`, a side branch halfway down,
 reached in 50001 steps.
 
 ---
@@ -187,6 +196,6 @@ reached in 50001 steps.
 ## Takeaway
 
 From ten levels to a hundred thousand, only the cost grows, in step with the
-depth, and the answer stays just as followable and just as checkable. And
-because the program is JavaScript, a rule set this large can be stated in a
-few lines.
+depth, and the answer stays just as followable and just as checkable. A
+program of 300,002 statements is read, answered and checked like one of
+thirty-two.

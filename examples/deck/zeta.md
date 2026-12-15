@@ -2,7 +2,7 @@
 
 *Exact values from Bernoulli numbers, and zeros on Riemann's critical line, in Logic Script.*
 
-[zeta.js](https://github.com/eyereasoner/eyemind/blob/main/examples/zeta.js) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/zeta.js) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/zeta.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/zeta.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=zeta)
+[zeta.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/zeta.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/zeta.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/zeta.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/zeta.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=zeta)
 
 ---
 
@@ -33,9 +33,12 @@ evaluating the function at complex points.
 
 ## What we tell eyemind
 
-Forward rules tabulate what many computations share, once: the factorials
+A program is a JSON-LD document: a list of `statements`, each with a
+`@type` that says what kind of statement it is. Forward rules (`Rule`)
+tabulate what many computations share, once: the factorials
 up to 80 and Borwein's exact sums d₀, …, d₄₀ with their float weights.
-Backward rules compute the rest on demand, calling those facts.
+Backward rules (`BackwardRule`) compute the rest on demand, calling those
+facts.
 
 **Exact values.** The Bernoulli numbers come from
 Bₘ = Σₖ (Σⱼ (−1)ʲ C(k, j) (j+1)ᵐ) / (k+1): `inner_sum` and `outer_sum` add
@@ -44,27 +47,75 @@ lcm(1, …, m+1) and reduces by the `gcd`. Then ζ(−n) = −Bₙ₊₁/(n+1) a
 ζ(2n) = (−1)ⁿ⁺¹ B₂ₙ 2²ⁿ⁻¹ / (2n)! · π²ⁿ, both exact integer arithmetic.
 
 **Numerical values.** As in the complex example, a complex number is a term
-`complex(Re, Im)`. `eta_from` adds Borwein's terms
-(−1)ᵏ wₖ (k+1)⁻ˢ, with (k+1)⁻ˢ = e^(−σL) (cos(tL) − i sin(tL)) and
-L = log(k+1), and `zeta` divides by 1 − 2¹⁻ˢ:
+`complex(Re, Im)`, a `call` of `complex` with two `args`. `eta_from` adds
+Borwein's terms (−1)ᵏ wₖ (k+1)⁻ˢ, with
+(k+1)⁻ˢ = e^(−σL) (cos(tL) − i sin(tL)) and L = log(k+1), and `zeta`
+divides by 1 − 2¹⁻ˢ:
 
-```js
-implied_by(
-  zeta(Sigma, T, complex(X, Y)),
-  [
-    eta_from(Sigma, T, 0, complex(R, I)),
-    is(A, pow(2, sub(1, Sigma))),
-    ...
+```json
+{
+  "@type": "BackwardRule",
+  "comment": "zeta(s) = eta(s) / (1 - 2^(1-s)), a complex division.",
+  "and": [
+    {
+      "call": "eta_from",
+      "args": [
+        { "@id": "var:Sigma" },
+        { "@id": "var:T" },
+        0,
+        { "call": "complex", "args": [{ "@id": "var:R" }, { "@id": "var:I" }] }
+      ]
+    },
+    {
+      "call": "is",
+      "args": [
+        { "@id": "var:A" },
+        { "call": "pow", "args": [2, { "call": "sub", "args": [1, { "@id": "var:Sigma" }] }] }
+      ]
+    },
+    …
   ],
-)
+  "then": {
+    "call": "zeta",
+    "args": [
+      { "@id": "var:Sigma" },
+      { "@id": "var:T" },
+      { "call": "complex", "args": [{ "@id": "var:X" }, { "@id": "var:Y" }] }
+    ]
+  }
+},
 ```
 
+The rule's `and` lists the goals that must hold, in order, and its `then`
+is what then holds; `{ "@id": "var:Sigma" }` and the like are variables.
+Each `is` goal evaluates the arithmetic of its second argument, such as
+`pow`, into its first.
+
 The points are the first three nontrivial zeros from Odlyzko's tables,
-½ + 20i, which is not a zero, and s = 2.
+½ + 20i, which is not a zero, and s = 2. Each is a fact with a real and an
+imaginary part, written as `Float` values:
+
+```json
+{
+  "@type": "Fact",
+  "comment": "The points: the first three nontrivial zeros, a point on the critical line that is not a zero, and s = 2.",
+  "then": {
+    "call": "point",
+    "args": [
+      "first_zero",
+      { "@value": "0.5", "@type": "Float" },
+      { "@value": "14.134725141734693", "@type": "Float" }
+    ]
+  }
+},
+```
 
 ---
 
 ## What eyemind concludes
+
+eyemind writes its conclusions as JSON-LD: one `ls:Answer` for each answer,
+whose `ls:term` is the answer written as a term:
 
 ```js
 bernoulli(12, -691, 2730)
@@ -119,9 +170,10 @@ proof must cover all of them.
 ## Try it
 
 ```sh
-node bin/eyemind.js examples/zeta.js
-node bin/eyemind.js --check-proof examples/proof/zeta.js examples/zeta.js
+node bin/eyemind.js examples/zeta.jsonld
+node bin/eyemind.js --check-proof examples/proof/zeta.js examples/zeta.jsonld
 ```
 
-Round the first zero's height to `14.1347`: |ζ| is then about 2·10⁻⁵, and
+Round the first zero's height, the `@value` `"14.134725141734693"` of the
+`first_zero` point, to `"14.1347"`: |ζ| is then about 2·10⁻⁵, and
 `first_zero` becomes a nonzero point.

@@ -2,7 +2,7 @@
 
 *Thirteen ways two time slots can relate, worked out for a whole schedule.*
 
-[interval-relations.js](https://github.com/eyereasoner/eyemind/blob/main/examples/interval-relations.js) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/interval-relations.js) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/interval-relations.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/interval-relations.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=interval-relations)
+[interval-relations.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/interval-relations.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/interval-relations.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/interval-relations.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/interval-relations.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=interval-relations)
 
 ---
 
@@ -35,20 +35,24 @@ relations to classify pairs whose start and end times are known.
 
 Times are in minutes after midnight: 600 is 10:00, 720 is 12:00.
 
-```js
-// interval(Name, Start, End)
-fact(interval('a', 600, 720))
-fact(interval('b', 780, 900))
-// … five more like these
-fact(interval('h', 540, 960))
-fact(start_duration('i', 960, 120))
-fact(end_duration('j', 960, 60))
-// start_duration(Name, Start, Duration) and end_duration(Name, End, Duration)
+```json
+{
+  "@type": "Fact",
+  "comment": "interval(Name, Start, End)",
+  "then": { "call": "interval", "args": ["a", 600, 720] }
+},
+{ "@type": "Fact", "then": { "call": "interval", "args": ["b", 780, 900] } },
+…
+{ "@type": "Fact", "then": { "call": "interval", "args": ["h", 540, 960] } },
+{ "@type": "Fact", "then": { "call": "start_duration", "args": ["i", 960, 120] } },
+{ "@type": "Fact", "then": { "call": "end_duration", "args": ["j", 960, 60] } },
 ```
 
-`fact(...)` states something true. So a runs 10:00–12:00 and h
-09:00–16:00. Slot i starts at 16:00 and lasts 120 minutes; slot j ends at
-16:00 after 60 minutes.
+A program is a JSON-LD document: a list of `statements`, each with a
+`@type` that says what kind of statement it is. A `Fact` states its `then`
+as true; a `call` names a relation and its `args` are its arguments. So a
+runs 10:00–12:00 and h 09:00–16:00. Slot i starts at 16:00 and lasts 120
+minutes; slot j ends at 16:00 after 60 minutes.
 
 Each slot is **half-open**: it includes its start minute but not its end, so
 a slot ending at 12:00 and one starting at 12:00 touch without overlapping.
@@ -57,46 +61,140 @@ a slot ending at 12:00 and one starting at 12:00 touch without overlapping.
 
 ## What we tell eyemind: the rules
 
-Missing endpoints are filled in, then each relation gets a rule:
+Missing endpoints are filled in first. The rule for a slot given by its
+start and duration:
 
-```js
-implies([start_duration(I, S, D), gt(D, 0), is(E, add(S, D))], interval(I, S, E))
-implies([end_duration(I, E, D), gt(D, 0), is(S, sub(E, D))], interval(I, S, E))
-// Only nonempty intervals take part, and every ordered pair of them is compared.
-implied_by(valid_interval(I, S, E), [interval(I, S, E), lt(S, E)])
-implied_by(pair(I, J, SI, EI, SJ, EJ), [valid_interval(I, SI, EI), valid_interval(J, SJ, EJ)])
-// the seven basic relations of I to J
-implies([pair(I, J, SI, EI, SJ, EJ), lt(EI, SJ)], relation(I, 'before', J))
-implies([pair(I, J, SI, EI, SJ, EJ), eq(EI, SJ)], relation(I, 'meets', J))
-implies([pair(I, J, SI, EI, SJ, EJ), lt(SJ, SI), lt(EI, EJ)], relation(I, 'during', J))
-// … overlaps, starts, finishes, equals
-// and their converses
-implies(relation(I, 'before', J), relation(J, 'after', I))
-// … and the other five reverse relations
-query(relation(I, Relation, J))
+```json
+{
+  "@type": "Rule",
+  "comment": "start_duration(Name, Start, Duration) and end_duration(Name, End, Duration)",
+  "and": [
+    {
+      "call": "start_duration",
+      "args": [{ "@id": "var:I" }, { "@id": "var:S" }, { "@id": "var:D" }]
+    },
+    { "call": "gt", "args": [{ "@id": "var:D" }, 0] },
+    {
+      "call": "is",
+      "args": [
+        { "@id": "var:E" },
+        { "call": "add", "args": [{ "@id": "var:S" }, { "@id": "var:D" }] }
+      ]
+    }
+  ],
+  "then": {
+    "call": "interval",
+    "args": [{ "@id": "var:I" }, { "@id": "var:S" }, { "@id": "var:E" }]
+  }
+},
 ```
 
-`implies(premise, conclusion)` is a forward rule: whenever the premise
-holds, eyemind concludes the conclusion. `implied_by(head, body)` is a
-backward rule: *"the head holds if the body holds"*. An array means *all of
-these*. Capitalized names are variables, placeholders for any value: `I` and
-`J` are two slots, `SI`, `EI` the start and end of `I`, and `SJ`, `EJ` those
-of `J`.
+A `Rule` is a forward rule: whenever all the goals of its `and` hold,
+eyemind concludes its `then`. `{ "@id": "var:I" }` is a variable, a
+placeholder for any value, the same wherever the statement repeats it: here
+`I` is a slot, `S` its start, `D` its duration and `E` its end. `gt` (greater
+than) is a **builtin**, an operation built into eyemind, and an `is` call
+gives its first argument the value of the calculation in its second, here
+E = S + D. The next rule does the same for a slot given by its end, with
+S = E − D.
 
-`lt`, `gt` and `eq` compare (less than, greater than, equal), and
-`is(E, add(S, D))` computes E = S + D. These are **builtins**, operations
-built into eyemind.
+Two backward rules then say which slots are compared:
 
-Only *valid* slots (start before end) are compared, so empty or backwards
-slots are left out. Every ordered pair of valid slots is compared, a slot
-with itself included. The query asks for every relation.
+```json
+{
+  "@type": "BackwardRule",
+  "comment": "Only nonempty intervals take part, and every ordered pair of them is compared.",
+  "and": [
+    { "call": "interval", "args": [{ "@id": "var:I" }, { "@id": "var:S" }, { "@id": "var:E" }] },
+    { "call": "lt", "args": [{ "@id": "var:S" }, { "@id": "var:E" }] }
+  ],
+  "then": {
+    "call": "valid_interval",
+    "args": [{ "@id": "var:I" }, { "@id": "var:S" }, { "@id": "var:E" }]
+  }
+},
+{
+  "@type": "BackwardRule",
+  "and": [
+    {
+      "call": "valid_interval",
+      "args": [{ "@id": "var:I" }, { "@id": "var:SI" }, { "@id": "var:EI" }]
+    },
+    {
+      "call": "valid_interval",
+      "args": [{ "@id": "var:J" }, { "@id": "var:SJ" }, { "@id": "var:EJ" }]
+    }
+  ],
+  "then": {
+    "call": "pair",
+    "args": [
+      { "@id": "var:I" },
+      { "@id": "var:J" },
+      { "@id": "var:SI" },
+      { "@id": "var:EI" },
+      { "@id": "var:SJ" },
+      { "@id": "var:EJ" }
+    ]
+  }
+},
+```
+
+A `BackwardRule` is used on demand: *the `then` holds if all of the `and`
+holds*. Only *valid* slots (start before end, `lt` for less than) are
+compared, so empty or backwards slots are left out. Every ordered pair of
+valid slots is a `pair`, a slot with itself included, with `SI`, `EI` the
+start and end of `I`, and `SJ`, `EJ` those of `J`.
+
+Each of the seven basic relations of `I` to `J` then gets a rule. *Before*
+is the first:
+
+```json
+{
+  "@type": "Rule",
+  "comment": "the seven basic relations of I to J",
+  "and": [
+    {
+      "call": "pair",
+      "args": [
+        { "@id": "var:I" },
+        { "@id": "var:J" },
+        { "@id": "var:SI" },
+        { "@id": "var:EI" },
+        { "@id": "var:SJ" },
+        { "@id": "var:EJ" }
+      ]
+    },
+    { "call": "lt", "args": [{ "@id": "var:EI" }, { "@id": "var:SJ" }] }
+  ],
+  "then": { "call": "relation", "args": [{ "@id": "var:I" }, "before", { "@id": "var:J" }] }
+},
+…
+```
+
+The rules for *meets*, *overlaps*, *starts*, *during*, *finishes* and
+*equals* compare the endpoints in the same way, with `lt` and `eq` (equal).
+Six more rules give the reverse relations:
+
+```json
+{
+  "@type": "Rule",
+  "comment": "and their converses",
+  "and": [{ "call": "relation", "args": [{ "@id": "var:I" }, "before", { "@id": "var:J" }] }],
+  "then": { "call": "relation", "args": [{ "@id": "var:J" }, "after", { "@id": "var:I" }] }
+},
+…
+```
+
+The `Query` at the end asks for every relation, `relation(I, Relation, J)`.
 
 ---
 
 ## What eyemind concludes
 
+eyemind writes its conclusions as JSON-LD: one `ls:Answer` for each answer,
+whose `ls:term` is the answer written as a term. A selection:
+
 ```js
-// Answers: each instance of a query() that holds.
 relation('a', 'before', 'b')
 relation('j', 'meets', 'i')
 relation('a', 'overlaps', 'd')
@@ -109,8 +207,7 @@ relation('i', 'after', 'a')
 // … 100 relations in all
 ```
 
-The first line is a comment saying what follows; then a selection of the
-100 answers. Read `relation('f', 'starts', 'a')` as *f starts a*: both begin
+Read `relation('f', 'starts', 'a')` as *f starts a*: both begin
 at 10:00, and f ends first. The 100 answers by kind:
 
 | Relation | Count | Reverse | Count |
@@ -341,14 +438,15 @@ and the list is complete: they are every answer of the query.
 ## Try it
 
 ```sh
-eyemind examples/interval-relations.js            # all 100 relations
-eyemind --proof examples/interval-relations.js    # with their proofs
+eyemind examples/interval-relations.jsonld            # all 100 relations
+eyemind --proof examples/interval-relations.jsonld    # with their proofs
 ```
 
-Add `fact(start_duration('k', 600, 60))` (10:00 for one hour): k gets 21
-relations of its own, among them `relation('k', 'equals', 'f')`,
-`relation('k', 'starts', 'a')` and `relation('k', 'meets', 'g')`. Swap b's
-times to `interval('b', 900, 780)`: b is now backwards, not valid, and all
+Add a `start_duration` fact whose `args` are `["k", 600, 60]` (10:00 for
+one hour): k gets 21 relations of its own, among them
+`relation('k', 'equals', 'f')`, `relation('k', 'starts', 'a')` and
+`relation('k', 'meets', 'g')`. Swap b's
+times to `"args": ["b", 900, 780]`: b is now backwards, not valid, and all
 19 relations that mention b disappear.
 
 ---

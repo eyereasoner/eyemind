@@ -2,7 +2,7 @@
 
 *Choose repairs from their effects on business functions.*
 
-[program](https://github.com/eyereasoner/eyemind/blob/main/examples/service-outage-recovery.js) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/service-outage-recovery.js) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/service-outage-recovery.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/service-outage-recovery.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=service-outage-recovery)
+[program](https://github.com/eyereasoner/eyemind/blob/main/examples/service-outage-recovery.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/service-outage-recovery.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/service-outage-recovery.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/service-outage-recovery.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=service-outage-recovery)
 
 ---
 
@@ -46,29 +46,46 @@ providers needs any one of them.
 
 ## What we tell eyemind
 
-The situation, as facts (two per line where two are given):
+The program is a JSON-LD document: a list of `statements`, each with a
+`@type` that says what kind of statement it is. It starts with the
+situation, as facts:
 
-```js
-// node(Name, HardwareState, RequiredProviderGroups)
-fact(node('catalog_primary', 'down', []), node('catalog_replica', 'down', []))
-fact(node('bank_primary', 'down', []), node('bank_backup', 'down', []))
-fact(node('risk_cache', 'up', []))
-fact(node('risk_engine', 'up', ['risk_signal']))
-fact(node('payment_service', 'up', ['bank', 'risk']))
-fact(node('checkout_api', 'up', ['catalog', 'payment']))
-fact(node('web_store', 'up', ['checkout']), node('mobile_app', 'up', ['checkout']))
-fact(provider('catalog', 'catalog_primary'), provider('catalog', 'catalog_replica'))
-// … the other providers, the repair candidates and prices, the two
-// critical services and the two business functions (facts 13–27)
+```json
+{
+  "@type": "Fact",
+  "comment": "node(Name, HardwareState, RequiredProviderGroups): a node needs, for each group it requires, one provider of that group to be operating.",
+  "then": { "call": "node", "args": ["catalog_primary", "down", "[]"] }
+},
+{ "@type": "Fact", "then": { "call": "node", "args": ["catalog_replica", "down", "[]"] } },
+{ "@type": "Fact", "then": { "call": "node", "args": ["bank_primary", "down", "[]"] } },
+{ "@type": "Fact", "then": { "call": "node", "args": ["bank_backup", "down", "[]"] } },
+{ "@type": "Fact", "then": { "call": "node", "args": ["risk_cache", "up", "[]"] } },
+{
+  "@type": "Fact",
+  "then": { "call": "node", "args": ["risk_engine", "up", { "list": ["risk_signal"] }] }
+},
+{
+  "@type": "Fact",
+  "then": { "call": "node", "args": ["payment_service", "up", { "list": ["bank", "risk"] }] }
+},
+…
+{ "@type": "Fact", "then": { "call": "provider", "args": ["catalog", "catalog_primary"] } },
+{ "@type": "Fact", "then": { "call": "provider", "args": ["catalog", "catalog_replica"] } },
+…
 ```
 
-Each `node` is a part of the system with its hardware state and the
-*groups* of services it needs. Each `provider` fact says which node can serve
-a group. A group needs only *one* working provider, so the two catalog
-servers are alternatives, not both required. One `fact(...)` may hold
-several facts; they are numbered 1 to 27 in order.
+A `Fact` states its `then` as true. A `call` names a relation and its
+`args` are its arguments; a plain string such as `"catalog_primary"` is a
+name, `{ "list": [...] }` is a list and `"[]"` the empty list. Each `node`
+is a part of the system with its hardware state and the *groups* of
+services it needs. Each `provider` fact says which node can serve a group.
+A group needs only *one* working provider, so the two catalog servers are
+alternatives, not both required. The left-out facts give the checkout and
+the two front ends, the other providers, the repair candidates and prices,
+the two critical services and the two business functions: 27 facts,
+numbered 1 to 27 in order.
 
-Then the reasoning, in clauses 28 to 47. In outline:
+Then the reasoning, in statements 28 to 47. In outline:
 
 - **Plans.** Every subset of the four repair candidates is a plan, 16 in all,
   costing the sum of its prices (`subset`, `repair_cost`, rule 35).
@@ -76,18 +93,43 @@ Then the reasoning, in clauses 28 to 47. In outline:
   plan repairs it (rules 36 and 37). A node *operates* when its hardware
   works and each group it needs has an operating provider (rules 39 and 40).
 - **The best plan.** A plan is *feasible* when both critical services
-  operate (rule 43). It is *best* when it is feasible and
-  `not(cheaper_repair(Cost))`: no feasible plan is cheaper (rules 44 and 45).
+  operate (rule 43). It is *best* when it is feasible and no feasible plan
+  is cheaper (rules 44 and 45).
 - **Effects.** A business function is *affected* when its node does not
-  operate with no repairs, `not(operating([], Node))`, and *restored* when it
-  operates under the best plan (rules 46 and 47).
+  operate with no repairs, and *restored* when it operates under the best
+  plan (rules 46 and 47).
 
-`implies(premise, conclusion)` is a **forward rule**: whenever the premise
-holds, eyemind adds the conclusion to what it knows. `implied_by(conclusion,
-conditions)` is a **backward rule**, used on demand. Capitalized names are
-**variables**, blanks to fill; a lone `_` is a blank nobody cares about.
-`not(...)` means "this cannot be found": **negation as failure**, which
-treats the program as the whole truth.
+The best plan is chosen by these two statements:
+
+```json
+{
+  "@type": "BackwardRule",
+  "and": [
+    { "call": "feasible_repair", "args": [{ "@id": "var:_0" }, { "@id": "var:Other" }] },
+    { "call": "lt", "args": [{ "@id": "var:Other" }, { "@id": "var:Cost" }] }
+  ],
+  "then": { "call": "cheaper_repair", "args": [{ "@id": "var:Cost" }] }
+},
+{
+  "@type": "Rule",
+  "and": [
+    { "call": "feasible_repair", "args": [{ "@id": "var:Plan" }, { "@id": "var:Cost" }] },
+    { "call": "not", "args": [{ "call": "cheaper_repair", "args": [{ "@id": "var:Cost" }] }] }
+  ],
+  "then": { "call": "best_repair", "args": [{ "@id": "var:Plan" }, { "@id": "var:Cost" }] }
+},
+```
+
+A `Rule` is a **forward rule**: whenever all the goals of its `and` hold,
+eyemind adds its `then` to what it knows. A `BackwardRule` is used on
+demand, when a question needs its `then`. `{ "@id": "var:Cost" }` is a
+**variable**, a blank to fill, the same value wherever the statement
+repeats it; `var:_0` is a blank nobody cares about. A `not` call means
+"this cannot be found": **negation as failure**, which treats the program
+as the whole truth. So a feasible plan is best when
+`not(cheaper_repair(Cost))` holds: no feasible plan costs less. Three
+`Query` statements ask for the affected functions, the best repair and the
+restored functions.
 
 The risk check and payment depend on each other. Forward rules only derive
 what is already supported, so this circle cannot switch itself on: the risk
@@ -97,8 +139,10 @@ cache has to supply the first risk signal.
 
 ## What eyemind concludes
 
+eyemind writes its conclusions as JSON-LD: one `ls:Answer` for each answer,
+whose `ls:term` is the answer written as a term:
+
 ```js
-// Answers: each instance of a query() that holds.
 affected_function('place_order')
 affected_function('mobile_checkout')
 best_repair(['catalog_replica', 'bank_backup'], 3)
@@ -185,13 +229,14 @@ It has three parts:
 - **The steps**: one per fact the forward rules derived, plus the steps of
   goals whose answers rest on derived facts, such as `all_operating` and
   `all_groups`. A step reads `step(what, by which clause, with which values,
-  using what)`, citing the clause by its number in the program. The `_`
-  blanks are shown as `_0`, `_1`, ... so a step can name them.
+  using what)`, citing the clause by its number in the program, which is the number of
+  its statement. The blanks nobody cares about keep their names `_0`,
+  `_1`, ... so a step can name them.
 - **The certificate**: seven **listings**, `derived(...)`, each holding every
   fact the forward rules derived for one relation, and the **call tables**,
-  `called(call, answers)`, each holding every answer of one call. With no
-  `query()`, the questions are the conclusions of the program's rules, such
-  as `best_repair(T, U)`.
+  `called(call, answers)`, each holding every answer of one call. The
+  questions are the goals of the three `Query` statements, such as
+  `best_repair(T, U)`.
 
 Read the main lines as sentences:
 
@@ -274,20 +319,21 @@ dependency model.
 ## Try it
 
 ```sh
-eyemind examples/service-outage-recovery.js
-eyemind --proof examples/service-outage-recovery.js
-eyemind -c examples/service-outage-recovery.js
-eyemind --check-proof examples/proof/service-outage-recovery.js examples/service-outage-recovery.js
-eyemind --goal 'feasible_repair(Plan, Cost)' examples/service-outage-recovery.js
+eyemind examples/service-outage-recovery.jsonld
+eyemind --proof examples/service-outage-recovery.jsonld
+eyemind -c examples/service-outage-recovery.jsonld
+eyemind --check-proof examples/proof/service-outage-recovery.js examples/service-outage-recovery.jsonld
+eyemind --goal 'feasible_repair(Plan, Cost)' examples/service-outage-recovery.jsonld
 ```
 
 The last command lists every plan that works: 9 of the 16, from cost 3 up to
 10 for repairing everything.
 
-Change the risk cache's state from `'up'` to `'down'`. No repair plan now
+Change the risk cache's state from `'up'` to `'down'`, so that the `args`
+of its `node` fact read `["risk_cache", "down", "[]"]`. No repair plan now
 restores checkout: the listed repair choices cannot restore that cache, and
 the payment/risk cycle has no independent support. Or make the bank primary
-free, `repair_price('bank_primary', 0)`: the best plan becomes the replica and
+free, with the `args` of its `repair_price` fact `["bank_primary", 0]`: the best plan becomes the replica and
 the bank primary, at cost 2.
 
 ---

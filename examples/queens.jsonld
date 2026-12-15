@@ -1,0 +1,158 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Program",
+  "comment": [
+    "The N queens puzzle: place N queens on an N-by-N chessboard so that no two share a row, column or diagonal. An answer lists the column of each queen in row order: list position is the row, list value is the column, both numbered from 1.",
+    "The query asks for the first arrangement of eight queens and finds [1, 5, 8, 6, 3, 7, 2, 4]. It shows backward search with backtracking over lists, and once(...) to stop after the first answer."
+  ],
+  "statements": [
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "is_int", "args": [{ "@id": "var:N" }] },
+        { "call": "ge", "args": [{ "@id": "var:N" }, 0] },
+        { "call": "columns", "args": [1, { "@id": "var:N" }, { "@id": "var:Available" }] },
+        { "call": "place", "args": [{ "@id": "var:Available" }, "[]", { "@id": "var:Columns" }] }
+      ],
+      "then": { "call": "queens", "args": [{ "@id": "var:N" }, { "@id": "var:Columns" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "columns(1, N, Available) lists the columns 1 to N.",
+      "and": [{ "call": "gt", "args": [{ "@id": "var:I" }, { "@id": "var:N" }] }],
+      "then": { "call": "columns", "args": [{ "@id": "var:I" }, { "@id": "var:N" }, "[]"] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "le", "args": [{ "@id": "var:I" }, { "@id": "var:N" }] },
+        {
+          "call": "is",
+          "args": [{ "@id": "var:Next" }, { "call": "add", "args": [{ "@id": "var:I" }, 1] }]
+        },
+        {
+          "call": "columns",
+          "args": [{ "@id": "var:Next" }, { "@id": "var:N" }, { "@id": "var:Rest" }]
+        }
+      ],
+      "then": {
+        "call": "columns",
+        "args": [
+          { "@id": "var:I" },
+          { "@id": "var:N" },
+          { "list": [{ "@id": "var:I" }], "tail": { "@id": "var:Rest" } }
+        ]
+      }
+    },
+    {
+      "@type": "Fact",
+      "comment": "select(X, List, Rest) picks one element X of List, leaving Rest.",
+      "then": {
+        "call": "select",
+        "args": [
+          { "@id": "var:X" },
+          { "list": [{ "@id": "var:X" }], "tail": { "@id": "var:Rest" } },
+          { "@id": "var:Rest" }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        {
+          "call": "select",
+          "args": [{ "@id": "var:X" }, { "@id": "var:Rest" }, { "@id": "var:Remaining" }]
+        }
+      ],
+      "then": {
+        "call": "select",
+        "args": [
+          { "@id": "var:X" },
+          { "list": [{ "@id": "var:Y" }], "tail": { "@id": "var:Rest" } },
+          { "list": [{ "@id": "var:Y" }], "tail": { "@id": "var:Remaining" } }
+        ]
+      }
+    },
+    {
+      "@type": "Fact",
+      "comment": "Each row takes a column not used yet, so columns never repeat; safe checks the diagonals against the queens placed so far, nearest row first.",
+      "then": { "call": "place", "args": ["[]", { "@id": "var:_0" }, "[]"] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        {
+          "call": "select",
+          "args": [{ "@id": "var:Column" }, { "@id": "var:Available" }, { "@id": "var:Remaining" }]
+        },
+        { "call": "safe", "args": [{ "@id": "var:Column" }, { "@id": "var:Placed" }, 1] },
+        {
+          "call": "place",
+          "args": [
+            { "@id": "var:Remaining" },
+            { "list": [{ "@id": "var:Column" }], "tail": { "@id": "var:Placed" } },
+            { "@id": "var:Rest" }
+          ]
+        }
+      ],
+      "then": {
+        "call": "place",
+        "args": [
+          { "@id": "var:Available" },
+          { "@id": "var:Placed" },
+          { "list": [{ "@id": "var:Column" }], "tail": { "@id": "var:Rest" } }
+        ]
+      }
+    },
+    {
+      "@type": "Fact",
+      "comment": "A queen Distance rows away attacks along a diagonal when the columns differ by exactly Distance.",
+      "then": { "call": "safe", "args": [{ "@id": "var:_0" }, "[]", { "@id": "var:_1" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        {
+          "call": "ne",
+          "args": [
+            { "@id": "var:Column" },
+            { "call": "add", "args": [{ "@id": "var:Other" }, { "@id": "var:Distance" }] }
+          ]
+        },
+        {
+          "call": "ne",
+          "args": [
+            { "@id": "var:Column" },
+            { "call": "sub", "args": [{ "@id": "var:Other" }, { "@id": "var:Distance" }] }
+          ]
+        },
+        {
+          "call": "is",
+          "args": [{ "@id": "var:Next" }, { "call": "add", "args": [{ "@id": "var:Distance" }, 1] }]
+        },
+        {
+          "call": "safe",
+          "args": [{ "@id": "var:Column" }, { "@id": "var:Rest" }, { "@id": "var:Next" }]
+        }
+      ],
+      "then": {
+        "call": "safe",
+        "args": [
+          { "@id": "var:Column" },
+          { "list": [{ "@id": "var:Other" }], "tail": { "@id": "var:Rest" } },
+          { "@id": "var:Distance" }
+        ]
+      }
+    },
+    {
+      "@type": "Query",
+      "and": [
+        { "call": "once", "args": [{ "call": "queens", "args": [8, { "@id": "var:Columns" }] }] }
+      ],
+      "then": {
+        "call": "once",
+        "args": [{ "call": "queens", "args": [8, { "@id": "var:Columns" }] }]
+      }
+    }
+  ]
+}

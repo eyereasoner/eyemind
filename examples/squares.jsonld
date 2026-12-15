@@ -1,0 +1,30 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Program",
+  "comment": "Three supplied integers have squares 9, 0 and 16. A forward rule binds the square with an arithmetic goal before it concludes the square relation. This shows exact integer calculation and a binary relation in Logic Script.",
+  "statements": [
+    { "@type": "Fact", "then": { "call": "integer", "args": [-3] } },
+    { "@type": "Fact", "then": { "call": "integer", "args": [0] } },
+    { "@type": "Fact", "then": { "call": "integer", "args": [4] } },
+    {
+      "@type": "Rule",
+      "comment": "The integer facts supply X; the calculation supplies Y for the conclusion.",
+      "and": [
+        { "call": "integer", "args": [{ "@id": "var:X" }] },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:Y" },
+            { "call": "mul", "args": [{ "@id": "var:X" }, { "@id": "var:X" }] }
+          ]
+        }
+      ],
+      "then": { "call": "square", "args": [{ "@id": "var:Y" }, { "@id": "var:X" }] }
+    },
+    {
+      "@type": "Query",
+      "and": [{ "call": "square", "args": [{ "@id": "var:Y" }, { "@id": "var:X" }] }],
+      "then": { "call": "square", "args": [{ "@id": "var:Y" }, { "@id": "var:X" }] }
+    }
+  ]
+}

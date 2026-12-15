@@ -1,5 +1,5 @@
 // Checked answers: these follow from the input program and are every answer of its questions.
-t('test', 'is', 'true')
+rdf(iri('http://example.org/pets#test'), iri('http://example.org/pets#is'), literal('true', datatype('http://www.w3.org/2001/XMLSchema#boolean')), 'default_graph')
 
 // Proof check (LS-SPEC 11.2-11.6):
 // Questions: every claim is an answer, and every required answer is claimed.

@@ -2,7 +2,7 @@
 
 *Joining, squaring and adding up lists, one small step at a time.*
 
-[lists.js](https://github.com/eyereasoner/eyemind/blob/main/examples/lists.js) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/lists.js) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/lists.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/lists.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=lists)
+[lists.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/lists.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/lists.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/lists.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/lists.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=lists)
 
 ---
 
@@ -33,9 +33,11 @@ split: one for the empty list, one for the first item and the rest.
 
 ## The idea: first item, then the rest
 
-Every list is either *empty*, or a *first item followed by the rest*. We
-write that as `[X, ...Xs]`: `X` is the first item, `Xs` the rest. For
-`[1, 2, 3, 4]`, `X` is 1 and `Xs` is `[2, 3, 4]`.
+Every list is either *empty*, or a *first item followed by the rest*. The
+program writes that as `{ "list": [{ "@id": "var:X" }], "tail": { "@id":
+"var:Xs" } }`: `X` is the first item, `Xs` the rest. Answers and proofs
+write the same list as `[X, ...Xs]`. For `[1, 2, 3, 4]`, `X` is 1 and `Xs`
+is `[2, 3, 4]`.
 
 So each job needs just two rules:
 
@@ -49,46 +51,142 @@ the list gets one item shorter, until it is empty.
 
 ## What we tell eyemind
 
-```js
-fact(append([], Ys, Ys))
-implied_by(append([X, ...Xs], Ys, [X, ...Zs]), append(Xs, Ys, Zs))
-fact(squares([], []))
-implied_by(squares([X, ...Xs], [Y, ...Ys]), [is(Y, mul(X, X)), squares(Xs, Ys)])
-fact(sum([], 0))
-implied_by(sum([X, ...Xs], Total), [sum(Xs, Rest), is(Total, add(X, Rest))])
-query(append(['a', 'b'], ['c', 'd'], Joined))
-query(squares([1, 2, 3, 4], Squared))
-query(sum([1, 2, 3, 4], Total))
+A program is a JSON-LD document: a list of `statements`, each with a
+`@type` that says what kind of statement it is. These are the six
+statements that define the three jobs:
+
+```json
+{
+  "@type": "Fact",
+  "then": { "call": "append", "args": ["[]", { "@id": "var:Ys" }, { "@id": "var:Ys" }] }
+},
+{
+  "@type": "BackwardRule",
+  "and": [
+    {
+      "call": "append",
+      "args": [{ "@id": "var:Xs" }, { "@id": "var:Ys" }, { "@id": "var:Zs" }]
+    }
+  ],
+  "then": {
+    "call": "append",
+    "args": [
+      { "list": [{ "@id": "var:X" }], "tail": { "@id": "var:Xs" } },
+      { "@id": "var:Ys" },
+      { "list": [{ "@id": "var:X" }], "tail": { "@id": "var:Zs" } }
+    ]
+  }
+},
+{
+  "@type": "Fact",
+  "comment": "Squaring preserves the list shape while computing one new value per item.",
+  "then": { "call": "squares", "args": ["[]", "[]"] }
+},
+{
+  "@type": "BackwardRule",
+  "and": [
+    {
+      "call": "is",
+      "args": [
+        { "@id": "var:Y" },
+        { "call": "mul", "args": [{ "@id": "var:X" }, { "@id": "var:X" }] }
+      ]
+    },
+    { "call": "squares", "args": [{ "@id": "var:Xs" }, { "@id": "var:Ys" }] }
+  ],
+  "then": {
+    "call": "squares",
+    "args": [
+      { "list": [{ "@id": "var:X" }], "tail": { "@id": "var:Xs" } },
+      { "list": [{ "@id": "var:Y" }], "tail": { "@id": "var:Ys" } }
+    ]
+  }
+},
+{
+  "@type": "Fact",
+  "comment": "The empty list supplies zero; each recursive step adds one item.",
+  "then": { "call": "sum", "args": ["[]", 0] }
+},
+{
+  "@type": "BackwardRule",
+  "and": [
+    { "call": "sum", "args": [{ "@id": "var:Xs" }, { "@id": "var:Rest" }] },
+    {
+      "call": "is",
+      "args": [
+        { "@id": "var:Total" },
+        { "call": "add", "args": [{ "@id": "var:X" }, { "@id": "var:Rest" }] }
+      ]
+    }
+  ],
+  "then": {
+    "call": "sum",
+    "args": [
+      { "list": [{ "@id": "var:X" }], "tail": { "@id": "var:Xs" } },
+      { "@id": "var:Total" }
+    ]
+  }
+},
 ```
 
-- `fact(…)` states something plainly true: joining the empty list to `Ys`
-  gives `Ys`; the squares of nothing are nothing; the sum of nothing is 0.
-- `implied_by(conclusion, conditions)` is a **backward rule**: a definition
-  eyemind consults when a question needs it. A list in square brackets means
-  "all of these".
-- Capitalized names such as `X`, `Ys` or `Total` are variables: placeholders
-  that take whatever values make the rule fit.
-- `is(Y, mul(X, X))` is a **built-in** calculation: it computes X × X and
-  calls the result `Y`. `add` is addition.
-- `query(…)` asks a question; the capitalized blank is what we want filled
-  in.
+and the three questions:
 
-In words: joining `[X, ...Xs]` to `Ys` gives `X` followed by the join of `Xs`
-and `Ys`. The squares of `[X, ...Xs]` are X × X followed by the squares of
-the rest. The sum of `[X, ...Xs]` is X plus the sum of the rest.
+```json
+{
+  "@type": "Query",
+  "and": [
+    {
+      "call": "append",
+      "args": [{ "list": ["a", "b"] }, { "list": ["c", "d"] }, { "@id": "var:Joined" }]
+    }
+  ],
+  "then": {
+    "call": "append",
+    "args": [{ "list": ["a", "b"] }, { "list": ["c", "d"] }, { "@id": "var:Joined" }]
+  }
+},
+{
+  "@type": "Query",
+  "and": [{ "call": "squares", "args": [{ "list": [1, 2, 3, 4] }, { "@id": "var:Squared" }] }],
+  "then": { "call": "squares", "args": [{ "list": [1, 2, 3, 4] }, { "@id": "var:Squared" }] }
+},
+{
+  "@type": "Query",
+  "and": [{ "call": "sum", "args": [{ "list": [1, 2, 3, 4] }, { "@id": "var:Total" }] }],
+  "then": { "call": "sum", "args": [{ "list": [1, 2, 3, 4] }, { "@id": "var:Total" }] }
+}
+```
+
+- A `Fact` states its `then` as plainly true: joining the empty list to
+  `Ys` gives `Ys`; the squares of nothing are nothing; the sum of nothing
+  is 0. The string `"[]"` is the empty list.
+- A `call` names a relation and its `args` are its arguments.
+- A `BackwardRule` is a definition eyemind consults when a question needs
+  its `then`; its `and` lists goals that must all hold.
+- `{ "@id": "var:X" }`, `{ "@id": "var:Ys" }` or `{ "@id": "var:Total" }`
+  are variables: placeholders that take whatever values make the rule fit.
+- The `is` goal is a **built-in** calculation: it computes `mul` of X and X,
+  X × X, and calls the result `Y`. `add` is addition.
+- A `Query` asks a question and reports its `then` term, with its variable
+  (`Joined`, `Squared` or `Total`) filled in.
+
+In words: joining the list of `X` followed by `Xs` to `Ys` gives `X` followed by the join of `Xs`
+and `Ys`. The squares of such a list are X × X followed by the squares of
+the rest. The sum of such a list is X plus the sum of the rest.
 
 ---
 
 ## What eyemind concludes
 
+eyemind writes its conclusions as JSON-LD: one `ls:Answer` for each answer,
+whose `ls:term` is the answer written as a term:
+
 ```js
-// Answers: each instance of a query() that holds.
 append(['a', 'b'], ['c', 'd'], ['a', 'b', 'c', 'd'])
 squares([1, 2, 3, 4], [1, 4, 9, 16])
 sum([1, 2, 3, 4], 10)
 ```
 
-The first line is a comment saying what follows: the answers to the queries.
 Each answer repeats the question with the blank filled in: the joined list is
 `['a', 'b', 'c', 'd']`, the squares are `[1, 4, 9, 16]`, and the sum is 10.
 
@@ -200,15 +298,18 @@ they are every answer of the original questions.
 ## Try it
 
 ```sh
-eyemind examples/lists.js            # the answers
-eyemind --proof examples/lists.js    # answers with their proof
+eyemind examples/lists.jsonld            # the answers
+eyemind --proof examples/lists.jsonld    # answers with their proof
 ```
 
 Or open it in the [playground](https://eyereasoner.github.io/eyemind/playground/#example=lists).
-Add `query(append(X, Y, ['a', 'b']))`, which asks the question *backward*:
+Add a `Query` whose `and` and `then` are both
+`{ "call": "append", "args": [{ "@id": "var:X" }, { "@id": "var:Y" }, { "list": ["a", "b"] }] }`,
+which asks the question *backward*:
 which two lists join to give `['a', 'b']`? eyemind lists all three ways to
 split it: `[]` and `['a', 'b']`, `['a']` and `['b']`, `['a', 'b']` and `[]`.
-Or change the last query to `query(sum([10, 20, 30], Total))`: the answer is
+Or change the list of the last query, in its `and` and its `then`, to
+`{ "list": [10, 20, 30] }`: the answer is
 `sum([10, 20, 30], 60)`.
 
 ---

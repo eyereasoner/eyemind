@@ -1,8 +1,8 @@
 // Checked answers: these follow from the input program and are every answer of its questions.
-t('bob', 'child_of', 'alice')
-t('carol', 'child_of', 'alice')
-allowed('carol')
-children('alice', ['bob', 'carol'])
+rdf(iri('http://example.org/graphs#bob'), iri('http://example.org/graphs#childOf'), iri('http://example.org/graphs#alice'), 'default_graph')
+rdf(iri('http://example.org/graphs#carol'), iri('http://example.org/graphs#childOf'), iri('http://example.org/graphs#alice'), 'default_graph')
+rdf(iri('http://example.org/graphs#carol'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/graphs#Allowed'), 'default_graph')
+children(iri('http://example.org/graphs#alice'), [iri('http://example.org/graphs#bob'), iri('http://example.org/graphs#carol')])
 
 // Proof check (LS-SPEC 11.2-11.6):
 // Questions: every claim is an answer, and every required answer is claimed.

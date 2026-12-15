@@ -1,0 +1,23 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Program",
+  "comment": "Socrates is human and every human is mortal: the smallest complete program, with two facts, one forward rule and a query. The tests use it wherever any small program will do.",
+  "statements": [
+    { "@type": "Fact", "then": { "call": "type", "args": ["socrates", "human"] } },
+    { "@type": "Fact", "then": { "call": "subclass_of", "args": ["human", "mortal"] } },
+    {
+      "@type": "Rule",
+      "and": [
+        { "call": "type", "args": [{ "@id": "var:S" }, { "@id": "var:A" }] },
+        { "call": "subclass_of", "args": [{ "@id": "var:A" }, { "@id": "var:B" }] }
+      ],
+      "then": { "call": "type", "args": [{ "@id": "var:S" }, { "@id": "var:B" }] }
+    },
+    {
+      "@type": "Query",
+      "and": [{ "call": "type", "args": [{ "@id": "var:X" }, { "@id": "var:Y" }] }],
+      "then": { "call": "type", "args": [{ "@id": "var:X" }, { "@id": "var:Y" }] },
+      "comment": "The query reports every class membership, asserted as well as derived."
+    }
+  ]
+}

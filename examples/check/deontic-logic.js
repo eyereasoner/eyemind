@@ -1,8 +1,12 @@
 // Checked answers: these follow from the input program and are every answer of its questions.
-violation('alice', missed_obligation('obtain_consent'))
-violation('alice', prohibited_action('share_record'))
-compensation('alice', compensation('share_record', 'notify_dpo'))
-status('alice', 'requires_review')
+result_rdf(iri('http://example.org/deontic#alice'), iri('http://example.org/deontic#violation'), skolem(8, 'W_1', [iri('http://example.org/deontic#alice'), iri('http://example.org/deontic#obtain_consent')]), 'default_graph')
+result_rdf(iri('http://example.org/deontic#alice'), iri('http://example.org/deontic#violation'), skolem(9, 'W_1', [iri('http://example.org/deontic#alice'), iri('http://example.org/deontic#share_record')]), 'default_graph')
+result_rdf(skolem(8, 'W_1', [iri('http://example.org/deontic#alice'), iri('http://example.org/deontic#obtain_consent')]), iri('http://example.org/deontic#action'), iri('http://example.org/deontic#obtain_consent'), 'default_graph')
+result_rdf(skolem(9, 'W_1', [iri('http://example.org/deontic#alice'), iri('http://example.org/deontic#share_record')]), iri('http://example.org/deontic#action'), iri('http://example.org/deontic#share_record'), 'default_graph')
+result_rdf(skolem(8, 'W_1', [iri('http://example.org/deontic#alice'), iri('http://example.org/deontic#obtain_consent')]), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/deontic#MissedObligation'), 'default_graph')
+result_rdf(skolem(9, 'W_1', [iri('http://example.org/deontic#alice'), iri('http://example.org/deontic#share_record')]), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/deontic#ProhibitedAction'), 'default_graph')
+result_rdf(skolem(9, 'W_1', [iri('http://example.org/deontic#alice'), iri('http://example.org/deontic#share_record')]), iri('http://example.org/deontic#compensation'), iri('http://example.org/deontic#notify_dpo'), 'default_graph')
+result_rdf(iri('http://example.org/deontic#alice'), iri('http://example.org/deontic#status'), iri('http://example.org/deontic#requires_review'), 'default_graph')
 
 // Proof check (LS-SPEC 11.2-11.6):
 // Questions: every claim is an answer, and every required answer is claimed.

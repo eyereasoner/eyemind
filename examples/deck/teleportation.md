@@ -2,7 +2,7 @@
 
 *Sending a quantum state with two ordinary bits, checked for every case.*
 
-[teleportation.js](https://github.com/eyereasoner/eyemind/blob/main/examples/teleportation.js) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/teleportation.js) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/teleportation.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/teleportation.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=teleportation)
+[teleportation.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/teleportation.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/teleportation.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/teleportation.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/teleportation.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=teleportation)
 
 ---
 
@@ -57,47 +57,149 @@ operations (`id` leaves a value alone, `g` flips it, `k` sends `'true'` to
 both values), Alice's four measurement outcomes and Bob's four corrections,
 all as facts and small rules. Then the heart of it:
 
-```js
-// One way for Alice's state S to end as Bob's basis value Z after outcome M.
-implied_by(path(S, M, Z, [A, X, Y]), [state(S, A), r(X, Y), alice(M, [A, X]), bob(M, Y, Z)])
-
-// Bob's qubit has amplitude 1 on Z when an odd number of ways lead there.
-implied_by(received(S, M, Z), [qubit(Z), findall(Path, path(S, M, Z, Path), Paths), odd(Paths)])
-
-// What Bob holds after each outcome, for each state Alice could send.
-implies(
-  [name(S), outcome(M), findall(Z, received(S, M, Z), Received)],
-  teleported(S, M, Received),
-)
-
-// Bob must hold exactly the state Alice sent, whatever the outcome.
-implied_by(sent(S, Sent), findall(A, state(S, A), Sent))
-contradiction(teleported(S, _, Received), sent(S, Sent), not_identical(Received, Sent))
-
-query(teleported(_, _, _))
+```json
+{
+  "@type": "BackwardRule",
+  "comment": "One way for Alice's state S to end as Bob's basis value Z after outcome M.",
+  "and": [
+    { "call": "state", "args": [{ "@id": "var:S" }, { "@id": "var:A" }] },
+    { "call": "r", "args": [{ "@id": "var:X" }, { "@id": "var:Y" }] },
+    {
+      "call": "alice",
+      "args": [{ "@id": "var:M" }, { "list": [{ "@id": "var:A" }, { "@id": "var:X" }] }]
+    },
+    { "call": "bob", "args": [{ "@id": "var:M" }, { "@id": "var:Y" }, { "@id": "var:Z" }] }
+  ],
+  "then": {
+    "call": "path",
+    "args": [
+      { "@id": "var:S" },
+      { "@id": "var:M" },
+      { "@id": "var:Z" },
+      { "list": [{ "@id": "var:A" }, { "@id": "var:X" }, { "@id": "var:Y" }] }
+    ]
+  }
+},
+…
+{
+  "@type": "BackwardRule",
+  "comment": "Bob's qubit has amplitude 1 on Z when an odd number of ways lead there.",
+  "and": [
+    { "call": "qubit", "args": [{ "@id": "var:Z" }] },
+    {
+      "call": "findall",
+      "args": [
+        { "@id": "var:Path" },
+        {
+          "call": "path",
+          "args": [
+            { "@id": "var:S" },
+            { "@id": "var:M" },
+            { "@id": "var:Z" },
+            { "@id": "var:Path" }
+          ]
+        },
+        { "@id": "var:Paths" }
+      ]
+    },
+    { "call": "odd", "args": [{ "@id": "var:Paths" }] }
+  ],
+  "then": {
+    "call": "received",
+    "args": [{ "@id": "var:S" }, { "@id": "var:M" }, { "@id": "var:Z" }]
+  }
+},
+{
+  "@type": "Rule",
+  "comment": "What Bob holds after each outcome, for each state Alice could send.",
+  "and": [
+    { "call": "name", "args": [{ "@id": "var:S" }] },
+    { "call": "outcome", "args": [{ "@id": "var:M" }] },
+    {
+      "call": "findall",
+      "args": [
+        { "@id": "var:Z" },
+        {
+          "call": "received",
+          "args": [{ "@id": "var:S" }, { "@id": "var:M" }, { "@id": "var:Z" }]
+        },
+        { "@id": "var:Received" }
+      ]
+    }
+  ],
+  "then": {
+    "call": "teleported",
+    "args": [{ "@id": "var:S" }, { "@id": "var:M" }, { "@id": "var:Received" }]
+  }
+},
+{
+  "@type": "BackwardRule",
+  "comment": "Bob must hold exactly the state Alice sent, whatever the outcome.",
+  "and": [
+    {
+      "call": "findall",
+      "args": [
+        { "@id": "var:A" },
+        { "call": "state", "args": [{ "@id": "var:S" }, { "@id": "var:A" }] },
+        { "@id": "var:Sent" }
+      ]
+    }
+  ],
+  "then": { "call": "sent", "args": [{ "@id": "var:S" }, { "@id": "var:Sent" }] }
+},
+{
+  "@type": "Contradiction",
+  "and": [
+    {
+      "call": "teleported",
+      "args": [{ "@id": "var:S" }, { "@id": "var:_0" }, { "@id": "var:Received" }]
+    },
+    { "call": "sent", "args": [{ "@id": "var:S" }, { "@id": "var:Sent" }] },
+    { "call": "not_identical", "args": [{ "@id": "var:Received" }, { "@id": "var:Sent" }] }
+  ]
+},
+{
+  "@type": "Query",
+  "comment": "query",
+  "and": [
+    {
+      "call": "teleported",
+      "args": [{ "@id": "var:_0" }, { "@id": "var:_1" }, { "@id": "var:_2" }]
+    }
+  ],
+  "then": {
+    "call": "teleported",
+    "args": [{ "@id": "var:_0" }, { "@id": "var:_1" }, { "@id": "var:_2" }]
+  }
+}
 ```
 
-`implied_by(head, body)` is a backward rule (*"the head holds if the body
-holds"*), and `implies(premise, conclusion)` a forward rule (*"whenever the
-premise holds, conclude this"*). An array means *all of these*. Capitalized
-names are variables, placeholders for any value; `_` is one whose value does
-not matter.
+The program is a JSON-LD document, a list of `statements`. A `BackwardRule`
+holds its `then` when every goal of its `and` holds, worked out only when a
+question needs it; a `Rule` is a forward rule: whenever its `and` holds,
+eyemind concludes its `then`. A `call` names a relation and its `args` are
+its arguments; a `list` is a list of terms. `{ "@id": "var:S" }` is a
+variable, a placeholder for any value; variables such as `var:_0` hold
+values that do not matter.
 
-`findall(X, goal, List)` is a built-in **collector**: it finds every way the
-goal can succeed and gathers each `X` into a list. So `received` collects
-every path to `Z` and keeps `Z` only if the list is odd in length, and the
-forward rule collects every value Bob receives into his state.
+`findall` is a built-in **collector**: with arguments `X`, a goal and a
+list, it finds every way the goal can succeed and gathers each `X` into the
+list. So `received` collects every path to `Z` and keeps `Z` only if the
+list is odd in length, and the forward rule collects every value Bob
+receives into his state.
 
-`contradiction(...)` is a safety alarm: if its conditions ever all hold, here
-*"Bob holds something other than what Alice sent"*, the run stops with exit
-code 65.
+A `Contradiction` is a safety alarm: if every goal of its `and` ever holds,
+here *"Bob holds something other than what Alice sent"*, the run stops with
+exit code 65.
 
 ---
 
 ## What eyemind concludes
 
+eyemind writes its conclusions as JSON-LD: one `ls:Answer` for each answer,
+whose `ls:term` is the answer written as a term:
+
 ```js
-// Answers: each instance of a query() that holds.
 teleported('zero', 0, ['false'])
 teleported('zero', 1, ['false'])
 teleported('zero', 2, ['false'])
@@ -112,8 +214,8 @@ teleported('plus', 2, ['false', 'true'])
 teleported('plus', 3, ['false', 'true'])
 ```
 
-The first line is a comment saying what follows. Then 12 answers, one per
-state and outcome: `teleported(state, outcome, what Bob holds)`.
+There are 12 answers, one per state and outcome:
+`teleported(state, outcome, what Bob holds)`.
 
 | Alice sends | outcome 0 | outcome 1 | outcome 2 | outcome 3 |
 |---|---|---|---|---|
@@ -265,12 +367,13 @@ are no other answers to the original questions.
 ## Try it
 
 ```sh
-eyemind examples/teleportation.js            # the answers
-eyemind --proof examples/teleportation.js    # answers with their proof
+eyemind examples/teleportation.jsonld            # the answers
+eyemind --proof examples/teleportation.jsonld    # answers with their proof
 ```
 
-Break Bob's correction for outcome 0: in `implied_by(bob(0, Y, Z), kg(Y, Z))`
-replace `kg(Y, Z)` with `id(Y, Z)`. Now outcome 0 leaves Bob with the wrong
+Break Bob's correction for outcome 0: in the `BackwardRule` whose `then`
+is `bob` with first argument `0`, change the `call` of its goal from `"kg"`
+to `"id"`. Now outcome 0 leaves Bob with the wrong
 state: `zero` arrives as `['true']`, `one` as both values, and `plus` as
 `['false']`. The alarm fires, so after the facts derived so far eyemind
 prints `'false'` and exits with code 65.

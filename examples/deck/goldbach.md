@@ -2,7 +2,7 @@
 
 *A famous unsolved question, tested on numbers up to 33 million.*
 
-[goldbach.js](https://github.com/eyereasoner/eyemind/blob/main/examples/goldbach.js) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/goldbach.js) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/goldbach.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/goldbach.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=goldbach)
+[goldbach.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/goldbach.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/goldbach.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/goldbach.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/goldbach.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=goldbach)
 
 ---
 
@@ -33,27 +33,79 @@ the convention that primes start at 2.
 
 ## What we tell eyemind: finding a split
 
-```js
-fact(split(4, [2, 2]))
-implied_by(split(N, Pair), [eq(0, mod(N, 2)), gt(N, 4), split_from(N, Pair, 3)])
+A program is a JSON-LD document: a list of `statements`, each with a
+`@type` that says what kind of statement it is. The first ones find a
+split:
 
-// Try P = 3, 5, 7, 11, ... in turn, each the next prime, until N - P is prime.
-implied_by(split_from(N, [P, Q], P), [is(Q, sub(N, P)), is_prime(Q)])
-implied_by(
-  split_from(N, Pair, P),
-  [lt(P, N), is(Q, sub(N, P)), not(is_prime(Q)), next_prime(P, Next), split_from(N, Pair, Next)],
-)
-
-// the next prime after the odd number P
-implied_by(next_prime(P, Next), [is(Next, add(P, 2)), is_prime(Next)])
-implied_by(next_prime(P, Next), [is(Q, add(P, 2)), not(is_prime(Q)), next_prime(Q, Next)])
+```json
+{ "@type": "Fact", "then": { "call": "split", "args": [4, { "list": [2, 2] }] } },
+{
+  "@type": "BackwardRule",
+  "and": [
+    { "call": "eq", "args": [0, { "call": "mod", "args": [{ "@id": "var:N" }, 2] }] },
+    { "call": "gt", "args": [{ "@id": "var:N" }, 4] },
+    { "call": "split_from", "args": [{ "@id": "var:N" }, { "@id": "var:Pair" }, 3] }
+  ],
+  "then": { "call": "split", "args": [{ "@id": "var:N" }, { "@id": "var:Pair" }] }
+},
+{
+  "@type": "BackwardRule",
+  "comment": "Try P = 3, 5, 7, 11, ... in turn, each the next prime, until N - P is prime.",
+  "and": [
+    {
+      "call": "is",
+      "args": [
+        { "@id": "var:Q" },
+        { "call": "sub", "args": [{ "@id": "var:N" }, { "@id": "var:P" }] }
+      ]
+    },
+    { "call": "is_prime", "args": [{ "@id": "var:Q" }] }
+  ],
+  "then": {
+    "call": "split_from",
+    "args": [
+      { "@id": "var:N" },
+      { "list": [{ "@id": "var:P" }, { "@id": "var:Q" }] },
+      { "@id": "var:P" }
+    ]
+  }
+},
+{
+  "@type": "BackwardRule",
+  "and": [
+    { "call": "lt", "args": [{ "@id": "var:P" }, { "@id": "var:N" }] },
+    {
+      "call": "is",
+      "args": [
+        { "@id": "var:Q" },
+        { "call": "sub", "args": [{ "@id": "var:N" }, { "@id": "var:P" }] }
+      ]
+    },
+    { "call": "not", "args": [{ "call": "is_prime", "args": [{ "@id": "var:Q" }] }] },
+    { "call": "next_prime", "args": [{ "@id": "var:P" }, { "@id": "var:Next" }] },
+    {
+      "call": "split_from",
+      "args": [{ "@id": "var:N" }, { "@id": "var:Pair" }, { "@id": "var:Next" }]
+    }
+  ],
+  "then": {
+    "call": "split_from",
+    "args": [{ "@id": "var:N" }, { "@id": "var:Pair" }, { "@id": "var:P" }]
+  }
+},
+…
 ```
 
-These are clauses 1 to 6. Capitalized names are **variables**, blanks to be
-filled. `implied_by(conclusion, conditions)` is a **backward rule**: when
-eyemind needs the conclusion, it tries to show all the conditions in the
-list. `eq`, `gt`, `lt`, `is`, `mod`, `sub` and `add` are eyemind's built-in
-arithmetic: equal, greater than, less than, compute, remainder, minus, plus.
+These are clauses 1 to 4; clauses 5 and 6 find the next prime. A `Fact`
+states its `then` as true. A `call` names a relation or a calculation, and
+its `args` are its arguments; terms such as `{ "@id": "var:N" }` are
+**variables**, blanks to be filled, the same value wherever a statement
+repeats them. A `BackwardRule` is used when eyemind needs its `then`: it
+tries to show all the goals of its `and`, in order. `eq`, `gt`, `lt`, `is`,
+`mod`, `sub` and `add` are eyemind's built-in arithmetic: equal, greater
+than, less than, compute, remainder, minus, plus. An `is` goal computes its
+second argument and gives the result to its first, so the first goal of
+rule 3 sets `Q` to N − P.
 
 In words: 4 is 2 + 2 (fact 1). For a larger even N, start with the prime
 P = 3. If N − P is prime, that is the split (rule 3). If not, move on to the
@@ -66,29 +118,57 @@ therefore stops at its first success, making the smaller prime the least possibl
 
 ## What we tell eyemind: testing for primes
 
-```js
-fact(is_prime(2))
-fact(is_prime(3))
-implied_by(is_prime(P), [gt(P, 3), eq(1, mod(P, 2)), not(has_factor(P, 3))])
-
-// has_factor(N, L): N is divisible by L or by a later odd number, trying
-// divisors only until their square reaches N, and stopping at the first factor.
-implied_by(has_factor(N, L), eq(0, mod(N, L)))
-implied_by(has_factor(N, L), [ne(0, mod(N, L)), lt(mul(L, L), N), is(M, add(L, 2)), has_factor(N, M)])
+```json
+{ "@type": "Fact", "then": { "call": "is_prime", "args": [2] } },
+{ "@type": "Fact", "then": { "call": "is_prime", "args": [3] } },
+{
+  "@type": "BackwardRule",
+  "and": [
+    { "call": "gt", "args": [{ "@id": "var:P" }, 3] },
+    { "call": "eq", "args": [1, { "call": "mod", "args": [{ "@id": "var:P" }, 2] }] },
+    { "call": "not", "args": [{ "call": "has_factor", "args": [{ "@id": "var:P" }, 3] }] }
+  ],
+  "then": { "call": "is_prime", "args": [{ "@id": "var:P" }] }
+},
+{
+  "@type": "BackwardRule",
+  "comment": "has_factor(N, L): N is divisible by L or by a later odd number, trying divisors only until their square reaches N, and stopping at the first factor.",
+  "and": [
+    {
+      "call": "eq",
+      "args": [0, { "call": "mod", "args": [{ "@id": "var:N" }, { "@id": "var:L" }] }]
+    }
+  ],
+  "then": { "call": "has_factor", "args": [{ "@id": "var:N" }, { "@id": "var:L" }] }
+},
+…
 ```
 
 Clauses 7 to 11. This is **trial division**: an odd number above 3 is prime
-if none of 3, 5, 7, … (up to its square root) divides it. The recursive
-branch requires a nonzero remainder, so it stops at the first divisor.
-`not(has_factor(P, 3))` succeeds when the search for a factor finds nothing.
-This is **negation as failure**: "cannot be found" counts as "false".
+if none of 3, 5, 7, … (up to its square root) divides it. Clause 11, the
+recursive branch, requires a nonzero remainder (`ne`) and moves on to
+`L + 2` while `L × L` is below N, so it stops at the first divisor.
+The `not` goal of clause 9, around `has_factor(P, 3)`, succeeds when the
+search for a factor finds nothing. This is **negation as failure**: "cannot
+be found" counts as "false".
 
 Finally (clauses 12 to 14), `in_range` produces the exponents 2 to 25, and a
-**forward rule**, `implies(premise, conclusion)`, concludes
-`goldbach(N, Pair)` for each N = 2 to the power I (`pow`):
+**forward rule**, a `Rule` that adds its `then` whenever its `and` holds,
+concludes `goldbach(N, Pair)` for each N = 2 to the power I (`pow`):
 
-```js
-implies([in_range(2, 25, I), is(N, pow(2, I)), split(N, Pair)], goldbach(N, Pair))
+```json
+{
+  "@type": "Rule",
+  "and": [
+    { "call": "in_range", "args": [2, 25, { "@id": "var:I" }] },
+    {
+      "call": "is",
+      "args": [{ "@id": "var:N" }, { "call": "pow", "args": [2, { "@id": "var:I" }] }]
+    },
+    { "call": "split", "args": [{ "@id": "var:N" }, { "@id": "var:Pair" }] }
+  ],
+  "then": { "call": "goldbach", "args": [{ "@id": "var:N" }, { "@id": "var:Pair" }] }
+}
 ```
 
 All numbers are exact whole numbers, however large.
@@ -97,8 +177,10 @@ All numbers are exact whole numbers, however large.
 
 ## What eyemind concludes
 
+eyemind writes its conclusions as JSON-LD: one `ls:Answer` for each derived
+fact, whose `ls:term` is the fact written as a term:
+
 ```js
-// Conclusions: the facts the program derives, in the order derived.
 goldbach(4, [2, 2])
 goldbach(8, [3, 5])
 goldbach(16, [3, 13])
@@ -137,10 +219,11 @@ other numbers.
 ## Try it
 
 ```sh
-eyemind examples/goldbach.js
-eyemind -c examples/goldbach.js
+eyemind examples/goldbach.jsonld
+eyemind -c examples/goldbach.jsonld
 ```
 
-Open the playground to inspect the rules, proof and check report. Increasing
-the exponent range asks for more individual cases; it still does not establish
+Open the playground to inspect the rules, proof and check report. Raising
+the 25 in the `in_range` goal of the last rule asks for more individual
+cases; it still does not establish
 the conjecture in general.

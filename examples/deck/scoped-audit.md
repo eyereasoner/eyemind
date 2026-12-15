@@ -2,7 +2,7 @@
 
 *Checking each record on its own, so one file cannot fill gaps in another.*
 
-[scoped-audit.js](https://github.com/eyereasoner/eyemind/blob/main/examples/scoped-audit.js) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/scoped-audit.js) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/scoped-audit.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/scoped-audit.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=scoped-audit)
+[scoped-audit.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/scoped-audit.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/scoped-audit.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/scoped-audit.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/scoped-audit.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=scoped-audit)
 
 ---
 
@@ -29,52 +29,135 @@ graph has significance for the audit of that graph.
 
 ## What we tell eyemind
 
-Each record is a *graph*: a bundle of simple statements (triples, written
-`triple(Subject, Property, Value)`), kept together as one piece of data.
+Each record is a *graph*: a bundle of simple statements (triples, each a
+`triple` term with a subject, a property and a value), kept together as one
+piece of data. The program is a JSON-LD document whose `statements` are its
+numbered clauses:
 
-```js
-fact(
-  context(
-    'approved',
-    graph([triple('alice', 'role', 'editor'), triple('alice', 'consent', 'yes')]),
-  ),
-)
-fact(context('incomplete', graph([triple('bob', 'role', 'editor')])))
-// List membership, and a triple's membership of a graph.
-fact(member(X, [X, ..._]))
-implied_by(member(X, [_, ...Xs]), member(X, Xs))
-implied_by(includes(graph(Triples), Triple), member(Triple, Triples))
-implies(
-  [context(Context, Graph), includes(Graph, triple(Person, 'consent', 'yes'))],
-  consented(Context, Person),
-)
-// An editor whose own graph records no consent needs review.
-implies(
-  [
-    context(Context, Graph),
-    includes(Graph, triple(Person, 'role', 'editor')),
-    not(includes(Graph, triple(Person, 'consent', 'yes'))),
+```json
+{
+  "@type": "Fact",
+  "then": {
+    "call": "context",
+    "args": [
+      "approved",
+      {
+        "call": "graph",
+        "args": [
+          {
+            "list": [
+              { "call": "triple", "args": ["alice", "role", "editor"] },
+              { "call": "triple", "args": ["alice", "consent", "yes"] }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+},
+{
+  "@type": "Fact",
+  "then": {
+    "call": "context",
+    "args": [
+      "incomplete",
+      {
+        "call": "graph",
+        "args": [{ "list": [{ "call": "triple", "args": ["bob", "role", "editor"] }] }]
+      }
+    ]
+  }
+},
+{
+  "@type": "Fact",
+  "comment": "List membership, and a triple's membership of a graph.",
+  "then": {
+    "call": "member",
+    "args": [{ "@id": "var:X" }, { "list": [{ "@id": "var:X" }], "tail": { "@id": "var:_0" } }]
+  }
+},
+{
+  "@type": "BackwardRule",
+  "and": [{ "call": "member", "args": [{ "@id": "var:X" }, { "@id": "var:Xs" }] }],
+  "then": {
+    "call": "member",
+    "args": [{ "@id": "var:X" }, { "list": [{ "@id": "var:_0" }], "tail": { "@id": "var:Xs" } }]
+  }
+},
+{
+  "@type": "BackwardRule",
+  "and": [{ "call": "member", "args": [{ "@id": "var:Triple" }, { "@id": "var:Triples" }] }],
+  "then": {
+    "call": "includes",
+    "args": [{ "call": "graph", "args": [{ "@id": "var:Triples" }] }, { "@id": "var:Triple" }]
+  }
+},
+{
+  "@type": "Rule",
+  "and": [
+    { "call": "context", "args": [{ "@id": "var:Context" }, { "@id": "var:Graph" }] },
+    {
+      "call": "includes",
+      "args": [
+        { "@id": "var:Graph" },
+        { "call": "triple", "args": [{ "@id": "var:Person" }, "consent", "yes"] }
+      ]
+    }
   ],
-  needs_review(Context, Person),
-)
+  "then": { "call": "consented", "args": [{ "@id": "var:Context" }, { "@id": "var:Person" }] }
+},
+{
+  "@type": "Rule",
+  "comment": "An editor whose own graph records no consent needs review.",
+  "and": [
+    { "call": "context", "args": [{ "@id": "var:Context" }, { "@id": "var:Graph" }] },
+    {
+      "call": "includes",
+      "args": [
+        { "@id": "var:Graph" },
+        { "call": "triple", "args": [{ "@id": "var:Person" }, "role", "editor"] }
+      ]
+    },
+    {
+      "call": "not",
+      "args": [
+        {
+          "call": "includes",
+          "args": [
+            { "@id": "var:Graph" },
+            { "call": "triple", "args": [{ "@id": "var:Person" }, "consent", "yes"] }
+          ]
+        }
+      ]
+    }
+  ],
+  "then": {
+    "call": "needs_review",
+    "args": [{ "@id": "var:Context" }, { "@id": "var:Person" }]
+  }
+}
 ```
 
-- Clauses 1 and 2 are **facts**, things true outright: the two records,
-  each with its name. The triples inside a graph are *quoted*: held as data
-  rather than asserted as facts, so nothing in one graph leaks into the
-  program at large.
-- Capitalized names are **variables**: they stand for whatever value makes
-  the clause fit. `_` is a variable we do not care about.
+- Clauses 1 and 2 are **facts**, `Fact` statements whose `then` is true
+  outright: the two records, each with its name. A `call` names a relation
+  and its `args` are its arguments; a `list` is a list of terms. The
+  triples inside a graph are *quoted*: held as data rather than asserted as
+  facts, so nothing in one graph leaks into the program at large.
+- `{ "@id": "var:X" }` is a **variable**: it stands for whatever value
+  makes the clause fit. Variables such as `var:_0` hold values we do not
+  care about.
 - Clauses 3 and 4 define list membership: X is a member of a list that
   starts with X (clause 3), or of a list whose rest has X as a member
-  (clause 4). `[X, ..._]` means *a list whose first item is X*. Clause 5
-  says a graph includes a triple when the triple is a member of its list.
-  Clauses 4 and 5 are **backward rules**, `implied_by(conclusion,
-  condition)`: the conclusion holds whenever the condition does.
-- Clauses 6 and 7 are **forward rules**, `implies(premise, conclusion)`:
-  whenever everything in the premise list holds, eyemind adds the
-  conclusion. Both look *inside one graph*.
-- `not(...)` means "it is not the case that". eyemind decides it by
+  (clause 4). A `list` with a `tail` is a list that starts with the listed
+  items and continues with the `tail`, so clause 3's list is *a list whose
+  first item is X*. Clause 5 says a graph includes a triple when the
+  triple is a member of its list. Clauses 4 and 5 are **backward rules**,
+  `BackwardRule` statements: the `then` holds whenever the goals of the
+  `and` do.
+- Clauses 6 and 7 are **forward rules**, `Rule` statements: whenever every
+  goal of the `and` holds, eyemind adds the `then`. Both look *inside one
+  graph*.
+- A `not` goal means "it is not the case that". eyemind decides it by
   searching: if the goal inside cannot be shown, `not` succeeds. This is
   called *negation as failure*. Here it asks only whether *this* graph lacks
   a consent triple, not whether a consent is known anywhere.
@@ -83,8 +166,11 @@ implies(
 
 ## What eyemind concludes
 
+The program has no `Query`, so its conclusions are the facts it derives.
+eyemind writes them as JSON-LD: one `ls:Answer` for each, whose `ls:term`
+is the fact written as a term:
+
 ```js
-// Conclusions: the facts the program derives, in the order derived.
 consented('approved', 'alice')
 needs_review('incomplete', 'bob')
 ```
@@ -144,7 +230,7 @@ It has three parts:
 - **The certificate**: two **listings**, `derived(...)`, of every fact the
   forward rules derived for `consented` and for `needs_review`; and **call
   tables**, `called(Call, Answers)`, giving every answer of each call the
-  questions make. With no `query()`, the questions are the rules'
+  questions make. With no `Query`, the questions are the rules'
   conclusions, `consented(A, B)` and `needs_review(H, I)`.
 
 Read the steps as sentences:
@@ -217,13 +303,12 @@ they are every answer of its questions.
 ## Try it
 
 ```sh
-eyemind examples/scoped-audit.js
-eyemind --proof examples/scoped-audit.js
+eyemind examples/scoped-audit.jsonld
+eyemind --proof examples/scoped-audit.jsonld
 ```
 
-Add `triple('bob', 'consent', 'yes')` to Bob's graph, so it reads
-`graph([triple('bob', 'role', 'editor'), triple('bob', 'consent', 'yes')])`: the review
-disappears and `consented('incomplete', 'bob')` appears instead.
+Add `{ "call": "triple", "args": ["bob", "consent", "yes"] }` to the `list`
+of Bob's graph, after his role: the review disappears and `consented('incomplete', 'bob')` appears instead.
 
 Put Bob's consent in the *approved* graph instead: eyemind concludes
 `consented('approved', 'bob')`, and Bob *still* needs review in the

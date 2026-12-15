@@ -2,7 +2,7 @@
 
 *A first theorem of algebra, proved from the axioms and checked step by step.*
 
-[group-inverse-uniqueness.js](https://github.com/eyereasoner/eyemind/blob/main/examples/group-inverse-uniqueness.js) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/group-inverse-uniqueness.js) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/group-inverse-uniqueness.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/group-inverse-uniqueness.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=group-inverse-uniqueness)
+[group-inverse-uniqueness.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/group-inverse-uniqueness.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/group-inverse-uniqueness.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/group-inverse-uniqueness.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/group-inverse-uniqueness.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=group-inverse-uniqueness)
 
 ---
 
@@ -40,70 +40,141 @@ for integer addition, rotations of a square, and other groups.
 
 ## What we tell eyemind: the hypothesis
 
-```js
-// the elements named; the proof needs the identity law only for i and j
-fact(element('e'), element('x'), element('i'), element('j'))
-// the hypothesis: i and j are both inverses of x
-fact(inverse_of('i', 'x'), inverse_of('j', 'x'))
+A program is a JSON-LD document with a list of `statements`, each with a
+`@type` that says what kind of statement it is. It starts with six facts:
+
+```json
+{
+  "@type": "Fact",
+  "comment": "the elements named; the proof needs the identity law only for i and j",
+  "then": { "call": "element", "args": ["e"] }
+},
+{ "@type": "Fact", "then": { "call": "element", "args": ["x"] } },
+{ "@type": "Fact", "then": { "call": "element", "args": ["i"] } },
+{ "@type": "Fact", "then": { "call": "element", "args": ["j"] } },
+{
+  "@type": "Fact",
+  "comment": "the hypothesis: i and j are both inverses of x",
+  "then": { "call": "inverse_of", "args": ["i", "x"] }
+},
+{ "@type": "Fact", "then": { "call": "inverse_of", "args": ["j", "x"] } },
 ```
 
-A **fact** is something we state as true. A `fact` with several entries
-states each of them, so these two lines are six facts: four named elements,
-and the assumption that i and j are both inverses of x. Nothing says that i
-and j are equal.
+A `Fact` states its `then` as true: a `call` names a relation and its `args`
+are its arguments. These are four named elements, and the assumption that i
+and j are both inverses of x. Nothing says that i and j are equal.
 
 ---
 
 ## What we tell eyemind: the group laws
 
-```js
-// identity: e · a = a and a · e = a
-implies(element(A), [product('e', A, A), product(A, 'e', A)])
-// inverse: when y is an inverse of x, x · y = e and y · x = e
-implies(inverse_of(Y, X), [product(X, Y, 'e'), product(Y, X, 'e')])
-// associativity: when (a · b) · c works out to Left and a · (b · c) to Right,
-// Left and Right are equal
-implies(
-  [product(A, B, AB), product(AB, C, Left), product(B, C, BC), product(A, BC, Right)],
-  equal(Left, Right),
-)
-
-// Two different names for inverses of the same element that are equal.
-implies(
-  [inverse_of(Y, X), inverse_of(Z, X), not_identical(Y, Z), equal(Y, Z)],
-  same_inverse(X, Y, Z),
-)
-query(same_inverse(X, Y, Z))
+```json
+{
+  "@type": "Rule",
+  "comment": "identity: e · a = a and a · e = a",
+  "and": [{ "call": "element", "args": [{ "@id": "var:A" }] }],
+  "then": {
+    "call": "and",
+    "args": [
+      { "call": "product", "args": ["e", { "@id": "var:A" }, { "@id": "var:A" }] },
+      { "call": "product", "args": [{ "@id": "var:A" }, "e", { "@id": "var:A" }] }
+    ]
+  }
+},
+{
+  "@type": "Rule",
+  "comment": "inverse: when y is an inverse of x, x · y = e and y · x = e",
+  "and": [{ "call": "inverse_of", "args": [{ "@id": "var:Y" }, { "@id": "var:X" }] }],
+  "then": {
+    "call": "and",
+    "args": [
+      { "call": "product", "args": [{ "@id": "var:X" }, { "@id": "var:Y" }, "e"] },
+      { "call": "product", "args": [{ "@id": "var:Y" }, { "@id": "var:X" }, "e"] }
+    ]
+  }
+},
+{
+  "@type": "Rule",
+  "comment": "associativity: when (a · b) · c works out to Left and a · (b · c) to Right, Left and Right are equal",
+  "and": [
+    { "call": "product", "args": [{ "@id": "var:A" }, { "@id": "var:B" }, { "@id": "var:AB" }] },
+    {
+      "call": "product",
+      "args": [{ "@id": "var:AB" }, { "@id": "var:C" }, { "@id": "var:Left" }]
+    },
+    { "call": "product", "args": [{ "@id": "var:B" }, { "@id": "var:C" }, { "@id": "var:BC" }] },
+    {
+      "call": "product",
+      "args": [{ "@id": "var:A" }, { "@id": "var:BC" }, { "@id": "var:Right" }]
+    }
+  ],
+  "then": { "call": "equal", "args": [{ "@id": "var:Left" }, { "@id": "var:Right" }] }
+},
 ```
 
-`implies(condition, conclusion)` is a **rule**: whenever the condition holds,
-eyemind concludes the conclusion. A list in square brackets means *all of
-these*. Capitalized names (`A`, `X`, `Left`...) are **variables**:
-placeholders that can stand for any element.
+A `Rule` is a forward **rule**: whenever all the goals of its `and` hold,
+eyemind concludes its `then`. A `then` that is an `and` of two terms
+concludes both. `{ "@id": "var:A" }`, `var:X`, `var:Left` and the like are
+**variables**: placeholders that can stand for any element, the same element
+wherever a statement repeats them.
 
-`product(A, B, AB)` records one equation, A · B = AB. The identity and inverse
-laws produce such equations. Associativity is the only rule that concludes
-two elements are `equal`: if computing (a · b) · c gives `Left`, and
-computing a · (b · c) gives `Right`, then `Left` and `Right` are equal.
+A `product` with `args` A, B and AB records one equation, A · B = AB. The
+identity and inverse laws produce such equations. Associativity is the only
+rule that concludes two elements are `equal`: if computing (a · b) · c gives
+`Left`, and computing a · (b · c) gives `Right`, then `Left` and `Right` are
+equal.
 
-The last rule asks for the theorem: two inverses of the same `X`, with
-different names (`not_identical` is a built-in test that two names differ),
-that turn out `equal`. `query(...)` asks eyemind to report every way this
-holds.
+The last rule and the question ask for the theorem:
+
+```json
+{
+  "@type": "Rule",
+  "comment": "Two different names for inverses of the same element that are equal.",
+  "and": [
+    { "call": "inverse_of", "args": [{ "@id": "var:Y" }, { "@id": "var:X" }] },
+    { "call": "inverse_of", "args": [{ "@id": "var:Z" }, { "@id": "var:X" }] },
+    { "call": "not_identical", "args": [{ "@id": "var:Y" }, { "@id": "var:Z" }] },
+    { "call": "equal", "args": [{ "@id": "var:Y" }, { "@id": "var:Z" }] }
+  ],
+  "then": {
+    "call": "same_inverse",
+    "args": [{ "@id": "var:X" }, { "@id": "var:Y" }, { "@id": "var:Z" }]
+  }
+},
+{
+  "@type": "Query",
+  "and": [
+    {
+      "call": "same_inverse",
+      "args": [{ "@id": "var:X" }, { "@id": "var:Y" }, { "@id": "var:Z" }]
+    }
+  ],
+  "then": {
+    "call": "same_inverse",
+    "args": [{ "@id": "var:X" }, { "@id": "var:Y" }, { "@id": "var:Z" }]
+  }
+}
+```
+
+Two inverses of the same `X`, with different names (`not_identical` is a
+built-in test that two names differ), that turn out `equal`. The `Query`
+asks eyemind to report every way this holds, each as its `then` term.
 
 ---
 
 ## What eyemind concludes
 
+eyemind writes its conclusions as JSON-LD: one `ls:Answer` for each answer,
+whose `ls:term` is the answer written as a term:
+
 ```js
-// Answers: each instance of a query() that holds.
 same_inverse('x', 'i', 'j')
 same_inverse('x', 'j', 'i')
 ```
 
-The comment line says what follows: the filled-in versions of the question
-that are true. **The two inverses are the same element.** Both directions
-are found: i equals j, and j equals i.
+These are the filled-in versions of the question that are true. **The two
+inverses are the same element.** Both directions are found: i equals j, and
+j equals i.
 
 ---
 
@@ -174,7 +245,7 @@ It has three parts:
 - **The claims**: the two answers the proof is about.
 - **The steps**: one per derived fact. A step reads
   `step(what, by which clause, with which values, using what)`. Clauses are
-  numbered in program order, one per fact: the six stated facts are clauses
+  numbered in program order, one per statement: the six stated facts are clauses
   1–6, and the identity, inverse, associativity and theorem rules are 7, 8,
   9 and 10. The values say what each variable of the rule stood for;
   *using what* lists the things the rule's condition needed. Stated facts
@@ -243,11 +314,11 @@ or claimed `same_inverse('x', 'i', 'i')`, would fail.
 ## Try it
 
 ```sh
-eyemind examples/group-inverse-uniqueness.js
-eyemind --proof examples/group-inverse-uniqueness.js
-eyemind -c examples/group-inverse-uniqueness.js
-eyemind --check-proof examples/proof/group-inverse-uniqueness.js examples/group-inverse-uniqueness.js
-eyemind --goal 'equal(A, B)' examples/group-inverse-uniqueness.js
+eyemind examples/group-inverse-uniqueness.jsonld
+eyemind --proof examples/group-inverse-uniqueness.jsonld
+eyemind -c examples/group-inverse-uniqueness.jsonld
+eyemind --check-proof examples/proof/group-inverse-uniqueness.js examples/group-inverse-uniqueness.jsonld
+eyemind --goal 'equal(A, B)' examples/group-inverse-uniqueness.jsonld
 ```
 
 Or open it in the [playground](https://eyereasoner.github.io/eyemind/playground/#example=group-inverse-uniqueness).
@@ -257,11 +328,11 @@ Besides `equal('i', 'j')` and `equal('j', 'i')`, eyemind lists the dull ones
 such as `equal('e', 'e')`, where both sides of associativity give the same
 element.
 
-Give x a third inverse: add `element('k')` to the first fact and
-`inverse_of('k', 'x')` to the second. eyemind then concludes six
+Give x a third inverse: add a `Fact` of `element` with `args` `["k"]` and
+one of `inverse_of` with `["k", "x"]`. eyemind then concludes six
 `same_inverse` facts: i, j and k are all the same element.
 
-Remove `inverse_of('j', 'x')` instead. With only one inverse there is
+Remove the fact `inverse_of` with `["j", "x"]` instead. With only one inverse there is
 nothing to compare, and eyemind reports no answers.
 
 ---

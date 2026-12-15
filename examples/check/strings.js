@@ -1,7 +1,10 @@
 // Checked answers: these follow from the input program and are every answer of its questions.
-label('alice', 'hello_alice')
-characters('café', ['c', 'a', 'f', 'é'], 4)
-unicode_codes('😀', [128512])
+rdf(iri('http://example.org/people#p1'), iri('http://example.org/people#initial'), literal('A', datatype('http://www.w3.org/2001/XMLSchema#string')), 'default_graph')
+rdf(iri('http://example.org/people#p2'), iri('http://example.org/people#initial'), literal('A', datatype('http://www.w3.org/2001/XMLSchema#string')), 'default_graph')
+rdf(iri('http://example.org/people#p1'), iri('http://example.org/people#listing'), literal('LOVELACE, Ada', datatype('http://www.w3.org/2001/XMLSchema#string')), 'default_graph')
+rdf(iri('http://example.org/people#p2'), iri('http://example.org/people#listing'), literal('TURING, Alan', datatype('http://www.w3.org/2001/XMLSchema#string')), 'default_graph')
+rdf(iri('http://example.org/people#p3'), iri('http://example.org/people#length'), 11, 'default_graph')
+rdf(iri('http://example.org/people#p3'), iri('http://example.org/people#script'), literal('grc', datatype('http://www.w3.org/2001/XMLSchema#string')), 'default_graph')
 
 // Proof check (LS-SPEC 11.2-11.6):
 // Questions: every claim is an answer, and every required answer is claimed.

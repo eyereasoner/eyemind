@@ -1,15 +1,15 @@
 // Checked answers: these follow from the input program and are every answer of its questions.
-has_parent('ann', skolem(3, 'P', ['ann']))
-has_parent('bob', skolem(3, 'P', ['bob']))
-sibling('dan', 'fay')
-sibling('fay', 'dan')
-invoice_for('carl', skolem(10, 'I', ['carl']))
-invoice_for('dora', skolem(10, 'I', ['dora']))
-sent(skolem(10, 'I', ['carl']))
-sent(skolem(10, 'I', ['dora']))
-meeting(skolem(13, 'M', ['ann', 'dora']))
-attends(skolem(13, 'M', ['ann', 'dora']), 'ann')
-attends(skolem(13, 'M', ['ann', 'dora']), 'dora')
+rdf(iri('http://example.org/people#ann'), iri('http://example.org/people#hasParent'), skolem(9, 'W_1', [iri('http://example.org/people#ann')]), 'default_graph')
+rdf(iri('http://example.org/people#bob'), iri('http://example.org/people#hasParent'), skolem(9, 'W_1', [iri('http://example.org/people#bob')]), 'default_graph')
+rdf(iri('http://example.org/people#dan'), iri('http://example.org/people#sibling'), iri('http://example.org/people#fay'), 'default_graph')
+rdf(iri('http://example.org/people#fay'), iri('http://example.org/people#sibling'), iri('http://example.org/people#dan'), 'default_graph')
+rdf(iri('http://example.org/people#carl'), iri('http://example.org/people#invoice'), skolem(11, 'W_1', [iri('http://example.org/people#carl')]), 'default_graph')
+rdf(iri('http://example.org/people#dora'), iri('http://example.org/people#invoice'), skolem(11, 'W_1', [iri('http://example.org/people#dora')]), 'default_graph')
+rdf(skolem(11, 'W_1', [iri('http://example.org/people#carl')]), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/people#SentInvoice'), 'default_graph')
+rdf(skolem(11, 'W_1', [iri('http://example.org/people#dora')]), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/people#SentInvoice'), 'default_graph')
+rdf(skolem(13, 'W_1', [iri('http://example.org/people#ann'), iri('http://example.org/people#dora')]), iri('http://example.org/people#attendee'), iri('http://example.org/people#ann'), 'default_graph')
+rdf(skolem(13, 'W_1', [iri('http://example.org/people#ann'), iri('http://example.org/people#dora')]), iri('http://example.org/people#attendee'), iri('http://example.org/people#dora'), 'default_graph')
+rdf(skolem(13, 'W_1', [iri('http://example.org/people#ann'), iri('http://example.org/people#dora')]), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/people#Meeting'), 'default_graph')
 
 // Proof check (LS-SPEC 11.2-11.6):
 // Questions: every claim is an answer, and every required answer is claimed.

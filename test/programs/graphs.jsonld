@@ -1,0 +1,52 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Program",
+  "comment": [
+    "Combining stored data with derived data in one view. base/3 holds triples of immutable external data: Alice is the parent of Bob and Carol, and Bob is blocked. t/3 is the union view: every base triple, plus the triples the rules derive, here the child_of triple for each parent_of triple.",
+    "The program concludes that Bob and Carol are children of Alice, that only Carol is allowed (not(...) excludes the blocked Bob), and, with findall_sorted, that Alice's children are ['bob', 'carol']."
+  ],
+  "statements": [
+    { "@type": "Fact", "then": { "call": "base", "args": ["alice", "parent_of", "bob"] } },
+    { "@type": "Fact", "then": { "call": "base", "args": ["alice", "parent_of", "carol"] } },
+    { "@type": "Fact", "then": { "call": "base", "args": ["bob", "blocked", "true"] } },
+    {
+      "@type": "BackwardRule",
+      "comment": "Every base triple is also a t triple.",
+      "and": [
+        { "call": "base", "args": [{ "@id": "var:S" }, { "@id": "var:P" }, { "@id": "var:O" }] }
+      ],
+      "then": { "call": "t", "args": [{ "@id": "var:S" }, { "@id": "var:P" }, { "@id": "var:O" }] }
+    },
+    {
+      "@type": "Rule",
+      "and": [{ "call": "t", "args": [{ "@id": "var:P" }, "parent_of", { "@id": "var:C" }] }],
+      "then": { "call": "t", "args": [{ "@id": "var:C" }, "child_of", { "@id": "var:P" }] }
+    },
+    {
+      "@type": "Rule",
+      "and": [
+        { "call": "t", "args": [{ "@id": "var:C" }, "child_of", "alice"] },
+        {
+          "call": "not",
+          "args": [{ "call": "t", "args": [{ "@id": "var:C" }, "blocked", "true"] }]
+        }
+      ],
+      "then": { "call": "allowed", "args": [{ "@id": "var:C" }] }
+    },
+    {
+      "@type": "Rule",
+      "and": [
+        { "call": "base", "args": [{ "@id": "var:P" }, "parent_of", { "@id": "var:_0" }] },
+        {
+          "call": "findall_sorted",
+          "args": [
+            { "@id": "var:C" },
+            { "call": "t", "args": [{ "@id": "var:C" }, "child_of", { "@id": "var:P" }] },
+            { "@id": "var:Children" }
+          ]
+        }
+      ],
+      "then": { "call": "children", "args": [{ "@id": "var:P" }, { "@id": "var:Children" }] }
+    }
+  ]
+}

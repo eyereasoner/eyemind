@@ -1,0 +1,253 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Program",
+  "comment": [
+    "Quantum teleportation, worked out in a simplified, discrete quantum theory.",
+    "Discrete quantum theory replaces the complex numbers of quantum mechanics by a finite field, here the field with two elements, and keeps superposition, interference and entanglement. A state is the set of basis values with amplitude 1, an operation is a relation between basis values, and amplitudes are path counts modulo 2: alternatives that reach the same answer an even number of times cancel out.",
+    "Alice holds a qubit (a quantum bit) in some state, and one half of the entangled pair |R): two qubits whose values are linked. She measures her two qubits together and sends Bob the outcome, a number from 0 to 3, which takes two ordinary bits. Bob applies the correction for that outcome to his half of the pair and then holds Alice's state, though neither of them ever learned it. The basis values |0) and |1) are written 'false' and 'true'.",
+    "The program concludes this for each of the three states and each of the four outcomes: twelve teleported facts, each giving Bob exactly the state Alice sent. It shows findall collecting every path, a parity test on the list, and a contradiction rule as a built-in check: it halts the run if any outcome left Bob holding something else.",
+    "See https://arxiv.org/pdf/1101.3764.pdf and https://arxiv.org/pdf/1010.2929.pdf"
+  ],
+  "statements": [
+    {
+      "@type": "Fact",
+      "comment": "The three nonzero one-qubit states: |0), |1) and |0) + |1)",
+      "then": { "call": "state", "args": ["zero", "false"] }
+    },
+    { "@type": "Fact", "then": { "call": "state", "args": ["one", "true"] } },
+    { "@type": "Fact", "then": { "call": "state", "args": ["plus", "false"] } },
+    { "@type": "Fact", "then": { "call": "state", "args": ["plus", "true"] } },
+    { "@type": "Fact", "then": { "call": "name", "args": ["zero"] } },
+    { "@type": "Fact", "then": { "call": "name", "args": ["one"] } },
+    { "@type": "Fact", "then": { "call": "name", "args": ["plus"] } },
+    { "@type": "Fact", "then": { "call": "qubit", "args": ["false"] } },
+    { "@type": "Fact", "then": { "call": "qubit", "args": ["true"] } },
+    {
+      "@type": "Fact",
+      "comment": "|R) = |0, 0) + |1, 1)",
+      "then": { "call": "r", "args": ["false", "false"] }
+    },
+    { "@type": "Fact", "then": { "call": "r", "args": ["true", "true"] } },
+    {
+      "@type": "Fact",
+      "comment": "The three operations: ID leaves a value as it is, G flips it, and K maps |1) to both values. ID |0) = |0)",
+      "then": { "call": "id", "args": ["false", "false"] }
+    },
+    {
+      "@type": "Fact",
+      "comment": "ID |1) = |1)",
+      "then": { "call": "id", "args": ["true", "true"] }
+    },
+    {
+      "@type": "Fact",
+      "comment": "G |0) = |1)",
+      "then": { "call": "g", "args": ["false", "true"] }
+    },
+    {
+      "@type": "Fact",
+      "comment": "G |1) = |0)",
+      "then": { "call": "g", "args": ["true", "false"] }
+    },
+    {
+      "@type": "Fact",
+      "comment": "K |0) = |0)",
+      "then": { "call": "k", "args": ["false", "false"] }
+    },
+    {
+      "@type": "Fact",
+      "comment": "K |1) = |0) + |1)",
+      "then": { "call": "k", "args": ["true", "false"] }
+    },
+    { "@type": "Fact", "then": { "call": "k", "args": ["true", "true"] } },
+    {
+      "@type": "BackwardRule",
+      "comment": "KG: apply G, then K.",
+      "and": [
+        { "call": "g", "args": [{ "@id": "var:X" }, { "@id": "var:Z" }] },
+        { "call": "k", "args": [{ "@id": "var:Z" }, { "@id": "var:Y" }] }
+      ],
+      "then": { "call": "kg", "args": [{ "@id": "var:X" }, { "@id": "var:Y" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "GK: apply K, then G.",
+      "and": [
+        { "call": "k", "args": [{ "@id": "var:X" }, { "@id": "var:Z" }] },
+        { "call": "g", "args": [{ "@id": "var:Z" }, { "@id": "var:Y" }] }
+      ],
+      "then": { "call": "gk", "args": [{ "@id": "var:X" }, { "@id": "var:Y" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "Alice's measurement: outcome M projects her qubit A and her half X of the pair onto one of four two-qubit states.",
+      "and": [{ "call": "gk", "args": [{ "@id": "var:A" }, { "@id": "var:X" }] }],
+      "then": { "call": "alice", "args": [0, { "list": [{ "@id": "var:A" }, { "@id": "var:X" }] }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [{ "call": "k", "args": [{ "@id": "var:A" }, { "@id": "var:X" }] }],
+      "then": { "call": "alice", "args": [1, { "list": [{ "@id": "var:A" }, { "@id": "var:X" }] }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [{ "call": "g", "args": [{ "@id": "var:A" }, { "@id": "var:X" }] }],
+      "then": { "call": "alice", "args": [2, { "list": [{ "@id": "var:A" }, { "@id": "var:X" }] }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [{ "call": "id", "args": [{ "@id": "var:A" }, { "@id": "var:X" }] }],
+      "then": { "call": "alice", "args": [3, { "list": [{ "@id": "var:A" }, { "@id": "var:X" }] }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "Bob's correction for outcome M undoes Alice's basis relation.",
+      "and": [{ "call": "kg", "args": [{ "@id": "var:Y" }, { "@id": "var:Z" }] }],
+      "then": { "call": "bob", "args": [0, { "@id": "var:Y" }, { "@id": "var:Z" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [{ "call": "k", "args": [{ "@id": "var:Y" }, { "@id": "var:Z" }] }],
+      "then": { "call": "bob", "args": [1, { "@id": "var:Y" }, { "@id": "var:Z" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [{ "call": "g", "args": [{ "@id": "var:Y" }, { "@id": "var:Z" }] }],
+      "then": { "call": "bob", "args": [2, { "@id": "var:Y" }, { "@id": "var:Z" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [{ "call": "id", "args": [{ "@id": "var:Y" }, { "@id": "var:Z" }] }],
+      "then": { "call": "bob", "args": [3, { "@id": "var:Y" }, { "@id": "var:Z" }] }
+    },
+    { "@type": "Fact", "then": { "call": "outcome", "args": [0] } },
+    { "@type": "Fact", "then": { "call": "outcome", "args": [1] } },
+    { "@type": "Fact", "then": { "call": "outcome", "args": [2] } },
+    { "@type": "Fact", "then": { "call": "outcome", "args": [3] } },
+    {
+      "@type": "BackwardRule",
+      "comment": "One way for Alice's state S to end as Bob's basis value Z after outcome M.",
+      "and": [
+        { "call": "state", "args": [{ "@id": "var:S" }, { "@id": "var:A" }] },
+        { "call": "r", "args": [{ "@id": "var:X" }, { "@id": "var:Y" }] },
+        {
+          "call": "alice",
+          "args": [{ "@id": "var:M" }, { "list": [{ "@id": "var:A" }, { "@id": "var:X" }] }]
+        },
+        { "call": "bob", "args": [{ "@id": "var:M" }, { "@id": "var:Y" }, { "@id": "var:Z" }] }
+      ],
+      "then": {
+        "call": "path",
+        "args": [
+          { "@id": "var:S" },
+          { "@id": "var:M" },
+          { "@id": "var:Z" },
+          { "list": [{ "@id": "var:A" }, { "@id": "var:X" }, { "@id": "var:Y" }] }
+        ]
+      }
+    },
+    {
+      "@type": "Fact",
+      "comment": "odd(List): List has an odd number of items.",
+      "then": { "call": "odd", "args": [{ "list": [{ "@id": "var:_0" }] }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [{ "call": "odd", "args": [{ "@id": "var:T" }] }],
+      "then": {
+        "call": "odd",
+        "args": [{ "list": [{ "@id": "var:_0" }, { "@id": "var:_1" }], "tail": { "@id": "var:T" } }]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "Bob's qubit has amplitude 1 on Z when an odd number of ways lead there.",
+      "and": [
+        { "call": "qubit", "args": [{ "@id": "var:Z" }] },
+        {
+          "call": "findall",
+          "args": [
+            { "@id": "var:Path" },
+            {
+              "call": "path",
+              "args": [
+                { "@id": "var:S" },
+                { "@id": "var:M" },
+                { "@id": "var:Z" },
+                { "@id": "var:Path" }
+              ]
+            },
+            { "@id": "var:Paths" }
+          ]
+        },
+        { "call": "odd", "args": [{ "@id": "var:Paths" }] }
+      ],
+      "then": {
+        "call": "received",
+        "args": [{ "@id": "var:S" }, { "@id": "var:M" }, { "@id": "var:Z" }]
+      }
+    },
+    {
+      "@type": "Rule",
+      "comment": "What Bob holds after each outcome, for each state Alice could send.",
+      "and": [
+        { "call": "name", "args": [{ "@id": "var:S" }] },
+        { "call": "outcome", "args": [{ "@id": "var:M" }] },
+        {
+          "call": "findall",
+          "args": [
+            { "@id": "var:Z" },
+            {
+              "call": "received",
+              "args": [{ "@id": "var:S" }, { "@id": "var:M" }, { "@id": "var:Z" }]
+            },
+            { "@id": "var:Received" }
+          ]
+        }
+      ],
+      "then": {
+        "call": "teleported",
+        "args": [{ "@id": "var:S" }, { "@id": "var:M" }, { "@id": "var:Received" }]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "Bob must hold exactly the state Alice sent, whatever the outcome.",
+      "and": [
+        {
+          "call": "findall",
+          "args": [
+            { "@id": "var:A" },
+            { "call": "state", "args": [{ "@id": "var:S" }, { "@id": "var:A" }] },
+            { "@id": "var:Sent" }
+          ]
+        }
+      ],
+      "then": { "call": "sent", "args": [{ "@id": "var:S" }, { "@id": "var:Sent" }] }
+    },
+    {
+      "@type": "Contradiction",
+      "and": [
+        {
+          "call": "teleported",
+          "args": [{ "@id": "var:S" }, { "@id": "var:_0" }, { "@id": "var:Received" }]
+        },
+        { "call": "sent", "args": [{ "@id": "var:S" }, { "@id": "var:Sent" }] },
+        { "call": "not_identical", "args": [{ "@id": "var:Received" }, { "@id": "var:Sent" }] }
+      ]
+    },
+    {
+      "@type": "Query",
+      "comment": "query",
+      "and": [
+        {
+          "call": "teleported",
+          "args": [{ "@id": "var:_0" }, { "@id": "var:_1" }, { "@id": "var:_2" }]
+        }
+      ],
+      "then": {
+        "call": "teleported",
+        "args": [{ "@id": "var:_0" }, { "@id": "var:_1" }, { "@id": "var:_2" }]
+      }
+    }
+  ]
+}

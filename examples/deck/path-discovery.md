@@ -2,7 +2,7 @@
 
 *Find flight routes from Ostend to Prague in a network of 7,698 airports.*
 
-[path-discovery.js](https://github.com/eyereasoner/eyemind/blob/main/examples/path-discovery.js) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/path-discovery.js) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/path-discovery.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/path-discovery.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=path-discovery)
+[path-discovery.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/path-discovery.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/path-discovery.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/path-discovery.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/path-discovery.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=path-discovery)
 
 ---
 
@@ -32,65 +32,116 @@ route finite.
 
 ## What we tell eyemind: the data
 
-The file holds 7,698 airports and 37,505 one-way connections:
+A program is a JSON-LD document: a list of `statements`, each with a
+`@type` that says what kind of statement it is. This one holds 7,698
+airports and 37,505 one-way connections, one statement per line:
 
-```js
-fact(airport('AIRPORT_1', 'Goroka Airport'))
-fact(airport('AIRPORT_10', 'Thule Air Base'))
-// … 7,696 more airports …
-fact(flight('AIRPORT_1', 'AIRPORT_2'))
-fact(flight('AIRPORT_1', 'AIRPORT_3'))
-// … 37,503 more connections …
+```json
+{ "@type": "Fact", "then": { "call": "airport", "args": ["AIRPORT_1", "Goroka Airport"] } },
+{ "@type": "Fact", "then": { "call": "airport", "args": ["AIRPORT_10", "Thule Air Base"] } },
+…
+{ "@type": "Fact", "then": { "call": "flight", "args": ["AIRPORT_1", "AIRPORT_2"] } },
+{ "@type": "Fact", "then": { "call": "flight", "args": ["AIRPORT_1", "AIRPORT_3"] } },
+…
 ```
 
-`fact(...)` states something true. `airport(Id, Name)` gives an airport's
-code and name, and `flight(A, B)` means there is a connection from A to B:
-no schedules, no seats, just that the connection exists. That is about
-2.1 MB of facts, followed by a few rules.
+A `Fact` states its `then` as true; a `call` names a relation and its
+`args` are its arguments. `airport(Id, Name)` gives an airport's code and
+name, and `flight(A, B)` means there is a connection from A to B: no
+schedules, no seats, just that the connection exists. That is about 4 MB
+of facts, followed by a few rules.
 
 ---
 
 ## What we tell eyemind: the rules
 
-```js
-implied_by(
-  path_discovery(From, To, MaxStopovers, Path),
-  [
-    is_int(MaxStopovers),
-    ge(MaxStopovers, 0),
-    airport(Source, From),
-    airport(Destination, To),
-    not_unify(Source, Destination),
-    route_airports(Source, Destination, MaxStopovers, [Source], Airports),
-    airport_names(Airports, Path),
+```json
+{
+  "@type": "BackwardRule",
+  "comment": "Find simple directed routes with at most MaxStopovers intermediate airports. Example: path_discovery('Ostend-Bruges International Airport', 'Václav Havel Airport Prague', 2, Path).",
+  "and": [
+    { "call": "is_int", "args": [{ "@id": "var:MaxStopovers" }] },
+    { "call": "ge", "args": [{ "@id": "var:MaxStopovers" }, 0] },
+    { "call": "airport", "args": [{ "@id": "var:Source" }, { "@id": "var:From" }] },
+    { "call": "airport", "args": [{ "@id": "var:Destination" }, { "@id": "var:To" }] },
+    { "call": "not_unify", "args": [{ "@id": "var:Source" }, { "@id": "var:Destination" }] },
+    {
+      "call": "route_airports",
+      "args": [
+        { "@id": "var:Source" },
+        { "@id": "var:Destination" },
+        { "@id": "var:MaxStopovers" },
+        { "list": [{ "@id": "var:Source" }] },
+        { "@id": "var:Airports" }
+      ]
+    },
+    { "call": "airport_names", "args": [{ "@id": "var:Airports" }, { "@id": "var:Path" }] }
   ],
-)
-
-// route_airports(From, To, Remaining, Visited, Airports): Airports is a route
-// from From to To with at most Remaining further stops, avoiding the airports
-// in Visited. Either a direct flight, or a flight to a new airport Via and a
-// route from there with one stop fewer.
-implied_by(
-  route_airports(From, To, _, Visited, [From, To]),
-  [flight(From, To), unvisited(To, Visited)],
-)
-implied_by(
-  route_airports(From, To, Remaining, Visited, [From, ...Rest]),
-  [
-    gt(Remaining, 0),
-    flight(From, Via),
-    not_unify(Via, To),
-    unvisited(Via, Visited),
-    is(Next, sub(Remaining, 1)),
-    route_airports(Via, To, Next, [Via, ...Visited], Rest),
+  "then": {
+    "call": "path_discovery",
+    "args": [{ "@id": "var:From" }, { "@id": "var:To" }, { "@id": "var:MaxStopovers" }, { "@id": "var:Path" }]
+  }
+},
+{
+  "@type": "BackwardRule",
+  "comment": "route_airports(From, To, Remaining, Visited, Airports): Airports is a route from From to To with at most Remaining further stops, avoiding the airports in Visited. Either a direct flight, or a flight to a new airport Via and a route from there with one stop fewer.",
+  "and": [
+    { "call": "flight", "args": [{ "@id": "var:From" }, { "@id": "var:To" }] },
+    { "call": "unvisited", "args": [{ "@id": "var:To" }, { "@id": "var:Visited" }] }
   ],
-)
+  "then": {
+    "call": "route_airports",
+    "args": [
+      { "@id": "var:From" },
+      { "@id": "var:To" },
+      { "@id": "var:_0" },
+      { "@id": "var:Visited" },
+      { "list": [{ "@id": "var:From" }, { "@id": "var:To" }] }
+    ]
+  }
+},
+{
+  "@type": "BackwardRule",
+  "and": [
+    { "call": "gt", "args": [{ "@id": "var:Remaining" }, 0] },
+    { "call": "flight", "args": [{ "@id": "var:From" }, { "@id": "var:Via" }] },
+    { "call": "not_unify", "args": [{ "@id": "var:Via" }, { "@id": "var:To" }] },
+    { "call": "unvisited", "args": [{ "@id": "var:Via" }, { "@id": "var:Visited" }] },
+    {
+      "call": "is",
+      "args": [{ "@id": "var:Next" }, { "call": "sub", "args": [{ "@id": "var:Remaining" }, 1] }]
+    },
+    {
+      "call": "route_airports",
+      "args": [
+        { "@id": "var:Via" },
+        { "@id": "var:To" },
+        { "@id": "var:Next" },
+        { "list": [{ "@id": "var:Via" }], "tail": { "@id": "var:Visited" } },
+        { "@id": "var:Rest" }
+      ]
+    }
+  ],
+  "then": {
+    "call": "route_airports",
+    "args": [
+      { "@id": "var:From" },
+      { "@id": "var:To" },
+      { "@id": "var:Remaining" },
+      { "@id": "var:Visited" },
+      { "list": [{ "@id": "var:From" }], "tail": { "@id": "var:Rest" } }
+    ]
+  }
+},
+…
 ```
 
-`implied_by(head, body)` is a backward rule: *"the head holds if every part
-of the body holds"*. Capitalized names are variables, placeholders for any
-value; `_` is one whose value does not matter. `[From, ...Rest]` is a list
-that starts with `From`, followed by the list `Rest`.
+A `BackwardRule` reads *"the `then` holds if every goal of the `and`
+holds"*, in the order written. Terms such as `{ "@id": "var:From" }` are
+variables, placeholders for any value, the same value wherever a statement
+repeats them; `var:_0` is one whose value does not matter. A `list` with a
+`tail` is a list that starts with the items listed, followed by the tail:
+`[From, ...Rest]` as a term.
 
 `path_discovery` turns the airport names into codes, checks that the stop
 limit is a whole number of at least 0 and that start and destination
@@ -106,7 +157,9 @@ route is found in one of two ways:
 operations built into eyemind. A helper, `unvisited(Airport, List)`,
 compares the airport with each visited one, one by one, using `not_unify`.
 The stop limit and the visited list together keep every route finite: the
-search can never go round in circles.
+search can never go round in circles. The last statement, a `Query`, asks
+for every `path_discovery` from Ostend-Bruges to Prague with at most 2
+stopovers.
 
 ---
 
@@ -120,10 +173,10 @@ Ostend-Bruges → Liège → Diagoras Airport (Rhodes) → Prague
 Ostend-Bruges → Liège → Palma De Mallorca → Prague
 ```
 
-The real output starts with a comment and lists the full names:
+eyemind writes its conclusions as JSON-LD: one `ls:Answer` for each answer,
+whose `ls:term` is the answer written as a term, with the full names:
 
 ```js
-// Answers: each instance of a query() that holds.
 path_discovery('Ostend-Bruges International Airport', 'Václav Havel Airport Prague', 2, ['Ostend-Bruges International Airport', 'Liège Airport', 'Diagoras Airport', 'Václav Havel Airport Prague'])
 // … and the Heraklion and Palma de Mallorca routes
 ```
@@ -206,7 +259,7 @@ It has two parts:
 There are no steps and no listings: the program has no forward rules, so no
 answer rests on a derived fact. Every call is answered by backward rules
 over the stated airports and flights, and the tables record what each call
-returned. Out of more than 45,000 program lines, the proof names none
+returned. Out of more than 45,000 program statements, the proof names none
 directly: the checker reads them from the program.
 
 Read the tables behind the Heraklion route as sentences (Ostend-Bruges is
@@ -279,9 +332,9 @@ shown with explicit "differs from" tests, which the checker computes again.
 ## Try it
 
 ```sh
-eyemind examples/path-discovery.js            # the answers
-eyemind --proof examples/path-discovery.js    # answers with their proof
-eyemind --goal "path_discovery('Liège Airport', 'Václav Havel Airport Prague', 1, Path)" examples/path-discovery.js
+eyemind examples/path-discovery.jsonld            # the answers
+eyemind --proof examples/path-discovery.jsonld    # answers with their proof
+eyemind --goal "path_discovery('Liège Airport', 'Václav Havel Airport Prague', 1, Path)" examples/path-discovery.jsonld
 ```
 
 The third command starts in Liège with at most one stopover: it finds the
@@ -300,11 +353,11 @@ Large limits on this network can reach the configured reasoning bounds.
 Save a proof for the direct flight to Liège from Ostend-Bruges.
 
 ```sh
-eyemind --proof --goal "path_discovery('Ostend-Bruges International Airport', 'Liège Airport', 0, Path)" examples/path-discovery.js > /tmp/route-proof.js
+eyemind --proof --goal "path_discovery('Ostend-Bruges International Airport', 'Liège Airport', 0, Path)" examples/path-discovery.jsonld > /tmp/route-proof.js
 ```
 
 Pass the same goal when checking the proof.
-`eyemind --check-proof /tmp/route-proof.js --goal "path_discovery('Ostend-Bruges International Airport', 'Liège Airport', 0, Path)" examples/path-discovery.js`
+`eyemind --check-proof /tmp/route-proof.js --goal "path_discovery('Ostend-Bruges International Airport', 'Liège Airport', 0, Path)" examples/path-discovery.jsonld`
 checks the one direct route.
 
 ---

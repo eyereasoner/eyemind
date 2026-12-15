@@ -91,7 +91,7 @@ export const tests = {
   },
 
   'the command line on examples'() {
-    for (const name of ['socrates', 'graphs', 'integrity', 'annotation-n3', 'distances-srl', 'socrates-ld', 'family-ld', 'report-n3', 'fuse-n3']) {
+    for (const name of ['socrates', 'graphs', 'integrity', 'annotation-n3', 'distances-srl', 'socrates', 'family', 'report-n3', 'fuse-n3']) {
       const entry = MANIFEST.find((item) => item.name === name);
       const sources = inputs(entry);
       const ran = cli(sources);

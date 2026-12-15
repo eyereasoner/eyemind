@@ -1,0 +1,566 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Program",
+  "comment": [
+    "Finding a shortest route with Dijkstra's algorithm. Six places, a to f, are joined by nine two-way roads, each with a nonnegative length. The algorithm keeps a queue of partial routes ordered by cost, always extends the cheapest one, and settles each place the first time it leaves the queue: with no negative lengths, no later route to it can be cheaper.",
+    "The program concludes that the shortest route from a to f is a, c, b, d, e, f with length 13, that the way back from f to a is the same route reversed, and that a route from a place to itself is that place alone, with length 0. A place that cannot be reached has no route, and a road list with a negative length is rejected and gives no route at all.",
+    "The example shows an algorithm written as backward rules over lists: the queue, the settled places and the route are lists passed from call to call, so the search ends when the queue does. Each choice is made by exclusive clauses with comparisons and not_unify rather than by negation, so every step of the proof is checked and none is taken on trust. The lengths are illustrative."
+  ],
+  "statements": [
+    {
+      "@type": "Fact",
+      "comment": "The road map, as one list of edge(From, To, Length) terms, so that dijkstra can be given any list of edges.",
+      "then": {
+        "call": "network",
+        "args": [
+          {
+            "list": [
+              { "call": "edge", "args": ["a", "b", 4] },
+              { "call": "edge", "args": ["a", "c", 2] },
+              { "call": "edge", "args": ["b", "c", 1] },
+              { "call": "edge", "args": ["b", "d", 5] },
+              { "call": "edge", "args": ["c", "d", 8] },
+              { "call": "edge", "args": ["c", "e", 10] },
+              { "call": "edge", "args": ["d", "e", 2] },
+              { "call": "edge", "args": ["d", "f", 6] },
+              { "call": "edge", "args": ["e", "f", 3] }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "@type": "Fact",
+      "comment": "Every length is nonnegative, which Dijkstra's algorithm relies on.",
+      "then": { "call": "valid_edges", "args": ["[]"] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "ge", "args": [{ "@id": "var:Length" }, 0] },
+        { "call": "valid_edges", "args": [{ "@id": "var:Rest" }] }
+      ],
+      "then": {
+        "call": "valid_edges",
+        "args": [
+          {
+            "list": [
+              {
+                "call": "edge",
+                "args": [{ "@id": "var:_0" }, { "@id": "var:_1" }, { "@id": "var:Length" }]
+              }
+            ],
+            "tail": { "@id": "var:Rest" }
+          }
+        ]
+      }
+    },
+    {
+      "@type": "Fact",
+      "comment": "The roads are two-way: each edge gives an arc in both directions.",
+      "then": { "call": "undirected", "args": ["[]", "[]"] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [{ "call": "undirected", "args": [{ "@id": "var:Rest" }, { "@id": "var:Tail" }] }],
+      "then": {
+        "call": "undirected",
+        "args": [
+          {
+            "list": [
+              {
+                "call": "edge",
+                "args": [{ "@id": "var:A" }, { "@id": "var:B" }, { "@id": "var:Length" }]
+              }
+            ],
+            "tail": { "@id": "var:Rest" }
+          },
+          {
+            "list": [
+              {
+                "call": "edge",
+                "args": [{ "@id": "var:A" }, { "@id": "var:B" }, { "@id": "var:Length" }]
+              },
+              {
+                "call": "edge",
+                "args": [{ "@id": "var:B" }, { "@id": "var:A" }, { "@id": "var:Length" }]
+              }
+            ],
+            "tail": { "@id": "var:Tail" }
+          }
+        ]
+      }
+    },
+    {
+      "@type": "Fact",
+      "comment": "seen(Node, List): Node is in List; unseen(Node, List): it is not, decided item by item with not_unify, so no negation is needed.",
+      "then": {
+        "call": "seen",
+        "args": [
+          { "@id": "var:Node" },
+          { "list": [{ "@id": "var:Node" }], "tail": { "@id": "var:_0" } }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [{ "call": "seen", "args": [{ "@id": "var:Node" }, { "@id": "var:Rest" }] }],
+      "then": {
+        "call": "seen",
+        "args": [
+          { "@id": "var:Node" },
+          { "list": [{ "@id": "var:_0" }], "tail": { "@id": "var:Rest" } }
+        ]
+      }
+    },
+    { "@type": "Fact", "then": { "call": "unseen", "args": [{ "@id": "var:_0" }, "[]"] } },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "not_unify", "args": [{ "@id": "var:Node" }, { "@id": "var:Other" }] },
+        { "call": "unseen", "args": [{ "@id": "var:Node" }, { "@id": "var:Rest" }] }
+      ],
+      "then": {
+        "call": "unseen",
+        "args": [
+          { "@id": "var:Node" },
+          { "list": [{ "@id": "var:Other" }], "tail": { "@id": "var:Rest" } }
+        ]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "reverse",
+        "args": ["[]", { "@id": "var:Accumulator" }, { "@id": "var:Accumulator" }]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        {
+          "call": "reverse",
+          "args": [
+            { "@id": "var:Tail" },
+            { "list": [{ "@id": "var:Head" }], "tail": { "@id": "var:Accumulator" } },
+            { "@id": "var:Result" }
+          ]
+        }
+      ],
+      "then": {
+        "call": "reverse",
+        "args": [
+          { "list": [{ "@id": "var:Head" }], "tail": { "@id": "var:Tail" } },
+          { "@id": "var:Accumulator" },
+          { "@id": "var:Result" }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "dijkstra(Edges, Start, Goal, Path, Cost). A queue entry is entry(Cost, Node, Path), with Path written backwards, from Node to Start. The search starts from Start at cost 0, with nothing settled yet.",
+      "and": [
+        { "call": "valid_edges", "args": [{ "@id": "var:Edges" }] },
+        {
+          "call": "search",
+          "args": [
+            {
+              "list": [
+                {
+                  "call": "entry",
+                  "args": [0, { "@id": "var:Start" }, { "list": [{ "@id": "var:Start" }] }]
+                }
+              ]
+            },
+            { "@id": "var:Goal" },
+            "[]",
+            { "@id": "var:Edges" },
+            { "@id": "var:Backwards" },
+            { "@id": "var:Cost" }
+          ]
+        },
+        { "call": "reverse", "args": [{ "@id": "var:Backwards" }, "[]", { "@id": "var:Path" }] }
+      ],
+      "then": {
+        "call": "dijkstra",
+        "args": [
+          { "@id": "var:Edges" },
+          { "@id": "var:Start" },
+          { "@id": "var:Goal" },
+          { "@id": "var:Path" },
+          { "@id": "var:Cost" }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "search(Queue, Goal, Settled, Edges, Path, Cost), one clause per case for the cheapest entry: it reaches the goal, it reaches a place already settled more cheaply and is dropped, or it settles a new place and adds the routes one road further on. An empty queue matches no clause, so an unreachable goal gives no route.",
+      "and": [{ "call": "unseen", "args": [{ "@id": "var:Goal" }, { "@id": "var:Settled" }] }],
+      "then": {
+        "call": "search",
+        "args": [
+          {
+            "list": [
+              {
+                "call": "entry",
+                "args": [{ "@id": "var:Cost" }, { "@id": "var:Goal" }, { "@id": "var:Path" }]
+              }
+            ],
+            "tail": { "@id": "var:_0" }
+          },
+          { "@id": "var:Goal" },
+          { "@id": "var:Settled" },
+          { "@id": "var:_1" },
+          { "@id": "var:Path" },
+          { "@id": "var:Cost" }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "seen", "args": [{ "@id": "var:Node" }, { "@id": "var:Settled" }] },
+        {
+          "call": "search",
+          "args": [
+            { "@id": "var:Queue" },
+            { "@id": "var:Goal" },
+            { "@id": "var:Settled" },
+            { "@id": "var:Edges" },
+            { "@id": "var:Path" },
+            { "@id": "var:Cost" }
+          ]
+        }
+      ],
+      "then": {
+        "call": "search",
+        "args": [
+          {
+            "list": [
+              {
+                "call": "entry",
+                "args": [{ "@id": "var:_0" }, { "@id": "var:Node" }, { "@id": "var:_1" }]
+              }
+            ],
+            "tail": { "@id": "var:Queue" }
+          },
+          { "@id": "var:Goal" },
+          { "@id": "var:Settled" },
+          { "@id": "var:Edges" },
+          { "@id": "var:Path" },
+          { "@id": "var:Cost" }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "not_unify", "args": [{ "@id": "var:Node" }, { "@id": "var:Goal" }] },
+        { "call": "unseen", "args": [{ "@id": "var:Node" }, { "@id": "var:Settled" }] },
+        {
+          "call": "expand",
+          "args": [
+            { "@id": "var:Edges" },
+            { "@id": "var:Node" },
+            { "@id": "var:Cost" },
+            { "@id": "var:Path" },
+            { "list": [{ "@id": "var:Node" }], "tail": { "@id": "var:Settled" } },
+            { "@id": "var:Queue" },
+            { "@id": "var:Next" }
+          ]
+        },
+        {
+          "call": "search",
+          "args": [
+            { "@id": "var:Next" },
+            { "@id": "var:Goal" },
+            { "list": [{ "@id": "var:Node" }], "tail": { "@id": "var:Settled" } },
+            { "@id": "var:Edges" },
+            { "@id": "var:Result" },
+            { "@id": "var:Total" }
+          ]
+        }
+      ],
+      "then": {
+        "call": "search",
+        "args": [
+          {
+            "list": [
+              {
+                "call": "entry",
+                "args": [{ "@id": "var:Cost" }, { "@id": "var:Node" }, { "@id": "var:Path" }]
+              }
+            ],
+            "tail": { "@id": "var:Queue" }
+          },
+          { "@id": "var:Goal" },
+          { "@id": "var:Settled" },
+          { "@id": "var:Edges" },
+          { "@id": "var:Result" },
+          { "@id": "var:Total" }
+        ]
+      }
+    },
+    {
+      "@type": "Fact",
+      "comment": "expand walks the whole edge list; add_edge skips an edge that leaves another place or leads to a settled one, and otherwise queues the longer route.",
+      "then": {
+        "call": "expand",
+        "args": [
+          "[]",
+          { "@id": "var:_0" },
+          { "@id": "var:_1" },
+          { "@id": "var:_2" },
+          { "@id": "var:_3" },
+          { "@id": "var:Queue" },
+          { "@id": "var:Queue" }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        {
+          "call": "add_edge",
+          "args": [
+            { "@id": "var:Edge" },
+            { "@id": "var:Node" },
+            { "@id": "var:Cost" },
+            { "@id": "var:Path" },
+            { "@id": "var:Settled" },
+            { "@id": "var:Queue" },
+            { "@id": "var:Next" }
+          ]
+        },
+        {
+          "call": "expand",
+          "args": [
+            { "@id": "var:Rest" },
+            { "@id": "var:Node" },
+            { "@id": "var:Cost" },
+            { "@id": "var:Path" },
+            { "@id": "var:Settled" },
+            { "@id": "var:Next" },
+            { "@id": "var:Result" }
+          ]
+        }
+      ],
+      "then": {
+        "call": "expand",
+        "args": [
+          { "list": [{ "@id": "var:Edge" }], "tail": { "@id": "var:Rest" } },
+          { "@id": "var:Node" },
+          { "@id": "var:Cost" },
+          { "@id": "var:Path" },
+          { "@id": "var:Settled" },
+          { "@id": "var:Queue" },
+          { "@id": "var:Result" }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [{ "call": "not_unify", "args": [{ "@id": "var:From" }, { "@id": "var:Node" }] }],
+      "then": {
+        "call": "add_edge",
+        "args": [
+          {
+            "call": "edge",
+            "args": [{ "@id": "var:From" }, { "@id": "var:_0" }, { "@id": "var:_1" }]
+          },
+          { "@id": "var:Node" },
+          { "@id": "var:_2" },
+          { "@id": "var:_3" },
+          { "@id": "var:_4" },
+          { "@id": "var:Queue" },
+          { "@id": "var:Queue" }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [{ "call": "seen", "args": [{ "@id": "var:To" }, { "@id": "var:Settled" }] }],
+      "then": {
+        "call": "add_edge",
+        "args": [
+          {
+            "call": "edge",
+            "args": [{ "@id": "var:Node" }, { "@id": "var:To" }, { "@id": "var:_0" }]
+          },
+          { "@id": "var:Node" },
+          { "@id": "var:_1" },
+          { "@id": "var:_2" },
+          { "@id": "var:Settled" },
+          { "@id": "var:Queue" },
+          { "@id": "var:Queue" }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "unseen", "args": [{ "@id": "var:To" }, { "@id": "var:Settled" }] },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:Next" },
+            { "call": "add", "args": [{ "@id": "var:Cost" }, { "@id": "var:Length" }] }
+          ]
+        },
+        {
+          "call": "insert",
+          "args": [
+            {
+              "call": "entry",
+              "args": [
+                { "@id": "var:Next" },
+                { "@id": "var:To" },
+                { "list": [{ "@id": "var:To" }], "tail": { "@id": "var:Path" } }
+              ]
+            },
+            { "@id": "var:Queue" },
+            { "@id": "var:Result" }
+          ]
+        }
+      ],
+      "then": {
+        "call": "add_edge",
+        "args": [
+          {
+            "call": "edge",
+            "args": [{ "@id": "var:Node" }, { "@id": "var:To" }, { "@id": "var:Length" }]
+          },
+          { "@id": "var:Node" },
+          { "@id": "var:Cost" },
+          { "@id": "var:Path" },
+          { "@id": "var:Settled" },
+          { "@id": "var:Queue" },
+          { "@id": "var:Result" }
+        ]
+      }
+    },
+    {
+      "@type": "Fact",
+      "comment": "insert keeps the queue ordered by cost; a new entry goes before entries of equal cost.",
+      "then": {
+        "call": "insert",
+        "args": [{ "@id": "var:Entry" }, "[]", { "list": [{ "@id": "var:Entry" }] }]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [{ "call": "le", "args": [{ "@id": "var:C" }, { "@id": "var:D" }] }],
+      "then": {
+        "call": "insert",
+        "args": [
+          { "call": "entry", "args": [{ "@id": "var:C" }, { "@id": "var:N" }, { "@id": "var:P" }] },
+          {
+            "list": [
+              {
+                "call": "entry",
+                "args": [{ "@id": "var:D" }, { "@id": "var:M" }, { "@id": "var:Q" }]
+              }
+            ],
+            "tail": { "@id": "var:Rest" }
+          },
+          {
+            "list": [
+              {
+                "call": "entry",
+                "args": [{ "@id": "var:C" }, { "@id": "var:N" }, { "@id": "var:P" }]
+              },
+              {
+                "call": "entry",
+                "args": [{ "@id": "var:D" }, { "@id": "var:M" }, { "@id": "var:Q" }]
+              }
+            ],
+            "tail": { "@id": "var:Rest" }
+          }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "gt", "args": [{ "@id": "var:C" }, { "@id": "var:D" }] },
+        {
+          "call": "insert",
+          "args": [
+            {
+              "call": "entry",
+              "args": [{ "@id": "var:C" }, { "@id": "var:N" }, { "@id": "var:P" }]
+            },
+            { "@id": "var:Rest" },
+            { "@id": "var:Tail" }
+          ]
+        }
+      ],
+      "then": {
+        "call": "insert",
+        "args": [
+          { "call": "entry", "args": [{ "@id": "var:C" }, { "@id": "var:N" }, { "@id": "var:P" }] },
+          {
+            "list": [
+              {
+                "call": "entry",
+                "args": [{ "@id": "var:D" }, { "@id": "var:M" }, { "@id": "var:Q" }]
+              }
+            ],
+            "tail": { "@id": "var:Rest" }
+          },
+          {
+            "list": [
+              {
+                "call": "entry",
+                "args": [{ "@id": "var:D" }, { "@id": "var:M" }, { "@id": "var:Q" }]
+              }
+            ],
+            "tail": { "@id": "var:Tail" }
+          }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "route(Start, Goal, Path, Cost) on the two-way road map; Start and Goal must be given.",
+      "and": [
+        { "call": "network", "args": [{ "@id": "var:Edges" }] },
+        { "call": "undirected", "args": [{ "@id": "var:Edges" }, { "@id": "var:Arcs" }] },
+        {
+          "call": "dijkstra",
+          "args": [
+            { "@id": "var:Arcs" },
+            { "@id": "var:Start" },
+            { "@id": "var:Goal" },
+            { "@id": "var:Path" },
+            { "@id": "var:Cost" }
+          ]
+        }
+      ],
+      "then": {
+        "call": "route",
+        "args": [
+          { "@id": "var:Start" },
+          { "@id": "var:Goal" },
+          { "@id": "var:Path" },
+          { "@id": "var:Cost" }
+        ]
+      }
+    },
+    {
+      "@type": "Query",
+      "and": [{ "call": "route", "args": ["a", "f", { "@id": "var:Path" }, { "@id": "var:Cost" }] }],
+      "then": { "call": "route", "args": ["a", "f", { "@id": "var:Path" }, { "@id": "var:Cost" }] }
+    },
+    {
+      "@type": "Query",
+      "and": [{ "call": "route", "args": ["f", "a", { "@id": "var:Path" }, { "@id": "var:Cost" }] }],
+      "then": { "call": "route", "args": ["f", "a", { "@id": "var:Path" }, { "@id": "var:Cost" }] }
+    },
+    {
+      "@type": "Query",
+      "and": [{ "call": "route", "args": ["a", "a", { "@id": "var:Path" }, { "@id": "var:Cost" }] }],
+      "then": { "call": "route", "args": ["a", "a", { "@id": "var:Path" }, { "@id": "var:Cost" }] }
+    }
+  ]
+}

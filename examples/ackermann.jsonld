@@ -1,0 +1,179 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Program",
+  "comment": [
+    "The Ackermann function, famous for growing extremely fast, computed through the hyperoperation sequence: addition, multiplication, exponentiation, tetration (repeated exponentiation), and so on, each level repeating the one below it. A(X, Y) = hyper(X, Y+3, 2) - 3. Integers are exact, so A(4, 2) - a number with 19,729 digits - is computed in full rather than approximated.",
+    "The queries ask for eleven values, from A(0, 6) = 7 through A(3, 14) = 131069 and A(4, 1) = A(5, 0) = 65533 up to A(4, 2). The example shows backward rules with recursion on the level and on the count, and exact big integers."
+  ],
+  "statements": [
+    {
+      "@type": "BackwardRule",
+      "comment": "A(X, Y): shift Y by 3, apply level X with base 2, and subtract 3 again.",
+      "and": [
+        {
+          "call": "is",
+          "args": [{ "@id": "var:B" }, { "call": "add", "args": [{ "@id": "var:Y" }, 3] }]
+        },
+        { "call": "hyper", "args": [{ "@id": "var:X" }, { "@id": "var:B" }, 2, { "@id": "var:C" }] },
+        {
+          "call": "is",
+          "args": [{ "@id": "var:A" }, { "call": "sub", "args": [{ "@id": "var:C" }, 3] }]
+        }
+      ],
+      "then": {
+        "call": "ackermann",
+        "args": [{ "list": [{ "@id": "var:X" }, { "@id": "var:Y" }] }, { "@id": "var:A" }]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "The first four levels have closed forms in ordinary arithmetic: hyper(Level, Count, Base, Result) for successor, addition, multiplication and exponentiation.",
+      "and": [
+        {
+          "call": "is",
+          "args": [{ "@id": "var:A" }, { "call": "add", "args": [{ "@id": "var:Y" }, 1] }]
+        }
+      ],
+      "then": {
+        "call": "hyper",
+        "args": [0, { "@id": "var:Y" }, { "@id": "var:_0" }, { "@id": "var:A" }]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:A" },
+            { "call": "add", "args": [{ "@id": "var:Y" }, { "@id": "var:Z" }] }
+          ]
+        }
+      ],
+      "then": {
+        "call": "hyper",
+        "args": [1, { "@id": "var:Y" }, { "@id": "var:Z" }, { "@id": "var:A" }]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:A" },
+            { "call": "mul", "args": [{ "@id": "var:Y" }, { "@id": "var:Z" }] }
+          ]
+        }
+      ],
+      "then": {
+        "call": "hyper",
+        "args": [2, { "@id": "var:Y" }, { "@id": "var:Z" }, { "@id": "var:A" }]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:A" },
+            { "call": "pow", "args": [{ "@id": "var:Z" }, { "@id": "var:Y" }] }
+          ]
+        }
+      ],
+      "then": {
+        "call": "hyper",
+        "args": [3, { "@id": "var:Y" }, { "@id": "var:Z" }, { "@id": "var:A" }]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "Above them, level X applied Y times is level X-1 applied to the result of level X applied Y-1 times. Applied zero times, every such level gives 1.",
+      "and": [{ "call": "gt", "args": [{ "@id": "var:X" }, 3] }],
+      "then": { "call": "hyper", "args": [{ "@id": "var:X" }, 0, { "@id": "var:_0" }, 1] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "gt", "args": [{ "@id": "var:X" }, 3] },
+        { "call": "gt", "args": [{ "@id": "var:Y" }, 0] },
+        {
+          "call": "is",
+          "args": [{ "@id": "var:B" }, { "call": "sub", "args": [{ "@id": "var:Y" }, 1] }]
+        },
+        {
+          "call": "hyper",
+          "args": [{ "@id": "var:X" }, { "@id": "var:B" }, { "@id": "var:Z" }, { "@id": "var:C" }]
+        },
+        {
+          "call": "is",
+          "args": [{ "@id": "var:D" }, { "call": "sub", "args": [{ "@id": "var:X" }, 1] }]
+        },
+        {
+          "call": "hyper",
+          "args": [{ "@id": "var:D" }, { "@id": "var:C" }, { "@id": "var:Z" }, { "@id": "var:A" }]
+        }
+      ],
+      "then": {
+        "call": "hyper",
+        "args": [{ "@id": "var:X" }, { "@id": "var:Y" }, { "@id": "var:Z" }, { "@id": "var:A" }]
+      }
+    },
+    {
+      "@type": "Query",
+      "and": [{ "call": "ackermann", "args": [{ "list": [0, 6] }, { "@id": "var:_0" }] }],
+      "then": { "call": "ackermann", "args": [{ "list": [0, 6] }, { "@id": "var:_0" }] }
+    },
+    {
+      "@type": "Query",
+      "and": [{ "call": "ackermann", "args": [{ "list": [1, 2] }, { "@id": "var:_0" }] }],
+      "then": { "call": "ackermann", "args": [{ "list": [1, 2] }, { "@id": "var:_0" }] }
+    },
+    {
+      "@type": "Query",
+      "and": [{ "call": "ackermann", "args": [{ "list": [1, 7] }, { "@id": "var:_0" }] }],
+      "then": { "call": "ackermann", "args": [{ "list": [1, 7] }, { "@id": "var:_0" }] }
+    },
+    {
+      "@type": "Query",
+      "and": [{ "call": "ackermann", "args": [{ "list": [2, 2] }, { "@id": "var:_0" }] }],
+      "then": { "call": "ackermann", "args": [{ "list": [2, 2] }, { "@id": "var:_0" }] }
+    },
+    {
+      "@type": "Query",
+      "and": [{ "call": "ackermann", "args": [{ "list": [2, 9] }, { "@id": "var:_0" }] }],
+      "then": { "call": "ackermann", "args": [{ "list": [2, 9] }, { "@id": "var:_0" }] }
+    },
+    {
+      "@type": "Query",
+      "and": [{ "call": "ackermann", "args": [{ "list": [3, 4] }, { "@id": "var:_0" }] }],
+      "then": { "call": "ackermann", "args": [{ "list": [3, 4] }, { "@id": "var:_0" }] }
+    },
+    {
+      "@type": "Query",
+      "and": [{ "call": "ackermann", "args": [{ "list": [3, 14] }, { "@id": "var:_0" }] }],
+      "then": { "call": "ackermann", "args": [{ "list": [3, 14] }, { "@id": "var:_0" }] }
+    },
+    {
+      "@type": "Query",
+      "and": [{ "call": "ackermann", "args": [{ "list": [4, 0] }, { "@id": "var:_0" }] }],
+      "then": { "call": "ackermann", "args": [{ "list": [4, 0] }, { "@id": "var:_0" }] }
+    },
+    {
+      "@type": "Query",
+      "and": [{ "call": "ackermann", "args": [{ "list": [4, 1] }, { "@id": "var:_0" }] }],
+      "then": { "call": "ackermann", "args": [{ "list": [4, 1] }, { "@id": "var:_0" }] }
+    },
+    {
+      "@type": "Query",
+      "and": [{ "call": "ackermann", "args": [{ "list": [4, 2] }, { "@id": "var:_0" }] }],
+      "then": { "call": "ackermann", "args": [{ "list": [4, 2] }, { "@id": "var:_0" }] }
+    },
+    {
+      "@type": "Query",
+      "and": [{ "call": "ackermann", "args": [{ "list": [5, 0] }, { "@id": "var:_0" }] }],
+      "then": { "call": "ackermann", "args": [{ "list": [5, 0] }, { "@id": "var:_0" }] }
+    }
+  ]
+}

@@ -1,0 +1,1803 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Program",
+  "comment": [
+    "Riemann's zeta function has a zero on the critical line Re(s) = 1/2 in each of three height intervals, and this program proves it with exact integers alone. Hardy's function Z(t) = e^(i theta(t)) zeta(1/2 + it) is real for real t, so where it changes sign between two heights, zeta has a zero on the line between them: Turing's way of certifying zeros.",
+    "The program encloses Z(t) at six rational heights in intervals of exact big integers and finds Z(14) < 0 < Z(57/4), Z(209/10) > 0 > Z(211/10) and Z(249/10) < 0 < Z(251/10). So zeta(1/2 + it) = 0 for some t between 14 and 14.25, some between 20.9 and 21.1, and some between 24.9 and 25.1: the first three nontrivial zeros, 14.1347..., 21.0220... and 25.0108..., lie on the critical line.",
+    "It shows rigorous interval arithmetic in Logic Script. A number is an enclosure iv(L, H) of big integers, meaning [L / 2^96, H / 2^96], and every operation rounds outward. pi (Machin's formula), logarithms (atanh series), cosine and sine (Taylor series) carry explicit bounds on their truncation; zeta(1/2 + it) comes from Euler-Maclaurin summation with Bernoulli numbers and a proven bound on its remainder, and theta(t) from Stirling's series with its own. No float is used, so the conclusions do not depend on a host's math library: unlike the zeta example, the proof checks the same on every implementation.",
+    "Sources: A. M. Turing, Some calculations of the Riemann zeta-function (1953); H. M. Edwards, Riemann's Zeta Function (1974), section 6.4, for the Euler-Maclaurin remainder; NIST DLMF 5.11.ii for Stirling's remainder; J. Machin's formula for pi (1706)."
+  ],
+  "statements": [
+    {
+      "@type": "BackwardRule",
+      "comment": "The scale: [L, H] stands for [L / S, H / S] with S = 2^96.",
+      "and": [{ "call": "is", "args": [{ "@id": "var:S" }, { "call": "shl", "args": [1, 96] }] }],
+      "then": { "call": "scale", "args": [{ "@id": "var:S" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "Enclosures of exact numbers, rounded outward.",
+      "and": [
+        { "call": "scale", "args": [{ "@id": "var:S" }] },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:L" },
+            {
+              "call": "floordiv",
+              "args": [
+                { "call": "mul", "args": [{ "@id": "var:P" }, { "@id": "var:S" }] },
+                { "@id": "var:Q" }
+              ]
+            }
+          ]
+        },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:H" },
+            {
+              "call": "neg",
+              "args": [
+                {
+                  "call": "floordiv",
+                  "args": [
+                    {
+                      "call": "neg",
+                      "args": [{ "call": "mul", "args": [{ "@id": "var:P" }, { "@id": "var:S" }] }]
+                    },
+                    { "@id": "var:Q" }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "then": {
+        "call": "i_rat",
+        "args": [
+          { "@id": "var:P" },
+          { "@id": "var:Q" },
+          { "call": "iv", "args": [{ "@id": "var:L" }, { "@id": "var:H" }] }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "scale", "args": [{ "@id": "var:S" }] },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:L" },
+            { "call": "mul", "args": [{ "@id": "var:N" }, { "@id": "var:S" }] }
+          ]
+        }
+      ],
+      "then": {
+        "call": "i_int",
+        "args": [
+          { "@id": "var:N" },
+          { "call": "iv", "args": [{ "@id": "var:L" }, { "@id": "var:L" }] }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "Interval arithmetic. A product's bounds are the least and greatest of the four endpoint products, each rounded outward.",
+      "and": [
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:L" },
+            { "call": "add", "args": [{ "@id": "var:A" }, { "@id": "var:C" }] }
+          ]
+        },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:H" },
+            { "call": "add", "args": [{ "@id": "var:B" }, { "@id": "var:D" }] }
+          ]
+        }
+      ],
+      "then": {
+        "call": "i_add",
+        "args": [
+          { "call": "iv", "args": [{ "@id": "var:A" }, { "@id": "var:B" }] },
+          { "call": "iv", "args": [{ "@id": "var:C" }, { "@id": "var:D" }] },
+          { "call": "iv", "args": [{ "@id": "var:L" }, { "@id": "var:H" }] }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:L" },
+            { "call": "sub", "args": [{ "@id": "var:A" }, { "@id": "var:D" }] }
+          ]
+        },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:H" },
+            { "call": "sub", "args": [{ "@id": "var:B" }, { "@id": "var:C" }] }
+          ]
+        }
+      ],
+      "then": {
+        "call": "i_sub",
+        "args": [
+          { "call": "iv", "args": [{ "@id": "var:A" }, { "@id": "var:B" }] },
+          { "call": "iv", "args": [{ "@id": "var:C" }, { "@id": "var:D" }] },
+          { "call": "iv", "args": [{ "@id": "var:L" }, { "@id": "var:H" }] }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        {
+          "call": "is",
+          "args": [{ "@id": "var:L" }, { "call": "neg", "args": [{ "@id": "var:B" }] }]
+        },
+        {
+          "call": "is",
+          "args": [{ "@id": "var:H" }, { "call": "neg", "args": [{ "@id": "var:A" }] }]
+        }
+      ],
+      "then": {
+        "call": "i_neg",
+        "args": [
+          { "call": "iv", "args": [{ "@id": "var:A" }, { "@id": "var:B" }] },
+          { "call": "iv", "args": [{ "@id": "var:L" }, { "@id": "var:H" }] }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "scale", "args": [{ "@id": "var:S" }] },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:P1" },
+            { "call": "mul", "args": [{ "@id": "var:A" }, { "@id": "var:C" }] }
+          ]
+        },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:P2" },
+            { "call": "mul", "args": [{ "@id": "var:A" }, { "@id": "var:D" }] }
+          ]
+        },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:P3" },
+            { "call": "mul", "args": [{ "@id": "var:B" }, { "@id": "var:C" }] }
+          ]
+        },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:P4" },
+            { "call": "mul", "args": [{ "@id": "var:B" }, { "@id": "var:D" }] }
+          ]
+        },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:L" },
+            {
+              "call": "floordiv",
+              "args": [
+                {
+                  "call": "min",
+                  "args": [
+                    { "@id": "var:P1" },
+                    { "@id": "var:P2" },
+                    { "@id": "var:P3" },
+                    { "@id": "var:P4" }
+                  ]
+                },
+                { "@id": "var:S" }
+              ]
+            }
+          ]
+        },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:H" },
+            {
+              "call": "neg",
+              "args": [
+                {
+                  "call": "floordiv",
+                  "args": [
+                    {
+                      "call": "neg",
+                      "args": [
+                        {
+                          "call": "max",
+                          "args": [
+                            { "@id": "var:P1" },
+                            { "@id": "var:P2" },
+                            { "@id": "var:P3" },
+                            { "@id": "var:P4" }
+                          ]
+                        }
+                      ]
+                    },
+                    { "@id": "var:S" }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "then": {
+        "call": "i_mul",
+        "args": [
+          { "call": "iv", "args": [{ "@id": "var:A" }, { "@id": "var:B" }] },
+          { "call": "iv", "args": [{ "@id": "var:C" }, { "@id": "var:D" }] },
+          { "call": "iv", "args": [{ "@id": "var:L" }, { "@id": "var:H" }] }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "Division only by a positive enclosure.",
+      "and": [
+        { "call": "gt", "args": [{ "@id": "var:C" }, 0] },
+        { "call": "scale", "args": [{ "@id": "var:S" }] },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:L" },
+            {
+              "call": "min",
+              "args": [
+                {
+                  "call": "floordiv",
+                  "args": [
+                    { "call": "mul", "args": [{ "@id": "var:A" }, { "@id": "var:S" }] },
+                    { "@id": "var:C" }
+                  ]
+                },
+                {
+                  "call": "floordiv",
+                  "args": [
+                    { "call": "mul", "args": [{ "@id": "var:A" }, { "@id": "var:S" }] },
+                    { "@id": "var:D" }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:H" },
+            {
+              "call": "max",
+              "args": [
+                {
+                  "call": "neg",
+                  "args": [
+                    {
+                      "call": "floordiv",
+                      "args": [
+                        {
+                          "call": "neg",
+                          "args": [
+                            { "call": "mul", "args": [{ "@id": "var:B" }, { "@id": "var:S" }] }
+                          ]
+                        },
+                        { "@id": "var:C" }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "call": "neg",
+                  "args": [
+                    {
+                      "call": "floordiv",
+                      "args": [
+                        {
+                          "call": "neg",
+                          "args": [
+                            { "call": "mul", "args": [{ "@id": "var:B" }, { "@id": "var:S" }] }
+                          ]
+                        },
+                        { "@id": "var:D" }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "then": {
+        "call": "i_div",
+        "args": [
+          { "call": "iv", "args": [{ "@id": "var:A" }, { "@id": "var:B" }] },
+          { "call": "iv", "args": [{ "@id": "var:C" }, { "@id": "var:D" }] },
+          { "call": "iv", "args": [{ "@id": "var:L" }, { "@id": "var:H" }] }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "ge", "args": [{ "@id": "var:K" }, 0] },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:L" },
+            { "call": "mul", "args": [{ "@id": "var:A" }, { "@id": "var:K" }] }
+          ]
+        },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:H" },
+            { "call": "mul", "args": [{ "@id": "var:B" }, { "@id": "var:K" }] }
+          ]
+        }
+      ],
+      "then": {
+        "call": "i_scale",
+        "args": [
+          { "call": "iv", "args": [{ "@id": "var:A" }, { "@id": "var:B" }] },
+          { "@id": "var:K" },
+          { "call": "iv", "args": [{ "@id": "var:L" }, { "@id": "var:H" }] }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "lt", "args": [{ "@id": "var:K" }, 0] },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:L" },
+            { "call": "mul", "args": [{ "@id": "var:B" }, { "@id": "var:K" }] }
+          ]
+        },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:H" },
+            { "call": "mul", "args": [{ "@id": "var:A" }, { "@id": "var:K" }] }
+          ]
+        }
+      ],
+      "then": {
+        "call": "i_scale",
+        "args": [
+          { "call": "iv", "args": [{ "@id": "var:A" }, { "@id": "var:B" }] },
+          { "@id": "var:K" },
+          { "call": "iv", "args": [{ "@id": "var:L" }, { "@id": "var:H" }] }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "gt", "args": [{ "@id": "var:K" }, 0] },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:L" },
+            { "call": "floordiv", "args": [{ "@id": "var:A" }, { "@id": "var:K" }] }
+          ]
+        },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:H" },
+            {
+              "call": "neg",
+              "args": [
+                {
+                  "call": "floordiv",
+                  "args": [{ "call": "neg", "args": [{ "@id": "var:B" }] }, { "@id": "var:K" }]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "then": {
+        "call": "i_div_int",
+        "args": [
+          { "call": "iv", "args": [{ "@id": "var:A" }, { "@id": "var:B" }] },
+          { "@id": "var:K" },
+          { "call": "iv", "args": [{ "@id": "var:L" }, { "@id": "var:H" }] }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:L" },
+            { "call": "sub", "args": [{ "@id": "var:A" }, { "@id": "var:E" }] }
+          ]
+        },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:H" },
+            { "call": "add", "args": [{ "@id": "var:B" }, { "@id": "var:E" }] }
+          ]
+        }
+      ],
+      "then": {
+        "call": "i_widen",
+        "args": [
+          { "call": "iv", "args": [{ "@id": "var:A" }, { "@id": "var:B" }] },
+          { "@id": "var:E" },
+          { "call": "iv", "args": [{ "@id": "var:L" }, { "@id": "var:H" }] }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "atanh(y) = y + y^3/3 + y^5/5 + ... with 51 terms, for 0 <= y < 1/2: the rest is below (1/2)^103 * 4/3, under one unit of the scale.",
+      "and": [
+        { "call": "i_mul", "args": [{ "@id": "var:Y" }, { "@id": "var:Y" }, { "@id": "var:Y2" }] },
+        {
+          "call": "atanh_terms",
+          "args": [{ "@id": "var:Y" }, { "@id": "var:Y2" }, 0, { "@id": "var:Sum" }]
+        },
+        { "call": "i_widen", "args": [{ "@id": "var:Sum" }, 1, { "@id": "var:R" }] }
+      ],
+      "then": { "call": "i_atanh", "args": [{ "@id": "var:Y" }, { "@id": "var:R" }] }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "atanh_terms",
+        "args": [{ "@id": "var:_0" }, { "@id": "var:_1" }, 51, { "call": "iv", "args": [0, 0] }]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "lt", "args": [{ "@id": "var:J" }, 51] },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:D" },
+            { "call": "add", "args": [{ "call": "mul", "args": [2, { "@id": "var:J" }] }, 1] }
+          ]
+        },
+        {
+          "call": "i_div_int",
+          "args": [{ "@id": "var:P" }, { "@id": "var:D" }, { "@id": "var:T" }]
+        },
+        { "call": "i_mul", "args": [{ "@id": "var:P" }, { "@id": "var:Y2" }, { "@id": "var:P1" }] },
+        {
+          "call": "is",
+          "args": [{ "@id": "var:J1" }, { "call": "add", "args": [{ "@id": "var:J" }, 1] }]
+        },
+        {
+          "call": "atanh_terms",
+          "args": [
+            { "@id": "var:P1" },
+            { "@id": "var:Y2" },
+            { "@id": "var:J1" },
+            { "@id": "var:Rest" }
+          ]
+        },
+        {
+          "call": "i_add",
+          "args": [{ "@id": "var:T" }, { "@id": "var:Rest" }, { "@id": "var:Sum" }]
+        }
+      ],
+      "then": {
+        "call": "atanh_terms",
+        "args": [{ "@id": "var:P" }, { "@id": "var:Y2" }, { "@id": "var:J" }, { "@id": "var:Sum" }]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "atan(x) = x - x^3/3 + x^5/5 - ... with 26 terms, for 0 <= x <= 1/5: the rest is below 5^-53, under one unit of the scale.",
+      "and": [
+        { "call": "i_mul", "args": [{ "@id": "var:X" }, { "@id": "var:X" }, { "@id": "var:X2" }] },
+        {
+          "call": "atan_terms",
+          "args": [{ "@id": "var:X" }, { "@id": "var:X2" }, 0, { "@id": "var:Sum" }]
+        },
+        { "call": "i_widen", "args": [{ "@id": "var:Sum" }, 1, { "@id": "var:R" }] }
+      ],
+      "then": { "call": "i_atan", "args": [{ "@id": "var:X" }, { "@id": "var:R" }] }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "atan_terms",
+        "args": [{ "@id": "var:_0" }, { "@id": "var:_1" }, 26, { "call": "iv", "args": [0, 0] }]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "lt", "args": [{ "@id": "var:J" }, 26] },
+        {
+          "call": "is",
+          "args": [{ "@id": "var:G" }, { "call": "pow", "args": [-1, { "@id": "var:J" }] }]
+        },
+        { "call": "i_scale", "args": [{ "@id": "var:P" }, { "@id": "var:G" }, { "@id": "var:Q" }] },
+        {
+          "call": "i_div_int",
+          "args": [
+            { "@id": "var:Q" },
+            { "call": "add", "args": [{ "call": "mul", "args": [2, { "@id": "var:J" }] }, 1] },
+            { "@id": "var:T" }
+          ]
+        },
+        { "call": "i_mul", "args": [{ "@id": "var:P" }, { "@id": "var:X2" }, { "@id": "var:P1" }] },
+        {
+          "call": "is",
+          "args": [{ "@id": "var:J1" }, { "call": "add", "args": [{ "@id": "var:J" }, 1] }]
+        },
+        {
+          "call": "atan_terms",
+          "args": [
+            { "@id": "var:P1" },
+            { "@id": "var:X2" },
+            { "@id": "var:J1" },
+            { "@id": "var:Rest" }
+          ]
+        },
+        {
+          "call": "i_add",
+          "args": [{ "@id": "var:T" }, { "@id": "var:Rest" }, { "@id": "var:Sum" }]
+        }
+      ],
+      "then": {
+        "call": "atan_terms",
+        "args": [{ "@id": "var:P" }, { "@id": "var:X2" }, { "@id": "var:J" }, { "@id": "var:Sum" }]
+      }
+    },
+    {
+      "@type": "Rule",
+      "comment": "Constants, derived once: ln 2 = 2 atanh(1/3), and Machin's pi = 16 atan(1/5) - 4 atan(1/239).",
+      "and": [
+        { "call": "i_rat", "args": [1, 3, { "@id": "var:T" }] },
+        { "call": "i_atanh", "args": [{ "@id": "var:T" }, { "@id": "var:A" }] },
+        { "call": "i_scale", "args": [{ "@id": "var:A" }, 2, { "@id": "var:L" }] }
+      ],
+      "then": { "call": "constant", "args": ["ln2", { "@id": "var:L" }] }
+    },
+    {
+      "@type": "Rule",
+      "and": [
+        { "call": "i_rat", "args": [1, 5, { "@id": "var:X" }] },
+        { "call": "i_atan", "args": [{ "@id": "var:X" }, { "@id": "var:A" }] },
+        { "call": "i_rat", "args": [1, 239, { "@id": "var:Y" }] },
+        { "call": "i_atan", "args": [{ "@id": "var:Y" }, { "@id": "var:B" }] },
+        { "call": "i_scale", "args": [{ "@id": "var:A" }, 16, { "@id": "var:A1" }] },
+        { "call": "i_scale", "args": [{ "@id": "var:B" }, 4, { "@id": "var:B1" }] },
+        { "call": "i_sub", "args": [{ "@id": "var:A1" }, { "@id": "var:B1" }, { "@id": "var:P" }] }
+      ],
+      "then": { "call": "constant", "args": ["pi", { "@id": "var:P" }] }
+    },
+    {
+      "@type": "Rule",
+      "and": [
+        { "call": "constant", "args": ["pi", { "@id": "var:P" }] },
+        { "call": "i_ln", "args": [{ "@id": "var:P" }, { "@id": "var:L" }] }
+      ],
+      "then": { "call": "constant", "args": ["lnpi", { "@id": "var:L" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "ln x for x >= 1: halve to y in [1, 2), then ln x = k ln 2 + 2 atanh((y - 1)/(y + 1)).",
+      "and": [
+        { "call": "scale", "args": [{ "@id": "var:S" }] },
+        {
+          "call": "lt",
+          "args": [{ "@id": "var:A" }, { "call": "mul", "args": [2, { "@id": "var:S" }] }]
+        }
+      ],
+      "then": {
+        "call": "halve_below_two",
+        "args": [
+          { "call": "iv", "args": [{ "@id": "var:A" }, { "@id": "var:B" }] },
+          { "@id": "var:K" },
+          { "call": "iv", "args": [{ "@id": "var:A" }, { "@id": "var:B" }] },
+          { "@id": "var:K" }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "scale", "args": [{ "@id": "var:S" }] },
+        {
+          "call": "ge",
+          "args": [{ "@id": "var:A" }, { "call": "mul", "args": [2, { "@id": "var:S" }] }]
+        },
+        {
+          "call": "is",
+          "args": [{ "@id": "var:A1" }, { "call": "floordiv", "args": [{ "@id": "var:A" }, 2] }]
+        },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:B1" },
+            {
+              "call": "neg",
+              "args": [
+                { "call": "floordiv", "args": [{ "call": "neg", "args": [{ "@id": "var:B" }] }, 2] }
+              ]
+            }
+          ]
+        },
+        {
+          "call": "is",
+          "args": [{ "@id": "var:K1" }, { "call": "add", "args": [{ "@id": "var:K" }, 1] }]
+        },
+        {
+          "call": "halve_below_two",
+          "args": [
+            { "call": "iv", "args": [{ "@id": "var:A1" }, { "@id": "var:B1" }] },
+            { "@id": "var:K1" },
+            { "@id": "var:Y" },
+            { "@id": "var:M" }
+          ]
+        }
+      ],
+      "then": {
+        "call": "halve_below_two",
+        "args": [
+          { "call": "iv", "args": [{ "@id": "var:A" }, { "@id": "var:B" }] },
+          { "@id": "var:K" },
+          { "@id": "var:Y" },
+          { "@id": "var:M" }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        {
+          "call": "halve_below_two",
+          "args": [{ "@id": "var:X" }, 0, { "@id": "var:Y" }, { "@id": "var:K" }]
+        },
+        { "call": "constant", "args": ["ln2", { "@id": "var:L2" }] },
+        { "call": "i_int", "args": [1, { "@id": "var:One" }] },
+        { "call": "i_sub", "args": [{ "@id": "var:Y" }, { "@id": "var:One" }, { "@id": "var:N" }] },
+        { "call": "i_add", "args": [{ "@id": "var:Y" }, { "@id": "var:One" }, { "@id": "var:D" }] },
+        { "call": "i_div", "args": [{ "@id": "var:N" }, { "@id": "var:D" }, { "@id": "var:Q" }] },
+        { "call": "i_atanh", "args": [{ "@id": "var:Q" }, { "@id": "var:A" }] },
+        { "call": "i_scale", "args": [{ "@id": "var:A" }, 2, { "@id": "var:A2" }] },
+        {
+          "call": "i_scale",
+          "args": [{ "@id": "var:L2" }, { "@id": "var:K" }, { "@id": "var:KL" }]
+        },
+        { "call": "i_add", "args": [{ "@id": "var:KL" }, { "@id": "var:A2" }, { "@id": "var:R" }] }
+      ],
+      "then": { "call": "i_ln", "args": [{ "@id": "var:X" }, { "@id": "var:R" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "cos and sin: subtract the multiple of 2 pi that brings the argument into [-pi, pi], then 46 Taylor terms, each y^n / n! added to the cosine or the sine with its sign; for |y| <= 3.2 the rest is below 3.2^46 / 46!, under one unit of the scale.",
+      "and": [
+        { "call": "constant", "args": ["pi", { "@id": "var:P" }] },
+        {
+          "call": "i_scale",
+          "args": [
+            { "@id": "var:P" },
+            2,
+            { "call": "iv", "args": [{ "@id": "var:PL" }, { "@id": "var:PH" }] }
+          ]
+        },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:K" },
+            {
+              "call": "floordiv",
+              "args": [
+                {
+                  "call": "add",
+                  "args": [{ "call": "mul", "args": [2, { "@id": "var:A" }] }, { "@id": "var:PH" }]
+                },
+                { "call": "mul", "args": [2, { "@id": "var:PH" }] }
+              ]
+            }
+          ]
+        },
+        {
+          "call": "i_scale",
+          "args": [
+            { "call": "iv", "args": [{ "@id": "var:PL" }, { "@id": "var:PH" }] },
+            { "@id": "var:K" },
+            { "@id": "var:KP" }
+          ]
+        },
+        {
+          "call": "i_sub",
+          "args": [
+            { "call": "iv", "args": [{ "@id": "var:A" }, { "@id": "var:B" }] },
+            { "@id": "var:KP" },
+            { "@id": "var:Y" }
+          ]
+        },
+        { "call": "i_int", "args": [1, { "@id": "var:One" }] },
+        {
+          "call": "cs_terms",
+          "args": [
+            { "@id": "var:One" },
+            { "@id": "var:Y" },
+            0,
+            { "@id": "var:C0" },
+            { "@id": "var:S0" }
+          ]
+        },
+        { "call": "i_widen", "args": [{ "@id": "var:C0" }, 1, { "@id": "var:C" }] },
+        { "call": "i_widen", "args": [{ "@id": "var:S0" }, 1, { "@id": "var:Sn" }] }
+      ],
+      "then": {
+        "call": "i_cos_sin",
+        "args": [
+          { "call": "iv", "args": [{ "@id": "var:A" }, { "@id": "var:B" }] },
+          { "@id": "var:C" },
+          { "@id": "var:Sn" }
+        ]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "cs_terms",
+        "args": [
+          { "@id": "var:_0" },
+          { "@id": "var:_1" },
+          46,
+          { "call": "iv", "args": [0, 0] },
+          { "call": "iv", "args": [0, 0] }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "lt", "args": [{ "@id": "var:N" }, 46] },
+        {
+          "call": "is",
+          "args": [{ "@id": "var:N1" }, { "call": "add", "args": [{ "@id": "var:N" }, 1] }]
+        },
+        { "call": "i_mul", "args": [{ "@id": "var:T" }, { "@id": "var:Y" }, { "@id": "var:T0" }] },
+        {
+          "call": "i_div_int",
+          "args": [{ "@id": "var:T0" }, { "@id": "var:N1" }, { "@id": "var:T1" }]
+        },
+        {
+          "call": "cs_terms",
+          "args": [
+            { "@id": "var:T1" },
+            { "@id": "var:Y" },
+            { "@id": "var:N1" },
+            { "@id": "var:C0" },
+            { "@id": "var:S0" }
+          ]
+        },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:G" },
+            { "call": "pow", "args": [-1, { "call": "floordiv", "args": [{ "@id": "var:N" }, 2] }] }
+          ]
+        },
+        { "call": "i_scale", "args": [{ "@id": "var:T" }, { "@id": "var:G" }, { "@id": "var:U" }] },
+        {
+          "call": "cs_add",
+          "args": [
+            { "@id": "var:N" },
+            { "@id": "var:U" },
+            { "@id": "var:C0" },
+            { "@id": "var:S0" },
+            { "@id": "var:C" },
+            { "@id": "var:S" }
+          ]
+        }
+      ],
+      "then": {
+        "call": "cs_terms",
+        "args": [
+          { "@id": "var:T" },
+          { "@id": "var:Y" },
+          { "@id": "var:N" },
+          { "@id": "var:C" },
+          { "@id": "var:S" }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "eq", "args": [{ "call": "mod", "args": [{ "@id": "var:N" }, 2] }, 0] },
+        { "call": "i_add", "args": [{ "@id": "var:U" }, { "@id": "var:C0" }, { "@id": "var:C" }] }
+      ],
+      "then": {
+        "call": "cs_add",
+        "args": [
+          { "@id": "var:N" },
+          { "@id": "var:U" },
+          { "@id": "var:C0" },
+          { "@id": "var:S0" },
+          { "@id": "var:C" },
+          { "@id": "var:S0" }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "eq", "args": [{ "call": "mod", "args": [{ "@id": "var:N" }, 2] }, 1] },
+        { "call": "i_add", "args": [{ "@id": "var:U" }, { "@id": "var:S0" }, { "@id": "var:S" }] }
+      ],
+      "then": {
+        "call": "cs_add",
+        "args": [
+          { "@id": "var:N" },
+          { "@id": "var:U" },
+          { "@id": "var:C0" },
+          { "@id": "var:S0" },
+          { "@id": "var:C0" },
+          { "@id": "var:S" }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "1/sqrt(n) from the integer square root of n S^2.",
+      "and": [
+        { "call": "scale", "args": [{ "@id": "var:S" }] },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:Q" },
+            {
+              "call": "isqrt",
+              "args": [
+                {
+                  "call": "mul",
+                  "args": [
+                    { "@id": "var:N" },
+                    { "call": "mul", "args": [{ "@id": "var:S" }, { "@id": "var:S" }] }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:L" },
+            {
+              "call": "floordiv",
+              "args": [
+                { "call": "mul", "args": [{ "@id": "var:S" }, { "@id": "var:S" }] },
+                { "call": "add", "args": [{ "@id": "var:Q" }, 1] }
+              ]
+            }
+          ]
+        },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:H" },
+            {
+              "call": "neg",
+              "args": [
+                {
+                  "call": "floordiv",
+                  "args": [
+                    {
+                      "call": "neg",
+                      "args": [{ "call": "mul", "args": [{ "@id": "var:S" }, { "@id": "var:S" }] }]
+                    },
+                    { "@id": "var:Q" }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "then": {
+        "call": "i_inv_sqrt",
+        "args": [
+          { "@id": "var:N" },
+          { "call": "iv", "args": [{ "@id": "var:L" }, { "@id": "var:H" }] }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "Complex enclosures c(Re, Im).",
+      "and": [
+        { "call": "i_add", "args": [{ "@id": "var:A" }, { "@id": "var:C" }, { "@id": "var:R" }] },
+        { "call": "i_add", "args": [{ "@id": "var:B" }, { "@id": "var:D" }, { "@id": "var:I" }] }
+      ],
+      "then": {
+        "call": "c_add",
+        "args": [
+          { "call": "c", "args": [{ "@id": "var:A" }, { "@id": "var:B" }] },
+          { "call": "c", "args": [{ "@id": "var:C" }, { "@id": "var:D" }] },
+          { "call": "c", "args": [{ "@id": "var:R" }, { "@id": "var:I" }] }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "i_mul", "args": [{ "@id": "var:A" }, { "@id": "var:C" }, { "@id": "var:AC" }] },
+        { "call": "i_mul", "args": [{ "@id": "var:B" }, { "@id": "var:D" }, { "@id": "var:BD" }] },
+        { "call": "i_mul", "args": [{ "@id": "var:A" }, { "@id": "var:D" }, { "@id": "var:AD" }] },
+        { "call": "i_mul", "args": [{ "@id": "var:B" }, { "@id": "var:C" }, { "@id": "var:BC" }] },
+        { "call": "i_sub", "args": [{ "@id": "var:AC" }, { "@id": "var:BD" }, { "@id": "var:R" }] },
+        { "call": "i_add", "args": [{ "@id": "var:AD" }, { "@id": "var:BC" }, { "@id": "var:I" }] }
+      ],
+      "then": {
+        "call": "c_mul",
+        "args": [
+          { "call": "c", "args": [{ "@id": "var:A" }, { "@id": "var:B" }] },
+          { "call": "c", "args": [{ "@id": "var:C" }, { "@id": "var:D" }] },
+          { "call": "c", "args": [{ "@id": "var:R" }, { "@id": "var:I" }] }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "i_mul", "args": [{ "@id": "var:C" }, { "@id": "var:C" }, { "@id": "var:CC" }] },
+        { "call": "i_mul", "args": [{ "@id": "var:D" }, { "@id": "var:D" }, { "@id": "var:DD" }] },
+        { "call": "i_add", "args": [{ "@id": "var:CC" }, { "@id": "var:DD" }, { "@id": "var:N" }] },
+        { "call": "i_mul", "args": [{ "@id": "var:A" }, { "@id": "var:C" }, { "@id": "var:AC" }] },
+        { "call": "i_mul", "args": [{ "@id": "var:B" }, { "@id": "var:D" }, { "@id": "var:BD" }] },
+        { "call": "i_mul", "args": [{ "@id": "var:B" }, { "@id": "var:C" }, { "@id": "var:BC" }] },
+        { "call": "i_mul", "args": [{ "@id": "var:A" }, { "@id": "var:D" }, { "@id": "var:AD" }] },
+        { "call": "i_add", "args": [{ "@id": "var:AC" }, { "@id": "var:BD" }, { "@id": "var:X" }] },
+        { "call": "i_sub", "args": [{ "@id": "var:BC" }, { "@id": "var:AD" }, { "@id": "var:Y" }] },
+        { "call": "i_div", "args": [{ "@id": "var:X" }, { "@id": "var:N" }, { "@id": "var:R" }] },
+        { "call": "i_div", "args": [{ "@id": "var:Y" }, { "@id": "var:N" }, { "@id": "var:I" }] }
+      ],
+      "then": {
+        "call": "c_div",
+        "args": [
+          { "call": "c", "args": [{ "@id": "var:A" }, { "@id": "var:B" }] },
+          { "call": "c", "args": [{ "@id": "var:C" }, { "@id": "var:D" }] },
+          { "call": "c", "args": [{ "@id": "var:R" }, { "@id": "var:I" }] }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "n^-s on the critical line, s = 1/2 + it: n^(-1/2) (cos(t ln n) - i sin(t ln n)).",
+      "and": ["true"],
+      "then": { "call": "ln_int", "args": [1, { "call": "iv", "args": [0, 0] }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "gt", "args": [{ "@id": "var:N" }, 1] },
+        { "call": "i_int", "args": [{ "@id": "var:N" }, { "@id": "var:X" }] },
+        { "call": "i_ln", "args": [{ "@id": "var:X" }, { "@id": "var:L" }] }
+      ],
+      "then": { "call": "ln_int", "args": [{ "@id": "var:N" }, { "@id": "var:L" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "ln_int", "args": [{ "@id": "var:N" }, { "@id": "var:L" }] },
+        { "call": "i_mul", "args": [{ "@id": "var:T" }, { "@id": "var:L" }, { "@id": "var:X" }] },
+        {
+          "call": "i_cos_sin",
+          "args": [{ "@id": "var:X" }, { "@id": "var:C" }, { "@id": "var:Sn" }]
+        },
+        { "call": "i_inv_sqrt", "args": [{ "@id": "var:N" }, { "@id": "var:M" }] },
+        { "call": "i_mul", "args": [{ "@id": "var:M" }, { "@id": "var:C" }, { "@id": "var:R" }] },
+        { "call": "i_mul", "args": [{ "@id": "var:M" }, { "@id": "var:Sn" }, { "@id": "var:I0" }] },
+        { "call": "i_neg", "args": [{ "@id": "var:I0" }, { "@id": "var:I" }] }
+      ],
+      "then": {
+        "call": "n_pow_neg_s",
+        "args": [
+          { "@id": "var:N" },
+          { "@id": "var:T" },
+          { "call": "c", "args": [{ "@id": "var:R" }, { "@id": "var:I" }] }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "Euler-Maclaurin with N = 10 and m = 4 (Edwards, section 6.4): zeta(s) = sum of n^-s for n < 10 + 10^(1-s)/(s-1) + 10^-s/2 + sum of Tk for k = 1..4 + E, Tk = B(2k)/(2k)! 10^(1-s-2k) s(s+1)...(s+2k-2), |E| <= |s+9| |T5| / (sigma + 9).",
+      "and": ["true"],
+      "then": {
+        "call": "em_sum",
+        "args": [
+          10,
+          { "@id": "var:T" },
+          {
+            "call": "c",
+            "args": [{ "call": "iv", "args": [0, 0] }, { "call": "iv", "args": [0, 0] }]
+          }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "lt", "args": [{ "@id": "var:N" }, 10] },
+        {
+          "call": "n_pow_neg_s",
+          "args": [{ "@id": "var:N" }, { "@id": "var:T" }, { "@id": "var:X" }]
+        },
+        {
+          "call": "is",
+          "args": [{ "@id": "var:N1" }, { "call": "add", "args": [{ "@id": "var:N" }, 1] }]
+        },
+        { "call": "em_sum", "args": [{ "@id": "var:N1" }, { "@id": "var:T" }, { "@id": "var:Y" }] },
+        { "call": "c_add", "args": [{ "@id": "var:X" }, { "@id": "var:Y" }, { "@id": "var:Z" }] }
+      ],
+      "then": {
+        "call": "em_sum",
+        "args": [{ "@id": "var:N" }, { "@id": "var:T" }, { "@id": "var:Z" }]
+      }
+    },
+    { "@type": "Fact", "then": { "call": "even_bernoulli", "args": [1, 1, 6] } },
+    { "@type": "Fact", "then": { "call": "even_bernoulli", "args": [2, -1, 30] } },
+    { "@type": "Fact", "then": { "call": "even_bernoulli", "args": [3, 1, 42] } },
+    { "@type": "Fact", "then": { "call": "even_bernoulli", "args": [4, -1, 30] } },
+    { "@type": "Fact", "then": { "call": "even_bernoulli", "args": [5, 5, 66] } },
+    { "@type": "BackwardRule", "and": ["true"], "then": { "call": "factorial", "args": [0, 1] } },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "gt", "args": [{ "@id": "var:N" }, 0] },
+        {
+          "call": "is",
+          "args": [{ "@id": "var:M" }, { "call": "sub", "args": [{ "@id": "var:N" }, 1] }]
+        },
+        { "call": "factorial", "args": [{ "@id": "var:M" }, { "@id": "var:G" }] },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:F" },
+            { "call": "mul", "args": [{ "@id": "var:N" }, { "@id": "var:G" }] }
+          ]
+        }
+      ],
+      "then": { "call": "factorial", "args": [{ "@id": "var:N" }, { "@id": "var:F" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "The tail terms, with Pk = s(s+1)...(s+2k-2) built from P(k-1).",
+      "and": ["true"],
+      "then": {
+        "call": "em_tail",
+        "args": [
+          5,
+          { "@id": "var:S" },
+          { "@id": "var:W" },
+          { "@id": "var:Pk" },
+          {
+            "call": "c",
+            "args": [{ "call": "iv", "args": [0, 0] }, { "call": "iv", "args": [0, 0] }]
+          }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "lt", "args": [{ "@id": "var:K" }, 5] },
+        {
+          "call": "even_bernoulli",
+          "args": [{ "@id": "var:K" }, { "@id": "var:B" }, { "@id": "var:D" }]
+        },
+        {
+          "call": "is",
+          "args": [{ "@id": "var:K2" }, { "call": "mul", "args": [2, { "@id": "var:K" }] }]
+        },
+        { "call": "factorial", "args": [{ "@id": "var:K2" }, { "@id": "var:F" }] },
+        {
+          "call": "i_rat",
+          "args": [
+            { "@id": "var:B" },
+            {
+              "call": "mul",
+              "args": [
+                { "call": "mul", "args": [{ "@id": "var:D" }, { "@id": "var:F" }] },
+                { "call": "pow", "args": [10, { "call": "sub", "args": [{ "@id": "var:K2" }, 1] }] }
+              ]
+            },
+            { "@id": "var:Coef" }
+          ]
+        },
+        {
+          "call": "c_mul",
+          "args": [
+            { "call": "c", "args": [{ "@id": "var:Coef" }, { "call": "iv", "args": [0, 0] }] },
+            { "@id": "var:Pk" },
+            { "@id": "var:U" }
+          ]
+        },
+        { "call": "c_mul", "args": [{ "@id": "var:U" }, { "@id": "var:W" }, { "@id": "var:Tk" }] },
+        {
+          "call": "is",
+          "args": [{ "@id": "var:K3" }, { "call": "sub", "args": [{ "@id": "var:K2" }, 1] }]
+        },
+        { "call": "i_int", "args": [{ "@id": "var:K3" }, { "@id": "var:J1" }] },
+        { "call": "i_int", "args": [{ "@id": "var:K2" }, { "@id": "var:J2" }] },
+        {
+          "call": "c_add",
+          "args": [
+            { "@id": "var:S" },
+            { "call": "c", "args": [{ "@id": "var:J1" }, { "call": "iv", "args": [0, 0] }] },
+            { "@id": "var:S1" }
+          ]
+        },
+        {
+          "call": "c_add",
+          "args": [
+            { "@id": "var:S" },
+            { "call": "c", "args": [{ "@id": "var:J2" }, { "call": "iv", "args": [0, 0] }] },
+            { "@id": "var:S2" }
+          ]
+        },
+        { "call": "c_mul", "args": [{ "@id": "var:Pk" }, { "@id": "var:S1" }, { "@id": "var:Q" }] },
+        { "call": "c_mul", "args": [{ "@id": "var:Q" }, { "@id": "var:S2" }, { "@id": "var:Pk1" }] },
+        {
+          "call": "is",
+          "args": [{ "@id": "var:K1" }, { "call": "add", "args": [{ "@id": "var:K" }, 1] }]
+        },
+        {
+          "call": "em_tail",
+          "args": [
+            { "@id": "var:K1" },
+            { "@id": "var:S" },
+            { "@id": "var:W" },
+            { "@id": "var:Pk1" },
+            { "@id": "var:Rest" }
+          ]
+        },
+        {
+          "call": "c_add",
+          "args": [{ "@id": "var:Tk" }, { "@id": "var:Rest" }, { "@id": "var:Z" }]
+        }
+      ],
+      "then": {
+        "call": "em_tail",
+        "args": [
+          { "@id": "var:K" },
+          { "@id": "var:S" },
+          { "@id": "var:W" },
+          { "@id": "var:Pk" },
+          { "@id": "var:Z" }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "The remainder bound for t = P/Q, exactly: E^2 is (B10/10!)^2 10^-19 prod over j = 0..9 of |s+j|^2 / (19/2)^2, and |s+j|^2 = ((2j+1)^2 Q^2 + 4 P^2) / (4 Q^2).",
+      "and": ["true"],
+      "then": { "call": "norm_product", "args": [10, { "@id": "var:P" }, { "@id": "var:Q" }, 1] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "lt", "args": [{ "@id": "var:J" }, 10] },
+        {
+          "call": "is",
+          "args": [{ "@id": "var:J1" }, { "call": "add", "args": [{ "@id": "var:J" }, 1] }]
+        },
+        {
+          "call": "norm_product",
+          "args": [{ "@id": "var:J1" }, { "@id": "var:P" }, { "@id": "var:Q" }, { "@id": "var:R0" }]
+        },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:R" },
+            {
+              "call": "mul",
+              "args": [
+                { "@id": "var:R0" },
+                {
+                  "call": "add",
+                  "args": [
+                    {
+                      "call": "mul",
+                      "args": [
+                        {
+                          "call": "pow",
+                          "args": [
+                            {
+                              "call": "add",
+                              "args": [{ "call": "mul", "args": [2, { "@id": "var:J" }] }, 1]
+                            },
+                            2
+                          ]
+                        },
+                        { "call": "mul", "args": [{ "@id": "var:Q" }, { "@id": "var:Q" }] }
+                      ]
+                    },
+                    {
+                      "call": "mul",
+                      "args": [
+                        4,
+                        { "call": "mul", "args": [{ "@id": "var:P" }, { "@id": "var:P" }] }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "then": {
+        "call": "norm_product",
+        "args": [{ "@id": "var:J" }, { "@id": "var:P" }, { "@id": "var:Q" }, { "@id": "var:R" }]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "scale", "args": [{ "@id": "var:S" }] },
+        {
+          "call": "norm_product",
+          "args": [0, { "@id": "var:P" }, { "@id": "var:Q" }, { "@id": "var:R" }]
+        },
+        { "call": "factorial", "args": [10, { "@id": "var:F" }] },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:Num" },
+            { "call": "mul", "args": [{ "call": "mul", "args": [25, { "@id": "var:R" }] }, 4] }
+          ]
+        },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:Den" },
+            {
+              "call": "mul",
+              "args": [
+                {
+                  "call": "mul",
+                  "args": [
+                    {
+                      "call": "mul",
+                      "args": [
+                        {
+                          "call": "mul",
+                          "args": [
+                            4356,
+                            { "call": "mul", "args": [{ "@id": "var:F" }, { "@id": "var:F" }] }
+                          ]
+                        },
+                        { "call": "pow", "args": [10, 19] }
+                      ]
+                    },
+                    {
+                      "call": "pow",
+                      "args": [
+                        {
+                          "call": "mul",
+                          "args": [
+                            4,
+                            { "call": "mul", "args": [{ "@id": "var:Q" }, { "@id": "var:Q" }] }
+                          ]
+                        },
+                        10
+                      ]
+                    }
+                  ]
+                },
+                361
+              ]
+            }
+          ]
+        },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:U" },
+            {
+              "call": "add",
+              "args": [
+                {
+                  "call": "floordiv",
+                  "args": [
+                    {
+                      "call": "mul",
+                      "args": [
+                        { "@id": "var:Num" },
+                        { "call": "mul", "args": [{ "@id": "var:S" }, { "@id": "var:S" }] }
+                      ]
+                    },
+                    { "@id": "var:Den" }
+                  ]
+                },
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:E" },
+            { "call": "add", "args": [{ "call": "isqrt", "args": [{ "@id": "var:U" }] }, 1] }
+          ]
+        }
+      ],
+      "then": {
+        "call": "em_error",
+        "args": [{ "@id": "var:P" }, { "@id": "var:Q" }, { "@id": "var:E" }]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "i_rat", "args": [{ "@id": "var:P" }, { "@id": "var:Q" }, { "@id": "var:T" }] },
+        { "call": "i_rat", "args": [1, 2, { "@id": "var:Half" }] },
+        {
+          "call": "unify",
+          "args": [
+            { "@id": "var:S0" },
+            { "call": "c", "args": [{ "@id": "var:Half" }, { "@id": "var:T" }] }
+          ]
+        },
+        { "call": "em_sum", "args": [1, { "@id": "var:T" }, { "@id": "var:Sum" }] },
+        { "call": "n_pow_neg_s", "args": [10, { "@id": "var:T" }, { "@id": "var:W" }] },
+        { "call": "i_int", "args": [10, { "@id": "var:Ten" }] },
+        {
+          "call": "c_mul",
+          "args": [
+            { "call": "c", "args": [{ "@id": "var:Ten" }, { "call": "iv", "args": [0, 0] }] },
+            { "@id": "var:W" },
+            { "@id": "var:W10" }
+          ]
+        },
+        { "call": "i_int", "args": [1, { "@id": "var:One" }] },
+        {
+          "call": "i_sub",
+          "args": [{ "@id": "var:Half" }, { "@id": "var:One" }, { "@id": "var:Re1" }]
+        },
+        {
+          "call": "c_div",
+          "args": [
+            { "@id": "var:W10" },
+            { "call": "c", "args": [{ "@id": "var:Re1" }, { "@id": "var:T" }] },
+            { "@id": "var:Term2" }
+          ]
+        },
+        {
+          "call": "unify",
+          "args": [
+            { "@id": "var:W" },
+            { "call": "c", "args": [{ "@id": "var:WR" }, { "@id": "var:WI" }] }
+          ]
+        },
+        { "call": "i_div_int", "args": [{ "@id": "var:WR" }, 2, { "@id": "var:HR" }] },
+        { "call": "i_div_int", "args": [{ "@id": "var:WI" }, 2, { "@id": "var:HI" }] },
+        {
+          "call": "em_tail",
+          "args": [
+            1,
+            { "@id": "var:S0" },
+            { "@id": "var:W" },
+            { "@id": "var:S0" },
+            { "@id": "var:Tail" }
+          ]
+        },
+        {
+          "call": "c_add",
+          "args": [{ "@id": "var:Sum" }, { "@id": "var:Term2" }, { "@id": "var:Z1" }]
+        },
+        {
+          "call": "c_add",
+          "args": [
+            { "@id": "var:Z1" },
+            { "call": "c", "args": [{ "@id": "var:HR" }, { "@id": "var:HI" }] },
+            { "@id": "var:Z2" }
+          ]
+        },
+        {
+          "call": "c_add",
+          "args": [
+            { "@id": "var:Z2" },
+            { "@id": "var:Tail" },
+            { "call": "c", "args": [{ "@id": "var:R0" }, { "@id": "var:I0" }] }
+          ]
+        },
+        { "call": "em_error", "args": [{ "@id": "var:P" }, { "@id": "var:Q" }, { "@id": "var:E" }] },
+        { "call": "i_widen", "args": [{ "@id": "var:R0" }, { "@id": "var:E" }, { "@id": "var:R" }] },
+        { "call": "i_widen", "args": [{ "@id": "var:I0" }, { "@id": "var:E" }, { "@id": "var:I" }] }
+      ],
+      "then": {
+        "call": "zeta_on_line",
+        "args": [
+          { "@id": "var:P" },
+          { "@id": "var:Q" },
+          { "call": "c", "args": [{ "@id": "var:R" }, { "@id": "var:I" }] }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "theta(t) = Im log Gamma(1/4 + it/2) - (t/2) ln pi, by Stirling's series for z = 1/4 + it/2 = (Q + 2Pi)/(4Q): Im log Gamma(z) = -arg(z)/4 + (t/2) ln|z| - t/2 + Im(z^-1)/12 - Im(z^-3)/360 + Im(z^-5)/1260 + R, with arg z = pi/2 - atan(Q/(2P)) and, as |z| >= 7 and |arg z| <= pi/2, |R| <= |B8| sec^8(pi/4) / (8 * 7 * |z|^7) <= 16 / (30 * 56 * 7^7) (DLMF 5.11.ii).",
+      "and": [
+        { "call": "scale", "args": [{ "@id": "var:S" }] },
+        { "call": "i_rat", "args": [{ "@id": "var:P" }, { "@id": "var:Q" }, { "@id": "var:T" }] },
+        { "call": "i_div_int", "args": [{ "@id": "var:T" }, 2, { "@id": "var:T2" }] },
+        { "call": "constant", "args": ["pi", { "@id": "var:Pi" }] },
+        { "call": "i_div_int", "args": [{ "@id": "var:Pi" }, 2, { "@id": "var:HalfPi" }] },
+        {
+          "call": "i_rat",
+          "args": [
+            { "@id": "var:Q" },
+            { "call": "mul", "args": [2, { "@id": "var:P" }] },
+            { "@id": "var:X" }
+          ]
+        },
+        { "call": "i_atan", "args": [{ "@id": "var:X" }, { "@id": "var:At" }] },
+        {
+          "call": "i_sub",
+          "args": [{ "@id": "var:HalfPi" }, { "@id": "var:At" }, { "@id": "var:Arg" }]
+        },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:D" },
+            {
+              "call": "add",
+              "args": [
+                { "call": "mul", "args": [{ "@id": "var:Q" }, { "@id": "var:Q" }] },
+                {
+                  "call": "mul",
+                  "args": [4, { "call": "mul", "args": [{ "@id": "var:P" }, { "@id": "var:P" }] }]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "call": "i_rat",
+          "args": [
+            { "@id": "var:D" },
+            {
+              "call": "mul",
+              "args": [16, { "call": "mul", "args": [{ "@id": "var:Q" }, { "@id": "var:Q" }] }]
+            },
+            { "@id": "var:Abs2" }
+          ]
+        },
+        { "call": "i_ln", "args": [{ "@id": "var:Abs2" }, { "@id": "var:LnAbs2" }] },
+        { "call": "i_div_int", "args": [{ "@id": "var:LnAbs2" }, 2, { "@id": "var:LnAbs" }] },
+        { "call": "i_div_int", "args": [{ "@id": "var:Arg" }, 4, { "@id": "var:A1" }] },
+        {
+          "call": "i_mul",
+          "args": [{ "@id": "var:T2" }, { "@id": "var:LnAbs" }, { "@id": "var:A2" }]
+        },
+        { "call": "i_sub", "args": [{ "@id": "var:A2" }, { "@id": "var:A1" }, { "@id": "var:A3" }] },
+        {
+          "call": "i_sub",
+          "args": [{ "@id": "var:A3" }, { "@id": "var:T2" }, { "@id": "var:Main" }]
+        },
+        {
+          "call": "i_rat",
+          "args": [
+            {
+              "call": "mul",
+              "args": [4, { "call": "mul", "args": [{ "@id": "var:Q" }, { "@id": "var:Q" }] }]
+            },
+            { "@id": "var:D" },
+            { "@id": "var:ZR" }
+          ]
+        },
+        {
+          "call": "i_rat",
+          "args": [
+            {
+              "call": "mul",
+              "args": [-8, { "call": "mul", "args": [{ "@id": "var:P" }, { "@id": "var:Q" }] }]
+            },
+            { "@id": "var:D" },
+            { "@id": "var:ZI" }
+          ]
+        },
+        {
+          "call": "unify",
+          "args": [
+            { "@id": "var:Zi" },
+            { "call": "c", "args": [{ "@id": "var:ZR" }, { "@id": "var:ZI" }] }
+          ]
+        },
+        {
+          "call": "c_mul",
+          "args": [{ "@id": "var:Zi" }, { "@id": "var:Zi" }, { "@id": "var:Zi2" }]
+        },
+        {
+          "call": "c_mul",
+          "args": [{ "@id": "var:Zi" }, { "@id": "var:Zi2" }, { "@id": "var:Zi3" }]
+        },
+        {
+          "call": "c_mul",
+          "args": [{ "@id": "var:Zi3" }, { "@id": "var:Zi2" }, { "@id": "var:Zi5" }]
+        },
+        {
+          "call": "unify",
+          "args": [
+            { "@id": "var:Zi" },
+            { "call": "c", "args": [{ "@id": "var:_0" }, { "@id": "var:I1" }] }
+          ]
+        },
+        {
+          "call": "unify",
+          "args": [
+            { "@id": "var:Zi3" },
+            { "call": "c", "args": [{ "@id": "var:_1" }, { "@id": "var:I3" }] }
+          ]
+        },
+        {
+          "call": "unify",
+          "args": [
+            { "@id": "var:Zi5" },
+            { "call": "c", "args": [{ "@id": "var:_2" }, { "@id": "var:I5" }] }
+          ]
+        },
+        { "call": "i_div_int", "args": [{ "@id": "var:I1" }, 12, { "@id": "var:C1" }] },
+        { "call": "i_div_int", "args": [{ "@id": "var:I3" }, 360, { "@id": "var:C3" }] },
+        { "call": "i_div_int", "args": [{ "@id": "var:I5" }, 1260, { "@id": "var:C5" }] },
+        {
+          "call": "i_add",
+          "args": [{ "@id": "var:Main" }, { "@id": "var:C1" }, { "@id": "var:M1" }]
+        },
+        { "call": "i_sub", "args": [{ "@id": "var:M1" }, { "@id": "var:C3" }, { "@id": "var:M2" }] },
+        {
+          "call": "i_add",
+          "args": [{ "@id": "var:M2" }, { "@id": "var:C5" }, { "@id": "var:LogGamma" }]
+        },
+        { "call": "constant", "args": ["lnpi", { "@id": "var:LnPi" }] },
+        {
+          "call": "i_mul",
+          "args": [{ "@id": "var:T2" }, { "@id": "var:LnPi" }, { "@id": "var:U" }]
+        },
+        {
+          "call": "i_sub",
+          "args": [{ "@id": "var:LogGamma" }, { "@id": "var:U" }, { "@id": "var:Th0" }]
+        },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:E" },
+            {
+              "call": "add",
+              "args": [
+                {
+                  "call": "floordiv",
+                  "args": [
+                    { "call": "mul", "args": [16, { "@id": "var:S" }] },
+                    {
+                      "call": "mul",
+                      "args": [
+                        { "call": "mul", "args": [30, 56] },
+                        { "call": "pow", "args": [7, 7] }
+                      ]
+                    }
+                  ]
+                },
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "call": "i_widen",
+          "args": [{ "@id": "var:Th0" }, { "@id": "var:E" }, { "@id": "var:Th" }]
+        }
+      ],
+      "then": {
+        "call": "theta",
+        "args": [{ "@id": "var:P" }, { "@id": "var:Q" }, { "@id": "var:Th" }]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "Hardy's Z(t) = cos(theta) Re zeta(1/2 + it) - sin(theta) Im zeta(1/2 + it).",
+      "and": [
+        { "call": "theta", "args": [{ "@id": "var:P" }, { "@id": "var:Q" }, { "@id": "var:Th" }] },
+        {
+          "call": "i_cos_sin",
+          "args": [{ "@id": "var:Th" }, { "@id": "var:C" }, { "@id": "var:Sn" }]
+        },
+        {
+          "call": "zeta_on_line",
+          "args": [
+            { "@id": "var:P" },
+            { "@id": "var:Q" },
+            { "call": "c", "args": [{ "@id": "var:R" }, { "@id": "var:I" }] }
+          ]
+        },
+        { "call": "i_mul", "args": [{ "@id": "var:C" }, { "@id": "var:R" }, { "@id": "var:A" }] },
+        { "call": "i_mul", "args": [{ "@id": "var:Sn" }, { "@id": "var:I" }, { "@id": "var:B" }] },
+        { "call": "i_sub", "args": [{ "@id": "var:A" }, { "@id": "var:B" }, { "@id": "var:Z" }] }
+      ],
+      "then": {
+        "call": "hardy_z",
+        "args": [{ "@id": "var:P" }, { "@id": "var:Q" }, { "@id": "var:Z" }]
+      }
+    },
+    {
+      "@type": "Fact",
+      "comment": "The heights, as exact fractions P/Q, and the pairs that bracket a zero.",
+      "then": { "call": "height", "args": ["h14", 14, 1] }
+    },
+    { "@type": "Fact", "then": { "call": "height", "args": ["h14_25", 57, 4] } },
+    { "@type": "Fact", "then": { "call": "height", "args": ["h20_9", 209, 10] } },
+    { "@type": "Fact", "then": { "call": "height", "args": ["h21_1", 211, 10] } },
+    { "@type": "Fact", "then": { "call": "height", "args": ["h24_9", 249, 10] } },
+    { "@type": "Fact", "then": { "call": "height", "args": ["h25_1", 251, 10] } },
+    { "@type": "Fact", "then": { "call": "bracket", "args": ["first", "h14", "h14_25"] } },
+    { "@type": "Fact", "then": { "call": "bracket", "args": ["second", "h20_9", "h21_1"] } },
+    { "@type": "Fact", "then": { "call": "bracket", "args": ["third", "h24_9", "h25_1"] } },
+    {
+      "@type": "Rule",
+      "comment": "Z at each height, computed once, and its sign where the whole enclosure lies on one side of zero.",
+      "and": [
+        {
+          "call": "height",
+          "args": [{ "@id": "var:Name" }, { "@id": "var:P" }, { "@id": "var:Q" }]
+        },
+        { "call": "hardy_z", "args": [{ "@id": "var:P" }, { "@id": "var:Q" }, { "@id": "var:Z" }] }
+      ],
+      "then": { "call": "z_value", "args": [{ "@id": "var:Name" }, { "@id": "var:Z" }] }
+    },
+    {
+      "@type": "Rule",
+      "and": [
+        {
+          "call": "z_value",
+          "args": [
+            { "@id": "var:Name" },
+            { "call": "iv", "args": [{ "@id": "var:L" }, { "@id": "var:H" }] }
+          ]
+        },
+        { "call": "gt", "args": [{ "@id": "var:L" }, 0] }
+      ],
+      "then": { "call": "z_sign", "args": [{ "@id": "var:Name" }, "positive"] }
+    },
+    {
+      "@type": "Rule",
+      "and": [
+        {
+          "call": "z_value",
+          "args": [
+            { "@id": "var:Name" },
+            { "call": "iv", "args": [{ "@id": "var:L" }, { "@id": "var:H" }] }
+          ]
+        },
+        { "call": "lt", "args": [{ "@id": "var:H" }, 0] }
+      ],
+      "then": { "call": "z_sign", "args": [{ "@id": "var:Name" }, "negative"] }
+    },
+    {
+      "@type": "Rule",
+      "comment": "A sign change between two heights is a zero on the critical line.",
+      "and": [
+        {
+          "call": "bracket",
+          "args": [{ "@id": "var:Zero" }, { "@id": "var:A" }, { "@id": "var:B" }]
+        },
+        { "call": "z_sign", "args": [{ "@id": "var:A" }, { "@id": "var:SA" }] },
+        { "call": "z_sign", "args": [{ "@id": "var:B" }, { "@id": "var:SB" }] },
+        { "call": "not_identical", "args": [{ "@id": "var:SA" }, { "@id": "var:SB" }] },
+        { "call": "height", "args": [{ "@id": "var:A" }, { "@id": "var:P1" }, { "@id": "var:Q1" }] },
+        { "call": "height", "args": [{ "@id": "var:B" }, { "@id": "var:P2" }, { "@id": "var:Q2" }] }
+      ],
+      "then": {
+        "call": "zero_on_critical_line",
+        "args": [
+          { "@id": "var:Zero" },
+          {
+            "call": "between",
+            "args": [
+              { "call": "frac", "args": [{ "@id": "var:P1" }, { "@id": "var:Q1" }] },
+              { "call": "frac", "args": [{ "@id": "var:P2" }, { "@id": "var:Q2" }] }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "@type": "Rule",
+      "comment": "The enclosures as approximate decimals, for reading only.",
+      "and": [
+        {
+          "call": "z_value",
+          "args": [
+            { "@id": "var:Name" },
+            { "call": "iv", "args": [{ "@id": "var:L" }, { "@id": "var:H" }] }
+          ]
+        },
+        { "call": "scale", "args": [{ "@id": "var:S" }] },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:Lo" },
+            { "call": "div", "args": [{ "@id": "var:L" }, { "@id": "var:S" }] }
+          ]
+        },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:Hi" },
+            { "call": "div", "args": [{ "@id": "var:H" }, { "@id": "var:S" }] }
+          ]
+        }
+      ],
+      "then": {
+        "call": "z_enclosure",
+        "args": [{ "@id": "var:Name" }, { "@id": "var:Lo" }, { "@id": "var:Hi" }]
+      }
+    },
+    {
+      "@type": "Query",
+      "and": [{ "call": "z_sign", "args": [{ "@id": "var:Name" }, { "@id": "var:Sign" }] }],
+      "then": { "call": "z_sign", "args": [{ "@id": "var:Name" }, { "@id": "var:Sign" }] }
+    },
+    {
+      "@type": "Query",
+      "and": [
+        {
+          "call": "zero_on_critical_line",
+          "args": [{ "@id": "var:Zero" }, { "@id": "var:Between" }]
+        }
+      ],
+      "then": {
+        "call": "zero_on_critical_line",
+        "args": [{ "@id": "var:Zero" }, { "@id": "var:Between" }]
+      }
+    },
+    {
+      "@type": "Query",
+      "and": [
+        {
+          "call": "z_enclosure",
+          "args": [{ "@id": "var:Name" }, { "@id": "var:Lo" }, { "@id": "var:Hi" }]
+        }
+      ],
+      "then": {
+        "call": "z_enclosure",
+        "args": [{ "@id": "var:Name" }, { "@id": "var:Lo" }, { "@id": "var:Hi" }]
+      }
+    }
+  ]
+}

@@ -250,9 +250,11 @@ function load(inputs, io, { base = null, messageInputs = null, srlContext = null
     const source = inputs.filter((_, k) => kinds[k] === 'rdf').map(([, name]) => name).join(', ');
     return compilePl(inputs.filter((_, k) => kinds[k] === 'pl'), io, { data: data.quads, source });
   }
-  if (kinds.includes('jrl') && !profiles.length) {
-    if (kinds.some((kind) => kind !== 'jrl' && kind !== 'rdf') || odrl) {
-      throw new EyemindError('a JSON-LD Rules run takes .jrl files and RDF data, without RDF logic profiles or other program formats');
+  // With an RDF profile a JSON-LD program is an output contract, and --odrl
+  // reads RDF snapshots only.
+  if (kinds.includes('jrl') && !profiles.length && !odrl) {
+    if (kinds.some((kind) => kind !== 'jrl' && kind !== 'rdf')) {
+      throw new EyemindError('a JSON-LD program runs with other JSON-LD programs and RDF data, not with other program formats');
     }
     const data = graphs();
     const ordered = orderedJrlDataset(data.quads);

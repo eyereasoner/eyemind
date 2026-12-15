@@ -1,0 +1,237 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Program",
+  "comment": [
+    "Peasant multiplication and exponentiation, as in ancient Egyptian arithmetic: halve one operand, double (or square) the other, and add (or multiply) in the rows where the halved operand was odd. Multiplication needs only halving, doubling and addition, exponentiation only halving, squaring and multiplication, and the integers stay exact however large they grow.",
+    "The queries multiply and raise to powers numbers from 0 up to 34 digits; for instance 238 * 13 = 3094 and 238^13 = 7861409907565911395902147452928, and 8367238^2713 comes out with every one of its digits. This shows eyemind's exact integer arithmetic, used through is(...) in backward rules."
+  ],
+  "statements": [
+    {
+      "@type": "Fact",
+      "comment": "prod([X, Y], Z) means X * Y = Z. Halve X and double Y; when X is odd, the row's Y is added to the product of the halved row.",
+      "then": { "call": "prod", "args": [{ "list": [0, { "@id": "var:_0" }] }, 0] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "ne", "args": [{ "@id": "var:X" }, 0] },
+        { "call": "eq", "args": [0, { "call": "mod", "args": [{ "@id": "var:X" }, 2] }] },
+        {
+          "call": "is",
+          "args": [{ "@id": "var:S" }, { "call": "floordiv", "args": [{ "@id": "var:X" }, 2] }]
+        },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:T" },
+            { "call": "add", "args": [{ "@id": "var:Y" }, { "@id": "var:Y" }] }
+          ]
+        },
+        {
+          "call": "prod",
+          "args": [{ "list": [{ "@id": "var:S" }, { "@id": "var:T" }] }, { "@id": "var:Z" }]
+        }
+      ],
+      "then": {
+        "call": "prod",
+        "args": [{ "list": [{ "@id": "var:X" }, { "@id": "var:Y" }] }, { "@id": "var:Z" }]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "ne", "args": [{ "@id": "var:X" }, 0] },
+        { "call": "eq", "args": [1, { "call": "mod", "args": [{ "@id": "var:X" }, 2] }] },
+        {
+          "call": "is",
+          "args": [{ "@id": "var:S" }, { "call": "floordiv", "args": [{ "@id": "var:X" }, 2] }]
+        },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:T" },
+            { "call": "add", "args": [{ "@id": "var:Y" }, { "@id": "var:Y" }] }
+          ]
+        },
+        {
+          "call": "prod",
+          "args": [{ "list": [{ "@id": "var:S" }, { "@id": "var:T" }] }, { "@id": "var:R" }]
+        },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:Z" },
+            { "call": "add", "args": [{ "@id": "var:R" }, { "@id": "var:Y" }] }
+          ]
+        }
+      ],
+      "then": {
+        "call": "prod",
+        "args": [{ "list": [{ "@id": "var:X" }, { "@id": "var:Y" }] }, { "@id": "var:Z" }]
+      }
+    },
+    {
+      "@type": "Fact",
+      "comment": "pow([X, Y], Z) means X^Y = Z. Square X and halve Y; when Y is odd, the result of the halved row is multiplied by X once more.",
+      "then": { "call": "pow", "args": [{ "list": [{ "@id": "var:_0" }, 0] }, 1] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "ne", "args": [{ "@id": "var:Y" }, 0] },
+        { "call": "eq", "args": [0, { "call": "mod", "args": [{ "@id": "var:Y" }, 2] }] },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:S" },
+            { "call": "mul", "args": [{ "@id": "var:X" }, { "@id": "var:X" }] }
+          ]
+        },
+        {
+          "call": "is",
+          "args": [{ "@id": "var:T" }, { "call": "floordiv", "args": [{ "@id": "var:Y" }, 2] }]
+        },
+        {
+          "call": "pow",
+          "args": [{ "list": [{ "@id": "var:S" }, { "@id": "var:T" }] }, { "@id": "var:Z" }]
+        }
+      ],
+      "then": {
+        "call": "pow",
+        "args": [{ "list": [{ "@id": "var:X" }, { "@id": "var:Y" }] }, { "@id": "var:Z" }]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "ne", "args": [{ "@id": "var:Y" }, 0] },
+        { "call": "eq", "args": [1, { "call": "mod", "args": [{ "@id": "var:Y" }, 2] }] },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:S" },
+            { "call": "mul", "args": [{ "@id": "var:X" }, { "@id": "var:X" }] }
+          ]
+        },
+        {
+          "call": "is",
+          "args": [{ "@id": "var:T" }, { "call": "floordiv", "args": [{ "@id": "var:Y" }, 2] }]
+        },
+        {
+          "call": "pow",
+          "args": [{ "list": [{ "@id": "var:S" }, { "@id": "var:T" }] }, { "@id": "var:R" }]
+        },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:Z" },
+            { "call": "mul", "args": [{ "@id": "var:R" }, { "@id": "var:X" }] }
+          ]
+        }
+      ],
+      "then": {
+        "call": "pow",
+        "args": [{ "list": [{ "@id": "var:X" }, { "@id": "var:Y" }] }, { "@id": "var:Z" }]
+      }
+    },
+    {
+      "@type": "Query",
+      "and": [{ "call": "prod", "args": [{ "list": [3, 0] }, { "@id": "var:_0" }] }],
+      "then": { "call": "prod", "args": [{ "list": [3, 0] }, { "@id": "var:_0" }] }
+    },
+    {
+      "@type": "Query",
+      "and": [{ "call": "prod", "args": [{ "list": [5, 6] }, { "@id": "var:_0" }] }],
+      "then": { "call": "prod", "args": [{ "list": [5, 6] }, { "@id": "var:_0" }] }
+    },
+    {
+      "@type": "Query",
+      "and": [{ "call": "prod", "args": [{ "list": [238, 13] }, { "@id": "var:_0" }] }],
+      "then": { "call": "prod", "args": [{ "list": [238, 13] }, { "@id": "var:_0" }] }
+    },
+    {
+      "@type": "Query",
+      "and": [{ "call": "prod", "args": [{ "list": [8367238, 27133] }, { "@id": "var:_0" }] }],
+      "then": { "call": "prod", "args": [{ "list": [8367238, 27133] }, { "@id": "var:_0" }] }
+    },
+    {
+      "@type": "Query",
+      "comment": "Integers beyond 2^53 are written as xsd:integer values, which keep every digit where a JSON number would be rounded.",
+      "and": [
+        {
+          "call": "prod",
+          "args": [
+            {
+              "list": [
+                { "@value": "62713345408367238", "@type": "xsd:integer" },
+                { "@value": "40836723862713345", "@type": "xsd:integer" }
+              ]
+            },
+            { "@id": "var:_0" }
+          ]
+        }
+      ],
+      "then": {
+        "call": "prod",
+        "args": [
+          {
+            "list": [
+              { "@value": "62713345408367238", "@type": "xsd:integer" },
+              { "@value": "40836723862713345", "@type": "xsd:integer" }
+            ]
+          },
+          { "@id": "var:_0" }
+        ]
+      }
+    },
+    {
+      "@type": "Query",
+      "and": [
+        {
+          "call": "prod",
+          "args": [
+            {
+              "list": [
+                { "@value": "4083672386271334562713345408367238", "@type": "xsd:integer" },
+                { "@value": "4083672386271334562713345408367238", "@type": "xsd:integer" }
+              ]
+            },
+            { "@id": "var:_0" }
+          ]
+        }
+      ],
+      "then": {
+        "call": "prod",
+        "args": [
+          {
+            "list": [
+              { "@value": "4083672386271334562713345408367238", "@type": "xsd:integer" },
+              { "@value": "4083672386271334562713345408367238", "@type": "xsd:integer" }
+            ]
+          },
+          { "@id": "var:_0" }
+        ]
+      }
+    },
+    {
+      "@type": "Query",
+      "and": [{ "call": "pow", "args": [{ "list": [3, 0] }, { "@id": "var:_0" }] }],
+      "then": { "call": "pow", "args": [{ "list": [3, 0] }, { "@id": "var:_0" }] }
+    },
+    {
+      "@type": "Query",
+      "and": [{ "call": "pow", "args": [{ "list": [5, 6] }, { "@id": "var:_0" }] }],
+      "then": { "call": "pow", "args": [{ "list": [5, 6] }, { "@id": "var:_0" }] }
+    },
+    {
+      "@type": "Query",
+      "and": [{ "call": "pow", "args": [{ "list": [238, 13] }, { "@id": "var:_0" }] }],
+      "then": { "call": "pow", "args": [{ "list": [238, 13] }, { "@id": "var:_0" }] }
+    },
+    {
+      "@type": "Query",
+      "and": [{ "call": "pow", "args": [{ "list": [8367238, 2713] }, { "@id": "var:_0" }] }],
+      "then": { "call": "pow", "args": [{ "list": [8367238, 2713] }, { "@id": "var:_0" }] }
+    }
+  ]
+}

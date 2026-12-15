@@ -2,7 +2,7 @@
 
 *A small energy schedule with an explicit cost and physical limits.*
 
-[program](https://github.com/eyereasoner/eyemind/blob/main/examples/battery-dispatch.js) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/battery-dispatch.js) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/battery-dispatch.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/battery-dispatch.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=battery-dispatch)
+[program](https://github.com/eyereasoner/eyemind/blob/main/examples/battery-dispatch.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/battery-dispatch.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/battery-dispatch.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/battery-dispatch.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=battery-dispatch)
 
 ---
 
@@ -38,56 +38,107 @@ between hours in the same way, at the lowest cost.
 
 ## What we tell eyemind
 
-The limits and the four slots are facts:
+A program is a JSON-LD document with a list of `statements`, each with a
+`@type` that says what kind of statement it is. The limits and the four
+slots are facts:
 
-```js
-fact(capacity_kwh(4), reserve_kwh(1), power_limit_kw(2), grid_limit_kw(3))
-fact(initial_charge_kwh(2), final_charge_kwh(2))
-// Battery power choices in kW: negative discharges, positive charges.
-fact(actions([-2, -1, 0, 1, 2]))
-// slot(Index, LoadKw, SolarKw, TariffCentsPerKwh, Hours)
-fact(slot(1, 2, 0, 2, 1), slot(2, 4, 1, 8, 1))
-fact(slot(3, 1, 3, 2, 1), slot(4, 3, 0, 7, 1))
-fact(terminal_slot(5))
+```json
+{ "@type": "Fact", "then": { "call": "capacity_kwh", "args": [4] } },
+{ "@type": "Fact", "then": { "call": "reserve_kwh", "args": [1] } },
+{ "@type": "Fact", "then": { "call": "power_limit_kw", "args": [2] } },
+{ "@type": "Fact", "then": { "call": "grid_limit_kw", "args": [3] } },
+{ "@type": "Fact", "then": { "call": "initial_charge_kwh", "args": [2] } },
+{ "@type": "Fact", "then": { "call": "final_charge_kwh", "args": [2] } },
+{
+  "@type": "Fact",
+  "comment": "Battery power choices in kW: negative discharges, positive charges.",
+  "then": { "call": "actions", "args": [{ "list": [-2, -1, 0, 1, 2] }] }
+},
+{
+  "@type": "Fact",
+  "comment": "slot(Index, LoadKw, SolarKw, TariffCentsPerKwh, Hours)",
+  "then": { "call": "slot", "args": [1, 2, 0, 2, 1] }
+},
+{ "@type": "Fact", "then": { "call": "slot", "args": [2, 4, 1, 8, 1] } },
+{ "@type": "Fact", "then": { "call": "slot", "args": [3, 1, 3, 2, 1] } },
+{ "@type": "Fact", "then": { "call": "slot", "args": [4, 3, 0, 7, 1] } },
+{ "@type": "Fact", "then": { "call": "terminal_slot", "args": [5] } },
 ```
 
-So slot 2 needs 4 kW, gets 1 kW of sun and costs 8 cents per kWh. Then
-three rules do the work (shown in the proof below):
+A `Fact` states its `then` as true: a `call` names a relation and its `args`
+are its arguments, and a `list` is a list of values. So slot 2 needs 4 kW,
+gets 1 kW of sun and costs 8 cents per kWh. Then backward rules do the work
+(their tables are in the proof below):
 
 - **`transition`** describes one hour with a chosen battery power, and only
   succeeds when every limit holds:
   next charge = charge + power × hours; grid import = load − solar + power;
   cost = grid import × hours × price.
 - **`dispatch_from`** builds a schedule from a slot onwards. For each slot it
-  tries each of the five power settings (−2, −1, 0, 1, 2 kW), keeps those
-  `transition` allows, and carries on to the next slot. At slot 5, the end,
-  the battery must hold at least the final charge.
-- Two forward rules then pick the winner:
+  tries each of the five power settings (−2, −1, 0, 1, 2 kW) with `member`,
+  keeps those `transition` allows, and carries on to the next slot. At slot
+  5, the end, the battery must hold at least the final charge.
 
-```js
-implies([initial_charge_kwh(Charge), dispatch_from(1, Charge, Plan, Cost)], feasible_dispatch(Plan, Cost))
-// A feasible schedule is the best when no feasible schedule costs less.
-implied_by(cheaper_dispatch(Cost), [feasible_dispatch(_, Other), lt(Other, Cost)])
-implies([feasible_dispatch(Plan, Cost), not(cheaper_dispatch(Cost))], best_dispatch(Plan, Cost))
-query(best_dispatch(Plan, Cost))
+The last statements pick the winner:
+
+```json
+{
+  "@type": "Rule",
+  "and": [
+    { "call": "initial_charge_kwh", "args": [{ "@id": "var:Charge" }] },
+    {
+      "call": "dispatch_from",
+      "args": [1, { "@id": "var:Charge" }, { "@id": "var:Plan" }, { "@id": "var:Cost" }]
+    }
+  ],
+  "then": {
+    "call": "feasible_dispatch",
+    "args": [{ "@id": "var:Plan" }, { "@id": "var:Cost" }]
+  }
+},
+{
+  "@type": "BackwardRule",
+  "comment": "A feasible schedule is the best when no feasible schedule costs less.",
+  "and": [
+    { "call": "feasible_dispatch", "args": [{ "@id": "var:_0" }, { "@id": "var:Other" }] },
+    { "call": "lt", "args": [{ "@id": "var:Other" }, { "@id": "var:Cost" }] }
+  ],
+  "then": { "call": "cheaper_dispatch", "args": [{ "@id": "var:Cost" }] }
+},
+{
+  "@type": "Rule",
+  "and": [
+    { "call": "feasible_dispatch", "args": [{ "@id": "var:Plan" }, { "@id": "var:Cost" }] },
+    { "call": "not", "args": [{ "call": "cheaper_dispatch", "args": [{ "@id": "var:Cost" }] }] }
+  ],
+  "then": { "call": "best_dispatch", "args": [{ "@id": "var:Plan" }, { "@id": "var:Cost" }] }
+},
+{
+  "@type": "Query",
+  "and": [{ "call": "best_dispatch", "args": [{ "@id": "var:Plan" }, { "@id": "var:Cost" }] }],
+  "then": { "call": "best_dispatch", "args": [{ "@id": "var:Plan" }, { "@id": "var:Cost" }] }
+}
 ```
 
-`implies(premise, conclusion)` is a forward rule and `implied_by(head,
-body)` a backward rule (*"the head holds if the body holds"*); an array
-means *all of these*. Capitalized names are variables, placeholders for any
-value. `is`, `add`, `mul`, `lt` (less than), `ge` and `le` (at least, at
+A `Rule` is a forward rule: whenever every goal of its `and` holds, eyemind
+adds its `then`. A `BackwardRule` is used on demand: *its `then` holds if
+the goals of its `and` hold.* `{ "@id": "var:Plan" }` and the like are
+variables, placeholders for any value; `var:_0` is one whose value does not
+matter. `is`, `add`, `mul`, `lt` (less than), `ge` and `le` (at least, at
 most) are **builtins**: arithmetic and comparisons built into eyemind.
 
-`not(cheaper_dispatch(Cost))` holds when eyemind **cannot find** a feasible
-schedule that costs less. This is *negation as failure*: concluding
-something from the absence of a counterexample.
+The `not` goal holds when eyemind **cannot find** what its argument asks
+for, here a feasible schedule that costs less. This is *negation as
+failure*: concluding something from the absence of a counterexample.
 
 ---
 
 ## What eyemind concludes
 
+eyemind writes its conclusions as JSON-LD: one `ls:Answer` for each answer,
+whose `ls:term` is the answer written as a term:
+
 ```js
-// Answers: each instance of a query() that holds.
 best_dispatch([dispatch(1, 1, 3, 3), dispatch(2, -2, 1, 1), dispatch(3, 2, 0, 3), dispatch(4, -1, 2, 2)], 28)
 ```
 
@@ -231,11 +282,12 @@ within a slot.
 ## Try it
 
 ```sh
-eyemind examples/battery-dispatch.js
-eyemind --proof examples/battery-dispatch.js
+eyemind examples/battery-dispatch.jsonld
+eyemind --proof examples/battery-dispatch.jsonld
 ```
 
-Raise the final required charge from 2 to 4 kWh: the battery must refill,
+Raise the final required charge from 2 to 4 kWh, the `args` of the
+`final_charge_kwh` fact: the battery must refill,
 and the best plan now costs 43 cents. Lowering that requirement to 1 gives
 more room to discharge at the end: slot 4 discharges 2 kW instead of 1, and
 the cost drops to 21 cents.

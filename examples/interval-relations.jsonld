@@ -1,0 +1,286 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Program",
+  "comment": [
+    "Comparing time intervals: for every pair of intervals, say whether one is before the other, meets it at an endpoint, overlaps it, starts it, falls during it, finishes it, or equals it, and give each relation's converse (after, met_by, overlapped_by, started_by, contains, finished_by). These are the thirteen relations of Allen's interval algebra.",
+    "Intervals are half-open, [Start, End): they include their start and exclude their end, so adjacent intervals meet without overlapping. Times are integer minutes. Most intervals are given by start and end; i is given by its start and duration and j by its end and duration, and forward rules compute their missing endpoint. For example, f [600, 660) starts a [600, 720), a meets c [720, 840), and h [540, 960) contains every interval from a to g. Every interval equals itself, and a equals e."
+  ],
+  "statements": [
+    {
+      "@type": "Fact",
+      "comment": "interval(Name, Start, End)",
+      "then": { "call": "interval", "args": ["a", 600, 720] }
+    },
+    { "@type": "Fact", "then": { "call": "interval", "args": ["b", 780, 900] } },
+    { "@type": "Fact", "then": { "call": "interval", "args": ["c", 720, 840] } },
+    { "@type": "Fact", "then": { "call": "interval", "args": ["d", 660, 780] } },
+    { "@type": "Fact", "then": { "call": "interval", "args": ["e", 600, 720] } },
+    { "@type": "Fact", "then": { "call": "interval", "args": ["f", 600, 660] } },
+    { "@type": "Fact", "then": { "call": "interval", "args": ["g", 660, 720] } },
+    { "@type": "Fact", "then": { "call": "interval", "args": ["h", 540, 960] } },
+    { "@type": "Fact", "then": { "call": "start_duration", "args": ["i", 960, 120] } },
+    { "@type": "Fact", "then": { "call": "end_duration", "args": ["j", 960, 60] } },
+    {
+      "@type": "Rule",
+      "comment": "start_duration(Name, Start, Duration) and end_duration(Name, End, Duration)",
+      "and": [
+        {
+          "call": "start_duration",
+          "args": [{ "@id": "var:I" }, { "@id": "var:S" }, { "@id": "var:D" }]
+        },
+        { "call": "gt", "args": [{ "@id": "var:D" }, 0] },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:E" },
+            { "call": "add", "args": [{ "@id": "var:S" }, { "@id": "var:D" }] }
+          ]
+        }
+      ],
+      "then": {
+        "call": "interval",
+        "args": [{ "@id": "var:I" }, { "@id": "var:S" }, { "@id": "var:E" }]
+      }
+    },
+    {
+      "@type": "Rule",
+      "and": [
+        {
+          "call": "end_duration",
+          "args": [{ "@id": "var:I" }, { "@id": "var:E" }, { "@id": "var:D" }]
+        },
+        { "call": "gt", "args": [{ "@id": "var:D" }, 0] },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:S" },
+            { "call": "sub", "args": [{ "@id": "var:E" }, { "@id": "var:D" }] }
+          ]
+        }
+      ],
+      "then": {
+        "call": "interval",
+        "args": [{ "@id": "var:I" }, { "@id": "var:S" }, { "@id": "var:E" }]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "Only nonempty intervals take part, and every ordered pair of them is compared.",
+      "and": [
+        { "call": "interval", "args": [{ "@id": "var:I" }, { "@id": "var:S" }, { "@id": "var:E" }] },
+        { "call": "lt", "args": [{ "@id": "var:S" }, { "@id": "var:E" }] }
+      ],
+      "then": {
+        "call": "valid_interval",
+        "args": [{ "@id": "var:I" }, { "@id": "var:S" }, { "@id": "var:E" }]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        {
+          "call": "valid_interval",
+          "args": [{ "@id": "var:I" }, { "@id": "var:SI" }, { "@id": "var:EI" }]
+        },
+        {
+          "call": "valid_interval",
+          "args": [{ "@id": "var:J" }, { "@id": "var:SJ" }, { "@id": "var:EJ" }]
+        }
+      ],
+      "then": {
+        "call": "pair",
+        "args": [
+          { "@id": "var:I" },
+          { "@id": "var:J" },
+          { "@id": "var:SI" },
+          { "@id": "var:EI" },
+          { "@id": "var:SJ" },
+          { "@id": "var:EJ" }
+        ]
+      }
+    },
+    {
+      "@type": "Rule",
+      "comment": "the seven basic relations of I to J",
+      "and": [
+        {
+          "call": "pair",
+          "args": [
+            { "@id": "var:I" },
+            { "@id": "var:J" },
+            { "@id": "var:SI" },
+            { "@id": "var:EI" },
+            { "@id": "var:SJ" },
+            { "@id": "var:EJ" }
+          ]
+        },
+        { "call": "lt", "args": [{ "@id": "var:EI" }, { "@id": "var:SJ" }] }
+      ],
+      "then": { "call": "relation", "args": [{ "@id": "var:I" }, "before", { "@id": "var:J" }] }
+    },
+    {
+      "@type": "Rule",
+      "and": [
+        {
+          "call": "pair",
+          "args": [
+            { "@id": "var:I" },
+            { "@id": "var:J" },
+            { "@id": "var:SI" },
+            { "@id": "var:EI" },
+            { "@id": "var:SJ" },
+            { "@id": "var:EJ" }
+          ]
+        },
+        { "call": "eq", "args": [{ "@id": "var:EI" }, { "@id": "var:SJ" }] }
+      ],
+      "then": { "call": "relation", "args": [{ "@id": "var:I" }, "meets", { "@id": "var:J" }] }
+    },
+    {
+      "@type": "Rule",
+      "and": [
+        {
+          "call": "pair",
+          "args": [
+            { "@id": "var:I" },
+            { "@id": "var:J" },
+            { "@id": "var:SI" },
+            { "@id": "var:EI" },
+            { "@id": "var:SJ" },
+            { "@id": "var:EJ" }
+          ]
+        },
+        { "call": "lt", "args": [{ "@id": "var:SI" }, { "@id": "var:SJ" }] },
+        { "call": "lt", "args": [{ "@id": "var:SJ" }, { "@id": "var:EI" }] },
+        { "call": "lt", "args": [{ "@id": "var:EI" }, { "@id": "var:EJ" }] }
+      ],
+      "then": { "call": "relation", "args": [{ "@id": "var:I" }, "overlaps", { "@id": "var:J" }] }
+    },
+    {
+      "@type": "Rule",
+      "and": [
+        {
+          "call": "pair",
+          "args": [
+            { "@id": "var:I" },
+            { "@id": "var:J" },
+            { "@id": "var:SI" },
+            { "@id": "var:EI" },
+            { "@id": "var:SJ" },
+            { "@id": "var:EJ" }
+          ]
+        },
+        { "call": "eq", "args": [{ "@id": "var:SI" }, { "@id": "var:SJ" }] },
+        { "call": "lt", "args": [{ "@id": "var:EI" }, { "@id": "var:EJ" }] }
+      ],
+      "then": { "call": "relation", "args": [{ "@id": "var:I" }, "starts", { "@id": "var:J" }] }
+    },
+    {
+      "@type": "Rule",
+      "and": [
+        {
+          "call": "pair",
+          "args": [
+            { "@id": "var:I" },
+            { "@id": "var:J" },
+            { "@id": "var:SI" },
+            { "@id": "var:EI" },
+            { "@id": "var:SJ" },
+            { "@id": "var:EJ" }
+          ]
+        },
+        { "call": "lt", "args": [{ "@id": "var:SJ" }, { "@id": "var:SI" }] },
+        { "call": "lt", "args": [{ "@id": "var:EI" }, { "@id": "var:EJ" }] }
+      ],
+      "then": { "call": "relation", "args": [{ "@id": "var:I" }, "during", { "@id": "var:J" }] }
+    },
+    {
+      "@type": "Rule",
+      "and": [
+        {
+          "call": "pair",
+          "args": [
+            { "@id": "var:I" },
+            { "@id": "var:J" },
+            { "@id": "var:SI" },
+            { "@id": "var:EI" },
+            { "@id": "var:SJ" },
+            { "@id": "var:EJ" }
+          ]
+        },
+        { "call": "lt", "args": [{ "@id": "var:SJ" }, { "@id": "var:SI" }] },
+        { "call": "eq", "args": [{ "@id": "var:EI" }, { "@id": "var:EJ" }] }
+      ],
+      "then": { "call": "relation", "args": [{ "@id": "var:I" }, "finishes", { "@id": "var:J" }] }
+    },
+    {
+      "@type": "Rule",
+      "and": [
+        {
+          "call": "pair",
+          "args": [
+            { "@id": "var:I" },
+            { "@id": "var:J" },
+            { "@id": "var:SI" },
+            { "@id": "var:EI" },
+            { "@id": "var:SJ" },
+            { "@id": "var:EJ" }
+          ]
+        },
+        { "call": "eq", "args": [{ "@id": "var:SI" }, { "@id": "var:SJ" }] },
+        { "call": "eq", "args": [{ "@id": "var:EI" }, { "@id": "var:EJ" }] }
+      ],
+      "then": { "call": "relation", "args": [{ "@id": "var:I" }, "equals", { "@id": "var:J" }] }
+    },
+    {
+      "@type": "Rule",
+      "comment": "and their converses",
+      "and": [{ "call": "relation", "args": [{ "@id": "var:I" }, "before", { "@id": "var:J" }] }],
+      "then": { "call": "relation", "args": [{ "@id": "var:J" }, "after", { "@id": "var:I" }] }
+    },
+    {
+      "@type": "Rule",
+      "and": [{ "call": "relation", "args": [{ "@id": "var:I" }, "meets", { "@id": "var:J" }] }],
+      "then": { "call": "relation", "args": [{ "@id": "var:J" }, "met_by", { "@id": "var:I" }] }
+    },
+    {
+      "@type": "Rule",
+      "and": [{ "call": "relation", "args": [{ "@id": "var:I" }, "overlaps", { "@id": "var:J" }] }],
+      "then": {
+        "call": "relation",
+        "args": [{ "@id": "var:J" }, "overlapped_by", { "@id": "var:I" }]
+      }
+    },
+    {
+      "@type": "Rule",
+      "and": [{ "call": "relation", "args": [{ "@id": "var:I" }, "starts", { "@id": "var:J" }] }],
+      "then": { "call": "relation", "args": [{ "@id": "var:J" }, "started_by", { "@id": "var:I" }] }
+    },
+    {
+      "@type": "Rule",
+      "and": [{ "call": "relation", "args": [{ "@id": "var:I" }, "during", { "@id": "var:J" }] }],
+      "then": { "call": "relation", "args": [{ "@id": "var:J" }, "contains", { "@id": "var:I" }] }
+    },
+    {
+      "@type": "Rule",
+      "and": [{ "call": "relation", "args": [{ "@id": "var:I" }, "finishes", { "@id": "var:J" }] }],
+      "then": {
+        "call": "relation",
+        "args": [{ "@id": "var:J" }, "finished_by", { "@id": "var:I" }]
+      }
+    },
+    {
+      "@type": "Query",
+      "and": [
+        {
+          "call": "relation",
+          "args": [{ "@id": "var:I" }, { "@id": "var:Relation" }, { "@id": "var:J" }]
+        }
+      ],
+      "then": {
+        "call": "relation",
+        "args": [{ "@id": "var:I" }, { "@id": "var:Relation" }, { "@id": "var:J" }]
+      }
+    }
+  ]
+}

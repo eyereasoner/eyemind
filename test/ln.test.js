@@ -306,7 +306,7 @@ ex:cy ex:toestemming "ja" .`;
     const checked = cli(['--check-proof', 'examples/proof/mobility-dossiers-nl-le.js', demo]);
     assert.equal(checked.code, 0, checked.stderr);
     assert.match(checked.stdout, /verdict\('checked'\)/);
-    assert.match(cli(['--to', 'le', 'examples/socrates.js']).stderr, /--to le writes the answers of a Logical English run/);
+    assert.match(cli(['--to', 'le', 'test/programs/socrates.jsonld']).stderr, /--to le writes the answers of a Logical English run/);
   },
 
   'Logisch Nederlands and Logical English read SPARQL CDT lists and maps as lists'() {

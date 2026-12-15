@@ -1,5 +1,5 @@
 // Checked answers: these follow from the input program and are every answer of its questions.
-balance(3, 65)
+result_rdf(iri('http://example.org/bank#account'), iri('http://example.org/bank#balance'), 65, 'default_graph')
 
 // Proof check (LS-SPEC 11.2-11.6):
 // Questions: every claim is an answer, and every required answer is claimed.

@@ -1,0 +1,196 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Program",
+  "comment": [
+    "Superdense coding: sending two classical bits by transmitting a single quantum bit (qubit). Alice and Bob share an entangled pair of qubits, |R). Alice encodes a message from 0 to 3 by applying one of four operations to her half and sends Bob that one qubit; Bob measures both halves. The program concludes sdcoding(N, N) for each message N and no other pair: every message arrives intact although only one qubit is sent.",
+    "The model is discrete quantum computing, a simplified quantum theory in which the weights of a superposition are bits (0 or 1, added modulo 2) instead of complex numbers. It keeps superposition, interference and entanglement, and computing in it is ordinary logic programming with one twist: alternative ways of reaching the same answer cancel in pairs, so an answer survives only when it is reached in an odd number of ways.",
+    "Here every way Alice's message N can reach Bob as M is collected with findall, and the pair is kept when the number of ways is odd. The count depends on all the ways, so the proof carries a search certificate with every answer of each collection's search, which the checker confirms.",
+    "See https://arxiv.org/pdf/1101.3764.pdf and https://arxiv.org/pdf/1010.2929.pdf"
+  ],
+  "statements": [
+    {
+      "@type": "Fact",
+      "comment": "A two-qubit state |a, b) is written as the set of its terms, one fact per term, with false for 0 and true for 1; a state with several terms is a superposition. |R) = |0, 0) + |1, 1)",
+      "then": { "call": "r", "args": ["false", "false"] }
+    },
+    { "@type": "Fact", "then": { "call": "r", "args": ["true", "true"] } },
+    {
+      "@type": "Fact",
+      "comment": "|S) = |0, 1) + |1, 0)",
+      "then": { "call": "s", "args": ["false", "true"] }
+    },
+    { "@type": "Fact", "then": { "call": "s", "args": ["true", "false"] } },
+    {
+      "@type": "Fact",
+      "comment": "|U) = |0, 0) + |1, 0) + |1, 1)",
+      "then": { "call": "u", "args": ["false", "false"] }
+    },
+    { "@type": "Fact", "then": { "call": "u", "args": ["true", "false"] } },
+    { "@type": "Fact", "then": { "call": "u", "args": ["true", "true"] } },
+    {
+      "@type": "Fact",
+      "comment": "|V ) = |0, 0) + |0, 1) + |1, 0)",
+      "then": { "call": "v", "args": ["false", "false"] }
+    },
+    { "@type": "Fact", "then": { "call": "v", "args": ["false", "true"] } },
+    { "@type": "Fact", "then": { "call": "v", "args": ["true", "false"] } },
+    {
+      "@type": "Fact",
+      "comment": "One-qubit operations, as relations from input to output: ID leaves a qubit as it is, G flips it, and K maps |1) to the superposition |0) + |1). ID |0) = |0)",
+      "then": { "call": "id", "args": ["false", "false"] }
+    },
+    {
+      "@type": "Fact",
+      "comment": "ID |1) = |1)",
+      "then": { "call": "id", "args": ["true", "true"] }
+    },
+    {
+      "@type": "Fact",
+      "comment": "G |0) = |1)",
+      "then": { "call": "g", "args": ["false", "true"] }
+    },
+    {
+      "@type": "Fact",
+      "comment": "G |1) = |0)",
+      "then": { "call": "g", "args": ["true", "false"] }
+    },
+    {
+      "@type": "Fact",
+      "comment": "K |0) = |0)",
+      "then": { "call": "k", "args": ["false", "false"] }
+    },
+    {
+      "@type": "Fact",
+      "comment": "K |1) = |0) + |1)",
+      "then": { "call": "k", "args": ["true", "false"] }
+    },
+    { "@type": "Fact", "then": { "call": "k", "args": ["true", "true"] } },
+    {
+      "@type": "BackwardRule",
+      "comment": "KG: first G, then K",
+      "and": [
+        { "call": "g", "args": [{ "@id": "var:X" }, { "@id": "var:Z" }] },
+        { "call": "k", "args": [{ "@id": "var:Z" }, { "@id": "var:Y" }] }
+      ],
+      "then": { "call": "kg", "args": [{ "@id": "var:X" }, { "@id": "var:Y" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "GK: first K, then G",
+      "and": [
+        { "call": "k", "args": [{ "@id": "var:X" }, { "@id": "var:Z" }] },
+        { "call": "g", "args": [{ "@id": "var:Z" }, { "@id": "var:Y" }] }
+      ],
+      "then": { "call": "gk", "args": [{ "@id": "var:X" }, { "@id": "var:Y" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "Alice's encoding: message 0, 1, 2 or 3 applies ID, G, K or KG to her qubit.",
+      "and": [{ "call": "id", "args": [{ "@id": "var:X" }, { "@id": "var:Y" }] }],
+      "then": { "call": "alice", "args": [0, { "list": [{ "@id": "var:X" }, { "@id": "var:Y" }] }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [{ "call": "g", "args": [{ "@id": "var:X" }, { "@id": "var:Y" }] }],
+      "then": { "call": "alice", "args": [1, { "list": [{ "@id": "var:X" }, { "@id": "var:Y" }] }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [{ "call": "k", "args": [{ "@id": "var:X" }, { "@id": "var:Y" }] }],
+      "then": { "call": "alice", "args": [2, { "list": [{ "@id": "var:X" }, { "@id": "var:Y" }] }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [{ "call": "kg", "args": [{ "@id": "var:X" }, { "@id": "var:Y" }] }],
+      "then": { "call": "alice", "args": [3, { "list": [{ "@id": "var:X" }, { "@id": "var:Y" }] }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "Bob's decoding: the qubit pair [X, Y] reads as message M when the operation for M (GK, K, G or ID) takes X to Y.",
+      "and": [{ "call": "gk", "args": [{ "@id": "var:X" }, { "@id": "var:Y" }] }],
+      "then": { "call": "bob", "args": [{ "list": [{ "@id": "var:X" }, { "@id": "var:Y" }] }, 0] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [{ "call": "k", "args": [{ "@id": "var:X" }, { "@id": "var:Y" }] }],
+      "then": { "call": "bob", "args": [{ "list": [{ "@id": "var:X" }, { "@id": "var:Y" }] }, 1] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [{ "call": "g", "args": [{ "@id": "var:X" }, { "@id": "var:Y" }] }],
+      "then": { "call": "bob", "args": [{ "list": [{ "@id": "var:X" }, { "@id": "var:Y" }] }, 2] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [{ "call": "id", "args": [{ "@id": "var:X" }, { "@id": "var:Y" }] }],
+      "then": { "call": "bob", "args": [{ "list": [{ "@id": "var:X" }, { "@id": "var:Y" }] }, 3] }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "One way for Alice's message N to arrive as Bob's M: the shared pair |R), her operation on her half, and his measurement of both halves.",
+      "and": [
+        { "call": "r", "args": [{ "@id": "var:X" }, { "@id": "var:Y" }] },
+        {
+          "call": "alice",
+          "args": [{ "@id": "var:N" }, { "list": [{ "@id": "var:X" }, { "@id": "var:B" }] }]
+        },
+        {
+          "call": "bob",
+          "args": [{ "list": [{ "@id": "var:B" }, { "@id": "var:Y" }] }, { "@id": "var:M" }]
+        }
+      ],
+      "then": {
+        "call": "path",
+        "args": [
+          { "@id": "var:N" },
+          { "@id": "var:M" },
+          { "list": [{ "@id": "var:X" }, { "@id": "var:Y" }, { "@id": "var:B" }] }
+        ]
+      }
+    },
+    { "@type": "Fact", "then": { "call": "message", "args": [0] } },
+    { "@type": "Fact", "then": { "call": "message", "args": [1] } },
+    { "@type": "Fact", "then": { "call": "message", "args": [2] } },
+    { "@type": "Fact", "then": { "call": "message", "args": [3] } },
+    {
+      "@type": "Fact",
+      "comment": "odd(List): the list has an odd number of elements.",
+      "then": { "call": "odd", "args": [{ "list": [{ "@id": "var:_0" }] }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [{ "call": "odd", "args": [{ "@id": "var:T" }] }],
+      "then": {
+        "call": "odd",
+        "args": [{ "list": [{ "@id": "var:_0" }, { "@id": "var:_1" }], "tail": { "@id": "var:T" } }]
+      }
+    },
+    {
+      "@type": "Rule",
+      "comment": "superdense coding: the pairs (N, M) reached an odd number of ways",
+      "and": [
+        { "call": "message", "args": [{ "@id": "var:N" }] },
+        { "call": "message", "args": [{ "@id": "var:M" }] },
+        {
+          "call": "findall",
+          "args": [
+            { "@id": "var:Path" },
+            {
+              "call": "path",
+              "args": [{ "@id": "var:N" }, { "@id": "var:M" }, { "@id": "var:Path" }]
+            },
+            { "@id": "var:Paths" }
+          ]
+        },
+        { "call": "odd", "args": [{ "@id": "var:Paths" }] }
+      ],
+      "then": { "call": "sdcoding", "args": [{ "@id": "var:N" }, { "@id": "var:M" }] }
+    },
+    {
+      "@type": "Query",
+      "comment": "which messages arrive as which",
+      "and": [{ "call": "sdcoding", "args": [{ "@id": "var:_0" }, { "@id": "var:_1" }] }],
+      "then": { "call": "sdcoding", "args": [{ "@id": "var:_0" }, { "@id": "var:_1" }] }
+    }
+  ]
+}

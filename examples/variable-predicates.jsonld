@@ -1,0 +1,36 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Program",
+  "comment": "Renaming the fields of incoming data with a mapping table. Alice's record arrives with the field names source_name and source_age; a table maps them to name and age. Because each statement is stored as t(Subject, Property, Value), the property is ordinary data that a variable can match, so a single rule translates every mapped property at once. The queries find Alice's name, 'Alice', and age, 30, under the new names.",
+  "statements": [
+    {
+      "@type": "Fact",
+      "comment": "t(Subject, Property, Value) statements, and the source-to-target mapping.",
+      "then": { "call": "t", "args": ["alice", "source_name", "Alice"] }
+    },
+    { "@type": "Fact", "then": { "call": "t", "args": ["alice", "source_age", 30] } },
+    { "@type": "Fact", "then": { "call": "maps", "args": ["source_name", "name"] } },
+    { "@type": "Fact", "then": { "call": "maps", "args": ["source_age", "age"] } },
+    {
+      "@type": "Rule",
+      "and": [
+        { "call": "t", "args": [{ "@id": "var:S" }, { "@id": "var:Source" }, { "@id": "var:O" }] },
+        { "call": "maps", "args": [{ "@id": "var:Source" }, { "@id": "var:Target" }] }
+      ],
+      "then": {
+        "call": "t",
+        "args": [{ "@id": "var:S" }, { "@id": "var:Target" }, { "@id": "var:O" }]
+      }
+    },
+    {
+      "@type": "Query",
+      "and": [{ "call": "t", "args": ["alice", "name", { "@id": "var:Name" }] }],
+      "then": { "call": "t", "args": ["alice", "name", { "@id": "var:Name" }] }
+    },
+    {
+      "@type": "Query",
+      "and": [{ "call": "t", "args": ["alice", "age", { "@id": "var:Age" }] }],
+      "then": { "call": "t", "args": ["alice", "age", { "@id": "var:Age" }] }
+    }
+  ]
+}

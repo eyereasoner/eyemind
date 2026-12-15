@@ -22,10 +22,12 @@ export const tests = {
   },
 
   'runs files stdin multiple sources and goals'() {
-    assert.equal(cli(['examples/socrates.js']).stdout, SOCRATES);
+    assert.equal(cli(['--to', 'eyemind', 'test/programs/socrates.jsonld']).stdout, SOCRATES);
     assert.equal(cli([], "fact(p('a'))\nimplies(p(X), q(X))\n").stdout,
       "// Conclusions: the facts the program derives, in the order derived.\nq('a')\n");
-    const result = cli(['examples/socrates.js', '-', '--goal', "type(X, 'mortal')"], "fact(type('plato', 'human'))\n");
+    const plato = JSON.stringify({ '@context': 'https://eyereasoner.github.io/eyemind/logic-script.jsonld', '@type': 'Program',
+      statements: [{ '@type': 'Fact', then: { call: 'type', args: ['plato', 'human'] } }] });
+    const result = cli(['test/programs/socrates.jsonld', '-', '--goal', "type(X, 'mortal')"], plato);
     assert.equal(result.stdout,
       "// Answers: each instance of a goal that holds.\ntype('socrates', 'mortal')\ntype('plato', 'mortal')\n", result.stderr);
   },
@@ -46,7 +48,7 @@ export const tests = {
     assert.deepEqual(review(source), [0, '', '']);
     assert.deepEqual(review(source.replace(guard, '        and the method is different from the other method')), [0, '', '']);
     assert.equal(executeMemory({ files: { 'tutor.le': ambiguous }, args: 'tutor.le' })[2], '');
-    assert.match(cli(['--review-le', 'examples/socrates.js']).stderr, /needs a Logical English/);
+    assert.match(cli(['--review-le', 'test/programs/socrates.jsonld']).stderr, /needs a Logical English/);
     assert.match(cli(['--review-le', '--proof', 'examples/ai-tutor-en.le']).stderr, /cannot be combined/);
   },
 
@@ -146,43 +148,43 @@ ${body}
   'proof generation pipes into proof checking'() {
     // Two processes of the command, the proof the first writes read by the
     // second from its standard input.
-    const generated = command(['--proof', 'examples/socrates.js']);
+    const generated = command(['--proof', 'test/programs/socrates.jsonld']);
     assert.equal(generated.code, 0, generated.stderr);
-    const checked = command(['--check-proof', '-', 'examples/socrates.js'], generated.stdout);
+    const checked = command(['--check-proof', '-', 'test/programs/socrates.jsonld'], generated.stdout);
     assert.equal(checked.code, 0, checked.stderr);
     assert.ok(checked.stdout.endsWith("\n\nverdict('checked')\n"));
-    const asJson = cli(['--json', '--check-proof', '-', 'examples/socrates.js'], generated.stdout);
+    const asJson = cli(['--json', '--check-proof', '-', 'test/programs/socrates.jsonld'], generated.stdout);
     assert.equal(asJson.code, 0);
     assert.ok(JSON.parse(asJson.stdout).valid);
     assert.deepEqual(JSON.parse(asJson.stdout).failures, []);
-    assert.equal(cli(['--check-proof', '-', 'examples/socrates.js'], `${generated.stdout}bogus()\n`).code, 2);
+    assert.equal(cli(['--check-proof', '-', 'test/programs/socrates.jsonld'], `${generated.stdout}bogus()\n`).code, 2);
   },
 
   'prove-and-check generates checked answers from files stdin and goals'() {
-    const proof = readFileSync(join(ROOT, 'examples/proof/socrates.js'), 'utf8');
+    const proof = readFileSync(join(ROOT, 'test/programs/socrates-proof.js'), 'utf8');
     for (const [args, stdin] of [
-      [['examples/socrates.js'], ''],
+      [['test/programs/socrates.jsonld'], ''],
       [[], "fact(p('a'))\nquery(p(X))"],
-      [['examples/socrates.js', '--json'], ''],
-      [['examples/socrates.js', '--goal', "type(X, 'mortal')"], ''],
+      [['test/programs/socrates.jsonld', '--json'], ''],
+      [['test/programs/socrates.jsonld', '--goal', "type(X, 'mortal')"], ''],
       [['examples/witnesses-n3.n3'], ''],
     ]) assert.deepEqual(cli(['-c', ...args], stdin), cli(['--prove-and-check', ...args], stdin));
-    assert.equal(command(['-c', 'examples/socrates.js']).code, 0);
-    assert.equal(cli(['-c', 'examples/socrates.js']).stdout,
-      cli(['--check-proof', '-', 'examples/socrates.js'], proof).stdout);
+    assert.equal(command(['-c', 'test/programs/socrates.jsonld']).code, 0);
+    assert.equal(cli(['-c', 'test/programs/socrates.jsonld']).stdout,
+      cli(['--check-proof', '-', 'test/programs/socrates.jsonld'], proof).stdout);
     // The check report shows the same answers under its own heading.
-    assert.equal(cli(['-c', 'examples/socrates.js']).stdout.split('\n').slice(1, 3).join('\n') + '\n',
+    assert.equal(cli(['-c', 'test/programs/socrates.jsonld']).stdout.split('\n').slice(1, 3).join('\n') + '\n',
       SOCRATES.slice(SOCRATES.indexOf('\n') + 1));
     assert.equal(cli(['-c'], "fact(p('a'))\nquery(p(X))").code, 0);
-    assert.deepEqual(JSON.parse(cli(['-c', '--json', 'examples/socrates.js']).stdout).answers,
+    assert.deepEqual(JSON.parse(cli(['-c', '--json', 'test/programs/socrates.jsonld']).stdout).answers,
       ["type('socrates', 'mortal')", "type('socrates', 'human')"]);
     assert.equal(cli(['-c', 'examples/witnesses-n3.n3']).code, 0);
     // A restricted firing cannot be certified, so no proof is made.
     assert.equal(cli(['-c'], "fact(p('a'))\nrestricted(p(X), q(X, W))").code, 1);
-    assert.equal(cli(['-c', 'examples/integrity.js']).code, 65);
-    assert.equal(JSON.parse(cli(['-c', '--stats', 'examples/socrates.js']).stderr).derived, 1);
-    for (const args of [['-p'], ['--check-proof', 'examples/proof/socrates.js'], ['--unused']]) {
-      assert.equal(cli(['-c', ...args, 'examples/socrates.js']).code, 1);
+    assert.equal(cli(['-c', 'examples/integrity.jsonld', 'examples/data/integrity.jsonld']).code, 65);
+    assert.equal(JSON.parse(cli(['-c', '--stats', 'test/programs/socrates.jsonld']).stderr).derived, 1);
+    for (const args of [['-p'], ['--check-proof', 'test/programs/socrates-proof.js'], ['--unused']]) {
+      assert.equal(cli(['-c', ...args, 'test/programs/socrates.jsonld']).code, 1);
     }
   },
 
@@ -214,47 +216,47 @@ ${body}
   },
 
   'a generated proof is checked with its call tables'() {
-    const generated = cli(['--proof', 'examples/socrates.js']);
+    const generated = cli(['--proof', 'test/programs/socrates.jsonld']);
     assert.equal(generated.code, 0, generated.stderr);
-    const checked = cli(['--json', '--check-proof', '-', 'examples/socrates.js'], generated.stdout);
+    const checked = cli(['--json', '--check-proof', '-', 'test/programs/socrates.jsonld'], generated.stdout);
     assert.equal(checked.code, 0, checked.stderr);
     assert.ok(JSON.parse(checked.stdout).valid);
-    const direct = cli(['--prove-and-check', '--json', 'examples/socrates.js']);
+    const direct = cli(['--prove-and-check', '--json', 'test/programs/socrates.jsonld']);
     assert.deepEqual(JSON.parse(direct.stdout), JSON.parse(checked.stdout));
-    const without = readFileSync(join(ROOT, 'examples/proof/socrates.js'), 'utf8').split('\n').filter((line) => !line.startsWith('called(')).join('\n');
-    const missing = cli(['--check-proof', '-', 'examples/socrates.js'], without);
+    const without = readFileSync(join(ROOT, 'test/programs/socrates-proof.js'), 'utf8').split('\n').filter((line) => !line.startsWith('called(')).join('\n');
+    const missing = cli(['--check-proof', '-', 'test/programs/socrates.jsonld'], without);
     assert.equal(missing.code, 2);
     assert.match(missing.stdout, /failure\('the certificate cannot establish the answers of type\(X, Y\)'\)/);
   },
 
   'a proof document given as a program says how to check it'() {
-    const ran = cli(['examples/proof/socrates.js']);
+    const ran = cli(['test/programs/socrates-proof.js']);
     assert.equal(ran.code, 1);
     assert.ok(ran.stderr.includes('this is a proof document, not a program: check it with --check-proof PROOF PROGRAM'), ran.stderr);
     assert.ok(cli([], "fact(struct('derived', 'a', 'b'))\n").stderr.includes('reserved head derived/2'));
   },
 
   'an option written where a value belongs says the value is missing'() {
-    const proof = 'examples/proof/socrates.js';
+    const proof = 'test/programs/socrates-proof.js';
     for (const [args, message] of [
-      [['--check-proof', '--json', proof, 'examples/socrates.js'], '--check-proof needs a value right after it, not the option --json'],
-      [['--goal', '-p', 'examples/socrates.js'], '--goal needs a value right after it, not the option -p'],
-      [['--max-depth', '--stats', 'examples/socrates.js'], '--max-depth needs a value right after it, not the option --stats'],
+      [['--check-proof', '--json', proof, 'test/programs/socrates.jsonld'], '--check-proof needs a value right after it, not the option --json'],
+      [['--goal', '-p', 'test/programs/socrates.jsonld'], '--goal needs a value right after it, not the option -p'],
+      [['--max-depth', '--stats', 'test/programs/socrates.jsonld'], '--max-depth needs a value right after it, not the option --stats'],
     ]) {
       const ran = cli(args);
       assert.equal(ran.code, 1);
       assert.ok(ran.stderr.includes(message), ran.stderr);
     }
     // Standard input stays a value, and the options work in either order.
-    assert.equal(cli(['--json', '--check-proof', proof, 'examples/socrates.js']).code, 0);
-    assert.equal(cli(['--check-proof', proof, '--json', 'examples/socrates.js']).code, 0);
+    assert.equal(cli(['--json', '--check-proof', proof, 'test/programs/socrates.jsonld']).code, 0);
+    assert.equal(cli(['--check-proof', proof, '--json', 'test/programs/socrates.jsonld']).code, 0);
   },
 
   'every short alias is recognized when a required value is missing'() {
     const aliases = [...cli(['--help']).stdout.matchAll(/^  (-[a-z]), /gm)].map((match) => match[1]);
     for (const option of ['--check-proof', '--goal', '--to', '--base', '--load-document', '--max-depth', '--max-iterations', '--max-inferences']) {
       for (const alias of aliases) {
-        assert.deepEqual(cli([option, alias, 'examples/socrates.js']), {
+        assert.deepEqual(cli([option, alias, 'test/programs/socrates.jsonld']), {
           code: 1, stdout: '', stderr: `eyemind: ${option} needs a value right after it, not the option ${alias}\n`,
         });
       }
@@ -274,7 +276,7 @@ ${body}
 
   'prints the version'() {
     for (const [flag, ran] of [['-v', command], ['--version', cli]]) {
-      const result = ran([flag, 'examples/socrates.js']);
+      const result = ran([flag, 'test/programs/socrates.jsonld']);
       assert.equal(result.code, 0);
       assert.equal(result.stdout, `eyemind v${VERSION}\n`);
     }
@@ -292,8 +294,8 @@ ${body}
     assert.equal(result.code, 0, result.stderr);
     assert.equal(result.stdout, "unused(line(2), fact(q('b')))\nunused(line(3), implied_by(s(X), q(X)))\n" +
       "unused(line(4), fact(z('c')))\n");
-    assert.equal(cli(['--unused', 'examples/socrates.js']).stdout, '');
-    assert.equal(cli(['--unused', '--proof', 'examples/socrates.js']).code, 1);
+    assert.equal(cli(['--unused', 'test/programs/socrates.jsonld']).stdout, '');
+    assert.equal(cli(['--unused', '--proof', 'test/programs/socrates.jsonld']).code, 1);
   },
 
   'help errors stats and fuse exit codes'() {
@@ -302,7 +304,7 @@ ${body}
     assert.equal(cli(['--max-depth', '0']).code, 1);
     assert.equal(cli(['--check-proof', '-']).code, 1);
     assert.equal(cli([], "fact('p')\ncontradiction('p')\n").code, 65);
-    const result = cli(['--stats', 'examples/socrates.js']);
+    const result = cli(['--stats', '--to', 'eyemind', 'test/programs/socrates.jsonld']);
     assert.equal(result.code, 0, result.stderr);
     assert.equal(result.stdout, SOCRATES);
     const stats = JSON.parse(result.stderr);
@@ -375,13 +377,13 @@ ${body}
   },
 
   'failed checks print their failures and verdict and exit unsuccessfully'() {
-    const failed = cli(['--check-proof', '-', '--goal', 'is(X, add(2, 3))', 'examples/socrates.js'], 'is(7, add(2, 3))\n');
+    const failed = cli(['--check-proof', '-', '--goal', 'is(X, add(2, 3))', 'test/programs/socrates.jsonld'], 'is(7, add(2, 3))\n');
     assert.equal(failed.code, 2);
     assert.equal(failed.stderr, '');
     assert.ok(failed.stdout.includes("failure('the question does not return this answer: is(7, add(2, 3))')\n"));
     assert.ok(failed.stdout.includes("failure('the proof omits an answer of is(X, add(2, 3)): is(5, add(2, 3))')\n"));
     assert.ok(failed.stdout.endsWith('verdict(failed(2))\n'));
-    assert.equal(cli(['--json', 'examples/socrates.js']).code, 1);
-    assert.equal(cli(['--strict-proof', '-c', 'examples/socrates.js']).code, 1);
+    assert.equal(cli(['--json', 'test/programs/socrates.jsonld']).code, 1);
+    assert.equal(cli(['--strict-proof', '-c', 'test/programs/socrates.jsonld']).code, 1);
   },
 };

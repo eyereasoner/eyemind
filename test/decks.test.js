@@ -2,10 +2,10 @@
 // independently reproduce those artifacts and check their proofs.
 import { readFileSync } from 'node:fs';
 import { basename, isAbsolute, join } from 'node:path';
-import { checkProof, loadText, readGoal, readTerm, readTerms, run, write } from '../src/index.js';
+import { checkProof, readGoal, readTerm, readTerms, run, write } from '../src/index.js';
 import { main } from '../src/cli.js';
 import { leLanguage } from '../src/le-languages.js';
-import { RDF_PROFILES } from '../src/formats.js';
+import { RDF_PROFILES, loadInputs } from '../src/formats.js';
 import { nodeIO } from '../src/node.js';
 import { Env, properListItems, unify } from '../src/terms.js';
 import { shellSplit } from '../conformance/run.js';
@@ -128,11 +128,48 @@ function rows(text) {
     .map((line) => line.split('|').slice(1, -1).map((cell) => cell.trim().replaceAll('−', '-')));
 }
 
+// A JSON-LD program, loaded as the command line loads it.
+const program = (text, name) => loadInputs([[text, `${name}.jsonld`]]).program;
+
 function changed(name, edit, goal) {
-  const source = read(`${name}.js`);
+  const source = read(`${name}.jsonld`);
   const edited = edit(source);
   assert.notEqual(edited, source, `${name}: the suggested edit changed nothing`);
-  return run(loadText(edited), { goal }).answers;
+  return run(program(edited, name), { goal }).answers;
+}
+
+// A program with the arguments of its calls of name changed: change edits
+// the arguments of a call in place, as JSON values, and says whether it did.
+function editCalls(source, name, change) {
+  const document = JSON.parse(source);
+  let edited = false;
+  const walk = (value) => {
+    if (Array.isArray(value)) value.forEach(walk);
+    else if (value !== null && typeof value === 'object') {
+      if (value.call === name && Array.isArray(value.args) && change(value.args)) edited = true;
+      Object.values(value).forEach(walk);
+    }
+  };
+  walk(document);
+  return edited ? JSON.stringify(document) : source;
+}
+
+// The JSON blocks of a deck quote its program: each, with any … standing
+// for what it leaves out, occurs in the program, whitespace aside.
+function checkQuotes(name, text, source) {
+  const squeeze = (value) => value.replace(/\s+/g, '');
+  const program = squeeze(source);
+  const quotes = blocks(text, 'json');
+  for (const quote of quotes) {
+    const parts = squeeze(quote).split('…').filter(Boolean);
+    let at = 0;
+    for (const part of parts) {
+      const found = program.indexOf(part, at);
+      assert.ok(found >= 0, `${name}: the deck quotes what its program does not say: ${part.slice(0, 120)}`);
+      at = found + part.length;
+    }
+  }
+  return quotes.length;
 }
 
 // The four extra goals have answers described in the following prose.
@@ -265,16 +302,16 @@ export const tests = {
     const text = deck('battery-dispatch');
     const table = rows(section(text, 'What eyemind concludes'));
     assert.equal(table.length, 4);
-    const program = loadText(read('battery-dispatch.js'));
+    const battery = program(read('battery-dispatch.jsonld'), 'battery-dispatch');
     const [, initial] = text.match(/starts with (\d+) kWh/) ?? [];
     assert.ok(initial);
-    assert.deepEqual(run(program, { goal: `initial_charge_kwh(${initial})` }).answers, [`initial_charge_kwh(${initial})`]);
+    assert.deepEqual(run(battery, { goal: `initial_charge_kwh(${initial})` }).answers, [`initial_charge_kwh(${initial})`]);
     let charge = initial;
     let total = 0n;
     const dispatches = [];
     for (const [time, power, grid, next, cost] of table) {
       const goal = `transition(${time}, ${charge}, ${power}, ${next}, ${grid}, ${cost})`;
-      assert.deepEqual(run(program, { goal }).answers, [goal]);
+      assert.deepEqual(run(battery, { goal }).answers, [goal]);
       dispatches.push(`dispatch(${time}, ${power}, ${grid}, ${next})`);
       total += BigInt(cost);
       charge = next;
@@ -315,14 +352,15 @@ export const tests = {
     const [, from, to] = text.match(/state from `'(\w+)'` to `'(\w+)'`/) ?? [];
     assert.ok(from && to);
     assert.deepEqual(changed('service-outage-recovery',
-      (source) => source.replace(`node('risk_cache', '${from}', [])`, `node('risk_cache', '${to}', [])`), 'best_repair(Plan, Cost)'), []);
+      (source) => editCalls(source, 'node', (args) => args[0] === 'risk_cache' && args[1] === from && Boolean(args[1] = to)),
+      'best_repair(Plan, Cost)'), []);
   },
 
   'the critical-path deck edit keeps the finish time and adds the tied branch'() {
     const text = section(deck('critical-path-schedule'), 'Try it');
     const [, from, to] = text.match(/duration from (\d+) to (\d+)/) ?? [];
     assert.ok(from && to);
-    const edit = (source) => source.replace(`task('frontend', ${from},`, `task('frontend', ${to},`);
+    const edit = (source) => editCalls(source, 'task', (args) => args[0] === 'frontend' && args[1] === Number(from) && Boolean(args[1] = Number(to)));
     const [, finish] = text.match(/finish time remains (\d+)/) ?? [];
     assert.ok(finish);
     assert.deepEqual(changed('critical-path-schedule', edit, 'project_finish(Finish)'), [`project_finish(${finish})`]);
@@ -336,7 +374,8 @@ export const tests = {
     const [, lowered] = text.match(/Lowering that requirement to (\d+)/) ?? [];
     assert.ok(from && raised && lowered);
     const cost = (charge) => {
-      const result = changed('battery-dispatch', (source) => source.replace(`final_charge_kwh(${from})`, `final_charge_kwh(${charge})`),
+      const result = changed('battery-dispatch',
+        (source) => editCalls(source, 'final_charge_kwh', (args) => args[0] === Number(from) && Boolean(args[0] = Number(charge))),
         'best_dispatch(Plan, Cost)');
       assert.equal(result.length, 1);
       return readTerm(result[0]).args[1];
@@ -364,7 +403,7 @@ export const tests = {
     const text = section(deck('cold-chain-recall'), 'Try it');
     const [, next] = text.match(/checkpoint to (\d+)/) ?? [];
     assert.ok(next);
-    const edit = (source) => source.replace(/checkpoint\(\d+\)/, `checkpoint(${next})`);
+    const edit = (source) => editCalls(source, 'checkpoint', (args) => typeof args[0] === 'number' && Boolean(args[0] = Number(next)));
     assert.deepEqual(changed('cold-chain-recall', edit, 'selected_reading(Id, Batch, Temperature)'),
       ["selected_reading('logger_b', 'batch_b', 75)"]);
     assert.deepEqual(changed('cold-chain-recall', edit, 'quarantine(Batch, Evidence)'), []);
@@ -375,7 +414,8 @@ export const tests = {
     const text = section(deck('school-placement-audit'), 'Try it');
     const [, walk, rank] = text.match(/route to (\d+) m and preference rank (\d+)/) ?? [];
     assert.ok(walk && rank);
-    const edit = (source) => source.replace("'centrum', 600, 3600, 2", `'centrum', 600, ${walk}, ${rank}`);
+    const edit = (source) => editCalls(source, 'candidate', (args) => args.join() === 'ada,centrum,600,3600,2' &&
+      Boolean(args.splice(3, 2, Number(walk), Number(rank))));
     assert.deepEqual(changed('school-placement-audit', edit, "recommended('ada', School, Score)"),
       [`recommended('ada', 'centrum', ${walk})`, `recommended('ada', 'lindholmen', ${walk})`]);
     assert.deepEqual(changed('school-placement-audit', edit, "audit_flag('ada', Reason)"), []);
@@ -386,7 +426,8 @@ export const tests = {
     const [, oldX, oldY, x, y] = text.match(/point from \((\d+), (\d+)\) to \((\d+), (\d+)\)/) ?? [];
     assert.ok(oldX && oldY && x && y);
     assert.deepEqual(changed('least-squares-regression',
-      (source) => source.replace(`point(${oldX}, ${oldY})`, `point(${x}, ${y})`), "fit('demo', Slope, Intercept, R2)"),
+      (source) => editCalls(source, 'point', (args) => args[0] === Number(oldX) && args[1] === Number(oldY) &&
+        Boolean(args.splice(0, 2, Number(x), Number(y)))), "fit('demo', Slope, Intercept, R2)"),
     ["fit('demo', 1.4, 0.5, 0.98)"]);
   },
 
@@ -443,6 +484,12 @@ for (const entry of MANIFEST) {
       if (name === 'queens') checkQueenBoard(conclusions);
     };
   }
+
+  // A deck of a JSON-LD program shows it as the program writes it.
+  const jsonld = sourceFiles(entry).filter((file) => file.endsWith('.jsonld'));
+  if (sourceFiles(entry).some((file) => /^[^/]+\.jsonld$/.test(file))) tests[`${name} deck quotes its program as written`] = () => {
+    checkQuotes(name, deck(name), jsonld.map((file) => read(file)).join('\n'));
+  };
 
   if (hasProof) tests[`${name} deck verdict agrees with its check report`] = () => {
     const text = proofCard(deck(name));
@@ -511,7 +558,9 @@ for (const entry of MANIFEST) {
         }
         const proofMode = args.some((arg) => ['--proof', '-p', '--check-proof', '--prove-and-check', '-c', '--unused'].includes(arg));
         const explicitFormat = args.includes('--to') ? args[args.indexOf('--to') + 1] : null;
-        const native = args.some((arg) => /\.(n3|srl|jrl|rq|ru|le|pl|ttl)$/.test(arg) || /^examples\/[^/]+\.jsonld$/.test(arg));
+        // A JSON-LD program answers a --goal with terms, as Logic Script does.
+        const program = args.some((arg) => /^examples\/[^/]+\.jsonld$/.test(arg));
+        const native = args.some((arg) => /\.(n3|srl|jrl|rq|ru|le|pl|ttl)$/.test(arg)) || (program && !args.includes('--goal'));
         if (!proofMode && (native || explicitFormat) && explicitFormat !== 'eyemind') {
           assert.equal(result.code, entry.halt_code ?? 0, result.stderr);
           const saved = explicitFormat === 'jelly' ? readFileSync(artifactPath('output', entry), 'latin1')

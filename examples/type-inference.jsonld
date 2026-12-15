@@ -1,0 +1,394 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Program",
+  "comment": "Checking types in a small expression language with functions, function calls, integer addition, conditionals and pairs. Six programs are given as syntax trees, and rules work out the type of each, bottom up: the identity function has type fun(t0, t0), a function from t0 to t0; const has type fun(t0, fun(t1, t0)); applying an integer identity to 42 gives int; composing f and g gives fun(fun(t1, t2), fun(fun(t0, t1), fun(t0, t2))); the conditional and the first item of a pair give int and bool. Two programs also get a short reason in words. Each function parameter carries its type, and the rules check that every use agrees. t0, t1 and t2 are ordinary atoms naming placeholder types, not logic variables, so this is type checking against stated annotations, not general type inference. An environment is a list of [Name, Type] pairs, innermost first, so an inner parameter hides an outer one of the same name. One backward rule per kind of expression shows how typing rules read as logic: a function call is typed by matching the argument's type against the function's.",
+  "statements": [
+    {
+      "@type": "Fact",
+      "comment": "The syntax trees. ref(Name) uses a variable and cond(C, Then, Else) is a conditional.",
+      "then": {
+        "call": "program",
+        "args": ["id", { "call": "lam", "args": ["x", "t0", { "call": "ref", "args": ["x"] }] }]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "program",
+        "args": [
+          "const",
+          {
+            "call": "lam",
+            "args": [
+              "x",
+              "t0",
+              { "call": "lam", "args": ["y", "t1", { "call": "ref", "args": ["x"] }] }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "program",
+        "args": [
+          "apply_id",
+          {
+            "call": "app",
+            "args": [
+              { "call": "lam", "args": ["x", "int", { "call": "ref", "args": ["x"] }] },
+              { "call": "int_lit", "args": [42] }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "program",
+        "args": [
+          "compose",
+          {
+            "call": "lam",
+            "args": [
+              "f",
+              { "call": "fun", "args": ["t1", "t2"] },
+              {
+                "call": "lam",
+                "args": [
+                  "g",
+                  { "call": "fun", "args": ["t0", "t1"] },
+                  {
+                    "call": "lam",
+                    "args": [
+                      "x",
+                      "t0",
+                      {
+                        "call": "app",
+                        "args": [
+                          { "call": "ref", "args": ["f"] },
+                          {
+                            "call": "app",
+                            "args": [
+                              { "call": "ref", "args": ["g"] },
+                              { "call": "ref", "args": ["x"] }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "program",
+        "args": [
+          "branch",
+          {
+            "call": "cond",
+            "args": [
+              { "call": "bool_lit", "args": ["true"] },
+              {
+                "call": "add",
+                "args": [{ "call": "int_lit", "args": [20] }, { "call": "int_lit", "args": [22] }]
+              },
+              { "call": "int_lit", "args": [0] }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "program",
+        "args": [
+          "first_of_pair",
+          {
+            "call": "fst",
+            "args": [
+              {
+                "call": "pair",
+                "args": [
+                  { "call": "bool_lit", "args": ["true"] },
+                  { "call": "int_lit", "args": [7] }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "@type": "Fact",
+      "comment": "lookup(Name, Env, Type): the innermost binding of Name in Env has Type.",
+      "then": {
+        "call": "lookup",
+        "args": [
+          { "@id": "var:Name" },
+          {
+            "list": [{ "list": [{ "@id": "var:Name" }, { "@id": "var:Type" }] }],
+            "tail": { "@id": "var:_0" }
+          },
+          { "@id": "var:Type" }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "not_identical", "args": [{ "@id": "var:Name" }, { "@id": "var:Other" }] },
+        {
+          "call": "lookup",
+          "args": [{ "@id": "var:Name" }, { "@id": "var:Rest" }, { "@id": "var:Type" }]
+        }
+      ],
+      "then": {
+        "call": "lookup",
+        "args": [
+          { "@id": "var:Name" },
+          {
+            "list": [{ "list": [{ "@id": "var:Other" }, { "@id": "var:_0" }] }],
+            "tail": { "@id": "var:Rest" }
+          },
+          { "@id": "var:Type" }
+        ]
+      }
+    },
+    {
+      "@type": "Fact",
+      "comment": "type_expr(Env, Expr, Type): in Env, Expr has Type. Each rule is called on a smaller part of the expression, so the search ends.",
+      "then": {
+        "call": "type_expr",
+        "args": [{ "@id": "var:_0" }, { "call": "int_lit", "args": [{ "@id": "var:_1" }] }, "int"]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "type_expr",
+        "args": [{ "@id": "var:_0" }, { "call": "bool_lit", "args": [{ "@id": "var:_1" }] }, "bool"]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        {
+          "call": "lookup",
+          "args": [{ "@id": "var:Name" }, { "@id": "var:Env" }, { "@id": "var:Type" }]
+        }
+      ],
+      "then": {
+        "call": "type_expr",
+        "args": [
+          { "@id": "var:Env" },
+          { "call": "ref", "args": [{ "@id": "var:Name" }] },
+          { "@id": "var:Type" }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "A function's body is typed with its parameter added to the environment.",
+      "and": [
+        {
+          "call": "type_expr",
+          "args": [
+            {
+              "list": [{ "list": [{ "@id": "var:Name" }, { "@id": "var:ArgType" }] }],
+              "tail": { "@id": "var:Env" }
+            },
+            { "@id": "var:Body" },
+            { "@id": "var:BodyType" }
+          ]
+        }
+      ],
+      "then": {
+        "call": "type_expr",
+        "args": [
+          { "@id": "var:Env" },
+          {
+            "call": "lam",
+            "args": [{ "@id": "var:Name" }, { "@id": "var:ArgType" }, { "@id": "var:Body" }]
+          },
+          { "call": "fun", "args": [{ "@id": "var:ArgType" }, { "@id": "var:BodyType" }] }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "A call needs a function whose parameter type is the argument's type; the shared variable ArgType makes the two agree.",
+      "and": [
+        {
+          "call": "type_expr",
+          "args": [
+            { "@id": "var:Env" },
+            { "@id": "var:Fn" },
+            { "call": "fun", "args": [{ "@id": "var:ArgType" }, { "@id": "var:ResultType" }] }
+          ]
+        },
+        {
+          "call": "type_expr",
+          "args": [{ "@id": "var:Env" }, { "@id": "var:Arg" }, { "@id": "var:ArgType" }]
+        }
+      ],
+      "then": {
+        "call": "type_expr",
+        "args": [
+          { "@id": "var:Env" },
+          { "call": "app", "args": [{ "@id": "var:Fn" }, { "@id": "var:Arg" }] },
+          { "@id": "var:ResultType" }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "type_expr", "args": [{ "@id": "var:Env" }, { "@id": "var:Left" }, "int"] },
+        { "call": "type_expr", "args": [{ "@id": "var:Env" }, { "@id": "var:Right" }, "int"] }
+      ],
+      "then": {
+        "call": "type_expr",
+        "args": [
+          { "@id": "var:Env" },
+          { "call": "add", "args": [{ "@id": "var:Left" }, { "@id": "var:Right" }] },
+          "int"
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "Both branches of a conditional must have the same type.",
+      "and": [
+        { "call": "type_expr", "args": [{ "@id": "var:Env" }, { "@id": "var:Cond" }, "bool"] },
+        {
+          "call": "type_expr",
+          "args": [{ "@id": "var:Env" }, { "@id": "var:Then" }, { "@id": "var:Type" }]
+        },
+        {
+          "call": "type_expr",
+          "args": [{ "@id": "var:Env" }, { "@id": "var:Else" }, { "@id": "var:Type" }]
+        }
+      ],
+      "then": {
+        "call": "type_expr",
+        "args": [
+          { "@id": "var:Env" },
+          {
+            "call": "cond",
+            "args": [{ "@id": "var:Cond" }, { "@id": "var:Then" }, { "@id": "var:Else" }]
+          },
+          { "@id": "var:Type" }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        {
+          "call": "type_expr",
+          "args": [{ "@id": "var:Env" }, { "@id": "var:Left" }, { "@id": "var:LeftType" }]
+        },
+        {
+          "call": "type_expr",
+          "args": [{ "@id": "var:Env" }, { "@id": "var:Right" }, { "@id": "var:RightType" }]
+        }
+      ],
+      "then": {
+        "call": "type_expr",
+        "args": [
+          { "@id": "var:Env" },
+          { "call": "pair", "args": [{ "@id": "var:Left" }, { "@id": "var:Right" }] },
+          { "call": "pair", "args": [{ "@id": "var:LeftType" }, { "@id": "var:RightType" }] }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "fst and snd take the first and the second item of a pair. No program here uses snd; its rule completes the language.",
+      "and": [
+        {
+          "call": "type_expr",
+          "args": [
+            { "@id": "var:Env" },
+            { "@id": "var:Pair" },
+            { "call": "pair", "args": [{ "@id": "var:LeftType" }, { "@id": "var:_0" }] }
+          ]
+        }
+      ],
+      "then": {
+        "call": "type_expr",
+        "args": [
+          { "@id": "var:Env" },
+          { "call": "fst", "args": [{ "@id": "var:Pair" }] },
+          { "@id": "var:LeftType" }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        {
+          "call": "type_expr",
+          "args": [
+            { "@id": "var:Env" },
+            { "@id": "var:Pair" },
+            { "call": "pair", "args": [{ "@id": "var:_0" }, { "@id": "var:RightType" }] }
+          ]
+        }
+      ],
+      "then": {
+        "call": "type_expr",
+        "args": [
+          { "@id": "var:Env" },
+          { "call": "snd", "args": [{ "@id": "var:Pair" }] },
+          { "@id": "var:RightType" }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "A program's type is the type of its expression in the empty environment.",
+      "and": [
+        { "call": "program", "args": [{ "@id": "var:Name" }, { "@id": "var:Expr" }] },
+        { "call": "type_expr", "args": ["[]", { "@id": "var:Expr" }, { "@id": "var:Type" }] }
+      ],
+      "then": { "call": "type_answer", "args": [{ "@id": "var:Name" }, { "@id": "var:Type" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [{ "call": "type_answer", "args": ["compose", { "@id": "var:_0" }] }],
+      "then": {
+        "call": "type_reason",
+        "args": ["compose", "application unifies f with t1 -> t2 and g with t0 -> t1"]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [{ "call": "type_answer", "args": ["apply_id", "int"] }],
+      "then": {
+        "call": "type_reason",
+        "args": ["apply_id", "the identity function's parameter type is unified with int"]
+      }
+    },
+    {
+      "@type": "Query",
+      "and": [{ "call": "type_answer", "args": [{ "@id": "var:Name" }, { "@id": "var:Type" }] }],
+      "then": { "call": "type_answer", "args": [{ "@id": "var:Name" }, { "@id": "var:Type" }] }
+    },
+    {
+      "@type": "Query",
+      "and": [{ "call": "type_reason", "args": [{ "@id": "var:Name" }, { "@id": "var:Reason" }] }],
+      "then": { "call": "type_reason", "args": [{ "@id": "var:Name" }, { "@id": "var:Reason" }] }
+    }
+  ]
+}

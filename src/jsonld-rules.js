@@ -592,7 +592,24 @@ function directProgram(text, { base, patterns }) {
 // whose RDF reading gives no order of its own.
 const byText = (a, b) => compareText(write(a), write(b));
 
+// An integer JSON number of magnitude 2^53 or more and below 10^21, which
+// JSON-LD makes an xsd:integer after JSON parsing may have rounded it.
+function inexactInteger(value) {
+  if (typeof value === 'number') return Number.isInteger(value) && !Number.isSafeInteger(value) && Math.abs(value) < 1e21 ? value : null;
+  if (value === null || typeof value !== 'object') return null;
+  for (const item of Object.values(value)) {
+    const found = inexactInteger(item);
+    if (found !== null) return found;
+  }
+  return null;
+}
+
 export function compileJsonLdRules(text, { filename, base, scope, loadDocument, patterns: first = 0, direct = true }) {
+  const inexact = inexactInteger(programJson(text) ?? null);
+  if (inexact !== null) {
+    throw new EyemindError(`${filename}: the JSON number ${BigInt(inexact)} is an integer beyond 2^53, where JSON numbers are not exact; ` +
+      `write it as {"@value": "...", "@type": "xsd:integer"}`);
+  }
   if (direct) {
     const compiled = directProgram(text, { base, patterns: first });
     // The source relations read a program's dataset: it is made on demand.

@@ -2,7 +2,7 @@
 
 *Counting with nothing but zero and "one more" — and getting 5! = 120 out of it.*
 
-[peano.js](https://github.com/eyereasoner/eyemind/blob/main/examples/peano.js) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/peano.js) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/peano.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/peano.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=peano)
+[peano.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/peano.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/peano.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/peano.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/peano.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=peano)
 
 ---
 
@@ -46,45 +46,152 @@ arithmetic is used anywhere in this example.
 
 ## What we tell eyemind
 
-```js
-// add(A, B, C) means A + B = C: A + 0 = A, and A + (B + 1) = (A + B) + 1.
+The program is a JSON-LD document: a list of `statements`, each with a
+`@type` that says what kind of statement it is. Three relations are defined
+by a fact and a backward rule each:
 
-fact(add(A, 'zero', A))
-implied_by(add(A, s(B), s(C)), add(A, B, C))
-// multiply(A, B, C) means A * B = C: A * 0 = 0, and A * (B + 1) = A * B + A.
-fact(multiply(_, 'zero', 'zero'))
-implied_by(multiply(A, s(B), C), [multiply(A, B, D), add(A, D, C)])
-// 0! = 1, and (N + 1)! = (N + 1) * N!.
-fact(factorial('zero', s('zero')))
-implied_by(factorial(s(N), F), [factorial(N, Before), multiply(s(N), Before, F)])
-// Addition run backward enumerates every way of splitting a known sum.
-query(add(A, B, s(s(s('zero')))))
-// One derivation chains all three relations: (1*2)+3 = 5, then 5! = 120.
-query(
-  multiply(s('zero'), s(s('zero')), Product),
-  add(Product, s(s(s('zero'))), Sum),
-  factorial(Sum, Factorial),
-)
+```json
+{
+  "@type": "Fact",
+  "comment": "add(A, B, C) means A + B = C: A + 0 = A, and A + (B + 1) = (A + B) + 1.",
+  "then": { "call": "add", "args": [{ "@id": "var:A" }, "zero", { "@id": "var:A" }] }
+},
+{
+  "@type": "BackwardRule",
+  "and": [
+    { "call": "add", "args": [{ "@id": "var:A" }, { "@id": "var:B" }, { "@id": "var:C" }] }
+  ],
+  "then": {
+    "call": "add",
+    "args": [
+      { "@id": "var:A" },
+      { "call": "s", "args": [{ "@id": "var:B" }] },
+      { "call": "s", "args": [{ "@id": "var:C" }] }
+    ]
+  }
+},
+{
+  "@type": "Fact",
+  "comment": "multiply(A, B, C) means A * B = C: A * 0 = 0, and A * (B + 1) = A * B + A.",
+  "then": { "call": "multiply", "args": [{ "@id": "var:_0" }, "zero", "zero"] }
+},
+{
+  "@type": "BackwardRule",
+  "and": [
+    { "call": "multiply", "args": [{ "@id": "var:A" }, { "@id": "var:B" }, { "@id": "var:D" }] },
+    { "call": "add", "args": [{ "@id": "var:A" }, { "@id": "var:D" }, { "@id": "var:C" }] }
+  ],
+  "then": {
+    "call": "multiply",
+    "args": [
+      { "@id": "var:A" },
+      { "call": "s", "args": [{ "@id": "var:B" }] },
+      { "@id": "var:C" }
+    ]
+  }
+},
+{
+  "@type": "Fact",
+  "comment": "0! = 1, and (N + 1)! = (N + 1) * N!.",
+  "then": { "call": "factorial", "args": ["zero", { "call": "s", "args": ["zero"] }] }
+},
+{
+  "@type": "BackwardRule",
+  "and": [
+    { "call": "factorial", "args": [{ "@id": "var:N" }, { "@id": "var:Before" }] },
+    {
+      "call": "multiply",
+      "args": [
+        { "call": "s", "args": [{ "@id": "var:N" }] },
+        { "@id": "var:Before" },
+        { "@id": "var:F" }
+      ]
+    }
+  ],
+  "then": {
+    "call": "factorial",
+    "args": [{ "call": "s", "args": [{ "@id": "var:N" }] }, { "@id": "var:F" }]
+  }
+},
 ```
 
-- Capitalized names such as `A`, `B` and `N` are variables, placeholders for
-  any value; `_` means "anything, we don't care what".
-- A `fact(...)` holds as stated, for every value of its variables:
-  `add(A, 'zero', A)` says *A + 0 = A* for every A.
-- `implied_by(conclusion, premise)` is a backward rule, used on demand: to
-  show the conclusion, show the premise. A premise in square brackets needs
-  all its parts. The `add` rule says *A + (B + 1) = C + 1 if A + B = C*.
+- A `call` names a relation and its `args` are its arguments, so
+  `{ "call": "s", "args": ["zero"] }` is `s('zero')`, the number 1. A plain
+  string such as `"zero"` is a name.
+- `{ "@id": "var:A" }` is a variable, a placeholder for any value, the same
+  value wherever the statement repeats it; `var:_0` means "anything, we
+  don't care what".
+- A `Fact` holds as stated, for every value of its variables: the first
+  says `add(A, 'zero', A)`, *A + 0 = A* for every A.
+- A `BackwardRule` is used on demand: to show its `then`, show all the goals
+  of its `and`. The `add` rule says *A + (B + 1) = C + 1 if A + B = C*.
 - Multiplying is repeated adding (*A × (B + 1) = A × B + A*), and factorial
   is repeated multiplying (*(N + 1)! = (N + 1) × N!*).
-- The first `query` gives only the sum, 3, and leaves both parts open. The
-  second asks three things at once, and each result feeds the next.
+
+Then the two questions:
+
+```json
+{
+  "@type": "Query",
+  "comment": "Addition run backward enumerates every way of splitting a known sum.",
+  "and": [
+    {
+      "call": "add",
+      "args": [
+        { "@id": "var:A" },
+        { "@id": "var:B" },
+        { "call": "s", "args": [{ "call": "s", "args": [{ "call": "s", "args": ["zero"] }] }] }
+      ]
+    }
+  ],
+  "then": {
+    "call": "add",
+    "args": [
+      { "@id": "var:A" },
+      { "@id": "var:B" },
+      { "call": "s", "args": [{ "call": "s", "args": [{ "call": "s", "args": ["zero"] }] }] }
+    ]
+  }
+},
+{
+  "@type": "Query",
+  "comment": "One derivation chains all three relations: (1*2)+3 = 5, then 5! = 120.",
+  "and": [
+    {
+      "call": "multiply",
+      "args": [
+        { "call": "s", "args": ["zero"] },
+        { "call": "s", "args": [{ "call": "s", "args": ["zero"] }] },
+        { "@id": "var:Product" }
+      ]
+    },
+    {
+      "call": "add",
+      "args": [
+        { "@id": "var:Product" },
+        { "call": "s", "args": [{ "call": "s", "args": [{ "call": "s", "args": ["zero"] }] }] },
+        { "@id": "var:Sum" }
+      ]
+    },
+    { "call": "factorial", "args": [{ "@id": "var:Sum" }, { "@id": "var:Factorial" }] }
+  ],
+  …
+}
+```
+
+A `Query` asks for every solution of its `and` and reports each as its
+`then` term. The first gives only the sum, 3, and leaves both parts open.
+The second asks three things at once, and each result feeds the next; its
+`then`, left out here, joins the three goals with `and`.
 
 ---
 
 ## What eyemind concludes
 
+eyemind writes its conclusions as JSON-LD: one `ls:Answer` for each answer,
+whose `ls:term` is the answer written as a term:
+
 ```js
-// Answers: each instance of a query() that holds.
 add(s(s(s('zero'))), 'zero', s(s(s('zero'))))
 add(s(s('zero')), s('zero'), s(s(s('zero'))))
 add(s('zero'), s(s('zero')), s(s(s('zero'))))
@@ -198,9 +305,9 @@ are the only ones.
 ## Try it
 
 ```sh
-eyemind examples/peano.js            # the answers
-eyemind --proof examples/peano.js    # answers with their proof
-eyemind --goal "add(A, B, s(s(s('zero'))))" examples/peano.js
+eyemind examples/peano.jsonld            # the answers
+eyemind --proof examples/peano.jsonld    # answers with their proof
+eyemind --goal "add(A, B, s(s(s('zero'))))" examples/peano.jsonld
 ```
 
 `--goal` asks your own question instead of the program's queries; the last

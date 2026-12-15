@@ -2,7 +2,7 @@
 
 *One rule that renames many fields at once, driven by a small mapping table.*
 
-[variable-predicates.js](https://github.com/eyereasoner/eyemind/blob/main/examples/variable-predicates.js) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/variable-predicates.js) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/variable-predicates.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/variable-predicates.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=variable-predicates)
+[variable-predicates.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/variable-predicates.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/variable-predicates.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/variable-predicates.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/variable-predicates.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=variable-predicates)
 
 ---
 
@@ -33,11 +33,12 @@ property is an argument that a variable can match.
 
 Here every fact is a *triple*: a subject, a property, and a value.
 
-```js
-fact(t('alice', 'source_name', 'Alice'))
+```json
+{ "@type": "Fact", "then": { "call": "t", "args": ["alice", "source_age", 30] } },
 ```
 
-reads *alice has source_name 'Alice'*.
+reads *alice has source_age 30*: a `Fact` states its `then` as true, and the
+`call` `t` has the three `args` subject, property and value.
 
 The trick is that the property in the middle is just data, so a rule can put
 a variable there and treat the property name like any other value.
@@ -46,26 +47,49 @@ a variable there and treat the property name like any other value.
 
 ## What we tell eyemind
 
-```js
-// t(Subject, Property, Value) statements, and the source-to-target mapping.
-fact(t('alice', 'source_name', 'Alice'))
-fact(t('alice', 'source_age', 30))
-fact(maps('source_name', 'name'))
-fact(maps('source_age', 'age'))
-implies([t(S, Source, O), maps(Source, Target)], t(S, Target, O))
-query(t('alice', 'name', Name))
-query(t('alice', 'age', Age))
+A program is a JSON-LD document with a list of `statements`. This one has
+four facts, one rule and two queries:
+
+```json
+{
+  "@type": "Fact",
+  "comment": "t(Subject, Property, Value) statements, and the source-to-target mapping.",
+  "then": { "call": "t", "args": ["alice", "source_name", "Alice"] }
+},
+{ "@type": "Fact", "then": { "call": "t", "args": ["alice", "source_age", 30] } },
+{ "@type": "Fact", "then": { "call": "maps", "args": ["source_name", "name"] } },
+{ "@type": "Fact", "then": { "call": "maps", "args": ["source_age", "age"] } },
+{
+  "@type": "Rule",
+  "and": [
+    { "call": "t", "args": [{ "@id": "var:S" }, { "@id": "var:Source" }, { "@id": "var:O" }] },
+    { "call": "maps", "args": [{ "@id": "var:Source" }, { "@id": "var:Target" }] }
+  ],
+  "then": {
+    "call": "t",
+    "args": [{ "@id": "var:S" }, { "@id": "var:Target" }, { "@id": "var:O" }]
+  }
+},
+{
+  "@type": "Query",
+  "and": [{ "call": "t", "args": ["alice", "name", { "@id": "var:Name" }] }],
+  "then": { "call": "t", "args": ["alice", "name", { "@id": "var:Name" }] }
+},
 ```
 
-- `fact(…)` states something plainly true: two fields of Alice's record, and
-  two rows of the mapping table (`maps('source_name', 'name')` reads
-  *source_name is renamed to name*).
-- `implies(conditions, conclusion)` is a **forward rule**: whenever all the
-  conditions in the square brackets hold, eyemind adds the conclusion.
-- Capitalized names such as `S`, `Source`, `O` and `Target` are variables:
-  placeholders that take whatever values make the rule fit. `Source` sits in
+- The four `Fact` statements state two fields of Alice's record, and two
+  rows of the mapping table (`maps` with `"source_name"` and `"name"` reads
+  *source_name is renamed to name*). A plain string such as `"alice"` is a
+  name.
+- A `Rule` is a **forward rule**: whenever all the goals in its `and` hold,
+  eyemind adds its `then`.
+- `{ "@id": "var:S" }` is a variable, and so are `var:Source`, `var:O` and
+  `var:Target`: placeholders that take whatever values make the rule fit,
+  the same value wherever the statement repeats them. `var:Source` sits in
   the property position, so it can match any field name.
-- `query(…)` asks a question; `Name` and `Age` are the blanks to fill in.
+- A `Query` asks a question and reports its `then` for each way its `and`
+  holds; `var:Name` is the blank to fill in. A second query asks for
+  `var:Age` the same way.
 
 The rule reads: *if S has value O under the Source name, and Source maps to
 Target, then S has value O under the Target name.* One rule covers every row
@@ -75,15 +99,16 @@ of the mapping table.
 
 ## What eyemind concludes
 
+eyemind writes its conclusions as JSON-LD: one `ls:Answer` for each answer,
+whose `ls:term` is the answer written as a term:
+
 ```js
-// Answers: each instance of a query() that holds.
 t('alice', 'name', 'Alice')
 t('alice', 'age', 30)
 ```
 
-The first line is a comment saying what follows: the answers to the two
-queries. Alice's name and age are now under the field names we wanted. The
-original facts are left as they were.
+These are the answers to the two queries. Alice's name and age are now under
+the field names we wanted. The original facts are left as they were.
 
 ---
 
@@ -174,17 +199,18 @@ are every answer of the original questions.
 ## Try it
 
 ```sh
-eyemind examples/variable-predicates.js            # the answers
-eyemind --proof examples/variable-predicates.js    # answers with their proof
+eyemind examples/variable-predicates.jsonld            # the answers
+eyemind --proof examples/variable-predicates.jsonld    # answers with their proof
 ```
 
 Or open it in the [playground](https://eyereasoner.github.io/eyemind/playground/#example=variable-predicates).
-Add a new field and a mapping row, `fact(t('alice', 'source_city', 'Gent'))`
-and `fact(maps('source_city', 'city'))`, plus the question
-`query(t('alice', 'city', _))`. The same rule answers
-`t('alice', 'city', 'Gent')`. Or add a second person,
-`fact(t('bob', 'source_age', 41))`, and ask `t(Who, 'age', Age)` with
-`--goal`: the answers are Alice's 30 and Bob's 41, from the same mapping row.
+Add a new field and a mapping row, a `Fact` whose `then` is `t` with `args`
+`["alice", "source_city", "Gent"]` and one whose `then` is `maps` with
+`["source_city", "city"]`, plus a `Query` whose `and` and `then` are both
+`t` with `["alice", "city", { "@id": "var:City" }]`. The same rule answers
+`t('alice', 'city', 'Gent')`. Or add a second person, a `Fact` of `t` with
+`["bob", "source_age", 41]`, and ask `t(Who, 'age', Age)` with `--goal`: the
+answers are Alice's 30 and Bob's 41, from the same mapping row.
 
 ---
 

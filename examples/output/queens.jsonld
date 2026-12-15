@@ -1,0 +1,13 @@
+[
+  {
+    "@id": "_:answer1",
+    "@type": [
+      "https://eyereasoner.github.io/eyemind/logic-script#Answer"
+    ],
+    "https://eyereasoner.github.io/eyemind/logic-script#term": [
+      {
+        "@value": "once(queens(8, [1, 5, 8, 6, 3, 7, 2, 4]))"
+      }
+    ]
+  }
+]

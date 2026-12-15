@@ -2,7 +2,7 @@
 
 *Two machine settings computed from sensor readings, with every sum shown.*
 
-[control-system.js](https://github.com/eyereasoner/eyemind/blob/main/examples/control-system.js) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/control-system.js) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/control-system.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/control-system.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=control-system)
+[control-system.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/control-system.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/control-system.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/control-system.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/control-system.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=control-system)
 
 ---
 
@@ -37,103 +37,197 @@ that uses a measured disturbance.
 
 ## What we tell eyemind
 
-First the readings, as facts (the program has a few more that no rule uses):
+The program is a JSON-LD document: a list of `statements`, each with a
+`@type` that says what kind of statement it is. First the readings, as
+facts (the program has a few more that no rule uses):
 
-```js
-fact(measurement1('input1', [6, 11]))
-fact(measurement2('input2', 'true'))
-fact(measurement3('disturbance1', 35766))
-fact(measurement4('output2', 24))
-fact(observation3('state3', 22))
-fact(target2('output2', 29))
-// …
+```json
+{
+  "@type": "Fact",
+  "comment": "measurements",
+  "then": { "call": "measurement1", "args": ["input1", { "list": [6, 11] }] }
+},
+…
+{ "@type": "Fact", "then": { "call": "measurement2", "args": ["input2", "true"] } },
+…
+{ "@type": "Fact", "then": { "call": "measurement3", "args": ["disturbance1", 35766] } },
+{ "@type": "Fact", "then": { "call": "measurement4", "args": ["output2", 24] } },
+…
+{ "@type": "Fact", "then": { "call": "observation3", "args": ["state3", 22] } },
+{
+  "@type": "Fact",
+  "comment": "targets",
+  "then": { "call": "target2", "args": ["output2", 29] }
+},
 ```
+
+A `Fact` states its `then` as true. A `call` names a relation and its
+`args` are its arguments; a plain string such as `"input1"` is a name, and
+`{ "list": [6, 11] }` is the pair [6, 11].
 
 Then the rule for actuator 1:
 
-```js
-implied_by(
-  control1('actuator1', C),
-  [
-    measurement10('input1', M1),
-    measurement2('input2', 'true'),
-    measurement3('disturbance1', D1),
-    gt(D1, 0),                      // the logarithm needs a positive disturbance
-    is(C1, mul(M1, 19.6)),          // proportional part
-    is(C2, div(log(D1), log(10))),  // compensation part: log10 of the disturbance
-    is(C, sub(C1, C2)),             // simple feedforward control
+```json
+{
+  "@type": "BackwardRule",
+  "comment": "Actuator 1, simple feedforward control: a proportional part minus a compensation part, the base-10 logarithm of the disturbance, which must be positive.",
+  "and": [
+    { "call": "measurement10", "args": ["input1", { "@id": "var:M1" }] },
+    { "call": "measurement2", "args": ["input2", "true"] },
+    { "call": "measurement3", "args": ["disturbance1", { "@id": "var:D1" }] },
+    { "call": "gt", "args": [{ "@id": "var:D1" }, 0] },
+    {
+      "call": "is",
+      "args": [
+        { "@id": "var:C1" },
+        { "call": "mul", "args": [{ "@id": "var:M1" }, { "@value": "19.6", "@type": "Float" }] }
+      ]
+    },
+    {
+      "call": "is",
+      "args": [
+        { "@id": "var:C2" },
+        {
+          "call": "div",
+          "args": [
+            { "call": "log", "args": [{ "@id": "var:D1" }] },
+            { "call": "log", "args": [10] }
+          ]
+        }
+      ]
+    },
+    {
+      "call": "is",
+      "args": [
+        { "@id": "var:C" },
+        { "call": "sub", "args": [{ "@id": "var:C1" }, { "@id": "var:C2" }] }
+      ]
+    }
   ],
-)
+  "then": { "call": "control1", "args": ["actuator1", { "@id": "var:C" }] }
+},
 ```
 
-`implied_by(head, body)` is a backward rule: *"the head holds if every part
-of the body holds"*. Capitalized names such as `C` and `M1` are variables,
-placeholders filled in as the rule runs.
+A `BackwardRule` says *"the `then` holds if every goal of the `and`
+holds"*, worked out on demand. `{ "@id": "var:C" }` and
+`{ "@id": "var:M1" }` are variables, placeholders filled in as the rule
+runs.
 
-`is(X, Expr)` means *"calculate"*: it sets `X` to the value of an arithmetic
-expression built from `mul` (times), `div` (divided by), `sub` (minus), `add`
-(plus), `log` and `sqrt`. `gt(A, B)` tests *A is greater than B*. These are
-**builtins**: operations built into eyemind rather than defined by rules.
-Because a logarithm of zero or less is undefined, the rule first checks
-with `gt` that the disturbance is positive.
+An `is` call means *"calculate"*: it sets its first argument to the value
+of the arithmetic expression in its second, built from `mul` (times), `div`
+(divided by), `sub` (minus), `add` (plus), `log` and `sqrt`. `gt(A, B)`
+tests *A is greater than B*. These are **builtins**: operations built into
+eyemind rather than defined by rules. Because a logarithm of zero or less
+is undefined, the rule first checks with `gt` that the disturbance is
+positive.
 
 `measurement10` is a helper that turns a pair like `[6, 11]` into one
 number: if the first value is smaller, the square root of the difference
 (here √5); otherwise the first value. It has two rules, one for each case,
 and the cases exclude each other.
 
-Numbers with a decimal point, like `19.6`, are *floating-point* numbers,
-which a computer stores to about 16 digits; whole numbers like `29` are
-exact integers.
+Numbers with a decimal point, written `{ "@value": "19.6", "@type": "Float" }`,
+are *floating-point* numbers, which a computer stores to about 16 digits;
+JSON numbers like `29` are exact integers.
 
 ---
 
 ## Actuator 2, and guarding a division
 
-```js
-implied_by(
-  control1('actuator2', C),
-  [
-    observation3('state3', P3),
-    measurement4('output2', M4),
-    target2('output2', T2),
-    is(E, sub(T2, M4)),        // error: target minus output
-    is(D, sub(P3, M4)),        // differential error: observed state minus output
-    is(C1, mul(5.8, E)),       // proportional part
-    nonlinear_part(E, D, C2),  // nonlinear differential part
-    is(C, add(C1, C2)),        // PND feedback control
+```json
+{
+  "@type": "BackwardRule",
+  "comment": "Actuator 2, PND feedback control: a proportional part of the error (target minus output) plus a nonlinear differential part of the error and the differential error (observed state minus output).",
+  "and": [
+    { "call": "observation3", "args": ["state3", { "@id": "var:P3" }] },
+    { "call": "measurement4", "args": ["output2", { "@id": "var:M4" }] },
+    { "call": "target2", "args": ["output2", { "@id": "var:T2" }] },
+    {
+      "call": "is",
+      "args": [
+        { "@id": "var:E" },
+        { "call": "sub", "args": [{ "@id": "var:T2" }, { "@id": "var:M4" }] }
+      ]
+    },
+    {
+      "call": "is",
+      "args": [
+        { "@id": "var:D" },
+        { "call": "sub", "args": [{ "@id": "var:P3" }, { "@id": "var:M4" }] }
+      ]
+    },
+    {
+      "call": "is",
+      "args": [
+        { "@id": "var:C1" },
+        { "call": "mul", "args": [{ "@value": "5.8", "@type": "Float" }, { "@id": "var:E" }] }
+      ]
+    },
+    {
+      "call": "nonlinear_part",
+      "args": [{ "@id": "var:E" }, { "@id": "var:D" }, { "@id": "var:C2" }]
+    },
+    {
+      "call": "is",
+      "args": [
+        { "@id": "var:C" },
+        { "call": "add", "args": [{ "@id": "var:C1" }, { "@id": "var:C2" }] }
+      ]
+    }
   ],
-)
-
-implied_by(
-  nonlinear_part(E, D, C2),
-  [
-    ne(E, 0),
-    is(N, div(7.3, E)), // nonlinear factor
-    is(C2, mul(N, D)),
+  "then": { "call": "control1", "args": ["actuator2", { "@id": "var:C" }] }
+},
+{
+  "@type": "BackwardRule",
+  "comment": "The nonlinear factor 7.3 / E grows without bound as the error shrinks, and is undefined at zero error; on target, the nonlinear part is left out.",
+  "and": [
+    { "call": "ne", "args": [{ "@id": "var:E" }, 0] },
+    {
+      "call": "is",
+      "args": [
+        { "@id": "var:N" },
+        { "call": "div", "args": [{ "@value": "7.3", "@type": "Float" }, { "@id": "var:E" }] }
+      ]
+    },
+    {
+      "call": "is",
+      "args": [
+        { "@id": "var:C2" },
+        { "call": "mul", "args": [{ "@id": "var:N" }, { "@id": "var:D" }] }
+      ]
+    }
   ],
-)
-implied_by(nonlinear_part(E, _, 0), eq(E, 0))
+  "then": {
+    "call": "nonlinear_part",
+    "args": [{ "@id": "var:E" }, { "@id": "var:D" }, { "@id": "var:C2" }]
+  }
+},
+{
+  "@type": "BackwardRule",
+  "and": [{ "call": "eq", "args": [{ "@id": "var:E" }, 0] }],
+  "then": { "call": "nonlinear_part", "args": [{ "@id": "var:E" }, { "@id": "var:_0" }, 0] }
+},
 ```
 
 Actuator 2 adds a *proportional* part (5.8 times the error) and a
 *nonlinear* part. The nonlinear factor divides by the error. On target the
 error is zero, and dividing by zero would stop the run, so two exclusive
-rules split the cases: `ne(E, 0)` (*E is not 0*) computes the factor, and
-`eq(E, 0)` (*E equals 0*) leaves the nonlinear part out as 0.
+rules split the cases: the one whose `and` starts with `ne(E, 0)` (*E is
+not 0*) computes the factor, and the one with `eq(E, 0)` (*E equals 0*)
+leaves the nonlinear part out as 0.
 
 ---
 
 ## What eyemind concludes
 
 ```js
-// Answers: each instance of a query() that holds.
 control1('actuator1', 39.27346198678276)
 control1('actuator2', 26.08)
 ```
 
-The first line is a comment saying what follows. The program asks
-`query(control1(_, _))`, *"which commands can be computed?"*, and gets one
+eyemind writes its conclusions as JSON-LD: one `ls:Answer` for each answer,
+whose `ls:term` is the answer written as a term. The program's `Query`
+asks for `control1(_0, _1)`, *"which commands can be computed?"*, and gets one
 answer per actuator: actuator 1 gets about 39.27, actuator 2 gets 26.08. The
 numbers are printed in full, as the computer holds them.
 
@@ -221,11 +315,12 @@ say the formulas are good control engineering.
 ## Try it
 
 ```sh
-eyemind examples/control-system.js            # the commands
-eyemind --proof examples/control-system.js    # answers with their proof
+eyemind examples/control-system.jsonld            # the commands
+eyemind --proof examples/control-system.jsonld    # answers with their proof
 ```
 
-Raise the target to `fact(target2('output2', 34))`: the error becomes 10,
+Raise the target to 34, with the `args` of the `target2` fact
+`["output2", 34]`: the error becomes 10,
 and actuator 2's command becomes `56.54` instead of `26.08`; actuator 1 is
 unchanged. Set the target to `24`, the current output: the error is zero, the
 nonlinear part is left out, and the command is `0.0`. Set the disturbance to

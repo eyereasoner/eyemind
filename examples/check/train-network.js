@@ -1,9 +1,9 @@
 // Checked answers: these follow from the input program and are every answer of its questions.
-reaches('amsterdam', 'amsterdam')
-reaches('amsterdam', 'brussels')
-reaches('amsterdam', 'lyon')
-reaches('amsterdam', 'paris')
-unreachable('london')
+reaches('Amsterdam', 'Amsterdam')
+reaches('Amsterdam', 'Brussels')
+reaches('Amsterdam', 'Lyon')
+reaches('Amsterdam', 'Paris')
+ls_result(unreachable('Amsterdam', 'London'))
 
 // Proof check (LS-SPEC 11.2-11.6):
 // Questions: every claim is an answer, and every required answer is claimed.

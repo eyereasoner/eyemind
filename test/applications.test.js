@@ -1,18 +1,49 @@
 // Independent answers and boundary cases for practical and mathematical examples.
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { checkProof, loadText, run } from '../src/index.js';
+import { loadInputs } from '../src/formats.js';
+import { writeJsonLdRules } from '../src/jsonld-rules.js';
 import { assert } from './helpers.js';
 
-function solve(name, goal, edit = (text) => text) {
-  const text = readFileSync(new URL(`../examples/${name}.js`, import.meta.url), 'utf8');
-  return run(loadText(edit(text)), { goal }).answers;
+// An example's JSON-LD program, or the test program of that name.
+function document(name) {
+  const fixture = new URL(`programs/${name}.jsonld`, import.meta.url);
+  return JSON.parse(readFileSync(existsSync(fixture) ? fixture : new URL(`../examples/${name}.jsonld`, import.meta.url), 'utf8'));
+}
+const load = (program) => loadInputs([[JSON.stringify(program), 'program.jsonld']]).program;
+// Statements written as Logic Script terms, as JSON-LD.
+const statements = (text) => JSON.parse(writeJsonLdRules(loadText(text).sources)).statements;
+
+// The calls of name anywhere in a program.
+function callsOf(value, name, found = []) {
+  if (Array.isArray(value)) value.forEach((item) => callsOf(item, name, found));
+  else if (value !== null && typeof value === 'object') {
+    if (value.call === name) found.push(value);
+    Object.values(value).forEach((item) => callsOf(item, name, found));
+  }
+  return found;
+}
+// The one call of name whose arguments start with the given JSON values.
+function call(program, name, ...start) {
+  const found = callsOf(program, name).filter((c) => start.every((arg, i) => JSON.stringify(c.args?.[i]) === JSON.stringify(arg)));
+  assert.equal(found.length, 1, `${name}(${start.join(', ')}, ...)`);
+  return found[0];
+}
+
+// The answers of goal, after edit changes the program in place.
+function solve(name, goal, edit = () => {}) {
+  const program = document(name);
+  edit(program);
+  return run(load(program), { goal }).answers;
 }
 
 export const tests = {
   'Goldbach search returns exactly the least prime split of each small even number'() {
-    const text = readFileSync(new URL('../examples/goldbach.js', import.meta.url), 'utf8')
-      .replace('implies([in_range(2, 25, I), is(N, pow(2, I)), split(N, Pair)], goldbach(N, Pair))',
-        'for (let n = 4; n <= 100; n += 2) query(split(n, Pair))');
+    const text = document('goldbach');
+    const at = text.statements.findIndex((statement) => statement.then?.call === 'goldbach');
+    const queries = [];
+    for (let n = 4; n <= 100; n += 2) queries.push(`query(split(${n}, Pair))`);
+    text.statements.splice(at, 1, ...statements(queries.join('\n')));
     const prime = (n) => {
       if (n < 2) return false;
       for (let d = 2; d * d <= n; d++) if (n % d === 0) return false;
@@ -24,7 +55,7 @@ export const tests = {
       while (!prime(p) || !prime(n - p)) p++;
       expected.push(`split(${n}, [${p}, ${n - p}])`);
     }
-    const program = loadText(text);
+    const program = load(text);
     const result = run(program, { proof: true });
     assert.deepEqual(result.answers, expected);
     assert.ok(checkProof(program, result.proof, { allowTrusted: false }).valid);
@@ -32,16 +63,24 @@ export const tests = {
 
   'zebra retains the puzzle answer and needs the clue that supplies the blue house'() {
     assert.deepEqual(solve('zebra', 'zebra(Water, Zebra)'), ["zebra('norwegian', 'japanese')"]);
-    const withoutBlue = (text) => text.replace(
-      "    adjacent(house(_, 'norwegian', _, _, _), house('blue', _, _, _, _), Houses),\n", '');
+    const withoutBlue = (program) => {
+      const clue = callsOf(program, 'adjacent').filter((c) => c.args[0].args?.[1] === 'norwegian' && c.args[1].args?.[0] === 'blue');
+      assert.equal(clue.length, 1);
+      for (const statement of program.statements) {
+        if (statement.and?.includes(clue[0])) statement.and.splice(statement.and.indexOf(clue[0]), 1);
+      }
+    };
     assert.deepEqual(solve('zebra', 'zebra(Water, Zebra)', withoutBlue), []);
   },
 
   'map colouring revisits an earlier colour and reports an exhausted palette'() {
-    const source = readFileSync(new URL('../examples/four-color.js', import.meta.url), 'utf8');
+    // The rules, before the map of the European Union, with two colours.
+    const source = document('four-color');
+    const map = source.statements.findIndex((statement) => String(statement.comment).includes('The map of the European Union'));
+    const palette = JSON.stringify(source.statements.slice(0, map)).replace('{"list":["red","green","blue","yellow"]}', '{"list":["red","green"]}');
+    assert.notEqual(palette, JSON.stringify(source.statements.slice(0, map)), 'the four colours');
+    const rules = (text) => ({ ...source, statements: [...JSON.parse(palette), ...statements(text)] });
     // With two colours, A=red, D=red, B=green strands C. D must become green.
-    const rules = source.split('// The map of the European Union.')[0]
-      .replace("['red', 'green', 'blue', 'yellow']", "['red', 'green']");
     const path = `
       fact(neighbours('C', ['B', 'D']))
       fact(neighbours('B', ['A', 'C']))
@@ -49,7 +88,7 @@ export const tests = {
       fact(neighbours('A', ['B']))
       query(colors('path', Places))
     `;
-    const program = loadText(rules + path);
+    const program = load(rules(path));
     const result = run(program, { proof: true });
     assert.deepEqual(result.answers,
       ["colors('path', [['C', 'red'], ['B', 'green'], ['D', 'green'], ['A', 'red']])"]);
@@ -61,7 +100,7 @@ export const tests = {
       query(colors('triangle', Places))
       query(color_places(['A', 'B', 'C'], [], 'failed'))
     `;
-    const impossible = loadText(rules + triangle);
+    const impossible = load(rules(triangle));
     const failure = run(impossible, { proof: true });
     assert.deepEqual(failure.answers, ["color_places(['A', 'B', 'C'], [], 'failed')"]);
     assert.ok(checkProof(impossible, failure.proof, { allowTrusted: false }).valid);
@@ -72,14 +111,14 @@ export const tests = {
       ["best_repair(['catalog_replica', 'bank_backup'], 3)"]);
     assert.deepEqual(solve('service-outage-recovery', 'restored_function(Function)'),
       ["restored_function('place_order')", "restored_function('mobile_checkout')"]);
-    const withoutCache = (text) => text.replace("node('risk_cache', 'up', [])", "node('risk_cache', 'down', [])");
+    const withoutCache = (program) => { call(program, 'node', 'risk_cache', 'up').args[1] = 'down'; };
     assert.deepEqual(solve('service-outage-recovery', 'best_repair(Plan, Cost)', withoutCache), []);
   },
 
   'critical scheduling retains both branches when prerequisite finish times tie'() {
     assert.deepEqual(solve('critical-path-schedule', 'project_finish(Finish)'), ['project_finish(23)']);
     assert.equal(solve('critical-path-schedule', 'critical_task(Task)').length, 7);
-    const tied = (text) => text.replace("task('frontend', 5,", "task('frontend', 11,");
+    const tied = (program) => { call(program, 'task', 'frontend', 5).args[1] = 11; };
     assert.deepEqual(solve('critical-path-schedule', "critical_predecessor('integration', Parent)", tied),
       ["critical_predecessor('integration', 'backend')", "critical_predecessor('integration', 'frontend')"]);
     assert.equal(solve('critical-path-schedule', 'critical_task(Task)', tied).length, 9);
@@ -97,7 +136,7 @@ export const tests = {
     assert.deepEqual(solve('cold-chain-recall', 'quarantine(Batch, Evidence)'), ["quarantine('batch_a', 'logger_a')"]);
     assert.deepEqual(solve('cold-chain-recall', 'notify(Site, Batch)'),
       ["notify('north_depot', 'batch_a')", "notify('station_shop', 'batch_a')"]);
-    const advanced = (text) => text.replace('checkpoint(42)', 'checkpoint(44)');
+    const advanced = (program) => { call(program, 'checkpoint', 42).args[0] = 44; };
     assert.deepEqual(solve('cold-chain-recall', 'quarantine(Batch, Evidence)', advanced), []);
     assert.deepEqual(solve('cold-chain-recall', 'selected_reading(Id, Batch, Temperature)', advanced),
       ["selected_reading('logger_b', 'batch_b', 75)"]);
@@ -109,10 +148,10 @@ export const tests = {
       "recommended('clara', 'haga', 800)", "recommended('davi', 'haga', 1600)",
     ]);
     assert.equal(solve('school-placement-audit', 'audit_flag(Student, Reason)').length, 6);
-    const tied = (text) => `${text}\nfact(candidate('ada', 'tie_school', 2000, 1800, 1))\n`;
+    const tied = (program) => { program.statements.push(...statements("fact(candidate('ada', 'tie_school', 2000, 1800, 1))")); };
     assert.deepEqual(solve('school-placement-audit', "recommended('ada', School, Score)", tied),
       ["recommended('ada', 'lindholmen', 1800)", "recommended('ada', 'tie_school', 1800)"]);
-    const equallyGood = (text) => text.replace("'centrum', 600, 3600, 2", "'centrum', 600, 1800, 1");
+    const equallyGood = (program) => { call(program, 'candidate', 'ada', 'centrum', 600, 3600, 2).args.splice(3, 2, 1800, 1); };
     assert.deepEqual(solve('school-placement-audit', "audit_flag('ada', Reason)", equallyGood), []);
   },
 

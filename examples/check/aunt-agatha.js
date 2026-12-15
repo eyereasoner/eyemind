@@ -1,9 +1,9 @@
 // Checked answers: these follow from the input program and are every answer of its questions.
-witness('agatha', world(richer('no', 'yes', 'yes'), hates('yes', 'no', 'yes', 'yes', 'no', 'yes', 'no', 'yes', 'no')))
-models('agatha', 4)
-models('butler', 0)
-models('charles', 0)
-entailed(killed('agatha', 'agatha'))
+witness(iri('http://example.org/dreadbury#agatha'), world(richer('no', 'yes', 'no'), hates('yes', 'no', 'yes', 'yes', 'no', 'yes', 'no', 'no', 'no')))
+result_rdf(iri('http://example.org/dreadbury#agatha'), iri('http://example.org/dreadbury#models'), 4, 'default_graph')
+result_rdf(iri('http://example.org/dreadbury#butler'), iri('http://example.org/dreadbury#models'), 0, 'default_graph')
+result_rdf(iri('http://example.org/dreadbury#charles'), iri('http://example.org/dreadbury#models'), 0, 'default_graph')
+result_rdf(iri('http://example.org/dreadbury#agatha'), iri('http://example.org/dreadbury#killed'), iri('http://example.org/dreadbury#agatha'), 'default_graph')
 
 // Proof check (LS-SPEC 11.2-11.6):
 // Questions: every claim is an answer, and every required answer is claimed.

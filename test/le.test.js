@@ -624,7 +624,7 @@ Socrates owes 7 by 2024-03-16
 the knowledge base k includes:
 a thing is wet if the thing rained.
 query q is: which thing is wet.`), '')), /does not explain answers that rest on assumptions/);
-    assert.match(cli(['--explain', 'examples/socrates.js']).stderr, /--explain explains the answers of Logical English \(\.le\) inputs/);
+    assert.match(cli(['--explain', 'examples/socrates-n3.n3']).stderr, /--explain explains the answers of Logical English \(\.le\) inputs/);
     assert.match(cli(['--explain', '--proof', 'examples/socrates-en.le']).stderr, /cannot be combined with --proof/);
   },
 
@@ -773,7 +773,7 @@ query two is: which thing is an employee.`;
     assert.equal(cli(['--prove-and-check', 'examples/socrates-en.le']).code, 0);
     assert.equal(cli(['--to', 'eyemind', 'examples/socrates-en.le']).stdout,
       "// Answers: each instance of a query() that holds.\nstruct('le:answer', 'mortal', 'Socrates', 'Mortal')\nstruct('le:answer', 'mortal', 'Socrates', 'Human')\n");
-    assert.match(cli(['--to', 'le', 'examples/socrates.js']).stderr, /answers of a Logical English run/);
+    assert.match(cli(['--to', 'le', 'test/programs/socrates.jsonld']).stderr, /answers of a Logical English run/);
     assert.match(errorOf(() => loadInputs([['the templates are: *a thing* is human.', 'x.le'], ['fact(p)', 'x.js']])), /takes .le files/);
     assert.match(cli(['--owl2rl', 'examples/socrates-en.le']).stderr, /without RDF logic switches/);
   },

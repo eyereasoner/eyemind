@@ -1,0 +1,166 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Program",
+  "comment": [
+    "Deep taxonomy: a classification 10 levels deep. One individual, ind, is of class n0, and at every level K a member of class n(K-1) is also a member of three classes: nK, which continues the chain, and iK and jK, two siblings that lead nowhere. The program concludes type('ind', 'n10'): reaching n10 means following the single productive branch the whole way down, one backward step per level, so it tests how deep goal-directed search and its proof can go. The program states the three backward rules of every level, one statement each.",
+    "See https://web.archive.org/web/20101025233525/http://www.ruleml.org/WellnessRules/files/WellnessRulesN3-2009-11-10.pdf"
+  ],
+  "statements": [
+    { "@type": "Fact", "then": { "call": "type", "args": ["ind", "n0"] } },
+    {
+      "@type": "BackwardRule",
+      "and": [{ "call": "type", "args": [{ "@id": "var:X" }, "n0"] }],
+      "then": { "call": "type", "args": [{ "@id": "var:X" }, "n1"] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [{ "call": "type", "args": [{ "@id": "var:X" }, "n0"] }],
+      "then": { "call": "type", "args": [{ "@id": "var:X" }, "i1"] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [{ "call": "type", "args": [{ "@id": "var:X" }, "n0"] }],
+      "then": { "call": "type", "args": [{ "@id": "var:X" }, "j1"] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [{ "call": "type", "args": [{ "@id": "var:X" }, "n1"] }],
+      "then": { "call": "type", "args": [{ "@id": "var:X" }, "n2"] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [{ "call": "type", "args": [{ "@id": "var:X" }, "n1"] }],
+      "then": { "call": "type", "args": [{ "@id": "var:X" }, "i2"] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [{ "call": "type", "args": [{ "@id": "var:X" }, "n1"] }],
+      "then": { "call": "type", "args": [{ "@id": "var:X" }, "j2"] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [{ "call": "type", "args": [{ "@id": "var:X" }, "n2"] }],
+      "then": { "call": "type", "args": [{ "@id": "var:X" }, "n3"] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [{ "call": "type", "args": [{ "@id": "var:X" }, "n2"] }],
+      "then": { "call": "type", "args": [{ "@id": "var:X" }, "i3"] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [{ "call": "type", "args": [{ "@id": "var:X" }, "n2"] }],
+      "then": { "call": "type", "args": [{ "@id": "var:X" }, "j3"] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [{ "call": "type", "args": [{ "@id": "var:X" }, "n3"] }],
+      "then": { "call": "type", "args": [{ "@id": "var:X" }, "n4"] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [{ "call": "type", "args": [{ "@id": "var:X" }, "n3"] }],
+      "then": { "call": "type", "args": [{ "@id": "var:X" }, "i4"] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [{ "call": "type", "args": [{ "@id": "var:X" }, "n3"] }],
+      "then": { "call": "type", "args": [{ "@id": "var:X" }, "j4"] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [{ "call": "type", "args": [{ "@id": "var:X" }, "n4"] }],
+      "then": { "call": "type", "args": [{ "@id": "var:X" }, "n5"] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [{ "call": "type", "args": [{ "@id": "var:X" }, "n4"] }],
+      "then": { "call": "type", "args": [{ "@id": "var:X" }, "i5"] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [{ "call": "type", "args": [{ "@id": "var:X" }, "n4"] }],
+      "then": { "call": "type", "args": [{ "@id": "var:X" }, "j5"] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [{ "call": "type", "args": [{ "@id": "var:X" }, "n5"] }],
+      "then": { "call": "type", "args": [{ "@id": "var:X" }, "n6"] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [{ "call": "type", "args": [{ "@id": "var:X" }, "n5"] }],
+      "then": { "call": "type", "args": [{ "@id": "var:X" }, "i6"] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [{ "call": "type", "args": [{ "@id": "var:X" }, "n5"] }],
+      "then": { "call": "type", "args": [{ "@id": "var:X" }, "j6"] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [{ "call": "type", "args": [{ "@id": "var:X" }, "n6"] }],
+      "then": { "call": "type", "args": [{ "@id": "var:X" }, "n7"] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [{ "call": "type", "args": [{ "@id": "var:X" }, "n6"] }],
+      "then": { "call": "type", "args": [{ "@id": "var:X" }, "i7"] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [{ "call": "type", "args": [{ "@id": "var:X" }, "n6"] }],
+      "then": { "call": "type", "args": [{ "@id": "var:X" }, "j7"] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [{ "call": "type", "args": [{ "@id": "var:X" }, "n7"] }],
+      "then": { "call": "type", "args": [{ "@id": "var:X" }, "n8"] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [{ "call": "type", "args": [{ "@id": "var:X" }, "n7"] }],
+      "then": { "call": "type", "args": [{ "@id": "var:X" }, "i8"] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [{ "call": "type", "args": [{ "@id": "var:X" }, "n7"] }],
+      "then": { "call": "type", "args": [{ "@id": "var:X" }, "j8"] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [{ "call": "type", "args": [{ "@id": "var:X" }, "n8"] }],
+      "then": { "call": "type", "args": [{ "@id": "var:X" }, "n9"] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [{ "call": "type", "args": [{ "@id": "var:X" }, "n8"] }],
+      "then": { "call": "type", "args": [{ "@id": "var:X" }, "i9"] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [{ "call": "type", "args": [{ "@id": "var:X" }, "n8"] }],
+      "then": { "call": "type", "args": [{ "@id": "var:X" }, "j9"] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [{ "call": "type", "args": [{ "@id": "var:X" }, "n9"] }],
+      "then": { "call": "type", "args": [{ "@id": "var:X" }, "n10"] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [{ "call": "type", "args": [{ "@id": "var:X" }, "n9"] }],
+      "then": { "call": "type", "args": [{ "@id": "var:X" }, "i10"] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [{ "call": "type", "args": [{ "@id": "var:X" }, "n9"] }],
+      "then": { "call": "type", "args": [{ "@id": "var:X" }, "j10"] }
+    },
+    {
+      "@type": "Query",
+      "and": [{ "call": "type", "args": [{ "@id": "var:X" }, "n10"] }],
+      "then": { "call": "type", "args": [{ "@id": "var:X" }, "n10"] }
+    }
+  ]
+}

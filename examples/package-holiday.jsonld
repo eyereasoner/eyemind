@@ -1,0 +1,1110 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Program",
+  "comment": [
+    "Package holidays under two rulebooks. A tour operator's cancellation terms, written as an ODRL offer (Open Digital Rights Language, a standard vocabulary for permissions, duties and their conditions), meet the EU Package Travel Directive (PTD) in two versions: Directive (EU) 2015/2302 as in force, and its revision, approved by the European Parliament on 12 March 2026 and then adopted by the Council. The revision applies after transposition: Member States have 28 months to transpose it and 6 more months to apply it. Each planned cancellation is decided under both versions, every outcome cites its basis, and the program lists what the revision would change: request r4, cancelled because floods closed the departure airport, becomes free; the voucher of r6 gets fixed terms; and both complaints get deadlines.",
+    "In force: a traveller may cancel before departure, paying the organiser's termination fee (Art. 12(1)); without a fee when unavoidable and extraordinary circumstances at the destination or its immediate vicinity significantly affect the package (Art. 12(2)); refunds are due within 14 days (Art. 12(4)). The 2015 Directive has no rules on vouchers. Revision: such circumstances at the point of departure count too; vouchers are optional for the traveller, worth at least the refund, valid for at most 12 months, and refunded when unused; complaints are acknowledged within 7 days and answered with reasons within 60 days.",
+    "The example shows a policy evaluated from triples, with every unmet condition reported; comparisons decided both ways, so no step rests on negation; and the same requests run through two rulebooks side by side.",
+    "Scope: whether circumstances are unavoidable and extraordinary and significantly affect the package is assessed in advance and given as input. Whether the operator's fee scale is reasonable and justifiable, as Art. 12(1) requires, is not assessed. National rules, the 2015 Directive's other articles and the revision's further changes are outside this model.",
+    "Reading guide: 1. the operator's terms, as triples t(Subject, Predicate, Object); 2. the bookings and the cancellation requests; 3. gate 1, the terms: policy_result/2 evaluates the ODRL triples and permits a cancellation or refuses it, with every unmet condition; 4. gate 2, the directive: free_cancellation/4 and settle/7, one row per version; 5. assessment/4 combines both gates per version, with the basis cited; 6. complaints are planned per version with complaint_plan/4; 7. changed/3 lists every outcome the revision would change.",
+    "Sources: https://eur-lex.europa.eu/eli/dir/2015/2302/oj/eng https://www.europarl.europa.eu/news/en/press-room/20260306IPR37536/package-travel-parliament-greenlights-new-rules-to-protect-holidaymakers https://www.w3.org/TR/odrl-model/"
+  ],
+  "statements": [
+    { "@type": "Fact", "then": { "call": "regime", "args": ["directive_2015"] } },
+    { "@type": "Fact", "then": { "call": "regime", "args": ["revised_2026"] } },
+    {
+      "@type": "Fact",
+      "comment": "The operator's terms, as an ODRL offer. Gate 1 reads these triples: the offer, its assigner, its permission and action, the conditions as one odrl:and constraint, and the fee scale of the compensation duty. The local profile adds the action ex:cancel, the left operands ex:requesterRole and ex:daysBeforeDeparture, and the duty property ex:feeScale, whose bands give the fee as a share of the price by the number of days left.",
+      "then": { "call": "t", "args": ["ex:terms", "rdf:type", "odrl:Offer"] }
+    },
+    {
+      "@type": "Fact",
+      "then": { "call": "t", "args": ["ex:terms", "odrl:assigner", "ex:sunTrips"] }
+    },
+    {
+      "@type": "Fact",
+      "then": { "call": "t", "args": ["ex:terms", "odrl:permission", "ex:cancellation"] }
+    },
+    {
+      "@type": "Fact",
+      "then": { "call": "t", "args": ["ex:cancellation", "odrl:action", "ex:cancel"] }
+    },
+    {
+      "@type": "Fact",
+      "then": { "call": "t", "args": ["ex:cancellation", "odrl:constraint", "ex:conditions"] }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "t",
+        "args": [
+          "ex:conditions",
+          "odrl:and",
+          { "list": ["ex:byLeadTraveller", "ex:beforeDeparture"] }
+        ]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "t",
+        "args": ["ex:byLeadTraveller", "odrl:leftOperand", "ex:requesterRole"]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": { "call": "t", "args": ["ex:byLeadTraveller", "odrl:operator", "odrl:eq"] }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "t",
+        "args": ["ex:byLeadTraveller", "odrl:rightOperand", "ex:leadTraveller"]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "t",
+        "args": ["ex:beforeDeparture", "odrl:leftOperand", "ex:daysBeforeDeparture"]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": { "call": "t", "args": ["ex:beforeDeparture", "odrl:operator", "odrl:gt"] }
+    },
+    {
+      "@type": "Fact",
+      "then": { "call": "t", "args": ["ex:beforeDeparture", "odrl:rightOperand", 0] }
+    },
+    { "@type": "Fact", "then": { "call": "t", "args": ["ex:cancellation", "odrl:duty", "ex:fee"] } },
+    {
+      "@type": "Fact",
+      "then": { "call": "t", "args": ["ex:fee", "odrl:action", "odrl:compensate"] }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "t",
+        "args": [
+          "ex:fee",
+          "ex:feeScale",
+          {
+            "list": [
+              { "call": "band", "args": [60, 999, 25] },
+              { "call": "band", "args": [30, 59, 50] },
+              { "call": "band", "args": [1, 29, 100] }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "@type": "Fact",
+      "comment": "Bookings: the operator, the lead traveller and the price in euro.",
+      "then": {
+        "call": "booking",
+        "args": [
+          "bk1",
+          { "call": "operator", "args": ["ex:sunTrips"] },
+          { "call": "lead", "args": ["anna"] },
+          { "call": "price", "args": [2400] }
+        ]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "booking",
+        "args": [
+          "bk2",
+          { "call": "operator", "args": ["ex:sunTrips"] },
+          { "call": "lead", "args": ["ben"] },
+          { "call": "price", "args": [1800] }
+        ]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "booking",
+        "args": [
+          "bk3",
+          { "call": "operator", "args": ["ex:sunTrips"] },
+          { "call": "lead", "args": ["chloe"] },
+          { "call": "price", "args": [1500] }
+        ]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "booking",
+        "args": [
+          "bk4",
+          { "call": "operator", "args": ["ex:sunTrips"] },
+          { "call": "lead", "args": ["david"] },
+          { "call": "price", "args": [2100] }
+        ]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "booking",
+        "args": [
+          "bk5",
+          { "call": "operator", "args": ["ex:sunTrips"] },
+          { "call": "lead", "args": ["emma"] },
+          { "call": "price", "args": [1200] }
+        ]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "booking",
+        "args": [
+          "bk6",
+          { "call": "operator", "args": ["ex:sunTrips"] },
+          { "call": "lead", "args": ["farid"] },
+          { "call": "price", "args": [1600] }
+        ]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "booking",
+        "args": [
+          "bk7",
+          { "call": "operator", "args": ["ex:sunTrips"] },
+          { "call": "lead", "args": ["gina"] },
+          { "call": "price", "args": [900] }
+        ]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "booking",
+        "args": [
+          "bk8",
+          { "call": "operator", "args": ["ex:sunTrips"] },
+          { "call": "lead", "args": ["ivy"] },
+          { "call": "price", "args": [1300] }
+        ]
+      }
+    },
+    {
+      "@type": "Fact",
+      "comment": "Cancellation requests: booking, who asks, the action, days before departure, what happened, and whether a voucher is offered and how the traveller answers.",
+      "then": {
+        "call": "request",
+        "args": [
+          "r1",
+          "bk1",
+          { "call": "by", "args": ["anna"] },
+          "ex:cancel",
+          { "call": "days", "args": [90] },
+          { "call": "circumstances", "args": ["none"] },
+          { "call": "voucher", "args": ["not_offered"] }
+        ]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "request",
+        "args": [
+          "r2",
+          "bk2",
+          { "call": "by", "args": ["ben"] },
+          "ex:cancel",
+          { "call": "days", "args": [20] },
+          { "call": "circumstances", "args": ["none"] },
+          { "call": "voucher", "args": ["not_offered"] }
+        ]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "request",
+        "args": [
+          "r3",
+          "bk3",
+          { "call": "by", "args": ["chloe"] },
+          "ex:cancel",
+          { "call": "days", "args": [10] },
+          {
+            "call": "circumstances",
+            "args": [{ "call": "at", "args": ["destination", "hurricane"] }]
+          },
+          { "call": "voucher", "args": ["not_offered"] }
+        ]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "request",
+        "args": [
+          "r4",
+          "bk4",
+          { "call": "by", "args": ["david"] },
+          "ex:cancel",
+          { "call": "days", "args": [5] },
+          {
+            "call": "circumstances",
+            "args": [{ "call": "at", "args": ["departure", "airport_closed_by_floods"] }]
+          },
+          { "call": "voucher", "args": ["not_offered"] }
+        ]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "request",
+        "args": [
+          "r5",
+          "bk5",
+          { "call": "by", "args": ["emma"] },
+          "ex:cancel",
+          { "call": "days", "args": [12] },
+          {
+            "call": "circumstances",
+            "args": [{ "call": "at", "args": ["destination", "hurricane"] }]
+          },
+          { "call": "voucher", "args": [{ "call": "offered", "args": ["refused"] }] }
+        ]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "request",
+        "args": [
+          "r6",
+          "bk6",
+          { "call": "by", "args": ["farid"] },
+          "ex:cancel",
+          { "call": "days", "args": [12] },
+          {
+            "call": "circumstances",
+            "args": [{ "call": "at", "args": ["destination", "hurricane"] }]
+          },
+          { "call": "voucher", "args": [{ "call": "offered", "args": ["accepted"] }] }
+        ]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "request",
+        "args": [
+          "r7",
+          "bk7",
+          { "call": "by", "args": ["gina"] },
+          "ex:cancel",
+          { "call": "days", "args": [-2] },
+          { "call": "circumstances", "args": ["none"] },
+          { "call": "voucher", "args": ["not_offered"] }
+        ]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "request",
+        "args": [
+          "r8",
+          "bk8",
+          { "call": "by", "args": ["hugo"] },
+          "ex:cancel",
+          { "call": "days", "args": [40] },
+          { "call": "circumstances", "args": ["none"] },
+          { "call": "voucher", "args": ["not_offered"] }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "What a left operand, the quantity a condition tests, is for a request.",
+      "and": [
+        {
+          "call": "request",
+          "args": [
+            { "@id": "var:C" },
+            { "@id": "var:B" },
+            { "call": "by", "args": [{ "@id": "var:X" }] },
+            { "@id": "var:_0" },
+            { "@id": "var:_1" },
+            { "@id": "var:_2" },
+            { "@id": "var:_3" }
+          ]
+        },
+        {
+          "call": "booking",
+          "args": [
+            { "@id": "var:B" },
+            { "@id": "var:_4" },
+            { "call": "lead", "args": [{ "@id": "var:X" }] },
+            { "@id": "var:_5" }
+          ]
+        }
+      ],
+      "then": {
+        "call": "value",
+        "args": [{ "@id": "var:C" }, "ex:requesterRole", "ex:leadTraveller"]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        {
+          "call": "request",
+          "args": [
+            { "@id": "var:C" },
+            { "@id": "var:B" },
+            { "call": "by", "args": [{ "@id": "var:X" }] },
+            { "@id": "var:_0" },
+            { "@id": "var:_1" },
+            { "@id": "var:_2" },
+            { "@id": "var:_3" }
+          ]
+        },
+        {
+          "call": "booking",
+          "args": [
+            { "@id": "var:B" },
+            { "@id": "var:_4" },
+            { "call": "lead", "args": [{ "@id": "var:L" }] },
+            { "@id": "var:_5" }
+          ]
+        },
+        { "call": "not_identical", "args": [{ "@id": "var:X" }, { "@id": "var:L" }] }
+      ],
+      "then": {
+        "call": "value",
+        "args": [{ "@id": "var:C" }, "ex:requesterRole", "ex:otherPerson"]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        {
+          "call": "request",
+          "args": [
+            { "@id": "var:C" },
+            { "@id": "var:_0" },
+            { "@id": "var:_1" },
+            { "@id": "var:_2" },
+            { "call": "days", "args": [{ "@id": "var:D" }] },
+            { "@id": "var:_3" },
+            { "@id": "var:_4" }
+          ]
+        }
+      ],
+      "then": {
+        "call": "value",
+        "args": [{ "@id": "var:C" }, "ex:daysBeforeDeparture", { "@id": "var:D" }]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "Each operator decides its comparison either way, so no step rests on the absence of an answer.",
+      "and": [{ "call": "identical", "args": [{ "@id": "var:V" }, { "@id": "var:R" }] }],
+      "then": {
+        "call": "compare_",
+        "args": ["odrl:eq", { "@id": "var:V" }, { "@id": "var:R" }, "true"]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [{ "call": "not_identical", "args": [{ "@id": "var:V" }, { "@id": "var:R" }] }],
+      "then": {
+        "call": "compare_",
+        "args": ["odrl:eq", { "@id": "var:V" }, { "@id": "var:R" }, "false"]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [{ "call": "gt", "args": [{ "@id": "var:V" }, { "@id": "var:R" }] }],
+      "then": {
+        "call": "compare_",
+        "args": ["odrl:gt", { "@id": "var:V" }, { "@id": "var:R" }, "true"]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [{ "call": "le", "args": [{ "@id": "var:V" }, { "@id": "var:R" }] }],
+      "then": {
+        "call": "compare_",
+        "args": ["odrl:gt", { "@id": "var:V" }, { "@id": "var:R" }, "false"]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "Gate 1. A permission of an offer addresses a request when the booking is with the offer's assigner and the actions match. Each operand of its odrl:and constraint is then met or unmet, in the order the policy lists them.",
+      "and": [
+        { "call": "t", "args": [{ "@id": "var:Offer" }, "rdf:type", "odrl:Offer"] },
+        {
+          "call": "t",
+          "args": [{ "@id": "var:Offer" }, "odrl:assigner", { "@id": "var:Operator" }]
+        },
+        { "call": "t", "args": [{ "@id": "var:Offer" }, "odrl:permission", { "@id": "var:Rule" }] },
+        { "call": "t", "args": [{ "@id": "var:Rule" }, "odrl:action", { "@id": "var:Action" }] },
+        {
+          "call": "request",
+          "args": [
+            { "@id": "var:C" },
+            { "@id": "var:B" },
+            { "@id": "var:_0" },
+            { "@id": "var:Action" },
+            { "@id": "var:_1" },
+            { "@id": "var:_2" },
+            { "@id": "var:_3" }
+          ]
+        },
+        {
+          "call": "booking",
+          "args": [
+            { "@id": "var:B" },
+            { "call": "operator", "args": [{ "@id": "var:Operator" }] },
+            { "@id": "var:_4" },
+            { "@id": "var:_5" }
+          ]
+        }
+      ],
+      "then": { "call": "addresses", "args": [{ "@id": "var:C" }, { "@id": "var:Rule" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "t", "args": [{ "@id": "var:K" }, "odrl:leftOperand", { "@id": "var:Left" }] },
+        { "call": "t", "args": [{ "@id": "var:K" }, "odrl:operator", { "@id": "var:Op" }] },
+        { "call": "t", "args": [{ "@id": "var:K" }, "odrl:rightOperand", { "@id": "var:Right" }] },
+        { "call": "value", "args": [{ "@id": "var:C" }, { "@id": "var:Left" }, { "@id": "var:V" }] },
+        {
+          "call": "compare_",
+          "args": [
+            { "@id": "var:Op" },
+            { "@id": "var:V" },
+            { "@id": "var:Right" },
+            { "@id": "var:Holds" }
+          ]
+        },
+        {
+          "call": "result",
+          "args": [
+            { "@id": "var:Holds" },
+            { "@id": "var:K" },
+            { "@id": "var:Left" },
+            { "@id": "var:V" },
+            { "@id": "var:Op" },
+            { "@id": "var:Right" },
+            { "@id": "var:Result" }
+          ]
+        }
+      ],
+      "then": {
+        "call": "condition",
+        "args": [{ "@id": "var:C" }, { "@id": "var:K" }, { "@id": "var:Result" }]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "result",
+        "args": [
+          "true",
+          { "@id": "var:_0" },
+          { "@id": "var:_1" },
+          { "@id": "var:_2" },
+          { "@id": "var:_3" },
+          { "@id": "var:_4" },
+          "met"
+        ]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "result",
+        "args": [
+          "false",
+          { "@id": "var:K" },
+          { "@id": "var:Left" },
+          { "@id": "var:V" },
+          { "@id": "var:Op" },
+          { "@id": "var:Right" },
+          {
+            "call": "unmet",
+            "args": [
+              { "@id": "var:K" },
+              { "@id": "var:Left" },
+              { "@id": "var:V" },
+              { "@id": "var:Op" },
+              { "@id": "var:Right" }
+            ]
+          }
+        ]
+      }
+    },
+    { "@type": "Fact", "then": { "call": "unmet", "args": [{ "@id": "var:_0" }, "[]", "[]"] } },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "condition", "args": [{ "@id": "var:C" }, { "@id": "var:K" }, "met"] },
+        {
+          "call": "unmet",
+          "args": [{ "@id": "var:C" }, { "@id": "var:Ks" }, { "@id": "var:Reasons" }]
+        }
+      ],
+      "then": {
+        "call": "unmet",
+        "args": [
+          { "@id": "var:C" },
+          { "list": [{ "@id": "var:K" }], "tail": { "@id": "var:Ks" } },
+          { "@id": "var:Reasons" }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        {
+          "call": "condition",
+          "args": [{ "@id": "var:C" }, { "@id": "var:K" }, { "@id": "var:Why" }]
+        },
+        { "call": "not_identical", "args": [{ "@id": "var:Why" }, "met"] },
+        {
+          "call": "unmet",
+          "args": [{ "@id": "var:C" }, { "@id": "var:Ks" }, { "@id": "var:Reasons" }]
+        }
+      ],
+      "then": {
+        "call": "unmet",
+        "args": [
+          { "@id": "var:C" },
+          { "list": [{ "@id": "var:K" }], "tail": { "@id": "var:Ks" } },
+          { "list": [{ "@id": "var:Why" }], "tail": { "@id": "var:Reasons" } }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "addresses", "args": [{ "@id": "var:C" }, { "@id": "var:Rule" }] },
+        { "call": "t", "args": [{ "@id": "var:Rule" }, "odrl:constraint", { "@id": "var:X" }] },
+        { "call": "t", "args": [{ "@id": "var:X" }, "odrl:and", { "@id": "var:Ks" }] },
+        { "call": "unmet", "args": [{ "@id": "var:C" }, { "@id": "var:Ks" }, "[]"] }
+      ],
+      "then": {
+        "call": "policy_result",
+        "args": [{ "@id": "var:C" }, { "call": "permit", "args": [{ "@id": "var:Rule" }] }]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "addresses", "args": [{ "@id": "var:C" }, { "@id": "var:Rule" }] },
+        { "call": "t", "args": [{ "@id": "var:Rule" }, "odrl:constraint", { "@id": "var:X" }] },
+        { "call": "t", "args": [{ "@id": "var:X" }, "odrl:and", { "@id": "var:Ks" }] },
+        {
+          "call": "unmet",
+          "args": [{ "@id": "var:C" }, { "@id": "var:Ks" }, { "@id": "var:Reasons" }]
+        },
+        { "call": "not_identical", "args": [{ "@id": "var:Reasons" }, "[]"] }
+      ],
+      "then": {
+        "call": "policy_result",
+        "args": [{ "@id": "var:C" }, { "call": "refuse", "args": [{ "@id": "var:Reasons" }] }]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "The fee band for the days left, from the compensation duty of the permission.",
+      "and": [
+        { "call": "t", "args": [{ "@id": "var:Rule" }, "odrl:duty", { "@id": "var:Duty" }] },
+        { "call": "t", "args": [{ "@id": "var:Duty" }, "odrl:action", "odrl:compensate"] },
+        { "call": "t", "args": [{ "@id": "var:Duty" }, "ex:feeScale", { "@id": "var:Bands" }] },
+        {
+          "call": "band",
+          "args": [{ "@id": "var:D" }, { "@id": "var:Bands" }, { "@id": "var:Pct" }]
+        }
+      ],
+      "then": {
+        "call": "fee_percent",
+        "args": [{ "@id": "var:Rule" }, { "@id": "var:D" }, { "@id": "var:Pct" }]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "le", "args": [{ "@id": "var:Min" }, { "@id": "var:D" }] },
+        { "call": "le", "args": [{ "@id": "var:D" }, { "@id": "var:Max" }] }
+      ],
+      "then": {
+        "call": "band",
+        "args": [
+          { "@id": "var:D" },
+          {
+            "list": [
+              {
+                "call": "band",
+                "args": [{ "@id": "var:Min" }, { "@id": "var:Max" }, { "@id": "var:Pct" }]
+              }
+            ],
+            "tail": { "@id": "var:_0" }
+          },
+          { "@id": "var:Pct" }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "lt", "args": [{ "@id": "var:D" }, { "@id": "var:Min" }] },
+        {
+          "call": "band",
+          "args": [{ "@id": "var:D" }, { "@id": "var:Bands" }, { "@id": "var:Pct" }]
+        }
+      ],
+      "then": {
+        "call": "band",
+        "args": [
+          { "@id": "var:D" },
+          {
+            "list": [
+              {
+                "call": "band",
+                "args": [{ "@id": "var:Min" }, { "@id": "var:_0" }, { "@id": "var:_1" }]
+              }
+            ],
+            "tail": { "@id": "var:Bands" }
+          },
+          { "@id": "var:Pct" }
+        ]
+      }
+    },
+    {
+      "@type": "Fact",
+      "comment": "Gate 2: whether the circumstances make the cancellation free of charge. PTD is the Package Travel Directive; each row names its provision.",
+      "then": {
+        "call": "free_cancellation",
+        "args": ["directive_2015", "none", "no", "PTD Art. 12(1)"]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "free_cancellation",
+        "args": [
+          "directive_2015",
+          { "call": "at", "args": ["destination", { "@id": "var:_0" }] },
+          "yes",
+          "PTD Art. 12(2)"
+        ]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "free_cancellation",
+        "args": [
+          "directive_2015",
+          { "call": "at", "args": ["departure", { "@id": "var:_0" }] },
+          "no",
+          "PTD Art. 12(1)"
+        ]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "free_cancellation",
+        "args": ["revised_2026", "none", "no", "PTD Art. 12(1)"]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "free_cancellation",
+        "args": [
+          "revised_2026",
+          { "call": "at", "args": ["destination", { "@id": "var:_0" }] },
+          "yes",
+          "revised PTD: destination"
+        ]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "free_cancellation",
+        "args": [
+          "revised_2026",
+          { "call": "at", "args": ["departure", { "@id": "var:_0" }] },
+          "yes",
+          "revised PTD: point of departure"
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "How the money is settled: the operator's fee, or a refund or voucher.",
+      "and": [
+        {
+          "call": "fee_percent",
+          "args": [{ "@id": "var:Rule" }, { "@id": "var:D" }, { "@id": "var:Pct" }]
+        },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:F" },
+            {
+              "call": "floordiv",
+              "args": [{ "call": "mul", "args": [{ "@id": "var:P" }, { "@id": "var:Pct" }] }, 100]
+            }
+          ]
+        },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:Back" },
+            { "call": "sub", "args": [{ "@id": "var:P" }, { "@id": "var:F" }] }
+          ]
+        }
+      ],
+      "then": {
+        "call": "settle",
+        "args": [
+          { "@id": "var:_0" },
+          "no",
+          { "@id": "var:Rule" },
+          { "@id": "var:P" },
+          { "@id": "var:D" },
+          { "@id": "var:_1" },
+          {
+            "call": "pay_fee",
+            "args": [
+              { "call": "percent", "args": [{ "@id": "var:Pct" }] },
+              { "call": "fee", "args": [{ "@id": "var:F" }] },
+              { "call": "refund", "args": [{ "@id": "var:Back" }] },
+              { "call": "within_days", "args": [14] }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "settle",
+        "args": [
+          { "@id": "var:_0" },
+          "yes",
+          { "@id": "var:_1" },
+          { "@id": "var:P" },
+          { "@id": "var:_2" },
+          "not_offered",
+          {
+            "call": "refund",
+            "args": [{ "@id": "var:P" }, { "call": "within_days", "args": [14] }]
+          }
+        ]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "settle",
+        "args": [
+          { "@id": "var:_0" },
+          "yes",
+          { "@id": "var:_1" },
+          { "@id": "var:P" },
+          { "@id": "var:_2" },
+          { "call": "offered", "args": ["refused"] },
+          {
+            "call": "refund",
+            "args": [{ "@id": "var:P" }, { "call": "within_days", "args": [14] }]
+          }
+        ]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "settle",
+        "args": [
+          "directive_2015",
+          "yes",
+          { "@id": "var:_0" },
+          { "@id": "var:P" },
+          { "@id": "var:_1" },
+          { "call": "offered", "args": ["accepted"] },
+          {
+            "call": "voucher",
+            "args": [
+              { "call": "value", "args": [{ "@id": "var:P" }] },
+              { "call": "terms", "args": ["as_agreed"] }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "settle",
+        "args": [
+          "revised_2026",
+          "yes",
+          { "@id": "var:_0" },
+          { "@id": "var:P" },
+          { "@id": "var:_1" },
+          { "call": "offered", "args": ["accepted"] },
+          {
+            "call": "voucher",
+            "args": [
+              { "call": "value", "args": [{ "@id": "var:P" }] },
+              { "call": "valid_months", "args": [12] },
+              "unused_value_refunded"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "@type": "Fact",
+      "comment": "The provision behind the way the money is settled.",
+      "then": {
+        "call": "money_basis",
+        "args": [{ "@id": "var:_0" }, "no", { "@id": "var:_1" }, "PTD Art. 12(4)"]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "money_basis",
+        "args": [{ "@id": "var:_0" }, "yes", "not_offered", "PTD Art. 12(4)"]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "money_basis",
+        "args": [
+          "directive_2015",
+          "yes",
+          { "call": "offered", "args": ["refused"] },
+          "PTD Art. 12(4)"
+        ]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "money_basis",
+        "args": [
+          "directive_2015",
+          "yes",
+          { "call": "offered", "args": ["accepted"] },
+          "PTD 2015: no voucher rules"
+        ]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "money_basis",
+        "args": [
+          "revised_2026",
+          "yes",
+          { "call": "offered", "args": [{ "@id": "var:_0" }] },
+          "revised PTD: vouchers"
+        ]
+      }
+    },
+    {
+      "@type": "Rule",
+      "comment": "A refusal by the terms takes precedence; a permitted cancellation is settled under the directive.",
+      "and": [
+        { "call": "regime", "args": [{ "@id": "var:R" }] },
+        {
+          "call": "policy_result",
+          "args": [{ "@id": "var:C" }, { "call": "refuse", "args": [{ "@id": "var:Reasons" }] }]
+        }
+      ],
+      "then": {
+        "call": "assessment",
+        "args": [
+          { "@id": "var:R" },
+          { "@id": "var:C" },
+          { "call": "refused_by_terms", "args": [{ "@id": "var:Reasons" }] },
+          { "call": "basis", "args": [{ "list": ["ex:terms"] }] }
+        ]
+      }
+    },
+    {
+      "@type": "Rule",
+      "and": [
+        { "call": "regime", "args": [{ "@id": "var:R" }] },
+        {
+          "call": "policy_result",
+          "args": [{ "@id": "var:C" }, { "call": "permit", "args": [{ "@id": "var:Rule" }] }]
+        },
+        {
+          "call": "request",
+          "args": [
+            { "@id": "var:C" },
+            { "@id": "var:B" },
+            { "@id": "var:_0" },
+            { "@id": "var:_1" },
+            { "call": "days", "args": [{ "@id": "var:D" }] },
+            { "call": "circumstances", "args": [{ "@id": "var:What" }] },
+            { "call": "voucher", "args": [{ "@id": "var:V" }] }
+          ]
+        },
+        {
+          "call": "booking",
+          "args": [
+            { "@id": "var:B" },
+            { "@id": "var:_2" },
+            { "@id": "var:_3" },
+            { "call": "price", "args": [{ "@id": "var:P" }] }
+          ]
+        },
+        {
+          "call": "free_cancellation",
+          "args": [
+            { "@id": "var:R" },
+            { "@id": "var:What" },
+            { "@id": "var:F" },
+            { "@id": "var:Free" }
+          ]
+        },
+        {
+          "call": "settle",
+          "args": [
+            { "@id": "var:R" },
+            { "@id": "var:F" },
+            { "@id": "var:Rule" },
+            { "@id": "var:P" },
+            { "@id": "var:D" },
+            { "@id": "var:V" },
+            { "@id": "var:Outcome" }
+          ]
+        },
+        {
+          "call": "money_basis",
+          "args": [
+            { "@id": "var:R" },
+            { "@id": "var:F" },
+            { "@id": "var:V" },
+            { "@id": "var:Money" }
+          ]
+        }
+      ],
+      "then": {
+        "call": "assessment",
+        "args": [
+          { "@id": "var:R" },
+          { "@id": "var:C" },
+          { "@id": "var:Outcome" },
+          {
+            "call": "basis",
+            "args": [{ "list": ["ex:terms", { "@id": "var:Free" }, { "@id": "var:Money" }] }]
+          }
+        ]
+      }
+    },
+    {
+      "@type": "Fact",
+      "comment": "Complaints are a separate duty, whatever happens to a booking.",
+      "then": { "call": "complaint", "args": ["k1", "pool closed for the whole stay"] }
+    },
+    { "@type": "Fact", "then": { "call": "complaint", "args": ["k2", "refund not received"] } },
+    {
+      "@type": "Rule",
+      "and": [{ "call": "complaint", "args": [{ "@id": "var:K" }, { "@id": "var:_0" }] }],
+      "then": {
+        "call": "complaint_plan",
+        "args": [
+          "directive_2015",
+          { "@id": "var:K" },
+          { "call": "deadlines", "args": ["set_by_national_law"] },
+          { "call": "basis", "args": [{ "list": ["PTD 2015: no complaint deadlines"] }] }
+        ]
+      }
+    },
+    {
+      "@type": "Rule",
+      "and": [{ "call": "complaint", "args": [{ "@id": "var:K" }, { "@id": "var:_0" }] }],
+      "then": {
+        "call": "complaint_plan",
+        "args": [
+          "revised_2026",
+          { "@id": "var:K" },
+          {
+            "call": "deadlines",
+            "args": [
+              { "call": "acknowledge", "args": [{ "call": "within_days", "args": [7] }] },
+              { "call": "reasoned_reply", "args": [{ "call": "within_days", "args": [60] }] }
+            ]
+          },
+          { "call": "basis", "args": [{ "list": ["revised PTD: complaints"] }] }
+        ]
+      }
+    },
+    {
+      "@type": "Rule",
+      "comment": "Compare final outcomes, rather than provision labels.",
+      "and": [
+        {
+          "call": "assessment",
+          "args": ["directive_2015", { "@id": "var:C" }, { "@id": "var:Old" }, { "@id": "var:_0" }]
+        },
+        {
+          "call": "assessment",
+          "args": ["revised_2026", { "@id": "var:C" }, { "@id": "var:New" }, { "@id": "var:_1" }]
+        },
+        { "call": "not_identical", "args": [{ "@id": "var:Old" }, { "@id": "var:New" }] }
+      ],
+      "then": {
+        "call": "changed",
+        "args": [
+          { "call": "cancellation", "args": [{ "@id": "var:C" }] },
+          { "call": "from", "args": [{ "@id": "var:Old" }] },
+          { "call": "to", "args": [{ "@id": "var:New" }] }
+        ]
+      }
+    },
+    {
+      "@type": "Rule",
+      "and": [
+        {
+          "call": "complaint_plan",
+          "args": ["directive_2015", { "@id": "var:K" }, { "@id": "var:Old" }, { "@id": "var:_0" }]
+        },
+        {
+          "call": "complaint_plan",
+          "args": ["revised_2026", { "@id": "var:K" }, { "@id": "var:New" }, { "@id": "var:_1" }]
+        },
+        { "call": "not_identical", "args": [{ "@id": "var:Old" }, { "@id": "var:New" }] }
+      ],
+      "then": {
+        "call": "changed",
+        "args": [
+          { "call": "complaint", "args": [{ "@id": "var:K" }] },
+          { "call": "from", "args": [{ "@id": "var:Old" }] },
+          { "call": "to", "args": [{ "@id": "var:New" }] }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,442 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Program",
+  "comment": [
+    "Colour the map of the European Union with four colours so that no two neighbouring countries share one. Countries are visited from the end of the list, trying red, green, blue and yellow in order. If later countries cannot be coloured, the search revisits an earlier choice.",
+    "The query answers with the first complete colouring of the 27 member states, as [Country, Colour] pairs. findall collects the countries and not(conflict(...)) rejects clashes. The search returns solved(Places) or 'failed', so it stops at the first success without enumerating all colourings.",
+    "The four colour theorem concerns planar maps; this example checks one map. See https://en.wikipedia.org/wiki/Four_color_theorem"
+  ],
+  "statements": [
+    {
+      "@type": "BackwardRule",
+      "and": [
+        {
+          "call": "findall",
+          "args": [
+            { "@id": "var:Place" },
+            { "call": "neighbours", "args": [{ "@id": "var:Place" }, { "@id": "var:_0" }] },
+            { "@id": "var:Countries" }
+          ]
+        },
+        { "call": "reverse", "args": [{ "@id": "var:Countries" }, "[]", { "@id": "var:Reversed" }] },
+        {
+          "call": "color_places",
+          "args": [
+            { "@id": "var:Reversed" },
+            "[]",
+            { "call": "solved", "args": [{ "@id": "var:Places" }] }
+          ]
+        }
+      ],
+      "then": { "call": "colors", "args": [{ "@id": "var:V1_Map" }, { "@id": "var:Places" }] }
+    },
+    {
+      "@type": "Fact",
+      "comment": "Visit the last country first, restoring the original order in the result.",
+      "then": {
+        "call": "reverse",
+        "args": ["[]", { "@id": "var:Reversed" }, { "@id": "var:Reversed" }]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        {
+          "call": "reverse",
+          "args": [
+            { "@id": "var:Xs" },
+            { "list": [{ "@id": "var:X" }], "tail": { "@id": "var:Acc" } },
+            { "@id": "var:Reversed" }
+          ]
+        }
+      ],
+      "then": {
+        "call": "reverse",
+        "args": [
+          { "list": [{ "@id": "var:X" }], "tail": { "@id": "var:Xs" } },
+          { "@id": "var:Acc" },
+          { "@id": "var:Reversed" }
+        ]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "color_places",
+        "args": [
+          "[]",
+          { "@id": "var:Coloured" },
+          { "call": "solved", "args": [{ "@id": "var:Coloured" }] }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "neighbours", "args": [{ "@id": "var:Place" }, { "@id": "var:Neighbours" }] },
+        {
+          "call": "try_colors",
+          "args": [
+            { "list": ["red", "green", "blue", "yellow"] },
+            { "@id": "var:Place" },
+            { "@id": "var:Places" },
+            { "@id": "var:Neighbours" },
+            { "@id": "var:Coloured" },
+            { "@id": "var:Result" }
+          ]
+        }
+      ],
+      "then": {
+        "call": "color_places",
+        "args": [
+          { "list": [{ "@id": "var:Place" }], "tail": { "@id": "var:Places" } },
+          { "@id": "var:Coloured" },
+          { "@id": "var:Result" }
+        ]
+      }
+    },
+    {
+      "@type": "Fact",
+      "comment": "Exhausting the palette reports failure to the previous choice.",
+      "then": {
+        "call": "try_colors",
+        "args": [
+          "[]",
+          { "@id": "var:_0" },
+          { "@id": "var:_1" },
+          { "@id": "var:_2" },
+          { "@id": "var:_3" },
+          "failed"
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        {
+          "call": "once",
+          "args": [
+            {
+              "call": "conflict",
+              "args": [
+                { "@id": "var:Color" },
+                { "@id": "var:Coloured" },
+                { "@id": "var:Neighbours" }
+              ]
+            }
+          ]
+        },
+        {
+          "call": "try_colors",
+          "args": [
+            { "@id": "var:Colors" },
+            { "@id": "var:Place" },
+            { "@id": "var:Places" },
+            { "@id": "var:Neighbours" },
+            { "@id": "var:Coloured" },
+            { "@id": "var:Result" }
+          ]
+        }
+      ],
+      "then": {
+        "call": "try_colors",
+        "args": [
+          { "list": [{ "@id": "var:Color" }], "tail": { "@id": "var:Colors" } },
+          { "@id": "var:Place" },
+          { "@id": "var:Places" },
+          { "@id": "var:Neighbours" },
+          { "@id": "var:Coloured" },
+          { "@id": "var:Result" }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        {
+          "call": "not",
+          "args": [
+            {
+              "call": "conflict",
+              "args": [
+                { "@id": "var:Color" },
+                { "@id": "var:Coloured" },
+                { "@id": "var:Neighbours" }
+              ]
+            }
+          ]
+        },
+        {
+          "call": "color_places",
+          "args": [
+            { "@id": "var:Places" },
+            {
+              "list": [{ "list": [{ "@id": "var:Place" }, { "@id": "var:Color" }] }],
+              "tail": { "@id": "var:Coloured" }
+            },
+            { "@id": "var:Attempt" }
+          ]
+        },
+        {
+          "call": "after_attempt",
+          "args": [
+            { "@id": "var:Attempt" },
+            { "@id": "var:Colors" },
+            { "@id": "var:Place" },
+            { "@id": "var:Places" },
+            { "@id": "var:Neighbours" },
+            { "@id": "var:Coloured" },
+            { "@id": "var:Result" }
+          ]
+        }
+      ],
+      "then": {
+        "call": "try_colors",
+        "args": [
+          { "list": [{ "@id": "var:Color" }], "tail": { "@id": "var:Colors" } },
+          { "@id": "var:Place" },
+          { "@id": "var:Places" },
+          { "@id": "var:Neighbours" },
+          { "@id": "var:Coloured" },
+          { "@id": "var:Result" }
+        ]
+      }
+    },
+    {
+      "@type": "Fact",
+      "comment": "Keep a complete colouring, or try the next colour after a failed attempt.",
+      "then": {
+        "call": "after_attempt",
+        "args": [
+          { "call": "solved", "args": [{ "@id": "var:Places" }] },
+          { "@id": "var:_0" },
+          { "@id": "var:_1" },
+          { "@id": "var:_2" },
+          { "@id": "var:_3" },
+          { "@id": "var:_4" },
+          { "call": "solved", "args": [{ "@id": "var:Places" }] }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        {
+          "call": "try_colors",
+          "args": [
+            { "@id": "var:Colors" },
+            { "@id": "var:Place" },
+            { "@id": "var:Places" },
+            { "@id": "var:Neighbours" },
+            { "@id": "var:Coloured" },
+            { "@id": "var:Result" }
+          ]
+        }
+      ],
+      "then": {
+        "call": "after_attempt",
+        "args": [
+          "failed",
+          { "@id": "var:Colors" },
+          { "@id": "var:Place" },
+          { "@id": "var:Places" },
+          { "@id": "var:Neighbours" },
+          { "@id": "var:Coloured" },
+          { "@id": "var:Result" }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "A colour conflicts when an already-coloured neighbour has it.",
+      "and": [
+        {
+          "call": "member",
+          "args": [
+            { "list": [{ "@id": "var:Neighbour" }, { "@id": "var:Color" }] },
+            { "@id": "var:Coloured" }
+          ]
+        },
+        { "call": "member", "args": [{ "@id": "var:Neighbour" }, { "@id": "var:Neighbours" }] }
+      ],
+      "then": {
+        "call": "conflict",
+        "args": [{ "@id": "var:Color" }, { "@id": "var:Coloured" }, { "@id": "var:Neighbours" }]
+      }
+    },
+    {
+      "@type": "Fact",
+      "comment": "member(X, List): X is an element of List.",
+      "then": {
+        "call": "member",
+        "args": [{ "@id": "var:X" }, { "list": [{ "@id": "var:X" }], "tail": { "@id": "var:_0" } }]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [{ "call": "member", "args": [{ "@id": "var:X" }, { "@id": "var:Rest" }] }],
+      "then": {
+        "call": "member",
+        "args": [
+          { "@id": "var:X" },
+          { "list": [{ "@id": "var:_0" }], "tail": { "@id": "var:Rest" } }
+        ]
+      }
+    },
+    {
+      "@type": "Fact",
+      "comment": "The map of the European Union.",
+      "then": {
+        "call": "neighbours",
+        "args": ["Belgium", { "list": ["France", "Netherlands", "Luxemburg", "Germany"] }]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": { "call": "neighbours", "args": ["Netherlands", { "list": ["Belgium", "Germany"] }] }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "neighbours",
+        "args": ["Luxemburg", { "list": ["Belgium", "France", "Germany"] }]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "neighbours",
+        "args": ["France", { "list": ["Spain", "Belgium", "Luxemburg", "Germany", "Italy"] }]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "neighbours",
+        "args": [
+          "Germany",
+          {
+            "list": [
+              "Netherlands",
+              "Belgium",
+              "Luxemburg",
+              "Denmark",
+              "France",
+              "Austria",
+              "Poland",
+              "Czech Republic"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "neighbours",
+        "args": ["Italy", { "list": ["France", "Austria", "Slovenia"] }]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": { "call": "neighbours", "args": ["Denmark", { "list": ["Germany"] }] }
+    },
+    { "@type": "Fact", "then": { "call": "neighbours", "args": ["Ireland", "[]"] } },
+    {
+      "@type": "Fact",
+      "then": { "call": "neighbours", "args": ["Greece", { "list": ["Bulgaria"] }] }
+    },
+    {
+      "@type": "Fact",
+      "then": { "call": "neighbours", "args": ["Spain", { "list": ["France", "Portugal"] }] }
+    },
+    {
+      "@type": "Fact",
+      "then": { "call": "neighbours", "args": ["Portugal", { "list": ["Spain"] }] }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "neighbours",
+        "args": [
+          "Austria",
+          { "list": ["Czech Republic", "Germany", "Hungary", "Italy", "Slovenia", "Slovakia"] }
+        ]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": { "call": "neighbours", "args": ["Sweden", { "list": ["Finland"] }] }
+    },
+    {
+      "@type": "Fact",
+      "then": { "call": "neighbours", "args": ["Finland", { "list": ["Sweden"] }] }
+    },
+    { "@type": "Fact", "then": { "call": "neighbours", "args": ["Cyprus", "[]"] } },
+    { "@type": "Fact", "then": { "call": "neighbours", "args": ["Malta", "[]"] } },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "neighbours",
+        "args": ["Poland", { "list": ["Germany", "Czech Republic", "Slovakia", "Lithuania"] }]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "neighbours",
+        "args": ["Hungary", { "list": ["Austria", "Slovakia", "Romania", "Croatia", "Slovenia"] }]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "neighbours",
+        "args": ["Czech Republic", { "list": ["Germany", "Poland", "Slovakia", "Austria"] }]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "neighbours",
+        "args": ["Slovakia", { "list": ["Czech Republic", "Poland", "Hungary", "Austria"] }]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "neighbours",
+        "args": ["Slovenia", { "list": ["Austria", "Italy", "Hungary", "Croatia"] }]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": { "call": "neighbours", "args": ["Estonia", { "list": ["Latvia"] }] }
+    },
+    {
+      "@type": "Fact",
+      "then": { "call": "neighbours", "args": ["Latvia", { "list": ["Estonia", "Lithuania"] }] }
+    },
+    {
+      "@type": "Fact",
+      "then": { "call": "neighbours", "args": ["Lithuania", { "list": ["Latvia", "Poland"] }] }
+    },
+    {
+      "@type": "Fact",
+      "then": { "call": "neighbours", "args": ["Bulgaria", { "list": ["Romania", "Greece"] }] }
+    },
+    {
+      "@type": "Fact",
+      "then": { "call": "neighbours", "args": ["Romania", { "list": ["Hungary", "Bulgaria"] }] }
+    },
+    {
+      "@type": "Fact",
+      "then": { "call": "neighbours", "args": ["Croatia", { "list": ["Slovenia", "Hungary"] }] }
+    },
+    {
+      "@type": "Query",
+      "and": [{ "call": "colors", "args": ["mapEU", { "@id": "var:_0" }] }],
+      "then": { "call": "colors", "args": ["mapEU", { "@id": "var:_0" }] }
+    }
+  ]
+}

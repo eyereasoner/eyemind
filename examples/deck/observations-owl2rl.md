@@ -2,7 +2,7 @@
 
 *Streamed sensor messages each yield the SOSA triples an output contract asks for, through rules specialized once to the shape of the messages.*
 
-[observations-owl2rl.ttl](https://github.com/eyereasoner/eyemind/blob/main/examples/observations-owl2rl.ttl) · [observations-owl2rl.js](https://github.com/eyereasoner/eyemind/blob/main/examples/observations-owl2rl.js) · [data/observations-owl2rl.trig](https://github.com/eyereasoner/eyemind/blob/main/examples/data/observations-owl2rl.trig) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/observations-owl2rl.ttl) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=observations-owl2rl)
+[observations-owl2rl.ttl](https://github.com/eyereasoner/eyemind/blob/main/examples/observations-owl2rl.ttl) · [observations-owl2rl.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/observations-owl2rl.jsonld) · [data/observations-owl2rl.trig](https://github.com/eyereasoner/eyemind/blob/main/examples/data/observations-owl2rl.trig) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/observations-owl2rl.ttl) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=observations-owl2rl)
 
 ---
 
@@ -53,14 +53,27 @@ ex:obs1 ex:observedBy ex:sensor1 ;
 ex:obs1 ex:debugOnly "drop me 1" .
 ```
 
-`observations-owl2rl.js` is the output contract, a Logic Script program of
-queries for the seven triples each message should yield:
+`observations-owl2rl.jsonld` is the output contract, a JSON-LD program of
+seven `Query` statements, one for each kind of triple a message should
+yield:
 
-```js
-query(rdf(O, sosa('madeBySensor'), S));
-query(rdf(O, type, sosa('Observation')));
-query(rdf(S, type, sosa('Sensor')));
+```json
+{ "@type": "Query", "comment": "The observation and what it relates.",
+  "if": { "@id": "var:O", "madeBySensor": "var:S" }, "then": { "@id": "var:O", "madeBySensor": "var:S" } },
+…
+{ "@type": "Query", "comment": "The types those relations give.",
+  "if": { "@id": "var:O", "@type": "sosa:Observation" }, "then": { "@id": "var:O", "@type": "sosa:Observation" } },
+{ "@type": "Query", "if": { "@id": "var:S", "@type": "sosa:Sensor" }, "then": { "@id": "var:S", "@type": "sosa:Sensor" } },
+{ "@type": "Query", "if": { "@id": "var:F", "@type": "sosa:FeatureOfInterest" }, "then": { "@id": "var:F", "@type": "sosa:FeatureOfInterest" } }
 ```
+
+Each `Query` matches the JSON-LD graph pattern of its `if` and reports its
+`then`, here the same pattern. `{ "@id": "var:O", "madeBySensor": "var:S" }`
+is the triple pattern *O `sosa:madeBySensor` S*: `var:O` and `var:S` are
+variables, and the program's `@context` maps `madeBySensor` to its SOSA
+property, with IRI values. `"@type": "sosa:Observation"` asks for an
+`rdf:type` triple. The three statements left out ask for `sosa:resultTime`,
+`sosa:hasSimpleResult` and `sosa:hasFeatureOfInterest` triples.
 
 `--owl2rl` adds the OWL 2 RL rules, including RDFS, and `--stream-messages`
 runs them for each message on its own, with the ontology as background.
@@ -96,7 +109,7 @@ its properties, and whether its values are IRIs or literals of a datatype.
 For each shape eyemind keeps only the instances of rules that can use a new
 triple, with the ontology's facts unfolded into them where that
 fixes a property or class. The subproperty and domain rules become, among
-others:
+others, written as terms the way `--program` writes the specialized program:
 
 ```js
 implies([rdf(iri(A), iri('https://example.org/shape-planning#observedBy'), iri(B), 'default_graph')],
@@ -140,8 +153,8 @@ conclusions.
 From the repository root:
 
 ```sh
-node bin/eyemind.js --owl2rl --stream-messages examples/observations-owl2rl.ttl examples/observations-owl2rl.js examples/data/observations-owl2rl.trig
-node bin/eyemind.js --owl2rl --stream-messages --program examples/observations-owl2rl.ttl examples/observations-owl2rl.js examples/data/observations-owl2rl.trig > /tmp/observations-owl2rl.js
+node bin/eyemind.js --owl2rl --stream-messages examples/observations-owl2rl.ttl examples/observations-owl2rl.jsonld examples/data/observations-owl2rl.trig
+node bin/eyemind.js --owl2rl --stream-messages --program examples/observations-owl2rl.ttl examples/observations-owl2rl.jsonld examples/data/observations-owl2rl.trig > /tmp/observations-owl2rl.js
 ```
 
 `--stats` reports, for each message, whether its rules were specialized.

@@ -1,0 +1,98 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Program",
+  "comment": [
+    "Looking up one property for a list of subjects and joining all the values found into one list. Data is stored as triples t(Subject, Predicate, Object); a subject may have several values (s3 has two), one, or none.",
+    "For each subject, findall collects every matching object, possibly none, and append joins the per-subject lists in order. The first query gives ['o1', 'o2', 'o3', 'o4']; an unknown subject or an unused predicate gives the empty list rather than failing."
+  ],
+  "statements": [
+    { "@type": "Fact", "then": { "call": "t", "args": ["s1", "p1", "o1"] } },
+    { "@type": "Fact", "then": { "call": "t", "args": ["s2", "p1", "o2"] } },
+    { "@type": "Fact", "then": { "call": "t", "args": ["s3", "p1", "o3"] } },
+    { "@type": "Fact", "then": { "call": "t", "args": ["s3", "p1", "o4"] } },
+    {
+      "@type": "Fact",
+      "comment": "append(Xs, Ys, Zs): Zs is Xs followed by Ys.",
+      "then": { "call": "append", "args": ["[]", { "@id": "var:Ys" }, { "@id": "var:Ys" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        {
+          "call": "append",
+          "args": [{ "@id": "var:Xs" }, { "@id": "var:Ys" }, { "@id": "var:Zs" }]
+        }
+      ],
+      "then": {
+        "call": "append",
+        "args": [
+          { "list": [{ "@id": "var:X" }], "tail": { "@id": "var:Xs" } },
+          { "@id": "var:Ys" },
+          { "list": [{ "@id": "var:X" }], "tail": { "@id": "var:Zs" } }
+        ]
+      }
+    },
+    {
+      "@type": "Fact",
+      "comment": "flat_map(Subjects, Predicate, Objects)",
+      "then": { "call": "flat_map", "args": ["[]", { "@id": "var:_0" }, "[]"] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        {
+          "call": "findall",
+          "args": [
+            { "@id": "var:O" },
+            { "call": "t", "args": [{ "@id": "var:S" }, { "@id": "var:P" }, { "@id": "var:O" }] },
+            { "@id": "var:Here" }
+          ]
+        },
+        {
+          "call": "flat_map",
+          "args": [{ "@id": "var:Subjects" }, { "@id": "var:P" }, { "@id": "var:Rest" }]
+        },
+        {
+          "call": "append",
+          "args": [{ "@id": "var:Here" }, { "@id": "var:Rest" }, { "@id": "var:Objects" }]
+        }
+      ],
+      "then": {
+        "call": "flat_map",
+        "args": [
+          { "list": [{ "@id": "var:S" }], "tail": { "@id": "var:Subjects" } },
+          { "@id": "var:P" },
+          { "@id": "var:Objects" }
+        ]
+      }
+    },
+    {
+      "@type": "Query",
+      "and": [
+        {
+          "call": "flat_map",
+          "args": [{ "list": ["s1", "s2", "s3"] }, "p1", { "@id": "var:Objects" }]
+        }
+      ],
+      "then": {
+        "call": "flat_map",
+        "args": [{ "list": ["s1", "s2", "s3"] }, "p1", { "@id": "var:Objects" }]
+      }
+    },
+    {
+      "@type": "Query",
+      "and": [
+        { "call": "flat_map", "args": [{ "list": ["missing"] }, "p1", { "@id": "var:Objects" }] }
+      ],
+      "then": {
+        "call": "flat_map",
+        "args": [{ "list": ["missing"] }, "p1", { "@id": "var:Objects" }]
+      }
+    },
+    {
+      "@type": "Query",
+      "and": [{ "call": "flat_map", "args": [{ "list": ["s1"] }, "p2", { "@id": "var:Objects" }] }],
+      "then": { "call": "flat_map", "args": [{ "list": ["s1"] }, "p2", { "@id": "var:Objects" }] }
+    }
+  ]
+}

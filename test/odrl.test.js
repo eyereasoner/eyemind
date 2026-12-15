@@ -204,7 +204,7 @@ export const tests = {
     assert.doesNotMatch(ordinary.stdout, /canHappen|EvaluationReport/);
     assert.equal(cli(['--odrl'], INPUT).code, 0);
     assert.match(cli(['--odrl', '--stream-messages', 'examples/handicap-card.ttl']).stderr, /needs an RDF Message Log/);
-    assert.match(cli(['--odrl', 'examples/handicap-card.ttl', 'examples/socrates.js']).stderr, /not rules or queries/);
+    assert.match(cli(['--odrl', 'examples/handicap-card.ttl', 'test/programs/socrates.jsonld']).stderr, /not rules or queries/);
     assert.match(cli(['--odrl'], '@prefix : <http://e/>. :s :p :o.').stderr, /eval:Evaluation/);
   },
 

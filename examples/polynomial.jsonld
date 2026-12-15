@@ -1,0 +1,1617 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Program",
+  "comment": [
+    "Solving polynomial equations up to degree 4.",
+    "A polynomial is the list of its complex coefficients, highest degree first, and a complex number is a pair [Re, Im]. Degrees 1 and 2 are solved directly, degree 3 by Cardan's formula and degree 4 by Lagrange's method, which reduces it to a cubic. The roots are floating-point approximations. The section headings are in French, each followed by an English translation.",
+    "Two quartics are solved. x^4 - 10x^3 + 35x^2 - 50x + 24 has the roots 4, 3, 2 and 1, found up to about 1e-8. The second, with complex coefficients, has the roots 3+2i, 5+i, i and 1+i, found up to about 1e-14. The program shows floating-point arithmetic and findall collecting every root of an equation.",
+    "The French names: est(Z, Expr) evaluates a complex expression Expr into Z, where moins is minus or negation, fois times, floordiv complex division, carre, cube and pquatre the second, third and fourth powers, racine(N, X) an N-th root, and racarreeun and racubiqueun the square and cube roots of one. racine gives a single principal root; the other roots come from multiplying it by each root of unity, and for degree 4 from dans, which picks each of four candidates in turn.",
+    "Original code by Alain Colmerauer, from http://alain.colmerauer.free.fr/alcol/ArchivesPublications/Equation4/Equation4.pdf Colmerauer's comments are kept in their original French, with English translations added."
+  ],
+  "statements": [
+    {
+      "@type": "BackwardRule",
+      "comment": "Liste des racines dun polynome: the list of a polynomial's roots.",
+      "and": [
+        {
+          "call": "findall",
+          "args": [
+            { "@id": "var:Z" },
+            { "call": "racine", "args": [{ "@id": "var:P" }, { "@id": "var:Z" }] },
+            { "@id": "var:L" }
+          ]
+        }
+      ],
+      "then": { "call": "roots", "args": [{ "@id": "var:P" }, { "@id": "var:L" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "Racine dun polynome: a root of a polynomial. Degree 1: Z = -B/A. Degree 2: with P = B/2A and Q = C/A, Z = -P +- sqrt(P^2 - Q).",
+      "and": [
+        {
+          "call": "est",
+          "args": [
+            { "@id": "var:Z" },
+            {
+              "call": "moins",
+              "args": [{ "call": "floordiv", "args": [{ "@id": "var:B" }, { "@id": "var:A" }] }]
+            }
+          ]
+        }
+      ],
+      "then": {
+        "call": "racine",
+        "args": [{ "list": [{ "@id": "var:A" }, { "@id": "var:B" }] }, { "@id": "var:Z" }]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        {
+          "call": "est",
+          "args": [
+            { "@id": "var:P" },
+            {
+              "call": "floordiv",
+              "args": [
+                { "@id": "var:B" },
+                { "call": "fois", "args": [{ "list": [2, 0] }, { "@id": "var:A" }] }
+              ]
+            }
+          ]
+        },
+        {
+          "call": "est",
+          "args": [
+            { "@id": "var:Q" },
+            { "call": "floordiv", "args": [{ "@id": "var:C" }, { "@id": "var:A" }] }
+          ]
+        },
+        {
+          "call": "est",
+          "args": [
+            { "@id": "var:Z" },
+            {
+              "call": "add",
+              "args": [
+                { "call": "moins", "args": [{ "@id": "var:P" }] },
+                {
+                  "call": "fois",
+                  "args": [
+                    "racarreeun",
+                    {
+                      "call": "racine",
+                      "args": [
+                        2,
+                        {
+                          "call": "moins",
+                          "args": [
+                            { "call": "carre", "args": [{ "@id": "var:P" }] },
+                            { "@id": "var:Q" }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "then": {
+        "call": "racine",
+        "args": [
+          { "list": [{ "@id": "var:A" }, { "@id": "var:B" }, { "@id": "var:C" }] },
+          { "@id": "var:Z" }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        {
+          "call": "racine_cubique",
+          "args": [
+            {
+              "list": [
+                { "@id": "var:A" },
+                { "@id": "var:B" },
+                { "@id": "var:C" },
+                { "@id": "var:D" }
+              ]
+            },
+            { "@id": "var:Z" }
+          ]
+        }
+      ],
+      "then": {
+        "call": "racine",
+        "args": [
+          {
+            "list": [{ "@id": "var:A" }, { "@id": "var:B" }, { "@id": "var:C" }, { "@id": "var:D" }]
+          },
+          { "@id": "var:Z" }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "Degree 4: substituting x = z + T with T = -B/4A removes the cubic term and leaves z^4 + P z^2 + Q z + R = 0, solved by Lagrange's method.",
+      "and": [
+        {
+          "call": "est",
+          "args": [
+            { "@id": "var:T" },
+            {
+              "call": "floordiv",
+              "args": [
+                { "@id": "var:B" },
+                { "call": "fois", "args": [{ "list": [-4, 0] }, { "@id": "var:A" }] }
+              ]
+            }
+          ]
+        },
+        {
+          "call": "est",
+          "args": [
+            { "@id": "var:P" },
+            {
+              "call": "floordiv",
+              "args": [
+                {
+                  "call": "add",
+                  "args": [
+                    {
+                      "call": "fois",
+                      "args": [
+                        { "list": [6, 0] },
+                        {
+                          "call": "fois",
+                          "args": [
+                            { "@id": "var:A" },
+                            { "call": "carre", "args": [{ "@id": "var:T" }] }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "call": "add",
+                      "args": [
+                        {
+                          "call": "fois",
+                          "args": [
+                            { "list": [3, 0] },
+                            { "call": "fois", "args": [{ "@id": "var:B" }, { "@id": "var:T" }] }
+                          ]
+                        },
+                        { "@id": "var:C" }
+                      ]
+                    }
+                  ]
+                },
+                { "@id": "var:A" }
+              ]
+            }
+          ]
+        },
+        {
+          "call": "est",
+          "args": [
+            { "@id": "var:Q" },
+            {
+              "call": "floordiv",
+              "args": [
+                {
+                  "call": "add",
+                  "args": [
+                    {
+                      "call": "fois",
+                      "args": [
+                        { "call": "fois", "args": [{ "list": [4, 0] }, { "@id": "var:A" }] },
+                        { "call": "cube", "args": [{ "@id": "var:T" }] }
+                      ]
+                    },
+                    {
+                      "call": "add",
+                      "args": [
+                        {
+                          "call": "fois",
+                          "args": [
+                            { "call": "fois", "args": [{ "list": [3, 0] }, { "@id": "var:B" }] },
+                            { "call": "carre", "args": [{ "@id": "var:T" }] }
+                          ]
+                        },
+                        {
+                          "call": "add",
+                          "args": [
+                            {
+                              "call": "fois",
+                              "args": [
+                                { "call": "fois", "args": [{ "list": [2, 0] }, { "@id": "var:C" }] },
+                                { "@id": "var:T" }
+                              ]
+                            },
+                            { "@id": "var:D" }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                { "@id": "var:A" }
+              ]
+            }
+          ]
+        },
+        {
+          "call": "est",
+          "args": [
+            { "@id": "var:R" },
+            {
+              "call": "floordiv",
+              "args": [
+                {
+                  "call": "add",
+                  "args": [
+                    {
+                      "call": "fois",
+                      "args": [
+                        { "@id": "var:A" },
+                        { "call": "pquatre", "args": [{ "@id": "var:T" }] }
+                      ]
+                    },
+                    {
+                      "call": "add",
+                      "args": [
+                        {
+                          "call": "fois",
+                          "args": [
+                            { "@id": "var:B" },
+                            { "call": "cube", "args": [{ "@id": "var:T" }] }
+                          ]
+                        },
+                        {
+                          "call": "add",
+                          "args": [
+                            {
+                              "call": "fois",
+                              "args": [
+                                { "@id": "var:C" },
+                                { "call": "carre", "args": [{ "@id": "var:T" }] }
+                              ]
+                            },
+                            {
+                              "call": "add",
+                              "args": [
+                                { "call": "fois", "args": [{ "@id": "var:D" }, { "@id": "var:T" }] },
+                                { "@id": "var:E" }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                { "@id": "var:A" }
+              ]
+            }
+          ]
+        },
+        {
+          "call": "solutionLagrange",
+          "args": [{ "@id": "var:P" }, { "@id": "var:Q" }, { "@id": "var:R" }, { "@id": "var:Z" }]
+        },
+        {
+          "call": "est",
+          "args": [
+            { "@id": "var:Zp" },
+            { "call": "add", "args": [{ "@id": "var:Z" }, { "@id": "var:T" }] }
+          ]
+        }
+      ],
+      "then": {
+        "call": "racine",
+        "args": [
+          {
+            "list": [
+              { "@id": "var:A" },
+              { "@id": "var:B" },
+              { "@id": "var:C" },
+              { "@id": "var:D" },
+              { "@id": "var:E" }
+            ]
+          },
+          { "@id": "var:Zp" }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "Racine dun polynome du troisieme degre: a root of a cubic. Lagrange's method collects these roots, so they get a predicate of their own: the collection then depends only on lower degrees, never on itself. With T = -B/3A, the substitution x = z + T leaves z^3 + P z + Q = 0.",
+      "and": [
+        {
+          "call": "est",
+          "args": [
+            { "@id": "var:T" },
+            {
+              "call": "floordiv",
+              "args": [
+                { "@id": "var:B" },
+                { "call": "fois", "args": [{ "list": [-3, 0] }, { "@id": "var:A" }] }
+              ]
+            }
+          ]
+        },
+        {
+          "call": "est",
+          "args": [
+            { "@id": "var:P" },
+            {
+              "call": "floordiv",
+              "args": [
+                {
+                  "call": "add",
+                  "args": [
+                    {
+                      "call": "fois",
+                      "args": [
+                        { "list": [3, 0] },
+                        {
+                          "call": "fois",
+                          "args": [
+                            { "@id": "var:A" },
+                            { "call": "carre", "args": [{ "@id": "var:T" }] }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "call": "add",
+                      "args": [
+                        {
+                          "call": "fois",
+                          "args": [
+                            { "list": [2, 0] },
+                            { "call": "fois", "args": [{ "@id": "var:B" }, { "@id": "var:T" }] }
+                          ]
+                        },
+                        { "@id": "var:C" }
+                      ]
+                    }
+                  ]
+                },
+                { "@id": "var:A" }
+              ]
+            }
+          ]
+        },
+        {
+          "call": "est",
+          "args": [
+            { "@id": "var:Q" },
+            {
+              "call": "floordiv",
+              "args": [
+                {
+                  "call": "add",
+                  "args": [
+                    {
+                      "call": "fois",
+                      "args": [{ "@id": "var:A" }, { "call": "cube", "args": [{ "@id": "var:T" }] }]
+                    },
+                    {
+                      "call": "add",
+                      "args": [
+                        {
+                          "call": "fois",
+                          "args": [
+                            { "@id": "var:B" },
+                            { "call": "carre", "args": [{ "@id": "var:T" }] }
+                          ]
+                        },
+                        {
+                          "call": "add",
+                          "args": [
+                            { "call": "fois", "args": [{ "@id": "var:C" }, { "@id": "var:T" }] },
+                            { "@id": "var:D" }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                { "@id": "var:A" }
+              ]
+            }
+          ]
+        },
+        {
+          "call": "solutionCardan",
+          "args": [{ "@id": "var:P" }, { "@id": "var:Q" }, { "@id": "var:Z" }]
+        },
+        {
+          "call": "est",
+          "args": [
+            { "@id": "var:Zp" },
+            { "call": "add", "args": [{ "@id": "var:Z" }, { "@id": "var:T" }] }
+          ]
+        }
+      ],
+      "then": {
+        "call": "racine_cubique",
+        "args": [
+          {
+            "list": [{ "@id": "var:A" }, { "@id": "var:B" }, { "@id": "var:C" }, { "@id": "var:D" }]
+          },
+          { "@id": "var:Zp" }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "Polynome a partir de ses racines: the polynomial with given roots.",
+      "and": [
+        {
+          "call": "polynome",
+          "args": [{ "@id": "var:L" }, { "list": [{ "list": [1, 0] }] }, { "@id": "var:P" }]
+        }
+      ],
+      "then": { "call": "polynome", "args": [{ "@id": "var:L" }, { "@id": "var:P" }] }
+    },
+    {
+      "@type": "Fact",
+      "then": { "call": "polynome", "args": ["[]", { "@id": "var:P0" }, { "@id": "var:P0" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        {
+          "call": "conc",
+          "args": [{ "@id": "var:P0" }, { "list": [{ "list": [0, 0] }] }, { "@id": "var:P1" }]
+        },
+        {
+          "call": "est",
+          "args": [{ "@id": "var:Xp" }, { "call": "moins", "args": [{ "@id": "var:X" }] }]
+        },
+        { "call": "foisl", "args": [{ "@id": "var:Xp" }, { "@id": "var:P0" }, { "@id": "var:P2" }] },
+        {
+          "call": "addll",
+          "args": [
+            { "@id": "var:P1" },
+            { "list": [{ "list": [0, 0] }], "tail": { "@id": "var:P2" } },
+            { "@id": "var:P3" }
+          ]
+        },
+        {
+          "call": "polynome",
+          "args": [{ "@id": "var:L" }, { "@id": "var:P3" }, { "@id": "var:P4" }]
+        }
+      ],
+      "then": {
+        "call": "polynome",
+        "args": [
+          { "list": [{ "@id": "var:X" }], "tail": { "@id": "var:L" } },
+          { "@id": "var:P0" },
+          { "@id": "var:P4" }
+        ]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": { "call": "conc", "args": ["[]", { "@id": "var:L" }, { "@id": "var:L" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "conc", "args": [{ "@id": "var:L" }, { "@id": "var:Lp" }, { "@id": "var:Lpp" }] }
+      ],
+      "then": {
+        "call": "conc",
+        "args": [
+          { "list": [{ "@id": "var:E" }], "tail": { "@id": "var:L" } },
+          { "@id": "var:Lp" },
+          { "list": [{ "@id": "var:E" }], "tail": { "@id": "var:Lpp" } }
+        ]
+      }
+    },
+    { "@type": "Fact", "then": { "call": "foisl", "args": [{ "@id": "var:_0" }, "[]", "[]"] } },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        {
+          "call": "est",
+          "args": [
+            { "@id": "var:Z" },
+            { "call": "fois", "args": [{ "@id": "var:X" }, { "@id": "var:Y" }] }
+          ]
+        },
+        { "call": "foisl", "args": [{ "@id": "var:X" }, { "@id": "var:L" }, { "@id": "var:Lp" }] }
+      ],
+      "then": {
+        "call": "foisl",
+        "args": [
+          { "@id": "var:X" },
+          { "list": [{ "@id": "var:Y" }], "tail": { "@id": "var:L" } },
+          { "list": [{ "@id": "var:Z" }], "tail": { "@id": "var:Lp" } }
+        ]
+      }
+    },
+    { "@type": "Fact", "then": { "call": "addll", "args": ["[]", "[]", "[]"] } },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        {
+          "call": "est",
+          "args": [
+            { "@id": "var:Z" },
+            { "call": "add", "args": [{ "@id": "var:X" }, { "@id": "var:Y" }] }
+          ]
+        },
+        { "call": "addll", "args": [{ "@id": "var:L" }, { "@id": "var:Lp" }, { "@id": "var:Lpp" }] }
+      ],
+      "then": {
+        "call": "addll",
+        "args": [
+          { "list": [{ "@id": "var:X" }], "tail": { "@id": "var:L" } },
+          { "list": [{ "@id": "var:Y" }], "tail": { "@id": "var:Lp" } },
+          { "list": [{ "@id": "var:Z" }], "tail": { "@id": "var:Lpp" } }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "Solution de lequation du troisieme degre selon Cardan: the cubic, by Cardan's formula.",
+      "and": [
+        { "call": "nul", "args": [{ "@id": "var:P" }] },
+        {
+          "call": "est",
+          "args": [
+            { "@id": "var:Z" },
+            {
+              "call": "fois",
+              "args": [
+                "racubiqueun",
+                { "call": "racine", "args": [3, { "call": "moins", "args": [{ "@id": "var:Q" }] }] }
+              ]
+            }
+          ]
+        }
+      ],
+      "then": {
+        "call": "solutionCardan",
+        "args": [{ "@id": "var:P" }, { "@id": "var:Q" }, { "@id": "var:Z" }]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "nonnul", "args": [{ "@id": "var:Pp" }] },
+        {
+          "call": "est",
+          "args": [
+            { "@id": "var:P" },
+            { "call": "floordiv", "args": [{ "@id": "var:Pp" }, { "list": [3, 0] }] }
+          ]
+        },
+        {
+          "call": "est",
+          "args": [
+            { "@id": "var:Q" },
+            { "call": "floordiv", "args": [{ "@id": "var:Qp" }, { "list": [2, 0] }] }
+          ]
+        },
+        {
+          "call": "est",
+          "args": [
+            { "@id": "var:Raccubique" },
+            {
+              "call": "fois",
+              "args": [
+                "racubiqueun",
+                {
+                  "call": "racine",
+                  "args": [
+                    3,
+                    {
+                      "call": "moins",
+                      "args": [
+                        {
+                          "call": "racine",
+                          "args": [
+                            2,
+                            {
+                              "call": "add",
+                              "args": [
+                                { "call": "carre", "args": [{ "@id": "var:Q" }] },
+                                { "call": "cube", "args": [{ "@id": "var:P" }] }
+                              ]
+                            }
+                          ]
+                        },
+                        { "@id": "var:Q" }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "call": "est",
+          "args": [
+            { "@id": "var:Z" },
+            {
+              "call": "moins",
+              "args": [
+                { "@id": "var:Raccubique" },
+                { "call": "floordiv", "args": [{ "@id": "var:P" }, { "@id": "var:Raccubique" }] }
+              ]
+            }
+          ]
+        }
+      ],
+      "then": {
+        "call": "solutionCardan",
+        "args": [{ "@id": "var:Pp" }, { "@id": "var:Qp" }, { "@id": "var:Z" }]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "Solutions de lequation du quatrieme degre selon Lagrange: the quartic, by Lagrange's method. The resolvent cubic y^3 + 2P y^2 + (P^2 - 4R) y - Q^2 has roots Y1, Y2, Y3; the roots of the quartic are sums of their square roots with signs, halved. epsilon is -(V1 + V2 + V3 + V4) / Q, or 1 when Q is zero: a sign that makes the roots solve this quartic rather than the one with -Q in its place.",
+      "and": [
+        { "call": "est", "args": [{ "@id": "var:A" }, { "list": [1, 0] }] },
+        {
+          "call": "est",
+          "args": [
+            { "@id": "var:B" },
+            { "call": "fois", "args": [{ "list": [2, 0] }, { "@id": "var:P" }] }
+          ]
+        },
+        {
+          "call": "est",
+          "args": [
+            { "@id": "var:C" },
+            {
+              "call": "moins",
+              "args": [
+                { "call": "carre", "args": [{ "@id": "var:P" }] },
+                { "call": "fois", "args": [{ "list": [4, 0] }, { "@id": "var:R" }] }
+              ]
+            }
+          ]
+        },
+        {
+          "call": "est",
+          "args": [
+            { "@id": "var:D" },
+            { "call": "moins", "args": [{ "call": "carre", "args": [{ "@id": "var:Q" }] }] }
+          ]
+        },
+        {
+          "call": "findall",
+          "args": [
+            { "@id": "var:Y" },
+            {
+              "call": "racine_cubique",
+              "args": [
+                {
+                  "list": [
+                    { "@id": "var:A" },
+                    { "@id": "var:B" },
+                    { "@id": "var:C" },
+                    { "@id": "var:D" }
+                  ]
+                },
+                { "@id": "var:Y" }
+              ]
+            },
+            { "list": [{ "@id": "var:Y1" }, { "@id": "var:Y2" }, { "@id": "var:Y3" }] }
+          ]
+        },
+        {
+          "call": "est",
+          "args": [{ "@id": "var:Y1p" }, { "call": "racine", "args": [2, { "@id": "var:Y1" }] }]
+        },
+        {
+          "call": "est",
+          "args": [{ "@id": "var:Y2p" }, { "call": "racine", "args": [2, { "@id": "var:Y2" }] }]
+        },
+        {
+          "call": "est",
+          "args": [{ "@id": "var:Y3p" }, { "call": "racine", "args": [2, { "@id": "var:Y3" }] }]
+        },
+        {
+          "call": "est",
+          "args": [
+            { "@id": "var:U1" },
+            {
+              "call": "floordiv",
+              "args": [
+                {
+                  "call": "add",
+                  "args": [
+                    { "@id": "var:Y1p" },
+                    { "call": "add", "args": [{ "@id": "var:Y2p" }, { "@id": "var:Y3p" }] }
+                  ]
+                },
+                { "list": [2, 0] }
+              ]
+            }
+          ]
+        },
+        {
+          "call": "est",
+          "args": [
+            { "@id": "var:U2" },
+            {
+              "call": "floordiv",
+              "args": [
+                {
+                  "call": "moins",
+                  "args": [
+                    { "@id": "var:Y1p" },
+                    { "call": "add", "args": [{ "@id": "var:Y2p" }, { "@id": "var:Y3p" }] }
+                  ]
+                },
+                { "list": [2, 0] }
+              ]
+            }
+          ]
+        },
+        {
+          "call": "est",
+          "args": [
+            { "@id": "var:U3" },
+            {
+              "call": "floordiv",
+              "args": [
+                {
+                  "call": "moins",
+                  "args": [
+                    { "@id": "var:Y3p" },
+                    { "call": "add", "args": [{ "@id": "var:Y1p" }, { "@id": "var:Y2p" }] }
+                  ]
+                },
+                { "list": [2, 0] }
+              ]
+            }
+          ]
+        },
+        {
+          "call": "est",
+          "args": [
+            { "@id": "var:U4" },
+            {
+              "call": "floordiv",
+              "args": [
+                {
+                  "call": "moins",
+                  "args": [
+                    { "@id": "var:Y2p" },
+                    { "call": "add", "args": [{ "@id": "var:Y1p" }, { "@id": "var:Y3p" }] }
+                  ]
+                },
+                { "list": [2, 0] }
+              ]
+            }
+          ]
+        },
+        {
+          "call": "est",
+          "args": [
+            { "@id": "var:V1" },
+            {
+              "call": "fois",
+              "args": [
+                { "@id": "var:U1" },
+                { "call": "fois", "args": [{ "@id": "var:U2" }, { "@id": "var:U3" }] }
+              ]
+            }
+          ]
+        },
+        {
+          "call": "est",
+          "args": [
+            { "@id": "var:V2" },
+            {
+              "call": "fois",
+              "args": [
+                { "@id": "var:U1" },
+                { "call": "fois", "args": [{ "@id": "var:U2" }, { "@id": "var:U4" }] }
+              ]
+            }
+          ]
+        },
+        {
+          "call": "est",
+          "args": [
+            { "@id": "var:V3" },
+            {
+              "call": "fois",
+              "args": [
+                { "@id": "var:U1" },
+                { "call": "fois", "args": [{ "@id": "var:U3" }, { "@id": "var:U4" }] }
+              ]
+            }
+          ]
+        },
+        {
+          "call": "est",
+          "args": [
+            { "@id": "var:V4" },
+            {
+              "call": "fois",
+              "args": [
+                { "@id": "var:U2" },
+                { "call": "fois", "args": [{ "@id": "var:U3" }, { "@id": "var:U4" }] }
+              ]
+            }
+          ]
+        },
+        {
+          "call": "epsilon",
+          "args": [
+            { "@id": "var:E" },
+            {
+              "call": "moins",
+              "args": [
+                {
+                  "call": "add",
+                  "args": [
+                    { "@id": "var:V1" },
+                    {
+                      "call": "add",
+                      "args": [
+                        { "@id": "var:V2" },
+                        { "call": "add", "args": [{ "@id": "var:V3" }, { "@id": "var:V4" }] }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            { "@id": "var:Q" }
+          ]
+        },
+        {
+          "call": "dans",
+          "args": [
+            { "@id": "var:U" },
+            {
+              "list": [
+                { "@id": "var:U1" },
+                { "@id": "var:U2" },
+                { "@id": "var:U3" },
+                { "@id": "var:U4" }
+              ]
+            }
+          ]
+        },
+        {
+          "call": "est",
+          "args": [
+            { "@id": "var:Z" },
+            { "call": "fois", "args": [{ "@id": "var:E" }, { "@id": "var:U" }] }
+          ]
+        }
+      ],
+      "then": {
+        "call": "solutionLagrange",
+        "args": [{ "@id": "var:P" }, { "@id": "var:Q" }, { "@id": "var:R" }, { "@id": "var:Z" }]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [{ "call": "nul", "args": [{ "@id": "var:Q" }] }],
+      "then": {
+        "call": "epsilon",
+        "args": [{ "list": [1, 0] }, { "@id": "var:_0" }, { "@id": "var:Q" }]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "nonnul", "args": [{ "@id": "var:Q" }] },
+        {
+          "call": "est",
+          "args": [
+            { "@id": "var:E" },
+            { "call": "floordiv", "args": [{ "@id": "var:S" }, { "@id": "var:Q" }] }
+          ]
+        }
+      ],
+      "then": {
+        "call": "epsilon",
+        "args": [{ "@id": "var:E" }, { "@id": "var:S" }, { "@id": "var:Q" }]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "dans",
+        "args": [{ "@id": "var:U" }, { "list": [{ "@id": "var:U" }], "tail": { "@id": "var:_0" } }]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [{ "call": "dans", "args": [{ "@id": "var:U" }, { "@id": "var:L" }] }],
+      "then": {
+        "call": "dans",
+        "args": [{ "@id": "var:U" }, { "list": [{ "@id": "var:_0" }], "tail": { "@id": "var:L" } }]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "Valeurs de lenchainement des operations sur les complexes: the value of a chain of complex operations. est has one clause per operation: it evaluates the arguments, then applies the operation.",
+      "and": [
+        {
+          "call": "unify",
+          "args": [{ "@id": "var:Z" }, { "list": [{ "@id": "var:_0" }, { "@id": "var:_1" }] }]
+        }
+      ],
+      "then": { "call": "est", "args": [{ "@id": "var:Z" }, { "@id": "var:Z" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [{ "call": "racarreeun", "args": [{ "@id": "var:Z" }] }],
+      "then": { "call": "est", "args": [{ "@id": "var:Z" }, "racarreeun"] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [{ "call": "racubiqueun", "args": [{ "@id": "var:Z" }] }],
+      "then": { "call": "est", "args": [{ "@id": "var:Z" }, "racubiqueun"] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "est", "args": [{ "@id": "var:Xp" }, { "@id": "var:X" }] },
+        { "call": "moins", "args": [{ "@id": "var:Xp" }, { "@id": "var:Z" }] }
+      ],
+      "then": {
+        "call": "est",
+        "args": [{ "@id": "var:Z" }, { "call": "moins", "args": [{ "@id": "var:X" }] }]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "est", "args": [{ "@id": "var:Xp" }, { "@id": "var:X" }] },
+        { "call": "carre", "args": [{ "@id": "var:Xp" }, { "@id": "var:Z" }] }
+      ],
+      "then": {
+        "call": "est",
+        "args": [{ "@id": "var:Z" }, { "call": "carre", "args": [{ "@id": "var:X" }] }]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "est", "args": [{ "@id": "var:Xp" }, { "@id": "var:X" }] },
+        { "call": "cube", "args": [{ "@id": "var:Xp" }, { "@id": "var:Z" }] }
+      ],
+      "then": {
+        "call": "est",
+        "args": [{ "@id": "var:Z" }, { "call": "cube", "args": [{ "@id": "var:X" }] }]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "est", "args": [{ "@id": "var:Xp" }, { "@id": "var:X" }] },
+        { "call": "pquatre", "args": [{ "@id": "var:Xp" }, { "@id": "var:Z" }] }
+      ],
+      "then": {
+        "call": "est",
+        "args": [{ "@id": "var:Z" }, { "call": "pquatre", "args": [{ "@id": "var:X" }] }]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "est", "args": [{ "@id": "var:Xp" }, { "@id": "var:X" }] },
+        { "call": "est", "args": [{ "@id": "var:Yp" }, { "@id": "var:Y" }] },
+        { "call": "moins", "args": [{ "@id": "var:Xp" }, { "@id": "var:Yp" }, { "@id": "var:Z" }] }
+      ],
+      "then": {
+        "call": "est",
+        "args": [
+          { "@id": "var:Z" },
+          { "call": "moins", "args": [{ "@id": "var:X" }, { "@id": "var:Y" }] }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "est", "args": [{ "@id": "var:Xp" }, { "@id": "var:X" }] },
+        { "call": "est", "args": [{ "@id": "var:Yp" }, { "@id": "var:Y" }] },
+        { "call": "add", "args": [{ "@id": "var:Xp" }, { "@id": "var:Yp" }, { "@id": "var:Z" }] }
+      ],
+      "then": {
+        "call": "est",
+        "args": [
+          { "@id": "var:Z" },
+          { "call": "add", "args": [{ "@id": "var:X" }, { "@id": "var:Y" }] }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "est", "args": [{ "@id": "var:Xp" }, { "@id": "var:X" }] },
+        { "call": "est", "args": [{ "@id": "var:Yp" }, { "@id": "var:Y" }] },
+        { "call": "fois", "args": [{ "@id": "var:Xp" }, { "@id": "var:Yp" }, { "@id": "var:Z" }] }
+      ],
+      "then": {
+        "call": "est",
+        "args": [
+          { "@id": "var:Z" },
+          { "call": "fois", "args": [{ "@id": "var:X" }, { "@id": "var:Y" }] }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "est", "args": [{ "@id": "var:Xp" }, { "@id": "var:X" }] },
+        { "call": "est", "args": [{ "@id": "var:Yp" }, { "@id": "var:Y" }] },
+        { "call": "div", "args": [{ "@id": "var:Xp" }, { "@id": "var:Yp" }, { "@id": "var:Z" }] }
+      ],
+      "then": {
+        "call": "est",
+        "args": [
+          { "@id": "var:Z" },
+          { "call": "floordiv", "args": [{ "@id": "var:X" }, { "@id": "var:Y" }] }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "est", "args": [{ "@id": "var:Xp" }, { "@id": "var:X" }] },
+        { "call": "racine", "args": [{ "@id": "var:N" }, { "@id": "var:Xp" }, { "@id": "var:Z" }] }
+      ],
+      "then": {
+        "call": "est",
+        "args": [
+          { "@id": "var:Z" },
+          { "call": "racine", "args": [{ "@id": "var:N" }, { "@id": "var:X" }] }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "Operations sur les complexes: operations on complex numbers.",
+      "and": [
+        {
+          "call": "is",
+          "args": [{ "@id": "var:Y1" }, { "call": "neg", "args": [{ "@id": "var:X1" }] }]
+        },
+        {
+          "call": "is",
+          "args": [{ "@id": "var:Y2" }, { "call": "neg", "args": [{ "@id": "var:X2" }] }]
+        }
+      ],
+      "then": {
+        "call": "moins",
+        "args": [
+          { "list": [{ "@id": "var:X1" }, { "@id": "var:X2" }] },
+          { "list": [{ "@id": "var:Y1" }, { "@id": "var:Y2" }] }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:Z1" },
+            { "call": "sub", "args": [{ "@id": "var:X1" }, { "@id": "var:Y1" }] }
+          ]
+        },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:Z2" },
+            { "call": "sub", "args": [{ "@id": "var:X2" }, { "@id": "var:Y2" }] }
+          ]
+        }
+      ],
+      "then": {
+        "call": "moins",
+        "args": [
+          { "list": [{ "@id": "var:X1" }, { "@id": "var:X2" }] },
+          { "list": [{ "@id": "var:Y1" }, { "@id": "var:Y2" }] },
+          { "list": [{ "@id": "var:Z1" }, { "@id": "var:Z2" }] }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:Z1" },
+            { "call": "add", "args": [{ "@id": "var:X1" }, { "@id": "var:Y1" }] }
+          ]
+        },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:Z2" },
+            { "call": "add", "args": [{ "@id": "var:X2" }, { "@id": "var:Y2" }] }
+          ]
+        }
+      ],
+      "then": {
+        "call": "add",
+        "args": [
+          { "list": [{ "@id": "var:X1" }, { "@id": "var:X2" }] },
+          { "list": [{ "@id": "var:Y1" }, { "@id": "var:Y2" }] },
+          { "list": [{ "@id": "var:Z1" }, { "@id": "var:Z2" }] }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:Z1" },
+            {
+              "call": "sub",
+              "args": [
+                { "call": "mul", "args": [{ "@id": "var:X1" }, { "@id": "var:Y1" }] },
+                { "call": "mul", "args": [{ "@id": "var:X2" }, { "@id": "var:Y2" }] }
+              ]
+            }
+          ]
+        },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:Z2" },
+            {
+              "call": "add",
+              "args": [
+                { "call": "mul", "args": [{ "@id": "var:X1" }, { "@id": "var:Y2" }] },
+                { "call": "mul", "args": [{ "@id": "var:X2" }, { "@id": "var:Y1" }] }
+              ]
+            }
+          ]
+        }
+      ],
+      "then": {
+        "call": "fois",
+        "args": [
+          { "list": [{ "@id": "var:X1" }, { "@id": "var:X2" }] },
+          { "list": [{ "@id": "var:Y1" }, { "@id": "var:Y2" }] },
+          { "list": [{ "@id": "var:Z1" }, { "@id": "var:Z2" }] }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:Y1" },
+            {
+              "call": "div",
+              "args": [
+                { "@id": "var:X1" },
+                {
+                  "call": "add",
+                  "args": [
+                    { "call": "pow", "args": [{ "@id": "var:X1" }, 2] },
+                    { "call": "pow", "args": [{ "@id": "var:X2" }, 2] }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:Y2" },
+            {
+              "call": "div",
+              "args": [
+                { "call": "neg", "args": [{ "@id": "var:X2" }] },
+                {
+                  "call": "add",
+                  "args": [
+                    { "call": "pow", "args": [{ "@id": "var:X1" }, 2] },
+                    { "call": "pow", "args": [{ "@id": "var:X2" }, 2] }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "then": {
+        "call": "invers",
+        "args": [
+          { "list": [{ "@id": "var:X1" }, { "@id": "var:X2" }] },
+          { "list": [{ "@id": "var:Y1" }, { "@id": "var:Y2" }] }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "invers", "args": [{ "@id": "var:Y" }, { "@id": "var:Yp" }] },
+        { "call": "fois", "args": [{ "@id": "var:X" }, { "@id": "var:Yp" }, { "@id": "var:Z" }] }
+      ],
+      "then": {
+        "call": "div",
+        "args": [{ "@id": "var:X" }, { "@id": "var:Y" }, { "@id": "var:Z" }]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "fois", "args": [{ "@id": "var:X" }, { "@id": "var:X" }, { "@id": "var:Y" }] }
+      ],
+      "then": { "call": "carre", "args": [{ "@id": "var:X" }, { "@id": "var:Y" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "carre", "args": [{ "@id": "var:X" }, { "@id": "var:Xp" }] },
+        { "call": "fois", "args": [{ "@id": "var:X" }, { "@id": "var:Xp" }, { "@id": "var:Y" }] }
+      ],
+      "then": { "call": "cube", "args": [{ "@id": "var:X" }, { "@id": "var:Y" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "carre", "args": [{ "@id": "var:X" }, { "@id": "var:Xp" }] },
+        { "call": "carre", "args": [{ "@id": "var:Xp" }, { "@id": "var:Y" }] }
+      ],
+      "then": { "call": "pquatre", "args": [{ "@id": "var:X" }, { "@id": "var:Y" }] }
+    },
+    { "@type": "Fact", "then": { "call": "racarreeun", "args": [{ "list": [1, 0] }] } },
+    { "@type": "Fact", "then": { "call": "racarreeun", "args": [{ "list": [-1, 0] }] } },
+    { "@type": "Fact", "then": { "call": "racubiqueun", "args": [{ "list": [1, 0] }] } },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "is", "args": [{ "@id": "var:X" }, { "call": "div", "args": [-1, 2] }] },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:Y" },
+            { "call": "div", "args": [{ "call": "sqrt", "args": [3] }, 2] }
+          ]
+        }
+      ],
+      "then": {
+        "call": "racubiqueun",
+        "args": [{ "list": [{ "@id": "var:X" }, { "@id": "var:Y" }] }]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "is", "args": [{ "@id": "var:X" }, { "call": "div", "args": [-1, 2] }] },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:Y" },
+            {
+              "call": "div",
+              "args": [{ "call": "neg", "args": [{ "call": "sqrt", "args": [3] }] }, 2]
+            }
+          ]
+        }
+      ],
+      "then": {
+        "call": "racubiqueun",
+        "args": [{ "list": [{ "@id": "var:X" }, { "@id": "var:Y" }] }]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [{ "call": "nul", "args": [{ "@id": "var:X" }] }],
+      "then": {
+        "call": "racine",
+        "args": [{ "@id": "var:_0" }, { "@id": "var:X" }, { "list": [0, 0] }]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "nonnul", "args": [{ "@id": "var:X" }] },
+        {
+          "call": "polaire",
+          "args": [{ "@id": "var:X" }, { "list": [{ "@id": "var:R" }, { "@id": "var:T" }] }]
+        },
+        { "call": "root", "args": [{ "@id": "var:N" }, { "@id": "var:R" }, { "@id": "var:Rp" }] },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:Tp" },
+            { "call": "div", "args": [{ "@id": "var:T" }, { "@id": "var:N" }] }
+          ]
+        },
+        {
+          "call": "cartesien",
+          "args": [{ "list": [{ "@id": "var:Rp" }, { "@id": "var:Tp" }] }, { "@id": "var:Y" }]
+        }
+      ],
+      "then": {
+        "call": "racine",
+        "args": [{ "@id": "var:N" }, { "@id": "var:X" }, { "@id": "var:Y" }]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "The real N-th root of a positive real, and the polar form [R, T] of a complex number, with cadran putting the angle T in the right quadrant.",
+      "and": [
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:Y" },
+            {
+              "call": "exp",
+              "args": [
+                {
+                  "call": "div",
+                  "args": [{ "call": "log", "args": [{ "@id": "var:X" }] }, { "@id": "var:N" }]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "then": {
+        "call": "root",
+        "args": [{ "@id": "var:N" }, { "@id": "var:X" }, { "@id": "var:Y" }]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:R" },
+            {
+              "call": "sqrt",
+              "args": [
+                {
+                  "call": "add",
+                  "args": [
+                    { "call": "pow", "args": [{ "@id": "var:X" }, 2] },
+                    { "call": "pow", "args": [{ "@id": "var:Y" }, 2] }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:T" },
+            {
+              "call": "acos",
+              "args": [
+                {
+                  "call": "div",
+                  "args": [{ "call": "abs", "args": [{ "@id": "var:X" }] }, { "@id": "var:R" }]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "call": "cadran",
+          "args": [{ "@id": "var:X" }, { "@id": "var:Y" }, { "@id": "var:T" }, { "@id": "var:Tp" }]
+        }
+      ],
+      "then": {
+        "call": "polaire",
+        "args": [
+          { "list": [{ "@id": "var:X" }, { "@id": "var:Y" }] },
+          { "list": [{ "@id": "var:R" }, { "@id": "var:Tp" }] }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "ge", "args": [{ "@id": "var:X" }, 0] },
+        { "call": "ge", "args": [{ "@id": "var:Y" }, 0] },
+        { "call": "unify", "args": [{ "@id": "var:Tp" }, { "@id": "var:T" }] }
+      ],
+      "then": {
+        "call": "cadran",
+        "args": [{ "@id": "var:X" }, { "@id": "var:Y" }, { "@id": "var:T" }, { "@id": "var:Tp" }]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "lt", "args": [{ "@id": "var:X" }, 0] },
+        { "call": "ge", "args": [{ "@id": "var:Y" }, 0] },
+        {
+          "call": "is",
+          "args": [{ "@id": "var:Tp" }, { "call": "sub", "args": ["pi", { "@id": "var:T" }] }]
+        }
+      ],
+      "then": {
+        "call": "cadran",
+        "args": [{ "@id": "var:X" }, { "@id": "var:Y" }, { "@id": "var:T" }, { "@id": "var:Tp" }]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "lt", "args": [{ "@id": "var:X" }, 0] },
+        { "call": "lt", "args": [{ "@id": "var:Y" }, 0] },
+        {
+          "call": "is",
+          "args": [{ "@id": "var:Tp" }, { "call": "add", "args": [{ "@id": "var:T" }, "pi"] }]
+        }
+      ],
+      "then": {
+        "call": "cadran",
+        "args": [{ "@id": "var:X" }, { "@id": "var:Y" }, { "@id": "var:T" }, { "@id": "var:Tp" }]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "ge", "args": [{ "@id": "var:X" }, 0] },
+        { "call": "lt", "args": [{ "@id": "var:Y" }, 0] },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:Tp" },
+            { "call": "sub", "args": [{ "call": "mul", "args": [2, "pi"] }, { "@id": "var:T" }] }
+          ]
+        }
+      ],
+      "then": {
+        "call": "cadran",
+        "args": [{ "@id": "var:X" }, { "@id": "var:Y" }, { "@id": "var:T" }, { "@id": "var:Tp" }]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:X1" },
+            {
+              "call": "mul",
+              "args": [{ "@id": "var:R" }, { "call": "cos", "args": [{ "@id": "var:T" }] }]
+            }
+          ]
+        },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:X2" },
+            {
+              "call": "mul",
+              "args": [{ "@id": "var:R" }, { "call": "sin", "args": [{ "@id": "var:T" }] }]
+            }
+          ]
+        }
+      ],
+      "then": {
+        "call": "cartesien",
+        "args": [
+          { "list": [{ "@id": "var:R" }, { "@id": "var:T" }] },
+          { "list": [{ "@id": "var:X1" }, { "@id": "var:X2" }] }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "Problemes de zero: zero tests. A complex number is zero when both parts compare equal to 0, which covers 0, 0.0 and -0.0; the two tests exclude each other, so exactly one applies.",
+      "and": [
+        { "call": "eq", "args": [{ "@id": "var:X" }, 0] },
+        { "call": "eq", "args": [{ "@id": "var:Y" }, 0] }
+      ],
+      "then": { "call": "nul", "args": [{ "list": [{ "@id": "var:X" }, { "@id": "var:Y" }] }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [{ "call": "ne", "args": [{ "@id": "var:X" }, 0] }],
+      "then": { "call": "nonnul", "args": [{ "list": [{ "@id": "var:X" }, { "@id": "var:_0" }] }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "eq", "args": [{ "@id": "var:X" }, 0] },
+        { "call": "ne", "args": [{ "@id": "var:Y" }, 0] }
+      ],
+      "then": { "call": "nonnul", "args": [{ "list": [{ "@id": "var:X" }, { "@id": "var:Y" }] }] }
+    },
+    {
+      "@type": "Query",
+      "comment": "query x^4 - 10x^3 + 35x^2 - 50x + 24, and x^4 + (-9-5i)x^3 + (14+33i)x^2 + (24-44i)x - 26.",
+      "and": [
+        {
+          "call": "roots",
+          "args": [
+            {
+              "list": [
+                { "list": [1, 0] },
+                { "list": [-10, 0] },
+                { "list": [35, 0] },
+                { "list": [-50, 0] },
+                { "list": [24, 0] }
+              ]
+            },
+            { "@id": "var:_0" }
+          ]
+        }
+      ],
+      "then": {
+        "call": "roots",
+        "args": [
+          {
+            "list": [
+              { "list": [1, 0] },
+              { "list": [-10, 0] },
+              { "list": [35, 0] },
+              { "list": [-50, 0] },
+              { "list": [24, 0] }
+            ]
+          },
+          { "@id": "var:_0" }
+        ]
+      }
+    },
+    {
+      "@type": "Query",
+      "and": [
+        {
+          "call": "roots",
+          "args": [
+            {
+              "list": [
+                { "list": [1, 0] },
+                { "list": [-9, -5] },
+                { "list": [14, 33] },
+                { "list": [24, -44] },
+                { "list": [-26, 0] }
+              ]
+            },
+            { "@id": "var:_0" }
+          ]
+        }
+      ],
+      "then": {
+        "call": "roots",
+        "args": [
+          {
+            "list": [
+              { "list": [1, 0] },
+              { "list": [-9, -5] },
+              { "list": [14, 33] },
+              { "list": [24, -44] },
+              { "list": [-26, 0] }
+            ]
+          },
+          { "@id": "var:_0" }
+        ]
+      }
+    }
+  ]
+}

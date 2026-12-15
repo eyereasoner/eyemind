@@ -2,7 +2,7 @@
 
 *A forward rule binds a square by arithmetic, then concludes a relation.*
 
-[squares.js](https://github.com/eyereasoner/eyemind/blob/main/examples/squares.js) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/squares.js) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/squares.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/squares.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=squares)
+[squares.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/squares.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/squares.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/squares.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/squares.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=squares)
 
 ## The question
 
@@ -21,20 +21,50 @@ only for each integer it is given.
 
 ## What we tell eyemind
 
-Three facts and one forward rule:
+A program is a JSON-LD document: a list of `statements`, each with a
+`@type` that says what kind of statement it is. Three facts, one forward
+rule and a query:
 
-```js
-fact(integer(-3), integer(0), integer(4))
-implies([integer(X), is(Y, mul(X, X))], square(Y, X))
-query(square(Y, X))
+```json
+{ "@type": "Fact", "then": { "call": "integer", "args": [-3] } },
+{ "@type": "Fact", "then": { "call": "integer", "args": [0] } },
+{ "@type": "Fact", "then": { "call": "integer", "args": [4] } },
+{
+  "@type": "Rule",
+  "comment": "The integer facts supply X; the calculation supplies Y for the conclusion.",
+  "and": [
+    { "call": "integer", "args": [{ "@id": "var:X" }] },
+    {
+      "call": "is",
+      "args": [
+        { "@id": "var:Y" },
+        { "call": "mul", "args": [{ "@id": "var:X" }, { "@id": "var:X" }] }
+      ]
+    }
+  ],
+  "then": { "call": "square", "args": [{ "@id": "var:Y" }, { "@id": "var:X" }] }
+},
+{
+  "@type": "Query",
+  "and": [{ "call": "square", "args": [{ "@id": "var:Y" }, { "@id": "var:X" }] }],
+  "then": { "call": "square", "args": [{ "@id": "var:Y" }, { "@id": "var:X" }] }
+}
 ```
 
-`is(Y, mul(X, X))` evaluates the product and binds `Y`, so the conclusion is
-ground. In Logical English, with the templates `*a number* is an integer` and
-`*a number* is the square of *a number*`, the same rule reads
+A `Fact` states its `then` as true: a `call` names a relation and its `args`
+are its arguments, here JSON integers. The `Rule` concludes its `then`
+whenever all the goals of its `and` hold; `{ "@id": "var:X" }` and
+`{ "@id": "var:Y" }` are variables. Its `is` call evaluates the product
+`mul` of `X` with itself and binds `Y`, so the conclusion is ground. The
+`Query` reports every `square(Y, X)` that holds. In Logical English, with
+the templates `*a number* is an integer` and `*a number* is the square of
+*a number*`, the same rule reads
 `a number Y is the square of a number X if X is an integer and Y = X * X.`
 
 ## What eyemind concludes
+
+eyemind writes its conclusions as JSON-LD: one `ls:Answer` for each answer,
+whose `ls:term` is the answer written as a term:
 
 ```js
 square(9, -3)
@@ -51,12 +81,13 @@ multiplication.
 ## Try it
 
 ```sh
-node bin/eyemind.js examples/squares.js
-node bin/eyemind.js --check-proof examples/proof/squares.js examples/squares.js
+node bin/eyemind.js examples/squares.jsonld
+node bin/eyemind.js --check-proof examples/proof/squares.js examples/squares.jsonld
 ```
 
-Add `fact(integer(9007199254740993n))`: its square,
+Add an `integer` fact whose argument is
+`{ "@value": "9007199254740993", "@type": "xsd:integer" }`: its square,
 81129638414606699710187514626049, is computed exactly. An integer beyond
-2^53 needs the `n` of a JavaScript BigInt literal in an LS program, since
-without it JavaScript rounds the literal before eyemind sees it; Logical
-English reads `9007199254740993` exactly as written.
+2^53 is written as an `xsd:integer` value in a JSON-LD program: eyemind
+rejects a JSON number that large, which reading JSON may already have
+rounded. Logical English reads `9007199254740993` exactly as written.

@@ -2,7 +2,7 @@
 
 *Parity checks locate an error in a seven-bit word.*
 
-[program](https://github.com/eyereasoner/eyemind/blob/main/examples/hamming-code.js) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/hamming-code.js) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/hamming-code.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/hamming-code.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=hamming-code)
+[program](https://github.com/eyereasoner/eyemind/blob/main/examples/hamming-code.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/hamming-code.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/hamming-code.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/hamming-code.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=hamming-code)
 
 ---
 
@@ -44,71 +44,241 @@ dividing by 2 (*modulo 2*): 0 if the sum is even, 1 if it is odd.
 
 The **syndrome** is **S1 + 2S2 + 4S4**, a number from 0 to 7. Zero means no
 error was found; any other value is the position of the flipped bit, which
-the correction rule flips back. The program:
+the correction rule flips back.
 
-```js
-fact(received('damaged', [1, 0, 1, 1, 1, 1, 0]))
-fact(received('intact', [1, 0, 1, 1, 0, 1, 0]))
-fact(received('last_bit', [0, 0, 0, 0, 0, 0, 1]))
-// bits(Word): every item of Word is 0 or 1.
-fact(bit(0), bit(1))
-fact(bits([]))
-implied_by(bits([B, ...Rest]), [bit(B), bits(Rest)])
-// correct(Word, Position, Syndrome, Fixed): flip the bit whose position
-// equals the syndrome and copy every other bit.
-fact(correct([], _, _, []))
-implied_by(correct([Bit, ...Rest], Position, Syndrome, [Fixed, ...Tail]), [
-  correct_bit(Position, Syndrome, Bit, Fixed), is(Next, add(Position, 1)), correct(Rest, Next, Syndrome, Tail),
-])
-implied_by(correct_bit(Position, Syndrome, Bit, Fixed), [eq(Position, Syndrome), is(Fixed, sub(1, Bit))])
-implied_by(correct_bit(Position, Syndrome, Bit, Bit), ne(Position, Syndrome))
-// Parity bits sit at positions 1, 2 and 4; data bits at 3, 5, 6 and 7.
-implied_by(decode([B1, B2, B3, B4, B5, B6, B7], Syndrome, Corrected, [D1, D2, D3, D4]), [
-  bits([B1, B2, B3, B4, B5, B6, B7]),
-  is(S1, mod(add(add(B1, B3), add(B5, B7)), 2)), is(S2, mod(add(add(B2, B3), add(B6, B7)), 2)),
-  is(S4, mod(add(add(B4, B5), add(B6, B7)), 2)), is(Syndrome, add(S1, add(mul(2, S2), mul(4, S4)))),
-  correct([B1, B2, B3, B4, B5, B6, B7], 1, Syndrome, Corrected),
-  unify(Corrected, [_, _, D1, _, D2, D3, D4]),
-])
-implies([received(Name, Word), decode(Word, Syndrome, Corrected, Payload)], decoded(Name, Syndrome, Corrected, Payload))
-query(decoded(Name, Syndrome, Corrected, Payload))
+A program is a JSON-LD document: a list of `statements`, each with a
+`@type` that says what kind of statement it is. Each statement is one
+numbered **clause**. It starts with the three packets and the bit checks:
+
+```json
+{
+  "@type": "Fact",
+  "then": { "call": "received", "args": ["damaged", { "list": [1, 0, 1, 1, 1, 1, 0] }] }
+},
+{
+  "@type": "Fact",
+  "then": { "call": "received", "args": ["intact", { "list": [1, 0, 1, 1, 0, 1, 0] }] }
+},
+{
+  "@type": "Fact",
+  "then": { "call": "received", "args": ["last_bit", { "list": [0, 0, 0, 0, 0, 0, 1] }] }
+},
+{
+  "@type": "Fact",
+  "comment": "bits(Word): every item of Word is 0 or 1.",
+  "then": { "call": "bit", "args": [0] }
+},
+{ "@type": "Fact", "then": { "call": "bit", "args": [1] } },
+{ "@type": "Fact", "then": { "call": "bits", "args": ["[]"] } },
+{
+  "@type": "BackwardRule",
+  "and": [
+    { "call": "bit", "args": [{ "@id": "var:B" }] },
+    { "call": "bits", "args": [{ "@id": "var:Rest" }] }
+  ],
+  "then": {
+    "call": "bits",
+    "args": [{ "list": [{ "@id": "var:B" }], "tail": { "@id": "var:Rest" } }]
+  }
+},
+…
 ```
 
-- `fact(...)` states something true outright; each item is a numbered
-  **clause**: the three packets are clauses 1 to 3, `bit(0)` and `bit(1)`
-  clauses 4 and 5, `bits([])` clause 6.
-- `implied_by(conclusion, conditions)` is a **backward rule**: the
-  conclusion holds whenever all the conditions hold. `implies(premise,
-  conclusion)` (clause 13) is a **forward rule**: whenever the premise
-  holds, eyemind adds the conclusion.
-- Capitalized names are **variables**: they stand for whatever value makes
-  the clause fit. `_` is a variable we do not care about.
-- `[B, ...Rest]` splits a list into its first item and the rest. `bits`
-  (clauses 6 and 7) checks that every item is 0 or 1, one item at a time.
-  `correct` (clauses 8 and 9) walks the word position by position, and
-  `correct_bit` flips the bit whose position equals the syndrome (clause 10)
-  and copies every other bit (clause 11). A rule that calls itself on the
-  rest of a list like this is called *recursion*.
-- `is(X, add(...))`, `mod`, `mul`, `sub`, `eq` (equal) and `ne` (not equal)
-  are **built-in operations**: eyemind calculates them itself. `unify(A, B)`
-  makes two terms equal; here it picks the data bits out of the corrected
-  word.
+- A `Fact` states its `then` as true outright: the three packets are
+  clauses 1 to 3, `bit(0)` and `bit(1)` clauses 4 and 5, `bits([])` clause
+  6. A `call` names a relation and its `args` are its arguments; a plain
+  string such as `"damaged"` is a name, `{ "list": [...] }` a list and
+  `"[]"` the empty list.
+- A `BackwardRule` holds its `then` whenever all the goals of its `and`
+  hold, worked out on demand and in the order written.
+  `{ "@id": "var:B" }` is a **variable**: it stands for whatever value makes
+  the clause fit.
+- `{ "list": [{ "@id": "var:B" }], "tail": { "@id": "var:Rest" } }` splits
+  a list into its first item and the rest. `bits` (clauses 6 and 7) checks
+  that every item is 0 or 1, one item at a time. A rule that calls itself on
+  the rest of a list like this is called *recursion*.
+
+Correction works the same way. `correct` (clauses 8 and 9) walks the word
+position by position, and `correct_bit` flips the bit whose position equals
+the syndrome (clause 10) and copies every other bit (clause 11):
+
+```json
+…
+{
+  "@type": "BackwardRule",
+  "and": [
+    { "call": "eq", "args": [{ "@id": "var:Position" }, { "@id": "var:Syndrome" }] },
+    {
+      "call": "is",
+      "args": [{ "@id": "var:Fixed" }, { "call": "sub", "args": [1, { "@id": "var:Bit" }] }]
+    }
+  ],
+  "then": {
+    "call": "correct_bit",
+    "args": [
+      { "@id": "var:Position" },
+      { "@id": "var:Syndrome" },
+      { "@id": "var:Bit" },
+      { "@id": "var:Fixed" }
+    ]
+  }
+},
+{
+  "@type": "BackwardRule",
+  "and": [{ "call": "ne", "args": [{ "@id": "var:Position" }, { "@id": "var:Syndrome" }] }],
+  "then": {
+    "call": "correct_bit",
+    "args": [
+      { "@id": "var:Position" },
+      { "@id": "var:Syndrome" },
+      { "@id": "var:Bit" },
+      { "@id": "var:Bit" }
+    ]
+  }
+},
+…
+```
+
+`is`, `add`, `mod`, `mul`, `sub`, `eq` (equal) and `ne` (not equal) are
+**built-in operations**: eyemind calculates them itself, and an `is` goal
+sets its first argument to the value of the calculation in its second.
+`unify` makes two terms equal; here it picks the data bits out of the
+corrected word, with `var:_0`, `var:_1` and `var:_2` for the parity bits
+nobody cares about. Then come decoding and the question:
+
+```json
+{
+  "@type": "BackwardRule",
+  "comment": "Parity bits sit at positions 1, 2 and 4; data bits at 3, 5, 6 and 7.",
+  "and": [
+    {
+      "call": "bits",
+      "args": [
+        {
+          "list": [
+            { "@id": "var:B1" },
+            { "@id": "var:B2" },
+            { "@id": "var:B3" },
+            { "@id": "var:B4" },
+            { "@id": "var:B5" },
+            { "@id": "var:B6" },
+            { "@id": "var:B7" }
+          ]
+        }
+      ]
+    },
+    {
+      "call": "is",
+      "args": [
+        { "@id": "var:S1" },
+        {
+          "call": "mod",
+          "args": [
+            {
+              "call": "add",
+              "args": [
+                { "call": "add", "args": [{ "@id": "var:B1" }, { "@id": "var:B3" }] },
+                { "call": "add", "args": [{ "@id": "var:B5" }, { "@id": "var:B7" }] }
+              ]
+            },
+            2
+          ]
+        }
+      ]
+    },
+    …
+    {
+      "call": "unify",
+      "args": [
+        { "@id": "var:Corrected" },
+        {
+          "list": [
+            { "@id": "var:_0" },
+            { "@id": "var:_1" },
+            { "@id": "var:D1" },
+            { "@id": "var:_2" },
+            { "@id": "var:D2" },
+            { "@id": "var:D3" },
+            { "@id": "var:D4" }
+          ]
+        }
+      ]
+    }
+  ],
+  …
+},
+{
+  "@type": "Rule",
+  "and": [
+    { "call": "received", "args": [{ "@id": "var:Name" }, { "@id": "var:Word" }] },
+    {
+      "call": "decode",
+      "args": [
+        { "@id": "var:Word" },
+        { "@id": "var:Syndrome" },
+        { "@id": "var:Corrected" },
+        { "@id": "var:Payload" }
+      ]
+    }
+  ],
+  "then": {
+    "call": "decoded",
+    "args": [
+      { "@id": "var:Name" },
+      { "@id": "var:Syndrome" },
+      { "@id": "var:Corrected" },
+      { "@id": "var:Payload" }
+    ]
+  }
+},
+{
+  "@type": "Query",
+  "and": [
+    {
+      "call": "decoded",
+      "args": [
+        { "@id": "var:Name" },
+        { "@id": "var:Syndrome" },
+        { "@id": "var:Corrected" },
+        { "@id": "var:Payload" }
+      ]
+    }
+  ],
+  "then": {
+    "call": "decoded",
+    "args": [
+      { "@id": "var:Name" },
+      { "@id": "var:Syndrome" },
+      { "@id": "var:Corrected" },
+      { "@id": "var:Payload" }
+    ]
+  }
+}
+```
+
 - `decode` (clause 12) checks the bits, computes S1, S2, S4 and the
-  syndrome, corrects the word and extracts the data. Clause 13 decodes each
-  received packet, and `query` asks for every result.
+  syndrome, corrects the word and extracts the data; the `…` in its `and`
+  stands for the goals of S2, S4, the syndrome and the correction, and the
+  one after it for its `then`, `decode` of the word, the syndrome, the
+  corrected word and the four data bits.
+- A `Rule` is a **forward rule**: whenever its `and` holds, eyemind adds its
+  `then`. Clause 13 decodes each received packet.
+- The `Query` asks for every result, and reports each as its `then` term.
 
 ---
 
 ## What eyemind concludes
 
+eyemind writes its conclusions as JSON-LD: one `ls:Answer` for each answer,
+whose `ls:term` is the answer written as a term:
+
 ```js
-// Answers: each instance of a query() that holds.
 decoded('damaged', 5, [1, 0, 1, 1, 0, 1, 0], [1, 0, 1, 0])
 decoded('intact', 0, [1, 0, 1, 1, 0, 1, 0], [1, 0, 1, 0])
 decoded('last_bit', 7, [0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0])
 ```
 
-Each line gives the packet's name, its syndrome, the corrected word and the
+Each answer gives the packet's name, its syndrome, the corrected word and the
 four data bits.
 
 - The damaged packet has S1 = 1, S2 = 0 and S4 = 1, giving syndrome 5.
@@ -247,9 +417,9 @@ each of the seven possible single-bit errors: 128 cases.
 ## Try it
 
 ```sh
-eyemind examples/hamming-code.js
-eyemind --proof examples/hamming-code.js
-eyemind --goal "decode([0, 0, 1, 0, 0, 0, 0], S, C, D)" examples/hamming-code.js
+eyemind examples/hamming-code.jsonld
+eyemind --proof examples/hamming-code.jsonld
+eyemind --goal "decode([0, 0, 1, 0, 0, 0, 0], S, C, D)" examples/hamming-code.jsonld
 ```
 
 The syndrome is 3; correction recovers the all-zero word and payload.

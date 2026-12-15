@@ -2,7 +2,7 @@
 
 *Generate large exact numbers, then check the equation they must satisfy.*
 
-[program](https://github.com/eyereasoner/eyemind/blob/main/examples/pell-equation.js) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/pell-equation.js) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/pell-equation.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/pell-equation.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=pell-equation)
+[program](https://github.com/eyereasoner/eyemind/blob/main/examples/pell-equation.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/pell-equation.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/pell-equation.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/pell-equation.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=pell-equation)
 
 ---
 
@@ -34,51 +34,146 @@ simple case x² − 2y² = 1 to generate one solution from another.
 
 ## What we tell eyemind
 
-```js
-fact(requested_step(0), requested_step(1), requested_step(5), requested_step(8), requested_step(50))
-// pell(N, X, Y): the solution reached after N steps.
-fact(pell(0, 1, 0))
-implied_by(pell(N, X, Y), [
-  gt(N, 0), is(Before, sub(N, 1)), pell(Before, X0, Y0),
-  is(X, add(mul(3, X0), mul(4, Y0))), is(Y, add(mul(2, X0), mul(3, Y0))),
-])
-implies([requested_step(N), pell(N, X, Y)], solution(N, X, Y))
-implies([solution(N, X, Y), is(1, sub(mul(X, X), mul(2, mul(Y, Y))))], equation_holds(N))
-query(solution(N, X, Y))
-query(equation_holds(N))
+A program is a JSON-LD document: a list of `statements`, each with a
+`@type` that says what kind of statement it is. It starts with six facts:
+
+```json
+{ "@type": "Fact", "then": { "call": "requested_step", "args": [0] } },
+{ "@type": "Fact", "then": { "call": "requested_step", "args": [1] } },
+{ "@type": "Fact", "then": { "call": "requested_step", "args": [5] } },
+{ "@type": "Fact", "then": { "call": "requested_step", "args": [8] } },
+{ "@type": "Fact", "then": { "call": "requested_step", "args": [50] } },
+{
+  "@type": "Fact",
+  "comment": "pell(N, X, Y): the solution reached after N steps.",
+  "then": { "call": "pell", "args": [0, 1, 0] }
+},
 ```
+
+A `Fact` states its `then` as true. A `call` names a relation and its `args`
+are its arguments: the five requested steps (clauses 1 to 5) and the starting
+solution `pell(0, 1, 0)` (clause 6), whose `comment` says what `pell` means.
 
 Start with (x, y) = (1, 0). Each step uses the previous pair:
 
 - next x = 3x + 4y;
 - next y = 2x + 3y.
 
-These are the coefficients obtained by multiplying x + y√2 by 3 + 2√2.
+These are the coefficients obtained by multiplying x + y√2 by 3 + 2√2. The
+recipe is a backward rule, clause 7:
 
-- `fact(...)` states things true outright: the five requested steps
-  (clauses 1 to 5) and the starting solution `pell(0, 1, 0)` (clause 6).
-- `implied_by(conclusion, conditions)` (clause 7) is a **backward rule**:
-  the conclusion holds whenever all the conditions hold. It reads: *the
-  solution at step N is (X, Y) if N > 0, the solution at step N − 1 is
-  (X0, Y0), and X and Y follow from them by the recipe*. Because it calls
-  itself for the step before, it is *recursive*: eyemind requests earlier
-  steps only as needed.
-- Capitalized names are **variables**: they stand for whatever value makes
-  the clause fit.
-- `is(X, Expression)` calculates the expression and makes X its value;
-  `add`, `sub`, `mul` and `gt` (greater than) are **built-in operations**
-  that eyemind calculates itself.
-- `implies(premise, conclusion)` (clauses 8 and 9) is a **forward rule**:
-  whenever the premise holds, eyemind adds the conclusion. Rule 8 reports
-  the solution for each requested step; rule 9 substitutes it into the
-  equation and concludes `equation_holds(N)` only if the result is exactly 1.
+```json
+{
+  "@type": "BackwardRule",
+  "and": [
+    { "call": "gt", "args": [{ "@id": "var:N" }, 0] },
+    {
+      "call": "is",
+      "args": [{ "@id": "var:Before" }, { "call": "sub", "args": [{ "@id": "var:N" }, 1] }]
+    },
+    {
+      "call": "pell",
+      "args": [{ "@id": "var:Before" }, { "@id": "var:X0" }, { "@id": "var:Y0" }]
+    },
+    {
+      "call": "is",
+      "args": [
+        { "@id": "var:X" },
+        {
+          "call": "add",
+          "args": [
+            { "call": "mul", "args": [3, { "@id": "var:X0" }] },
+            { "call": "mul", "args": [4, { "@id": "var:Y0" }] }
+          ]
+        }
+      ]
+    },
+    {
+      "call": "is",
+      "args": [
+        { "@id": "var:Y" },
+        {
+          "call": "add",
+          "args": [
+            { "call": "mul", "args": [2, { "@id": "var:X0" }] },
+            { "call": "mul", "args": [3, { "@id": "var:Y0" }] }
+          ]
+        }
+      ]
+    }
+  ],
+  "then": {
+    "call": "pell",
+    "args": [{ "@id": "var:N" }, { "@id": "var:X" }, { "@id": "var:Y" }]
+  }
+},
+```
+
+- A `BackwardRule` is used on demand: its `then` holds whenever all the
+  goals its `and` lists hold, in the order written. It reads: *the solution
+  at step N is (X, Y) if N > 0, the solution at step N − 1 is (X0, Y0), and
+  X and Y follow from them by the recipe*. Because it calls `pell` for the
+  step before, it is *recursive*: eyemind requests earlier steps only as
+  needed.
+- `{ "@id": "var:N" }` is a **variable**: it stands for whatever value makes
+  the statement fit, the same value wherever the statement repeats it.
+- An `is` call calculates its second argument and makes its first argument
+  that value; `add`, `sub`, `mul` and `gt` (greater than) are **built-in
+  operations** that eyemind calculates itself.
+
+Two forward rules, clauses 8 and 9, follow:
+
+```json
+{
+  "@type": "Rule",
+  "and": [
+    { "call": "requested_step", "args": [{ "@id": "var:N" }] },
+    { "call": "pell", "args": [{ "@id": "var:N" }, { "@id": "var:X" }, { "@id": "var:Y" }] }
+  ],
+  "then": {
+    "call": "solution",
+    "args": [{ "@id": "var:N" }, { "@id": "var:X" }, { "@id": "var:Y" }]
+  }
+},
+{
+  "@type": "Rule",
+  "and": [
+    { "call": "solution", "args": [{ "@id": "var:N" }, { "@id": "var:X" }, { "@id": "var:Y" }] },
+    {
+      "call": "is",
+      "args": [
+        1,
+        {
+          "call": "sub",
+          "args": [
+            { "call": "mul", "args": [{ "@id": "var:X" }, { "@id": "var:X" }] },
+            {
+              "call": "mul",
+              "args": [2, { "call": "mul", "args": [{ "@id": "var:Y" }, { "@id": "var:Y" }] }]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "then": { "call": "equation_holds", "args": [{ "@id": "var:N" }] }
+},
+```
+
+A `Rule` is a **forward rule**: whenever the goals of its `and` hold, eyemind
+adds its `then`. Rule 8 reports the solution for each requested step; rule 9
+substitutes it into the equation and concludes `equation_holds(N)` only if
+the result is exactly 1. Two `Query` statements, clauses 10 and 11, ask for
+every `solution` and every `equation_holds`.
 
 ---
 
 ## What eyemind concludes
 
+eyemind writes its conclusions as JSON-LD: one `ls:Answer` for each answer,
+whose `ls:term` is the answer written as a term:
+
 ```js
-// Answers: each instance of a query() that holds.
 solution(0, 1, 0)
 solution(1, 3, 2)
 solution(5, 3363, 2378)
@@ -105,7 +200,7 @@ The program also reports `equation_holds(50)`: x² − 2y² is exactly 1.
 ## Why exact arithmetic matters
 
 The squares are enormous (76 digits) but differ by exactly one. Rounding
-them to ordinary JavaScript numbers, which hold only about 16 digits
+them to ordinary floating-point numbers, which hold only about 16 digits
 exactly, would lose the information needed for that subtraction. eyemind's
 integers are exact at any size, so the multiplication and subtraction remain
 exact throughout.
@@ -288,12 +383,12 @@ for all step numbers.
 ## Try it
 
 ```sh
-eyemind examples/pell-equation.js
-eyemind --goal "pell(12, X, Y)" examples/pell-equation.js
+eyemind examples/pell-equation.jsonld
+eyemind --goal "pell(12, X, Y)" examples/pell-equation.jsonld
 ```
 
-The answer is (768398401, 543339720). Add `fact(requested_step(12))` to the
-program to include both its solution and its equation check in the saved
+The answer is (768398401, 543339720). Add a `Fact` whose `then` is
+`{ "call": "requested_step", "args": [12] }` to the program to include both its solution and its equation check in the saved
 run: `solution(12, 768398401, 543339720)` and `equation_holds(12)` appear.
 
 ---

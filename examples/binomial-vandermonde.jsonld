@@ -1,0 +1,277 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Program",
+  "comment": "Counting selections in two ways. C(N, K), \"N choose K\", is the number of ways to pick K items out of N. Vandermonde's identity says that picking R items from two groups of N and M together, C(N + M, R), equals the sum over every split: K from the first group and R - K from the second. The program checks the case N = 12, M = 10, R = 8, where both counts are 319770, and computes C(24, 12) = 2704156, C(100, 50) (a 30-digit number) and the sum of row 12 of Pascal's triangle, 4096 = 2^12. It shows backward rules that loop over an explicit range of integers, carrying a running total, with exact big-integer arithmetic. Checking one case is not a proof of the identity for every N, M and R.",
+  "statements": [
+    {
+      "@type": "BackwardRule",
+      "comment": "choose(N, K, C): C = C(N, K), built one factor at a time; every intermediate value is itself a binomial coefficient, so the division is exact.",
+      "and": [
+        { "call": "ge", "args": [{ "@id": "var:N" }, 0] },
+        { "call": "ge", "args": [{ "@id": "var:K" }, 0] },
+        { "call": "le", "args": [{ "@id": "var:K" }, { "@id": "var:N" }] },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:Steps" },
+            {
+              "call": "min",
+              "args": [
+                { "@id": "var:K" },
+                { "call": "sub", "args": [{ "@id": "var:N" }, { "@id": "var:K" }] }
+              ]
+            }
+          ]
+        },
+        {
+          "call": "choose_step",
+          "args": [{ "@id": "var:N" }, { "@id": "var:Steps" }, 0, 1, { "@id": "var:C" }]
+        }
+      ],
+      "then": {
+        "call": "choose",
+        "args": [{ "@id": "var:N" }, { "@id": "var:K" }, { "@id": "var:C" }]
+      }
+    },
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "choose_step",
+        "args": [
+          { "@id": "var:_0" },
+          { "@id": "var:K" },
+          { "@id": "var:K" },
+          { "@id": "var:Accumulator" },
+          { "@id": "var:Accumulator" }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "lt", "args": [{ "@id": "var:I" }, { "@id": "var:K" }] },
+        {
+          "call": "is",
+          "args": [{ "@id": "var:Next" }, { "call": "add", "args": [{ "@id": "var:I" }, 1] }]
+        },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:Numerator" },
+            {
+              "call": "mul",
+              "args": [
+                { "@id": "var:Accumulator" },
+                { "call": "sub", "args": [{ "@id": "var:N" }, { "@id": "var:I" }] }
+              ]
+            }
+          ]
+        },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:Updated" },
+            { "call": "floordiv", "args": [{ "@id": "var:Numerator" }, { "@id": "var:Next" }] }
+          ]
+        },
+        {
+          "call": "choose_step",
+          "args": [
+            { "@id": "var:N" },
+            { "@id": "var:K" },
+            { "@id": "var:Next" },
+            { "@id": "var:Updated" },
+            { "@id": "var:C" }
+          ]
+        }
+      ],
+      "then": {
+        "call": "choose_step",
+        "args": [
+          { "@id": "var:N" },
+          { "@id": "var:K" },
+          { "@id": "var:I" },
+          { "@id": "var:Accumulator" },
+          { "@id": "var:C" }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "split_sum: the sum of C(N, K) * C(M, R - K) for K from the current value up to Upper.",
+      "and": [{ "call": "gt", "args": [{ "@id": "var:K" }, { "@id": "var:Upper" }] }],
+      "then": {
+        "call": "split_sum",
+        "args": [
+          { "@id": "var:_0" },
+          { "@id": "var:_1" },
+          { "@id": "var:_2" },
+          { "@id": "var:K" },
+          { "@id": "var:Upper" },
+          0
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "le", "args": [{ "@id": "var:K" }, { "@id": "var:Upper" }] },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:Other" },
+            { "call": "sub", "args": [{ "@id": "var:R" }, { "@id": "var:K" }] }
+          ]
+        },
+        { "call": "choose", "args": [{ "@id": "var:N" }, { "@id": "var:K" }, { "@id": "var:A" }] },
+        {
+          "call": "choose",
+          "args": [{ "@id": "var:M" }, { "@id": "var:Other" }, { "@id": "var:B" }]
+        },
+        {
+          "call": "is",
+          "args": [{ "@id": "var:Next" }, { "call": "add", "args": [{ "@id": "var:K" }, 1] }]
+        },
+        {
+          "call": "split_sum",
+          "args": [
+            { "@id": "var:N" },
+            { "@id": "var:M" },
+            { "@id": "var:R" },
+            { "@id": "var:Next" },
+            { "@id": "var:Upper" },
+            { "@id": "var:Tail" }
+          ]
+        },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:Sum" },
+            {
+              "call": "add",
+              "args": [
+                { "call": "mul", "args": [{ "@id": "var:A" }, { "@id": "var:B" }] },
+                { "@id": "var:Tail" }
+              ]
+            }
+          ]
+        }
+      ],
+      "then": {
+        "call": "split_sum",
+        "args": [
+          { "@id": "var:N" },
+          { "@id": "var:M" },
+          { "@id": "var:R" },
+          { "@id": "var:K" },
+          { "@id": "var:Upper" },
+          { "@id": "var:Sum" }
+        ]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "Both sides must give the same Sum; K runs only over splits both groups can supply.",
+      "and": [
+        { "call": "ge", "args": [{ "@id": "var:N" }, 0] },
+        { "call": "ge", "args": [{ "@id": "var:M" }, 0] },
+        { "call": "ge", "args": [{ "@id": "var:R" }, 0] },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:Total" },
+            { "call": "add", "args": [{ "@id": "var:N" }, { "@id": "var:M" }] }
+          ]
+        },
+        {
+          "call": "choose",
+          "args": [{ "@id": "var:Total" }, { "@id": "var:R" }, { "@id": "var:Sum" }]
+        },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:Lower" },
+            {
+              "call": "max",
+              "args": [0, { "call": "sub", "args": [{ "@id": "var:R" }, { "@id": "var:M" }] }]
+            }
+          ]
+        },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:Upper" },
+            { "call": "min", "args": [{ "@id": "var:N" }, { "@id": "var:R" }] }
+          ]
+        },
+        {
+          "call": "split_sum",
+          "args": [
+            { "@id": "var:N" },
+            { "@id": "var:M" },
+            { "@id": "var:R" },
+            { "@id": "var:Lower" },
+            { "@id": "var:Upper" },
+            { "@id": "var:Sum" }
+          ]
+        }
+      ],
+      "then": {
+        "call": "vandermonde",
+        "args": [{ "@id": "var:N" }, { "@id": "var:M" }, { "@id": "var:R" }, { "@id": "var:Sum" }]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "row_sum: C(N, K) + C(N, K + 1) + ... + C(N, N).",
+      "and": [{ "call": "gt", "args": [{ "@id": "var:K" }, { "@id": "var:N" }] }],
+      "then": { "call": "row_sum", "args": [{ "@id": "var:N" }, { "@id": "var:K" }, 0] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "le", "args": [{ "@id": "var:K" }, { "@id": "var:N" }] },
+        { "call": "choose", "args": [{ "@id": "var:N" }, { "@id": "var:K" }, { "@id": "var:C" }] },
+        {
+          "call": "is",
+          "args": [{ "@id": "var:Next" }, { "call": "add", "args": [{ "@id": "var:K" }, 1] }]
+        },
+        {
+          "call": "row_sum",
+          "args": [{ "@id": "var:N" }, { "@id": "var:Next" }, { "@id": "var:Tail" }]
+        },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:Sum" },
+            { "call": "add", "args": [{ "@id": "var:C" }, { "@id": "var:Tail" }] }
+          ]
+        }
+      ],
+      "then": {
+        "call": "row_sum",
+        "args": [{ "@id": "var:N" }, { "@id": "var:K" }, { "@id": "var:Sum" }]
+      }
+    },
+    {
+      "@type": "Query",
+      "and": [{ "call": "choose", "args": [24, 12, { "@id": "var:C" }] }],
+      "then": { "call": "choose", "args": [24, 12, { "@id": "var:C" }] }
+    },
+    {
+      "@type": "Query",
+      "and": [{ "call": "choose", "args": [100, 50, { "@id": "var:C" }] }],
+      "then": { "call": "choose", "args": [100, 50, { "@id": "var:C" }] }
+    },
+    {
+      "@type": "Query",
+      "and": [{ "call": "vandermonde", "args": [12, 10, 8, { "@id": "var:Sum" }] }],
+      "then": { "call": "vandermonde", "args": [12, 10, 8, { "@id": "var:Sum" }] }
+    },
+    {
+      "@type": "Query",
+      "and": [{ "call": "row_sum", "args": [12, 0, { "@id": "var:Sum" }] }],
+      "then": { "call": "row_sum", "args": [12, 0, { "@id": "var:Sum" }] }
+    }
+  ]
+}

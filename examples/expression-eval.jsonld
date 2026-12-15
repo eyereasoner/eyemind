@@ -1,0 +1,126 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Program",
+  "comment": [
+    "Evaluating an arithmetic expression stored as a graph of named nodes. Literal nodes hold numbers; expression nodes name an operation (add, sub or mul) and their left and right child nodes. The sample expression is 2 * 3 + (10 - 4), and the program concludes result('example', 12).",
+    "Backward rules evaluate a node by first evaluating its children, so the recursion follows the shape of the graph; a forward rule then asks for the value of the root node and records it as a result."
+  ],
+  "statements": [
+    {
+      "@type": "Fact",
+      "comment": "the leaves: literal(Node, Number)",
+      "then": { "call": "literal", "args": ["n2", 2] }
+    },
+    { "@type": "Fact", "then": { "call": "literal", "args": ["n3", 3] } },
+    { "@type": "Fact", "then": { "call": "literal", "args": ["n10", 10] } },
+    { "@type": "Fact", "then": { "call": "literal", "args": ["n4", 4] } },
+    {
+      "@type": "Fact",
+      "comment": "the inner nodes: expression(Node, Operation, Left, Right)",
+      "then": { "call": "expression", "args": ["product", "mul", "n2", "n3"] }
+    },
+    {
+      "@type": "Fact",
+      "then": { "call": "expression", "args": ["difference", "sub", "n10", "n4"] }
+    },
+    {
+      "@type": "Fact",
+      "then": { "call": "expression", "args": ["total", "add", "product", "difference"] }
+    },
+    { "@type": "Fact", "then": { "call": "root", "args": ["example", "total"] } },
+    {
+      "@type": "BackwardRule",
+      "comment": "A node's value is its literal, or its operation applied to its children's values.",
+      "and": [{ "call": "literal", "args": [{ "@id": "var:Node" }, { "@id": "var:Value" }] }],
+      "then": { "call": "value", "args": [{ "@id": "var:Node" }, { "@id": "var:Value" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        {
+          "call": "expression",
+          "args": [
+            { "@id": "var:Node" },
+            { "@id": "var:Operation" },
+            { "@id": "var:Left" },
+            { "@id": "var:Right" }
+          ]
+        },
+        { "call": "value", "args": [{ "@id": "var:Left" }, { "@id": "var:L" }] },
+        { "call": "value", "args": [{ "@id": "var:Right" }, { "@id": "var:R" }] },
+        {
+          "call": "calculate",
+          "args": [
+            { "@id": "var:Operation" },
+            { "@id": "var:L" },
+            { "@id": "var:R" },
+            { "@id": "var:Value" }
+          ]
+        }
+      ],
+      "then": { "call": "value", "args": [{ "@id": "var:Node" }, { "@id": "var:Value" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "comment": "One clause per operation name.",
+      "and": [
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:Value" },
+            { "call": "add", "args": [{ "@id": "var:L" }, { "@id": "var:R" }] }
+          ]
+        }
+      ],
+      "then": {
+        "call": "calculate",
+        "args": ["add", { "@id": "var:L" }, { "@id": "var:R" }, { "@id": "var:Value" }]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:Value" },
+            { "call": "sub", "args": [{ "@id": "var:L" }, { "@id": "var:R" }] }
+          ]
+        }
+      ],
+      "then": {
+        "call": "calculate",
+        "args": ["sub", { "@id": "var:L" }, { "@id": "var:R" }, { "@id": "var:Value" }]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:Value" },
+            { "call": "mul", "args": [{ "@id": "var:L" }, { "@id": "var:R" }] }
+          ]
+        }
+      ],
+      "then": {
+        "call": "calculate",
+        "args": ["mul", { "@id": "var:L" }, { "@id": "var:R" }, { "@id": "var:Value" }]
+      }
+    },
+    {
+      "@type": "Rule",
+      "and": [
+        { "call": "root", "args": [{ "@id": "var:Name" }, { "@id": "var:Node" }] },
+        { "call": "value", "args": [{ "@id": "var:Node" }, { "@id": "var:Value" }] }
+      ],
+      "then": { "call": "result", "args": [{ "@id": "var:Name" }, { "@id": "var:Value" }] }
+    },
+    {
+      "@type": "Query",
+      "and": [{ "call": "result", "args": [{ "@id": "var:Name" }, { "@id": "var:Value" }] }],
+      "then": { "call": "result", "args": [{ "@id": "var:Name" }, { "@id": "var:Value" }] }
+    }
+  ]
+}

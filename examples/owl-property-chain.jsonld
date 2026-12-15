@@ -1,0 +1,79 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Program",
+  "comment": "A relationship defined as a chain of others. Alice is Bob's parent, Bob is Carol's parent, and Carol is Dave's parent. A declaration, in the style of a property chain in OWL (the Web Ontology Language, a standard for describing vocabularies), says that a grandparent link is a parent link followed by another parent link. Following the declared chain, the program concludes that Alice is Carol's grandparent and Bob is Dave's grandparent; Alice and Dave, three links apart, are not linked. The chain is a list of property names, ordinary data in the triples, so one forward rule serves every declared chain of any length: it starts with the first property and hands the rest of the list to a backward rule that walks it, one link per property. Only this kind of declaration is implemented, not the rest of OWL.",
+  "statements": [
+    {
+      "@type": "Fact",
+      "comment": "grandparent is the chain parent, parent.",
+      "then": {
+        "call": "property_chain",
+        "args": ["grandparent", { "list": ["parent", "parent"] }]
+      }
+    },
+    { "@type": "Fact", "then": { "call": "triple", "args": ["alice", "parent", "bob"] } },
+    { "@type": "Fact", "then": { "call": "triple", "args": ["bob", "parent", "carol"] } },
+    { "@type": "Fact", "then": { "call": "triple", "args": ["carol", "parent", "dave"] } },
+    {
+      "@type": "Rule",
+      "comment": "A chained property links the start of its first link to the end of the rest of the chain.",
+      "and": [
+        {
+          "call": "property_chain",
+          "args": [
+            { "@id": "var:P" },
+            { "list": [{ "@id": "var:First" }], "tail": { "@id": "var:Rest" } }
+          ]
+        },
+        {
+          "call": "triple",
+          "args": [{ "@id": "var:S" }, { "@id": "var:First" }, { "@id": "var:M" }]
+        },
+        {
+          "call": "follow_chain",
+          "args": [{ "@id": "var:Rest" }, { "@id": "var:M" }, { "@id": "var:E" }]
+        }
+      ],
+      "then": {
+        "call": "triple",
+        "args": [{ "@id": "var:S" }, { "@id": "var:P" }, { "@id": "var:E" }]
+      }
+    },
+    {
+      "@type": "Fact",
+      "comment": "follow_chain(Properties, Start, End): from Start, one link per property in turn reaches End. The list shrinks at each step, so the walk ends.",
+      "then": { "call": "follow_chain", "args": ["[]", { "@id": "var:N" }, { "@id": "var:N" }] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "triple", "args": [{ "@id": "var:S" }, { "@id": "var:P" }, { "@id": "var:M" }] },
+        {
+          "call": "follow_chain",
+          "args": [{ "@id": "var:Rest" }, { "@id": "var:M" }, { "@id": "var:E" }]
+        }
+      ],
+      "then": {
+        "call": "follow_chain",
+        "args": [
+          { "list": [{ "@id": "var:P" }], "tail": { "@id": "var:Rest" } },
+          { "@id": "var:S" },
+          { "@id": "var:E" }
+        ]
+      }
+    },
+    {
+      "@type": "Query",
+      "and": [
+        {
+          "call": "triple",
+          "args": [{ "@id": "var:Person" }, "grandparent", { "@id": "var:Grandchild" }]
+        }
+      ],
+      "then": {
+        "call": "triple",
+        "args": [{ "@id": "var:Person" }, "grandparent", { "@id": "var:Grandchild" }]
+      }
+    }
+  ]
+}

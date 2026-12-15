@@ -2,7 +2,7 @@
 
 *Thirty years of Easter Sundays, worked out by pure arithmetic.*
 
-[easter.js](https://github.com/eyereasoner/eyemind/blob/main/examples/easter.js) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/easter.js) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/easter.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/easter.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=easter)
+[easter.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/easter.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/easter.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/easter.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/easter.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=easter)
 
 ---
 
@@ -32,71 +32,109 @@ needing a table of dates.
 
 ## What we tell eyemind: the recipe
 
-```js
-implied_by(
-  computus(Year, [Month, Day]),
-  [
-    // the year's place in the 19-year cycle of moon phases
-    is(A, mod(Year, 19)),
-    // century and year within the century
-    is(B, floordiv(Year, 100)),
-    is(C, mod(Year, 100)),
-    // roughly the days from 21 March to the paschal full moon, with the
-    // Gregorian century corrections
-    is(
-      D,
-      mod(
-        add(
-          sub(
-            sub(add(mul(19, A), B), floordiv(B, 4)),
-            floordiv(add(sub(B, floordiv(add(B, 8), 25)), 1), 3),
-          ),
-          15,
-        ),
-        30,
-      ),
-    ),
-    // the weekday correction that moves the date on to a Sunday
-    is(
-      E,
-      mod(sub(sub(add(add(32, mul(2, mod(B, 4))), mul(2, floordiv(C, 4))), D), mod(C, 4)), 7),
-    ),
-    // the date as Month * 31 + (Day - 1); the 451 term moves the few dates
-    // that would come out too late back one week
-    is(F, add(sub(add(D, E), mul(7, floordiv(add(add(A, mul(11, D)), mul(22, E)), 451))), 114)),
-    is(Month, floordiv(F, 31)),
-    is(Day, add(mod(F, 31), 1)),
+The program is a JSON-LD document, a list of `statements`. The first is the
+recipe, shown here without the three long calculations in its middle:
+
+```json
+{
+  "@type": "BackwardRule",
+  "comment": "A is the year's place in the 19-year cycle of moon phases; B and C are the century and the year within the century; D is roughly the days from 21 March to the paschal full moon, with the Gregorian century corrections; E is the weekday correction that moves the date on to a Sunday; F is the date as Month * 31 + (Day - 1), where the 451 term moves the few dates that would come out too late back one week.",
+  "and": [
+    {
+      "call": "is",
+      "args": [{ "@id": "var:A" }, { "call": "mod", "args": [{ "@id": "var:Year" }, 19] }]
+    },
+    {
+      "call": "is",
+      "args": [{ "@id": "var:B" }, { "call": "floordiv", "args": [{ "@id": "var:Year" }, 100] }]
+    },
+    {
+      "call": "is",
+      "args": [{ "@id": "var:C" }, { "call": "mod", "args": [{ "@id": "var:Year" }, 100] }]
+    },
+…
+    {
+      "call": "is",
+      "args": [{ "@id": "var:Month" }, { "call": "floordiv", "args": [{ "@id": "var:F" }, 31] }]
+    },
+    {
+      "call": "is",
+      "args": [
+        { "@id": "var:Day" },
+        { "call": "add", "args": [{ "call": "mod", "args": [{ "@id": "var:F" }, 31] }, 1] }
+      ]
+    }
   ],
-)
+  "then": {
+    "call": "computus",
+    "args": [{ "@id": "var:Year" }, { "list": [{ "@id": "var:Month" }, { "@id": "var:Day" }] }]
+  }
+},
 ```
 
-`implied_by(conclusion, conditions)` is a **backward rule**: to establish the
-conclusion, eyemind works through the conditions in the list, in order. It is
-used on demand, when some other rule asks for it.
+A `BackwardRule` is used on demand, when some other rule asks for its
+`then`: to establish it, eyemind works through the goals of its `and`, in
+order. A `call` names a relation and its `args` are its arguments.
 
-Capitalized names (`Year`, `A`, `B`, …) are variables: placeholders that get a
-value as the rule is used. `is(A, …)` computes the expression and names the
-result `A`. Arithmetic is written as words: `add`, `sub` and `mul` are +, −
-and ×, `floordiv` is whole-number division (dropping the remainder) and `mod`
-is the remainder. Every number is a whole number, so every step is exact.
+`{ "@id": "var:Year" }` is a variable, a placeholder that gets a value as
+the rule is used, and so are `A`, `B`, `C` and the rest. An `is` goal
+computes the expression in its second argument and gives the result to its
+first. Arithmetic is written as words: `add`, `sub` and `mul` are +, − and
+×, `floordiv` is whole-number division (dropping the remainder) and `mod` is
+the remainder. Every number is a whole number, so every step is exact.
 
-`[Month, Day]` is a list of two numbers: `[4, 4]` means April 4. F packs the
-month and day into one number, Month × 31 + (Day − 1), which the last two
-lines unpack.
+The three calculations left out compute, with ÷ for `floordiv`:
+
+- D = (19 × A + B − B ÷ 4 − (B − (B + 8) ÷ 25 + 1) ÷ 3 + 15) mod 30,
+  roughly the days from 21 March to the paschal full moon;
+- E = (32 + 2 × (B mod 4) + 2 × (C ÷ 4) − D − C mod 4) mod 7, the weekday
+  correction that moves the date on to a Sunday;
+- F = D + E − 7 × ((A + 11 × D + 22 × E) ÷ 451) + 114.
+
+The `then` holds a `list` of two numbers, the month and the day: `[4, 4]`
+means April 4. F packs the month and day into one number,
+Month × 31 + (Day − 1), which the last two goals unpack.
 
 ---
 
 ## What we tell eyemind: which years
 
-```js
-// in_range(Low, High, N) gives each integer N from Low through High.
-implied_by(in_range(Low, High, Low), le(Low, High))
-implied_by(
-  in_range(Low, High, N),
-  [lt(Low, High), is(Next, add(Low, 1)), in_range(Next, High, N)],
-)
-
-implies([in_range(2021, 2050, Year), computus(Year, Date)], easter(Year, Date))
+```json
+{
+  "@type": "BackwardRule",
+  "comment": "in_range(Low, High, N) gives each integer N from Low through High.",
+  "and": [{ "call": "le", "args": [{ "@id": "var:Low" }, { "@id": "var:High" }] }],
+  "then": {
+    "call": "in_range",
+    "args": [{ "@id": "var:Low" }, { "@id": "var:High" }, { "@id": "var:Low" }]
+  }
+},
+{
+  "@type": "BackwardRule",
+  "and": [
+    { "call": "lt", "args": [{ "@id": "var:Low" }, { "@id": "var:High" }] },
+    {
+      "call": "is",
+      "args": [{ "@id": "var:Next" }, { "call": "add", "args": [{ "@id": "var:Low" }, 1] }]
+    },
+    {
+      "call": "in_range",
+      "args": [{ "@id": "var:Next" }, { "@id": "var:High" }, { "@id": "var:N" }]
+    }
+  ],
+  "then": {
+    "call": "in_range",
+    "args": [{ "@id": "var:Low" }, { "@id": "var:High" }, { "@id": "var:N" }]
+  }
+},
+{
+  "@type": "Rule",
+  "and": [
+    { "call": "in_range", "args": [2021, 2050, { "@id": "var:Year" }] },
+    { "call": "computus", "args": [{ "@id": "var:Year" }, { "@id": "var:Date" }] }
+  ],
+  "then": { "call": "easter", "args": [{ "@id": "var:Year" }, { "@id": "var:Date" }] }
+}
 ```
 
 `in_range` produces the years one at a time, by counting:
@@ -106,16 +144,19 @@ implies([in_range(2021, 2050, Year), computus(Year, Date)], easter(Year, Date))
 - the second says *N is in the range from Low if Low < High* (`lt` is "less
   than") *and N is in the range that starts one year later*.
 
-The last line is a **forward rule**, `implies(conditions, conclusion)`: for
-every year in the range, it asks the recipe for the date and adds the fact
+The last statement is a **forward rule**, a `Rule`: for every year in the
+range, it asks the recipe for the date and adds the fact
 `easter(Year, Date)`.
 
 ---
 
 ## What eyemind concludes
 
+The program has no `Query`, so its conclusions are the facts it derives.
+eyemind writes them as JSON-LD: one `ls:Answer` for each, whose `ls:term`
+is the fact written as a term:
+
 ```js
-// Conclusions: the facts the program derives, in the order derived.
 easter(2021, [4, 4])
 easter(2022, [4, 17])
 easter(2023, [4, 9])
@@ -251,20 +292,21 @@ the church calendar: it says the dates follow from *this* recipe.
 ## Try it
 
 ```sh
-eyemind examples/easter.js            # the 30 dates
-eyemind --proof examples/easter.js    # with the proof
-eyemind -c examples/easter.js
-eyemind --check-proof examples/proof/easter.js examples/easter.js
+eyemind examples/easter.jsonld            # the 30 dates
+eyemind --proof examples/easter.jsonld    # with the proof
+eyemind -c examples/easter.jsonld
+eyemind --check-proof examples/proof/easter.js examples/easter.jsonld
 ```
 
 Or open it in the [playground](https://eyereasoner.github.io/eyemind/playground/#example=easter).
 
-- Change the range in the last line to `in_range(2000, 2000, Year)` and run
-  again: you get `easter(2000, [4, 23])`, April 23.
-- Try `in_range(1818, 1818, Year)`: `easter(1818, [3, 22])`, March 22, the
-  earliest date Easter can fall on.
-- Swap the bounds to `in_range(2050, 2021, Year)`: the range is empty, so
-  there are no conclusions at all.
+- Change the `args` of the `in_range` goal in the last statement to
+  `[2000, 2000, { "@id": "var:Year" }]` and run again: you get
+  `easter(2000, [4, 23])`, April 23.
+- Try `[1818, 1818, { "@id": "var:Year" }]`: `easter(1818, [3, 22])`,
+  March 22, the earliest date Easter can fall on.
+- Swap the bounds to `[2050, 2021, { "@id": "var:Year" }]`: the range is
+  empty, so there are no conclusions at all.
 
 ---
 

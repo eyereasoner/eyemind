@@ -2,7 +2,7 @@
 
 *A relationship defined as a chain of others, and the links that follow from it.*
 
-[owl-property-chain.js](https://github.com/eyereasoner/eyemind/blob/main/examples/owl-property-chain.js) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/owl-property-chain.js) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/owl-property-chain.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/owl-property-chain.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=owl-property-chain)
+[owl-property-chain.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/owl-property-chain.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/owl-property-chain.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/owl-property-chain.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/owl-property-chain.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=owl-property-chain)
 
 ---
 
@@ -32,50 +32,102 @@ treats the chain declaration as data and uses one rule to follow it.
 
 ## What we tell eyemind: the data
 
-```js
-// grandparent is the chain parent, parent.
-fact(property_chain('grandparent', ['parent', 'parent']))
-fact(triple('alice', 'parent', 'bob'))
-fact(triple('bob', 'parent', 'carol'))
-fact(triple('carol', 'parent', 'dave'))
+A program is a JSON-LD document: a list of `statements`, each with a
+`@type` that says what kind of statement it is. It starts with four facts:
+
+```json
+{
+  "@type": "Fact",
+  "comment": "grandparent is the chain parent, parent.",
+  "then": {
+    "call": "property_chain",
+    "args": ["grandparent", { "list": ["parent", "parent"] }]
+  }
+},
+{ "@type": "Fact", "then": { "call": "triple", "args": ["alice", "parent", "bob"] } },
+{ "@type": "Fact", "then": { "call": "triple", "args": ["bob", "parent", "carol"] } },
+{ "@type": "Fact", "then": { "call": "triple", "args": ["carol", "parent", "dave"] } },
 ```
 
-Each `fact` is something true outright; these are clauses 1 to 4 of the
-program (a **clause** is one fact or one rule). A relationship is written as
-a triple: subject, property, object, so `triple('alice', 'parent', 'bob')`
-reads *Alice is Bob's parent*. The chain is a plain list of property names,
-so it is data, just like the triples.
+A `Fact` states its `then` as true outright; these are clauses 1 to 4 of
+the program (each statement states one **clause**, one fact or one rule). A
+`call` names a relation and its `args` are its arguments. A relationship is
+written as a triple: subject, property, object, so
+`triple('alice', 'parent', 'bob')` reads *Alice is Bob's parent*. The chain
+is a plain `list` of property names, so it is data, just like the triples.
 
 ---
 
 ## What we tell eyemind: following a chain
 
-```js
-implies(
-  [property_chain(P, [First, ...Rest]), triple(S, First, M), follow_chain(Rest, M, E)],
-  triple(S, P, E),
-)
-fact(follow_chain([], N, N))
-implied_by(follow_chain([P, ...Rest], S, E), [triple(S, P, M), follow_chain(Rest, M, E)])
-
-query(triple(Person, 'grandparent', Grandchild))
+```json
+{
+  "@type": "Rule",
+  "comment": "A chained property links the start of its first link to the end of the rest of the chain.",
+  "and": [
+    {
+      "call": "property_chain",
+      "args": [
+        { "@id": "var:P" },
+        { "list": [{ "@id": "var:First" }], "tail": { "@id": "var:Rest" } }
+      ]
+    },
+    {
+      "call": "triple",
+      "args": [{ "@id": "var:S" }, { "@id": "var:First" }, { "@id": "var:M" }]
+    },
+    {
+      "call": "follow_chain",
+      "args": [{ "@id": "var:Rest" }, { "@id": "var:M" }, { "@id": "var:E" }]
+    }
+  ],
+  "then": {
+    "call": "triple",
+    "args": [{ "@id": "var:S" }, { "@id": "var:P" }, { "@id": "var:E" }]
+  }
+},
+{
+  "@type": "Fact",
+  "comment": "follow_chain(Properties, Start, End): from Start, one link per property in turn reaches End. The list shrinks at each step, so the walk ends.",
+  "then": { "call": "follow_chain", "args": ["[]", { "@id": "var:N" }, { "@id": "var:N" }] }
+},
+{
+  "@type": "BackwardRule",
+  "and": [
+    { "call": "triple", "args": [{ "@id": "var:S" }, { "@id": "var:P" }, { "@id": "var:M" }] },
+    {
+      "call": "follow_chain",
+      "args": [{ "@id": "var:Rest" }, { "@id": "var:M" }, { "@id": "var:E" }]
+    }
+  ],
+  "then": {
+    "call": "follow_chain",
+    "args": [
+      { "list": [{ "@id": "var:P" }], "tail": { "@id": "var:Rest" } },
+      { "@id": "var:S" },
+      { "@id": "var:E" }
+    ]
+  }
+},
 ```
 
-- Capitalized names are **variables**: they stand for whatever value makes
-  the clause fit.
-- `implies(premise, conclusion)` (clause 5) is a **forward rule**: whenever
-  everything in the premise list holds, eyemind adds the conclusion. It
-  reads: *if property P is the chain First, then Rest; and S is linked to M
-  by First; and following Rest from M ends at E; then S is linked to E by
-  P*.
+- Terms such as `{ "@id": "var:P" }` are **variables**: they stand for
+  whatever value makes the clause fit, the same value wherever a statement
+  repeats them.
+- A `Rule` (clause 5) is a **forward rule**: whenever every goal of its
+  `and` holds, eyemind adds its `then`. It reads: *if property P is the
+  chain First, then Rest; and S is linked to M by First; and following Rest
+  from M ends at E; then S is linked to E by P*.
 - `follow_chain(Properties, Start, End)` says that from Start, one link per
-  property in turn reaches End. Clause 6 says an empty list arrives where it
-  starts. Clause 7 is a **backward rule**, `implied_by(conclusion,
-  condition)`: to follow a non-empty list, take one link for its first
-  property, then follow the rest.
-- `[First, ...Rest]` splits a list into its first item and the rest. Each
-  step shortens the list, so the walk always ends.
-- `query` asks for every grandparent triple.
+  property in turn reaches End. Clause 6 says an empty list, `"[]"`, arrives
+  where it starts. Clause 7 is a `BackwardRule`, used on demand when a
+  question needs its `then`: to follow a non-empty list, take one link for
+  its first property, then follow the rest.
+- A `list` with a `tail` splits a list into its first item and the rest,
+  `[First, ...Rest]`. Each step shortens the list, so the walk always ends.
+
+The last statement, a `Query`, asks for every grandparent triple, and
+reports each as its `then`, `triple(Person, 'grandparent', Grandchild)`.
 
 Nothing in the rules mentions `grandparent` or `parent`: they work for any
 declared chain, of any length.
@@ -84,8 +136,10 @@ declared chain, of any length.
 
 ## What eyemind concludes
 
+eyemind writes its conclusions as JSON-LD: one `ls:Answer` for each answer,
+whose `ls:term` is the answer written as a term:
+
 ```js
-// Answers: each instance of a query() that holds.
 triple('alice', 'grandparent', 'carol')
 triple('bob', 'grandparent', 'dave')
 ```
@@ -209,22 +263,18 @@ and they are every answer of its question.
 ## Try it
 
 ```sh
-eyemind examples/owl-property-chain.js            # the grandparents
-eyemind --proof examples/owl-property-chain.js    # with their proof
+eyemind examples/owl-property-chain.jsonld            # the grandparents
+eyemind --proof examples/owl-property-chain.jsonld    # with their proof
 ```
 
 Or open it in the [playground](https://eyereasoner.github.io/eyemind/playground/#example=owl-property-chain).
 
-Declare a longer chain and ask for it:
-
-```js
-fact(property_chain('great_grandparent', ['parent', 'parent', 'parent']))
-query(triple(Person, 'great_grandparent', G))
-```
-
-Run again: Alice is now also Dave's great-grandparent,
+Declare a longer chain and ask for it: add a `Fact` like the first, whose
+`args` are `["great_grandparent", { "list": ["parent", "parent", "parent"] }]`,
+and change `"grandparent"` to `"great_grandparent"` in the `Query`, in its
+`and` and its `then`. Run again: the answer is that Alice is Dave's great-grandparent,
 `triple('alice', 'great_grandparent', 'dave')`, with no new rule. The chain
-`['parent', 'grandparent']` gives the same answer, since a chain can use a
+`["parent", "grandparent"]` gives the same answer, since a chain can use a
 relationship that was itself derived.
 
 ---
@@ -232,5 +282,5 @@ relationship that was itself derived.
 ## Takeaway
 
 When a definition is data rather than code, one general rule covers every
-definition of its kind. Adding a relationship means adding one line, and
+definition of its kind. Adding a relationship means adding one fact, and
 every link it produces still comes with the exact path that was walked.

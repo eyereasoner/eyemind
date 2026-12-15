@@ -6,10 +6,10 @@ plan([go('loc3'), push('loc2'), push('loc1'), 'climb_on', 'grab'])
 
 // Steps: each derived fact and what it rests on: the clause or control that
 // justifies it, the bindings and the goals it uses.
-step(plan([go('loc3'), push('loc1'), 'climb_on', 'grab']), clause(18), {N: 4, Moves: [go('loc3'), push('loc1'), 'climb_on', 'grab']}, [in_range(1, 5, 4), moves(4, [go('loc3'), push('loc1'), 'climb_on', 'grab']), reaches_goal([go('loc3'), push('loc1'), 'climb_on', 'grab'])])
-step(plan([go('loc1'), go('loc3'), push('loc1'), 'climb_on', 'grab']), clause(18), {N: 5, Moves: [go('loc1'), go('loc3'), push('loc1'), 'climb_on', 'grab']}, [in_range(1, 5, 5), moves(5, [go('loc1'), go('loc3'), push('loc1'), 'climb_on', 'grab']), reaches_goal([go('loc1'), go('loc3'), push('loc1'), 'climb_on', 'grab'])])
-step(plan([go('loc3'), push('loc1'), 'climb_on', 'grab', 'climb_off']), clause(18), {N: 5, Moves: [go('loc3'), push('loc1'), 'climb_on', 'grab', 'climb_off']}, [in_range(1, 5, 5), moves(5, [go('loc3'), push('loc1'), 'climb_on', 'grab', 'climb_off']), reaches_goal([go('loc3'), push('loc1'), 'climb_on', 'grab', 'climb_off'])])
-step(plan([go('loc3'), push('loc2'), push('loc1'), 'climb_on', 'grab']), clause(18), {N: 5, Moves: [go('loc3'), push('loc2'), push('loc1'), 'climb_on', 'grab']}, [in_range(1, 5, 5), moves(5, [go('loc3'), push('loc2'), push('loc1'), 'climb_on', 'grab']), reaches_goal([go('loc3'), push('loc2'), push('loc1'), 'climb_on', 'grab'])])
+step(plan([go('loc3'), push('loc1'), 'climb_on', 'grab']), clause(18), {V_n: 4, V_moves: [go('loc3'), push('loc1'), 'climb_on', 'grab']}, [in_range(1, 5, 4), moves(4, [go('loc3'), push('loc1'), 'climb_on', 'grab']), reaches_goal([go('loc3'), push('loc1'), 'climb_on', 'grab'])])
+step(plan([go('loc1'), go('loc3'), push('loc1'), 'climb_on', 'grab']), clause(18), {V_n: 5, V_moves: [go('loc1'), go('loc3'), push('loc1'), 'climb_on', 'grab']}, [in_range(1, 5, 5), moves(5, [go('loc1'), go('loc3'), push('loc1'), 'climb_on', 'grab']), reaches_goal([go('loc1'), go('loc3'), push('loc1'), 'climb_on', 'grab'])])
+step(plan([go('loc3'), push('loc1'), 'climb_on', 'grab', 'climb_off']), clause(18), {V_n: 5, V_moves: [go('loc3'), push('loc1'), 'climb_on', 'grab', 'climb_off']}, [in_range(1, 5, 5), moves(5, [go('loc3'), push('loc1'), 'climb_on', 'grab', 'climb_off']), reaches_goal([go('loc3'), push('loc1'), 'climb_on', 'grab', 'climb_off'])])
+step(plan([go('loc3'), push('loc2'), push('loc1'), 'climb_on', 'grab']), clause(18), {V_n: 5, V_moves: [go('loc3'), push('loc2'), push('loc1'), 'climb_on', 'grab']}, [in_range(1, 5, 5), moves(5, [go('loc3'), push('loc2'), push('loc1'), 'climb_on', 'grab']), reaches_goal([go('loc3'), push('loc2'), push('loc1'), 'climb_on', 'grab'])])
 
 // Certificate: the derived facts and every answer of each call the questions make.
 derived(plan(A), [plan([go('loc3'), push('loc1'), 'climb_on', 'grab']), plan([go('loc1'), go('loc3'), push('loc1'), 'climb_on', 'grab']), plan([go('loc3'), push('loc1'), 'climb_on', 'grab', 'climb_off']), plan([go('loc3'), push('loc2'), push('loc1'), 'climb_on', 'grab'])])
@@ -62,7 +62,7 @@ called(reachable(['loc1', 'loc3', 'loc3', 'n', 'n'], [_102, _103, _104], [_105, 
 called(reachable(['loc1', 'loc3', 'loc3', 'y', 'n'], [_109, _110], [_111, _112, _113, _114, 'y']), [])
 called(reachable(['loc1', 'loc1', 'loc1', 'n', 'n'], [_109, _110], [_111, _112, _113, _114, 'y']), [reachable(['loc1', 'loc1', 'loc1', 'n', 'n'], ['climb_on', 'grab'], ['loc1', 'loc1', 'loc1', 'y', 'y'])])
 called(reachable(['loc1', 'loc1', 'loc1', 'y', 'n'], [_115], [_116, _117, _118, _119, 'y']), [reachable(['loc1', 'loc1', 'loc1', 'y', 'n'], ['grab'], ['loc1', 'loc1', 'loc1', 'y', 'y'])])
-called(legal_move(['loc1', 'loc1', 'loc1', 'y', 'n'], Q4, R4), [legal_move(['loc1', 'loc1', 'loc1', 'y', 'n'], 'climb_off', ['loc1', 'loc1', 'loc1', 'n', 'n']), legal_move(['loc1', 'loc1', 'loc1', 'y', 'n'], 'grab', ['loc1', 'loc1', 'loc1', 'y', 'y'])])
+called(legal_move(['loc1', 'loc1', 'loc1', 'y', 'n'], Q4, R4), [legal_move(['loc1', 'loc1', 'loc1', 'y', 'n'], 'grab', ['loc1', 'loc1', 'loc1', 'y', 'y']), legal_move(['loc1', 'loc1', 'loc1', 'y', 'n'], 'climb_off', ['loc1', 'loc1', 'loc1', 'n', 'n'])])
 called(reachable(['loc1', 'loc1', 'loc1', 'y', 'y'], [], [_122, _123, _124, _125, 'y']), [reachable(['loc1', 'loc1', 'loc1', 'y', 'y'], [], ['loc1', 'loc1', 'loc1', 'y', 'y'])])
 called(reachable(['loc1', 'loc2', 'loc1', 'n', 'n'], [_115], [_116, _117, _118, _119, 'y']), [])
 called(legal_move(['loc1', 'loc2', 'loc1', 'n', 'n'], W4, X4), [legal_move(['loc1', 'loc2', 'loc1', 'n', 'n'], go('loc1'), ['loc1', 'loc1', 'loc1', 'n', 'n']), legal_move(['loc1', 'loc2', 'loc1', 'n', 'n'], go('loc3'), ['loc1', 'loc3', 'loc1', 'n', 'n'])])

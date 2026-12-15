@@ -2,7 +2,7 @@
 
 *Working out the type of each small program, from the types of its parts.*
 
-[type-inference.js](https://github.com/eyereasoner/eyemind/blob/main/examples/type-inference.js) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/type-inference.js) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/type-inference.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/type-inference.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=type-inference)
+[type-inference.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/type-inference.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/type-inference.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/type-inference.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/type-inference.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=type-inference)
 
 ---
 
@@ -31,19 +31,55 @@ that constraint at work on expressions and their environments.
 
 ## What we tell eyemind: the programs
 
-```js
-fact(program('id', lam('x', 't0', ref('x'))))
-fact(program('const', lam('x', 't0', lam('y', 't1', ref('x')))))
-fact(program('apply_id', app(lam('x', 'int', ref('x')), int_lit(42))))
-// compose: lam f, lam g, lam x, f(g(x)) …
-fact(program('branch', cond(bool_lit('true'), add(int_lit(20), int_lit(22)), int_lit(0))))
-fact(program('first_of_pair', fst(pair(bool_lit('true'), int_lit(7)))))
+A program is a JSON-LD document: a list of `statements`, each with a
+`@type` that says what kind of statement it is. The first six are `Fact`s,
+statements whose `then` is true outright, one per small program:
+
+```json
+{
+  "@type": "Fact",
+  "comment": "The syntax trees. ref(Name) uses a variable and cond(C, Then, Else) is a conditional.",
+  "then": {
+    "call": "program",
+    "args": ["id", { "call": "lam", "args": ["x", "t0", { "call": "ref", "args": ["x"] }] }]
+  }
+},
+…
+{
+  "@type": "Fact",
+  "then": {
+    "call": "program",
+    "args": [
+      "apply_id",
+      {
+        "call": "app",
+        "args": [
+          { "call": "lam", "args": ["x", "int", { "call": "ref", "args": ["x"] }] },
+          { "call": "int_lit", "args": [42] }
+        ]
+      }
+    ]
+  }
+},
+…
 ```
 
-Each program is a syntax tree: `lam(x, Type, Body)` is a function with a
-typed parameter, `ref(x)` uses it, `app(F, A)` calls `F` on `A`, `cond` is
-if-then-else, `int_lit` and `bool_lit` are literal numbers and truth values,
-and `pair`, `fst` and `add` build a pair, take its first item, and add.
+A `call` names a term and its `args` are its parts, so each program is a
+syntax tree: `lam(x, Type, Body)` is a function with a typed parameter,
+`ref(x)` uses it, `app(F, A)` calls `F` on `A`, `cond` is if-then-else,
+`int_lit` and `bool_lit` are literal numbers and truth values, and `pair`,
+`fst` and `add` build a pair, take its first item, and add. Written as
+terms, the six programs are:
+
+```text
+program('id', lam('x', 't0', ref('x')))
+program('const', lam('x', 't0', lam('y', 't1', ref('x'))))
+program('apply_id', app(lam('x', 'int', ref('x')), int_lit(42)))
+program('compose', lam('f', fun('t1', 't2'), lam('g', fun('t0', 't1'), lam('x', 't0', app(ref('f'), app(ref('g'), ref('x')))))))
+program('branch', cond(bool_lit('true'), add(int_lit(20), int_lit(22)), int_lit(0)))
+program('first_of_pair', fst(pair(bool_lit('true'), int_lit(7))))
+```
+
 `t0`, `t1`, `t2` are just names for placeholder types. Every parameter
 carries its type, so strictly this is type *checking* against stated
 types, not general type inference: the rules check that every use agrees.
@@ -52,54 +88,155 @@ types, not general type inference: the rules check that every use agrees.
 
 ## What we tell eyemind: the typing rules
 
-```js
-fact(lookup(Name, [[Name, Type], ..._], Type))                                                                // clause 7
-implied_by(lookup(Name, [[Other, _], ...Rest], Type), [not_identical(Name, Other), lookup(Name, Rest, Type)]) // 8
+The environment is looked up by a fact and a rule, clauses 7 and 8:
 
-fact(type_expr(_, int_lit(_), 'int'))                                            // 9
-fact(type_expr(_, bool_lit(_), 'bool'))                                          // 10
-implied_by(type_expr(Env, ref(Name), Type), lookup(Name, Env, Type))             // 11
-implied_by(                                                                      // 12
-  type_expr(Env, lam(Name, ArgType, Body), fun(ArgType, BodyType)),
-  type_expr([[Name, ArgType], ...Env], Body, BodyType),
-)
-implied_by(                                                                      // 13
-  type_expr(Env, app(Fn, Arg), ResultType),
-  [type_expr(Env, Fn, fun(ArgType, ResultType)), type_expr(Env, Arg, ArgType)],
-)
-// … clauses 14 to 18: one rule each for add, cond, pair, fst and snd
-
-implied_by(type_answer(Name, Type), [program(Name, Expr), type_expr([], Expr, Type)])   // 19
-// … clauses 20 and 21: the two reasons in words
-query(type_answer(Name, Type))
-query(type_reason(Name, Reason))
+```json
+{
+  "@type": "Fact",
+  "comment": "lookup(Name, Env, Type): the innermost binding of Name in Env has Type.",
+  "then": {
+    "call": "lookup",
+    "args": [
+      { "@id": "var:Name" },
+      {
+        "list": [{ "list": [{ "@id": "var:Name" }, { "@id": "var:Type" }] }],
+        "tail": { "@id": "var:_0" }
+      },
+      { "@id": "var:Type" }
+    ]
+  }
+},
+{
+  "@type": "BackwardRule",
+  "and": [
+    { "call": "not_identical", "args": [{ "@id": "var:Name" }, { "@id": "var:Other" }] },
+    {
+      "call": "lookup",
+      "args": [{ "@id": "var:Name" }, { "@id": "var:Rest" }, { "@id": "var:Type" }]
+    }
+  ],
+  "then": {
+    "call": "lookup",
+    "args": [
+      { "@id": "var:Name" },
+      {
+        "list": [{ "list": [{ "@id": "var:Other" }, { "@id": "var:_0" }] }],
+        "tail": { "@id": "var:Rest" }
+      },
+      { "@id": "var:Type" }
+    ]
+  }
+},
 ```
 
-- `fact(...)` states something true outright, and `implied_by(conclusion,
-  condition)` is a **backward rule**: *the conclusion holds whenever the
-  condition holds*. A condition in square brackets is a list that must all
-  hold. Each fact and rule is a numbered **clause**; the six programs are
-  clauses 1 to 6.
-- Capitalized names (`Env`, `Name`, `Type`, …) are **variables**: they
-  stand for whatever value makes the clause fit. `_` is a variable we do not
-  care about. By contrast `'t0'` and `'int'` are fixed names.
-- `type_expr(Env, Expr, Type)` reads *in environment Env, expression Expr
-  has type Type*. The **environment** is the list of parameters in scope
-  with their types, innermost first, as `[Name, Type]` pairs.
+- Each statement states one numbered **clause**; the six programs are
+  clauses 1 to 6. A `BackwardRule` says *its `then` holds whenever all the
+  goals of its `and` hold*, and is used on demand, when a question needs it.
+- Terms such as `{ "@id": "var:Name" }` are **variables**: they stand for
+  whatever value makes the clause fit, the same value wherever a statement
+  repeats them. `var:_0` and `var:_1` are variables we do not care about. By
+  contrast plain strings such as `"t0"` and `"int"` are fixed names.
+- The **environment** is the list of parameters in scope with their types,
+  innermost first, as `[Name, Type]` pairs. A `list` with a `tail` is a list
+  whose first items are those listed and whose rest is the tail, so clause 7
+  matches a list whose first pair is `[Name, Type]`, written
+  `[[Name, Type], ..._0]` as a term.
 - `lookup` finds a name's type: clause 7 when it is the first pair of the
   list, clause 8 to skip a pair with a different name. `not_identical` is a
   **built-in test** that eyemind decides itself: are the two names
   different? Because the innermost pair comes first, an inner parameter
   hides an outer one with the same name.
+
+`type_expr(Env, Expr, Type)` reads *in environment Env, expression Expr has
+type Type*. Facts 9 and 10 type literals as `int` and `bool`, rule 11 types
+`ref(Name)` by looking the name up, and rules 12 and 13 type functions and
+calls:
+
+```json
+{
+  "@type": "BackwardRule",
+  "comment": "A function's body is typed with its parameter added to the environment.",
+  "and": [
+    {
+      "call": "type_expr",
+      "args": [
+        {
+          "list": [{ "list": [{ "@id": "var:Name" }, { "@id": "var:ArgType" }] }],
+          "tail": { "@id": "var:Env" }
+        },
+        { "@id": "var:Body" },
+        { "@id": "var:BodyType" }
+      ]
+    }
+  ],
+  "then": {
+    "call": "type_expr",
+    "args": [
+      { "@id": "var:Env" },
+      {
+        "call": "lam",
+        "args": [{ "@id": "var:Name" }, { "@id": "var:ArgType" }, { "@id": "var:Body" }]
+      },
+      { "call": "fun", "args": [{ "@id": "var:ArgType" }, { "@id": "var:BodyType" }] }
+    ]
+  }
+},
+{
+  "@type": "BackwardRule",
+  "comment": "A call needs a function whose parameter type is the argument's type; the shared variable ArgType makes the two agree.",
+  "and": [
+    {
+      "call": "type_expr",
+      "args": [
+        { "@id": "var:Env" },
+        { "@id": "var:Fn" },
+        { "call": "fun", "args": [{ "@id": "var:ArgType" }, { "@id": "var:ResultType" }] }
+      ]
+    },
+    {
+      "call": "type_expr",
+      "args": [{ "@id": "var:Env" }, { "@id": "var:Arg" }, { "@id": "var:ArgType" }]
+    }
+  ],
+  "then": {
+    "call": "type_expr",
+    "args": [
+      { "@id": "var:Env" },
+      { "call": "app", "args": [{ "@id": "var:Fn" }, { "@id": "var:Arg" }] },
+      { "@id": "var:ResultType" }
+    ]
+  }
+},
+…
+```
+
 - Rule 12: a function has type *from its parameter type to its body's
-  type*, where the body is typed with the parameter added to the
+  type*, where the body is typed with the parameter added in front of the
   environment.
 - Rule 13: a call is well typed when the function's parameter type and the
   argument's type are *the same*. The shared variable `ArgType` forces them
   to agree; making two terms equal by filling in variables like this is
   called **unification**.
+- Clauses 14 to 18 have one rule each for `add`, `cond`, `pair`, `fst` and
+  `snd`.
+
+```json
+{
+  "@type": "BackwardRule",
+  "comment": "A program's type is the type of its expression in the empty environment.",
+  "and": [
+    { "call": "program", "args": [{ "@id": "var:Name" }, { "@id": "var:Expr" }] },
+    { "call": "type_expr", "args": ["[]", { "@id": "var:Expr" }, { "@id": "var:Type" }] }
+  ],
+  "then": { "call": "type_answer", "args": [{ "@id": "var:Name" }, { "@id": "var:Type" }] }
+},
+…
+```
+
 - Rule 19: a program's type is the type of its expression in the empty
-  environment `[]`.
+  environment, `"[]"`. Rules 20 and 21 give the two reasons in words, and
+  two `Query` statements ask for `type_answer(Name, Type)` and
+  `type_reason(Name, Reason)`, each reporting its `then` for every answer.
 
 eyemind answers the queries by working backward: to type a program, it
 tries the rule for the kind of expression at the top, which asks for the
@@ -109,8 +246,10 @@ types of its parts, and so on down to literals and lookups.
 
 ## What eyemind concludes
 
+eyemind writes its conclusions as JSON-LD: one `ls:Answer` for each answer,
+whose `ls:term` is the answer written as a term:
+
 ```js
-// Answers: each instance of a query() that holds.
 type_answer('id', fun('t0', 't0'))
 type_answer('const', fun('t0', fun('t1', 't0')))
 type_answer('apply_id', 'int')
@@ -247,19 +386,20 @@ program without an answer is badly typed.
 ## Try it
 
 ```sh
-eyemind examples/type-inference.js            # the types
-eyemind --proof examples/type-inference.js    # with their proof
+eyemind examples/type-inference.jsonld            # the types
+eyemind --proof examples/type-inference.jsonld    # with their proof
 ```
 
 Or open it in the [playground](https://eyereasoner.github.io/eyemind/playground/#example=type-inference).
 
-Add these programs and run again:
+Add a `Fact` for each of these programs, its `then` written with `call`
+and `args` as the others are, and run again:
 
-```js
-fact(program('bad_add', add(bool_lit('true'), int_lit(1))))
-fact(program('bad_branch', cond(bool_lit('true'), int_lit(1), bool_lit('false'))))
-fact(program('second_of_pair', snd(pair(bool_lit('true'), int_lit(7)))))
-fact(program('shadow', lam('x', 'bool', lam('x', 'int', ref('x')))))
+```text
+program('bad_add', add(bool_lit('true'), int_lit(1)))
+program('bad_branch', cond(bool_lit('true'), int_lit(1), bool_lit('false')))
+program('second_of_pair', snd(pair(bool_lit('true'), int_lit(7))))
+program('shadow', lam('x', 'bool', lam('x', 'int', ref('x'))))
 ```
 
 The two `bad_` programs get no type at all: adding a boolean, and branches

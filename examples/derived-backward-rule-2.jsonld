@@ -1,0 +1,41 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Program",
+  "comment": [
+    "Rules that create rules. The first forward rule holds unconditionally ('true') and concludes two backward rules, which then join the program: Socrates is a Human, and Human is a subclass of Mortal. The remaining forward rules use them to conclude that Socrates is Mortal, and from that the test fact t('test', 'is', 'true').",
+    "It shows that a rule's conclusion can be new rules, here a list of two backward rules whose condition is simply 'true'."
+  ],
+  "statements": [
+    {
+      "@type": "Rule",
+      "and": ["true"],
+      "then": {
+        "call": "and",
+        "args": [
+          {
+            "call": "implied_by",
+            "args": [{ "call": "type", "args": ["Socrates", "Human"] }, "true"]
+          },
+          {
+            "call": "implied_by",
+            "args": [{ "call": "subclass_of", "args": ["Human", "Mortal"] }, "true"]
+          }
+        ]
+      }
+    },
+    {
+      "@type": "Rule",
+      "comment": "A member of a class is also a member of its superclasses.",
+      "and": [
+        { "call": "type", "args": [{ "@id": "var:S" }, { "@id": "var:A" }] },
+        { "call": "subclass_of", "args": [{ "@id": "var:A" }, { "@id": "var:B" }] }
+      ],
+      "then": { "call": "type", "args": [{ "@id": "var:S" }, { "@id": "var:B" }] }
+    },
+    {
+      "@type": "Rule",
+      "and": [{ "call": "type", "args": ["Socrates", "Mortal"] }],
+      "then": { "call": "t", "args": ["test", "is", "true"] }
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 
 *Packing for an expedition: the most value that fits in 15, and how sure we are.*
 
-[knapsack-optimization.js](https://github.com/eyereasoner/eyemind/blob/main/examples/knapsack-optimization.js) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/knapsack-optimization.js) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/knapsack-optimization.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/knapsack-optimization.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=knapsack-optimization)
+[knapsack-optimization.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/knapsack-optimization.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/knapsack-optimization.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/knapsack-optimization.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/knapsack-optimization.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=knapsack-optimization)
 
 ---
 
@@ -41,88 +41,227 @@ whole. The example compares combinations of such choices.
 
 ## What we tell eyemind: the data
 
-```js
-fact(capacity(15))
-fact(items(['atlas', 'battery', 'camera', 'drone', 'emergency_radio', 'field_laptop', 'medkit', 'sensor']))
-fact(item('atlas', 2, 6))
-// … one item(Name, Weight, Value) fact per row of the table
+A program is a JSON-LD document with a list of `statements`, each with a
+`@type` that says what kind of statement it is:
+
+```json
+{ "@type": "Fact", "then": { "call": "capacity", "args": [15] } },
+{
+  "@type": "Fact",
+  "then": {
+    "call": "items",
+    "args": [
+      {
+        "list": [
+          "atlas",
+          "battery",
+          "camera",
+          "drone",
+          "emergency_radio",
+          "field_laptop",
+          "medkit",
+          "sensor"
+        ]
+      }
+    ]
+  }
+},
+{
+  "@type": "Fact",
+  "comment": "item(Name, Weight, Value)",
+  "then": { "call": "item", "args": ["atlas", 2, 6] }
+},
+{ "@type": "Fact", "then": { "call": "item", "args": ["battery", 4, 10] } },
+…
 ```
 
-Each `fact` states something true outright, and each is a numbered
-**clause** of the program: the capacity is clause 1, the list of items
-clause 2, and the eight items clauses 3 to 10.
+Each `Fact` states its `then` outright: a `call` names a relation and its
+`args` are its arguments. A `list` is a list of terms, here the eight item
+names. Each statement is a numbered **clause** of the program: the capacity
+is clause 1, the list of items clause 2, and the eight items, one per row of
+the table, clauses 3 to 10.
 
 ---
 
 ## What we tell eyemind: every possible pack
 
-```js
-fact(subset([], []))                                                           // clause 11
-implied_by(subset([Item, ...Rest], [Item, ...Chosen]), subset(Rest, Chosen))   // 12
-implied_by(subset([_, ...Rest], Chosen), subset(Rest, Chosen))                 // 13
+Clauses 11 to 13 enumerate the packs:
 
-fact(totals([], 0, 0))                                                         // 14
-implied_by(                                                                    // 15
-  totals([Item, ...Rest], Weight, Value),
-  [
-    item(Item, OwnWeight, OwnValue),
-    totals(Rest, RestWeight, RestValue),
-    is(Weight, add(OwnWeight, RestWeight)),
-    is(Value, add(OwnValue, RestValue)),
-  ],
-)
+```json
+{
+  "@type": "Fact",
+  "comment": "subset(Items, Chosen): each item is taken or left out, so the solutions are all 2^8 = 256 subsets, each once.",
+  "then": { "call": "subset", "args": ["[]", "[]"] }
+},
+{
+  "@type": "BackwardRule",
+  "and": [{ "call": "subset", "args": [{ "@id": "var:Rest" }, { "@id": "var:Chosen" }] }],
+  "then": {
+    "call": "subset",
+    "args": [
+      { "list": [{ "@id": "var:Item" }], "tail": { "@id": "var:Rest" } },
+      { "list": [{ "@id": "var:Item" }], "tail": { "@id": "var:Chosen" } }
+    ]
+  }
+},
+{
+  "@type": "BackwardRule",
+  "and": [{ "call": "subset", "args": [{ "@id": "var:Rest" }, { "@id": "var:Chosen" }] }],
+  "then": {
+    "call": "subset",
+    "args": [
+      { "list": [{ "@id": "var:_0" }], "tail": { "@id": "var:Rest" } },
+      { "@id": "var:Chosen" }
+    ]
+  }
+},
 ```
 
-- `implied_by(conclusion, conditions)` is a **backward rule**: the
-  conclusion holds whenever all the conditions hold.
-- Capitalized names are **variables**: they stand for whatever value makes
-  the clause fit. `_` is a variable we do not care about.
-- `[Item, ...Rest]` splits a list into its first item and the rest.
-- `subset(Items, Chosen)`: for each item there are two rules, take it
-  (clause 12) or leave it (clause 13). Eight items give 2 × 2 × … × 2 = 256
-  possible packs, each produced once.
-- `totals` adds up a pack's weight and value, item by item.
-  `is(X, add(A, B))` calculates A + B: a **built-in operation** that eyemind
-  calculates itself, exactly, as integers.
+- A `BackwardRule` is used on demand: its `then` holds whenever all the
+  goals of its `and` hold.
+- `{ "@id": "var:Item" }` and the like are **variables**: they stand for
+  whatever value makes the clause fit, the same value wherever a statement
+  repeats them. `var:_0` is a variable we do not care about.
+- `"[]"` is the empty list, and `{ "list": [...], "tail": ... }` a list
+  whose first items are given and whose rest is the `tail`: here it splits a
+  list into its first item and the rest.
+- `subset` with `args` Items and Chosen: for each item there are two rules,
+  take it (clause 12) or leave it (clause 13). Eight items give
+  2 × 2 × … × 2 = 256 possible packs, each produced once.
+
+Clauses 14 and 15 add up a pack's weight and value, item by item:
+
+```json
+{ "@type": "Fact", "then": { "call": "totals", "args": ["[]", 0, 0] } },
+{
+  "@type": "BackwardRule",
+  "and": [
+    {
+      "call": "item",
+      "args": [{ "@id": "var:Item" }, { "@id": "var:OwnWeight" }, { "@id": "var:OwnValue" }]
+    },
+    {
+      "call": "totals",
+      "args": [{ "@id": "var:Rest" }, { "@id": "var:RestWeight" }, { "@id": "var:RestValue" }]
+    },
+    {
+      "call": "is",
+      "args": [
+        { "@id": "var:Weight" },
+        { "call": "add", "args": [{ "@id": "var:OwnWeight" }, { "@id": "var:RestWeight" }] }
+      ]
+    },
+    …
+  ],
+  …
+},
+```
+
+An `is` call computes its second argument, here the term `add` of two
+weights, and makes its first the result: a **built-in operation** that
+eyemind calculates itself, exactly, as integers.
 
 ---
 
 ## What we tell eyemind: what fits, and what is best
 
-```js
-implies(                                                                       // 16
-  [items(All), subset(All, Pack), totals(Pack, Weight, Value), capacity(Capacity), le(Weight, Capacity)],
-  feasible_pack(Pack, Weight, Value),
-)
-// count (clauses 17, 18) and maximum (19, 20) walk a list, adding 1 or keeping the larger
-implies(                                                                       // 21
-  [findall_sorted(Value, feasible_pack(_, _, Value), Values), count(Values, Count), maximum(Values, Best)],
-  summary(Count, Best),
-)
-implies([summary(_, Best), feasible_pack(Pack, Weight, Best)], best_pack(Pack, Weight, Best))   // 22
-// clauses 23 to 26 report best_pack and summary as knapsack_answer(Kind, Answer)
-query(knapsack_answer(Kind, Answer))
+```json
+{
+  "@type": "Rule",
+  "comment": "A pack is feasible when its weight is within the capacity.",
+  "and": [
+    { "call": "items", "args": [{ "@id": "var:All" }] },
+    { "call": "subset", "args": [{ "@id": "var:All" }, { "@id": "var:Pack" }] },
+    {
+      "call": "totals",
+      "args": [{ "@id": "var:Pack" }, { "@id": "var:Weight" }, { "@id": "var:Value" }]
+    },
+    { "call": "capacity", "args": [{ "@id": "var:Capacity" }] },
+    { "call": "le", "args": [{ "@id": "var:Weight" }, { "@id": "var:Capacity" }] }
+  ],
+  "then": {
+    "call": "feasible_pack",
+    "args": [{ "@id": "var:Pack" }, { "@id": "var:Weight" }, { "@id": "var:Value" }]
+  }
+},
 ```
 
-`implies(premise, conclusion)` is a **forward rule**: whenever everything in
-the premise list holds, eyemind adds the conclusion. A pack is **feasible**
+A `Rule` is a **forward rule**: whenever every goal of its `and` holds,
+eyemind adds its `then`. This one, clause 16, says a pack is **feasible**
 when it weighs at most the capacity (`le`, "less than or equal", another
-built-in).
+built-in). Clauses 17 to 20 define `count` and `maximum`, which walk a list,
+adding 1 or keeping the larger. Then:
 
-`findall_sorted(Item, Goal, List)` ("find all, sorted") gathers every
-`Item` for which `Goal` holds into one list, sorted from low to high: here,
-the value of every feasible pack. Its length is how many packs fit, and its
-maximum the best value. The best pack is a feasible pack with that value.
-eyemind collects the list only after every feasible pack is known. Sorting
-keeps repeated values and makes the list independent of the order in which
-the packs were derived, so a checker can confirm it.
+```json
+{
+  "@type": "Rule",
+  "comment": "The values of all feasible packs, collected once all of them are known: their number is the count of feasible packs, and their maximum the best value. The empty pack is feasible, so the list is never empty.",
+  "and": [
+    {
+      "call": "findall_sorted",
+      "args": [
+        { "@id": "var:Value" },
+        {
+          "call": "feasible_pack",
+          "args": [{ "@id": "var:_0" }, { "@id": "var:_1" }, { "@id": "var:Value" }]
+        },
+        { "@id": "var:Values" }
+      ]
+    },
+    { "call": "count", "args": [{ "@id": "var:Values" }, { "@id": "var:Count" }] },
+    { "call": "maximum", "args": [{ "@id": "var:Values" }, { "@id": "var:Best" }] }
+  ],
+  "then": { "call": "summary", "args": [{ "@id": "var:Count" }, { "@id": "var:Best" }] }
+},
+{
+  "@type": "Rule",
+  "and": [
+    { "call": "summary", "args": [{ "@id": "var:_0" }, { "@id": "var:Best" }] },
+    {
+      "call": "feasible_pack",
+      "args": [{ "@id": "var:Pack" }, { "@id": "var:Weight" }, { "@id": "var:Best" }]
+    }
+  ],
+  "then": {
+    "call": "best_pack",
+    "args": [{ "@id": "var:Pack" }, { "@id": "var:Weight" }, { "@id": "var:Best" }]
+  }
+},
+```
+
+`findall_sorted` ("find all, sorted") gathers its first argument for every
+way its second, a goal, holds, into one list, its third, sorted from low to
+high: here, the value of every feasible pack. Its length is how many packs
+fit, and its maximum the best value (rule 21). The best pack is a feasible
+pack with that value (rule 22). eyemind collects the list only after every
+feasible pack is known. Sorting keeps repeated values and makes the list
+independent of the order in which the packs were derived, so a checker can
+confirm it.
+
+Clauses 23 to 26 are backward rules that report `best_pack` and `summary`
+as `knapsack_answer` terms, and the question asks for all of them:
+
+```json
+{
+  "@type": "Query",
+  "and": [
+    { "call": "knapsack_answer", "args": [{ "@id": "var:Kind" }, { "@id": "var:Answer" }] }
+  ],
+  "then": {
+    "call": "knapsack_answer",
+    "args": [{ "@id": "var:Kind" }, { "@id": "var:Answer" }]
+  }
+}
+```
 
 ---
 
 ## What eyemind concludes
 
+eyemind writes its conclusions as JSON-LD: one `ls:Answer` for each answer,
+whose `ls:term` is the answer written as a term:
+
 ```js
-// Answers: each instance of a query() that holds.
 knapsack_answer('best_pack', ['atlas', 'battery', 'camera', 'medkit', 'sensor'])
 knapsack_answer('total_weight', 15)
 knapsack_answer('total_value', 40)
@@ -183,8 +322,9 @@ It has three parts:
 - **The steps**: one per fact the forward rules derived. A step reads
   `step(what, by which clause, with which values, using what)`, citing
   clauses by their number in the program (the item facts are 3 to 10, the
-  rules 16, 21 and 22 as numbered above). Each don't-care `_` gets a name
-  (`_0`, `_1`) so a step can say what it stood for.
+  rules 16, 21 and 22 as numbered above). The don't-care variables
+  `var:_0` and `var:_1` appear in a step as `_0` and `_1`, so it can say
+  what they stood for.
 - **The certificate**: *listings*, `derived(...)`, of every `best_pack`,
   `summary` and `feasible_pack` fact the forward rules derived, and *call
   tables*, `called(...)`, of every answer of each call the query makes,
@@ -271,14 +411,14 @@ list of values leaves no feasible pack out.
 ## Try it
 
 ```sh
-eyemind examples/knapsack-optimization.js            # the answers
-eyemind --proof examples/knapsack-optimization.js    # with their proof
+eyemind examples/knapsack-optimization.jsonld            # the answers
+eyemind --proof examples/knapsack-optimization.jsonld    # with their proof
 ```
 
 Or open it in the [playground](https://eyereasoner.github.io/eyemind/playground/#example=knapsack-optimization).
-Raise the limit to `fact(capacity(20))` and run again: 187 packs fit, and
+Raise the limit, the `args` of the `capacity` fact, to `[20]` and run again: 187 packs fit, and
 the best adds the emergency radio, weighing 20 and worth 51. With
-`fact(capacity(16))`, 128 packs fit and the best swaps the medkit for the
+`[16]`, 128 packs fit and the best swaps the medkit for the
 emergency radio: weight 16, value 42. The tempting 37-point pack of field
 laptop, drone and camera is still not the best.
 

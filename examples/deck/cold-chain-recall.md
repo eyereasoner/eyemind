@@ -2,7 +2,7 @@
 
 *Keep the message boundary, the evidence policy and the resulting task visible.*
 
-[program](https://github.com/eyereasoner/eyemind/blob/main/examples/cold-chain-recall.js) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/cold-chain-recall.js) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/cold-chain-recall.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/cold-chain-recall.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=cold-chain-recall)
+[program](https://github.com/eyereasoner/eyemind/blob/main/examples/cold-chain-recall.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/cold-chain-recall.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/cold-chain-recall.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/cold-chain-recall.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=cold-chain-recall)
 
 ---
 
@@ -36,69 +36,163 @@ at each handover in this example check that.
 
 ## What we tell eyemind: the data
 
-```js
-fact(checkpoint(42), temperature_limit(80))                                    // clauses 1, 2
-fact(sensor_priority('handheld', 1), sensor_priority('calibrated_logger', 2))  // 3, 4
-// observation(Id, Sample, Batch, Sequence, Sensor, TemperatureTenthC)
-fact(observation('old_b', 'old_handover', 'batch_b', 41, 'calibrated_logger', 120))  // 5
-fact(observation('handheld_a', 'handover_a', 'batch_a', 43, 'handheld', 72))         // 6
-fact(observation('logger_a', 'handover_a', 'batch_a', 44, 'calibrated_logger', 94))  // 7
-fact(observation('logger_b', 'handover_b', 'batch_b', 45, 'calibrated_logger', 75))  // 8
-fact(destination('batch_a', 'north_depot'), destination('batch_a', 'station_shop'))  // 9, 10
-fact(destination('batch_b', 'south_depot'))                                          // 11
+The program is a JSON-LD document whose `statements` are numbered from 1,
+each one a **clause** of the program. The first eleven are facts:
+
+```json
+{ "@type": "Fact", "then": { "call": "checkpoint", "args": [42] } },
+{ "@type": "Fact", "then": { "call": "temperature_limit", "args": [80] } },
+{ "@type": "Fact", "then": { "call": "sensor_priority", "args": ["handheld", 1] } },
+{ "@type": "Fact", "then": { "call": "sensor_priority", "args": ["calibrated_logger", 2] } },
+{
+  "@type": "Fact",
+  "comment": "observation(Id, Sample, Batch, Sequence, Sensor, TemperatureTenthC)",
+  "then": {
+    "call": "observation",
+    "args": ["old_b", "old_handover", "batch_b", 41, "calibrated_logger", 120]
+  }
+},
+{
+  "@type": "Fact",
+  "then": {
+    "call": "observation",
+    "args": ["handheld_a", "handover_a", "batch_a", 43, "handheld", 72]
+  }
+},
+{
+  "@type": "Fact",
+  "then": {
+    "call": "observation",
+    "args": ["logger_a", "handover_a", "batch_a", 44, "calibrated_logger", 94]
+  }
+},
+{
+  "@type": "Fact",
+  "then": {
+    "call": "observation",
+    "args": ["logger_b", "handover_b", "batch_b", 45, "calibrated_logger", 75]
+  }
+},
+{ "@type": "Fact", "then": { "call": "destination", "args": ["batch_a", "north_depot"] } },
+{ "@type": "Fact", "then": { "call": "destination", "args": ["batch_a", "station_shop"] } },
+{ "@type": "Fact", "then": { "call": "destination", "args": ["batch_b", "south_depot"] } },
 ```
 
-Each `fact` states something true outright, and each item is a numbered
-**clause** of the program. Temperatures are whole numbers in tenths of a
-degree, so 80 means 8.0°C and 94 means 9.4°C. Each observation has an
-identifier, the sample it measured, the batch, its message number, the
-sensor and the temperature. The calibrated logger has the higher priority.
-Message 41 (an old 12°C reading of batch B) falls before the checkpoint.
+A `Fact` states its `then` as true outright: a `call` names the relation
+and its `args` are the arguments, plain strings for names and JSON integers
+for numbers. Temperatures are whole numbers in tenths of a degree, so 80
+means 8.0°C and 94 means 9.4°C. Each observation has an identifier, the
+sample it measured, the batch, its message number, the sensor and the
+temperature. The calibrated logger has the higher priority. Message 41 (an
+old 12°C reading of batch B) falls before the checkpoint.
 
 ---
 
 ## What we tell eyemind: the rules
 
-```js
-implies([observation(Id, Sample, Batch, Sequence, Sensor, Temperature), checkpoint(Committed), gt(Sequence, Committed)],
-  current_reading(Id, Sample, Batch, Sensor, Temperature))                                                                   // 12
-implies([
-  current_reading(_, Sample, Batch, _, Low), current_reading(_, Sample, Batch, _, High),
-  temperature_limit(Limit), le(Low, Limit), gt(High, Limit),
-], conflicting_sample(Sample, Batch))                                                                                        // 13
-implies([
-  current_reading(Id, Sample, Batch, Sensor, _), current_reading(_, Sample, Batch, OtherSensor, _),
-  sensor_priority(Sensor, Priority), sensor_priority(OtherSensor, OtherPriority), gt(OtherPriority, Priority),
-], superseded(Id))                                                                                                           // 14
-implies([current_reading(Id, _, Batch, _, Temperature), not(superseded(Id))], selected_reading(Id, Batch, Temperature))      // 15
-implies([selected_reading(Id, Batch, Temperature), temperature_limit(Limit), gt(Temperature, Limit)], quarantine(Batch, Id)) // 16
-implies([quarantine(Batch, _), destination(Batch, Site)], notify(Site, Batch))                                               // 17
-implies(quarantine(Batch, Evidence), inspection_task(Batch, Evidence, Task))                                                 // 18
+Statements 12 to 18 are forward rules. The first keeps only the messages
+after the checkpoint:
+
+```json
+{
+  "@type": "Rule",
+  "comment": "Only messages after the checkpoint are current.",
+  "and": [
+    {
+      "call": "observation",
+      "args": [
+        { "@id": "var:Id" },
+        { "@id": "var:Sample" },
+        { "@id": "var:Batch" },
+        { "@id": "var:Sequence" },
+        { "@id": "var:Sensor" },
+        { "@id": "var:Temperature" }
+      ]
+    },
+    { "call": "checkpoint", "args": [{ "@id": "var:Committed" }] },
+    { "call": "gt", "args": [{ "@id": "var:Sequence" }, { "@id": "var:Committed" }] }
+  ],
+  "then": {
+    "call": "current_reading",
+    "args": [
+      { "@id": "var:Id" },
+      { "@id": "var:Sample" },
+      { "@id": "var:Batch" },
+      { "@id": "var:Sensor" },
+      { "@id": "var:Temperature" }
+    ]
+  }
+},
 ```
 
-- `implies(premise, conclusion)` is a **forward rule**: whenever everything
-  in the premise list holds, eyemind adds the conclusion.
-- Capitalized names are **variables**: they stand for whatever value makes
-  the rule fit. `_` is a variable we do not care about.
-- `gt(A, B)` (A greater than B) and `le(A, B)` (A less than or equal to B)
-  are **built-in comparisons**: eyemind calculates them itself instead of
-  looking them up in facts.
-- `not(...)` means "it cannot be found". eyemind decides it by searching:
-  if the goal inside cannot be shown, `not` succeeds.
+- A `Rule` is a **forward rule**: whenever every goal of its `and` holds,
+  eyemind adds its `then`.
+- `{ "@id": "var:Id" }` is a **variable**: it stands for whatever value
+  makes the rule fit, the same value wherever the rule repeats it. Variables
+  such as `var:_0` and `var:_1` hold values the rule does not care about.
+- `gt` (greater than) and `le` (less than or equal to) are **built-in
+  comparisons**: eyemind calculates them itself instead of looking them up
+  in facts.
+
+Rule 15 selects the readings nothing supersedes:
+
+```json
+{
+  "@type": "Rule",
+  "comment": "The readings that count are those nothing supersedes.",
+  "and": [
+    {
+      "call": "current_reading",
+      "args": [
+        { "@id": "var:Id" },
+        { "@id": "var:_0" },
+        { "@id": "var:Batch" },
+        { "@id": "var:_1" },
+        { "@id": "var:Temperature" }
+      ]
+    },
+    { "call": "not", "args": [{ "call": "superseded", "args": [{ "@id": "var:Id" }] }] }
+  ],
+  "then": {
+    "call": "selected_reading",
+    "args": [{ "@id": "var:Id" }, { "@id": "var:Batch" }, { "@id": "var:Temperature" }]
+  }
+},
+```
+
+A `not` goal means "it cannot be found". eyemind decides it by searching:
+if the goal inside cannot be shown, `not` succeeds.
 
 In words: rule 12 keeps only messages after the checkpoint. Rule 13 flags a
 sample with one reading within the limit and another above it. Rule 14 sets
 a reading aside when a higher-priority sensor read the same sample. Rule 15
 selects every current reading that is not set aside. Rule 16 quarantines a
 batch whose selected reading is above the limit, rule 17 notifies each of
-its destinations, and rule 18 opens an inspection task for each quarantine.
+its destinations, and rule 18 opens an inspection task for each quarantine:
+
+```json
+{
+  "@type": "Rule",
+  "and": [{ "call": "quarantine", "args": [{ "@id": "var:Batch" }, { "@id": "var:Evidence" }] }],
+  "then": {
+    "call": "inspection_task",
+    "args": [{ "@id": "var:Batch" }, { "@id": "var:Evidence" }, { "@id": "var:Task" }]
+  }
+},
+```
+
+Five `Query` statements close the program, one each for the selected
+readings, the conflicting samples, the quarantines, the notices and the
+inspection tasks.
 
 ---
 
 ## What eyemind concludes
 
+eyemind writes its conclusions as JSON-LD: one `ls:Answer` for each answer,
+whose `ls:term` is the answer written as a term:
+
 ```js
-// Answers: each instance of a query() that holds.
 conflicting_sample('handover_a', 'batch_a')
 selected_reading('logger_a', 'batch_a', 94)
 selected_reading('logger_b', 'batch_b', 75)
@@ -119,7 +213,7 @@ observation is outside the uncommitted tail of messages.
 ## A task that has an identity
 
 Rule 18 concludes `inspection_task(Batch, Evidence, Task)`. Its last
-variable, `Task`, appears nowhere in the premise: the rule says only that
+variable, `Task`, appears nowhere in its `and`: the rule says only that
 *some* task exists. eyemind gives such an unknown a made-up name, a
 **Skolem term**, written `skolem(Rule, Variable, Values)`:
 `skolem(18, 'Task', ['batch_a', 'logger_a'])` reads *the `Task` of rule 18
@@ -254,7 +348,7 @@ verdict('checked')
 
 The checker does three things:
 
-- **It answers the questions from the tables.** Each `query()` is searched
+- **It answers the questions from the tables.** Each `Query` is searched
   one level against the program, with every inner call answered from its
   call table, and each table is checked the same way, so a table with a
   missing or an extra answer shows up as a disagreement.
@@ -285,9 +379,9 @@ readings selected. The program reports actions without executing them.
 ## Try it
 
 ```sh
-eyemind examples/cold-chain-recall.js
-eyemind --proof examples/cold-chain-recall.js
-eyemind -c examples/cold-chain-recall.js
+eyemind examples/cold-chain-recall.jsonld
+eyemind --proof examples/cold-chain-recall.jsonld
+eyemind -c examples/cold-chain-recall.jsonld
 ```
 
 Advance the checkpoint to 44. Only the batch B reading remains in the new

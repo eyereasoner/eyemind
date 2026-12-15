@@ -499,6 +499,13 @@ refer to itself through its terms.
 `Float` and `String` are only markers for logical terms. Patterns use RDF
 constants with their real datatypes.
 
+A JSON number is a binary64 value, so an integer beyond 2^53 may already be
+rounded when JSON is parsed, before JSON-LD makes it an `xsd:integer`. A
+program MUST NOT contain a JSON number that is an integer of magnitude at
+least 2^53 and below 10^21; it writes such an integer as a value,
+`{"@value": "9007199254740993", "@type": "xsd:integer"}`, which keeps every
+digit. An implementation rejects the program otherwise.
+
 **Reserved names.**
 
 - In calls: the name `.`, the relations `result_rdf/4` and `ls_result/1`,
@@ -1481,11 +1488,11 @@ directly with the examples they port.
 
 | JRL | Original | Comparison |
 | --- | --- | --- |
-| [Ancestry on demand](https://eyereasoner.github.io/eyemind/examples/deck/family-recursion-ld) | [Notation3](https://eyereasoner.github.io/eyemind/examples/deck/family-recursion-n3) | Three ancestry triples |
-| [Stock across locations](https://eyereasoner.github.io/eyemind/examples/deck/inventory-ld) | [SPARQL RL](https://eyereasoner.github.io/eyemind/examples/deck/inventory-srl) | Input and inferred RDF with `--all` |
-| [One invoice per order](https://eyereasoner.github.io/eyemind/examples/deck/orders-ld) | [SPARQL RL](https://eyereasoner.github.io/eyemind/examples/deck/orders-srl) | Input and inferred RDF up to blank node labels with `--all` |
-| [Graph terms](https://eyereasoner.github.io/eyemind/examples/deck/graph-terms-ld) | [Notation3](https://eyereasoner.github.io/eyemind/examples/deck/graph-terms-n3) | The same seven conclusions, a graph term among them |
-| [Train network from Amsterdam](https://eyereasoner.github.io/eyemind/examples/deck/train-network-ld) | [Logical English](https://eyereasoner.github.io/eyemind/examples/deck/train-network-en-le) | Same reachable and unreachable cities |
+| [Ancestry on demand](https://eyereasoner.github.io/eyemind/examples/deck/family-recursion) | [Notation3](https://eyereasoner.github.io/eyemind/examples/deck/family-recursion-n3) | Three ancestry triples |
+| [Stock across locations](https://eyereasoner.github.io/eyemind/examples/deck/inventory) | [SPARQL RL](https://eyereasoner.github.io/eyemind/examples/deck/inventory-srl) | Input and inferred RDF with `--all` |
+| [One invoice per order](https://eyereasoner.github.io/eyemind/examples/deck/orders) | [SPARQL RL](https://eyereasoner.github.io/eyemind/examples/deck/orders-srl) | Input and inferred RDF up to blank node labels with `--all` |
+| [Graph terms](https://eyereasoner.github.io/eyemind/examples/deck/graph-terms) | [Notation3](https://eyereasoner.github.io/eyemind/examples/deck/graph-terms-n3) | The same seven conclusions, a graph term among them |
+| [Train network from Amsterdam](https://eyereasoner.github.io/eyemind/examples/deck/train-network) | [Logical English](https://eyereasoner.github.io/eyemind/examples/deck/train-network-en-le) | Same reachable and unreachable cities |
 
 ## Appendix B. Design notes
 

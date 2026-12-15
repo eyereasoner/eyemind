@@ -1,0 +1,70 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Program",
+  "comment": "Representing Semantic Web data with ordinary terms. IRIs, literals with a language tag, triples and quoted graphs (formulas) need no extra syntax or engine support: they are plain compound terms such as iri(...), literal('hello', lang('en')), triple(S, P, O) and graph([...]), and rules match them by unification like any other data. One quoted graph holding one triple is stored as data, not asserted. The program concludes found(...) for the triple inside it, and witness(...) for the graph. The witness rule's head has a variable W that its body never mentions, which states that something exists; eyemind names that something with a Skolem term, skolem(6, 'W', [...]), built from the rule's clause number (6), the variable's name and the graph it was made for.",
+  "statements": [
+    {
+      "@type": "Fact",
+      "then": {
+        "call": "quoted",
+        "args": [
+          {
+            "call": "graph",
+            "args": [
+              {
+                "list": [
+                  {
+                    "call": "triple",
+                    "args": [
+                      { "@id": "https://example.org/s" },
+                      { "@id": "https://example.org/p" },
+                      { "call": "literal", "args": ["hello", { "call": "lang", "args": ["en"] }] }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "@type": "Fact",
+      "comment": "List membership, and a triple's membership of a graph.",
+      "then": {
+        "call": "member_of",
+        "args": [{ "@id": "var:X" }, { "list": [{ "@id": "var:X" }], "tail": { "@id": "var:_0" } }]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [{ "call": "member_of", "args": [{ "@id": "var:X" }, { "@id": "var:Xs" }] }],
+      "then": {
+        "call": "member_of",
+        "args": [{ "@id": "var:X" }, { "list": [{ "@id": "var:_0" }], "tail": { "@id": "var:Xs" } }]
+      }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [{ "call": "member_of", "args": [{ "@id": "var:Triple" }, { "@id": "var:Triples" }] }],
+      "then": {
+        "call": "includes",
+        "args": [{ "call": "graph", "args": [{ "@id": "var:Triples" }] }, { "@id": "var:Triple" }]
+      }
+    },
+    {
+      "@type": "Rule",
+      "and": [
+        { "call": "quoted", "args": [{ "@id": "var:G" }] },
+        { "call": "includes", "args": [{ "@id": "var:G" }, { "@id": "var:T" }] }
+      ],
+      "then": { "call": "found", "args": [{ "@id": "var:T" }] }
+    },
+    {
+      "@type": "Rule",
+      "comment": "W occurs only in the head: one fresh Skolem term per quoted graph.",
+      "and": [{ "call": "quoted", "args": [{ "@id": "var:X" }] }],
+      "then": { "call": "witness", "args": [{ "@id": "var:X" }, { "@id": "var:W" }] }
+    }
+  ]
+}

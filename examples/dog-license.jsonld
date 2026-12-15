@@ -1,0 +1,62 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Program",
+  "comment": [
+    "A licensing rule based on how many dogs someone owns: an owner of more than four dogs needs a dog license. Alice owns five dogs and Bob two, so the program concludes that only Alice requires a license. The threshold is this example's own, not taken from any jurisdiction's rules.",
+    "It shows counting with findall: all of an owner's dogs are collected into a list, whose length is the count the threshold is applied to."
+  ],
+  "statements": [
+    { "@type": "Fact", "then": { "call": "owns", "args": ["alice", "dog1"] } },
+    { "@type": "Fact", "then": { "call": "owns", "args": ["alice", "dog2"] } },
+    { "@type": "Fact", "then": { "call": "owns", "args": ["alice", "dog3"] } },
+    { "@type": "Fact", "then": { "call": "owns", "args": ["alice", "dog4"] } },
+    { "@type": "Fact", "then": { "call": "owns", "args": ["alice", "dog5"] } },
+    { "@type": "Fact", "then": { "call": "owns", "args": ["bob", "dog6"] } },
+    { "@type": "Fact", "then": { "call": "owns", "args": ["bob", "dog7"] } },
+    { "@type": "Fact", "then": { "call": "owner", "args": ["alice"] } },
+    { "@type": "Fact", "then": { "call": "owner", "args": ["bob"] } },
+    {
+      "@type": "Fact",
+      "comment": "The length of a list, counted recursively.",
+      "then": { "call": "length", "args": ["[]", 0] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "length", "args": [{ "@id": "var:Xs" }, { "@id": "var:Before" }] },
+        {
+          "call": "is",
+          "args": [{ "@id": "var:N" }, { "call": "add", "args": [{ "@id": "var:Before" }, 1] }]
+        }
+      ],
+      "then": {
+        "call": "length",
+        "args": [{ "list": [{ "@id": "var:_0" }], "tail": { "@id": "var:Xs" } }, { "@id": "var:N" }]
+      }
+    },
+    {
+      "@type": "Rule",
+      "and": [
+        { "call": "owner", "args": [{ "@id": "var:Owner" }] },
+        {
+          "call": "findall",
+          "args": [
+            { "@id": "var:Dog" },
+            { "call": "owns", "args": [{ "@id": "var:Owner" }, { "@id": "var:Dog" }] },
+            { "@id": "var:Dogs" }
+          ]
+        },
+        { "call": "length", "args": [{ "@id": "var:Dogs" }, { "@id": "var:N" }] }
+      ],
+      "then": { "call": "dog_count", "args": [{ "@id": "var:Owner" }, { "@id": "var:N" }] }
+    },
+    {
+      "@type": "Rule",
+      "and": [
+        { "call": "dog_count", "args": [{ "@id": "var:Owner" }, { "@id": "var:N" }] },
+        { "call": "gt", "args": [{ "@id": "var:N" }, 4] }
+      ],
+      "then": { "call": "requires", "args": [{ "@id": "var:Owner" }, "dog_license"] }
+    }
+  ]
+}

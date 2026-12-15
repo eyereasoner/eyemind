@@ -2,7 +2,7 @@
 
 *Web data, quoted statements and invented names, without any new syntax.*
 
-[terms.js](https://github.com/eyereasoner/eyemind/blob/main/examples/terms.js) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/terms.js) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/terms.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/terms.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=terms)
+[terms.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/terms.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/terms.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/terms.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/terms.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=terms)
 
 ---
 
@@ -33,60 +33,108 @@ made out of ordinary Logic Script terms.
 
 ## What we tell eyemind: the data
 
-Everything is written as ordinary nested terms, names with parts in
-brackets:
+A program is a JSON-LD document: a list of `statements`, each with a
+`@type` that says what kind of statement it is. Everything here is written
+as ordinary nested terms: a `call` names a term and its `args` are its
+parts.
 
-```js
-fact(
-  quoted(
-    graph(
-      [
-        triple(
-          iri('https://example.org/s'),
-          iri('https://example.org/p'),
-          literal('hello', lang('en')),
-        ),
-      ],
-    ),
-  ),
-)
+```json
+{
+  "@type": "Fact",
+  "then": {
+    "call": "quoted",
+    "args": [
+      {
+        "call": "graph",
+        "args": [
+          {
+            "list": [
+              {
+                "call": "triple",
+                "args": [
+                  { "@id": "https://example.org/s" },
+                  { "@id": "https://example.org/p" },
+                  { "call": "literal", "args": ["hello", { "call": "lang", "args": ["en"] }] }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+},
 ```
 
-Read from the inside out:
+A `Fact` states its `then` as true. Read it from the inside out:
 
-- `iri(...)`: a web address used as a name;
-- `literal('hello', lang('en'))`: the text "hello", tagged as English;
-- `triple(S, P, O)`: one statement;
-- `graph([...])`: a list of statements, in square brackets;
-- `quoted(...)`: the graph is held as a quotation, as data, not asserted.
+- `{ "@id": "https://example.org/s" }`: a web address used as a name, the
+  term `iri('https://example.org/s')`;
+- `literal` with `"hello"` and `lang` of `"en"`: the text "hello", tagged
+  as English, `literal('hello', lang('en'))`;
+- `triple` with three `args`: one statement, `triple(S, P, O)`;
+- `graph` of a `list`: a list of statements, `graph([...])`;
+- `quoted`: the graph is held as a quotation, as data, not asserted.
 
 ---
 
 ## What we tell eyemind: the rules
 
-```js
-// List membership, and a triple's membership of a graph.
-fact(member_of(X, [X, ..._]))
-implied_by(member_of(X, [_, ...Xs]), member_of(X, Xs))
-implied_by(includes(graph(Triples), Triple), member_of(Triple, Triples))
-implies([quoted(G), includes(G, T)], found(T))
-// W occurs only in the head: one fresh Skolem term per quoted graph.
-implies(quoted(X), witness(X, W))
+```json
+{
+  "@type": "Fact",
+  "comment": "List membership, and a triple's membership of a graph.",
+  "then": {
+    "call": "member_of",
+    "args": [{ "@id": "var:X" }, { "list": [{ "@id": "var:X" }], "tail": { "@id": "var:_0" } }]
+  }
+},
+{
+  "@type": "BackwardRule",
+  "and": [{ "call": "member_of", "args": [{ "@id": "var:X" }, { "@id": "var:Xs" }] }],
+  "then": {
+    "call": "member_of",
+    "args": [{ "@id": "var:X" }, { "list": [{ "@id": "var:_0" }], "tail": { "@id": "var:Xs" } }]
+  }
+},
+{
+  "@type": "BackwardRule",
+  "and": [{ "call": "member_of", "args": [{ "@id": "var:Triple" }, { "@id": "var:Triples" }] }],
+  "then": {
+    "call": "includes",
+    "args": [{ "call": "graph", "args": [{ "@id": "var:Triples" }] }, { "@id": "var:Triple" }]
+  }
+},
+{
+  "@type": "Rule",
+  "and": [
+    { "call": "quoted", "args": [{ "@id": "var:G" }] },
+    { "call": "includes", "args": [{ "@id": "var:G" }, { "@id": "var:T" }] }
+  ],
+  "then": { "call": "found", "args": [{ "@id": "var:T" }] }
+},
+{
+  "@type": "Rule",
+  "comment": "W occurs only in the head: one fresh Skolem term per quoted graph.",
+  "and": [{ "call": "quoted", "args": [{ "@id": "var:X" }] }],
+  "then": { "call": "witness", "args": [{ "@id": "var:X" }, { "@id": "var:W" }] }
+}
 ```
 
-- Capitalized names such as `X`, `G` and `T` are variables, placeholders for
-  any value; `_` means "anything, we don't care what". `[X, ..._]` is a list
-  whose first item is `X`, followed by anything.
+- `{ "@id": "var:X" }` is a variable, a placeholder for any value, the same
+  value wherever a statement repeats it; `var:_0` is one that nothing else
+  refers to, "anything, we don't care what". A `list` with a `tail` is a
+  list whose first items are those listed, followed by the tail: `[X, ..._0]`.
 - `member_of` finds an item in a list: an item is a member if it comes first
-  (the fact), or if it is a member of the rest (the rule).
-  `implied_by(conclusion, premise)` is a backward rule, used on demand.
+  (the fact), or if it is a member of the rest (the `BackwardRule`, used on
+  demand when a question needs its `then`; its `and` lists the conditions,
+  all of which must hold).
 - `includes` looks inside a graph: a graph includes a triple if the triple
   is a member of its list.
-- `implies(premise, conclusion)` is a forward rule: whenever the premise
-  holds, conclude the conclusion. A premise in square brackets needs all its
-  parts. `found` lists every triple inside a quoted graph.
-- `witness` has a `W` that the rule never fills in: it states that
-  *something* exists for each quoted graph. See the next card.
+- A `Rule` is a forward rule: whenever all of its `and` holds, conclude its
+  `then`. `found` lists every triple inside a quoted graph.
+- `witness` has a `W` in its `then` that its `and` never fills in: it states
+  that *something* exists for each quoted graph. See the next card.
 
 Rules match these terms by *unification*: lining two terms up part by part
 and filling in variables so they become equal. That works for web data as
@@ -96,8 +144,10 @@ for any other data; eyemind has no special support for it.
 
 ## What eyemind concludes
 
+eyemind writes its conclusions as JSON-LD: one `ls:Answer` for each derived
+fact, whose `ls:term` is the fact written as a term:
+
 ```js
-// Conclusions: the facts the program derives, in the order derived.
 found(triple(iri('https://example.org/s'), iri('https://example.org/p'), literal('hello', lang('en'))))
 witness(graph([triple(iri('https://example.org/s'), iri('https://example.org/p'), literal('hello', lang('en')))]), skolem(6, 'W', [graph([triple(iri('https://example.org/s'), iri('https://example.org/p'), literal('hello', lang('en')))])]))
 ```
@@ -120,8 +170,8 @@ Thoralf Skolem).
 
 `skolem(6, 'W', [the graph])` is built from three parts:
 
-- `6`, the number of the rule that says the thing exists (the sixth line of
-  the program);
+- `6`, the number of the rule that says the thing exists (the sixth
+  statement of the program);
 - `'W'`, the name of the variable it stands for;
 - `[the graph]`, the values the rule was used with, here the quoted graph.
 
@@ -162,11 +212,11 @@ three parts:
 - **The claims**: the two conclusions the proof is about.
 - **The steps**: one per derived fact. A step reads
   `step(what, by which clause, with which values, using what)`, citing a
-  program line by its place in the program. The values in curly braces say
-  what each variable of the cited line stood for.
+  statement by its place in the program. The values in curly braces say
+  what each variable of the cited statement stood for.
 - **The certificate**: a *listing*, `derived(...)`, of the facts each forward
   rule derived, and the *call tables*, `called(call, answers)`, each with
-  every answer of that call. With no `query()`, the questions are the forward
+  every answer of that call. With no `Query`, the questions are the forward
   rules' heads, `found(T)` and `witness(X, W)`; the tables in between answer
   the calls rule 5 makes to `includes` and `member_of`.
 
@@ -181,7 +231,7 @@ triple, and the lines read:
 3. *The graph includes exactly one triple, the triple* — the table for
    `includes(the graph, B)`, answered by rule 4 from the table below it.
 4. *The triple is the only member of the graph's list* — the first item
-   matches line 2 of the program, and line 3 looks in the rest of the list,
+   matches fact 2 of the program, and rule 3 looks in the rest of the list,
    `[]`, which has no members: its table is empty.
 
 ---
@@ -195,7 +245,7 @@ the program and confirms the proof against them in one procedure:
 
 - **It answers the questions from the tables.** It expands each call one
   level against the program, answering inner calls from their own tables, and
-  requires the result to equal the table: `member_of(D, [])` matches no line,
+  requires the result to equal the table: `member_of(D, [])` matches no statement,
   so its empty table is right.
 - **It checks the listings are closed.** Firing rules 5 and 6 on everything
   known gives only the listed facts.
@@ -224,16 +274,16 @@ they are every answer of the original questions.
 ## Try it
 
 ```sh
-eyemind examples/terms.js            # the answers
-eyemind --proof examples/terms.js    # answers with their proof
+eyemind examples/terms.jsonld            # the answers
+eyemind --proof examples/terms.jsonld    # answers with their proof
 ```
 
 Or open it in the [playground](https://eyereasoner.github.io/eyemind/playground/#example=terms).
-Add a second triple to the list, for example
-`triple(iri('https://example.org/s'), iri('https://example.org/p'), literal('hallo', lang('nl')))`,
-and run again: two `found` lines appear, one for "hello" in English and one
-for "hallo" in Dutch. There is still one `witness`, because there is still
-one quoted graph, but its Skolem term now holds the larger graph.
+Add a second `triple` to the quoted graph's `list`, the same as the first
+but with `"hallo"` tagged `"nl"`, and run again: two `found` lines appear,
+one for "hello" in English and one for "hallo" in Dutch. There is still one
+`witness`, because there is still one quoted graph, but its Skolem term now
+holds the larger graph.
 
 ---
 

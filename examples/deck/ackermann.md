@@ -2,7 +2,7 @@
 
 *A function that grows faster than you can imagine, computed exactly and checked step by step.*
 
-[ackermann.js](https://github.com/eyereasoner/eyemind/blob/main/examples/ackermann.js) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/ackermann.js) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/ackermann.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/ackermann.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=ackermann)
+[ackermann.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/ackermann.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/ackermann.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/ackermann.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/ackermann.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=ackermann)
 
 ---
 
@@ -49,48 +49,122 @@ applies level X with base 2, and subtracts 3 again.
 
 ## What we tell eyemind
 
-```js
-// A(X, Y): shift Y by 3, apply level X with base 2, and subtract 3 again.
-implied_by(ackermann([X, Y], A), [is(B, add(Y, 3)), hyper(X, B, 2, C), is(A, sub(C, 3))])
+A program is a JSON-LD document: a list of `statements`, each with a
+`@type` that says what kind of statement it is. The first one defines A(X, Y):
 
-// The first four levels have closed forms in ordinary arithmetic:
-// hyper(Level, Count, Base, Result) for successor, addition, multiplication
-// and exponentiation.
-implied_by(hyper(0, Y, _, A), is(A, add(Y, 1)))
-implied_by(hyper(1, Y, Z, A), is(A, add(Y, Z)))
-implied_by(hyper(2, Y, Z, A), is(A, mul(Y, Z)))
-implied_by(hyper(3, Y, Z, A), is(A, pow(Z, Y)))
-// Above them, level X applied Y times is level X-1 applied to the result of
-// level X applied Y-1 times. Applied zero times, every such level gives 1.
-implied_by(hyper(X, 0, _, 1), gt(X, 3))
-implied_by(
-  hyper(X, Y, Z, A),
-  [gt(X, 3), gt(Y, 0), is(B, sub(Y, 1)), hyper(X, B, Z, C), is(D, sub(X, 1)), hyper(D, C, Z, A)],
-)
-
-query(ackermann([0, 6], _))
-// … ten more questions like this, up to ackermann([5, 0], _)
+```json
+{
+  "@type": "BackwardRule",
+  "comment": "A(X, Y): shift Y by 3, apply level X with base 2, and subtract 3 again.",
+  "and": [
+    {
+      "call": "is",
+      "args": [{ "@id": "var:B" }, { "call": "add", "args": [{ "@id": "var:Y" }, 3] }]
+    },
+    { "call": "hyper", "args": [{ "@id": "var:X" }, { "@id": "var:B" }, 2, { "@id": "var:C" }] },
+    {
+      "call": "is",
+      "args": [{ "@id": "var:A" }, { "call": "sub", "args": [{ "@id": "var:C" }, 3] }]
+    }
+  ],
+  "then": {
+    "call": "ackermann",
+    "args": [{ "list": [{ "@id": "var:X" }, { "@id": "var:Y" }] }, { "@id": "var:A" }]
+  }
+},
+{
+  "@type": "BackwardRule",
+  "comment": "The first four levels have closed forms in ordinary arithmetic: hyper(Level, Count, Base, Result) for successor, addition, multiplication and exponentiation.",
+  "and": [
+    {
+      "call": "is",
+      "args": [{ "@id": "var:A" }, { "call": "add", "args": [{ "@id": "var:Y" }, 1] }]
+    }
+  ],
+  "then": {
+    "call": "hyper",
+    "args": [0, { "@id": "var:Y" }, { "@id": "var:_0" }, { "@id": "var:A" }]
+  }
+},
+…
 ```
 
-`implied_by(head, body)` is a backward rule: *"the head holds if every part
-of the body holds"*. Backward rules are worked out only when a question
-asks for them. Capitalized names are variables, placeholders for any value,
-and `_` is one whose value does not matter. `[X, Y]` is a list of two
-numbers.
+A `BackwardRule` reads *"the `then` holds if every goal of the `and`
+holds"*, in the order written. Backward rules are worked out only when a
+question asks for them. A `call` names a relation or a calculation and its
+`args` are its arguments. Terms such as `{ "@id": "var:X" }` are
+variables, placeholders for any value, and `var:_0` is one whose value does
+not matter. A `list` of two numbers is the pair `[X, Y]`.
 
-`is(A, Expr)` means *"compute"*: it sets `A` to the value of `add` (plus),
-`sub` (minus), `mul` (times) or `pow` (power). `gt` is *"greater than"*.
-These are **builtins**: operations built into eyemind rather than defined by
-rules. The last rule is the ladder itself: level X, Y times, is level X−1
-applied to level X, Y−1 times. Whole numbers are exact integers of any
-size, so nothing is ever rounded.
+An `is` goal means *"compute"*: it sets its first argument to the value of
+its second, an `add` (plus), `sub` (minus), `mul` (times) or `pow` (power).
+Rules 2 to 5 give the first four levels this way, one rule per level. `gt`
+is *"greater than"*. These are **builtins**: operations built into eyemind
+rather than defined by rules. The last two rules are the ladder itself:
+
+```json
+{
+  "@type": "BackwardRule",
+  "comment": "Above them, level X applied Y times is level X-1 applied to the result of level X applied Y-1 times. Applied zero times, every such level gives 1.",
+  "and": [{ "call": "gt", "args": [{ "@id": "var:X" }, 3] }],
+  "then": { "call": "hyper", "args": [{ "@id": "var:X" }, 0, { "@id": "var:_0" }, 1] }
+},
+{
+  "@type": "BackwardRule",
+  "and": [
+    { "call": "gt", "args": [{ "@id": "var:X" }, 3] },
+    { "call": "gt", "args": [{ "@id": "var:Y" }, 0] },
+    {
+      "call": "is",
+      "args": [{ "@id": "var:B" }, { "call": "sub", "args": [{ "@id": "var:Y" }, 1] }]
+    },
+    {
+      "call": "hyper",
+      "args": [{ "@id": "var:X" }, { "@id": "var:B" }, { "@id": "var:Z" }, { "@id": "var:C" }]
+    },
+    {
+      "call": "is",
+      "args": [{ "@id": "var:D" }, { "call": "sub", "args": [{ "@id": "var:X" }, 1] }]
+    },
+    {
+      "call": "hyper",
+      "args": [{ "@id": "var:D" }, { "@id": "var:C" }, { "@id": "var:Z" }, { "@id": "var:A" }]
+    }
+  ],
+  "then": {
+    "call": "hyper",
+    "args": [{ "@id": "var:X" }, { "@id": "var:Y" }, { "@id": "var:Z" }, { "@id": "var:A" }]
+  }
+},
+```
+
+Applied zero times, every level above 3 gives 1 (rule 6), and level X, Y
+times, is level X−1 applied to level X, Y−1 times (rule 7). Whole numbers
+are exact integers of any size, so nothing is ever rounded.
+
+Eleven questions follow, one `Query` each, from A(0, 6) up to A(5, 0). The
+first:
+
+```json
+{
+  "@type": "Query",
+  "and": [{ "call": "ackermann", "args": [{ "list": [0, 6] }, { "@id": "var:_0" }] }],
+  "then": { "call": "ackermann", "args": [{ "list": [0, 6] }, { "@id": "var:_0" }] }
+},
+…
+```
+
+A query reports its `then` for each way its `and` holds, here
+`ackermann([0, 6], A)` with the value found for `A`.
 
 ---
 
 ## What eyemind concludes
 
+eyemind writes its conclusions as JSON-LD: one `ls:Answer` for each answer,
+whose `ls:term` is the answer written as a term, one per question:
+
 ```js
-// Answers: each instance of a query() that holds.
 ackermann([0, 6], 7)
 ackermann([1, 2], 4)
 ackermann([1, 7], 9)
@@ -104,8 +178,7 @@ ackermann([4, 2], 2003529930406846464979072351560255750447…7506072339445587895
 ackermann([5, 0], 65533)
 ```
 
-The first line is a comment saying what follows; then one answer per
-question. The `[4, 2]` line is shortened here: its number has 19,729
+The `[4, 2]` line is shortened here: its number has 19,729
 digits, of which the first 40 and the last 31 are shown. It is 2⁶⁵⁵³⁶ − 3,
 computed in full. Note that A(4, 1) and A(5, 0) are both 65,533.
 
@@ -205,12 +278,14 @@ proof claimed a wrong value, or left one out, the report would list each
 ## Try it
 
 ```sh
-eyemind examples/ackermann.js            # the answers
-eyemind --proof examples/ackermann.js    # answers with their proof
+eyemind examples/ackermann.jsonld            # the answers
+eyemind --proof examples/ackermann.jsonld    # answers with their proof
 ```
 
-Add `query(ackermann([3, 5], _))` at the end: a new answer appears,
-`ackermann([3, 5], 253)`, that is 2⁸ − 3. Try `ackermann([3, 20], _)`:
+Add a `Query` at the end like the others, with the `list` `[3, 5]` in its
+`and` and its `then`: a new answer appears, `ackermann([3, 5], 253)`, that
+is 2⁸ − 3. Or ask without editing the program,
+`eyemind --goal "ackermann([3, 20], A)" examples/ackermann.jsonld`:
 2²³ − 3 = 8388605.
 
 ---

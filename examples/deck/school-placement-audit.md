@@ -2,7 +2,7 @@
 
 *Audit a provisional choice using walking routes and preferences.*
 
-[program](https://github.com/eyereasoner/eyemind/blob/main/examples/school-placement-audit.js) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/school-placement-audit.js) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/school-placement-audit.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/school-placement-audit.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=school-placement-audit)
+[program](https://github.com/eyereasoner/eyemind/blob/main/examples/school-placement-audit.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/school-placement-audit.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/school-placement-audit.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/school-placement-audit.js) · [playground](https://eyereasoner.github.io/eyemind/playground/#example=school-placement-audit)
 
 ---
 
@@ -50,72 +50,149 @@ the straight-line distance on a map.
 
 ## What we tell eyemind
 
-The essential part of the program (the full file has nine candidate facts):
+A program is a JSON-LD document: a list of `statements`, each with a
+`@type` that says what kind of statement it is. It starts with the policy's
+two numbers and nine candidate facts, three for Ada:
 
-```js
-fact(max_walking_meters(2500), preference_penalty_meters(600))
-// candidate(Student, School, StraightMeters, WalkingMeters, PreferenceRank)
-fact(candidate('ada', 'centrum', 600, 3600, 2))
-fact(candidate('ada', 'lindholmen', 1200, 1800, 1))
-fact(candidate('ada', 'haga', 1800, 2200, 3))
-// … six more candidates for Bjorn, Clara and Davi
-
-// The map choice: no other school is nearer, or equally near and preferred.
-implies([candidate(Student, School, Straight, _, _), candidate(Student, _, Other, _, _), lt(Other, Straight)],
-  better_map_option(Student, School))
-implies([candidate(Student, School, Straight, _, Rank), candidate(Student, _, Straight, _, OtherRank), lt(OtherRank, Rank)],
-  better_map_option(Student, School))
-implies([candidate(Student, School, _, _, _), not(better_map_option(Student, School))], provisional(Student, School))
-
-// The audit's choice: the lowest route score among walkable schools.
-implies([
-  candidate(Student, School, _, Walking, Rank), max_walking_meters(Limit), le(Walking, Limit),
-  preference_penalty_meters(Penalty), is(Score, add(Walking, mul(Penalty, sub(Rank, 1)))),
-], route_score(Student, School, Score))
-implies([route_score(Student, School, Score), route_score(Student, _, Other), lt(Other, Score)],
-  better_route_option(Student, School))
-implies([route_score(Student, School, Score), not(better_route_option(Student, School))], recommended(Student, School, Score))
-
-// Flags, and the hidden detour: the walk beyond the map distance.
-implies([
-  provisional(Student, School), candidate(Student, School, _, Walking, _), max_walking_meters(Limit), gt(Walking, Limit),
-], audit_flag(Student, 'walking_limit_exceeded'))
-implies([provisional(Student, School), recommended(Student, _, _), not(recommended(Student, School, _))],
-  audit_flag(Student, 'assignment_differs'))
-implies([provisional(Student, School), candidate(Student, School, Straight, Walking, _), is(Detour, sub(Walking, Straight))],
-  hidden_detour(Student, Detour))
-query(provisional(Student, School))
-// … and three more queries: recommended, audit_flag and hidden_detour
+```json
+{ "@type": "Fact", "then": { "call": "max_walking_meters", "args": [2500] } },
+{ "@type": "Fact", "then": { "call": "preference_penalty_meters", "args": [600] } },
+{
+  "@type": "Fact",
+  "comment": "candidate(Student, School, StraightMeters, WalkingMeters, PreferenceRank)",
+  "then": { "call": "candidate", "args": ["ada", "centrum", 600, 3600, 2] }
+},
+{
+  "@type": "Fact",
+  "then": { "call": "candidate", "args": ["ada", "lindholmen", 1200, 1800, 1] }
+},
+{ "@type": "Fact", "then": { "call": "candidate", "args": ["ada", "haga", 1800, 2200, 3] } },
+…
 ```
 
-`fact(...)` states something as true. `implies(conditions, conclusion)` is a
-rule: when all the conditions in the list hold, the conclusion holds too.
-Capitalized names such as `Student` and `Walking` are variables: placeholders
-that each use of the rule fills in. A lone `_` means "some value, I don't
-care which".
+A `Fact` states its `then` as true. A `call` names a relation and its
+`args` are its arguments: Ada's Centrum is 600 m away on the map, 3600 m on
+foot, and her family's second choice. A plain string such as `"ada"` is a
+name.
+
+The map choice is the school for which no better map option exists:
+
+```json
+{
+  "@type": "Rule",
+  "and": [
+    {
+      "call": "candidate",
+      "args": [
+        { "@id": "var:Student" },
+        { "@id": "var:School" },
+        { "@id": "var:_0" },
+        { "@id": "var:_1" },
+        { "@id": "var:_2" }
+      ]
+    },
+    {
+      "call": "not",
+      "args": [
+        {
+          "call": "better_map_option",
+          "args": [{ "@id": "var:Student" }, { "@id": "var:School" }]
+        }
+      ]
+    }
+  ],
+  "then": { "call": "provisional", "args": [{ "@id": "var:Student" }, { "@id": "var:School" }] }
+},
+```
+
+A `Rule` is a forward rule: when all the goals of its `and` hold, its `then`
+holds too. `{ "@id": "var:Student" }` is a variable: a placeholder that each
+use of the rule fills in, the same value wherever the statement repeats it.
+Variables named `var:_0`, `var:_1` and so on stand for values the rule does
+not care about. Two rules before this one derive `better_map_option` for a
+school when another candidate of the same child is nearer on the map, or
+equally near and ranked higher.
+
+The audit's choice works the same way on route scores:
+
+```json
+{
+  "@type": "Rule",
+  "comment": "The audit's choice: the lowest route score among walkable schools.",
+  "and": [
+    {
+      "call": "candidate",
+      "args": [
+        { "@id": "var:Student" },
+        { "@id": "var:School" },
+        { "@id": "var:_0" },
+        { "@id": "var:Walking" },
+        { "@id": "var:Rank" }
+      ]
+    },
+    { "call": "max_walking_meters", "args": [{ "@id": "var:Limit" }] },
+    { "call": "le", "args": [{ "@id": "var:Walking" }, { "@id": "var:Limit" }] },
+    { "call": "preference_penalty_meters", "args": [{ "@id": "var:Penalty" }] },
+    {
+      "call": "is",
+      "args": [
+        { "@id": "var:Score" },
+        {
+          "call": "add",
+          "args": [
+            { "@id": "var:Walking" },
+            {
+              "call": "mul",
+              "args": [
+                { "@id": "var:Penalty" },
+                { "call": "sub", "args": [{ "@id": "var:Rank" }, 1] }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "then": {
+    "call": "route_score",
+    "args": [{ "@id": "var:Student" }, { "@id": "var:School" }, { "@id": "var:Score" }]
+  }
+},
+```
+
+A school's route score is its walk plus 600 for each step down the list,
+for schools within the walking limit. The next rule derives
+`better_route_option` when another school of the same child scores lower,
+and the one after it recommends each school with no better route option.
+Three more rules flag a placement whose walk is over the limit, flag a
+placement the audit does not recommend, and compute its hidden detour, the
+walk minus the map distance. Four `Query` statements, one each for
+`provisional`, `recommended`, `audit_flag` and `hidden_detour`, say which
+conclusions to report.
 
 Three features carry this example:
 
 - **Comparisons and arithmetic.** `lt` (less than), `le` (at most) and `gt`
-  (greater than) compare numbers; `is(Score, add(...))` computes a number with
-  `add`, `mul` (multiply) and `sub` (subtract).
+  (greater than) compare numbers; an `is` call gives its first argument the
+  value of the calculation in its second, built from `add`, `mul` (multiply)
+  and `sub` (subtract).
 - **"Best" as "nothing better".** A school is the map choice when *no*
-  better map option exists: `not(better_map_option(...))`. `not(...)` holds
-  when eyemind cannot find what is inside it. eyemind first works out every
-  `better_map_option` completely, and only then asks what is missing; it orders
-  the rules so that a question about absence is only asked once the answer can
-  no longer change.
+  better map option exists: a `not` call holds when eyemind cannot find the
+  term inside it. eyemind first works out every `better_map_option`
+  completely, and only then asks what is missing; it orders the rules so
+  that a question about absence is only asked once the answer can no longer
+  change.
 - **Ties are kept.** Because "best" means "nothing strictly better", two
   schools with the same lowest score are both recommended.
-
-`query(...)` says which conclusions to print.
 
 ---
 
 ## What eyemind concludes
 
+eyemind writes its conclusions as JSON-LD: one `ls:Answer` for each answer,
+whose `ls:term` is the answer written as a term:
+
 ```js
-// Answers: each instance of a query() that holds.
 provisional('ada', 'centrum')
 provisional('bjorn', 'centrum')
 provisional('clara', 'haga')
@@ -291,12 +368,12 @@ It has three parts:
 - **The steps**: one per fact the forward rules derived that the checks
   consult. A step reads `step(what, by which clause, with which values,
   using what)`, citing the clause by its position in the program. The
-  program's lone `_` placeholders are given distinct names `_0`, `_1`, `_2`,
+  don't-care variables `_0`, `_1`, `_2` keep their names from the program,
   so each can be shown with its value.
 - **The certificate**: the listings and call tables explained in the
-  previous card. With no `query()` in the program, the questions are the
-  rules' conclusions: `provisional(A, B)`, `recommended(C, D, E)`,
-  `audit_flag(K, L)` and `hidden_detour(P, Q)`, each with its table.
+  previous card. The questions are the program's four queries:
+  `provisional(A, B)`, `recommended(C, D, E)`, `audit_flag(K, L)` and
+  `hidden_detour(P, Q)`, each with its table.
 
 Read Ada's steps as sentences:
 
@@ -401,14 +478,16 @@ independently.
 ## Try it
 
 ```sh
-eyemind examples/school-placement-audit.js
+eyemind examples/school-placement-audit.jsonld
 ```
 
-Change Ada's Centrum route to 1800 m and preference rank 1. It ties
+Change Ada's Centrum route to 1800 m and preference rank 1 (the last two
+`args` of her first candidate fact). It ties
 Lindholmen at a score of 1800, so both schools are recommended, Ada's
 Centrum placement is among them, and Ada receives no audit flag.
 
-Raise the walking limit from 2500 to 4000 m. The three
+Raise the walking limit, the `args` of `max_walking_meters`, from 2500 to
+4000 m. The three
 `walking_limit_exceeded` flags disappear, but the recommendations stay the
 same: Ada's Centrum would now be allowed but scores 3600 + 600 = 4200, far
 worse than Lindholmen, so the three `assignment_differs` flags remain.

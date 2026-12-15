@@ -36,12 +36,12 @@ export const tests = {
   'the JRL proof in the specification is the proof eyemind writes for Socrates'() {
     const spec = readFileSync(join(ROOT, 'JRL-SPEC.md'), 'utf8');
     const example = spec.split('Appendix B is:\n\n```json\n')[1].split('```')[0];
-    assert.deepEqual(JSON.parse(example), proofToJrl(readFileSync(join(ROOT, 'examples', 'proof', 'socrates.js'), 'utf8')));
+    assert.deepEqual(JSON.parse(example), proofToJrl(readFileSync(join(ROOT, 'test', 'programs', 'socrates-proof.js'), 'utf8')));
   },
 
   'a JRL proof checks as its LS proof does, in every input language'() {
     const tmp = mkdtempSync(join(tmpdir(), 'eyemind-jrl-proofs-'));
-    for (const name of ['socrates', 'socrates-n3', 'socrates-ld', 'socrates-pl', 'socrates-en-le', 'staffing-rq']) {
+    for (const name of ['socrates', 'socrates-n3', 'socrates-pl', 'socrates-en-le', 'staffing-rq']) {
       const files = exampleFiles(name);
       const proof = cli(['--proof', '--to', 'jrl', ...files]);
       assert.equal(proof.code, 0, proof.stderr);
@@ -55,13 +55,13 @@ export const tests = {
 
   'a JRL proof cannot change the shape of a statement, and a malformed one fails its check'() {
     const tmp = mkdtempSync(join(tmpdir(), 'eyemind-jrl-forged-'));
-    const good = proofToJrl(readFileSync(join(ROOT, 'examples', 'proof', 'socrates.js'), 'utf8'));
+    const good = proofToJrl(readFileSync(join(ROOT, 'test', 'programs', 'socrates-proof.js'), 'utf8'));
     const forge = (change) => {
       const forged = structuredClone(good);
       change(forged);
       const path = join(tmp, 'forged.jsonld');
       writeFileSync(path, JSON.stringify(forged));
-      return cli(['--check-proof', path, 'examples/socrates.js']);
+      return cli(['--check-proof', path, 'test/programs/socrates.jsonld']);
     };
     const failed = (result, detail) => {
       assert.equal(result.code, 2, result.stderr);
@@ -83,16 +83,16 @@ export const tests = {
   },
 
   'the JRL check report holds the JSON check report and its EARL outcome'() {
-    const json = JSON.parse(cli(['-c', '--json', 'examples/socrates.js']).stdout);
-    const jrl = JSON.parse(cli(['-c', '--to', 'jrl', 'examples/socrates.js']).stdout);
+    const json = JSON.parse(cli(['-c', '--json', 'test/programs/socrates.jsonld']).stdout);
+    const jrl = JSON.parse(cli(['-c', '--to', 'jrl', 'test/programs/socrates.jsonld']).stdout);
     assert.deepEqual(jrl, { '@context': CONTEXT, '@type': 'CheckReport', outcome: 'earl:passed', ...json });
     assert.equal(reportToJrl({ valid: false, failures: [{ detail: 'x' }], failureTerms: [null] }).outcome, 'earl:failed');
     assert.ok(!('failureTerms' in reportToJrl({ valid: true, failureTerms: [] })));
   },
 
   '--to jrl writes a program, a proof or a check report, and not with --json'() {
-    assert.match(cli(['--to', 'jrl', 'examples/socrates.js']).stderr, /--to jrl writes a program, a proof or a check report as JSON-LD Rules/);
-    assert.match(cli(['-c', '--json', '--to', 'jrl', 'examples/socrates.js']).stderr, /--json and --to jrl both choose the format of the check report/);
+    assert.match(cli(['--to', 'jrl', 'test/programs/socrates.jsonld']).stderr, /--to jrl writes a program, a proof or a check report as JSON-LD Rules/);
+    assert.match(cli(['-c', '--json', '--to', 'jrl', 'test/programs/socrates.jsonld']).stderr, /--json and --to jrl both choose the format of the check report/);
     assert.ok(!isJrlProof("type('socrates', 'mortal')\n"));
     assert.ok(!isJrlProof('{"@type": "Program"}'));
   },

@@ -2,7 +2,7 @@
 
 *Who may read and write, and why a suspended editor may not.*
 
-[permissions.js](https://github.com/eyereasoner/eyemind/blob/main/examples/permissions.js) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/permissions.js) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/permissions.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/permissions.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=permissions)
+[permissions.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/permissions.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/permissions.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/permissions.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/permissions.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=permissions)
 
 ---
 
@@ -31,45 +31,73 @@ grant access.
 
 ## What we tell eyemind
 
-```js
-fact(role('alice', 'editor'))
-fact(role('bob', 'viewer'))
-fact(role('carol', 'editor'))
-fact(permits('editor', 'read'))
-fact(permits('editor', 'write'))
-fact(permits('viewer', 'read'))
-fact(suspended('carol'))
-implies([role(User, Role), permits(Role, Action)], candidate(User, Action))
-implies([candidate(User, Action), not(suspended(User))], allowed(User, Action))
-query(allowed(User, Action))
+A program is a JSON-LD document: a list of `statements`, each with a
+`@type` that says what kind of statement it is. This is the whole list:
+
+```json
+{ "@type": "Fact", "then": { "call": "role", "args": ["alice", "editor"] } },
+{ "@type": "Fact", "then": { "call": "role", "args": ["bob", "viewer"] } },
+{ "@type": "Fact", "then": { "call": "role", "args": ["carol", "editor"] } },
+{ "@type": "Fact", "then": { "call": "permits", "args": ["editor", "read"] } },
+{ "@type": "Fact", "then": { "call": "permits", "args": ["editor", "write"] } },
+{ "@type": "Fact", "then": { "call": "permits", "args": ["viewer", "read"] } },
+{ "@type": "Fact", "then": { "call": "suspended", "args": ["carol"] } },
+{
+  "@type": "Rule",
+  "comment": "Expand the roles first, then remove the permissions of suspended users.",
+  "and": [
+    { "call": "role", "args": [{ "@id": "var:User" }, { "@id": "var:Role" }] },
+    { "call": "permits", "args": [{ "@id": "var:Role" }, { "@id": "var:Action" }] }
+  ],
+  "then": { "call": "candidate", "args": [{ "@id": "var:User" }, { "@id": "var:Action" }] }
+},
+{
+  "@type": "Rule",
+  "and": [
+    { "call": "candidate", "args": [{ "@id": "var:User" }, { "@id": "var:Action" }] },
+    { "call": "not", "args": [{ "call": "suspended", "args": [{ "@id": "var:User" }] }] }
+  ],
+  "then": { "call": "allowed", "args": [{ "@id": "var:User" }, { "@id": "var:Action" }] }
+},
+{
+  "@type": "Query",
+  "and": [{ "call": "allowed", "args": [{ "@id": "var:User" }, { "@id": "var:Action" }] }],
+  "then": { "call": "allowed", "args": [{ "@id": "var:User" }, { "@id": "var:Action" }] }
+}
 ```
 
-The seven `fact(...)` lines are the data, numbered 1 to 7 in program order:
-who has which role, what each role permits, and who is suspended.
+The seven `Fact` statements are the data, numbered 1 to 7 in program order:
+who has which role, what each role permits, and who is suspended. A `Fact`
+states its `then` as true; a `call` names a relation and its `args` are its
+arguments, so the first fact reads *Alice has the role editor*.
 
-The two `implies(premise, conclusion)` lines are **rules**, numbered 8 and 9:
-whenever the premise holds, eyemind concludes the conclusion. Capitalized
-names (`User`, `Role`, `Action`) are **variables**, blanks that stand for
-whatever fits; square brackets around several conditions mean *all of these*.
+The two `Rule` statements are **rules**, numbered 8 and 9: whenever all the
+goals of a rule's `and` hold, eyemind concludes its `then`.
+`{ "@id": "var:User" }`, `var:Role` and `var:Action` are **variables**,
+blanks that stand for whatever fits, the same value wherever a statement
+repeats them.
 
 - Rule 8: if a user has a role, and that role permits an action, the user is
   a *candidate* for that action.
 - Rule 9: a candidate is *allowed* the action, provided the user is not
   suspended.
 
-`not(suspended(User))` means "the program contains no `suspended` fact for
-this user". This is called **negation as failure**: something counts as false
-when it cannot be found. It assumes a **closed world**, in which the program
-is taken to contain everything that is true.
+The `not` call around `suspended` means "the program contains no
+`suspended` fact for this user". This is called **negation as failure**:
+something counts as false when it cannot be found. It assumes a **closed
+world**, in which the program is taken to contain everything that is true.
 
-The last line is the question: list every `allowed(User, Action)` that holds.
+The `Query` at the end is the question: list every `allowed(User, Action)`
+that holds.
 
 ---
 
 ## What eyemind concludes
 
+eyemind writes its conclusions as JSON-LD: one `ls:Answer` for each answer,
+whose `ls:term` is the answer written as a term:
+
 ```js
-// Answers: each instance of a query() that holds.
 allowed('alice', 'read')
 allowed('alice', 'write')
 allowed('bob', 'read')
@@ -198,12 +226,13 @@ the data, not about the proof.
 ## Try it
 
 ```sh
-eyemind examples/permissions.js
-eyemind --check-proof examples/proof/permissions.js examples/permissions.js
+eyemind examples/permissions.jsonld
+eyemind --check-proof examples/proof/permissions.js examples/permissions.jsonld
 ```
 
-Delete the line `fact(suspended('carol'))` and run again: Carol is now
-allowed to read and write, like Alice. Add `fact(suspended('bob'))` instead:
+Delete the `suspended` fact and run again: Carol is now allowed to read and
+write, like Alice. Keep it instead and add a second `suspended` fact whose
+`args` are `["bob"]`:
 Bob's answer disappears, and only Alice's two remain.
 
 ---

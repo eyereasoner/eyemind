@@ -1,0 +1,17 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Program",
+  "comment": "Forward and backward reasoning in one program. A forward rule concludes that 5 is indeed more interesting than 3, provided its body holds. That body is not a stored fact: more_interesting/2 is defined by a backward rule, which the forward rule calls like a subroutine, and which in turn tests the arithmetic comparison gt(5, 3). The program concludes indeed_more_interesting(5, 3).",
+  "statements": [
+    {
+      "@type": "BackwardRule",
+      "and": [{ "call": "gt", "args": [{ "@id": "var:X" }, { "@id": "var:Y" }] }],
+      "then": { "call": "more_interesting", "args": [{ "@id": "var:X" }, { "@id": "var:Y" }] }
+    },
+    {
+      "@type": "Rule",
+      "and": [{ "call": "more_interesting", "args": [5, 3] }],
+      "then": { "call": "indeed_more_interesting", "args": [5, 3] }
+    }
+  ]
+}

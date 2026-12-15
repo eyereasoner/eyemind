@@ -1,9 +1,9 @@
 // Checked answers: these follow from the input program and are every answer of its questions.
-classification('nixon', 'quaker')
-classification('ada', 'quaker')
-classification('nixon', 'republican')
-classification('nixon', 'nonpacifist')
-classification('ada', 'pacifist')
+result_rdf(iri('http://example.org/defaults#nixon'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/defaults#Nonpacifist'), 'default_graph')
+result_rdf(iri('http://example.org/defaults#ada'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/defaults#Pacifist'), 'default_graph')
+result_rdf(iri('http://example.org/defaults#ada'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/defaults#Quaker'), 'default_graph')
+result_rdf(iri('http://example.org/defaults#nixon'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/defaults#Quaker'), 'default_graph')
+result_rdf(iri('http://example.org/defaults#nixon'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/defaults#Republican'), 'default_graph')
 
 // Proof check (LS-SPEC 11.2-11.6):
 // Questions: every claim is an answer, and every required answer is claimed.

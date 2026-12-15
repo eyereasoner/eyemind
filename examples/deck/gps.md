@@ -2,7 +2,7 @@
 
 *Plan a trip from Gent to Oostende that stays within your time, budget and comfort limits.*
 
-[gps.js](https://github.com/eyereasoner/eyemind/blob/main/examples/gps.js) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/gps.js) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/gps.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/gps.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=gps)
+[gps.jsonld](https://github.com/eyereasoner/eyemind/blob/main/examples/gps.jsonld) · [output](https://github.com/eyereasoner/eyemind/blob/main/examples/output/gps.jsonld) · [proof](https://github.com/eyereasoner/eyemind/blob/main/examples/proof/gps.js) · [check](https://github.com/eyereasoner/eyemind/blob/main/examples/check/gps.js) · [try it in the playground](https://eyereasoner.github.io/eyemind/playground/#example=gps)
 
 ---
 
@@ -33,39 +33,59 @@ comfort of the route.
 
 ## What we tell eyemind: the map
 
-Four possible drives, each written like this:
+The program is a JSON-LD document, a list of `statements`. Four facts give
+the possible drives, each written like this:
 
-```js
-// description(Map, [From, Transition, To, Action, Duration, Cost, Belief, Comfort]);
-// the search does not use the Transition field
-fact(
-  description(
-    'map_be',
-    [
-      location(S, 'gent'),
-      'true',
-      location(S, 'brugge'),
-      'drive_gent_brugge',
-      float(1500),
-      0.006,
-      0.96,
-      0.99,
-    ],
-  ),
-)
+```json
+{
+  "@type": "Fact",
+  "comment": "test data: partial map of Belgium description(Map, [From, Transition, To, Action, Duration, Cost, Belief, Comfort]); the search does not use the Transition field",
+  "then": {
+    "call": "description",
+    "args": [
+      "map_be",
+      {
+        "list": [
+          { "call": "location", "args": [{ "@id": "var:S" }, "gent"] },
+          "true",
+          { "call": "location", "args": [{ "@id": "var:S" }, "brugge"] },
+          "drive_gent_brugge",
+          { "@value": "1500.0", "@type": "Float" },
+          { "@value": "0.006", "@type": "Float" },
+          { "@value": "0.96", "@type": "Float" },
+          { "@value": "0.99", "@type": "Float" }
+        ]
+      }
+    ]
+  }
+},
 ```
 
-`fact(...)` states something true. This one reads: on the map `'map_be'`,
-anyone `S` who is in Gent can, by the action `'drive_gent_brugge'`, be in
-Brugge, taking 1500 seconds, costing 0.006, with belief 0.96 and comfort
-0.99. `S` is a variable, a placeholder for whoever travels. A whole number
-like 1500 is an exact integer; `float(1500)` makes it the decimal 1500.0,
-so it can be added to the other decimals. The other drives are
-Gent→Kortrijk, Kortrijk→Brugge and Brugge→Oostende.
+A `Fact` states its `then` as true: a `call` names a relation and its
+`args` are its arguments, and a `list` is a list of terms. This one reads:
+on the map `"map_be"`, anyone `S` who is in Gent can, by the action
+`"drive_gent_brugge"`, be in Brugge, taking 1500 seconds, costing 0.006,
+with belief 0.96 and comfort 0.99. `{ "@id": "var:S" }` is a variable, a
+placeholder for whoever travels. The numbers are `Float` values, decimals
+that can be added and multiplied together; a plain JSON number such as `1`
+would be an exact integer instead. The other drives are Gent→Kortrijk,
+Kortrijk→Brugge and Brugge→Oostende.
 
-The starting point is `fact(current_state([location('i1', 'gent')]))`: the
-**state** is a list of facts that drives can change, here just that
-traveller `'i1'` is in Gent.
+The starting point is a fact too:
+
+```json
+{
+  "@type": "Fact",
+  "comment": "current state",
+  "then": {
+    "call": "current_state",
+    "args": [{ "list": [{ "call": "location", "args": ["i1", "gent"] }] }]
+  }
+},
+```
+
+The **state** is a list of facts that drives can change, here just that
+traveller `"i1"` is in Gent.
 
 ---
 
@@ -73,45 +93,98 @@ traveller `'i1'` is in Gent.
 
 The question names the goal and five limits:
 
-```js
-query(
-  findpath(
-    'map_be',
-    [
-      location(_SUBJECT, 'oostende'),
-      _PATH,
-      _DURATION,
-      _COST,
-      _BELIEF,
-      _COMFORT,
-      [float(5000), float(5), 0.2, 0.4, 1],
-    ],
-  ),
-)
+```json
+{
+  "@type": "Query",
+  "comment": "query: be in Oostende, within 5000 s, cost 5, belief at least 0.2, comfort at least 0.4, and one stage",
+  "and": [
+    {
+      "call": "findpath",
+      "args": [
+        "map_be",
+        {
+          "list": [
+            { "call": "location", "args": [{ "@id": "var:V1_SUBJECT" }, "oostende"] },
+            { "@id": "var:V2_PATH" },
+            { "@id": "var:V3_DURATION" },
+            { "@id": "var:V4_COST" },
+            { "@id": "var:V5_BELIEF" },
+            { "@id": "var:V6_COMFORT" },
+            {
+              "list": [
+                { "@value": "5000.0", "@type": "Float" },
+                { "@value": "5.0", "@type": "Float" },
+                { "@value": "0.2", "@type": "Float" },
+                { "@value": "0.4", "@type": "Float" },
+                1
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+…
 ```
 
-Names starting with `_` are placeholders to be filled in. The limits are:
-duration at most 5000 seconds, cost at most 5.0, belief at least 0.2,
-comfort at least 0.4, and at most 1 **stage** (a run of drives on the same
-map). Along a route, durations and costs add up; beliefs and comforts
-multiply.
+The variables, such as `var:V2_PATH`, are placeholders to be filled in, and
+the query's `then` reports the same `findpath` term with them filled. The
+limits are: duration at most 5000 seconds, cost at most 5.0, belief at
+least 0.2, comfort at least 0.4, and at most 1 **stage** (a run of drives
+on the same map). Along a route, durations and costs add up; beliefs and
+comforts multiply.
 
 ---
 
 ## How the search works
 
-The search is written as backward rules, `implied_by(head, body)`: *"the
-head holds if every part of the body holds"*. In outline:
+The search is written as `BackwardRule` statements: *"the `then` holds if
+every goal of the `and` holds"*, worked out only when a question needs it.
+In outline:
 
 - `findpaths` asks whether the goal already holds in the state (`holds`).
-- If it does (`'yes'`), the route is finished: a fact hands back the totals.
-- If not (`'no'`), a rule picks a drive whose start is in the state,
+- If it does (`"yes"`), the route is finished: a fact hands back the totals.
+- If not (`"no"`), a rule picks a drive whose start is in the state,
   replaces the old location with the new one (`becomes`), adds the action
   to the route (`append`), updates the running totals with `is` (compute)
   and checks each limit with `le` (at most) and `ge` (at least). A route that
   breaks a limit is dropped right there.
-- The next stage of the search is wrapped in `once(...)`, which commits to
-  the first way of finishing from that point.
+- The next stage of the search is wrapped in a `once` call, which commits
+  to the first way of finishing from that point.
+
+The rule that takes one more drive, statement 4, ends with this goal:
+
+```json
+{
+  "call": "once",
+  "args": [
+    {
+      "call": "findpaths",
+      "args": [
+        { "@id": "var:State_t" },
+        { "@id": "var:Maps_t" },
+        { "@id": "var:Goal" },
+        { "@id": "var:Path_t" },
+        { "@id": "var:Duration_t" },
+        { "@id": "var:Cost_t" },
+        { "@id": "var:Belief_t" },
+        { "@id": "var:Comfort_t" },
+        { "@id": "var:Path" },
+        { "@id": "var:Duration" },
+        { "@id": "var:Cost" },
+        { "@id": "var:Belief" },
+        { "@id": "var:Comfort" },
+        { "@id": "var:Limits" }
+      ]
+    }
+  ]
+}
+```
+
+Its `then` is a `continue` term whose first argument is `"no"`; a fact
+whose `continue` starts with `"yes"` ends the route. Term text, in answers
+and proofs, writes these as `struct('continue', ...)`, since `continue` is
+a reserved word.
 
 The current state travels through the search as a list of fluents. Each drive
 passes an updated list to the next call, so the checker can replay the
@@ -129,13 +202,15 @@ inside is proved.
 
 ## What eyemind concludes
 
+eyemind writes its conclusions as JSON-LD: one `ls:Answer` for each answer,
+whose `ls:term` is the answer written as a term:
+
 ```js
-// Answers: each instance of a query() that holds.
 findpath('map_be', [location('i1', 'oostende'), ['drive_gent_brugge', 'drive_brugge_oostende'], 2400.0, 0.01, 0.9408, 0.99, [5000.0, 5.0, 0.2, 0.4, 1]])
 findpath('map_be', [location('i1', 'oostende'), ['drive_gent_kortrijk', 'drive_kortrijk_brugge', 'drive_brugge_oostende'], 4100.0, 0.018000000000000002, 0.903168, 0.9801, [5000.0, 5.0, 0.2, 0.4, 1]])
 ```
 
-The first line is a comment saying what follows. Two routes qualify:
+Two routes qualify:
 
 | Route | Duration | Cost | Belief | Comfort |
 |---|---:|---:|---:|---:|
@@ -267,14 +342,15 @@ map.
 ## Try it
 
 ```sh
-eyemind examples/gps.js
-eyemind --proof examples/gps.js
+eyemind examples/gps.jsonld
+eyemind --proof examples/gps.jsonld
 ```
 
-Lower the duration limit from `float(5000)` to `float(3000)`: the Kortrijk
-detour (4100 s) no longer fits, and only the Brugge route remains. Raise the
-belief limit from `0.2` to `0.92` instead: the detour's belief, 0.903168, is
-now too low, and again only the Brugge route remains.
+Lower the duration limit from `"5000.0"` to `"3000.0"`, in both the
+query's `and` and its `then`: the Kortrijk detour (4100 s) no longer fits,
+and only the Brugge route remains. Raise the belief limit from `"0.2"` to
+`"0.92"` instead: the detour's belief, 0.903168, is now too low, and
+again only the Brugge route remains.
 
 ---
 

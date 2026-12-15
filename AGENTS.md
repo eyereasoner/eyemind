@@ -128,7 +128,8 @@ goals, and keep error messages specific and user-facing text direct.
   styled by `assets/nav.css` and closed and kept on screen by `assets/nav.js`.
 - `examples/`: runnable examples, listed in `examples/manifest.json` with
   their description and halt code. An entry can list its
-  source files in order. RDF examples pair Turtle or TriG data in
+  source files in order; one that lists none is the Logic Script program
+  `NAME.jsonld`, a JSON-LD document of type `Program`. RDF examples pair Turtle or TriG data in
   `examples/data/` with companion N3 rules directly in `examples/`.
   An RDF profile example is one `.ttl` file directly in `examples/`, named
   after its profile (`people-owl2rl.ttl`, `thesaurus-skos.ttl`,
@@ -140,9 +141,9 @@ goals, and keep error messages specific and user-facing text direct.
   `examples/output/`,
   `examples/proof/` and `examples/check/` hold each one's saved conclusions,
   proof and check report; `examples/deck/` a card deck per example. Outputs
-  use the input format’s default (`.js`, `.n3`, `.le`, `.ttl`, `.jsonld` for JSON-LD Rules, or `.srj` for a SPARQL query; `.txt` for the text
+  use the input format’s default (`.jsonld` for a Logic Script program, `.n3`, `.le`, `.ttl`, or `.srj` for a SPARQL query; `.txt` for the text
   report); proofs and check reports are `.js` for every example. Every file of an example is named after the example, and the
-  name of an N3, SRL, JRL or SPARQL query example ends in `-n3`, `-srl`, `-jrl` or `-rq`: `socrates.js`,
+  name of an N3, SRL or SPARQL query example ends in `-n3`, `-srl` or `-rq`: `socrates.jsonld`,
   `socrates-n3.n3` and `socrates-srl.srl` with
   `data/annotation-n3.ttl`, `output/socrates-srl.ttl`,
   `proof/socrates-n3.js`, `check/socrates-n3.js` and
@@ -157,9 +158,13 @@ goals, and keep error messages specific and user-facing text direct.
   `output/name-rq.srj`. CONSTRUCT and DESCRIBE save Turtle in
   `output/name-rq.ttl`, with `output` set to `ttl` in the manifest. A profile
   flag such as `owl2rl` runs the query on that profile's entailments.
-  JSON-LD Rules examples keep their RDF facts in `examples/data/NAME-jrl.jsonld`, or state purely
-  logical facts in the program; most port an example of another input language, and together they
-  cover the kinds of rule pattern of `JRL-SPEC.md`.
+  A Logic Script program states logical facts itself, or matches JSON-LD graph patterns against
+  RDF data in `examples/data/NAME.jsonld`; the pattern examples, most of them ports of an example
+  of another input language, together cover the kinds of rule pattern of `JRL-SPEC.md`. A deck
+  quotes its program in ```json blocks, verbatim (`test/decks.test.js` checks it), and shows
+  answers as terms. Programs are laid out one statement per line when short, or over several
+  lines; programs over 1 MB keep one statement a line. `test/programs/` holds small programs
+  the tests use, such as the Socrates program with its saved proof and check report.
   RDF Message examples keep their logs in `examples/data/`; a replayed log is one graph in every
   rule language, each payload an `eymsg:triple` triple term per triple of its message, and each named
   graph of a message an `eymsg:namedGraph` node of its payload. Replay has proofs and check reports;
@@ -273,10 +278,10 @@ Run `npm test` when verification calls for it. The user authorizes test
 runs without a separate confirmation. Apply the memory cap below.
 
 ```sh
-node bin/eyemind.js examples/socrates.js
-node bin/eyemind.js --proof examples/socrates.js > /tmp/proof.js
-node bin/eyemind.js --check-proof /tmp/proof.js examples/socrates.js
-node bin/eyemind.js --unused examples/graphs.js
+node bin/eyemind.js examples/age.jsonld
+node bin/eyemind.js --proof examples/age.jsonld > /tmp/proof.js
+node bin/eyemind.js --check-proof /tmp/proof.js examples/age.jsonld
+node bin/eyemind.js --unused examples/policy-risk.jsonld
 node bin/eyemind.js --explain examples/british-citizenship-en.le
 npm test                                              # unit, examples, conformance, MobiBench, command line, playground
 npm test -- unit conformance                          # these sections, plus the upstream suites and W3C EARL

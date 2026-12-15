@@ -1,5 +1,5 @@
 // Checked answers: these follow from the input program and are every answer of its questions.
-shortest('a', 'd', 6)
+result_rdf(iri('http://example.org/network#trip'), iri('http://example.org/network#shortest'), 6, 'default_graph')
 
 // Proof check (LS-SPEC 11.2-11.6):
 // Questions: every claim is an answer, and every required answer is claimed.

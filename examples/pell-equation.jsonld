@@ -1,0 +1,113 @@
+{
+  "@context": "https://eyereasoner.github.io/eyemind/logic-script.jsonld",
+  "@type": "Program",
+  "comment": [
+    "Pell's equation x*x - 2*y*y = 1 asks for whole numbers x and y; (3, 2) is a solution, since 9 - 8 = 1. Starting from (1, 0), each step turns a solution (x, y) into the next one, (3x + 4y, 2x + 3y). The program reports the solutions at steps 0, 1, 5, 8 and 50 and substitutes each back into the equation to confirm it. At step 50 the numbers have 38 digits, far beyond the integers a floating-point number holds exactly.",
+    "It shows a recursive backward rule and exact integer arithmetic of any size. The results cover these five steps; they do not prove that the steps reach every solution."
+  ],
+  "statements": [
+    { "@type": "Fact", "then": { "call": "requested_step", "args": [0] } },
+    { "@type": "Fact", "then": { "call": "requested_step", "args": [1] } },
+    { "@type": "Fact", "then": { "call": "requested_step", "args": [5] } },
+    { "@type": "Fact", "then": { "call": "requested_step", "args": [8] } },
+    { "@type": "Fact", "then": { "call": "requested_step", "args": [50] } },
+    {
+      "@type": "Fact",
+      "comment": "pell(N, X, Y): the solution reached after N steps.",
+      "then": { "call": "pell", "args": [0, 1, 0] }
+    },
+    {
+      "@type": "BackwardRule",
+      "and": [
+        { "call": "gt", "args": [{ "@id": "var:N" }, 0] },
+        {
+          "call": "is",
+          "args": [{ "@id": "var:Before" }, { "call": "sub", "args": [{ "@id": "var:N" }, 1] }]
+        },
+        {
+          "call": "pell",
+          "args": [{ "@id": "var:Before" }, { "@id": "var:X0" }, { "@id": "var:Y0" }]
+        },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:X" },
+            {
+              "call": "add",
+              "args": [
+                { "call": "mul", "args": [3, { "@id": "var:X0" }] },
+                { "call": "mul", "args": [4, { "@id": "var:Y0" }] }
+              ]
+            }
+          ]
+        },
+        {
+          "call": "is",
+          "args": [
+            { "@id": "var:Y" },
+            {
+              "call": "add",
+              "args": [
+                { "call": "mul", "args": [2, { "@id": "var:X0" }] },
+                { "call": "mul", "args": [3, { "@id": "var:Y0" }] }
+              ]
+            }
+          ]
+        }
+      ],
+      "then": {
+        "call": "pell",
+        "args": [{ "@id": "var:N" }, { "@id": "var:X" }, { "@id": "var:Y" }]
+      }
+    },
+    {
+      "@type": "Rule",
+      "and": [
+        { "call": "requested_step", "args": [{ "@id": "var:N" }] },
+        { "call": "pell", "args": [{ "@id": "var:N" }, { "@id": "var:X" }, { "@id": "var:Y" }] }
+      ],
+      "then": {
+        "call": "solution",
+        "args": [{ "@id": "var:N" }, { "@id": "var:X" }, { "@id": "var:Y" }]
+      }
+    },
+    {
+      "@type": "Rule",
+      "and": [
+        { "call": "solution", "args": [{ "@id": "var:N" }, { "@id": "var:X" }, { "@id": "var:Y" }] },
+        {
+          "call": "is",
+          "args": [
+            1,
+            {
+              "call": "sub",
+              "args": [
+                { "call": "mul", "args": [{ "@id": "var:X" }, { "@id": "var:X" }] },
+                {
+                  "call": "mul",
+                  "args": [2, { "call": "mul", "args": [{ "@id": "var:Y" }, { "@id": "var:Y" }] }]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "then": { "call": "equation_holds", "args": [{ "@id": "var:N" }] }
+    },
+    {
+      "@type": "Query",
+      "and": [
+        { "call": "solution", "args": [{ "@id": "var:N" }, { "@id": "var:X" }, { "@id": "var:Y" }] }
+      ],
+      "then": {
+        "call": "solution",
+        "args": [{ "@id": "var:N" }, { "@id": "var:X" }, { "@id": "var:Y" }]
+      }
+    },
+    {
+      "@type": "Query",
+      "and": [{ "call": "equation_holds", "args": [{ "@id": "var:N" }] }],
+      "then": { "call": "equation_holds", "args": [{ "@id": "var:N" }] }
+    }
+  ]
+}
