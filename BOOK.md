@@ -10,26 +10,25 @@ Author:     Jos De Roo (KNoWS, IDLab, Ghent University – imec)
 
 <p aria-hidden="true"><em>Quill, Mind and Checker stand side by side. Quill says: I write the rules. Mind says: I find the answers. Checker says: and I check every one.</em></p>
 
-Some programs give you an answer. eyemind gives you an answer and a reason,
-and the reason comes as a document that someone else can check without
-having to trust you, eyemind, or the machine it ran on.
+eyemind can give you an answer with a proof. The proof is a document
+someone else can check against the same rules and input, independently
+of the machine that found the answer.
 
-Three characters keep it company through this book. **Quill** writes the
-rules: a policy, a puzzle, a law, a family tree. **Mind** reasons: it reads
-Quill's rules and finds every answer they justify. **Checker** checks: it
-takes Mind's proof and confirms each step against Quill's rules, and never
-takes Mind's word for anything. Most of what follows comes down to keeping
-those three jobs apart.
+Three characters follow a question from rules to answers. **Quill**
+writes the facts, rules and questions for a policy, puzzle, law or family
+tree. **Mind** searches the rules for answers. **Checker** uses the proof
+to confirm both the answers and the steps that support them.
 
 The rules can be written in several languages. Logic Script (LS) looks
 like JavaScript. Logical English reads like a careful memo, in ten European
-languages. There is also a pure Prolog, and the languages of the Web of
-data: Notation3, SPARQL, SHACL and JSON-LD Rules. All of them compile to
-the same Logic Script, so they all get the same kind of proof.
+languages. eyemind also reads a pure subset of Prolog, Notation3,
+SPARQL queries and rules, SHACL and JSON-LD Rules. They share Logic
+Script as a language for reasoning and a proof format. Chapter 3
+describes the limits of what a proof can establish.
 
-Each chapter is short and ends with a historical background. The ideas
-here are older than the software: Euler's bridges, Alcuin's goat, Markov's
-vowels and Kowalski's statutes all turn up. The title is a nod to Sterling
+Each chapter ends by tracing the ideas behind its examples. Euler's
+bridges, Alcuin's goat, Markov's vowels and Kowalski's work on statutes
+all turn up. The title is a nod to Sterling
 and Shapiro's *The Art of Prolog*, which taught a generation to read a rule
 first as a statement and only then as a computation.
 
@@ -90,9 +89,9 @@ itself is tested and released.
 
 ## 1. A program is a little theory
 
-A program in eyemind is a little theory about the world. It says what is
-true and how one truth leads to another, then asks a question. Here is the
-oldest example in logic, in Logic Script:
+A program in eyemind is a little theory about the world. It says what
+holds, gives a rule for what follows and asks a question. Here is the
+familiar syllogism about Socrates in Logic Script.
 
 ```js
 fact(type('socrates', 'human'))
@@ -119,7 +118,7 @@ term. Reasoning never calls your code.
 | `restricted(Premise, Conclusion)` | A forward rule that makes a new value only where no known one does the job. |
 | `contradiction(...)` | Stop when this holds: an integrity constraint. |
 | `facts_from(path)` | Read a document's expressions as facts, without running it. |
-| `tabled(Name, Arity)` | Remember a relation's answers, so recursion through it ends. |
+| `tabled(Name, Arity)` | Keep a table of a relation's calls and their answers for reuse during search. |
 
 ### Forward and backward
 
@@ -128,8 +127,9 @@ term. Reasoning never calls your code.
 <p aria-hidden="true"><em>Quill asks which way a rule runs. Between them, an implies card has an arrow forward, round after round, and an implied_by card an arrow back, when a goal asks. Mind says: the statement says which.</em></p>
 
 Each rule says which way it runs. A **forward** rule fires from the facts,
-round after round, until a round adds nothing new. That suits closures and
-classifications, and it ends even on a cyclic graph. A **backward** rule
+round after round, until a round adds nothing new. For example, a rule
+that follows routes through a finite graph can handle cycles because
+each new reachable pair is added once. A **backward** rule
 waits for a question and works from it, depth first, in the order the rules
 are written. That suits computations driven by their inputs, such as
 arithmetic or taking a list apart. The two mix freely. A forward premise
@@ -143,9 +143,10 @@ parent this firing promised".
 
 `restricted` is the careful version: `restricted(human(X), [father(X, F),
 man(F)])` invents a father only for a human who has no known father who is
-a man. The rules that could make such a value unneeded run first, and a
-run whose invented value later turns out unneeded stops with an error, so
-its proof can show that every new value was needed.
+a man. eyemind checks again at the end of reasoning and raises an error
+if later facts made the witness unnecessary. A run that depends on a
+guarded restricted firing can return conclusions in plain mode, and
+proof mode reports that it cannot certify them.
 
 ### Numbers that keep their word
 
@@ -220,35 +221,33 @@ gives a proof its meaning.
 
 ### Historical background
 
-In 1930 Jacques Herbrand showed how a question about first-order logic
-could be reduced to ground instances: terms built only from the names a
-theory mentions. For decades that was a beautiful idea and a hopeless
-procedure, because there are so many instances. In 1965 John Alan Robinson
-removed the blow-up with the *resolution principle*: instead of trying
-every instance, unify two formulas and instantiate them only as far as
-they need to agree. Unification is still at the heart of eyemind, occurs
-check included.
+Jacques Herbrand's 1930 thesis laid the groundwork for proving a set
+of first-order clauses unsatisfiable using finitely many ground
+instances. Each instance uses terms built without variables, including
+terms made by nesting function symbols. In 1965 J. Alan Robinson's
+resolution principle used unification to work with clauses containing
+variables, instantiating them only as far as a resolution step required.
+eyemind uses unification, including the occurs check, when it matches
+terms.
+[History of automated reasoning](https://plato.stanford.edu/entries/reasoning-automated/) ·
+[Robinson, *A Machine-Oriented Logic Based on the Resolution Principle*](https://web.stanford.edu/class/linguist289/robinson65.pdf)
 
-The next step came from an unlikely place. In Marseille, Alain Colmerauer
-and Philippe Roussel wanted a computer to understand French, and in the
-summer of 1972 Robert Kowalski worked with them on how logic could do it.
-His *procedural interpretation* of Horn clauses, described in a 1973 memo
-and published in 1974, explained why a set of sentences could be run as a
-program: "B if A" can be read as a fact about the world, or as a procedure
-that looks for B by looking for A. Prolog was born the same year. In 1976
-Maarten van Emden and Kowalski gave such programs their mathematical
-meaning: the least set of facts closed under the rules, reached by adding
-consequences until nothing new appears. That is exactly what eyemind's
-forward rules compute, round after round.
+In Marseille, Alain Colmerauer and Philippe Roussel were building a
+system that could answer questions in French. Their collaboration with
+Robert Kowalski helped shape early Prolog, which ran in 1972. Kowalski's
+1974 paper explains how a clause can serve as a procedure. To establish
+its conclusion, establish its premises. In 1976 Maarten van Emden and
+Kowalski gave definite programs a semantics in which repeatedly applying
+the consequence operator yields the least model. That is the idea behind
+the forward rounds for positive, function-free rules.
+[Colmerauer and Roussel, *The Birth of Prolog*](https://prolog.academy/DOCS/the%20birth%20of%20prolog%20-%20Colmerauer%20-%20nov%201992.pdf) ·
+[Kowalski, *Predicate Logic as Programming Language*](https://www.doc.ic.ac.uk/~rak/papers/IFIP74.pdf) ·
+[Van Emden and Kowalski, *The Semantics of Predicate Logic as a Programming Language*](https://www.doc.ic.ac.uk/~rak/papers/kowalski-van_emden.pdf)
 
-In 1979 Kowalski summed it up in a title, *Algorithm = Logic + Control*.
-The logic says which answers are right, and the control says how they are
-found. Logic Script makes the split visible: the statement you choose,
-`implies` or `implied_by`, is the control, and everything else is the
-logic.
-[Herbrand's theorem, Wikipedia](https://en.wikipedia.org/wiki/Herbrand%27s_theorem) ·
-[Resolution, Wikipedia](https://en.wikipedia.org/wiki/Resolution_(logic)) ·
-[Logic programming, Wikipedia](https://en.wikipedia.org/wiki/Logic_programming) ·
+In 1979 Kowalski put the distinction in the title *Algorithm = Logic +
+Control*. The same rule can guide different searches. In Logic Script
+the author makes one of those choices explicit by stating a rule with
+`implies` or `implied_by`.
 [Kowalski, *Algorithm = Logic + Control*](https://www.doc.ic.ac.uk/~rak/papers/algorithm%20%3D%20logic%20%2B%20control.pdf)
 
 ## 2. What is not there
@@ -312,33 +311,31 @@ falls into place. The partner's rent is still needed for the comparison.
 
 ### Historical background
 
-Absence became a question of logic when logic programming met databases in
-the 1970s. A database lists the flights that exist, and nobody lists the
-ones that do not. In 1978 Raymond Reiter gave that habit a name, the
-*closed-world assumption*: what is not known to be true is taken to be
-false. In the same year Keith Clark showed what Prolog's "not" really
-means. *Negation as failure* is sound with respect to the *completion* of a
-program, the reading in which the rules for a relation are all the ways it
-can be true.
+A timetable can list the flights that exist and leave the rest implicit.
+In 1978 Raymond Reiter formalized this reading as the *closed-world
+assumption*. In the same volume Keith Clark related *negation as failure*
+to a program's *completion*. Completion treats the clauses for a
+predicate as an exhaustive account of when it holds. When a search for a
+ground goal finitely fails, its negation can be justified by that reading.
+[Reiter's closed-world assumption in *Fifty Years of Prolog and Beyond*](https://www.cambridge.org/core/journals/theory-and-practice-of-logic-programming/article/fifty-years-of-prolog-and-beyond/3A5329B6E3639879301A6D44346FD1DD) ·
+[Clark, *Negation as Failure*](https://www.krichardson.me/files/naf.pdf)
 
-That left the hard case: rules that negate along a cycle, such as "a
-person is a pacifist unless they are a hawk", next to a rule saying the
-opposite. Two answers were proposed in 1988. Michael Gelfond and Vladimir
-Lifschitz defined *stable models*, the sets of facts that justify
-themselves exactly, an idea that became the basis of answer set
-programming. Allen Van Gelder, Kenneth Ross and John Schlipf defined the
-*well-founded semantics*, which leaves an unresolved cycle undefined
-rather than guessing.
+Cycles through negation made the next question harder. In 1988 Michael
+Gelfond and Vladimir Lifschitz introduced *stable models*. A program may
+have several, each representing a different consistent choice, or none.
+Allen Van Gelder, Kenneth Ross and John Schlipf's *well-founded semantics*,
+published in full in 1991, assigns a single partial model in which some
+statements can remain undefined.
+[Gelfond and Lifschitz, *The Stable Model Semantics for Logic Programming*](https://www.cs.utexas.edu/~ai-lab/?gel88=) ·
+[Van Gelder, Ross and Schlipf, *The Well-Founded Semantics for General Logic Programs*](https://www.cs.columbia.edu/~kar/pubsk/wfjacm.pdf)
 
-eyemind takes the most cautious road. A negation waits until what it
-inspects is finished, and a program that negates along a cycle is accepted
-only when chain stratification shows that it has exactly one stable model.
-Where the world is known to be open, as in a register with gaps, the
-program says so explicitly.
-[Closed-world assumption, Wikipedia](https://en.wikipedia.org/wiki/Closed-world_assumption) ·
-[Negation as failure, Wikipedia](https://en.wikipedia.org/wiki/Negation_as_failure) ·
-[Stable model semantics, Wikipedia](https://en.wikipedia.org/wiki/Stable_model_semantics) ·
-[Well-founded semantics, Wikipedia](https://en.wikipedia.org/wiki/Well-founded_semantics)
+eyemind requires a stratification that lets it settle a negated goal
+before relying on its absence. Chain stratification lets it accept
+some programs with cyclic predicate dependencies when the permitted
+chains of rule applications still give a unique stable model. In the
+register example the rules explicitly distinguish a missing entry from
+a confirmed absence.
+[Chain stratification](https://eyereasoner.github.io/eyemind/LS-SPEC#64-chain-stratification)
 
 ## 3. Proofs you can check
 
@@ -346,9 +343,9 @@ program says so explicitly.
 
 <p aria-hidden="true"><em>Mind hands Checker a proof card. Checker compares it with the program card, not with anything Mind says, and says: I check it against the program, not against you.</em></p>
 
-Ask for a proof and Mind writes down how it found its answers. Checker then
-reads that proof against the program, and never against anything Mind
-says.
+Ask for a proof and Mind writes down its answers and the evidence it used.
+The proof cites clauses by number, so Checker needs the original program
+to verify it.
 
 ```sh
 eyemind --proof examples/socrates.js > proof.js                 # the proof
@@ -438,13 +435,14 @@ The format refuses to certify what it cannot establish:
 - a first answer or a collection whose order rests on derived facts with
   more than one answer, since a listing does not record the order in which
   facts were derived;
-- a `restricted` firing whose guard was true before it fired and false
-  after;
+- a `restricted` firing with a guard, since its witness depends on which
+  facts were known when it fired;
 - `compare/3` on terms that are not ground;
 - a call table beyond its bound.
 
-A plain run still answers such programs. Only the proof is refused. The
-check report is also available as JSON with `--json`.
+When reasoning succeeds, plain mode can print the conclusions even if
+proof mode cannot certify them. The check report is also available as
+JSON with `--json`.
 [JSON check reports](#json-check-reports) ·
 [Resource limits](#resource-limits)
 
@@ -480,27 +478,26 @@ A clause that only a negation consults, as `not(s('a'))` consults
 
 ### Historical background
 
-The dream of checking reasoning by machine is older than the machines. In
-1967 Nicolaas Govert de Bruijn started Automath, a language in which
-mathematics itself could be written down and checked by a computer. In the
-early 1970s Robin Milner and his colleagues at Stanford and Edinburgh built
-LCF around a simple trick: theorems are values of an abstract type, so the
-only way to make one is through the operations that implement the rules of
-inference. However clever the search for a proof, it cannot forge a
-theorem.
+Nicolaas Govert de Bruijn began Automath in 1967 so mathematical texts
+could be written in a language a computer could check. In Edinburgh LCF,
+which grew out of Robin Milner's Stanford LCF, only trusted inference
+operations could construct values of the abstract theorem type. A proof
+search could use those operations in any order it liked, and each theorem
+it produced still had to come through them.
+[De Bruijn, *The AUTOMATH Mathematics Checking Project*](https://pure.tue.nl/ws/portalfiles/portal/4304253/696505.pdf) ·
+[Harrison, *Milner's Work in Theorem Proving and Verification*](https://www.cl.cam.ac.uk/obituaries/milner/2-jrh_slides.pdf)
 
-In 1996 George Necula and Peter Lee carried the idea to software that
-crosses a network. With *proof-carrying code*, a program arrives with a
-formal proof of its safety, and the host checks the proof, which is quick,
-instead of trusting the author, which is not.
+In 1996 George Necula and Peter Lee demonstrated *proof-carrying code*
+with kernel extensions. Each extension arrived with a proof that it
+satisfied the host's safety policy. The host could check the proof before
+letting the extension run.
+[Necula and Lee, *Safe Kernel Extensions Without Run-Time Checking*](https://www.usenix.org/conference/osdi-96/safe-kernel-extensions-without-run-time-checking)
 
-eyemind splits the work the same way. Searching for answers is hard and is
-Mind's job. Checking a proof is easy and is Checker's job, and a checker
-that never searches, never runs the program's code and never fills a gap
-is a checker small enough to trust.
-[Automath, Wikipedia](https://en.wikipedia.org/wiki/Automath) ·
-[Logic for Computable Functions, Wikipedia](https://en.wikipedia.org/wiki/Logic_for_Computable_Functions) ·
-[Proof-carrying code, Wikipedia](https://en.wikipedia.org/wiki/Proof-carrying_code)
+An eyemind proof carries evidence about an answer. Checker expands the
+recorded calls one level at a time and replays the recorded firings
+against the source program. That evidence lets it check the claims
+without calling the reasoner to reconstruct the search.
+[Proof checking in the specification](https://eyereasoner.github.io/eyemind/LS-SPEC#11-proof-checking)
 
 # Part II — Rules in human words
 
@@ -683,26 +680,25 @@ English conformance suite runs in the browser as well.
 
 ### Historical background
 
-People have tried to tame natural language for a long time. In 1930 C. K.
-Ogden published *Basic English*, a vocabulary small enough to learn
-quickly, the ancestor of many controlled languages since. In 1995 the University of Zurich started Attempto
-Controlled English, whose sentences read as English and translate
-unambiguously into logic.
+C. K. Ogden's *Basic English*, published in 1930, used a small vocabulary
+to make English easier to learn. Attempto Controlled English, begun at
+the University of Zurich in the 1990s, imposed restrictions for a
+different purpose. Its grammar lets software translate a sentence into
+a formal representation with a defined reading.
+[Kuhn, *A Survey and Classification of Controlled Natural Languages*](https://aclanthology.org/J14-1005.pdf)
 
-Robert Kowalski came to the same place from the other side. His procedural
-interpretation of Horn clauses underlies Prolog, and decades later he
-turned it toward readers rather than machines. Logical English is a
-restricted syntax for logic programs that reads as ordinary English, so
-that a lawyer can review the rules as text while a machine runs them. Its
-words are the author's own. Only the grammar around them is fixed.
+In a 2020 position paper Robert Kowalski described Logical English as a
+way to write logic programs in sentences that people without programming
+training could read. The language of law was one inspiration. Templates
+give a rule its grammatical structure while leaving room for the
+author's own vocabulary.
+[Kowalski, *Logical English*](https://www.doc.ic.ac.uk/~rak/papers/LPOP.pdf)
 
-eyemind reads the core that Logical English 1 and 2 share, in ten European
-languages, and scores itself on every test run against the Logical
-English 2 examples that state their expected answers.
-[Controlled natural language, Wikipedia](https://en.wikipedia.org/wiki/Controlled_natural_language) ·
-[Attempto Controlled English, Wikipedia](https://en.wikipedia.org/wiki/Attempto_Controlled_English) ·
-[Robert Kowalski, Wikipedia](https://en.wikipedia.org/wiki/Robert_Kowalski) ·
-[LE2 language reference](https://le2.logicalcontracts.com/docs/user/reference/language#63-a-variable-in-a-fact-each-not-one)
+eyemind reads the core that Logical English 1 and 2 share and supports
+templates in ten European languages. The full test run includes the
+Logical English 2 examples with stated expected answers.
+[LE2 language reference](https://le2.logicalcontracts.com/docs/user/reference/language) ·
+[Logical English specification](https://eyereasoner.github.io/eyemind/LE-SPEC)
 
 ## 5. The law as a program
 
@@ -772,29 +768,27 @@ rules what tests are to code. When the law's outcome changes, they say so.
 
 ### Historical background
 
-Lawyers began to look at computers early. By 1949 American legal scholars
-had founded *jurimetrics*. In 1958 the French jurist Lucien Mehl presented
-his work on law and machines at a conference at the National Physical
-Laboratory in Teddington, and a journal called *Modern Uses of Logic in
-Law* started the year after. In the 1970s L. Thorne McCarty's TAXMAN
-modelled the reasoning of corporate tax law, and described it in the
-Harvard Law Review in 1977.
+In 1949 Lee Loevinger proposed *jurimetrics*, calling for empirical
+methods in the study of law. By 1977 L. Thorne McCarty could report on
+TAXMAN, an experiment in representing legal reasoning about corporate tax
+in a computer program.
+[Loevinger, *Jurimetrics: The Next Step Forward*](https://scholarship.law.umn.edu/mlr/1796/) ·
+[McCarty, *Reflections on TAXMAN*](https://www.jstor.org/stable/1340132)
 
 In 1986 Marek Sergot, Fariba Sadri, Robert Kowalski, Frank Kriwaczek,
-Peter Hammond and Therese Cory published *The British Nationality Act as a
-Logic Program* in the Communications of the ACM. It showed that a real
-statute, with its definitions, cross-references and "unless the contrary
-is shown", could be run as written and asked questions. The work has been
-called hugely influential, and in 2021 it received the CodeX Prize. The
-citizenship example follows it for section 1.
+Peter Hammond and Therese Cory published *The British Nationality Act as
+a Logic Program*. They translated provisions of the 1981 Act into
+clauses that could answer questions about cases. The paper received the
+inaugural CodeX Prize in 2021. The citizenship example follows its
+treatment of section 1.
+[Sergot et al., *The British Nationality Act as a Logic Program*](https://logic.stanford.edu/logicprogramming/readings/british_nationality.pdf) ·
+[Imperial College London on the CodeX Prize](https://www.imperial.ac.uk/news/219293/doc-researchers-awarded-2021-inaugural-codex/)
 
-The consumer rules come from Directive 2011/83/EU, which replaced two older
-directives with one set of rules, applied from 13 June 2014. Its 14-day
-right of withdrawal, the exceptions of Article 16 and the refund rules of
-Article 13 are the provisions the example writes as rules.
-[Computational law, Wikipedia](https://en.wikipedia.org/wiki/Computational_law) ·
-[The British Nationality Act as a Logic Program](https://doi.org/10.1145/5689.5920) ·
-[Directive 2011/83/EU](https://www.legislation.gov.uk/eudr/2011/83/contents)
+The consumer example draws from Directive 2011/83/EU. It uses the
+14-day withdrawal period, the exceptions in Article 16 and the
+reimbursement rules in Article 13. The directive required Member States
+to apply their implementing measures from 13 June 2014.
+[Directive 2011/83/EU](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?from=EN&qid=1396270472570&uri=CELEX%3A32011L0083)
 
 ## 6. Prolog, with sets
 
@@ -825,10 +819,9 @@ check_result(2, true).
 ```
 
 This Prolog's relations are **sets**. Two derivations of the same answer
-give one answer, and reordering the clauses changes how answers are found,
-never which answers are true. Cut, if-then-else and `assert` stay out,
-because their answers depend on the order of the search. What remains is
-plenty: lists and records, exact arithmetic, negation with `\+`,
+give one answer. Clause order can affect how answers are found and
+whether a search finishes. The subset includes lists and records,
+exact arithmetic, negation with `\+`,
 `aggregate_all/3`, `findall/3`, grammar rules with `-->`, and a library
 with `append/3`, `member/2`, `between/3` and friends.
 [Prolog reference](https://eyereasoner.github.io/eyemind/PL-SPEC) ·
@@ -891,37 +884,37 @@ do exposes the bug.
 
 ### Historical background
 
-In 1972 an early Prolog system in Marseille was given a short French text
-about a psychiatrist called Jacques. Asked where he was, it answered
-Marseille. Asked whether he was ill, it said it did not know: the text
-said that the people Jacques analyzed were ill, and nothing about Jacques
-himself. Alain Colmerauer and Philippe Roussel tell the story in *The
-Birth of Prolog*. David H. D. Warren took Prolog to Edinburgh, built
-DEC-10 Prolog with Fernando Pereira, and in 1983 distilled its
-implementation into the Warren Abstract Machine. Pereira and Warren's
-*definite clause grammars*, published in 1980, made parsing a relation, the
-`-->` that this chapter uses for the binoculars.
+In 1972 an early Prolog program in Marseille read a short French text
+about a psychiatrist named Jacques. It could locate him in Marseille.
+When asked whether he was ill, it answered that it did not know. The
+text established illness for the people he analysed.
+[Colmerauer and Roussel, *The Birth of Prolog*](https://prolog.academy/DOCS/the%20birth%20of%20prolog%20-%20Colmerauer%20-%20nov%201992.pdf#page=6)
 
-In 1982 Japan's Ministry of International Trade and Industry launched the
-Fifth Generation Computer Systems project, ten years of work on machines
-for knowledge processing with logic programming as their foundation. The
-project ended as a commercial failure, but it drove much of Prolog's
-development. The same year Ehud Shapiro's thesis on *algorithmic program
-debugging* turned "check the smallest wrong call first" into a method.
+David H. D. Warren brought the Marseille system to Edinburgh and
+developed a compiler for the DEC-10. In 1983 he described the instruction
+set and memory model now called the Warren Abstract Machine. In 1980
+Fernando Pereira and Warren published their account of *definite clause
+grammars*. A grammar rule written with `-->` becomes a Prolog clause,
+which is how the binoculars example relates a sentence to its parses.
+[Pereira and Warren, *Definite Clause Grammars for Language Analysis*](https://cgi.di.uoa.gr/~takis/pereira-warren.pdf) ·
+[*Fifty Years of Prolog and Beyond*](https://www.cambridge.org/core/journals/theory-and-practice-of-logic-programming/article/fifty-years-of-prolog-and-beyond/3A5329B6E3639879301A6D44346FD1DD)
 
-ISO standardized Prolog's core in 1995. At Stony Brook, David S. Warren and
-his colleagues built XSB in 1993 and 1994, the first
-implementation of *tabled* resolution, which remembers recursive calls and
-their answers. eyemind's `tabled` and Prolog's `:- table` inherit that
-insight, and its pure Prolog keeps the set reading of the logic that
-Prolog's search order made easy to forget.
-[Colmerauer and Roussel, *The Birth of Prolog*](https://prolog.academy/DOCS/the%20birth%20of%20prolog%20-%20Colmerauer%20-%20nov%201992.pdf#page=6) ·
-[Prolog, Wikipedia](https://en.wikipedia.org/wiki/Prolog) ·
-[Warren Abstract Machine, Wikipedia](https://en.wikipedia.org/wiki/Warren_Abstract_Machine) ·
-[Definite clause grammar, Wikipedia](https://en.wikipedia.org/wiki/Definite_clause_grammar) ·
-[Fifth Generation Computer Systems, Wikipedia](https://en.wikipedia.org/wiki/Fifth_Generation_Computer_Systems) ·
-[XSB, Wikipedia](https://en.wikipedia.org/wiki/XSB) ·
-[Algorithmic program debugging, Wikipedia](https://en.wikipedia.org/wiki/Algorithmic_program_debugging)
+Japan's Fifth Generation Computer Systems project began in 1982 and
+made logic programming central to its research on parallel computing.
+Ehud Shapiro's work on algorithmic debugging, published as a book in
+1983, used the intended meaning of a program to trace a wrong result
+back to the call responsible for it. ISO published the Prolog core
+standard in 1995.
+[*Fifty Years of Prolog and Beyond*](https://www.cambridge.org/core/journals/theory-and-practice-of-logic-programming/article/fifty-years-of-prolog-and-beyond/3A5329B6E3639879301A6D44346FD1DD) ·
+[Shapiro, *Algorithmic Program Debugging*](https://mitpress.mit.edu/9780262192187/algorithmic-program-debugging/) ·
+[ISO/IEC 13211-1:1995](https://www.iso.org/standard/21413.html)
+
+Tamaki and Sato's OLDT resolution described tabled evaluation in 1986.
+XSB made it available as a Prolog programming technique in the 1990s.
+A table lets a recursive call reuse answers already found and receive
+new ones as they appear. That is the idea behind Logic Script's
+`tabled` and the Prolog subset's `:- table`.
+[Swift and Warren, *XSB: Extending Prolog with Tabled Logic Programming*](https://arxiv.org/abs/1012.5123)
 
 # Part III — Puzzles and models
 
@@ -981,32 +974,27 @@ question did.
 
 ### Historical background
 
-The river is at least eleven centuries old. Problem 18 of the
-*Propositiones ad acuendos juvenes*, "problems to sharpen the young", a
-collection of about fifty word problems attributed to Alcuin of York, is
-this very crossing. Its solution takes the goat back for a while, a step
-in the wrong direction that makes progress possible. The puzzle has since
-entered the folklore of Cameroon, Denmark, Italy, Russia, Scotland and
-many other places.
+Problem 18 of the medieval *Propositiones ad acuendos juvenes*, a
+collection attributed to Alcuin of York, asks how to ferry the wolf, the
+goat and the cabbage across a river. The solution brings the goat back
+after the wolf crosses. That return trip makes the final crossings safe.
+[Problem XVIII in Latin](https://la.wikisource.org/wiki/Propositiones_ad_juvenes_acuendos#XVIII._PROPOSITIO_DE_HOMINE_ET_CAPRA_ET_LUPO.)
 
-Planning by machine rediscovered the twist. In 1971 Richard Fikes and
-Nils Nilsson at SRI described STRIPS, which describes actions by what they
-require and what they change. In 1974 David H. D. Warren's WARPLAN, written
-in early Prolog, met Alcuin's problem with blocks: one block must come off
-another before the required stack can be built. Seen as a graph, a plan is
-a path through states, just as a route is a path through places.
+In 1971 Richard Fikes and Nils Nilsson described STRIPS, which plans with
+actions specified by their preconditions and effects. David H. D. Warren's
+1974 WARPLAN used early Prolog to plan in a world of blocks. To stack
+them in the required order, it might first have to undo part of the
+starting arrangement. A plan is a path through states, just as a route
+is a path through places.
+[Fikes and Nilsson, *STRIPS*](https://ijcai.org/proceedings/1971/63) ·
+[Warren, *WARPLAN*](https://softwarepreservation.computerhistory.org/prolog/edinburgh/doc/Warren-WARPLAN_A_System_for_Generating_Plans-1974_06.pdf)
 
-The classic way to find the shortest such path is a twenty-minute
-invention. In 1956 Edsger Dijkstra designed it at a café terrace in
-Amsterdam, without pencil and paper, and published it three years later.
-The town example takes a different road: it lists the routes within a
-bound and proves the minimum over that set, so the bound is part of the
-question the proof answers.
-[Wolf, goat and cabbage problem, Wikipedia](https://en.wikipedia.org/wiki/Wolf,_goat_and_cabbage_problem) ·
-[Problem XVIII in Latin](https://la.wikisource.org/wiki/Propositiones_ad_juvenes_acuendos#XVIII._PROPOSITIO_DE_HOMINE_ET_CAPRA_ET_LUPO.) ·
-[STRIPS, Wikipedia](https://en.wikipedia.org/wiki/Stanford_Research_Institute_Problem_Solver) ·
-[Warren, *WARPLAN*](https://softwarepreservation.computerhistory.org/prolog/edinburgh/doc/Warren-WARPLAN_A_System_for_Generating_Plans-1974_06.pdf#page=7) ·
-[Dijkstra's algorithm, Wikipedia](https://en.wikipedia.org/wiki/Dijkstra%27s_algorithm)
+In 1959 Edsger Dijkstra published an algorithm that finds shortest
+paths in a graph with positive edge lengths. It settles the nearest
+remaining vertex at each step. The town example enumerates routes
+within a bound and proves the minimum over those routes. The bound is
+part of the question the proof answers.
+[Dijkstra, *A Note on Two Problems in Connexion with Graphs*](https://doi.org/10.1007/BF01386390)
 
 ## 8. Bridges, cases and chains
 
@@ -1015,8 +1003,8 @@ question the proof answers.
 <p aria-hidden="true"><em>Mind stands on a riverbank in a city of islands and bridges, and asks: can I cross every bridge exactly once and come home?</em></p>
 
 Can you cross every bridge of a city exactly once and come home? Trying
-every walk soon gets out of hand. Two tests settle it: every place must
-touch an even number of bridges, and every place must be reachable. The
+every walk soon gets out of hand. Each place must touch an even number
+of bridges, and all places with bridges must be connected. The
 [Eulerian circuit](https://eyereasoner.github.io/eyemind/examples/deck/eulerian-circuit-en-le)
 example counts the degrees, follows reachability recursively, and gives a
 verdict by negation, which waits until both are complete.
@@ -1039,8 +1027,8 @@ green makes it beautiful and blue does too, it is beautiful either way. The
 [Beetle](https://eyereasoner.github.io/eyemind/examples/deck/beetle-en-le)
 examples keep the alternatives together in one sentence, rule one out when
 it is impossible, and pass a guarantee up a tree of eight cases. Remove the
-beauty of a single leaf and the Beetle is no longer beautiful, because one
-case is left open.
+beauty of a single leaf and the rules can no longer conclude that the
+Beetle is beautiful. One case is still open.
 
 ### Probabilities without rounding
 
@@ -1067,31 +1055,30 @@ is caught as invalid before it can do any harm.
 
 ### Historical background
 
-Leonhard Euler presented the problem of Königsberg's seven bridges to the
-St. Petersburg Academy on 26 August 1735. His observation was about
-parity: a closed walk leaves every land mass as often as it arrives, so
-each must touch an even number of bridges. He stated the converse too, but
-the first complete proof that connected, even graphs always have such a
-walk was Carl Hierholzer's, published posthumously in 1873. The problem
-is counted among the foundations of graph theory.
-
-Proof by cases is far older than either, but it got its modern form in
-the 1930s. Stanisław Jaśkowski proposed a system of natural deduction in
-1929, and in 1933 Gerhard Gentzen independently proposed his own, in a
-dissertation at Göttingen, with the rule this chapter uses: from *A or B*,
-*A implies C* and *B implies C*, conclude *C*.
-
-Andrey Markov published his first paper on chains in 1906, provoked by
-Pavel Nekrasov's claim that the law of large numbers needs independent
-events. Markov showed that dependent events obey it too. On 23 January
-1913 he told the Academy in St. Petersburg about the vowels and consonants
-in the first 20,000 letters of Pushkin's *Eugene Onegin*.
-The jars in this chapter follow his chains with exact integers.
+Leonhard Euler's paper on the seven bridges of Königsberg, written in
+1735 and published in 1741, reduced the map to land masses and crossings.
+A walk that uses each bridge once pairs arrivals and departures
+everywhere except its possible endpoints. Königsberg had four land
+masses with odd numbers of bridges, which ruled out such a walk.
+Carl Hierholzer's posthumously published paper of 1873 showed how to
+build a closed walk using each edge once in a connected graph of even
+degrees.
 [Euler's paper, E53](https://scholarlycommons.pacific.edu/euler-works/53/) ·
-[Eulerian path, Wikipedia](https://en.wikipedia.org/wiki/Eulerian_path) ·
-[Natural deduction, Wikipedia](https://en.wikipedia.org/wiki/Natural_deduction) ·
-[Markov chain, Wikipedia](https://en.wikipedia.org/wiki/Markov_chain) ·
-[Markov's 1913 study in English](https://www.cambridge.org/core/journals/science-in-context/article/abs/an-example-of-statistical-investigation-of-the-text-eugene-onegin-concerning-the-connection-of-samples-in-chains/EA1E005FA0BC4522399A4E9DA0304862)
+[Durnová, *A History of Discrete Mathematics*](https://dml.cz/bitstream/handle/10338.dmlcz/401175/DejinyMat_25-2004-1_7.pdf#page=16)
+
+Stanisław Jaśkowski and Gerhard Gentzen independently published systems
+of natural deduction in the 1930s. In modern notation their tradition
+gives us *disjunction elimination*. If one of two cases must hold, and
+each case establishes the same conclusion, that conclusion holds.
+[Natural deduction, Stanford Encyclopedia of Philosophy](https://plato.stanford.edu/entries/natural-deduction/)
+
+In 1906 Andrey Markov showed that the law of large numbers can hold for
+certain dependent trials. In 1913 he analysed 20,000 letters from the
+opening of Pushkin's *Eugene Onegin*, taking each letter as a vowel or a
+consonant. The jars in this chapter use the same idea of a next state
+whose probability depends on the current state, with exact arithmetic.
+[Hayes, *First Links in the Markov Chain*](https://alexander-teplyaev.media.uconn.edu/wp-content/uploads/sites/1703/2024/01/Markov.pdf) ·
+[Markov's 1913 study in English](https://www.alpha60.de/research/markov/DavidLink_AnExampleOfStatistical_MarkovTrans_2007.pdf)
 
 # Part IV — Reasoning on the Web
 
@@ -1136,9 +1123,11 @@ the formula is complete.
 
 <p aria-hidden="true"><em>Jo's card points to Bob, a known father. Ann has none on record, so Mind writes a new name card for her father and says: a witness only where none is known.</em></p>
 
-A blank node in a conclusion says that something exists. eyemind makes a
-new witness only where no known node already does the job. Jo's father Bob
-is on record, so only Ann gets a new name for hers.
+A blank node in a rule conclusion introduces an existential witness
+when the conclusion needs one. In the father example, a rule explicitly
+checks for a supplied `:knownFather` link and uses `log:skolem` to name
+Ann's father. Jo already has a supplied link to Bob. The proof records
+the absence check and the generated IRI.
 [Restricted chase](https://eyereasoner.github.io/eyemind/examples/deck/restricted-chase-n3)
 
 `<=` writes a backward rule and `{ ... } => false` a contradiction.
@@ -1215,12 +1204,12 @@ The rule, `socrates.jrl`:
 ]
 ```
 
-Everything JSON-LD offers for data works in a pattern: a nested node object
-joins two triples, `@reverse` follows a triple backwards, `@list` matches an
-RDF list, and a variable may even stand in a key. A node object without
-`@id` in `then` is a new node for each firing, and `graph` places a pattern
-in a named graph. A `Query` projects what it finds without adding it to
-the facts. A graph term, `quote`, records what a source says without
+JSON-LD patterns can use nested node objects to join triples, `@reverse`
+to follow a triple backwards and `@list` to match an RDF list. A variable
+can also stand in a key. A node object without `@id` in a rule's `then`
+introduces a witness whose identity depends on the rule and its head
+bindings. The `graph` field places a pattern in a named graph. A `Query`
+projects what it finds without adding it to the facts. A graph term, `quote`, records what a source says without
 saying it, and `unquote` makes a claim hold. Ordered goals in an `and`
 list call logical relations for negation, collection, arithmetic and
 recursion, and a `Tabled` relation follows cycles. A program can require a
@@ -1231,9 +1220,9 @@ decision came about.
 [Train network](https://eyereasoner.github.io/eyemind/examples/deck/train-network-jrl) ·
 [Trusted reports](https://eyereasoner.github.io/eyemind/examples/deck/trusted-reports-jrl)
 
-`--program --to jrl` exports the compiled program of the other rule
-languages as JSON-LD Rules, so the rules themselves become data. The JSON-LD
-Rules conformance suite runs in the browser too.
+`--program --to jrl` exports supported compiled clauses from the other
+rule languages as JSON-LD Rules. The JSON-LD Rules conformance suite
+runs in the browser too.
 [JSON-LD Rules specification](https://eyereasoner.github.io/eyemind/JRL-SPEC)
 
 ### One canonical form
@@ -1253,35 +1242,35 @@ conclusion's blank nodes become the variables of one rule.
 
 ### Historical background
 
-In March 1989 Tim Berners-Lee wrote *Information Management: A Proposal*
-at CERN. It described a web of notes joined by links, and asked for a
-system aware of the types of those links: this *depends on* that, this
-*refers to* that. The Web that followed linked documents. Linking data
-took longer. Between 1995 and 1997 Ramanathan V. Guha built the Meta
-Content Framework at Apple, and after he moved to Netscape he and Tim Bray
-adapted it to XML. That became the first version of RDF, which the W3C
-published in 1999. RDF 1.0 followed in 2004, RDF 1.1 in 2014, and RDF 1.2
-in April 2026. In 2001 Berners-Lee, James Hendler and Ora Lassila
-described the Semantic Web in Scientific American.
-
-Rules came along early. Tim Berners-Lee and Dan Connolly submitted
-Notation3 to the W3C in January 2008, keeping alive the idea that rules
-belong on the Web next to the data. JSON-LD, started in 2010 by a W3C
-community group, became a Recommendation on 16 January 2014, edited by
-Manu Sporny, Gregg Kellogg and Markus Lanthaler. It let ordinary JSON
-carry linked data, and JSON-LD Rules let it carry rules.
-
-One puzzle took decades to settle: when are two graphs that differ only in
-their blank nodes the same? RDF Dataset Canonicalization, a W3C
-Recommendation of 21 May 2024 edited by Dave Longley, Gregg Kellogg and Dan
-Yamamoto, gives every dataset one canonical form, and eyemind implements
-it.
+Tim Berners-Lee's March 1989 proposal at CERN described information
+connected by typed links. In 1997 Ramanathan V. Guha and Tim Bray's
+XML-based Meta Content Framework proposed a way to exchange structured
+metadata. It was one precursor to RDF. W3C published the first RDF Model
+and Syntax Recommendation in 1999, revised the specifications in 2004
+and published RDF 1.1 in 2014. The RDF 1.2 data model reached Candidate
+Recommendation Snapshot in April 2026.
 [Berners-Lee, *Information Management: A Proposal*](https://www.w3.org/History/1989/proposal.html) ·
-[Meta Content Framework, Wikipedia](https://en.wikipedia.org/wiki/Meta_Content_Framework) ·
-[Semantic Web, Wikipedia](https://en.wikipedia.org/wiki/Semantic_Web) ·
+[Guha and Bray, *Meta Content Framework Using XML*](https://www.w3.org/TR/NOTE-MCF-XML/) ·
+[RDF Model and Syntax](https://www.w3.org/TR/1999/REC-rdf-syntax-19990222/) ·
+[RDF Primer](https://www.w3.org/TR/2004/REC-rdf-primer-20040210/) ·
+[RDF 1.1 Concepts](https://www.w3.org/TR/rdf11-concepts/) ·
+[RDF 1.2 Concepts publication history](https://www.w3.org/standards/history/rdf12-concepts/)
+
+In 2001 Berners-Lee, James Hendler and Ora Lassila described the
+Semantic Web in *Scientific American*. The 2008 Notation3 Team
+Submission by Berners-Lee and Dan Connolly included formulas and
+implication alongside RDF data. JSON-LD became a W3C Recommendation
+in 2014, giving JSON a way to express linked data. eyemind's JSON-LD
+Rules uses graph patterns written in JSON-LD to state rules.
+[W3C on the 2001 Semantic Web article](https://www.w3.org/news/2001/semantic-web-featured-in-scientific-american/) ·
 [Notation3 Team Submission](https://www.w3.org/TeamSubmission/n3/) ·
-[JSON-LD 1.0](https://www.w3.org/TR/2014/REC-json-ld-20140116/) ·
-[RDF Dataset Canonicalization](https://www.w3.org/TR/rdf-canon/)
+[JSON-LD 1.0](https://www.w3.org/TR/2014/REC-json-ld-20140116/)
+
+In May 2024 W3C published RDF Dataset Canonicalization as a
+Recommendation. The algorithm assigns canonical blank node labels so
+that isomorphic datasets produce the same serialization. That gives
+eyemind a common form to compare or hash.
+[RDF Dataset Canonicalization](https://www.w3.org/TR/2024/REC-rdf-canon-20240521/)
 
 ## 10. Asking the data: SPARQL
 
@@ -1311,8 +1300,8 @@ eyemind -c query.rq data.ttl                             # the answer, with a ch
 eyemind --owl2rl query.rq ontology.ttl data.ttl          # on the OWL 2 RL entailments
 ```
 
-The full algebra is there: OPTIONAL, UNION, MINUS, GRAPH, VALUES, BIND,
-EXISTS, property paths, aggregates, ORDER BY and subqueries. SELECT and ASK
+Queries support OPTIONAL, UNION, MINUS, GRAPH, VALUES, BIND, EXISTS,
+property paths, aggregates, ORDER BY and subqueries. SELECT and ASK
 write SPARQL JSON or XML results, SELECT also CSV and TSV, and CONSTRUCT
 and DESCRIBE write RDF. FROM and FROM NAMED read the documents they name, and SERVICE
 asks remote endpoints by the SPARQL protocol. `NOW()`, `UUID()` and
@@ -1352,24 +1341,23 @@ translating SPARQL RL to SPARQL.
 
 ### Historical background
 
-Before SPARQL there were many RDF query languages. One of them, SquishQL,
-had three implementations by 2002, and its descendant RDQL, by Andy
-Seaborne at HP Labs in Bristol, became a W3C Member Submission on
-9 January 2004. The W3C's RDF Data Access Working Group then built one
-standard from that experience. SPARQL became a Recommendation on
-15 January 2008, SPARQL 1.1 followed on 21 March 2013 with updates,
-aggregates and property paths, and the next edition arrived in April 2026,
-together with RDF 1.2.
+Before SPARQL there were several RDF query languages. Andy Seaborne's
+RDQL, based on SquishQL, became a W3C Member Submission in January 2004.
+The RDF Data Access Working Group published the first SPARQL Query
+Recommendation in January 2008. SPARQL 1.1 followed in March 2013 with
+updates, aggregates and property paths.
+[RDQL Member Submission](https://www.w3.org/submissions/RDQL/) ·
+[SPARQL Query Language for RDF](https://www.w3.org/TR/rdf-sparql-query/) ·
+[SPARQL 1.1 Overview](https://www.w3.org/TR/sparql11-overview/)
 
-The language keeps growing at its edges. In 2026 Olaf Hartig and Gregory
-Todd Williams of Amazon proposed SPARQL CDTs, lists and maps written as
-RDF literals, which eyemind reads. SPARQL RL writes rules in SPARQL syntax.
-The W3C's own test suites decide whether eyemind is right, and a full test
-run reports them all.
-[SPARQL, Wikipedia](https://en.wikipedia.org/wiki/SPARQL) ·
-[RDQL, W3C Member Submission](https://www.w3.org/submissions/RDQL/) ·
-[SPARQL CDTs](https://awslabs.github.io/SPARQL-CDTs/spec/latest.html) ·
-[Test report](https://github.com/eyereasoner/eyemind/blob/main/REPORT.md)
+eyemind follows the SPARQL 1.2 Query and RL Working Drafts. It also
+implements SPARQL CDTs. Olaf Hartig, Gregory Todd Williams and their
+colleagues presented the approach in 2024, giving RDF lists and maps
+literal forms and defining SPARQL operations to build and read them.
+[SPARQL 1.2 Query publication history](https://www.w3.org/standards/history/sparql12-query/) ·
+[SPARQL 1.2 RL publication history](https://www.w3.org/standards/history/sparql12-rl/) ·
+[Hartig et al., *Datatypes for Lists and Maps in RDF Literals*](https://2024.eswc-conferences.org/wp-content/uploads/2024/05/77770226.pdf) ·
+[SPARQL CDTs](https://awslabs.github.io/SPARQL-CDTs/spec/latest.html)
 
 ## 11. Vocabularies that promise more
 
@@ -1418,44 +1406,44 @@ counterpart's conversion.
 validation report. In the people example one entry has no name and
 another is under age, and the report names both. eyemind implements SHACL
 Core, node expressions, SHACL-SPARQL, inference rules and UI ordering, and
-every case of the W3C SHACL test suite passes.
+every case in the repository's recorded run of the W3C SHACL 1.2 suite
+passes.
 [People with SHACL](https://eyereasoner.github.io/eyemind/examples/deck/people-shacl)
 
 ### Contracts and combinations
 
 An output contract says which new triples you want, as a Logic Script file
 of `query(rdf(S, P, O))` statements or as SHACL output shapes with
-`--shacl-out`, and the output holds only those. The profiles combine with
-each other, run under SPARQL queries, which then ask the entailed graph,
-under ODRL, and over streams of RDF Messages.
+`--shacl-out`, and the output holds only those. The profiles combine
+with each other. SPARQL queries can ask the entailed graph, and a batch
+ODRL evaluation can use it. The RDF profiles can also process streams
+of RDF Messages.
 [RDF profiles in detail](#rdf-profiles-in-detail)
 
 ### Historical background
 
-Vocabularies on the Web grew out of description logics, a family of logics
-for classes and their relations. In 2000 DARPA started DAML under James
-Hendler, and in March 2001 it merged with the European OIL into DAML+OIL,
-based on a description logic. The W3C's OWL became a Recommendation on
-10 February 2004 and OWL 2 on 27 October 2009. Its RL profile, whose
-second edition is dated 11 December 2012, is the part that rules can run
-at scale, and it is the one eyemind implements.
+DAML+OIL combined work on the US DAML and European OIL ontology
+languages. Its March 2001 specification was a precursor to OWL, which
+became a W3C Recommendation in 2004. OWL 2 followed in 2009. Its RL
+profile was designed to support rule-based reasoning, and the second
+edition of the profiles specification appeared in 2012. The OWL 2 RL
+rules are the ones eyemind runs with `--owl2rl`.
+[DAML+OIL](https://www.w3.org/TR/daml%2Boil-reference/) ·
+[OWL Reference](https://www.w3.org/TR/owl-ref/) ·
+[OWL 2 Profiles, first edition](https://www.w3.org/TR/2009/REC-owl2-profiles-20091027/) ·
+[OWL 2 Profiles, second edition](https://www.w3.org/TR/owl2-profiles/)
 
-SKOS has a gentler pedigree: the thesauri and classification schemes of
-librarians. Work on RDF thesauri in the late 1990s led to SKOS within
-SWAD-Europe between 2002 and 2004, and to a Recommendation on 18 August
-2009. QUDT began as unit and quantity models for NASA's Constellation
-program at the Ames Research Center, and is now kept by a nonprofit,
-QUDT.org. SHACL, edited by Holger Knublauch and Dimitris Kontokostas,
-became a Recommendation on 20 July 2017, and SHACL 1.2 adds node
-expressions and inference rules.
-
-Because each profile compiles to Logic Script, the conclusions of all of
-them carry the same kind of checked proof.
-[Web Ontology Language, Wikipedia](https://en.wikipedia.org/wiki/Web_Ontology_Language) ·
-[OWL 2 Profiles](https://www.w3.org/TR/owl2-profiles/) ·
-[SKOS, Wikipedia](https://en.wikipedia.org/wiki/Simple_Knowledge_Organization_System) ·
-[QUDT.org](https://www.qudt.org/) ·
-[SHACL](https://www.w3.org/TR/shacl/)
+SKOS brought thesauri and classification schemes to RDF and became a
+W3C Recommendation in 2009. QUDT grew out of work on quantities and
+units for NASA's Constellation program and is maintained by QUDT.org.
+SHACL became a W3C Recommendation in 2017. A companion note described
+node expressions and rules, which the SHACL 1.2 drafts develop further.
+These vocabularies let the same RDF graph carry both data and instructions
+for deriving facts or checking records.
+[SKOS Reference](https://www.w3.org/TR/skos-reference/) ·
+[About QUDT](https://www.qudt.org/pages/AboutQUDTpage.html) ·
+[SHACL](https://www.w3.org/TR/shacl/) ·
+[W3C Data Shapes publications](https://www.w3.org/groups/wg/data-shapes/publications/)
 
 ## 12. Messages that keep coming
 
@@ -1499,8 +1487,9 @@ and `--stats` says which program each message used. An *output contract*
 prunes the rules to the triples the consumer asked for, and SHACL input
 shapes, given with `--shacl-in`, describe the messages in advance, so the
 rules are ready before the first one arrives. Logs arrive as files, on
-standard input or over HTTP(S), in any RDF syntax, NDJSON-LD and Jelly
-included, and every RDF Messages test passes.
+standard input or over HTTP(S). eyemind reads Turtle, TriG, N-Triples,
+N-Quads, RDF/XML, NDJSON-LD and Jelly logs. All RDF Messages cases in the
+repository's recorded run pass.
 [Sensor observations](https://eyereasoner.github.io/eyemind/examples/deck/observations-owl2rl) ·
 [Shape planning](https://eyereasoner.github.io/eyemind/examples/deck/shape-planning-owl2rl) ·
 [Readings with SKOS and QUDT](https://eyereasoner.github.io/eyemind/examples/deck/readings-skos-qudt)
@@ -1517,20 +1506,22 @@ picking a winner at random.
 
 ### Historical background
 
-Databases were built for data that sits still. Around 2000 researchers
-began building *data stream management systems* for data that does not:
-NiagaraCQ in 2000, Aurora and TelegraphCQ in 2003, and Stanford's STREAM in
-2004. Their key idea is the *continuous query*, installed once and
-answered again as each new item arrives, which is what
-`--stream-messages` does for rules.
+Around 2000, projects such as NiagaraCQ began running queries whose
+answers could be updated as new data arrived. A *continuous query*
+stays registered and can report changes over time. eyemind's
+`--stream-messages` shares the idea of keeping the rules ready as data
+arrives. Each run sees one message together with its background inputs.
+The sliding-window example represents its window inside the data it
+queries.
+[NiagaraCQ publications](https://research.cs.wisc.edu/niagara/Publications.html) ·
+[Babcock et al., *Models and Issues in Data Stream Systems*](https://www.cs.emory.edu/~cheung/Courses/584/Syllabus/papers/2002-Babcock-Models-and-Issues.pdf)
 
-The Web of data followed. The W3C RDF Stream Processing Community Group
-started in August 2013, with the mission "to define a common model for
-producing, transmitting and continuously querying RDF Streams". Its RDF
-Messages specification, edited by Pieter Colpaert and Piotr Sowiński, is a
-living document that gives a stream of RDF a standard shape, and that
-shape is what eyemind reads, in every RDF syntax.
-[Data stream management system, Wikipedia](https://en.wikipedia.org/wiki/Data_stream_management_system) ·
+The W3C RDF Stream Processing Community Group began in 2013. Its RDF
+Messages living document, edited by Pieter Colpaert and Piotr Sowiński,
+describes streams of discrete messages and ways to mark their
+boundaries in a log. Those boundaries give each message its own blank
+node scope, whether eyemind processes the messages as they arrive or
+replays the log later.
 [RDF Stream Processing Community Group](https://www.w3.org/community/rsp/) ·
 [RDF Messages](https://w3c-cg.github.io/rsp/spec/messages)
 
@@ -1562,8 +1553,9 @@ state of the world with values or categories, and combine with `odrl:and`,
 `odrl:or` and `odrl:xone`. Categories come from the Data Privacy Vocabulary,
 so a request for academic research with a work email address matches a
 policy written for research over contact data. With `--stream-messages`,
-each request is a snapshot of its own, and the RDF profiles add what they
-entail about each request's state.
+each request is evaluated as a snapshot alongside the background inputs.
+In a batch evaluation, RDF profiles can infer additional facts about
+the requests' state.
 [Research requests](https://eyereasoner.github.io/eyemind/examples/deck/research-requests-odrl) ·
 [Research snapshot](https://eyereasoner.github.io/eyemind/examples/deck/research-snapshot-odrl) ·
 [Package holiday](https://eyereasoner.github.io/eyemind/examples/deck/package-holiday-odrl) ·
@@ -1604,28 +1596,30 @@ nothing, and the rules say so.
 
 ### Historical background
 
-ODRL was created in 2000 for digital rights management, by an independent
-initiative led by Renato Iannella. Version 1.1 was adopted by the Open
-Mobile Alliance for phones, version 2.0 added permissions and
-prohibitions, and in 2011 the work moved to a W3C Community Group. The
-ODRL Information Model 2.2 became a W3C Recommendation on 15 February 2018.
-Its categories of purposes and personal data now come from the Data Privacy
-Vocabulary, kept by a W3C community group that started within the SPECIAL
-research project.
-
-The need for decisions that can be revisited has a sharper history. In
-2005 John Ioannidis published *Why Most Published Research Findings Are
-False* in PLOS Medicine. In the early 2010s researchers found that many
-published findings did not hold up when repeated, and in 2015 the
-Reproducibility Project, led by Brian Nosek's Center for Open Science,
-repeated 100 psychology studies. Of the 97 with significant original
-effects, 36% replicated. A decision that records which evidence it rested
-on, and when, can be looked at again when a correction arrives.
-[ODRL, Wikipedia](https://en.wikipedia.org/wiki/ODRL) ·
+ODRL began as a language for digital rights management. Renato
+Iannella's version 1.1 was published as a W3C Note in 2002, and the
+Open Mobile Alliance adopted ODRL for mobile media. The initiative
+became a W3C Community Group in 2011. The ODRL Information Model 2.2
+became a W3C Recommendation in 2018, defining permissions,
+prohibitions and duties. The research examples pair ODRL with the
+separate Data Privacy Vocabulary for categories such as research
+purposes and contact data. The W3C community group that develops DPV
+grew out of work in the SPECIAL research project.
+[W3C history of ODRL](https://www.w3.org/blog/2018/odrl-a-path-well-travelled/) ·
+[ODRL 1.1 Note](https://www.w3.org/TR/2002/NOTE-odrl-20020919/) ·
 [ODRL Information Model 2.2](https://www.w3.org/TR/odrl-model/) ·
-[Data Privacy Vocabulary](https://w3c-cg.github.io/dpv/) ·
-[*Why Most Published Research Findings Are False*, Wikipedia](https://en.wikipedia.org/wiki/Why_Most_Published_Research_Findings_Are_False) ·
-[Reproducibility Project, Wikipedia](https://en.wikipedia.org/wiki/Reproducibility_Project)
+[SPECIAL and W3C standardization](https://specialprivacy.ercim.eu/dpvcg/176-special-activity-in-w3c-standardisation)
+
+In 2005 John Ioannidis used a statistical model to examine when a
+published finding is likely to be true. In 2015 the Open Science
+Collaboration reported 100 replications of psychology studies. The
+original results were statistically significant in 97% of cases,
+compared with 36% of the replications. Statistical significance was one
+of several measures the study reported. In the fictional roofs example,
+a dated record of the evidence lets a reader see which report supported
+an assessment and how a correction changed it.
+[Ioannidis, *Why Most Published Research Findings Are False*](https://journals.plos.org/plosmedicine/article?id=10.1371/journal.pmed.0020124) ·
+[Open Science Collaboration, *Estimating the Reproducibility of Psychological Science*](https://pubmed.ncbi.nlm.nih.gov/26315443/)
 
 # Part V — Reference
 
@@ -1876,9 +1870,10 @@ expanded JSON-LD, with the `useNativeTypes`, `useRdfType` and
 | Triple term | `triple(S, P, O)` |
 | Default graph, named graph | `'default_graph'`, `iri(Name)` |
 
-RDF Message logs work in every one of these formats, NDJSON-LD included, and
-`--stream-messages` reasons over each message as it arrives, beside a
-background graph. Notation3 rules run over the same data.
+RDF Message logs can use Turtle, TriG, N-Triples, N-Quads, RDF/XML,
+NDJSON-LD or Jelly. With `--stream-messages`, the reasoner uses each
+message as it arrives alongside the background graph. Notation3 rules
+run over the same data.
 [RDF Messages and streaming](#12-messages-that-keep-coming) ·
 [Notation3 rules](#notation3)
 
