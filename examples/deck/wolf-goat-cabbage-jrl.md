@@ -41,9 +41,9 @@ Logic Script example: both take the goat across first and last, and differ
 in whether the wolf or the cabbage goes second.
 
 ```js
-jrl_result(wolf_goat_cabbage_verified(7))
-jrl_result(shortest_crossing(['goat', 'nothing', 'wolf', 'goat', 'cabbage', 'nothing', 'goat']))
-jrl_result(shortest_crossing(['goat', 'nothing', 'cabbage', 'goat', 'wolf', 'nothing', 'goat']))
+wolf_goat_cabbage_verified(7)
+shortest_crossing(['goat', 'nothing', 'wolf', 'goat', 'cabbage', 'nothing', 'goat'])
+shortest_crossing(['goat', 'nothing', 'cabbage', 'goat', 'wolf', 'nothing', 'goat'])
 ```
 
 ## What the proof establishes

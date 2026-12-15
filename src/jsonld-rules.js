@@ -48,6 +48,8 @@ export const JRL_CONTEXT = {
     tail: 'jrl:tail',
     arity: 'jrl:arity',
     comment: 'rdfs:comment',
+    // FactsFrom names its document only within itself.
+    FactsFrom: { '@id': 'jrl:FactsFrom', '@context': { document: { '@id': 'jrl:document', '@type': '@id' } } },
     // A proof and a check report name their parts only within themselves,
     // so these names never constrain the context of a program.
     Proof: {
@@ -94,7 +96,7 @@ export const JRL_CONTEXT = {
 const isIri = (term) => term instanceof Struct && term.name === 'iri';
 const isBlank = (term) => term instanceof Struct && term.name === 'bnode';
 const isWitness = (name) => name.startsWith('W_');
-const STATEMENTS = new Set(['Fact', 'Rule', 'RestrictedRule', 'BackwardRule', 'Query', 'Contradiction', 'Tabled']);
+const STATEMENTS = new Set(['Fact', 'Rule', 'RestrictedRule', 'BackwardRule', 'Query', 'Contradiction', 'Tabled', 'FactsFrom']);
 // The relations the compiled program states itself, by name and arity.
 const PRIVATE = new Set(['rdf/4', 'result_rdf/4', 'jrl_result/1']);
 const SYNTAX = new Set(['call', 'args', 'list', 'tail']);
@@ -240,6 +242,115 @@ export function orderedJrlDataset(quads) {
   return [...ordered.keys()].sort(compareText).map((key) => ordered.get(key));
 }
 
+// A program's quads in search order. The statement list orders the
+// statements, so only what each statement holds needs an order of its own:
+// every connected part of the program apart from the cells of that list is
+// put in canonical order on its own, and the parts are numbered by the place
+// of the statement they hold. A long program is thus no long chain of blank
+// nodes for canonicalization to follow.
+export function orderedProgramDataset(quads) {
+  const STATEMENTS_LIST = `${JRL}statements`, FIRST = `${RDF}first`, REST = `${RDF}rest`;
+  const blanksOf = (term, out = []) => {
+    if (isBlank(term)) out.push(write(term));
+    else if (term instanceof Struct && term.name === 'triple') term.args.forEach((arg) => blanksOf(arg, out));
+    return out;
+  };
+  const isDefault = (graph) => graph === DEFAULT_GRAPH;
+  // The cells of each statement list, and the place of each statement.
+  const rests = new Map(), firsts = new Map();
+  for (const [subject, predicate, object, graph] of quads) {
+    if (!isDefault(graph) || !isBlank(subject)) continue;
+    if (predicate.args[0] === REST) rests.set(write(subject), object);
+    if (predicate.args[0] === FIRST) firsts.set(write(subject), object);
+  }
+  const cells = new Map(), places = new Map();
+  for (const [, predicate, object, graph] of quads) {
+    if (!isDefault(graph) || predicate.args[0] !== STATEMENTS_LIST) continue;
+    for (let cell = object, place = 0; isBlank(cell) && !cells.has(write(cell)); cell = rests.get(write(cell)), place++) {
+      cells.set(write(cell), place);
+      const statement = firsts.get(write(cell));
+      if (statement !== undefined) for (const label of blanksOf(statement)) if (!places.has(label)) places.set(label, place);
+    }
+  }
+  const skeleton = (quad) => isDefault(quad[3]) && (quad[1].args[0] === STATEMENTS_LIST ||
+    (isBlank(quad[0]) && cells.has(write(quad[0])) && (quad[1].args[0] === FIRST || quad[1].args[0] === REST)));
+  // Connected parts: blank nodes, named graphs included, that share a quad.
+  const parent = new Map();
+  const find = (x) => {
+    while (parent.get(x) !== x) {
+      parent.set(x, parent.get(parent.get(x)));
+      x = parent.get(x);
+    }
+    return x;
+  };
+  const join = (a, b) => parent.set(find(a), find(b));
+  const parts = new Map();
+  const ground = [];
+  for (const quad of quads) {
+    if (skeleton(quad)) continue;
+    const labels = [...blanksOf(quad[0]), ...blanksOf(quad[2]), ...(isBlank(quad[3]) ? [write(quad[3])] : [])];
+    if (!labels.length) {
+      ground.push(quad);
+      continue;
+    }
+    for (const label of labels) if (!parent.has(label)) parent.set(label, label);
+    for (const label of labels.slice(1)) join(labels[0], label);
+  }
+  for (const quad of quads) {
+    if (skeleton(quad)) continue;
+    const [label] = [...blanksOf(quad[0]), ...blanksOf(quad[2]), ...(isBlank(quad[3]) ? [write(quad[3])] : [])];
+    if (label === undefined) continue;
+    const root = find(label);
+    if (!parts.has(root)) parts.set(root, []);
+    parts.get(root).push(quad);
+  }
+  // A part needs a canonical order only where it has a choice to make: two
+  // values of one field, or two triple patterns in one pattern graph. A
+  // logical term is a tree whose lists give its order, so a part of calls,
+  // arguments and variables keeps the order it was read in.
+  const STRUCTURE = new Set([`${JRL}call`, `${JRL}args`, `${JRL}list`, `${JRL}tail`, `${JRL}arity`, FIRST, REST]);
+  const fixedOrder = (part) => {
+    const fields = new Set(), patterns = new Map();
+    for (const [subject, predicate, , graph] of part) {
+      const field = `${write(subject)} ${predicate.args[0]} ${isDefault(graph) ? '' : write(graph)}`;
+      if (fields.has(field)) return false;
+      fields.add(field);
+      if (isDefault(graph) || STRUCTURE.has(predicate.args[0])) continue;
+      const g = write(graph);
+      if (patterns.has(g)) return false;
+      patterns.set(g, true);
+    }
+    return true;
+  };
+  // Each other part in canonical order, named by the first statement it holds.
+  const issued = new Map(), first = new Map();
+  for (const label of parent.keys()) {
+    const root = find(label), place = places.get(label) ?? Infinity;
+    if (!(first.get(root) <= place)) first.set(root, place);
+  }
+  const numbered = [...parts.entries()].filter(([, part]) => !fixedOrder(part)).map(([root, part]) => {
+    const place = first.get(root);
+    const { issued: labels } = canonicalize(part);
+    const text = writeRdf(part, { format: 'n-quads', blankLabel: (term) => labels.get(write(term)) });
+    return { place, text, labels };
+  }).sort((a, b) => a.place - b.place || compareText(a.text, b.text));
+  numbered.forEach(({ labels }, index) => {
+    for (const [label, canonical] of labels) issued.set(label, `p${index}_${canonical}`);
+  });
+  for (const [label, place] of cells) issued.set(label, `list${place}`);
+  const rename = (term) => {
+    if (isBlank(term)) return new Struct('bnode', [term.args[0], issued.get(write(term)) ?? term.args[1]]);
+    if (term instanceof Struct && term.name === 'triple') return new Struct('triple', term.args.map(rename));
+    return term;
+  };
+  const ordered = new Map();
+  for (const quad of quads) {
+    const key = writeRdf([quad], { format: 'n-quads', blankLabel: (term) => issued.get(write(term)) ?? write(term) });
+    ordered.set(key, quad.map(rename));
+  }
+  return [...ordered.keys()].sort(compareText).map((key) => ordered.get(key));
+}
+
 export function compileJsonLdRules(text, { filename, base, scope, loadDocument, patterns: first = 0 }) {
   const error = (message) => { throw new EyemindError(`${filename}: ${message}`); };
   const loader = (url) => {
@@ -249,7 +360,7 @@ export function compileJsonLdRules(text, { filename, base, scope, loadDocument, 
   };
   let quads;
   try {
-    quads = orderedJrlDataset(parseRdf(text, { format: 'json-ld', base, scope, loadDocument: loader }).quads);
+    quads = orderedProgramDataset(parseRdf(text, { format: 'json-ld', base, scope, loadDocument: loader }).quads);
   } catch (cause) {
     error(cause.message);
   }
@@ -422,9 +533,10 @@ export function compileJsonLdRules(text, { filename, base, scope, loadDocument, 
       if (!logical && (role === 'then' || role === 'head')) error(`${at} cannot use the anonymous variable var:_ in a triple head`);
       return new Var('_');
     }
-    if (!/^(?:[A-Za-z][A-Za-z0-9_]*|_[0-9]+)$/.test(name)) error(`${at} has an invalid variable name ${JSON.stringify(name)}`);
-    // var:_1, var:_2, ... keep the LS names a negation treats as anonymous.
-    return new Var(name.startsWith('_') ? name : `V_${name}`);
+    if (!/^(?:[A-Za-z][A-Za-z0-9_]*|_[A-Za-z0-9_]+)$/.test(name)) error(`${at} has an invalid variable name ${JSON.stringify(name)}`);
+    // A name an LS variable can have is that variable, so var:X is X and
+    // var:_1 is _1; any other name, such as var:person, is V_person.
+    return new Var(/^[A-Z_]/.test(name) ? name : `V_${name}`);
   }
 
   // A pattern graph: role is 'if' (a premise), 'then' (a forward head),
@@ -663,8 +775,17 @@ export function compileJsonLdRules(text, { filename, base, scope, loadDocument, 
     statement = { blanks: new Map(), terms: new Map(), locals: 0, graphTerms: 0, label: `s${index + 1}` };
     const type = value(node, `${RDF}type`, at);
     const kind = isIri(type) && type.args[0].startsWith(JRL) ? type.args[0].slice(JRL.length) : null;
-    if (!STATEMENTS.has(kind)) error(`${at} must be a Fact, Rule, RestrictedRule, BackwardRule, Query, Contradiction or Tabled declaration`);
+    if (!STATEMENTS.has(kind)) error(`${at} must be a Fact, Rule, RestrictedRule, BackwardRule, Query, Contradiction, Tabled or FactsFrom statement`);
     statements.push({ node, type, kind, index: index + 1, start: lines.length });
+    // FactsFrom states every expression of a document of terms as a fact,
+    // reading the document as data and never running it.
+    if (kind === 'FactsFrom') {
+      const document = value(node, `${JRL}document`, at);
+      if (!isIri(document) || !/^(?:file|https?):/.test(document.args[0])) error(`${at} needs the document to read, a file or an HTTP(S) IRI`);
+      const location = document.args[0].startsWith('file:') ? decodeURIComponent(new URL(document.args[0]).pathname) : document.args[0];
+      lines.push(`facts_from(${quote(location)})`);
+      continue;
+    }
     if (kind === 'Tabled') {
       const name = nameOf(value(node, `${JRL}call`, at), at);
       if (RDF_FUNCTIONS.has(name)) error(`${at} cannot table an RDF function`);
@@ -752,9 +873,13 @@ export function compileJsonLdRules(text, { filename, base, scope, loadDocument, 
         places.get(arg.name).add('spog'[i]);
       });
     }
-    // Keep all heads of an existential rule in one LS clause, so they share
-    // a witness and the head variables jointly identify its firing.
-    for (const group of witnesses ? [heads] : heads.map((head) => [head])) {
+    // The heads of a statement form one clause, as implies(Body, Heads)
+    // does, unless a head is a triple that must be checked to be RDF: then
+    // each such head is a clause of its own, so that one ineligible head
+    // keeps no other from being derived. Heads that share a witness stay
+    // together, so that they jointly identify its firing.
+    const together = kind !== 'Query' && (witnesses || !heads.some(checked));
+    for (const group of together ? [heads] : heads.map((head) => [head])) {
       const quoteGoals = [], quoteInputs = kind === 'BackwardRule' ? [] : null;
       const projected = group.map((head) => graphValue(head, quoteGoals, quoteInputs, `${at} then`, bound));
       const body = (general) => {
@@ -765,7 +890,13 @@ export function compileJsonLdRules(text, { filename, base, scope, loadDocument, 
         return `[${[...(quoteInputs ?? []).map(source), ...goals, ...grounded, ...checks, ...quoteGoals].join(', ')}]`;
       };
       const [head] = projected;
-      if (kind === 'Query') {
+      // A query whose answer is its own goals, G or and(G1, G2) and so on,
+      // is query(G1, G2, ...): no clause of its own reports another term.
+      const own = ordered.length && !matched.length && !quoteGoals.length &&
+        source(head) === source(ordered.reduce((left, goal) => new Struct('and', [left, goal])));
+      if (kind === 'Query' && own) {
+        lines.push(`query(${ordered.map(source).join(', ')})`);
+      } else if (kind === 'Query') {
         const rdf = isQuad(head);
         rdfQueries ||= rdf;
         termQueries ||= !rdf;

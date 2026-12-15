@@ -343,7 +343,7 @@ contradiction(edge(X, X))`;
     assert.deepEqual(run(load(empty).program).answers, []);
     const ordered = loadText("fact(p('second'), p('first'))\nquery(once(p(X)))");
     const exported = load(writeJsonLdRules(ordered.sources));
-    assert.deepEqual(run(exported.program).answers, ["jrl_result(once(p('second')))"]);
+    assert.deepEqual(run(exported.program).answers, ["once(p('second'))"]);
     assert.throws(() => writeJsonLdRules(loadText('fact(rdf_add(1, 2, 3))').sources),
       /cannot export rdf_add to JSON-LD Rules: that name denotes a JRL RDF function/);
   },

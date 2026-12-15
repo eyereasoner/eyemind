@@ -1,7 +1,7 @@
 // Checked answers: these follow from the input program and are every answer of its questions.
-jrl_result(wolf_goat_cabbage_verified(7))
-jrl_result(shortest_crossing(['goat', 'nothing', 'wolf', 'goat', 'cabbage', 'nothing', 'goat']))
-jrl_result(shortest_crossing(['goat', 'nothing', 'cabbage', 'goat', 'wolf', 'nothing', 'goat']))
+wolf_goat_cabbage_verified(7)
+shortest_crossing(['goat', 'nothing', 'wolf', 'goat', 'cabbage', 'nothing', 'goat'])
+shortest_crossing(['goat', 'nothing', 'cabbage', 'goat', 'wolf', 'nothing', 'goat'])
 
 // Proof check (LS-SPEC 11.2-11.6):
 // Questions: every claim is an answer, and every required answer is claimed.

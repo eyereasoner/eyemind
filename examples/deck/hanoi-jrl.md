@@ -35,7 +35,7 @@ query asks for the moves of three disks.
 The seven moves are those of the Logic Script example, in the same order.
 
 ```js
-jrl_result(moves(3, 'left', 'right', 'center', [move('left', 'right'), move('left', 'center'), move('right', 'center'), move('left', 'right'), move('center', 'left'), move('center', 'right'), move('left', 'right')]))
+moves(3, 'left', 'right', 'center', [move('left', 'right'), move('left', 'center'), move('right', 'center'), move('left', 'right'), move('center', 'left'), move('center', 'right'), move('left', 'right')])
 ```
 
 ## What the proof establishes

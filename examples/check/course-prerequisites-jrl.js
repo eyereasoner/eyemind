@@ -1,8 +1,8 @@
 // Checked answers: these follow from the input program and are every answer of its questions.
-result_rdf(iri('http://example.org/curriculum#ada'), iri('http://example.org/curriculum#mayTake'), iri('http://example.org/curriculum#calculus'), 'default_graph')
-result_rdf(iri('http://example.org/curriculum#ada'), iri('http://example.org/curriculum#mayTake'), iri('http://example.org/curriculum#discrete_math'), 'default_graph')
 result_rdf(iri('http://example.org/curriculum#sam'), iri('http://example.org/curriculum#mayTake'), iri('http://example.org/curriculum#algorithms'), 'default_graph')
+result_rdf(iri('http://example.org/curriculum#ada'), iri('http://example.org/curriculum#mayTake'), iri('http://example.org/curriculum#calculus'), 'default_graph')
 result_rdf(iri('http://example.org/curriculum#sam'), iri('http://example.org/curriculum#mayTake'), iri('http://example.org/curriculum#databases'), 'default_graph')
+result_rdf(iri('http://example.org/curriculum#ada'), iri('http://example.org/curriculum#mayTake'), iri('http://example.org/curriculum#discrete_math'), 'default_graph')
 result_rdf(iri('http://example.org/curriculum#sam'), iri('http://example.org/curriculum#mayTake'), iri('http://example.org/curriculum#linear_algebra'), 'default_graph')
 result_rdf(iri('http://example.org/curriculum#sam'), iri('http://example.org/curriculum#mayTake'), iri('http://example.org/curriculum#probability'), 'default_graph')
 result_rdf(iri('http://example.org/curriculum#sam'), iri('http://example.org/curriculum#mayTake'), iri('http://example.org/curriculum#theory_of_computation'), 'default_graph')

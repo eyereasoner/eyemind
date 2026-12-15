@@ -29,10 +29,10 @@ city. You can return to Amsterdam by taking two trains. Brussels, Paris
 and Lyon are reachable, and London is unreachable from Amsterdam.
 
 ```js
-jrl_result(reaches('Amsterdam', 'Amsterdam'))
-jrl_result(reaches('Amsterdam', 'Brussels'))
-jrl_result(reaches('Amsterdam', 'Lyon'))
-jrl_result(reaches('Amsterdam', 'Paris'))
+reaches('Amsterdam', 'Amsterdam')
+reaches('Amsterdam', 'Brussels')
+reaches('Amsterdam', 'Lyon')
+reaches('Amsterdam', 'Paris')
 jrl_result(unreachable('Amsterdam', 'London'))
 ```
 

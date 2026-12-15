@@ -1,8 +1,8 @@
 // Checked answers: these follow from the input program and are every answer of its questions.
-jrl_result(reaches('Amsterdam', 'Amsterdam'))
-jrl_result(reaches('Amsterdam', 'Brussels'))
-jrl_result(reaches('Amsterdam', 'Lyon'))
-jrl_result(reaches('Amsterdam', 'Paris'))
+reaches('Amsterdam', 'Amsterdam')
+reaches('Amsterdam', 'Brussels')
+reaches('Amsterdam', 'Lyon')
+reaches('Amsterdam', 'Paris')
 jrl_result(unreachable('Amsterdam', 'London'))
 
 // Proof check (LS-SPEC 11.2-11.6):

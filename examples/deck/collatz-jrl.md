@@ -38,9 +38,9 @@ All twenty sequences reach 1 and match the Logic Script example. 18 and 19
 take the longest, 21 values each.
 
 ```js
-jrl_result(and(in_range(1, 20, 1), trajectory(1, [1])))
-jrl_result(and(in_range(1, 20, 18), trajectory(18, [18, 9, 28, 14, 7, 22, 11, 34, 17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1])))
-jrl_result(and(in_range(1, 20, 19), trajectory(19, [19, 58, 29, 88, 44, 22, 11, 34, 17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1])))
+and(in_range(1, 20, 1), trajectory(1, [1]))
+and(in_range(1, 20, 18), trajectory(18, [18, 9, 28, 14, 7, 22, 11, 34, 17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1]))
+and(in_range(1, 20, 19), trajectory(19, [19, 58, 29, 88, 44, 22, 11, 34, 17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1]))
 ```
 
 ## What the proof establishes

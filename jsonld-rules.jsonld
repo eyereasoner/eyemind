@@ -57,6 +57,15 @@
     "tail": "jrl:tail",
     "arity": "jrl:arity",
     "comment": "rdfs:comment",
+    "FactsFrom": {
+      "@id": "jrl:FactsFrom",
+      "@context": {
+        "document": {
+          "@id": "jrl:document",
+          "@type": "@id"
+        }
+      }
+    },
     "Proof": {
       "@id": "jrl:Proof",
       "@context": {

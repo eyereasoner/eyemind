@@ -256,10 +256,10 @@
         "@id": "http://example.org/register#rent-equals-partner",
         "http://example.org/register#lacks": [
           {
-            "@id": "http://example.org/register#rent"
+            "@id": "http://example.org/register#partner-rent"
           },
           {
-            "@id": "http://example.org/register#partner-rent"
+            "@id": "http://example.org/register#rent"
           }
         ]
       },

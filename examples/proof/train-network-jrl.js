@@ -1,8 +1,8 @@
 // Answers: each instance of a query() that holds.
-jrl_result(reaches('Amsterdam', 'Amsterdam'))
-jrl_result(reaches('Amsterdam', 'Brussels'))
-jrl_result(reaches('Amsterdam', 'Lyon'))
-jrl_result(reaches('Amsterdam', 'Paris'))
+reaches('Amsterdam', 'Amsterdam')
+reaches('Amsterdam', 'Brussels')
+reaches('Amsterdam', 'Lyon')
+reaches('Amsterdam', 'Paris')
 jrl_result(unreachable('Amsterdam', 'London'))
 
 // Steps: each derived fact and what it rests on: the clause or control that
@@ -13,10 +13,10 @@ step(reaches('Amsterdam', 'Lyon'), clause(13), {V_from: 'Amsterdam', V_to: 'Lyon
 step(reaches('Amsterdam', 'Paris'), clause(13), {V_from: 'Amsterdam', V_to: 'Paris', V_via: 'Brussels'}, [reaches('Amsterdam', 'Brussels'), train('Brussels', 'Paris')])
 
 // Certificate: the derived facts and every answer of each call the questions make.
-called(jrl_result(A), [jrl_result(reaches('Amsterdam', 'Amsterdam')), jrl_result(reaches('Amsterdam', 'Brussels')), jrl_result(reaches('Amsterdam', 'Lyon')), jrl_result(reaches('Amsterdam', 'Paris')), jrl_result(unreachable('Amsterdam', 'London'))])
-called(reaches('Amsterdam', B), [reaches('Amsterdam', 'Amsterdam'), reaches('Amsterdam', 'Brussels'), reaches('Amsterdam', 'Lyon'), reaches('Amsterdam', 'Paris')])
+called(reaches('Amsterdam', A), [reaches('Amsterdam', 'Amsterdam'), reaches('Amsterdam', 'Brussels'), reaches('Amsterdam', 'Lyon'), reaches('Amsterdam', 'Paris')])
+called(jrl_result(B), [jrl_result(unreachable('Amsterdam', 'London'))])
 called(reaches('Amsterdam', 'Brussels'), [reaches('Amsterdam', 'Brussels')])
-called(reaches('Amsterdam', 'Amsterdam'), [reaches('Amsterdam', 'Amsterdam')])
-called(reaches('Amsterdam', 'London'), [])
 called(reaches('Amsterdam', 'Paris'), [reaches('Amsterdam', 'Paris')])
 called(reaches('Amsterdam', 'Lyon'), [reaches('Amsterdam', 'Lyon')])
+called(reaches('Amsterdam', 'Amsterdam'), [reaches('Amsterdam', 'Amsterdam')])
+called(reaches('Amsterdam', 'London'), [])

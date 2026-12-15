@@ -61,7 +61,7 @@ called(reachable(['loc1', 'loc3', 'loc3', 'n', 'n'], [_98, _99, _100], [_101, _1
 called(reachable(['loc1', 'loc3', 'loc3', 'y', 'n'], [_105, _106], [_107, _108, _109, _110, 'y']), [])
 called(reachable(['loc1', 'loc1', 'loc1', 'n', 'n'], [_105, _106], [_107, _108, _109, _110, 'y']), [reachable(['loc1', 'loc1', 'loc1', 'n', 'n'], ['climb_on', 'grab'], ['loc1', 'loc1', 'loc1', 'y', 'y'])])
 called(reachable(['loc1', 'loc1', 'loc1', 'y', 'n'], [_111], [_112, _113, _114, _115, 'y']), [reachable(['loc1', 'loc1', 'loc1', 'y', 'n'], ['grab'], ['loc1', 'loc1', 'loc1', 'y', 'y'])])
-called(legal_move(['loc1', 'loc1', 'loc1', 'y', 'n'], M4, N4), [legal_move(['loc1', 'loc1', 'loc1', 'y', 'n'], 'grab', ['loc1', 'loc1', 'loc1', 'y', 'y']), legal_move(['loc1', 'loc1', 'loc1', 'y', 'n'], 'climb_off', ['loc1', 'loc1', 'loc1', 'n', 'n'])])
+called(legal_move(['loc1', 'loc1', 'loc1', 'y', 'n'], M4, N4), [legal_move(['loc1', 'loc1', 'loc1', 'y', 'n'], 'climb_off', ['loc1', 'loc1', 'loc1', 'n', 'n']), legal_move(['loc1', 'loc1', 'loc1', 'y', 'n'], 'grab', ['loc1', 'loc1', 'loc1', 'y', 'y'])])
 called(reachable(['loc1', 'loc1', 'loc1', 'y', 'y'], [], [_118, _119, _120, _121, 'y']), [reachable(['loc1', 'loc1', 'loc1', 'y', 'y'], [], ['loc1', 'loc1', 'loc1', 'y', 'y'])])
 called(reachable(['loc1', 'loc3', 'loc1', 'n', 'n'], [_111], [_112, _113, _114, _115, 'y']), [])
 called(legal_move(['loc1', 'loc3', 'loc1', 'n', 'n'], S4, T4), [legal_move(['loc1', 'loc3', 'loc1', 'n', 'n'], go('loc1'), ['loc1', 'loc1', 'loc1', 'n', 'n']), legal_move(['loc1', 'loc3', 'loc1', 'n', 'n'], go('loc2'), ['loc1', 'loc2', 'loc1', 'n', 'n'])])

@@ -34,7 +34,7 @@ The answer is the list of the Logic Script example: the 25 primes up to
 97. A logical answer, it is written in JSON-LD as a `jrl:Answer` node.
 
 ```js
-jrl_result(primes(100, [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97]))
+primes(100, [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97])
 ```
 
 ## What the proof establishes

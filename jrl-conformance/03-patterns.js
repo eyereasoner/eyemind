@@ -602,14 +602,12 @@ conformance("JRL: a variable name starting with a digit is rejected", [
   stdout([]),
 ])
 
-conformance("JRL: an underscore variable with letters is rejected", [
+conformance("JRL: an underscore variable with letters is a variable, as in Logic Script", [
   spec("JRL-SPEC.3.2"),
   args("--to eyemind program.jrl data.jsonld"),
   file("program.jrl", ["{ \"@context\": [\"https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld\", {\"ex\": \"http://example.org/\", \"p\": {\"@id\": \"ex:p\", \"@type\": \"@id\"}, \"q\": {\"@id\": \"ex:q\", \"@type\": \"@id\"}, \"r\": {\"@id\": \"ex:r\", \"@type\": \"@id\"}, \"v\": {\"@id\": \"ex:v\"}}], \"@type\": \"Program\", \"statements\": [", "{\"@type\": \"Query\", \"if\": {\"@id\": \"var:_x\", \"p\": \"var:y\"}, \"then\": {\"@id\": \"var:y\", \"q\": \"ex:a\"}}", "] }"]),
   file("data.jsonld", ["{\"@context\": {\"ex\": \"http://example.org/\", \"p\": {\"@id\": \"ex:p\", \"@type\": \"@id\"}}, \"@graph\": [{\"@id\": \"ex:a\", \"p\": \"ex:b\"}, {\"@id\": \"ex:b\", \"p\": \"ex:c\"}]}"]),
-  exit(1),
-  stderr(prefix("eyemind:")),
-  stdout([]),
+  stdout(["// Answers: each instance of a query() that holds.", "result_rdf(iri('http://example.org/b'), iri('http://example.org/q'), iri('http://example.org/a'), 'default_graph')", "result_rdf(iri('http://example.org/c'), iri('http://example.org/q'), iri('http://example.org/a'), 'default_graph')"]),
 ])
 
 conformance("JRL: an empty variable name is rejected", [
@@ -1267,7 +1265,7 @@ conformance("JRL: a blank node belongs to the innermost graph term that holds al
   spec("JRL-SPEC.3.6"),
   args("--to eyemind program.jrl"),
   file("program.jrl", ["{ \"@context\": [\"https://eyereasoner.github.io/eyemind/jsonld-rules.jsonld\", {\"ex\": \"http://example.org/\", \"says\": {\"@id\": \"ex:says\", \"@type\": \"@id\"}, \"likes\": {\"@id\": \"ex:likes\", \"@type\": \"@id\"}, \"p\": {\"@id\": \"ex:p\", \"@type\": \"@id\"}, \"q\": {\"@id\": \"ex:q\", \"@type\": \"@id\"}}], \"@type\": \"Program\", \"statements\": [", "{\"@type\": \"Fact\", \"then\": [{\"@id\": \"ex:ann\", \"says\": {\"quote\": [{\"@id\": \"_:a\", \"p\": \"ex:c\"}, {\"@id\": \"ex:bob\", \"ex:believes\": {\"quote\": {\"@id\": \"_:a\", \"q\": \"ex:d\"}}}]}}, {\"@id\": \"ex:cid\", \"says\": {\"quote\": [{\"@id\": \"ex:bob\", \"ex:believes\": {\"quote\": {\"@id\": \"_:b\", \"q\": \"ex:d\"}}}, {\"@id\": \"_:b\", \"p\": \"ex:c\"}]}}, {\"@id\": \"ex:dan\", \"says\": {\"quote\": [{\"@id\": \"_:e\", \"p\": \"ex:c\"}, {\"@id\": \"ex:bob\", \"ex:believes\": {\"quote\": {\"@id\": \"_:f\", \"q\": \"ex:d\"}}}]}}]},", "{\"@type\": \"Rule\", \"if\": {\"@id\": \"var:s\", \"says\": {\"quote\": [{\"@id\": \"_:u\", \"p\": \"ex:c\"}, {\"@id\": \"ex:bob\", \"ex:believes\": {\"quote\": {\"@id\": \"_:u\", \"q\": \"ex:d\"}}}]}}, \"then\": {\"@id\": \"var:s\", \"@type\": \"ex:Shared\"}},", "{\"@type\": \"Rule\", \"if\": {\"@id\": \"var:s\", \"says\": {\"quote\": [{\"@id\": \"_:u\", \"p\": \"ex:c\"}, {\"@id\": \"ex:bob\", \"ex:believes\": {\"quote\": {\"@id\": \"_:w\", \"q\": \"ex:d\"}}}]}}, \"then\": {\"@id\": \"var:s\", \"@type\": \"ex:Separate\"}}", "] }"]),
-  stdout(["// Conclusions: the facts the program derives, in the order derived.", "rdf(iri('http://example.org/cid'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Shared'), 'default_graph')", "rdf(iri('http://example.org/ann'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Shared'), 'default_graph')", "rdf(iri('http://example.org/dan'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Separate'), 'default_graph')"]),
+  stdout(["// Conclusions: the facts the program derives, in the order derived.", "rdf(iri('http://example.org/ann'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Shared'), 'default_graph')", "rdf(iri('http://example.org/cid'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Shared'), 'default_graph')", "rdf(iri('http://example.org/dan'), iri('http://www.w3.org/1999/02/22-rdf-syntax-ns#type'), iri('http://example.org/Separate'), 'default_graph')"]),
 ])
 
 conformance("JRL: a graph term can be the subject of a triple", [
