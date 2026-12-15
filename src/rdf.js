@@ -591,7 +591,8 @@ class RdfWriter {
     const [a, b, c] = t.args;
     if (t.name === 'iri' && t.args.length === 1 && typeof a === 'string') return this.iri(a);
     if ((t.name === 'bnode' && t.args.length === 2) || (t.name === 'skolem' && t.args.length === 3)) {
-      const key = write(t);
+      // A blank node of two atoms is keyed by them, without writing it.
+      const key = t.name === 'bnode' && typeof a === 'string' && typeof b === 'string' ? `${a.length} ${a}${b}` : write(t);
       if (!this.bnodes.has(key)) this.bnodes.set(key, `_:${this.blankLabel?.(t) ?? `${this.blankNodePrefix}b${this.bnodes.size}`}`);
       return this.bnodes.get(key);
     }

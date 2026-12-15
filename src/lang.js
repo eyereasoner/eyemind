@@ -733,13 +733,45 @@ export function loadText(source, filename = '<program>', io = null) {
 }
 
 // One Program from several sources, given as [text, filename] pairs, run in
-// order.
+// order. A compiler that has its statements as terms gives them as a third
+// item, [text, filename, statements]: they are stated as the text would
+// state them, without compiling and running it as JavaScript.
 export function loadSources(sources, io = null) {
   const builder = new Builder(() => null);
-  for (const [source, filename] of sources) {
-    execute(String(source).replace(/^#![^\n]*/, ''), filename, builder, io);
+  for (const [source, filename, statements] of sources) {
+    if (statements) state(statements, builder, io);
+    else execute(String(source).replace(/^#![^\n]*/, ''), filename, builder, io);
   }
   return builder.program();
+}
+
+// State statements given as terms, { name, args, line }, each as the
+// statement name(...args) on that line of the text states it: a list
+// argument is the array the text writes.
+function state(statements, builder, io) {
+  const goal = (term) => normalizeGoal(term);
+  let line = null;
+  const locate = builder.locate;
+  builder.locate = () => line;
+  try {
+    for (const statement of statements) {
+      ({ line } = statement);
+      const { name, args } = statement;
+      if (name === 'fact') for (const term of args) builder.add('fact', term, [], line);
+      else if (name === 'implies' || name === 'restricted') builder.add(name === 'implies' ? 'forward' : 'restricted', goal(args[1]), [goal(args[0])], line);
+      else if (name === 'implied_by') builder.add('backward', args[0], [goal(args[1])], line);
+      else if (name === 'query') builder.add('query', TRUE_ATOM, args.map(goal), line);
+      else if (name === 'contradiction') builder.add('contradiction', 'false', args.map(goal), line);
+      else if (name === 'tabled') builder.add('tabled', new Struct('tabled', args), [], line);
+      else if (name === 'facts_from') within(builder, () => exportsFor(io).facts_from(...args));
+      else throw new EyemindError(`${name} is not a statement`);
+    }
+  } catch (error) {
+    if (error instanceof EyemindError && line !== null && !error.message.startsWith('line ')) throw new EyemindError(`line ${line}: ${error.message}`);
+    throw error;
+  } finally {
+    builder.locate = locate;
+  }
 }
 
 // The clauses of statements that are document terms, read and never run:

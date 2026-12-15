@@ -95,6 +95,39 @@ export const JRL_CONTEXT = {
 
 const isIri = (term) => term instanceof Struct && term.name === 'iri';
 const isBlank = (term) => term instanceof Struct && term.name === 'bnode';
+
+// The canonical text of a term, made once per label for a blank node: a
+// dataset repeats its blank nodes as new terms in every quad that holds them.
+// Each term object, once written, is looked up by itself.
+function blankWriter() {
+  const texts = new Map(), written = new WeakMap();
+  return (term) => {
+    if (!isBlank(term)) return write(term);
+    let text = written.get(term);
+    if (text !== undefined) return text;
+    const label = `${term.args[0]}\u0001${term.args[1]}`;
+    text = texts.get(label);
+    if (text === undefined) {
+      texts.set(label, text = typeof term.args[0] === 'string' && typeof term.args[1] === 'string'
+        ? `bnode(${quote(term.args[0])}, ${quote(term.args[1])})` : write(term));
+    }
+    written.set(term, text);
+    return text;
+  };
+}
+
+// A key that two terms of a dataset share exactly when identity() keys them
+// alike, made without walking the terms the dataset holds most: graph
+// names, IRIs and blank nodes. The tags keep the three apart from each
+// other and from identity()'s keys, which start with a NUL.
+function keyOf(term) {
+  if (typeof term === 'string') return `a${term}`;
+  if (term instanceof Struct && term.args.length === 1 && term.name === 'iri' && typeof term.args[0] === 'string') return `i${term.args[0]}`;
+  if (isBlank(term) && typeof term.args[0] === 'string' && typeof term.args[1] === 'string') {
+    return `b${term.args[0].length} ${term.args[0]}${term.args[1]}`;
+  }
+  return identity(term);
+}
 const isWitness = (name) => name.startsWith('W_');
 const STATEMENTS = new Set(['Fact', 'Rule', 'RestrictedRule', 'BackwardRule', 'Query', 'Contradiction', 'Tabled', 'FactsFrom']);
 // The relations the compiled program states itself, by name and arity.
@@ -249,6 +282,7 @@ export function orderedJrlDataset(quads) {
 // of the statement they hold. A long program is thus no long chain of blank
 // nodes for canonicalization to follow.
 export function orderedProgramDataset(quads) {
+  const write = blankWriter();
   const STATEMENTS_LIST = `${JRL}statements`, FIRST = `${RDF}first`, REST = `${RDF}rest`;
   const blanksOf = (term, out = []) => {
     if (isBlank(term)) out.push(write(term));
@@ -343,15 +377,232 @@ export function orderedProgramDataset(quads) {
     if (term instanceof Struct && term.name === 'triple') return new Struct('triple', term.args.map(rename));
     return term;
   };
+  // Each quad's N-Quads line is its key, written in one pass: a literal
+  // escapes its line breaks, so the lines are the quads.
+  const keys = writeRdf(quads, { format: 'n-quads', blankLabel: (term) => issued.get(write(term)) ?? write(term) }).split('\n');
   const ordered = new Map();
-  for (const quad of quads) {
-    const key = writeRdf([quad], { format: 'n-quads', blankLabel: (term) => issued.get(write(term)) ?? write(term) });
-    ordered.set(key, quad.map(rename));
-  }
+  quads.forEach((quad, k) => { if (!ordered.has(keys[k])) ordered.set(keys[k], quad.map(rename)); });
   return [...ordered.keys()].sort(compareText).map((key) => ordered.get(key));
 }
 
-export function compileJsonLdRules(text, { filename, base, scope, loadDocument, patterns: first = 0 }) {
+// A logical program read as the JSON it is, without its RDF dataset: one
+// whose context is the published one and whose statements hold only calls,
+// lists, variables, IRIs and literals. It compiles to what the RDF reading
+// gives, and returns null for anything else, which the RDF reading then
+// compiles, or rejects with its own error.
+const PREFIXES = /^(?:ls|var|rdf|rdfs|xsd):/;
+const PLAIN_IRI = /^[A-Za-z][A-Za-z0-9+.-]*:[^\s<>"{}|\\^`\u0000- ]*$/;
+const FIELDS = {
+  Fact: ['then'], Rule: ['and', 'then'], RestrictedRule: ['and', 'then'], BackwardRule: ['and', 'then'],
+  Query: ['and', 'then'], Contradiction: ['and'], Tabled: ['call', 'arity'], FactsFrom: ['document'],
+};
+class Indirect extends Error {}
+
+// A document's JSON, parsed once for both the test whether it is a program
+// and its reading: the last text parsed is kept.
+let parsed = { text: null, json: undefined };
+export function programJson(text) {
+  if (parsed.text !== text) {
+    let json;
+    try {
+      json = JSON.parse(text);
+    } catch {
+      json = undefined;
+    }
+    parsed = { text, json };
+  }
+  return parsed.json;
+}
+
+// The text of a statement the direct reading states, as the RDF reading
+// writes it.
+function statementText({ name, args }) {
+  const list = (term) => `[${(properListItems(term) ?? []).map(source).join(', ')}]`;
+  switch (name) {
+    case 'fact': return `fact(${source(args[0])})`;
+    case 'implies': case 'restricted': return `${name}(${list(args[0])}, ${list(args[1])})`;
+    case 'implied_by': return `implied_by(${source(args[0])}, ${list(args[1])})`;
+    case 'query': return `query(${args.map(source).join(', ')})`;
+    case 'contradiction': return `contradiction(${list(args[0])})`;
+    case 'tabled': return `tabled(${quote(args[0])}, ${source(args[1])})`;
+    default: return `facts_from(${quote(args[0])})`;
+  }
+}
+
+function directProgram(text, { base, patterns }) {
+  const document = programJson(text);
+  if (document === undefined) return null;
+  const indirect = () => { throw new Indirect(); };
+  const object = (value) => value !== null && typeof value === 'object' && !Array.isArray(value);
+  const only = (value, keys) => { if (!object(value) || Object.keys(value).some((k) => !keys.includes(k))) indirect(); };
+  const comment = (value) => value === undefined || typeof value === 'string' || (Array.isArray(value) && value.every((item) => typeof item === 'string'));
+  const facts = [], library = new Set(), named = new Set(), statements = [];
+  // The statements stated, for loadSources; their text is written on demand.
+  const stated = [];
+  const say = (name, args) => stated.push({ name, args, line: stated.length + 1 });
+  let generalized = false, rdfQueries = false, termQueries = false;
+  try {
+    only(document, ['@context', '@type', 'statements', 'comment']);
+    if (document['@context'] !== JRL_CONTEXT_URL || document['@type'] !== 'Program' || !comment(document.comment)) indirect();
+    if (!Array.isArray(document.statements)) indirect();
+    const checkName = (name, arity, role, nested) => {
+      const key = `${name}/${arity}`;
+      if (key === 'rdf/4') return;
+      if (name === '.' || PRIVATE.has(key) || name.startsWith('ls_')) indirect();
+      if (RDF_FUNCTIONS.has(name) && role !== 'if' && !nested) indirect();
+      if (name.startsWith('srl_')) named.add(name);
+    };
+    const callName = (name) => (typeof name === 'string' && name && name !== EMPTY ? name : indirect());
+    const term = (value, role, nested = false) => {
+      if (typeof value === 'string') return value;
+      if (typeof value === 'number') return Number.isSafeInteger(value) ? BigInt(value) : indirect();
+      if (!object(value)) return indirect();
+      if ('call' in value) {
+        only(value, ['call', 'args']);
+        const name = callName(value.call);
+        if (value.args !== undefined && !Array.isArray(value.args)) indirect();
+        const args = (value.args ?? []).map((item) => term(item, role, true));
+        checkName(name, args.length, role, nested);
+        const builtin = RDF_FUNCTIONS.get(name);
+        if (builtin) {
+          if (args.length !== builtin[1]) indirect();
+          library.add(builtin[2] ?? builtin[0]);
+        }
+        return args.length ? new Struct(builtin?.[0] ?? name, args) : name;
+      }
+      if ('list' in value) {
+        only(value, ['list', 'tail']);
+        if (!Array.isArray(value.list) || (value.tail !== undefined && !value.list.length)) indirect();
+        const items = value.list.map((item) => term(item, role, nested));
+        return listFromItems(items, value.tail === undefined ? EMPTY : term(value.tail, role, nested));
+      }
+      if ('@id' in value) {
+        only(value, ['@id']);
+        const id = value['@id'];
+        if (typeof id !== 'string') indirect();
+        const name = id.startsWith('var:') ? id.slice(4) : id.startsWith(VARIABLE) ? id.slice(VARIABLE.length) : null;
+        if (name === '_') return new Var('_');
+        if (name !== null) return /^(?:[A-Za-z][A-Za-z0-9_]*|_[A-Za-z0-9_]+)$/.test(name) ? new Var(/^[A-Z_]/.test(name) ? name : `V_${name}`) : indirect();
+        return PLAIN_IRI.test(id) && !PREFIXES.test(id) && !id.startsWith('_:') ? new Struct('iri', [id]) : indirect();
+      }
+      only(value, ['@value', '@type']);
+      const [lexical, type] = [value['@value'], value['@type']];
+      if (typeof lexical !== 'string') indirect();
+      if (['Float', 'ls:Float', `${JRL}Float`].includes(type)) {
+        const number = Number(lexical);
+        return /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/.test(lexical) && Number.isFinite(number) ? number : indirect();
+      }
+      if (['String', 'ls:String', `${JRL}String`].includes(type)) return new Struct('literal', [lexical, new Struct('datatype', [`${XSD}string`])]);
+      if (['xsd:integer', `${XSD}integer`].includes(type) && /^-?(?:0|[1-9][0-9]*)$/.test(lexical)) return BigInt(lexical);
+      return indirect();
+    };
+    // A then holds calls; a statement's heads are in the order of their text.
+    const heads = (value, role) => {
+      const items = Array.isArray(value) ? value : [value];
+      if (!items.length || items.some((item) => !object(item) || !('call' in item))) indirect();
+      return items.map((item) => term(item, role)).sort(byText);
+    };
+    const premisesOf = (value) => {
+      if (value === undefined) return [];
+      return (Array.isArray(value) ? value : [value]).map((item) => (Array.isArray(item) || item === null || typeof item === 'boolean' ? indirect() : term(item, 'if')));
+    };
+    for (const [i, node] of document.statements.entries()) {
+      const kind = object(node) ? node['@type'] : null;
+      if (typeof kind !== 'string' || !Object.hasOwn(FIELDS, kind)) indirect();
+      only(node, ['@type', 'comment', ...FIELDS[kind]]);
+      if (!comment(node.comment)) indirect();
+      statements.push({ node: new Struct('bnode', ['<JSON-LD program>', `s${i + 1}`]), type: new Struct('iri', [JRL + kind]), kind, index: i + 1, start: stated.length });
+      if (kind === 'FactsFrom') {
+        const location = node.document;
+        if (typeof location !== 'string' || PREFIXES.test(location) || location.startsWith('_:') || /[\s<>"{}|\\^`%#?]/.test(location)) indirect();
+        let iri;
+        try {
+          iri = base ? new URL(location, base).href : new URL(location).href;
+        } catch {
+          indirect();
+        }
+        if (!/^(?:file|https?):/.test(iri) || (!base && !PLAIN_IRI.test(location))) indirect();
+        const path = iri.startsWith('file:') ? decodeURIComponent(new URL(iri).pathname) : iri;
+        say('facts_from', [path]);
+        continue;
+      }
+      if (kind === 'Tabled') {
+        const name = callName(node.call), arity = node.arity;
+        if (RDF_FUNCTIONS.has(name) || !Number.isSafeInteger(arity) || arity < 0) indirect();
+        if (`${name}/${arity}` !== 'rdf/4') checkName(name, arity, 'head', false);
+        say('tabled', [name, BigInt(arity)]);
+        continue;
+      }
+      if (kind === 'Fact') {
+        for (const head of heads(node.then, 'fact')) {
+          generalized ||= isQuad(head);
+          say('fact', [head]);
+          facts.push(head);
+        }
+        continue;
+      }
+      const premises = premisesOf(node.and);
+      if (!premises.length) indirect();
+      if (kind === 'Contradiction') {
+        const goals = waiting(premises, []);
+        say('contradiction', [listFromItems(goals)]);
+        continue;
+      }
+      const forward = kind === 'Rule' || kind === 'RestrictedRule';
+      const all = heads(node.then, forward ? 'then' : 'head');
+      if (kind === 'BackwardRule' && all.length !== 1) indirect();
+      const goals = waiting(premises, kind === 'BackwardRule' ? variables(all) : []);
+      generalized ||= all.some(isQuad);
+      if (kind === 'Rule' || kind === 'RestrictedRule') {
+        const name = kind === 'Rule' ? 'implies' : 'restricted';
+        say(name, [listFromItems(goals), listFromItems(all)]);
+      } else if (kind === 'BackwardRule') {
+        say('implied_by', [all[0], listFromItems(goals)]);
+      } else {
+        for (const head of all) {
+          // A query whose answer is its own goals is query(G1, G2, ...).
+          if (source(head) === source(premises.reduce((left, goal) => new Struct('and', [left, goal])))) {
+            say('query', premises);
+            continue;
+          }
+          const rdf = isQuad(head);
+          rdfQueries ||= rdf;
+          termQueries ||= !rdf;
+          const result = new Struct(rdf ? 'result_rdf' : 'ls_result', rdf ? head.args : [head]);
+          say('implied_by', [result, listFromItems(goals)]);
+        }
+      }
+    }
+  } catch (error) {
+    if (error instanceof Indirect) return null;
+    throw error;
+  }
+  const render = () => `${stated.map(statementText).join('\n')}\n`;
+  const origins = [];
+  for (const [i, info] of statements.entries()) {
+    if (info.kind === 'Tabled') continue;
+    const end = statements[i + 1]?.start ?? stated.length;
+    for (let j = info.start; j < end; j++) origins.push(info);
+  }
+  return { render, generalized, facts, library, named, patterns, program: new Struct('bnode', ['<JSON-LD program>', 'program']), requires: [],
+    inspection: new Set(), statements, origins, rdfChecks: false, graphTerms: false, rdfQueries, termQueries, direct: true, stated };
+}
+
+// Heads in the order of their canonical texts: a then is a set of graphs,
+// whose RDF reading gives no order of its own.
+const byText = (a, b) => compareText(write(a), write(b));
+
+export function compileJsonLdRules(text, { filename, base, scope, loadDocument, patterns: first = 0, direct = true }) {
+  if (direct) {
+    const compiled = directProgram(text, { base, patterns: first });
+    // The source relations read a program's dataset: it is made on demand.
+    if (compiled) {
+      return Object.defineProperty(compiled, 'quads', {
+        get: () => compileJsonLdRules(text, { filename, base, scope, loadDocument, patterns: first, direct: false }).quads,
+      });
+    }
+  }
+  const identity = keyOf;
   const error = (message) => { throw new EyemindError(`${filename}: ${message}`); };
   const loader = (url) => {
     if (url === JRL_CONTEXT_URL) return { document: JRL_CONTEXT, documentUrl: url };
@@ -767,6 +1018,10 @@ export function compileJsonLdRules(text, { filename, base, scope, loadDocument, 
     return variable(node, at, role, true);
   }
 
+  // Heads that are all calls, in the order of their texts.
+  const callHeads = (heads) => heads.every((head) => !patterned.has(head) && !(head instanceof Struct && head.name === 'ls_unquote'))
+    ? heads.sort(byText) : heads;
+
   const [program] = programs, statements = [];
   const requires = values(program, `${JRL}requires`);
   if (!requires.every(isIri)) error('ls:requires needs a program IRI');
@@ -801,7 +1056,7 @@ export function compileJsonLdRules(text, { filename, base, scope, loadDocument, 
     });
     if (kind === 'Fact') {
       if (values(node, `${JRL}if`).length || values(node, `${JRL}and`).length) error(`${at} a Fact has only then`);
-      const heads = graphsOf('then').flatMap((name) => patternGraph(name, `${at} then`, 'fact'));
+      const heads = callHeads(graphsOf('then').flatMap((name) => patternGraph(name, `${at} then`, 'fact')));
       if (!heads.length) error(`${at} needs facts in then`);
       for (const head of heads) {
         generalized ||= isQuad(head) && !checked(head);
@@ -830,7 +1085,7 @@ export function compileJsonLdRules(text, { filename, base, scope, loadDocument, 
       continue;
     }
     const forward = kind === 'Rule' || kind === 'RestrictedRule';
-    const all = graphsOf('then').flatMap((name) => patternGraph(name, `${at} then`, forward ? 'then' : 'head'));
+    const all = callHeads(graphsOf('then').flatMap((name) => patternGraph(name, `${at} then`, forward ? 'then' : 'head')));
     if (!all.length) error(`${at} needs a head in then`);
     const goals = waiting(premises, kind === 'BackwardRule' ? variables(all) : []).map(source);
     // An unquoting head states each triple of its graph term, in a clause of
@@ -937,13 +1192,14 @@ export function jrlCatalogue(files) {
     }
   }
   const lines = [];
-  for (const { program, statements, quads } of files) {
-    const add = (name, args) => lines.push(`fact(${source(new Struct(name, [program, ...args]))})`);
+  for (const file of files) {
+    const add = (name, args) => lines.push(`fact(${source(new Struct(name, [file.program, ...args]))})`);
     if (requested.has('ls_statement')) {
-      for (const { index, node, type } of statements) add('ls_statement', [BigInt(index), node, type]);
+      for (const { index, node, type } of file.statements) add('ls_statement', [BigInt(index), node, type]);
     }
+    // A program read directly makes its dataset only when it is asked for.
     if (requested.has('ls_source')) {
-      for (const quad of quads) add('ls_source', quad);
+      for (const quad of file.quads) add('ls_source', quad);
     }
   }
   return lines.length ? lines.join('\n') + '\n' : '';

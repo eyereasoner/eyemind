@@ -5,7 +5,9 @@ import { checkProof, loadText, readTerm, run } from '../src/index.js';
 import { defaultFormat, loadInputs, writeConclusions } from '../src/formats.js';
 import { parseRdf, rdfDocument, writeRdf } from '../src/rdf.js';
 import { explainJrl } from '../src/jrl-explain.js';
-import { JRL_CONTEXT, JRL_CONTEXT_URL, writeJsonLdRules } from '../src/jsonld-rules.js';
+import { JRL_CONTEXT, JRL_CONTEXT_URL, compileJsonLdRules, writeJsonLdRules } from '../src/jsonld-rules.js';
+import { loadSources } from '../src/lang.js';
+import { write } from '../src/writer.js';
 
 const JRL = 'https://eyereasoner.github.io/eyemind/logic-script#';
 const XSD = 'http://www.w3.org/2001/XMLSchema#';
@@ -460,6 +462,47 @@ contradiction(edge(X, X))`;
     ]) {
       assert.throws(() => load(doc(statement)), message);
     }
+  },
+
+  'a logical program read directly compiles as its RDF reading does, and states the same clauses'() {
+    const v = (name) => ref(`var:${name}`);
+    const text = JSON.stringify({ '@context': JRL_CONTEXT_URL, '@type': 'Program', comment: 'read directly', statements: [
+      { '@type': 'Fact', comment: 'every kind of term', then: call('n', 5, { '@value': '123456789012345678901234', '@type': 'xsd:integer' },
+        { '@value': '1.5', '@type': 'Float' }, { '@value': 'x', '@type': 'String' }, ref('http://example.org/a'), { list: [1, v('_')], tail: v('T') }) },
+      { '@type': 'Rule', and: [call('n', v('A'), v('B'), v('C'), v('D'), v('E'), v('L'))], then: [call('h2'), call('h1', v('A')), call('h10')] },
+      { '@type': 'BackwardRule', and: [call('n', v('x'), v('_'), v('_'), v('_'), v('_'), v('_')), 'true'], then: call('b', v('x')) },
+      { '@type': 'Query', and: [call('h1', v('A'))], then: call('h1', v('A')) },
+      { '@type': 'Query', and: [call('b', v('X'))], then: call('r', v('X')) },
+      { '@type': 'Contradiction', and: [call('b', 6)] },
+      { '@type': 'Tabled', call: 'b', arity: 1 },
+    ] });
+    const options = { filename: 'p.jsonld', base: 'file:///work/p.jsonld' };
+    const direct = compileJsonLdRules(text, options), rdf = compileJsonLdRules(text, { ...options, direct: false });
+    assert.ok(direct.direct && !rdf.direct);
+    assert.equal(direct.render(false), rdf.render(false));
+    assert.deepEqual([direct.termQueries, direct.rdfQueries, direct.facts.map((f) => write(f))], [rdf.termQueries, rdf.rdfQueries, rdf.facts.map((f) => write(f))]);
+    assert.deepEqual(direct.origins.map((o) => o.index), rdf.origins.map((o) => o.index));
+    // A then is a set of graphs: its calls are in the order of their texts.
+    assert.ok(direct.render(false).includes("implies([struct('n', A, B, C, D, E, L)], ['h10', 'h2', struct('h1', A)])"));
+    const clauses = (sources) => loadSources(sources).sources.map((c) => `${c.kind} ${c.line} ${write(c.head)} ${c.body.map((g) => write(g))}`);
+    assert.deepEqual(clauses([[null, 'p.jsonld', direct.stated]]), clauses([[rdf.render(false), 'p.jsonld']]));
+    // Graph patterns, and any form it does not know, are left to the RDF reading.
+    assert.equal(compileJsonLdRules(program(rule({ if: { '@id': 'var:s', 'ex:p': 1 } }, { '@id': 'var:s', 'ex:q': 1 })), options).direct, undefined);
+    assert.equal(compileJsonLdRules(text.replace('"read directly"', '{"@id": "ex:x"}'), options).direct, undefined);
+    // Its dataset is still made when the source relations ask for it.
+    assert.deepEqual(direct.quads.length, rdf.quads.length);
+  },
+
+  'a JSON-LD program is an output contract of the RDF profiles'() {
+    const contract = JSON.stringify({ '@context': [JRL_CONTEXT_URL, { ex: EX }], '@type': 'Program', statements: [
+      { '@type': 'Query', if: { '@id': 'var:x', '@type': 'ex:B' }, then: { '@id': 'var:x', '@type': 'ex:B' } }] });
+    const data = `PREFIX ex: <${EX}> PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> ex:a a ex:A . ex:A rdfs:subClassOf ex:B . ex:B rdfs:subClassOf ex:C .`;
+    const loaded = loadInputs([[data, 'data.ttl'], [contract, 'contract.jsonld']], null, { owl2rl: true });
+    const answers = run(loaded.program).answers.join('\n');
+    assert.match(answers, /example\.org\/a'\), iri\('http:\/\/www\.w3\.org\/1999\/02\/22-rdf-syntax-ns#type'\), iri\('https:\/\/example\.org\/B'\)/);
+    assert.doesNotMatch(answers, /example\.org\/C'/);
+    const other = JSON.stringify({ '@context': JRL_CONTEXT_URL, '@type': 'Program', statements: [{ '@type': 'Fact', then: call('p', 1) }] });
+    assert.throws(() => loadInputs([[data, 'data.ttl'], [other, 'contract.jsonld']], null, { owl2rl: true }), /an output contract states only queries of triple patterns/);
   },
 
   'the train network returns the same answers in JSON-LD Rules and Logical English'() {

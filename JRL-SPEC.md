@@ -785,6 +785,9 @@ and `findall` can observe it. An implementation therefore uses this order:
   SHA-256 and canonical blank node identifiers;
 - the graphs a pattern refers to, in the order of the quads that refer to
   them;
+- the heads of a statement whose `then` holds only calls, in the code point
+  order of their canonical texts (LS-SPEC Section 9), since the graphs of
+  `then` and their calls have no order of their own;
 - the merged quads of the companion data in that same order, before the
   rule files, which compile in input order.
 
