@@ -22,7 +22,7 @@ const load = (text) => loadInputs([[text, 'rules.jrl']]);
 
 export const tests = {
   'JRL reads policy annotations only from programs and explains the checked decision'() {
-    const files = ['examples/trusted-reports-jrl.jrl', 'examples/data/trusted-reports-jrl.jrl'];
+    const files = ['examples/trusted-reports-ld.jsonld', 'examples/data/trusted-reports-ld.jsonld'];
     const [client, policy] = files.map((name) => [readFileSync(name, 'utf8'), name]);
     const data = ['PREFIX ex: <https://example.org/rail/> ex:reopening ex:accepts ex:traveller .', 'extra.ttl'];
     const loaded = loadInputs([client, data, policy]);
@@ -62,7 +62,7 @@ export const tests = {
   },
 
   'JRL explains recursive answers, shared premises and empty results'() {
-    const result = cli(['--explain', 'examples/family-recursion-jrl.jrl', 'examples/data/family-recursion-jrl.jsonld']);
+    const result = cli(['--explain', 'examples/family-recursion-ld.jsonld', 'examples/data/family-recursion-ld.jsonld']);
     assert.equal(result.code, 0, result.stderr);
     assert.match(result.stdout, /BackwardRule .*statement 2/);
     assert.match(result.stdout, /because of \[\d+\]/);
@@ -102,7 +102,7 @@ export const tests = {
     assert.doesNotMatch(all, /^"chat"@fr/m);
   },
 
-  'JSON-LD Rules read the bundled context, any equivalent expansion, and activate only for .jrl'() {
+  'JSON-LD Rules read the bundled context, any equivalent expansion, and a .jsonld file of type Program'() {
     assert.deepEqual(JSON.parse(readFileSync('logic-script.jsonld', 'utf8')), JRL_CONTEXT);
     const text = program(rule({ if: { '@id': 'var:s', 'ex:p': 42 } }, { '@id': 'var:s', 'ex:q': 42 }));
     const expanded = writeRdf(parseRdf(text, { format: 'json-ld', loadDocument: () => ({ document: JRL_CONTEXT }) }).quads, { format: 'json-ld' });
@@ -113,11 +113,11 @@ export const tests = {
     assert.deepEqual(result.answers, [`rdf(iri('${EX}x'), iri('${EX}q'), 42, 'default_graph')`]);
     assert.ok(checkProof(equivalent.program, result.proof).valid);
     assert.doesNotMatch(compact.text, /ls_subject|ls_resource|is_ground/);
-    // As .jsonld the same document is data, its published context supplied
-    // without a host that could retrieve it.
-    const asData = loadInputs([[text, 'data.jsonld'], data]);
-    assert.doesNotMatch(asData.text, /implies/);
-    assert.match(asData.text, new RegExp(`iri\\('${JRL}Program'\\)`));
+    // As .jsonld the same document is a program too: its top object is of
+    // type Program, and its published context is supplied without a host
+    // that could retrieve it.
+    const asJsonLd = loadInputs([[text, 'rules.jsonld'], data]);
+    assert.equal(asJsonLd.text, compact.text.replaceAll('rules.jrl', 'rules.jsonld'));
   },
 
   'JSON-LD Rules reject unsafe heads, misplaced calls and blank nodes, and the retired quad nodes'() {
@@ -264,7 +264,7 @@ export const tests = {
       ['family-recursion', 'n3'], ['inventory', 'srl', true], ['orders', 'srl', true],
       ['property-paths', 'srl', true], ['good-cobbler', 'srl', true],
     ]) {
-      const inputs = [`examples/${name}-jrl.jrl`, `examples/data/${name}-jrl.jsonld`];
+      const inputs = [`examples/${name}-ld.jsonld`, `examples/data/${name}-ld.jsonld`];
       const translated = cli(data ? ['--all', ...inputs] : inputs);
       const native = cli([`examples/${name}-${original}.${original}`]);
       assert.equal(translated.code, 0, translated.stderr);
@@ -276,7 +276,7 @@ export const tests = {
     // Graph terms and unquoting: the same triples, a graph term among them.
     const conclusions = (args, pattern) => cli(['--to', 'eyemind', ...args]).stdout.split('\n')
       .filter((line) => line.startsWith('rdf(')).map((line) => line.replace(pattern, ')')).sort();
-    const quoted = conclusions(['examples/graph-terms-jrl.jrl'], /, 'default_graph'\)$/);
+    const quoted = conclusions(['examples/graph-terms-ld.jsonld'], /, 'default_graph'\)$/);
     assert.equal(quoted.length, 7);
     assert.deepEqual(quoted, conclusions(['examples/graph-terms-n3.n3'], /\)$/));
   },
@@ -463,7 +463,7 @@ contradiction(edge(X, X))`;
   },
 
   'the train network returns the same answers in JSON-LD Rules and Logical English'() {
-    const translated = cli(['examples/train-network-jrl.jrl']);
+    const translated = cli(['examples/train-network-ld.jsonld']);
     const native = cli(['examples/train-network-en.le']);
     assert.equal(translated.code, 0, translated.stderr);
     assert.equal(native.code, 0, native.stderr);

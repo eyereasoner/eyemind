@@ -888,7 +888,7 @@
         const name = source.name.trim() || '-';
         const mode = byId('mode').value;
         const defaultOutput = mode === '' && !byId('goal').value.trim();
-        const answerFormat = defaultOutput ? (/\.jrl$/i.test(name) ? 'jsonld' : name.match(/\.(le|pl)$/i)?.[1].toLowerCase()) : undefined;
+        const answerFormat = defaultOutput ? (/\.(?:jrl|jsonld)$/i.test(name) ? 'jsonld' : name.match(/\.(le|pl)$/i)?.[1].toLowerCase()) : undefined;
         const jsonReport = byId('json').checked && ['--check-proof', '--prove-and-check'].includes(mode);
         const messages = byId('messages');
         outputName = args.includes('--proof') || args.includes('-p') ? 'proof.js' : 'output.js';
@@ -990,7 +990,7 @@
               else if (stateUrl !== null) applyState(normalizeState(JSON.parse((await fetchSource(stateUrl, '', signal)).text)));
               else {
                 applyState(normalizeState({ source: { name: '-', text: defaultProgram } }));
-                await loadExample(example.replace(/\.(?:js|n3|srl|jrl|rq|ttl|trig)$/, ''), signal);
+                await loadExample(example.replace(/\.(?:js|n3|srl|jrl|jsonld|rq|ttl|trig)$/, ''), signal);
               }
               sharedLoaded = true;
               setShareStatus('Opened shared playground. Changes save locally.');
@@ -1021,11 +1021,11 @@
       const leGroups = { en: 'Logical English', nl: 'Logisch Nederlands',
         ...Object.fromEntries(Object.entries(leLanguages).map(([code, { name }]) => [code, name])) };
       const formatGroups = { js: 'Logic Script', pl: 'Prolog', n3: 'Notation3', srl: 'SPARQL RL', rq: 'SPARQL',
-        ru: 'SPARQL Update', jrl: 'JSON-LD Rules' };
+        ru: 'SPARQL Update', jrl: 'JSON-LD Rules', jsonld: 'JSON-LD Rules' };
       const groupOf = (entry) => {
         const code = entry.name.match(/-([a-z]{2})-le$/)?.[1];
         if (code) return leGroups[code] ?? 'Logical English';
-        const native = entry.files?.find((file) => /\.(?:js|pl|n3|srl|jrl|rq|ru)$/.test(file));
+        const native = entry.files?.find((file) => /\.(?:js|pl|n3|srl|jrl|rq|ru)$/.test(file) || /^[^/]+\.jsonld$/.test(file));
         return entry.files ? formatGroups[native?.split('.').at(-1)] ?? 'RDF' : formatGroups.js;
       };
       const order = ['Logic Script', ...Object.values(leGroups), ...Object.values(formatGroups).slice(1), 'RDF'];

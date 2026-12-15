@@ -1478,11 +1478,11 @@ directly with the examples they port.
 
 | JRL | Original | Comparison |
 | --- | --- | --- |
-| [Ancestry on demand](https://eyereasoner.github.io/eyemind/examples/deck/family-recursion-jrl) | [Notation3](https://eyereasoner.github.io/eyemind/examples/deck/family-recursion-n3) | Three ancestry triples |
-| [Stock across locations](https://eyereasoner.github.io/eyemind/examples/deck/inventory-jrl) | [SPARQL RL](https://eyereasoner.github.io/eyemind/examples/deck/inventory-srl) | Input and inferred RDF with `--all` |
-| [One invoice per order](https://eyereasoner.github.io/eyemind/examples/deck/orders-jrl) | [SPARQL RL](https://eyereasoner.github.io/eyemind/examples/deck/orders-srl) | Input and inferred RDF up to blank node labels with `--all` |
-| [Graph terms](https://eyereasoner.github.io/eyemind/examples/deck/graph-terms-jrl) | [Notation3](https://eyereasoner.github.io/eyemind/examples/deck/graph-terms-n3) | The same seven conclusions, a graph term among them |
-| [Train network from Amsterdam](https://eyereasoner.github.io/eyemind/examples/deck/train-network-jrl) | [Logical English](https://eyereasoner.github.io/eyemind/examples/deck/train-network-en-le) | Same reachable and unreachable cities |
+| [Ancestry on demand](https://eyereasoner.github.io/eyemind/examples/deck/family-recursion-ld) | [Notation3](https://eyereasoner.github.io/eyemind/examples/deck/family-recursion-n3) | Three ancestry triples |
+| [Stock across locations](https://eyereasoner.github.io/eyemind/examples/deck/inventory-ld) | [SPARQL RL](https://eyereasoner.github.io/eyemind/examples/deck/inventory-srl) | Input and inferred RDF with `--all` |
+| [One invoice per order](https://eyereasoner.github.io/eyemind/examples/deck/orders-ld) | [SPARQL RL](https://eyereasoner.github.io/eyemind/examples/deck/orders-srl) | Input and inferred RDF up to blank node labels with `--all` |
+| [Graph terms](https://eyereasoner.github.io/eyemind/examples/deck/graph-terms-ld) | [Notation3](https://eyereasoner.github.io/eyemind/examples/deck/graph-terms-n3) | The same seven conclusions, a graph term among them |
+| [Train network from Amsterdam](https://eyereasoner.github.io/eyemind/examples/deck/train-network-ld) | [Logical English](https://eyereasoner.github.io/eyemind/examples/deck/train-network-en-le) | Same reachable and unreachable cities |
 
 ## Appendix B. Design notes
 

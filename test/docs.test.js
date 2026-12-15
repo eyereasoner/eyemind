@@ -414,8 +414,8 @@ ${query.replace('NAME', 'total')} total ${result}.`;
       const title = deck.match(/^# (.+)$/m)[1];
       for (const file of files) assert.ok(deck.includes(`/examples/${file})`), file);
       assert.ok(deck.includes(`/playground/#example=${entry.name})`), entry.name);
-      const languages = { le: 'Logical English', pl: 'Prolog', n3: 'Notation3', srl: 'SPARQL RL', jrl: 'JSON-LD Rules', rq: 'SPARQL', ru: 'SPARQL Update' };
-      const native = files.find((file) => /\.(le|pl|n3|srl|jrl|rq|ru)$/.test(file));
+      const languages = { le: 'Logical English', pl: 'Prolog', n3: 'Notation3', srl: 'SPARQL RL', jrl: 'JSON-LD Rules', jsonld: 'JSON-LD Rules', rq: 'SPARQL', ru: 'SPARQL Update' };
+      const native = files.find((file) => /\.(le|pl|n3|srl|jrl|rq|ru)$/.test(file) || /^[^/]+\.jsonld$/.test(file));
       const code = native?.endsWith('.le') ? leLanguage(document(`examples/${native}`)) : null;
       const input = code === 'nl' ? 'Logisch Nederlands' : leLanguages[code]?.name ?? (native ? languages[native.split('.').at(-1)]
         : files.some((file) => /\.(ttl|trig|nt|nq)$/.test(file)) ? 'RDF' : 'Logic Script');

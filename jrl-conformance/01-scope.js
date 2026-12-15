@@ -8,10 +8,12 @@ conformance("JRL: an expanded document without a context describes the same prog
   stdout(["// Answers: each instance of a query() that holds.", "result_rdf(iri('http://example.org/b'), iri('http://example.org/q'), iri('http://example.org/a'), 'default_graph')", "result_rdf(iri('http://example.org/c'), iri('http://example.org/q'), iri('http://example.org/b'), 'default_graph')"]),
 ])
 
-conformance("JRL: ordinary JSON-LD input stays data even with the rule vocabulary", [
+conformance("JRL: a JSON-LD document whose top object is a Program is read as a program", [
   spec("JRL-SPEC.1"),
   args("--to eyemind program.jrl data.jsonld"),
   file("program.jrl", ["{ \"@context\": [\"https://eyereasoner.github.io/eyemind/logic-script.jsonld\", {\"ex\": \"http://example.org/\", \"p\": {\"@id\": \"ex:p\", \"@type\": \"@id\"}, \"q\": {\"@id\": \"ex:q\", \"@type\": \"@id\"}, \"r\": {\"@id\": \"ex:r\", \"@type\": \"@id\"}, \"v\": {\"@id\": \"ex:v\"}}], \"@type\": \"Program\", \"statements\": [", "{\"@type\": \"Query\", \"if\": {\"@id\": \"var:x\", \"@type\": \"var:t\"}, \"then\": {\"@id\": \"var:x\", \"q\": \"var:t\"}}", "] }"]),
   file("data.jsonld", ["{\"@context\": \"https://eyereasoner.github.io/eyemind/logic-script.jsonld\", \"@id\": \"http://example.org/doc\", \"@type\": \"Program\"}"]),
-  stdout(["// Answers: each instance of a query() that holds.", "result_rdf(iri('http://example.org/doc'), iri('http://example.org/q'), iri('https://eyereasoner.github.io/eyemind/logic-script#Program'), 'default_graph')"]),
+  exit(1),
+  stderr(prefix("eyemind:")),
+  stdout([]),
 ])

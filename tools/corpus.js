@@ -39,7 +39,7 @@ export function readManifest() {
       if (!entry.name.endsWith('-le') || !LE_LANGUAGES.has(stem.split('-').at(-1))) {
         throw new Error(`example ${entry.name} must end in a language code followed by -le`);
       }
-    } else if (source && !entry.name.endsWith(`-${extname(source).slice(1)}`)) {
+    } else if (source && !isProgramFile(source) && !entry.name.endsWith(`-${extname(source).slice(1)}`)) {
       throw new Error(`example ${entry.name} must be named ${entry.name}-${extname(source).slice(1)}`);
     }
   }
@@ -62,11 +62,14 @@ export const outputExtension = (entry) => entry.output ??
     sourceFiles(entry).some((file) => file.endsWith('.rq')) ? 'srj' :
     sourceFiles(entry).some((file) => file.endsWith('.ru')) ? 'trig' :
     sourceFiles(entry).some((file) => file.endsWith('.n3')) ? 'n3' :
-    sourceFiles(entry).some((file) => file.endsWith('.jrl')) ? 'jsonld' :
+    sourceFiles(entry).some(isProgramFile) ? 'jsonld' :
     sourceFiles(entry).some((file) => file.endsWith('.srl')) ? 'ttl' : 'js');
 // Every file of an example, sources, data and artifacts alike, is named
 // after the example, with the input language's extension in the name.
-const nativeSource = (entry) => sourceFiles(entry).find((file) => /\.(n3|srl|jrl|rq|ru|le|pl)$/.test(file));
+// A Logic Script program among an example's files: a .jsonld file in
+// examples/ itself, not a data file under examples/data/.
+export const isProgramFile = (file) => /\.jrl$/.test(file) || /^[^/]+\.jsonld$/.test(file);
+const nativeSource = (entry) => sourceFiles(entry).find((file) => /\.(n3|srl|jrl|rq|ru|le|pl)$/.test(file) || isProgramFile(file));
 // Proofs and check reports are eyemind's own JavaScript expressions for
 // every example, so all examples keep them in one standard form.
 export function artifactPath(kind, entry) {

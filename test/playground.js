@@ -220,7 +220,7 @@ export const tests = [
     assert.ok(groups['Logiczny Polski'].includes('socrates-pl-le'));
     assert.ok(groups.Prolog.includes('socrates-pl') && !groups.Prolog.includes('socrates-pl-le'));
     assert.ok(groups['SPARQL RL'].includes('socrates-srl'));
-    assert.ok(groups['JSON-LD Rules'].includes('family-jrl'));
+    assert.ok(groups['JSON-LD Rules'].includes('family-ld'));
     // The format filter lists Logic Script, then the inputs compiled to it.
     const formats = await page.evaluate(`[...document.getElementById('example-format').children]
       .map((child) => child.tagName === 'OPTGROUP' ? [child.label, [...child.children].map((o) => o.value)] : child.value)`);
@@ -228,7 +228,7 @@ export const tests = [
     assert.equal(formats[2][0], 'Compiled to Logic Script');
     assert.ok(['Prolog', 'Notation3', 'JSON-LD Rules', 'Logical English', 'RDF'].every((label) => formats[2][1].includes(label)));
     assert.match(await page.evaluate("document.querySelector('header p').textContent"), /a language that compiles to it:.*JSON-LD Rules/);
-    assert.ok(groups['JSON-LD Rules'].includes('train-network-jrl'));
+    assert.ok(groups['JSON-LD Rules'].includes('train-network-ld'));
     await p.run();
     assert.match(await p.status(), /^Done · exit 0/);
     assert.equal(await p.output(), socrates);
@@ -289,7 +289,7 @@ export const tests = [
 
   ['JSON-LD Rules and their JSON-LD output are colored as JSON', async (page, base) => {
     const p = driver(page);
-    await p.open(`${base}#example=critical-path-jrl`);
+    await p.open(`${base}#example=critical-path-ld`);
     const colored = (selector, kind) => page.evaluate(`[...document.querySelectorAll('${selector} .highlight .${kind}')].map((node) => node.textContent)`);
     const keys = await colored('.input-card', 't-keyword');
     assert.ok(keys.includes('"@context"') && keys.includes('"statements"'), keys.slice(0, 5).join(' '));
@@ -301,7 +301,7 @@ export const tests = [
 
   ['JRL explains the policy and the accepted report in separate files', async (page, base) => {
     const p = driver(page);
-    await p.open(`${base}#example=trusted-reports-jrl`);
+    await p.open(`${base}#example=trusted-reports-ld`);
     await p.select('mode', '--explain');
     await p.run();
     assert.match(await p.status(), /^Done · exit 0/);
@@ -775,7 +775,7 @@ vraag scores is:
     // Cover each loading path, including a contradiction and message replay.
     // The example corpus checks the remaining programs outside the browser.
     for (const example of [
-      'trig-named-graph-n3', 'distances-srl', 'family-jrl', 'staffing-rq',
+      'trig-named-graph-n3', 'distances-srl', 'family-ld', 'staffing-rq',
       'public-catalog-rq', 'fuse-n3', 'message-boundaries-n3', 'library-n3', 'named-graphs-nl-le',
     ]) {
       const entry = manifest.find(({ name }) => name === example);
@@ -789,7 +789,7 @@ vraag scores is:
       const status = entry.halt_code === 65 ? 'Contradiction' : 'Done';
       assert.match(await p.status(), new RegExp(`^${status} · exit ${entry.halt_code ?? 0}`), name);
       assert.equal(await p.output(), readFileSync(artifactPath('output', entry), 'utf8'), name);
-      if (name === 'family-jrl') {
+      if (name === 'family-ld') {
         await page.evaluate(`(() => {
           HTMLAnchorElement.prototype.click = function () { window.savedFilename = this.download; };
           document.getElementById('save-output').click();

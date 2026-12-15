@@ -1305,10 +1305,10 @@ call logical relations for negation, collection, arithmetic and recursion,
 and a relation declared `Tabled` can follow cycles. A program can require
 a shared policy with `ls:requires`, and `--explain` then traces how a
 decision came about.
-[Reported claims](https://eyereasoner.github.io/eyemind/examples/deck/reported-claims-jrl) ·
-[One invoice per order](https://eyereasoner.github.io/eyemind/examples/deck/orders-jrl) ·
-[Train network](https://eyereasoner.github.io/eyemind/examples/deck/train-network-jrl) ·
-[Trusted reports](https://eyereasoner.github.io/eyemind/examples/deck/trusted-reports-jrl)
+[Reported claims](https://eyereasoner.github.io/eyemind/examples/deck/reported-claims-ld) ·
+[One invoice per order](https://eyereasoner.github.io/eyemind/examples/deck/orders-ld) ·
+[Train network](https://eyereasoner.github.io/eyemind/examples/deck/train-network-ld) ·
+[Trusted reports](https://eyereasoner.github.io/eyemind/examples/deck/trusted-reports-ld)
 
 `--program --to jrl` exports a program written in another rule language as
 JSON-LD Rules, as far as JRL can express its clauses, and `--proof --to

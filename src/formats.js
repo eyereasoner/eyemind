@@ -49,6 +49,18 @@ import { isJellyMessages } from './jelly.js';
 export const OUTPUT_FORMATS = ['eyemind', 'turtle', 'trig', 'n-triples', 'n-quads', 'rdf-xml', 'json-ld', 'jelly', 'n3', 'le', 'pl', ...RESULT_FORMATS];
 export { RDF_PROFILES };
 
+// Whether a text is a Logic Script program: a JSON-LD document whose top
+// object is of type Program. A .jsonld file and standard input can hold one.
+export function isProgramDocument(text) {
+  if (!/^\s*\{/.test(text)) return false;
+  try {
+    const type = JSON.parse(text)['@type'];
+    return type === 'Program' || (Array.isArray(type) && type.includes('Program'));
+  } catch {
+    return false;
+  }
+}
+
 // What a file holds, including a SPARQL Update request in a .ru file.
 export function inputKind(name) {
   if (rdfFormat(name)) return 'rdf';
@@ -153,7 +165,8 @@ function load(inputs, io, { base = null, messageInputs = null, srlContext = null
   const options = { owl2rl, qudt, skos, shacl }, profiles = RDF_PROFILES.filter((p) => options[p]);
   const switches = profiles.map((p) => '--' + p).join(' ');
   const kinds = inputs.map(([text, name]) => messageInputs?.has(name) ||
-    (inputKind(name) === 'n3' && isRdfMessageLog(text)) ? 'rdf' : inputKind(name));
+    (inputKind(name) === 'n3' && isRdfMessageLog(text)) ? 'rdf'
+    : (rdfFormat(name) === 'json-ld' || name === '<stdin>') && isProgramDocument(text) ? 'jrl' : inputKind(name));
   const baseOf = (name) => base ?? io?.fileIri?.(name) ?? null;
   const rdf = (text, name, k, preserveNamedGraphs = false) => messageInputs?.get(name) ??
     (isLog(text, name) ? parseRdfMessages : parseRdf)(text, {

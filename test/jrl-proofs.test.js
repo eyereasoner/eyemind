@@ -41,7 +41,7 @@ export const tests = {
 
   'a JRL proof checks as its LS proof does, in every input language'() {
     const tmp = mkdtempSync(join(tmpdir(), 'eyemind-jrl-proofs-'));
-    for (const name of ['socrates', 'socrates-n3', 'socrates-jrl', 'socrates-pl', 'socrates-en-le', 'staffing-rq']) {
+    for (const name of ['socrates', 'socrates-n3', 'socrates-ld', 'socrates-pl', 'socrates-en-le', 'staffing-rq']) {
       const files = exampleFiles(name);
       const proof = cli(['--proof', '--to', 'jrl', ...files]);
       assert.equal(proof.code, 0, proof.stderr);
