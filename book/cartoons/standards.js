@@ -41,5 +41,5 @@ writeFrame(OUT, '03-canonical.svg', {
     '        <rect class="paperf" x="434" y="124" width="196" height="64" rx="4"/>\n' +
     '        <text class="mono" x="444" y="150" font-size="12">_:c14n0 :knows _:c14n1 .</text><text class="mono" x="444" y="172" font-size="12">_:c14n1 :knows _:c14n0 .</text>\n' +
     bubble({ x: 20, y: 14, w: 260, h: 56, tx: 110, lines: ['Different names,', 'same data?'] }) +
-    bubble({ x: 380, y: 14, w: 250, h: 56, tx: 520, cls: 'handok', lines: ['One canonical form.'] }),
+    bubble({ x: 296, y: 8, w: 250, h: 50, tx: 320, cls: 'handok', lines: ['One canonical form.'] }),
 });

@@ -37,6 +37,6 @@
         <text class="hand" x="30" y="228" font-size="16">a sentence of it</text>
         <rect class="hif" x="247.6" y="170" width="130.8" height="22" rx="4"/><rect class="hif" x="403.59999999999997" y="170" width="84" height="22" rx="4"/><text class="mono" x="40" y="186" font-size="13" textLength="444.59999999999997" lengthAdjust="spacingAndGlyphs" xml:space="preserve">the consumer withdrew from the jacket order on 2026-03-20</text>
         <use href="#mind" x="508" y="76" width="120" height="140"/>
-        <path class="paperf" d="M390 4 L620 4 Q630 4 630 14 L630 40 Q630 50 620 50 L580 50 L566 80 L558 50 L390 50 Q380 50 380 40 L380 14 Q380 4 390 4 Z"/>
-        <text class="hand" x="505" y="33" font-size="18" text-anchor="middle">Fill in the blanks.</text>
+        <path class="paperf" d="M436 3 L612 3 Q624 3 624 15 L624 43 Q624 55 612 55 L578 55 L568 75 L562 55 L436 55 Q424 55 424 43 L424 15 Q424 3 436 3 Z"/>
+        <text class="hand" x="524" y="35" font-size="17" text-anchor="middle">Fill in the blanks.</text>
       </svg>

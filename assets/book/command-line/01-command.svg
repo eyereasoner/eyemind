@@ -49,11 +49,11 @@
         <use href="#quill" x="8" y="70" width="140" height="163"/>
         <use href="#mind" x="252" y="70" width="140" height="163"/>
         <use href="#checker" x="490" y="70" width="140" height="163"/>
-        <path class="paperf" d="M28 12 L234 12 Q246 12 246 24 L246 48 Q246 60 234 60 L87 60 L77 78 L71 60 L28 60 Q16 60 16 48 L16 24 Q16 12 28 12 Z"/>
+        <path class="paperf" d="M28 12 L234 12 Q246 12 246 24 L246 48 Q246 60 234 60 L88 60 L78 94 L72 60 L28 60 Q16 60 16 48 L16 24 Q16 12 28 12 Z"/>
         <text class="hand" x="131" y="41" font-size="16" text-anchor="middle">cat family.js | eyemind -p</text>
-        <path class="paperf" d="M264 12 L400 12 Q412 12 412 24 L412 48 Q412 60 400 60 L331 60 L321 78 L315 60 L264 60 Q252 60 252 48 L252 24 Q252 12 264 12 Z"/>
-        <text class="hand" x="332" y="43" font-size="20" text-anchor="middle">Save the proof.</text>
-        <path class="paperf" d="M468 12 L612 12 Q624 12 624 24 L624 48 Q624 60 612 60 L566 60 L556 78 L550 60 L468 60 Q456 60 456 48 L456 24 Q456 12 468 12 Z"/>
+        <path class="paperf" d="M264 11 L400 11 Q412 11 412 23 L412 47 Q412 59 400 59 L332 59 L322 69 L316 59 L264 59 Q252 59 252 47 L252 23 Q252 11 264 11 Z"/>
+        <text class="hand" x="332" y="42" font-size="20" text-anchor="middle">Save the proof.</text>
+        <path class="paperf" d="M468 12 L612 12 Q624 12 624 24 L624 48 Q624 60 612 60 L570 60 L560 104 L554 60 L468 60 Q456 60 456 48 L456 24 Q456 12 468 12 Z"/>
         <text class="handok" x="540" y="43" font-size="20" text-anchor="middle">Checked.</text>
         <path class="ln" d="M143 141 H248 L237 132 M248 141 L237 150 M383 141 H493 L482 132 M493 141 L482 150"/>
         <text class="mono" x="195" y="130" font-size="13" text-anchor="middle">stdin</text>

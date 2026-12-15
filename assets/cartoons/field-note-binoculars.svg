@@ -31,7 +31,7 @@
         <title>Quill reads a field note saying the ranger spots the child with the binoculars and asks who has the binoculars.</title>
         <path class="ln thin" d="M20 230 L620 230" stroke-dasharray="2 9"/>
         <use href="#quill" x="8" y="94" width="123.2" height="143.44"/>
-        <path class="paperf" d="M26 12 L216 12 Q228 12 228 24 L228 58 Q228 70 216 70 L78 70 L68 88 L62 70 L26 70 Q14 70 14 58 L14 24 Q14 12 26 12 Z"/>
+        <path class="paperf" d="M26 12 L216 12 Q228 12 228 24 L228 58 Q228 70 216 70 L80 70 L70 116 L64 70 L26 70 Q14 70 14 58 L14 24 Q14 12 26 12 Z"/>
         <text class="hand" x="121" y="36" font-size="18" text-anchor="middle">Who has</text>
         <text class="hand" x="121" y="58" font-size="18" text-anchor="middle">the binoculars?</text>
         <rect class="paperf" x="159" y="98" width="310" height="104" rx="12"/>

@@ -49,11 +49,11 @@
         <use href="#quill" x="8" y="70" width="140" height="163"/>
         <use href="#mind" x="252" y="70" width="140" height="163"/>
         <use href="#checker" x="490" y="70" width="140" height="163"/>
-        <path class="paperf" d="M22 12 L188 12 Q200 12 200 24 L200 52 Q200 64 188 64 L87 64 L77 82 L71 64 L22 64 Q10 64 10 52 L10 24 Q10 12 22 12 Z"/>
+        <path class="paperf" d="M22 12 L188 12 Q200 12 200 24 L200 52 Q200 64 188 64 L88 64 L78 94 L72 64 L22 64 Q10 64 10 52 L10 24 Q10 12 22 12 Z"/>
         <text class="hand" x="105" y="44" font-size="18" text-anchor="middle">I write the rules.</text>
-        <path class="paperf" d="M234 12 L406 12 Q418 12 418 24 L418 52 Q418 64 406 64 L331 64 L321 82 L315 64 L234 64 Q222 64 222 52 L222 24 Q222 12 234 12 Z"/>
-        <text class="hand" x="320" y="44" font-size="18" text-anchor="middle">I find the answers.</text>
-        <path class="paperf" d="M452 12 L622 12 Q634 12 634 24 L634 52 Q634 64 622 64 L566 64 L556 82 L550 64 L452 64 Q440 64 440 52 L440 24 Q440 12 452 12 Z"/>
+        <path class="paperf" d="M234 7 L406 7 Q418 7 418 19 L418 47 Q418 59 406 59 L332 59 L322 69 L316 59 L234 59 Q222 59 222 47 L222 19 Q222 7 234 7 Z"/>
+        <text class="hand" x="320" y="39" font-size="18" text-anchor="middle">I find the answers.</text>
+        <path class="paperf" d="M452 12 L622 12 Q634 12 634 24 L634 52 Q634 64 622 64 L570 64 L560 104 L554 64 L452 64 Q440 64 440 52 L440 24 Q440 12 452 12 Z"/>
         <text class="handok" x="537" y="33" font-size="18" text-anchor="middle">And I check</text>
         <text class="handok" x="537" y="55" font-size="18" text-anchor="middle">every one.</text>
       </svg>

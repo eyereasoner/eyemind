@@ -56,13 +56,51 @@ export const character = (name, x, y, scale = 1) => `        <use href="#${name}
 export const GROUND = '        <path class="ln thin" d="M20 230 L620 230" stroke-dasharray="2 9"/>\n';
 
 // A speech bubble x, y, w, h whose tail points at tx, below it or above it,
-// with its lines of text centred.
-export function bubble({ x, y, w, h, tx, lines, cls = 'hand', size = 20, tail = 'down' }) {
+// with its lines of text centred. Its place is settled when the frame is
+// written: a tail pointing down then reaches the head of the character it
+// points at, and the bubble keeps clear of the frame's edges.
+export const bubble = (spec) => `\u0001${encodeURIComponent(JSON.stringify(spec))}\u0001`;
+
+// The top of each character's head in its symbol's units, and the symbols'
+// scale: a 120 by 140 view box drawn 140 by 163 at scale 1.
+const HEAD_TOP = { mind: -1, checker: 29, quill: 21 };
+const UNIT = 163 / 140;
+
+// The characters a frame's body places, with the centre and top of each head.
+function charactersIn(body) {
+  return [...body.matchAll(/<use href="#(\w+)" x="([-\d.]+)" y="([-\d.]+)" width="([\d.]+)" height="([\d.]+)"\/>/g)]
+    .map(([, name, x, y, width]) => {
+      const scale = Number(width) / 140;
+      return { cx: Number(x) + 70 * scale, top: Number(y) + HEAD_TOP[name] * UNIT * scale };
+    });
+}
+
+const clamp = (value, low, high) => Math.min(Math.max(value, low), high);
+
+// Draw a bubble at its settled place. A tail pointing down runs from the
+// bubble to the head of the nearest character below it; without one it keeps
+// its own length.
+function drawBubble({ x, y, w, h, tx, lines, cls = 'hand', size = 20, tail = 'down' }, characters) {
   const r = 12;
+  let tip = tail === 'down' ? y + h + 18 : y - 18;
+  if (tail === 'down') {
+    const [speaker] = characters.filter((c) => c.top > y + h - 4 && Math.abs(c.cx - tx) <= 90)
+      .sort((a, b) => Math.abs(a.cx - tx) - Math.abs(b.cx - tx));
+    if (speaker) {
+      tx = Math.round(speaker.cx);
+      tip = Math.round(speaker.top);
+      // A bubble too close to the head moves up, as far as the frame allows.
+      if (tip - (y + h) < 10) y = Math.max(-2, tip - 10 - h);
+    }
+  }
+  // Keep the bubble clear of the frame, whose inner edges are at -10 and 650.
+  x = clamp(x, 4, 636 - w);
+  // The tail leaves the flat part of the bubble's edge, nearest the speaker.
+  const base = clamp(tx, x + r + 8, x + w - r - 12);
   const d = tail === 'down'
     ? `M${x + r} ${y} L${x + w - r} ${y} Q${x + w} ${y} ${x + w} ${y + r} L${x + w} ${y + h - r} Q${x + w} ${y + h} ${x + w - r} ${y + h} ` +
-      `L${tx + 10} ${y + h} L${tx} ${y + h + 18} L${tx - 6} ${y + h} L${x + r} ${y + h} Q${x} ${y + h} ${x} ${y + h - r} L${x} ${y + r} Q${x} ${y} ${x + r} ${y} Z`
-    : `M${x + r} ${y} L${tx - 6} ${y} L${tx} ${y - 18} L${tx + 10} ${y} L${x + w - r} ${y} Q${x + w} ${y} ${x + w} ${y + r} L${x + w} ${y + h - r} ` +
+      `L${base + 10} ${y + h} L${tx} ${tip} L${base - 6} ${y + h} L${x + r} ${y + h} Q${x} ${y + h} ${x} ${y + h - r} L${x} ${y + r} Q${x} ${y} ${x + r} ${y} Z`
+    : `M${x + r} ${y} L${base - 6} ${y} L${tx} ${tip} L${base + 10} ${y} L${x + w - r} ${y} Q${x + w} ${y} ${x + w} ${y + r} L${x + w} ${y + h - r} ` +
       `Q${x + w} ${y + h} ${x + w - r} ${y + h} L${x + r} ${y + h} Q${x} ${y + h} ${x} ${y + h - r} L${x} ${y + r} Q${x} ${y} ${x + r} ${y} Z`;
   const step = size + 4, first = y + h / 2 + size / 3 - ((lines.length - 1) * step) / 2;
   return `        <path class="paperf" d="${d}"/>\n` + lines.map((line, i) =>
@@ -73,6 +111,8 @@ export function bubble({ x, y, w, h, tx, lines, cls = 'hand', size = 20, tail = 
 // characters whose symbols it uses.
 export function writeFrame(directory, name, { title, body, cast = ['mind', 'checker'], height = 284 }) {
   mkdirSync(directory, { recursive: true });
+  const characters = charactersIn(body);
+  body = body.replace(/\u0001([^\u0001]*)\u0001/g, (_, spec) => drawBubble(JSON.parse(decodeURIComponent(spec)), characters));
   const text = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -12 664 ${height}" width="664" height="${height}" role="img">\n${STYLE}\n<defs>\n` +
     `${cast.map((c) => CHARACTERS[c]).join('\n')}\n  </defs>\n` +
     `<rect x="-10" y="-10" width="660" height="${height - 4}" rx="6" fill="#ffffff" stroke="#1d2a44" stroke-width="2.5"/>\n` +

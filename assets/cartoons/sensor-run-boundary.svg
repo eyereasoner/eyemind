@@ -29,7 +29,7 @@
         <title>Mind sees the first busy sample and closes the run of three idle samples. A new busy run starts at one.</title>
         <path class="ln thin" d="M20 230 L620 230" stroke-dasharray="2 9"/>
         <use href="#mind" x="513" y="94" width="123.2" height="143.44"/>
-        <path class="paperf" d="M414 12 L610 12 Q622 12 622 24 L622 58 Q622 70 610 70 L582 70 L572 88 L566 70 L414 70 Q402 70 402 58 L402 24 Q402 12 414 12 Z"/>
+        <path class="paperf" d="M414 12 L610 12 Q622 12 622 24 L622 58 Q622 70 610 70 L585 70 L575 93 L569 70 L414 70 Q402 70 402 58 L402 24 Q402 12 414 12 Z"/>
         <text class="hand" x="512" y="36" font-size="18" text-anchor="middle">A different state</text>
         <text class="hand" x="512" y="58" font-size="18" text-anchor="middle">starts a fresh run.</text>
         <text class="hand" x="100" y="90" text-anchor="middle" font-size="18">Current run</text>

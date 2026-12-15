@@ -31,7 +31,7 @@
         <title>Quill reads three fruit labels from left to right on a branching orchard map. The left branch holds pear and quince, and the right branch holds plum.</title>
         <path class="ln thin" d="M20 230 L620 230" stroke-dasharray="2 9"/>
         <use href="#quill" x="8" y="94" width="123.2" height="143.44"/>
-        <path class="paperf" d="M28 12 L244 12 Q256 12 256 24 L256 58 Q256 70 244 70 L80 70 L70 88 L64 70 L28 70 Q16 70 16 58 L16 24 Q16 12 28 12 Z"/>
+        <path class="paperf" d="M28 12 L244 12 Q256 12 256 24 L256 58 Q256 70 244 70 L80 70 L70 116 L64 70 L28 70 Q16 70 16 58 L16 24 Q16 12 28 12 Z"/>
         <text class="hand" x="136" y="36" font-size="17" text-anchor="middle">Pear, quince, plum.</text>
         <text class="hand" x="136" y="57" font-size="17" text-anchor="middle">That is the order on the map.</text>
         <path class="ln" d="M413 58 L306 110 L235 167 M306 110 L371 167 M413 58 L529 167"/>

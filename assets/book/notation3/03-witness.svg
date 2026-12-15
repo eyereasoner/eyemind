@@ -36,7 +36,7 @@
         <path class="ln" d="M152 190 L196 190 M184 182 L196 190 L184 198"/>
         <text class="hand" x="174" y="108" font-size="14" text-anchor="middle">father</text><text class="hand" x="174" y="180" font-size="14" text-anchor="middle">father</text>
         <use href="#mind" x="470" y="70" width="140" height="163"/>
-        <path class="paperf" d="M352 14 L618 14 Q630 14 630 26 L630 58 Q630 70 618 70 L550 70 L540 88 L534 70 L352 70 Q340 70 340 58 L340 26 Q340 14 352 14 Z"/>
-        <text class="hand" x="485" y="37" font-size="20" text-anchor="middle">A witness only where</text>
-        <text class="hand" x="485" y="61" font-size="20" text-anchor="middle">none is known.</text>
+        <path class="paperf" d="M352 3 L618 3 Q630 3 630 15 L630 47 Q630 59 618 59 L550 59 L540 69 L534 59 L352 59 Q340 59 340 47 L340 15 Q340 3 352 3 Z"/>
+        <text class="hand" x="485" y="26" font-size="20" text-anchor="middle">A witness only where</text>
+        <text class="hand" x="485" y="50" font-size="20" text-anchor="middle">none is known.</text>
       </svg>

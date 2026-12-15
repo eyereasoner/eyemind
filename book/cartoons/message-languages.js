@@ -15,9 +15,6 @@ const card = (x, y, text, cls = 'paperf') =>
   `        <rect class="${cls}" x="${x}" y="${y}" width="150" height="36" rx="4"/>\n` +
   `        <text class="mono" x="${x + 75}" y="${y + 23}" font-size="13" text-anchor="middle">${text}</text>\n`;
 
-// One message, its payload's triple terms, and every language reading them.
-const LANGUAGES = ['N3', 'SPARQL', 'SRL', 'JRL', 'Prolog', 'LE'];
-
 // Replay gives a proof; streaming gives each message's triples, unwrapped.
 writeFrame(OUT, '03-replay-or-stream.svg', {
   title: 'On the left Checker ticks a whole scroll of envelopes and says: the whole log, with a proof. On the right Mind unwraps envelopes on a conveyor one at a time and says: one at a time, just the triples.',

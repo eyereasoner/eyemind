@@ -48,6 +48,6 @@
         <path class="paperf" d="M32 14 L268 14 Q280 14 280 26 L280 58 Q280 70 268 70 L120 70 L110 88 L104 70 L32 70 Q20 70 20 58 L20 26 Q20 14 32 14 Z"/>
         <text class="hand" x="150" y="37" font-size="20" text-anchor="middle">Different names,</text>
         <text class="hand" x="150" y="61" font-size="20" text-anchor="middle">same data?</text>
-        <path class="paperf" d="M392 14 L618 14 Q630 14 630 26 L630 58 Q630 70 618 70 L530 70 L520 88 L514 70 L392 70 Q380 70 380 58 L380 26 Q380 14 392 14 Z"/>
-        <text class="handok" x="505" y="49" font-size="20" text-anchor="middle">One canonical form.</text>
+        <path class="paperf" d="M308 8 L534 8 Q546 8 546 20 L546 46 Q546 58 534 58 L330 58 L320 69 L314 58 L308 58 Q296 58 296 46 L296 20 Q296 8 308 8 Z"/>
+        <text class="handok" x="421" y="40" font-size="20" text-anchor="middle">One canonical form.</text>
       </svg>

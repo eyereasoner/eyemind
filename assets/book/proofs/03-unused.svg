@@ -50,10 +50,10 @@
         <text class="mono" x="180" y="176" font-size="12">implies([p('a'), not(s('a'))], ok)</text>
         <path class="ln" d="M470 140 L450 140 M458 132 L450 140 L458 148"/>
         <use href="#checker" x="470" y="70" width="140" height="163"/>
-        <path class="paperf" d="M32 14 L238 14 Q250 14 250 26 L250 58 Q250 70 238 70 L100 70 L90 88 L84 70 L32 70 Q20 70 20 58 L20 26 Q20 14 32 14 Z"/>
+        <path class="paperf" d="M32 14 L238 14 Q250 14 250 26 L250 58 Q250 70 238 70 L90 70 L80 94 L74 70 L32 70 Q20 70 20 58 L20 26 Q20 14 32 14 Z"/>
         <text class="hand" x="135" y="37" font-size="20" text-anchor="middle">Which rules</text>
         <text class="hand" x="135" y="61" font-size="20" text-anchor="middle">do nothing?</text>
-        <path class="paperf" d="M392 14 L618 14 Q630 14 630 26 L630 58 Q630 70 618 70 L550 70 L540 88 L534 70 L392 70 Q380 70 380 58 L380 26 Q380 14 392 14 Z"/>
+        <path class="paperf" d="M392 14 L618 14 Q630 14 630 26 L630 58 Q630 70 618 70 L550 70 L540 104 L534 70 L392 70 Q380 70 380 58 L380 26 Q380 14 392 14 Z"/>
         <text class="hand" x="505" y="37" font-size="20" text-anchor="middle">These three change</text>
         <text class="hand" x="505" y="61" font-size="20" text-anchor="middle">no conclusion.</text>
       </svg>

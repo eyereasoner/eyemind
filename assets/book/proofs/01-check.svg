@@ -47,10 +47,10 @@
         <text class="mono" x="378" y="160" font-size="12">mortal(X))</text>
         <text class="hand" x="403" y="190" font-size="15" text-anchor="middle">the program</text>
         <use href="#checker" x="500" y="70" width="140" height="163"/>
-        <path class="paperf" d="M32 14 L238 14 Q250 14 250 26 L250 58 Q250 70 238 70 L100 70 L90 88 L84 70 L32 70 Q20 70 20 58 L20 26 Q20 14 32 14 Z"/>
-        <text class="hand" x="135" y="37" font-size="20" text-anchor="middle">Here is</text>
-        <text class="hand" x="135" y="61" font-size="20" text-anchor="middle">my proof.</text>
-        <path class="paperf" d="M372 14 L618 14 Q630 14 630 26 L630 58 Q630 70 618 70 L570 70 L560 88 L554 70 L372 70 Q360 70 360 58 L360 26 Q360 14 372 14 Z"/>
+        <path class="paperf" d="M32 3 L238 3 Q250 3 250 15 L250 47 Q250 59 238 59 L90 59 L80 69 L74 59 L32 59 Q20 59 20 47 L20 15 Q20 3 32 3 Z"/>
+        <text class="hand" x="135" y="26" font-size="20" text-anchor="middle">Here is</text>
+        <text class="hand" x="135" y="50" font-size="20" text-anchor="middle">my proof.</text>
+        <path class="paperf" d="M372 14 L618 14 Q630 14 630 26 L630 58 Q630 70 618 70 L580 70 L570 104 L564 70 L372 70 Q360 70 360 58 L360 26 Q360 14 372 14 Z"/>
         <text class="hand" x="495" y="37" font-size="18" text-anchor="middle">I check it against the</text>
         <text class="hand" x="495" y="59" font-size="18" text-anchor="middle">program, not against you.</text>
       </svg>

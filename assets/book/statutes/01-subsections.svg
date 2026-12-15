@@ -40,10 +40,10 @@
         <path class="ln thin" d="M20 230 L620 230" stroke-dasharray="2 9"/>
         <use href="#quill" x="8" y="86" width="123.2" height="143.44"/>
         <use href="#mind" x="513" y="91" width="123.2" height="143.44"/>
-        <path class="paperf" d="M26 12 L229 12 Q241 12 241 24 L241 58 Q241 70 229 70 L79 70 L69 88 L63 70 L26 70 Q14 70 14 58 L14 24 Q14 12 26 12 Z"/>
+        <path class="paperf" d="M26 12 L229 12 Q241 12 241 24 L241 58 Q241 70 229 70 L80 70 L70 108 L64 70 L26 70 Q14 70 14 58 L14 24 Q14 12 26 12 Z"/>
         <text class="hand" x="127.5" y="36" font-size="17" text-anchor="middle">Section 1,</text>
         <text class="hand" x="127.5" y="57" font-size="17" text-anchor="middle">two subsections.</text>
-        <path class="paperf" d="M402 12 L613 12 Q625 12 625 24 L625 58 Q625 70 613 70 L584 70 L574 88 L568 70 L402 70 Q390 70 390 58 L390 24 Q390 12 402 12 Z"/>
+        <path class="paperf" d="M402 12 L613 12 Q625 12 625 24 L625 58 Q625 70 613 70 L585 70 L575 90 L569 70 L402 70 Q390 70 390 58 L390 24 Q390 12 402 12 Z"/>
         <text class="hand" x="507.5" y="36" font-size="17" text-anchor="middle">One rule</text>
         <text class="hand" x="507.5" y="57" font-size="17" text-anchor="middle">for each.</text>
         <path class="paperf" d="M140 90 H215 L232 107 V215 H140 Z"/>

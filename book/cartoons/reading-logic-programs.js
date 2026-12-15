@@ -77,12 +77,6 @@ writeFrame(DECK, 'sensor-run-boundary.svg', {
     tile(286, 99, 138, 'run(idle, 3)', 'skyf') + tile(286, 171, 138, 'busy × 1', 'peachf'),
 });
 
-function expressionNode(x, y, label, fill = 'paperf') {
-  const width = label.length * 9 + 20;
-  return `        <rect class="${fill}" x="${x - width / 2}" y="${y - 16}" width="${width}" height="32" rx="7"/>
-        <text class="mono" x="${x}" y="${y + 5}" text-anchor="middle" font-size="15">${label}</text>\n`;
-}
-
 writeFrame(DECK, 'folded-formula-values.svg', {
   title: 'Checker compares the original and folded formulas. Both give twenty-six for a reading of five and forty-two for a reading of nine.',
   cast: ['checker'],

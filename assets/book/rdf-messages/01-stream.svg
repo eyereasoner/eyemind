@@ -46,7 +46,7 @@
         <path class="paperf" d="M32 14 L238 14 Q250 14 250 26 L250 58 Q250 70 238 70 L210 70 L200 88 L194 70 L32 70 Q20 70 20 58 L20 26 Q20 14 32 14 Z"/>
         <text class="hand" x="135" y="37" font-size="20" text-anchor="middle">Only 29 °C</text>
         <text class="hand" x="135" y="61" font-size="20" text-anchor="middle">rings the bell.</text>
-        <path class="paperf" d="M392 14 L618 14 Q630 14 630 26 L630 58 Q630 70 618 70 L550 70 L540 88 L534 70 L392 70 Q380 70 380 58 L380 26 Q380 14 392 14 Z"/>
-        <text class="hand" x="505" y="37" font-size="20" text-anchor="middle">Each message</text>
-        <text class="hand" x="505" y="61" font-size="20" text-anchor="middle">on its own.</text>
+        <path class="paperf" d="M392 3 L618 3 Q630 3 630 15 L630 47 Q630 59 618 59 L550 59 L540 69 L534 59 L392 59 Q380 59 380 47 L380 15 Q380 3 392 3 Z"/>
+        <text class="hand" x="505" y="26" font-size="20" text-anchor="middle">Each message</text>
+        <text class="hand" x="505" y="50" font-size="20" text-anchor="middle">on its own.</text>
       </svg>

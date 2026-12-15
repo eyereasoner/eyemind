@@ -40,10 +40,10 @@
         <path class="ln thin" d="M20 230 L620 230" stroke-dasharray="2 9"/>
         <use href="#quill" x="16" y="70" width="140" height="163"/>
         <use href="#checker" x="490" y="70" width="140" height="163"/>
-        <path class="paperf" d="M20 12 L222 12 Q234 12 234 24 L234 56 Q234 68 222 68 L90 68 L80 86 L74 68 L20 68 Q8 68 8 56 L8 24 Q8 12 20 12 Z"/>
+        <path class="paperf" d="M20 12 L222 12 Q234 12 234 24 L234 56 Q234 68 222 68 L96 68 L86 94 L80 68 L20 68 Q8 68 8 56 L8 24 Q8 12 20 12 Z"/>
         <text class="hand" x="121" y="35" font-size="16" text-anchor="middle">The replication</text>
         <text class="hand" x="121" y="55" font-size="16" text-anchor="middle">was corrected.</text>
-        <path class="paperf" d="M430 12 L618 12 Q630 12 630 24 L630 56 Q630 68 618 68 L568 68 L558 86 L552 68 L430 68 Q418 68 418 56 L418 24 Q418 12 430 12 Z"/>
+        <path class="paperf" d="M430 12 L618 12 Q630 12 630 24 L630 56 Q630 68 618 68 L570 68 L560 104 L554 68 L430 68 Q418 68 418 56 L418 24 Q418 12 430 12 Z"/>
         <text class="hand" x="524" y="35" font-size="16" text-anchor="middle">The proof cites</text>
         <text class="hand" x="524" y="55" font-size="16" text-anchor="middle">the new report.</text>
         <rect class="paperf" x="142" y="112" width="152" height="71" rx="6"/>

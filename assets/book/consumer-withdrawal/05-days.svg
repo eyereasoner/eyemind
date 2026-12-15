@@ -38,8 +38,7 @@
         <circle cx="24" cy="120" r="10" fill="none" stroke-width="4" stroke="#16a34a"/><text class="handok" x="42" y="126" font-size="16">last day,</text><text class="handok" x="42" y="146" font-size="16">14 days later</text>
         <circle cx="24" cy="176" r="10" fill="none" stroke-width="4" stroke="#dc2626"/><text class="handno" x="42" y="182" font-size="16">Ben withdrew:</text><text class="handno" x="42" y="202" font-size="16">too late</text>
         <use href="#mind" x="510" y="110" width="110" height="128"/>
-        <path class="paperf" d="M468 10 L626 10 Q636 10 636 20 L636 70 Q636 80 626 80 L574 80 L560 114 L552 80 L468 80 Q458 80 458 70 L458 20 Q458 10 468 10 Z"/>
-        <text class="hand" x="547" y="50.333333333333336" font-size="16" text-anchor="middle"></text>
-        <text class="hand" x="547" y="38" font-size="16" text-anchor="middle">14 days after</text>
-        <text class="hand" x="547" y="60" font-size="16" text-anchor="middle">the 4th is the 18th.</text>
+        <path class="paperf" d="M468 33 L614 33 Q626 33 626 45 L626 79 Q626 91 614 91 L575 91 L565 109 L559 91 L468 91 Q456 91 456 79 L456 45 Q456 33 468 33 Z"/>
+        <text class="hand" x="541" y="57" font-size="16" text-anchor="middle">14 days after</text>
+        <text class="hand" x="541" y="77" font-size="16" text-anchor="middle">the 4th is the 18th.</text>
       </svg>

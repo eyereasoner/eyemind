@@ -43,10 +43,10 @@
           <text class="mono" x="32" y="66" font-size="13">un être humain.</text></g>
         <use href="#checker" x="470" y="70" width="140" height="163"/>
         <path class="okl" d="M432 150 L442 162 L462 136"/>
-        <path class="paperf" d="M32 14 L258 14 Q270 14 270 26 L270 58 Q270 70 258 70 L100 70 L90 88 L84 70 L32 70 Q20 70 20 58 L20 26 Q20 14 32 14 Z"/>
-        <text class="hand" x="145" y="37" font-size="20" text-anchor="middle">Here is why,</text>
-        <text class="hand" x="145" y="61" font-size="20" text-anchor="middle">in French.</text>
-        <path class="paperf" d="M392 14 L618 14 Q630 14 630 26 L630 58 Q630 70 618 70 L550 70 L540 88 L534 70 L392 70 Q380 70 380 58 L380 26 Q380 14 392 14 Z"/>
+        <path class="paperf" d="M32 3 L258 3 Q270 3 270 15 L270 47 Q270 59 258 59 L100 59 L90 69 L84 59 L32 59 Q20 59 20 47 L20 15 Q20 3 32 3 Z"/>
+        <text class="hand" x="145" y="26" font-size="20" text-anchor="middle">Here is why,</text>
+        <text class="hand" x="145" y="50" font-size="20" text-anchor="middle">in French.</text>
+        <path class="paperf" d="M392 14 L618 14 Q630 14 630 26 L630 58 Q630 70 618 70 L550 70 L540 104 L534 70 L392 70 Q380 70 380 58 L380 26 Q380 14 392 14 Z"/>
         <text class="handok" x="505" y="37" font-size="20" text-anchor="middle">And every reason</text>
         <text class="handok" x="505" y="61" font-size="20" text-anchor="middle">is checked.</text>
       </svg>

@@ -20,27 +20,3 @@ writeFrame(OUT, '01-wrong-answer.svg', {
           <rect class="peachf" x="508" y="170" width="48" height="26" rx="4"/>
         </g>\n`,
 });
-
-function blockCard(x, label, tall, fill) {
-  const y = tall ? 38 : 65;
-  return `        <g transform="translate(${x} 100)">
-          <rect class="${fill}" width="137" height="113" rx="8"/>
-          <text class="hand" x="68.5" y="25" text-anchor="middle" font-size="17">${label}</text>
-          <rect class="${tall ? 'mintf' : 'skyf'}" x="47" y="${y}" width="43" height="${93 - y}" rx="4"/>
-        </g>\n`;
-}
-
-function compareRow(y, label, tallFirst) {
-  return `        <g transform="translate(145 ${y})">
-          <rect class="paperf" width="276" height="58" rx="8"/>
-          <text class="hand" x="90" y="35" text-anchor="middle" font-size="17">${label}</text>
-          <rect class="${tallFirst ? 'mintf' : 'skyf'}" x="172" y="${tallFirst ? 10 : 30}" width="32" height="${tallFirst ? 38 : 18}" rx="3"/>
-          <rect class="${tallFirst ? 'skyf' : 'mintf'}" x="220" y="${tallFirst ? 30 : 10}" width="32" height="${tallFirst ? 18 : 38}" rx="3"/>
-        </g>
-        <path class="ln" d="M422 ${y + 29} H466 M458 ${y + 23} L466 ${y + 29} L458 ${y + 35}"/>
-        <g transform="translate(475 ${y})">
-          <rect class="paperf" width="146" height="58" rx="8"/>
-          <text class="hand" x="57" y="35" text-anchor="middle" font-size="16">Maximum</text>
-          <rect class="mintf" x="101" y="10" width="32" height="38" rx="3"/>
-        </g>\n`;
-}

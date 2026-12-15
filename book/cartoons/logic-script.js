@@ -15,9 +15,9 @@ writeFrame(OUT, '01-directions.svg', {
   title: 'Quill asks which way a rule runs. Between them, an implies card has an arrow forward, round after round, and an implied_by card an arrow back, when a goal asks. Mind says: the statement says which.',
   cast: ['quill', 'mind'],
   body: GROUND + character('quill', 10, 70) +
-    card(160, 98, 150, 'implies(...)', 'mintf') +
-    '        <path class="ln" d="M318 115 L420 115 M408 107 L420 115 L408 123"/>\n' +
-    '        <text class="hand" x="368" y="104" font-size="15" text-anchor="middle">round after round</text>\n' +
+    card(150, 98, 140, 'implies(...)', 'mintf') +
+    '        <path class="ln" d="M306 115 L420 115 M408 107 L420 115 L408 123"/>\n' +
+    '        <text class="hand" x="363" y="104" font-size="15" text-anchor="middle">round after round</text>\n' +
     card(270, 168, 150, 'implied_by(...)', 'skyf') +
     '        <path class="ln" d="M262 185 L160 185 M172 177 L160 185 L172 193"/>\n' +
     '        <text class="hand" x="210" y="212" font-size="15" text-anchor="middle">when a goal asks</text>\n' +
@@ -45,9 +45,7 @@ writeFrame(OUT, '07-numbers.svg', {
   height: 234,
   body: `
         <use href="#mind" x="24" y="96" width="92" height="107"/>
-        <path class="paperf" d="M20 46 L150 46 Q160 46 160 56 L160 80 Q160 90 150 90 L84 90 L72 102 L72 90 L30 90 Q20 90 20 80 L20 56 Q20 46 30 46 Z"/>
-        <text class="hand" x="90" y="75" font-size="20" text-anchor="middle">No surprises.</text>
-        <rect class="paperf" x="180" y="12" width="450" height="190" rx="4"/>
+${bubble({ x: 14, y: 19, w: 150, h: 58, tx: 70, lines: ['No surprises.'], size: 17 })}        <rect class="paperf" x="180" y="12" width="450" height="190" rx="4"/>
         <rect class="skyf" x="196" y="28" width="86" height="34" rx="17"/>
         <text class="hand" x="239" y="51" font-size="18" text-anchor="middle">float</text>
         <text class="mono" x="298" y="50" font-size="14">0.1 + 0.2 = 0.30000000000000004</text>

@@ -59,7 +59,7 @@
         <text class="hand" x="503" y="257" font-size="14" text-anchor="middle">JSON-LD</text>
         <rect class="paperf" x="550" y="240" width="82" height="24" rx="5"/>
         <text class="hand" x="591" y="257" font-size="14" text-anchor="middle">Jelly</text>
-        <path class="paperf" d="M266 4 L374 4 Q386 4 386 16 L386 40 Q386 52 374 52 L330 52 L320 70 L314 52 L266 52 Q254 52 254 40 L254 16 Q254 4 266 4 Z"/>
+        <path class="paperf" d="M266 4 L374 4 Q386 4 386 16 L386 40 Q386 52 374 52 L330 52 L320 69 L314 52 L266 52 Q254 52 254 40 L254 16 Q254 4 266 4 Z"/>
         <text class="hand" x="320" y="24" font-size="14" text-anchor="middle">Every one gets</text>
         <text class="hand" x="320" y="42" font-size="14" text-anchor="middle">a checked proof.</text>
       </svg>

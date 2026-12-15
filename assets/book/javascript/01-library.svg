@@ -49,11 +49,11 @@
         <use href="#quill" x="14" y="70" width="140" height="163"/>
         <use href="#mind" x="252" y="70" width="140" height="163"/>
         <use href="#checker" x="480" y="70" width="140" height="163"/>
-        <path class="paperf" d="M32 10 L168 10 Q180 10 180 22 L180 48 Q180 60 168 60 L90 60 L80 78 L74 60 L32 60 Q20 60 20 48 L20 22 Q20 10 32 10 Z"/>
+        <path class="paperf" d="M32 10 L168 10 Q180 10 180 22 L180 48 Q180 60 168 60 L94 60 L84 94 L78 60 L32 60 Q20 60 20 48 L20 22 Q20 10 32 10 Z"/>
         <text class="hand" x="100" y="40" font-size="15" text-anchor="middle">Here are the rules.</text>
-        <path class="paperf" d="M236 10 L402 10 Q414 10 414 22 L414 48 Q414 60 402 60 L330 60 L320 78 L314 60 L236 60 Q224 60 224 48 L224 22 Q224 10 236 10 Z"/>
-        <text class="hand" x="319" y="41" font-size="17" text-anchor="middle">Here is the proof.</text>
-        <path class="paperf" d="M484 10 L606 10 Q618 10 618 22 L618 48 Q618 60 606 60 L558 60 L548 78 L542 60 L484 60 Q472 60 472 48 L472 22 Q472 10 484 10 Z"/>
+        <path class="paperf" d="M236 9 L402 9 Q414 9 414 21 L414 47 Q414 59 402 59 L332 59 L322 69 L316 59 L236 59 Q224 59 224 47 L224 21 Q224 9 236 9 Z"/>
+        <text class="hand" x="319" y="40" font-size="17" text-anchor="middle">Here is the proof.</text>
+        <path class="paperf" d="M484 10 L606 10 Q618 10 618 22 L618 48 Q618 60 606 60 L560 60 L550 104 L544 60 L484 60 Q472 60 472 48 L472 22 Q472 10 484 10 Z"/>
         <text class="handok" x="545" y="42" font-size="20" text-anchor="middle">valid: true</text>
         <path class="ln" d="M148 152 H250 L239 143 M250 152 L239 161 M383 152 H496 L485 143 M496 152 L485 161"/>
         <text class="mono" x="198" y="139" font-size="14" text-anchor="middle">run</text>

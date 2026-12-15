@@ -29,7 +29,7 @@
         <title>Checker compares the original and folded formulas. Both give twenty-six for a reading of five and forty-two for a reading of nine.</title>
         <path class="ln thin" d="M20 230 L620 230" stroke-dasharray="2 9"/>
         <use href="#checker" x="513" y="94" width="123.2" height="143.44"/>
-        <path class="paperf" d="M409 12 L613 12 Q625 12 625 24 L625 58 Q625 70 613 70 L584 70 L574 88 L568 70 L409 70 Q397 70 397 58 L397 24 Q397 12 409 12 Z"/>
+        <path class="paperf" d="M409 12 L613 12 Q625 12 625 24 L625 58 Q625 70 613 70 L585 70 L575 124 L569 70 L409 70 Q397 70 397 58 L397 24 Q397 12 409 12 Z"/>
         <text class="hand" x="511" y="36" font-size="17" text-anchor="middle">Both formulas agree</text>
         <text class="hand" x="511" y="57" font-size="17" text-anchor="middle">for each reading we tried.</text>
         <rect class="mintf" x="26" y="52" width="356" height="157" rx="10"/>

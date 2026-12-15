@@ -34,7 +34,7 @@
         <text class="mono" x="325" y="198" font-size="14" text-anchor="middle">north 19</text>
         <path class="ln" d="M192 140 Q232 150 246 172 M234 168 L246 172 L244 160"/>
         <use href="#mind" x="450" y="70" width="140" height="163"/>
-        <path class="paperf" d="M372 14 L618 14 Q630 14 630 26 L630 58 Q630 70 618 70 L530 70 L520 88 L514 70 L372 70 Q360 70 360 58 L360 26 Q360 14 372 14 Z"/>
-        <text class="hand" x="495" y="37" font-size="20" text-anchor="middle">One operation</text>
-        <text class="hand" x="495" y="61" font-size="20" text-anchor="middle">after another.</text>
+        <path class="paperf" d="M372 3 L618 3 Q630 3 630 15 L630 47 Q630 59 618 59 L530 59 L520 69 L514 59 L372 59 Q360 59 360 47 L360 15 Q360 3 372 3 Z"/>
+        <text class="hand" x="495" y="26" font-size="20" text-anchor="middle">One operation</text>
+        <text class="hand" x="495" y="50" font-size="20" text-anchor="middle">after another.</text>
       </svg>

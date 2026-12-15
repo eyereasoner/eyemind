@@ -31,7 +31,7 @@
         <title>Quill compares two operation tables. The cell in row a and column a changes from b to a, while the other entries stay the same.</title>
         <path class="ln thin" d="M20 230 L620 230" stroke-dasharray="2 9"/>
         <use href="#quill" x="8" y="94" width="123.2" height="143.44"/>
-        <path class="paperf" d="M22 12 L164 12 Q176 12 176 24 L176 58 Q176 70 164 70 L79 70 L69 88 L63 70 L22 70 Q10 70 10 58 L10 24 Q10 12 22 12 Z"/>
+        <path class="paperf" d="M22 12 L164 12 Q176 12 176 24 L176 58 Q176 70 164 70 L80 70 L70 116 L64 70 L22 70 Q10 70 10 58 L10 24 Q10 12 22 12 Z"/>
         <text class="hand" x="93" y="36" font-size="18" text-anchor="middle">I changed</text>
         <text class="hand" x="93" y="58" font-size="18" text-anchor="middle">one cell.</text>
         <text class="hand" x="278" y="70" text-anchor="middle" font-size="20">Cyclic</text>

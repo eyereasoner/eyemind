@@ -29,7 +29,7 @@
         <title>Checker compares three ways from the atrium to the harbor. The direct road takes fifteen minutes. The routes through the library and the garden each take ten.</title>
         <path class="ln thin" d="M20 230 L620 230" stroke-dasharray="2 9"/>
         <use href="#checker" x="513" y="94" width="123.2" height="143.44"/>
-        <path class="paperf" d="M404 12 L611 12 Q623 12 623 24 L623 58 Q623 70 611 70 L579 70 L569 88 L563 70 L404 70 Q392 70 392 58 L392 24 Q392 12 404 12 Z"/>
+        <path class="paperf" d="M404 12 L611 12 Q623 12 623 24 L623 58 Q623 70 611 70 L585 70 L575 124 L569 70 L404 70 Q392 70 392 58 L392 24 Q392 12 404 12 Z"/>
         <text class="hand" x="507.5" y="36" font-size="18" text-anchor="middle">Two roads can take</text>
         <text class="hand" x="507.5" y="58" font-size="18" text-anchor="middle">less time than one.</text>
         <path class="ln thin" d="M109 138 L196 100 M187 98 L196 100 L192 108 M284 100 L368 138 M364 130 L368 138 L359 139"/>

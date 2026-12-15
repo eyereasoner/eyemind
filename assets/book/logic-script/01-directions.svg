@@ -39,17 +39,17 @@
         <title>Quill asks which way a rule runs. Between them, an implies card has an arrow forward, round after round, and an implied_by card an arrow back, when a goal asks. Mind says: the statement says which.</title>
         <path class="ln thin" d="M20 230 L620 230" stroke-dasharray="2 9"/>
         <use href="#quill" x="10" y="70" width="140" height="163"/>
-        <rect class="mintf" x="160" y="98" width="150" height="34" rx="4"/><text class="mono" x="235" y="120" font-size="13" text-anchor="middle">implies(...)</text>
-        <path class="ln" d="M318 115 L420 115 M408 107 L420 115 L408 123"/>
-        <text class="hand" x="368" y="104" font-size="15" text-anchor="middle">round after round</text>
+        <rect class="mintf" x="150" y="98" width="140" height="34" rx="4"/><text class="mono" x="220" y="120" font-size="13" text-anchor="middle">implies(...)</text>
+        <path class="ln" d="M306 115 L420 115 M408 107 L420 115 L408 123"/>
+        <text class="hand" x="363" y="104" font-size="15" text-anchor="middle">round after round</text>
         <rect class="skyf" x="270" y="168" width="150" height="34" rx="4"/><text class="mono" x="345" y="190" font-size="13" text-anchor="middle">implied_by(...)</text>
         <path class="ln" d="M262 185 L160 185 M172 177 L160 185 L172 193"/>
         <text class="hand" x="210" y="212" font-size="15" text-anchor="middle">when a goal asks</text>
         <use href="#mind" x="480" y="70" width="140" height="163"/>
-        <path class="paperf" d="M32 14 L238 14 Q250 14 250 26 L250 58 Q250 70 238 70 L90 70 L80 88 L74 70 L32 70 Q20 70 20 58 L20 26 Q20 14 32 14 Z"/>
+        <path class="paperf" d="M32 14 L238 14 Q250 14 250 26 L250 58 Q250 70 238 70 L90 70 L80 94 L74 70 L32 70 Q20 70 20 58 L20 26 Q20 14 32 14 Z"/>
         <text class="hand" x="135" y="37" font-size="20" text-anchor="middle">Which way does</text>
         <text class="hand" x="135" y="61" font-size="20" text-anchor="middle">a rule run?</text>
-        <path class="paperf" d="M392 14 L618 14 Q630 14 630 26 L630 58 Q630 70 618 70 L560 70 L550 88 L544 70 L392 70 Q380 70 380 58 L380 26 Q380 14 392 14 Z"/>
-        <text class="hand" x="505" y="37" font-size="20" text-anchor="middle">The statement</text>
-        <text class="hand" x="505" y="61" font-size="20" text-anchor="middle">says which.</text>
+        <path class="paperf" d="M392 3 L618 3 Q630 3 630 15 L630 47 Q630 59 618 59 L560 59 L550 69 L544 59 L392 59 Q380 59 380 47 L380 15 Q380 3 392 3 Z"/>
+        <text class="hand" x="505" y="26" font-size="20" text-anchor="middle">The statement</text>
+        <text class="hand" x="505" y="50" font-size="20" text-anchor="middle">says which.</text>
       </svg>

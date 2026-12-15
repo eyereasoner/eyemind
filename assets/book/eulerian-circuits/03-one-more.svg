@@ -31,7 +31,7 @@
         <title>Quill adds a bridge between two vertices. Two degrees turn odd, and the verdict changes from circuit exists to odd degree.</title>
         <path class="ln thin" d="M20 230 L620 230" stroke-dasharray="2 9"/>
         <use href="#quill" x="8" y="86" width="123.2" height="143.44"/>
-        <path class="paperf" d="M26 12 L229 12 Q241 12 241 24 L241 58 Q241 70 229 70 L79 70 L69 88 L63 70 L26 70 Q14 70 14 58 L14 24 Q14 12 26 12 Z"/>
+        <path class="paperf" d="M26 12 L229 12 Q241 12 241 24 L241 58 Q241 70 229 70 L80 70 L70 108 L64 70 L26 70 Q14 70 14 58 L14 24 Q14 12 26 12 Z"/>
         <text class="hand" x="127.5" y="36" font-size="17" text-anchor="middle">Just one</text>
         <text class="hand" x="127.5" y="57" font-size="17" text-anchor="middle">more bridge.</text>
         <path class="ln" d="M180 130 L260 190" stroke-dasharray="6 6"/>

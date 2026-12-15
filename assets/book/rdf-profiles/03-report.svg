@@ -34,7 +34,7 @@
         <path class="nol" d="M146 132 L158 144 M158 132 L146 144 M146 166 L158 178 M158 166 L146 178"/>
         <text class="hand" x="168" y="144" font-size="16">Supply one name.</text>
         <text class="hand" x="168" y="178" font-size="16">The directory requires adults.</text>
-        <path class="paperf" d="M392 14 L618 14 Q630 14 630 26 L630 58 Q630 70 618 70 L550 70 L540 88 L534 70 L392 70 Q380 70 380 58 L380 26 Q380 14 392 14 Z"/>
+        <path class="paperf" d="M392 14 L618 14 Q630 14 630 26 L630 58 Q630 70 618 70 L550 70 L540 104 L534 70 L392 70 Q380 70 380 58 L380 26 Q380 14 392 14 Z"/>
         <text class="hand" x="505" y="37" font-size="20" text-anchor="middle">Two results, in a</text>
         <text class="hand" x="505" y="61" font-size="20" text-anchor="middle">standard report.</text>
       </svg>

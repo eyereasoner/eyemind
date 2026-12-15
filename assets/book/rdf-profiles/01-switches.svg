@@ -47,10 +47,10 @@
         <rect class="paperf" x="398" y="114" width="28" height="56" rx="14"/><circle class="inkf" cx="412" cy="156" r="9"/>
         <text class="mono" x="412" y="196" font-size="12" text-anchor="middle">shacl</text>
         <use href="#checker" x="490" y="70" width="140" height="163"/>
-        <path class="paperf" d="M32 14 L268 14 Q280 14 280 26 L280 58 Q280 70 268 70 L100 70 L90 88 L84 70 L32 70 Q20 70 20 58 L20 26 Q20 14 32 14 Z"/>
-        <text class="hand" x="150" y="37" font-size="20" text-anchor="middle">Only the switches</text>
-        <text class="hand" x="150" y="61" font-size="20" text-anchor="middle">you turn on.</text>
-        <path class="paperf" d="M392 14 L618 14 Q630 14 630 26 L630 58 Q630 70 618 70 L570 70 L560 88 L554 70 L392 70 Q380 70 380 58 L380 26 Q380 14 392 14 Z"/>
+        <path class="paperf" d="M32 3 L268 3 Q280 3 280 15 L280 47 Q280 59 268 59 L90 59 L80 69 L74 59 L32 59 Q20 59 20 47 L20 15 Q20 3 32 3 Z"/>
+        <text class="hand" x="150" y="26" font-size="20" text-anchor="middle">Only the switches</text>
+        <text class="hand" x="150" y="50" font-size="20" text-anchor="middle">you turn on.</text>
+        <path class="paperf" d="M392 14 L618 14 Q630 14 630 26 L630 58 Q630 70 618 70 L570 70 L560 104 L554 70 L392 70 Q380 70 380 58 L380 26 Q380 14 392 14 Z"/>
         <text class="hand" x="505" y="37" font-size="20" text-anchor="middle">Inference first,</text>
         <text class="hand" x="505" y="61" font-size="20" text-anchor="middle">then validation.</text>
       </svg>

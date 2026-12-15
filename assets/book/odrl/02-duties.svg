@@ -38,7 +38,7 @@
         <text class="hand" x="366" y="156" font-size="17" text-anchor="middle">marketing</text>
         <text class="hand" x="366" y="190" font-size="15" text-anchor="middle">NotApplicable</text>
         <use href="#mind" x="470" y="70" width="140" height="163"/>
-        <path class="paperf" d="M372 14 L618 14 Q630 14 630 26 L630 58 Q630 70 618 70 L550 70 L540 88 L534 70 L372 70 Q360 70 360 58 L360 26 Q360 14 372 14 Z"/>
-        <text class="hand" x="495" y="37" font-size="20" text-anchor="middle">Pending still waits</text>
-        <text class="hand" x="495" y="61" font-size="20" text-anchor="middle">for its duty evidence.</text>
+        <path class="paperf" d="M372 3 L618 3 Q630 3 630 15 L630 47 Q630 59 618 59 L550 59 L540 69 L534 59 L372 59 Q360 59 360 47 L360 15 Q360 3 372 3 Z"/>
+        <text class="hand" x="495" y="26" font-size="20" text-anchor="middle">Pending still waits</text>
+        <text class="hand" x="495" y="50" font-size="20" text-anchor="middle">for its duty evidence.</text>
       </svg>

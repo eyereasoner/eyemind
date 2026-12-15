@@ -38,10 +38,10 @@
         <path class="ln thin" d="M20 230 L620 230" stroke-dasharray="2 9"/>
         <use href="#mind" x="4" y="94" width="116.19999999999999" height="135.29"/>
         <use href="#checker" x="521" y="94" width="116.19999999999999" height="135.29"/>
-        <path class="paperf" d="M26 12 L220 12 Q232 12 232 24 L232 58 Q232 70 220 70 L72 70 L62 88 L56 70 L26 70 Q14 70 14 58 L14 24 Q14 12 26 12 Z"/>
+        <path class="paperf" d="M26 12 L220 12 Q232 12 232 24 L232 58 Q232 70 220 70 L72 70 L62 93 L56 70 L26 70 Q14 70 14 58 L14 24 Q14 12 26 12 Z"/>
         <text class="hand" x="123" y="36" font-size="17" text-anchor="middle">I read inside</text>
         <text class="hand" x="123" y="57" font-size="17" text-anchor="middle">this report.</text>
-        <path class="paperf" d="M422 12 L614 12 Q626 12 626 24 L626 58 Q626 70 614 70 L589 70 L579 88 L573 70 L422 70 Q410 70 410 58 L410 24 Q410 12 422 12 Z"/>
+        <path class="paperf" d="M422 12 L614 12 Q626 12 626 24 L626 58 Q626 70 614 70 L589 70 L579 122 L573 70 L422 70 Q410 70 410 58 L410 24 Q410 12 422 12 Z"/>
         <text class="hand" x="518" y="47" font-size="17" text-anchor="middle">I read the register.</text>
         <g>
           <rect class="skyf" x="141" y="103" width="160" height="104" rx="8"/>

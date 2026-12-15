@@ -53,8 +53,8 @@
         <rect class="paperf" x="474" y="133" width="143" height="66" rx="6"/>
         <text class="mono" x="546" y="157" font-size="15" text-anchor="middle">Socrates</text>
         <text class="mono" x="546" y="180" font-size="15" text-anchor="middle">type Mortal</text>
-        <path class="paperf" d="M28 17 L235 17 Q247 17 247 29 L247 53 Q247 65 235 65 L69 65 L59 83 L53 65 L28 65 Q16 65 16 53 L16 29 Q16 17 28 17 Z"/>
+        <path class="paperf" d="M28 17 L235 17 Q247 17 247 29 L247 53 Q247 65 235 65 L68 65 L58 115 L52 65 L28 65 Q16 65 16 53 L16 29 Q16 17 28 17 Z"/>
         <text class="hand" x="131.5" y="48" font-size="20" text-anchor="middle">Two facts in the data.</text>
-        <path class="paperf" d="M342 17 L610 17 Q622 17 622 29 L622 53 Q622 65 610 65 L415 65 L405 83 L399 65 L342 65 Q330 65 330 53 L330 29 Q330 17 342 17 Z"/>
+        <path class="paperf" d="M342 17 L610 17 Q622 17 622 29 L622 53 Q622 65 610 65 L413 65 L403 81 L397 65 L342 65 Q330 65 330 53 L330 29 Q330 17 342 17 Z"/>
         <text class="hand" x="476" y="47" font-size="17" text-anchor="middle">Human links the two premises.</text>
       </svg>

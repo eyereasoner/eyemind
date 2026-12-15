@@ -35,7 +35,7 @@
         <path class="ln" d="M396 150 L432 150 M420 142 L432 150 L420 158"/>
         <g transform="translate(440 120) rotate(4)"><rect class="mintf" width="160" height="56" rx="5"/>
           <text class="mono" x="80" y="35" font-size="18" text-anchor="middle">10.0 m/s</text></g>
-        <path class="paperf" d="M212 14 L438 14 Q450 14 450 26 L450 58 Q450 70 438 70 L330 70 L320 88 L314 70 L212 70 Q200 70 200 58 L200 26 Q200 14 212 14 Z"/>
-        <text class="hand" x="325" y="37" font-size="20" text-anchor="middle">The same speed,</text>
-        <text class="hand" x="325" y="61" font-size="20" text-anchor="middle">in SI units.</text>
+        <path class="paperf" d="M212 3 L438 3 Q450 3 450 15 L450 47 Q450 59 438 59 L330 59 L320 69 L314 59 L212 59 Q200 59 200 47 L200 15 Q200 3 212 3 Z"/>
+        <text class="hand" x="325" y="26" font-size="20" text-anchor="middle">The same speed,</text>
+        <text class="hand" x="325" y="50" font-size="20" text-anchor="middle">in SI units.</text>
       </svg>

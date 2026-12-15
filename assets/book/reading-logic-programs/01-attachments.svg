@@ -29,7 +29,7 @@
         <title>Mind draws two trees. In the first, the binoculars modify the child. In the second, the binoculars are the instrument used to spot the child.</title>
         <path class="ln thin" d="M20 230 L620 230" stroke-dasharray="2 9"/>
         <use href="#mind" x="0" y="101" width="116.19999999999999" height="135.29"/>
-        <path class="paperf" d="M21 12 L187 12 Q199 12 199 24 L199 58 Q199 70 187 70 L65 70 L55 88 L49 70 L21 70 Q9 70 9 58 L9 24 Q9 12 21 12 Z"/>
+        <path class="paperf" d="M21 12 L187 12 Q199 12 199 24 L199 58 Q199 70 187 70 L68 70 L58 100 L52 70 L21 70 Q9 70 9 58 L9 24 Q9 12 21 12 Z"/>
         <text class="hand" x="104" y="36" font-size="18" text-anchor="middle">The words fit</text>
         <text class="hand" x="104" y="58" font-size="18" text-anchor="middle">in two places.</text>
         <path class="ln thin" d="M256 65 V120 L200 176 M256 120 L317 176 M491 65 L441 120 V176 M491 65 L557 120"/>

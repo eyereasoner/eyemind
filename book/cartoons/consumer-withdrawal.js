@@ -1,6 +1,6 @@
 // Draw the book's consumer withdrawal scenes.
 import { fileURLToPath } from 'node:url';
-import { writeFrame } from '../../tools/cartoon.js';
+import { bubble, writeFrame } from '../../tools/cartoon.js';
 
 const OUT = fileURLToPath(new URL('../../assets/book/consumer-withdrawal/', import.meta.url));
 
@@ -19,9 +19,7 @@ writeFrame(OUT, '03-templates.svg', {
         <text class="hand" x="30" y="228" font-size="16">a sentence of it</text>
         <rect class="hif" x="247.6" y="170" width="130.8" height="22" rx="4"/><rect class="hif" x="403.59999999999997" y="170" width="84" height="22" rx="4"/><text class="mono" x="40" y="186" font-size="13" textLength="444.59999999999997" lengthAdjust="spacingAndGlyphs" xml:space="preserve">the consumer withdrew from the jacket order on 2026-03-20</text>
         <use href="#mind" x="508" y="76" width="120" height="140"/>
-        <path class="paperf" d="M390 4 L620 4 Q630 4 630 14 L630 40 Q630 50 620 50 L580 50 L566 80 L558 50 L390 50 Q380 50 380 40 L380 14 Q380 4 390 4 Z"/>
-        <text class="hand" x="505" y="33" font-size="18" text-anchor="middle">Fill in the blanks.</text>
-`,
+${bubble({ x: 424, y: 3, w: 200, h: 52, tx: 568, lines: ['Fill in the blanks.'], size: 17 })}`,
 });
 
 // Days in the example.
@@ -40,11 +38,7 @@ writeFrame(OUT, '05-days.svg', {
         <circle cx="24" cy="120" r="10" fill="none" stroke-width="4" stroke="#16a34a"/><text class="handok" x="42" y="126" font-size="16">last day,</text><text class="handok" x="42" y="146" font-size="16">14 days later</text>
         <circle cx="24" cy="176" r="10" fill="none" stroke-width="4" stroke="#dc2626"/><text class="handno" x="42" y="182" font-size="16">Ben withdrew:</text><text class="handno" x="42" y="202" font-size="16">too late</text>
         <use href="#mind" x="510" y="110" width="110" height="128"/>
-        <path class="paperf" d="M468 10 L626 10 Q636 10 636 20 L636 70 Q636 80 626 80 L574 80 L560 114 L552 80 L468 80 Q458 80 458 70 L458 20 Q458 10 468 10 Z"/>
-        <text class="hand" x="547" y="50.333333333333336" font-size="16" text-anchor="middle"></text>
-        <text class="hand" x="547" y="38" font-size="16" text-anchor="middle">14 days after</text>
-        <text class="hand" x="547" y="60" font-size="16" text-anchor="middle">the 4th is the 18th.</text>
-`,
+${bubble({ x: 456, y: 33, w: 170, h: 58, tx: 565, lines: ['14 days after', 'the 4th is the 18th.'], size: 16 })}`,
 });
 
 // Scenarios in the example.
@@ -55,19 +49,15 @@ writeFrame(OUT, '06-scenarios.svg', {
   body: `
         <path class="ln thin" d="M20 240 L620 240" stroke-dasharray="2 9"/>
         <use href="#quill" x="20" y="90" width="130" height="152"/>
-        <rect fill="#f3d697" stroke="#1d2a44" stroke-width="3" stroke-linejoin="round" x="150" y="40" width="310" height="190" rx="6"/>
-        <rect class="paperf" x="164" y="62" width="282" height="156" rx="3"/>
-        <rect class="inkf" x="270" y="30" width="70" height="20" rx="4"/>
+        <rect fill="#f3d697" stroke="#1d2a44" stroke-width="3" stroke-linejoin="round" x="150" y="40" width="300" height="190" rx="6"/>
+        <rect class="paperf" x="164" y="62" width="272" height="156" rx="3"/>
+        <rect class="inkf" x="265" y="30" width="70" height="20" rx="4"/>
         <text class="hand" x="178" y="88" font-size="18">scenario web shop</text>
         <path class="okl" d="M180 112 L188 120 L202 104"/><text class="hand" x="212" y="120" font-size="16">periods: as expected</text>
         <path class="okl" d="M180 140 L188 148 L202 132"/><text class="hand" x="212" y="148" font-size="16">valid: as expected</text>
         <path class="okl" d="M180 168 L188 176 L202 160"/><text class="hand" x="212" y="176" font-size="16">late: as expected</text>
         <path class="nol" d="M182 190 L200 206 M200 190 L182 206"/><text class="handno" x="212" y="204" font-size="16">withheld: not as expected</text>
-        <path class="ln" d="M508 172 L462 192"/>
+        <path class="ln" d="M508 172 L452 192"/>
         <use href="#mind" x="480" y="98" width="130" height="152"/>
-        <path class="paperf" d="M466 14 L626 14 Q636 14 636 24 L636 68 Q636 78 626 78 L554 78 L540 102 L532 78 L466 78 Q456 78 456 68 L456 24 Q456 14 466 14 Z"/>
-        <text class="hand" x="546" y="52" font-size="18" text-anchor="middle"></text>
-        <text class="hand" x="546" y="42" font-size="15" text-anchor="middle">One answer changed.</text>
-        <text class="hand" x="546" y="64" font-size="15" text-anchor="middle">Look here.</text>
-`,
+${bubble({ x: 458, y: 21, w: 178, h: 58, tx: 545, lines: ['One answer changed.', 'Look here.'], size: 15 })}`,
 });

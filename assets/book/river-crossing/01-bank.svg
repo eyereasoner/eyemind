@@ -41,7 +41,7 @@
         <path class="skyf" d="M300 80 C320 120 280 170 310 228 H360 C330 170 370 120 350 80 Z"/>
         <use href="#quill" x="8" y="86" width="123.2" height="143.44"/>
         <use href="#mind" x="513" y="91" width="123.2" height="143.44"/>
-        <path class="paperf" d="M402 12 L613 12 Q625 12 625 24 L625 58 Q625 70 613 70 L584 70 L574 88 L568 70 L402 70 Q390 70 390 58 L390 24 Q390 12 402 12 Z"/>
+        <path class="paperf" d="M402 12 L613 12 Q625 12 625 24 L625 58 Q625 70 613 70 L585 70 L575 90 L569 70 L402 70 Q390 70 390 58 L390 24 Q390 12 402 12 Z"/>
         <text class="hand" x="507.5" y="36" font-size="16" text-anchor="middle">One passenger at a time,</text>
         <text class="hand" x="507.5" y="56" font-size="16" text-anchor="middle">and nobody gets eaten.</text>
         <g>

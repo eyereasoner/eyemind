@@ -29,7 +29,7 @@
         <title>Mind reads an explanation that branches down the page: Ben is a citizen because Anna qualifies as his parent, because Farid was settled before her birth.</title>
         <path class="ln thin" d="M20 230 L620 230" stroke-dasharray="2 9"/>
         <use href="#mind" x="8" y="91" width="123.2" height="143.44"/>
-        <path class="paperf" d="M26 12 L245 12 Q257 12 257 24 L257 58 Q257 70 245 70 L79 70 L69 88 L63 70 L26 70 Q14 70 14 58 L14 24 Q14 12 26 12 Z"/>
+        <path class="paperf" d="M26 12 L245 12 Q257 12 257 24 L257 58 Q257 70 245 70 L80 70 L70 90 L64 70 L26 70 Q14 70 14 58 L14 24 Q14 12 26 12 Z"/>
         <text class="hand" x="135.5" y="36" font-size="17" text-anchor="middle">Each because</text>
         <text class="hand" x="135.5" y="57" font-size="17" text-anchor="middle">is a checked step.</text>
         <g>
