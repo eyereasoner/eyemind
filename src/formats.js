@@ -30,7 +30,7 @@
 import { EyemindError, Struct, Var, identity, isGround } from './terms.js';
 import { loadSources } from './lang.js';
 import { readTerms } from './reader.js';
-import { DEFAULT_GRAPH, parseRdf, rdfDocument, rdfFormat, writeRdf } from './rdf.js';
+import { DEFAULT_GRAPH, extensionOf, parseRdf, rdfDocument, rdfFormat, writeRdf } from './rdf.js';
 import { resultToN3, compileSources, readN3Data } from './n3.js';
 import { compileSrl, srlAnswers, srlQuads } from './srl.js';
 import { compileJsonLdRules, graphTermWriter, jrlCatalogue, JRL_CONTEXT, JRL_CONTEXT_URL, JRL_GRAPH_TERMS, JRL_RDF_CHECKS, logicalAnswer, orderedJrlDataset } from './jsonld-rules.js';
@@ -52,19 +52,11 @@ export { RDF_PROFILES };
 // What a file holds, including a SPARQL Update request in a .ru file.
 export function inputKind(name) {
   if (rdfFormat(name)) return 'rdf';
-  if (/\.n3$/i.test(name)) return 'n3';
-  if (/\.srl$/i.test(name)) return 'srl';
-  if (/\.jrl$/i.test(name)) return 'jrl';
-  if (/\.rq$/i.test(name)) return 'sparql';
-  if (/\.ru$/i.test(name)) return 'sparql-update';
-  if (/\.le$/i.test(name)) return 'le';
-  if (/\.pl$/i.test(name)) return 'pl';
-  return 'js';
+  return { n3: 'n3', srl: 'srl', jrl: 'jrl', rq: 'sparql', ru: 'sparql-update', le: 'le', pl: 'pl' }[extensionOf(name)] ?? 'js';
 }
 
 export function rdfMessageFormat(name) {
-  const path = /^https?:/.test(name) ? new URL(name).pathname : name;
-  return rdfFormat(path) ?? 'trig';
+  return rdfFormat(name) ?? 'trig';
 }
 
 // Load inputs, given as [text, name] pairs, as one program. io may supply

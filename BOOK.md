@@ -1202,7 +1202,9 @@ both the absence check and the generated name.
 
 More of N3 works too. `<=` writes a backward rule, and `{ ... } => false`
 a contradiction. `log:query` asks a question, and `log:semantics` reads
-the documents a rule names before the program is compiled. A built-in such
+the documents a rule names before the program is compiled, from a file or
+a URL alike; a relative name resolves against the document that uses it,
+so a program read from the Web finds its neighbours there. A built-in such
 as `math:sum` may be written before the triples that give its inputs
 values; it waits for them. A stored rule can be applied to a quoted
 formula with `log:conjunction` and `log:conclusion`. Named graphs from
@@ -1721,12 +1723,12 @@ or later. In a clone of the repository, use `node bin/eyemind.js` wherever
 this book writes `eyemind`.
 
 ```text
-eyemind [OPTION ...] [FILE ...]
+eyemind [OPTION ...] [FILE-OR-URL ...]
 ```
 
 | Option | Meaning |
 | --- | --- |
-| (none) | Reads the files, or standard input when no file is given, as one program, and prints its conclusions. The extension says how a file is read: `.js` files and standard input are Logic Script; `.ttl`, `.trig`, `.nt`, `.nq`, `.rdf` (RDF/XML), `.jsonld` (JSON-LD), `.ndjson` (an NDJSON-LD message log) and `.jelly` (Jelly) are RDF data; `.n3` is Notation3; `.srl` is a SPARQL RL rule set; `.jrl` is [JSON-LD Rules](https://eyereasoner.github.io/eyemind/JRL-SPEC); `.rq` is a SPARQL query; `.le` is Logical English in the language its first sentence declares; and `.pl` is Prolog. A `.ru` file is a SPARQL Update request: it updates the RDF inputs and prints the resulting dataset. |
+| (none) | Reads the files and URLs, or standard input when none is given, as one program, and prints its conclusions. The extension says how a file or URL is read, and a URL whose path has no extension is read by the media type it is served as, such as `text/turtle`: `.js` files and standard input are Logic Script; `.ttl`, `.trig`, `.nt`, `.nq`, `.rdf` (RDF/XML), `.jsonld` (JSON-LD), `.ndjson` (an NDJSON-LD message log) and `.jelly` (Jelly) are RDF data; `.n3` is Notation3; `.srl` is a SPARQL RL rule set; `.jrl` is [JSON-LD Rules](https://eyereasoner.github.io/eyemind/JRL-SPEC); `.rq` is a SPARQL query; `.le` is Logical English in the language its first sentence declares; and `.pl` is Prolog. A `.ru` file is a SPARQL Update request: it updates the RDF inputs and prints the resulting dataset. |
 | `-p`, `--proof` | Prints a proof of the conclusions instead of the conclusions themselves. |
 | `-c`, `--prove-and-check` | Makes a proof, checks it, and prints the checked answers together with the check report. |
 | `--check-proof FILE` | Checks a saved proof against the program given by the other files. Use `-` to read the proof from standard input. |
@@ -1761,6 +1763,14 @@ answers. Each option's value must follow the option directly; if another
 option stands there instead, the command reports a missing value. With
 `--goal`, answers are written as eyemind terms unless `--to` asks for
 another format.
+
+An `http:` or `https:` URL is read once, before reasoning starts, within
+ten seconds and 16 MiB, like a document that `log:semantics` reads. The
+URL it is finally served from, after any redirect, is the base IRI of its
+relative IRIs. With `--stream-messages`, a URL that holds
+a message log is read as its messages arrive, and any other URL is read
+whole as background. A Logic Script program from a URL is run just like
+a local one, so give only URLs you trust.
 
 With `--prove-and-check`, the reasoning limits and `--stats` apply to
 making the proof, and when the proof checks, the command exits with the

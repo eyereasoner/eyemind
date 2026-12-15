@@ -34,10 +34,33 @@ export const DEFAULT_GRAPH = 'default_graph';
 const FORMATS = { ttl: 'turtle', turtle: 'turtle', trig: 'trig', nt: 'n-triples', ntriples: 'n-triples', nq: 'n-quads', nquads: 'n-quads',
   rdf: 'rdf-xml', rdfxml: 'rdf-xml', jsonld: 'json-ld', ndjson: 'ndjson-ld', jelly: 'jelly' };
 
-// The RDF format a file name names by its extension, or null.
+// The media types a server can give for a URL whose path has no extension,
+// and the extension each stands for.
+const MEDIA_TYPES = { 'text/turtle': 'ttl', 'application/trig': 'trig', 'application/n-triples': 'nt', 'application/n-quads': 'nq',
+  'application/rdf+xml': 'rdf', 'application/ld+json': 'jsonld', 'application/x-ndjson': 'ndjson', 'application/x-jelly-rdf': 'jelly',
+  'text/n3': 'n3', 'application/sparql-query': 'rq', 'application/sparql-update': 'ru' };
+const served = new Map();
+
+// Record the media type a URL was served as, for a URL whose path names no
+// format by its extension.
+export function servedAs(url, mediaType) {
+  const extension = MEDIA_TYPES[String(mediaType ?? '').split(';')[0].trim().toLowerCase()];
+  if (extension && extensionOf(url) === null) served.set(url, extension);
+}
+
+// The extension that names an input's format: a file's own, or for a URL the
+// one of its path, without query or fragment, or else that of its media type.
+export function extensionOf(name) {
+  name = String(name);
+  if (served.has(name)) return served.get(name);
+  const path = /^https?:\/\//i.test(name) ? new URL(name).pathname : name;
+  return /\.([A-Za-z0-9]+)$/.exec(path)?.[1].toLowerCase() ?? null;
+}
+
+// The RDF format a file name or URL names by its extension, or null.
 export function rdfFormat(name) {
-  const m = /\.([A-Za-z]+)$/.exec(String(name));
-  return m ? FORMATS[m[1].toLowerCase()] ?? null : null;
+  const extension = extensionOf(name);
+  return extension ? FORMATS[extension] ?? null : null;
 }
 
 const st = (name, ...args) => new Struct(name, args);

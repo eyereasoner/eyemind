@@ -16,9 +16,10 @@ import { SrlError, srlContextFromProof } from './srl.js';
 import { translateRuleSet } from './srl-construct.js';
 import { SyntaxErrorWithLocation } from './srl-tokenizer.js';
 
-export const HELP = `Usage: eyemind [OPTION ...] [FILE ...]
+export const HELP = `Usage: eyemind [OPTION ...] [FILE-OR-URL ...]
 Logic Script (LS) programs use JavaScript syntax. Forward rules run to a fixpoint.
-Files are read by extension: .js as LS, .ttl, .trig, .nt, .nq, .rdf (RDF/XML),
+Files and URLs are read by extension, a URL without one by its media type:
+.js as LS, .ttl, .trig, .nt, .nq, .rdf (RDF/XML),
 .jsonld (JSON-LD), .ndjson (NDJSON-LD log) and .jelly (Jelly) as RDF data,
 .n3 as Notation3, .srl as SPARQL RL, .jrl as JSON-LD Rules, .rq as a SPARQL
 query, .le as Logical English in its declared language, and .pl as Prolog.
@@ -72,7 +73,7 @@ A .ru SPARQL Update request updates the RDF input dataset and prints TriG.
                           SHACL shapes in FILE describe
   -v, --version           Print the version
   -h, --help              Print this help
-Source defaults to stdin; multiple files form one program.
+Source defaults to stdin; multiple files and URLs form one program.
 Exit codes: 0 success, 1 error, 2 invalid proof, 65 contradiction.
 `;
 
@@ -90,7 +91,8 @@ function readSource(path, io) {
 }
 
 // Run the command line; returns the exit code. io writes and reads: stdout,
-// stderr, stdin and readFile, and may check syntax (see node.js).
+// stderr, stdin and readFile, which may also read HTTP(S) URLs, and may check
+// syntax (see node.js).
 export function main(argv, io) {
   const stdout = (text) => io.stdout(text);
   const stderr = (text) => io.stderr(text);
@@ -214,6 +216,9 @@ export function main(argv, io) {
     if (format === 'rq' && (!printProgram || streamMessages)) throw new UsageError('--to rq writes the rules of a .srl rule set as SPARQL CONSTRUCT queries; use it with --program');
     if (!files.length) files.push('-');
     if (files.filter((file) => file === '-').length > 1) throw new UsageError('stdin can only be read once');
+    // A URL's kind can rest on the media type it is served as, so URL inputs
+    // are read first; a stream of messages is read as it arrives instead.
+    if (!streamMessages) for (const file of files) if (/^https?:\/\//i.test(file)) readSource(file, io);
     if (reviewLe) {
       if (!files.some((file) => inputKind(file) === 'le')) throw new UsageError('--review-le needs a Logical English (.le) input');
       if (options.proof || proofFile !== null || proveAndCheck || printProgram || unused || goals.length ||

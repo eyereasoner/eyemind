@@ -1,5 +1,6 @@
 import { spawnSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { executeMemory } from '../conformance/memory.js';
 import { EyemindError, VERSION, readTerm } from '../src/index.js';
@@ -338,6 +339,39 @@ ${body}
     assert.deepEqual(executeMemory({ files, args: '--max-inferences 1000 inventory.le' }), [
       1, '', 'eyemind: reasoning exceeded max_inferences. Use --max-inferences N to raise the limit.\n',
     ]);
+  },
+
+  'URL inputs are read like files, by extension or media type, with the URL as their base'() {
+    // Saved documents stand in for the network, as for log:semantics.
+    const tmp = mkdtempSync(join(tmpdir(), 'eyemind-urls-'));
+    const fixture = join(tmp, 'documents.json');
+    writeFileSync(fixture, JSON.stringify({
+      'https://example.org/rules/socrates.n3': { text: '@prefix log: <http://www.w3.org/2000/10/swap/log#>.\n@prefix : <http://example.org/#>.\n' +
+        '{ <facts> log:semantics ?f. ?f log:includes { :socrates a :Human } } => { :socrates a <mortal> }.\n' },
+      'https://example.org/rules/facts': { text: '@prefix : <http://example.org/#>.\n:socrates a :Human.\n' },
+      'https://example.org/data/people': { text: '<#alice> <#knows> <#bob> .\n', type: 'text/turtle; charset=utf-8' },
+    }));
+    writeFileSync(join(tmp, 'query.rq'), 'SELECT ?o WHERE { ?s ?p ?o }\n');
+    const previous = process.env.EYEMIND_N3_DOCUMENTS;
+    process.env.EYEMIND_N3_DOCUMENTS = fixture;
+    try {
+      // log:semantics reads <facts> relative to the program's URL, and the
+      // conclusion's relative IRI resolves against it too.
+      const n3 = cli(['--to', 'n-triples', 'https://example.org/rules/socrates.n3']);
+      assert.equal(n3.code, 0, n3.stderr);
+      assert.equal(n3.stdout, '<http://example.org/#socrates> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://example.org/rules/mortal> .\n');
+      assert.match(cli(['-c', 'https://example.org/rules/socrates.n3']).stdout, /verdict\('checked'\)\n$/);
+      // A URL without an extension is read by the media type it is served as.
+      const query = cli([join(tmp, 'query.rq'), 'https://example.org/data/people']);
+      assert.equal(query.code, 0, query.stderr);
+      assert.match(query.stdout, /"https:\/\/example\.org\/data\/people#bob"/);
+      const missing = cli(['https://example.org/nowhere.ttl']);
+      assert.equal(missing.code, 1);
+      assert.match(missing.stderr, /^eyemind: no saved N3 document for https:\/\/example\.org\/nowhere\.ttl/);
+    } finally {
+      if (previous === undefined) delete process.env.EYEMIND_N3_DOCUMENTS;
+      else process.env.EYEMIND_N3_DOCUMENTS = previous;
+    }
   },
 
   'failed checks print their failures and verdict and exit unsuccessfully'() {

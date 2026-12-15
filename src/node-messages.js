@@ -4,13 +4,14 @@ import { createReadStream, readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { resolve } from 'node:path';
 import { rdfMessageFormat } from './formats.js';
+import { rdfFormat, servedAs } from './rdf.js';
 import { RdfMessageReader } from './messages.js';
 import { isJellyMessages } from './jelly.js';
 
 const remote = (name) => /^https?:/.test(name);
 
 async function messageFile(name) {
-  if (name === '-' || remote(name)) return true;
+  if (name === '-') return true;
   if (/\.js$/i.test(name)) return false;
   if (rdfMessageFormat(name) === 'ndjson-ld') return true;
   if (rdfMessageFormat(name) === 'jelly') return isJellyMessages(readFileSync(name));
@@ -42,16 +43,48 @@ async function openSource(name) {
     await response.body?.cancel();
     throw new Error(`${name}: HTTP ${response.status}`);
   }
-  const decoder = new TextDecoder();
+  const mediaType = response.headers.get('content-type')?.split(';')[0].trim();
+  servedAs(name, mediaType);
+  const format = { 'application/n-triples': 'n-triples', 'application/n-quads': 'n-quads',
+    'text/turtle': 'turtle', 'application/trig': 'trig' }[mediaType] ?? rdfFormat(name) ?? rdfMessageFormat(response.url);
+  // Jelly is binary: one character per byte, as for a Jelly file.
+  const decoder = format === 'jelly' ? null : new TextDecoder();
   async function* text() {
-    if (response.body) for await (const bytes of response.body) yield decoder.decode(bytes, { stream: true });
-    const tail = decoder.decode();
+    if (response.body) for await (const bytes of response.body) yield decoder ? decoder.decode(bytes, { stream: true }) : Buffer.from(bytes).toString('latin1');
+    const tail = decoder?.decode();
     if (tail) yield tail;
   }
-  const mediaType = response.headers.get('content-type')?.split(';')[0].trim();
-  const format = { 'application/n-triples': 'n-triples', 'application/n-quads': 'n-quads',
-    'text/turtle': 'turtle', 'application/trig': 'trig' }[mediaType] ?? rdfMessageFormat(response.url);
   return { body: text(), base: response.url, format };
+}
+
+// A remote input, probed as it arrives: a message log keeps streaming, and
+// any other input is read whole, as a background of the messages.
+async function remoteInput(name) {
+  const source = await openSource(name);
+  const chunks = source.body[Symbol.asyncIterator]();
+  const seen = [];
+  let isLog = source.format === 'jelly' || source.format === 'ndjson-ld' ? true : /\.js$/i.test(new URL(name).pathname) ? false : null;
+  const probe = new RdfMessageReader({ probe: true });
+  while (isLog === null) {
+    const { value, done } = await chunks.next();
+    if (done) {
+      probe.finish();
+      isLog = probe.isLog;
+      break;
+    }
+    seen.push(value);
+    probe.write(value);
+    if (probe.isLog) isLog = true;
+    else if (probe.version || probe.hasPayload) isLog = false;
+  }
+  async function* rest() {
+    yield* seen;
+    for (let next = await chunks.next(); !next.done; next = await chunks.next()) yield next.value;
+  }
+  if (isLog) return { source: { ...source, body: rest() } };
+  let text = '';
+  for await (const value of rest()) text += value;
+  return { text };
 }
 
 export async function streamMessages(request, io) {
@@ -59,12 +92,16 @@ export async function streamMessages(request, io) {
     const inputs = [];
     const logs = [];
     for (const [index, name] of request.files.entries()) {
-      if (await messageFile(name)) logs.push({ name, index });
+      if (remote(name)) {
+        const { source, text } = await remoteInput(name);
+        if (source) logs.push({ name, index, source });
+        else inputs.push([name, text]);
+      } else if (await messageFile(name)) logs.push({ name, index });
       else inputs.push([name, io.readFile(name)]);
     }
     if (!logs.length) throw new Error('--stream-messages needs an RDF Message Log: VERSION "*-messages", an rdfm:MessageLog in RDF/XML, NDJSON-LD (.ndjson), or Jelly messages');
-    for (const { name, index } of logs) {
-      const source = await openSource(name);
+    for (const { name, index, source: opened } of logs) {
+      const source = opened ?? await openSource(name);
       const scope = request.scope(name, index);
       let code = 0;
       const reader = new RdfMessageReader({ format: source.format ?? rdfMessageFormat(name), base: request.base ?? source.base, scope,
