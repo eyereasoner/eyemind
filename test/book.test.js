@@ -1,11 +1,15 @@
-// The book: it opens with a title box; each scene script draws cartoons the book shows, with alt text
-// that is their SVG title and a visible caption; every chapter ends with its
-// historical background; and every link to an example, a deck, the
-// playground or a document of the site resolves, so the book notices when
-// what it names goes.
+// The book is the stake in the ground: it names every statement, input,
+// output format, profile and entry point eyemind has, and the public
+// descriptions agree with it. It opens with a title box; each scene script
+// draws cartoons the book shows, with alt text that is their SVG title and a
+// visible caption; every chapter ends with its historical background; and
+// every link to an example, a deck, the playground or a document of the site
+// resolves, so the book notices when what it names goes.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { HELP } from '../src/cli.js';
+import { OUTPUT_FORMATS, RDF_PROFILES } from '../src/formats.js';
 import { assert } from './helpers.js';
 
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
@@ -25,6 +29,33 @@ function sitePage(path) {
 }
 
 export const tests = {
+  'the book names every statement, input, output format, profile and entry point'() {
+    const text = book();
+    const statements = JSON.parse(/const STATEMENT_NAMES = (\[[^\]]*\])/.exec(read('src/lang.js'))[1].replace(/'/g, '"'));
+    for (const name of statements) assert.ok(text.includes(`\`${name}(`), `the book shows the statement ${name}`);
+    // The extensions the command reads, as its help lists them.
+    const extensions = [...new Set(HELP.split('Usage:')[1].split('  -p,')[0].match(/(?<![\w/])\.[a-z0-9]+\b/g))];
+    assert.ok(extensions.length > 10);
+    for (const extension of extensions) assert.ok(text.includes(`\`${extension}\``), `the book names ${extension} files`);
+    for (const format of OUTPUT_FORMATS) assert.ok(text.includes(`\`${format}\``), `the book names the output format ${format}`);
+    for (const profile of [...RDF_PROFILES, 'odrl']) assert.ok(text.includes(`\`--${profile}\``), `the book names --${profile}`);
+    for (const entry of Object.keys(JSON.parse(read('package.json')).exports)) {
+      const name = entry === '.' ? 'eyemind' : `eyemind/${entry.slice(2)}`;
+      if (entry !== './package.json') assert.ok(text.includes(`\`${name}\``) || text.includes(`'${name}'`), `the book names ${name}`);
+    }
+  },
+
+  'the public descriptions agree, and no page links the guides the book replaced'() {
+    const { description } = JSON.parse(read('package.json'));
+    assert.ok(JSON.parse(read('.zenodo.json')).description.startsWith(description));
+    const readme = read('README.md').split('\n\n').find((paragraph) => paragraph.startsWith('eyemind is ')).replace(/\n/g, ' ');
+    assert.ok(readme.includes(description.replace(/^A /, '')), 'the README opens with the package description');
+    const pages = ['README.md', 'BOOK.md', 'AGENTS.md', 'LS-SPEC.md', 'LE-SPEC.md', 'PL-SPEC.md', 'JRL-SPEC.md', '_layouts/default.html',
+      ...['playground', 'examples', 'examples/deck', 'conformance', 'le-conformance', 'pl-conformance', 'jrl-conformance', 'src', 'tools']
+        .flatMap((dir) => readdirSync(join(ROOT, dir)).filter((name) => /\.(md|html|js)$/.test(name)).map((name) => `${dir}/${name}`))];
+    for (const path of pages) assert.doesNotMatch(read(path), /(?:eyemind|\.\.)\/guides\//, `${path} links the guides`);
+  },
+
   'the book opens with a title box like the specifications, at the package version'() {
     const { version } = JSON.parse(read('package.json'));
     const box = /^# .+\n\n```text\n([\s\S]*?)\n```\n/.exec(book())?.[1] ?? '';

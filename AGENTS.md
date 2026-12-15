@@ -242,18 +242,22 @@ goals, and keep error messages specific and user-facing text direct.
   `LS-SPEC.md` (RFC-style specification: terms, programs, arithmetic,
   reasoning, canonical text, proof documents and proof checking).
 - `BOOK.md`: *The Art of eyemind*, an illustrated book for a wide audience
-  that describes eyemind as it is now: Parts I–IV are short chapters, each
-  ending with a `### Historical background` with checked sources, and Part V is
-  the reference (command line, library, RDF formats and profiles,
-  troubleshooting, testing and releasing). Keep it concise and a pleasure to
+  and the stake in the ground for what eyemind does now: every capability
+  has its place in it. Parts I–IV are short chapters, each ending with a
+  `### Historical background` that tells the history with checked sources,
+  and Part V is the reference (command line, library, RDF formats, profiles
+  and ODRL in detail, troubleshooting, testing and releasing). A change that
+  adds or alters a capability updates the book with it. Keep it concise and a pleasure to
   read. A scene script in `book/cartoons/` draws cartoons into
   `assets/book/TOPIC/` with `tools/cartoon.js` and its characters, Mind,
   Checker and Quill; use the SVG title as alt text and as a visible caption
   below the image. When a change makes the book wrong, update it with the
   change. Its title box, like those of the specifications, gives the title,
   the version `tools/version.js` syncs and the author. `test/book.test.js`
-  checks the box, cartoons, captions, chapter endings, contents and every
-  link to an example, deck or document.
+  checks that it names every statement, input extension, output format,
+  profile and package entry point, that the public descriptions agree, and
+  the box, cartoons, captions, chapter endings, contents and every link to
+  an example, deck or document.
 - `release`, `.github/workflows/`, `.zenodo.json`: releases, CI, Pages,
   GitHub releases, npm publishing and Zenodo archiving.
 - `reports/`: RDF, SPARQL RL, SHACL 1.2 and SPARQL query EARL reports, refreshed

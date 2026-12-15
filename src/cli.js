@@ -32,8 +32,8 @@ A .ru SPARQL Update request updates the RDF input dataset and prints TriG.
                           --check-proof, the goal the proof answers
       --unused            List the clauses that make no difference to the conclusions
       --explain           Explain Logical English answers or trace JRL answers
-      --review-le         Warn about ambiguous English variable wording without running the rules
                           from the checked proof to their source statements
+      --review-le         Warn about ambiguous English variable wording without running the rules
       --tabling           Table the calls of Logical English
                           recursive rules that run backward, so a call met again
                           waits for its answers instead of recurring
@@ -55,11 +55,13 @@ A .ru SPARQL Update request updates the RDF input dataset and prints TriG.
                           export the supported clauses as JSON-LD Rules; with
                           --to rq, translate each rule of a .srl rule set to a
                           SPARQL CONSTRUCT query
-      --odrl              Add ODRL validation and evaluation to one Turtle snapshot
+      --odrl              Add ODRL validation and evaluation over the RDF inputs, or over
+                          each message with the other inputs
       --owl2rl            Add OWL 2 RL inference, including RDFS, and conflict rules
       --qudt              Normalize QUDT quantities and CDT unit literals
       --skos              Add positive SKOS Core entailments
-      --shacl             Compile SHACL Core shapes into LS validation rules
+      --shacl             Validate with SHACL shapes: Core, node expressions, SHACL-SPARQL
+                          and inference rules, written as a validation report
       --base IRI          Resolve relative IRIs of the inputs against IRI
       --load-document FILE
                           Supply a local RDF document for SPARQL Update LOAD or USING

@@ -1667,11 +1667,11 @@ eyemind [OPTION ...] [FILE ...]
 | `--to FORMAT` | Write conclusions as `turtle`, `trig`, `n-triples`, `n-quads`, `rdf-xml`, `json-ld`, `jelly`, `n3` (N3 only), `le` (LE in the input language), `pl` (Prolog only) or `eyemind`. SELECT and ASK default to `sparql-json` and also accept `sparql-xml`. SELECT also accepts `csv` and `tsv`. SRL, ODRL, RDF profiles, CONSTRUCT and DESCRIBE default to Turtle. JSON-LD Rules default to `json-ld`. LE, Prolog and N3 default to their own formats. Other runs and `--goal` default to `eyemind`. |
 | `--all` | With RDF or N3 output, write the given data too. |
 | `--program` | Print the program the inputs compile to. With `--to jrl`, export the supported compiled clauses as JSON-LD Rules. With `--to rq`, translate each rule of a `.srl` rule set to a SPARQL `CONSTRUCT` query. |
-| `--odrl` | Validate and evaluate policies over the RDF inputs or over each message with the other inputs. The [ODRL guide](#13-policies-evidence-and-decisions) covers combining ODRL with other profiles. |
+| `--odrl` | Validate and evaluate policies over the RDF inputs or over each message with the other inputs. [Chapter 13](#13-policies-evidence-and-decisions) covers combining ODRL with other profiles. |
 | `--owl2rl` | Add the documented OWL 2 RL inference rules, including RDFS, and RDF conflict reports to RDF inputs. |
 | `--qudt` | Normalize supported QUDT/CDT quantities, with source provenance. |
 | `--skos` | Add positive SKOS Core entailments. |
-| `--shacl` | Compile supported SHACL Core shapes to LS and output RDF validation reports. |
+| `--shacl` | Validate with SHACL shapes, Core, node expressions, SHACL-SPARQL and inference rules, compiled to LS, and write a standard validation report. |
 | `--base IRI` | Resolve relative IRIs of the inputs against `IRI` instead of each file's location. |
 | `--load-document FILE` | Make a local RDF document available under its file IRI to SPARQL Update `LOAD` and `USING`. Repeat for more documents. |
 | `-v`, `--version`, `-h`, `--help` | Print the version or the usage. |
